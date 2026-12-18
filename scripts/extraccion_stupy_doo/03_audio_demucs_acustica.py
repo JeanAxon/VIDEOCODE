@@ -17,8 +17,9 @@ import torch
 from demucs.apply import apply_model
 from demucs.pretrained import get_model
 
-SHORTS_DIR = Path(r"c:\Users\Jean\Desktop\VIDEOCODE\referencias\Stupy_Doo_shorts")
-BASE_OUT = Path(r"c:\Users\Jean\Desktop\VIDEOCODE\referencias\Stupy_Doo_dataset")
+RAIZ = Path(__file__).resolve().parents[2]
+SHORTS_DIR = RAIZ / "referencias" / "Stupy_Doo_shorts"
+BASE_OUT = RAIZ / "referencias" / "Stupy_Doo_dataset"
 GRUPOS_JSON = BASE_OUT / "raw_metadata" / "grupos_rendimiento.json"
 OUT_DIR = BASE_OUT / "audio_analysis"
 VOICE_STEMS_DIR = BASE_OUT / "audio_samples" / "voice_top15"

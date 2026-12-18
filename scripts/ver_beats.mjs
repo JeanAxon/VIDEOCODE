@@ -481,13 +481,35 @@ function resolverPython() {
 }
 
 function encontrarChromium() {
-  const base = path.join(process.env.LOCALAPPDATA || '', 'ms-playwright');
-  const carpetas = fs.readdirSync(base).filter((n) => /^chromium-\d+$/.test(n)).sort().reverse();
-  for (const c of carpetas) {
-    const p = path.join(base, c, 'chrome-win64', 'chrome.exe');
-    if (fs.existsSync(p)) return p;
+  try {
+    const canonica = chromium.executablePath();
+    if (canonica && fs.existsSync(canonica)) return canonica;
+  } catch {
+    // continuar con el escaneo
   }
-  throw new Error('Chromium no encontrado');
+  const esWin = process.platform === 'win32';
+  const esMac = process.platform === 'darwin';
+  const bases = esWin
+    ? [path.join(process.env.LOCALAPPDATA || '', 'ms-playwright')]
+    : esMac
+      ? [path.join(process.env.HOME || '', 'Library', 'Caches', 'ms-playwright')]
+      : [path.join(process.env.XDG_CACHE_HOME || path.join(process.env.HOME || '', '.cache'), 'ms-playwright')];
+  const relativos = esWin
+    ? ['chrome-win64/chrome.exe', 'chrome-win/chrome.exe']
+    : esMac
+      ? ['chrome-mac/Chromium.app/Contents/MacOS/Chromium', 'chrome-mac-arm64/Chromium.app/Contents/MacOS/Chromium']
+      : ['chrome-linux64/chrome', 'chrome-linux/chrome'];
+  for (const base of bases) {
+    if (!base || !fs.existsSync(base)) continue;
+    const carpetas = fs.readdirSync(base).filter((n) => /^chromium-\d+$/.test(n)).sort().reverse();
+    for (const c of carpetas) {
+      for (const rel of relativos) {
+        const p = path.join(base, c, ...rel.split('/'));
+        if (fs.existsSync(p)) return p;
+      }
+    }
+  }
+  throw new Error('Chromium de Playwright no encontrado. Instálalo con: npx playwright-core install chromium');
 }
 
 function parsearBeats(spec, maxBeats) {

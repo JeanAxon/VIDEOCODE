@@ -6,7 +6,8 @@ import json
 import statistics
 from pathlib import Path
 
-CARPETA_VISUAL = Path(r"c:\Users\Jean\Desktop\VIDEOCODE\referencias\Stupy_Doo_dataset\visual_analysis")
+RAIZ = Path(__file__).resolve().parents[2]
+CARPETA_VISUAL = RAIZ / "referencias" / "Stupy_Doo_dataset" / "visual_analysis"
 ARCHIVO_MUESTRA = CARPETA_VISUAL / "muestra_visual_40.json"
 ARCHIVO_SALIDA = CARPETA_VISUAL / "catalogo_visual_vl.json"
 

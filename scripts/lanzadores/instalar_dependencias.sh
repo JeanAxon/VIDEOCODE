@@ -28,9 +28,13 @@ else
   echo "[2/5] Node.js ya instalado: $(node -v)"
 fi
 
-# 3) Dependencias Node del proyecto
+# 3) Dependencias Node del proyecto + Chromium de Playwright (lo usa el render)
 echo "[3/5] npm install..."
 npm install || { echo "[ERROR] Fallo npm install."; exit 1; }
+echo "  Instalando Chromium de Playwright (con librerias del sistema)..."
+npx playwright-core install --with-deps chromium \
+  || npx playwright-core install chromium \
+  || echo "[AVISO] No se pudo instalar Chromium; ejecuta luego:  npx playwright-core install --with-deps chromium"
 
 # 4) Entorno Python para Qwen3-TTS + faster_whisper + Demucs + yt-dlp
 echo "[4/5] Creando entorno Python (.venv_qwen3)..."

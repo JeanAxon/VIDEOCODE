@@ -52,22 +52,38 @@ function crearSalida(modoJson, modoProgreso) {
   };
 }
 
-function encontrarChromiumPlaywright() {
-  const base = path.join(process.env.LOCALAPPDATA || '', 'ms-playwright');
-  if (!fs.existsSync(base)) {
-    throw new Error(`No se encontró %LOCALAPPDATA%\\ms-playwright en: ${base}`);
-  }
-  const carpetas = fs
-    .readdirSync(base)
-    .filter((nombre) => /^chromium-\d+$/.test(nombre))
-    .sort()
-    .reverse();
+function basesPlaywright() {
+  if (process.platform === 'win32') return [path.join(process.env.LOCALAPPDATA || '', 'ms-playwright')];
+  if (process.platform === 'darwin') return [path.join(process.env.HOME || '', 'Library', 'Caches', 'ms-playwright')];
+  const cache = process.env.XDG_CACHE_HOME || path.join(process.env.HOME || '', '.cache');
+  return [path.join(cache, 'ms-playwright')];
+}
 
-  for (const carpeta of carpetas) {
-    const candidato = path.join(base, carpeta, 'chrome-win64', 'chrome.exe');
-    if (fs.existsSync(candidato)) return candidato;
+function encontrarChromiumPlaywright() {
+  try {
+    const canonica = chromium.executablePath();
+    if (canonica && fs.existsSync(canonica)) return canonica;
+  } catch {
+    // continuar con el escaneo
   }
-  throw new Error(`No se encontró chrome.exe dentro de ${base}`);
+  const esWin = process.platform === 'win32';
+  const esMac = process.platform === 'darwin';
+  const relativos = esWin
+    ? ['chrome-win64/chrome.exe', 'chrome-win/chrome.exe']
+    : esMac
+      ? ['chrome-mac/Chromium.app/Contents/MacOS/Chromium', 'chrome-mac-arm64/Chromium.app/Contents/MacOS/Chromium']
+      : ['chrome-linux64/chrome', 'chrome-linux/chrome'];
+  for (const base of basesPlaywright()) {
+    if (!base || !fs.existsSync(base)) continue;
+    const carpetas = fs.readdirSync(base).filter((n) => /^chromium-\d+$/.test(n)).sort().reverse();
+    for (const carpeta of carpetas) {
+      for (const rel of relativos) {
+        const candidato = path.join(base, carpeta, ...rel.split('/'));
+        if (fs.existsSync(candidato)) return candidato;
+      }
+    }
+  }
+  throw new Error('Chromium de Playwright no encontrado. Instálalo con: npx playwright-core install chromium');
 }
 
 function resolverBeat(timelineInfo, filtroBeat) {

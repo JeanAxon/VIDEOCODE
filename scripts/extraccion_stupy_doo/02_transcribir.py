@@ -12,12 +12,15 @@ import torch
 _torch_lib = Path(torch.__file__).parent / "lib"
 if _torch_lib.exists():
     os.environ["PATH"] = str(_torch_lib) + os.pathsep + os.environ.get("PATH", "")
-    os.add_dll_directory(str(_torch_lib))
+    # add_dll_directory solo existe en Windows; en Linux/macOS no hace falta.
+    if hasattr(os, "add_dll_directory"):
+        os.add_dll_directory(str(_torch_lib))
 
 from faster_whisper import WhisperModel
 
-SHORTS_DIR = Path(r"c:\Users\Jean\Desktop\VIDEOCODE\referencias\Stupy_Doo_shorts")
-OUT_DIR = Path(r"c:\Users\Jean\Desktop\VIDEOCODE\referencias\Stupy_Doo_dataset\transcripts")
+RAIZ = Path(__file__).resolve().parents[2]
+SHORTS_DIR = RAIZ / "referencias" / "Stupy_Doo_shorts"
+OUT_DIR = RAIZ / "referencias" / "Stupy_Doo_dataset" / "transcripts"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 ID_RE = re.compile(r"^(\d{8}) - (.+) \[([A-Za-z0-9_-]{11})\]\.mp4$")

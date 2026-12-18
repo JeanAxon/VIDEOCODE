@@ -40,6 +40,10 @@ if errorlevel 1 (
 )
 echo [OK] Dependencias npm instaladas.
 
+echo [2b/6] Instalando Chromium de Playwright (lo usa el render)...
+call npx.cmd playwright-core install chromium
+if errorlevel 1 echo [AVISO] No se pudo instalar Chromium; ejecuta luego:  npx playwright-core install chromium
+
 REM --- [3/6] Python base ---
 echo.
 echo [3/6] Verificando Python base (se recomienda 3.11)...

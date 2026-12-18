@@ -8,7 +8,8 @@ import math
 from datetime import datetime
 from pathlib import Path
 
-META_DIR = Path(r"c:\Users\Jean\Desktop\VIDEOCODE\referencias\Stupy_Doo_dataset\raw_metadata")
+RAIZ = Path(__file__).resolve().parents[2]
+META_DIR = RAIZ / "referencias" / "Stupy_Doo_dataset" / "raw_metadata"
 CSV_IN = META_DIR / "canal_stats.csv"
 OUT_JSON = META_DIR / "grupos_rendimiento.json"
 OUT_CSV = META_DIR / "canal_stats_grupos.csv"

@@ -11,7 +11,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-RAIZ_PROYECTO = Path(r"c:\Users\Jean\Desktop\VIDEOCODE")
+RAIZ_PROYECTO = Path(__file__).resolve().parents[2]
 CARPETA_DATASET = RAIZ_PROYECTO / "referencias" / "Stupy_Doo_dataset"
 CARPETA_VISUAL = CARPETA_DATASET / "visual_analysis"
 CARPETA_GRILLAS = CARPETA_DATASET / "storyboards"

@@ -5,7 +5,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-BASE = Path(r"c:\Users\Jean\Desktop\VIDEOCODE\referencias\Stupy_Doo_dataset")
+RAIZ = Path(__file__).resolve().parents[2]
+BASE = RAIZ / "referencias" / "Stupy_Doo_dataset"
 GRUPOS_JSON = BASE / "raw_metadata" / "grupos_rendimiento.json"
 VIS_DIR = BASE / "visual_analysis"
 GRID_DIR = BASE / "storyboards"

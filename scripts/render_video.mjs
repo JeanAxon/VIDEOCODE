@@ -193,16 +193,23 @@ function revision(carpeta) {
   return coincidencia ? Number(coincidencia[1]) : 0;
 }
 
-/** Devuelve el ejecutable exacto de Chromium que se va a lanzar. */
-function encontrarChromiumPlaywright() {
-  const base = path.join(process.env.LOCALAPPDATA || '', 'ms-playwright');
-  if (!fs.existsSync(base)) {
-    throw new Error(`No se encontró %LOCALAPPDATA%\\ms-playwright en: ${base}`);
+/** Carpetas donde Playwright guarda sus navegadores segun el sistema operativo. */
+function basesPlaywright() {
+  if (process.platform === 'win32') {
+    return [path.join(process.env.LOCALAPPDATA || '', 'ms-playwright')];
   }
+  if (process.platform === 'darwin') {
+    return [path.join(process.env.HOME || '', 'Library', 'Caches', 'ms-playwright')];
+  }
+  const cache = process.env.XDG_CACHE_HOME || path.join(process.env.HOME || '', '.cache');
+  return [path.join(cache, 'ms-playwright')];
+}
 
+/** Devuelve el ejecutable exacto de Chromium que se va a lanzar (Windows, Linux o macOS). */
+function encontrarChromiumPlaywright() {
   const candidatos = [];
 
-  // 1) Ruta canónica informada por playwright-core (chrome.exe o chrome-headless-shell.exe).
+  // 1) Ruta canónica informada por playwright-core (funciona en cualquier sistema).
   try {
     const canonica = chromium.executablePath();
     if (canonica && fs.existsSync(canonica)) candidatos.push(canonica);
@@ -210,35 +217,43 @@ function encontrarChromiumPlaywright() {
     // Algunas versiones no exponen executablePath(): se continúa con el escaneo.
   }
 
-  const carpetas = fs
-    .readdirSync(base)
-    .sort((a, b) => revision(b) - revision(a));
+  const esWin = process.platform === 'win32';
+  const esMac = process.platform === 'darwin';
+  const relativosCompletos = esWin
+    ? ['chrome-win64/chrome.exe', 'chrome-win/chrome.exe']
+    : esMac
+      ? ['chrome-mac/Chromium.app/Contents/MacOS/Chromium', 'chrome-mac-arm64/Chromium.app/Contents/MacOS/Chromium']
+      : ['chrome-linux64/chrome', 'chrome-linux/chrome'];
+  const relativosHeadless = esWin
+    ? ['chrome-headless-shell.exe', 'chrome-win/headless_shell.exe', 'chrome-win64/headless_shell.exe']
+    : esMac
+      ? ['chrome-headless-shell']
+      : ['chrome-headless-shell-linux64/chrome-headless-shell', 'chrome-linux/headless_shell', 'chrome-linux/chrome-headless-shell'];
 
-  // 2) Chromium completo.
-  for (const carpeta of carpetas) {
-    if (!/^chromium-\d+$/.test(carpeta)) continue;
-    const ejecutable = path.join(base, carpeta, 'chrome-win64', 'chrome.exe');
-    if (fs.existsSync(ejecutable)) candidatos.push(ejecutable);
-  }
+  const bases = basesPlaywright().filter((b) => b && fs.existsSync(b));
 
-  // 3) Chrome headless shell (cuando no hay Chromium completo).
-  for (const carpeta of carpetas) {
-    if (!/^chromium_headless_shell-\d+$/.test(carpeta)) continue;
-    const relativos = [
-      'chrome-headless-shell.exe',
-      path.join('chrome-win', 'headless_shell.exe'),
-      path.join('chrome-win64', 'headless_shell.exe'),
-    ];
-    for (const relativo of relativos) {
-      const ejecutable = path.join(base, carpeta, relativo);
-      if (fs.existsSync(ejecutable)) candidatos.push(ejecutable);
+  // 2) Chromium completo y 3) Chrome headless shell (el escaneo cubre las distintas plataformas).
+  for (const base of bases) {
+    const carpetas = fs
+      .readdirSync(base)
+      .sort((a, b) => revision(b) - revision(a));
+    for (const carpeta of carpetas) {
+      let relativos = null;
+      if (/^chromium-\d+$/.test(carpeta)) relativos = relativosCompletos;
+      else if (/^chromium_headless_shell-\d+$/.test(carpeta)) relativos = relativosHeadless;
+      if (!relativos) continue;
+      for (const relativo of relativos) {
+        const ejecutable = path.join(base, carpeta, ...relativo.split('/'));
+        if (fs.existsSync(ejecutable)) candidatos.push(ejecutable);
+      }
     }
   }
 
   const unicos = [...new Set(candidatos)];
   if (unicos.length === 0) {
     throw new Error(
-      `No se encontró chrome.exe ni chrome-headless-shell.exe dentro de ${base}`
+      `No se encontró Chromium de Playwright (bases: ${bases.join(', ') || 'ninguna'}). ` +
+      'Instálalo con: npx playwright-core install chromium'
     );
   }
   return unicos[0];

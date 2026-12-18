@@ -11,8 +11,9 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-SHORTS_DIR = Path(r"c:\Users\Jean\Desktop\VIDEOCODE\referencias\Stupy_Doo_shorts")
-BASE_OUT = Path(r"c:\Users\Jean\Desktop\VIDEOCODE\referencias\Stupy_Doo_dataset")
+RAIZ = Path(__file__).resolve().parents[2]
+SHORTS_DIR = RAIZ / "referencias" / "Stupy_Doo_shorts"
+BASE_OUT = RAIZ / "referencias" / "Stupy_Doo_dataset"
 VIS_DIR = BASE_OUT / "visual_analysis"
 GRID_DIR = BASE_OUT / "storyboards"
 AUDIO_DIR = BASE_OUT / "audio_analysis"

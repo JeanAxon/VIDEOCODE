@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
+import { resolverPythonTts } from './util_python.mjs';
 
 /**
  * scripts/flujo_proyecto.mjs
@@ -327,39 +328,45 @@ export async function verificarEntorno() {
     resultado.ffmpeg = rFfmpeg.ok;
   } catch {}
 
-  // Verificar Python
-  try {
-    const rPython = await ejecutarComando('python', ['--version']);
-    resultado.python = rPython.ok;
-  } catch {
+  // Verificar Python (prioriza el venv del repo .venv_qwen3 en Windows y Linux)
+  const candidatosPython = [...new Set([resolverPythonTts(), 'python', 'python3'])];
+  for (const py of candidatosPython) {
     try {
-      const rPython3 = await ejecutarComando('python3', ['--version']);
-      resultado.python = rPython3.ok;
+      const rPython = await ejecutarComando(py, ['--version']);
+      if (rPython.ok) {
+        resultado.python = true;
+        // Verificar Qwen3-TTS (paquete Python) con el mismo interprete
+        try {
+          const rQwen = await ejecutarComando(py, ['-c', 'import qwen_tts; print("ok")']);
+          resultado.qwenTts = rQwen.ok;
+        } catch {}
+        break;
+      }
     } catch {}
   }
 
-  // Verificar Qwen3-TTS (paquete Python)
+  // Verificar GPU (wmic en Windows; nvidia-smi/lspci en Linux/macOS)
   try {
-    const rQwen = await ejecutarComando('python', ['-c', 'import qwen_tts; print("ok")']);
-    resultado.qwenTts = rQwen.ok;
-  } catch {
-    try {
-      const rQwen3 = await ejecutarComando('python3', ['-c', 'import qwen_tts; print("ok")']);
-      resultado.qwenTts = rQwen3.ok;
-    } catch {}
-  }
-
-  // Verificar GPU AMD / RX 580
-  try {
-    const rGpu = await ejecutarComando('wmic', ['path', 'win32_VideoController', 'get', 'name'], RAIZ);
-    if (rGpu.ok && rGpu.salida) {
-      const salidaLower = rGpu.salida.toLowerCase();
+    let textoGpu = '';
+    if (process.platform === 'win32') {
+      const rGpu = await ejecutarComando('wmic', ['path', 'win32_VideoController', 'get', 'name'], RAIZ);
+      if (rGpu.ok) textoGpu = rGpu.salida || '';
+    } else {
+      const rNv = await ejecutarComando('nvidia-smi', ['--query-gpu=name', '--format=csv,noheader'], RAIZ);
+      if (rNv.ok && rNv.salida) textoGpu = rNv.salida;
+      if (!textoGpu) {
+        const rLspci = await ejecutarComando('lspci', [], RAIZ);
+        if (rLspci.ok) textoGpu = rLspci.salida || '';
+      }
+    }
+    if (textoGpu) {
+      const salidaLower = textoGpu.toLowerCase();
       if (salidaLower.includes('rx 580') || salidaLower.includes('radeon rx 580')) {
         resultado.rx580 = true;
         resultado.gpu = 'AMD Radeon RX 580';
       } else if (salidaLower.includes('amd') || salidaLower.includes('radeon')) {
         resultado.gpu = 'AMD (detectada)';
-      } else if (salidaLower.includes('nvidia')) {
+      } else if (/nvidia|geforce|rtx|gtx|quadro/.test(salidaLower)) {
         resultado.gpu = 'NVIDIA (detectada)';
       } else if (salidaLower.includes('intel')) {
         resultado.gpu = 'Intel (detectada)';
