@@ -1,0 +1,56 @@
+{
+  "calidad": 100.0,
+  "entrada": {
+    "duracion_segundos": 14.0,
+    "nivel_ruido_db": -65.6,
+    "nivel_voz_db": -11.3,
+    "snr_db": 54.2,
+    "pico_db": -3.1,
+    "saturacion_pct": 0.0,
+    "calidad": 100.0,
+    "perfil": "suave",
+    "lufs_db": -15.9
+  },
+  "salida": {
+    "duracion_segundos": 9.8,
+    "nivel_ruido_db": -72.3,
+    "nivel_voz_db": -15.4,
+    "snr_db": 56.9,
+    "pico_db": -7.3,
+    "saturacion_pct": 0.0,
+    "calidad": 100.0,
+    "perfil": "suave",
+    "lufs_db": -20.0
+  },
+  "parametros": {
+    "version": "2.0",
+    "frecuencia_origen": 24000,
+    "frecuencia_salida": 24000,
+    "paso_alto_hz": 70.0,
+    "duracion_objetivo_s": 12.0,
+    "duracion_minima_s": 8.0,
+    "duracion_maxima_s": 16.0,
+    "lufs_objetivo": -20.0,
+    "pico_maximo_db": -3.0,
+    "original": null,
+    "reduccion_ruido": false,
+    "perfil_entrada": "suave",
+    "recorte": {
+      "aplicado": true,
+      "inicio_s": 0.29,
+      "fin_s": 13.9
+    },
+    "ventana": {
+      "aplicada": true,
+      "duracion_s": 12.0,
+      "inicio_s": 0.1,
+      "puntaje": 0.489
+    },
+    "lufs_entrada": -15.9
+  },
+  "advertencias": [],
+  "archivo": "stupy_doo.wav",
+  "original": "stupy_doo.wav",
+  "procesado_en": "2026-11-25T21:32:15.452967+00:00",
+  "texto_referencia": "Tu perro no te entiende. Aunque apriete un botón que dice afuera y vaya directo a la puerta. En internet hay perros con tableros enteros."
+}

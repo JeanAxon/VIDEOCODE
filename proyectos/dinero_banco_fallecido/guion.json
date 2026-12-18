@@ -1,0 +1,1644 @@
+{
+  "voz": {
+    "motor": "qwen3tts",
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal"
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -11,
+    "ducking": {
+      "threshold": 0.12,
+      "ratio": 1.4,
+      "attack": 30,
+      "release": 250
+    },
+    "fadeInSeg": 0.4,
+    "fadeOutSeg": 1.2
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "TU FAMILIA NO COBRA PRIMERO",
+      "texto": "¿Sabes quién cobra primero cuando mueres? Spoiler: no es tu familia.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 4.7,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.3,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.72,
+          "volumenDb": -6,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 0.34,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "gananciaDb": 0,
+          "origen": "v4"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enSeg": 4.43,
+          "volumenDb": -8,
+          "clase": "trans",
+          "pan": 0.6,
+          "origen": "v4"
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "EL BANCO NO SE LO QUEDA",
+      "texto": "Y no, el banco tampoco se queda con tu plata. Pero alguien más sí puede, y casi nadie lo sabe.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.34,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.66,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 3.58,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "gananciaDb": 0,
+          "origen": "v4"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enSeg": 7.04,
+          "volumenDb": -8,
+          "clase": "trans",
+          "tonoSt": -3,
+          "origen": "v4"
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "EJEMPLO: DON CARLOS",
+      "texto": "Mira este caso: don Carlos, doce mil dólares en el Banco Pichincha. Ficticio, pero pasa todos los días.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo",
+          "gananciaDb": -3
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.4,
+          "volumenDb": -7,
+          "clase": "ui"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.76,
+          "volumenDb": -6,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 1.52,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "gananciaDb": -3,
+          "origen": "v4"
+        },
+        {
+          "nombre": "pagina_voltea",
+          "enSeg": 7.293,
+          "volumenDb": -8,
+          "clase": "trans",
+          "pan": -0.4,
+          "origen": "v4"
+        },
+        {
+          "nombre": "odometro_rodar",
+          "enSeg": 2.31,
+          "volumenDb": -9,
+          "clase": "ui",
+          "origen": "v4"
+        },
+        {
+          "nombre": "moneda_cae",
+          "enSeg": 3.2,
+          "volumenDb": -9,
+          "clase": "ui",
+          "pan": 0.25,
+          "origen": "v4"
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "FALLECE EL TITULAR",
+      "texto": "Don Carlos fallece. Su familia corre al cajero con su tarjeta y su clave. Error.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo",
+          "gananciaDb": -3
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.35,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.74,
+          "volumenDb": -7,
+          "clase": "metal"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 4.38,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "gananciaDb": -3,
+          "origen": "v4"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enSeg": 6.297,
+          "volumenDb": -8,
+          "clase": "trans",
+          "pan": -0.6,
+          "origen": "v4"
+        },
+        {
+          "nombre": "glitch_error",
+          "enSeg": 5.68,
+          "volumenDb": -8,
+          "clase": "bomba",
+          "origen": "v4"
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "CUENTA BLOQUEADA",
+      "texto": "El banco bloquea la cuenta apenas se entera. Y ese dinero queda congelado hasta que presenten los papeles.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enSeg": 0.1,
+          "volumenDb": -5,
+          "clase": "ui"
+        },
+        {
+          "nombre": "clank_metal",
+          "enSeg": 0.34,
+          "volumenDb": -5,
+          "clase": "metal"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 0.38,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "gananciaDb": 0,
+          "origen": "v4"
+        },
+        {
+          "nombre": "rasgado_ticket",
+          "enSeg": 6.487,
+          "volumenDb": -8,
+          "clase": "trans",
+          "origen": "v4"
+        },
+        {
+          "nombre": "hielo_crujir",
+          "enSeg": 1,
+          "volumenDb": -8,
+          "clase": "metal",
+          "origen": "v4"
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "ES DINERO DE LA HERENCIA",
+      "texto": "Y sacar plata con esa tarjeta es una pésima idea. Ese dinero ya no es de él, es de la herencia.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo",
+          "gananciaDb": -3
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.3,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "sello_llenado",
+          "enProgreso": 0.55,
+          "volumenDb": -7,
+          "clase": "sello"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.82,
+          "volumenDb": -6,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 6.44,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "gananciaDb": -3,
+          "origen": "v4"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enSeg": 7.307,
+          "volumenDb": -8,
+          "clase": "trans",
+          "tonoSt": -3,
+          "origen": "v4"
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "SER HIJO NO BASTA",
+      "texto": "Ser hijo, cónyuge o hermano no basta. El banco solo suelta el dinero a quien pruebe que es heredero.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.28,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.55,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "apriete_tuerca",
+          "enProgreso": 0.8,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 6.06,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "gananciaDb": 0,
+          "origen": "v4"
+        },
+        {
+          "nombre": "sello_goma",
+          "enSeg": 7.147,
+          "volumenDb": -8,
+          "clase": "sello",
+          "origen": "v4"
+        },
+        {
+          "nombre": "tachon_marcador",
+          "enSeg": 5.56,
+          "volumenDb": -9,
+          "clase": "letra",
+          "origen": "v4"
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "SALDO PEQUEÑO: SOLO UNA CARTA",
+      "texto": "En Pichincha, hasta mil quinientos dólares: partida de defunción, cédulas y una carta firmada por todos los herederos. Nada más.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.25,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.55,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.84,
+          "volumenDb": -6,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 5,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "gananciaDb": 0,
+          "origen": "v4"
+        },
+        {
+          "nombre": "rasgado_ticket",
+          "enSeg": 8.787,
+          "volumenDb": -8,
+          "clase": "trans",
+          "origen": "v4"
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "POSESIÓN EFECTIVA",
+      "texto": "Pero si hay más, la cosa cambia: posesión efectiva ante notario y el impuesto a la herencia. Aquí se complica.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.18,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.36,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "sello_llenado",
+          "enProgreso": 0.52,
+          "volumenDb": -6,
+          "clase": "sello"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.7,
+          "volumenDb": -6,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.86,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 2.36,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "gananciaDb": 0,
+          "origen": "v4"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enSeg": 7.597,
+          "volumenDb": -8,
+          "clase": "trans",
+          "pan": 0,
+          "origen": "v4"
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "CADA BANCO, SU LÍMITE",
+      "texto": "Y ojo: cada banco tiene su propio límite. En el Banco Guayaquil, la posesión efectiva se pide desde quinientos dólares.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.18,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.34,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.5,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.68,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.86,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 1.76,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "gananciaDb": 0,
+          "origen": "v4"
+        },
+        {
+          "nombre": "pagina_voltea",
+          "enSeg": 7.627,
+          "volumenDb": -8,
+          "clase": "trans",
+          "pan": -0.4,
+          "origen": "v4"
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "PRIMERO, LAS DEUDAS",
+      "texto": "Todo se hace en persona, en la agencia. Y si don Carlos tenía deudas, el banco las cobra primero.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.16,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.32,
+          "volumenDb": -7,
+          "clase": "metal"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.48,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.66,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.84,
+          "volumenDb": -6,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 4.94,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "gananciaDb": 0,
+          "origen": "v4"
+        },
+        {
+          "nombre": "puerta_boveda",
+          "enSeg": 5.8,
+          "volumenDb": -8,
+          "clase": "metal",
+          "origen": "v4"
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "¿Y SI NADIE RECLAMA?",
+      "texto": "Ahora viene lo que da miedo. ¿Y si nadie reclama ese dinero? ¿Se lo queda el banco?",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.16,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.34,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "apriete_tuerca",
+          "enProgreso": 0.5,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.68,
+          "volumenDb": -6,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.86,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 4.56,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "gananciaDb": 0,
+          "origen": "v4"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enSeg": 5.84,
+          "volumenDb": -8,
+          "clase": "trans",
+          "tonoSt": -3,
+          "origen": "v4"
+        }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "EL BANCO NO PUEDE",
+      "texto": "No. La ley le prohíbe pasar esos saldos a sus utilidades. Ese dinero no es suyo, aunque lo tenga guardado.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.16,
+          "volumenDb": -6,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.34,
+          "volumenDb": -6,
+          "clase": "metal"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.5,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.68,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "apriete_tuerca",
+          "enProgreso": 0.86,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 1.46,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "gananciaDb": 0,
+          "origen": "v4"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enSeg": 7.363,
+          "volumenDb": -8,
+          "clase": "trans",
+          "pan": 0,
+          "origen": "v4"
+        },
+        {
+          "nombre": "tachon_marcador",
+          "enSeg": 3.38,
+          "volumenDb": -9,
+          "clase": "letra",
+          "origen": "v4"
+        }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "PASAN LOS AÑOS",
+      "texto": "Pero si pasan los años y nadie aparece, el dinero se va del banco.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.16,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.32,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "rebote_agua",
+          "enProgreso": 0.48,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.66,
+          "volumenDb": -6,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.84,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 0.7,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "gananciaDb": 0,
+          "origen": "v4"
+        },
+        {
+          "nombre": "rasgado_ticket",
+          "enSeg": 4.087,
+          "volumenDb": -8,
+          "clase": "trans",
+          "origen": "v4"
+        },
+        {
+          "nombre": "tictac_reloj",
+          "enSeg": 0.9,
+          "volumenDb": -10,
+          "clase": "ui",
+          "origen": "v4"
+        }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "CINCO AÑOS O DIEZ AÑOS",
+      "texto": "Cinco años, si el saldo es de hasta un cuarto de sueldo básico. Diez, si es más.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.16,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.34,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.5,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.68,
+          "volumenDb": -6,
+          "clase": "impacto",
+          "gananciaDb": -4
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.86,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 3.78,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "gananciaDb": 0,
+          "origen": "v4"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enSeg": 5.597,
+          "volumenDb": -8,
+          "clase": "trans",
+          "pan": -0.6,
+          "origen": "v4"
+        },
+        {
+          "nombre": "solari_flip",
+          "enSeg": 0.12,
+          "volumenDb": -9,
+          "clase": "ui",
+          "origen": "v4"
+        }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "EL DINERO VA AL ESTADO",
+      "texto": "¿Y adónde va? A la Cuenta Única del Tesoro Nacional. O sea, al Estado. Tu familia, ni lo huele.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.16,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.34,
+          "volumenDb": -7,
+          "clase": "ui"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.5,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.68,
+          "volumenDb": -6,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.86,
+          "volumenDb": -7,
+          "clase": "metal",
+          "gananciaDb": -3
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 4.56,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "gananciaDb": 0,
+          "origen": "v4"
+        },
+        {
+          "nombre": "sello_goma",
+          "enSeg": 7.48,
+          "volumenDb": -8,
+          "clase": "sello",
+          "origen": "v4"
+        },
+        {
+          "nombre": "latido_grave",
+          "enSeg": 4.3,
+          "volumenDb": -7,
+          "clase": "impacto",
+          "origen": "v4"
+        },
+        {
+          "nombre": "succion_boveda",
+          "enSeg": 4,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "pan": 0.35,
+          "origen": "v4"
+        },
+        {
+          "nombre": "puerta_boveda",
+          "enSeg": 6.36,
+          "volumenDb": -6,
+          "clase": "metal",
+          "origen": "v4"
+        }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "titularSugerido": "PASO 1: PARTIDA DE DEFUNCIÓN",
+      "texto": "Entonces, ¿qué haces si te pasa? Primero: pide la partida de defunción en el Registro Civil.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.16,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.34,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "sello_llenado",
+          "enProgreso": 0.5,
+          "volumenDb": -6,
+          "clase": "sello"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.68,
+          "volumenDb": -6,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.86,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 2.34,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "gananciaDb": 0,
+          "origen": "v4"
+        },
+        {
+          "nombre": "rasgado_ticket",
+          "enSeg": 6.653,
+          "volumenDb": -8,
+          "clase": "trans",
+          "origen": "v4"
+        },
+        {
+          "nombre": "solari_flip",
+          "enSeg": 0.14,
+          "volumenDb": -9,
+          "clase": "ui",
+          "origen": "v4"
+        }
+      ]
+    },
+    {
+      "id": "beat_18",
+      "titularSugerido": "PASO 2: CERTIFICADO DE SALDOS",
+      "texto": "Segundo: averigua en qué bancos tenía cuentas y pide un certificado de saldos. No adivines, pregunta.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.16,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.34,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "apriete_tuerca",
+          "enProgreso": 0.5,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.68,
+          "volumenDb": -6,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.86,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 0.01,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "gananciaDb": 0,
+          "origen": "v4"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enSeg": 6.397,
+          "volumenDb": -8,
+          "clase": "trans",
+          "pan": 0.6,
+          "origen": "v4"
+        },
+        {
+          "nombre": "solari_flip",
+          "enSeg": 0.14,
+          "volumenDb": -9,
+          "clase": "ui",
+          "origen": "v4"
+        }
+      ]
+    },
+    {
+      "id": "beat_19",
+      "titularSugerido": "PASO 3: TODOS FIRMAN",
+      "texto": "Tercero: si son varios herederos, pónganse de acuerdo. La carta de retiro la firman todos, sin excepción.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.16,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.34,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "apriete_tuerca",
+          "enProgreso": 0.5,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "sello_llenado",
+          "enProgreso": 0.68,
+          "volumenDb": -6,
+          "clase": "sello"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.86,
+          "volumenDb": -6,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 0.01,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "gananciaDb": 0,
+          "origen": "v4"
+        },
+        {
+          "nombre": "pagina_voltea",
+          "enSeg": 7.627,
+          "volumenDb": -8,
+          "clase": "trans",
+          "pan": -0.4,
+          "origen": "v4"
+        },
+        {
+          "nombre": "solari_flip",
+          "enSeg": 0.14,
+          "volumenDb": -9,
+          "clase": "ui",
+          "origen": "v4"
+        }
+      ]
+    },
+    {
+      "id": "beat_20",
+      "titularSugerido": "PASO 4: CON UN NOTARIO",
+      "texto": "Cuarto: si pasa de mil quinientos dólares, arranquen ya la posesión efectiva con un notario. Mientras antes, mejor.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.16,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.34,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "sello_llenado",
+          "enProgreso": 0.5,
+          "volumenDb": -5,
+          "clase": "sello"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.68,
+          "volumenDb": -6,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.86,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 0.01,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "gananciaDb": 0,
+          "origen": "v4"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enSeg": 8.407,
+          "volumenDb": -8,
+          "clase": "trans",
+          "tonoSt": -3,
+          "origen": "v4"
+        },
+        {
+          "nombre": "solari_flip",
+          "enSeg": 0.14,
+          "volumenDb": -9,
+          "clase": "ui",
+          "origen": "v4"
+        }
+      ]
+    },
+    {
+      "id": "beat_21",
+      "titularSugerido": "PASO 5: PACIENCIA",
+      "texto": "Quinto: paciencia. Un caso simple toma pocos días. Con conflictos o papeles faltantes, puede tomar meses.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.16,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.34,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "rebote_agua",
+          "enProgreso": 0.5,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.68,
+          "volumenDb": -6,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.86,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 0.62,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "gananciaDb": 0,
+          "origen": "v4"
+        },
+        {
+          "nombre": "pagina_voltea",
+          "enSeg": 7.86,
+          "volumenDb": -8,
+          "clase": "trans",
+          "pan": -0.4,
+          "origen": "v4"
+        },
+        {
+          "nombre": "solari_flip",
+          "enSeg": 0.14,
+          "volumenDb": -9,
+          "clase": "ui",
+          "origen": "v4"
+        }
+      ]
+    },
+    {
+      "id": "beat_22",
+      "titularSugerido": "¿ERES DE MÉXICO?",
+      "texto": "¿Eres de México? Allá te piden nombrar beneficiarios al abrir la cuenta, en BBVA, Banorte o Banamex.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.16,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.34,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.5,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.68,
+          "volumenDb": -6,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.86,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 2.44,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "gananciaDb": 0,
+          "origen": "v4"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enSeg": 7.43,
+          "volumenDb": -8,
+          "clase": "trans",
+          "pan": 0,
+          "origen": "v4"
+        }
+      ]
+    },
+    {
+      "id": "beat_23",
+      "titularSugerido": "BENEFICIARIOS: SIN JUICIO",
+      "texto": "Esos beneficiarios cobran directo del banco, sin juicio. Y la CONDUSEF te ayuda a saber si alguien te dejó dinero.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.16,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.34,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "sello_llenado",
+          "enProgreso": 0.5,
+          "volumenDb": -6,
+          "clase": "sello"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.68,
+          "volumenDb": -6,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.86,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 2.02,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "gananciaDb": 0,
+          "origen": "v4"
+        },
+        {
+          "nombre": "rasgado_ticket",
+          "enSeg": 6.32,
+          "volumenDb": -8,
+          "clase": "trans",
+          "origen": "v4"
+        },
+        {
+          "nombre": "tachon_marcador",
+          "enSeg": 2.52,
+          "volumenDb": -9,
+          "clase": "letra",
+          "origen": "v4"
+        }
+      ]
+    },
+    {
+      "id": "beat_24",
+      "titularSugerido": "¿EN ESTADOS UNIDOS? POD",
+      "texto": "¿Vives en Estados Unidos? Allá se llama POD: nombras a alguien y cobra solo con certificado de defunción e identificación.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.16,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.34,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "llave_abrir",
+          "enProgreso": 0.5,
+          "volumenDb": -7,
+          "clase": "ui"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.68,
+          "volumenDb": -6,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.86,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 3.04,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "gananciaDb": 0,
+          "origen": "v4"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enSeg": 9.14,
+          "volumenDb": -8,
+          "clase": "trans",
+          "tonoSt": -3,
+          "origen": "v4"
+        }
+      ]
+    },
+    {
+      "id": "beat_25",
+      "titularSugerido": "EN EL RESTO DE LATINOAMÉRICA",
+      "texto": "En el resto de Latinoamérica cambia según el país y el banco. Busca en la web de tu banco: fallecimiento del titular.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.4,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.78,
+          "volumenDb": -6,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 4.62,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "gananciaDb": 0,
+          "origen": "v4"
+        },
+        {
+          "nombre": "sello_goma",
+          "enSeg": 7.48,
+          "volumenDb": -8,
+          "clase": "sello",
+          "origen": "v4"
+        },
+        {
+          "nombre": "tecla_maquina",
+          "enSeg": 5.26,
+          "volumenDb": -9,
+          "clase": "letra",
+          "origen": "v4"
+        }
+      ]
+    },
+    {
+      "id": "beat_26",
+      "titularSugerido": "DEJA TU LISTA DE BANCOS",
+      "texto": "Y un último consejo: deja a tu familia una lista de tus bancos. Es el mejor regalo que puedes dejarles.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.4,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.78,
+          "volumenDb": -6,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 2.94,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "gananciaDb": 0,
+          "origen": "v4"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enSeg": 7.207,
+          "volumenDb": -8,
+          "clase": "trans",
+          "tonoSt": -3,
+          "origen": "v4"
+        }
+      ]
+    },
+    {
+      "id": "beat_27",
+      "titularSugerido": "CONSULTA A UN NOTARIO",
+      "texto": "Esto es informativo y las reglas cambian por país y por banco. Consulta a un notario, y comparte esto con alguien que tenga cuenta.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.3,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "cierre_feliz",
+          "enProgreso": 0.55,
+          "volumenDb": -6,
+          "clase": "ui"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 5.18,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "gananciaDb": 0,
+          "origen": "v4"
+        },
+        {
+          "nombre": "confeti_pop",
+          "enSeg": 4.24,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origen": "v4"
+        }
+      ]
+    }
+  ]
+}

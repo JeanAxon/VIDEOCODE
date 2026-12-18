@@ -1,0 +1,38 @@
+{
+  "id": "_pruebas/armado_mesa",
+  "titulo": "Armado de Mesa",
+  "descripcion": "Montaje paso a paso de una mesa de madera: patas, marco, atornillado y acabado.",
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "duracionSeg": 12.4,
+  "estado": "preview",
+  "beats": [
+    {
+      "id": "beat_01",
+      "archivo": "beats/beat_01.js",
+      "duracionSeg": 3.0,
+      "titulo": "PASO 1: LAS 4 PATAS"
+    },
+    {
+      "id": "beat_02",
+      "archivo": "beats/beat_02.js",
+      "duracionSeg": 3.2,
+      "titulo": "PASO 2: EL MARCO"
+    },
+    {
+      "id": "beat_03",
+      "archivo": "beats/beat_03.js",
+      "duracionSeg": 3.0,
+      "titulo": "PASO 3: ATORNILLAR"
+    },
+    {
+      "id": "beat_04",
+      "archivo": "beats/beat_04.js",
+      "duracionSeg": 3.2,
+      "titulo": "MESA TERMINADA"
+    }
+  ]
+}

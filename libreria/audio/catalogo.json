@@ -1,0 +1,120 @@
+{
+  "version": "catalogo_audio/1",
+  "vozPorDefecto": "narrador_principal",
+  "musicaPorDefecto": "fondo_adictivo_v1",
+  "voces": {
+    "narrador_principal": {
+      "nombre": "Narrador principal (español)",
+      "idioma": "es",
+      "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+      "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+      "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+      "notas": "Voz masculina registro medio (~197 Hz, rango ~10 st), 24 kHz, -20 LUFS."
+    },
+    "narrador_v2": {
+      "nombre": "Narrador editorial v2 (más grave y ágil, español)",
+      "idioma": "es",
+      "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+      "referenciaWav": "libreria/audio/voces/narrador_v2.wav",
+      "referenciaJson": "libreria/audio/voces/narrador_v2.json",
+      "notas": "Perfil editorial v2 (-1.8 st, tempo 1.10x, presencia 3.2 kHz), 24 kHz, -20 LUFS, diseñado para 180-195 WPM."
+    },
+    "lexluthor": {
+      "nombre": "Lex Luthor (español latino, grave y calculado)",
+      "idioma": "es",
+      "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+      "referenciaWav": "libreria/audio/voces/lexluthor.wav",
+      "referenciaJson": "libreria/audio/voces/lexluthor.json",
+      "notas": "Extraída de referencias/lexluthor.mp4 con Demucs htdemucs_ft + denoise suave; similitud de hablante ECAPA 0.956 vs original, 24 kHz, -20 LUFS, 12 s."
+    }
+  },
+  "musica": {
+    "stupy_doo_audio_1_original": {
+      "nombre": "Stupy Doo Audio 1 Original (48 kHz Hi-Fi)",
+      "archivo": "libreria/audio/musica/stupy_doo_audio_1_original.wav",
+      "bpm": 120,
+      "loop": true,
+      "volumenDb": -8,
+      "notas": "Restauración espectral Hi-Fi validada >= 0.99 contra la extracción multi-video de 44 pistas."
+    },
+    "stupy_doo_audio_2_original": {
+      "nombre": "Stupy Doo Audio 2 Original (48 kHz Hi-Fi)",
+      "archivo": "libreria/audio/musica/stupy_doo_audio_2_original.wav",
+      "bpm": 120,
+      "loop": true,
+      "volumenDb": -8,
+      "notas": "Restauración espectral Hi-Fi validada >= 0.99 contra la extracción multi-video de 15 pistas."
+    },
+    "fondo_adictivo_v1": {
+      "nombre": "Fondo Adictivo Original v1 (Alerta Activa · 120 BPM)",
+      "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+      "bpm": 120,
+      "loop": true,
+      "volumenDb": -8,
+      "notas": "Composición 100% original (64 s loop, 120 BPM, Fm ascendente): intro corta 4 s con pulso activo, snare 2/4 despierto, motor synth 16th-note, modulación Beta-baja 16 Hz (alerta, 0% sueño), bolsillo vocal M/S y Missing Fundamental móvil."
+    },
+    "fondo_hielo_v1": {
+      "nombre": "Fondo Hielo Original v1 (Congelador · 122 BPM · Am)",
+      "archivo": "libreria/audio/musica/fondo_hielo_v1.wav",
+      "bpm": 122,
+      "loop": true,
+      "volumenDb": -8,
+      "notas": "Variante CONGELADOR 100% original (~63 s loop, 122 BPM, La menor ascendente): intro de 3 compases, detune distinto, side a 14.5 Hz, bolsillo vocal 1.05-3.05 kHz. Generada por scripts/generar_fondo_hielo.py."
+    },
+    "buffett_pulso_v2": {
+      "nombre": "Buffett Pulso v2 (Automatizado por secciones · 120 BPM)",
+      "archivo": "libreria/audio/musica/buffett_pulso_v2.wav",
+      "bpm": 120,
+      "loop": false,
+      "volumenDb": -8,
+      "notas": "Versión automatizada de fondo_adictivo_v1 para buffett_como_respirar_v2: silencio + sub-drop 45Hz en L1, groove 120 BPM desde L2, paso-bajo en L3, progresión L4-L6, silencio táctico 0.35s al cierre de L7, resolución cálida en L8."
+    },
+    "fondo_buzon_v1": {
+      "nombre": "Fondo Buzón Original v1 (El Buzón · 118 BPM · Bm/D)",
+      "archivo": "libreria/audio/musica/fondo_buzon_v1.wav",
+      "bpm": 118,
+      "loop": true,
+      "volumenDb": -8,
+      "notas": "Pista 100% original para deudas_fallecido (~65 s loop, 118 BPM, Si menor / Re mayor sobrio, intro minimalista de 4 compases, teclas FM y rimshot editorial). Generada por scripts/generar_fondo_buzon.py."
+    },
+    "fondo_tension_v1": {
+      "nombre": "Fondo Tensión a Resolución v1 (100→112 BPM · Dm→F)",
+      "archivo": "libreria/audio/musica/fondo_tension_v1.wav",
+      "bpm": 100,
+      "loop": true,
+      "volumenDb": -8,
+      "notas": "Pista 100% original para trampa_tarjeta_debito_v2 (62 s, 48 kHz estéreo): Acto 1 en Dm a 100 BPM con pulso grave, cortes a silencio 0.30 s en revelaciones, Acto 2-3 en F mayor a 112 BPM con plucks cálidos y bolsillo vocal M/S. Generada por scripts/generar_fondo_tension.py."
+    },
+    "fondo_aval_v1": {
+      "nombre": "Fondo Aval Original v1 (Em -> G · 124 BPM)",
+      "archivo": "libreria/audio/musica/fondo_aval_v1.wav",
+      "bpm": 124,
+      "loop": true,
+      "volumenDb": -8,
+      "notas": "Composición original para firma_de_aval (61.94 s loop, 124 BPM, Mi menor a Sol mayor): bajo pizzicato tenso, tic-tac percusivo de reloj y arpegio de marimba oscura."
+    },
+    "fondo_ladrillo_v1": {
+      "nombre": "Fondo Ladrillo Original v1 (Los Ladrillos sin Nombre · 120 BPM · Dm→F)",
+      "archivo": "libreria/audio/musica/fondo_ladrillo_v1.wav",
+      "bpm": 120,
+      "loop": false,
+      "volumenDb": -8,
+      "notas": "Pista 100 % original para construir_terreno_suegros (139.2 s, 48 kHz estéreo, 120 BPM, Re menor → Fa mayor): sub-drop y pulso minimalista en el gancho, bloque de madera y bajo en corcheas, marimba grave tensa, paso-bajo con silencio táctico de 0.30 s en B12, palmas, modulación a Fa mayor con campanas y piano resolutivo. Generada por scripts/generar_fondo_ladrillo.py."
+    },
+    "fondo_casita_v1": {
+      "nombre": "Fondo Casita Original v1 (Dmaj9 · 116 BPM)",
+      "archivo": "libreria/audio/musica/fondo_casita_v1.wav",
+      "bpm": 116,
+      "loop": true,
+      "volumenDb": -8,
+      "notas": "Composición original para seguro_casa_infonavit (66.21 s loop, 116 BPM, Re mayor Dmaj9->Aadd9->Bm9->Gmaj7 con sección vi-IV, reverb corta, delay puntillo, sidechain y bolsillo vocal Mid/Side)."
+    },
+    "fondo_sobre_v1": {
+      "nombre": "Fondo Sobre Original v1",
+      "archivo": "libreria/audio/musica/fondo_sobre_v1.wav",
+      "loop": true,
+      "volumenDb": -8,
+      "notas": "Pista original en libreria/audio/musica/fondo_sobre_v1.wav."
+    }
+  }
+}

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>VIDEOCODE — El hombre más rico de Babilonia</title>
+    <style>
+      html, body, #app {
+        margin: 0;
+        padding: 0;
+        width: 720px;
+        height: 1280px;
+        overflow: hidden;
+        background: #d99b52;
+      }
+      /* Etalonaje global "Babilonia soleada": sube luz, baja contraste y desatura el canvas 3D
+         para salir de la zona muerta de brillo (0.40-0.50) y cumplir las puertas
+         brillo_visual > 0.55 y saturacion_visual 0.17-0.42 sin tocar los overlays de texto. */
+      #app > canvas {
+        filter: brightness(2.15) contrast(0.78) saturate(0.5);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="./proyecto.js"></script>
+  </body>
+</html>

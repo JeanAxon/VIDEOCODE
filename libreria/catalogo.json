@@ -1,0 +1,133 @@
+{
+  "version": "catalogo_visual/2",
+  "descripcion": "Índice categorizado de primitivas atómicas 3D, capas 2D, Papel 2D Cinético, cámara, ritmo, zona segura y FX de VIDEOCODE.",
+  "categorias": {
+    "zona_segura": [
+      {
+        "modulo": "@libreria/zonaSegura.js",
+        "exports": ["ZONA_SEGURA", "validarCajaSegura", "ajustarTextoZona", "resolverColisiones2D", "proyectarEtiquetaSegura"],
+        "uso": "Bandas seguras 720x1280 (Shorts/Reels), auto-ajuste tipográfico y proyección de etiquetas 3D anti-solape."
+      }
+    ],
+    "ritmo": [
+      {
+        "modulo": "@libreria/ritmo.js",
+        "exports": ["ventanaOpacidad", "pulso", "escalonar", "oscilacion", "crearSincronizadorAnclas", "aplicarEntrada3D", "aplicarEntrada2D"],
+        "uso": "Ventanas temporales, staggers deterministas, sincronía pura con anclasPalabras.js y entradas 3D/2D."
+      }
+    ],
+    "estado_escena": [
+      {
+        "modulo": "@libreria/estadoEscena.js",
+        "exports": ["crearGestorEscena", "descartarObjeto3D"],
+        "uso": "Gestión idempotente de props 3D, temporales con dispose y reinicio seguro de overlays 2D/Papel 2D/HUD."
+      }
+    ],
+    "camara_3d": [
+      {
+        "modulo": "@libreria/camara3d.js",
+        "exports": ["ATMOSFERAS_3D", "aplicarAtmosfera", "fijarCamara3D", "moverCamara3D", "coreografiaCamara3D"],
+        "uso": "Atmósferas deterministas y coreografías de cámara 3D (dolly, orbita, paneo, zoomImpacto, sacudida, respiracion)."
+      }
+    ],
+    "fx_pantalla": [
+      {
+        "modulo": "@libreria/fxPantalla.js",
+        "exports": ["crearFXPantalla"],
+        "metodos": ["ocultarTodo", "flash", "vigneta", "barrasCine", "lineasImpacto", "whipPan", "desaturarCanvas", "insigniaLateral"],
+        "uso": "Overlays de pantalla (zIndex 5600) con restauración reversible de filtros/transforms del canvas WebGL."
+      }
+    ],
+    "texturas_canvas": [
+      {
+        "modulo": "@libreria/texturasCanvas.js",
+        "exports": ["crearTexturaLienzo", "trazarRectRedondeado", "crearTexturaPlaca", "crearTexturaSello", "crearTexturaTarjeta", "crearPiezaToon"],
+        "uso": "Texturas Canvas 2D->3D con auto-ajuste tipográfico y mallas cel-shaded listas."
+      }
+    ],
+    "papel2d": [
+      {
+        "modulo": "@libreria/papel2d/index.js",
+        "exports": [
+          "C", "PALETAS_ESTUDIO", "FUENTE", "FUENTE_MONO", "formatoMiles", "objeto", "crearPegatina", "puntoMundo", "volarEnArco", "obtenerPapel", "ocultarPapel",
+          "lim", "mezcla", "hash01", "ruido1", "mezclaColor", "ease", "tramo", "fotogramaDe", "sfxEn", "tiempoPalabra", "crearParticulas", "crearAnillo", "crearRayas",
+          "precargarFuentes", "efectosTexto", "crearTexto", "crearTitular", "crearBomba", "crearOdometro", "crearFlipSolari", "crearSubtitulos",
+          "camaraCapas", "transicionBeat", "componerBeatPapel2D", "secuenciaTransiciones",
+          "crearSilueta", "crearBillete", "crearTicket", "crearCandado", "crearDocumento", "crearBarraLimite", "crearSelloCircular", "crearCalendario", "crearRelojArena", "crearLupa", "crearBarraBusqueda", "crearPin"
+        ],
+        "uso": "Motor completo Papel 2D Cinético (zIndex 5000): 4 capas con parallax, texto con zona segura, transiciones X1-X6 y compositor de beats."
+      }
+    ],
+    "mecanismos": [
+      {
+        "modulo": "@libreria/mecanismos.js",
+        "exports": ["crearEngranaje", "crearResorte", "crearTuberiaCurva", "crearValvula"],
+        "uso": "Piezas mecánicas 3D paramétricas cel-shaded para ingeniería cotidiana."
+      },
+      {
+        "modulo": "@libreria/tornillo.js",
+        "exports": ["crearGeometriaTornillo", "crearMaterialTornillo", "crearTornillo", "ALTO_TORNILLO_BASE"],
+        "uso": "Tornillería metálica animable para ensamblajes."
+      },
+      {
+        "modulo": "@libreria/madera.js",
+        "exports": ["crearTexturaMadera", "crearVigaMadera"],
+        "uso": "Texturas procedurales y vigas de madera estilizadas."
+      }
+    ],
+    "capas_2d": [
+      {
+        "modulo": "@libreria/capas2d.js",
+        "exports": ["crearCapa2D"],
+        "subcomponentes": [
+          "crearTarjetaDato", "crearBarraComparativa", "crearMedidorCircular", "crearInsigniaEstado", "crearAnotacionFlechaSVG",
+          "crearFichaEditorial", "crearComparativaDosColumnas", "crearBarraProgresoEditorial", "crearIndicadorPaso"
+        ],
+        "uso": "Motion graphics y componentes editoriales 2D/SVG deterministas (zIndex 5000) con zona segura."
+      }
+    ],
+    "diagramas_datos": [
+      {
+        "modulo": "@libreria/diagramas.js",
+        "exports": ["crearFlecha3D", "crearFlujoCurva"],
+        "uso": "Vectores de fuerza/dirección 3D y partículas de flujo sobre curvas."
+      },
+      {
+        "modulo": "@libreria/graficosDatos.js",
+        "exports": ["crearGeometriaSiluetaPNG", "obtenerTexturaPlaca3D", "crearBarraDatos3D", "crearPastelPiso3D", "crearFlujoObjetosArco"],
+        "uso": "Gráficas de barras 3D, pasteles en piso, placas de texto y siluetas PNG."
+      }
+    ],
+    "fx": [
+      {
+        "modulo": "@libreria/fx.js",
+        "exports": ["crearPolvoImpacto", "crearLluviaObjetos", "crearLluviaAgua", "crearAnilloPulso3D", "crearEstallido3D", "crearLineasVelocidad3D", "crearOndasAlerta3D"],
+        "uso": "Partículas y acentos 3D deterministas (polvo, lluvia, anillos de pulso, estallidos, líneas de velocidad y ondas)."
+      }
+    ],
+    "entornos": [
+      {
+        "modulo": "@libreria/cesped.js",
+        "exports": ["crearCesped"],
+        "uso": "Plano de césped cel-shaded con briznas instanciadas por semilla."
+      },
+      {
+        "modulo": "@libreria/bosqueFauna.js",
+        "exports": ["crearBosqueFondo", "crearAntilope", "crearSiluetaLeon", "crearLeon"],
+        "uso": "Fondo natural estilizado y siluetas/animales toon."
+      },
+      {
+        "modulo": "@libreria/bolaDisco.js",
+        "exports": ["crearBolaDisco"],
+        "uso": "Bola disco colgante con haces y reflejos deterministas."
+      }
+    ],
+    "personajes": [
+      {
+        "modulo": "@libreria/personajeBailando.js",
+        "exports": ["crearPersonajeBailando"],
+        "uso": "Personaje articulado toon animable."
+      }
+    ]
+  }
+}

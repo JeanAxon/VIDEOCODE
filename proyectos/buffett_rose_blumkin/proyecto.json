@@ -1,0 +1,152 @@
+{
+  "id": "buffett_rose_blumkin",
+  "titulo": "La abuela que le abrió una tienda rival a Warren Buffett",
+  "descripcion": "Corto vertical (720x1280, 30 fps) de historia con paradoja en estilo hibrido 2D en mundo 3D: Rose Blumkin, inmigrante que vendio su muebleria a Warren Buffett a los 89 y le abrio una tienda rival enfrente a los 95. Sin fotos ni logotipos reales; personajes originales. Informativo, no es asesoria financiera.",
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "duracionSeg": 150.7,
+  "estado": "activo",
+  "beats": [
+    {
+      "id": "beat_01",
+      "archivo": "beats/beat_01.js",
+      "duracionSeg": 3.5,
+      "titulo": "UNA ABUELA RIVAL"
+    },
+    {
+      "id": "beat_02",
+      "archivo": "beats/beat_02.js",
+      "duracionSeg": 5.4,
+      "titulo": "LA SEÑORA B"
+    },
+    {
+      "id": "beat_03",
+      "archivo": "beats/beat_03.js",
+      "duracionSeg": 7.9,
+      "titulo": "SIN INGLÉS"
+    },
+    {
+      "id": "beat_04",
+      "archivo": "beats/beat_04.js",
+      "duracionSeg": 8.2,
+      "titulo": "VENDE BARATO"
+    },
+    {
+      "id": "beat_05",
+      "archivo": "beats/beat_05.js",
+      "duracionSeg": 8.2,
+      "titulo": "LA GUERRA DE PRECIOS"
+    },
+    {
+      "id": "beat_06",
+      "archivo": "beats/beat_06.js",
+      "duracionSeg": 8.9,
+      "titulo": "70 HORAS"
+    },
+    {
+      "id": "beat_07",
+      "archivo": "beats/beat_07.js",
+      "duracionSeg": 8.2,
+      "titulo": "EL CLIENTE BUFFETT"
+    },
+    {
+      "id": "beat_08",
+      "archivo": "beats/beat_08.js",
+      "duracionSeg": 6.7,
+      "titulo": "UNA PÁGINA Y CUARTO"
+    },
+    {
+      "id": "beat_09",
+      "archivo": "beats/beat_09.js",
+      "duracionSeg": 6.2,
+      "titulo": "SIN AUDITORÍA"
+    },
+    {
+      "id": "beat_10",
+      "archivo": "beats/beat_10.js",
+      "duracionSeg": 6.4,
+      "titulo": "YA NO DECIDE"
+    },
+    {
+      "id": "beat_11",
+      "archivo": "beats/beat_11.js",
+      "duracionSeg": 5.4,
+      "titulo": "LA DISCUSIÓN"
+    },
+    {
+      "id": "beat_12",
+      "archivo": "beats/beat_12.js",
+      "duracionSeg": 5.9,
+      "titulo": "JUSTO ENFRENTE"
+    },
+    {
+      "id": "beat_13",
+      "archivo": "beats/beat_13.js",
+      "duracionSeg": 5.4,
+      "titulo": "LA TERCERA DE OMAHA"
+    },
+    {
+      "id": "beat_14",
+      "archivo": "beats/beat_14.js",
+      "duracionSeg": 5.6,
+      "titulo": "SUERTE Y DESGRACIA"
+    },
+    {
+      "id": "beat_15",
+      "archivo": "beats/beat_15.js",
+      "duracionSeg": 4.3,
+      "titulo": "¿CÓMO LE GANAS?"
+    },
+    {
+      "id": "beat_16",
+      "archivo": "beats/beat_16.js",
+      "duracionSeg": 7.9,
+      "titulo": "LA PANADERÍA"
+    },
+    {
+      "id": "beat_17",
+      "archivo": "beats/beat_17.js",
+      "duracionSeg": 5.1,
+      "titulo": "PROVEEDORES"
+    },
+    {
+      "id": "beat_18",
+      "archivo": "beats/beat_18.js",
+      "duracionSeg": 5.4,
+      "titulo": "COMPRAR TAMBIÉN"
+    },
+    {
+      "id": "beat_19",
+      "archivo": "beats/beat_19.js",
+      "duracionSeg": 7.0,
+      "titulo": "FIRMÓ A LOS 99"
+    },
+    {
+      "id": "beat_20",
+      "archivo": "beats/beat_20.js",
+      "duracionSeg": 6.0,
+      "titulo": "NO PARÓ"
+    },
+    {
+      "id": "beat_21",
+      "archivo": "beats/beat_21.js",
+      "duracionSeg": 5.7,
+      "titulo": "NO SE JUBILEN"
+    },
+    {
+      "id": "beat_22",
+      "archivo": "beats/beat_22.js",
+      "duracionSeg": 8.8,
+      "titulo": "OSOS GRIZZLY"
+    },
+    {
+      "id": "beat_23",
+      "archivo": "beats/beat_23.js",
+      "duracionSeg": 8.6,
+      "titulo": "YA PUEDES CONTARLO"
+    }
+  ]
+}

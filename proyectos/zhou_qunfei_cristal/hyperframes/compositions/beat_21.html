@@ -1,0 +1,314 @@
+<template>
+  <link rel="stylesheet" href="utileria/estilos_editorial.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 720px;
+      height: 1280px;
+      overflow: hidden;
+      background: #0b0e14;
+    }
+    #b21-camara {
+      position: absolute;
+      inset: 0;
+      width: 720px;
+      height: 1280px;
+    }
+    /* Fondo holgado para pull-out Z -1 continuo sin bordes */
+    #b21-fondo {
+      position: absolute;
+      inset: -96px;
+      width: 912px;
+      height: 1472px;
+      z-index: 1;
+      overflow: hidden;
+    }
+    /* Oversize sin CSS transform para ocultar margen de papel de la ilustración */
+    #b21-hunan-img {
+      position: absolute;
+      left: -6%;
+      top: -6%;
+      width: 112%;
+      height: 112%;
+      object-fit: cover;
+      object-position: 44% 48%;
+      display: block;
+    }
+    #b21-velo-oro {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 50% 42%, rgba(245, 197, 24, 0.24) 0%, rgba(16, 18, 26, 0.56) 56%, rgba(11, 14, 20, 0.86) 100%);
+      z-index: 3;
+      pointer-events: none;
+    }
+    #b21-halo {
+      position: absolute;
+      width: 540px;
+      height: 540px;
+      left: 90px;
+      top: 256px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 197, 24, 0.48) 0%, rgba(56, 189, 248, 0.22) 52%, transparent 74%);
+      z-index: 10;
+      pointer-events: none;
+    }
+    #b21-svg-cota {
+      position: absolute;
+      inset: 0;
+      z-index: 16;
+      pointer-events: none;
+    }
+    #b21-chip-origen {
+      position: absolute;
+      left: 48px;
+      top: 266px;
+      padding: 10px 18px;
+      border-left: 5px solid var(--oro);
+      font-family: var(--fuente-mono);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--oro);
+      letter-spacing: 0.06em;
+      z-index: 18;
+    }
+    /* Exacto mismo carrier del Beat 01 regresando al centro */
+    #b21-telefono-wrap {
+      position: absolute;
+      left: 232px;
+      top: 248px;
+      width: 256px;
+      height: 518px;
+      z-index: 24;
+    }
+    #b21-telefono-float {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+    #b21-telefono {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 36px 56px rgba(0, 0, 0, 0.78));
+    }
+    #b21-cristal-mascara {
+      position: absolute;
+      left: 13px;
+      top: 20px;
+      width: 230px;
+      height: 472px;
+      border-radius: 28px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    /* Placa final elegante .panel-vidrio (visible >= 2.4s antes del final) */
+    #b21-placa-final {
+      position: absolute;
+      left: 44px;
+      right: 76px;
+      top: 752px;
+      padding: 15px 20px;
+      text-align: center;
+      border-left: 6px solid var(--cian-cristal);
+      border-right: 6px solid var(--oro);
+      border-top-color: rgba(255, 255, 255, 0.56);
+      overflow: hidden;
+      z-index: 30;
+    }
+    #b21-placa-titulo {
+      font-family: var(--fuente-titular);
+      font-size: 26px;
+      line-height: 1.08;
+      letter-spacing: 0.015em;
+      color: #ffffff;
+    }
+    #b21-placa-sub {
+      margin-top: 4px;
+      font-family: var(--fuente-editorial);
+      font-style: italic;
+      font-size: 21px;
+      color: var(--oro);
+    }
+    #b21-ficha-baja {
+      position: absolute;
+      left: 44px;
+      right: 76px;
+      top: 994px;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 22;
+    }
+  </style>
+
+  <div id="root" data-composition-id="beat_21" data-width="720" data-height="1280">
+    <div id="b21-clip" class="clip escena escena--oscuro" data-start="0" data-duration="7.8667">
+      <div id="b21-camara" data-layout-allow-overflow>
+        <!-- Capa fondo full-bleed: mesa de precisión en Hunan (0..1280) -->
+        <div id="b21-fondo" data-layout-allow-overflow>
+          <img id="b21-hunan-img" src="assets/ilustraciones/ilust_hunan_precision.jpg" alt="Precisión alineando objetos en Hunan" />
+        </div>
+        <div id="b21-velo-oro"></div>
+        <div class="velo-cine"></div>
+        <div class="textura-cine"></div>
+        <div class="marca-agua" style="left: 20px; bottom: 48px; font-size: 168px;" data-layout-ignore>0.0 MM</div>
+
+        <!-- Capa media: líneas doradas 0.0 mm sobre la mesa de Hunan + halo oro-cian espejo del Beat 01 -->
+        <div id="b21-medio" class="capa-medio" data-layout-allow-overflow>
+          <div id="b21-halo"></div>
+
+          <div id="b21-chip-origen" class="panel-vidrio">HUNAN · 1970</div>
+
+          <svg id="b21-svg-cota" width="720" height="1280" viewBox="0 0 720 1280">
+            <!-- Líneas de alineación doradas directamente sobre la mesa de Hunan -->
+            <line id="b21-guia1" x1="88" y1="772" x2="404" y2="692" stroke="#F5C518" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 8" />
+            <line id="b21-guia2" x1="126" y1="816" x2="442" y2="736" stroke="rgba(245,197,24,0.85)" stroke-width="3" stroke-linecap="round" />
+            <line id="b21-cota-eje" x1="68" y1="836" x2="612" y2="836" stroke="#F5C518" stroke-width="5" stroke-linecap="round" />
+            <line id="b21-cota-izq" x1="68" y1="816" x2="68" y2="854" stroke="#F5C518" stroke-width="4" stroke-linecap="round" />
+            <line id="b21-cota-der" x1="612" y1="816" x2="612" y2="854" stroke="#F5C518" stroke-width="4" stroke-linecap="round" />
+            <g id="b21-cota-badge">
+              <rect x="404" y="768" width="196" height="48" rx="10" fill="rgba(11,14,20,0.92)" stroke="#F5C518" stroke-width="2.5" />
+              <text x="502" y="800" text-anchor="middle" fill="#F5C518" font-family="JetBrains Mono" font-weight="800" font-size="24">0.0 mm</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Capa frente: exacto mismo carrier del Beat 01 + doble destelloOptico + placa final -->
+        <div id="b21-frente" class="capa-frente" data-layout-allow-overflow>
+          <div id="b21-telefono-wrap">
+            <div id="b21-telefono-float">
+              <img id="b21-telefono" src="assets/fotos/foto_samsung_pantalla.png" alt="Pantalla táctil de cristal" />
+              <div id="b21-cristal-mascara">
+                <div id="b21-reflejo1" class="reflejo-optico" data-layout-ignore></div>
+                <div id="b21-reflejo2" class="reflejo-optico" data-layout-ignore></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="b21-placa-final" class="panel-vidrio">
+            <div id="b21-placa-titulo">PRECISIÓN DETRÁS DEL CRISTAL</div>
+            <div id="b21-placa-sub">De una mesa en Hunan a tu pantalla</div>
+            <div id="b21-reflejo-placa" class="reflejo-optico" data-layout-ignore></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interfaz editorial persistente -->
+      <div class="regla-lateral"></div>
+      <div class="cinta-crono">
+        <div class="cinta-crono__anio">21 · CIERRE CIRCULAR</div>
+        <div class="cinta-crono__rail">
+          <div id="b21-cinta-prog" class="cinta-crono__progreso"></div>
+          <div id="b21-cinta-punto" class="cinta-crono__punto"></div>
+        </div>
+      </div>
+
+      <div class="zona-titular">
+        <div class="titular-editorial">
+          PRECISIÓN DETRÁS<br />
+          <span id="b21-hl" class="hl"><span class="cursiva-editorial">del cristal</span></span>
+        </div>
+      </div>
+
+      <div class="carril-subtitulos"><span id="b21-sub" class="carril-subtitulos__texto"></span></div>
+
+      <div id="b21-ficha-baja" class="panel-vidrio">
+        <div>
+          <div style="font-family: var(--fuente-mono); font-size: 20px; font-weight: 800; color: var(--cian-cristal);">HUNAN 1970 → HOY</div>
+          <div style="font-family: var(--fuente-editorial); font-style: italic; font-size: 21px; color: rgba(255,255,255,0.9);">El círculo perfecto de Zhou Qunfei</div>
+        </div>
+        <div style="font-family: var(--fuente-mono); font-size: 24px; font-weight: 800; color: var(--oro);">0.0</div>
+      </div>
+
+      <div class="pie-archivo" data-layout-ignore>
+        <span>ESPEJO CIRCULAR · BEAT 01 → 21</span>
+        <span>0.0 MM · CRISTAL</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const M = window.MotorCollage;
+      const g = window.gsap;
+      const D = M.datosBeat('beat_21').duracion || 7.8667;
+      const tAlineando = M.tiempoPalabra('beat_21', 'alineando', 0.72);
+      const tPadre = M.tiempoPalabra('beat_21', 'padre', 2.02);
+      const tAhora = M.tiempoPalabra('beat_21', 'ahora', 3.64);
+      const tMirar = M.tiempoPalabra('beat_21', 'mirar', 4.26);
+      const tPantalla = M.tiempoPalabra('beat_21', 'pantalla', 4.62);
+      const tPrecision = M.tiempoPalabra('beat_21', 'precision', 6.32);
+
+      const tl = g.timeline({ paused: true });
+
+      // Z -1 entry-safe: NADA crece desde pequeño en 0..0.5s
+      g.set('#b21-camara', { scale: 1.05, transformOrigin: '50% 46%' });
+      g.set('#b21-hunan-img', { filter: 'blur(0px)' });
+      g.set('#b21-velo-oro', { opacity: 0.26 });
+      g.set('#b21-halo', { opacity: 0, scale: 0.72, transformOrigin: '50% 50%' });
+      g.set('#b21-chip-origen', { opacity: 0, x: -24 });
+      g.set('#b21-cota-badge', { opacity: 0, y: 12 });
+      g.set('#b21-telefono-wrap', { opacity: 0, y: 64, rotation: 5, scale: 0.94, transformOrigin: '50% 50%' });
+      g.set('#b21-placa-final', { opacity: 0, y: 26 });
+      g.set('#b21-ficha-baja', { opacity: 0.92, y: 10 });
+
+      // Pull-out sereno Z -1 en 3 capas + cinta cronológica al 100 %
+      M.animarCinta(tl, 21, 21, D);
+      M.paralajeCamara(tl, { fondo: '#b21-fondo', medio: '#b21-medio', frente: '#b21-frente' }, D, { dx: -18, dy: -8, zoom: -0.045, origen: '50% 46%' });
+      tl.fromTo('#b21-camara', { scale: 1.05 }, { scale: 1.0, duration: 0.68, ease: 'power2.out', immediateRender: false }, 0);
+      tl.fromTo('#b21-ficha-baja', { opacity: 0.92, y: 10 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out', immediateRender: false }, 0.08);
+
+      // En "alineando objetos": líneas doradas 0.0 mm brillando sobre la mesa de Hunan
+      M.dibujarTrazo(tl, '#b21-guia1', tAlineando - 0.08, 0.42, 420);
+      M.dibujarTrazo(tl, '#b21-guia2', tAlineando + 0.04, 0.42, 420);
+      M.dibujarTrazo(tl, '#b21-cota-eje', tAlineando + 0.14, 0.36, 560);
+      M.dibujarTrazo(tl, '#b21-cota-izq', tAlineando + 0.28, 0.18, 60);
+      M.dibujarTrazo(tl, '#b21-cota-der', tAlineando + 0.34, 0.18, 60);
+      tl.fromTo('#b21-cota-badge', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.28, ease: M.stepEase('back.out(1.4)', 0.28, 12), immediateRender: false }, tAlineando + 0.38);
+
+      // En "su padre": aparece chip editorial HUNAN · 1970
+      tl.fromTo('#b21-chip-origen', { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.32, ease: M.stepEase('power2.out', 0.32, 12), immediateRender: false }, tPadre - 0.08);
+
+      // En "Ahora, al mirar tu pantalla": rack-focus dorado en Hunan + halo oro-cian + emerge carrier del Beat 01
+      M.rackFocus(tl, '#b21-hunan-img', tAhora, 0, 10, 0.72);
+      tl.fromTo('#b21-velo-oro', { opacity: 0.26 }, { opacity: 0.84, duration: 0.68, ease: 'power2.out', immediateRender: false }, tAhora);
+      tl.fromTo('#b21-svg-cota', { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, tAhora + 0.04);
+      tl.fromTo('#b21-chip-origen', { opacity: 1 }, { opacity: 0, duration: 0.26, immediateRender: false }, tAhora + 0.04);
+      tl.fromTo('#b21-halo', { opacity: 0, scale: 0.72 }, { opacity: 0.96, scale: 1.08, duration: 0.56, ease: 'power3.out', immediateRender: false }, tAhora + 0.14);
+
+      tl.fromTo(
+        '#b21-telefono-wrap',
+        { opacity: 0, y: 64, rotation: 5, scale: 0.94 },
+        { opacity: 1, y: 0, rotation: 1.2, scale: 1.0, duration: 0.54, ease: 'expo.out', immediateRender: false },
+        tMirar - 0.24
+      );
+      M.flotarSuave(tl, '#b21-telefono-float', tMirar + 0.28, Math.max(1.6, D - tMirar - 0.42), { ampY: 11, ampRot: 1.5, rotBase: 0, ciclo: 2.1 });
+
+      // Doble destelloOptico atravesando el vidrio del teléfono (espejo del Beat 01)
+      M.destelloOptico(tl, '#b21-reflejo1', tPantalla - 0.08, 0.82);
+
+      // Placa elegante .panel-vidrio PRECISIÓN DETRÁS DEL CRISTAL visible >= 2.45s completamente asentada antes del final!
+      // D = 7.8667 -> entra en 5.02s, asentada a 5.36s -> 2.50s 100 % visible y legible antes del final
+      const tPlaca = Math.min(D - 2.84, tPantalla + 0.4);
+      tl.fromTo(
+        '#b21-placa-final',
+        { opacity: 0, y: 26 },
+        { opacity: 1, y: 0, duration: 0.34, ease: M.stepEase('back.out(1.3)', 0.34, 12), immediateRender: false },
+        tPlaca
+      );
+      M.resaltar(tl, '#b21-hl', tPlaca + 0.14, 0.46);
+      M.destelloOptico(tl, '#b21-reflejo-placa', tPlaca + 0.36, 0.72);
+
+      // Segundo destelloOptico atravesando el cristal en "precisión detrás del cristal"
+      M.destelloOptico(tl, '#b21-reflejo2', Math.min(D - 1.25, tPrecision - 0.06), 0.84);
+      tl.fromTo('#b21-halo', { scale: 1.08, opacity: 0.96 }, { scale: 1.16, opacity: 1, duration: 0.8, ease: 'sine.out', immediateRender: false }, Math.min(D - 1.1, tPrecision + 0.1));
+
+      M.montarSubtitulos(tl, '#b21-sub', 'beat_21');
+      window.__timelines = window.__timelines || {};
+      window.__timelines['beat_21'] = tl;
+    })();
+  </script>
+</template>

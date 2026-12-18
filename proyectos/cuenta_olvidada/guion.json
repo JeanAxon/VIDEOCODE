@@ -1,0 +1,359 @@
+{
+  "proyecto": "cuenta_olvidada",
+  "idioma": "es",
+  "formato": {
+    "ancho": 720,
+    "alto": 1280,
+    "fps": 30
+  },
+  "voz": {
+    "motor": "qwen3tts",
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "velocidadVoz": 1.1,
+    "nivelarRitmoPorBeat": true,
+    "wpmObjetivoBeat": 195,
+    "velocidadMaxBeat": 1.12
+  },
+  "musica": {
+    "pista": "stupy_doo_audio_2_original",
+    "archivo": "libreria/audio/musica/stupy_doo_audio_2_original.wav",
+    "loop": true,
+    "volumenDb": -8,
+    "ducking": {
+      "threshold": 0.03,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.3,
+    "fadeOutSeg": 0.6
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "¿CUENTA OLVIDADA?",
+      "palabraAcento": "OLVIDADA",
+      "texto": "Si olvidas una cuenta, puedes perder ese dinero. El aviso puede llegar a una casa donde ya no vives.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "puerta_golpe_cara", "enProgreso": 0.26, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "click_ui", "enProgreso": 0.6, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.92, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "MARTA SE OLVIDÓ",
+      "palabraAcento": "OLVIDÓ",
+      "texto": "Te pongo un ejemplo ficticio. Marta cambió de trabajo y dejó ahorros en la cuenta donde cobraba su sueldo. Pensó que estaba seguro y lo olvidó.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "moneda_cae", "enProgreso": 0.3, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "click_ui", "enProgreso": 0.55, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "barrido_papel", "enProgreso": 0.9, "volumenDb": -7, "clase": "bomba" }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "EL SALDO BAJA SOLO",
+      "palabraAcento": "BAJA",
+      "texto": "Los años pasan sin un depósito ni un retiro. El banco puede cobrar comisiones y el saldo baja. En México esos cobros no cuentan como movimiento.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "tictac_reloj", "enProgreso": 0.32, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "click_ui", "enProgreso": 0.55, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "moneda_cae", "enProgreso": 0.78, "volumenDb": -7, "clase": "bomba" }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "3 ETAPAS",
+      "palabraAcento": "3 ETAPAS",
+      "texto": "El dinero no se pierde de golpe, pero antes pasa por tres etapas y la última puede dejarte sin nada. Cuéntame en comentarios si tienes una cuenta así.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.42,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "barrido_papel", "enProgreso": 0.25, "volumenDb": -8, "clase": "papel" },
+        { "nombre": "alerta_ping", "enProgreso": 0.48, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.92, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "1: SE DUERME",
+      "palabraAcento": "DUERME",
+      "texto": "En la primera etapa la cuenta se duerme. Algunos bancos limitan la tarjeta o la aplicación y te piden ir a la sucursal.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "llave_abrir", "enProgreso": 0.28, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "tictac_reloj", "enProgreso": 0.55, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "barrido_papel", "enProgreso": 0.75, "volumenDb": -8, "clase": "papel" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.93, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "2: SALE DE TU CUENTA",
+      "palabraAcento": "SALE",
+      "texto": "La segunda etapa llega en México a los tres años sin movimiento. El saldo sale de tu cuenta y pasa a una cuenta global del banco.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "moneda_cae", "enProgreso": 0.32, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "click_ui", "enProgreso": 0.58, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.75, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "succion_boveda", "enProgreso": 0.92, "volumenDb": -7, "clase": "bomba" }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "EL AVISO",
+      "palabraAcento": "AVISO",
+      "texto": "El banco debe avisarte noventa días antes. Pero el aviso va a los datos que tiene registrados. Si te mudaste sin actualizarlos, quizá nunca lo veas.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "alerta_ping", "enProgreso": 0.3, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "tictac_reloj", "enProgreso": 0.58, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "tecla_maquina", "enProgreso": 0.75, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "pagina_voltea", "enProgreso": 0.92, "volumenDb": -7, "clase": "bomba" }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "TODAVÍA ES TUYO",
+      "palabraAcento": "TUYO",
+      "texto": "En la cuenta global el dinero todavía es tuyo. Puedes ir al banco con tu identificación para recuperarlo. El problema es que el reloj sigue corriendo.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "tictac_reloj", "enProgreso": 0.33, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.6, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "barrido_papel", "enProgreso": 0.8, "volumenDb": -8, "clase": "papel" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.93, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "3: YA NO REGRESA",
+      "palabraAcento": "NO REGRESA",
+      "texto": "La tercera etapa llega después de otros tres años sin reclamar. Entonces, si el saldo no supera el tope legal, va a la beneficencia pública y ya no regresa.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.42,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "tictac_reloj", "enProgreso": 0.3, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "tecla_maquina", "enProgreso": 0.55, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "puerta_boveda", "enProgreso": 0.8, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.93, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "¿Y SI ES MÁS?",
+      "palabraAcento": "MÁS",
+      "texto": "Si el saldo supera ese tope, se queda en la cuenta global. Ese dinero no se pierde, pero tampoco está donde tú crees.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "clank_metal", "enProgreso": 0.38, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "moneda_cae", "enProgreso": 0.62, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.8, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.93, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "MÁNDASELO",
+      "palabraAcento": "MÁNDASELO",
+      "texto": "Quizá conoces a alguien que cambió de trabajo, de ciudad o de país. Mándale este video, porque puede tener dinero quieto sin saberlo.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "telefono_vibra", "enProgreso": 0.28, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.58, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "barrido_papel", "enProgreso": 0.82, "volumenDb": -8, "clase": "papel" },
+        { "nombre": "click_ui", "enProgreso": 0.93, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "EN EE. UU.",
+      "palabraAcento": "EE. UU.",
+      "texto": "En Estados Unidos las reglas son distintas. Después de tres a cinco años sin actividad, según el estado, el banco entrega el dinero al gobierno estatal.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "moneda_cae", "enProgreso": 0.3, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "tecla_maquina", "enProgreso": 0.55, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.78, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "sello_goma", "enProgreso": 0.92, "volumenDb": -7, "clase": "bomba" }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "SE PUEDE RECLAMAR",
+      "palabraAcento": "RECLAMAR",
+      "texto": "Pero ese dinero se puede reclamar. Busca la propiedad no reclamada en la página oficial de tu estado. La búsqueda es gratis, así que desconfía de quien te cobre.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.22, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "click_ui", "enProgreso": 0.38, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "tecla_maquina", "enProgreso": 0.52, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "barrido_papel", "enProgreso": 0.66, "volumenDb": -8, "clase": "papel" },
+        { "nombre": "moneda_cae", "enProgreso": 0.78, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "rasgado_ticket", "enProgreso": 0.88, "volumenDb": -8, "clase": "papel" }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "RESTO DE LATINOAMÉRICA",
+      "palabraAcento": "LATINOAMÉRICA",
+      "texto": "En el resto de Latinoamérica cambian el plazo y el destino. Entra a la web de tu banco y busca la información sobre cuentas inactivas. Revisa hasta cuándo puedes reclamar.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.22, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "barrido_papel", "enProgreso": 0.38, "volumenDb": -8, "clase": "papel" },
+        { "nombre": "click_ui", "enProgreso": 0.52, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "moneda_cae", "enProgreso": 0.64, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "tecla_maquina", "enProgreso": 0.78, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "rasgado_ticket", "enProgreso": 0.88, "volumenDb": -8, "clase": "papel" }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "4 PASOS",
+      "palabraAcento": "4 PASOS",
+      "texto": "Entonces, ¿cómo puedes evitar todo esto? Puedes hacerlo con cuatro pasos que empiezan hoy. El cuarto paso protege a tu familia.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "tictac_reloj", "enProgreso": 0.2, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "click_ui", "enProgreso": 0.32, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "impacto_suave", "enProgreso": 0.5, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "tecla_maquina", "enProgreso": 0.66, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.78, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "barrido_papel", "enProgreso": 0.88, "volumenDb": -8, "clase": "papel" }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "1: HAZ LA LISTA",
+      "palabraAcento": "LISTA",
+      "texto": "El primer paso es hacer una lista de todas tus cuentas, incluidas las de trabajos anteriores. Revisa correos, tarjetas viejas y estados de cuenta.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "pluma_firma", "enProgreso": 0.28, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "click_ui", "enProgreso": 0.45, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "tecla_maquina", "enProgreso": 0.58, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.7, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "moneda_cae", "enProgreso": 0.82, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "rasgado_ticket", "enProgreso": 0.9, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "titularSugerido": "2: MUÉVELA",
+      "palabraAcento": "MUÉVELA",
+      "texto": "El segundo paso es hacer un movimiento en cada cuenta que quieras conservar. Basta con un depósito o un retiro pequeño. Entonces guarda siempre el comprobante.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "babilonia_monedas_bolsa", "enProgreso": 0.3, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "click_ui", "enProgreso": 0.48, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "tecla_maquina", "enProgreso": 0.6, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.72, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "barrido_papel", "enProgreso": 0.82, "volumenDb": -8, "clase": "papel" },
+        { "nombre": "rasgado_ticket", "enProgreso": 0.9, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_18",
+      "titularSugerido": "3: TUS DATOS",
+      "palabraAcento": "DATOS",
+      "texto": "El tercer paso es actualizar tu domicilio, tu teléfono y tu correo en cada banco. Así el aviso sí podrá encontrarte.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "click_ui", "enProgreso": 0.2, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "sello_llenado", "enProgreso": 0.42, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "tecla_maquina", "enProgreso": 0.58, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.68, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "moneda_cae", "enProgreso": 0.8, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "barrido_papel", "enProgreso": 0.88, "volumenDb": -8, "clase": "papel" }
+      ]
+    },
+    {
+      "id": "beat_19",
+      "titularSugerido": "4: BENEFICIARIOS",
+      "palabraAcento": "BENEFICIARIOS",
+      "texto": "El cuarto paso es nombrar beneficiarios y decirles que esa cuenta existe. Tu familia no puede reclamar lo que no conoce.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "moneda_cae", "enProgreso": 0.12, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "cierre_feliz", "enProgreso": 0.28, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "click_ui", "enProgreso": 0.38, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.52, "volumenDb": -8, "clase": "ui" }
+      ]
+    },
+    {
+      "id": "beat_20",
+      "titularSugerido": "LA QUE NO USES",
+      "palabraAcento": "NO USES",
+      "texto": "La cuenta que no uses se debe cerrar bien. Retira el saldo y pide la constancia de cancelación.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "moneda_cae", "enProgreso": 0.2, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "rasgado_ticket", "enProgreso": 0.42, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "sello_goma", "enProgreso": 0.75, "volumenDb": -8, "clase": "papel" }
+      ]
+    },
+    {
+      "id": "beat_21",
+      "titularSugerido": "REVISA HOY",
+      "palabraAcento": "HOY",
+      "texto": "Marta encontró su cuenta a tiempo. Tú ya puedes revisar las tuyas hoy mismo. Guarda este video y dime en comentarios cuántas cuentas tienes.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.4,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.3, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "cierre_feliz", "enProgreso": 0.68, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "confeti_pop", "enProgreso": 0.93, "volumenDb": -7, "clase": "bomba" }
+      ]
+    }
+  ]
+}

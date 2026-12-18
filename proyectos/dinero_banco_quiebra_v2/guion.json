@@ -1,0 +1,295 @@
+{
+  "voz": {
+    "motor": "qwen3tts",
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "velocidadVoz": 1.12,
+    "nivelarRitmoPorBeat": false,
+    "pausaEntreFrasesSeg": 0.1
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -8,
+    "ducking": {
+      "threshold": 0.025,
+      "ratio": 5.0,
+      "attack": 12,
+      "release": 240
+    },
+    "fadeInSeg": 0.3,
+    "fadeOutSeg": 0.6
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "SI TU BANCO EN EE. UU. QUIEBRA",
+      "texto": "Si tu banco en Estados Unidos quiebra mañana, el seguro federal responde. Pero existe una trampa que paga cero.",
+      "pausaPreSeg": 0.04,
+      "pausaPostSeg": 0.12,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.28, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "puerta_boveda", "enProgreso": 0.56, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "alerta_ping", "enProgreso": 0.84, "volumenDb": -8, "clase": "ui" }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "EL SELLO EN TU APP",
+      "texto": "Miles en Estados Unidos veían el sello FDIC gigante en su app. Pero despertaron con la cuenta congelada y el botón de retirar bloqueado.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "telefono_vibra", "enProgreso": 0.25, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "hielo_crujir", "enProgreso": 0.64, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "glitch_error", "enProgreso": 0.88, "volumenDb": -8, "clase": "impacto" }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "VIERNES 5 PM A LUNES 9 AM",
+      "texto": "Si quiebra un banco real asegurado, el gobierno entra el viernes y cubre doscientos cincuenta mil dólares. El lunes casi siempre ya tienes acceso.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "solari_flip", "enProgreso": 0.26, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "llave_abrir", "enProgreso": 0.72, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "barrido_papel", "enProgreso": 0.94, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "POR QUÉ QUEDARON MESES SIN NADA",
+      "texto": "Entonces, si el seguro paga tan rápido, ¿por qué tantas familias quedaron meses sin sacar un solo dólar? Porque existen tres trampas que casi nadie revisa.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.38,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "tictac_reloj", "enProgreso": 0.32, "volumenDb": -9, "clase": "ambiente" },
+        { "nombre": "latido_grave", "enProgreso": 0.74, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.94, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "TRAMPA 1: NO ES UN BANCO",
+      "texto": "Primera trampa: muchas apps financieras populares en Estados Unidos no son bancos. Usan empresas intermediarias, y si quiebra el intermediario, la FDIC no responde.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "click_ui", "enProgreso": 0.22, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "clank_metal", "enProgreso": 0.44, "volumenDb": -8, "clase": "impacto" },
+        { "nombre": "babilonia_vidrio_roto", "enProgreso": 0.68, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "alerta_ping", "enProgreso": 0.84, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "barrido_papel", "enProgreso": 0.95, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "ATRAPADO EN PLEITO LEGAL",
+      "texto": "Como el banco socio no quebró, tu saldo queda atrapado en pleito legal sin fecha. El logo daba calma, pero el contrato decía otra cosa.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "pagina_voltea", "enProgreso": 0.24, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "puerta_golpe_cara", "enProgreso": 0.46, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "succion_boveda", "enProgreso": 0.66, "volumenDb": -8, "clase": "impacto" },
+        { "nombre": "rasgado_ticket", "enProgreso": 0.84, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.95, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "TRAMPA 2: CERO COBERTURA",
+      "texto": "Segunda trampa: lo que la FDIC jamás cubre, ni en tu propio banco. Acciones, criptomonedas, fondos de inversión y cajas de seguridad tienen cero cobertura.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "moneda_cae", "enProgreso": 0.24, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "tachon_marcador", "enProgreso": 0.48, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "tachon_marcador", "enProgreso": 0.66, "volumenDb": -8, "clase": "impacto" },
+        { "nombre": "disco_drop", "enProgreso": 0.84, "volumenDb": -8, "clase": "impacto" },
+        { "nombre": "barrido_papel", "enProgreso": 0.95, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "TRAMPA 3: UN SOLO LÍMITE",
+      "texto": "Tercera trampa: abrir cheques, ahorros y certificados en el mismo banco no multiplica el seguro. La FDIC suma todas tus cuentas individuales bajo un límite.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "agua_chorro", "enProgreso": 0.26, "volumenDb": -9, "clase": "ambiente" },
+        { "nombre": "odometro_rodar", "enProgreso": 0.48, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "sello_goma", "enProgreso": 0.72, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "alerta_ping", "enProgreso": 0.86, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.95, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "¿BANCO, COOPERATIVA O APP?",
+      "texto": "Piensa un segundo: ¿tu cuenta hoy es banco directo, cooperativa o una app? Esa diferencia lo cambia todo, pero ahora viene el truco legal.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.38,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "click_ui", "enProgreso": 0.24, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "click_ui", "enProgreso": 0.42, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.64, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.82, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.95, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "CREDIT UNIONS: RESPALDO NCUA",
+      "texto": "Si usas una Credit Union y no ves el logo FDIC, tranquilo. Las cooperativas federales tienen su propio seguro oficial, la NCUA, también por doscientos cincuenta mil.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "pagina_voltea", "enProgreso": 0.24, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "cimientos_subir", "enProgreso": 0.50, "volumenDb": -8, "clase": "impacto" },
+        { "nombre": "babilonia_gong_oro", "enProgreso": 0.72, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.86, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "barrido_papel", "enProgreso": 0.95, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "TRUCO 1: CUENTA CONJUNTA",
+      "texto": "Primer truco legal sin cambiar de banco: abre cuenta conjunta con tu pareja. Así la cobertura sube a doscientos cincuenta mil por persona: medio millón.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.22, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "encaje_pvc", "enProgreso": 0.40, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "odometro_rodar", "enProgreso": 0.58, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "babilonia_cofre_tesoro", "enProgreso": 0.76, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "moneda_cae", "enProgreso": 0.88, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "barrido_papel", "enProgreso": 0.95, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "TRUCO 2: BENEFICIARIOS POD",
+      "texto": "Pero existe un escudo aún mayor: agregar beneficiarios pagaderos al fallecimiento, llamados POD. La regla FDIC cubre doscientos cincuenta mil por beneficiario, hasta un millón doscientos cincuenta mil.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "pluma_firma", "enProgreso": 0.24, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "sello_llenado", "enProgreso": 0.42, "volumenDb": -8, "clase": "sello" },
+        { "nombre": "odometro_rodar", "enProgreso": 0.60, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "babilonia_fanfarria_oro", "enProgreso": 0.78, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "confeti_pop", "enProgreso": 0.88, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.95, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "DOBLE ESCUDO FAMILIAR",
+      "texto": "Ese formulario gratis hace doble trabajo para tu familia en Estados Unidos. Multiplica tu seguro ante quiebras y evita que tu cuenta se congele meses si algún día faltas.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.38,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "pagina_voltea", "enProgreso": 0.22, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "babilonia_pergamino_sello", "enProgreso": 0.42, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "clank_metal", "enProgreso": 0.58, "volumenDb": -8, "clase": "impacto" },
+        { "nombre": "hielo_crujir", "enProgreso": 0.74, "volumenDb": -9, "clase": "impacto" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.87, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "barrido_papel", "enProgreso": 0.95, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "EL COLCHÓN TAMPOCO TE SALVA",
+      "texto": "Entonces, ¿mejor efectivo bajo el colchón? Tampoco te salva: un robo, un incendio y la inflación devoran tus ahorros cada año sin ningún respaldo.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.22, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "impacto_suave", "enProgreso": 0.40, "volumenDb": -8, "clase": "impacto" },
+        { "nombre": "vapor_silbido", "enProgreso": 0.56, "volumenDb": -9, "clase": "ambiente" },
+        { "nombre": "succion_vacio", "enProgreso": 0.72, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "alerta_ping", "enProgreso": 0.86, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.95, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "PASO 1: VERIFICA EN BANKFIND",
+      "texto": "Haz esta revisión en tres minutos hoy mismo. Primero, busca el nombre exacto de tu entidad en BankFind de la FDIC o en el portal de la NCUA.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "tecla_maquina", "enProgreso": 0.24, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "tecla_maquina", "enProgreso": 0.38, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "click_ui", "enProgreso": 0.54, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "sello_llenado", "enProgreso": 0.72, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.86, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "barrido_papel", "enProgreso": 0.95, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "PASOS 2 Y 3: DIRECTO Y POD",
+      "texto": "Segundo, guarda tu fondo de emergencia en un banco o cooperativa directa, nunca en una app intermediaria. Tercero, activa tu POD y divide grandes ahorros.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.22, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "babilonia_monedas_bolsa", "enProgreso": 0.42, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "pluma_firma", "enProgreso": 0.60, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "puerta_metal_abrir", "enProgreso": 0.76, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "moneda_cae", "enProgreso": 0.88, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.95, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "titularSugerido": "¿TÚ EN QUÉ CONFÍAS MÁS?",
+      "texto": "Ni el banco se roba tu dinero al quebrar, ni cualquier logo en una app te protege. Comenta: ¿prefieres bancos grandes, cooperativas o efectivo?",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "solari_flip", "enProgreso": 0.28, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "apriete_tuerca", "enProgreso": 0.54, "volumenDb": -8, "clase": "impacto" },
+        { "nombre": "alerta_ping", "enProgreso": 0.78, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "barrido_papel", "enProgreso": 0.95, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_18",
+      "titularSugerido": "ENVÍALO A TU FAMILIA EN EE. UU.",
+      "texto": "Envía este video a tu pareja o familiar en Estados Unidos antes de que use la app equivocada. Esto es informativo, pero ya puedes revisar tu banco hoy y dormir tranquilo.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.28, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "confeti_pop", "enProgreso": 0.58, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "cierre_feliz", "enProgreso": 0.80, "volumenDb": -7, "clase": "bomba" }
+      ]
+    }
+  ]
+}

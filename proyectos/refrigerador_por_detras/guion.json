@@ -1,0 +1,872 @@
+{
+  "perfil": "stupy_doo",
+  "voz": {
+    "motor": "qwen3tts",
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "perfil": "narrador_principal",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "velocidadVoz": 1.12,
+    "sintetizarPorFrase": true,
+    "pausaEntreFrasesSeg": 0.18,
+    "nivelarRitmoPorBeat": true,
+    "wpmObjetivoBeat": 208,
+    "velocidadMaxBeat": 1.12
+  },
+  "musica": {
+    "pista": "stupy_doo_audio_1_original",
+    "archivo": "libreria/audio/musica/stupy_doo_audio_1_original.wav",
+    "loop": true,
+    "volumenDb": -8,
+    "ducking": {
+      "threshold": 0.03,
+      "ratio": 4.8,
+      "attack": 15,
+      "release": 240
+    },
+    "fadeInSeg": 0.35,
+    "fadeOutSeg": 0.65
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "QUEMA PARA ENFRIAR",
+      "acentoSugerido": "ENFRIAR",
+      "texto": "Si tocas la espalda de tu refrigerador, quema bastante, pero ese calor mantiene fría tu comida.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/pop_entrada_01",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "ui"
+        },
+        {
+          "nombre": "vapor_silbido",
+          "enSeg": 2.18,
+          "volumenDb": -7,
+          "clase": "liquido"
+        },
+        {
+          "nombre": "banco_cc0/whoosh_rapido_01",
+          "enSeg": 4.3,
+          "volumenDb": -7,
+          "clase": "movimiento"
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "NO FABRICA FRÍO",
+      "acentoSugerido": "FRÍO",
+      "texto": "Mucha gente cree que el refrigerador fabrica frío adentro. Pero en física el frío no se crea, solo se roba calor.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_aire_01",
+          "enSeg": 0.04,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "tachon_marcador",
+          "enSeg": 4.32,
+          "volumenDb": -7,
+          "clase": "papel_oficina"
+        },
+        {
+          "nombre": "sello_goma",
+          "enSeg": 5.78,
+          "volumenDb": -7,
+          "clase": "papel_oficina"
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "CALOR ATRAPADO",
+      "acentoSugerido": "ATRAPADO",
+      "texto": "Si metes comida tibia en una caja cerrada, el calor queda atrapado. Entonces necesitas un mensajero que lo saque afuera.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        {
+          "nombre": "puerta_boveda",
+          "enSeg": 0.04,
+          "volumenDb": -8,
+          "clase": "metal"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enSeg": 3.06,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "banco_cc0/ui_abrir_01",
+          "enSeg": 5.36,
+          "volumenDb": -8,
+          "clase": "ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "EL LÍQUIDO MENSAJERO",
+      "acentoSugerido": "MENSAJERO",
+      "texto": "Ese mensajero es un líquido refrigerante que hierve incluso bajo cero. Al evaporarse, roba calor igual que el alcohol frío en tu piel.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/pop_gota_01",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "liquido"
+        },
+        {
+          "nombre": "burbujas_gas",
+          "enSeg": 2.16,
+          "volumenDb": -7,
+          "clase": "liquido"
+        },
+        {
+          "nombre": "succion_vacio",
+          "enSeg": 4.66,
+          "volumenDb": -7,
+          "clase": "movimiento"
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "EL EVAPORADOR",
+      "acentoSugerido": "EVAPORADOR",
+      "texto": "Entonces pasas ese líquido helado por un tubo oculto detrás del congelador. Ese serpentín es el evaporador y absorbe el calor interno.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_aire_02",
+          "enSeg": 0.04,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "agua_chorro",
+          "enSeg": 2.14,
+          "volumenDb": -8,
+          "clase": "liquido"
+        },
+        {
+          "nombre": "encaje_pvc",
+          "enSeg": 4.98,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "succion_boveda",
+          "enSeg": 5.66,
+          "volumenDb": -7,
+          "clase": "movimiento"
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "SE VUELVE GAS",
+      "acentoSugerido": "GAS",
+      "texto": "Mientras recorre el congelador, el líquido absorbe calor y se vuelve gas. Pero ese gas ya está lleno y no enfría más.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.4,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_corto_01",
+          "enSeg": 0.04,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "banco_cc0/burbuja_02",
+          "enSeg": 3.48,
+          "volumenDb": -7,
+          "clase": "liquido"
+        },
+        {
+          "nombre": "banco_cc0/tick_cuenta_01",
+          "enSeg": 4.98,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "banco_cc0/tick_01",
+          "enSeg": 5.9,
+          "volumenDb": -8,
+          "clase": "ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "NO PUEDES TIRARLO",
+      "acentoSugerido": "TIRARLO",
+      "texto": "Podrías soltar ese gas afuera y meter líquido nuevo cada hora, pero gastarías una fortuna recargando tu refrigerador todos los días.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        {
+          "nombre": "puerta_metal_abrir",
+          "enSeg": 0.04,
+          "volumenDb": -8,
+          "clase": "metal"
+        },
+        {
+          "nombre": "aire_ventilacion",
+          "enSeg": 1.0,
+          "volumenDb": -8,
+          "clase": "ambiente"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enSeg": 4.4,
+          "volumenDb": -7,
+          "clase": "papel_oficina"
+        },
+        {
+          "nombre": "moneda_cae",
+          "enSeg": 4.88,
+          "volumenDb": -8,
+          "clase": "papel_oficina"
+        },
+        {
+          "nombre": "tachon_marcador",
+          "enSeg": 6.18,
+          "volumenDb": -7,
+          "clase": "papel_oficina"
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "NO SALE SI ESTÁ FRÍO",
+      "acentoSugerido": "FRÍO",
+      "texto": "Entonces debes expulsar ese calor hacia tu cocina para reusarlo. Pero el calor no sale si el gas sigue frío.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 0.04,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "banco_cc0/pop_01",
+          "enSeg": 1.7,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "odometro_rodar",
+          "enSeg": 2.42,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enSeg": 4.58,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "glitch_error",
+          "enSeg": 5.58,
+          "volumenDb": -7,
+          "clase": "ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "EL COMPRESOR",
+      "acentoSugerido": "COMPRESOR",
+      "texto": "Aquí entra esa bola negra que zumba abajo de tu refrigerador. Es el compresor, y aplasta ese gas con enorme presión.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        {
+          "nombre": "whoosh_entrada",
+          "enSeg": 0.04,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "telefono_vibra",
+          "enSeg": 1.5,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "clank_metal",
+          "enSeg": 3.52,
+          "volumenDb": -7,
+          "clase": "metal"
+        },
+        {
+          "nombre": "banco_cc0/boom_profundo_01",
+          "enSeg": 4.4,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "latido_grave",
+          "enSeg": 5.54,
+          "volumenDb": -7,
+          "clase": "impacto"
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "PRESIÓN ES CALOR",
+      "acentoSugerido": "CALOR",
+      "texto": "Cuando comprimes cualquier gas en poco espacio, su temperatura sube de golpe. Entonces sale ardiendo, mucho más caliente que tu cocina.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/obturador_01",
+          "enSeg": 0.04,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "succion_boveda",
+          "enSeg": 0.48,
+          "volumenDb": -7,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "odometro_rodar",
+          "enSeg": 2.92,
+          "volumenDb": -7,
+          "clase": "ui"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 5.2,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enSeg": 6.54,
+          "volumenDb": -8,
+          "clase": "ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "LA REJILLA TRASERA",
+      "acentoSugerido": "REJILLA",
+      "texto": "Entonces sube por esa rejilla negra que cubre toda la espalda. Como supera el calor del cuarto, suelta toda su energía afuera.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.4,
+      "sfx": [
+        {
+          "nombre": "cimientos_subir",
+          "enSeg": 0.04,
+          "volumenDb": -8,
+          "clase": "madera_piedra"
+        },
+        {
+          "nombre": "encaje_pvc",
+          "enSeg": 1.18,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "vapor_silbido",
+          "enSeg": 3.78,
+          "volumenDb": -7,
+          "clase": "liquido"
+        },
+        {
+          "nombre": "aire_ventilacion",
+          "enSeg": 5.62,
+          "volumenDb": -7,
+          "clase": "ambiente"
+        },
+        {
+          "nombre": "banco_cc0/whoosh_aire_01",
+          "enSeg": 6.4,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "EL CONDENSADOR",
+      "acentoSugerido": "CONDENSADOR",
+      "texto": "Esa rejilla se llama condensador y quema porque bota todo el calor hacia afuera mientras el gas vuelve a ser líquido tibio.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "ui"
+        },
+        {
+          "nombre": "banco_cc0/whoosh_corto_01",
+          "enSeg": 1.08,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "agua_chorro",
+          "enSeg": 3.2,
+          "volumenDb": -8,
+          "clase": "liquido"
+        },
+        {
+          "nombre": "banco_cc0/pop_gota_01",
+          "enSeg": 5.56,
+          "volumenDb": -7,
+          "clase": "liquido"
+        },
+        {
+          "nombre": "sello_llenado",
+          "enSeg": 6.56,
+          "volumenDb": -8,
+          "clase": "impacto"
+        }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "AÚN VIENE TIBIO",
+      "acentoSugerido": "TIBIO",
+      "texto": "Ya casi completas el ciclo entero, pero falta resolver un problema. Ese líquido sigue tibio y bajo presión, incapaz de enfriar nada.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_aire_02",
+          "enSeg": 0.04,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enSeg": 2.92,
+          "volumenDb": -7,
+          "clase": "ui"
+        },
+        {
+          "nombre": "banco_cc0/tick_cuenta_01",
+          "enSeg": 4.6,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "latido_grave",
+          "enSeg": 5.46,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "glitch_error",
+          "enSeg": 6.24,
+          "volumenDb": -7,
+          "clase": "ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "EL TUBO CAPILAR",
+      "acentoSugerido": "CAPILAR",
+      "texto": "Entonces lo empujas por un tubito de cobre delgado como cabello. Ese freno es el tubo capilar y desploma la presión.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/obturador_01",
+          "enSeg": 0.04,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "apriete_tuerca",
+          "enSeg": 1.72,
+          "volumenDb": -7,
+          "clase": "metal"
+        },
+        {
+          "nombre": "solari_flip",
+          "enSeg": 5.3,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "disco_drop",
+          "enSeg": 5.9,
+          "volumenDb": -6,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "succion_vacio",
+          "enSeg": 6.52,
+          "volumenDb": -7,
+          "clase": "movimiento"
+        }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "FRÍO DE GOLPE",
+      "acentoSugerido": "GOLPE",
+      "texto": "Al salir hacia el tubo ancho del congelador, la presión cae de golpe. Entonces el líquido se hiela y vuelve a absorber calor.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_rapido_01",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "banco_cc0/boom_profundo_01",
+          "enSeg": 2.66,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "vapor_silbido",
+          "enSeg": 3.0,
+          "volumenDb": -7,
+          "clase": "liquido"
+        },
+        {
+          "nombre": "hielo_crujir",
+          "enSeg": 5.0,
+          "volumenDb": -6,
+          "clase": "ambiente"
+        },
+        {
+          "nombre": "banco_cc0/brillo_cristal_01",
+          "enSeg": 5.48,
+          "volumenDb": -7,
+          "clase": "musical"
+        },
+        {
+          "nombre": "succion_vacio",
+          "enSeg": 5.96,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "CICLO CERRADO",
+      "acentoSugerido": "CERRADO",
+      "texto": "Así el mismo refrigerante circula por años sin gastarse nunca. Cuando el termostato siente frío suficiente, apaga el compresor para ahorrar luz.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.4,
+      "sfx": [
+        {
+          "nombre": "whoosh_entrada",
+          "enSeg": 0.04,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "agua_chorro",
+          "enSeg": 1.5,
+          "volumenDb": -8,
+          "clase": "liquido"
+        },
+        {
+          "nombre": "tictac_reloj",
+          "enSeg": 2.04,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "banco_cc0/ui_confirmar_01",
+          "enSeg": 4.14,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "banco_cc0/interruptor_01",
+          "enSeg": 6.1,
+          "volumenDb": -6,
+          "clase": "ui"
+        },
+        {
+          "nombre": "banco_cc0/ui_cerrar_01",
+          "enSeg": 7.3,
+          "volumenDb": -8,
+          "clase": "ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "titularSugerido": "NO LO PEGUES",
+      "acentoSugerido": "PEGUES",
+      "texto": "Pero si pegas el refrigerador a la pared, ese calor queda atrapado. Entonces el motor trabaja doble y sube tu recibo eléctrico.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 0.04,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "puerta_golpe_cara",
+          "enSeg": 1.72,
+          "volumenDb": -6,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "latido_grave",
+          "enSeg": 3.18,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "odometro_rodar",
+          "enSeg": 5.52,
+          "volumenDb": -7,
+          "clase": "ui"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enSeg": 6.6,
+          "volumenDb": -7,
+          "clase": "ui"
+        },
+        {
+          "nombre": "cimientos_subir",
+          "enSeg": 7.3,
+          "volumenDb": -8,
+          "clase": "madera_piedra"
+        }
+      ]
+    },
+    {
+      "id": "beat_18",
+      "titularSugerido": "LIMPIA EL POLVO",
+      "acentoSugerido": "POLVO",
+      "texto": "Lo mismo pasa cuando el polvo tapa la rejilla trasera, y limpiarla cada año evita que el compresor se sobrecaliente y queme.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/click_suave_01",
+          "enSeg": 0.04,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "babilonia_viento_arena",
+          "enSeg": 1.56,
+          "volumenDb": -8,
+          "clase": "ambiente"
+        },
+        {
+          "nombre": "escoba_barrido",
+          "enSeg": 3.32,
+          "volumenDb": -6,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "succion_boveda",
+          "enSeg": 4.02,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "banco_cc0/ui_activar_01",
+          "enSeg": 5.36,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "banco_cc0/brillo_cristal_01",
+          "enSeg": 6.32,
+          "volumenDb": -8,
+          "clase": "musical"
+        }
+      ]
+    },
+    {
+      "id": "beat_19",
+      "titularSugerido": "SIN OLLAS CALIENTES",
+      "acentoSugerido": "CALIENTES",
+      "texto": "Y si metes ollas calientes, sobrecargas de golpe el evaporador. El motor arranca forzado y el vapor crea hielo que tapa ductos.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        {
+          "nombre": "puerta_metal_abrir",
+          "enSeg": 0.04,
+          "volumenDb": -8,
+          "clase": "metal"
+        },
+        {
+          "nombre": "clank_metal",
+          "enSeg": 0.86,
+          "volumenDb": -7,
+          "clase": "metal"
+        },
+        {
+          "nombre": "telefono_vibra",
+          "enSeg": 4.44,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "vapor_silbido",
+          "enSeg": 5.52,
+          "volumenDb": -7,
+          "clase": "liquido"
+        },
+        {
+          "nombre": "hielo_crujir",
+          "enSeg": 6.12,
+          "volumenDb": -6,
+          "clase": "ambiente"
+        },
+        {
+          "nombre": "sello_llenado",
+          "enSeg": 6.76,
+          "volumenDb": -7,
+          "clase": "impacto"
+        }
+      ]
+    },
+    {
+      "id": "beat_20",
+      "titularSugerido": "PRUEBA DEL BILLETE",
+      "acentoSugerido": "BILLETE",
+      "texto": "También prueba el empaque de tu puerta apretando un billete. Si sale fácil, entra calor constante y pierdes dinero cada mes.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "ui"
+        },
+        {
+          "nombre": "banco_cc0/papel_01",
+          "enSeg": 2.34,
+          "volumenDb": -7,
+          "clase": "papel_oficina"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enSeg": 3.18,
+          "volumenDb": -6,
+          "clase": "papel_oficina"
+        },
+        {
+          "nombre": "aire_ventilacion",
+          "enSeg": 4.24,
+          "volumenDb": -7,
+          "clase": "ambiente"
+        },
+        {
+          "nombre": "moneda_cae",
+          "enSeg": 5.72,
+          "volumenDb": -7,
+          "clase": "papel_oficina"
+        }
+      ]
+    },
+    {
+      "id": "beat_21",
+      "titularSugerido": "¿CUÁNTO DEJASTE?",
+      "acentoSugerido": "ESPACIO",
+      "texto": "Envía esto a quien mete comida caliente al refri y dime en comentarios: ¿cuántos centímetros de espacio dejaste atrás del tuyo?",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.4,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/ui_abrir_01",
+          "enSeg": 0.04,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "banco_cc0/pop_entrada_01",
+          "enSeg": 0.52,
+          "volumenDb": -7,
+          "clase": "ui"
+        },
+        {
+          "nombre": "click_ui",
+          "enSeg": 3.02,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "banco_cc0/tick_cuenta_01",
+          "enSeg": 4.5,
+          "volumenDb": -7,
+          "clase": "ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_22",
+      "titularSugerido": "YA CONOCES EL CICLO",
+      "acentoSugerido": "CICLO",
+      "texto": "Felicidades, ya puedes cuidar tu refrigerador y bajar tu recibo de luz. Sígueme para entender el siguiente aparato de tu casa.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        {
+          "nombre": "cierre_feliz",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "musical"
+        },
+        {
+          "nombre": "banco_cc0/remate_exito_01",
+          "enSeg": 1.78,
+          "volumenDb": -6,
+          "clase": "musical"
+        },
+        {
+          "nombre": "banco_cc0/pop_01",
+          "enSeg": 4.1,
+          "volumenDb": -7,
+          "clase": "ui"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enSeg": 5.75,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,306 @@
+<template>
+  <link rel="stylesheet" href="utileria/estilos_editorial.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 720px;
+      height: 1280px;
+      overflow: hidden;
+      background: #f2ede3;
+    }
+    #b10-camara {
+      position: absolute;
+      inset: 0;
+      width: 720px;
+      height: 1280px;
+    }
+    /* Ilustración full-bleed sobre papel museo (y=150..1080 en pantalla, centrada en capa-fondo 816x1376) */
+    #b10-ilust-sangre {
+      position: absolute;
+      left: 0;
+      top: 198px;
+      width: 816px;
+      height: 930px;
+      overflow: hidden;
+      z-index: 6;
+    }
+    #b10-foto-wrap {
+      width: 100%;
+      height: 100%;
+    }
+    #b10-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 48%;
+      display: block;
+    }
+    #b10-desvanecido {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        #f2ede3 0%,
+        rgba(242, 237, 227, 0.34) 11%,
+        rgba(242, 237, 227, 0) 24%,
+        rgba(242, 237, 227, 0) 68%,
+        rgba(230, 223, 209, 0.92) 89%,
+        #e6dfd1 100%
+      );
+      pointer-events: none;
+    }
+    #b10-rayo-calido {
+      position: absolute;
+      left: 110px;
+      top: 180px;
+      width: 500px;
+      height: 680px;
+      background: radial-gradient(ellipse at 50% 56%, rgba(245, 197, 24, 0.24) 0%, rgba(245, 197, 24, 0.05) 45%, transparent 72%);
+      z-index: 10;
+      pointer-events: none;
+    }
+    #b10-sello-meses {
+      position: absolute;
+      left: 48px;
+      top: 264px;
+      padding: 12px 22px;
+      border-left: 5px solid var(--oro);
+      overflow: hidden;
+      z-index: 24;
+    }
+    #b10-sello-meses-num {
+      font-family: var(--fuente-titular);
+      font-size: 32px;
+      color: var(--oro);
+      letter-spacing: 0.03em;
+      line-height: 1.05;
+    }
+    #b10-sello-meses-sub {
+      font-family: var(--fuente-mono);
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-top: 2px;
+    }
+    #b10-svg-anotacion {
+      position: absolute;
+      inset: 0;
+      width: 720px;
+      height: 1280px;
+      z-index: 22;
+      pointer-events: none;
+    }
+    #b10-pill-carta {
+      position: absolute;
+      right: 76px;
+      top: 326px;
+      padding: 10px 18px;
+      background: rgba(11, 14, 20, 0.92);
+      border: 2px solid var(--oro);
+      border-radius: 10px;
+      font-family: var(--fuente-mono);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--oro);
+      letter-spacing: 0.04em;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.34);
+      overflow: hidden;
+      z-index: 26;
+    }
+    #b10-chip-respeto {
+      position: absolute;
+      left: 48px;
+      top: 744px;
+      padding: 10px 18px;
+      border-left: 5px solid var(--rojo-alerta);
+      z-index: 26;
+    }
+    #b10-cita {
+      position: absolute;
+      left: 48px;
+      right: 84px;
+      top: 990px;
+      z-index: 30;
+      padding: 14px 20px;
+      font-size: 23px;
+      line-height: 1.26;
+      border-left: 6px solid var(--tinta);
+      overflow: hidden;
+    }
+  </style>
+
+  <div id="root" data-composition-id="beat_10" data-width="720" data-height="1280">
+    <div id="b10-clip" class="clip escena" data-start="0" data-duration="7.9667">
+      <div class="textura-papel"></div>
+      <div class="marca-agua" style="left: 10px; bottom: 26px; font-size: 168px;" data-layout-ignore>90 DÍAS</div>
+
+      <div id="b10-camara" data-layout-allow-overflow>
+        <div id="b10-fondo" class="capa-fondo" data-layout-allow-overflow>
+          <div id="b10-ilust-sangre">
+            <div id="b10-foto-wrap">
+              <img id="b10-img" src="assets/ilustraciones/ilust_carta_renuncia.jpg" alt="Zhou entrega su carta de renuncia" />
+            </div>
+            <div id="b10-desvanecido"></div>
+          </div>
+        </div>
+
+        <div id="b10-medio" class="capa-medio" data-layout-allow-overflow>
+          <div id="b10-rayo-calido"></div>
+
+          <!-- Óvalo oro-carmesí dibujado a mano sobre las manos y la carta + flecha editorial -->
+          <svg id="b10-svg-anotacion" width="720" height="1280" viewBox="0 0 720 1280">
+            <path
+              id="b10-ovalo-oro"
+              d="M 228 604 C 224 532, 314 494, 392 504 C 468 514, 510 568, 496 632 C 482 694, 396 728, 312 716 C 242 706, 214 656, 236 594"
+              fill="none"
+              stroke="#F5C518"
+              stroke-width="9"
+              stroke-linecap="round"
+            />
+            <path
+              id="b10-ovalo-rojo"
+              d="M 234 612 C 232 542, 322 502, 398 514 C 466 524, 502 574, 488 636 C 474 692, 388 720, 310 708 C 246 698, 224 652, 246 596"
+              fill="none"
+              stroke="#C83226"
+              stroke-width="5"
+              stroke-linecap="round"
+            />
+            <path id="b10-flecha" d="M 454 516 Q 508 450 522 398" fill="none" stroke="#141413" stroke-width="5" stroke-linecap="round" />
+            <polygon id="b10-punta" points="524,386 511,403 531,407" fill="#141413" />
+          </svg>
+        </div>
+
+        <div id="b10-frente" class="capa-frente" data-layout-allow-overflow>
+          <div id="b10-sello-meses" class="panel-vidrio">
+            <div id="b10-sello-meses-num">3 MESES</div>
+            <div id="b10-sello-meses-sub">EN LA PLANTA</div>
+            <div id="b10-reflejo-meses" class="reflejo-optico" data-layout-ignore></div>
+          </div>
+
+          <div id="b10-pill-carta">
+            <span>CARTA DE RENUNCIA</span>
+            <div id="b10-reflejo-pill" class="reflejo-optico" data-layout-ignore></div>
+          </div>
+
+          <div id="b10-chip-respeto" class="panel-vidrio panel-vidrio--claro">
+            <div style="font-family: var(--fuente-mono); font-size: 20px; font-weight: 800; color: var(--tinta);">CON RESPETO · DE FRENTE</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="regla-lateral"></div>
+      <div class="cinta-crono">
+        <div class="cinta-crono__anio">10 · 90 DÍAS</div>
+        <div class="cinta-crono__rail">
+          <div id="b10-cinta-prog" class="cinta-crono__progreso"></div>
+          <div id="b10-cinta-punto" class="cinta-crono__punto"></div>
+        </div>
+      </div>
+
+      <div class="zona-titular">
+        <div class="titular-editorial">
+          ESCRIBIÓ SU <span id="b10-hl1" class="hl"><span class="cursiva-editorial">renuncia</span></span>
+        </div>
+      </div>
+
+      <div class="carril-subtitulos"><span id="b10-sub" class="carril-subtitulos__texto"></span></div>
+
+      <!-- Cita corta de prensa visible >= 2.6 s en y=990 -->
+      <div id="b10-cita" class="tira-prensa">
+        «Aquí ya no hay <span id="b10-hl2" class="hl">nada nuevo</span> por aprender»
+        <div id="b10-reflejo-cita" class="reflejo-optico" data-layout-ignore></div>
+      </div>
+
+      <div class="pie-archivo" data-layout-ignore>
+        <span>SHENZHEN · 90 DÍAS EN LÍNEA</span>
+        <span>DECISIÓN DIRECTA</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const M = window.MotorCollage;
+      const g = window.gsap;
+      const D = M.datosBeat('beat_10').duracion || 7.9667;
+      const tTres = M.tiempoPalabra('beat_10', 'tres', 0.46);
+      const tCarta = M.tiempoPalabra('beat_10', 'carta', 1.74);
+      const tRenuncia = M.tiempoPalabra('beat_10', 'renuncia', 2.18);
+      const tOportunidad = M.tiempoPalabra('beat_10', 'oportunidad', 3.72);
+      const tFrente = M.tiempoPalabra('beat_10', 'frente', 5.02);
+      const tNada = M.tiempoPalabra('beat_10', 'nada', 6.34);
+
+      const tl = g.timeline({ paused: true });
+
+      g.set('#b10-img', { scale: 1.0, transformOrigin: '50% 54%' });
+      g.set('#b10-rayo-calido', { opacity: 0.35, scale: 0.9, transformOrigin: '50% 55%' });
+      g.set('#b10-sello-meses', { opacity: 0, x: -44, rotation: -4 });
+      g.set('#b10-pill-carta', { opacity: 0, x: 36, y: -10 });
+      g.set('#b10-punta', { opacity: 0 });
+      g.set('#b10-chip-respeto', { opacity: 0, x: -34 });
+      g.set('#b10-cita', { opacity: 0, y: 28, rotation: -0.6 });
+
+      M.animarCinta(tl, 10, 21, D);
+      M.paralajeCamara(tl, { fondo: '#b10-fondo', medio: '#b10-medio', frente: '#b10-frente' }, D - 1.1, {
+        dx: -18,
+        dy: -8,
+        zoom: 0.065,
+        origen: '50% 52%',
+      });
+
+      // En "tres meses": entra sello de vidrio 3 MESES con destello óptico y flotación viva
+      const tSello = Math.max(0.28, tTres - 0.1);
+      tl.fromTo(
+        '#b10-sello-meses',
+        { opacity: 0, x: -44, rotation: -4 },
+        { opacity: 1, x: 0, rotation: -1.5, duration: 0.34, ease: M.stepEase('back.out(1.5)', 0.34, 12), immediateRender: false },
+        tSello
+      );
+      M.destelloOptico(tl, '#b10-reflejo-meses', tSello + 0.24, 0.72);
+      M.flotarSuave(tl, '#b10-sello-meses', tSello + 0.42, Math.max(1.5, D - tSello - 1.55), { ampY: 7, ampRot: 0.9, rotBase: -1.5, ciclo: 2.4 });
+
+      // En "carta de renuncia": dolly-in a las manos con la carta + óvalo oro-carmesí + flecha CARTA DE RENUNCIA
+      tl.fromTo('#b10-img', { scale: 1.0 }, { scale: 1.14, duration: 1.15, ease: 'expo.out', immediateRender: false }, tCarta - 0.14);
+      tl.fromTo('#b10-rayo-calido', { opacity: 0.35, scale: 0.9 }, { opacity: 0.95, scale: 1.08, duration: 0.85, ease: 'power2.out', immediateRender: false }, tCarta - 0.1);
+      M.dibujarTrazo(tl, '#b10-ovalo-oro', tCarta - 0.04, 0.42, 860);
+      M.dibujarTrazo(tl, '#b10-ovalo-rojo', tCarta + 0.1, 0.38, 840);
+      M.resaltar(tl, '#b10-hl1', tRenuncia - 0.08, 0.42);
+      M.dibujarTrazo(tl, '#b10-flecha', tRenuncia - 0.02, 0.28, 180);
+      tl.fromTo('#b10-punta', { opacity: 0 }, { opacity: 1, duration: 0.06, immediateRender: false }, tRenuncia + 0.24);
+      tl.fromTo('#b10-pill-carta', { opacity: 0, x: 36, y: -10 }, { opacity: 1, x: 0, y: 0, duration: 0.32, ease: M.stepEase('back.out(1.5)', 0.32, 12), immediateRender: false }, tRenuncia + 0.08);
+      M.destelloOptico(tl, '#b10-reflejo-pill', tRenuncia + 0.34, 0.68);
+      M.flotarSuave(tl, '#b10-pill-carta', tRenuncia + 0.46, Math.max(1.2, D - tRenuncia - 1.6), { ampY: 6, ampRot: 0.8, rotBase: 0, ciclo: 2.3 });
+
+      // En "oportunidad": chip editorial + sutil rack-focus que centra la lectura en el diálogo
+      tl.fromTo('#b10-chip-respeto', { opacity: 0, x: -34 }, { opacity: 1, x: 0, duration: 0.34, ease: M.stepEase('power3.out', 0.34, 12), immediateRender: false }, tOportunidad - 0.14);
+      M.rackFocus(tl, '#b10-foto-wrap', tOportunidad + 0.1, 0, 2.5, 0.55);
+
+      // Cita corta .tira-prensa entra en ~4.95 s (termina ~5.30 s -> visible >= 2.66 s hasta D=7.9667!)
+      const tCita = Math.min(D - 3.0, tFrente - 0.08);
+      tl.fromTo(
+        '#b10-cita',
+        { opacity: 0, y: 28, rotation: -0.6 },
+        { opacity: 1, y: 0, rotation: -0.6, duration: 0.34, ease: M.stepEase('power3.out', 0.34, 12), immediateRender: false },
+        tCita
+      );
+      M.golpeImpacto(tl, '#b10-cita', tCita + 0.34, 5);
+
+      // En "nada nuevo": barrido oro dentro de la cita + destello óptico
+      M.resaltar(tl, '#b10-hl2', Math.min(D - 1.6, tNada - 0.12), 0.42);
+      M.destelloOptico(tl, '#b10-reflejo-cita', Math.min(D - 1.35, tNada + 0.08), 0.72);
+
+      // Leve ascenso Y -1 final preparando la elevación de beat_11
+      tl.fromTo(
+        '#b10-camara',
+        { y: 0, scale: 1.0 },
+        { y: -44, scale: 1.045, duration: 1.08, ease: 'power2.in', immediateRender: false },
+        D - 1.08
+      );
+
+      M.montarSubtitulos(tl, '#b10-sub', 'beat_10');
+      window.__timelines = window.__timelines || {};
+      window.__timelines['beat_10'] = tl;
+    })();
+  </script>
+</template>

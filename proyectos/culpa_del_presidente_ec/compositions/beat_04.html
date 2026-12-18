@@ -1,0 +1,318 @@
+<template>
+  <link rel="stylesheet" href="utileria/estilos_base.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    #b04-escena {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    #b04-camara {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      padding: 16px 16px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 12px;
+    }
+
+    .b04-titular {
+      font-family: var(--fuente-titular);
+      font-weight: 900;
+      font-size: 44px;
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      color: #F8FAFC;
+      text-transform: uppercase;
+      text-align: center;
+      text-shadow: 0 4px 14px rgba(2, 6, 23, 0.9);
+    }
+
+    .b04-escenario {
+      position: relative;
+      width: 528px;
+      height: 496px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #1E0E15 0%, #0F172A 62%, #1E293B 100%);
+      border: 2.5px solid rgba(239, 68, 68, 0.5);
+      box-shadow: 0 18px 38px rgba(2, 6, 23, 0.72);
+    }
+
+    /* Banda superior de estaciones */
+    .b04-estacion-etiqueta {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: rgba(127, 29, 29, 0.95);
+      border: 2.5px solid #EF4444;
+      color: #F8FAFC;
+      font-family: var(--fuente-titular);
+      font-weight: 900;
+      font-size: 28px;
+      text-transform: uppercase;
+      z-index: 8;
+    }
+
+    /* Estación 2: Grifo seco */
+    .b04-grifo-wrap {
+      position: absolute;
+      left: 18px;
+      top: 72px;
+      width: 224px;
+      height: 214px;
+      z-index: 6;
+    }
+
+    .b04-sin-agua-tag {
+      position: absolute;
+      left: 28px;
+      top: 276px;
+      padding: 6px 14px;
+      border-radius: 8px;
+      background: #EF4444;
+      color: #F8FAFC;
+      font-family: var(--fuente-titular);
+      font-weight: 900;
+      font-size: 26px;
+      text-transform: uppercase;
+      z-index: 7;
+    }
+
+    /* Estación 3: Ticket TURNO subiendo */
+    .b04-ticket {
+      position: absolute;
+      right: 18px;
+      top: 78px;
+      width: 210px;
+      height: 218px;
+      border-radius: 14px;
+      background: #F8FAFC;
+      border: 4px solid #FACC15;
+      box-shadow: 0 16px 32px rgba(2, 6, 23, 0.7);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 12px;
+      z-index: 6;
+    }
+
+    .b04-ticket-titulo {
+      font-family: var(--fuente-mono);
+      font-weight: 800;
+      font-size: 32px;
+      color: #0F172A;
+      text-transform: uppercase;
+    }
+
+    .b04-ticket-estado {
+      padding: 6px 14px;
+      border-radius: 8px;
+      background: #EF4444;
+      color: #F8FAFC;
+      font-family: var(--fuente-titular);
+      font-weight: 900;
+      font-size: 26px;
+      text-transform: uppercase;
+    }
+
+    /* Carretera en scroll horizontal continuo (franja inferior) */
+    .b04-asfalto {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 162px;
+      background: #1E293B;
+      border-top: 4px solid #475569;
+      overflow: hidden;
+      z-index: 4;
+    }
+
+    .b04-pista-scroll {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1680px;
+      height: 162px;
+    }
+
+    .b04-carro {
+      position: absolute;
+      left: 145px;
+      bottom: 62px;
+      width: 168px;
+      height: 82px;
+      z-index: 7;
+    }
+  </style>
+
+  <div id="root" data-composition-id="beat_04" data-width="720" data-height="1280">
+    <div class="fondo-tema tema-crisis"></div>
+    <div class="vineta"></div>
+
+    <div class="zona-segura-v2">
+      <div id="b04-escena" class="clip" data-start="0" data-duration="7.500000">
+        <div id="b04-camara">
+          <h1 class="b04-titular">VÍAS Y SERVICIOS</h1>
+
+          <div class="b04-escenario">
+            <div id="b04-estacion-tag" class="b04-estacion-etiqueta">HUECOS EN VÍAS</div>
+
+            <!-- Estación 2: Grifo goteando y secándose -->
+            <div id="b04-grifo" class="b04-grifo-wrap"></div>
+            <div id="b04-sin-agua" class="b04-sin-agua-tag">SIN AGUA</div>
+
+            <!-- Estación 3: Ticket TURNO subiendo -->
+            <div id="b04-ticket" class="b04-ticket">
+              <div class="b04-ticket-titulo">TURNO</div>
+              <div class="b04-ticket-estado">CASTIGO</div>
+            </div>
+
+            <!-- Carretera en scroll horizontal continuo -->
+            <div class="b04-asfalto">
+              <svg id="b04-pista-scroll" class="b04-pista-scroll" viewBox="0 0 1680 162" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 80 H1680" stroke="#FACC15" stroke-width="6" stroke-dasharray="42 28" />
+                <!-- Baches distribuidos a lo largo de la pista -->
+                <ellipse cx="420" cy="112" rx="52" ry="18" fill="#0F172A" stroke="#EF4444" stroke-width="4" />
+                <ellipse cx="780" cy="112" rx="64" ry="20" fill="#0F172A" stroke="#EF4444" stroke-width="4" />
+                <ellipse cx="1180" cy="112" rx="56" ry="18" fill="#0F172A" stroke="#EF4444" stroke-width="4" />
+                <ellipse cx="1520" cy="112" rx="52" ry="18" fill="#0F172A" stroke="#EF4444" stroke-width="4" />
+              </svg>
+            </div>
+
+            <!-- Carro que rebota al cruzar el bache -->
+            <div id="b04-carro" class="b04-carro">
+              <svg viewBox="0 0 168 82" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g id="b04-carro-chasis">
+                  <path d="M16 42 L34 14 H112 L138 38 H156 Q162 38 162 48 V60 H10 V48 Q10 42 16 42 Z" fill="#EF4444" stroke="#F8FAFC" stroke-width="3" />
+                  <polygon points="40,20 72,20 72,38 28,38" fill="#0F172A" />
+                  <polygon points="80,20 108,20 126,38 80,38" fill="#0F172A" />
+                  <rect x="148" y="44" width="12" height="8" rx="2" fill="#FACC15" />
+                </g>
+                <g id="b04-rueda-1">
+                  <circle cx="40" cy="62" r="15" fill="#0F172A" stroke="#CBD5E1" stroke-width="4" />
+                  <path d="M40 50 V74 M28 62 H52" stroke="#94A3B8" stroke-width="2.5" />
+                </g>
+                <g id="b04-rueda-2">
+                  <circle cx="128" cy="62" r="15" fill="#0F172A" stroke="#CBD5E1" stroke-width="4" />
+                  <path d="M128 50 V74 M116 62 H140" stroke="#94A3B8" stroke-width="2.5" />
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="b04-subtitulos" class="zona-subtitulos clip" data-start="0" data-duration="7.500000"></div>
+  </div>
+
+  <script src="utileria/anclas.js"></script>
+  <script src="utileria/personajes.js"></script>
+  <script src="utileria/escenas.js"></script>
+  <script src="utileria/componentes.js"></script>
+  <script>
+    (function () {
+      const U = window.UtilEditorial;
+      const E = window.ESCENAS;
+      const ancla = (window.ANCLAS && window.ANCLAS['beat_04']) || {};
+      const D = ancla.duracion || U.obtenerDuracionBeat('beat_04', 7.5);
+      const sfxPops = (ancla.sfx || []).map((s) => s.t);
+      const tPop0 = sfxPops[0] || 0.06;
+      const tPop1 = sfxPops[1] || 2.2;
+      const tPop2 = sfxPops[2] || 4.2;
+
+      document.getElementById('b04-grifo').innerHTML = E.grifoSeco();
+
+      // Estado inicial explícito inmediato: grifo tenue, ticket abajo esperando subir
+      gsap.set('#b04-grifo', { opacity: 0.25, scale: 0.9 });
+      gsap.set('#b04-sin-agua', { opacity: 0, scale: 0.8 });
+      gsap.set('#b04-ticket', { opacity: 0, y: 140 });
+
+      const tl = gsap.timeline({ paused: true });
+
+      U.subtitulos(tl, '#b04-subtitulos', 'beat_04');
+      U.transicionEntrada(tl, '#b04-escena', 'deslizar-der', 0);
+
+      // Scroll horizontal continuo de la carretera durante todo el beat
+      tl.fromTo(
+        '#b04-pista-scroll',
+        { x: 0 },
+        { x: -1120, duration: D - 0.32, ease: 'none' },
+        0
+      );
+
+      // Rotación continua de ruedas
+      tl.to('#b04-rueda-1', { rotation: 1080, svgOrigin: '40 62', duration: D - 0.32, ease: 'none' }, 0);
+      tl.to('#b04-rueda-2', { rotation: 1080, svgOrigin: '128 62', duration: D - 0.32, ease: 'none' }, 0);
+
+      // Pop 1 (0.06s): Entra etiqueta HUECOS EN VÍAS
+      tl.fromTo(
+        '#b04-estacion-tag',
+        { scale: 0.85 },
+        { scale: 1.06, duration: 0.16, ease: 'back.out(1.7)' },
+        tPop0
+      );
+      tl.to('#b04-estacion-tag', { scale: 1, duration: 0.14 }, tPop0 + 0.16);
+
+      // Pop 2 (2.2s): Carro rebota fuerte al pasar el bache
+      U.golpe(tl, '#b04-camara', tPop1, 11);
+      tl.to('#b04-carro-chasis', { y: -26, rotation: -14, svgOrigin: '84 42', duration: 0.18, ease: 'power2.out' }, tPop1);
+      tl.to('#b04-carro-chasis', { y: 6, rotation: 9, duration: 0.16, ease: 'power2.in' }, tPop1 + 0.18);
+      tl.to('#b04-carro-chasis', { y: -8, rotation: -5, duration: 0.14, ease: 'power2.out' }, tPop1 + 0.34);
+      tl.to('#b04-carro-chasis', { y: 0, rotation: 0, duration: 0.16, ease: 'power2.out' }, tPop1 + 0.48);
+
+      // Estación 2: Grifo gotea y se seca en pop 3 (4.2s)
+      tl.to('#b04-grifo', { opacity: 1, scale: 1, duration: 0.35, ease: 'back.out(1.4)' }, 2.6);
+      tl.fromTo(
+        '#b04-grifo .gota',
+        { y: -12, opacity: 1 },
+        { y: 26, opacity: 0.15, duration: 0.65, repeat: 1, ease: 'power1.in' },
+        2.8
+      );
+      U.golpe(tl, '#b04-camara', tPop2, 10);
+      tl.to('#b04-grifo .gota', { opacity: 0, scale: 0, svgOrigin: '174 200', duration: 0.2, ease: 'power2.in' }, tPop2);
+      tl.to('#b04-sin-agua', { opacity: 1, scale: 1, duration: 0.28, ease: 'back.out(1.7)' }, tPop2 + 0.05);
+      tl.call(
+        () => {
+          const el = document.getElementById('b04-estacion-tag');
+          if (el) el.textContent = 'CORTES SIN AVISO';
+        },
+        null,
+        tPop2
+      );
+
+      // Estación 3: Ticket "TURNO" sube desde abajo (~4.8s -> fin)
+      tl.to(
+        '#b04-ticket',
+        { opacity: 1, y: 0, duration: 0.55, ease: 'back.out(1.4)' },
+        Math.min(D - 2.3, 4.9)
+      );
+      tl.to(
+        '#b04-ticket',
+        { y: -10, duration: 0.6, repeat: 2, yoyo: true, ease: 'sine.inOut' },
+        Math.min(D - 1.7, 5.5)
+      );
+
+      U.empujeCamara(tl, '#b04-camara', 0, D - 0.32, 1.0, 1.04, '50% 55%');
+      U.transicionSalida(tl, '#b04-escena', 'zoom', D - 0.30);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['beat_04'] = tl;
+    })();
+  </script>
+</template>

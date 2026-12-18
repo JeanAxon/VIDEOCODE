@@ -1,0 +1,62 @@
+{
+  "id": "buffett_como_respirar_v2",
+  "titulo": "Murió Warren Buffett a los 96 años y empezó vendiendo refrescos a los 6",
+  "descripcion": "Versión v2 (Anexo D · 2:16) en maqueta de barrio cel-shaded de 3 bandas de alto contraste sobre las 4 reglas de Warren Buffett: la panadería (See's Candies 1972), el vecino nervioso (crisis 2008), solo lo que entiendes (burbuja puntocom) y la bola de nieve (acciones a los 11 años y salto después de los 50).",
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "duracionSeg": 136.0,
+  "estado": "produccion",
+  "beats": [
+    {
+      "id": "beat_01",
+      "archivo": "beats/beat_01.js",
+      "duracionSeg": 4.0,
+      "titulo": "MURIÓ WARREN BUFFETT"
+    },
+    {
+      "id": "beat_02",
+      "archivo": "beats/beat_02.js",
+      "duracionSeg": 6.0,
+      "titulo": "LA CAJA DE REFRESCOS"
+    },
+    {
+      "id": "beat_03",
+      "archivo": "beats/beat_03.js",
+      "duracionSeg": 4.0,
+      "titulo": "LAS 4 REGLAS"
+    },
+    {
+      "id": "beat_04",
+      "archivo": "beats/beat_04.js",
+      "duracionSeg": 32.0,
+      "titulo": "1. LA PANADERÍA"
+    },
+    {
+      "id": "beat_05",
+      "archivo": "beats/beat_05.js",
+      "duracionSeg": 34.0,
+      "titulo": "2. EL VECINO NERVIOSO"
+    },
+    {
+      "id": "beat_06",
+      "archivo": "beats/beat_06.js",
+      "duracionSeg": 24.0,
+      "titulo": "3. SOLO LO QUE ENTIENDES"
+    },
+    {
+      "id": "beat_07",
+      "archivo": "beats/beat_07.js",
+      "duracionSeg": 22.0,
+      "titulo": "4. EL TIEMPO"
+    },
+    {
+      "id": "beat_08",
+      "archivo": "beats/beat_08.js",
+      "duracionSeg": 10.0,
+      "titulo": "LA BOLA SIGUE RODANDO"
+    }
+  ]
+}

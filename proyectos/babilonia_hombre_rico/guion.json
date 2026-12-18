@@ -1,0 +1,250 @@
+{
+  "voz": {
+    "motor": "qwen3tts",
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "velocidadVoz": 1.1,
+    "nivelarRitmoPorBeat": true,
+    "wpmObjetivoBeat": 192
+  },
+  "musica": {
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -14,
+    "fadeInSeg": 0.3,
+    "fadeOutSeg": 0.5,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    }
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "texto": "Trabajas todo el mes y el sueldo se esfuma. No es mala suerte: un tipo en Babilonia descubrió por qué.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "babilonia_viento_arena", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "babilonia_monedas_bolsa", "enProgreso": 0.36, "volumenDb": -7 },
+        { "nombre": "babilonia_gong_oro", "enProgreso": 0.68, "volumenDb": -7 },
+        { "nombre": "impacto_suave", "enProgreso": 0.90, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "texto": "Se llamaba Arkad: un oficinista que copiaba textos a mano. Ganaba poco, y la plata se le iba antes de fin de mes.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "babilonia_cincel_arcilla", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "babilonia_cincel_arcilla", "enProgreso": 0.34, "volumenDb": -7 },
+        { "nombre": "babilonia_monedas_bolsa", "enProgreso": 0.74, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "texto": "Un día entró Algamish, el banquero más rico de la ciudad, y le encargó copiar una ley en solo dos días.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "babilonia_pergamino_sello", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "babilonia_viento_arena", "enProgreso": 0.40, "volumenDb": -8 },
+        { "nombre": "babilonia_gong_oro", "enProgreso": 0.70, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "texto": "Arkad le propuso un trato: trabajo toda la noche, pero tú me cuentas tu secreto para hacerte rico.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "babilonia_pergamino_sello", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "babilonia_cincel_arcilla", "enProgreso": 0.28, "volumenDb": -7 },
+        { "nombre": "tictac_reloj", "enProgreso": 0.52, "volumenDb": -8 },
+        { "nombre": "babilonia_monedas_bolsa", "enProgreso": 0.74, "volumenDb": -7 },
+        { "nombre": "pop_titulo", "enProgreso": 0.90, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "texto": "Al amanecer, la copia estaba perfecta. Algamish cumplió y le soltó una frase que le cambió la vida.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "babilonia_gong_oro", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "babilonia_pergamino_sello", "enProgreso": 0.28, "volumenDb": -7 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.54, "volumenDb": -8 },
+        { "nombre": "alerta_ping", "enProgreso": 0.76, "volumenDb": -7 },
+        { "nombre": "impacto_suave", "enProgreso": 0.90, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "texto": "Me hice rico cuando decidí que una parte de lo que gano es mía. Como mínimo, el diez por ciento.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "babilonia_gong_oro", "enSeg": 0.04, "volumenDb": -5 },
+        { "nombre": "babilonia_monedas_bolsa", "enProgreso": 0.30, "volumenDb": -6 },
+        { "nombre": "babilonia_monedas_bolsa", "enProgreso": 0.58, "volumenDb": -6 },
+        { "nombre": "babilonia_cofre_tesoro", "enProgreso": 0.78, "volumenDb": -6 },
+        { "nombre": "pop_titulo", "enProgreso": 0.92, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "texto": "Arkad se rió: ¿no es todo mío lo que gano? Algamish señaló al panadero, al sastre y al zapatero.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.28, "volumenDb": -8 },
+        { "nombre": "babilonia_monedas_bolsa", "enProgreso": 0.52, "volumenDb": -7 },
+        { "nombre": "babilonia_viento_arena", "enProgreso": 0.74, "volumenDb": -8 },
+        { "nombre": "impacto_suave", "enProgreso": 0.90, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "texto": "Les pagas a todos menos a ti. Por eso tu plata nunca alcanza.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "babilonia_monedas_bolsa", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "latido_grave", "enProgreso": 0.50, "volumenDb": -7 },
+        { "nombre": "alerta_ping", "enProgreso": 0.80, "volumenDb": -7 }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "texto": "Arkad empezó a ahorrar el diez por ciento de todo lo que ganaba. Al año, ya tenía su primer ahorro de verdad.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "babilonia_monedas_bolsa", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "babilonia_monedas_bolsa", "enProgreso": 0.30, "volumenDb": -6 },
+        { "nombre": "tictac_reloj", "enProgreso": 0.54, "volumenDb": -8 },
+        { "nombre": "babilonia_cofre_tesoro", "enProgreso": 0.76, "volumenDb": -6 },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.90, "volumenDb": -7 }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "texto": "Un año después, Algamish le preguntó qué había hecho con ese ahorro. Arkad respondió, orgulloso: lo invertí.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "babilonia_viento_arena", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "babilonia_pergamino_sello", "enProgreso": 0.30, "volumenDb": -7 },
+        { "nombre": "babilonia_monedas_bolsa", "enProgreso": 0.78, "volumenDb": -7 }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "texto": "Se lo dio a Azmur, un constructor que viajaba lejos para comprar joyas raras y revenderlas carísimas. Parecía negocio seguro.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "babilonia_viento_arena", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "babilonia_monedas_bolsa", "enProgreso": 0.22, "volumenDb": -6 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.40, "volumenDb": -7 },
+        { "nombre": "babilonia_cofre_tesoro", "enProgreso": 0.58, "volumenDb": -6 },
+        { "nombre": "alerta_ping", "enProgreso": 0.76, "volumenDb": -6 },
+        { "nombre": "latido_grave", "enProgreso": 0.90, "volumenDb": -7 }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "texto": "Algamish estalló en carcajadas. ¿Le diste tu plata a un constructor para comprar joyas? Lo estafaron: era puro vidrio pintado.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "bomba_riser_hit", "enSeg": 0.04, "volumenDb": -5 },
+        { "nombre": "alerta_ping", "enProgreso": 0.22, "volumenDb": -6 },
+        { "nombre": "babilonia_vidrio_roto", "enProgreso": 0.44, "volumenDb": -4 },
+        { "nombre": "babilonia_vidrio_roto", "enProgreso": 0.62, "volumenDb": -5 },
+        { "nombre": "glitch_error", "enProgreso": 0.78, "volumenDb": -7 },
+        { "nombre": "impacto_suave", "enProgreso": 0.92, "volumenDb": -7 }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "texto": "Lo perdió todo. Pero no se rindió: volvió a ahorrar y esta vez invirtió solo con gente que sabía del tema.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "latido_grave", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "babilonia_monedas_bolsa", "enProgreso": 0.50, "volumenDb": -6 },
+        { "nombre": "babilonia_gong_oro", "enProgreso": 0.78, "volumenDb": -6 }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "texto": "Le prestó su plata a Agger, dueño de una fábrica de escudos que necesitaba comprar bronce. Agger se la devolvió con intereses.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "babilonia_monedas_bolsa", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "clank_metal", "enProgreso": 0.30, "volumenDb": -6 },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.80, "volumenDb": -7 }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "texto": "Y metió la pata: gastó sus ganancias en una fiesta. Algamish le dijo: te comiste lo que tu plata iba a ganar.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "alerta_ping", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "babilonia_vidrio_roto", "enProgreso": 0.40, "volumenDb": -6 },
+        { "nombre": "latido_grave", "enProgreso": 0.62, "volumenDb": -6 },
+        { "nombre": "babilonia_gong_oro", "enProgreso": 0.80, "volumenDb": -6 },
+        { "nombre": "impacto_suave", "enProgreso": 0.92, "volumenDb": -7 }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "texto": "Desde entonces reinvirtió cada ganancia y llegó el interés compuesto: su plata generaba plata, y esa plata generaba más.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "babilonia_gong_oro", "enSeg": 0.04, "volumenDb": -5 },
+        { "nombre": "babilonia_monedas_bolsa", "enProgreso": 0.22, "volumenDb": -5 },
+        { "nombre": "babilonia_monedas_bolsa", "enProgreso": 0.42, "volumenDb": -5 },
+        { "nombre": "babilonia_cofre_tesoro", "enProgreso": 0.62, "volumenDb": -5 },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.80, "volumenDb": -6 },
+        { "nombre": "babilonia_fanfarria_oro", "enProgreso": 0.92, "volumenDb": -6 }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "texto": "Pasaron los años, y Algamish le confió sus tierras. Aquel oficinista pobre terminó siendo el hombre más rico de Babilonia.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "babilonia_viento_arena", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "babilonia_gong_oro", "enProgreso": 0.58, "volumenDb": -6 },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.86, "volumenDb": -7 }
+      ]
+    },
+    {
+      "id": "beat_18",
+      "texto": "Ya puedes empezar hoy: apenas cobres, págate a ti primero el diez por ciento e invierte solo con quien sabe. ¿Cuánto te pagaste este mes? Cuéntalo abajo.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        { "nombre": "babilonia_gong_oro", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "babilonia_monedas_bolsa", "enProgreso": 0.30, "volumenDb": -6 },
+        { "nombre": "babilonia_fanfarria_oro", "enProgreso": 0.55, "volumenDb": -6 },
+        { "nombre": "cierre_feliz", "enProgreso": 0.94, "volumenDb": -8 }
+      ]
+    }
+  ]
+}

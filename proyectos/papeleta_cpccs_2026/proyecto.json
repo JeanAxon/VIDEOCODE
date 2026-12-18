@@ -1,0 +1,159 @@
+{
+  "id": "papeleta_cpccs_2026",
+  "titulo": "Papeleta Naranja CPCCS 2026 — ¿Por qué solo hay una candidata?",
+  "descripcion": "Video explicativo vertical (720×1280, 30 fps, ~150 s) sobre por qué la papeleta naranja de Pueblos y Nacionalidades del CPCCS tiene una sola candidata, quién es Martha Susana Toapanta Cuascota y qué establece el art. 147 del Código de la Democracia.",
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "duracionSeg": 148.0,
+  "estado": "activo",
+  "carpetaMemes": "memes/",
+  "beats": [
+    {
+      "id": "beat_01",
+      "archivo": "beats/beat_01.js",
+      "duracionSeg": 6.1,
+      "titulo": "Gancho: Una Sola Foto en la Papeleta Naranja"
+    },
+    {
+      "id": "beat_02",
+      "archivo": "beats/beat_02.js",
+      "duracionSeg": 6.1,
+      "titulo": "Reacción Viral: Sospecha de Trampa"
+    },
+    {
+      "id": "beat_03",
+      "archivo": "beats/beat_03.js",
+      "duracionSeg": 6.1,
+      "titulo": "Ola de Memes y Votos Nulos"
+    },
+    {
+      "id": "beat_04",
+      "archivo": "beats/beat_04.js",
+      "duracionSeg": 6.1,
+      "titulo": "Ni Error de Imprenta ni Manipulación"
+    },
+    {
+      "id": "beat_05",
+      "archivo": "beats/beat_05.js",
+      "duracionSeg": 6.1,
+      "titulo": "Qué Representa la Papeleta Naranja"
+    },
+    {
+      "id": "beat_06",
+      "archivo": "beats/beat_06.js",
+      "duracionSeg": 6.1,
+      "titulo": "40 Postulantes Inscritos al Inicio"
+    },
+    {
+      "id": "beat_07",
+      "archivo": "beats/beat_07.js",
+      "duracionSeg": 6.1,
+      "titulo": "Filtro CNE: 39 Descalificados"
+    },
+    {
+      "id": "beat_08",
+      "archivo": "beats/beat_08.js",
+      "duracionSeg": 6.1,
+      "titulo": "Requisitos que Fallaron en el Filtro"
+    },
+    {
+      "id": "beat_09",
+      "archivo": "beats/beat_09.js",
+      "duracionSeg": 6.1,
+      "titulo": "El TCE Ratificó las Descalificaciones"
+    },
+    {
+      "id": "beat_10",
+      "archivo": "beats/beat_10.js",
+      "duracionSeg": 6.1,
+      "titulo": "Los 65 Calificados del CPCCS (38 / 26 / 1)"
+    },
+    {
+      "id": "beat_11",
+      "archivo": "beats/beat_11.js",
+      "duracionSeg": 6.1,
+      "titulo": "Quién es Martha Susana Toapanta Cuascota"
+    },
+    {
+      "id": "beat_12",
+      "archivo": "beats/beat_12.js",
+      "duracionSeg": 6.1,
+      "titulo": "Identidad y Casillero Único P1"
+    },
+    {
+      "id": "beat_13",
+      "archivo": "beats/beat_13.js",
+      "duracionSeg": 6.1,
+      "titulo": "Formación Académica: UCE e IAEN"
+    },
+    {
+      "id": "beat_14",
+      "archivo": "beats/beat_14.js",
+      "duracionSeg": 6.1,
+      "titulo": "Trayectoria y Postulación a Título Personal"
+    },
+    {
+      "id": "beat_15",
+      "archivo": "beats/beat_15.js",
+      "duracionSeg": 6.1,
+      "titulo": "Artículo 147 del Código de la Democracia"
+    },
+    {
+      "id": "beat_16",
+      "archivo": "beats/beat_16.js",
+      "duracionSeg": 6.1,
+      "titulo": "Diferencia entre Voto en Blanco y Nulo"
+    },
+    {
+      "id": "beat_17",
+      "archivo": "beats/beat_17.js",
+      "duracionSeg": 6.1,
+      "titulo": "Escenario A: Si Ganan los Nulos"
+    },
+    {
+      "id": "beat_18",
+      "archivo": "beats/beat_18.js",
+      "duracionSeg": 6.1,
+      "titulo": "Anulación Puntual de Esta Dignidad"
+    },
+    {
+      "id": "beat_19",
+      "archivo": "beats/beat_19.js",
+      "duracionSeg": 6.1,
+      "titulo": "Escenario B: Si Ganan los Válidos"
+    },
+    {
+      "id": "beat_20",
+      "archivo": "beats/beat_20.js",
+      "duracionSeg": 6.1,
+      "titulo": "La Pregunta del Suplente"
+    },
+    {
+      "id": "beat_21",
+      "archivo": "beats/beat_21.js",
+      "duracionSeg": 6.1,
+      "titulo": "Suplente desde Listas de Hombres y Mujeres"
+    },
+    {
+      "id": "beat_22",
+      "archivo": "beats/beat_22.js",
+      "duracionSeg": 6.1,
+      "titulo": "Desinformación y Contexto Electoral"
+    },
+    {
+      "id": "beat_23",
+      "archivo": "beats/beat_23.js",
+      "duracionSeg": 6.1,
+      "titulo": "Resumen en 3 Claves"
+    },
+    {
+      "id": "beat_24",
+      "archivo": "beats/beat_24.js",
+      "duracionSeg": 6.1,
+      "titulo": "Cierre: Si Votaste Nulo, Ya Sabes Qué Pasa"
+    }
+  ]
+}

@@ -1,0 +1,319 @@
+<template>
+  <link rel="stylesheet" href="utileria/estilos_base.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      color: var(--color-texto);
+      font-family: var(--fuente-cuerpo);
+      overflow: hidden;
+    }
+
+    .b14-escena {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .b14-titular {
+      font-family: var(--fuente-titular);
+      font-weight: 900;
+      font-size: 42px;
+      line-height: 1.05;
+      color: var(--color-texto);
+      text-transform: uppercase;
+      text-align: center;
+      width: 100%;
+    }
+
+    .b14-titular-num {
+      color: var(--color-ecuador);
+    }
+
+    /* Escenario central compartido: Multitud con "?" -> Diagrama centro-radios Gobernador */
+    .b14-escenario {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      min-height: 360px;
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 2.5px solid var(--color-institucional);
+      overflow: hidden;
+    }
+
+    /* Fase 1: Multitud de ciudadanos con "?" */
+    .b14-multitud {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 16px 14px 18px;
+      gap: 8px;
+    }
+
+    .b14-pregunta-top {
+      position: absolute;
+      top: 16px;
+      left: 20px;
+      right: 20px;
+      text-align: center;
+      font-family: var(--fuente-titular);
+      font-weight: 900;
+      font-size: 30px;
+      color: var(--color-ecuador);
+      text-transform: uppercase;
+    }
+
+    .b14-fila-ciudadanos {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .b14-ciudadano-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 78px;
+    }
+
+    .b14-signo {
+      font-family: var(--fuente-titular);
+      font-weight: 900;
+      font-size: 32px;
+      line-height: 1;
+      color: var(--color-ecuador);
+      text-shadow: 0 4px 12px rgba(250, 204, 21, 0.4);
+    }
+
+    .b14-ciudadano-svg {
+      width: 74px;
+      height: 110px;
+    }
+
+    .b14-ciudadano-svg svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Fase 2: Diagrama centro-radios con Gobernador al centro */
+    .b14-diagrama {
+      position: absolute;
+      inset: 0;
+    }
+
+    .b14-lineas-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .b14-gobernador-centro {
+      position: absolute;
+      left: 205px;
+      top: 76px;
+      width: 150px;
+      height: 222px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 3px solid var(--color-ecuador);
+      box-shadow: 0 0 28px rgba(250, 204, 21, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+    }
+
+    .b14-gobernador-centro svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .b14-nodo-radio {
+      position: absolute;
+      width: 170px;
+      padding: 12px 10px;
+      border-radius: 12px;
+      background: rgba(19, 31, 56, 0.96);
+      border: 2.5px solid var(--color-institucional);
+      font-family: var(--fuente-titular);
+      font-weight: 900;
+      font-size: 24px;
+      line-height: 1.05;
+      color: var(--color-texto);
+      text-transform: uppercase;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(2, 6, 23, 0.6);
+    }
+
+    .b14-nodo-1 { left: 16px; top: 22px; }
+    .b14-nodo-2 { right: 16px; top: 22px; }
+    .b14-nodo-3 { left: 16px; bottom: 24px; }
+    .b14-nodo-4 { right: 16px; bottom: 24px; }
+
+    /* Rótulo inferior >= 26px */
+    .b14-rotulo-fiscaliza {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(127, 29, 29, 0.94);
+      border: 3px solid var(--color-alerta);
+      font-family: var(--fuente-titular);
+      font-weight: 900;
+      font-size: 28px;
+      letter-spacing: 0.03em;
+      color: var(--color-ecuador);
+      text-transform: uppercase;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(239, 68, 68, 0.3);
+    }
+  </style>
+
+  <div id="root" data-composition-id="beat_14" data-width="720" data-height="1280">
+    <div class="fondo-tema tema-cargos"></div>
+    <div class="vineta"></div>
+
+    <div class="zona-segura-v2">
+      <div id="b14-hud" style="width: 100%;"></div>
+
+      <div id="b14-escena" class="b14-escena clip" data-start="0" data-duration="10.166667">
+        <div id="b14-titular" class="b14-titular">
+          <span class="b14-titular-num">8.</span> GOBERNADOR
+        </div>
+
+        <div id="b14-escenario" class="b14-escenario">
+          <!-- Multitud de ciudadanos con "?" -->
+          <div id="b14-multitud" class="b14-multitud">
+            <div id="b14-pregunta-top" class="b14-pregunta-top">¿QUIÉN COORDINA?</div>
+            <div id="b14-fila-1" class="b14-fila-ciudadanos"></div>
+            <div id="b14-fila-2" class="b14-fila-ciudadanos"></div>
+          </div>
+
+          <!-- Diagrama centro-radios con Gobernador -->
+          <div id="b14-diagrama" class="b14-diagrama">
+            <svg class="b14-lineas-svg" viewBox="0 0 560 360" fill="none">
+              <line id="b14-linea-1" x1="280" y1="180" x2="100" y2="54" stroke="#FACC15" stroke-width="5" stroke-linecap="round" />
+              <line id="b14-linea-2" x1="280" y1="180" x2="460" y2="54" stroke="#FACC15" stroke-width="5" stroke-linecap="round" />
+              <line id="b14-linea-3" x1="280" y1="180" x2="100" y2="306" stroke="#38BDF8" stroke-width="5" stroke-linecap="round" />
+              <line id="b14-linea-4" x1="280" y1="180" x2="460" y2="306" stroke="#38BDF8" stroke-width="5" stroke-linecap="round" />
+            </svg>
+
+            <div id="b14-gobernador-centro" class="b14-gobernador-centro"></div>
+
+            <div id="b14-nodo-1" class="b14-nodo-radio b14-nodo-1">HOSPITAL</div>
+            <div id="b14-nodo-2" class="b14-nodo-radio b14-nodo-2">POLICÍA</div>
+            <div id="b14-nodo-3" class="b14-nodo-radio b14-nodo-3">ESCUELAS</div>
+            <div id="b14-nodo-4" class="b14-nodo-radio b14-nodo-4">VÍAS</div>
+          </div>
+        </div>
+
+        <div id="b14-rotulo" class="b14-rotulo-fiscaliza">CASI NADIE LO FISCALIZA</div>
+      </div>
+    </div>
+
+    <div id="b14-subtitulos" class="zona-subtitulos clip" data-start="0" data-duration="10.166667"></div>
+  </div>
+
+  <script src="utileria/anclas.js"></script>
+  <script src="utileria/personajes.js"></script>
+  <script src="utileria/escenas.js"></script>
+  <script src="utileria/componentes.js"></script>
+  <script>
+    (function () {
+      const U = window.UtilEditorial;
+      const ancla = (window.ANCLAS && window.ANCLAS['beat_14']) || {};
+      const D = U.obtenerDuracionBeat('beat_14', ancla.duracion || 10.166667);
+      const tClick = (ancla.sfx && ancla.sfx[0] && typeof ancla.sfx[0].t === 'number') ? ancla.sfx[0].t : 0.06;
+      const tPop = (ancla.sfx && ancla.sfx[1] && typeof ancla.sfx[1].t === 'number') ? ancla.sfx[1].t : 3.5;
+
+      const tl = gsap.timeline({ paused: true });
+
+      // Construir multitud de 12 ciudadanos (2 filas de 6) con "?" sobre sus cabezas
+      const colores = ['#38BDF8', '#22C55E', '#FACC15', '#94A3B8', '#F472B6', '#FB923C'];
+      const f1 = document.getElementById('b14-fila-1');
+      const f2 = document.getElementById('b14-fila-2');
+      for (let i = 0; i < 12; i++) {
+        const item = document.createElement('div');
+        item.className = 'b14-ciudadano-item';
+        item.id = 'b14-ciu-' + i;
+        item.innerHTML =
+          '<div class="b14-signo" id="b14-q-' + i + '">?</div>' +
+          '<div class="b14-ciudadano-svg">' + window.PERSONAJES.ciudadano(colores[i % colores.length]) + '</div>';
+        (i < 6 ? f1 : f2).appendChild(item);
+      }
+
+      document.getElementById('b14-gobernador-centro').innerHTML = window.PERSONAJES.gobernador();
+
+      // HUD CARGO 8/10 y Subtítulos
+      U.hudCargos(tl, '#b14-hud', 8, 0);
+      U.subtitulos(tl, '#b14-subtitulos', 'beat_14');
+
+      // Transición de entrada (zoom)
+      U.transicionEntrada(tl, '#b14-escena', 'zoom', 0);
+
+      // Preparar líneas centro-radios para dibujo progresivo (estado inmediato en frame 0)
+      const lineas = ['#b14-linea-1', '#b14-linea-2', '#b14-linea-3', '#b14-linea-4'];
+      lineas.forEach((sel) => {
+        gsap.set(sel, { strokeDasharray: 240, strokeDashoffset: 240 });
+      });
+      gsap.set('#b14-diagrama', { opacity: 0 });
+      gsap.set('#b14-gobernador-centro', { scale: 0.6, opacity: 0 });
+      ['#b14-nodo-1', '#b14-nodo-2', '#b14-nodo-3', '#b14-nodo-4'].forEach((sel) => {
+        gsap.set(sel, { scale: 0.75, opacity: 0 });
+      });
+      gsap.set('#b14-rotulo', { opacity: 0.25, y: 14 });
+
+      // 0.06s - 3.4s: Multitud de ciudadanos con "?" pulsando
+      U.golpe(tl, '#b14-pregunta-top', tClick, 5);
+      for (let i = 0; i < 12; i++) {
+        const retardo = 0.15 + (i % 6) * 0.14;
+        tl.to('#b14-q-' + i, { y: -8, scale: 1.18, duration: 0.55, ease: 'sine.inOut' }, retardo);
+        tl.to('#b14-q-' + i, { y: 0, scale: 1, duration: 0.55, ease: 'sine.inOut' }, retardo + 0.65);
+      }
+      U.empujeCamara(tl, '#b14-multitud', 0.2, tPop - 0.1, 1, 1.05, '50% 55%');
+
+      // 3.5s (pop_titulo): Aparece el Gobernador y dibuja líneas del diagrama centro-radios
+      U.golpe(tl, '#b14-escena', tPop, 8);
+      tl.to('#b14-multitud', { opacity: 0.14, scale: 0.94, duration: 0.4, ease: 'power2.out' }, tPop);
+      tl.fromTo('#b14-diagrama', { opacity: 0 }, { opacity: 1, duration: 0.25 }, tPop);
+      tl.fromTo('#b14-gobernador-centro', { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: 'back.out(1.6)' }, tPop + 0.08);
+
+      // Líneas y 4 nodos radiales dibujándose progresivamente
+      lineas.forEach((sel, idx) => {
+        const tL = tPop + 0.38 + idx * 0.28;
+        tl.fromTo(sel, { strokeDashoffset: 240 }, { strokeDashoffset: 0, duration: 0.42, ease: 'power2.out' }, tL);
+        tl.fromTo('#b14-nodo-' + (idx + 1), { scale: 0.75, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.34, ease: 'back.out(1.7)' }, tL + 0.16);
+      });
+
+      // Rótulo "CASI NADIE LO FISCALIZA" entra fuerte en el tramo final (~6.4s)
+      const tRotulo = Math.min(D - 1.8, 6.4);
+      tl.to('#b14-rotulo', { opacity: 1, y: 0, scale: 1.03, duration: 0.36, ease: 'back.out(1.7)' }, tRotulo);
+      tl.to('#b14-rotulo', { scale: 1, duration: 0.24, ease: 'power2.out' }, tRotulo + 0.36);
+
+      U.empujeCamara(tl, '#b14-diagrama', tPop + 0.5, D - 0.35, 1, 1.045, '50% 50%');
+
+      // Transición de salida (deslizar-der)
+      const tSalida = Math.max(0.6, D - 0.32);
+      U.transicionSalida(tl, '#b14-escena', 'deslizar-der', tSalida);
+      tl.to('#b14-hud', { opacity: 0, duration: 0.24, ease: 'power2.in' }, tSalida);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['beat_14'] = tl;
+    })();
+  </script>
+</template>

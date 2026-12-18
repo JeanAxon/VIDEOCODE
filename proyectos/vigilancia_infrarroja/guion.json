@@ -1,0 +1,311 @@
+{
+  "voz": {
+    "motor": "qwen3tts",
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal"
+  },
+  "musica": {
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -11,
+    "fadeInSeg": 0.4,
+    "fadeOutSeg": 1.2,
+    "ducking": {
+      "threshold": 0.05,
+      "ratio": 2.5,
+      "attack": 25,
+      "release": 240
+    }
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "texto": "Si atornillas una cámara sobre la entrada de tu negocio y pasas el cable por el muro hasta un monitor, ya tienes vigilancia en vivo.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "duracionMinSeg": 3.5,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "apriete_tuerca", "enProgreso": 0.28, "volumenDb": -7 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.56, "volumenDb": -9 },
+        { "nombre": "click_ui", "enProgreso": 0.82, "volumenDb": -10 }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "texto": "El problema es que esa pantalla solo muestra el presente. Si apartas la vista un minuto, todo lo que pasó desaparece para siempre.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "duracionMinSeg": 3.5,
+      "sfx": [
+        { "nombre": "whoosh_entrada", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "click_ui", "enProgreso": 0.32, "volumenDb": -10 },
+        { "nombre": "glitch_error", "enProgreso": 0.58, "volumenDb": -8 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.84, "volumenDb": -10 }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "texto": "Así que conectas el cable a una caja con disco duro interno que archiva cada segundo para revisarlo después. Esa es la grabadora, el NVR.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "duracionMinSeg": 3.5,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "encaje_pvc", "enProgreso": 0.30, "volumenDb": -7 },
+        { "nombre": "odometro_rodar", "enProgreso": 0.60, "volumenDb": -9 },
+        { "nombre": "click_ui", "enProgreso": 0.86, "volumenDb": -10 }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "texto": "Pero un intruso no entra por la puerta principal. Rodea el local y se cuela por el callejón trasero donde tu lente no alcanza. Eso es un punto ciego.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "duracionMinSeg": 3.5,
+      "sfx": [
+        { "nombre": "whoosh_corto", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "alerta_ping", "enProgreso": 0.38, "volumenDb": -8 },
+        { "nombre": "latido_grave", "enProgreso": 0.66, "volumenDb": -8 },
+        { "nombre": "click_ui", "enProgreso": 0.88, "volumenDb": -10 }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "texto": "La solución es rodear el edificio con cuatro cámaras en las esquinas, cruzando sus campos de visión para que ninguna pared quede desprotegida.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "duracionMinSeg": 3.5,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "click_ui", "enProgreso": 0.28, "volumenDb": -9 },
+        { "nombre": "click_ui", "enProgreso": 0.56, "volumenDb": -9 },
+        { "nombre": "sello_llenado", "enProgreso": 0.82, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "texto": "Aun así, las cámaras son mudas. Cuando revisas la grabación a la mañana siguiente, el robo ya ocurrió hace horas.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "duracionMinSeg": 3.5,
+      "sfx": [
+        { "nombre": "whoosh_entrada", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "tictac_reloj", "enProgreso": 0.34, "volumenDb": -8 },
+        { "nombre": "click_ui", "enProgreso": 0.62, "volumenDb": -10 },
+        { "nombre": "impacto_suave", "enProgreso": 0.86, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "texto": "Para enterarte al instante, colocas un imán en la hoja de la puerta y, justo frente a él en el marco, dos láminas metálicas dentro de una cápsula.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "duracionMinSeg": 3.5,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.24, "volumenDb": -9 },
+        { "nombre": "clank_metal", "enProgreso": 0.44, "volumenDb": -7 },
+        { "nombre": "encaje_pvc", "enProgreso": 0.68, "volumenDb": -8 },
+        { "nombre": "click_ui", "enProgreso": 0.88, "volumenDb": -10 }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "texto": "Mientras está cerrada, el imán las mantiene unidas. Si alguien fuerza la puerta, el imán se aleja, las láminas se abren, se corta el circuito y estalla la sirena. Es el sensor magnético.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "duracionMinSeg": 3.5,
+      "sfx": [
+        { "nombre": "whoosh_corto", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "clank_metal", "enProgreso": 0.26, "volumenDb": -7 },
+        { "nombre": "click_ui", "enProgreso": 0.48, "volumenDb": -9 },
+        { "nombre": "alerta_ping", "enProgreso": 0.68, "volumenDb": -5 },
+        { "nombre": "impacto_suave", "enProgreso": 0.88, "volumenDb": -7 }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "texto": "Pero el intruso es listo: ni siquiera toca la puerta. Rompe el vidrio de la ventana lateral y salta directo al interior.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "duracionMinSeg": 3.5,
+      "sfx": [
+        { "nombre": "whoosh_entrada", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "tictac_reloj", "enProgreso": 0.24, "volumenDb": -9 },
+        { "nombre": "hielo_crujir", "enProgreso": 0.46, "volumenDb": -5 },
+        { "nombre": "impacto_suave", "enProgreso": 0.72, "volumenDb": -6 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.90, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "texto": "¿Cómo lo atrapas? En la esquina alta del local montas una cajita blanca con una cúpula de plástico dividida en decenas de facetas.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "duracionMinSeg": 3.5,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.24, "volumenDb": -9 },
+        { "nombre": "encaje_pvc", "enProgreso": 0.48, "volumenDb": -7 },
+        { "nombre": "click_ui", "enProgreso": 0.70, "volumenDb": -9 },
+        { "nombre": "alerta_ping", "enProgreso": 0.88, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "texto": "Cada cuadrito vigila una franja distinta del salón. Cuando un cuerpo tibio cruza de una franja a otra, el cambio de calor dispara la alarma. Ese es el sensor de movimiento.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "duracionMinSeg": 3.5,
+      "sfx": [
+        { "nombre": "whoosh_corto", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "click_ui", "enProgreso": 0.24, "volumenDb": -9 },
+        { "nombre": "click_ui", "enProgreso": 0.44, "volumenDb": -9 },
+        { "nombre": "alerta_ping", "enProgreso": 0.64, "volumenDb": -6 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.86, "volumenDb": -7 }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "texto": "Ahora sí tu negocio se cuida solo... hasta que cae una tormenta y se corta la electricidad de toda la cuadra. Cámaras y grabadora mueren al instante.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "duracionMinSeg": 3.5,
+      "sfx": [
+        { "nombre": "latido_grave", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "aire_ventilacion", "enProgreso": 0.18, "volumenDb": -9 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.34, "volumenDb": -9 },
+        { "nombre": "glitch_error", "enProgreso": 0.50, "volumenDb": -6 },
+        { "nombre": "impacto_suave", "enProgreso": 0.66, "volumenDb": -8 },
+        { "nombre": "succion_vacio", "enProgreso": 0.80, "volumenDb": -7 },
+        { "nombre": "click_ui", "enProgreso": 0.92, "volumenDb": -10 }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "texto": "Entonces enchufas todo a una torre con batería interna que se recarga de día y entra en milisegundos durante un apagón. Ese es el respaldo UPS.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "duracionMinSeg": 3.5,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.18, "volumenDb": -8 },
+        { "nombre": "puerta_boveda", "enProgreso": 0.34, "volumenDb": -8 },
+        { "nombre": "click_ui", "enProgreso": 0.50, "volumenDb": -9 },
+        { "nombre": "alerta_ping", "enProgreso": 0.66, "volumenDb": -8 },
+        { "nombre": "sello_llenado", "enProgreso": 0.80, "volumenDb": -7 },
+        { "nombre": "click_ui", "enProgreso": 0.92, "volumenDb": -10 }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "texto": "El sistema sigue encendido, pero al caer la noche el monitor se vuelve un cuadro negro. Sin fotones rebotando, ninguna lente puede ver.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "duracionMinSeg": 3.5,
+      "sfx": [
+        { "nombre": "whoosh_entrada", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "tictac_reloj", "enProgreso": 0.20, "volumenDb": -9 },
+        { "nombre": "click_ui", "enProgreso": 0.36, "volumenDb": -10 },
+        { "nombre": "latido_grave", "enProgreso": 0.54, "volumenDb": -7 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.70, "volumenDb": -9 },
+        { "nombre": "glitch_error", "enProgreso": 0.84, "volumenDb": -9 },
+        { "nombre": "click_ui", "enProgreso": 0.94, "volumenDb": -10 }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "texto": "Por eso rodeas el lente con esos pequeños foquitos rojos. Emiten luz infrarroja casi invisible para el ojo humano, pero que ilumina la calle como si fuera mediodía para el sensor.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "duracionMinSeg": 3.5,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "click_ui", "enProgreso": 0.18, "volumenDb": -9 },
+        { "nombre": "alerta_ping", "enProgreso": 0.34, "volumenDb": -7 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.50, "volumenDb": -8 },
+        { "nombre": "odometro_rodar", "enProgreso": 0.64, "volumenDb": -9 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.78, "volumenDb": -6 },
+        { "nombre": "sello_llenado", "enProgreso": 0.92, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "texto": "Pero hay un truco: durante el día el sol inunda todo de infrarrojos y engaña al sensor, tiñendo los tonos oscuros y rojos de un rosa falso.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "duracionMinSeg": 3.5,
+      "sfx": [
+        { "nombre": "whoosh_corto", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "click_ui", "enProgreso": 0.20, "volumenDb": -9 },
+        { "nombre": "alerta_ping", "enProgreso": 0.38, "volumenDb": -8 },
+        { "nombre": "glitch_error", "enProgreso": 0.56, "volumenDb": -7 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.72, "volumenDb": -9 },
+        { "nombre": "impacto_suave", "enProgreso": 0.84, "volumenDb": -8 },
+        { "nombre": "click_ui", "enProgreso": 0.94, "volumenDb": -10 }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "texto": "Para resolverlo, justo detrás del lente vive un pequeño cristal motorizado. De día bloquea el infrarrojo para dar colores reales, y de noche se aparta para dejarlo pasar.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "duracionMinSeg": 3.5,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.18, "volumenDb": -8 },
+        { "nombre": "encaje_pvc", "enProgreso": 0.36, "volumenDb": -7 },
+        { "nombre": "click_ui", "enProgreso": 0.52, "volumenDb": -9 },
+        { "nombre": "solari_flip", "enProgreso": 0.68, "volumenDb": -6 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.82, "volumenDb": -9 },
+        { "nombre": "click_ui", "enProgreso": 0.93, "volumenDb": -10 }
+      ]
+    },
+    {
+      "id": "beat_18",
+      "texto": "Ese es el famoso filtro infrarrojo, y por eso escuchas un pequeño clic mecánico cuando oscurece y la pantalla cambia a blanco y negro.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "duracionMinSeg": 3.5,
+      "sfx": [
+        { "nombre": "click_ui", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.20, "volumenDb": -9 },
+        { "nombre": "clank_metal", "enProgreso": 0.40, "volumenDb": -5 },
+        { "nombre": "solari_flip", "enProgreso": 0.56, "volumenDb": -7 },
+        { "nombre": "alerta_ping", "enProgreso": 0.72, "volumenDb": -8 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.84, "volumenDb": -8 },
+        { "nombre": "click_ui", "enProgreso": 0.94, "volumenDb": -10 }
+      ]
+    },
+    {
+      "id": "beat_19",
+      "texto": "Y un último secreto: si de noche tu cámara solo muestra una mancha blanca cegadora, jamás la apuntes a través de una ventana. Los infrarrojos rebotan en el vidrio y la deslumbran. Móntala afuera.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "duracionMinSeg": 3.5,
+      "sfx": [
+        { "nombre": "alerta_ping", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.45, "volumenDb": -6 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.70, "volumenDb": -8 },
+        { "nombre": "sello_goma", "enProgreso": 0.88, "volumenDb": -6 }
+      ]
+    },
+    {
+      "id": "beat_20",
+      "texto": "¡Felicidades! Pero recuerda cada pieza: cámaras, grabadora, sensores, batería y filtro nocturno. Con esto ya puedes armar desde cero un sistema de seguridad profesional.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "duracionMinSeg": 3.5,
+      "sfx": [
+        { "nombre": "whoosh_entrada", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "confeti_pop", "enProgreso": 0.56, "volumenDb": -6 },
+        { "nombre": "cierre_feliz", "enProgreso": 0.84, "volumenDb": -5 }
+      ]
+    }
+  ]
+}

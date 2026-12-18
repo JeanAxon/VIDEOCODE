@@ -1,0 +1,231 @@
+{
+  "estilo": "hibrido",
+  "voz": {
+    "motor": "qwen3tts",
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "perfil": "narrador_principal",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "velocidadVoz": 1.1,
+    "sintetizarPorFrase": true,
+    "pausaEntreFrasesSeg": 0.18,
+    "nivelarRitmoPorBeat": true,
+    "wpmObjetivoBeat": 192,
+    "velocidadMaxBeat": 1.12
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -8,
+    "fadeInSeg": 0.35,
+    "fadeOutSeg": 0.55,
+    "ducking": {
+      "threshold": 0.03,
+      "ratio": 4.8,
+      "attack": 15,
+      "release": 240
+    }
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "YA TIENES UNA CASA",
+      "texto": "Si levantas cuatro paredes de ladrillo y les pones una losa de concreto encima, ya tienes una casa.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "whoosh_corto", "enSeg": 0.04, "volumenDb": -8, "clase": "movimiento", "pan": 0.0 },
+        { "nombre": "cimientos_subir", "enSeg": 0.55, "volumenDb": -4, "clase": "impacto", "pan": 0.0 },
+        { "nombre": "pop_titulo", "enSeg": 0.62, "volumenDb": -6, "clase": "titulo", "pan": 0.15 },
+        { "nombre": "impacto_suave", "enProgreso": 0.80, "volumenDb": -7, "clase": "impacto", "pan": -0.15 }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "SE ABRE COMO CARTAS",
+      "texto": "Pero al primer temblor fuerte, los muros sueltos se abren como cartas y el techo cae entero.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "latido_grave", "enSeg": 0.04, "volumenDb": -5, "clase": "impacto", "pan": 0.0 },
+        { "nombre": "alerta_ping", "enProgreso": 0.28, "volumenDb": -7, "clase": "ui", "pan": -0.25 },
+        { "nombre": "hielo_crujir", "enProgreso": 0.52, "volumenDb": -5, "clase": "impacto", "pan": 0.2 },
+        { "nombre": "impacto_suave", "enProgreso": 0.82, "volumenDb": -6, "clase": "impacto", "pan": 0.0 }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "ESQUELETO DE ACERO",
+      "texto": "Entonces amarras las esquinas con columnas y vigas de acero, y las llenas de concreto para hacer un esqueleto rígido.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "whoosh_entrada", "enSeg": 0.04, "volumenDb": -8, "clase": "movimiento", "pan": -0.3 },
+        { "nombre": "clank_metal", "enProgreso": 0.24, "volumenDb": -6, "clase": "metal", "pan": -0.2 },
+        { "nombre": "apriete_tuerca", "enProgreso": 0.44, "volumenDb": -6, "clase": "metal", "pan": 0.2 },
+        { "nombre": "clank_metal", "enProgreso": 0.62, "volumenDb": -6, "clase": "metal", "pan": 0.0 },
+        { "nombre": "sello_llenado", "enProgreso": 0.82, "volumenDb": -6, "clase": "impacto", "pan": 0.0 }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "TUBO EN LA COLUMNA",
+      "texto": "Pero para no picar los muros después, metes el tubo de drenaje por dentro de la columna.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "whoosh_corto", "enSeg": 0.04, "volumenDb": -8, "clase": "movimiento", "pan": 0.2 },
+        { "nombre": "puerta_metal_abrir", "enProgreso": 0.30, "volumenDb": -7, "clase": "metal", "pan": -0.35 },
+        { "nombre": "encaje_pvc", "enProgreso": 0.58, "volumenDb": -5, "clase": "impacto", "pan": 0.0 },
+        { "nombre": "alerta_ping", "enProgreso": 0.82, "volumenDb": -7, "clase": "ui", "pan": 0.25 }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "QUIEBRE EN SISMO",
+      "texto": "Al meter ese plástico de cuatro pulgadas le robas el núcleo resistente, cortas el acero y creas una línea perfecta para que se parta en un sismo.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "click_ui", "enSeg": 0.04, "volumenDb": -7, "clase": "ui", "pan": -0.25 },
+        { "nombre": "tachon_marcador", "enProgreso": 0.22, "volumenDb": -6, "clase": "ui", "pan": 0.2 },
+        { "nombre": "rasgado_ticket", "enProgreso": 0.44, "volumenDb": -5, "clase": "impacto", "pan": -0.15 },
+        { "nombre": "latido_grave", "enProgreso": 0.65, "volumenDb": -5, "clase": "impacto", "pan": 0.0 },
+        { "nombre": "hielo_crujir", "enProgreso": 0.78, "volumenDb": -4, "clase": "impacto", "pan": 0.15 },
+        { "nombre": "glitch_error", "enProgreso": 0.90, "volumenDb": -7, "clase": "ui", "pan": 0.0 }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "DUCTO APARTE",
+      "texto": "Entonces sacas el tubo de la columna y lo bajas por un ducto aparte, sin tocar jamás el acero.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "succion_vacio", "enSeg": 0.04, "volumenDb": -7, "clase": "movimiento", "pan": -0.2 },
+        { "nombre": "clank_metal", "enProgreso": 0.28, "volumenDb": -6, "clase": "metal", "pan": 0.0 },
+        { "nombre": "sello_goma", "enProgreso": 0.54, "volumenDb": -6, "clase": "impacto", "pan": 0.3 },
+        { "nombre": "encaje_pvc", "enProgreso": 0.72, "volumenDb": -6, "clase": "impacto", "pan": -0.3 },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.88, "volumenDb": -8, "clase": "ui", "pan": 0.25 }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "AGUA DE MÁS",
+      "texto": "Pero al vaciar el concreto entre tanto acero, le echas agua de más para que corra rápido y cueste menos trabajo.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "whoosh_entrada", "enSeg": 0.04, "volumenDb": -8, "clase": "movimiento", "pan": 0.25 },
+        { "nombre": "agua_chorro", "enProgreso": 0.35, "volumenDb": -5, "clase": "liquido", "pan": -0.1 },
+        { "nombre": "rebote_agua", "enProgreso": 0.60, "volumenDb": -6, "clase": "liquido", "pan": 0.15 },
+        { "nombre": "burbujas_gas", "enProgreso": 0.76, "volumenDb": -7, "clase": "liquido", "pan": 0.0 },
+        { "nombre": "alerta_ping", "enProgreso": 0.90, "volumenDb": -7, "clase": "ui", "pan": -0.2 }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "COMO UNA ESPONJA",
+      "texto": "El cemento solo usa una medida exacta de agua; todo el sobrante se evapora y deja millones de túneles microscópicos por dentro, como una esponja.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "click_ui", "enSeg": 0.04, "volumenDb": -7, "clase": "ui", "pan": 0.0 },
+        { "nombre": "vapor_silbido", "enProgreso": 0.30, "volumenDb": -6, "clase": "liquido", "pan": -0.2 },
+        { "nombre": "aire_ventilacion", "enProgreso": 0.48, "volumenDb": -7, "clase": "movimiento", "pan": 0.2 },
+        { "nombre": "burbujas_gas", "enProgreso": 0.64, "volumenDb": -7, "clase": "liquido", "pan": -0.15 },
+        { "nombre": "pop_titulo", "enProgreso": 0.78, "volumenDb": -7, "clase": "ui", "pan": 0.25 },
+        { "nombre": "impacto_suave", "enProgreso": 0.90, "volumenDb": -7, "clase": "impacto", "pan": 0.0 }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "ÓXIDO INTERNO",
+      "texto": "Por fuera se ve gris y duro, pero por dentro entra humedad que oxida la varilla, la infla y revienta el concreto.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "whoosh_corto", "enSeg": 0.04, "volumenDb": -8, "clase": "movimiento", "pan": 0.0 },
+        { "nombre": "rebote_agua", "enProgreso": 0.26, "volumenDb": -6, "clase": "liquido", "pan": -0.2 },
+        { "nombre": "burbujas_gas", "enProgreso": 0.44, "volumenDb": -7, "clase": "liquido", "pan": 0.2 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.62, "volumenDb": -5, "clase": "impacto", "pan": 0.0 },
+        { "nombre": "hielo_crujir", "enProgreso": 0.78, "volumenDb": -4, "clase": "impacto", "pan": -0.15 },
+        { "nombre": "glitch_error", "enProgreso": 0.91, "volumenDb": -7, "clase": "ui", "pan": 0.2 }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "AGUA EXACTA",
+      "texto": "Entonces mides el agua exacta y vibras la mezcla para que quede densa, maciza y proteja el acero.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "agua_chorro", "enSeg": 0.04, "volumenDb": -7, "clase": "liquido", "pan": 0.2 },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.25, "volumenDb": -7, "clase": "ui", "pan": -0.2 },
+        { "nombre": "apriete_tuerca", "enProgreso": 0.44, "volumenDb": -6, "clase": "metal", "pan": 0.0 },
+        { "nombre": "sello_llenado", "enProgreso": 0.62, "volumenDb": -6, "clase": "impacto", "pan": 0.15 },
+        { "nombre": "sello_goma", "enProgreso": 0.78, "volumenDb": -6, "clase": "impacto", "pan": -0.15 },
+        { "nombre": "pop_titulo", "enProgreso": 0.90, "volumenDb": -6, "clase": "ui", "pan": 0.0 }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "SECARSE AL SOL",
+      "texto": "Pero al día siguiente la dejas secarse rápido bajo el sol creyendo que así endurece antes.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "whoosh_entrada", "enSeg": 0.04, "volumenDb": -7, "clase": "movimiento", "pan": -0.2 },
+        { "nombre": "aire_ventilacion", "enProgreso": 0.26, "volumenDb": -7, "clase": "movimiento", "pan": 0.25 },
+        { "nombre": "vapor_silbido", "enProgreso": 0.46, "volumenDb": -6, "clase": "liquido", "pan": -0.15 },
+        { "nombre": "tictac_reloj", "enProgreso": 0.64, "volumenDb": -7, "clase": "reloj", "pan": 0.2 },
+        { "nombre": "alerta_ping", "enProgreso": 0.80, "volumenDb": -7, "clase": "ui", "pan": 0.0 },
+        { "nombre": "vapor_silbido", "enProgreso": 0.92, "volumenDb": -7, "clase": "liquido", "pan": 0.25 }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "SOLO 55% DE FUERZA",
+      "texto": "El concreto no se seca, se hidrata; si el sol le roba el agua, la losa se encoge, se llena de grietas y jamás alcanza la resistencia por la que pagaste.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "tachon_marcador", "enSeg": 0.04, "volumenDb": -6, "clase": "ui", "pan": -0.2 },
+        { "nombre": "hielo_crujir", "enProgreso": 0.24, "volumenDb": -5, "clase": "impacto", "pan": 0.25 },
+        { "nombre": "rasgado_ticket", "enProgreso": 0.42, "volumenDb": -6, "clase": "impacto", "pan": -0.25 },
+        { "nombre": "hielo_crujir", "enProgreso": 0.58, "volumenDb": -5, "clase": "impacto", "pan": 0.15 },
+        { "nombre": "odometro_rodar", "enProgreso": 0.74, "volumenDb": -6, "clase": "ui", "pan": 0.0 },
+        { "nombre": "glitch_error", "enProgreso": 0.88, "volumenDb": -6, "clase": "ui", "pan": -0.15 }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "CURADO DE 7 DÍAS",
+      "texto": "Entonces la mantienes húmeda al menos los primeros siete días para sellar la reacción química y duplicar su durabilidad.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "whoosh_corto", "enSeg": 0.04, "volumenDb": -8, "clase": "movimiento", "pan": 0.2 },
+        { "nombre": "agua_chorro", "enProgreso": 0.26, "volumenDb": -6, "clase": "liquido", "pan": 0.0 },
+        { "nombre": "solari_flip", "enProgreso": 0.48, "volumenDb": -6, "clase": "ui", "pan": -0.2 },
+        { "nombre": "solari_flip", "enProgreso": 0.66, "volumenDb": -6, "clase": "ui", "pan": 0.2 },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.84, "volumenDb": -5, "clase": "ui", "pan": 0.0 }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "¿CUÁL VISTE YA?",
+      "texto": "Construir mal cuesta lo mismo que construir bien, pero reparar siempre cuesta el doble. Ya puedes ver por qué una casa aguanta un sismo y otra se agrieta al mes: ¿cuál de estos atajos ya viste en una obra?",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        { "nombre": "whoosh_entrada", "enSeg": 0.04, "volumenDb": -8, "clase": "movimiento", "pan": 0.0 },
+        { "nombre": "click_ui", "enProgreso": 0.42, "volumenDb": -7, "clase": "ui", "pan": -0.2 },
+        { "nombre": "cierre_feliz", "enProgreso": 0.72, "volumenDb": -6, "clase": "ui", "pan": 0.0 }
+      ]
+    }
+  ]
+}

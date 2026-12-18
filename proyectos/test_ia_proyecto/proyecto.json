@@ -1,0 +1,43 @@
+{
+  "id": "test_ia_proyecto",
+  "titulo": "Explicar por qu� el cielo es azul de forma sencilla para ni�",
+  "descripcion": "Video generado por IA via AgentMesh. Plan en PLAN_MAESTRO.md.",
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "duracionSeg": 150,
+  "estado": "produccion",
+  "motor": "papel2d",
+  "idioma": "es",
+  "paleta": {
+    "arenaPlano": "#F7ECD8",
+    "ladrilloSuave": "#FADBD5",
+    "salviaClaro": "#D7F2E3",
+    "ocreAlerta": "#FCE7B8",
+    "azulPlano": "#D6E9FF",
+    "piedraClara": "#F5EFE2",
+    "terracota": "#D93829",
+    "esmeralda": "#119E59",
+    "dorado": "#EAB308",
+    "azulFuerte": "#1D4ED8",
+    "tinta": "#161B26",
+    "blanco": "#FFFFFF"
+  },
+  "audio": {
+    "pista": "fondo_adictivo_v1",
+    "volumenDb": -12,
+    "ducking": {
+      "threshold": 0.04,
+      "ratio": 4.5,
+      "attack": 20,
+      "release": 220
+    },
+    "fadeInSeg": 0.3,
+    "fadeOutSeg": 0.45,
+    "objetivoLufs": -14,
+    "picoMaxDbtp": -1.5
+  },
+  "beats": []
+}

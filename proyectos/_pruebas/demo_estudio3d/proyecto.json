@@ -1,0 +1,12 @@
+{
+  "id": "_pruebas/demo_estudio3d",
+  "titulo": "Showcase @libreria/estudio3d",
+  "fps": 30,
+  "ancho": 720,
+  "alto": 1280,
+  "beats": [
+    { "id": "demo_parque_dia", "duracion": 3.0 },
+    { "id": "demo_noche_vfx", "duracion": 3.0 },
+    { "id": "demo_vehiculos_hongo", "duracion": 3.0 }
+  ]
+}

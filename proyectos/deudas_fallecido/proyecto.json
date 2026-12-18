@@ -1,0 +1,34 @@
+{
+  "id": "deudas_fallecido",
+  "titulo": "Si tu familiar fallece y llega una deuda del banco, ¿te toca pagarla a ti?",
+  "descripcion": "Short vertical (720x1280, 30 fps) sobre qué pasa con las deudas de un familiar fallecido: cuándo paga la herencia, cuándo te toca si firmaste como aval o titular conjunto, reglas generales en México y Estados Unidos, y 3 pasos concretos antes de pagar nada. Concepto visual EL BUZÓN (papel 2D cinético, paleta azul noche y crema sobre). Informativo, no es asesoría legal.",
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "duracionSeg": 136.5,
+  "estado": "activo",
+  "beats": [
+    { "id": "beat_01", "archivo": "beats/beat_01.js", "duracionSeg": 5.4, "titulo": "Gancho: carta del banco por $8.000" },
+    { "id": "beat_02", "archivo": "beats/beat_02.js", "duracionSeg": 6.2, "titulo": "Promesa: depende de tres cosas" },
+    { "id": "beat_03", "archivo": "beats/beat_03.js", "duracionSeg": 6.0, "titulo": "El buzón se llena de sobres rojos" },
+    { "id": "beat_04", "archivo": "beats/beat_04.js", "duracionSeg": 6.8, "titulo": "Primero paga la herencia" },
+    { "id": "beat_05", "archivo": "beats/beat_05.js", "duracionSeg": 7.0, "titulo": "Las deudas salen primero" },
+    { "id": "beat_06", "archivo": "beats/beat_06.js", "duracionSeg": 7.0, "titulo": "¿Y si la herencia no alcanza?" },
+    { "id": "beat_07", "archivo": "beats/beat_07.js", "duracionSeg": 7.0, "titulo": "Cosa 1: si no firmaste" },
+    { "id": "beat_08", "archivo": "beats/beat_08.js", "duracionSeg": 6.8, "titulo": "No se hereda automáticamente" },
+    { "id": "beat_09", "archivo": "beats/beat_09.js", "duracionSeg": 7.0, "titulo": "Cosa 2: si fuiste aval o codeudor" },
+    { "id": "beat_10", "archivo": "beats/beat_10.js", "duracionSeg": 6.8, "titulo": "Cuentas conjuntas vs usuario autorizado" },
+    { "id": "beat_11", "archivo": "beats/beat_11.js", "duracionSeg": 6.8, "titulo": "Cosa 3: aceptar la herencia" },
+    { "id": "beat_12", "archivo": "beats/beat_12.js", "duracionSeg": 6.4, "titulo": "México: beneficio de inventario" },
+    { "id": "beat_13", "archivo": "beats/beat_13.js", "duracionSeg": 7.0, "titulo": "Respondes solo hasta lo que recibes" },
+    { "id": "beat_14", "archivo": "beats/beat_14.js", "duracionSeg": 7.2, "titulo": "Estados Unidos: reglas de cobradores" },
+    { "id": "beat_15", "archivo": "beats/beat_15.js", "duracionSeg": 6.6, "titulo": "Pide todo por escrito" },
+    { "id": "beat_16", "archivo": "beats/beat_16.js", "duracionSeg": 7.2, "titulo": "Resto de Latinoamérica y estados" },
+    { "id": "beat_17", "archivo": "beats/beat_17.js", "duracionSeg": 6.8, "titulo": "Paso 1: pide la lista al banco" },
+    { "id": "beat_18", "archivo": "beats/beat_18.js", "duracionSeg": 6.6, "titulo": "Paso 2: no pagues ni firmes" },
+    { "id": "beat_19", "archivo": "beats/beat_19.js", "duracionSeg": 7.0, "titulo": "Paso 3: consulta antes de aceptar" },
+    { "id": "beat_20", "archivo": "beats/beat_20.js", "duracionSeg": 11.2, "titulo": "Cierre: deja tu lista y comparte" }
+  ]
+}

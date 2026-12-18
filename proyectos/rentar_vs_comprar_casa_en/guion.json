@@ -1,0 +1,426 @@
+{
+  "proyecto": "rentar_vs_comprar_casa_en",
+  "idioma": "en",
+  "formato": {
+    "ancho": 720,
+    "alto": 1280,
+    "fps": 30
+  },
+  "voz": {
+    "motor": "qwen3tts",
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_en.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_en.json",
+    "textoReferencia": null,
+    "idioma": "en",
+    "perfil": "narrador_en",
+    "velocidadVoz": 1,
+    "nivelarRitmoPorBeat": true,
+    "wpmObjetivoBeat": 190,
+    "velocidadMaxBeat": 1.06
+  },
+  "musica": {
+    "pista": "stupy_doo_audio_1_original",
+    "archivo": "libreria/audio/musica/stupy_doo_audio_1_original.wav",
+    "loop": true,
+    "volumenDb": -8,
+    "ducking": {
+      "threshold": 0.02,
+      "ratio": 5.5,
+      "attack": 12,
+      "release": 260
+    },
+    "fadeInSeg": 0.4,
+    "fadeOutSeg": 0.7
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "BUY OR RENT A HOME?",
+      "palabraAcento": "CHANGES",
+      "texto": "A home: is it smarter to buy it or rent it? Here is which one actually wins, but the final outcome is what changes everything.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.42,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "llave_abrir", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "alerta_ping", "enProgreso": 0.65, "volumenDb": -9, "clase": "ui" }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "NOT SO OBVIOUS",
+      "palabraAcento": "HIDDEN",
+      "texto": "You probably think buying a home is always the smartest move. Yet there are trade-offs and hidden costs almost nobody factors in.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "barrido_papel", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "latido_grave", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "solari_flip", "enProgreso": 0.65, "volumenDb": -9, "clase": "ui" }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "EXAMPLE: MARK & CLAIRE",
+      "palabraAcento": "EXAMPLE",
+      "texto": "Picture this fictional example: Mark and Claire start in the exact same place, yet end up worlds apart. Each saved a twenty percent down payment for their dream home.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "clank_metal", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "click_ui", "enProgreso": 0.65, "volumenDb": -9, "clase": "ui" }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "TWO PATHS, FOUR FILTERS",
+      "palabraAcento": "4 FILTERS",
+      "texto": "Mark signs a thirty-year mortgage, while Claire chooses to rent. Both can make the right call if they base their decision on the four filters at the end.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "pagina_voltea", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "impacto_suave", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.65, "volumenDb": -9, "clase": "ui" }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "MARK'S REAL COST",
+      "palabraAcento": "DOUBLE",
+      "texto": "Mark pays his monthly mortgage knowing the house will be his. Yet between principal and interest, he can end up paying nearly double.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "glitch_error", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "alerta_ping", "enProgreso": 0.65, "volumenDb": -9, "clase": "ui" }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "THE FIRST YEARS",
+      "palabraAcento": "INTEREST",
+      "texto": "During the early years, almost all of Mark's monthly payment goes straight to interest. His actual loan balance barely moves month after month.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.42,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "barrido_papel", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "latido_grave", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "solari_flip", "enProgreso": 0.65, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "odometro_rodar", "enProgreso": 0.8, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "succion_vacio", "enProgreso": 0.9, "volumenDb": -10, "clase": "bomba" }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "THREE SURPRISE COSTS",
+      "palabraAcento": "EXTRA",
+      "texto": "On top of that, three surprise costs appear that no renter pays: annual property taxes, homeowners insurance, and ongoing repairs.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "clank_metal", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "click_ui", "enProgreso": 0.65, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "moneda_cae", "enProgreso": 0.8, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "sello_goma", "enProgreso": 0.9, "volumenDb": -10, "clase": "bomba" }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "CLAIRE DOESN'T FIX THE ROOF",
+      "palabraAcento": "LANDLORD",
+      "texto": "Meanwhile, Claire rents and keeps her wallet closed. If the roof leaks, she simply calls the landlord and expects it fixed.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "pagina_voltea", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "impacto_suave", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.65, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "odometro_rodar", "enProgreso": 0.8, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "rebote_agua", "enProgreso": 0.9, "volumenDb": -10, "clase": "bomba" }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "INVEST THE DIFFERENCE",
+      "palabraAcento": "WEALTH",
+      "texto": "Believe it or not, Claire has even bigger advantages than Mark. If her rent is lower than his mortgage, she can invest the difference and build more wealth.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "tachon_marcador", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "alerta_ping", "enProgreso": 0.65, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "moneda_cae", "enProgreso": 0.8, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "babilonia_gong_oro", "enProgreso": 0.9, "volumenDb": -10, "clase": "bomba" }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "HER DOWN PAYMENT WORKS",
+      "palabraAcento": "COMPOUNDS",
+      "texto": "Plus, the down payment Claire saved isn't locked away in bricks. Invested wisely, that money can compound over the years.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "barrido_papel", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "latido_grave", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "solari_flip", "enProgreso": 0.65, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "odometro_rodar", "enProgreso": 0.8, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "hielo_crujir", "enProgreso": 0.9, "volumenDb": -10, "clase": "bomba" }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "FREEDOM TO MOVE",
+      "palabraAcento": "FREEDOM",
+      "texto": "Renting gives her something few people price in: freedom. If a better job opens up in another city, she hands back the keys and moves without friction.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "clank_metal", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "click_ui", "enProgreso": 0.65, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "moneda_cae", "enProgreso": 0.8, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "cierre_feliz", "enProgreso": 0.9, "volumenDb": -10, "clase": "bomba" }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "QUICK PAUSE: SHARE THIS",
+      "palabraAcento": "SHARE IT",
+      "texto": "Quick pause. If you're enjoying this, share it with someone facing the same dilemma, and tell me in the comments: would you buy or rent?",
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "pagina_voltea", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "impacto_suave", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.65, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "odometro_rodar", "enProgreso": 0.8, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "confeti_pop", "enProgreso": 0.9, "volumenDb": -10, "clase": "bomba" }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "THE RENTER'S TRAP",
+      "palabraAcento": "NO SAVINGS",
+      "texto": "Here is the catch: renting only beats buying if you actually invest the difference. If you spend every spare penny like there is no tomorrow, you end up with no home and no savings.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "disco_drop", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "alerta_ping", "enProgreso": 0.65, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "moneda_cae", "enProgreso": 0.8, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "rasgado_ticket", "enProgreso": 0.9, "volumenDb": -10, "clase": "bomba" }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "RENT KEEPS RISING",
+      "palabraAcento": "INFLATION",
+      "texto": "There is another real risk: rent rises with inflation almost every year. By contrast, a fixed-rate mortgage locks your base payment steady for decades.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "barrido_papel", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "latido_grave", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "solari_flip", "enProgreso": 0.65, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "odometro_rodar", "enProgreso": 0.8, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "babilonia_vidrio_roto", "enProgreso": 0.9, "volumenDb": -10, "clase": "bomba" }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "WATCH OUT FOR PRESSURE",
+      "palabraAcento": "PRESSURE",
+      "texto": "Another factor is family pressure: any decision this big should be driven by numbers and a clear head. Never buy just to please relatives; only you know your budget.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "clank_metal", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "click_ui", "enProgreso": 0.65, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "tecla_maquina", "enProgreso": 0.72, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "moneda_cae", "enProgreso": 0.8, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "alerta_ping", "enProgreso": 0.85, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "telefono_vibra", "enProgreso": 0.9, "volumenDb": -10, "clase": "bomba" },
+        { "nombre": "barrido_papel", "enProgreso": 0.95, "volumenDb": -10, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "THE 4-FILTER TEST",
+      "palabraAcento": "4 FILTERS",
+      "texto": "So how do you know whether to buy like Mark or rent like Claire? If you pass these four filters, buying makes sense; fail even one, and renting is safer.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.42,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "pagina_voltea", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "impacto_suave", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.62, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "click_ui", "enProgreso": 0.72, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "odometro_rodar", "enProgreso": 0.8, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "solari_flip", "enProgreso": 0.85, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "succion_boveda", "enProgreso": 0.9, "volumenDb": -10, "clase": "bomba" },
+        { "nombre": "barrido_papel", "enProgreso": 0.95, "volumenDb": -10, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "titularSugerido": "FILTER 1: DOWN PAYMENT + BUFFER",
+      "palabraAcento": "20% + 5%",
+      "texto": "First filter: save at least twenty percent for your down payment to cut interest, plus an extra five percent of the home's value for emergencies. Never go in with zero cushion.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "pluma_firma", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "alerta_ping", "enProgreso": 0.62, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "tecla_maquina", "enProgreso": 0.72, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "moneda_cae", "enProgreso": 0.8, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "click_ui", "enProgreso": 0.85, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "babilonia_monedas_bolsa", "enProgreso": 0.9, "volumenDb": -10, "clase": "bomba" },
+        { "nombre": "barrido_papel", "enProgreso": 0.95, "volumenDb": -10, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_18",
+      "titularSugerido": "FILTER 2: AT LEAST 7 YEARS",
+      "palabraAcento": "7 YEARS",
+      "texto": "Second filter: ask yourself if you will live there for at least seven years. If you buy and leave early, closing costs, notary fees, and upfront interest will drain your money. If you rent, you can leave anytime with no problem.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "barrido_papel", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "latido_grave", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "solari_flip", "enProgreso": 0.62, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "click_ui", "enProgreso": 0.72, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "odometro_rodar", "enProgreso": 0.8, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.85, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "tictac_reloj", "enProgreso": 0.9, "volumenDb": -10, "clase": "bomba" },
+        { "nombre": "barrido_papel", "enProgreso": 0.95, "volumenDb": -10, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_19",
+      "titularSugerido": "FILTER 3: THE REAL COST",
+      "palabraAcento": "REAL COST",
+      "texto": "Third filter: before taking the loan, add property taxes, insurance, and repairs on top of the payment. If you only look at the advertised monthly quote, you are fooling yourself; it always costs more than you think.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.42,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "clank_metal", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "click_ui", "enProgreso": 0.62, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "tecla_maquina", "enProgreso": 0.72, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "moneda_cae", "enProgreso": 0.8, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "alerta_ping", "enProgreso": 0.85, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "sello_llenado", "enProgreso": 0.9, "volumenDb": -10, "clase": "bomba" },
+        { "nombre": "barrido_papel", "enProgreso": 0.95, "volumenDb": -10, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_20",
+      "titularSugerido": "FILTER 4: THE 30% RULE",
+      "palabraAcento": "MAX 30%",
+      "texto": "Fourth filter, the most important one: your total monthly housing cost should never exceed thirty percent of your net take-home pay. If you earn one hundred a month, never spend more than thirty.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "pagina_voltea", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "impacto_suave", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.62, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "click_ui", "enProgreso": 0.72, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "odometro_rodar", "enProgreso": 0.8, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.9, "volumenDb": -10, "clase": "bomba" },
+        { "nombre": "barrido_papel", "enProgreso": 0.95, "volumenDb": -10, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_21",
+      "titularSugerido": "THE HOUSE BOUGHT YOU",
+      "palabraAcento": "CHAIN",
+      "texto": "Because once housing crosses that thirty percent line, it stops building wealth and becomes a chain. At that point, you didn't buy a house: the house bought you.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "babilonia_pergamino_sello", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "alerta_ping", "enProgreso": 0.65, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "moneda_cae", "enProgreso": 0.8, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "puerta_boveda", "enProgreso": 0.9, "volumenDb": -10, "clase": "bomba" },
+        { "nombre": "barrido_papel", "enProgreso": 0.95, "volumenDb": -10, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_22",
+      "titularSugerido": "THE GOLDEN TAKEAWAY",
+      "palabraAcento": "STAY CALM",
+      "texto": "So compare calmly, and remember this golden takeaway: buy when your numbers comfortably hold up, or rent affordably while investing with discipline every month.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "barrido_papel", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "latido_grave", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "solari_flip", "enProgreso": 0.7, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "encaje_pvc", "enProgreso": 0.9, "volumenDb": -10, "clase": "bomba" }
+      ]
+    },
+    {
+      "id": "beat_23",
+      "titularSugerido": "NOT A DUTY, NOT A FAILURE",
+      "palabraAcento": "PEACE",
+      "texto": "Buying a home is not an obligation, and renting is not a failure. The best choice is the one that builds your wealth without costing your peace of mind.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.42,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "clank_metal", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "moneda_cae", "enProgreso": 0.7, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "babilonia_fanfarria_oro", "enProgreso": 0.9, "volumenDb": -10, "clase": "bomba" }
+      ]
+    },
+    {
+      "id": "beat_24",
+      "titularSugerido": "SAVE THESE FILTERS",
+      "palabraAcento": "SAVE IT",
+      "texto": "This is for information only, not financial advice. Save these four filters, share them with anyone about to sign a mortgage, and now you can decide with a clear head.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "pagina_voltea", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "impacto_suave", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.65, "volumenDb": -9, "clase": "ui" }
+      ]
+    }
+  ]
+}

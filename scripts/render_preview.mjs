@@ -1,0 +1,378 @@
+// Hoja de contactos determinista de un proyecto o de un beat.
+// Uso: node scripts/render_preview.mjs --proyecto=<nombre> [--beat=<id>] [--json] [--json-progreso]
+import fs from 'node:fs';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { createServer } from 'vite';
+import { chromium } from 'playwright-core';
+import { MonitorTelemetria, detectarWebGL } from './telemetria.mjs';
+import { crearEmisorProgreso } from './progreso.mjs';
+import { actualizarMapaSilencioso } from './actualizar_mapa.mjs';
+import {
+  RAIZ_REPO as RAIZ,
+  cargarTiemposProyecto,
+  reconciliarTimeline,
+  resolverRutasProyecto,
+  rutaRelativaRepo as rutaRelativa,
+} from './nucleo_proyectos.mjs';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+const ANCHO = 720;
+const ALTO = 1280;
+const FPS = 30;
+
+function parsearArgs(argv) {
+  const args = { proyecto: 'prueba_01', beat: null, json: false, jsonProgreso: false };
+  for (const a of argv) {
+    if (a === '--json') args.json = true;
+    else if (a === '--json-progreso') args.jsonProgreso = true;
+    else if (a.startsWith('--proyecto=')) args.proyecto = a.slice('--proyecto='.length).trim();
+    else if (a.startsWith('--beat=')) args.beat = a.slice('--beat='.length).trim();
+  }
+  return args;
+}
+
+/** Solo se ejecuta como CLI cuando Node invoca directamente este archivo. */
+function esInvocacionDirecta() {
+  return Boolean(process.argv[1]) && path.resolve(process.argv[1]) === path.join(__dirname, 'render_preview.mjs');
+}
+
+/** En modo --json o --json-progreso todo lo demás va a stderr para dejar stdout limpio. */
+function crearSalida(modoJson, modoProgreso) {
+  const redirigirStderr = modoJson || modoProgreso;
+  return {
+    log: (...partes) => (redirigirStderr ? console.error(...partes) : console.log(...partes)),
+    warn: (...partes) => (redirigirStderr ? console.error(...partes) : console.warn(...partes)),
+    error: (...partes) => console.error(...partes),
+    json: (evento) => {
+      if (modoJson && !modoProgreso) console.log(JSON.stringify(evento));
+    },
+  };
+}
+
+function encontrarChromiumPlaywright() {
+  const base = path.join(process.env.LOCALAPPDATA || '', 'ms-playwright');
+  if (!fs.existsSync(base)) {
+    throw new Error(`No se encontró %LOCALAPPDATA%\\ms-playwright en: ${base}`);
+  }
+  const carpetas = fs
+    .readdirSync(base)
+    .filter((nombre) => /^chromium-\d+$/.test(nombre))
+    .sort()
+    .reverse();
+
+  for (const carpeta of carpetas) {
+    const candidato = path.join(base, carpeta, 'chrome-win64', 'chrome.exe');
+    if (fs.existsSync(candidato)) return candidato;
+  }
+  throw new Error(`No se encontró chrome.exe dentro de ${base}`);
+}
+
+function resolverBeat(timelineInfo, filtroBeat) {
+  if (!filtroBeat || !timelineInfo) return null;
+  const porId = timelineInfo.beats.find((b) => b.id === filtroBeat);
+  if (porId) return porId;
+  const idx = Number(filtroBeat);
+  if (Number.isInteger(idx)) {
+    // Acepta índice 0-based o 1-based si coincide
+    if (timelineInfo.beats[idx]) return timelineInfo.beats[idx];
+    if (timelineInfo.beats[idx - 1]) return timelineInfo.beats[idx - 1];
+  }
+  throw new Error(
+    `Beat "${filtroBeat}" no encontrado. Disponibles: ${timelineInfo.beats.map((b) => b.id).join(', ')}`
+  );
+}
+
+export async function renderizarPreview(opciones = {}) {
+  const args = { ...parsearArgs([]), ...opciones };
+  const { proyecto: proyectoRaw, beat: filtroBeat, json: modoJson, jsonProgreso } = args;
+  const salida = crearSalida(modoJson, jsonProgreso);
+  const progreso = crearEmisorProgreso(jsonProgreso);
+  const modoSilenciosoStdout = modoJson || jsonProgreso;
+
+  const rutas = resolverRutasProyecto(proyectoRaw, RAIZ);
+  const proyecto = rutas.id;
+  if (!fs.existsSync(rutas.carpetaProyecto) || !fs.statSync(rutas.carpetaProyecto).isDirectory()) {
+    throw new Error(`No existe el proyecto: proyectos/${proyecto}`);
+  }
+
+  const tiemposDisco = cargarTiemposProyecto(proyecto, RAIZ);
+  const rutaPreview = filtroBeat
+    ? rutas.rutaPreviewBeat(filtroBeat)
+    : rutas.archivoPreview;
+  const carpetaTemp = path.join(
+    path.dirname(rutaPreview),
+    filtroBeat ? `_temp_preview_${filtroBeat}` : '_temp_preview'
+  );
+
+  fs.mkdirSync(carpetaTemp, { recursive: true });
+
+  let servidor = null;
+  let navegador = null;
+  let servidorCerrado = false;
+  let navegadorCerrado = false;
+  let limpiezaHecha = false;
+
+  const cerrarRecursos = async () => {
+    if (navegador && !navegadorCerrado) {
+      navegadorCerrado = true;
+      await navegador.close();
+    }
+    if (servidor && !servidorCerrado) {
+      servidorCerrado = true;
+      await servidor.close();
+    }
+  };
+
+  const limpiarTemporal = () => {
+    if (limpiezaHecha) return;
+    limpiezaHecha = true;
+    fs.rmSync(carpetaTemp, { recursive: true, force: true });
+  };
+
+  try {
+    salida.log(
+      `[preview] Proyecto: ${proyecto}${filtroBeat ? ` | Beat: ${filtroBeat}` : ''}` +
+        (tiemposDisco ? ` | Tiempos: ${tiemposDisco.fuente}` : '')
+    );
+    salida.json({
+      tipo: 'inicio',
+      proyecto,
+      beat: filtroBeat,
+      archivo: rutaRelativa(rutaPreview),
+    });
+    progreso('preparacion', 0, 1, `Iniciando vista previa de ${proyecto}`);
+
+    const monitor = new MonitorTelemetria({
+      raiz: RAIZ,
+      proyecto,
+      tipo: 'preview',
+      beat: filtroBeat || null,
+      alcance: filtroBeat ? 'beat' : 'completo',
+      archivo: rutaPreview,
+      fpsObjetivo: FPS,
+      modoJson: modoSilenciosoStdout,
+      video: {
+        resolucion: `${ANCHO}x${ALTO}`,
+        duracionSeg: tiemposDisco?.duracionTotalSeg ?? null,
+        beats: tiemposDisco?.beats?.length ?? 0,
+        beatIds: (tiemposDisco?.beats || []).map((b) => b.id),
+        fps: tiemposDisco?.fps ?? FPS,
+      },
+    });
+
+    const ejecutable = encontrarChromiumPlaywright();
+    salida.log(`[preview] Chromium: ${ejecutable}`);
+
+    servidor = await createServer({
+      configFile: path.join(RAIZ, 'vite.config.mjs'),
+      server: { host: '127.0.0.1', port: 0, strictPort: false },
+      logLevel: modoSilenciosoStdout ? 'silent' : 'error',
+    });
+    await servidor.listen();
+    const direccion = servidor.httpServer.address();
+    const url = `http://127.0.0.1:${direccion.port}/proyectos/${proyecto}/index.html`;
+    salida.log(`[preview] Vite listo en ${url}`);
+
+    navegador = await chromium.launch({
+      executablePath: ejecutable,
+      headless: true,
+      args: [
+        '--use-gl=angle',
+        '--use-angle=d3d11',
+        '--enable-webgl',
+        '--ignore-gpu-blocklist',
+        '--no-sandbox',
+      ],
+    });
+
+    let tiemposClave = [];
+    let columnas = 3;
+    let filas = 2;
+
+    try {
+      const pagina = await navegador.newPage({
+        viewport: { width: ANCHO, height: ALTO },
+        deviceScaleFactor: 1,
+      });
+
+      if (tiemposDisco?.fuente === 'audio_tiempos.json') {
+        await pagina.addInitScript((datosAudio) => {
+          window.__VIDEOCODE_AUDIO_TIEMPOS__ = datosAudio;
+        }, tiemposDisco.crudo);
+      }
+
+      pagina.on('pageerror', (err) => console.error('[preview][pageerror]', err));
+      pagina.on('console', (msg) => {
+        if (msg.type() === 'error') console.error('[preview][console.error]', msg.text());
+      });
+
+      await pagina.goto(url, { waitUntil: 'networkidle' });
+      await pagina.waitForFunction(() => window.__VIDEOCODE_LISTO__ === true, {
+        timeout: 15000,
+      });
+
+      const timelineNavegador = await pagina.evaluate(() => window.__TIMELINE_INFO__ || null);
+      const timelineInfo = reconciliarTimeline(timelineNavegador, tiemposDisco);
+      const fpsEfectivo = timelineInfo?.fpsPorDefecto ?? tiemposDisco?.fps ?? FPS;
+
+      if (timelineInfo) {
+        if (filtroBeat) {
+          // 6 cuadros espaciados dentro del beat seleccionado (grilla 3x2)
+          const b = resolverBeat(timelineInfo, filtroBeat);
+          const fracciones = [0.08, 0.24, 0.42, 0.60, 0.78, 0.94];
+          tiemposClave = fracciones.map((f) => b.tInicio + b.duracion * f);
+          columnas = 3;
+          filas = 2;
+        } else {
+          // 3 cuadros por cada beat (ej. 3 beats -> 9 cuadros en grilla 3x3)
+          const fracciones = [0.22, 0.56, 0.88];
+          for (const b of timelineInfo.beats) {
+            for (const f of fracciones) {
+              tiemposClave.push(b.tInicio + b.duracion * f);
+            }
+          }
+          columnas = 3;
+          filas = Math.ceil(tiemposClave.length / columnas);
+        }
+      } else {
+        // Modo legacy (prueba_01)
+        tiemposClave = [0.2, 1.0, 2.0, 3.0, 4.0, 4.8];
+        columnas = 3;
+        filas = 2;
+      }
+
+      monitor.registrarWebGL(await detectarWebGL(pagina));
+      monitor.registrarVideo({
+        resolucion: `${ANCHO}x${ALTO}`,
+        duracionSeg:
+          filtroBeat && timelineInfo
+            ? (resolverBeat(timelineInfo, filtroBeat)?.duracion ?? Math.max(...tiemposClave, 0))
+            : (timelineInfo?.duracionTotal ?? Math.max(...tiemposClave, 0)),
+        beats: timelineInfo?.beats?.length ?? 0,
+        beatIds: (timelineInfo?.beats || []).map((b) => b.id),
+        fps: fpsEfectivo,
+      });
+
+      progreso('preparacion', 1, 1, `Escena lista (${tiemposClave.length} cuadros a capturar)`);
+      monitor.marcarInicioCaptura();
+
+      for (let i = 0; i < tiemposClave.length; i++) {
+        const segundos = tiemposClave[i];
+        const frame = Math.round(segundos * fpsEfectivo);
+        await pagina.evaluate(
+          ({ f, fps }) => window.irAFrame(f, fps),
+          { f: frame, fps: fpsEfectivo }
+        );
+        const rutaFrame = path.join(carpetaTemp, `frame_${i}.png`);
+        await pagina.screenshot({ path: rutaFrame, type: 'png' });
+        salida.log(`[preview] Capturado #${i + 1} t=${segundos.toFixed(2)}s (frame ${frame})`);
+        salida.json({
+          tipo: 'progreso',
+          frame: i + 1,
+          total: tiemposClave.length,
+          porcentaje: Math.round(((i + 1) / tiemposClave.length) * 100),
+        });
+        progreso(
+          'captura',
+          i + 1,
+          tiemposClave.length,
+          `Cuadro ${i + 1}/${tiemposClave.length} (t=${segundos.toFixed(2)}s)`
+        );
+      }
+      monitor.registrarFrames(tiemposClave.length);
+    } finally {
+      await cerrarRecursos();
+    }
+
+    try {
+      progreso('ensamblaje', 0, 1, 'Armando hoja de contactos PNG con FFmpeg');
+      // Armar grilla dinámica columnas x filas con FFmpeg
+      const entradas = [];
+      for (let i = 0; i < tiemposClave.length; i++) {
+        entradas.push('-i', path.join(carpetaTemp, `frame_${i}.png`));
+      }
+
+      const pasosFiltro = [];
+      const nombresFilas = [];
+      for (let r = 0; r < filas; r++) {
+        const inicio = r * columnas;
+        const fin = Math.min(inicio + columnas, tiemposClave.length);
+        const etiquetas = [];
+        for (let c = inicio; c < fin; c++) etiquetas.push(`[${c}:v]`);
+        const nombreFila = `fila${r}`;
+        if (etiquetas.length === 1) {
+          pasosFiltro.push(`${etiquetas[0]}copy[${nombreFila}]`);
+        } else {
+          pasosFiltro.push(`${etiquetas.join('')}hstack=inputs=${etiquetas.length}[${nombreFila}]`);
+        }
+        nombresFilas.push(`[${nombreFila}]`);
+      }
+
+      const anchoFinal = columnas * 360;
+      const altoFinal = filas * 640;
+      if (nombresFilas.length === 1) {
+        pasosFiltro.push(`${nombresFilas[0]}scale=${anchoFinal}:${altoFinal}[out]`);
+      } else {
+        pasosFiltro.push(
+          `${nombresFilas.join('')}vstack=inputs=${nombresFilas.length},scale=${anchoFinal}:${altoFinal}[out]`
+        );
+      }
+
+      const resFfmpeg = spawnSync(
+        'ffmpeg',
+        [
+          '-y',
+          ...entradas,
+          '-filter_complex',
+          pasosFiltro.join(';'),
+          '-map',
+          '[out]',
+          '-frames:v',
+          '1',
+          '-update',
+          '1',
+          rutaPreview,
+        ],
+        { stdio: modoSilenciosoStdout ? 'ignore' : 'inherit' }
+      );
+
+      if (resFfmpeg.status !== 0) {
+        throw new Error(`FFmpeg falló con código ${resFfmpeg.status}`);
+      }
+
+      monitor.marcarFinCaptura();
+      monitor.finalizar();
+      actualizarMapaSilencioso();
+      salida.log(`[preview] Hoja de contactos generada en: ${rutaRelativa(rutaPreview)}`);
+      progreso('completado', tiemposClave.length, tiemposClave.length, rutaRelativa(rutaPreview));
+      salida.json({ tipo: 'fin', archivo: rutaRelativa(rutaPreview) });
+      return rutaPreview;
+    } finally {
+      limpiarTemporal();
+    }
+  } finally {
+    try {
+      await cerrarRecursos();
+    } finally {
+      limpiarTemporal();
+    }
+  }
+}
+
+async function ejecutarCLI() {
+  const args = parsearArgs(process.argv.slice(2));
+  try {
+    await renderizarPreview(args);
+  } catch (error) {
+    if (args.json && !args.jsonProgreso) console.log(JSON.stringify({ tipo: 'error', mensaje: error.message }));
+    else console.error('[preview] Error fatal:', error);
+    process.exitCode = 1;
+  }
+}
+
+if (esInvocacionDirecta()) {
+  ejecutarCLI();
+}

@@ -1,0 +1,86 @@
+{
+  "voz": {
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "idioma": "es",
+    "perfil": "narrador_principal"
+  },
+  "musica": {
+    "archivo": null,
+    "loop": true,
+    "volumenDb": -21,
+    "fadeInSeg": 0.35,
+    "fadeOutSeg": 0.5,
+    "ducking": {
+      "threshold": 0.03,
+      "ratio": 6,
+      "attack": 20,
+      "release": 300
+    }
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "texto": "Si conectas un engranaje pequeño a uno grande, pero giras el pequeño rápido, ocurre magia mecánica.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.28,
+      "duracionMinSeg": 3.4,
+      "sfx": [
+        {
+          "nombre": "pop_titulo.wav",
+          "enSeg": 0.1,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "whoosh_entrada.wav",
+          "enProgreso": 0.45,
+          "volumenDb": -11
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "texto": "El engranaje grande gira tres veces más lento, entonces triplica su fuerza de empuje sin gastar más motor.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.28,
+      "duracionMinSeg": 3.4,
+      "sfx": [
+        {
+          "nombre": "clank_metal.wav",
+          "enSeg": 0.08,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "apriete_tuerca.wav",
+          "enProgreso": 0.42,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "alerta_ping.wav",
+          "enProgreso": 0.78,
+          "volumenDb": -9
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "texto": "Así subes cuestas en bicicleta sin cansarte; felicidades, ya puedes entender cualquier caja de cambios.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.3,
+      "duracionMinSeg": 3.2,
+      "sfx": [
+        {
+          "nombre": "click_ui.wav",
+          "enSeg": 0.1,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "cierre_feliz.wav",
+          "enProgreso": 0.72,
+          "volumenDb": -8
+        }
+      ]
+    }
+  ]
+}

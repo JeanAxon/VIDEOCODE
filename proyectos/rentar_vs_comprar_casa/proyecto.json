@@ -1,0 +1,40 @@
+{
+  "id": "rentar_vs_comprar_casa",
+  "titulo": "¿Comprar o rentar casa? Los 4 filtros con Luis y Ana",
+  "descripcion": "Short vertical (720x1280, 30 fps) de 24 beats en Papel 2D Cinético v4 (@libreria/papel2d): plano secuencia real, avatar estilizado en primer plano, fondo pintura fluida azul-verde y 4 filtros conectados con Luis y Ana. Informativo, no asesoría financiera.",
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "duracionSeg": 232.5,
+  "estado": "produccion",
+  "motor": "papel2d",
+  "idioma": "es",
+  "beats": [
+    { "id": "beat_01", "archivo": "beats/beat_01.js", "titulo": "¿Comprar o rentar?" },
+    { "id": "beat_02", "archivo": "beats/beat_02.js", "titulo": "No es tan obvio" },
+    { "id": "beat_03", "archivo": "beats/beat_03.js", "titulo": "Ejemplo: Luis y Ana" },
+    { "id": "beat_04", "archivo": "beats/beat_04.js", "titulo": "Dos caminos, cuatro filtros" },
+    { "id": "beat_05", "archivo": "beats/beat_05.js", "titulo": "El costo real de Luis" },
+    { "id": "beat_06", "archivo": "beats/beat_06.js", "titulo": "Los primeros años" },
+    { "id": "beat_07", "archivo": "beats/beat_07.js", "titulo": "Tres gastos sorpresa" },
+    { "id": "beat_08", "archivo": "beats/beat_08.js", "titulo": "Ana no paga el techo" },
+    { "id": "beat_09", "archivo": "beats/beat_09.js", "titulo": "Invertir la diferencia" },
+    { "id": "beat_10", "archivo": "beats/beat_10.js", "titulo": "La entrada trabajando" },
+    { "id": "beat_11", "archivo": "beats/beat_11.js", "titulo": "Libertad para moverte" },
+    { "id": "beat_12", "archivo": "beats/beat_12.js", "titulo": "Pausa: compártelo" },
+    { "id": "beat_13", "archivo": "beats/beat_13.js", "titulo": "La trampa de rentar" },
+    { "id": "beat_14", "archivo": "beats/beat_14.js", "titulo": "La renta siempre sube" },
+    { "id": "beat_15", "archivo": "beats/beat_15.js", "titulo": "Cuidado con la presión" },
+    { "id": "beat_16", "archivo": "beats/beat_16.js", "titulo": "La prueba de los 4 filtros" },
+    { "id": "beat_17", "archivo": "beats/beat_17.js", "titulo": "Filtro 1: entrada y colchón" },
+    { "id": "beat_18", "archivo": "beats/beat_18.js", "titulo": "Filtro 2: mínimo 7 años" },
+    { "id": "beat_19", "archivo": "beats/beat_19.js", "titulo": "Filtro 3: el costo real" },
+    { "id": "beat_20", "archivo": "beats/beat_20.js", "titulo": "Filtro 4: regla del 30%" },
+    { "id": "beat_21", "archivo": "beats/beat_21.js", "titulo": "La casa te compra a ti" },
+    { "id": "beat_22", "archivo": "beats/beat_22.js", "titulo": "La conclusión de oro" },
+    { "id": "beat_23", "archivo": "beats/beat_23.js", "titulo": "Ni obligación ni fracaso" },
+    { "id": "beat_24", "archivo": "beats/beat_24.js", "titulo": "Guarda estos filtros" }
+  ]
+}

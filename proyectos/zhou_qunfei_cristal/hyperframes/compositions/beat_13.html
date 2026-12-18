@@ -1,0 +1,484 @@
+<template>
+  <link rel="stylesheet" href="utileria/estilos_editorial.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 720px;
+      height: 1280px;
+      overflow: hidden;
+      background: #f2ede3;
+    }
+    #b13-camara {
+      position: absolute;
+      inset: 0;
+      width: 720px;
+      height: 1280px;
+    }
+    /* Transición atmosférica de tensión: conserva cabecera crema legible (>10:1 contraste) y oscurece el cuerpo de la escena */
+    #b13-tension-velo {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      background:
+        linear-gradient(
+          180deg,
+          rgba(242, 237, 227, 0) 0%,
+          rgba(242, 237, 227, 0) 17%,
+          rgba(18, 22, 32, 0.56) 30%,
+          rgba(11, 14, 20, 0.84) 68%,
+          rgba(6, 8, 12, 0.94) 100%
+        );
+    }
+    #b13-mapa-calido {
+      position: absolute;
+      left: 48px;
+      top: 472px;
+      width: 586px;
+      height: 364px;
+      z-index: 8;
+      pointer-events: none;
+    }
+    #b13-ruta-svg {
+      position: absolute;
+      left: 0;
+      top: 232px;
+      width: 720px;
+      height: 236px;
+      z-index: 11;
+      pointer-events: none;
+    }
+    #b13-paginas-blur {
+      position: absolute;
+      left: 214px;
+      top: 256px;
+      width: 424px;
+      height: 174px;
+      z-index: 16;
+    }
+    #b13-paginas-wrap {
+      width: 100%;
+      height: 100%;
+    }
+    #b13-paginas {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 20px 32px rgba(11, 14, 20, 0.34));
+      display: block;
+    }
+    #b13-sello-puerta {
+      position: absolute;
+      left: 48px;
+      top: 266px;
+      padding: 11px 18px;
+      background: linear-gradient(135deg, #ffe066 0%, #f5c518 100%);
+      color: #141413;
+      border: 2.5px solid #141413;
+      border-radius: 10px;
+      font-family: var(--fuente-titular);
+      font-size: 23px;
+      letter-spacing: 0.02em;
+      box-shadow: 0 14px 28px rgba(11, 14, 20, 0.28);
+      overflow: hidden;
+      z-index: 24;
+    }
+    #b13-chip-parques {
+      position: absolute;
+      left: 48px;
+      top: 404px;
+      padding: 8px 16px;
+      border-left: 5px solid var(--cian-cristal);
+      font-family: var(--fuente-mono);
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+      z-index: 22;
+    }
+    .b13-casa-card {
+      position: absolute;
+      top: 486px;
+      width: 286px;
+      height: 218px;
+      padding: 14px;
+      overflow: hidden;
+      z-index: 20;
+    }
+    #b13-casa1 {
+      left: 48px;
+    }
+    #b13-casa2 {
+      left: 348px;
+    }
+    .b13-casa-titulo {
+      font-family: var(--fuente-mono);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--oro);
+      letter-spacing: 0.05em;
+    }
+    .b13-casa-svg {
+      position: absolute;
+      left: 48px;
+      top: 46px;
+      width: 190px;
+      height: 152px;
+      z-index: 4;
+    }
+    .b13-sello-vendida {
+      position: absolute;
+      left: 24px;
+      top: 102px;
+      width: 238px;
+      padding: 8px 0;
+      text-align: center;
+      border: 4px solid #c83226;
+      border-radius: 10px;
+      background: rgba(15, 20, 30, 0.92);
+      color: #ff6e61;
+      font-family: var(--fuente-titular);
+      font-size: 30px;
+      letter-spacing: 0.06em;
+      box-shadow: 0 12px 26px rgba(200, 50, 38, 0.42);
+      z-index: 10;
+    }
+    /* Anillo cian vibrante 2003 (objetivo del push-in Z +1 en los últimos 0.8s) */
+    #b13-anillo-2003 {
+      position: absolute;
+      left: 216px;
+      top: 720px;
+      width: 288px;
+      height: 132px;
+      border-radius: 66px;
+      background: rgba(11, 16, 26, 0.9);
+      border: 3px solid var(--cian-cristal);
+      box-shadow: 0 0 38px rgba(56, 189, 248, 0.55), inset 0 0 24px rgba(56, 189, 248, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      z-index: 28;
+    }
+    #b13-ondas-2003 {
+      position: absolute;
+      left: 146px;
+      top: 688px;
+      width: 428px;
+      height: 196px;
+      z-index: 26;
+      pointer-events: none;
+    }
+    #b13-anio-2003 {
+      font-family: var(--fuente-mono);
+      font-size: 46px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.04em;
+      text-shadow: 0 0 22px rgba(56, 189, 248, 0.72);
+    }
+    /* Barra inferior de vidrio 0 % -> 50 % -> 100 % NÓMINA PAGADA en y=994 */
+    #b13-nomina-caja {
+      position: absolute;
+      left: 48px;
+      right: 84px;
+      top: 994px;
+      padding: 15px 20px;
+      border-left: 6px solid var(--oro);
+      overflow: hidden;
+      z-index: 32;
+    }
+    #b13-nomina-fila {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    #b13-nomina-label {
+      font-family: var(--fuente-mono);
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.04em;
+    }
+    #b13-nomina-pct {
+      font-family: var(--fuente-mono);
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--oro);
+    }
+    #b13-nomina-pista {
+      margin-top: 10px;
+      width: 100%;
+      height: 24px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+    #b13-nomina-barra {
+      width: 100%;
+      height: 100%;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #f5c518 0%, #38bdf8 55%, #22c55e 100%);
+    }
+    #b13-nomina-sub {
+      margin-top: 8px;
+      font-family: var(--fuente-editorial);
+      font-style: italic;
+      font-size: 20px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.88);
+    }
+  </style>
+
+  <div id="root" data-composition-id="beat_13" data-width="720" data-height="1280">
+    <div id="b13-clip" class="clip escena" data-start="0" data-duration="7.9">
+      <div class="textura-papel"></div>
+      <div class="marca-agua" style="left: 10px; bottom: 28px; font-size: 164px;" data-layout-ignore>NÓMINA</div>
+
+      <div id="b13-camara" data-layout-allow-overflow>
+        <div id="b13-fondo" class="capa-fondo" data-layout-allow-overflow>
+          <div id="b13-tension-velo"></div>
+        </div>
+
+        <div id="b13-medio" class="capa-medio" data-layout-allow-overflow>
+          <!-- Plano editorial de parques industriales llenando el centro durante el tramo puerta a puerta -->
+          <svg id="b13-mapa-calido" viewBox="0 0 586 364">
+            <rect x="4" y="4" width="578" height="356" rx="16" fill="rgba(230,223,209,0.52)" stroke="rgba(20,20,19,0.16)" stroke-width="2" />
+            <path d="M 38 72 H 548 M 38 148 H 548 M 38 224 H 548 M 38 300 H 548" stroke="rgba(20,20,19,0.08)" stroke-width="1.5" />
+            <path d="M 124 24 V 340 M 293 24 V 340 M 462 24 V 340" stroke="rgba(20,20,19,0.08)" stroke-width="1.5" />
+            <path id="b13-recorrido-parque" d="M 64 298 L 124 224 L 293 224 L 293 148 L 462 148 L 520 72" fill="none" stroke="#1b6b93" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="124" cy="224" r="9" fill="#1b6b93" />
+            <circle cx="293" cy="148" r="9" fill="#1b6b93" />
+            <circle cx="462" cy="148" r="9" fill="#1b6b93" />
+            <circle cx="520" cy="72" r="12" fill="#f5c518" stroke="#141413" stroke-width="3.5" />
+            <rect x="46" y="42" width="212" height="44" rx="8" fill="rgba(20,20,19,0.88)" />
+            <text x="64" y="71" fill="#f5c518" font-family="JetBrains Mono" font-weight="800" font-size="20">RUTA DE CLIENTES</text>
+          </svg>
+
+          <svg id="b13-ruta-svg" viewBox="0 0 720 236">
+            <line x1="48" y1="68" x2="648" y2="68" stroke="rgba(20,20,19,0.09)" stroke-width="2" />
+            <line x1="48" y1="132" x2="648" y2="132" stroke="rgba(20,20,19,0.09)" stroke-width="2" />
+            <line x1="48" y1="196" x2="648" y2="196" stroke="rgba(20,20,19,0.09)" stroke-width="2" />
+            <path id="b13-ruta-puertas" d="M 64 176 L 210 176 L 266 108 L 620 108" fill="none" stroke="#38BDF8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="210" cy="176" r="7" fill="#38BDF8" />
+            <circle cx="430" cy="108" r="7" fill="#38BDF8" />
+            <circle cx="620" cy="108" r="9" fill="#F5C518" stroke="#141413" stroke-width="3" />
+          </svg>
+
+          <!-- Páginas Amarillas en drive-past diagonal con flotación viva -->
+          <div id="b13-paginas-blur">
+            <div id="b13-paginas-wrap">
+              <img id="b13-paginas" src="assets/fotos/foto_paginas_amarillas.png" alt="Directorio de Páginas Amarillas" />
+            </div>
+          </div>
+
+          <!-- 2 tarjetas de vidrio con siluetas arquitectónicas SVG CASA #1 y CASA #2 -->
+          <div id="b13-casa1" class="b13-casa-card panel-vidrio">
+            <div class="b13-casa-titulo">CASA #1</div>
+            <svg class="b13-casa-svg" viewBox="0 0 190 152">
+              <polygon points="95,12 18,68 172,68" fill="rgba(56,189,248,0.22)" stroke="#38BDF8" stroke-width="3" stroke-linejoin="round" />
+              <rect x="34" y="68" width="122" height="74" rx="4" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.68)" stroke-width="3" />
+              <rect x="78" y="96" width="34" height="46" fill="rgba(245,197,24,0.28)" stroke="#F5C518" stroke-width="2.5" />
+              <rect x="46" y="82" width="22" height="22" fill="rgba(56,189,248,0.34)" stroke="#38BDF8" stroke-width="2" />
+              <rect x="122" y="82" width="22" height="22" fill="rgba(56,189,248,0.34)" stroke="#38BDF8" stroke-width="2" />
+            </svg>
+            <div id="b13-vendida1" class="b13-sello-vendida">VENDIDA</div>
+          </div>
+
+          <div id="b13-casa2" class="b13-casa-card panel-vidrio">
+            <div class="b13-casa-titulo">CASA #2</div>
+            <svg class="b13-casa-svg" viewBox="0 0 190 152">
+              <polygon points="95,12 18,68 172,68" fill="rgba(56,189,248,0.22)" stroke="#38BDF8" stroke-width="3" stroke-linejoin="round" />
+              <rect x="34" y="68" width="122" height="74" rx="4" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.68)" stroke-width="3" />
+              <rect x="78" y="96" width="34" height="46" fill="rgba(245,197,24,0.28)" stroke="#F5C518" stroke-width="2.5" />
+              <rect x="46" y="82" width="22" height="22" fill="rgba(56,189,248,0.34)" stroke="#38BDF8" stroke-width="2" />
+              <rect x="122" y="82" width="22" height="22" fill="rgba(56,189,248,0.34)" stroke="#38BDF8" stroke-width="2" />
+            </svg>
+            <div id="b13-vendida2" class="b13-sello-vendida">VENDIDA</div>
+          </div>
+        </div>
+
+        <div id="b13-frente" class="capa-frente" data-layout-allow-overflow>
+          <div id="b13-sello-puerta">
+            <span>PUERTA A PUERTA</span>
+            <div id="b13-reflejo-puerta" class="reflejo-optico" data-layout-ignore></div>
+          </div>
+
+          <div id="b13-chip-parques" class="panel-vidrio">PARQUES INDUSTRIALES</div>
+
+          <!-- Anillo cian vibrante 2003 (destino del push-in Z +1) -->
+          <svg id="b13-ondas-2003" viewBox="0 0 428 196">
+            <rect id="b13-halo-ext1" x="48" y="20" width="332" height="156" rx="78" fill="none" stroke="#38BDF8" stroke-width="3" stroke-opacity="0.72" />
+            <rect id="b13-halo-ext2" x="22" y="6" width="384" height="184" rx="92" fill="none" stroke="#F5C518" stroke-width="2" stroke-opacity="0.55" />
+          </svg>
+
+          <div id="b13-anillo-2003">
+            <svg width="46" height="46" viewBox="0 0 64 64">
+              <path id="b13-tel-onda" d="M 42 10 A 18 18 0 0 1 56 26" fill="none" stroke="#38BDF8" stroke-width="4" stroke-linecap="round" />
+              <path d="M 20 12 C 16 12 14 15 14 20 C 14 40 30 54 48 54 C 52 54 54 51 54 47 L 50 38 C 49 36 47 35 44 36 L 38 39 C 32 36 27 31 24 25 L 27 19 C 28 17 27 14 25 13 Z" fill="#F5C518" />
+            </svg>
+            <div id="b13-anio-2003">2003</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="regla-lateral"></div>
+      <div class="cinta-crono">
+        <div class="cinta-crono__anio">13 · RESISTENCIA</div>
+        <div class="cinta-crono__rail">
+          <div id="b13-cinta-prog" class="cinta-crono__progreso"></div>
+          <div id="b13-cinta-punto" class="cinta-crono__punto"></div>
+        </div>
+      </div>
+
+      <div class="zona-titular">
+        <div class="titular-editorial">
+          VENDIÓ SU <span id="b13-hl" class="hl hl--rojo"><span class="cursiva-editorial">casa dos veces</span></span>
+        </div>
+      </div>
+
+      <div class="carril-subtitulos"><span id="b13-sub" class="carril-subtitulos__texto"></span></div>
+
+      <!-- Barra inferior de vidrio 0 % -> 50 % -> 100 % NÓMINA PAGADA -->
+      <div id="b13-nomina-caja" class="panel-vidrio">
+        <div id="b13-nomina-fila">
+          <span id="b13-nomina-label">NÓMINA PAGADA</span>
+          <span id="b13-nomina-pct">0 %</span>
+        </div>
+        <div id="b13-nomina-pista">
+          <div id="b13-nomina-barra"></div>
+        </div>
+        <div id="b13-nomina-sub">Sueldos al día · sin abandonar al equipo</div>
+        <div id="b13-reflejo-nomina" class="reflejo-optico" data-layout-ignore></div>
+      </div>
+
+      <div class="pie-archivo" data-layout-ignore>
+        <span>CRISIS DE CAJA · 1997–2002</span>
+        <span>NÓMINA AL 100 %</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const M = window.MotorCollage;
+      const g = window.gsap;
+      const D = M.datosBeat('beat_13').duracion || 7.9;
+      const tPuerta = M.tiempoPalabra('beat_13', 'puerta', 1.80);
+      const tIndustrial = M.tiempoPalabra('beat_13', 'industrial', 2.82);
+      const tFalto = M.tiempoPalabra('beat_13', 'falto', 4.18);
+      const tVendio = M.tiempoPalabra('beat_13', 'vendio', 4.70);
+      const tDos = M.tiempoPalabra('beat_13', 'dos', 5.72);
+      const tPagar = M.tiempoPalabra('beat_13', 'pagar', 6.60);
+
+      const tl = g.timeline({ paused: true });
+
+      g.set('#b13-camara', { transformOrigin: '50% 62%', scale: 1.0, x: 0, y: 0 });
+      g.set('#b13-tension-velo', { opacity: 0 });
+      g.set('#b13-paginas-wrap', { opacity: 1, x: 240, y: -26, rotation: 6 });
+      g.set('#b13-sello-puerta', { opacity: 0, x: -38, rotation: -6, scale: 0.86, transformOrigin: '50% 50%' });
+      g.set('#b13-chip-parques', { opacity: 0, y: 20 });
+      g.set('#b13-casa1', { opacity: 0, y: 34 });
+      g.set('#b13-casa2', { opacity: 0, y: 34 });
+      g.set('#b13-vendida1', { opacity: 0, scale: 1.42, rotation: -10, transformOrigin: '50% 50%' });
+      g.set('#b13-vendida2', { opacity: 0, scale: 1.42, rotation: 7, transformOrigin: '50% 50%' });
+      g.set('#b13-nomina-caja', { opacity: 0, y: 28 });
+      g.set('#b13-nomina-barra', { scaleX: 0, transformOrigin: '0% 50%' });
+      g.set('#b13-anillo-2003', { opacity: 0, scale: 0.72, transformOrigin: '50% 50%' });
+      g.set(['#b13-halo-ext1', '#b13-halo-ext2'], { opacity: 0, scale: 0.85, transformOrigin: '50% 50%' });
+
+      M.animarCinta(tl, 13, 21, D);
+      M.paralajeCamara(tl, { fondo: '#b13-fondo', medio: '#b13-medio', frente: '#b13-frente' }, D - 0.82, {
+        dx: -18,
+        dy: -8,
+        zoom: 0.065,
+        origen: '50% 58%',
+      });
+
+      // Drive-past diagonal de Páginas Amarillas + flotación viva continua
+      tl.fromTo(
+        '#b13-paginas-wrap',
+        { x: 240, y: -26, rotation: 6 },
+        { x: 0, y: 0, rotation: -2, duration: 0.96, ease: M.stepEase('power3.out', 0.96, 12), immediateRender: false },
+        0.04
+      );
+      M.flotarSuave(tl, '#b13-paginas-wrap', 1.04, Math.max(2.0, D - 1.95), { ampY: 8, ampRot: 1.2, rotBase: -2, ciclo: 2.3 });
+
+      // En "puerta": sello dorado PUERTA A PUERTA con impacto y destello
+      tl.fromTo(
+        '#b13-sello-puerta',
+        { opacity: 0, x: -38, rotation: -6, scale: 0.86 },
+        { opacity: 1, x: 0, rotation: -2.5, scale: 1, duration: 0.32, ease: M.stepEase('back.out(1.6)', 0.32, 12), immediateRender: false },
+        tPuerta - 0.14
+      );
+      M.golpeImpacto(tl, '#b13-sello-puerta', tPuerta + 0.18, 5);
+      M.destelloOptico(tl, '#b13-reflejo-puerta', tPuerta + 0.24, 0.7);
+
+      // En "parque industrial": trazo de ruta cian + recorrido sobre mapa + chip PARQUES INDUSTRIALES + entra barra inferior en 0 %
+      M.dibujarTrazo(tl, '#b13-ruta-puertas', tIndustrial - 0.22, 0.56, 680);
+      M.dibujarTrazo(tl, '#b13-recorrido-parque', tPuerta + 0.08, 0.95, 760);
+      tl.fromTo('#b13-chip-parques', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: M.stepEase('power2.out', 0.3, 12), immediateRender: false }, tIndustrial - 0.06);
+      tl.fromTo('#b13-nomina-caja', { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.34, ease: M.stepEase('power3.out', 0.34, 12), immediateRender: false }, tIndustrial + 0.14);
+
+      // En "faltó dinero": ambiente se tensa (viñeta oscura preservando titular legible), rack-focus arriba y entran CASA #1, CASA #2
+      tl.fromTo('#b13-tension-velo', { opacity: 0 }, { opacity: 1, duration: 0.65, ease: 'power2.out', immediateRender: false }, tFalto - 0.28);
+      tl.fromTo('#b13-mapa-calido', { opacity: 1 }, { opacity: 0, duration: 0.22, ease: 'power2.out', immediateRender: false }, tFalto - 0.32);
+      M.rackFocus(tl, '#b13-paginas-blur', tFalto - 0.2, 0, 3.5, 0.55);
+      tl.fromTo('#b13-casa1', { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.34, ease: M.stepEase('power3.out', 0.34, 12), immediateRender: false }, tFalto - 0.16);
+      tl.fromTo('#b13-casa2', { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.34, ease: M.stepEase('power3.out', 0.34, 12), immediateRender: false }, tFalto);
+
+      // En "vendió su propia casa": sello carmesí VENDIDA #1 con golpeImpacto + barra 0 % -> 50 %
+      const tBarra1 = tVendio + 0.16;
+      const dBarra1 = 0.48;
+      M.resaltar(tl, '#b13-hl', tVendio - 0.04, 0.44);
+      tl.fromTo('#b13-vendida1', { opacity: 0, scale: 1.42 }, { opacity: 1, scale: 1, duration: 0.26, ease: M.stepEase('power3.out', 0.26, 12), immediateRender: false }, tVendio + 0.04);
+      M.golpeImpacto(tl, '#b13-casa1', tVendio + 0.18, 7);
+      tl.fromTo('#b13-nomina-barra', { scaleX: 0 }, { scaleX: 0.5, duration: dBarra1, ease: M.stepEase('power2.out', dBarra1, 12), immediateRender: false }, tBarra1);
+
+      // En "dos veces": sello carmesí VENDIDA #2 con golpeImpacto
+      tl.fromTo('#b13-vendida2', { opacity: 0, scale: 1.42 }, { opacity: 1, scale: 1, duration: 0.26, ease: M.stepEase('power3.out', 0.26, 12), immediateRender: false }, tDos - 0.06);
+      M.golpeImpacto(tl, '#b13-casa2', tDos + 0.08, 7);
+
+      // Anillo cian vibrante 2003 entra con >= 1.65s visibles + barra 50 % -> 100 % NÓMINA PAGADA
+      const tAnillo = Math.min(D - 1.95, tDos + 0.28);
+      const tBarra2 = Math.min(D - 1.65, tPagar - 0.36);
+      const dBarra2 = 0.52;
+      tl.fromTo('#b13-anillo-2003', { opacity: 0, scale: 0.72 }, { opacity: 1, scale: 1, duration: 0.32, ease: M.stepEase('back.out(1.6)', 0.32, 12), immediateRender: false }, tAnillo);
+      M.dibujarTrazo(tl, '#b13-tel-onda', tAnillo + 0.2, 0.24, 50);
+      tl.fromTo('#b13-nomina-barra', { scaleX: 0.5 }, { scaleX: 1, duration: dBarra2, ease: M.stepEase('power2.out', dBarra2, 12), immediateRender: false }, tBarra2);
+      M.destelloOptico(tl, '#b13-reflejo-nomina', tBarra2 + 0.36, 0.72);
+
+      // Contador determinista y 100% seek-safe 0 % -> 50 % -> 100 %
+      const elPct = document.querySelector('#b13-nomina-pct');
+      const relojPct = { t: 0 };
+      function pintarPct(ahora) {
+        if (!elPct) return;
+        let v = 0;
+        if (ahora >= tBarra2 + dBarra2) v = 100;
+        else if (ahora >= tBarra2) v = 50 + Math.round(((ahora - tBarra2) / dBarra2) * 50);
+        else if (ahora >= tBarra1 + dBarra1) v = 50;
+        else if (ahora >= tBarra1) v = Math.round(((ahora - tBarra1) / dBarra1) * 50);
+        elPct.textContent = v + ' %';
+      }
+      pintarPct(0);
+      tl.fromTo(relojPct, { t: 0 }, { t: D, duration: D, ease: 'none', immediateRender: false, onUpdate: function () { pintarPct(relojPct.t); } }, 0);
+
+      // Vibración luminosa del anillo cian 2003 antes del push-in
+      tl.fromTo('#b13-halo-ext1', { opacity: 0, scale: 0.88 }, { opacity: 0.9, scale: 1.06, duration: 0.42, ease: 'power2.out', immediateRender: false }, tPagar - 0.04);
+      tl.fromTo('#b13-halo-ext2', { opacity: 0, scale: 0.88 }, { opacity: 0.75, scale: 1.12, duration: 0.46, ease: 'power2.out', immediateRender: false }, tPagar + 0.08);
+      M.golpeImpacto(tl, '#b13-anillo-2003', tPagar + 0.12, 6);
+
+      // Salida Z +1: push-in final últimos 0.80 s directo al anillo cian vibrante 2003
+      tl.fromTo(
+        '#b13-camara',
+        { scale: 1.0, x: 0, y: 0 },
+        { scale: 1.72, x: 0, y: -112, duration: 0.80, ease: 'power3.in', immediateRender: false },
+        D - 0.80
+      );
+
+      M.montarSubtitulos(tl, '#b13-sub', 'beat_13');
+      window.__timelines = window.__timelines || {};
+      window.__timelines['beat_13'] = tl;
+    })();
+  </script>
+</template>

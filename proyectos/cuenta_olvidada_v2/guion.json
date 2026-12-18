@@ -1,0 +1,271 @@
+{
+  "proyecto": "cuenta_olvidada_v2",
+  "idioma": "es",
+  "formato": {
+    "ancho": 720,
+    "alto": 1280,
+    "fps": 30
+  },
+  "voz": {
+    "motor": "qwen3tts",
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "velocidadVoz": 1.0,
+    "nivelarRitmoPorBeat": true,
+    "wpmObjetivoBeat": 190,
+    "velocidadMaxBeat": 1.06
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -6,
+    "ducking": {
+      "threshold": 0.03,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.3,
+    "fadeOutSeg": 0.6
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "CAMBIAS DE TRABAJO",
+      "palabraAcento": "RELOJ",
+      "texto": "Cambias de trabajo y la cuenta de tu antiguo sueldo se queda ahí. Nadie te dice que sobre ese dinero ya corre un reloj.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "barrido_papel", "enSeg": 2.16, "volumenDb": -8, "clase": "papel" },
+        { "nombre": "tictac_reloj", "enSeg": 6.48, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "whoosh_corto", "enSeg": 6.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "ES UN RELOJ",
+      "palabraAcento": "RELOJ",
+      "texto": "No es mala suerte ni un error del sistema. Es un reloj que arranca con tu último depósito o retiro.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "tachon_marcador", "enSeg": 0.98, "volumenDb": -8, "clase": "letra" },
+        { "nombre": "tictac_reloj", "enSeg": 3.56, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "moneda_cae", "enSeg": 4.94, "volumenDb": -8, "clase": "ui" }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "NO ES DE GOLPE",
+      "palabraAcento": "LENTA",
+      "texto": "El banco no se queda con tu dinero de un día para otro. La explicación es más lenta y bastante más incómoda.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "puerta_metal_abrir", "enSeg": 3.24, "volumenDb": -8, "clase": "metal" },
+        { "nombre": "tictac_reloj", "enSeg": 4.22, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "alerta_ping", "enSeg": 5.78, "volumenDb": -8, "clase": "ui" }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "VUELVE A CERO",
+      "palabraAcento": "CERO",
+      "texto": "El reloj empieza en tu propio banco. Cada movimiento tuyo lo devuelve a cero, pero en México las comisiones que te cobran no cuentan.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "tictac_reloj", "enSeg": 0.38, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "odometro_rodar", "enSeg": 4.36, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "moneda_cae", "enSeg": 5.78, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "tachon_marcador", "enSeg": 7.12, "volumenDb": -8, "clase": "letra" }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "CUENTA INACTIVA",
+      "palabraAcento": "INACTIVA",
+      "texto": "Cuando pasa mucho tiempo sin movimiento, tu cuenta queda marcada como inactiva. Algunos bancos limitan la tarjeta y te piden ir a la sucursal.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "tictac_reloj", "enSeg": 1.40, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "sello_goma", "enSeg": 4.26, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "encaje_pvc", "enSeg": 6.60, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "whoosh_entrada", "enSeg": 8.80, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "A LOS 3 AÑOS",
+      "palabraAcento": "GLOBAL",
+      "texto": "En México, a los tres años el saldo sale de tu cuenta y pasa a una cuenta global del banco. El dinero sigue siendo tuyo, pero ya no está donde siempre.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "moneda_cae", "enSeg": 2.62, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "succion_boveda", "enSeg": 5.14, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "barrido_papel", "enSeg": 6.56, "volumenDb": -8, "clase": "papel" },
+        { "nombre": "latido_grave", "enSeg": 8.86, "volumenDb": -8, "clase": "impacto" }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "EL AVISO",
+      "palabraAcento": "NADIE",
+      "texto": "Pero ahí no termina. Ahora viene la parte que casi nadie conoce. El banco debe avisarte noventa días antes, y ese aviso va al domicilio que tiene registrado.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "alerta_ping", "enSeg": 2.88, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "pagina_voltea", "enSeg": 4.60, "volumenDb": -8, "clase": "papel" },
+        { "nombre": "odometro_rodar", "enSeg": 5.06, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "barrido_papel", "enSeg": 6.98, "volumenDb": -8, "clase": "papel" },
+        { "nombre": "whoosh_corto", "enSeg": 8.90, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "YA NO REGRESA",
+      "palabraAcento": "BENEFICENCIA",
+      "texto": "Entonces el reloj sigue corriendo. Si pasan otros tres años y el saldo no supera el tope legal, el dinero va a la beneficencia pública y ya no regresa.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "tictac_reloj", "enSeg": 1.06, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "babilonia_monedas_bolsa", "enSeg": 4.26, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "puerta_boveda", "enSeg": 7.32, "volumenDb": -6, "clase": "bomba" },
+        { "nombre": "clank_metal", "enSeg": 8.32, "volumenDb": -7, "clase": "metal" },
+        { "nombre": "latido_grave", "enSeg": 9.08, "volumenDb": -8, "clase": "impacto" }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "EN EE. UU.",
+      "palabraAcento": "RECLAMARLO",
+      "texto": "En Estados Unidos el reloj es distinto. Después de tres a cinco años sin actividad, según el estado, el dinero pasa al gobierno estatal y puedes reclamarlo gratis.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "tictac_reloj", "enSeg": 1.50, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "pagina_voltea", "enSeg": 4.10, "volumenDb": -8, "clase": "papel" },
+        { "nombre": "moneda_cae", "enSeg": 6.40, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "sello_goma", "enSeg": 8.44, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "anillo_tintineo", "enSeg": 9.06, "volumenDb": -8, "clase": "ui" }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "¿Y EN TU PAÍS?",
+      "palabraAcento": "INACTIVAS",
+      "texto": "En otros países cambian el plazo y el destino. La respuesta está en la web de tu banco, en la información sobre cuentas inactivas.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_entrada", "enSeg": 1.00, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "pagina_voltea", "enSeg": 2.36, "volumenDb": -8, "clase": "papel" },
+        { "nombre": "click_ui", "enSeg": 4.18, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "tecla_maquina", "enSeg": 5.70, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "tecla_maquina", "enSeg": 6.50, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "sello_llenado", "enSeg": 7.08, "volumenDb": -7, "clase": "bomba" }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "¿CUÁNTO LLEVA?",
+      "palabraAcento": "PROBLEMA",
+      "texto": "¿Cuánto tiempo lleva tu cuenta sin un movimiento tuyo? Si no lo sabes, entonces ahí está el problema.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "pagina_voltea", "enSeg": 0.58, "volumenDb": -8, "clase": "papel" },
+        { "nombre": "pagina_voltea", "enSeg": 1.68, "volumenDb": -8, "clase": "papel" },
+        { "nombre": "tictac_reloj", "enSeg": 2.76, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "alerta_ping", "enSeg": 3.90, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "impacto_suave", "enSeg": 5.26, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "whoosh_corto", "enSeg": 5.76, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "PASO 1: MUEVE",
+      "palabraAcento": "DEPÓSITO",
+      "texto": "Para detener el reloj, haz dos cosas. La primera es hacer hoy un depósito o un retiro pequeño en cada cuenta que quieras conservar.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_entrada", "enSeg": 0.86, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "click_ui", "enSeg": 2.88, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "moneda_cae", "enSeg": 4.06, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "odometro_rodar", "enSeg": 5.10, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "anillo_tintineo", "enSeg": 6.28, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "sello_goma", "enSeg": 7.08, "volumenDb": -7, "clase": "sello" },
+        { "nombre": "barrido_papel", "enSeg": 7.64, "volumenDb": -8, "clase": "papel" }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "PASO 2: PREGUNTA",
+      "palabraAcento": "DOMICILIO",
+      "texto": "La segunda es preguntar a tu banco qué domicilio y qué teléfono tiene registrados. Corrige hoy mismo el dato que esté viejo.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "barrido_papel", "enSeg": 0.94, "volumenDb": -8, "clase": "papel" },
+        { "nombre": "pluma_firma", "enSeg": 1.90, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "tecla_maquina", "enSeg": 2.72, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "sello_llenado", "enSeg": 4.62, "volumenDb": -8, "clase": "sello" },
+        { "nombre": "anillo_tintineo", "enSeg": 5.98, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "whoosh_corto", "enSeg": 6.94, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "CIÉRRALA BIEN",
+      "palabraAcento": "CONSTANCIA",
+      "texto": "Y hay una regla que protege tu dinero. La cuenta que ya no uses se cierra con el saldo retirado y una constancia en la mano.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "llave_abrir", "enSeg": 1.74, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "babilonia_monedas_bolsa", "enSeg": 4.92, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "sello_goma", "enSeg": 6.36, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "rasgado_ticket", "enSeg": 7.14, "volumenDb": -8, "clase": "papel" }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "¿Y LA TUYA?",
+      "palabraAcento": "OLVIDADA",
+      "texto": "Mándale este video a alguien que haya cambiado de trabajo. Ya puedes preguntarle cuántas cuentas dejó abiertas. Yo creo que hay al menos una olvidada. Demuéstrame en comentarios que me equivoco.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.42,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_corto", "enSeg": 1.80, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "confeti_pop", "enSeg": 7.70, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "cierre_feliz", "enSeg": 9.58, "volumenDb": -8, "clase": "ui" }
+      ]
+    }
+  ]
+}

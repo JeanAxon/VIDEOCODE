@@ -1,0 +1,354 @@
+{
+  "proyecto": "democracia_parche_a_parche",
+  "idioma": "es",
+  "formato": { "ancho": 720, "alto": 1280, "fps": 30 },
+  "voz": { "perfil": "narrador_principal", "idioma": "es", "velocidadVoz": 1.10 },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": { "threshold": 0.03, "ratio": 5.5, "attack": 12, "release": 240 },
+    "fadeInSeg": 0.3,
+    "fadeOutSeg": 0.6
+  },
+  "sfx": [],
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "DEMOCRACIA: PARCHE A PARCHE",
+      "palabraAcento": "NUEVO",
+      "texto": "Si hoy puedes votar, es porque alguien arregló un error, pero cada arreglo creó un problema NUEVO.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "bomba": { "texto": "NUEVO", "fondo": "#F2B632", "color": "#1C1B25", "fs": 68 },
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "click_ui", "enProgreso": 0.30, "volumenDb": -10 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.78, "volumenDb": -6 },
+        { "nombre": "rasgado_ticket", "enProgreso": 0.95, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "UN SOLO JEFE",
+      "palabraAcento": "JEFE",
+      "texto": "Imagina un pueblo donde un solo JEFE decide todo: quién come, quién trabaja y quién calla. Nadie puede frenarlo, y su palabra es la ley.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "bomba": { "texto": "JEFE", "fondo": "#D63B2F", "color": "#FFFFFF", "fs": 72 },
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.22, "volumenDb": -6 },
+        { "nombre": "rasgado_ticket", "enProgreso": 0.29, "volumenDb": -8 },
+        { "nombre": "latido_grave", "enProgreso": 0.62, "volumenDb": -7 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.96, "volumenDb": -9, "pan": 0.35 }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "TODOS A LA PLAZA",
+      "palabraAcento": "ASAMBLEA",
+      "texto": "Entonces la gente se cansó y se reunió en la plaza. Cada persona levantaba la mano, y la mayoría decidía: nació la ASAMBLEA.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "bomba": { "texto": "ASAMBLEA", "fondo": "#1F9D63", "color": "#FFFFFF", "fs": 56 },
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "sello_goma", "enSeg": 0.45, "volumenDb": -7 },
+        { "nombre": "click_ui", "enProgreso": 0.55, "volumenDb": -10 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.88, "volumenDb": -6 },
+        { "nombre": "cierre_feliz", "enProgreso": 0.95, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "LA PLAZA YA NO CABE",
+      "palabraAcento": "IMPOSIBLE",
+      "texto": "Pero la ciudad creció y ya no cabía nadie en la plaza. Con tanto trabajo, asistir a cada votación se volvió IMPOSIBLE.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "bomba": { "texto": "IMPOSIBLE", "fondo": "#D63B2F", "color": "#FFFFFF", "fs": 52 },
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "sello_goma", "enSeg": 0.40, "volumenDb": -7 },
+        { "nombre": "tictac_reloj", "enProgreso": 0.55, "volumenDb": -10 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.86, "volumenDb": -6 },
+        { "nombre": "rasgado_ticket", "enProgreso": 0.94, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "ELEGIR A QUIEN DECIDA",
+      "palabraAcento": "REPRESENTANTES",
+      "texto": "Entonces se inventó algo clave: elegir REPRESENTANTES. Tú votas por alguien de confianza, y esa persona decide por ti en nombre de todos.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "bomba": { "texto": "REPRESENTANTES", "fondo": "#1F9D63", "color": "#FFFFFF", "fs": 46 },
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "sello_goma", "enSeg": 0.45, "volumenDb": -7 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.26, "volumenDb": -6 },
+        { "nombre": "click_ui", "enProgreso": 0.42, "volumenDb": -10 },
+        { "nombre": "click_ui", "enProgreso": 0.54, "volumenDb": -10, "tonoSt": 2 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "EL CARGO SE VOLVIÓ TRONO",
+      "palabraAcento": "TRONO",
+      "texto": "Pero hubo un detalle: los elegidos se quedaban en el cargo para siempre. Lo que era un servicio se convirtió en un nuevo TRONO.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "bomba": { "texto": "TRONO", "fondo": "#D63B2F", "color": "#FFFFFF", "fs": 72 },
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "sello_goma", "enSeg": 0.40, "volumenDb": -7 },
+        { "nombre": "tictac_reloj", "enProgreso": 0.50, "volumenDb": -10 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.86, "volumenDb": -6 },
+        { "nombre": "rasgado_ticket", "enProgreso": 0.95, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "EL CARGO TIENE FECHA",
+      "palabraAcento": "ELECCIONES",
+      "texto": "Entonces llegaron las ELECCIONES periódicas y los límites de mandato. Si gobiernas mal, el pueblo te puede cambiar sin violencia.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "bomba": { "texto": "ELECCIONES", "fondo": "#1F9D63", "color": "#FFFFFF", "fs": 56 },
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "sello_goma", "enSeg": 0.45, "volumenDb": -7 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.17, "volumenDb": -6 },
+        { "nombre": "cierre_feliz", "enProgreso": 0.72, "volumenDb": -9 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "TODO EL PODER JUNTO",
+      "palabraAcento": "PODER",
+      "texto": "Pero quien gobernaba también hacía las leyes y juzgaba a sus críticos. Con todo el PODER en una sola mano, el abuso volvía a ser fácil.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "bomba": { "texto": "PODER", "fondo": "#D63B2F", "color": "#FFFFFF", "fs": 72 },
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "sello_goma", "enSeg": 0.40, "volumenDb": -7 },
+        { "nombre": "impacto_suave", "enProgreso": 0.46, "volumenDb": -7 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.58, "volumenDb": -6 },
+        { "nombre": "rasgado_ticket", "enProgreso": 0.64, "volumenDb": -8 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "TRES PODERES, TRES FRENOS",
+      "palabraAcento": "TRES",
+      "texto": "Entonces se dividió el poder en TRES: uno hace las leyes, otro las ejecuta y otro las juzga. Así cada uno vigila a los demás.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "bomba": { "texto": "TRES", "fondo": "#1F9D63", "color": "#FFFFFF", "fs": 76 },
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "sello_goma", "enSeg": 0.45, "volumenDb": -7 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.26, "volumenDb": -6 },
+        { "nombre": "rasgado_ticket", "enProgreso": 0.34, "volumenDb": -8 },
+        { "nombre": "click_ui", "enProgreso": 0.62, "volumenDb": -10 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "CUANDO GANAR ES ABUSAR",
+      "palabraAcento": "MAYORÍA",
+      "texto": "Pero aún quedaba otra falla: si la MAYORÍA decide todo, puede aplastar a quienes piensan distinto. Ganar una votación no debería permitir quitarte tus derechos.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "bomba": { "texto": "MAYORÍA", "fondo": "#D63B2F", "color": "#FFFFFF", "fs": 62 },
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "sello_goma", "enSeg": 0.40, "volumenDb": -7 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.30, "volumenDb": -6 },
+        { "nombre": "rasgado_ticket", "enProgreso": 0.33, "volumenDb": -8 },
+        { "nombre": "impacto_suave", "enProgreso": 0.58, "volumenDb": -7 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "DERECHOS QUE NO SE VOTAN",
+      "palabraAcento": "CONSTITUCIÓN",
+      "texto": "Entonces se escribió una CONSTITUCIÓN con derechos que ni la mayoría puede borrar: expresarte, pensar distinto, tener un juicio justo. Perder una votación no te deja sin voz.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "bomba": { "texto": "CONSTITUCIÓN", "fondo": "#1F9D63", "color": "#FFFFFF", "fs": 48 },
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "sello_goma", "enSeg": 0.45, "volumenDb": -7 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.16, "volumenDb": -6 },
+        { "nombre": "click_ui", "enProgreso": 0.30, "volumenDb": -10 },
+        { "nombre": "impacto_suave", "enProgreso": 0.74, "volumenDb": -7 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "VOTAN SOLO ALGUNOS",
+      "palabraAcento": "EXCLUIDOS",
+      "texto": "Pero esas reglas no valían para todos. Votaban solo unos pocos, mientras mujeres, pobres y grupos enteros quedaban EXCLUIDOS.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "bomba": { "texto": "EXCLUIDOS", "fondo": "#D63B2F", "color": "#FFFFFF", "fs": 56 },
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "sello_goma", "enSeg": 0.40, "volumenDb": -7 },
+        { "nombre": "alerta_ping", "enProgreso": 0.30, "volumenDb": -9 },
+        { "nombre": "clank_metal", "enProgreso": 0.52, "volumenDb": -8 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.86, "volumenDb": -6 },
+        { "nombre": "rasgado_ticket", "enProgreso": 0.95, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "UNA PERSONA, UN VOTO",
+      "palabraAcento": "UN VOTO",
+      "texto": "Entonces, tras largas luchas, el voto se amplió: una persona, UN VOTO. Ricos o pobres, hombres o mujeres, todos pasaron a contar igual.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "bomba": { "texto": "UN VOTO", "fondo": "#1F9D63", "color": "#FFFFFF", "fs": 66 },
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "sello_goma", "enSeg": 0.45, "volumenDb": -7 },
+        { "nombre": "clank_metal", "enProgreso": 0.22, "volumenDb": -8 },
+        { "nombre": "click_ui", "enProgreso": 0.36, "volumenDb": -10 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.46, "volumenDb": -6 },
+        { "nombre": "cierre_feliz", "enProgreso": 0.78, "volumenDb": -9 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "VOTO CON TRAMPA",
+      "palabraAcento": "TRAMPA",
+      "texto": "Pero votar no bastaba si había TRAMPA. Se compraban votos, se presionaba a los votantes y los resultados podían cambiar en la oscuridad.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "bomba": { "texto": "TRAMPA", "fondo": "#D63B2F", "color": "#FFFFFF", "fs": 68 },
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "sello_goma", "enSeg": 0.40, "volumenDb": -7 },
+        { "nombre": "moneda_cae", "enProgreso": 0.16, "volumenDb": -8 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.26, "volumenDb": -6 },
+        { "nombre": "rasgado_ticket", "enProgreso": 0.30, "volumenDb": -8 },
+        { "nombre": "glitch_error", "enProgreso": 0.64, "volumenDb": -8 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "TU VOTO ES SECRETO",
+      "palabraAcento": "SECRETO",
+      "texto": "Entonces llegaron el voto SECRETO, las urnas vigiladas y un árbitro electoral independiente. Nadie sabe lo que votaste y el conteo se puede observar.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "bomba": { "texto": "SECRETO", "fondo": "#1F9D63", "color": "#FFFFFF", "fs": 62 },
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "sello_goma", "enSeg": 0.45, "volumenDb": -7 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.19, "volumenDb": -6 },
+        { "nombre": "barrido_papel", "enProgreso": 0.28, "volumenDb": -9 },
+        { "nombre": "vapor_silbido", "enProgreso": 0.56, "volumenDb": -8 },
+        { "nombre": "sello_llenado", "enProgreso": 0.82, "volumenDb": -7 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "EL PODER SE ESCONDE",
+      "palabraAcento": "CORRUPCIÓN",
+      "texto": "Pero el poder también aprendió a esconderse: dinero que compra favores, contratos secretos y funcionarios que nadie vigila. La CORRUPCIÓN devora la confianza.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "bomba": { "texto": "CORRUPCIÓN", "fondo": "#D63B2F", "color": "#FFFFFF", "fs": 52 },
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "sello_goma", "enSeg": 0.40, "volumenDb": -7 },
+        { "nombre": "moneda_cae", "enProgreso": 0.22, "volumenDb": -8 },
+        { "nombre": "pagina_voltea", "enProgreso": 0.44, "volumenDb": -9 },
+        { "nombre": "latido_grave", "enProgreso": 0.64, "volumenDb": -7 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.80, "volumenDb": -6 },
+        { "nombre": "rasgado_ticket", "enProgreso": 0.95, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "titularSugerido": "LUZ SOBRE EL PODER",
+      "palabraAcento": "TRANSPARENCIA",
+      "texto": "Entonces nacieron la prensa libre, los organismos de control y la TRANSPARENCIA. Lo que se hace a la luz, se puede cuestionar.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "bomba": { "texto": "TRANSPARENCIA", "fondo": "#1F9D63", "color": "#FFFFFF", "fs": 46 },
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "sello_goma", "enSeg": 0.45, "volumenDb": -7 },
+        { "nombre": "barrido_papel", "enProgreso": 0.22, "volumenDb": -9 },
+        { "nombre": "pagina_voltea", "enProgreso": 0.34, "volumenDb": -9 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.50, "volumenDb": -6 },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.58, "volumenDb": -8 },
+        { "nombre": "cierre_feliz", "enProgreso": 0.84, "volumenDb": -9 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_18",
+      "titularSugerido": "LA CONFIANZA SE ROMPE",
+      "palabraAcento": "DESCONFIANZA",
+      "texto": "Pero hoy el desafío es otro: noticias falsas, DESCONFIANZA y gente que ya no vota porque cree que nada cambia. Una democracia sin ciudadanos se vacía.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "bomba": { "texto": "DESCONFIANZA", "fondo": "#D63B2F", "color": "#FFFFFF", "fs": 48 },
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "sello_goma", "enSeg": 0.40, "volumenDb": -7 },
+        { "nombre": "glitch_error", "enProgreso": 0.26, "volumenDb": -8 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.32, "volumenDb": -6 },
+        { "nombre": "rasgado_ticket", "enProgreso": 0.36, "volumenDb": -8 },
+        { "nombre": "latido_grave", "enProgreso": 0.80, "volumenDb": -7 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_19",
+      "titularSugerido": "EL PARCHE FINAL ERES TÚ",
+      "palabraAcento": "PARTICIPACIÓN",
+      "texto": "Entonces el último ingrediente no es una ley: eres tú. Informarte, votar, vigilar y exigir cuentas es lo que mantiene viva la PARTICIPACIÓN.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "bomba": { "texto": "PARTICIPACIÓN", "fondo": "#2F5BD6", "color": "#FFFFFF", "fs": 46 },
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "sello_goma", "enSeg": 0.45, "volumenDb": -7 },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.50, "volumenDb": -8, "tonoSt": 2 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.88, "volumenDb": -6 },
+        { "nombre": "cierre_feliz", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_20",
+      "titularSugerido": "¿QUÉ PARCHE FALTA?",
+      "palabraAcento": "OBRA",
+      "texto": "Todo derecho que tienes fue un parche a un problema anterior. Por eso ya puedes ver la democracia como una OBRA inacabada. Dime: ¿qué arreglo falta hoy?",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "bomba": { "texto": "OBRA", "fondo": "#F2B632", "color": "#1C1B25", "fs": 72 },
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.10, "volumenDb": -7 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.72, "volumenDb": -8 },
+        { "nombre": "cierre_feliz", "enProgreso": 0.82, "volumenDb": -9 },
+        { "nombre": "pagina_voltea", "enProgreso": 0.97, "volumenDb": -10 }
+      ]
+    }
+  ]
+}

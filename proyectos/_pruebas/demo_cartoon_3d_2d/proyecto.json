@@ -1,0 +1,14 @@
+{
+  "id": "_pruebas/demo_cartoon_3d_2d",
+  "titulo": "Demo híbrido 3D + 2D — estilo cartoon",
+  "descripcion": "Demo de 3 beats validando el motor híbrido 3D + 2D. Duraciones fijas en proyecto.json.",
+  "resolucion": { "ancho": 720, "alto": 1280 },
+  "fps": 30,
+  "duracionSeg": 12,
+  "estado": "activo",
+  "beats": [
+    { "id": "beat_01", "archivo": "beats/beat_01.js", "duracionSeg": 4, "titulo": "Hook: plano general -> acercar" },
+    { "id": "beat_02", "archivo": "beats/beat_02.js", "duracionSeg": 4, "titulo": "Contraplano: sonreír -> sorpresa" },
+    { "id": "beat_03", "archivo": "beats/beat_03.js", "duracionSeg": 4, "titulo": "Primer plano -> alejar" }
+  ]
+}

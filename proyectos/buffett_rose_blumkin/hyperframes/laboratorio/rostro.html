@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rig de rostro · buffett_rose_blumkin</title>
+  <style>
+    @font-face {
+      font-family: 'Poppins';
+      src: url('../assets/fonts/poppins-800.woff2') format('woff2');
+      font-weight: 800;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Poppins';
+      src: url('../assets/fonts/poppins-900.woff2') format('woff2');
+      font-weight: 900;
+      font-display: swap;
+    }
+
+    :root { --crema: #fff7e6; --tinta: #241a12; --verde-oscuro: #1d4f39; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: #163d2c;
+      font-family: 'Poppins', system-ui, sans-serif;
+      color: var(--crema);
+    }
+
+    #escenario { position: relative; width: 100vw; height: 100vh; }
+    #lienzo { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+    .panel {
+      position: absolute; top: 16px; left: 0; right: 0; z-index: 5;
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; padding: 0 16px;
+      pointer-events: none;
+    }
+    .panel * { pointer-events: auto; }
+    .col { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .titulo { font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; text-align: center; opacity: 0.95; }
+    .fila { display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .control { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.95; }
+
+    .interruptor { display: inline-block; cursor: pointer; }
+    .interruptor input { display: none; }
+    .pista { display: block; position: relative; width: 34px; height: 18px; border-radius: 9px; border: 2px solid rgba(255, 247, 230, 0.8); transition: background 0.18s ease; }
+    .bola { position: absolute; top: 1px; left: 1px; width: 12px; height: 12px; border-radius: 50%; background: var(--crema); transition: transform 0.18s ease, background 0.18s ease; }
+    .interruptor input:checked + .pista { background: rgba(255, 247, 230, 0.85); }
+    .interruptor input:checked + .pista .bola { transform: translateX(16px); background: var(--verde-oscuro); }
+
+    input[type='range'] { -webkit-appearance: none; appearance: none; width: 116px; height: 4px; border-radius: 2px; background: rgba(255, 247, 230, 0.35); outline: none; cursor: pointer; }
+    input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--crema); border: 2px solid var(--verde-oscuro); }
+
+    .cara-silueta { position: relative; width: 52px; height: 60px; display: grid; place-items: center; }
+    .cara-silueta svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    input[type='color'] { position: relative; z-index: 1; width: 26px; height: 26px; padding: 0; border: 2px solid var(--crema); border-radius: 50%; background: none; cursor: pointer; }
+    input[type='color']::-webkit-color-swatch-wrapper { padding: 0; }
+    input[type='color']::-webkit-color-swatch { border: none; border-radius: 50%; }
+
+    #prueba { position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); z-index: 6; padding: 13px 26px; border: none; border-radius: 999px; background: var(--crema); color: var(--verde-oscuro); font-family: inherit; font-size: 15px; font-weight: 900; letter-spacing: 0.02em; cursor: pointer; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35); }
+    #prueba:active { transform: translateX(-50%) scale(0.96); }
+
+    .ojo-forma { transform-box: fill-box; transform-origin: center; }
+  </style>
+</head>
+<body>
+  <div id="escenario">
+    <svg id="lienzo" viewBox="0 0 720 1280" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="fondo" cx="50%" cy="36%" r="78%">
+          <stop offset="0%" stop-color="#3f8a63" />
+          <stop offset="100%" stop-color="#1a4633" />
+        </radialGradient>
+        <radialGradient id="luzCara" cx="42%" cy="34%" r="70%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.12" />
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+        </radialGradient>
+        <clipPath id="clipBoca"><path id="clipBocaPath" d="" /></clipPath>
+      </defs>
+
+      <rect width="720" height="1280" fill="url(#fondo)" />
+
+      <g fill="#b8402f" opacity="0.85">
+        <path d="M118 318 q9 -15 16 -2 q9 -11 14 3 q-3 13 -10 9 q-8 4 -8 -6 Z" />
+        <path d="M596 300 q7 -12 13 -1 q8 -9 11 3 q-2 10 -8 7 q-7 3 -7 -5 Z" transform="rotate(18 610 305)" />
+        <path d="M540 470 q6 -10 11 -1 q6 -7 9 2 q-1 8 -6 6 q-6 3 -6 -4 Z" transform="rotate(-14 552 472)" />
+        <path d="M374 1120 q7 -12 12 -1 q7 -8 10 3 q-2 9 -7 6 q-6 3 -6 -4 Z" />
+      </g>
+
+      <g id="mundo">
+      <!-- Pelo posterior, largo y con volumen -->
+      <path id="pelo-atras" d="M352 288 C252 288 178 368 170 504 C162 614 182 714 152 834 C126 942 108 1054 142 1134 C176 1210 280 1210 330 1150 C360 1116 374 1050 382 1000 C390 1050 402 1116 432 1150 C482 1210 584 1210 618 1134 C652 1054 634 942 608 834 C578 714 598 614 590 504 C582 368 452 288 352 288 Z" fill="#1d1511" />
+
+      <!-- Cuello -->
+      <path class="piel" d="M336 690 L336 930 Q360 962 388 930 L388 690 Z" fill="#c47a5e" />
+      <path d="M336 690 L336 858 Q360 898 388 858 L388 690 Z" fill="#000000" opacity="0.14" />
+
+      <!-- Cara -->
+      <path id="cara" class="piel" d="M360 300 C268 300 206 368 202 486 C198 588 232 700 318 772 C336 788 366 790 384 774 C460 704 496 596 492 486 C488 368 442 300 360 300 Z" fill="#c47a5e" />
+      <path d="M360 300 C268 300 206 368 202 486 C198 588 232 700 318 772 C336 788 366 790 384 774 C460 704 496 596 492 486 C488 368 442 300 360 300 Z" fill="url(#luzCara)" />
+      <path d="M452 340 C488 400 496 560 456 676 C430 742 392 780 360 792 C440 730 480 620 480 500 C480 430 470 380 452 340 Z" fill="#000000" opacity="0.08" />
+
+      <!-- Flequillo y mechones -->
+      <path id="flequillo" d="M352 292 C282 294 220 334 204 428 C238 390 288 364 330 370 C336 408 346 438 362 460 C374 428 382 394 386 364 C432 358 480 386 514 432 C498 338 428 292 352 292 Z" fill="#1d1511" />
+      <path d="M330 300 C318 358 338 414 330 468 C350 438 356 378 352 318 Z" fill="#1d1511" />
+      <path d="M210 420 C198 540 206 660 190 780 C216 736 228 620 236 480 Z" fill="#1d1511" />
+      <path d="M500 430 C512 550 504 670 520 790 C494 746 482 630 474 490 Z" fill="#1d1511" />
+      <path d="M252 330 C234 356 224 392 222 424" fill="none" stroke="#3a2a20" stroke-width="5" stroke-linecap="round" opacity="0.6" />
+
+      <!-- Cejas -->
+      <g id="ceja-izq" class="ceja">
+        <path d="M252 452 Q296 430 340 446" fill="none" stroke="#1b120c" stroke-width="12" stroke-linecap="round" />
+      </g>
+      <g id="ceja-der" class="ceja">
+        <path d="M396 444 Q438 430 476 448" fill="none" stroke="#1b120c" stroke-width="12" stroke-linecap="round" />
+      </g>
+
+      <!-- Ojo cercano (izquierda del espectador) -->
+      <g id="ojo-izq" transform="translate(298 502)">
+        <g class="ojo-forma">
+          <path d="M-46 4 Q-12 -26 40 -8 Q12 22 -46 4 Z" fill="#fff8f0" />
+          <g class="iris">
+            <circle cx="0" cy="-1" r="15" fill="#6b4423" />
+            <circle cx="0" cy="-1" r="8" fill="#1b120c" />
+            <circle cx="-5" cy="-6" r="3.5" fill="#ffffff" opacity="0.9" />
+          </g>
+        </g>
+        <path d="M-46 4 Q-12 -26 40 -8" fill="none" stroke="#1b120c" stroke-width="6" stroke-linecap="round" />
+      </g>
+
+      <!-- Ojo lejano (más pequeño por la perspectiva) -->
+      <g id="ojo-der" transform="translate(420 497)">
+        <g class="ojo-forma">
+          <path d="M-32 4 Q-8 -20 28 -6 Q8 18 -32 4 Z" fill="#fff8f0" />
+          <g class="iris">
+            <circle cx="0" cy="-1" r="12" fill="#6b4423" />
+            <circle cx="0" cy="-1" r="6.5" fill="#1b120c" />
+            <circle cx="-4" cy="-5" r="3" fill="#ffffff" opacity="0.9" />
+          </g>
+        </g>
+        <path d="M-32 4 Q-8 -20 28 -6" fill="none" stroke="#1b120c" stroke-width="5" stroke-linecap="round" />
+      </g>
+
+      <!-- Nariz -->
+      <path d="M352 566 Q342 596 352 604 Q360 608 367 601" fill="none" stroke="#8a4a33" stroke-width="5" stroke-linecap="round" />
+      <ellipse cx="346" cy="603" rx="4" ry="2.6" fill="#8a4a33" opacity="0.5" />
+
+      <!-- Boca -->
+      <path id="boca" d="" fill="#6d2f36" stroke="#3a1418" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+      <g clip-path="url(#clipBoca)">
+        <rect id="dientes" x="318" y="660" width="84" height="13" rx="4" fill="#fff7e6" opacity="0" />
+        <ellipse id="lengua" cx="350" cy="700" rx="24" ry="11" fill="#c96b72" opacity="0" />
+      </g>
+
+      <!-- Rubor -->
+      <ellipse cx="262" cy="620" rx="30" ry="12" fill="#d9605a" opacity="0.1" />
+      <ellipse cx="440" cy="614" rx="28" ry="11" fill="#d9605a" opacity="0.1" />
+      </g>
+    </svg>
+
+    <div class="panel">
+      <div class="col">
+        <div class="titulo">Ojos</div>
+        <div class="fila">
+          <label class="interruptor" title="Parpadeo en la prueba">
+            <input type="checkbox" id="parpadeo" checked />
+            <span class="pista"><span class="bola"></span></span>
+          </label>
+          <label class="interruptor" title="La mirada sigue al cursor">
+            <input type="checkbox" id="mirar" />
+            <span class="pista"><span class="bola"></span></span>
+          </label>
+        </div>
+        <label class="control">
+          <span>Estrabismo</span>
+          <input type="range" id="estrabismo" min="-12" max="12" value="0" />
+        </label>
+        <label class="control">
+          <span>Tamaño pupilas</span>
+          <input type="range" id="pupila" min="6" max="26" value="14" />
+        </label>
+      </div>
+
+      <div class="col">
+        <div class="titulo">Cara</div>
+        <div class="cara-silueta">
+          <svg viewBox="0 0 60 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M30 6 C14 6 8 20 8 34 C8 50 18 62 30 64 C42 62 52 50 52 34 C52 20 46 6 30 6 Z" stroke="#fff7e6" stroke-width="3" />
+          </svg>
+          <input type="color" id="piel" value="#c47a5e" title="Color de piel" />
+        </div>
+        <div class="titulo" style="margin-top: 4px">Bocas</div>
+        <label class="control">
+          <span>Expresión</span>
+          <input type="range" id="boca" min="-100" max="100" value="35" />
+        </label>
+        <label class="control">
+          <span>Apertura</span>
+          <input type="range" id="apertura" min="0" max="100" value="0" />
+        </label>
+      </div>
+
+      <div class="col">
+        <div class="titulo">Cejas</div>
+        <label class="fila" style="cursor: pointer">
+          <span class="interruptor">
+            <input type="checkbox" id="feliz" />
+            <span class="pista"><span class="bola"></span></span>
+          </span>
+          <span style="font-size: 11px; font-weight: 800; letter-spacing: 0.08em">FELIZ</span>
+        </label>
+        <label class="fila" style="cursor: pointer">
+          <span class="interruptor">
+            <input type="checkbox" id="enfadada" />
+            <span class="pista"><span class="bola"></span></span>
+          </span>
+          <span style="font-size: 11px; font-weight: 800; letter-spacing: 0.08em">ENFADADA</span>
+        </label>
+      </div>
+    </div>
+
+    <button id="prueba">▶ Prueba de movimiento</button>
+  </div>
+
+  <script src="../utileria/vendor/gsap.min.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const $ = (id) => document.getElementById(id);
+      const cejaIzq = $('ceja-izq');
+      const cejaDer = $('ceja-der');
+      const bocaEl = $('boca');
+      const lenguaEl = $('lengua');
+      const lienzo = $('lienzo');
+
+      const estado = {
+        estrabismo: 0, pupila: 14, boca: 0.35, apertura: 0,
+        feliz: false, enfadada: false, parpado: 0, inclina: 0,
+        miradaX: 0, miradaY: 0, piel: '#c47a5e',
+      };
+
+      function hexARgb(hex) {
+        const h = hex.replace('#', '');
+        return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+      }
+
+      function rgbAHex(r, g, b) {
+        return '#' + [r, g, b].map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+      }
+
+      function ajustar(hex, factor) {
+        const [r, g, b] = hexARgb(hex);
+        if (factor >= 0) return rgbAHex(r + (255 - r) * factor, g + (255 - g) * factor, b + (255 - b) * factor);
+        return rgbAHex(r * (1 + factor), g * (1 + factor), b * (1 + factor));
+      }
+
+      // Boca con labios: grosor mínimo cerrada y apertura al abrir.
+      function caminoBoca(curva, apertura) {
+        const cx = 350, cy = 660;
+        const w = 48 + 10 * apertura;
+        const x1 = cx - w, x2 = cx + w;
+        const topCtrl = cy + curva * 22;
+        const bottomCtrl = topCtrl + 15 + apertura * 62;
+        return `M ${x1} ${cy} Q ${cx} ${topCtrl} ${x2} ${cy} Q ${cx} ${bottomCtrl} ${x1} ${cy} Z`;
+      }
+
+      function render() {
+        const piel = estado.piel;
+
+        document.querySelectorAll('.piel').forEach((el) => el.setAttribute('fill', piel));
+
+        const escala = estado.pupila / 14;
+        document.querySelectorAll('.iris').forEach((g, i) => {
+          const dir = i === 0 ? 1 : -1;
+          g.setAttribute('transform', `translate(${estado.estrabismo * dir + estado.miradaX} ${estado.miradaY}) scale(${escala})`);
+        });
+
+        document.querySelectorAll('.ojo-forma').forEach((g) => {
+          g.style.transform = `scaleY(${1 - 0.93 * estado.parpado})`;
+        });
+
+        const dy = estado.feliz ? -13 : estado.enfadada ? 4 : 0;
+        const rotIzq = estado.enfadada ? 16 : estado.feliz ? -7 : 0;
+        const rotDer = estado.enfadada ? -16 : estado.feliz ? 7 : 0;
+        cejaIzq.setAttribute('transform', `translate(0 ${dy}) rotate(${rotIzq} 340 446)`);
+        cejaDer.setAttribute('transform', `translate(0 ${dy}) rotate(${rotDer} 396 444)`);
+
+        const camino = caminoBoca(estado.boca, estado.apertura);
+        bocaEl.setAttribute('d', camino);
+        $('clipBocaPath').setAttribute('d', camino);
+
+        const ctrlArriba = 660 + estado.boca * 22;
+        const dientesEl = $('dientes');
+        dientesEl.setAttribute('y', ctrlArriba + 1);
+        dientesEl.setAttribute('opacity', estado.apertura > 0.12 ? Math.min(1, (estado.apertura - 0.12) * 6) : 0);
+
+        lenguaEl.setAttribute('opacity', estado.apertura > 0.3 ? 0.9 : 0);
+        lenguaEl.setAttribute('cy', 660 + estado.apertura * 34);
+
+        $('mundo').setAttribute('transform', `rotate(${estado.inclina} 360 800)`);
+      }
+
+      function sincronizarControles() {
+        $('estrabismo').value = estado.estrabismo;
+        $('pupila').value = estado.pupila;
+        $('boca').value = Math.round(estado.boca * 100);
+        $('apertura').value = Math.round(estado.apertura * 100);
+        $('feliz').checked = estado.feliz;
+        $('enfadada').checked = estado.enfadada;
+        $('piel').value = estado.piel;
+      }
+
+      $('estrabismo').addEventListener('input', (e) => { estado.estrabismo = +e.target.value; render(); });
+      $('pupila').addEventListener('input', (e) => { estado.pupila = +e.target.value; render(); });
+      $('boca').addEventListener('input', (e) => { estado.boca = +e.target.value / 100; render(); });
+      $('apertura').addEventListener('input', (e) => { estado.apertura = +e.target.value / 100; render(); });
+      $('piel').addEventListener('input', (e) => { estado.piel = e.target.value; render(); });
+
+      $('feliz').addEventListener('change', (e) => {
+        estado.feliz = e.target.checked;
+        if (estado.feliz) { estado.enfadada = false; $('enfadada').checked = false; }
+        render();
+      });
+      $('enfadada').addEventListener('change', (e) => {
+        estado.enfadada = e.target.checked;
+        if (estado.enfadada) { estado.feliz = false; $('feliz').checked = false; }
+        render();
+      });
+
+      $('escenario').addEventListener('mousemove', (e) => {
+        if (!$('mirar').checked) return;
+        if (pruebaTl && pruebaTl.isActive()) return;
+        const pt = lienzo.createSVGPoint();
+        pt.x = e.clientX;
+        pt.y = e.clientY;
+        const p = pt.matrixTransform(lienzo.getScreenCTM().inverse());
+        estado.miradaX = Math.max(-16, Math.min(16, (p.x - 360) / 18));
+        estado.miradaY = Math.max(-8, Math.min(8, (p.y - 500) / 40));
+        render();
+      });
+
+      let pruebaTl = null;
+
+      function pruebaMovimiento() {
+        if (pruebaTl) pruebaTl.kill();
+        Object.assign(estado, { estrabismo: 0, pupila: 14, boca: 0.35, apertura: 0, feliz: false, enfadada: false, parpado: 0, inclina: 0, miradaX: 0, miradaY: 0 });
+        sincronizarControles();
+        render();
+
+        const tl = gsap.timeline({ onUpdate: render, onComplete: () => { pruebaTl = null; sincronizarControles(); } });
+        const parpadea = $('parpadeo').checked;
+        const mirar = $('mirar').checked;
+
+        if (parpadea) {
+          tl.to(estado, { parpado: 1, duration: 0.08, ease: 'power2.in' }, 0.2)
+            .to(estado, { parpado: 0, duration: 0.12, ease: 'power2.out' }, 0.28);
+        }
+
+        if (mirar) {
+          tl.to(estado, { miradaX: -14, miradaY: -4, duration: 0.4, ease: 'power2.out' }, 0.6)
+            .to(estado, { miradaX: 14, miradaY: 2, duration: 0.5, ease: 'power2.inOut' }, 1.15)
+            .to(estado, { miradaX: 0, miradaY: 0, duration: 0.35, ease: 'power2.inOut' }, 1.75);
+        }
+
+        tl.to(estado, { inclina: 3, duration: 0.5, ease: 'sine.inOut' }, 0.3)
+          .to(estado, { inclina: 0, duration: 0.5, ease: 'sine.inOut' }, 1.8);
+
+        tl.set(estado, { feliz: true }, 1.9)
+          .to(estado, { boca: 0.9, duration: 0.3, ease: 'back.out(2)' }, 1.9)
+          .to(estado, { apertura: 0.35, duration: 0.25 }, 2.25);
+
+        tl.set(estado, { feliz: false, enfadada: true }, 2.9)
+          .to(estado, { boca: -0.7, apertura: 0.08, duration: 0.3 }, 2.9);
+
+        tl.to(estado, { estrabismo: 10, pupila: 22, duration: 0.35, ease: 'back.out(2)' }, 3.5)
+          .to(estado, { estrabismo: -10, pupila: 8, duration: 0.45, ease: 'power2.inOut' }, 3.95)
+          .to(estado, { estrabismo: 0, pupila: 14, duration: 0.3 }, 4.45);
+
+        tl.set(estado, { enfadada: false }, 4.8)
+          .to(estado, { boca: 0.15, duration: 0.2 }, 4.8);
+        for (let i = 0; i < 8; i++) {
+          const t = 4.9 + i * 0.14;
+          tl.to(estado, { apertura: i % 2 ? 0.08 : 0.5, duration: 0.11, ease: 'power2.out' }, t)
+            .to(estado, { inclina: i % 2 ? 2 : -2, duration: 0.14, ease: 'sine.inOut' }, t);
+        }
+
+        tl.set(estado, { feliz: true }, 6.2)
+          .to(estado, { apertura: 0, boca: 0.8, inclina: 0, duration: 0.4, ease: 'back.out(2)' }, 6.2);
+        if (parpadea) {
+          tl.to(estado, { parpado: 1, duration: 0.07 }, 6.7)
+            .to(estado, { parpado: 0, duration: 0.12 }, 6.77);
+        }
+
+        pruebaTl = tl;
+        tl.play(0);
+      }
+
+      $('prueba').addEventListener('click', pruebaMovimiento);
+
+      render();
+      window.__RIG_ROSTRO__ = {
+        estado,
+        render,
+        pruebaMovimiento,
+        instantanea: () => { const { _gsap, ...limpio } = estado; return limpio; },
+      };
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# Plan de Beats — `sifon_lavabo`
+
+**Título:** Ese tubo doblado debajo de tu lavabo NO es para atrapar anillos  
+**Formato:** Video corto vertical `720×1280`, `30 fps`, 9 beats (~48 s), Modo A pastel brillante (`FORMULA_STUPY_DOO.md` + `reglas/ESTILO.md`).
+
+| Beat | Movimiento | Plano | Cámara (posición, target y tipo de movimiento) | Estado de guías (inicio y fin) | Fondo despejado |
+|---|---|---|---|---|---|
+| `beat_01` | M0 Gancho constructivo | Plano general 3/4 frontal | Pos `(4.8→4.2, 3.6→3.2, 6.2→5.5)`, Target `(0, 1.35, 0)`, Zoom `1.08→1.18`, dolly suave + deriva | Flecha azul de caída del agua nace en `0.42`, muere en `0.86` | Verde mate `#DEE7D4`, 24% superior libre |
+| `beat_02` | M1 Giro "Pero" | Plano detalle (zoom boca del lavabo y tubo recto) | Pos `(2.2→1.6, 2.7→2.9, 4.4→3.6)`, Target `(0, 2.05, 0)`, Zoom `1.55→1.85`, push-in de alerta | Flecha roja de gas ascendente nace en `0.24`, muere en `0.88` | Crema mate `#EFECE1`, 24% superior libre |
+| `beat_03` | M2 Desmontaje del mito | Plano medio 3/4 opuesto (eje X invertido, lado frontal abierto) | Pos `(-4.6→-3.9, 3.0→2.6, 5.8→5.2)`, Target `(0.2, 1.15, 0)`, Zoom `1.22→1.35`, paneo revelando curva en U | Flecha roja al anillo nace en `0.18` y muere en `0.50`; flecha azul a la curva nace en `0.56` y muere en `0.88` | Arena mate `#E8E2D0`, 24% superior libre |
+| `beat_04` | M3 Mecanismo real (sello) | Plano detalle frontal en corte transversal | Pos `(0.15, 1.45, 5.4→4.6)`, Target `(0.25, 1.05, 0)`, Zoom `1.65→1.92`, zoom frontal sobre la panza de la U | Flecha azul señalando nivel de agua nace en `0.36`, muere en `0.88` | Verde mate `#DEE7D4`, 24% superior libre |
+| `beat_05` | M3 Mecanismo real (bloqueo) | Primer plano cerrado en la rama derecha del corte | Pos `(1.45, 1.35, 4.6→3.9)`, Target `(0.85, 1.05, 0)`, Zoom `1.88→2.15`, enfoque en colisión gas-agua | Flecha roja de rebote de gas nace en `0.26`, muere en `0.86` | Crema mate `#EFECE1`, 24% superior libre |
+| `beat_06` | M4 Falla (evaporación) | Plano picado alto / semi-cenital (elevación alta frontal) | Pos `(2.6→1.8, 5.4→4.8, 4.4→4.0)`, Target `(0.25, 1.05, 0)`, Zoom `1.42→1.62`, descenso leve observando evaporación | Flecha roja de fuga de gas nace en `0.55`, muere en `0.90` | Arena mate `#E8E2D0`, 24% superior libre |
+| `beat_07` | M4 Ventilación | Plano general 3/4 izquierdo (eje X negativo frontal) | Pos `(-5.2→-4.5, 3.3→3.1, 6.0→5.4)`, Target `(0.65, 1.55, 0)`, Zoom `1.08→1.20`, encuadre amplio para mostrar tubo vertical de aire | Flecha azul de entrada de aire nace en `0.42`, muere en `0.88` | Verde mate `#DEE7D4`, 24% superior libre |
+| `beat_08` | M5 Recapitulación "y" | Plano medio 3/4 frontal dinámico | Pos `(4.4→3.6, 2.9→2.5, 5.6→4.8)`, Target `(0.35, 1.25, 0)`, Zoom `1.22→1.38`, acercamiento enérgico al ensamblaje | Flechas técnicas breves solo durante su paso (`0.22–0.44` y `0.58–0.84`), mueren antes del corte | Crema mate `#EFECE1`, 24% superior libre |
+| `beat_09` | M6 Aterrizaje ritual | Plano general heroico frontal (pull-back) | Pos `(3.8→5.2, 2.8→3.7, 5.4→6.8)`, Target `(0.25, 1.45, 0)`, Zoom `1.24→1.04`, retroceso sereno de cierre | Cero guías activas; escena limpia y terminada | Verde mate `#DEE7D4`, 24% superior libre |

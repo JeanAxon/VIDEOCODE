@@ -1,0 +1,934 @@
+{
+  "voz": {
+    "motor": "qwen3tts",
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "velocidadVoz": 1.12,
+    "nivelarRitmoPorBeat": true,
+    "wpmObjetivoBeat": 196,
+    "velocidadMaxBeat": 1.12,
+    "pausaEntreFrasesSeg": 0.08
+  },
+  "musica": {
+    "pista": "stupy_doo_audio_1_original",
+    "archivo": "libreria/audio/musica/stupy_doo_audio_1_original.wav",
+    "loop": true,
+    "volumenDb": -8,
+    "ducking": {
+      "threshold": 0.025,
+      "ratio": 5,
+      "attack": 12,
+      "release": 240
+    },
+    "fadeInSeg": 0.3,
+    "fadeOutSeg": 0.6
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "¿SE PIERDE TU TRANSFERENCIA?",
+      "texto": "Si enviaste dinero a la cuenta equivocada, parece perdido, pero todavía puedes rescatarlo hoy mismo.",
+      "segmentos": [
+        {
+          "texto": "Si enviaste dinero a la cuenta equivocada, parece perdido,",
+          "actuacion": "normal",
+          "pausaPostSeg": 0.04
+        },
+        {
+          "texto": "pero todavía puedes rescatarlo hoy mismo.",
+          "actuacion": "golpe_seco",
+          "pausaPostSeg": 0
+        }
+      ],
+      "pausaPreSeg": 0.05,
+      "pausaPostSeg": 0.33,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "app_envio",
+          "enProgreso": 0.28,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "buzon_cierre",
+          "enProgreso": 0.68,
+          "volumenDb": -7,
+          "clase": "bomba"
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "OPERACIÓN YA ACREDITADA",
+      "texto": "Llamas desesperado con el comprobante en la mano para cancelar el envío. Pero el asesor solo te responde: operación ya acreditada.",
+      "segmentos": [
+        {
+          "texto": "Llamas desesperado con el comprobante en la mano para cancelar el envío.",
+          "actuacion": "normal",
+          "pausaPostSeg": 0.06
+        },
+        {
+          "texto": "Pero el asesor solo te responde: operación ya acreditada.",
+          "actuacion": "quejumbroso",
+          "pausaPostSeg": 0
+        }
+      ],
+      "pausaPreSeg": 0.05,
+      "pausaPostSeg": 0.33,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "telefono_vibra",
+          "enProgreso": 0.22,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "app_error",
+          "enProgreso": 0.78,
+          "volumenDb": -7,
+          "clase": "bomba"
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "EL BUZÓN DE OTRO EDIFICIO",
+      "texto": "¿Por qué no pueden revertirlo en segundos? Porque una transferencia enviada es como meter un sobre con efectivo en el buzón de otro edificio.",
+      "pausaPreSeg": 0.05,
+      "pausaPostSeg": 0.33,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "sobre_ranura",
+          "enProgreso": 0.56,
+          "volumenDb": -7,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.84,
+          "volumenDb": -8,
+          "clase": "metal"
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "SOLO ÉL TIENE LA LLAVE",
+      "texto": "Tu banco fue el cartero que entregó ese sobre. Pero en cuanto cae adentro, solo el dueño del buzón tiene la llave.",
+      "pausaPreSeg": 0.05,
+      "pausaPostSeg": 0.33,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.28,
+          "volumenDb": -9,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "llave_cerradura",
+          "enProgreso": 0.74,
+          "volumenDb": -7,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.95,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "PROHIBIDO METER LA MANO",
+      "texto": "Legalmente ese dinero ya entró al patrimonio de otra cuenta. Entonces el banco tiene prohibido meter la mano sin permiso del titular.",
+      "pausaPreSeg": 0.05,
+      "pausaPostSeg": 0.33,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "sello_oficina",
+          "enProgreso": 0.32,
+          "volumenDb": -8,
+          "clase": "sello"
+        },
+        {
+          "nombre": "puerta_boveda",
+          "enProgreso": 0.66,
+          "volumenDb": -7,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.95,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "EL ERROR QUE CIERRA TODO",
+      "texto": "Y ahí llega el error más común: buscar al receptor para reclamarle a gritos o amenazarlo. Pero ese golpe solo cierra más la puerta.",
+      "segmentos": [
+        {
+          "texto": "Y ahí llega el error más común: buscar al receptor para reclamarle a gritos o amenazarlo.",
+          "actuacion": "quejumbroso",
+          "pausaPostSeg": 0.06
+        },
+        {
+          "texto": "Pero ese golpe solo cierra más la puerta.",
+          "actuacion": "golpe_seco",
+          "pausaPostSeg": 0
+        }
+      ],
+      "pausaPreSeg": 0.05,
+      "pausaPostSeg": 0.33,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.28,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "puerta_golpe_cara",
+          "enProgreso": 0.56,
+          "volumenDb": -8,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "doble_cerrojo",
+          "enProgreso": 0.78,
+          "volumenDb": -7,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "rasgado_ticket",
+          "enProgreso": 0.95,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "NO ES SUERTE, ES DELITO",
+      "texto": "Cuidado del otro lado: gastar dinero recibido por error sabiendo que no es suyo, no es suerte. En casi todo país es delito.",
+      "segmentos": [
+        {
+          "texto": "Cuidado del otro lado: gastar dinero recibido por error sabiendo que no es suyo,",
+          "actuacion": "normal",
+          "pausaPostSeg": 0.04
+        },
+        {
+          "texto": "no es suerte.",
+          "actuacion": "burlon",
+          "pausaPostSeg": 0.06
+        },
+        {
+          "texto": "En casi todo país es delito.",
+          "actuacion": "golpe_seco",
+          "pausaPostSeg": 0
+        }
+      ],
+      "pausaPreSeg": 0.05,
+      "pausaPostSeg": 0.33,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "moneda_cae",
+          "enProgreso": 0.26,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "tachon_marcador",
+          "enProgreso": 0.58,
+          "volumenDb": -8,
+          "clase": "letra"
+        },
+        {
+          "nombre": "sello_goma",
+          "enProgreso": 0.84,
+          "volumenDb": -7,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.95,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "TUS RECIBOS NO ESPERAN",
+      "texto": "En casi todos los países se llama enriquecimiento sin causa o apropiación indebida. Pero demostrarlo toma semanas mientras tus recibos no esperan.",
+      "pausaPreSeg": 0.05,
+      "pausaPostSeg": 0.33,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "pagina_voltea",
+          "enProgreso": 0.24,
+          "volumenDb": -9,
+          "clase": "papel"
+        },
+        {
+          "nombre": "papel_recibos",
+          "enProgreso": 0.5,
+          "volumenDb": -8,
+          "clase": "papel"
+        },
+        {
+          "nombre": "tictac_reloj",
+          "enProgreso": 0.72,
+          "volumenDb": -8,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.95,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "EL PROTOCOLO QUE NO SE ACTIVA",
+      "texto": "Ahora viene la parte que casi nadie conoce. Los bancos sí tienen un protocolo de devolución por error, pero nunca se activa solo.",
+      "segmentos": [
+        {
+          "texto": "Ahora viene la parte que casi nadie conoce. Los bancos sí tienen un protocolo de devolución por error,",
+          "actuacion": "normal",
+          "pausaPostSeg": 0.05
+        },
+        {
+          "texto": "pero nunca se activa solo.",
+          "actuacion": "burlon",
+          "pausaPostSeg": 0
+        }
+      ],
+      "pausaPreSeg": 0.05,
+      "pausaPostSeg": 0.33,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.24,
+          "volumenDb": -9,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "palanca_oxidada",
+          "enProgreso": 0.58,
+          "volumenDb": -7,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.8,
+          "volumenDb": -8,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "pagina_voltea",
+          "enProgreso": 0.95,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "CUENTA FANTASMA VS. REAL",
+      "texto": "Si la cuenta destino no existía, el envío rebota solo en horas. Pero si la cuenta sí existe, queda atrapado detrás de esa cerradura.",
+      "pausaPreSeg": 0.05,
+      "pausaPostSeg": 0.33,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "rebote_agua",
+          "enProgreso": 0.3,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "glitch_error",
+          "enProgreso": 0.68,
+          "volumenDb": -7,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "latido_grave",
+          "enProgreso": 0.84,
+          "volumenDb": -9,
+          "clase": "tension"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.95,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "PAUSA: COMPÁRTELO",
+      "texto": "Pausa un segundo. Si esta guía ya te sirvió o conoces a alguien que transfiere rápido, compártela ahora y dime si te pasó alguna vez.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.24,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "confeti_pop",
+          "enProgreso": 0.54,
+          "volumenDb": -7,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.76,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.95,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "UN DÍGITO ENFRÍA EL RASTRO",
+      "texto": "Cada hora que pasa sin reporte, el receptor puede mover tu saldo y enfriar el rastro. Un solo dígito mal tecleado cuesta toda tu quincena.",
+      "pausaPreSeg": 0.05,
+      "pausaPostSeg": 0.33,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "tecla_maquina",
+          "enProgreso": 0.22,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "tictac_reloj",
+          "enProgreso": 0.46,
+          "volumenDb": -9,
+          "clase": "ambiente"
+        },
+        {
+          "nombre": "succion_vacio",
+          "enProgreso": 0.74,
+          "volumenDb": -7,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.95,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "RESCATE EN 24 HORAS",
+      "texto": "¿Y cómo abres ese buzón sin perder la calma? Activa estos cuatro pasos exactos durante las primeras veinticuatro horas.",
+      "pausaPreSeg": 0.05,
+      "pausaPostSeg": 0.33,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "solari_flip",
+          "enProgreso": 0.22,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "llave_abrir",
+          "enProgreso": 0.44,
+          "volumenDb": -7,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "puerta_metal_abrir",
+          "enProgreso": 0.62,
+          "volumenDb": -8,
+          "clase": "metal"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enProgreso": 0.78,
+          "volumenDb": -8,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.95,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "1. GUARDA LA EVIDENCIA",
+      "texto": "Primero, guarda toda la evidencia en el acto: captura el comprobante, el folio o clave de rastreo, la fecha, la hora y el monto.",
+      "segmentos": [
+        {
+          "texto": "Primero, guarda toda la evidencia en el acto:",
+          "actuacion": "golpe_seco",
+          "pausaPostSeg": 0.05
+        },
+        {
+          "texto": "captura el comprobante, el folio o clave de rastreo, la fecha, la hora y el monto.",
+          "actuacion": "lista_rapida",
+          "pausaPostSeg": 0
+        }
+      ],
+      "pausaPreSeg": 0.05,
+      "pausaPostSeg": 0.33,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "camara_evidencia",
+          "enProgreso": 0.28,
+          "volumenDb": -7,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.46,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "sello_llenado",
+          "enProgreso": 0.64,
+          "volumenDb": -8,
+          "clase": "sello"
+        },
+        {
+          "nombre": "babilonia_pergamino_sello",
+          "enProgreso": 0.8,
+          "volumenDb": -8,
+          "clase": "papel"
+        },
+        {
+          "nombre": "pagina_voltea",
+          "enProgreso": 0.95,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "2. FOLIO HOY + 3. ESCRITO",
+      "texto": "Segundo, llama hoy a tu banco y exige un folio formal por envío erróneo. Tercero, entrega tu solicitud por escrito con el comprobante.",
+      "pausaPreSeg": 0.05,
+      "pausaPostSeg": 0.33,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "telefono_vibra",
+          "enProgreso": 0.2,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "tecla_maquina",
+          "enProgreso": 0.4,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "pluma_firma",
+          "enProgreso": 0.6,
+          "volumenDb": -7,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "sobre_ranura",
+          "enProgreso": 0.78,
+          "volumenDb": -8,
+          "clase": "papel"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.95,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "4. ESCALA SEGÚN TU PAÍS",
+      "texto": "Cuarto, si se niega, escala según tu país: CONDUSEF en México, disputa formal en Estados Unidos o denuncia por apropiación en tu país.",
+      "pausaPreSeg": 0.05,
+      "pausaPostSeg": 0.33,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "sello_oficina",
+          "enProgreso": 0.2,
+          "volumenDb": -8,
+          "clase": "sello"
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.36,
+          "volumenDb": -8,
+          "clase": "metal"
+        },
+        {
+          "nombre": "babilonia_gong_oro",
+          "enProgreso": 0.54,
+          "volumenDb": -7,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.7,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "succion_boveda",
+          "enProgreso": 0.84,
+          "volumenDb": -8,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.95,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "titularSugerido": "DIEZ SEGUNDOS QUE TE SALVAN",
+      "texto": "Pero existe una forma mucho más simple de que tu dinero jamás caiga en el buzón ajeno. Toma solo diez segundos antes de enviar.",
+      "pausaPreSeg": 0.05,
+      "pausaPostSeg": 0.33,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.22,
+          "volumenDb": -9,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "tictac_reloj",
+          "enProgreso": 0.44,
+          "volumenDb": -9,
+          "clase": "ambiente"
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.62,
+          "volumenDb": -7,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "confeti_pop",
+          "enProgreso": 0.78,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.95,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_18",
+      "titularSugerido": "ESCUDO 1: VERIFICA EL NOMBRE",
+      "texto": "Antes de confirmar, revisa siempre el nombre completo del titular que muestra tu app. Si una sola letra no coincide, frena.",
+      "segmentos": [
+        {
+          "texto": "Antes de confirmar, revisa siempre el nombre completo del titular que muestra tu app.",
+          "actuacion": "normal",
+          "pausaPostSeg": 0.06
+        },
+        {
+          "texto": "Si una sola letra no coincide, frena.",
+          "actuacion": "golpe_seco",
+          "pausaPostSeg": 0
+        }
+      ],
+      "pausaPreSeg": 0.05,
+      "pausaPostSeg": 0.33,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.22,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.46,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.68,
+          "volumenDb": -7,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "app_error",
+          "enProgreso": 0.82,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "pagina_voltea",
+          "enProgreso": 0.95,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_19",
+      "titularSugerido": "ESCUDO 2: PRUEBA DEL DÓLAR",
+      "texto": "Cuando envíes un monto alto a una cuenta nueva, haz la prueba del dólar. Manda primero una cantidad mínima y confirma que llegó.",
+      "pausaPreSeg": 0.05,
+      "pausaPostSeg": 0.33,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "moneda_prueba",
+          "enProgreso": 0.26,
+          "volumenDb": -7,
+          "clase": "ui"
+        },
+        {
+          "nombre": "app_envio",
+          "enProgreso": 0.44,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "babilonia_monedas_bolsa",
+          "enProgreso": 0.64,
+          "volumenDb": -7,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "qr_verificado",
+          "enProgreso": 0.82,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.95,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_20",
+      "titularSugerido": "ESCUDO 3: CONTACTOS Y QR",
+      "texto": "Y evita dictar o teclear veinte dígitos a mano. Guarda tus contactos frecuentes o escanea el código QR verificado del destinatario.",
+      "pausaPreSeg": 0.05,
+      "pausaPostSeg": 0.33,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "tachon_marcador",
+          "enProgreso": 0.34,
+          "volumenDb": -8,
+          "clase": "letra"
+        },
+        {
+          "nombre": "qr_verificado",
+          "enProgreso": 0.72,
+          "volumenDb": -7,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.95,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_21",
+      "titularSugerido": "GUARDA Y DECIDE",
+      "texto": "Felicidades, ya puedes proteger tus envíos. Guarda esta guía informativa y dime abajo: si te cae dinero por error, ¿lo devuelves hoy o esperas?",
+      "segmentos": [
+        {
+          "texto": "Felicidades, ya puedes proteger tus envíos.",
+          "actuacion": "golpe_seco",
+          "pausaPostSeg": 0.06
+        },
+        {
+          "texto": "Guarda esta guía informativa y dime abajo: si te cae dinero por error, ¿lo devuelves hoy o esperas?",
+          "actuacion": "normal",
+          "pausaPostSeg": 0
+        }
+      ],
+      "pausaPreSeg": 0.05,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "sello_oficina",
+          "enProgreso": 0.44,
+          "volumenDb": -8,
+          "clase": "sello"
+        },
+        {
+          "nombre": "cierre_feliz",
+          "enProgreso": 0.84,
+          "volumenDb": -7,
+          "clase": "bomba"
+        }
+      ]
+    }
+  ]
+}

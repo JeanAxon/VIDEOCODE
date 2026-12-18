@@ -1,0 +1,32 @@
+{
+  "id": "portero_penal_quieto",
+  "titulo": "Por qué quedarse quieto en un penal ataja más del doble",
+  "modo": "papel2d",
+  "fps": 30,
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "beats": [
+    { "id": "beat_01", "titulo": "QUIETO ATAJA EL DOBLE", "duracion": 5.5, "archivo": "beats/beat_01.js" },
+    { "id": "beat_02", "titulo": "94 DE CADA 100 SALTAN", "duracion": 7.2, "archivo": "beats/beat_02.js" },
+    { "id": "beat_03", "titulo": "PONTE BAJO EL ARCO", "duracion": 6.2, "archivo": "beats/beat_03.js" },
+    { "id": "beat_04", "titulo": "11 METROS EN 0.38 S", "duracion": 7.4, "archivo": "beats/beat_04.js" },
+    { "id": "beat_05", "titulo": "TU CEREBRO LLEGA TARDE", "duracion": 7.4, "archivo": "beats/beat_05.js" },
+    { "id": "beat_06", "titulo": "NO REACCIONAN: ADIVINAN", "duracion": 6.0, "archivo": "beats/beat_06.js" },
+    { "id": "beat_07", "titulo": "3 PISTAS EN MILISEGUNDOS", "duracion": 7.4, "archivo": "beats/beat_07.js" },
+    { "id": "beat_08", "titulo": "UNA FINTA Y QUEDAS VENDIDO", "duracion": 6.8, "archivo": "beats/beat_08.js" },
+    { "id": "beat_09", "titulo": "ESTUDIO BAR-ELI 2007", "duracion": 7.6, "archivo": "beats/beat_09.js" },
+    { "id": "beat_10", "titulo": "UN TERCIO VA AL CENTRO", "duracion": 7.0, "archivo": "beats/beat_10.js" },
+    { "id": "beat_11", "titulo": "EL CENTRO SIEMPRE VACÍO", "duracion": 6.8, "archivo": "beats/beat_11.js" },
+    { "id": "beat_12", "titulo": "1 DE 3 CONTRA 1 DE 7", "duracion": 7.2, "archivo": "beats/beat_12.js" },
+    { "id": "beat_13", "titulo": "EL SESGO DE ACCIÓN", "duracion": 8.0, "archivo": "beats/beat_13.js" },
+    { "id": "beat_14", "titulo": "MISMO GOL, DOBLE CULPA", "duracion": 7.4, "archivo": "beats/beat_14.js" },
+    { "id": "beat_15", "titulo": "EL GIRO DE LA BUNDESLIGA", "duracion": 7.6, "archivo": "beats/beat_15.js" },
+    { "id": "beat_16", "titulo": "UN JUEGO DE DOS", "duracion": 7.2, "archivo": "beats/beat_16.js" },
+    { "id": "beat_17", "titulo": "DESARMAR AL TIRADOR", "duracion": 7.4, "archivo": "beats/beat_17.js" },
+    { "id": "beat_18", "titulo": "TÚ HACES LO MISMO", "duracion": 8.2, "archivo": "beats/beat_18.js" },
+    { "id": "beat_19", "titulo": "QUIETO TAMBIÉN ES JUGAR", "duracion": 7.2, "archivo": "beats/beat_19.js" },
+    { "id": "beat_20", "titulo": "FÍSICA Y TEORÍA DE JUEGOS", "duracion": 9.2, "archivo": "beats/beat_20.js" }
+  ]
+}

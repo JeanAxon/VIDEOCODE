@@ -1,0 +1,31 @@
+{
+  "vistos": {
+    "1-5": "e8e7a31f64af",
+    "6-10": "f4092feff0e2",
+    "11-15": "ba44f3fbfe07",
+    "16-20": "b958df15c6ed"
+  },
+  "vistosMeta": {
+    "1-5": {
+      "hash": "e8e7a31f64af",
+      "vistoEn": "2026-12-06T19:19:36.377Z",
+      "mtimeEvidencia": 1796584700083.7588
+    },
+    "6-10": {
+      "hash": "f4092feff0e2",
+      "vistoEn": "2026-12-06T19:21:53.389Z",
+      "mtimeEvidencia": 1796584835683.1602
+    },
+    "11-15": {
+      "hash": "ba44f3fbfe07",
+      "vistoEn": "2026-12-06T19:24:07.251Z",
+      "mtimeEvidencia": 1796584966259.2986
+    },
+    "16-20": {
+      "hash": "b958df15c6ed",
+      "vistoEn": "2026-12-06T19:28:41.023Z",
+      "mtimeEvidencia": 1796585231386.2478
+    }
+  },
+  "actualizadoEn": "2026-12-06T19:35:14.925Z"
+}

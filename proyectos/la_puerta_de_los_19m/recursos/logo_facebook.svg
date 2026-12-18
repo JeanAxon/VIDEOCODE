@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <defs>
+    <filter id="sombra" x="-12%" y="-12%" width="124%" height="128%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#1A1A1A" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <g filter="url(#sombra)">
+    <rect x="18" y="18" width="204" height="204" rx="44" fill="#FFFFFF"/>
+    <rect x="28" y="28" width="184" height="184" rx="36" fill="#1877F2"/>
+    <path d="M148 212 V142 H171.5 L175.5 114 H148 V96.5 C148 88.2 150.4 82.5 162.5 82.5 H176.5 V57.5 C174 57.1 165.4 56.4 155.4 56.4 C134.5 56.4 120.2 69.2 120.2 92.6 V114 H96 V142 H120.2 V212 Z" fill="#FFFFFF"/>
+  </g>
+</svg>

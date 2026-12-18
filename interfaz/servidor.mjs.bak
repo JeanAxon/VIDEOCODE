@@ -1,0 +1,1614 @@
+// Servidor HTTP local + middleware Vite para el backend de VIDEOCODE.
+// Sirve API REST/SSE (/api/*), artefactos con soporte Range (/salida/*),
+// recursos de audio y escenas Three.js vía Vite sin HMR (sin frontend estático).
+
+import fs from 'node:fs';
+import http from 'node:http';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createServer as crearServidorVite } from 'vite';
+
+import { actualizarMapaSilencioso } from '../scripts/actualizar_mapa.mjs';
+import { construirContextoBeat } from '../scripts/contexto_beat.mjs';
+import {
+  crearSnapshot,
+  listarSnapshots,
+  restaurarSnapshot,
+} from '../scripts/snapshots.mjs';
+import { cargarTiemposProyecto } from '../scripts/util_tiempos.mjs';
+import {
+  agregarBeat,
+  calcularEstadoFlujoProyecto,
+  crearProyectoNuevo,
+  eliminarBeat,
+  obtenerRecursosGlobales,
+  reordenarBeats,
+} from './gestor_proyectos.mjs';
+import {
+  cancelarTarea,
+  iniciarTareaPipeline,
+  obtenerTareaActiva,
+  suscribirSSE,
+} from './ejecutor_tareas.mjs';
+import { manejarRutasAgentes } from './ejecutor_agentes.mjs';
+
+const __archivoActual = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__archivoActual);
+const RAIZ = path.resolve(__dirname, '..');
+const DIR_PROYECTOS = path.join(RAIZ, 'proyectos');
+const DIR_SALIDA = path.join(RAIZ, 'salida');
+const DIR_LIBRERIA_AUDIO = path.join(RAIZ, 'libreria', 'audio');
+const DIR_REFERENCIAS = path.join(RAIZ, 'referencias');
+
+const HOST_DEFECTO = '127.0.0.1';
+const PUERTO_DEFECTO = 3456;
+const LIMITE_CUERPO_BYTES = 10 * 1024 * 1024; // 10 MB para archivos de beats/guiones
+const DEBOUNCE_CAMBIOS_MS = 250;
+const INTERVALO_LATIDO_CAMBIOS_MS = 15000;
+const INTERVALO_REFRESCO_WATCHERS_MS = 2000;
+
+const TIPOS_MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.htm': 'text/html; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.mjs': 'application/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.md': 'text/markdown; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.ico': 'image/x-icon',
+  '.wav': 'audio/wav',
+  '.mp3': 'audio/mpeg',
+  '.mp4': 'video/mp4',
+  '.webm': 'video/webm',
+};
+
+/** Punto de registro limpio para rutas /api/agentes* y ejecutar-ia (Paso 3). */
+let manejadorRutasAgentes = null;
+
+/** Conexiones SSE abiertas al stream de cambios (para cerrarlas al apagar el servidor). */
+const conexionesCambios = new Set();
+
+/**
+ * Registra un manejador asíncrono para despachar peticiones bajo `/api/agentes*`.
+ * El manejador recibe `(req, res, contexto)` y debe devolver `true` si atendió la ruta.
+ */
+export function registrarRutasAgentes(manejador) {
+  manejadorRutasAgentes = typeof manejador === 'function' ? manejador : null;
+}
+
+// Registrar el módulo nativo de agentes por defecto.
+registrarRutasAgentes(manejarRutasAgentes);
+
+/**
+ * Crea un error con código HTTP adjunto.
+ */
+function crearErrorHttp(mensaje, codigoHttp = 400, extras = {}) {
+  const err = new Error(mensaje);
+  err.codigoHttp = codigoHttp;
+  Object.assign(err, extras);
+  return err;
+}
+
+/**
+ * Determina el puerto desde --puerto=, process.env.PORT o 3456 por defecto.
+ */
+function resolverPuertoDesdeEntorno(argv = process.argv.slice(2)) {
+  let valorCrudo = null;
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg.startsWith('--puerto=')) {
+      valorCrudo = arg.slice('--puerto='.length);
+      break;
+    }
+    if (arg === '--puerto' && argv[i + 1]) {
+      valorCrudo = argv[i + 1];
+      break;
+    }
+  }
+  if (valorCrudo === null && process.env.PORT) {
+    valorCrudo = process.env.PORT;
+  }
+  if (valorCrudo === null) return PUERTO_DEFECTO;
+
+  const puerto = Number.parseInt(valorCrudo, 10);
+  if (!Number.isInteger(puerto) || puerto < 1 || puerto > 65535) {
+    throw new Error(`Puerto inválido: "${valorCrudo}".`);
+  }
+  return puerto;
+}
+
+/**
+ * Envía una respuesta JSON con cabeceras sin caché.
+ */
+function enviarJson(res, codigoEstado, datos) {
+  if (res.headersSent) return;
+  const cuerpo = JSON.stringify(datos);
+  res.writeHead(codigoEstado, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'no-store',
+    'Content-Length': Buffer.byteLength(cuerpo),
+  });
+  res.end(cuerpo);
+}
+
+/**
+ * Lee y parsea un cuerpo JSON opcional de la petición HTTP.
+ */
+async function leerCuerpoJson(req, { obligatorio = false } = {}) {
+  return new Promise((resolve, reject) => {
+    const fragmentos = [];
+    let totalBytes = 0;
+
+    req.on('data', (chunk) => {
+      totalBytes += chunk.length;
+      if (totalBytes > LIMITE_CUERPO_BYTES) {
+        reject(crearErrorHttp('El cuerpo de la petición excede el límite permitido.', 413));
+        req.destroy();
+        return;
+      }
+      fragmentos.push(chunk);
+    });
+
+    req.on('error', (err) => reject(err));
+
+    req.on('end', () => {
+      const texto = Buffer.concat(fragmentos).toString('utf8').trim();
+      if (!texto) {
+        if (obligatorio) {
+          reject(crearErrorHttp('Se requiere un cuerpo JSON.', 400));
+        } else {
+          resolve({});
+        }
+        return;
+      }
+      try {
+        resolve(JSON.parse(texto));
+      } catch {
+        reject(crearErrorHttp('El cuerpo de la petición no es JSON válido.', 400));
+      }
+    });
+  });
+}
+
+/**
+ * Lee un archivo JSON si existe; devuelve null si no existe o falla el parseo.
+ */
+function leerJsonOpcional(rutaArchivo) {
+  if (!fs.existsSync(rutaArchivo)) return null;
+  try {
+    return JSON.parse(fs.readFileSync(rutaArchivo, 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Valida y normaliza un ID de proyecto (soporta IDs anidados como _pruebas/test_audio).
+ */
+function resolverDirectorioProyecto(idProyecto) {
+  if (!idProyecto || typeof idProyecto !== 'string') {
+    throw crearErrorHttp('ID de proyecto inválido.', 400);
+  }
+  const normalizado = idProyecto.replace(/\\/g, '/').replace(/^\/+|\/+$/g, '');
+  if (!normalizado) {
+    throw crearErrorHttp('ID de proyecto vacío.', 400);
+  }
+
+  const partes = normalizado.split('/');
+  for (const parte of partes) {
+    if (!parte || parte === '.' || parte === '..' || parte.startsWith('.')) {
+      throw crearErrorHttp(`ID de proyecto no permitido: "${idProyecto}".`, 400);
+    }
+  }
+
+  const dirProyecto = path.resolve(DIR_PROYECTOS, normalizado);
+  if (!dirProyecto.startsWith(DIR_PROYECTOS + path.sep)) {
+    throw crearErrorHttp('Ruta de proyecto fuera de los límites permitidos.', 403);
+  }
+  if (!fs.existsSync(dirProyecto) || !fs.statSync(dirProyecto).isDirectory()) {
+    throw crearErrorHttp(`Proyecto no encontrado: "${normalizado}".`, 404);
+  }
+  return { id: normalizado, dirProyecto };
+}
+
+/**
+ * Valida y resuelve una ruta relativa dentro de proyectos/<id>/ bloqueando .snapshots y path traversal.
+ */
+function resolverArchivoDentroProyecto(dirProyecto, rutaRelativa) {
+  if (!rutaRelativa || typeof rutaRelativa !== 'string') {
+    throw crearErrorHttp('Se requiere el parámetro "ruta".', 400);
+  }
+  const limpia = rutaRelativa.replace(/\\/g, '/').replace(/^\/+/, '');
+  if (!limpia || limpia.includes('\0')) {
+    throw crearErrorHttp('Ruta de archivo inválida.', 400);
+  }
+
+  const segmentos = limpia.split('/');
+  for (const seg of segmentos) {
+    if (!seg || seg === '.' || seg === '..' || seg === '.snapshots') {
+      throw crearErrorHttp(`Acceso denegado a la ruta: "${rutaRelativa}".`, 403);
+    }
+  }
+
+  const rutaAbsoluta = path.resolve(dirProyecto, limpia);
+  if (!rutaAbsoluta.startsWith(dirProyecto + path.sep)) {
+    throw crearErrorHttp('Intento de acceso fuera del directorio del proyecto.', 403);
+  }
+
+  return { rutaRelativa: limpia, rutaAbsoluta };
+}
+
+/**
+ * Lista archivos directos de una subcarpeta (ej. beats/ o utileria/) ordenados alfabéticamente.
+ */
+function listarArchivosCarpeta(dirCarpeta) {
+  if (!fs.existsSync(dirCarpeta)) return [];
+  try {
+    return fs
+      .readdirSync(dirCarpeta, { withFileTypes: true })
+      .filter((entrada) => entrada.isFile() && !entrada.name.startsWith('.'))
+      .map((entrada) => entrada.name)
+      .sort((a, b) => a.localeCompare(b, 'es'));
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Escanea recursivamente proyectos/ buscando carpetas con proyecto.json,
+ * ignorando .snapshots y cualquier carpeta que empiece con '.'.
+ */
+function escanearProyectos(dirActual = DIR_PROYECTOS, prefijo = '', acumulados = []) {
+  if (!fs.existsSync(dirActual)) return acumulados;
+
+  const entradas = fs.readdirSync(dirActual, { withFileTypes: true });
+  for (const entrada of entradas) {
+    if (!entrada.isDirectory()) continue;
+    if (entrada.name === '.snapshots' || entrada.name.startsWith('.')) continue;
+
+    const rutaHijo = path.join(dirActual, entrada.name);
+    const idRelativo = prefijo ? `${prefijo}/${entrada.name}` : entrada.name;
+    const rutaManifiesto = path.join(rutaHijo, 'proyecto.json');
+
+    if (fs.existsSync(rutaManifiesto)) {
+      const manifiesto = leerJsonOpcional(rutaManifiesto);
+      const dirSalidaProy = path.join(DIR_SALIDA, idRelativo);
+      const rutaAudio = path.join(dirSalidaProy, 'mezcla.wav');
+      const rutaPreview = path.join(dirSalidaProy, 'preview.png');
+      const rutaQa = path.join(dirSalidaProy, 'qa_resultados.json');
+      const rutaGuion = path.join(rutaHijo, 'guion.json');
+      const beats = listarArchivosCarpeta(path.join(rutaHijo, 'beats'));
+
+      acumulados.push({
+        id: idRelativo,
+        titulo: manifiesto?.titulo || manifiesto?.nombre || idRelativo,
+        fps: manifiesto?.fps ?? 30,
+        cantidadBeats: beats.length,
+        tieneGuion: fs.existsSync(rutaGuion),
+        audioDisponible: fs.existsSync(rutaAudio),
+        previewDisponible: fs.existsSync(rutaPreview),
+        qaDisponible: fs.existsSync(rutaQa),
+      });
+    } else {
+      escanearProyectos(rutaHijo, idRelativo, acumulados);
+    }
+  }
+
+  return acumulados.sort((a, b) => a.id.localeCompare(b.id, 'es'));
+}
+
+/**
+ * Construye el estado consolidado de un proyecto para GET /api/proyectos/:id/estado.
+ */
+function construirEstadoProyecto(idProyecto) {
+  const { id, dirProyecto } = resolverDirectorioProyecto(idProyecto);
+  const dirSalidaProy = path.join(DIR_SALIDA, id);
+
+  const manifiesto = leerJsonOpcional(path.join(dirProyecto, 'proyecto.json'));
+  const guion = leerJsonOpcional(path.join(dirProyecto, 'guion.json'));
+  const qa = leerJsonOpcional(path.join(dirSalidaProy, 'qa_resultados.json'));
+
+  let tiempos = null;
+  try {
+    tiempos = cargarTiemposProyecto(id, RAIZ);
+  } catch {
+    tiempos = null;
+  }
+
+  const audioDisponible = fs.existsSync(path.join(dirSalidaProy, 'mezcla.wav'));
+  const rutaAudio = audioDisponible ? `/salida/${id}/mezcla.wav` : null;
+  const previewDisponible = fs.existsSync(path.join(dirSalidaProy, 'preview.png'));
+  const entregables = construirEntregablesProyecto(id);
+  const videoDisponible = entregables.video.disponible;
+
+  const archivos = {
+    beats: listarArchivosCarpeta(path.join(dirProyecto, 'beats')),
+    utileria: listarArchivosCarpeta(path.join(dirProyecto, 'utileria')),
+  };
+
+  return {
+    id,
+    manifiesto,
+    guion,
+    tiempos,
+    qa,
+    audioDisponible,
+    rutaAudio,
+    previewDisponible,
+    videoDisponible,
+    archivos,
+    flujoTrabajo: calcularEstadoFlujoProyecto(RAIZ, id),
+  };
+}
+
+/**
+ * Construye una URL pública bajo /salida/ con cada segmento codificado.
+ */
+function urlArchivoSalida(idProyecto, rutaRelativa) {
+  const codificar = (valor) => valor.split('/').map(encodeURIComponent).join('/');
+  return `/salida/${codificar(idProyecto)}/${codificar(rutaRelativa)}`;
+}
+
+/**
+ * Describe un entregable real con tamaño y fecha de modificación.
+ */
+function describirEntregable(rutaAbsoluta, url, nombre = null) {
+  const estadisticas = fs.statSync(rutaAbsoluta);
+  const datos = {
+    url,
+    tamanoBytes: estadisticas.size,
+    actualizadoEn: new Date(estadisticas.mtimeMs).toISOString(),
+  };
+  return nombre === null ? { disponible: true, ...datos } : { disponible: true, nombre, ...datos };
+}
+
+/** Entregable inexistente, con la misma forma que uno disponible. */
+function entregableAusente(conNombre = false) {
+  const datos = { url: null, tamanoBytes: 0, actualizadoEn: null };
+  return conNombre ? { disponible: false, nombre: null, ...datos } : { disponible: false, ...datos };
+}
+
+/**
+ * Extrae el id de beat de un nombre como beat_01.js, beat_01_preview.png o beat_01.mp4.
+ */
+function extraerIdBeatDesdeNombre(nombreArchivo) {
+  const nombre = String(nombreArchivo || '').split(/[\\/]/).pop() || '';
+  const base = nombre
+    .replace(/\.[^.]+$/, '')
+    .replace(/_preview$/i, '');
+  const coincidencia = /^(beat[_-][\w-]+)$/i.exec(base);
+  return coincidencia ? coincidencia[1].replace(/-/g, '_') : null;
+}
+
+/**
+ * Catálogo de entregables disponibles en salida/<id>/ para el visor integrado.
+ */
+function construirEntregablesProyecto(idProyecto) {
+  const { id } = resolverDirectorioProyecto(idProyecto);
+  const dirSalidaProy = path.join(DIR_SALIDA, id);
+  const resultado = {
+    ok: true,
+    proyecto: id,
+    preview: entregableAusente(),
+    previewsBeats: [],
+    video: entregableAusente(true),
+    videosBeats: [],
+    audio: entregableAusente(true),
+  };
+  if (!fs.existsSync(dirSalidaProy) || !fs.statSync(dirSalidaProy).isDirectory()) {
+    return resultado;
+  }
+
+  const rutaPreview = path.join(dirSalidaProy, 'preview.png');
+  if (fs.existsSync(rutaPreview) && fs.statSync(rutaPreview).isFile()) {
+    resultado.preview = describirEntregable(
+      rutaPreview,
+      urlArchivoSalida(id, 'preview.png')
+    );
+  }
+
+  const rutaAudio = path.join(dirSalidaProy, 'mezcla.wav');
+  if (fs.existsSync(rutaAudio) && fs.statSync(rutaAudio).isFile()) {
+    resultado.audio = describirEntregable(
+      rutaAudio,
+      urlArchivoSalida(id, 'mezcla.wav'),
+      'mezcla.wav'
+    );
+  }
+
+  const videosRaiz = listarArchivosCarpeta(dirSalidaProy)
+    .filter((nombre) => /\.mp4$/i.test(nombre))
+    .map((nombre) => {
+      const ruta = path.join(dirSalidaProy, nombre);
+      return { nombre, ruta, mtimeMs: fs.statSync(ruta).mtimeMs };
+    })
+    .sort((a, b) => b.mtimeMs - a.mtimeMs || a.nombre.localeCompare(b.nombre, 'es'));
+  if (videosRaiz.length > 0) {
+    const elegido = videosRaiz[0];
+    resultado.video = describirEntregable(
+      elegido.ruta,
+      urlArchivoSalida(id, elegido.nombre),
+      elegido.nombre
+    );
+  }
+
+  const dirBeats = path.join(dirSalidaProy, 'beats');
+  for (const nombre of listarArchivosCarpeta(dirBeats)) {
+    const ruta = path.join(dirBeats, nombre);
+    const idBeat = extraerIdBeatDesdeNombre(nombre);
+    if (!idBeat || !fs.statSync(ruta).isFile()) continue;
+    if (/\.png$/i.test(nombre)) {
+      const info = describirEntregable(ruta, urlArchivoSalida(id, `beats/${nombre}`));
+      resultado.previewsBeats.push({
+        idBeat,
+        nombre,
+        url: info.url,
+        tamanoBytes: info.tamanoBytes,
+        actualizadoEn: info.actualizadoEn,
+      });
+    } else if (/\.mp4$/i.test(nombre)) {
+      const info = describirEntregable(ruta, urlArchivoSalida(id, `beats/${nombre}`));
+      resultado.videosBeats.push({
+        idBeat,
+        nombre,
+        url: info.url,
+        tamanoBytes: info.tamanoBytes,
+        actualizadoEn: info.actualizadoEn,
+      });
+    }
+  }
+  const ordenBeats = (a, b) => a.idBeat.localeCompare(b.idBeat, 'es', { numeric: true });
+  resultado.previewsBeats.sort(ordenBeats);
+  resultado.videosBeats.sort(ordenBeats);
+
+  return resultado;
+}
+
+/**
+ * Normaliza una ruta vigilada a una ruta relativa con separadores '/'.
+ */
+function rutaRelativaVigilada(rutaAbsoluta, directorioBase) {
+  return path.relative(directorioBase, rutaAbsoluta).split(path.sep).join('/').replace(/^\.\//, '');
+}
+
+/**
+ * Ignora snapshots, ocultos, temporales y archivos de editor marcados con '~'.
+ */
+function esRutaCambioIgnorada(rutaRelativa) {
+  const partes = rutaRelativa.split('/').filter(Boolean);
+  if (partes.some((parte) => parte === '.snapshots' || parte.startsWith('.'))) return true;
+  const nombre = partes[partes.length - 1] || '';
+  return /\.(tmp|swp)$/i.test(nombre) || nombre.includes('~');
+}
+
+/**
+ * Clasifica un cambio para que el frontend sepa qué parte debe recargar.
+ */
+function clasificarCambioArchivo(origen, rutaRelativa) {
+  const rel = rutaRelativa.replace(/\\/g, '/');
+  if (origen === 'proyecto') {
+    if (rel.startsWith('beats/')) return /\.js$/i.test(rel) ? 'beat' : 'otro';
+    if (rel.startsWith('utileria/')) return 'utileria';
+    if (/(^|\/)proyecto\.js$/i.test(rel) || /\.html$/i.test(rel)) return 'escena';
+    if (/(^|\/)guion\.json$/i.test(rel)) return 'guion';
+    if (/(^|\/)proyecto\.json$/i.test(rel)) return 'manifiesto';
+    return 'otro';
+  }
+  if (/(^|\/)preview\.png$/i.test(rel) || /^beats\/.+preview\.png$/i.test(rel)) return 'preview';
+  if (/\.mp4$/i.test(rel)) return 'video';
+  if (
+    /(^|\/)mezcla\.wav$/i.test(rel) ||
+    rel.startsWith('cache_audio/') ||
+    /(^|\/)audio_tiempos\.json$/i.test(rel)
+  ) {
+    return 'audio';
+  }
+  if (/qa/i.test(rel)) return 'qa';
+  return 'otro';
+}
+
+/**
+ * SSE de cambios: observa proyectos/<id>/ y salida/<id>/ con debounce por archivo.
+ */
+function manejarCambiosSSE(idProyecto, req, res) {
+  const { id, dirProyecto } = resolverDirectorioProyecto(idProyecto);
+  const dirSalidaProy = path.join(DIR_SALIDA, id);
+
+  res.writeHead(200, {
+    'Content-Type': 'text/event-stream; charset=utf-8',
+    'Cache-Control': 'no-cache, no-transform',
+    Connection: 'keep-alive',
+    'X-Accel-Buffering': 'no',
+  });
+  if (typeof res.flushHeaders === 'function') res.flushHeaders();
+  res.write(': conectado\n\n');
+
+  const watchers = new Set();
+  const pendientes = new Map();
+  const directoriosVigilados = new Set();
+  let cerrado = false;
+
+  function crearWatcherSeguro(dir, alCambiar) {
+    if (!fs.existsSync(dir) || directoriosVigilados.has(dir)) return false;
+    directoriosVigilados.add(dir);
+    const plataformasRecursivas = process.platform === 'win32' || process.platform === 'darwin';
+    if (plataformasRecursivas) {
+      try {
+        const watcher = fs.watch(dir, { recursive: true }, alCambiar);
+        watchers.add(watcher);
+        return true;
+      } catch {
+        // Algunas unidades no soportan recursive: se degrada a watchers por carpeta.
+      }
+    }
+    try {
+      const watcher = fs.watch(dir, alCambiar);
+      watchers.add(watcher);
+    } catch {
+      directoriosVigilados.delete(dir);
+      return false;
+    }
+    return false;
+  }
+
+  function procesarEvento(dirVigilado, nombreArchivo) {
+    if (!nombreArchivo || cerrado) return;
+    const nombre = String(nombreArchivo);
+    const abs = path.isAbsolute(nombre) ? nombre : path.resolve(dirVigilado, nombre);
+    let rutaAbsoluta;
+    try {
+      rutaAbsoluta = path.resolve(abs);
+    } catch {
+      return;
+    }
+
+    const relProyecto = rutaRelativaVigilada(rutaAbsoluta, dirProyecto);
+    const relSalida = rutaRelativaVigilada(rutaAbsoluta, dirSalidaProy);
+    let origen = null;
+    let rutaRelativa = null;
+    if (relProyecto !== '' && !relProyecto.startsWith('../') && relProyecto !== '..') {
+      origen = 'proyecto';
+      rutaRelativa = relProyecto;
+    } else if (relSalida !== '' && !relSalida.startsWith('../') && relSalida !== '..') {
+      origen = 'salida';
+      rutaRelativa = relSalida;
+    }
+    if (!origen || esRutaCambioIgnorada(rutaRelativa)) return;
+    try {
+      if (fs.existsSync(rutaAbsoluta) && fs.statSync(rutaAbsoluta).isDirectory()) return;
+    } catch {
+      // El archivo pudo desaparecer durante el evento; se notifica igualmente.
+    }
+
+    const clave = `${origen}:${rutaRelativa}`;
+    if (pendientes.has(clave)) clearTimeout(pendientes.get(clave));
+    pendientes.set(
+      clave,
+      setTimeout(() => {
+        pendientes.delete(clave);
+        if (cerrado || res.writableEnded || res.destroyed) return;
+        const evento = {
+          tipo: 'cambio_archivo',
+          origen,
+          categoria: clasificarCambioArchivo(origen, rutaRelativa),
+          rutaRelativa,
+          idBeat: extraerIdBeatDesdeNombre(rutaRelativa),
+          timestamp: Date.now(),
+        };
+        try {
+          res.write(`event: cambio_archivo\ndata: ${JSON.stringify(evento)}\n\n`);
+        } catch {
+          limpiar();
+        }
+      }, DEBOUNCE_CAMBIOS_MS)
+    );
+  }
+
+  const alCambiarProyecto = (evento, nombre) => {
+    void evento;
+    procesarEvento(dirProyecto, nombre);
+  };
+  const alCambiarSalida = (evento, nombre) => {
+    void evento;
+    procesarEvento(dirSalidaProy, nombre);
+  };
+  const alCambiarSalidaPadre = (evento, nombre) => {
+    void evento;
+    if (!nombre) return;
+    const relPadre = String(nombre).replace(/\\/g, '/');
+    const prefijo = `${id}/`;
+    if (relPadre === id || relPadre.startsWith(prefijo)) {
+      procesarEvento(DIR_SALIDA, relPadre);
+    }
+  };
+
+  let proyectoRecursivo = crearWatcherSeguro(dirProyecto, alCambiarProyecto);
+  crearWatcherSeguro(DIR_SALIDA, alCambiarSalidaPadre);
+  let salidaRecursiva = false;
+
+  function vigilarSalidaSiExiste() {
+    if (!fs.existsSync(dirSalidaProy) || !fs.statSync(dirSalidaProy).isDirectory()) return;
+    salidaRecursiva = crearWatcherSeguro(dirSalidaProy, alCambiarSalida) || salidaRecursiva;
+  }
+  vigilarSalidaSiExiste();
+
+  /** Fallback para sistemas sin `recursive`: vigila cada carpeta ya existente. */
+  function agregarWatchersPorCarpeta(base) {
+    if (!fs.existsSync(base)) return;
+    function recorrer(dir) {
+      let entradas = [];
+      try {
+        entradas = fs.readdirSync(dir, { withFileTypes: true });
+      } catch {
+        return;
+      }
+      for (const entrada of entradas) {
+        if (!entrada.isDirectory() || entrada.name.startsWith('.')) continue;
+        const abs = path.join(dir, entrada.name);
+        crearWatcherSeguro(abs, (evento, nombre) => {
+          void evento;
+          procesarEvento(abs, nombre);
+        });
+        recorrer(abs);
+      }
+    }
+    recorrer(base);
+  }
+
+  if (!proyectoRecursivo) agregarWatchersPorCarpeta(dirProyecto);
+  if (fs.existsSync(dirSalidaProy) && !salidaRecursiva) {
+    agregarWatchersPorCarpeta(dirSalidaProy);
+  }
+
+  const latido = setInterval(() => {
+    if (res.writableEnded || res.destroyed) {
+      limpiar();
+      return;
+    }
+    try {
+      res.write(': latido\n\n');
+    } catch {
+      limpiar();
+    }
+  }, INTERVALO_LATIDO_CAMBIOS_MS);
+  latido.unref();
+
+  const refresco = setInterval(() => {
+    if (cerrado) return;
+    const salidaExiste = fs.existsSync(dirSalidaProy);
+    if (salidaExiste && !directoriosVigilados.has(dirSalidaProy)) vigilarSalidaSiExiste();
+    if (!proyectoRecursivo) agregarWatchersPorCarpeta(dirProyecto);
+    if (salidaExiste && !salidaRecursiva) {
+      agregarWatchersPorCarpeta(dirSalidaProy);
+    }
+  }, INTERVALO_REFRESCO_WATCHERS_MS);
+  refresco.unref();
+
+  function limpiar() {
+    if (cerrado) return;
+    cerrado = true;
+    clearInterval(latido);
+    clearInterval(refresco);
+    for (const temporizador of pendientes.values()) clearTimeout(temporizador);
+    pendientes.clear();
+    for (const watcher of watchers) {
+      try {
+        watcher.close();
+      } catch {
+        // El watcher ya estaba cerrado.
+      }
+    }
+    watchers.clear();
+    directoriosVigilados.clear();
+    conexionesCambios.delete(res);
+  }
+
+  conexionesCambios.add(res);
+  req.on('close', limpiar);
+  res.on('close', limpiar);
+}
+
+/**
+ * Escanea archivos con ciertas extensiones dentro de un directorio (sin fallar si no existe).
+ */
+function escanearArchivosPorExtension(dirBase, extensiones, { recursivo = false, ignorarDirs = [] } = {}) {
+  const encontrados = [];
+  if (!dirBase || !fs.existsSync(dirBase)) return encontrados;
+
+  const setIgnorar = new Set(ignorarDirs);
+  function recorrer(actual) {
+    let entradas = [];
+    try {
+      entradas = fs.readdirSync(actual, { withFileTypes: true });
+    } catch {
+      return;
+    }
+    for (const entrada of entradas) {
+      if (entrada.name.startsWith('.')) continue;
+      const abs = path.join(actual, entrada.name);
+      if (entrada.isDirectory()) {
+        if (recursivo && !setIgnorar.has(entrada.name)) {
+          recorrer(abs);
+        }
+      } else if (entrada.isFile()) {
+        const ext = path.extname(entrada.name).toLowerCase();
+        if (extensiones.includes(ext)) {
+          encontrados.push(abs);
+        }
+      }
+    }
+  }
+
+  recorrer(dirBase);
+  return encontrados;
+}
+
+/**
+ * Construye el catálogo real de recursos de audio disponibles para un proyecto:
+ * SFX (librería + proyecto), voces de referencia y pistas de música.
+ */
+function construirRecursosAudio(idProyecto) {
+  const { id, dirProyecto } = resolverDirectorioProyecto(idProyecto);
+  const guion = leerJsonOpcional(path.join(dirProyecto, 'guion.json'));
+
+  const aRelativa = (abs) => path.relative(RAIZ, abs).split(path.sep).join('/');
+
+  // 1. SFX: libreria/audio/sfx/ + proyectos/<id>/audio/sfx/ + proyectos/<id>/sfx/ + proyectos/<id>/audio/*.wav
+  const sfx = [];
+  const rutasSfxVistas = new Set();
+
+  const registrarSfx = (abs, origen) => {
+    const rel = aRelativa(abs);
+    if (rutasSfxVistas.has(rel)) return;
+    rutasSfxVistas.add(rel);
+    const nombre = path.basename(abs, path.extname(abs));
+    sfx.push({
+      nombre,
+      origen,
+      rutaRelativa: rel,
+      url: `/${rel}`,
+    });
+  };
+
+  for (const abs of escanearArchivosPorExtension(path.join(DIR_LIBRERIA_AUDIO, 'sfx'), ['.wav'])) {
+    registrarSfx(abs, 'libreria');
+  }
+  for (const sub of [
+    path.join(dirProyecto, 'audio', 'sfx'),
+    path.join(dirProyecto, 'sfx'),
+    path.join(dirProyecto, 'audio'),
+  ]) {
+    for (const abs of escanearArchivosPorExtension(sub, ['.wav'])) {
+      registrarSfx(abs, 'proyecto');
+    }
+  }
+  sfx.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es') || a.origen.localeCompare(b.origen, 'es'));
+
+  // 2. Voces de referencia (.wav)
+  const voces = [];
+  const rutasVocesVistas = new Set();
+  const registrarVoz = (abs) => {
+    const rel = aRelativa(abs);
+    if (rutasVocesVistas.has(rel)) return;
+    rutasVocesVistas.add(rel);
+    voces.push({
+      nombre: path.basename(abs, path.extname(abs)),
+      rutaRelativa: rel,
+    });
+  };
+
+  const carpetasVoces = [
+    path.join(RAIZ, 'Stupy_Doo_dataset', 'voice_top15'),
+    path.join(DIR_LIBRERIA_AUDIO, 'voces'),
+    DIR_LIBRERIA_AUDIO,
+  ];
+  if (typeof guion?.voz?.referenciaWav === 'string' && guion.voz.referenciaWav.trim()) {
+    const absRef = path.resolve(RAIZ, guion.voz.referenciaWav.trim());
+    if (absRef.startsWith(RAIZ + path.sep)) {
+      if (fs.existsSync(absRef) && fs.statSync(absRef).isFile()) {
+        registrarVoz(absRef);
+      }
+      carpetasVoces.push(path.dirname(absRef));
+    }
+  }
+  for (const dirVoz of carpetasVoces) {
+    for (const abs of escanearArchivosPorExtension(dirVoz, ['.wav'])) {
+      registrarVoz(abs);
+    }
+  }
+  voces.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+
+  // 3. Músicas (.wav / .mp3)
+  const musicas = [];
+  const rutasMusicasVistas = new Set();
+  const registrarMusica = (abs) => {
+    const rel = aRelativa(abs);
+    if (rutasMusicasVistas.has(rel)) return;
+    rutasMusicasVistas.add(rel);
+    const puedeServirUrl =
+      rel.startsWith('libreria/audio/') ||
+      rel.startsWith('proyectos/') ||
+      rel.startsWith('referencias/');
+    musicas.push({
+      nombre: path.basename(abs, path.extname(abs)),
+      rutaRelativa: rel,
+      url: puedeServirUrl ? `/${rel}` : null,
+    });
+  };
+
+  const carpetasMusica = [
+    path.join(DIR_LIBRERIA_AUDIO, 'musica'),
+    DIR_LIBRERIA_AUDIO,
+    path.join(dirProyecto, 'audio', 'musica'),
+    dirProyecto,
+  ];
+  if (typeof guion?.musica?.archivo === 'string' && guion.musica.archivo.trim()) {
+    const absMus = path.resolve(RAIZ, guion.musica.archivo.trim());
+    if (absMus.startsWith(RAIZ + path.sep)) {
+      if (fs.existsSync(absMus) && fs.statSync(absMus).isFile()) {
+        registrarMusica(absMus);
+      }
+      carpetasMusica.push(path.dirname(absMus));
+    }
+  }
+  for (const dirMus of carpetasMusica) {
+    for (const abs of escanearArchivosPorExtension(dirMus, ['.wav', '.mp3'])) {
+      registrarMusica(abs);
+    }
+  }
+  musicas.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+
+  return {
+    ok: true,
+    proyecto: id,
+    sfx,
+    voces,
+    musicas,
+  };
+}
+
+/**
+ * Obtiene el tipo MIME a partir de la extensión del archivo.
+ */
+function obtenerTipoMime(rutaArchivo) {
+  const ext = path.extname(rutaArchivo).toLowerCase();
+  return TIPOS_MIME[ext] || 'application/octet-stream';
+}
+
+/**
+ * Sirve un archivo estático de forma segura dentro de un directorio base,
+ * con soporte completo para peticiones HTTP Range (206 Partial Content).
+ */
+function servirArchivoConRange(req, res, dirBase, rutaRelativaUrl, { soportarRange = true } = {}) {
+  const metodo = req.method || 'GET';
+  if (metodo !== 'GET' && metodo !== 'HEAD') {
+    enviarJson(res, 405, { ok: false, error: 'Método no permitido.' });
+    return;
+  }
+
+  let decodificada;
+  try {
+    decodificada = rutaRelativaUrl
+      .split('/')
+      .filter((s) => s.length > 0)
+      .map((s) => decodeURIComponent(s))
+      .join('/');
+  } catch {
+    enviarJson(res, 400, { ok: false, error: 'URL malformada.' });
+    return;
+  }
+
+  if (!decodificada || decodificada.includes('\0')) {
+    enviarJson(res, 404, { ok: false, error: 'Archivo no encontrado.' });
+    return;
+  }
+
+  const rutaAbsoluta = path.resolve(dirBase, decodificada);
+  if (!rutaAbsoluta.startsWith(dirBase + path.sep)) {
+    enviarJson(res, 403, { ok: false, error: 'Acceso denegado.' });
+    return;
+  }
+
+  if (!fs.existsSync(rutaAbsoluta)) {
+    enviarJson(res, 404, { ok: false, error: 'Archivo no encontrado.' });
+    return;
+  }
+
+  const estadisticas = fs.statSync(rutaAbsoluta);
+  if (!estadisticas.isFile()) {
+    enviarJson(res, 404, { ok: false, error: 'Recurso no es un archivo.' });
+    return;
+  }
+
+  const tamanoTotal = estadisticas.size;
+  const tipoMime = obtenerTipoMime(rutaAbsoluta);
+  const cabeceraRange = req.headers.range;
+
+  if (soportarRange && cabeceraRange) {
+    const coincidencia = /^bytes=(\d*)-(\d*)$/.exec(cabeceraRange.trim());
+    if (!coincidencia) {
+      res.writeHead(416, {
+        'Content-Range': `bytes */${tamanoTotal}`,
+        'Cache-Control': 'no-store',
+      });
+      res.end();
+      return;
+    }
+
+    let inicio = coincidencia[1] === '' ? null : Number.parseInt(coincidencia[1], 10);
+    let fin = coincidencia[2] === '' ? null : Number.parseInt(coincidencia[2], 10);
+
+    if (inicio === null && fin !== null) {
+      // Sufijo: bytes=-N
+      inicio = Math.max(0, tamanoTotal - fin);
+      fin = tamanoTotal - 1;
+    } else if (inicio !== null && fin === null) {
+      fin = tamanoTotal - 1;
+    }
+
+    if (
+      inicio === null ||
+      fin === null ||
+      Number.isNaN(inicio) ||
+      Number.isNaN(fin) ||
+      inicio < 0 ||
+      fin >= tamanoTotal ||
+      inicio > fin
+    ) {
+      res.writeHead(416, {
+        'Content-Range': `bytes */${tamanoTotal}`,
+        'Cache-Control': 'no-store',
+      });
+      res.end();
+      return;
+    }
+
+    const longitudParcial = fin - inicio + 1;
+    res.writeHead(206, {
+      'Content-Type': tipoMime,
+      'Content-Length': longitudParcial,
+      'Content-Range': `bytes ${inicio}-${fin}/${tamanoTotal}`,
+      'Accept-Ranges': 'bytes',
+      'Cache-Control': 'no-store',
+    });
+
+    if (metodo === 'HEAD') {
+      res.end();
+      return;
+    }
+
+    const flujo = fs.createReadStream(rutaAbsoluta, { start: inicio, end: fin });
+    flujo.on('error', () => {
+      if (!res.headersSent) res.writeHead(500);
+      res.end();
+    });
+    flujo.pipe(res);
+    return;
+  }
+
+  res.writeHead(200, {
+    'Content-Type': tipoMime,
+    'Content-Length': tamanoTotal,
+    'Accept-Ranges': soportarRange ? 'bytes' : 'none',
+    'Cache-Control': 'no-store',
+  });
+
+  if (metodo === 'HEAD') {
+    res.end();
+    return;
+  }
+
+  const flujo = fs.createReadStream(rutaAbsoluta);
+  flujo.on('error', () => {
+    if (!res.headersSent) res.writeHead(500);
+    res.end();
+  });
+  flujo.pipe(res);
+}
+
+/**
+ * Responde en la raíz `/` con estado JSON del backend (sin frontend estático).
+ */
+function servirRaizEstado(req, res) {
+  const metodo = req.method || 'GET';
+  if (metodo !== 'GET' && metodo !== 'HEAD') {
+    enviarJson(res, 405, { ok: false, error: 'Método no permitido.' });
+    return;
+  }
+  const cuerpo = JSON.stringify({
+    ok: true,
+    servicio: 'videocode-backend',
+    mensaje: 'Backend local de VIDEOCODE activo (sin frontend estático).',
+    endpoints: {
+      proyectos: '/api/proyectos',
+      catalogoLibreria: '/api/catalogo-libreria',
+      recursosGlobales: '/api/recursos-globales',
+    },
+  });
+  res.writeHead(200, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'no-store',
+    'Content-Length': Buffer.byteLength(cuerpo),
+  });
+  res.end(metodo === 'HEAD' ? undefined : cuerpo);
+}
+
+/**
+ * Construye el catálogo de primitivas @libreria/* y de SFX base compartidos.
+ */
+function obtenerCatalogoLibreria() {
+  const dirLibreria = path.join(RAIZ, 'libreria');
+  const primitivas = [];
+  const expresionExport =
+    /^export\s+(?:async\s+)?function\s+([A-Za-z_$][\w$]*)|^export\s+const\s+([A-Za-z_$][\w$]*)/gm;
+
+  for (const entrada of fs.readdirSync(dirLibreria, { withFileTypes: true })) {
+    if (!entrada.isFile() || !entrada.name.toLowerCase().endsWith('.js')) continue;
+    const contenido = fs.readFileSync(path.join(dirLibreria, entrada.name), 'utf8');
+    const descripcion =
+      contenido
+        .split(/\r?\n/)
+        .map((linea) => linea.trim())
+        .find((linea) => linea.startsWith('//'))
+        ?.slice(2)
+        .trim() || '';
+    const exportaciones = [];
+    for (const coincidencia of contenido.matchAll(expresionExport)) {
+      exportaciones.push(coincidencia[1] || coincidencia[2]);
+    }
+
+    primitivas.push({
+      archivo: entrada.name,
+      modulo: `@libreria/${entrada.name}`,
+      descripcion,
+      exportaciones,
+    });
+  }
+
+  const dirSfx = path.join(dirLibreria, 'audio', 'sfx');
+  const sfx = [];
+  if (fs.existsSync(dirSfx)) {
+    for (const nombre of fs.readdirSync(dirSfx)) {
+      if (!nombre.toLowerCase().endsWith('.wav')) continue;
+      sfx.push({
+        nombre,
+        rutaRelativa: `libreria/audio/sfx/${nombre}`,
+        url: `/libreria/audio/sfx/${nombre}`,
+      });
+    }
+  }
+
+  return { ok: true, primitivas, sfx };
+}
+
+/**
+ * Maneja todas las rutas REST y SSE bajo `/api/*`.
+ */
+async function manejarApi(req, res, url) {
+  const metodo = req.method || 'GET';
+
+  // Dividir pathname por '/' ANTES de decodificar cada segmento para preservar '%2F' en :id.
+  let segmentos;
+  try {
+    segmentos = url.pathname
+      .split('/')
+      .filter((s) => s.length > 0)
+      .map((s) => decodeURIComponent(s));
+  } catch {
+    enviarJson(res, 400, { ok: false, error: 'Segmento de URL malformado.' });
+    return;
+  }
+
+  try {
+    // Punto de extensión para Paso 3 / Modo Director:
+    // /api/agentes*, POST /api/proyectos/:id/ejecutar-ia y POST /api/proyectos/:id/beats/:idBeat/ejecutar-ia
+    const esRutaEjecutarIaGeneral =
+      metodo === 'POST' &&
+      segmentos.length === 4 &&
+      segmentos[1] === 'proyectos' &&
+      segmentos[3] === 'ejecutar-ia';
+
+    const esRutaEjecutarIaBeat =
+      metodo === 'POST' &&
+      segmentos.length === 6 &&
+      segmentos[1] === 'proyectos' &&
+      segmentos[3] === 'beats' &&
+      segmentos[5] === 'ejecutar-ia';
+
+    // Rutas de historial persistente IA: /api/proyectos/:id/historial-ia (GET y DELETE)
+    const esRutaHistorialIa =
+      (metodo === 'GET' || metodo === 'DELETE') &&
+      segmentos.length === 4 &&
+      segmentos[1] === 'proyectos' &&
+      segmentos[3] === 'historial-ia';
+
+    if (segmentos[1] === 'agentes' || esRutaEjecutarIaGeneral || esRutaEjecutarIaBeat || esRutaHistorialIa) {
+      if (esRutaEjecutarIaGeneral || esRutaEjecutarIaBeat) {
+        resolverDirectorioProyecto(segmentos[2]);
+      }
+      if (manejadorRutasAgentes) {
+        const atendido = await manejadorRutasAgentes(req, res, {
+          url,
+          segmentos,
+          enviarJson,
+          leerCuerpoJson,
+        });
+        if (atendido) return;
+      }
+      enviarJson(res, 501, {
+        ok: false,
+        error: 'Módulo de agentes aún no registrado en esta instancia.',
+      });
+      return;
+    }
+
+    // GET /api/catalogo-libreria (primitivas @libreria/* y SFX base)
+    if (metodo === 'GET' && segmentos.length === 2 && segmentos[1] === 'catalogo-libreria') {
+      enviarJson(res, 200, obtenerCatalogoLibreria());
+      return;
+    }
+
+    // GET /api/recursos-globales (entornos, voces y músicas disponibles en la raíz)
+    if (metodo === 'GET' && segmentos.length === 2 && segmentos[1] === 'recursos-globales') {
+      enviarJson(res, 200, obtenerRecursosGlobales(RAIZ));
+      return;
+    }
+
+    // GET /api/proyectos
+    if (metodo === 'GET' && segmentos.length === 2 && segmentos[1] === 'proyectos') {
+      const proyectos = escanearProyectos();
+      enviarJson(res, 200, {
+        ok: true,
+        proyectos,
+        tareaActiva: obtenerTareaActiva(),
+      });
+      return;
+    }
+
+    // POST /api/proyectos (creación de proyecto con beats plantilla)
+    if (metodo === 'POST' && segmentos.length === 2 && segmentos[1] === 'proyectos') {
+      const cuerpo = await leerCuerpoJson(req, { obligatorio: true });
+      const creado = await crearProyectoNuevo(RAIZ, cuerpo);
+      enviarJson(res, 201, {
+        ok: true,
+        id: creado.id,
+        estado: construirEstadoProyecto(creado.id),
+      });
+      return;
+    }
+
+    // Rutas bajo /api/proyectos/:id/...
+    if (segmentos[1] === 'proyectos' && segmentos.length >= 4) {
+      const idProyecto = segmentos[2];
+      const recurso = segmentos[3];
+
+      // POST /api/proyectos/:id/beats (agregar o clonar un beat)
+      if (metodo === 'POST' && segmentos.length === 4 && recurso === 'beats') {
+        const { id } = resolverDirectorioProyecto(idProyecto);
+        const cuerpo = await leerCuerpoJson(req);
+        const agregado = await agregarBeat(RAIZ, id, cuerpo);
+        enviarJson(res, 201, {
+          ok: true,
+          idBeat: agregado.idBeat,
+          estado: construirEstadoProyecto(id),
+        });
+        return;
+      }
+
+      // PUT /api/proyectos/:id/beats/orden (reordenar beats)
+      if (
+        metodo === 'PUT' &&
+        segmentos.length === 5 &&
+        recurso === 'beats' &&
+        segmentos[4] === 'orden'
+      ) {
+        const { id } = resolverDirectorioProyecto(idProyecto);
+        const cuerpo = await leerCuerpoJson(req, { obligatorio: true });
+        const reordenado = await reordenarBeats(RAIZ, id, cuerpo.orden);
+        enviarJson(res, 200, {
+          ok: true,
+          orden: reordenado.orden,
+          estado: construirEstadoProyecto(id),
+        });
+        return;
+      }
+
+      // DELETE /api/proyectos/:id/beats/:idBeat (eliminar un beat)
+      if (metodo === 'DELETE' && segmentos.length === 5 && recurso === 'beats') {
+        const { id } = resolverDirectorioProyecto(idProyecto);
+        const eliminado = await eliminarBeat(RAIZ, id, segmentos[4]);
+        enviarJson(res, 200, {
+          ok: true,
+          eliminado: eliminado.eliminado,
+          estado: construirEstadoProyecto(id),
+        });
+        return;
+      }
+
+      // GET /api/proyectos/:id/cambios (SSE de auto-recarga en caliente)
+      if (metodo === 'GET' && segmentos.length === 4 && recurso === 'cambios') {
+        manejarCambiosSSE(idProyecto, req, res);
+        return;
+      }
+
+      // GET /api/proyectos/:id/entregables (catálogo para el visor integrado)
+      if (metodo === 'GET' && segmentos.length === 4 && recurso === 'entregables') {
+        enviarJson(res, 200, construirEntregablesProyecto(idProyecto));
+        return;
+      }
+
+      // GET /api/proyectos/:id/estado
+      if (metodo === 'GET' && segmentos.length === 4 && recurso === 'estado') {
+        const estado = construirEstadoProyecto(idProyecto);
+        enviarJson(res, 200, estado);
+        return;
+      }
+
+      // GET /api/proyectos/:id/recursos-audio
+      if (metodo === 'GET' && segmentos.length === 4 && recurso === 'recursos-audio') {
+        const recursos = construirRecursosAudio(idProyecto);
+        enviarJson(res, 200, recursos);
+        return;
+      }
+
+      // GET /api/proyectos/:id/archivo?ruta=...
+      if (metodo === 'GET' && segmentos.length === 4 && recurso === 'archivo') {
+        const { dirProyecto } = resolverDirectorioProyecto(idProyecto);
+        const rutaParam = url.searchParams.get('ruta');
+        const { rutaRelativa, rutaAbsoluta } = resolverArchivoDentroProyecto(
+          dirProyecto,
+          rutaParam
+        );
+        if (!fs.existsSync(rutaAbsoluta) || !fs.statSync(rutaAbsoluta).isFile()) {
+          throw crearErrorHttp(`Archivo no encontrado: "${rutaRelativa}".`, 404);
+        }
+        const contenido = fs.readFileSync(rutaAbsoluta, 'utf8');
+        enviarJson(res, 200, {
+          ok: true,
+          ruta: rutaRelativa,
+          contenido,
+          bytes: Buffer.byteLength(contenido, 'utf8'),
+        });
+        return;
+      }
+
+      // PUT /api/proyectos/:id/archivo
+      if (metodo === 'PUT' && segmentos.length === 4 && recurso === 'archivo') {
+        const { dirProyecto } = resolverDirectorioProyecto(idProyecto);
+        const cuerpo = await leerCuerpoJson(req, { obligatorio: true });
+        if (typeof cuerpo.ruta !== 'string' || typeof cuerpo.contenido !== 'string') {
+          throw crearErrorHttp(
+            'El cuerpo debe incluir "ruta" (string) y "contenido" (string).',
+            400
+          );
+        }
+        const { rutaRelativa, rutaAbsoluta } = resolverArchivoDentroProyecto(
+          dirProyecto,
+          cuerpo.ruta
+        );
+
+        if (rutaRelativa.toLowerCase().endsWith('.json')) {
+          try {
+            JSON.parse(cuerpo.contenido);
+          } catch (errJson) {
+            throw crearErrorHttp(`JSON inválido en "${rutaRelativa}": ${errJson.message}`, 400);
+          }
+        }
+
+        fs.mkdirSync(path.dirname(rutaAbsoluta), { recursive: true });
+        fs.writeFileSync(rutaAbsoluta, cuerpo.contenido, 'utf8');
+        actualizarMapaSilencioso();
+
+        enviarJson(res, 200, {
+          ok: true,
+          ruta: rutaRelativa,
+          bytes: Buffer.byteLength(cuerpo.contenido, 'utf8'),
+        });
+        return;
+      }
+
+      // GET /api/proyectos/:id/snapshots
+      if (metodo === 'GET' && segmentos.length === 4 && recurso === 'snapshots') {
+        const { id } = resolverDirectorioProyecto(idProyecto);
+        const resultado = await listarSnapshots({ proyecto: id });
+        enviarJson(res, 200, resultado);
+        return;
+      }
+
+      // POST /api/proyectos/:id/snapshots
+      if (metodo === 'POST' && segmentos.length === 4 && recurso === 'snapshots') {
+        const { id } = resolverDirectorioProyecto(idProyecto);
+        const cuerpo = await leerCuerpoJson(req);
+        const resultado = await crearSnapshot({
+          proyecto: id,
+          etiqueta: cuerpo.etiqueta || 'manual',
+          descripcion: cuerpo.descripcion || '',
+        });
+        enviarJson(res, 201, resultado);
+        return;
+      }
+
+      // POST /api/proyectos/:id/snapshots/:nombre/restaurar
+      if (
+        metodo === 'POST' &&
+        segmentos.length === 6 &&
+        recurso === 'snapshots' &&
+        segmentos[5] === 'restaurar'
+      ) {
+        const { id } = resolverDirectorioProyecto(idProyecto);
+        const nombreSnapshot = segmentos[4];
+        const resultado = await restaurarSnapshot({
+          proyecto: id,
+          snapshot: nombreSnapshot,
+          crearRespaldoPrevio: true,
+        });
+        actualizarMapaSilencioso();
+        enviarJson(res, 200, resultado);
+        return;
+      }
+
+      // GET /api/proyectos/:id/beats/:idBeat/contexto?incluirApi=1
+      if (
+        metodo === 'GET' &&
+        segmentos.length === 6 &&
+        recurso === 'beats' &&
+        segmentos[5] === 'contexto'
+      ) {
+        const { id } = resolverDirectorioProyecto(idProyecto);
+        const idBeat = segmentos[4];
+        const incluirParam = url.searchParams.get('incluirApi');
+        const incluirContenidoApi = incluirParam === '1' || incluirParam === 'true';
+        const contexto = await construirContextoBeat({
+          proyecto: id,
+          beat: idBeat,
+          incluirContenidoApi,
+        });
+        enviarJson(res, 200, contexto);
+        return;
+      }
+
+      // POST /api/proyectos/:id/tareas/:tipo
+      if (metodo === 'POST' && segmentos.length === 5 && recurso === 'tareas') {
+        const { id } = resolverDirectorioProyecto(idProyecto);
+        const tipo = segmentos[4];
+        const cuerpo = await leerCuerpoJson(req);
+        const tarea = iniciarTareaPipeline({
+          idProyecto: id,
+          tipo,
+          forzar: Boolean(cuerpo.forzar),
+          beat: typeof cuerpo.beat === 'string' && cuerpo.beat.trim() ? cuerpo.beat.trim() : null,
+        });
+        enviarJson(res, 202, {
+          ok: true,
+          idTarea: tarea.idTarea,
+          tipo: tarea.tipo,
+          proyecto: id,
+        });
+        return;
+      }
+    }
+
+    // Rutas bajo /api/tareas/:idTarea/...
+    if (segmentos[1] === 'tareas' && segmentos.length === 4) {
+      const idTarea = segmentos[2];
+      const accion = segmentos[3];
+
+      // GET /api/tareas/:idTarea/eventos (SSE)
+      if (metodo === 'GET' && accion === 'eventos') {
+        suscribirSSE(idTarea, req, res);
+        return;
+      }
+
+      // POST /api/tareas/:idTarea/cancelar
+      if (metodo === 'POST' && accion === 'cancelar') {
+        const resultado = cancelarTarea(idTarea);
+        enviarJson(res, 200, resultado);
+        return;
+      }
+    }
+
+    enviarJson(res, 404, { ok: false, error: `Ruta API no encontrada: ${metodo} ${url.pathname}` });
+  } catch (err) {
+    const codigo = Number.isInteger(err?.codigoHttp) ? err.codigoHttp : 500;
+    const carga = {
+      ok: false,
+      error: err?.message || 'Error interno en el servidor.',
+    };
+    if (err?.codigo) carga.codigo = err.codigo;
+    if (err?.idTareaActiva) carga.idTareaActiva = err.idTareaActiva;
+    enviarJson(res, codigo, carga);
+  }
+}
+
+/**
+ * Crea e inicia el servidor HTTP integrado con Vite en modo middleware.
+ */
+export async function crearServidorInterfaz({
+  puerto = resolverPuertoDesdeEntorno(),
+  host = HOST_DEFECTO,
+} = {}) {
+  const vite = await crearServidorVite({
+    configFile: path.resolve(RAIZ, 'vite.config.mjs'),
+    server: {
+      middlewareMode: true,
+      hmr: false,
+    },
+    appType: 'custom',
+  });
+
+  const servidorHttp = http.createServer(async (req, res) => {
+    const url = new URL(req.url || '/', `http://${req.headers.host || `${host}:${puerto}`}`);
+    const { pathname } = url;
+
+    // 1. /api/* -> REST y SSE
+    if (pathname === '/api' || pathname.startsWith('/api/')) {
+      await manejarApi(req, res, url);
+      return;
+    }
+
+    // 2. /salida/* -> estáticos propios sin caché y con soporte Range
+    if (pathname.startsWith('/salida/')) {
+      const rutaRelativa = pathname.slice('/salida/'.length);
+      servirArchivoConRange(req, res, DIR_SALIDA, rutaRelativa, { soportarRange: true });
+      return;
+    }
+
+    // 2b. Recursos de audio reproducibles con Range (206):
+    // /libreria/audio/*, .wav/.mp3 dentro de /proyectos/* y /referencias/*
+    if (pathname.startsWith('/libreria/audio/')) {
+      const rutaRelativa = pathname.slice('/libreria/audio/'.length);
+      servirArchivoConRange(req, res, DIR_LIBRERIA_AUDIO, rutaRelativa, { soportarRange: true });
+      return;
+    }
+
+    if (
+      pathname.startsWith('/proyectos/') &&
+      (pathname.toLowerCase().endsWith('.wav') || pathname.toLowerCase().endsWith('.mp3'))
+    ) {
+      const rutaRelativa = pathname.slice('/proyectos/'.length);
+      servirArchivoConRange(req, res, DIR_PROYECTOS, rutaRelativa, { soportarRange: true });
+      return;
+    }
+
+    if (
+      pathname.startsWith('/referencias/') &&
+      (pathname.toLowerCase().endsWith('.wav') || pathname.toLowerCase().endsWith('.mp3'))
+    ) {
+      const rutaRelativa = pathname.slice('/referencias/'.length);
+      servirArchivoConRange(req, res, DIR_REFERENCIAS, rutaRelativa, { soportarRange: true });
+      return;
+    }
+
+    // 3. / -> estado JSON del backend (sin frontend estático)
+    if (pathname === '/') {
+      servirRaizEstado(req, res);
+      return;
+    }
+
+    // 4. Resto de rutas -> Vite middlewares (/proyectos/*, /motor/*, /libreria/*, /@vite/*, /node_modules/*)
+    if (pathname.startsWith('/proyectos/')) {
+      res.setHeader('Cache-Control', 'no-store');
+    }
+
+    vite.middlewares(req, res, async (errMiddleware) => {
+      if (errMiddleware) {
+        if (!res.headersSent) {
+          enviarJson(res, 500, {
+            ok: false,
+            error: errMiddleware.message || 'Error en middleware de Vite.',
+          });
+        }
+        return;
+      }
+
+      // En appType: 'custom', Vite no transforma automáticamente archivos .html;
+      // si la ruta apunta a un HTML válido dentro de la raíz (ej. /proyectos/<id>/index.html),
+      // lo transformamos con vite.transformIndexHtml.
+      if ((req.method === 'GET' || req.method === 'HEAD') && pathname.endsWith('.html')) {
+        try {
+          const relativa = pathname
+            .split('/')
+            .filter((s) => s.length > 0)
+            .map((s) => decodeURIComponent(s))
+            .join('/');
+          const rutaHtml = path.resolve(RAIZ, relativa);
+          if (
+            rutaHtml.startsWith(RAIZ + path.sep) &&
+            fs.existsSync(rutaHtml) &&
+            fs.statSync(rutaHtml).isFile()
+          ) {
+            const crudo = fs.readFileSync(rutaHtml, 'utf8');
+            const transformado = await vite.transformIndexHtml(req.url || pathname, crudo);
+            res.writeHead(200, {
+              'Content-Type': 'text/html; charset=utf-8',
+              ...(pathname.startsWith('/proyectos/') ? { 'Cache-Control': 'no-store' } : {}),
+              'Content-Length': Buffer.byteLength(transformado),
+            });
+            res.end(req.method === 'HEAD' ? undefined : transformado);
+            return;
+          }
+        } catch (errHtml) {
+          vite.ssrFixStacktrace(errHtml);
+          if (!res.headersSent) {
+            enviarJson(res, 500, {
+              ok: false,
+              error: `Error al procesar HTML: ${errHtml.message}`,
+            });
+          }
+          return;
+        }
+      }
+
+      if (!res.headersSent) {
+        enviarJson(res, 404, { ok: false, error: `Recurso no encontrado: ${pathname}` });
+      }
+    });
+  });
+
+  await new Promise((resolve, reject) => {
+    servidorHttp.once('error', reject);
+    servidorHttp.listen(puerto, host, () => {
+      servidorHttp.off('error', reject);
+      resolve();
+    });
+  });
+
+  let cerrando = false;
+  const cerrar = async () => {
+    if (cerrando) return;
+    cerrando = true;
+    for (const resCambios of Array.from(conexionesCambios)) {
+      try {
+        if (!resCambios.writableEnded && !resCambios.destroyed) resCambios.end();
+      } catch {
+        // Conexión ya cerrada por el cliente.
+      }
+    }
+    await new Promise((resolve) => {
+      servidorHttp.close(() => resolve());
+    });
+    await vite.close();
+  };
+
+  return {
+    host,
+    puerto,
+    url: `http://${host}:${puerto}`,
+    servidorHttp,
+    vite,
+    cerrar,
+  };
+}
+
+// Arranque directo vía CLI (`node interfaz/servidor.mjs [--puerto=3456]`).
+const ejecutadoDirectamente =
+  process.argv[1] && path.resolve(process.argv[1]) === path.resolve(__archivoActual);
+
+if (ejecutadoDirectamente) {
+  crearServidorInterfaz()
+    .then((instancia) => {
+      console.log(`[VIDEOCODE] Interfaz local escuchando en ${instancia.url}`);
+
+      const manejarSenal = async (senal) => {
+        console.log(`\n[VIDEOCODE] Recibida señal ${senal}, cerrando servidor y Vite...`);
+        try {
+          await instancia.cerrar();
+        } finally {
+          process.exit(0);
+        }
+      };
+
+      process.once('SIGINT', () => manejarSenal('SIGINT'));
+      process.once('SIGTERM', () => manejarSenal('SIGTERM'));
+    })
+    .catch((err) => {
+      console.error(`[VIDEOCODE] Error al iniciar el servidor: ${err.message}`);
+      process.exit(1);
+    });
+}

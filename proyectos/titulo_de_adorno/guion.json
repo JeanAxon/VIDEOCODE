@@ -1,0 +1,923 @@
+{
+  "voz": {
+    "motor": "qwen3tts",
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "velocidadVoz": 1.1
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -14,
+    "fadeInSeg": 0.3,
+    "fadeOutSeg": 0.6,
+    "ducking": {
+      "threshold": 0.03,
+      "ratio": 5,
+      "attack": 12,
+      "release": 220
+    }
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "¿TE MOLESTA?",
+      "texto": "¿Cómo prefieres que te llamen? ¿Te molesta si no dicen tu título? Entonces esto va directo contigo.",
+      "pausaPreSeg": 0.05,
+      "pausaPostSeg": 0.25,
+      "segmentos": [
+        {
+          "texto": "¿Cómo prefieres que te llamen? ¿Te molesta si no dicen tu título?",
+          "actuacion": "normal",
+          "pausaPostSeg": 0.14
+        },
+        {
+          "texto": "Entonces esto va directo contigo.",
+          "actuacion": "golpe_seco"
+        }
+      ],
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 2.15
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.96,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "A TUS ESPALDAS",
+      "texto": "Confirmaste lo que todos piensan cuando das la espalda, pero nadie se atreve a decirte de frente.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 2.16
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.96,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "MULETA DE EGO",
+      "texto": "Hay una gran diferencia entre tener un título y usarlo como muleta para el ego.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 3.04
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.96,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "HOLA, CARLOS",
+      "texto": "Todos vivimos esta escena absurda. Saludas con educación: hola, Carlos, ¿cómo estás?",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 5
+        },
+        {
+          "nombre": "pagina_voltea",
+          "enProgreso": 0.96,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "\"INGENIERO, POR FAVOR\"",
+      "texto": "Y te corta en seco con sonrisa tensa y voz estirada: ingeniero Carlos, por favor. Así de serio, sin siquiera parpadear.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.46,
+      "segmentos": [
+        {
+          "texto": "Y te corta en seco con sonrisa tensa y voz estirada:",
+          "actuacion": "normal",
+          "pausaPostSeg": 0.1
+        },
+        {
+          "texto": "ingeniero Carlos, por favor.",
+          "actuacion": "burlon",
+          "pausaPostSeg": 0.16
+        },
+        {
+          "texto": "Así de serio, sin siquiera parpadear.",
+          "actuacion": "golpe_seco"
+        }
+      ],
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "tachon_marcador",
+          "enProgreso": 0.32,
+          "volumenDb": -9,
+          "clase": "editorial"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 3.46
+        },
+        {
+          "nombre": "sello_goma",
+          "enProgreso": 0.78,
+          "volumenDb": -8,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.96,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "EN TODAS PARTES",
+      "texto": "Pasa en oficinas, en cenas familiares, en grupos de mensajes y hasta con el mesero que te atiende o el guardia de entrada.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "segmentos": [
+        {
+          "texto": "Pasa en oficinas, en cenas familiares, en grupos de mensajes y hasta con el mesero que te atiende o el guardia de entrada.",
+          "actuacion": "lista_rapida"
+        }
+      ],
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "tecla_maquina",
+          "enProgreso": 0.35,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "tecla_maquina",
+          "enProgreso": 0.55,
+          "volumenDb": -10,
+          "clase": "ui",
+          "tonoSt": 2
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 4.78
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.96,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "SE LES TRANSFORMA",
+      "texto": "Si no pones doctor, arquitecto o licenciado antes del nombre, se les transforma la cara. Entonces te acusan de mal educado.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.35,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 3.9
+        },
+        {
+          "nombre": "glitch_error",
+          "enProgreso": 0.78,
+          "volumenDb": -9,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.96,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "DETRÁS DE LA ETIQUETA",
+      "texto": "Te hacen sentir pequeño por olvidar una palabra, pero fíjate bien en lo que realmente pasa detrás de esa etiqueta.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "latido_grave",
+          "enProgreso": 0.4,
+          "volumenDb": -8,
+          "clase": "ambiente"
+        },
+        {
+          "nombre": "rasgado_ticket",
+          "enProgreso": 0.68,
+          "volumenDb": -9,
+          "clase": "editorial"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 5.32
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.96,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "NO ES RESPETO",
+      "texto": "Aquí viene el golpe de realidad: cuando alguien se enoja porque no nombran su título, no es falta de respeto. Es baja autoestima.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.48,
+      "segmentos": [
+        {
+          "texto": "Aquí viene el golpe de realidad: cuando alguien se enoja porque no nombran su título, no es falta de respeto.",
+          "actuacion": "normal",
+          "pausaPostSeg": 0.16
+        },
+        {
+          "texto": "Es baja autoestima.",
+          "actuacion": "golpe_seco"
+        }
+      ],
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "tictac_reloj",
+          "enProgreso": 0.38,
+          "volumenDb": -10,
+          "clase": "ambiente"
+        },
+        {
+          "nombre": "sello_goma",
+          "enProgreso": 0.72,
+          "volumenDb": -8,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 6.62
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.96,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "NO ES UN ADORNO",
+      "texto": "Es gente que jamás entendió para qué sirve un título universitario. Creen que ese cartón es un adorno o una corona para presumir.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "pagina_voltea",
+          "enProgreso": 0.38,
+          "volumenDb": -10,
+          "clase": "editorial"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 5.3
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.82,
+          "volumenDb": -10,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.96,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "SIN EL CARTÓN",
+      "texto": "Si necesitas que todo el mundo repita tu grado para sentirte respetado, entonces confiesas que sin ese cartón sientes que no vales nada.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "segmentos": [
+        {
+          "texto": "Si necesitas que todo el mundo repita tu grado para sentirte respetado, entonces confiesas que sin ese cartón",
+          "actuacion": "normal"
+        },
+        {
+          "texto": "sientes que no vales nada.",
+          "actuacion": "golpe_seco"
+        }
+      ],
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "latido_grave",
+          "enProgreso": 0.42,
+          "volumenDb": -8,
+          "clase": "ambiente"
+        },
+        {
+          "nombre": "tachon_marcador",
+          "enProgreso": 0.68,
+          "volumenDb": -9,
+          "clase": "editorial"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 7.28
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.96,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "MURALLA DE MIEDO",
+      "texto": "Ponen el marco tan grande delante de su cara que ya no ves a la persona real; solo ves su enorme miedo.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "succion_vacio",
+          "enProgreso": 0.4,
+          "volumenDb": -10,
+          "clase": "ambiente"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.72,
+          "volumenDb": -9,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 5.2
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.96,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "\"ME COSTÓ 5 AÑOS\"",
+      "texto": "Ya escucho a los ofendidos escribiendo furiosos abajo: es que me costó cinco años de desvelos, dinero y sacrificio. Me lo gané.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.42,
+      "segmentos": [
+        {
+          "texto": "Ya escucho a los ofendidos escribiendo furiosos abajo:",
+          "actuacion": "normal",
+          "pausaPostSeg": 0.1
+        },
+        {
+          "texto": "es que me costó cinco años de desvelos, dinero y sacrificio. Me lo gané.",
+          "actuacion": "quejumbroso"
+        }
+      ],
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "tecla_maquina",
+          "enProgreso": 0.32,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "tecla_maquina",
+          "enProgreso": 0.42,
+          "volumenDb": -10,
+          "clase": "ui",
+          "tonoSt": 2
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 3.4
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.72,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "sello_goma",
+          "enProgreso": 0.85,
+          "volumenDb": -9,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.96,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "CERO PLEITESÍA",
+      "texto": "Sí, igual que a millones de personas en el mundo. Terminar una carrera tiene mérito, pero nadie te debe pleitesía por aprobar materias.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.34,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "solari_flip",
+          "enProgreso": 0.48,
+          "volumenDb": -10,
+          "clase": "editorial"
+        },
+        {
+          "nombre": "tachon_marcador",
+          "enProgreso": 0.62,
+          "volumenDb": -9,
+          "clase": "editorial"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 5.46
+        },
+        {
+          "nombre": "rasgado_ticket",
+          "enProgreso": 0.88,
+          "volumenDb": -9,
+          "clase": "editorial"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.96,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "HAMBRE DE VALIDACIÓN",
+      "texto": "En un quirófano, un juzgado o un acto formal, el título cumple una función. Fuera de ahí, exigirlo es hambre de validación.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "segmentos": [
+        {
+          "texto": "En un quirófano, un juzgado o un acto formal, el título cumple una función.",
+          "actuacion": "normal"
+        },
+        {
+          "texto": "Fuera de ahí, exigirlo es hambre de validación.",
+          "actuacion": "golpe_seco"
+        }
+      ],
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "sello_llenado",
+          "enProgreso": 0.34,
+          "volumenDb": -10,
+          "clase": "editorial"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.48,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "glitch_error",
+          "enProgreso": 0.65,
+          "volumenDb": -9,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.78,
+          "volumenDb": -9,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 7.48
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.96,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "LOS MÁS BRILLANTES",
+      "texto": "Ahora haz memoria un segundo. Piensa en los profesionales más brillantes que conociste en tu vida. ¿Alguna vez te corrigieron por su título?",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "tictac_reloj",
+          "enProgreso": 0.32,
+          "volumenDb": -10,
+          "clase": "ambiente"
+        },
+        {
+          "nombre": "pagina_voltea",
+          "enProgreso": 0.45,
+          "volumenDb": -10,
+          "clase": "editorial"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 3.48
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.72,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.86,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.96,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "titularSugerido": "SOLO SU NOMBRE",
+      "texto": "Casi nunca. Se presentan solo por su nombre, pero a los cinco minutos de trabajar con ellos sabes exactamente quiénes son.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 2.72
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.52,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "solari_flip",
+          "enProgreso": 0.66,
+          "volumenDb": -10,
+          "clase": "editorial"
+        },
+        {
+          "nombre": "sello_goma",
+          "enProgreso": 0.78,
+          "volumenDb": -9,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "disco_drop",
+          "enProgreso": 0.88,
+          "volumenDb": -10,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.96,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_18",
+      "titularSugerido": "SE DEMUESTRA",
+      "texto": "Porque entendieron una verdad simple: un título no se cuelga de adorno en la frente. Un título de verdad se demuestra cada día.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.46,
+      "segmentos": [
+        {
+          "texto": "Porque entendieron una verdad simple: un título no se cuelga de adorno en la frente.",
+          "actuacion": "normal",
+          "pausaPostSeg": 0.12
+        },
+        {
+          "texto": "Un título de verdad se demuestra cada día.",
+          "actuacion": "golpe_seco"
+        }
+      ],
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "latido_grave",
+          "enProgreso": 0.34,
+          "volumenDb": -8,
+          "clase": "ambiente"
+        },
+        {
+          "nombre": "tachon_marcador",
+          "enProgreso": 0.48,
+          "volumenDb": -9,
+          "clase": "editorial"
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.65,
+          "volumenDb": -10,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 6.2
+        },
+        {
+          "nombre": "sello_goma",
+          "enProgreso": 0.88,
+          "volumenDb": -8,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.96,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_19",
+      "titularSugerido": "HECHOS REALES",
+      "texto": "Se demuestra resolviendo problemas reales, con criterio, con resultados y con la forma en que tratas a quien no tiene título.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 3.6
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.96,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_20",
+      "titularSugerido": "SONRÍE EN SILENCIO",
+      "texto": "Entonces la próxima vez que alguien te corrija con su grado académico, sonríe en silencio: ya sabes qué vacío intenta esconder.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 6.18
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.96,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_21",
+      "titularSugerido": "¿RESPETO O EGO?",
+      "texto": "El respeto se gana con hechos, no con etiquetas. Ya puedes elegir tu bando sin filtros: exigir que te llamen por título, ¿es respeto o ego? Comenta una palabra: RESPETO o EGO, y mándaselo a quien lo necesita.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.12,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 8.36
+        },
+        {
+          "nombre": "cierre_feliz",
+          "enProgreso": 0.88,
+          "volumenDb": -8,
+          "clase": "cierre"
+        }
+      ]
+    }
+  ]
+}

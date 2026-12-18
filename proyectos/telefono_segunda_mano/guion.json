@@ -1,0 +1,794 @@
+{
+  "voz": {
+    "motor": "qwen3tts",
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_v2.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_v2.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_v2",
+    "velocidadVoz": 1.02
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -12,
+    "ducking": {
+      "threshold": 0.04,
+      "ratio": 4.5,
+      "attack": 20,
+      "release": 220
+    },
+    "fadeInSeg": 0.3,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "NO COMPRES NUEVO",
+      "bomba": "PERDISTE",
+      "texto": "Cuando rompes el sello de un teléfono nuevo ya PERDISTE cientos de dólares, pero hay gente que usa gama alta gratis.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.29,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "rasgado_ticket",
+          "enProgreso": 0.22,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -6,
+          "enSeg": 2.07
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.96,
+          "volumenDb": -9,
+          "pan": 0.35
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "GAMA ALTA CASI GRATIS",
+      "bomba": "MISMO PRECIO",
+      "texto": "No es un truco raro ni son teléfonos dañados. Es gente común que compra seminuevo, lo usa un año entero y lo vende casi al MISMO PRECIO.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.29,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "tictac_reloj",
+          "enProgreso": 0.48,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -6,
+          "enSeg": 7.13
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.96,
+          "volumenDb": -9,
+          "pan": -0.35
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "CUATRO FILTROS CLAVE",
+      "bomba": "TERCERO",
+      "texto": "Pero ojo. Si compras sin método sale caro. Solo gana quien pasa cuatro filtros y el TERCERO casi nadie lo ve.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.29,
+      "sfx": [
+        {
+          "nombre": "barrido_papel",
+          "enSeg": 0.04,
+          "volumenDb": -9,
+          "tonoSt": -1
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.22,
+          "volumenDb": -9,
+          "tonoSt": 1
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.62,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -6,
+          "enSeg": 5.09
+        },
+        {
+          "nombre": "pagina_voltea",
+          "enProgreso": 0.96,
+          "volumenDb": -9
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "EL IMPUESTO DEL SELLO",
+      "bomba": "USADO",
+      "texto": "Hagamos un ejemplo sencillo y compras un gama alta nuevo en mil dólares, pero apenas sales de la tienda ya es un teléfono USADO para el mercado.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.29,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "odometro_rodar",
+          "enProgreso": 0.34,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "sello_goma",
+          "enProgreso": 0.68,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.96,
+          "volumenDb": -9
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "LA CAÍDA DEL AÑO UNO",
+      "bomba": "CAÍDA",
+      "texto": "En el año uno ocurre la CAÍDA brutal. Un equipo de mil baja a seiscientos cincuenta. Se pierden trescientos cincuenta.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.29,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -6,
+          "enSeg": 1.29
+        },
+        {
+          "nombre": "glitch_error",
+          "enProgreso": 0.56,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "succion_vacio",
+          "enProgreso": 0.78,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.96,
+          "volumenDb": -9
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "PERO AL AÑO DOS...",
+      "bomba": "SE FRENA",
+      "texto": "Pero mira qué pasa después del primer año, la caída SE FRENA casi por completo y de seiscientos cincuenta baja apenas a quinientos ochenta.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.29,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.28,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -6,
+          "enSeg": 2.53
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.54,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.96,
+          "volumenDb": -9
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "PAGAS EL LUJO DE ABRIRLO",
+      "bomba": "PLÁSTICO",
+      "texto": "El primer dueño pagó el golpe fuerte solo por el lujo de despegar el PLÁSTICO mientras el segundo dueño disfruta casi el mismo equipo.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.29,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "rasgado_ticket",
+          "enProgreso": 0.52,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "enSeg": 2.95
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.8,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.96,
+          "volumenDb": -9
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "EL AMIGO DE 24 CUOTAS",
+      "bomba": "CUOTAS",
+      "texto": "Mientras tanto, siempre hay alguien que saca el último modelo a veinticuatro CUOTAS, pero todavía lo está pagando cuando ya vale la mitad.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.29,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "tecla_maquina",
+          "enProgreso": 0.34,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -6,
+          "enSeg": 3.57
+        },
+        {
+          "nombre": "tictac_reloj",
+          "enProgreso": 0.76,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "pagina_voltea",
+          "enProgreso": 0.96,
+          "volumenDb": -9
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "EL TRUCO DEL SEMINUEVO",
+      "bomba": "TREINTA",
+      "texto": "Quien compra inteligente busca ese equipo en quinientos ochenta y tras cuidarlo bien lo vende en quinientos cincuenta pagando apenas TREINTA dólares.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.29,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "encaje_pvc",
+          "enProgreso": 0.36,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "moneda_cae",
+          "enProgreso": 0.6,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -6,
+          "enSeg": 6.27
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.96,
+          "volumenDb": -9
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "¿USARLO Y GANAR DINERO?",
+      "bomba": "GANAR",
+      "texto": "Entonces ¿cómo logra gente incluso GANAR dinero? Compra con calma al que urge vender. Meses después revende al precio normal.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.33,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -6,
+          "enSeg": 1.57
+        },
+        {
+          "nombre": "moneda_cae",
+          "enProgreso": 0.66,
+          "volumenDb": -8,
+          "tonoSt": 2
+        },
+        {
+          "nombre": "confeti_pop",
+          "enProgreso": 0.82,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.96,
+          "volumenDb": -9
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "NO ES SUERTE, ES MARGEN",
+      "bomba": "COMPRAS",
+      "texto": "No es magia ni suerte. En cualquier mercado, la ganancia no se hace el día que vendes: se asegura el día que COMPRAS barato.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.29,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "solari_flip",
+          "enProgreso": 0.32,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "sello_llenado",
+          "enProgreso": 0.72,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -6,
+          "enSeg": 6.59
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.96,
+          "volumenDb": -9
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "¿POR QUÉ CASI NADIE?",
+      "bomba": "MIEDO",
+      "texto": "Entonces ¿por qué casi nadie compra usado si es tan buen negocio? Por un MIEDO real a que lo barato salga carísimo.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.29,
+      "sfx": [
+        {
+          "nombre": "latido_grave",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.1,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.42,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -6,
+          "enSeg": 4.67
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.76,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.96,
+          "volumenDb": -9
+        }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "TRAMPA 1: BLOQUEADO",
+      "bomba": "LADRILLO",
+      "texto": "Primera trampa, teléfonos con deuda que al inicio encienden bien pero semanas después cortan la señal y quedan como un LADRILLO.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.29,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.24,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.34,
+          "volumenDb": -10,
+          "tonoSt": -2
+        },
+        {
+          "nombre": "glitch_error",
+          "enProgreso": 0.52,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -6,
+          "enSeg": 6.01
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.84,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.96,
+          "volumenDb": -9
+        }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "TRAMPA 2: PIEZAS FALSAS",
+      "bomba": "MAQUILLADOS",
+      "texto": "Segunda trampa, equipos MAQUILLADOS que brillan por fuera pero traen pantalla falsa o pila gastada por dentro.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.29,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -6,
+          "enSeg": 1.21
+        },
+        {
+          "nombre": "pagina_voltea",
+          "enProgreso": 0.38,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.58,
+          "volumenDb": -8,
+          "tonoSt": -1
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.7,
+          "volumenDb": -8,
+          "tonoSt": 1
+        },
+        {
+          "nombre": "tachon_marcador",
+          "enProgreso": 0.82,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.96,
+          "volumenDb": -9
+        }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "FILTRO 1: REVISA EL IMEI",
+      "bomba": "IMEI",
+      "texto": "Por eso hay cuatro filtros. Primero revisa el código IMEI antes de pagar. Si tiene reporte, camina y no mires atrás.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.29,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "tecla_maquina",
+          "enProgreso": 0.2,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "tecla_maquina",
+          "enProgreso": 0.28,
+          "volumenDb": -10,
+          "tonoSt": 2
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.4,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -6,
+          "enSeg": 3.25
+        },
+        {
+          "nombre": "sello_llenado",
+          "enProgreso": 0.72,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "tachon_marcador",
+          "enProgreso": 0.84,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.96,
+          "volumenDb": -9
+        }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "FILTRO 2: BATERÍA Y PANTALLA",
+      "bomba": "BATERÍA",
+      "texto": "Segundo, revisa cámara, carga, sonido y salud de BATERÍA. Mira que la pantalla vaya fluida y sin cuentas ajenas.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.29,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.2,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.34,
+          "volumenDb": -10,
+          "tonoSt": 1
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.48,
+          "volumenDb": -10,
+          "tonoSt": 2
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -6,
+          "enSeg": 2.89
+        },
+        {
+          "nombre": "cierre_feliz",
+          "enProgreso": 0.8,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "pagina_voltea",
+          "enProgreso": 0.96,
+          "volumenDb": -9
+        }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "titularSugerido": "FILTRO 3: PISO DE REVENTA",
+      "bomba": "GANGA",
+      "texto": "Y el tercero que casi nadie aplica, busca hoy en cuánto se vende usado y si no cuesta quince por ciento menos no es GANGA.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.29,
+      "sfx": [
+        {
+          "nombre": "llave_abrir",
+          "enSeg": 0.12,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.18,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "odometro_rodar",
+          "enProgreso": 0.42,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.6,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -6,
+          "enSeg": 6.89
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.83,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "sello_llenado",
+          "enProgreso": 0.89,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.96,
+          "volumenDb": -9
+        }
+      ]
+    },
+    {
+      "id": "beat_18",
+      "titularSugerido": "FILTRO 4: TRATO SEGURO",
+      "bomba": "PÚBLICO",
+      "texto": "Cuarto, cero adelantos y reúnete en un lugar PÚBLICO con cámaras para probar tu chip antes de pagar.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.29,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "tachon_marcador",
+          "enProgreso": 0.22,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "encaje_pvc",
+          "enProgreso": 0.46,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -6,
+          "enSeg": 2.73
+        },
+        {
+          "nombre": "sello_goma",
+          "enProgreso": 0.76,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "cierre_feliz",
+          "enProgreso": 0.86,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.96,
+          "volumenDb": -9
+        }
+      ]
+    },
+    {
+      "id": "beat_19",
+      "titularSugerido": "ESTRENAR SIN DEUDAS",
+      "bomba": "SIN DEUDAS",
+      "texto": "Pero si aplicas estos cuatro filtros estrenas un gama alta cada año SIN DEUDAS ni intereses dejando que otro pague la caída.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.29,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "tachon_marcador",
+          "enProgreso": 0.34,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "enSeg": 3.83
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.78,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.96,
+          "volumenDb": -9
+        }
+      ]
+    },
+    {
+      "id": "beat_20",
+      "titularSugerido": "¿CAJA NUEVA O SEMINUEVO?",
+      "bomba": "DECIDIR",
+      "texto": "Al final ya puedes DECIDIR con números antes de romper el sello. ¿Eres equipo caja nueva o equipo seminuevo?",
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.29,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.1,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -8,
+          "enSeg": 0.89
+        },
+        {
+          "nombre": "cierre_feliz",
+          "enProgreso": 0.62,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "tictac_reloj",
+          "enProgreso": 0.94,
+          "volumenDb": -11
+        }
+      ]
+    }
+  ]
+}

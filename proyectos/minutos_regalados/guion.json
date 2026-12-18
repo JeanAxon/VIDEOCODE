@@ -1,0 +1,258 @@
+{
+  "voz": {
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "velocidadVoz": 1.12
+  },
+  "musica": {
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -14,
+    "fadeInSeg": 0.4,
+    "fadeOutSeg": 0.7,
+    "ducking": {
+      "threshold": 0.03,
+      "ratio": 6,
+      "attack": 20,
+      "release": 300
+    }
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "REGALAS 2 HORAS AL DÍA",
+      "texto": "Si trabajas ocho horas al día pero sientes que tu sueldo no rinde, mira tu reloj: estás regalando casi dos horas diarias.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.26,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.05, "volumenDb": -8 },
+        { "nombre": "tictac_reloj", "enProgreso": 0.35, "volumenDb": -13 },
+        { "nombre": "impacto_suave", "enProgreso": 0.65, "volumenDb": -7 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.88, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "EL CASO DE LAURA",
+      "texto": "Pongamos el ejemplo de Laura. Firma por cuarenta horas a la semana, pero al cerrar el mes trabaja cuarenta y ocho sin pago extra.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.05, "volumenDb": -8 },
+        { "nombre": "click_ui", "enProgreso": 0.32, "volumenDb": -10 },
+        { "nombre": "sello_goma", "enProgreso": 0.62, "volumenDb": -8 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.86, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "CINCO FUGAS DE TIEMPO",
+      "texto": "No es mala suerte, son cinco fugas invisibles de tiempo. Vamos a sumarlas una por una para que veas cuánto dinero pierdes.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.05, "volumenDb": -8 },
+        { "nombre": "alerta_ping", "enProgreso": 0.35, "volumenDb": -9 },
+        { "nombre": "click_ui", "enProgreso": 0.6, "volumenDb": -10 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.86, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "FUGA 1: ENTRAR ANTES Y SALIR TARDE",
+      "texto": "Primera fuga: llegar quince minutos antes para encender la computadora y quedarte otros quince cerrando pendientes que nadie pidió por escrito.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.05, "volumenDb": -8 },
+        { "nombre": "tictac_reloj", "enProgreso": 0.28, "volumenDb": -13 },
+        { "nombre": "click_ui", "enProgreso": 0.52, "volumenDb": -10 },
+        { "nombre": "impacto_suave", "enProgreso": 0.72, "volumenDb": -8 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.9, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "2.5 HORAS QUE DESAPARECEN",
+      "texto": "Media hora diaria parece poco, pero en cinco días ya son dos horas y media que tu jefe nunca anota en tu recibo.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        { "nombre": "click_ui", "enSeg": 0.05, "volumenDb": -10 },
+        { "nombre": "moneda_cae", "enProgreso": 0.3, "volumenDb": -9 },
+        { "nombre": "alerta_ping", "enProgreso": 0.55, "volumenDb": -9 },
+        { "nombre": "odometro_rodar", "enProgreso": 0.72, "volumenDb": -9 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.88, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "FUGA 2: COMER EN TU ESCRITORIO",
+      "texto": "Segunda fuga: comer frente a la pantalla. Si respondes un correo mientras almuerzas, sigues trabajando a disposición de la empresa.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.05, "volumenDb": -8 },
+        { "nombre": "alerta_ping", "enProgreso": 0.3, "volumenDb": -9 },
+        { "nombre": "clank_metal", "enProgreso": 0.55, "volumenDb": -9 },
+        { "nombre": "sello_goma", "enProgreso": 0.74, "volumenDb": -8 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.88, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "YA VAN 7.5 HORAS GRATIS",
+      "texto": "Entonces esa hora deja de ser descanso real y suma otras cinco horas semanales gratis. Nuestro contador ya sube a siete horas y media.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        { "nombre": "sello_goma", "enSeg": 0.08, "volumenDb": -8 },
+        { "nombre": "odometro_rodar", "enProgreso": 0.32, "volumenDb": -9 },
+        { "nombre": "moneda_cae", "enProgreso": 0.54, "volumenDb": -9 },
+        { "nombre": "impacto_suave", "enProgreso": 0.74, "volumenDb": -7 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.88, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "FUGA 3: MENSAJES DE NOCHE",
+      "texto": "Tercera fuga: el grupo de WhatsApp a las nueve de la noche. Solo toma diez minutos contestar, pero corta tu descanso cada tarde.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.05, "volumenDb": -8 },
+        { "nombre": "alerta_ping", "enProgreso": 0.28, "volumenDb": -9 },
+        { "nombre": "click_ui", "enProgreso": 0.52, "volumenDb": -10 },
+        { "nombre": "glitch_error", "enProgreso": 0.72, "volumenDb": -9 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.88, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "SUBE A 9.5 HORAS POR SEMANA",
+      "texto": "Si sumas esos mensajes nocturnos y el audio del sábado, pierdes casi dos horas más. La cuenta ya va en nueve horas y media.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        { "nombre": "click_ui", "enSeg": 0.05, "volumenDb": -10 },
+        { "nombre": "odometro_rodar", "enProgreso": 0.3, "volumenDb": -9 },
+        { "nombre": "moneda_cae", "enProgreso": 0.54, "volumenDb": -9 },
+        { "nombre": "impacto_suave", "enProgreso": 0.74, "volumenDb": -7 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.9, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "FUGA 4: HORAS EXTRA DE FAVOR",
+      "texto": "Cuarta fuga: aceptar horas extra sin correo ni firma, solo porque te piden echar una mano urgente al cierre del día.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.05, "volumenDb": -8 },
+        { "nombre": "clank_metal", "enProgreso": 0.22, "volumenDb": -9 },
+        { "nombre": "sello_goma", "enProgreso": 0.42, "volumenDb": -8 },
+        { "nombre": "apriete_tuerca", "enProgreso": 0.62, "volumenDb": -9 },
+        { "nombre": "impacto_suave", "enProgreso": 0.78, "volumenDb": -8 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.9, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "SIN REGISTRO LA NÓMINA MARCA $0",
+      "texto": "Pero lo que no queda por escrito desaparece en la quincena. Si no hay registro formal, tu recibo marca cero pesos extra.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        { "nombre": "rasgado_ticket", "enSeg": 0.08, "volumenDb": -8 },
+        { "nombre": "glitch_error", "enProgreso": 0.26, "volumenDb": -9 },
+        { "nombre": "click_ui", "enProgreso": 0.46, "volumenDb": -10 },
+        { "nombre": "alerta_ping", "enProgreso": 0.64, "volumenDb": -9 },
+        { "nombre": "impacto_suave", "enProgreso": 0.78, "volumenDb": -7 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.9, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "FUGA 5: FESTIVOS PAGADOS COMO NORMAL",
+      "texto": "Quinta fuga: trabajar un día festivo creyendo que vale igual que un martes normal, cuando la ley exige pago doble o triple.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.05, "volumenDb": -8 },
+        { "nombre": "pagina_voltea", "enProgreso": 0.32, "volumenDb": -9 },
+        { "nombre": "clank_metal", "enProgreso": 0.55, "volumenDb": -9 },
+        { "nombre": "alerta_ping", "enProgreso": 0.75, "volumenDb": -9 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.9, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "38 HORAS REGALADAS AL MES",
+      "texto": "Ahora mira el total mensual: entre minutos sueltos, comidas y mensajes, regalas más de treinta y ocho horas al mes. Casi una semana gratis.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        { "nombre": "bomba_riser_hit", "enSeg": 0.08, "volumenDb": -7 },
+        { "nombre": "odometro_rodar", "enProgreso": 0.25, "volumenDb": -9 },
+        { "nombre": "moneda_cae", "enProgreso": 0.44, "volumenDb": -9 },
+        { "nombre": "latido_grave", "enProgreso": 0.62, "volumenDb": -8 },
+        { "nombre": "impacto_suave", "enProgreso": 0.78, "volumenDb": -7 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.9, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "FRENA LA FUGA HOY MISMO",
+      "texto": "Pero puedes frenar esta fuga hoy mismo sin pelearte con nadie, usando tres respaldos simples que sí tienen peso legal.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.05, "volumenDb": -8 },
+        { "nombre": "puerta_boveda", "enProgreso": 0.35, "volumenDb": -9 },
+        { "nombre": "confeti_pop", "enProgreso": 0.6, "volumenDb": -9 },
+        { "nombre": "click_ui", "enProgreso": 0.78, "volumenDb": -10 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.9, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "BITÁCORA Y CORREO DE RESPALDO",
+      "texto": "Primero, anota cada minuto fuera de horario en una bitácora propia. Segundo, pide por correo la confirmación de cualquier hora extra.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        { "nombre": "tecla_maquina", "enSeg": 0.08, "volumenDb": -10 },
+        { "nombre": "click_ui", "enProgreso": 0.38, "volumenDb": -10 },
+        { "nombre": "sello_goma", "enProgreso": 0.65, "volumenDb": -8 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.88, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "GUARDA TUS CAPTURAS",
+      "texto": "Tercero, guarda capturas de mensajes y correos nocturnos. Si están en tu carpeta de respaldo, nadie puede negar que trabajaste.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        { "nombre": "barrido_papel", "enSeg": 0.08, "volumenDb": -9 },
+        { "nombre": "click_ui", "enProgreso": 0.45, "volumenDb": -10 },
+        { "nombre": "impacto_suave", "enProgreso": 0.82, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "titularSugerido": "FELICIDADES, YA PUEDES DEFENDERLO",
+      "texto": "Felicidades, ya puedes defender cada minuto de tu jornada. Dime en los comentarios: ¿cuántas horas te deben esta semana?",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        { "nombre": "cierre_feliz", "enSeg": 0.05, "volumenDb": -7 },
+        { "nombre": "confeti_pop", "enProgreso": 0.45, "volumenDb": -8 },
+        { "nombre": "moneda_cae", "enProgreso": 0.8, "volumenDb": -9 }
+      ]
+    }
+  ]
+}

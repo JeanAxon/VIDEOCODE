@@ -1,0 +1,33 @@
+{
+  "id": "jarro_de_aire_boiler",
+  "titulo": "Ese tubo que sale de tu boiler y sube más alto que el tinaco NO está de adorno",
+  "fps": 30,
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "beats": [
+    { "id": "beat_01", "titulo": "YA TIENES AGUA", "duracion": 5.8, "archivo": "beats/beat_01.js" },
+    { "id": "beat_02", "titulo": "LLEGA SIN FUERZA", "duracion": 6.8, "archivo": "beats/beat_02.js" },
+    { "id": "beat_03", "titulo": "LA CISTERNA", "duracion": 6.8, "archivo": "beats/beat_03.js" },
+    { "id": "beat_04", "titulo": "SE DESBORDA", "duracion": 6.6, "archivo": "beats/beat_04.js" },
+    { "id": "beat_05", "titulo": "EL FLOTADOR", "duracion": 7.4, "archivo": "beats/beat_05.js" },
+    { "id": "beat_06", "titulo": "NO SUBE SOLA", "duracion": 7.6, "archivo": "beats/beat_06.js" },
+    { "id": "beat_07", "titulo": "CONECTAS LA BOMBA", "duracion": 6.4, "archivo": "beats/beat_07.js" },
+    { "id": "beat_08", "titulo": "PRENDIDA TODO EL DÍA", "duracion": 6.4, "archivo": "beats/beat_08.js" },
+    { "id": "beat_09", "titulo": "EL TINACO ARRIBA", "duracion": 7.4, "archivo": "beats/beat_09.js" },
+    { "id": "beat_10", "titulo": "LA ALTURA EMPUJA", "duracion": 7.0, "archivo": "beats/beat_10.js" },
+    { "id": "beat_11", "titulo": "FLOTADOR ELÉCTRICO", "duracion": 7.4, "archivo": "beats/beat_11.js" },
+    { "id": "beat_12", "titulo": "GIRA EN SECO", "duracion": 6.6, "archivo": "beats/beat_12.js" },
+    { "id": "beat_13", "titulo": "SEGUNDO SEGURO", "duracion": 7.2, "archivo": "beats/beat_13.js" },
+    { "id": "beat_14", "titulo": "METE AIRE AL TUBO", "duracion": 7.4, "archivo": "beats/beat_14.js" },
+    { "id": "beat_15", "titulo": "VÁLVULA DE FONDO", "duracion": 7.6, "archivo": "beats/beat_15.js" },
+    { "id": "beat_16", "titulo": "LA PICHANCHA", "duracion": 6.8, "archivo": "beats/beat_16.js" },
+    { "id": "beat_17", "titulo": "ESCUPE AIRE", "duracion": 7.2, "archivo": "beats/beat_17.js" },
+    { "id": "beat_18", "titulo": "EL JARRO DE AIRE", "duracion": 7.2, "archivo": "beats/beat_18.js" },
+    { "id": "beat_19", "titulo": "LA MISMA ALTURA", "duracion": 8.4, "archivo": "beats/beat_19.js" },
+    { "id": "beat_20", "titulo": "ARRIBA SALE DÉBIL", "duracion": 7.2, "archivo": "beats/beat_20.js" },
+    { "id": "beat_21", "titulo": "LE FALTA ALTURA", "duracion": 7.4, "archivo": "beats/beat_21.js" },
+    { "id": "beat_22", "titulo": "YA TIENES EL SISTEMA", "duracion": 6.6, "archivo": "beats/beat_22.js" }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "olla_express_por_dentro",
+  "titulo": "Ese botón rojo en la tapa de tu olla express NO está de adorno",
+  "fps": 30,
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "beats": [
+    { "id": "beat_01", "titulo": "YA TIENES OLLA", "duracion": 5.2, "archivo": "beats/beat_01.js" },
+    { "id": "beat_02", "titulo": "TOPE: 100 °C", "duracion": 8.0, "archivo": "beats/beat_02.js" },
+    { "id": "beat_03", "titulo": "CALOR DESPERDICIADO", "duracion": 6.6, "archivo": "beats/beat_03.js" },
+    { "id": "beat_04", "titulo": "EL EMPAQUE", "duracion": 8.2, "archivo": "beats/beat_04.js" },
+    { "id": "beat_05", "titulo": "PRESIÓN ENCERRADA", "duracion": 7.6, "archivo": "beats/beat_05.js" },
+    { "id": "beat_06", "titulo": "120 °C ADENTRO", "duracion": 7.6, "archivo": "beats/beat_06.js" },
+    { "id": "beat_07", "titulo": "BOMBA EN LA ESTUFA", "duracion": 7.8, "archivo": "beats/beat_07.js" },
+    { "id": "beat_08", "titulo": "SALIDA CONTROLADA", "duracion": 8.0, "archivo": "beats/beat_08.js" },
+    { "id": "beat_09", "titulo": "VÁLVULA REGULADORA", "duracion": 7.4, "archivo": "beats/beat_09.js" },
+    { "id": "beat_10", "titulo": "TUBITO TAPADO", "duracion": 7.6, "archivo": "beats/beat_10.js" },
+    { "id": "beat_11", "titulo": "SILENCIO PELIGROSO", "duracion": 7.4, "archivo": "beats/beat_11.js" },
+    { "id": "beat_12", "titulo": "VÁLVULA DE SEGURIDAD", "duracion": 9.0, "archivo": "beats/beat_12.js" },
+    { "id": "beat_13", "titulo": "NUNCA LA ABRAS ASÍ", "duracion": 7.2, "archivo": "beats/beat_13.js" },
+    { "id": "beat_14", "titulo": "SALIDA AL TECHO", "duracion": 6.4, "archivo": "beats/beat_14.js" },
+    { "id": "beat_15", "titulo": "SEGURO DE BLOQUEO", "duracion": 8.4, "archivo": "beats/beat_15.js" },
+    { "id": "beat_16", "titulo": "CALOR DISPAREJO", "duracion": 7.4, "archivo": "beats/beat_16.js" },
+    { "id": "beat_17", "titulo": "FONDO DIFUSOR", "duracion": 7.4, "archivo": "beats/beat_17.js" },
+    { "id": "beat_18", "titulo": "VAPOR POR LOS LADOS", "duracion": 8.2, "archivo": "beats/beat_18.js" },
+    { "id": "beat_19", "titulo": "REGLA DE DOS TERCIOS", "duracion": 7.6, "archivo": "beats/beat_19.js" },
+    { "id": "beat_20", "titulo": "CONSTRUISTE UNA OLLA", "duracion": 5.4, "archivo": "beats/beat_20.js" }
+  ]
+}

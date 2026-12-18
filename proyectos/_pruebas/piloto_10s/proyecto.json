@@ -1,0 +1,11 @@
+{
+  "id": "_pruebas/piloto_10s",
+  "titulo": "Piloto 10 s — El costo de esperar",
+  "fps": 30,
+  "resolucion": { "ancho": 720, "alto": 1280 },
+  "beats": [
+    { "id": "beat_01", "titulo": "Gancho: esperar cuesta", "duracion": 3.4, "archivo": "beats/beat_01.js" },
+    { "id": "beat_02", "titulo": "Desarrollo: interés compuesto", "duracion": 3.4, "archivo": "beats/beat_02.js" },
+    { "id": "beat_03", "titulo": "Cierre: empieza hoy", "duracion": 3.2, "archivo": "beats/beat_03.js" }
+  ]
+}

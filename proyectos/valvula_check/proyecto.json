@@ -1,0 +1,14 @@
+{
+  "id": "valvula_check",
+  "titulo": "¿Por qué el agua de tu casa nunca se regresa?",
+  "fps": 30,
+  "resolucion": { "ancho": 720, "alto": 1280 },
+  "beats": [
+    { "id": "beat_01", "titulo": "Gancho: el agua nunca regresa", "duracion": 4.7, "archivo": "beats/beat_01.js" },
+    { "id": "beat_02", "titulo": "El peligro del reflujo", "duracion": 4.5, "archivo": "beats/beat_02.js" },
+    { "id": "beat_03", "titulo": "Por dentro de la válvula check", "duracion": 4.6, "archivo": "beats/beat_03.js" },
+    { "id": "beat_04", "titulo": "Flujo normal comprime el resorte", "duracion": 4.8, "archivo": "beats/beat_04.js" },
+    { "id": "beat_05", "titulo": "Reflujo sella al instante", "duracion": 4.8, "archivo": "beats/beat_05.js" },
+    { "id": "beat_06", "titulo": "Cierre y eficiencia 100%", "duracion": 4.6, "archivo": "beats/beat_06.js" }
+  ]
+}

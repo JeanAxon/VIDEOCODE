@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Hoja de Diseño (Design Pass) — Zhou Qunfei: El Imperio del Cristal</title>
+  <link rel="stylesheet" href="utileria/estilos_editorial.css" />
+  <style>
+    html, body {
+      width: 2420px;
+      height: auto;
+      min-height: 1580px;
+      overflow: visible;
+      background: #10131a;
+      color: #f4f1ea;
+      padding: 36px;
+    }
+    .cabecera {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 3px solid #ffe619;
+      padding-bottom: 18px;
+      margin-bottom: 28px;
+    }
+    .cabecera h1 {
+      font-family: var(--fuente-titular);
+      font-size: 42px;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+    .cabecera .sub {
+      font-family: var(--fuente-mono);
+      font-size: 18px;
+      color: #45b6e8;
+      margin-top: 6px;
+    }
+    .swatches {
+      display: flex;
+      gap: 10px;
+    }
+    .swatch {
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-family: var(--fuente-mono);
+      font-size: 14px;
+      font-weight: 800;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .rejilla {
+      display: grid;
+      grid-template-columns: repeat(6, 360px);
+      gap: 28px;
+      justify-content: start;
+    }
+    .celda {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .marco-escala {
+      width: 360px;
+      height: 640px;
+      overflow: hidden;
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.55);
+      border: 2px solid rgba(255,255,255,0.16);
+      position: relative;
+      background: var(--papel);
+    }
+    .marco-escala > .escena {
+      transform: scale(0.5);
+      transform-origin: 0 0;
+    }
+    .meta-celda {
+      font-family: var(--fuente-mono);
+      font-size: 13px;
+      line-height: 1.45;
+      color: #d6dae3;
+      background: #1a1f2b;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border-left: 4px solid #ffe619;
+    }
+    .meta-celda strong {
+      color: #ffe619;
+      display: block;
+      font-size: 14px;
+      margin-bottom: 3px;
+    }
+    .meta-celda .vec {
+      color: #45b6e8;
+    }
+    .hl-on {
+      background-size: 100% 92% !important;
+    }
+    .pie-creditos {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,0.15);
+      font-family: var(--fuente-mono);
+      font-size: 14px;
+      color: #9ba3b4;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <div class="cabecera">
+    <div>
+      <h1>DESIGN PASS · ZHOU QUNFEI · PLANO SECUENCIA DOCUMENTAL (720×1280)</h1>
+      <div class="sub">Gramática collage Vox + Fotos reales Wikimedia Commons + Cutouts transparentes + 5 Ilustraciones editoriales · Carrier: EL CRISTAL + CÍRCULO #FFE619</div>
+    </div>
+    <div class="swatches">
+      <div class="swatch" style="background:#FBFAF8;color:#1A1A1A;">#FBFAF8 PAPEL</div>
+      <div class="swatch" style="background:#12161E;color:#FFF;">#12161E PIZARRA</div>
+      <div class="swatch" style="background:#FFE619;color:#1A1A1A;">#FFE619 CARRIER</div>
+      <div class="swatch" style="background:#45B6E8;color:#1A1A1A;">#45B6E8 CRISTAL</div>
+      <div class="swatch" style="background:#D93B2B;color:#FFF;">#D93B2B CRISIS</div>
+    </div>
+  </div>
+
+  <div class="rejilla">
+    <!-- TILE 1: BEAT 01 — GANCHO (ZOOM-ISOLATION ENTRY) -->
+    <div class="celda">
+      <div class="marco-escala">
+        <div class="escena">
+          <div class="textura-papel"></div>
+          <div class="circulo-portador" style="width:460px;height:460px;left:130px;top:330px;"></div>
+          <div class="zona-titular">
+            <div class="etiqueta-acto">ACTO 1 · EL MITO</div>
+            <div class="titular-editorial">NO NACIÓ EN <span class="hl hl-on">SILICON VALLEY</span></div>
+          </div>
+          <!-- Foto real Silicon Valley como tarjeta impresa al fondo -->
+          <div class="tarjeta-foto" style="position:absolute;width:480px;height:300px;left:44px;top:300px;transform:rotate(-3deg);z-index:12;">
+            <img src="assets/fotos/foto_silicon_valley.jpg" alt="Stanford Silicon Valley" />
+          </div>
+          <!-- Carrier permanente: pantalla de cristal real recortada al frente -->
+          <img src="assets/fotos/foto_samsung_pantalla.png" alt="Pantalla táctil" style="position:absolute;width:270px;right:48px;top:360px;z-index:20;filter:drop-shadow(0 24px 32px rgba(18,22,30,0.38));transform:rotate(5deg);" />
+          <!-- Flecha editorial anotada -->
+          <svg width="720" height="1280" style="position:absolute;inset:0;z-index:26;pointer-events:none;">
+            <path d="M 190 650 Q 250 720 390 660" fill="none" stroke="#1A1A1A" stroke-width="5" stroke-dasharray="10 6" />
+            <polygon points="396,658 378,652 384,670" fill="#1A1A1A" />
+            <rect x="64" y="618" width="210" height="40" rx="6" fill="#1A1A1A" />
+            <text x="169" y="645" text-anchor="middle" fill="#FFE619" font-family="JetBrains Mono" font-weight="800" font-size="18">ESTE CRISTAL</text>
+          </svg>
+          <div class="credito-slot" style="bottom:448px;">
+            <div class="credito-slot__principal">STANFORD / SILICON VALLEY</div>
+            <div class="credito-slot__sub">ARCHIVO WIKIMEDIA CC BY-SA</div>
+          </div>
+          <div class="carril-subtitulos"><span class="carril-subtitulos__texto">...pero su cristal viene de otra historia.</span></div>
+        </div>
+      </div>
+      <div class="meta-celda">
+        <strong>BEAT 01 · Zoom-Isolation Entry</strong>
+        Receta: Tarjeta real + Cutout pantalla<br/>
+        <span class="vec">Vector salida: Z +1 (entra al cristal)</span>
+      </div>
+    </div>
+
+    <!-- TILE 2: BEAT 04 — HUNAN PRECISIÓN (FULL-FRAME HOLD + CALLOUTS) -->
+    <div class="celda">
+      <div class="marco-escala">
+        <div class="escena">
+          <div class="textura-papel"></div>
+          <div class="zona-titular">
+            <div class="etiqueta-acto">HUNAN · INFANCIA</div>
+            <div class="titular-editorial">PRECISIÓN <span class="hl hl-on">MILIMÉTRICA</span></div>
+          </div>
+          <div class="tarjeta-foto" style="position:absolute;left:40px;right:48px;top:250px;height:590px;padding:8px;z-index:14;">
+            <img src="assets/ilustraciones/ilust_hunan_precision.jpg" alt="Infancia en Hunan" />
+          </div>
+          <!-- Cotas técnicas SVG midiendo la alineación en la mesa -->
+          <svg width="720" height="1280" style="position:absolute;inset:0;z-index:25;pointer-events:none;">
+            <line x1="120" y1="680" x2="360" y2="758" stroke="#FFE619" stroke-width="4" stroke-dasharray="8 6" />
+            <circle cx="152" cy="690" r="10" fill="#FFE619" stroke="#1A1A1A" stroke-width="3" />
+            <circle cx="238" cy="718" r="10" fill="#FFE619" stroke="#1A1A1A" stroke-width="3" />
+            <circle cx="326" cy="746" r="10" fill="#FFE619" stroke="#1A1A1A" stroke-width="3" />
+            <rect x="400" y="716" width="234" height="44" rx="8" fill="#1A1A1A" />
+            <text x="517" y="745" text-anchor="middle" fill="#FFE619" font-family="JetBrains Mono" font-weight="800" font-size="20">ERROR = 0.0 mm</text>
+          </svg>
+          <div class="tira-prensa" style="position:absolute;left:48px;right:56px;top:794px;z-index:28;transform:rotate(-1deg);">«Cada objeto debía quedar en su sitio exacto» — NYT</div>
+          <div class="carril-subtitulos"><span class="carril-subtitulos__texto">Un centímetro fuera de sitio podía lastimarlo.</span></div>
+        </div>
+      </div>
+      <div class="meta-celda">
+        <strong>BEAT 04–05 · Full-Frame + Callouts</strong>
+        Receta: Ilustración editorial + Cotas SVG<br/>
+        <span class="vec">Vector salida: X -1 → morfa en lente</span>
+      </div>
+    </div>
+
+    <!-- TILE 3: BEAT 06/08 — SHENZHEN (FÁBRICA + NOCHE + CRISTAL RELOJ) -->
+    <div class="celda">
+      <div class="marco-escala">
+        <div class="escena escena--oscuro">
+          <div class="zona-titular">
+            <div class="etiqueta-acto">SHENZHEN · 16 AÑOS</div>
+            <div class="titular-editorial">TURNO DE <span class="hl hl-on">18 HORAS</span></div>
+          </div>
+          <!-- Foto real de fábrica en Shenzhen arriba -->
+          <div class="tarjeta-foto" style="position:absolute;left:40px;top:248px;width:430px;height:256px;background:#1c2230;border-color:rgba(255,255,255,0.2);z-index:12;transform:rotate(-2deg);">
+            <img src="assets/fotos/foto_fabrica_shenzhen.jpg" alt="Fábrica en Shenzhen" />
+          </div>
+          <!-- Ilustración clases nocturnas abajo a la derecha -->
+          <div class="tarjeta-foto" style="position:absolute;right:48px;top:430px;width:360px;height:400px;background:#1c2230;border-color:rgba(69,182,232,0.5);z-index:15;transform:rotate(2deg);">
+            <img src="assets/ilustraciones/ilust_clases_nocturnas.jpg" alt="Clases nocturnas" />
+          </div>
+          <!-- Carrier: cristal circular de reloj recortado -->
+          <img src="assets/recortes/recorte_cristal_reloj.png" alt="Cristal de reloj" style="position:absolute;left:52px;top:520px;width:236px;height:236px;z-index:22;filter:drop-shadow(0 18px 28px rgba(69,182,232,0.42));" />
+          <div style="position:absolute;left:48px;top:768px;z-index:26;background:#D93B2B;color:#fff;font-family:var(--fuente-mono);font-size:24px;font-weight:800;padding:8px 16px;border-radius:8px;">$1 USD / DÍA</div>
+          <div class="carril-subtitulos"><span class="carril-subtitulos__texto">Usó la fábrica como su universidad pagada.</span></div>
+        </div>
+      </div>
+      <div class="meta-celda">
+        <strong>BEAT 06–08 · Evidence Stack Oscuro</strong>
+        Receta: Foto real Shenzhen + Cutout reloj<br/>
+        <span class="vec">Vector salida: X -1 (cinta industrial)</span>
+      </div>
+    </div>
+
+    <!-- TILE 4: BEAT 12 — TALLER 1993 + BILLETE HK$20,000 -->
+    <div class="celda">
+      <div class="marco-escala">
+        <div class="escena">
+          <div class="textura-papel"></div>
+          <div class="zona-titular">
+            <div class="etiqueta-acto">1993 · 22 AÑOS</div>
+            <div class="titular-editorial">UN TALLER EN <span class="hl hl-on">3 CUARTOS</span></div>
+          </div>
+          <div class="tarjeta-foto" style="position:absolute;left:44px;top:246px;width:455px;height:560px;z-index:14;">
+            <img src="assets/ilustraciones/ilust_taller_1993.jpg" alt="Taller 1993" />
+          </div>
+          <!-- Billete real de Hong Kong superpuesto en ángulo -->
+          <div class="tarjeta-foto" style="position:absolute;right:46px;top:286px;width:300px;height:192px;z-index:22;transform:rotate(6deg);padding:6px;">
+            <img src="assets/fotos/foto_billetes_hk.jpg" alt="Dólar Hong Kong" />
+          </div>
+          <!-- Directorio Páginas Amarillas recortado -->
+          <img src="assets/fotos/foto_paginas_amarillas.png" alt="Páginas Amarillas" style="position:absolute;right:46px;top:630px;width:270px;z-index:24;filter:drop-shadow(0 16px 24px rgba(0,0,0,0.32));transform:rotate(-5deg);" />
+          <div style="position:absolute;right:52px;top:492px;z-index:26;background:#1A1A1A;color:#FFE619;font-family:var(--fuente-mono);font-size:22px;font-weight:800;padding:8px 14px;border-radius:8px;">HK$20,000</div>
+          <div class="carril-subtitulos"><span class="carril-subtitulos__texto">Alquiló un departamento pequeño con familiares.</span></div>
+        </div>
+      </div>
+      <div class="meta-celda">
+        <strong>BEAT 12–13 · Collage Taller + Archivo</strong>
+        Receta: Ilustración 1993 + Billete HK + Dir.<br/>
+        <span class="vec">Vector salida: Z +1 (llamada 2003)</span>
+      </div>
+    </div>
+
+    <!-- TILE 5: BEAT 15–17 — ULTIMÁTUM MOTOROLA RAZR V3 (CUTOUT + MECANISMO) -->
+    <div class="celda">
+      <div class="marco-escala">
+        <div class="escena escena--oscuro">
+          <div class="circulo-portador" style="width:420px;height:420px;left:150px;top:350px;background:rgba(69,182,232,0.16);border:3px solid #45B6E8;"></div>
+          <div class="zona-titular">
+            <div class="etiqueta-acto">2003 · ULTIMÁTUM MOTOROLA</div>
+            <div class="titular-editorial">RESPONDE <span class="hl hl--rojo hl-on">SÍ O NO</span></div>
+          </div>
+          <!-- Cutout pixel-perfect del Motorola RAZR V3 real -->
+          <img src="assets/recortes/recorte_razr_v3.png" alt="Motorola RAZR V3" style="position:absolute;left:210px;top:284px;height:520px;z-index:18;filter:drop-shadow(0 28px 42px rgba(0,0,0,0.65));" />
+          <!-- Anotación de lupa sobre la pantalla de cristal -->
+          <svg width="720" height="1280" style="position:absolute;inset:0;z-index:25;pointer-events:none;">
+            <rect x="256" y="408" width="206" height="148" rx="14" fill="none" stroke="#FFE619" stroke-width="5" />
+            <line x1="462" y1="454" x2="504" y2="396" stroke="#FFE619" stroke-width="4" />
+            <rect x="468" y="346" width="184" height="50" rx="8" fill="#FFE619" />
+            <text x="560" y="378" text-anchor="middle" fill="#1A1A1A" font-family="JetBrains Mono" font-weight="800" font-size="18">CRISTAL V3</text>
+            <rect x="44" y="646" width="150" height="62" rx="10" fill="#FFE619" />
+            <text x="119" y="688" text-anchor="middle" fill="#1A1A1A" font-family="Archivo Black" font-size="34">SÍ</text>
+            <rect x="44" y="722" width="150" height="52" rx="10" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.28)" stroke-width="2" />
+            <text x="119" y="757" text-anchor="middle" fill="rgba(255,255,255,0.45)" font-family="Archivo Black" font-size="26">NO</text>
+          </svg>
+          <div class="carril-subtitulos"><span class="carril-subtitulos__texto">...pero Zhou dijo sí sin parpadear.</span></div>
+        </div>
+      </div>
+      <div class="meta-celda">
+        <strong>BEAT 15 · Cutout Carrier + Binario</strong>
+        Receta: Cutout RAZR V3 real + Anotación<br/>
+        <span class="vec">Vector salida: Z +1 (zoom a la tinta)</span>
+      </div>
+    </div>
+
+    <!-- TILE 6: BEAT 19–20 — SPECIMEN GRID + LENS TECHNOLOGY REAL + RETRATO -->
+    <div class="celda">
+      <div class="marco-escala">
+        <div class="escena escena--especimen">
+          <div class="zona-titular">
+            <div class="etiqueta-acto">LENS TECHNOLOGY · IMPERIO</div>
+            <div class="titular-editorial">DETRÁS DE <span class="hl hl-on">$18,000 M</span></div>
+          </div>
+          <!-- Grilla espécimen 2x2 con 4 fotos reales (cero celdas vacías) -->
+          <div style="position:absolute;left:36px;right:46px;top:248px;height:400px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:14px;z-index:14;">
+            <div class="tarjeta-foto" style="padding:6px;"><img src="assets/fotos/foto_iphone_2007.jpg" alt="Apple iPhone" /></div>
+            <div class="tarjeta-foto" style="padding:6px;background:#12161E;"><img src="assets/fotos/foto_samsung_pantalla.png" alt="Samsung" style="object-fit:contain;" /></div>
+            <div class="tarjeta-foto" style="padding:6px;"><img src="assets/fotos/foto_lens_tech_entrada.jpg" alt="Lens Tech" /></div>
+            <div class="tarjeta-foto" style="padding:6px;"><img src="assets/fotos/foto_tesla_pantalla.jpg" alt="Tesla" /></div>
+          </div>
+          <!-- Lower-third documental + retrato editorial recortado -->
+          <img src="assets/recortes/recorte_zhou_retrato.png" alt="Zhou Qunfei" style="position:absolute;right:20px;top:526px;height:348px;z-index:22;filter:drop-shadow(0 16px 24px rgba(0,0,0,0.34));" />
+          <div class="lower-third" style="bottom:448px;right:244px;">
+            <div class="lower-third__nombre">ZHOU QUNFEI</div>
+            <div class="lower-third__rol hl hl-on">CEO · LENS TECHNOLOGY</div>
+          </div>
+          <div class="carril-subtitulos"><span class="carril-subtitulos__texto">...Apple, Samsung, Huawei y Tesla.</span></div>
+        </div>
+      </div>
+      <div class="meta-celda">
+        <strong>BEAT 19–20 · Specimen Grid + Retrato</strong>
+        Receta: Grid 4 fotos reales + Lower-third<br/>
+        <span class="vec">Vector salida: Z -1 (bucle al beat 01)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="pie-creditos">
+    <div>FUENTES REALES: Wikimedia Commons (CC0 / CC BY / CC BY-SA) — Créditos detallados en assets/CREDITOS_FOTOS.json</div>
+    <div>ILUSTRACIONES EDITORIALES (5): solo pasajes sin archivo libre · Slot listo para foto licenciada de Zhou Qunfei</div>
+  </div>
+</body>
+</html>

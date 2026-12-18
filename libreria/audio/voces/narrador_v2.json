@@ -1,0 +1,10 @@
+{
+  "version": "1.0",
+  "perfil": "narrador_v2",
+  "origen": "narrador_principal.wav (pitch -1.8 st, tempo 1.10x, presencia 3.2 kHz, -20 LUFS)",
+  "frecuencia_salida": 24000,
+  "lufs_objetivo": -20.0,
+  "pico_maximo_db": -3.0,
+  "notas": "Voz editorial más grave, cortante y ágil (~180-195 WPM) diseñada para trampa_tarjeta_debito_v2.",
+  "texto_referencia": "Tu perro no te entiende. Aunque apriete un botón que dice afuera y vaya directo a la puerta. En internet hay perros con tableros enteros."
+}

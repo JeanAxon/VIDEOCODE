@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=720, height=1280, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>VIDEOCODE — Células Ajenas (Microquimerismo Humano)</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        width: 720px;
+        height: 1280px;
+        overflow: hidden;
+        background: #0b1020;
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      }
+      #app {
+        position: relative;
+        width: 720px;
+        height: 1280px;
+        overflow: hidden;
+        background: #0b1020;
+      }
+      #hud-titular {
+        max-width: 600px !important;
+        left: 60px !important;
+        right: 60px !important;
+        margin: 0 auto !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script>
+      (function () {
+        function emitirErrorTemprano(origen, mensaje, extra) {
+          if (window.__VIDEOCODE_PUENTE_ERRORES_TIMELINE__) return;
+          var carga = Object.assign(
+            { canal: 'videocode', tipo: 'error', origen: origen, mensaje: String(mensaje || 'Error de carga') },
+            extra || {}
+          );
+          try {
+            if (window.parent && window.parent !== window) window.parent.postMessage(carga, '*');
+          } catch (_) {}
+        }
+        window.addEventListener('error', function (ev) {
+          emitirErrorTemprano('runtime', ev.message || (ev.error && ev.error.message), {
+            archivo: ev.filename || '',
+            linea: ev.lineno || 0,
+            columna: ev.colno || 0,
+          });
+        });
+        window.addEventListener('unhandledrejection', function (ev) {
+          emitirErrorTemprano('promesa', ev.reason && ev.reason.message ? ev.reason.message : ev.reason);
+        });
+        function ajustarEmbebido() {
+          if (window.self === window.top) return;
+          var app = document.getElementById('app');
+          if (!app) return;
+          var escala = Math.min(window.innerWidth / 720, window.innerHeight / 1280);
+          document.documentElement.style.width = '100%';
+          document.documentElement.style.height = '100%';
+          document.body.style.width = '100%';
+          document.body.style.height = '100%';
+          document.body.style.display = 'flex';
+          document.body.style.alignItems = 'center';
+          document.body.style.justifyContent = 'center';
+          app.style.transformOrigin = 'center center';
+          app.style.transform = 'scale(' + escala.toFixed(6) + ')';
+        }
+        window.addEventListener('resize', ajustarEmbebido);
+        ajustarEmbebido();
+      })();
+    </script>
+    <script type="module" src="./proyecto.js"></script>
+  </body>
+</html>

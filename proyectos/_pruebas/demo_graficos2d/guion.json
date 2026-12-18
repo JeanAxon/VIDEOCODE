@@ -1,0 +1,31 @@
+{
+  "voz": {
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "velocidadVoz": 1.1
+  },
+  "musica": {
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -18,
+    "fadeInSeg": 0.3,
+    "fadeOutSeg": 0.5,
+    "ducking": { "threshold": 0.03, "ratio": 5, "attack": 15, "release": 250 }
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "texto": "Demo de gráficos: donde se cruzan dos cosas, de cien solo quedan doce, el sueldo se descompone parte por parte, antes y después, y primero, luego, hoy. Felicidades, ya puedes usarlos en cualquier beat.",
+      "titularSugerido": "GRÁFICOS QUE SE ENTIENDEN",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.12,
+      "sfx": [
+        { "nombre": "pop_titulo.wav", "enSeg": 0.05, "volumenDb": -8 },
+        { "nombre": "impacto_suave.wav", "enSeg": 0.15, "volumenDb": -6 }
+      ]
+    }
+  ]
+}

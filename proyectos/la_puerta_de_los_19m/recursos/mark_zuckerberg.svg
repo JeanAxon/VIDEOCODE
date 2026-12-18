@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 380" width="320" height="380">
+  <defs>
+    <filter id="recorte" x="-12%" y="-10%" width="124%" height="124%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#1A1A1A" flood-opacity="0.24"/>
+    </filter>
+  </defs>
+  <g filter="url(#recorte)">
+    <!-- Borde blanco sticker collage -->
+    <path d="M160 26 C214 26 244 62 242 118 C240 144 232 162 226 174 C258 192 288 222 292 346 L28 346 C32 222 62 192 94 174 C88 162 80 144 78 118 C76 62 106 26 160 26 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="18" stroke-linejoin="round"/>
+    <!-- Camiseta gris clásica -->
+    <path d="M40 342 C46 238 78 202 126 190 L194 190 C242 202 274 238 280 342 Z" fill="#6E757C" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M130 190 Q160 218 190 190" fill="none" stroke="#1A1A1A" stroke-width="5"/>
+    <!-- Cuello -->
+    <path d="M136 170 L136 202 C148 214 172 214 184 202 L184 170 Z" fill="#EFC8AD" stroke="#1A1A1A" stroke-width="4"/>
+    <!-- Orejas -->
+    <ellipse cx="96" cy="124" rx="11" ry="16" fill="#EFC8AD" stroke="#1A1A1A" stroke-width="4"/>
+    <ellipse cx="224" cy="124" rx="11" ry="16" fill="#EFC8AD" stroke="#1A1A1A" stroke-width="4"/>
+    <!-- Rostro Mark Zuckerberg -->
+    <path d="M100 104 C100 56 124 40 160 40 C196 40 220 56 220 104 C220 152 196 188 160 188 C124 188 100 152 100 104 Z" fill="#F8D8C2" stroke="#1A1A1A" stroke-width="5"/>
+    <!-- Cabello corto rizado castaño claro -->
+    <path d="M96 96 C92 66 106 42 130 34 C144 26 176 26 190 34 C214 42 228 66 224 96 C214 78 202 74 188 76 C174 68 146 68 132 76 C118 74 106 78 96 96 Z" fill="#A26E4B" stroke="#1A1A1A" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Cejas y ojos -->
+    <path d="M118 102 Q134 97 148 101" fill="none" stroke="#6B4830" stroke-width="4" stroke-linecap="round"/>
+    <path d="M172 101 Q186 97 202 102" fill="none" stroke="#6B4830" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="134" cy="116" r="5.5" fill="#1A1A1A"/>
+    <circle cx="186" cy="116" r="5.5" fill="#1A1A1A"/>
+    <circle cx="136" cy="114" r="1.8" fill="#FFFFFF"/>
+    <circle cx="188" cy="114" r="1.8" fill="#FFFFFF"/>
+    <!-- Nariz y boca seria -->
+    <path d="M160 112 L157 136 L165 138" fill="none" stroke="#1A1A1A" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M142 156 Q160 160 178 156" fill="none" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
+    <!-- Teléfono en la mano -->
+    <g transform="translate(232, 240) rotate(12)">
+      <rect x="-20" y="-42" width="44" height="78" rx="10" fill="#1A1A1A" stroke="#1A1A1A" stroke-width="4"/>
+      <rect x="-14" y="-32" width="32" height="54" rx="4" fill="#1877F2"/>
+      <circle cx="2" cy="29" r="3.5" fill="#9AA5B1"/>
+    </g>
+  </g>
+</svg>

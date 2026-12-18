@@ -1,0 +1,178 @@
+<template>
+  <link rel="stylesheet" href="utileria/estilos_base.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .b12-cabecera {
+      position: absolute;
+      top: 205px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      z-index: 6;
+    }
+    .pj-warren {
+      left: 36px;
+      bottom: 545px;
+      width: 150px;
+      height: 246px;
+      z-index: 4;
+    }
+    .pj-empleado-1 {
+      left: 150px;
+      bottom: 545px;
+      width: 125px;
+      height: 205px;
+      z-index: 3;
+    }
+    .pj-empleado-2 {
+      left: 215px;
+      bottom: 545px;
+      width: 125px;
+      height: 205px;
+      z-index: 3;
+    }
+    #b12-grupo {
+      position: absolute;
+      left: 30px;
+      bottom: 300px;
+      width: 360px;
+      height: 430px;
+      z-index: 5;
+    }
+    #b12-scooter {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 300px;
+      height: 214px;
+    }
+    #b12-scooter svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    #b12-rose {
+      position: absolute;
+      left: 34px;
+      bottom: 46px;
+      width: 190px;
+      height: 311px;
+    }
+    #b12-sombra {
+      position: absolute;
+      left: 30px;
+      bottom: 288px;
+      width: 340px;
+      height: 30px;
+      z-index: 2;
+    }
+    #b12-sombra-warren {
+      left: 50px;
+      bottom: 533px;
+      width: 230px;
+      z-index: 2;
+    }
+  </style>
+
+  <div id="root" data-composition-id="beat_12" data-width="720" data-height="1280">
+    <div class="fondo-atardecer"></div>
+    <div id="b12-escena" class="clip" data-start="0" data-duration="6.2333">
+      <div id="b12-camara" class="camara">
+        <div id="b12-calle" class="calle-fondo" data-layout-allow-overflow></div>
+        <div id="b12-sombra-warren" class="sombra-pj"></div>
+        <div id="b12-warren" class="pj pj-warren"></div>
+        <div id="b12-empleado-1" class="pj pj-empleado-1"></div>
+        <div id="b12-empleado-2" class="pj pj-empleado-2"></div>
+        <div id="b12-sombra" class="sombra-pj"></div>
+        <div id="b12-grupo">
+          <div id="b12-scooter"></div>
+          <div id="b12-rose" class="pj"></div>
+        </div>
+        <div id="b12-destello" class="destello"></div>
+      </div>
+      <div class="b12-cabecera">
+        <h1 class="titular-piloto">JUSTO ENFRENTE</h1>
+      </div>
+    </div>
+    <div class="vineta"></div>
+    <div id="b12-subtitulos" class="zona-subtitulos clip" data-start="0" data-duration="6.2333"></div>
+  </div>
+
+  <script src="utileria/anclas.js"></script>
+  <script src="utileria/personajes.js"></script>
+  <script src="utileria/escenas.js"></script>
+  <script src="utileria/componentes.js"></script>
+  <script>
+    (function () {
+      const P = window.PERSONAJES_ROSE;
+      const E = window.ESCENAS_ROSE;
+      const U = window.UtilRose;
+      const ancla = (window.ANCLAS && window.ANCLAS['beat_12']) || {};
+      const D = ancla.duracion || 6.2333;
+      const bomba = (ancla.palabras || []).find((p) => p.txt.toLowerCase().includes('enfrente'));
+      const TB = bomba ? bomba.t0 : 4.58;
+      const T_CRUCE_FIN = Math.max(1.2, TB - 0.25);
+
+      document.getElementById('b12-calle').innerHTML = E.calleD();
+      document.getElementById('b12-rose').innerHTML = P.rose({ sentada: true });
+      document.getElementById('b12-warren').innerHTML = P.warren();
+      document.getElementById('b12-empleado-1').innerHTML = P.secundario('#5D6A72');
+      document.getElementById('b12-empleado-2').innerHTML = P.secundario('#5D6A72');
+      document.getElementById('b12-scooter').innerHTML = E.scooterSVG();
+
+      // Cartel fuera de cuadro hasta que cae.
+      gsap.set('#b12-calle .cartel-rojo', {
+        opacity: 0,
+        y: -300,
+        rotation: -7,
+        transformOrigin: '50% 0%',
+        svgOrigin: '580 408',
+      });
+      gsap.set('#b12-destello', { opacity: 0 });
+
+      const tl = gsap.timeline({ paused: true });
+
+      // Cámara: grúa de arriba abajo y empuje final suave.
+      tl.fromTo('#b12-camara', { scale: 1.22, y: 46 }, { scale: 1.03, y: 0, duration: 2.2, ease: 'power2.out' }, 0);
+      tl.to('#b12-camara', { scale: 1.07, duration: Math.max(0.1, D - 2.2), ease: 'none' }, 2.2);
+      tl.to('#b12-calle .nube-1', { x: -22, duration: D, ease: 'none' }, 0);
+
+      // Rose cruza la calle en scooter y se detiene frente a su tienda.
+      tl.fromTo('#b12-grupo', { x: -240 }, { x: 165, duration: T_CRUCE_FIN - 0.7, ease: 'power2.inOut' }, 0.7);
+      tl.fromTo('#b12-sombra', { x: -240 }, { x: 165, duration: T_CRUCE_FIN - 0.7, ease: 'power2.inOut' }, 0.7);
+      tl.to('#b12-scooter', { y: -3, duration: 0.16, ease: 'sine.inOut', repeat: 11, yoyo: true }, 0.7);
+      // Al llegar, Rose señala el local vacío con el brazo derecho.
+      tl.to('#b12-rose .brazo-der', { rotation: -1.85, svgOrigin: '150 178', duration: 0.3, ease: 'back.out(1.7)' }, TB - 0.35);
+      tl.to('#b12-rose .cabeza', { rotation: 2, svgOrigin: '110 168', duration: 0.4, ease: 'sine.inOut' }, TB - 0.2);
+
+      // Warren y empleados miran; sorpresa escalonada en la bomba (sin unísono).
+      tl.set('#b12-warren .boca-neutral', { opacity: 0 }, TB);
+      tl.set('#b12-warren .boca-sorpresa', { opacity: 1 }, TB);
+      tl.to('#b12-warren .cabeza', { rotation: -6, svgOrigin: '110 165', duration: 0.25, ease: 'power2.out' }, TB);
+      tl.to('#b12-warren .brazo-izq', { rotation: -0.55, svgOrigin: '66 170', duration: 0.3, ease: 'back.out(1.7)' }, TB);
+      tl.to('#b12-warren .brazo-der', { rotation: 0.55, svgOrigin: '154 170', duration: 0.3, ease: 'back.out(1.7)' }, TB);
+      tl.to('#b12-empleado-1 .cabeza', { rotation: -3, svgOrigin: '110 165', duration: 0.3, ease: 'power2.out' }, TB + 0.18);
+      tl.to('#b12-empleado-2 .cabeza', { rotation: 3, svgOrigin: '110 165', duration: 0.3, ease: 'power2.out' }, TB + 0.34);
+
+      // El cartel cae del aire y queda clavado frente a la fachada.
+      tl.to('#b12-calle .cartel-rojo', { opacity: 1, duration: 0.05, ease: 'none' }, TB - 0.55);
+      tl.to('#b12-calle .cartel-rojo', { y: 0, rotation: -2.5, duration: 0.5, ease: 'power2.in' }, TB - 0.5);
+      tl.to('#b12-calle .cartel-rojo', { y: -10, duration: 0.12, ease: 'power1.out' }, TB);
+      tl.to('#b12-calle .cartel-rojo', { y: 0, duration: 0.18, ease: 'bounce.out' }, TB + 0.12);
+      tl.to('#b12-calle .cartel-brillo', { opacity: 0.5, duration: 0.2, ease: 'power2.out' }, TB);
+      tl.to('#b12-calle .cartel-relleno', { attr: { fill: '#FF6A4D' }, duration: 0.2, ease: 'power2.out' }, TB);
+
+      tl.fromTo('#b12-destello', { opacity: 0 }, { opacity: 0.5, duration: 0.08, ease: 'power1.out' }, TB);
+      tl.to('#b12-destello', { opacity: 0, duration: 0.22, ease: 'power2.in' }, TB + 0.08);
+
+      U.subtitulos(tl, '#b12-subtitulos', 'beat_12');
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['beat_12'] = tl;
+    })();
+  </script>
+</template>

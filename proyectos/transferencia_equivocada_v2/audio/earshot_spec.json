@@ -1,0 +1,52 @@
+{
+  "sounds": [
+    {
+      "name": "buzon_cierre",
+      "want": "metal mailbox flap slamming shut, crisp and heavy"
+    },
+    {
+      "name": "sobre_ranura",
+      "want": "paper envelope sliding swiftly into a metal slot"
+    },
+    {
+      "name": "llave_cerradura",
+      "want": "metallic key turning inside a lock"
+    },
+    {
+      "name": "doble_cerrojo",
+      "want": "two heavy metal deadbolt locks engaging firmly"
+    },
+    {
+      "name": "app_envio",
+      "want": "crisp soft send swoosh for a finance mobile app"
+    },
+    {
+      "name": "app_error",
+      "want": "two firm low error knocks for a rejected bank action"
+    },
+    {
+      "name": "sello_oficina",
+      "want": "rubber ink stamp hitting a paper document on a desk"
+    },
+    {
+      "name": "camara_evidencia",
+      "want": "crisp camera shutter capture sound"
+    },
+    {
+      "name": "qr_verificado",
+      "want": "clean bright confirmation success sound for a scanner"
+    },
+    {
+      "name": "moneda_prueba",
+      "want": "a single metallic coin dropping on a wooden desk"
+    },
+    {
+      "name": "palanca_oxidada",
+      "want": "heavy mechanical metal switch flipping"
+    },
+    {
+      "name": "papel_recibos",
+      "want": "a stack of paper receipts dropping on a wooden desk"
+    }
+  ]
+}

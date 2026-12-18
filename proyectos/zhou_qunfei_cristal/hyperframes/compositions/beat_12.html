@@ -1,0 +1,327 @@
+<template>
+  <link rel="stylesheet" href="utileria/estilos_editorial.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 720px;
+      height: 1280px;
+      overflow: hidden;
+      background: #f2ede3;
+    }
+    #b12-camara {
+      position: absolute;
+      inset: 0;
+      width: 720px;
+      height: 1280px;
+    }
+    /* Ilustración 1993 full-bleed sobre papel museo (y=155..1090 en pantalla, centrada en capa-fondo 816x1376) */
+    #b12-ilust-sangre {
+      position: absolute;
+      left: 0;
+      top: 203px;
+      width: 816px;
+      height: 935px;
+      overflow: hidden;
+      z-index: 6;
+    }
+    #b12-foto-wrap {
+      width: 100%;
+      height: 100%;
+    }
+    #b12-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 44% 50%;
+      display: block;
+    }
+    #b12-desvanecido {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        #f2ede3 0%,
+        rgba(242, 237, 227, 0.34) 11%,
+        rgba(242, 237, 227, 0) 24%,
+        rgba(242, 237, 227, 0) 68%,
+        rgba(230, 223, 209, 0.92) 89%,
+        #e6dfd1 100%
+      );
+      pointer-events: none;
+    }
+    #b12-luz-lamparas {
+      position: absolute;
+      left: 60px;
+      top: 170px;
+      width: 600px;
+      height: 540px;
+      background: radial-gradient(ellipse at 48% 36%, rgba(255, 226, 130, 0.28) 0%, rgba(255, 226, 130, 0.06) 48%, transparent 74%);
+      z-index: 10;
+      pointer-events: none;
+    }
+    #b12-billete-wrap {
+      position: absolute;
+      left: 334px;
+      top: 266px;
+      width: 306px;
+      height: 194px;
+      z-index: 20;
+    }
+    #b12-billete {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+    #b12-contador-caja {
+      position: absolute;
+      left: 318px;
+      top: 482px;
+      width: 322px;
+      padding: 16px 20px;
+      border-left: 6px solid var(--oro);
+      overflow: hidden;
+      z-index: 24;
+    }
+    #b12-contador-etiqueta {
+      font-family: var(--fuente-mono);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--cian-cristal);
+      letter-spacing: 0.05em;
+    }
+    #b12-contador {
+      margin-top: 4px;
+      font-family: var(--fuente-mono);
+      font-size: 38px;
+      font-weight: 800;
+      color: var(--oro);
+      line-height: 1.04;
+    }
+    #b12-contador-usd {
+      margin-top: 6px;
+      font-family: var(--fuente-editorial);
+      font-style: italic;
+      font-size: 22px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.92);
+    }
+    #b12-trazos-svg {
+      position: absolute;
+      inset: 0;
+      width: 720px;
+      height: 1280px;
+      z-index: 22;
+      pointer-events: none;
+    }
+    #b12-cristal-wrap {
+      position: absolute;
+      left: 462px;
+      top: 668px;
+      width: 174px;
+      height: 174px;
+      z-index: 28;
+    }
+    #b12-cristal {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 22px 34px rgba(11, 14, 20, 0.45));
+      display: block;
+    }
+    #b12-cristal-brillo {
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    #b12-chip-edad {
+      position: absolute;
+      left: 48px;
+      top: 266px;
+      padding: 10px 18px;
+      border-left: 5px solid var(--oro);
+      z-index: 22;
+    }
+    #b12-ficha-baja {
+      position: absolute;
+      left: 48px;
+      right: 84px;
+      top: 994px;
+      padding: 15px 20px;
+      border-left: 6px solid var(--tinta);
+      z-index: 30;
+    }
+  </style>
+
+  <div id="root" data-composition-id="beat_12" data-width="720" data-height="1280">
+    <div id="b12-clip" class="clip escena" data-start="0" data-duration="7.6">
+      <div class="textura-papel"></div>
+      <div class="marca-agua" style="left: 10px; bottom: 26px; font-size: 196px;" data-layout-ignore>1993</div>
+
+      <div id="b12-camara" data-layout-allow-overflow>
+        <div id="b12-fondo" class="capa-fondo" data-layout-allow-overflow>
+          <div id="b12-ilust-sangre">
+            <div id="b12-foto-wrap">
+              <img id="b12-img" src="assets/ilustraciones/ilust_taller_1993.jpg" alt="Taller familiar de 1993" />
+            </div>
+            <div id="b12-desvanecido"></div>
+          </div>
+        </div>
+
+        <div id="b12-medio" class="capa-medio" data-layout-allow-overflow>
+          <div id="b12-luz-lamparas"></div>
+
+          <div id="b12-chip-edad" class="panel-vidrio">
+            <div style="font-family: var(--fuente-mono); font-size: 20px; font-weight: 800; color: var(--oro);">1993 · 22 AÑOS</div>
+            <div style="font-family: var(--fuente-editorial); font-style: italic; font-size: 20px; color: #ffffff; margin-top: 2px;">Primer taller propio</div>
+          </div>
+
+          <svg id="b12-trazos-svg" width="720" height="1280" viewBox="0 0 720 1280">
+            <path id="b12-flecha-hk" d="M 594 452 Q 628 474 606 498" fill="none" stroke="#141413" stroke-width="5" stroke-linecap="round" />
+            <circle id="b12-arco-cristal" cx="549" cy="755" r="94" fill="none" stroke="#38BDF8" stroke-width="4.5" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <div id="b12-frente" class="capa-frente" data-layout-allow-overflow>
+          <!-- Billete real de Hong Kong en ángulo 2.5D con destello óptico -->
+          <div id="b12-billete-wrap">
+            <div id="b12-billete" class="tarjeta-foto">
+              <img src="assets/fotos/foto_billetes_hk.jpg" alt="Billete de dólares de Hong Kong" />
+              <div id="b12-reflejo-billete" class="reflejo-optico" data-layout-ignore></div>
+            </div>
+          </div>
+
+          <!-- Caja vidrio obsidiana con contador animado HK$0 -> HK$20,000 -->
+          <div id="b12-contador-caja" class="panel-vidrio">
+            <div id="b12-contador-etiqueta">CAPITAL INICIAL</div>
+            <div id="b12-contador">HK$0</div>
+            <div id="b12-contador-usd">≈ $2,600 USD</div>
+            <div id="b12-reflejo-caja" class="reflejo-optico" data-layout-ignore></div>
+          </div>
+
+          <!-- Carrier real: cristal de reloj flotando en esquina -->
+          <div id="b12-cristal-wrap">
+            <img id="b12-cristal" src="assets/recortes/recorte_cristal_reloj.png" alt="Cristal pulido para reloj" />
+            <div id="b12-cristal-brillo">
+              <div id="b12-reflejo-cristal" class="reflejo-optico" data-layout-ignore></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="regla-lateral"></div>
+      <div class="cinta-crono">
+        <div class="cinta-crono__anio">12 · 1993</div>
+        <div class="cinta-crono__rail">
+          <div id="b12-cinta-prog" class="cinta-crono__progreso"></div>
+          <div id="b12-cinta-punto" class="cinta-crono__punto"></div>
+        </div>
+      </div>
+
+      <div class="zona-titular">
+        <div class="titular-editorial">
+          ARRANCÓ CON <span id="b12-hl" class="hl"><span class="cursiva-editorial">HK$20,000</span></span>
+        </div>
+      </div>
+
+      <div class="carril-subtitulos"><span id="b12-sub" class="carril-subtitulos__texto"></span></div>
+
+      <!-- Ficha inferior llenando el tercio bajo sobre papel museo y marca de agua 1993 -->
+      <div id="b12-ficha-baja" class="panel-vidrio panel-vidrio--claro">
+        <div style="font-family: var(--fuente-mono); font-size: 21px; font-weight: 800; color: var(--tinta); letter-spacing: 0.03em;">1993 · 22 AÑOS · 3 HABITACIONES</div>
+        <div style="font-family: var(--fuente-editorial); font-style: italic; font-size: 21px; font-weight: 700; color: var(--tinta-suave); margin-top: 3px;">Taller familiar de cristales de reloj</div>
+      </div>
+
+      <div class="pie-archivo" data-layout-ignore>
+        <span>SHENZHEN · CAPITAL MÍNIMO</span>
+        <span>PRIMER EMPRENDIMIENTO</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const M = window.MotorCollage;
+      const g = window.gsap;
+      const D = M.datosBeat('beat_12').duracion || 7.6;
+      const tTres = M.tiempoPalabra('beat_12', 'tres', 1.92);
+      const tVeintidos = M.tiempoPalabra('beat_12', 'veintidos', 2.36);
+      const tVeinte = M.tiempoPalabra('beat_12', 'veinte', 3.28);
+      const tHong = M.tiempoPalabra('beat_12', 'hong', 4.18);
+      const tDepto = M.tiempoPalabra('beat_12', 'departamento', 5.40);
+      const tFamiliares = M.tiempoPalabra('beat_12', 'familiares', 6.64);
+
+      const tl = g.timeline({ paused: true });
+
+      g.set('#b12-img', { scale: 1.0, transformOrigin: '42% 56%' });
+      g.set('#b12-luz-lamparas', { opacity: 0.4 });
+      g.set('#b12-chip-edad', { opacity: 0, x: -34 });
+      g.set('#b12-billete-wrap', { opacity: 0, x: 110, y: -24, rotation: 11 });
+      g.set('#b12-contador-caja', { opacity: 0, x: 56, scale: 0.92, transformOrigin: '50% 50%' });
+      g.set('#b12-cristal-wrap', { opacity: 0, scale: 0.45, rotation: -18, transformOrigin: '50% 50%' });
+      g.set('#b12-arco-cristal', { opacity: 0 });
+      g.set('#b12-ficha-baja', { opacity: 0, y: 26 });
+
+      M.animarCinta(tl, 12, 21, D);
+      M.paralajeCamara(tl, { fondo: '#b12-fondo', medio: '#b12-medio', frente: '#b12-frente' }, D, {
+        dx: -20,
+        dy: -8,
+        zoom: 0.075,
+        origen: '46% 52%',
+      });
+
+      // Pulso cálido de las lámparas + entrada temprana del chip 1993 · 22 AÑOS
+      tl.fromTo('#b12-luz-lamparas', { opacity: 0.4 }, { opacity: 0.95, duration: D * 0.65, ease: 'sine.inOut', immediateRender: false }, 0.08);
+      tl.fromTo('#b12-chip-edad', { opacity: 0, x: -34 }, { opacity: 1, x: 0, duration: 0.34, ease: M.stepEase('power3.out', 0.34, 12), immediateRender: false }, Math.min(1.65, tTres - 0.28));
+
+      // En "veintidós años": entra billete real HK en ángulo 2.5D + destello óptico + rack-focus suave
+      tl.fromTo(
+        '#b12-billete-wrap',
+        { opacity: 0, x: 110, y: -24, rotation: 11 },
+        { opacity: 1, x: 0, y: 0, rotation: 4.5, duration: 0.42, ease: M.stepEase('back.out(1.4)', 0.42, 12), immediateRender: false },
+        tVeintidos - 0.08
+      );
+      M.destelloOptico(tl, '#b12-reflejo-billete', tVeintidos + 0.26, 0.72);
+      M.flotarSuave(tl, '#b12-billete-wrap', tVeintidos + 0.42, Math.max(1.5, D - tVeintidos - 0.55), { ampY: 8, ampRot: 1.0, rotBase: 4.5, ciclo: 2.4 });
+      M.rackFocus(tl, '#b12-foto-wrap', tVeintidos + 0.1, 0, 2.5, 0.55);
+
+      // En "veinte mil dólares": caja vidrio obsidiana + contador HK$0 -> HK$20,000 + resaltado titular
+      tl.fromTo('#b12-contador-caja', { opacity: 0, x: 56, scale: 0.92 }, { opacity: 1, x: 0, scale: 1, duration: 0.34, ease: M.stepEase('back.out(1.5)', 0.34, 12), immediateRender: false }, tVeinte - 0.12);
+      M.animarContador(tl, '#b12-contador', 0, 20000, tVeinte - 0.02, 0.92, function (v) {
+        const n = Math.round(v / 100) * 100;
+        return 'HK$' + n.toLocaleString('en-US');
+      });
+      M.resaltar(tl, '#b12-hl', tVeinte + 0.12, 0.42);
+
+      // En "Hong Kong": conector billete -> caja + golpe de impacto + destello óptico
+      M.dibujarTrazo(tl, '#b12-flecha-hk', tHong - 0.06, 0.28, 120);
+      M.golpeImpacto(tl, '#b12-contador-caja', tHong + 0.18, 5);
+      M.destelloOptico(tl, '#b12-reflejo-caja', tHong + 0.22, 0.68);
+
+      // En "departamento": ficha inferior 1993 · 22 AÑOS · 3 HABITACIONES (visible >= 2.5s, cero line_unread) + dolly hacia el taller
+      const tFicha = Math.min(D - 2.75, tDepto - 0.52);
+      tl.fromTo('#b12-ficha-baja', { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.36, ease: M.stepEase('power3.out', 0.36, 12), immediateRender: false }, tFicha);
+      tl.fromTo('#b12-img', { scale: 1.0 }, { scale: 1.1, duration: 1.1, ease: 'power2.out', immediateRender: false }, tFicha);
+
+      // En "familiares": emerge el carrier cristal de reloj flotando en esquina con anillo cian y destello
+      const tCristal = Math.min(D - 1.55, tFamiliares - 0.55);
+      tl.fromTo(
+        '#b12-cristal-wrap',
+        { opacity: 0, scale: 0.45, rotation: -18 },
+        { opacity: 1, scale: 1, rotation: 5, duration: 0.4, ease: M.stepEase('back.out(1.6)', 0.4, 12), immediateRender: false },
+        tCristal
+      );
+      tl.fromTo('#b12-arco-cristal', { opacity: 0 }, { opacity: 1, duration: 0.14, immediateRender: false }, tCristal + 0.12);
+      M.dibujarTrazo(tl, '#b12-arco-cristal', tCristal + 0.14, 0.46, 610);
+      M.destelloOptico(tl, '#b12-reflejo-cristal', tCristal + 0.36, 0.72);
+      M.flotarSuave(tl, '#b12-cristal-wrap', tCristal + 0.44, Math.max(0.9, D - tCristal - 0.48), { ampY: 8, ampRot: 2.2, rotBase: 5, ciclo: 1.8 });
+
+      M.montarSubtitulos(tl, '#b12-sub', 'beat_12');
+      window.__timelines = window.__timelines || {};
+      window.__timelines['beat_12'] = tl;
+    })();
+  </script>
+</template>

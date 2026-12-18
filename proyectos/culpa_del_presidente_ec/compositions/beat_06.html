@@ -1,0 +1,343 @@
+<template>
+  <link rel="stylesheet" href="utileria/estilos_base.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      color: var(--color-texto);
+      font-family: var(--fuente-cuerpo);
+    }
+
+    .b06-escena {
+      position: relative;
+      width: 460px;
+      height: 100%;
+      align-self: flex-start;
+      margin-left: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 2px;
+    }
+
+    .b06-titulo {
+      font-family: var(--fuente-titular);
+      font-weight: 900;
+      font-size: 40px;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--color-ecuador);
+      text-transform: uppercase;
+      text-align: center;
+      text-shadow: 0 4px 18px rgba(250, 204, 21, 0.25);
+      z-index: 6;
+    }
+
+    .b06-foco-escenario {
+      position: relative;
+      width: 100%;
+      height: 266px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .b06-haz-luz {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .b06-carondelet-wrap {
+      position: relative;
+      width: 312px;
+      height: 170px;
+      margin-top: 32px;
+      z-index: 2;
+    }
+
+    .b06-carondelet-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .b06-silla-vacia {
+      position: absolute;
+      left: 156px;
+      top: 72px;
+      width: 156px;
+      height: 164px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      border-radius: 18px;
+      background: radial-gradient(circle at 50% 45%, rgba(250, 204, 21, 0.28), rgba(15, 23, 42, 0.94) 72%);
+      border: 3px solid var(--color-ecuador);
+      box-shadow: 0 0 36px rgba(250, 204, 21, 0.45);
+      z-index: 5;
+    }
+
+    .b06-silla-etiqueta {
+      font-family: var(--fuente-mono);
+      font-weight: 800;
+      font-size: 24px;
+      color: #FACC15;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .b06-flecha-furia {
+      position: absolute;
+      width: 72px;
+      height: 40px;
+      z-index: 4;
+    }
+
+    .b06-f-1 { left: 4px; top: 42px; }
+    .b06-f-2 { right: 4px; top: 42px; }
+    .b06-f-3 { left: 2px; bottom: 22px; }
+    .b06-f-4 { right: 2px; bottom: 22px; }
+
+    .b06-sombra-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      z-index: 4;
+    }
+
+    .b06-sombra-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 14px;
+      background: rgba(7, 9, 15, 0.94);
+      border: 2px solid #334155;
+      min-height: 112px;
+    }
+
+    .b06-silueta-manos {
+      width: 66px;
+      height: 60px;
+      flex-shrink: 0;
+    }
+
+    .b06-sombra-texto {
+      font-family: var(--fuente-mono);
+      font-weight: 800;
+      font-size: 26px;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: #94A3B8;
+      text-transform: uppercase;
+      text-align: center;
+    }
+  </style>
+
+  <div id="root" data-composition-id="beat_06" data-width="720" data-height="1280">
+    <div class="fondo-tema tema-trampa"></div>
+    <div class="vineta"></div>
+
+    <div class="zona-segura-v2">
+      <div id="b06-escena" class="b06-escena clip" data-start="0" data-duration="9.500000">
+        <div id="b06-titulo" class="b06-titulo">LA TRAMPA POLÍTICA</div>
+
+        <div id="b06-foco-escenario" class="b06-foco-escenario">
+          <!-- Reflector dorado sobre Carondelet -->
+          <svg id="b06-haz-luz" class="b06-haz-luz" viewBox="0 0 468 266" fill="none">
+            <defs>
+              <linearGradient id="b06-luz-grad" x1="0.5" y1="0" x2="0.5" y2="1">
+                <stop offset="0%" stop-color="#FACC15" stop-opacity="0.52" />
+                <stop offset="68%" stop-color="#FACC15" stop-opacity="0.18" />
+                <stop offset="100%" stop-color="#FACC15" stop-opacity="0.02" />
+              </linearGradient>
+            </defs>
+            <polygon points="234,0 56,248 412,248" fill="url(#b06-luz-grad)" />
+            <ellipse cx="234" cy="246" rx="178" ry="18" fill="#FACC15" fill-opacity="0.18" />
+          </svg>
+
+          <!-- Fachada de Carondelet iluminada -->
+          <div id="b06-carondelet" class="b06-carondelet-wrap"></div>
+
+          <!-- Silla vacía iluminada para el cierre del beat -->
+          <div id="b06-silla-vacia" class="b06-silla-vacia">
+            <svg width="82" height="82" viewBox="0 0 64 64" fill="none">
+              <rect x="18" y="10" width="28" height="24" rx="4" fill="#FACC15" fill-opacity="0.22" stroke="#FACC15" stroke-width="4" />
+              <rect x="14" y="34" width="36" height="8" rx="3" fill="#FACC15" />
+              <path d="M20 42v14M44 42v14M16 56h10M38 56h10" stroke="#FACC15" stroke-width="4" stroke-linecap="round" />
+            </svg>
+            <div class="b06-silla-etiqueta">UNA SILLA</div>
+          </div>
+
+          <!-- Flechas de furia convergiendo -->
+          <div id="b06-f-1" class="b06-flecha-furia b06-f-1">
+            <svg viewBox="0 0 72 40" fill="none">
+              <path d="M6 10 L58 30 M40 34 L62 32 L50 14" stroke="#EF4444" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div id="b06-f-2" class="b06-flecha-furia b06-f-2">
+            <svg viewBox="0 0 72 40" fill="none">
+              <path d="M66 10 L14 30 M32 34 L10 32 L22 14" stroke="#EF4444" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div id="b06-f-3" class="b06-flecha-furia b06-f-3">
+            <svg viewBox="0 0 72 40" fill="none">
+              <path d="M6 30 L58 10 M40 6 L62 8 L50 26" stroke="#EF4444" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div id="b06-f-4" class="b06-flecha-furia b06-f-4">
+            <svg viewBox="0 0 72 40" fill="none">
+              <path d="M66 30 L14 10 M32 6 L10 8 L22 26" stroke="#EF4444" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- 4 siluetas en la sombra lavándose las manos -->
+        <div id="b06-sombras" class="b06-sombra-grid">
+          <div id="b06-sombra-1" class="b06-sombra-item">
+            <div class="b06-silueta-manos" data-sombra="1"></div>
+            <div class="b06-sombra-texto">MINISTERIOS</div>
+          </div>
+          <div id="b06-sombra-2" class="b06-sombra-item">
+            <div class="b06-silueta-manos" data-sombra="2"></div>
+            <div class="b06-sombra-texto">ALCALDÍAS</div>
+          </div>
+          <div id="b06-sombra-3" class="b06-sombra-item">
+            <div class="b06-silueta-manos" data-sombra="3"></div>
+            <div class="b06-sombra-texto">ASAMBLEA</div>
+          </div>
+          <div id="b06-sombra-4" class="b06-sombra-item">
+            <div class="b06-silueta-manos" data-sombra="4"></div>
+            <div class="b06-sombra-texto">PREFECTURAS</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="b06-subtitulos" class="zona-subtitulos clip" data-start="0" data-duration="9.500000"></div>
+  </div>
+
+  <script src="utileria/anclas.js"></script>
+  <script src="utileria/personajes.js"></script>
+  <script src="utileria/escenas.js"></script>
+  <script src="utileria/componentes.js"></script>
+  <script>
+    (function () {
+      const U = window.UtilEditorial;
+      const E = window.ESCENAS;
+      const A = (window.ANCLAS && window.ANCLAS['beat_06']) || { duracion: 9.5, sfx: [] };
+      const D = U.obtenerDuracionBeat('beat_06', A.duracion || 9.5);
+      const tl = gsap.timeline({ paused: true });
+
+      document.getElementById('b06-carondelet').innerHTML = E.fachadaCarondelet();
+
+      // Construir siluetas con manos lavándose y burbujas deterministas
+      document.querySelectorAll('.b06-silueta-manos').forEach((caja, idx) => {
+        const n = idx + 1;
+        caja.innerHTML =
+          '<svg viewBox="0 0 88 64" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="44" cy="14" r="10" fill="#334155" />' +
+          '<path d="M22 48 Q24 26 44 26 Q64 26 66 48 Z" fill="#1E293B" stroke="#475569" stroke-width="2" />' +
+          '<g id="b06-mano-izq-' + n + '">' +
+          '<rect x="24" y="42" width="20" height="12" rx="6" fill="#94A3B8" />' +
+          '</g>' +
+          '<g id="b06-mano-der-' + n + '">' +
+          '<rect x="42" y="44" width="20" height="12" rx="6" fill="#CBD5E1" />' +
+          '</g>' +
+          '<circle id="b06-burbuja-' + n + '-a" cx="34" cy="36" r="4" fill="#38BDF8" />' +
+          '<circle id="b06-burbuja-' + n + '-b" cx="46" cy="32" r="5" fill="#F8FAFC" />' +
+          '<circle id="b06-burbuja-' + n + '-c" cx="56" cy="38" r="3.5" fill="#38BDF8" />' +
+          '</svg>';
+      });
+
+      // Estado inicial inmediato fuera del timeline (sin gsap_timeline_set_initial_hide)
+      gsap.set('#b06-silla-vacia', { opacity: 0, scale: 0.72 });
+
+      // Subtítulos sincronizados
+      U.subtitulos(tl, '#b06-subtitulos', 'beat_06');
+
+      // Entrada intencional (C9) con frame 0 legible (C2)
+      U.transicionEntrada(tl, '#b06-escena', 'barrido-color', 0);
+      const tWhoosh = (A.sfx && A.sfx[0]) ? A.sfx[0].t : 0.05;
+      U.golpe(tl, '#b06-escena', tWhoosh, 6);
+
+      // Empuje continuo de cámara en la escena focal (C4)
+      U.empujeCamara(tl, '#b06-foco-escenario', 0, D - 0.34, 1, 1.045, '50% 42%');
+
+      // Flechas de furia convergiendo continuamente hacia Carondelet
+      const flechas = [
+        { sel: '#b06-f-1', dx: 16, dy: 8 },
+        { sel: '#b06-f-2', dx: -16, dy: 8 },
+        { sel: '#b06-f-3', dx: 16, dy: -8 },
+        { sel: '#b06-f-4', dx: -16, dy: -8 },
+      ];
+      flechas.forEach((f, idx) => {
+        tl.fromTo(
+          f.sel,
+          { x: -f.dx * 0.6, y: -f.dy * 0.6, opacity: 0.85 },
+          { x: f.dx * 0.5, y: f.dy * 0.5, opacity: 1, duration: 1.2, ease: 'power2.inOut', repeat: 3, yoyo: true },
+          0.12 + idx * 0.08
+        );
+      });
+
+      // Golpe en "furia" (~4.38s)
+      U.golpe(tl, '#b06-foco-escenario', 4.38, 7);
+
+      // En "una sola silla en Carondelet" (~5.35s): Carondelet se atenúa y brilla la silla vacía
+      tl.to('#b06-carondelet', { opacity: 0.28, duration: 0.45, ease: 'power2.out' }, 5.35);
+      tl.to('#b06-silla-vacia', { opacity: 1, scale: 1, duration: 0.48, ease: 'back.out(1.6)' }, 5.40);
+      tl.to('#b06-f-1, #b06-f-2, #b06-f-3, #b06-f-4', { opacity: 0.35, duration: 0.4, ease: 'power2.out' }, 5.5);
+
+      // Las 4 siluetas en la sombra siempre al 100% de opacidad
+      for (let n = 1; n <= 4; n++) {
+        const baseT = 0.35 + (n - 1) * 0.16;
+        tl.fromTo(
+          '#b06-sombra-' + n,
+          { opacity: 0.9, y: 12 },
+          { opacity: 1, y: 0, duration: 0.35, ease: 'power3.out' },
+          baseT
+        );
+
+        for (let c = 0; c < 6; c++) {
+          const tc = 1.0 + c * 1.15;
+          tl.to('#b06-mano-izq-' + n, { x: 4, rotation: 8, duration: 0.28, ease: 'sine.inOut' }, tc);
+          tl.to('#b06-mano-der-' + n, { x: -4, rotation: -8, duration: 0.28, ease: 'sine.inOut' }, tc);
+          tl.to('#b06-mano-izq-' + n, { x: -2, rotation: -4, duration: 0.28, ease: 'sine.inOut' }, tc + 0.28);
+          tl.to('#b06-mano-der-' + n, { x: 2, rotation: 4, duration: 0.28, ease: 'sine.inOut' }, tc + 0.28);
+        }
+
+        ['a', 'b', 'c'].forEach((b, bIdx) => {
+          const selB = '#b06-burbuja-' + n + '-' + b;
+          tl.fromTo(
+            selB,
+            { y: 4, scale: 0.6, opacity: 0.45 },
+            { y: -12, scale: 1.25, opacity: 1, duration: 0.9, ease: 'sine.inOut', repeat: 6, yoyo: true },
+            0.8 + bIdx * 0.25 + n * 0.08
+          );
+        });
+      }
+
+      // Salida de las siluetas al final ("se lava las manos") dejando la silla iluminada
+      tl.to('#b06-sombra-1, #b06-sombra-3', { x: -120, opacity: 0, duration: 0.48, ease: 'power2.in' }, 8.15);
+      tl.to('#b06-sombra-2, #b06-sombra-4', { x: 120, opacity: 0, duration: 0.48, ease: 'power2.in' }, 8.15);
+      tl.to('#b06-silla-vacia', { scale: 1.06, duration: 0.55, ease: 'power2.out' }, 8.20);
+
+      // Salida con intención (C9)
+      U.transicionSalida(tl, '#b06-escena', 'zoom', D - 0.32);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['beat_06'] = tl;
+    })();
+  </script>
+</template>

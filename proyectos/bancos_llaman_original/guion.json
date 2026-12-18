@@ -1,0 +1,266 @@
+{
+  "proyecto": "bancos_llaman_original",
+  "idioma": "es",
+  "formato": {
+    "ancho": 720,
+    "alto": 1280,
+    "fps": 30
+  },
+  "voz": {
+    "motor": "qwen3tts",
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "velocidadVoz": 1.0,
+    "nivelarRitmoPorBeat": true,
+    "wpmObjetivoBeat": 190,
+    "velocidadMaxBeat": 1.06
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -8,
+    "ducking": {
+      "threshold": 0.03,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.3,
+    "fadeOutSeg": 0.6
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "CUANDO TE PAGAN",
+      "palabraAcento": "PAGAN",
+      "texto": "Cuando te pagan, ¡toda China sabe que tienes dinero!",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "alerta_ping", "enProgreso": 0.3, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.64, "volumenDb": -7, "clase": "bomba" }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "TRES QUE LO SABEN",
+      "palabraAcento": "TRES",
+      "texto": "Lo sabe tu banco, lo sabe el gobierno y lo sabe todo el sistema financiero.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "click_ui", "enProgreso": 0.34, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.84, "volumenDb": -7, "clase": "bomba" }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "EN MENOS DE 48 H",
+      "palabraAcento": "48 H",
+      "texto": "Por eso, en menos de cuarenta y ocho horas, ya te están llamando para ofrecerte tarjetas preaprobadas.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "tictac_reloj", "enProgreso": 0.26, "volumenDb": -9, "clase": "ambiente" },
+        { "nombre": "telefono_vibra", "enProgreso": 0.56, "volumenDb": -7, "clase": "bomba" }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "NADIE ESCUCHA TU MIC",
+      "palabraAcento": "MIC",
+      "texto": "Y no, nadie te espía por el micrófono de tu teléfono.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "glitch_error", "enProgreso": 0.22, "volumenDb": -8, "clase": "impacto" },
+        { "nombre": "tachon_marcador", "enProgreso": 0.55, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "sello_goma", "enProgreso": 0.82, "volumenDb": -8, "clase": "sello" }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "RASTREAN TU LIQUIDEZ",
+      "palabraAcento": "LIQUIDEZ",
+      "texto": "Pasa porque el sistema está diseñado para rastrear tu liquidez en tiempo real.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.24, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "alerta_ping", "enProgreso": 0.55, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "latido_grave", "enProgreso": 0.84, "volumenDb": -7, "clase": "bomba" }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "TODO EMPIEZA EN TU BANCO",
+      "palabraAcento": "TU BANCO",
+      "texto": "Todo empieza en tu propio banco. Ellos siempre vigilan cuándo te entra dinero.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "puerta_boveda", "enProgreso": 0.28, "volumenDb": -8, "clase": "metal" },
+        { "nombre": "moneda_cae", "enProgreso": 0.68, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "clank_metal", "enProgreso": 0.88, "volumenDb": -8, "clase": "bomba" }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "TU PERFIL SE ACTUALIZA",
+      "palabraAcento": "PERFIL",
+      "texto": "En cuanto entra un depósito constante o un monto más alto de lo normal, su algoritmo actualiza tu perfil de riesgo.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "click_ui", "enProgreso": 0.24, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "apriete_tuerca", "enProgreso": 0.58, "volumenDb": -8, "clase": "metal" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.82, "volumenDb": -8, "clase": "bomba" }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "DE COMÚN A PRESTABLE",
+      "palabraAcento": "PRESTABLE",
+      "texto": "Automáticamente pasas de ser un cliente común a ser un cliente con capacidad de endeudamiento.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.22, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "odometro_rodar", "enProgreso": 0.56, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "babilonia_monedas_bolsa", "enProgreso": 0.78, "volumenDb": -7, "clase": "bomba" }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "LOS DATOS VIAJAN",
+      "palabraAcento": "VIAJAN",
+      "texto": "Pero los datos no se quedan ahí. Los bancos, las aseguradoras y las entidades financieras comparten datos constantemente a través de los burós de crédito y las centrales de riesgo.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "barrido_papel", "enProgreso": 0.25, "volumenDb": -8, "clase": "papel" },
+        { "nombre": "tecla_maquina", "enProgreso": 0.5, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "succion_boveda", "enProgreso": 0.75, "volumenDb": -8, "clase": "bomba" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.92, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "DINERO CON RASTRO",
+      "palabraAcento": "RASTRO",
+      "texto": "Además, el movimiento formal de dinero deja rastro fiscal, lo que confirma que tienes ingresos reales y verificables.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "pagina_voltea", "enProgreso": 0.24, "volumenDb": -8, "clase": "papel" },
+        { "nombre": "pluma_firma", "enProgreso": 0.52, "volumenDb": -8, "clase": "papel" },
+        { "nombre": "sello_goma", "enProgreso": 0.84, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.86, "volumenDb": -7, "clase": "bomba" }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "LA LETRA PEQUEÑA",
+      "palabraAcento": "PEQUEÑA",
+      "texto": "¿Y cómo consiguen tu número otros bancos donde ni siquiera tienes cuenta? La respuesta está en la letra pequeña que casi nadie lee.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "llave_abrir", "enProgreso": 0.3, "volumenDb": -8, "clase": "metal" },
+        { "nombre": "rasgado_ticket", "enProgreso": 0.62, "volumenDb": -8, "clase": "papel" },
+        { "nombre": "babilonia_pergamino_sello", "enProgreso": 0.78, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.94, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "TÚ LO AUTORIZASTE",
+      "palabraAcento": "AUTORIZASTE",
+      "texto": "Cuando abres una cuenta, pides un servicio o aceptas términos y condiciones, muchas veces autorizas que tus datos se compartan con aliados comerciales y redes financieras.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "click_ui", "enProgreso": 0.34, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "barrido_papel", "enProgreso": 0.56, "volumenDb": -8, "clase": "papel" },
+        { "nombre": "encaje_pvc", "enProgreso": 0.78, "volumenDb": -8, "clase": "bomba" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.93, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "LISTAS AL CALL CENTER",
+      "palabraAcento": "CALL CENTER",
+      "texto": "Esas listas se actualizan todo el tiempo y terminan directamente en los sistemas automáticos de los call centers.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "tecla_maquina", "enProgreso": 0.28, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "solari_flip", "enProgreso": 0.54, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "telefono_vibra", "enProgreso": 0.74, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "alerta_ping", "enProgreso": 0.88, "volumenDb": -8, "clase": "ui" }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "JUSTO CUANDO TIENES",
+      "palabraAcento": "JUSTO",
+      "texto": "Por eso te llaman justo cuando tienes dinero. Para ellos, ese es el momento exacto en el que eres más propenso a aceptar un crédito o una tarjeta nueva.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "moneda_cae", "enProgreso": 0.32, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "impacto_suave", "enProgreso": 0.58, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.62, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "sello_llenado", "enProgreso": 0.78, "volumenDb": -8, "clase": "sello" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.92, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "NO ES COINCIDENCIA",
+      "palabraAcento": "COINCIDENCIA",
+      "texto": "Así que no es coincidencia ni mala suerte. Es un negocio millonario basado en saber exactamente cuándo tienes liquidez.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "tachon_marcador", "enProgreso": 0.25, "volumenDb": -8, "clase": "letra" },
+        { "nombre": "babilonia_gong_oro", "enProgreso": 0.56, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "odometro_rodar", "enProgreso": 0.72, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "telefono_vibra", "enProgreso": 0.88, "volumenDb": -8, "clase": "ui" }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "¿PRÁCTICA ABUSIVA?",
+      "palabraAcento": "ABUSIVA",
+      "texto": "Cuéntame en los comentarios: ¿crees que esta es una práctica abusiva del sistema financiero?",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.42,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "confeti_pop", "enProgreso": 0.58, "volumenDb": -8, "clase": "bomba" },
+        { "nombre": "cierre_feliz", "enProgreso": 0.78, "volumenDb": -8, "clase": "ui" }
+      ]
+    }
+  ]
+}

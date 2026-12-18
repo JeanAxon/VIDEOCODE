@@ -1,0 +1,27 @@
+{
+  "id": "tres_errores_construccion",
+  "titulo": "Cómo se construye y se arruina una casa: 3 errores fatales de obra",
+  "descripcion": "Maqueta arquitectónica 3D estilizada en plano secuencia continuo con infografía 2D de alto contraste sobre 3 errores críticos de construcción y su solución técnica.",
+  "modo": "hibrido",
+  "fps": 30,
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "beats": [
+    { "id": "beat_01", "titulo": "YA TIENES UNA CASA", "duracion": 6.0, "archivo": "beats/beat_01.js" },
+    { "id": "beat_02", "titulo": "SE ABRE COMO CARTAS", "duracion": 6.2, "archivo": "beats/beat_02.js" },
+    { "id": "beat_03", "titulo": "ESQUELETO DE ACERO", "duracion": 7.4, "archivo": "beats/beat_03.js" },
+    { "id": "beat_04", "titulo": "TUBO EN LA COLUMNA", "duracion": 6.2, "archivo": "beats/beat_04.js" },
+    { "id": "beat_05", "titulo": "QUIEBRE EN SISMO", "duracion": 9.2, "archivo": "beats/beat_05.js" },
+    { "id": "beat_06", "titulo": "DUCTO APARTE", "duracion": 6.8, "archivo": "beats/beat_06.js" },
+    { "id": "beat_07", "titulo": "AGUA DE MÁS", "duracion": 7.4, "archivo": "beats/beat_07.js" },
+    { "id": "beat_08", "titulo": "COMO UNA ESPONJA", "duracion": 8.6, "archivo": "beats/beat_08.js" },
+    { "id": "beat_09", "titulo": "ÓXIDO INTERNO", "duracion": 7.8, "archivo": "beats/beat_09.js" },
+    { "id": "beat_10", "titulo": "AGUA EXACTA", "duracion": 6.6, "archivo": "beats/beat_10.js" },
+    { "id": "beat_11", "titulo": "SECARSE AL SOL", "duracion": 6.0, "archivo": "beats/beat_11.js" },
+    { "id": "beat_12", "titulo": "SOLO 55% DE FUERZA", "duracion": 10.2, "archivo": "beats/beat_12.js" },
+    { "id": "beat_13", "titulo": "CURADO DE 7 DÍAS", "duracion": 6.8, "archivo": "beats/beat_13.js" },
+    { "id": "beat_14", "titulo": "¿CUÁL VISTE YA?", "duracion": 12.0, "archivo": "beats/beat_14.js" }
+  ]
+}

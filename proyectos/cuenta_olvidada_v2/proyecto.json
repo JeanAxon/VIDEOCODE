@@ -1,0 +1,31 @@
+{
+  "id": "cuenta_olvidada_v2",
+  "titulo": "Sobre tu dinero ya corre un reloj",
+  "descripcion": "Short vertical (720x1280, 30 fps) de 15 beats sobre cuentas bancarias olvidadas en Papel 2D Cinético (@libreria/papel2d): plano secuencia real, avatar estilizado en primer plano y testigo mini-reloj EL RELOJ. Informativo, no es asesoría financiera.",
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "duracionSeg": 125.0,
+  "estado": "produccion",
+  "motor": "papel2d",
+  "idioma": "es",
+  "beats": [
+    { "id": "beat_01", "archivo": "beats/beat_01.js", "titulo": "Cambias de trabajo" },
+    { "id": "beat_02", "archivo": "beats/beat_02.js", "titulo": "Es un reloj" },
+    { "id": "beat_03", "archivo": "beats/beat_03.js", "titulo": "No es de golpe" },
+    { "id": "beat_04", "archivo": "beats/beat_04.js", "titulo": "Vuelve a cero" },
+    { "id": "beat_05", "archivo": "beats/beat_05.js", "titulo": "Cuenta inactiva" },
+    { "id": "beat_06", "archivo": "beats/beat_06.js", "titulo": "A los 3 años" },
+    { "id": "beat_07", "archivo": "beats/beat_07.js", "titulo": "El aviso" },
+    { "id": "beat_08", "archivo": "beats/beat_08.js", "titulo": "Ya no regresa" },
+    { "id": "beat_09", "archivo": "beats/beat_09.js", "titulo": "En EE. UU." },
+    { "id": "beat_10", "archivo": "beats/beat_10.js", "titulo": "¿Y en tu país?" },
+    { "id": "beat_11", "archivo": "beats/beat_11.js", "titulo": "¿Cuánto lleva?" },
+    { "id": "beat_12", "archivo": "beats/beat_12.js", "titulo": "Paso 1: mueve" },
+    { "id": "beat_13", "archivo": "beats/beat_13.js", "titulo": "Paso 2: pregunta" },
+    { "id": "beat_14", "archivo": "beats/beat_14.js", "titulo": "Ciérrala bien" },
+    { "id": "beat_15", "archivo": "beats/beat_15.js", "titulo": "¿Y la tuya?" }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "bancos_llaman_v2",
+  "titulo": "Te llaman el día que cobras",
+  "descripcion": "Short vertical (720x1280, 30 fps) de 15 beats basado en plan_v3.md (Gancho A) en Papel 2D Cinético v4 (@libreria/papel2d): plano secuencia real, avatar estilizado en primer plano, testigo-hoja LA LISTA y pantallas simuladas. Informativo, no asesoría financiera.",
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "duracionSeg": 132.0,
+  "estado": "produccion",
+  "motor": "papel2d",
+  "idioma": "es",
+  "beats": [
+    { "id": "beat_01", "archivo": "beats/beat_01.js", "titulo": "Te cae el sueldo" },
+    { "id": "beat_02", "archivo": "beats/beat_02.js", "titulo": "Es una lista" },
+    { "id": "beat_03", "archivo": "beats/beat_03.js", "titulo": "Nadie escucha tu mic" },
+    { "id": "beat_04", "archivo": "beats/beat_04.js", "titulo": "Tu banco lo anota" },
+    { "id": "beat_05", "archivo": "beats/beat_05.js", "titulo": "Se le puede prestar" },
+    { "id": "beat_06", "archivo": "beats/beat_06.js", "titulo": "Oferta a tu medida" },
+    { "id": "beat_07", "archivo": "beats/beat_07.js", "titulo": "El buró no sabe" },
+    { "id": "beat_08", "archivo": "beats/beat_08.js", "titulo": "Tu nombre se vende" },
+    { "id": "beat_09", "archivo": "beats/beat_09.js", "titulo": "Sin ser cliente" },
+    { "id": "beat_10", "archivo": "beats/beat_10.js", "titulo": "La letra pequeña" },
+    { "id": "beat_11", "archivo": "beats/beat_11.js", "titulo": "¿De cuál salió?" },
+    { "id": "beat_12", "archivo": "beats/beat_12.js", "titulo": "Paso 1: apaga" },
+    { "id": "beat_13", "archivo": "beats/beat_13.js", "titulo": "Paso 2: pregunta" },
+    { "id": "beat_14", "archivo": "beats/beat_14.js", "titulo": "No aceptes hoy" },
+    { "id": "beat_15", "archivo": "beats/beat_15.js", "titulo": "¿Mismo día?" }
+  ]
+}

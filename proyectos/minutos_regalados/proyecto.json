@@ -1,0 +1,25 @@
+{
+  "id": "minutos_regalados",
+  "titulo": "Minutos regalados — Trabajas 8 horas y te pagan 6",
+  "fps": 30,
+  "resolucion": { "ancho": 720, "alto": 1280 },
+  "beats": [
+    { "id": "beat_01", "titulo": "Regalas 2 horas al día", "duracion": 5.5, "archivo": "beats/beat_01.js" },
+    { "id": "beat_02", "titulo": "El caso de Laura", "duracion": 6.5, "archivo": "beats/beat_02.js" },
+    { "id": "beat_03", "titulo": "Cinco fugas de tiempo", "duracion": 6.0, "archivo": "beats/beat_03.js" },
+    { "id": "beat_04", "titulo": "Fuga 1: entrar antes y salir tarde", "duracion": 7.0, "archivo": "beats/beat_04.js" },
+    { "id": "beat_05", "titulo": "2.5 horas que desaparecen", "duracion": 6.5, "archivo": "beats/beat_05.js" },
+    { "id": "beat_06", "titulo": "Fuga 2: comer en tu escritorio", "duracion": 6.5, "archivo": "beats/beat_06.js" },
+    { "id": "beat_07", "titular": "Ya van 7.5 horas gratis", "titulo": "Ya van 7.5 horas gratis", "duracion": 6.5, "archivo": "beats/beat_07.js" },
+    { "id": "beat_08", "titulo": "Fuga 3: mensajes de noche", "duracion": 6.5, "archivo": "beats/beat_08.js" },
+    { "id": "beat_09", "titulo": "Sube a 9.5 horas por semana", "duracion": 6.5, "archivo": "beats/beat_09.js" },
+    { "id": "beat_10", "titulo": "Fuga 4: horas extra de favor", "duracion": 6.5, "archivo": "beats/beat_10.js" },
+    { "id": "beat_11", "titulo": "Sin registro la nómina marca $0", "duracion": 6.5, "archivo": "beats/beat_11.js" },
+    { "id": "beat_12", "titulo": "Fuga 5: festivos pagados como normal", "duracion": 6.5, "archivo": "beats/beat_12.js" },
+    { "id": "beat_13", "titulo": "38 horas regaladas al mes", "duracion": 7.0, "archivo": "beats/beat_13.js" },
+    { "id": "beat_14", "titulo": "Frena la fuga hoy mismo", "duracion": 6.0, "archivo": "beats/beat_14.js" },
+    { "id": "beat_15", "titulo": "Bitácora y correo de respaldo", "duracion": 6.5, "archivo": "beats/beat_15.js" },
+    { "id": "beat_16", "titulo": "Guarda tus capturas", "duracion": 6.0, "archivo": "beats/beat_16.js" },
+    { "id": "beat_17", "titulo": "Felicidades, ya puedes defenderlo", "duracion": 6.0, "archivo": "beats/beat_17.js" }
+  ]
+}

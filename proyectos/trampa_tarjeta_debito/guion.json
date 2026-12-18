@@ -1,0 +1,301 @@
+{
+  "voz": {
+    "motor": "qwen3tts",
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal"
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.12,
+      "ratio": 1.4,
+      "attack": 30,
+      "release": 250
+    },
+    "fadeInSeg": 0.4,
+    "fadeOutSeg": 1.2
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "EL ERROR DE LA DÉBITO",
+      "texto": "Si pagas todo con tu tarjeta de débito por miedo a endeudarte, podrías estar cometiendo el error más caro de tu vida.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.28,
+      "duracionMinSeg": 4.7,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.24, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.62, "volumenDb": -6, "clase": "bomba" },
+        { "nombre": "glitch_error", "enProgreso": 0.72, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "barrido_papel", "enProgreso": 0.94, "volumenDb": -8, "clase": "trans", "pan": 0.5 }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "FALSA SEGURIDAD",
+      "texto": "Mucha gente cree que la tarjeta de débito es más segura porque solo gasta lo que tiene. Pero ante un fraude, cambia todo.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.28,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "click_ui", "enProgreso": 0.28, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.68, "volumenDb": -6, "clase": "bomba" },
+        { "nombre": "alerta_ping", "enProgreso": 0.78, "volumenDb": -7, "clase": "ui" },
+        { "nombre": "pagina_voltea", "enProgreso": 0.94, "volumenDb": -8, "clase": "trans", "pan": -0.4 }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "CON DÉBITO ES TU DINERO",
+      "texto": "Mira la diferencia clave. Con débito sale tu dinero real al instante: el del alquiler, la comida y tus ahorros.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.28,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "moneda_cae", "enProgreso": 0.30, "volumenDb": -7, "clase": "ui", "pan": -0.25 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.45, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "succion_vacio", "enProgreso": 0.68, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.94, "volumenDb": -8, "clase": "trans", "pan": 0.4 }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "CON CRÉDITO ES DEL BANCO",
+      "texto": "Con crédito, en cambio, el que pone el dinero primero es el banco. Y cuando se pierde dinero del banco, todo se mueve distinto.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.30,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "puerta_boveda", "enProgreso": 0.32, "volumenDb": -7, "clase": "metal" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.50, "volumenDb": -6, "clase": "bomba" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.78, "volumenDb": -7, "clase": "ui" },
+        { "nombre": "rasgado_ticket", "enProgreso": 0.94, "volumenDb": -7, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "TRAMPA 1: CLONACIÓN",
+      "texto": "Trampa número uno: la clonación. Imagina que un día te despiertas y tu cuenta está en cero por un cobro que nunca hiciste.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.28,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "alerta_ping", "enProgreso": 0.25, "volumenDb": -6, "clase": "ui" },
+        { "nombre": "odometro_rodar", "enProgreso": 0.48, "volumenDb": -7, "clase": "ui" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.62, "volumenDb": -6, "clase": "bomba" },
+        { "nombre": "glitch_error", "enProgreso": 0.72, "volumenDb": -6, "clase": "impacto" },
+        { "nombre": "barrido_papel", "enProgreso": 0.94, "volumenDb": -8, "clase": "trans", "pan": -0.5 }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "SEMANAS SIN TU PLATA",
+      "texto": "Reclamas al banco, abren una investigación, y mientras revisan el caso, tu cuenta sigue vacía durante semanas.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.28,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "sello_goma", "enProgreso": 0.28, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "tictac_reloj", "enProgreso": 0.50, "volumenDb": -7, "clase": "ui" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.72, "volumenDb": -6, "clase": "bomba" },
+        { "nombre": "pagina_voltea", "enProgreso": 0.94, "volumenDb": -8, "clase": "trans", "pan": 0.4 }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "CARGO EN DISPUTA",
+      "texto": "En una tarjeta de crédito ese cargo queda en disputa. Tú no pagas un centavo de ese fraude mientras el banco investiga.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.28,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "sello_goma", "enProgreso": 0.42, "volumenDb": -6, "clase": "impacto" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.56, "volumenDb": -6, "clase": "bomba" },
+        { "nombre": "cierre_feliz", "enProgreso": 0.80, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "barrido_papel", "enProgreso": 0.94, "volumenDb": -8, "clase": "trans", "pan": 0.5 }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "TRAMPA 2: COBRO DOBLE",
+      "texto": "Trampa número dos: los cobros dobles. Pagas una compra online o en un local, falla el sistema y te cobran dos veces.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.28,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "click_ui", "enProgreso": 0.34, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "glitch_error", "enProgreso": 0.58, "volumenDb": -6, "clase": "impacto" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.74, "volumenDb": -6, "clase": "bomba" },
+        { "nombre": "moneda_cae", "enProgreso": 0.80, "volumenDb": -7, "clase": "ui", "pan": 0.3 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.94, "volumenDb": -8, "clase": "trans", "pan": -0.4 }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "TRAMPA 3: RETENCIONES",
+      "texto": "Trampa número tres: las retenciones. Hoteles, autos de alquiler y gasolineras bloquean depósitos altos por días, y con débito congelan tu saldo real.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.30,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "clank_metal", "enProgreso": 0.35, "volumenDb": -7, "clase": "metal" },
+        { "nombre": "hielo_crujir", "enProgreso": 0.68, "volumenDb": -6, "clase": "impacto" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.76, "volumenDb": -6, "clase": "bomba" },
+        { "nombre": "puerta_boveda", "enProgreso": 0.94, "volumenDb": -7, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "PROTECCIÓN OCULTA",
+      "texto": "Además, la tarjeta de crédito incluye protecciones que la de débito casi nunca tiene: seguros de compra, garantías extendidas y respaldo en disputas.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.28,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.42, "volumenDb": -7, "clase": "ui" },
+        { "nombre": "click_ui", "enProgreso": 0.60, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.76, "volumenDb": -6, "clase": "bomba" },
+        { "nombre": "barrido_papel", "enProgreso": 0.94, "volumenDb": -8, "clase": "trans", "pan": 0.5 }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "ERES INVISIBLE",
+      "texto": "Y el problema no termina ahí. Si solo usas débito, para el sistema financiero eres invisible: no construyes historial crediticio.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.28,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.34, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.58, "volumenDb": -6, "clase": "bomba" },
+        { "nombre": "tachon_marcador", "enProgreso": 0.78, "volumenDb": -7, "clase": "ui" },
+        { "nombre": "pagina_voltea", "enProgreso": 0.94, "volumenDb": -8, "clase": "trans", "pan": -0.4 }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "ESCUDO, NO DINERO EXTRA",
+      "texto": "Entonces, ¿por qué tanta gente le tiene miedo al crédito? Porque la usan como dinero extra, en lugar de usarla como escudo.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.28,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "tachon_marcador", "enProgreso": 0.54, "volumenDb": -7, "clase": "ui" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.78, "volumenDb": -6, "clase": "bomba" },
+        { "nombre": "impacto_suave", "enProgreso": 0.82, "volumenDb": -6, "clase": "impacto" },
+        { "nombre": "barrido_papel", "enProgreso": 0.94, "volumenDb": -8, "clase": "trans", "pan": 0.5 }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "PAGA EL TOTAL CADA MES",
+      "texto": "El truco es brutalmente simple: paga todo con crédito, pero solo lo que ya tienes en tu cuenta, y paga el total cada mes.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.30,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "odometro_rodar", "enProgreso": 0.38, "volumenDb": -7, "clase": "ui" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.72, "volumenDb": -6, "clase": "bomba" },
+        { "nombre": "confeti_pop", "enProgreso": 0.80, "volumenDb": -7, "clase": "ui" },
+        { "nombre": "rasgado_ticket", "enProgreso": 0.94, "volumenDb": -7, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "3 REGLAS PARA BLINDARTE",
+      "texto": "¿Y si hoy no tienes tarjeta de crédito o prefieres no usarla? Hay tres reglas de oro para blindar tu débito desde hoy.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.28,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.35, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.62, "volumenDb": -6, "clase": "bomba" },
+        { "nombre": "solari_flip", "enProgreso": 0.72, "volumenDb": -7, "clase": "ui" },
+        { "nombre": "barrido_papel", "enProgreso": 0.94, "volumenDb": -8, "clase": "trans", "pan": -0.5 }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "REGLA 1: SEPARA CUENTAS",
+      "texto": "Primero: nunca conectes tu cuenta de ahorros principal a la tarjeta que usas a diario. Separa una cuenta solo para gastos.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.28,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "solari_flip", "enProgreso": 0.14, "volumenDb": -7, "clase": "ui" },
+        { "nombre": "llave_abrir", "enProgreso": 0.45, "volumenDb": -7, "clase": "metal" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.74, "volumenDb": -6, "clase": "bomba" },
+        { "nombre": "pagina_voltea", "enProgreso": 0.94, "volumenDb": -8, "clase": "trans", "pan": 0.4 }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "REGLA 2: TARJETA VIRTUAL",
+      "texto": "Segundo: para compras por internet usa siempre una tarjeta virtual con código dinámico y límite bajo. Si la clonan, la borras en segundos.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.28,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "solari_flip", "enProgreso": 0.14, "volumenDb": -7, "clase": "ui" },
+        { "nombre": "click_ui", "enProgreso": 0.44, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.72, "volumenDb": -6, "clase": "bomba" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.84, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "barrido_papel", "enProgreso": 0.94, "volumenDb": -8, "clase": "trans", "pan": 0.5 }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "titularSugerido": "REGLA 3: APAGA Y ALERTA",
+      "texto": "Tercero: apaga las compras online y en el extranjero desde tu app cuando no las uses, y activa alertas por cada cobro.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.28,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "solari_flip", "enProgreso": 0.14, "volumenDb": -7, "clase": "ui" },
+        { "nombre": "click_ui", "enProgreso": 0.40, "volumenDb": -7, "clase": "ui" },
+        { "nombre": "alerta_ping", "enProgreso": 0.70, "volumenDb": -6, "clase": "ui" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.78, "volumenDb": -6, "clase": "bomba" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.94, "volumenDb": -8, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_18",
+      "titularSugerido": "¿YA TE PASÓ ESTO?",
+      "texto": "Cuéntame en los comentarios: ¿alguna vez te hicieron un cobro doble o te vaciaron la débito? Mándale este video a quien todavía paga todo con su cuenta principal.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.45,
+      "duracionMinSeg": 4.0,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "click_ui", "enProgreso": 0.25, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.55, "volumenDb": -6, "clase": "bomba" },
+        { "nombre": "cierre_feliz", "enProgreso": 0.86, "volumenDb": -7, "clase": "ui" }
+      ]
+    }
+  ]
+}

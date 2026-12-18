@@ -1,0 +1,316 @@
+<template>
+  <link rel="stylesheet" href="utileria/estilos_editorial.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 720px;
+      height: 1280px;
+      overflow: hidden;
+      background: #0b0e14;
+    }
+    #b14-camara {
+      position: absolute;
+      inset: 0;
+      width: 720px;
+      height: 1280px;
+    }
+    #b14-foto-wrap {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    #b14-fondo-foto {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 42% 24%;
+      filter: saturate(0.38) brightness(0.42) contrast(1.24);
+      display: block;
+    }
+    #b14-tinte-tech {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 70% 42%, rgba(56, 189, 248, 0.24) 0%, rgba(11, 16, 28, 0.62) 56%, rgba(6, 8, 12, 0.92) 100%);
+    }
+    #b14-foco-cian {
+      position: absolute;
+      right: -30px;
+      top: 240px;
+      width: 480px;
+      height: 480px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.34) 0%, rgba(245, 197, 24, 0.12) 45%, transparent 72%);
+      z-index: 7;
+      pointer-events: none;
+    }
+    #b14-anio-wrap {
+      position: absolute;
+      left: 48px;
+      top: 258px;
+      z-index: 18;
+    }
+    #b14-anio {
+      font-family: var(--fuente-mono);
+      font-size: 98px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: #ffffff;
+      line-height: 0.95;
+      text-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 28px rgba(56, 189, 248, 0.35);
+    }
+    #b14-anio-sub {
+      margin-top: 6px;
+      font-family: var(--fuente-mono);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--oro);
+      letter-spacing: 0.08em;
+    }
+    #b14-ondas-svg {
+      position: absolute;
+      inset: 0;
+      width: 720px;
+      height: 1280px;
+      z-index: 16;
+      pointer-events: none;
+    }
+    #b14-placa-cristal {
+      position: absolute;
+      left: 48px;
+      top: 454px;
+      width: 274px;
+      padding: 15px 18px;
+      border-left: 5px solid var(--cian-cristal);
+      border-color: rgba(56, 189, 248, 0.55);
+      overflow: hidden;
+      z-index: 22;
+    }
+    #b14-tag-plastico {
+      position: absolute;
+      left: 48px;
+      top: 626px;
+      width: 274px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: rgba(200, 50, 38, 0.92);
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 18px 36px rgba(200, 50, 38, 0.42);
+      z-index: 24;
+    }
+    #b14-razr-wrap {
+      position: absolute;
+      left: 348px;
+      top: 266px;
+      width: 318px;
+      height: 566px;
+      z-index: 26;
+    }
+    #b14-razr {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 34px 52px rgba(0, 0, 0, 0.82));
+      display: block;
+    }
+    #b14-razr-brillo {
+      position: absolute;
+      left: 16px;
+      top: 24px;
+      width: 286px;
+      height: 516px;
+      border-radius: 32px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    #b14-ficha-baja {
+      position: absolute;
+      left: 48px;
+      right: 84px;
+      top: 994px;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-left: 5px solid var(--cian-cristal);
+      z-index: 30;
+    }
+  </style>
+
+  <div id="root" data-composition-id="beat_14" data-width="720" data-height="1280">
+    <div id="b14-clip" class="clip escena escena--oscuro" data-start="0" data-duration="8.5">
+      <div id="b14-camara" data-layout-allow-overflow>
+        <div id="b14-fondo" class="capa-fondo" data-layout-allow-overflow>
+          <div id="b14-foto-wrap">
+            <img id="b14-fondo-foto" src="assets/fotos/foto_cristal_roto.jpg" alt="Pantalla agrietada y frágil" />
+          </div>
+          <div id="b14-tinte-tech"></div>
+          <div class="velo-cine"></div>
+          <div class="textura-cine"></div>
+          <div id="b14-foco-cian"></div>
+          <div class="marca-agua" style="left: 10px; bottom: 38px; font-size: 196px;" data-layout-ignore>2003</div>
+        </div>
+
+        <div id="b14-medio" class="capa-medio" data-layout-allow-overflow>
+          <div id="b14-anio-wrap">
+            <div id="b14-anio">1993</div>
+            <div id="b14-anio-sub">LLAMADA DECISIVA</div>
+          </div>
+
+          <!-- Ondas de llamada cian/oro y líneas de contraste hacia el chasis -->
+          <svg id="b14-ondas-svg" width="720" height="1280" viewBox="0 0 720 1280">
+            <path id="b14-onda1" d="M 342 356 Q 302 452 342 548" fill="none" stroke="#38BDF8" stroke-width="6" stroke-linecap="round" />
+            <path id="b14-onda2" d="M 312 326 Q 260 452 312 578" fill="none" stroke="#F5C518" stroke-width="4.5" stroke-linecap="round" />
+            <path id="b14-onda3" d="M 284 298 Q 222 452 284 606" fill="none" stroke="rgba(56,189,248,0.48)" stroke-width="3" stroke-linecap="round" />
+            <path id="b14-grieta" d="M 164 748 L 198 790 L 146 824 L 222 848" fill="none" stroke="#ff6e61" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+          </svg>
+
+          <!-- Placa cian CRISTAL MOTOROLA vs etiqueta roja PLÁSTICO FRÁGIL -->
+          <div id="b14-placa-cristal" class="panel-vidrio">
+            <div style="font-family: var(--fuente-mono); font-size: 20px; font-weight: 800; color: var(--cian-cristal);">CRISTAL MOTOROLA</div>
+            <div style="font-family: var(--fuente-editorial); font-style: italic; font-size: 21px; color: #ffffff; margin-top: 4px;">Óptica resistente a rayones</div>
+            <div id="b14-reflejo-placa" class="reflejo-optico" data-layout-ignore></div>
+          </div>
+
+          <div id="b14-tag-plastico">
+            <div style="font-family: var(--fuente-mono); font-size: 21px; font-weight: 800; color: #ffffff; letter-spacing: 0.04em;">PLÁSTICO FRÁGIL</div>
+            <div style="font-family: var(--fuente-cuerpo); font-size: 20px; font-weight: 700; color: rgba(255,255,255,0.92); margin-top: 4px;">Se rayaba enseguida</div>
+          </div>
+        </div>
+
+        <div id="b14-frente" class="capa-frente" data-layout-allow-overflow>
+          <!-- Carrier Motorola RAZR V3 flotando en primer plano 2.5D con destello óptico -->
+          <div id="b14-razr-wrap">
+            <img id="b14-razr" src="assets/recortes/recorte_razr_v3.png" alt="Motorola RAZR V3" />
+            <div id="b14-razr-brillo">
+              <div id="b14-reflejo-razr" class="reflejo-optico" data-layout-ignore></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="regla-lateral"></div>
+      <div class="cinta-crono">
+        <div class="cinta-crono__anio">14 · 2003 · QUIEBRE</div>
+        <div class="cinta-crono__rail">
+          <div id="b14-cinta-prog" class="cinta-crono__progreso"></div>
+          <div id="b14-cinta-punto" class="cinta-crono__punto"></div>
+        </div>
+      </div>
+
+      <div class="zona-titular">
+        <div class="titular-editorial">
+          LA LLAMADA DE <span id="b14-hl" class="hl hl--cian"><span class="cursiva-editorial">2003</span></span>
+        </div>
+      </div>
+
+      <div class="carril-subtitulos"><span id="b14-sub" class="carril-subtitulos__texto"></span></div>
+
+      <div id="b14-ficha-baja" class="panel-vidrio">
+        <div>
+          <div style="font-family: var(--fuente-mono); font-size: 20px; font-weight: 800; color: var(--cian-cristal);">MOTOROLA RAZR V3</div>
+          <div style="font-family: var(--fuente-editorial); font-style: italic; font-size: 21px; color: rgba(255,255,255,0.9); margin-top: 2px;">Del plástico al cristal óptico</div>
+        </div>
+        <div style="font-family: var(--fuente-mono); font-size: 28px; font-weight: 800; color: var(--oro);">2003</div>
+      </div>
+
+      <div class="pie-archivo" data-layout-ignore>
+        <span>EL PUNTO DE QUIEBRE</span>
+        <span>ARCHIVO TECNOLÓGICO</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const M = window.MotorCollage;
+      const g = window.gsap;
+      const D = M.datosBeat('beat_14').duracion || 8.5;
+      const tSono = M.tiempoPalabra('beat_14', 'sono', 1.40);
+      const tTel = M.tiempoPalabra('beat_14', 'telefono', 2.14);
+      const tTecnologia = M.tiempoPalabra('beat_14', 'tecnologia', 2.98);
+      const tCelulares = M.tiempoPalabra('beat_14', 'celulares', 4.84);
+      const tPlastico = M.tiempoPalabra('beat_14', 'plastico', 6.40);
+      const tRayaban = M.tiempoPalabra('beat_14', 'rayaban', 7.12);
+
+      const tl = g.timeline({ paused: true });
+
+      // Entrada Z +1 segura: NINGÚN elemento se encoge en 0..0.5 s (todas las escalas iniciales <= 1.0)
+      g.set('#b14-camara', { transformOrigin: '70% 42%', scale: 1.0, x: 0, y: 0 });
+      g.set('#b14-fondo-foto', { scale: 0.96, transformOrigin: '55% 45%' });
+      g.set('#b14-anio-wrap', { opacity: 1, scale: 0.9, transformOrigin: '0% 50%' });
+      g.set('#b14-foco-cian', { opacity: 0.25, scale: 0.8, transformOrigin: '50% 50%' });
+      g.set('#b14-razr-wrap', { opacity: 0, x: 165, rotation: 5, scale: 0.94, transformOrigin: '50% 50%' });
+      g.set('#b14-placa-cristal', { opacity: 0, x: -40 });
+      g.set('#b14-tag-plastico', { opacity: 0, x: -40, scale: 0.9, transformOrigin: '50% 50%' });
+      g.set('#b14-ficha-baja', { opacity: 0, y: 24 });
+
+      M.animarCinta(tl, 14, 21, D);
+      M.paralajeCamara(tl, { fondo: '#b14-fondo', medio: '#b14-medio', frente: '#b14-frente' }, D - 0.82, {
+        dx: -18,
+        dy: -8,
+        zoom: 0.075,
+        origen: '66% 44%',
+      });
+
+      // Empuje inicial suave sin encogimiento + contador 1993 -> 2003 + resaltado cian
+      tl.fromTo('#b14-fondo-foto', { scale: 0.96 }, { scale: 1.06, duration: D - 0.85, ease: 'none', immediateRender: false }, 0);
+      tl.fromTo('#b14-anio-wrap', { scale: 0.9 }, { scale: 1.0, duration: 0.55, ease: 'expo.out', immediateRender: false }, 0.04);
+      M.animarContador(tl, '#b14-anio', 1993, 2003, 0.14, 0.92);
+      M.resaltar(tl, '#b14-hl', 0.82, 0.42);
+
+      // En "sonó": ondas de llamada cian y oro irradian por el cuadro
+      M.dibujarTrazo(tl, '#b14-onda1', tSono - 0.08, 0.26, 240);
+      M.dibujarTrazo(tl, '#b14-onda2', tSono + 0.06, 0.28, 290);
+      M.dibujarTrazo(tl, '#b14-onda3', tSono + 0.18, 0.30, 340);
+      tl.fromTo('#b14-foco-cian', { opacity: 0.25, scale: 0.8 }, { opacity: 0.88, scale: 1.04, duration: 0.65, ease: 'power2.out', immediateRender: false }, tSono);
+
+      // En "teléfono": emerge el carrier Motorola RAZR V3 desde la derecha + flotarSuave + destelloOptico + rackFocus al fondo
+      tl.fromTo(
+        '#b14-razr-wrap',
+        { opacity: 0, x: 165, rotation: 5, scale: 0.94 },
+        { opacity: 1, x: 0, rotation: 1.5, scale: 1, duration: 0.52, ease: 'expo.out', immediateRender: false },
+        tTel - 0.14
+      );
+      M.destelloOptico(tl, '#b14-reflejo-razr', tTel + 0.26, 0.78);
+      M.rackFocus(tl, '#b14-foto-wrap', tTel + 0.06, 0, 5.5, 0.65);
+      M.flotarSuave(tl, '#b14-razr-wrap', tTel + 0.42, Math.max(2.0, D - tTel - 1.28), { ampY: 11, ampRot: 1.2, rotBase: 1.5, ciclo: 2.2 });
+
+      // En "tecnología": atenúa ondas para ceder foco a la placa cian CRISTAL MOTOROLA + ficha inferior
+      tl.fromTo(['#b14-onda1', '#b14-onda2', '#b14-onda3'], { opacity: 1 }, { opacity: 0.22, duration: 0.45, ease: 'power2.out', immediateRender: false }, tTecnologia - 0.14);
+      tl.fromTo('#b14-placa-cristal', { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.36, ease: M.stepEase('power3.out', 0.36, 12), immediateRender: false }, tTecnologia - 0.06);
+      M.destelloOptico(tl, '#b14-reflejo-placa', tTecnologia + 0.26, 0.7);
+      tl.fromTo('#b14-ficha-baja', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.38, ease: M.stepEase('power3.out', 0.38, 12), immediateRender: false }, tTecnologia + 0.16);
+
+      // En "celulares": el fondo agrietado recobra brevemente nitidez revelando las grietas del plástico
+      M.rackFocus(tl, '#b14-foto-wrap', tCelulares - 0.1, 5.5, 1.5, 0.55);
+
+      // En "plástico": aparece etiqueta roja PLÁSTICO FRÁGIL (visible >= 2.1s, cero line_unread) + grieta SVG
+      const tTagPlast = Math.min(D - 2.35, tPlastico - 0.28);
+      tl.fromTo('#b14-tag-plastico', { opacity: 0, x: -40, scale: 0.9 }, { opacity: 1, x: 0, scale: 1, duration: 0.34, ease: M.stepEase('back.out(1.5)', 0.34, 12), immediateRender: false }, tTagPlast);
+      M.dibujarTrazo(tl, '#b14-grieta', tTagPlast + 0.18, 0.32, 220);
+
+      // En "rayaban": impacto seco + rack-focus profundo para aislar el RAZR V3 + segundo destello en el chasis metálico
+      M.golpeImpacto(tl, '#b14-tag-plastico', Math.min(D - 1.45, tRayaban - 0.08), 6);
+      M.rackFocus(tl, '#b14-foto-wrap', Math.min(D - 1.45, tRayaban - 0.1), 1.5, 6.5, 0.5);
+      M.destelloOptico(tl, '#b14-reflejo-razr', Math.min(D - 1.42, tRayaban - 0.05), 0.72);
+
+      // Salida Z +1: inmersión últimos 0.80 s directo a la pantalla del Motorola RAZR V3
+      tl.fromTo(
+        '#b14-camara',
+        { scale: 1.0, x: 0, y: 0 },
+        { scale: 1.88, x: -86, y: 24, duration: 0.80, ease: 'power3.in', immediateRender: false },
+        D - 0.80
+      );
+
+      M.montarSubtitulos(tl, '#b14-sub', 'beat_14');
+      window.__timelines = window.__timelines || {};
+      window.__timelines['beat_14'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,340 @@
+{
+  "version": "guion/1",
+  "proyecto": "prestar_dinero_familia",
+  "voz": {
+    "motor": "qwen3tts",
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "velocidadVoz": 1.13
+  },
+  "musica": {
+    "pista": "fondo_sobre_v1",
+    "archivo": "libreria/audio/musica/fondo_sobre_v1.wav",
+    "loop": true,
+    "volumenDb": -12,
+    "ducking": {
+      "threshold": 0.08,
+      "ratio": 3.0,
+      "attack": 20,
+      "release": 220
+    },
+    "fadeInSeg": 0.3,
+    "fadeOutSeg": 1.2
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "NUNCA PRESTES SIN ESTO",
+      "texto": "Cuando le prestas dinero a un familiar sin reglas, casi siempre pierdes DOS COSAS: tu dinero y a ese familiar.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 5.2,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "rasgado_ticket", "enProgreso": 0.42, "volumenDb": -7 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.50, "volumenDb": -6 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.96, "volumenDb": -9, "pan": 0.35 }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "EL DÍA QUE TE PIDEN",
+      "texto": "El día que te lo piden todo es urgente, cariño y promesas: te juro que el VIERNES sin falta te lo devuelvo completo.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 6.6,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "pagina_voltea", "enProgreso": 0.36, "volumenDb": -8 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.64, "volumenDb": -6 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -9, "pan": -0.35 }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "CUATRO REGLAS DE HIERRO",
+      "texto": "Pero llega el viernes y el silencio empieza. Por eso existen cuatro reglas, y la CUARTA es la frase exacta para decir no.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 6.6,
+      "sfx": [
+        { "nombre": "barrido_papel", "enProgreso": 0.12, "volumenDb": -9, "tonoSt": -1 },
+        { "nombre": "barrido_papel", "enProgreso": 0.24, "volumenDb": -9, "tonoSt": 1 },
+        { "nombre": "clank_metal", "enProgreso": 0.60, "volumenDb": -7 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.68, "volumenDb": -6 },
+        { "nombre": "pagina_voltea", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "LA TRANSFORMACIÓN",
+      "texto": "Mira qué curioso: cuando prestas te sientes generoso. Pero cuando pasa un mes y quieres cobrar lo tuyo, el que siente PENA eres tú.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 7.4,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "moneda_cae", "enProgreso": 0.26, "volumenDb": -8 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.74, "volumenDb": -6 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "EL SILENCIO Y LAS EXCUSAS",
+      "texto": "Escribes un mensaje amable y te dejan en VISTO. Te cruzas en la calle y cambian de acera. De pronto, tu propio dinero se volvió prohibido.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 7.4,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "click_ui", "enProgreso": 0.22, "volumenDb": -9 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.40, "volumenDb": -6 },
+        { "nombre": "glitch_error", "enProgreso": 0.72, "volumenDb": -8 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "¿POR QUÉ SE ENOJAN CONTIGO?",
+      "texto": "¿Pero por qué se enojan contigo si tú les ayudaste? Porque cada vez que te ven, tu cara les recuerda su CULPA y el cerebro odia deber.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 7.6,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "tictac_reloj", "enProgreso": 0.36, "volumenDb": -10 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.66, "volumenDb": -6 },
+        { "nombre": "impacto_suave", "enProgreso": 0.78, "volumenDb": -8 },
+        { "nombre": "barrido_papel", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "TÚ TERMINAS SIENDO EL MALO",
+      "texto": "Entonces hacen un truco mental inconsciente: para no sentirse mal consigo mismos, te convierten a ti en el MALO, en el interesado.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.36,
+      "duracionMinSeg": 7.6,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "alerta_ping", "enProgreso": 0.30, "volumenDb": -9 },
+        { "nombre": "sello_goma", "enProgreso": 0.64, "volumenDb": -7 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.68, "volumenDb": -6 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "«ESTA SEMANA NO PUEDO»",
+      "texto": "Y lo que más duele no es la falta de dinero: te dicen que no tienen para pagarte, pero suben fotos de fiesta o VACACIONES.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 7.8,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "alerta_ping", "enProgreso": 0.34, "volumenDb": -9 },
+        { "nombre": "pagina_voltea", "enProgreso": 0.66, "volumenDb": -8 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.80, "volumenDb": -6 },
+        { "nombre": "barrido_papel", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "¿POR QUÉ NO FUE AL BANCO?",
+      "texto": "Espera… ¿alguna vez te preguntaste por qué no le pidió ese dinero a un BANCO? Porque el banco revisó su historial y vio que no pagaría.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 7.6,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "puerta_boveda", "enProgreso": 0.36, "volumenDb": -8 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.46, "volumenDb": -6 },
+        { "nombre": "sello_goma", "enProgreso": 0.74, "volumenDb": -7 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "EL BANCO COBRA, TÚ CALLAS",
+      "texto": "Además, si le deben al banco y a ti, siempre le pagan primero al banco. Porque el banco tiene abogados y tú eres el ÚLTIMO en la fila.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 7.6,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "moneda_cae", "enProgreso": 0.32, "volumenDb": -8 },
+        { "nombre": "click_ui", "enProgreso": 0.56, "volumenDb": -10 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.78, "volumenDb": -6 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "PRÉSTAMO SIN PAPELES",
+      "texto": "En la práctica, un préstamo de palabra sin fechas ni condiciones deja de ser un préstamo y se convierte en un REGALO disfrazado.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 7.2,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "barrido_papel", "enProgreso": 0.42, "volumenDb": -9 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.74, "volumenDb": -6 },
+        { "nombre": "confeti_pop", "enProgreso": 0.80, "volumenDb": -9 },
+        { "nombre": "pagina_voltea", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "EL ERROR TODAVÍA PEOR",
+      "texto": "Pero hay un error todavía peor que prestar tus ahorros: prestar tu TARJETA de crédito o firmar como aval para alguien cercano.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 7.2,
+      "sfx": [
+        { "nombre": "latido_grave", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "pop_titulo", "enSeg": 0.10, "volumenDb": -7 },
+        { "nombre": "clank_metal", "enProgreso": 0.44, "volumenDb": -8 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.54, "volumenDb": -6 },
+        { "nombre": "alerta_ping", "enProgreso": 0.76, "volumenDb": -8 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "SI NO PAGAN, TE HUNDES",
+      "texto": "Si esa persona se atrasa, la deuda legal es tuya. Te llaman los cobradores, suben tus intereses y se destruye tu HISTORIAL durante años.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 7.4,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "alerta_ping", "enProgreso": 0.24, "volumenDb": -8 },
+        { "nombre": "glitch_error", "enProgreso": 0.48, "volumenDb": -7 },
+        { "nombre": "odometro_rodar", "enProgreso": 0.62, "volumenDb": -8 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.76, "volumenDb": -6 },
+        { "nombre": "impacto_suave", "enProgreso": 0.82, "volumenDb": -6 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "AYUDAR NO ES HUNDIRTE",
+      "texto": "Ayudar a quien quieres es noble, pero hundirte por otro no salva a nadie. Por eso proteger tu paz empieza por poner LÍMITES.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 6.8,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "impacto_suave", "enProgreso": 0.30, "volumenDb": -8 },
+        { "nombre": "encaje_pvc", "enProgreso": 0.50, "volumenDb": -8 },
+        { "nombre": "alerta_ping", "enProgreso": 0.64, "volumenDb": -8 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.78, "volumenDb": -6 },
+        { "nombre": "sello_llenado", "enProgreso": 0.84, "volumenDb": -7 },
+        { "nombre": "barrido_papel", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "REGLA 1: SOLO LO QUE SOBRA",
+      "texto": "Regla uno: nunca prestes dinero que necesites para vivir. Presta solo una cantidad que estés dispuesto a PERDER sin odiar a esa persona.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 7.6,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "llave_abrir", "enProgreso": 0.24, "volumenDb": -8 },
+        { "nombre": "moneda_cae", "enProgreso": 0.46, "volumenDb": -8 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.64, "volumenDb": -6 },
+        { "nombre": "sello_llenado", "enProgreso": 0.76, "volumenDb": -7 },
+        { "nombre": "click_ui", "enProgreso": 0.86, "volumenDb": -10 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "REGLA 2: TODO POR ESCRITO",
+      "texto": "Regla dos: si decides prestar una suma fuerte, pon monto y fecha por ESCRITO. Si alguien se ofende por firmar, ya te dio tu respuesta.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 7.4,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "tecla_maquina", "enProgreso": 0.24, "volumenDb": -10 },
+        { "nombre": "tecla_maquina", "enProgreso": 0.34, "volumenDb": -10, "tonoSt": 2 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.52, "volumenDb": -6 },
+        { "nombre": "sello_goma", "enProgreso": 0.68, "volumenDb": -7 },
+        { "nombre": "alerta_ping", "enProgreso": 0.82, "volumenDb": -8 },
+        { "nombre": "pagina_voltea", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "titularSugerido": "REGLA 3: JAMÁS SEAS AVAL",
+      "texto": "Regla tres: nunca prestes tu firma, tu tarjeta ni seas AVAL. Si puedes ayudar, hazlo solo con dinero que ya tengas en la mano.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 7.4,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "tachon_marcador", "enProgreso": 0.24, "volumenDb": -7 },
+        { "nombre": "tachon_marcador", "enProgreso": 0.36, "volumenDb": -7, "tonoSt": 1 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.48, "volumenDb": -6 },
+        { "nombre": "sello_goma", "enProgreso": 0.74, "volumenDb": -7 },
+        { "nombre": "cierre_feliz", "enProgreso": 0.84, "volumenDb": -8 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_18",
+      "titularSugerido": "REGLA 4: LA FRASE DEL NO",
+      "texto": "Y la cuarta, la frase exacta para decir no sin peleas: te quiero mucho, pero tengo por POLÍTICA no mezclar dinero con la familia.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.36,
+      "duracionMinSeg": 8.6,
+      "sfx": [
+        { "nombre": "llave_abrir", "enSeg": 0.12, "volumenDb": -7 },
+        { "nombre": "clank_metal", "enProgreso": 0.18, "volumenDb": -8 },
+        { "nombre": "alerta_ping", "enProgreso": 0.36, "volumenDb": -9 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.66, "volumenDb": -6 },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.72, "volumenDb": -7 },
+        { "nombre": "sello_llenado", "enProgreso": 0.82, "volumenDb": -7 },
+        { "nombre": "cierre_feliz", "enProgreso": 0.88, "volumenDb": -8 },
+        { "nombre": "barrido_papel", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_19",
+      "titularSugerido": "UNA BUENA RELACIÓN VALE MÁS",
+      "texto": "Entonces quien de verdad te aprecia respetará tu límite. Y si se enoja porque no abriste la billetera, esa RELACIÓN ya estaba rota desde antes.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 7.4,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "impacto_suave", "enProgreso": 0.42, "volumenDb": -8 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.72, "volumenDb": -7 },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.82, "volumenDb": -8 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_20",
+      "titularSugerido": "¿PRESTAS O DICES QUE NO?",
+      "texto": "Al final, ya puedes responder con calma antes de abrir tu billetera. Dime la VERDAD: ¿tú todavía le prestas dinero a familia y amigos, o ya aprendiste a decir que no?",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 9.8,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.10, "volumenDb": -7 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.42, "volumenDb": -8 },
+        { "nombre": "cierre_feliz", "enProgreso": 0.66, "volumenDb": -9 },
+        { "nombre": "rasgado_ticket", "enProgreso": 0.94, "volumenDb": -11 }
+      ]
+    }
+  ]
+}

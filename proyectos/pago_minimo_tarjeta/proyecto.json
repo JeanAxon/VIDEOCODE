@@ -1,0 +1,36 @@
+{
+  "id": "pago_minimo_tarjeta",
+  "titulo": "Lo que pasa el día que pagas solo el mínimo de tu tarjeta de crédito",
+  "descripcion": "Short vertical (720x1280, 30 fps) sobre por qué pagar solo el mínimo de tu tarjeta de crédito convierte una compra normal en una deuda de años, cómo daña tu puntaje y cuál es el botón correcto por país (México, EE. UU. y Latinoamérica). Papel 2D Cinético de Estudio. Contenido informativo y educativo; no constituye asesoría financiera.",
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "duracionSeg": 141.7,
+  "estado": "activo",
+  "beats": [
+    { "id": "beat_01", "archivo": "beats/beat_01.js", "duracionSeg": 5.5, "titulo": "EL PAGO MÍNIMO" },
+    { "id": "beat_02", "archivo": "beats/beat_02.js", "duracionSeg": 5.8, "titulo": "NO ES IR AL DÍA" },
+    { "id": "beat_03", "archivo": "beats/beat_03.js", "duracionSeg": 6.0, "titulo": "TRES CIFRAS CLAVE" },
+    { "id": "beat_04", "archivo": "beats/beat_04.js", "duracionSeg": 5.6, "titulo": "PARA QUÉ SIRVE" },
+    { "id": "beat_05", "archivo": "beats/beat_05.js", "duracionSeg": 6.4, "titulo": "EJEMPLO: MIL DÓLARES" },
+    { "id": "beat_06", "archivo": "beats/beat_06.js", "duracionSeg": 6.2, "titulo": "ADÓNDE VA TU PAGO" },
+    { "id": "beat_07", "archivo": "beats/beat_07.js", "duracionSeg": 6.2, "titulo": "INTERÉS SOBRE INTERÉS" },
+    { "id": "beat_08", "archivo": "beats/beat_08.js", "duracionSeg": 6.2, "titulo": "SI SIGUES COMPRANDO" },
+    { "id": "beat_09", "archivo": "beats/beat_09.js", "duracionSeg": 6.4, "titulo": "USO DE TU LÍNEA" },
+    { "id": "beat_10", "archivo": "beats/beat_10.js", "duracionSeg": 6.2, "titulo": "CRÉDITOS MÁS CAROS" },
+    { "id": "beat_11", "archivo": "beats/beat_11.js", "duracionSeg": 6.0, "titulo": "MESES SIN INTERESES" },
+    { "id": "beat_12", "archivo": "beats/beat_12.js", "duracionSeg": 6.8, "titulo": "LA TRAMPA DEL ALIVIO" },
+    { "id": "beat_13", "archivo": "beats/beat_13.js", "duracionSeg": 5.4, "titulo": "EL BOTÓN CORRECTO" },
+    { "id": "beat_14", "archivo": "beats/beat_14.js", "duracionSeg": 6.8, "titulo": "MÉXICO: SIN INTERESES" },
+    { "id": "beat_15", "archivo": "beats/beat_15.js", "duracionSeg": 6.8, "titulo": "EE. UU.: STATEMENT BALANCE" },
+    { "id": "beat_16", "archivo": "beats/beat_16.js", "duracionSeg": 6.2, "titulo": "LATAM: PAGO DE CONTADO" },
+    { "id": "beat_17", "archivo": "beats/beat_17.js", "duracionSeg": 6.8, "titulo": "LA CIFRA 3 ESCONDIDA" },
+    { "id": "beat_18", "archivo": "beats/beat_18.js", "duracionSeg": 6.4, "titulo": "SALIR DE LA CINTA" },
+    { "id": "beat_19", "archivo": "beats/beat_19.js", "duracionSeg": 6.4, "titulo": "¿Y SI NO TE ALCANZA?" },
+    { "id": "beat_20", "archivo": "beats/beat_20.js", "duracionSeg": 6.0, "titulo": "USA LA TARJETA BIEN" },
+    { "id": "beat_21", "archivo": "beats/beat_21.js", "duracionSeg": 6.4, "titulo": "REGLA DE ORO" },
+    { "id": "beat_22", "archivo": "beats/beat_22.js", "duracionSeg": 9.5, "titulo": "ROMPE EL MÍNIMO" }
+  ]
+}

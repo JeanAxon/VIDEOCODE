@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 380" width="320" height="380">
+  <defs>
+    <filter id="recorte" x="-12%" y="-10%" width="124%" height="124%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#1A1A1A" flood-opacity="0.24"/>
+    </filter>
+  </defs>
+  <g filter="url(#recorte)">
+    <!-- Borde blanco sticker collage -->
+    <path d="M160 28 C214 28 242 66 240 120 C239 144 232 162 226 174 C258 192 288 222 292 346 L28 346 C32 222 62 192 94 174 C88 162 81 144 80 120 C78 66 106 28 160 28 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="18" stroke-linejoin="round"/>
+    <!-- Sudadera / Hoodie CEO -->
+    <path d="M40 342 C46 236 78 202 126 190 L194 190 C242 202 274 236 280 342 Z" fill="#2A323B" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M122 192 L160 248 L198 192" fill="none" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M138 228 L138 286 M182 228 L182 286" stroke="#E8EDF2" stroke-width="4" stroke-linecap="round"/>
+    <!-- Cuello -->
+    <path d="M134 172 L134 206 C146 218 174 218 186 206 L186 172 Z" fill="#E8BE9E" stroke="#1A1A1A" stroke-width="4"/>
+    <!-- Orejas -->
+    <ellipse cx="94" cy="126" rx="12" ry="18" fill="#E8BE9E" stroke="#1A1A1A" stroke-width="4"/>
+    <ellipse cx="226" cy="126" rx="12" ry="18" fill="#E8BE9E" stroke="#1A1A1A" stroke-width="4"/>
+    <!-- Rostro Jan Koum CEO (barba ligera, pelo muy corto, mirada serena) -->
+    <path d="M98 106 C98 54 124 38 160 38 C196 38 222 54 222 106 C222 154 198 190 160 190 C122 190 98 154 98 106 Z" fill="#F2CAA9" stroke="#1A1A1A" stroke-width="5"/>
+    <!-- Pelo rapado / muy corto -->
+    <path d="M100 94 C104 50 128 38 160 38 C192 38 216 50 220 94 C202 74 182 68 160 68 C138 68 118 74 100 94 Z" fill="#3D3835" opacity="0.88"/>
+    <!-- Sombra de barba corta -->
+    <path d="M106 138 C112 172 134 188 160 188 C186 188 208 172 214 138 C202 154 184 162 160 162 C136 162 118 154 106 138 Z" fill="#4A423C" opacity="0.22"/>
+    <!-- Cejas y ojos determinados -->
+    <path d="M118 102 Q134 94 148 100" fill="none" stroke="#1A1A1A" stroke-width="5" stroke-linecap="round"/>
+    <path d="M172 100 Q186 94 202 102" fill="none" stroke="#1A1A1A" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="134" cy="116" r="6" fill="#1A1A1A"/>
+    <circle cx="186" cy="116" r="6" fill="#1A1A1A"/>
+    <circle cx="136" cy="114" r="2" fill="#FFFFFF"/>
+    <circle cx="188" cy="114" r="2" fill="#FFFFFF"/>
+    <!-- Nariz y boca serena -->
+    <path d="M160 112 L156 138 L166 140" fill="none" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M140 156 Q160 164 180 154" fill="none" stroke="#1A1A1A" stroke-width="4.5" stroke-linecap="round"/>
+    <!-- Mano sosteniendo pluma estilográfica dorada -->
+    <g transform="translate(212, 232) rotate(-24)">
+      <rect x="-8" y="-58" width="16" height="92" rx="6" fill="#1A1A1A" stroke="#1A1A1A" stroke-width="3"/>
+      <rect x="-8" y="-12" width="16" height="10" fill="#D49B1A"/>
+      <polygon points="-7,-58 7,-58 0,-84" fill="#D49B1A" stroke="#1A1A1A" stroke-width="2"/>
+      <circle cx="0" cy="14" r="20" fill="#F2CAA9" stroke="#1A1A1A" stroke-width="4"/>
+    </g>
+  </g>
+</svg>

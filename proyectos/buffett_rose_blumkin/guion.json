@@ -1,0 +1,925 @@
+{
+  "voz": {
+    "motor": "qwen3tts",
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "velocidadVoz": 1.1
+  },
+  "musica": {
+    "pista": "stupy_doo_audio_1_original",
+    "archivo": "libreria/audio/musica/stupy_doo_audio_1_original.wav",
+    "loop": true,
+    "volumenDb": -14,
+    "fadeInSeg": 0.3,
+    "fadeOutSeg": 0.6,
+    "ducking": {
+      "threshold": 0.03,
+      "ratio": 5.0,
+      "attack": 12,
+      "release": 220
+    }
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "UNA ABUELA RIVAL",
+      "texto": "Una abuela le abrió una tienda rival a Warren Buffett.",
+      "pausaPreSeg": 0.05,
+      "pausaPostSeg": 0.27,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "latido_grave",
+          "volumenDb": -6,
+          "clase": "impacto",
+          "enSeg": 0.1
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 1.86,
+          "volumenDb": -7,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "impacto_suave",
+          "volumenDb": -8,
+          "clase": "impacto",
+          "enSeg": 1.91
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.96,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "LA SEÑORA B",
+      "texto": "Tenía noventa y cinco años. Se llamaba Rose Blumkin, pero todos la llamaban la señora B.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "click_ui",
+          "volumenDb": -11,
+          "clase": "ui",
+          "enSeg": 0.4
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 2.49,
+          "volumenDb": -7,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "sello_goma",
+          "volumenDb": -8,
+          "clase": "sello",
+          "enSeg": 2.54
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.96,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "SIN INGLÉS",
+      "texto": "Salió de una aldea del Imperio ruso casi sin estudios, y llegó a Estados Unidos con sesenta y seis dólares y sin hablar inglés.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "pagina_voltea",
+          "volumenDb": -8,
+          "clase": "trans",
+          "enSeg": 0.3
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 7.19,
+          "volumenDb": -7,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "moneda_cae",
+          "volumenDb": -8,
+          "clase": "ui",
+          "enSeg": 7.26
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.96,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "VENDE BARATO",
+      "texto": "En mil novecientos treinta y siete abrió una tienda de muebles en un sótano, con quinientos dólares. Su regla: vender barato y decir la verdad.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "clank_metal",
+          "volumenDb": -9,
+          "clase": "metal",
+          "enSeg": 0.3
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 7.5,
+          "volumenDb": -7,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "impacto_suave",
+          "volumenDb": -8,
+          "clase": "impacto",
+          "enSeg": 7.55
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.96,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "LA GUERRA DE PRECIOS",
+      "texto": "Los grandes rivales presionaron a los proveedores y la llevaron a juicio. Pero ella siguió vendiendo barato, y hasta le vendió una alfombra al juez.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "alerta_ping",
+          "volumenDb": -9,
+          "clase": "ui",
+          "enSeg": 0.25
+        },
+        {
+          "nombre": "sello_goma",
+          "volumenDb": -8,
+          "clase": "sello",
+          "enSeg": 0.85
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 7.5,
+          "volumenDb": -7,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "puerta_golpe_cara",
+          "volumenDb": -7,
+          "clase": "impacto",
+          "enSeg": 7.55
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.96,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "70 HORAS",
+      "texto": "Ese sótano se volvió la mayor tienda de muebles del país. Trabajaba setenta horas a la semana y recorría la tienda en un scooter, vigilando cada precio.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "solari_flip",
+          "volumenDb": -9,
+          "clase": "ui",
+          "enSeg": 0.35
+        },
+        {
+          "nombre": "tictac_reloj",
+          "volumenDb": -12,
+          "clase": "ambiente",
+          "enSeg": 0.6
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 7.19,
+          "volumenDb": -7,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.96,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "EL CLIENTE BUFFETT",
+      "texto": "Warren Buffett era cliente suyo y la admiraba. En mil novecientos ochenta y tres quiso comprarle la empresa, y ella tenía ochenta y nueve años.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "barrido_papel",
+          "volumenDb": -9,
+          "clase": "trans",
+          "enSeg": 0.3
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 2.17,
+          "volumenDb": -7,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "solari_flip",
+          "volumenDb": -8,
+          "clase": "ui",
+          "enSeg": 2.22
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.96,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "UNA PÁGINA Y CUARTO",
+      "texto": "Fue a verla el día de su cumpleaños, el treinta de agosto, con una propuesta de una página y cuarto.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 2.17,
+          "volumenDb": -7,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "confeti_pop",
+          "volumenDb": -10,
+          "clase": "ui",
+          "enSeg": 2.23
+        },
+        {
+          "nombre": "click_ui",
+          "volumenDb": -11,
+          "clase": "ui",
+          "enProgreso": 0.5
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.96,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "SIN AUDITORÍA",
+      "texto": "Pagó más de cincuenta millones con un apretón de manos. Ni revisó las cuentas: le bastó su palabra.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.5,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 5.31,
+          "volumenDb": -7,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "impacto_suave",
+          "volumenDb": -8,
+          "clase": "impacto",
+          "enSeg": 5.36
+        },
+        {
+          "nombre": "pluma_firma",
+          "volumenDb": -9,
+          "clase": "ui",
+          "enProgreso": 0.5
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.96,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "YA NO DECIDE",
+      "texto": "Su hijo y sus nietos dirigían la tienda con ella, pero Rose sentía que ya no la dejaban decidir.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 5.62,
+          "volumenDb": -7,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "tachon_marcador",
+          "volumenDb": -9,
+          "clase": "letra",
+          "enSeg": 5.67
+        },
+        {
+          "nombre": "disco_drop",
+          "volumenDb": -7,
+          "clase": "impacto",
+          "enProgreso": 0.28
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.96,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "LA DISCUSIÓN",
+      "texto": "Un día discutieron por la sección de alfombras, y Rose se fue. Duró tres meses jubilada.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 3.43,
+          "volumenDb": -7,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "puerta_golpe_cara",
+          "volumenDb": -7,
+          "clase": "impacto",
+          "enSeg": 3.48
+        },
+        {
+          "nombre": "tachon_marcador",
+          "volumenDb": -9,
+          "clase": "letra",
+          "enProgreso": 0.75
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.96,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "JUSTO ENFRENTE",
+      "texto": "Entonces, a los noventa y cinco años, abrió otra tienda de alfombras justo enfrente de la suya.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.54,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "clank_metal",
+          "volumenDb": -9,
+          "clase": "metal",
+          "enSeg": 0.3
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 4.06,
+          "volumenDb": -7,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "confeti_pop",
+          "volumenDb": -10,
+          "clase": "ui",
+          "enSeg": 4.12
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.96,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "LA TERCERA DE OMAHA",
+      "texto": "Y le fue tan bien que, en dos años, ya era la tercera de la ciudad.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 3.74,
+          "volumenDb": -7,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "solari_flip",
+          "volumenDb": -9,
+          "clase": "ui",
+          "enProgreso": 0.35
+        },
+        {
+          "nombre": "odometro_rodar",
+          "volumenDb": -8,
+          "clase": "ui",
+          "enProgreso": 0.6
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.96,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "SUERTE Y DESGRACIA",
+      "texto": "Por suerte, Buffett la admiraba. Por desgracia, nunca le había pedido un pacto de no competencia.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.5,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 0.29,
+          "volumenDb": -7,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "tachon_marcador",
+          "volumenDb": -9,
+          "clase": "letra",
+          "enSeg": 0.34
+        },
+        {
+          "nombre": "alerta_ping",
+          "volumenDb": -9,
+          "clase": "ui",
+          "enProgreso": 0.6
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.96,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "¿CÓMO LE GANAS?",
+      "texto": "¿Y cómo le ganas a un multimillonario con una tienda de alfombras?",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.45,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "tictac_reloj",
+          "volumenDb": -12,
+          "clase": "ambiente",
+          "enSeg": 0.55
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 1.86,
+          "volumenDb": -7,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "latido_grave",
+          "volumenDb": -8,
+          "clase": "impacto",
+          "enProgreso": 0.5
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.96,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "LA PANADERÍA",
+      "texto": "Verás: ella ganaba muy poco en cada venta, pero vendía muchísimo. Es como una panadería que cobra barato: la fila no se acaba nunca.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 4.37,
+          "volumenDb": -7,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "solari_flip",
+          "volumenDb": -9,
+          "clase": "ui",
+          "enProgreso": 0.35
+        },
+        {
+          "nombre": "confeti_pop",
+          "volumenDb": -9,
+          "clase": "ui",
+          "enProgreso": 0.85
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.96,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "titularSugerido": "PROVEEDORES",
+      "texto": "Además buscaba proveedores por todo el país, y así podía vender más barato que todos.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "pagina_voltea",
+          "volumenDb": -8,
+          "clase": "trans",
+          "enSeg": 0.3
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 0.61,
+          "volumenDb": -7,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "clank_metal",
+          "volumenDb": -9,
+          "clase": "metal",
+          "enProgreso": 0.5
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.96,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_18",
+      "titularSugerido": "COMPRAR TAMBIÉN",
+      "texto": "Buffett tenía dos opciones: competir contra ella o comprarle también la nueva tienda. Eligió la segunda.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 4.68,
+          "volumenDb": -7,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "sello_goma",
+          "volumenDb": -8,
+          "clase": "sello",
+          "enSeg": 4.73
+        },
+        {
+          "nombre": "click_ui",
+          "volumenDb": -11,
+          "clase": "ui",
+          "enProgreso": 0.4
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.96,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_19",
+      "titularSugerido": "FIRMÓ A LOS 99",
+      "texto": "Y esta vez sí pidió algo por escrito: a los noventa y nueve años, Rose firmó un acuerdo de no competencia.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 4.68,
+          "volumenDb": -7,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "pluma_firma",
+          "volumenDb": -8,
+          "clase": "ui",
+          "enSeg": 4.73
+        },
+        {
+          "nombre": "confeti_pop",
+          "volumenDb": -10,
+          "clase": "ui",
+          "enProgreso": 0.85
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.96,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_20",
+      "titularSugerido": "NO PARÓ",
+      "texto": "Pero ni así paró. Seguía vendiendo alfombras pasados los cien años, y se jubiló a los ciento tres.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "tictac_reloj",
+          "volumenDb": -12,
+          "clase": "ambiente",
+          "enSeg": 0.4
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 2.8,
+          "volumenDb": -7,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "pagina_voltea",
+          "volumenDb": -9,
+          "clase": "trans",
+          "enProgreso": 0.7
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.96,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_21",
+      "titularSugerido": "NO SE JUBILEN",
+      "texto": "Buffett bromeaba con sus gerentes: no se jubilen, miren lo que le pasó a la señora B.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "pagina_voltea",
+          "volumenDb": -8,
+          "clase": "trans",
+          "enSeg": 0.3
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 1.23,
+          "volumenDb": -7,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "click_ui",
+          "volumenDb": -11,
+          "clase": "ui",
+          "enProgreso": 0.6
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.96,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_22",
+      "titularSugerido": "OSOS GRIZZLY",
+      "texto": "Pero lo gracioso es que Buffett ya lo había escrito antes, en su carta a los accionistas: prefería luchar contra osos grizzly que competir con ella.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.45,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 6.56,
+          "volumenDb": -7,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "leon_rugido",
+          "volumenDb": -7,
+          "clase": "impacto",
+          "enSeg": 6.61
+        },
+        {
+          "nombre": "impacto_suave",
+          "volumenDb": -8,
+          "clase": "impacto",
+          "enProgreso": 0.5
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.96,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_23",
+      "titularSugerido": "YA PUEDES CONTARLO",
+      "texto": "Rose murió en mil novecientos noventa y ocho, a los ciento cuatro años. Entonces, si alguien te dice que ya es tarde, ya puedes contarle esta historia.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.1,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 6.56,
+          "volumenDb": -7,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "cierre_feliz",
+          "volumenDb": -8,
+          "clase": "ui",
+          "enProgreso": 0.92
+        },
+        {
+          "nombre": "confeti_pop",
+          "volumenDb": -10,
+          "clase": "ui",
+          "enProgreso": 0.96
+        }
+      ]
+    }
+  ]
+}

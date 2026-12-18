@@ -1,0 +1,331 @@
+{
+  "voz": {
+    "motor": "qwen3tts",
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal"
+  },
+  "musica": {
+    "pista": "fondo_buzon_v1",
+    "archivo": "libreria/audio/musica/fondo_buzon_v1.wav",
+    "loop": true,
+    "volumenDb": -13,
+    "ducking": {
+      "threshold": 0.12,
+      "ratio": 1.4,
+      "attack": 30,
+      "release": 250
+    },
+    "fadeInSeg": 0.4,
+    "fadeOutSeg": 1.2
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "¿LA DEUDA ES TUYA?",
+      "texto": "Tu papá falleció y hoy llega una carta del banco: debe ocho mil dólares. ¿Te toca pagarlo a ti?",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.30,
+      "duracionMinSeg": 5.0,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "latido_grave", "enSeg": 0.35, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "rasgado_ticket", "enProgreso": 0.38, "volumenDb": -8, "clase": "papel" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.58, "volumenDb": -6, "clase": "bomba" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "TRES COSAS CLAVE",
+      "texto": "La respuesta depende de tres cosas. Pero casi nadie las revisa antes de que empiecen a llamar los cobradores.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 5.8,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "click_ui", "enProgreso": 0.30, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "alerta_ping", "enProgreso": 0.62, "volumenDb": -7, "clase": "ui" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.78, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "EL BUZÓN SE LLENA",
+      "texto": "Cuando alguien muere, el buzón familiar se llena rápido de sobres rojos. Llegan facturas vencidas, tarjetas de crédito y préstamos pendientes por cobrar.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 5.8,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "clank_metal", "enProgreso": 0.25, "volumenDb": -8, "clase": "metal" },
+        { "nombre": "barrido_papel", "enProgreso": 0.48, "volumenDb": -8, "clase": "papel" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.52, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "pagina_voltea", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "PAGA LA HERENCIA",
+      "texto": "Primero, en general lo que debe una persona fallecida se paga con lo que dejó. Su dinero, su casa y sus bienes.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 6.4,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "moneda_cae", "enProgreso": 0.55, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.62, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "impacto_suave", "enProgreso": 0.80, "volumenDb": -8, "clase": "impacto" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "PRIMERO LAS DEUDAS",
+      "texto": "Todo eso forma la herencia. Y en general las deudas salen primero de ahí antes de repartir cualquier parte a la familia.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 6.8,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "sello_goma", "enProgreso": 0.42, "volumenDb": -8, "clase": "sello" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.48, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "barrido_papel", "enProgreso": 0.75, "volumenDb": -9, "clase": "papel" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "¿Y SI NO ALCANZA?",
+      "texto": "Entonces, ¿qué pasa si la herencia no alcanza para cubrir todas las cartas? En general, lo que falta queda sin pagar.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "duracionMinSeg": 6.8,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "tictac_reloj", "enProgreso": 0.32, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.46, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "rasgado_ticket", "enProgreso": 0.78, "volumenDb": -8, "clase": "papel" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "1. SI NO FIRMASTE",
+      "texto": "Cosa número uno: si tú no firmaste ese crédito, en general no es tu deuda. No tienes que pagarla de tu bolsillo.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 6.8,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "click_ui", "enProgreso": 0.22, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.42, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "sello_llenado", "enProgreso": 0.65, "volumenDb": -8, "clase": "sello" },
+        { "nombre": "barrido_papel", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "NO ES AUTOMÁTICO",
+      "texto": "Ser hijo, hermano o familiar cercano no te vuelve deudor automáticamente. Aunque el sobre rojo llegue a tu casa con tono urgente y letras grandes.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 6.6,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "tachon_marcador", "enProgreso": 0.38, "volumenDb": -8, "clase": "papel" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.45, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "barrido_papel", "enProgreso": 0.74, "volumenDb": -8, "clase": "papel" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "2. SI SÍ FIRMASTE",
+      "texto": "Pero ¿y si sí firmaste? Cosa número dos: si fuiste aval o codeudor del préstamo, el banco sí puede cobrártelo a ti.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "duracionMinSeg": 6.8,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "alerta_ping", "enProgreso": 0.20, "volumenDb": -7, "clase": "ui" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.54, "volumenDb": -6, "clase": "bomba" },
+        { "nombre": "sello_goma", "enProgreso": 0.60, "volumenDb": -7, "clase": "sello" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "CUENTAS CONJUNTAS",
+      "texto": "Lo mismo pasa en general con una cuenta o tarjeta conjunta. Pero ser solo usuario autorizado normalmente no te hace responsable.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 6.6,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "click_ui", "enProgreso": 0.30, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.44, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "sello_llenado", "enProgreso": 0.78, "volumenDb": -8, "clase": "sello" },
+        { "nombre": "pagina_voltea", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "3. ACEPTAR HERENCIA",
+      "texto": "Cosa número tres: aceptar la herencia cambia las reglas. Pero los límites dependen mucho del país o del estado donde vivas.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 6.6,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "clank_metal", "enProgreso": 0.32, "volumenDb": -8, "clase": "metal" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.40, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "impacto_suave", "enProgreso": 0.74, "volumenDb": -8, "clase": "impacto" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "MÉXICO: INVENTARIO",
+      "texto": "En México, por ejemplo, según el código civil federal aplicable, toda herencia en general se entiende aceptada a beneficio de inventario.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 6.2,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.22, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "tecla_maquina", "enProgreso": 0.52, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "sello_goma", "enProgreso": 0.78, "volumenDb": -8, "clase": "sello" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "HASTA LO QUE RECIBES",
+      "texto": "Entonces tus bienes personales no se mezclan con los del fallecido. En general respondes solo hasta el valor de lo que recibes.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 6.8,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "click_ui", "enProgreso": 0.26, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "barrido_papel", "enProgreso": 0.46, "volumenDb": -8, "clase": "papel" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.72, "volumenDb": -6, "clase": "bomba" },
+        { "nombre": "sello_llenado", "enProgreso": 0.84, "volumenDb": -8, "clase": "sello" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "EE. UU.: COBRADORES",
+      "texto": "En Estados Unidos, los cobradores pueden contactar al cónyuge o al albacea. Pero las reglas federales prohíben mentirte o presionarte para pagar.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 7.0,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.24, "volumenDb": -6, "clase": "bomba" },
+        { "nombre": "alerta_ping", "enProgreso": 0.48, "volumenDb": -7, "clase": "ui" },
+        { "nombre": "tachon_marcador", "enProgreso": 0.72, "volumenDb": -8, "clase": "papel" },
+        { "nombre": "impacto_suave", "enProgreso": 0.85, "volumenDb": -8, "clase": "impacto" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "PIDE POR ESCRITO",
+      "texto": "Si te llaman allá por una deuda que no firmaste, pide todo por escrito. Y nunca pagues con tu propio dinero.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 6.4,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "tecla_maquina", "enProgreso": 0.30, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.56, "volumenDb": -6, "clase": "bomba" },
+        { "nombre": "sello_goma", "enProgreso": 0.64, "volumenDb": -8, "clase": "sello" },
+        { "nombre": "rasgado_ticket", "enProgreso": 0.82, "volumenDb": -8, "clase": "papel" },
+        { "nombre": "pagina_voltea", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "DEPENDE DE TU PAÍS",
+      "texto": "En Latinoamérica y en estados con bienes gananciales, los plazos cambian. Pero la regla base sigue siendo revisar todo antes de firmar.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.38,
+      "duracionMinSeg": 7.0,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "click_ui", "enProgreso": 0.28, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.45, "volumenDb": -6, "clase": "bomba" },
+        { "nombre": "tictac_reloj", "enProgreso": 0.66, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "sello_llenado", "enProgreso": 0.84, "volumenDb": -8, "clase": "sello" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "titularSugerido": "PASO 1: PIDE LA LISTA",
+      "texto": "Entonces haz esto hoy. Paso uno: pide al banco por escrito la lista de deudas y revisa si tenían seguro de vida.",
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.30,
+      "duracionMinSeg": 6.6,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "click_ui", "enProgreso": 0.25, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.56, "volumenDb": -6, "clase": "bomba" },
+        { "nombre": "tecla_maquina", "enProgreso": 0.70, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "sello_llenado", "enProgreso": 0.86, "volumenDb": -8, "clase": "sello" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_18",
+      "titularSugerido": "PASO 2: NO FIRMES NADA",
+      "texto": "Paso dos: no pagues con tu dinero ni firmes acuerdos por teléfono. Primero confirma si esa obligación realmente te corresponde.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 6.4,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "tachon_marcador", "enProgreso": 0.34, "volumenDb": -8, "clase": "papel" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.46, "volumenDb": -6, "clase": "bomba" },
+        { "nombre": "alerta_ping", "enProgreso": 0.68, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "sello_goma", "enProgreso": 0.84, "volumenDb": -8, "clase": "sello" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_19",
+      "titularSugerido": "PASO 3: CONSULTA ANTES",
+      "texto": "Paso tres: consulta primero con un notario o abogado de tu país antes de aceptar la herencia. Así sabes con claridad si conviene aceptarla o renunciar.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 6.8,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.38, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "sello_llenado", "enProgreso": 0.72, "volumenDb": -8, "clase": "sello" },
+        { "nombre": "pagina_voltea", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_20",
+      "titularSugerido": "DEJA TU LISTA HOY",
+      "texto": "Ahora ya puedes proteger a tu familia dejando una lista con tus deudas y tus cuentas. Comparte este video con alguien que tenga una tarjeta o un préstamo. Contenido informativo, no es asesoría legal.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.45,
+      "duracionMinSeg": 10.5,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "sello_llenado", "enProgreso": 0.34, "volumenDb": -8, "clase": "sello" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.56, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "cierre_feliz", "enProgreso": 0.78, "volumenDb": -8, "clase": "ui" }
+      ]
+    }
+  ]
+}

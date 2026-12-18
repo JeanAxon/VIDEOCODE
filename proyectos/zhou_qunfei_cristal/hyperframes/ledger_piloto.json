@@ -1,0 +1,26 @@
+{
+  "fps": 30,
+  "seams": [
+    {
+      "id": "beat_01->beat_02",
+      "cut": 5.767,
+      "technique": "zoom-isolation push (entra al cristal)",
+      "exit": { "selector": "#el-beat_01", "axis": "z", "dir": 1 },
+      "entry": { "selector": "#el-beat_02", "axis": "z", "dir": 1, "scanRoot": "#el-beat_02" }
+    },
+    {
+      "id": "beat_02->beat_14",
+      "cut": 15.133,
+      "technique": "velocity-matched LEFT (piloto enlace)",
+      "exit": { "selector": "#el-beat_02", "axis": "x", "dir": -1 },
+      "entry": { "selector": "#el-beat_14", "axis": "x", "dir": -1 }
+    },
+    {
+      "id": "beat_14->beat_15",
+      "cut": 23.633,
+      "technique": "zoom-isolation push (pantalla RAZR V3)",
+      "exit": { "selector": "#el-beat_14", "axis": "z", "dir": 1 },
+      "entry": { "selector": "#el-beat_15", "axis": "z", "dir": 1, "scanRoot": "#el-beat_15" }
+    }
+  ]
+}

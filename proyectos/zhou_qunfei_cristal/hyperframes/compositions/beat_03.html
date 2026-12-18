@@ -1,0 +1,337 @@
+<template>
+  <link rel="stylesheet" href="utileria/estilos_editorial.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 720px;
+      height: 1280px;
+      overflow: hidden;
+      background: #0b0e14;
+    }
+    #b03-camara {
+      position: absolute;
+      inset: 0;
+      width: 720px;
+      height: 1280px;
+    }
+    #b03-foto-grado {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      filter: sepia(0.24) saturate(0.96) contrast(1.12) brightness(0.84);
+    }
+    #b03-img {
+      position: absolute;
+      left: 0;
+      top: -480px;
+      width: 100%;
+      height: 1880px;
+      object-fit: cover;
+      object-position: 48.2% 50%;
+      display: block;
+    }
+    #b03-velo-calido {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 48% 50%, rgba(245, 197, 24, 0.14) 0%, transparent 54%),
+        linear-gradient(
+          180deg,
+          rgba(16, 13, 12, 0.82) 0%,
+          rgba(28, 20, 14, 0.34) 24%,
+          rgba(36, 24, 14, 0.16) 48%,
+          rgba(14, 15, 20, 0.64) 74%,
+          rgba(11, 14, 20, 0.92) 89%,
+          rgba(8, 10, 15, 0.97) 100%
+        );
+    }
+    #b03-bruma-oro {
+      position: absolute;
+      left: 80px;
+      top: 400px;
+      width: 560px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 197, 24, 0.24) 0%, rgba(217, 136, 52, 0.08) 52%, transparent 74%);
+      z-index: 6;
+      pointer-events: none;
+    }
+    #b03-anio-wrap {
+      position: absolute;
+      left: 48px;
+      top: 266px;
+      padding: 12px 20px;
+      border-left: 5px solid var(--oro);
+      z-index: 18;
+    }
+    #b03-anio-num {
+      font-family: var(--fuente-mono);
+      font-size: 52px;
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      color: var(--oro);
+    }
+    #b03-anio-etiqueta {
+      margin-top: 4px;
+      font-family: var(--fuente-mono);
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.86);
+    }
+    #b03-prensa {
+      position: absolute;
+      left: 48px;
+      top: 388px;
+      width: 448px;
+      z-index: 19;
+      background: rgba(237, 230, 214, 0.95);
+      border-top: 2px solid rgba(20, 20, 19, 0.55);
+      border-bottom: 2px solid rgba(20, 20, 19, 0.55);
+    }
+    #b03-svg-visor {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none;
+    }
+    #b03-panel-madre {
+      position: absolute;
+      left: 48px;
+      top: 472px;
+      width: 416px;
+      padding: 16px 20px;
+      border-left: 6px solid var(--rojo-alerta);
+      overflow: hidden;
+      z-index: 28;
+    }
+    #b03-madre-titulo {
+      font-family: var(--fuente-mono);
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: #ff776b;
+    }
+    #b03-madre-sub {
+      margin-top: 4px;
+      font-family: var(--fuente-editorial);
+      font-style: italic;
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    #b03-ficha-baja {
+      position: absolute;
+      left: 48px;
+      right: 84px;
+      top: 994px;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 22;
+    }
+    #b03-ficha-izq-top {
+      font-family: var(--fuente-mono);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--oro);
+      letter-spacing: 0.05em;
+    }
+    #b03-ficha-izq-sub {
+      margin-top: 2px;
+      font-family: var(--fuente-editorial);
+      font-style: italic;
+      font-size: 21px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+    #b03-ficha-anio {
+      font-family: var(--fuente-mono);
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--oro);
+    }
+  </style>
+
+  <div id="root" data-composition-id="beat_03" data-width="720" data-height="1280">
+    <div id="b03-clip" class="clip escena escena--oscuro" data-start="0" data-duration="7.2000">
+      <div id="b03-camara" data-layout-allow-overflow>
+        <!-- Capa fondo full-bleed: aldea rural de Hunan ocupando el 100 % del lienzo 720x1280 -->
+        <div id="b03-fondo" class="capa-fondo" data-layout-allow-overflow>
+          <div id="b03-foto-grado">
+            <img id="b03-img" src="assets/fotos/foto_hunan_aldea.jpg" alt="Aldea rural en la provincia de Hunan" />
+          </div>
+        </div>
+        <div id="b03-velo-calido" class="velo-cine"></div>
+        <div class="textura-cine"></div>
+        <div class="marca-agua" style="left: 12px; bottom: 42px;" data-layout-ignore>1970</div>
+
+        <!-- Capa media: bruma cálida + contador de época + tira de prensa + visor óptico sobre la casa rural -->
+        <div id="b03-medio" class="capa-medio" data-layout-allow-overflow>
+          <div id="b03-bruma-oro"></div>
+
+          <div id="b03-anio-wrap" class="panel-vidrio">
+            <div id="b03-anio-num">1965</div>
+            <div id="b03-anio-etiqueta">HUNAN · CHINA</div>
+          </div>
+
+          <div id="b03-prensa" class="tira-prensa">Xiangxiang · Hunan · 1970</div>
+
+          <svg id="b03-svg-visor" width="720" height="1280" viewBox="0 0 720 1280">
+            <!-- Recuadro óptico dorado marcando la casa rural del horizonte -->
+            <rect id="b03-marco-casa" x="288" y="590" width="132" height="96" rx="8" fill="rgba(245, 197, 24, 0.08)" stroke="#F5C518" stroke-width="4" />
+            <path id="b03-esquinas" d="M 280 612 L 280 582 L 310 582 M 398 582 L 428 582 L 428 612 M 428 664 L 428 694 L 398 694 M 310 694 L 280 694 L 280 664" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" />
+            <line id="b03-guia-casa" x1="420" y1="638" x2="466" y2="638" stroke="#F5C518" stroke-width="3.5" stroke-linecap="round" />
+            <circle id="b03-punto-casa" cx="354" cy="638" r="6" fill="#F5C518" />
+            <g id="b03-tag-hogar">
+              <rect x="466" y="611" width="186" height="54" rx="10" fill="rgba(11, 14, 20, 0.9)" stroke="#F5C518" stroke-width="2" />
+              <text x="559" y="645" text-anchor="middle" fill="#F5C518" font-family="JetBrains Mono" font-weight="800" font-size="20">HOGAR RURAL</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Capa frente: panel vidrio sobrio con borde carmesí 5 AÑOS · SIN MADRE -->
+        <div id="b03-frente" class="capa-frente" data-layout-allow-overflow>
+          <div id="b03-panel-madre" class="panel-vidrio">
+            <div id="b03-reflejo-madre" class="reflejo-optico" data-layout-ignore></div>
+            <div id="b03-madre-titulo">5 AÑOS · SIN MADRE</div>
+            <div id="b03-madre-sub">Crecía cuidando cerdos y patos</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interfaz editorial persistente -->
+      <div class="regla-lateral"></div>
+      <div class="cinta-crono">
+        <div class="cinta-crono__anio">1970 · EL ORIGEN</div>
+        <div class="cinta-crono__rail">
+          <div id="b03-cinta-prog" class="cinta-crono__progreso"></div>
+          <div id="b03-cinta-punto" class="cinta-crono__punto"></div>
+        </div>
+      </div>
+
+      <div class="zona-titular">
+        <div class="titular-editorial">
+          ALDEA RURAL EN<br />
+          <span id="b03-hl" class="hl"><span class="cursiva-editorial">Hunan, 1970</span></span>
+        </div>
+      </div>
+
+      <div class="carril-subtitulos" data-layout-ignore><span id="b03-sub" class="carril-subtitulos__texto"></span></div>
+
+      <div id="b03-ficha-baja" class="panel-vidrio">
+        <div>
+          <div id="b03-ficha-izq-top">POBREZA EXTREMA</div>
+          <div id="b03-ficha-izq-sub">Granja familiar · Xiangxiang</div>
+        </div>
+        <div id="b03-ficha-anio">1970</div>
+      </div>
+
+      <div class="pie-archivo" data-layout-ignore>
+        <span>ARCHIVO · XIANGXIANG, HUNAN</span>
+        <span>03 / 21 · EL ORIGEN</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const M = window.MotorCollage;
+      const g = window.gsap;
+      const D = M.datosBeat('beat_03').duracion || 7.2000;
+      const tPobreza = M.tiempoPalabra('beat_03', 'pobreza', 0.92);
+      const tAldea = M.tiempoPalabra('beat_03', 'aldea', 1.92);
+      const tHunan = M.tiempoPalabra('beat_03', 'hunan', 2.86);
+      const tCinco = M.tiempoPalabra('beat_03', 'cinco', 3.94);
+      const tCerdos = M.tiempoPalabra('beat_03', 'cerdos', 6.02);
+
+      const tl = g.timeline({ paused: true });
+
+      // Estado inicial determinista: paisaje cálido de Hunan vivo desde el fotograma 0
+      g.set('#b03-camara', { scale: 1.0, x: 0, y: 0, transformOrigin: '48% 51%' });
+      g.set('#b03-img', { filter: 'blur(0px)' });
+      g.set('#b03-bruma-oro', { opacity: 0.45, scale: 0.92, transformOrigin: '50% 50%' });
+      g.set('#b03-anio-wrap', { opacity: 1, x: 0, y: 0 });
+      g.set('#b03-prensa', { opacity: 0, x: -42, rotation: -1.6, transformOrigin: '50% 50%' });
+      g.set('#b03-panel-madre', { opacity: 0, x: -38, y: 12 });
+      g.set('#b03-marco-casa', { opacity: 0 });
+      g.set('#b03-esquinas', { opacity: 0 });
+      g.set('#b03-punto-casa', { opacity: 0, scale: 0.2, svgOrigin: '354 638' });
+      g.set('#b03-tag-hogar', { opacity: 0, x: 18 });
+      g.set('#b03-ficha-baja', { opacity: 0, y: 26 });
+
+      // Paralaje 2.5D en 3 capas hasta el empalme Z +1 final + cinta cronológica continua
+      M.paralajeCamara(tl, { fondo: '#b03-fondo', medio: '#b03-medio', frente: '#b03-frente' }, D - 0.84, {
+        dx: -20,
+        dy: -8,
+        zoom: 0.075,
+        origen: '48% 51%',
+      });
+      M.animarCinta(tl, 3, 21, D);
+
+      // Respiración cálida de bruma dorada + contador 1965 -> 1970 en esquina superior
+      tl.fromTo('#b03-bruma-oro', { opacity: 0.45, scale: 0.92 }, { opacity: 0.9, scale: 1.12, duration: D - 0.85, ease: 'sine.inOut', immediateRender: false }, 0);
+      M.animarContador(tl, '#b03-anio-num', 1965, 1970, 0.12, 0.78);
+
+      // En "pobreza": entra la tira de prensa editorial Xiangxiang · Hunan · 1970
+      tl.fromTo(
+        '#b03-prensa',
+        { opacity: 0, x: -42, rotation: -1.6 },
+        { opacity: 1, x: 0, rotation: -0.8, duration: 0.36, ease: M.stepEase('power3.out', 0.36, 12), immediateRender: false },
+        Math.max(0.75, tPobreza - 0.06)
+      );
+      M.flotarSuave(tl, '#b03-prensa', tPobreza + 0.38, Math.max(1.5, D - tPobreza - 1.3), { ampY: 5, ampRot: 0.6, rotBase: -0.8, ciclo: 2.6 });
+
+      // En "aldea": aparece la ficha inferior de vidrio documental
+      tl.fromTo(
+        '#b03-ficha-baja',
+        { opacity: 0, y: 26 },
+        { opacity: 1, y: 0, duration: 0.38, ease: M.stepEase('power3.out', 0.38, 12), immediateRender: false },
+        tAldea - 0.08
+      );
+
+      // En "Hunan": barrido dorado editorial en el titular
+      M.resaltar(tl, '#b03-hl', tHunan - 0.16, 0.42);
+
+      // En "cinco años": rack-focus del paisaje + panel vidrio sobrio con borde carmesí
+      M.rackFocus(tl, '#b03-img', tCinco - 0.08, 0, 5.2, 0.55);
+      tl.fromTo(
+        '#b03-panel-madre',
+        { opacity: 0, x: -38, y: 12 },
+        { opacity: 1, x: 0, y: 0, duration: 0.36, ease: M.stepEase('back.out(1.3)', 0.36, 12), immediateRender: false },
+        tCinco - 0.08
+      );
+      M.destelloOptico(tl, '#b03-reflejo-madre', tCinco + 0.14, 0.72);
+      M.golpeImpacto(tl, '#b03-camara', tCinco + 0.04, 5);
+
+      // Hacia "cerdos y patos": recupera el foco sobre el paisaje y traza recuadro óptico dorado en la casa rural
+      const tVisor = Math.min(tCerdos - 0.62, 5.4);
+      M.rackFocus(tl, '#b03-img', tVisor, 5.2, 0, 0.5);
+      tl.fromTo('#b03-panel-madre', { opacity: 1 }, { opacity: 0.48, duration: 0.36, ease: 'power2.out', immediateRender: false }, tVisor);
+      tl.fromTo('#b03-marco-casa', { opacity: 0 }, { opacity: 1, duration: 0.18, immediateRender: false }, tVisor + 0.05);
+      tl.fromTo('#b03-esquinas', { opacity: 0 }, { opacity: 1, duration: 0.18, immediateRender: false }, tVisor + 0.12);
+      M.dibujarTrazo(tl, '#b03-marco-casa', tVisor + 0.06, 0.42, 480);
+      M.dibujarTrazo(tl, '#b03-esquinas', tVisor + 0.16, 0.32, 280);
+      M.dibujarTrazo(tl, '#b03-guia-casa', tVisor + 0.3, 0.2, 70);
+      tl.fromTo('#b03-punto-casa', { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.22, ease: 'back.out(2)', immediateRender: false }, tVisor + 0.22);
+      tl.fromTo('#b03-tag-hogar', { opacity: 0, x: 18 }, { opacity: 1, x: 0, duration: 0.28, ease: M.stepEase('power3.out', 0.28, 12), immediateRender: false }, tVisor + 0.36);
+
+      // Push-in final Z +1 entrando hacia la casa rural del horizonte en los últimos 0.8 s
+      tl.fromTo(
+        '#b03-camara',
+        { scale: 1.0, x: 0, y: 0 },
+        { scale: 1.66, x: 18, y: -34, duration: 0.8, ease: 'power3.in', immediateRender: false },
+        D - 0.82
+      );
+
+      M.montarSubtitulos(tl, '#b03-sub', 'beat_03');
+      window.__timelines = window.__timelines || {};
+      window.__timelines['beat_03'] = tl;
+    })();
+  </script>
+</template>

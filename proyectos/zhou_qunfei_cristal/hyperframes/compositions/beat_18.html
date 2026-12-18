@@ -1,0 +1,371 @@
+<template>
+  <link rel="stylesheet" href="utileria/estilos_editorial.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 720px;
+      height: 1280px;
+      overflow: hidden;
+      background: #0b0e14;
+    }
+    #b18-camara {
+      position: absolute;
+      inset: 0;
+      width: 720px;
+      height: 1280px;
+    }
+    /* Fondo holgado para pull-out Z -1 continuo sin bordes */
+    #b18-fondo {
+      position: absolute;
+      inset: -96px;
+      width: 912px;
+      height: 1472px;
+      z-index: 1;
+      overflow: hidden;
+    }
+    #b18-lens-fondo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 43% 48%;
+      display: block;
+    }
+    #b18-velo-oscuro {
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 14, 22, 0.66);
+      z-index: 2;
+      pointer-events: none;
+    }
+    #b18-brillo-arco-wrap {
+      position: absolute;
+      left: 44px;
+      right: 76px;
+      top: 432px;
+      height: 236px;
+      overflow: hidden;
+      border-radius: 16px;
+      z-index: 10;
+      pointer-events: none;
+    }
+    #b18-visor-arco {
+      position: absolute;
+      inset: 0;
+      z-index: 13;
+      pointer-events: none;
+    }
+    /* Primera mitad: RAZR V3 -> flecha dorada -> iPhone 2007 */
+    #b18-razr-wrap {
+      position: absolute;
+      left: 48px;
+      top: 304px;
+      width: 196px;
+      height: 368px;
+      z-index: 18;
+    }
+    #b18-razr-float {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 12px;
+      border-color: rgba(56, 189, 248, 0.45);
+      overflow: hidden;
+    }
+    #b18-razr-img {
+      height: 274px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.72));
+    }
+    #b18-tag-2003 {
+      width: 100%;
+      text-align: center;
+      padding: 6px 8px;
+      background: rgba(56, 189, 248, 0.22);
+      border: 1px solid rgba(56, 189, 248, 0.65);
+      border-radius: 8px;
+      font-family: var(--fuente-mono);
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    #b18-svg-crono {
+      position: absolute;
+      left: 242px;
+      top: 404px;
+      width: 104px;
+      height: 144px;
+      z-index: 19;
+      pointer-events: none;
+    }
+    #b18-iphone-wrap {
+      position: absolute;
+      left: 330px;
+      top: 274px;
+      width: 314px;
+      height: 416px;
+      z-index: 20;
+    }
+    #b18-iphone-float {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-color: rgba(245, 197, 24, 0.65);
+      background: rgba(14, 18, 28, 0.85);
+    }
+    #b18-iphone-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    #b18-iphone-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 54% 40%;
+    }
+    #b18-badge-iphone {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 12px;
+      text-align: center;
+      background: linear-gradient(135deg, #ffe67a 0%, #f5c518 100%);
+      color: #141413;
+      font-family: var(--fuente-mono);
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      padding: 7px 8px;
+      border-radius: 8px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.48);
+      z-index: 6;
+    }
+    /* Placa monumental que destaca la entrada real LENS 蓝思科技 */
+    #b18-placa-lens {
+      position: absolute;
+      left: 44px;
+      right: 76px;
+      top: 742px;
+      padding: 14px 20px;
+      border-left: 6px solid var(--oro);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 26;
+    }
+    #b18-ficha-baja {
+      position: absolute;
+      left: 44px;
+      right: 76px;
+      top: 994px;
+      padding: 15px 20px;
+      border-top-color: rgba(245, 197, 24, 0.6);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      overflow: hidden;
+      z-index: 26;
+    }
+  </style>
+
+  <div id="root" data-composition-id="beat_18" data-width="720" data-height="1280">
+    <div id="b18-clip" class="clip escena escena--oscuro" data-start="0" data-duration="8.6000">
+      <div id="b18-camara" data-layout-allow-overflow>
+        <!-- Capa fondo full-bleed: entrada real LENS 蓝思科技 (desenfocada -> cristalina en "Lens Technology") -->
+        <div id="b18-fondo" data-layout-allow-overflow>
+          <img id="b18-lens-fondo" src="assets/fotos/foto_lens_tech_entrada.jpg" alt="Entrada monumental de Lens Technology" />
+          <div id="b18-velo-oscuro"></div>
+        </div>
+        <div class="velo-cine"></div>
+        <div class="textura-cine"></div>
+        <div class="marca-agua" style="left: 10px; bottom: 44px;" data-layout-ignore>2007</div>
+
+        <!-- Capa media: revelación del arco LENS + RAZR V3 -> flecha dorada -> iPhone 2007 -->
+        <div id="b18-medio" class="capa-medio" data-layout-allow-overflow>
+          <div id="b18-brillo-arco-wrap">
+            <div id="b18-reflejo-arco" class="reflejo-optico" data-layout-ignore></div>
+          </div>
+
+          <svg id="b18-visor-arco" width="720" height="1280" viewBox="0 0 720 1280">
+            <path id="b18-esquina-si" d="M 52 486 L 52 448 L 94 448" fill="none" stroke="#F5C518" stroke-width="4" stroke-linecap="round" />
+            <path id="b18-esquina-sd" d="M 636 486 L 636 448 L 594 448" fill="none" stroke="#F5C518" stroke-width="4" stroke-linecap="round" />
+            <path id="b18-esquina-ii" d="M 52 630 L 52 668 L 94 668" fill="none" stroke="#38BDF8" stroke-width="4" stroke-linecap="round" />
+            <path id="b18-esquina-id" d="M 636 630 L 636 668 L 594 668" fill="none" stroke="#38BDF8" stroke-width="4" stroke-linecap="round" />
+          </svg>
+
+          <!-- Carrier 2003: RAZR V3 (entra estable/Z -1) -->
+          <div id="b18-razr-wrap">
+            <div id="b18-razr-float" class="panel-vidrio">
+              <img id="b18-razr-img" src="assets/recortes/recorte_razr_v3.png" alt="Motorola RAZR V3" />
+              <div id="b18-tag-2003" data-layout-ignore>2003 · V3</div>
+              <div id="b18-reflejo-razr" class="reflejo-optico" data-layout-ignore></div>
+            </div>
+          </div>
+
+          <!-- Flecha dorada 2003 -> 2007 -->
+          <svg id="b18-svg-crono" width="104" height="144" viewBox="0 0 104 144">
+            <text id="b18-txt-2003" x="52" y="42" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono" font-weight="800" font-size="22">2003</text>
+            <line id="b18-flecha-linea" x1="10" y1="72" x2="84" y2="72" stroke="#F5C518" stroke-width="6" stroke-linecap="round" />
+            <polygon id="b18-flecha-punta" points="98,72 76,58 76,86" fill="#F5C518" />
+            <text id="b18-txt-2007" x="52" y="118" text-anchor="middle" fill="#F5C518" font-family="JetBrains Mono" font-weight="800" font-size="22">2007</text>
+          </svg>
+
+          <!-- Tarjeta brillante: PRIMER IPHONE · 2007 -->
+          <div id="b18-iphone-wrap">
+            <div id="b18-iphone-float" class="tarjeta-foto">
+              <div id="b18-iphone-inner">
+                <img src="assets/fotos/foto_iphone_2007.jpg" alt="Primer iPhone 2007" />
+                <div id="b18-badge-iphone" data-layout-ignore>PRIMER IPHONE · 2007</div>
+                <div id="b18-reflejo-iphone" class="reflejo-optico" data-layout-ignore></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Capa frente: placa sede Lens Technology -->
+        <div id="b18-frente" class="capa-frente" data-layout-allow-overflow>
+          <div id="b18-placa-lens" class="panel-vidrio">
+            <div>
+              <div style="font-family: var(--fuente-titular); font-size: 26px; color: #ffffff; letter-spacing: 0.01em;">LENS 蓝思科技</div>
+              <div style="font-family: var(--fuente-editorial); font-style: italic; font-size: 21px; color: rgba(255,255,255,0.88);">Sede industrial · Hunan, China</div>
+            </div>
+            <div style="font-family: var(--fuente-mono); font-size: 22px; font-weight: 800; color: var(--cian-cristal);">2007</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interfaz editorial persistente -->
+      <div class="regla-lateral"></div>
+      <div class="cinta-crono">
+        <div class="cinta-crono__anio">2003 → 2007 · DESPEGUE</div>
+        <div class="cinta-crono__rail">
+          <div id="b18-cinta-prog" class="cinta-crono__progreso"></div>
+          <div id="b18-cinta-punto" class="cinta-crono__punto"></div>
+        </div>
+      </div>
+
+      <div class="zona-titular">
+        <div class="titular-editorial">
+          NACIÓ <span id="b18-hl" class="hl"><span class="cursiva-editorial">Lens Technology</span></span>
+        </div>
+      </div>
+
+      <div class="carril-subtitulos"><span id="b18-sub" class="carril-subtitulos__texto"></span></div>
+
+      <div id="b18-ficha-baja" class="panel-vidrio">
+        <div>
+          <div style="font-family: var(--fuente-mono); font-size: 20px; font-weight: 800; color: var(--oro);">EL GIGANTE INVISIBLE DEL VIDRIO</div>
+          <div style="font-family: var(--fuente-editorial); font-style: italic; font-size: 21px; color: rgba(255,255,255,0.9);">Del Motorola RAZR al primer iPhone</div>
+        </div>
+        <div id="b18-reflejo-ficha" class="reflejo-optico" data-layout-ignore></div>
+      </div>
+
+      <div class="pie-archivo" data-layout-ignore>
+        <span>LENS TECHNOLOGY · WIKIMEDIA CC BY-SA</span>
+        <span>2003 → 2007</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const M = window.MotorCollage;
+      const g = window.gsap;
+      const D = M.datosBeat('beat_18').duracion || 8.6;
+      const tMotorola = M.tiempoPalabra('beat_18', 'motorola', 1.26);
+      const tSiete = M.tiempoPalabra('beat_18', 'siete', 2.41);
+      const tIphone = M.tiempoPalabra('beat_18', 'iphone', 3.76);
+      const tLens = M.tiempoPalabra('beat_18', 'lens', 5.18);
+      const tGigante = M.tiempoPalabra('beat_18', 'gigante', 6.62);
+      const tVidrio = M.tiempoPalabra('beat_18', 'vidrio', 7.88);
+
+      const tl = g.timeline({ paused: true });
+
+      // Z -1 entry-safe: NADA crece desde pequeño en 0..0.5s (cámara y elementos llegan desde >= 1.0)
+      g.set('#b18-camara', { scale: 1.06, transformOrigin: '50% 48%' });
+      g.set('#b18-lens-fondo', { filter: 'blur(11px)' });
+      g.set('#b18-velo-oscuro', { opacity: 1 });
+      g.set('#b18-razr-wrap', { opacity: 1, scale: 1.03, x: 0, y: 0, transformOrigin: '50% 0%' });
+      g.set('#b18-txt-2003', { opacity: 0, y: -8 });
+      g.set('#b18-flecha-punta', { opacity: 0 });
+      g.set('#b18-txt-2007', { opacity: 0, y: 10 });
+      g.set('#b18-iphone-wrap', { opacity: 0, x: 56, rotation: 2.5, scale: 1.0, transformOrigin: '50% 0%' });
+      g.set('#b18-placa-lens', { opacity: 0, y: 26 });
+      g.set('#b18-ficha-baja', { opacity: 0, y: 26 });
+
+      // Pull-out continuo Z -1 en 3 capas (zoom negativo) + asentamiento de cámara + cinta
+      M.animarCinta(tl, 18, 21, D);
+      M.paralajeCamara(tl, { fondo: '#b18-fondo', medio: '#b18-medio', frente: '#b18-frente' }, D, { dx: -22, dy: -8, zoom: -0.045, origen: '50% 48%' });
+      tl.fromTo('#b18-camara', { scale: 1.06 }, { scale: 1.0, duration: 0.72, ease: 'power2.out', immediateRender: false }, 0);
+      tl.fromTo('#b18-razr-wrap', { scale: 1.03 }, { scale: 1.0, duration: 0.56, ease: 'power2.out', immediateRender: false }, 0.02);
+      M.flotarSuave(tl, '#b18-razr-float', 0.2, D - 0.4, { ampY: 9, ampRot: 1.3, rotBase: -1, ciclo: 2.2 });
+      M.destelloOptico(tl, '#b18-reflejo-razr', 0.48, 0.72);
+
+      // En "Motorola": pulso de foco y aparición del año 2003
+      tl.fromTo('#b18-razr-wrap', { y: 0 }, { y: -12, duration: 0.34, ease: M.stepEase('power2.out', 0.34, 12), immediateRender: false }, tMotorola - 0.08);
+      tl.fromTo('#b18-txt-2003', { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: 0.24, ease: M.stepEase('power2.out', 0.24, 12), immediateRender: false }, tMotorola);
+
+      // En "dos mil siete": flecha dorada 2003 -> 2007
+      M.dibujarTrazo(tl, '#b18-flecha-linea', tSiete - 0.14, 0.34, 100);
+      tl.fromTo('#b18-flecha-punta', { opacity: 0 }, { opacity: 1, duration: 0.08, immediateRender: false }, tSiete + 0.18);
+      tl.fromTo('#b18-txt-2007', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.26, ease: M.stepEase('power2.out', 0.26, 12), immediateRender: false }, tSiete + 0.16);
+
+      // En "conquistó el primer iPhone": RAZR cede paso, entra tarjeta brillante del iPhone 2007 + destello óptico
+      const tConquisto = Math.min(tIphone - 0.55, tSiete + 0.35);
+      tl.fromTo('#b18-razr-wrap', { opacity: 1, x: 0, scale: 1.0 }, { opacity: 0.62, x: -12, scale: 0.94, duration: 0.38, ease: 'power2.out', immediateRender: false }, tConquisto);
+      tl.fromTo(
+        '#b18-iphone-wrap',
+        { opacity: 0, x: 56, rotation: 2.5 },
+        { opacity: 1, x: 0, rotation: 0.8, duration: 0.42, ease: M.stepEase('back.out(1.2)', 0.42, 12), immediateRender: false },
+        tConquisto + 0.04
+      );
+      M.destelloOptico(tl, '#b18-reflejo-iphone', tIphone - 0.14, 0.78);
+      M.golpeImpacto(tl, '#b18-iphone-wrap', tIphone - 0.02, 7);
+      M.flotarSuave(tl, '#b18-iphone-float', tConquisto + 0.48, Math.max(1.2, D - tConquisto - 0.65), { ampY: 10, ampRot: 1.2, rotBase: 0.8, ciclo: 2.1 });
+
+      // En "Lens Technology": tarjetas se repliegan ordenadamente arriba (< y=420) revelando nítida la entrada real LENS 蓝思科技!
+      const tRevela = tLens - 0.22;
+      M.rackFocus(tl, '#b18-lens-fondo', tRevela, 11, 0, 0.72);
+      tl.fromTo('#b18-velo-oscuro', { opacity: 1 }, { opacity: 0.22, duration: 0.68, ease: 'power2.out', immediateRender: false }, tRevela);
+      tl.fromTo('#b18-svg-crono', { opacity: 1 }, { opacity: 0, duration: 0.26, immediateRender: false }, tRevela);
+      tl.fromTo(
+        '#b18-razr-wrap',
+        { y: -12, x: -12, scale: 0.94, opacity: 0.62 },
+        { y: -74, x: -16, scale: 0.46, opacity: 0.46, duration: 0.5, ease: M.stepEase('power3.out', 0.5, 12), immediateRender: false },
+        tRevela
+      );
+      tl.fromTo(
+        '#b18-iphone-wrap',
+        { y: 0, x: 0, scale: 1.0, opacity: 1 },
+        { y: -48, x: 56, scale: 0.44, opacity: 0.5, duration: 0.5, ease: M.stepEase('power3.out', 0.5, 12), immediateRender: false },
+        tRevela
+      );
+      M.resaltar(tl, '#b18-hl', tLens - 0.08, 0.44);
+      M.dibujarTrazo(tl, '#b18-esquina-si', tLens + 0.1, 0.28, 100);
+      M.dibujarTrazo(tl, '#b18-esquina-sd', tLens + 0.14, 0.28, 100);
+      M.dibujarTrazo(tl, '#b18-esquina-ii', tLens + 0.18, 0.28, 100);
+      M.dibujarTrazo(tl, '#b18-esquina-id', tLens + 0.22, 0.28, 100);
+      M.destelloOptico(tl, '#b18-reflejo-arco', tLens + 0.24, 0.75);
+      tl.fromTo('#b18-placa-lens', { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.36, ease: M.stepEase('power3.out', 0.36, 12), immediateRender: false }, tLens + 0.18);
+
+      // En "Lens Technology / gigante invisible": ficha inferior .panel-vidrio visible >= 2.8s antes de D + destello en "vidrio"
+      const tFicha = Math.min(D - 2.9, tLens + 0.42);
+      tl.fromTo('#b18-ficha-baja', { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.36, ease: M.stepEase('power3.out', 0.36, 12), immediateRender: false }, tFicha);
+      M.destelloOptico(tl, '#b18-reflejo-ficha', Math.min(D - 1.5, tGigante - 0.1), 0.72);
+      M.destelloOptico(tl, '#b18-reflejo-arco', Math.min(D - 0.9, tVidrio - 0.3), 0.7);
+
+      M.montarSubtitulos(tl, '#b18-sub', 'beat_18');
+      window.__timelines = window.__timelines || {};
+      window.__timelines['beat_18'] = tl;
+    })();
+  </script>
+</template>

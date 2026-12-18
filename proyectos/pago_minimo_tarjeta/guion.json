@@ -1,0 +1,346 @@
+{
+  "voz": {
+    "motor": "qwen3tts",
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "velocidadVoz": 1.11
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -12,
+    "ducking": {
+      "threshold": 0.04,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.3,
+    "fadeOutSeg": 0.6
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "EL PAGO MÍNIMO",
+      "texto": "Si pagas solo el mínimo de tu tarjeta, el banco no celebra tu pago, pero sí celebra que vas a tardar años en salir.",
+      "pausaPreSeg": 0.04,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "latido_grave", "enSeg": 0.02, "volumenDb": -6, "clase": "impacto" },
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.78, "volumenDb": -6, "clase": "bomba" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "NO ES IR AL DÍA",
+      "texto": "Ese monto chiquito te da alivio en el momento. Pero en realidad es como correr en una cinta que avanza hacia atrás.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.68, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "succion_vacio", "enProgreso": 0.76, "volumenDb": -9, "clase": "impacto" },
+        { "nombre": "barrido_papel", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "TRES CIFRAS CLAVE",
+      "texto": "En tu estado de cuenta hay tres cifras clave, y la tercera es la única que el banco esconde en letra pequeña.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "click_ui", "enProgreso": 0.30, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "clank_metal", "enProgreso": 0.56, "volumenDb": -8, "clase": "impacto" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.60, "volumenDb": -6, "clase": "bomba" },
+        { "nombre": "alerta_ping", "enProgreso": 0.95, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "PARA QUÉ SIRVE",
+      "texto": "El pago mínimo evita la multa por retraso, pero casi nunca está diseñado para terminar tu deuda.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "sello_goma", "enProgreso": 0.38, "volumenDb": -8, "clase": "impacto" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.52, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "EJEMPLO: MIL DÓLARES",
+      "texto": "Mira un ejemplo simple. Imagina una deuda de mil dólares con una tasa del treinta y seis por ciento anual, es decir, tres por ciento al mes.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.24, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "tecla_maquina", "enProgreso": 0.48, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "moneda_cae", "enProgreso": 0.72, "volumenDb": -9, "clase": "acento" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "ADÓNDE VA TU PAGO",
+      "texto": "Ese mes el interés solo ya son treinta dólares. Si pagas un mínimo de cuarenta, treinta se esfuman en intereses y solo diez bajan tu deuda.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "moneda_cae", "enProgreso": 0.26, "volumenDb": -9, "clase": "acento" },
+        { "nombre": "vapor_silbido", "enProgreso": 0.54, "volumenDb": -11, "clase": "movimiento" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.76, "volumenDb": -6, "clase": "bomba" },
+        { "nombre": "impacto_suave", "enProgreso": 0.80, "volumenDb": -8, "clase": "impacto" },
+        { "nombre": "barrido_papel", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "INTERÉS SOBRE INTERÉS",
+      "texto": "El mes siguiente te cobran interés otra vez sobre lo que quedó, pero esta vez una compra puede costarte más del doble.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "odometro_rodar", "enProgreso": 0.32, "volumenDb": -9, "clase": "movimiento" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.80, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "glitch_error", "enProgreso": 0.84, "volumenDb": -8, "clase": "impacto" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "SI SIGUES COMPRANDO",
+      "texto": "Y si mientras pagas el mínimo sigues pasando la tarjeta en el súper o la gasolina, la deuda crece más rápido de lo que pagas.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "rasgado_ticket", "enProgreso": 0.30, "volumenDb": -9, "clase": "movimiento" },
+        { "nombre": "alerta_ping", "enProgreso": 0.56, "volumenDb": -8, "clase": "acento" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.70, "volumenDb": -6, "clase": "bomba" },
+        { "nombre": "succion_vacio", "enProgreso": 0.95, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "USO DE TU LÍNEA",
+      "texto": "Pero los intereses no son el único problema. Cuando mantienes tu tarjeta casi al tope, tu puntaje de crédito baja aunque pagues puntual.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "solari_flip", "enProgreso": 0.36, "volumenDb": -9, "clase": "movimiento" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.66, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "glitch_error", "enProgreso": 0.72, "volumenDb": -8, "clase": "impacto" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "CRÉDITOS MÁS CAROS",
+      "texto": "Meses después pides un préstamo para un auto o una casa, y el banco te cobra una tasa más alta por parecer saturado.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "moneda_cae", "enProgreso": 0.34, "volumenDb": -9, "clase": "acento" },
+        { "nombre": "sello_goma", "enProgreso": 0.68, "volumenDb": -8, "clase": "impacto" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.82, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "barrido_papel", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "MESES SIN INTERESES",
+      "texto": "Sin embargo, en muchos bancos, si caes en el mínimo pierdes los meses sin intereses y todo empieza a cobrar tasa normal.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "rasgado_ticket", "enProgreso": 0.40, "volumenDb": -8, "clase": "impacto" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.48, "volumenDb": -6, "clase": "bomba" },
+        { "nombre": "alerta_ping", "enProgreso": 0.74, "volumenDb": -8, "clase": "acento" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "LA TRAMPA DEL ALIVIO",
+      "texto": "El pago mínimo se siente como un respiro hoy, pero es una factura gigante mañana. Dime la verdad... ¿quién en tu casa paga solo el mínimo?",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.40,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "tictac_reloj", "enProgreso": 0.54, "volumenDb": -11, "clase": "movimiento" },
+        { "nombre": "alerta_ping", "enProgreso": 0.74, "volumenDb": -9, "clase": "acento" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.86, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "EL BOTÓN CORRECTO",
+      "texto": "Ahora mira el nombre exacto del botón que debes elegir en la app de tu banco según tu país.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "click_ui", "enProgreso": 0.28, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.44, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "solari_flip", "enProgreso": 0.68, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.82, "volumenDb": -9, "clase": "acento" },
+        { "nombre": "barrido_papel", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "MÉXICO: SIN INTERESES",
+      "texto": "En México ignora el pago mínimo y busca siempre la línea que dice pago para no generar intereses. Ahí el interés que pagas es cero.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "tachon_marcador", "enProgreso": 0.24, "volumenDb": -8, "clase": "acento" },
+        { "nombre": "click_ui", "enProgreso": 0.56, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.82, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "cierre_feliz", "enProgreso": 0.88, "volumenDb": -9, "clase": "acento" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "EE. UU.: STATEMENT BALANCE",
+      "texto": "En Estados Unidos no elijas minimum payment. Selecciona statement balance cada mes; así mantienes tu credit score alto y cero intereses de APR.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "tachon_marcador", "enProgreso": 0.24, "volumenDb": -8, "clase": "acento" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.44, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "click_ui", "enProgreso": 0.50, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "sello_llenado", "enProgreso": 0.64, "volumenDb": -9, "clase": "impacto" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.76, "volumenDb": -9, "clase": "acento" },
+        { "nombre": "barrido_papel", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "LATAM: PAGO DE CONTADO",
+      "texto": "En Colombia, Perú, Ecuador y el resto de Latinoamérica busca pago total del periodo o pago de contado antes de tu fecha límite.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "click_ui", "enProgreso": 0.30, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "sello_llenado", "enProgreso": 0.54, "volumenDb": -8, "clase": "impacto" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.68, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.76, "volumenDb": -9, "clase": "acento" },
+        { "nombre": "tictac_reloj", "enProgreso": 0.84, "volumenDb": -10, "clase": "movimiento" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "titularSugerido": "LA CIFRA 3 ESCONDIDA",
+      "texto": "Y aquí está la cifra tres que casi nadie lee: el cuadro final de tu estado de cuenta que te muestra cuántos años tardarías pagando solo el mínimo.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "click_ui", "enProgreso": 0.22, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "llave_abrir", "enProgreso": 0.36, "volumenDb": -6, "clase": "impacto" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.42, "volumenDb": -5, "clase": "bomba" },
+        { "nombre": "pagina_voltea", "enProgreso": 0.58, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "odometro_rodar", "enProgreso": 0.74, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "alerta_ping", "enProgreso": 0.86, "volumenDb": -8, "clase": "acento" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_18",
+      "titularSugerido": "SALIR DE LA CINTA",
+      "texto": "Para romper el ciclo haz tres cosas: deja de usar esa tarjeta, paga siempre arriba del mínimo y abona cada extra directo al capital.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "click_ui", "enProgreso": 0.28, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "sello_llenado", "enProgreso": 0.48, "volumenDb": -8, "clase": "impacto" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.78, "volumenDb": -6, "clase": "bomba" },
+        { "nombre": "confeti_pop", "enProgreso": 0.84, "volumenDb": -8, "clase": "acento" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.88, "volumenDb": -8, "clase": "acento" },
+        { "nombre": "barrido_papel", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_19",
+      "titularSugerido": "¿Y SI NO TE ALCANZA?",
+      "texto": "¿Y si este mes no llegas al total? No te atrases, pero llama al banco y pide un plan de pagos fijos con tasa menor.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "alerta_ping", "enProgreso": 0.30, "volumenDb": -9, "clase": "acento" },
+        { "nombre": "click_ui", "enProgreso": 0.52, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.74, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "sello_llenado", "enProgreso": 0.78, "volumenDb": -8, "clase": "impacto" },
+        { "nombre": "cierre_feliz", "enProgreso": 0.88, "volumenDb": -9, "clase": "acento" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_20",
+      "titularSugerido": "USA LA TARJETA BIEN",
+      "texto": "La tarjeta de crédito no es dinero extra: es una herramienta de pago. Si la liquidas cada mes, el que gana eres tú.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "encaje_pvc", "enProgreso": 0.32, "volumenDb": -9, "clase": "movimiento" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.52, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.74, "volumenDb": -8, "clase": "acento" },
+        { "nombre": "cierre_feliz", "enProgreso": 0.86, "volumenDb": -8, "clase": "acento" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_21",
+      "titularSugerido": "REGLA DE ORO",
+      "texto": "Antes de pasar la tarjeta hazte una sola pregunta: ¿si hoy tuviera que pagar esto en efectivo de mi cuenta, me alcanzaría?",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.40,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.68, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "sello_goma", "enProgreso": 0.74, "volumenDb": -8, "clase": "impacto" },
+        { "nombre": "barrido_papel", "enProgreso": 0.95, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_22",
+      "titularSugerido": "ROMPE EL MÍNIMO",
+      "texto": "El mínimo te compra paz por treinta días y estrés por tres años. Guarda estos pasos y ya puedes romper la trampa. Dime: ¿tarjeta o efectivo?",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.32, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "cierre_feliz", "enProgreso": 0.66, "volumenDb": -8, "clase": "acento" },
+        { "nombre": "tictac_reloj", "enProgreso": 0.95, "volumenDb": -11, "clase": "trans" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,309 @@
+{
+  "voz": {
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "idioma": "es",
+    "perfil": "narrador_principal"
+  },
+  "musica": {
+    "archivo": "libreria/audio/musica/fondo_aval_v1.wav",
+    "loop": true,
+    "volumenDb": -12,
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45,
+    "ducking": {
+      "threshold": 0.04,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    }
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "texto": "Si firmas de aval por un familiar, el banco no te ve como respaldo, pero sí como el que paga primero.",
+      "pausaPreSeg": 0.10,
+      "pausaPostSeg": 0.30,
+      "sfx": [
+        { "nombre": "latido_grave.wav", "enSeg": 0.02, "volumenDb": -6 },
+        { "nombre": "pop_titulo.wav", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "bomba_riser_hit.wav", "enProgreso": 0.80, "volumenDb": -6 },
+        { "nombre": "whoosh_entrada.wav", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "texto": "Te dicen que es solo un requisito, que nunca te molestarán. Pero en el papel, esa deuda ya es cien por ciento tuya.",
+      "pausaPreSeg": 0.10,
+      "pausaPostSeg": 0.30,
+      "sfx": [
+        { "nombre": "pop_titulo.wav", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "sello_goma.wav", "enProgreso": 0.74, "volumenDb": -8 },
+        { "nombre": "bomba_riser_hit.wav", "enProgreso": 0.78, "volumenDb": -7 },
+        { "nombre": "barrido_papel.wav", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "texto": "Antes de firmar hay tres candados que casi nadie revisa, y el tercero es el que rompe más familias.",
+      "pausaPreSeg": 0.10,
+      "pausaPostSeg": 0.30,
+      "sfx": [
+        { "nombre": "pop_titulo.wav", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "clank_metal.wav", "enProgreso": 0.60, "volumenDb": -8 },
+        { "nombre": "bomba_riser_hit.wav", "enProgreso": 0.64, "volumenDb": -6 },
+        { "nombre": "alerta_ping.wav", "enProgreso": 0.95, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "texto": "Casi todos creen que si el deudor deja de pagar, el banco primero le quita sus cosas a él. Falso.",
+      "pausaPreSeg": 0.10,
+      "pausaPostSeg": 0.30,
+      "sfx": [
+        { "nombre": "pop_titulo.wav", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "tachon_marcador.wav", "enProgreso": 0.74, "volumenDb": -7 },
+        { "nombre": "bomba_riser_hit.wav", "enProgreso": 0.82, "volumenDb": -6 },
+        { "nombre": "whoosh_corto.wav", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "texto": "En la mayoría de contratos firmas como obligado solidario. Por eso pueden cobrarte a ti primero, sin buscar al otro.",
+      "pausaPreSeg": 0.10,
+      "pausaPostSeg": 0.30,
+      "sfx": [
+        { "nombre": "pop_titulo.wav", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "bomba_riser_hit.wav", "enProgreso": 0.36, "volumenDb": -7 },
+        { "nombre": "sello_goma.wav", "enProgreso": 0.40, "volumenDb": -8 },
+        { "nombre": "whoosh_entrada.wav", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "texto": "¿Por qué te buscan primero a ti? Simple: porque tú sí tienes sueldo fijo, cuenta activa o bienes a tu nombre.",
+      "pausaPreSeg": 0.10,
+      "pausaPostSeg": 0.30,
+      "sfx": [
+        { "nombre": "pop_titulo.wav", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "moneda_cae.wav", "enProgreso": 0.42, "volumenDb": -9 },
+        { "nombre": "bomba_riser_hit.wav", "enProgreso": 0.62, "volumenDb": -7 },
+        { "nombre": "barrido_papel.wav", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "texto": "Y aquí está lo duro: muchas veces ni te avisan cuando se atrasó un mes. Te enteras ya con intereses encima.",
+      "pausaPreSeg": 0.10,
+      "pausaPostSeg": 0.30,
+      "sfx": [
+        { "nombre": "pop_titulo.wav", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "pagina_voltea.wav", "enProgreso": 0.30, "volumenDb": -9 },
+        { "nombre": "odometro_rodar.wav", "enProgreso": 0.55, "volumenDb": -9 },
+        { "nombre": "bomba_riser_hit.wav", "enProgreso": 0.64, "volumenDb": -7 },
+        { "nombre": "whoosh_corto.wav", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "texto": "Si no cubres la cuota, pueden embargar cuentas o salarios según la ley, pero pagar la deuda no es lo peor.",
+      "pausaPreSeg": 0.10,
+      "pausaPostSeg": 0.30,
+      "sfx": [
+        { "nombre": "pop_titulo.wav", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "sello_goma.wav", "enProgreso": 0.38, "volumenDb": -7 },
+        { "nombre": "clank_metal.wav", "enProgreso": 0.52, "volumenDb": -8 },
+        { "nombre": "bomba_riser_hit.wav", "enProgreso": 0.82, "volumenDb": -6 },
+        { "nombre": "succion_vacio.wav", "enProgreso": 0.95, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "texto": "Lo peor es silencioso: cada día que tu familiar se atrasa, tu historial de crédito cae como si el moroso fueras tú.",
+      "pausaPreSeg": 0.10,
+      "pausaPostSeg": 0.30,
+      "sfx": [
+        { "nombre": "pop_titulo.wav", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "solari_flip.wav", "enProgreso": 0.36, "volumenDb": -9 },
+        { "nombre": "glitch_error.wav", "enProgreso": 0.68, "volumenDb": -8 },
+        { "nombre": "bomba_riser_hit.wav", "enProgreso": 0.78, "volumenDb": -7 },
+        { "nombre": "whoosh_entrada.wav", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "texto": "Meses después vas al banco a pedir un préstamo para tu casa o auto, y la pantalla responde crédito rechazado.",
+      "pausaPreSeg": 0.10,
+      "pausaPostSeg": 0.30,
+      "sfx": [
+        { "nombre": "pop_titulo.wav", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "tecla_maquina.wav", "enProgreso": 0.32, "volumenDb": -10 },
+        { "nombre": "glitch_error.wav", "enProgreso": 0.74, "volumenDb": -8 },
+        { "nombre": "bomba_riser_hit.wav", "enProgreso": 0.82, "volumenDb": -6 },
+        { "nombre": "barrido_papel.wav", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "texto": "Aunque tu familiar pague puntual, esa deuda cuenta como tuya para el banco y reduce cuánto dinero pueden prestarte.",
+      "pausaPreSeg": 0.10,
+      "pausaPostSeg": 0.30,
+      "sfx": [
+        { "nombre": "pop_titulo.wav", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "impacto_suave.wav", "enProgreso": 0.34, "volumenDb": -8 },
+        { "nombre": "bomba_riser_hit.wav", "enProgreso": 0.66, "volumenDb": -7 },
+        { "nombre": "succion_vacio.wav", "enProgreso": 0.74, "volumenDb": -9 },
+        { "nombre": "whoosh_corto.wav", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "texto": "Al final no pierdes solo dinero, pierdes a un hermano. Dime la verdad: ¿quién en tu familia dice sí por pena?",
+      "pausaPreSeg": 0.10,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo.wav", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "tictac_reloj.wav", "enProgreso": 0.54, "volumenDb": -11 },
+        { "nombre": "alerta_ping.wav", "enProgreso": 0.74, "volumenDb": -9 },
+        { "nombre": "bomba_riser_hit.wav", "enProgreso": 0.86, "volumenDb": -7 },
+        { "nombre": "whoosh_entrada.wav", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "texto": "Ahora mira cómo funciona esta trampa en tu país, porque el nombre cambia, pero la soga es casi la misma.",
+      "pausaPreSeg": 0.10,
+      "pausaPostSeg": 0.30,
+      "sfx": [
+        { "nombre": "pop_titulo.wav", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "click_ui.wav", "enProgreso": 0.26, "volumenDb": -10 },
+        { "nombre": "bomba_riser_hit.wav", "enProgreso": 0.44, "volumenDb": -7 },
+        { "nombre": "solari_flip.wav", "enProgreso": 0.66, "volumenDb": -8 },
+        { "nombre": "clank_metal.wav", "enProgreso": 0.82, "volumenDb": -9 },
+        { "nombre": "barrido_papel.wav", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "texto": "En México revisa si dice aval u obligado solidario, porque si firmas pagaré cualquier retraso pega directo a tu Buró.",
+      "pausaPreSeg": 0.10,
+      "pausaPostSeg": 0.30,
+      "sfx": [
+        { "nombre": "pop_titulo.wav", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "pagina_voltea.wav", "enProgreso": 0.28, "volumenDb": -9 },
+        { "nombre": "sello_goma.wav", "enProgreso": 0.56, "volumenDb": -8 },
+        { "nombre": "bomba_riser_hit.wav", "enProgreso": 0.82, "volumenDb": -7 },
+        { "nombre": "alerta_ping.wav", "enProgreso": 0.86, "volumenDb": -8 },
+        { "nombre": "whoosh_corto.wav", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "texto": "En Estados Unidos eres cosigner y el banco reporta la deuda a tu historial desde el día uno y puede demandarte.",
+      "pausaPreSeg": 0.10,
+      "pausaPostSeg": 0.30,
+      "sfx": [
+        { "nombre": "pop_titulo.wav", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "tecla_maquina.wav", "enProgreso": 0.26, "volumenDb": -10 },
+        { "nombre": "bomba_riser_hit.wav", "enProgreso": 0.48, "volumenDb": -7 },
+        { "nombre": "glitch_error.wav", "enProgreso": 0.54, "volumenDb": -8 },
+        { "nombre": "impacto_suave.wav", "enProgreso": 0.78, "volumenDb": -8 },
+        { "nombre": "barrido_papel.wav", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "texto": "En Latinoamérica se llama fiador o codeudor, pero cuidado si renuncias al beneficio de excusión porque te deja sin escudo.",
+      "pausaPreSeg": 0.10,
+      "pausaPostSeg": 0.30,
+      "sfx": [
+        { "nombre": "pop_titulo.wav", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "pagina_voltea.wav", "enProgreso": 0.28, "volumenDb": -9 },
+        { "nombre": "bomba_riser_hit.wav", "enProgreso": 0.56, "volumenDb": -7 },
+        { "nombre": "hielo_crujir.wav", "enProgreso": 0.62, "volumenDb": -8 },
+        { "nombre": "rasgado_ticket.wav", "enProgreso": 0.80, "volumenDb": -8 },
+        { "nombre": "whoosh_entrada.wav", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "texto": "Entonces antes de firmar, nunca aceptes un monto que no puedas pagar hoy y exige acceso para ver cada pago.",
+      "pausaPreSeg": 0.10,
+      "pausaPostSeg": 0.30,
+      "sfx": [
+        { "nombre": "pop_titulo.wav", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "click_ui.wav", "enProgreso": 0.26, "volumenDb": -9 },
+        { "nombre": "sello_llenado.wav", "enProgreso": 0.44, "volumenDb": -8 },
+        { "nombre": "bomba_riser_hit.wav", "enProgreso": 0.70, "volumenDb": -6 },
+        { "nombre": "anillo_tintineo.wav", "enProgreso": 0.76, "volumenDb": -8 },
+        { "nombre": "confeti_pop.wav", "enProgreso": 0.86, "volumenDb": -8 },
+        { "nombre": "whoosh_corto.wav", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_18",
+      "texto": "Y el candado tres que casi nadie pide es revisar si liberan al aval tras varios pagos o pedir garantía aparte.",
+      "pausaPreSeg": 0.10,
+      "pausaPostSeg": 0.30,
+      "sfx": [
+        { "nombre": "pop_titulo.wav", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "llave_abrir.wav", "enProgreso": 0.42, "volumenDb": -6 },
+        { "nombre": "bomba_riser_hit.wav", "enProgreso": 0.48, "volumenDb": -5 },
+        { "nombre": "confeti_pop.wav", "enProgreso": 0.54, "volumenDb": -8 },
+        { "nombre": "anillo_tintineo.wav", "enProgreso": 0.70, "volumenDb": -8 },
+        { "nombre": "cierre_feliz.wav", "enProgreso": 0.86, "volumenDb": -8 },
+        { "nombre": "barrido_papel.wav", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_19",
+      "texto": "Y si ya firmaste, no puedes borrarte llamando al banco porque la única salida es que el titular refinancie o liquide.",
+      "pausaPreSeg": 0.10,
+      "pausaPostSeg": 0.30,
+      "sfx": [
+        { "nombre": "pop_titulo.wav", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "tachon_marcador.wav", "enProgreso": 0.30, "volumenDb": -8 },
+        { "nombre": "click_ui.wav", "enProgreso": 0.54, "volumenDb": -10 },
+        { "nombre": "bomba_riser_hit.wav", "enProgreso": 0.76, "volumenDb": -7 },
+        { "nombre": "sello_llenado.wav", "enProgreso": 0.80, "volumenDb": -8 },
+        { "nombre": "cierre_feliz.wav", "enProgreso": 0.88, "volumenDb": -9 },
+        { "nombre": "whoosh_entrada.wav", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_20",
+      "texto": "Si decides ayudar, exige seguro de vida y desempleo en el crédito, y guarda copia firmada de todo.",
+      "pausaPreSeg": 0.10,
+      "pausaPostSeg": 0.30,
+      "sfx": [
+        { "nombre": "pop_titulo.wav", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "bomba_riser_hit.wav", "enProgreso": 0.48, "volumenDb": -7 },
+        { "nombre": "sello_goma.wav", "enProgreso": 0.68, "volumenDb": -8 },
+        { "nombre": "whoosh_corto.wav", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_21",
+      "texto": "¿Cómo dices no sin pelear? Usa esta frase: te quiero mucho, pero tengo la política de nunca mezclar crédito con familia.",
+      "pausaPreSeg": 0.10,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo.wav", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "bomba_riser_hit.wav", "enProgreso": 0.62, "volumenDb": -7 },
+        { "nombre": "barrido_papel.wav", "enProgreso": 0.95, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_22",
+      "texto": "Un no incómodo dura minutos pero una mala firma dura años. Ya puedes guardar estos candados y dime, ¿firmarías de aval?",
+      "pausaPreSeg": 0.10,
+      "pausaPostSeg": 0.30,
+      "sfx": [
+        { "nombre": "pop_titulo.wav", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "cierre_feliz.wav", "enProgreso": 0.66, "volumenDb": -8 },
+        { "nombre": "tictac_reloj.wav", "enProgreso": 0.95, "volumenDb": -11 }
+      ]
+    }
+  ]
+}

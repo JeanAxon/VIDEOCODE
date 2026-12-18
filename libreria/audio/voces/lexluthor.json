@@ -1,0 +1,24 @@
+{
+  "calidad": 100.0,
+  "archivo": "lexluthor.wav",
+  "original": "lexluthor.mp4",
+  "texto_referencia": "La Polis me pertenece. Mi tecnología la construyó, mis ideas le dan vida, y dos tercios de su población trabaja para mí a sabiendas o no. Aún usted debe admitir que es todo un modelo de eficiencia.",
+  "procesado_en": "2026-12-08T23:22:18.396652+00:00",
+  "parametros": {
+    "version": "2.0",
+    "frecuencia_salida": 24000,
+    "paso_alto_hz": 70.0,
+    "duracion_objetivo_s": 12.0,
+    "lufs_objetivo": -20.0,
+    "pico_maximo_db": -3.0,
+    "reduccion_ruido": true,
+    "variante": "ft_denoise_medio"
+  },
+  "salida": {
+    "duracion_segundos": 11.95,
+    "lufs_db": -20.0,
+    "pico_db": -4.71
+  },
+  "similitud_hablante_ecapa_vs_original": 0.956,
+  "advertencias": []
+}

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=720, height=1280, initial-scale=1.0" />
+  <title>La abuela que le abrió una tienda rival a Buffett — HyperFrames</title>
+  <link rel="stylesheet" href="utileria/estilos_base.css" />
+  <script src="utileria/vendor/gsap.min.js"></script>
+  <script src="utileria/anclas.js"></script>
+  <script src="utileria/personajes.js"></script>
+  <script src="utileria/escenas.js"></script>
+  <script src="utileria/componentes.js"></script>
+</head>
+<body style="margin: 0; background: #f3a868;">
+  <div
+    id="root"
+    data-composition-id="main"
+    data-start="0"
+    data-duration="149.866666"
+    data-width="720"
+    data-height="1280"
+  >
+    <div id="beat_01" data-composition-id="beat_01" data-composition-src="compositions/beat_01.html" data-start="0.000000" data-duration="3.900000" data-track-index="1" data-track-kind="graphics" data-width="720" data-height="1280"></div>
+    <div id="beat_12" data-composition-id="beat_12" data-composition-src="compositions/beat_12.html" data-start="74.500000" data-duration="6.233333" data-track-index="1" data-track-kind="graphics" data-width="720" data-height="1280"></div>
+    <audio id="audio-mezcla" class="clip" src="assets/mezcla.wav" data-start="0" data-duration="149.866666" data-track-index="2" data-volume="1"></audio>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    window.__timelines["main"] = gsap.timeline({ paused: true });
+  </script>
+</body>
+</html>

@@ -1,0 +1,314 @@
+<template>
+  <link rel="stylesheet" href="utileria/estilos_editorial.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 720px;
+      height: 1280px;
+      overflow: hidden;
+      background: #0b0e14;
+    }
+    #b11-camara {
+      position: absolute;
+      inset: 0;
+      width: 720px;
+      height: 1280px;
+    }
+    #b11-foto-wrap {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    #b11-foto {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 45% 40%;
+      filter: saturate(0.65) brightness(0.56) contrast(1.12);
+      display: block;
+    }
+    #b11-halo-oro {
+      position: absolute;
+      right: -20px;
+      top: 310px;
+      width: 440px;
+      height: 440px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 197, 24, 0.34) 0%, rgba(56, 189, 248, 0.14) 48%, transparent 74%);
+      z-index: 8;
+      pointer-events: none;
+    }
+    #b11-conectores-svg {
+      position: absolute;
+      inset: 0;
+      width: 720px;
+      height: 1280px;
+      z-index: 15;
+      pointer-events: none;
+    }
+    .b11-peldano {
+      position: absolute;
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      overflow: hidden;
+      z-index: 18;
+    }
+    .b11-num {
+      font-family: var(--fuente-mono);
+      font-size: 22px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 7px;
+      line-height: 1;
+    }
+    .b11-cargo {
+      font-family: var(--fuente-titular);
+      font-size: 23px;
+      letter-spacing: 0.01em;
+      line-height: 1.08;
+    }
+    #b11-paso1 {
+      left: 48px;
+      top: 664px;
+      width: 286px;
+      border-left: 5px solid rgba(255, 255, 255, 0.38);
+    }
+    #b11-paso2 {
+      left: 68px;
+      top: 514px;
+      width: 312px;
+      border-left: 5px solid var(--cian-cristal);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+    #b11-paso3 {
+      left: 48px;
+      top: 322px;
+      width: 368px;
+      background: linear-gradient(135deg, #ffe066 0%, #f5c518 100%);
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 22px 48px rgba(245, 197, 24, 0.42);
+      color: #141413;
+      padding: 18px 20px;
+      z-index: 22;
+    }
+    #b11-retrato-wrap {
+      position: absolute;
+      right: -12px;
+      top: 336px;
+      width: 344px;
+      height: 506px;
+      z-index: 26;
+    }
+    #b11-retrato {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 28px 46px rgba(0, 0, 0, 0.78));
+      display: block;
+    }
+    #b11-badge-ascenso {
+      position: absolute;
+      right: 76px;
+      top: 266px;
+      padding: 9px 16px;
+      background: rgba(11, 14, 20, 0.88);
+      border: 1.5px solid var(--oro);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--fuente-mono);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--oro);
+      z-index: 28;
+    }
+    #b11-lower {
+      position: absolute;
+      left: 48px;
+      right: 84px;
+      top: 994px;
+      padding: 15px 20px;
+      border-left: 6px solid var(--oro);
+      border-radius: 0 14px 14px 0;
+      z-index: 30;
+    }
+    #b11-hl-rol {
+      display: inline-block;
+      margin-top: 6px;
+      font-family: var(--fuente-mono);
+      font-size: 20px;
+      font-weight: 800;
+      padding: 2px 10px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="beat_11" data-width="720" data-height="1280">
+    <div id="b11-clip" class="clip escena escena--oscuro" data-start="0" data-duration="6.4667">
+      <div id="b11-camara" data-layout-allow-overflow>
+        <div id="b11-fondo" class="capa-fondo" data-layout-allow-overflow>
+          <div id="b11-foto-wrap">
+            <img id="b11-foto" src="assets/fotos/foto_fabrica_shenzhen.jpg" alt="Planta industrial en Shenzhen" />
+          </div>
+          <div class="velo-cine"></div>
+          <div class="textura-cine"></div>
+          <div id="b11-halo-oro"></div>
+          <div class="marca-agua" style="left: 10px; bottom: 38px; font-size: 192px;" data-layout-ignore>LÍDER</div>
+        </div>
+
+        <div id="b11-medio" class="capa-medio" data-layout-allow-overflow>
+          <!-- Conectores SVG ascendentes directos entre los 3 peldaños de vidrio -->
+          <svg id="b11-conectores-svg" width="720" height="1280" viewBox="0 0 720 1280">
+            <path id="b11-subida1" d="M 118 662 L 118 594" fill="none" stroke="#38BDF8" stroke-width="5" stroke-linecap="round" />
+            <polygon id="b11-punta1" points="118,582 108,599 128,599" fill="#38BDF8" />
+            <path id="b11-subida2" d="M 118 512 L 118 424" fill="none" stroke="#F5C518" stroke-width="6" stroke-linecap="round" />
+            <polygon id="b11-punta2" points="118,410 107,429 129,429" fill="#F5C518" />
+          </svg>
+
+          <!-- Peldaño 01: OBRERA -->
+          <div id="b11-paso1" class="b11-peldano panel-vidrio">
+            <span class="b11-num" style="background: rgba(255,255,255,0.16); color: #e2e8f0;">01</span>
+            <span class="b11-cargo" style="color: #e2e8f0;">OBRERA</span>
+          </div>
+
+          <!-- Peldaño 02: JEFA -->
+          <div id="b11-paso2" class="b11-peldano panel-vidrio">
+            <span class="b11-num" style="background: var(--cian-cristal); color: #0b0e14;">02</span>
+            <span class="b11-cargo" style="color: #ffffff;">JEFA</span>
+            <div id="b11-reflejo-p2" class="reflejo-optico" data-layout-ignore></div>
+          </div>
+
+          <!-- Peldaño 03: DIRECTORA DE PLANTA en oro #F5C518 -->
+          <div id="b11-paso3" class="b11-peldano">
+            <span class="b11-num" style="background: #141413; color: var(--oro);">03</span>
+            <span class="b11-cargo" style="color: #141413;">DIRECTORA DE PLANTA</span>
+            <div id="b11-reflejo-p3" class="reflejo-optico" data-layout-ignore></div>
+          </div>
+        </div>
+
+        <div id="b11-frente" class="capa-frente" data-layout-allow-overflow>
+          <div id="b11-badge-ascenso">
+            <svg width="20" height="20" viewBox="0 0 24 24">
+              <path d="M 12 4 L 20 13 H 15 V 20 H 9 V 13 H 4 Z" fill="#F5C518" />
+            </svg>
+            <span>ASCENSO</span>
+          </div>
+
+          <div id="b11-retrato-wrap">
+            <img id="b11-retrato" src="assets/recortes/recorte_zhou_retrato.png" alt="Zhou Qunfei" />
+          </div>
+        </div>
+      </div>
+
+      <div class="regla-lateral"></div>
+      <div class="cinta-crono">
+        <div class="cinta-crono__anio">11 · AUTORIDAD</div>
+        <div class="cinta-crono__rail">
+          <div id="b11-cinta-prog" class="cinta-crono__progreso"></div>
+          <div id="b11-cinta-punto" class="cinta-crono__punto"></div>
+        </div>
+      </div>
+
+      <div class="zona-titular">
+        <div class="titular-editorial">
+          SUBIÓ A <span id="b11-hl" class="hl"><span class="cursiva-editorial">directora</span></span>
+        </div>
+      </div>
+
+      <div class="carril-subtitulos"><span id="b11-sub" class="carril-subtitulos__texto"></span></div>
+
+      <!-- Lower-third inferior en y=994 llenando el tercio bajo -->
+      <div id="b11-lower" class="panel-vidrio">
+        <div style="font-family: var(--fuente-titular); font-size: 27px; color: #ffffff; letter-spacing: 0.01em;">ZHOU QUNFEI</div>
+        <div id="b11-hl-rol" class="hl">DE LA LÍNEA A LA DIRECCIÓN</div>
+      </div>
+
+      <div class="pie-archivo" data-layout-ignore>
+        <span>SHENZHEN · ASCENSO INMEDIATO</span>
+        <span>AL MANDO DE LA PLANTA</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const M = window.MotorCollage;
+      const g = window.gsap;
+      const D = M.datosBeat('beat_11').duracion || 6.4667;
+      const tDespidio = M.tiempoPalabra('beat_11', 'despidio', 1.14);
+      const tImpactado = M.tiempoPalabra('beat_11', 'impactado', 2.46);
+      const tAscendio = M.tiempoPalabra('beat_11', 'ascendio', 3.84);
+      const tDirigir = M.tiempoPalabra('beat_11', 'dirigir', 4.90);
+      const tPlanta = M.tiempoPalabra('beat_11', 'planta', 5.72);
+
+      const tl = g.timeline({ paused: true });
+
+      // Entrada ascendente Y -1 coherente con la salida de beat_10
+      g.set('#b11-paso1', { opacity: 1, y: 26 });
+      g.set('#b11-paso2', { opacity: 0, y: 30, x: -24 });
+      g.set('#b11-paso3', { opacity: 0, y: 34, scale: 0.9, transformOrigin: '50% 50%' });
+      g.set(['#b11-punta1', '#b11-punta2'], { opacity: 0 });
+      g.set('#b11-badge-ascenso', { opacity: 0, y: 24 });
+      g.set('#b11-retrato-wrap', { opacity: 1, y: 44 });
+      g.set('#b11-halo-oro', { opacity: 0.28, scale: 0.78, transformOrigin: '50% 50%' });
+      g.set('#b11-lower', { opacity: 0, y: 26 });
+
+      M.animarCinta(tl, 11, 21, D);
+      M.paralajeCamara(tl, { fondo: '#b11-fondo', medio: '#b11-medio', frente: '#b11-frente' }, D, {
+        dx: -20,
+        dy: -16,
+        zoom: 0.08,
+        origen: '52% 46%',
+      });
+
+      // Elevación inicial inmediata + flotación suave 2.5D en el retrato de Zhou
+      tl.fromTo('#b11-paso1', { y: 26 }, { y: 0, duration: 0.42, ease: M.stepEase('power3.out', 0.42, 12), immediateRender: false }, 0.04);
+      tl.fromTo('#b11-retrato-wrap', { y: 44 }, { y: 0, duration: 0.5, ease: 'expo.out', immediateRender: false }, 0.04);
+      M.flotarSuave(tl, '#b11-retrato-wrap', 0.58, Math.max(1.5, D - 0.65), { ampY: 10, ampRot: 1.1, rotBase: 0, ciclo: 2.3 });
+
+      // En "no la despidió": entra el lower-third inferior + primer rack-focus progresivo en la planta
+      tl.fromTo('#b11-lower', { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.36, ease: M.stepEase('power3.out', 0.36, 12), immediateRender: false }, Math.max(0.85, tDespidio - 0.14));
+      M.rackFocus(tl, '#b11-foto-wrap', Math.max(0.9, tDespidio - 0.06), 0, 3.5, 0.7);
+
+      // En "impactado": peldaño 02 JEFA asciende iluminado en cian + crece el aura dorada
+      M.dibujarTrazo(tl, '#b11-subida1', tImpactado - 0.14, 0.28, 120);
+      tl.fromTo('#b11-punta1', { opacity: 0 }, { opacity: 1, duration: 0.06, immediateRender: false }, tImpactado + 0.12);
+      tl.fromTo('#b11-paso2', { opacity: 0, y: 30, x: -24 }, { opacity: 1, y: 0, x: 0, duration: 0.34, ease: M.stepEase('back.out(1.4)', 0.34, 12), immediateRender: false }, tImpactado - 0.02);
+      M.destelloOptico(tl, '#b11-reflejo-p2', tImpactado + 0.24, 0.65);
+      tl.fromTo('#b11-halo-oro', { opacity: 0.28, scale: 0.78 }, { opacity: 0.72, scale: 1.0, duration: 0.55, ease: 'power2.out', immediateRender: false }, tImpactado);
+
+      // En "ascendió": badge ASCENSO + conector dorado hacia el peldaño 3 + profundiza rack-focus
+      M.dibujarTrazo(tl, '#b11-subida2', tAscendio - 0.12, 0.3, 140);
+      tl.fromTo('#b11-punta2', { opacity: 0 }, { opacity: 1, duration: 0.06, immediateRender: false }, tAscendio + 0.16);
+      tl.fromTo('#b11-badge-ascenso', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.32, ease: M.stepEase('back.out(1.5)', 0.32, 12), immediateRender: false }, tAscendio - 0.04);
+      M.rackFocus(tl, '#b11-foto-wrap', tAscendio, 3.5, 6.5, 0.65);
+
+      // Peldaño 03 DIRECTORA DE PLANTA entra en oro #F5C518 con impacto (visible >= 1.85s, cero line_unread)
+      const tP3 = Math.min(D - 2.0, tAscendio + 0.38);
+      tl.fromTo(
+        '#b11-paso3',
+        { opacity: 0, y: 34, scale: 0.9 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.36, ease: M.stepEase('back.out(1.6)', 0.36, 12), immediateRender: false },
+        tP3
+      );
+      M.golpeImpacto(tl, '#b11-camara', tP3 + 0.24, 7);
+      M.destelloOptico(tl, '#b11-reflejo-p3', tP3 + 0.3, 0.72);
+      M.resaltar(tl, '#b11-hl', Math.min(D - 1.7, tDirigir - 0.18), 0.42);
+
+      // En "dirigir toda la planta": barrido oro en el lower-third + segundo brillo óptico y pulso de aura
+      M.resaltar(tl, '#b11-hl-rol', Math.min(D - 1.45, tDirigir + 0.12), 0.42);
+      tl.fromTo('#b11-halo-oro', { opacity: 0.72, scale: 1.0 }, { opacity: 1.0, scale: 1.18, duration: 0.55, ease: 'power2.out', immediateRender: false }, Math.min(D - 0.95, tPlanta - 0.22));
+      M.destelloOptico(tl, '#b11-reflejo-p3', Math.min(D - 0.9, tPlanta - 0.16), 0.72);
+
+      M.montarSubtitulos(tl, '#b11-sub', 'beat_11');
+      window.__timelines = window.__timelines || {};
+      window.__timelines['beat_11'] = tl;
+    })();
+  </script>
+</template>

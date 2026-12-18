@@ -1,0 +1,370 @@
+<template>
+  <link rel="stylesheet" href="utileria/estilos_base.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      color: var(--color-texto);
+      font-family: var(--fuente-cuerpo);
+      overflow: hidden;
+    }
+
+    .b12-escena {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Escena calle de barrio de noche */
+    .b12-calle-caja {
+      position: relative;
+      width: 100%;
+      height: 222px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #070B19 0%, #111D35 70%, #1E293B 100%);
+      border: 2.5px solid var(--color-institucional);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .b12-poste-wrap {
+      position: absolute;
+      left: 20px;
+      top: 10px;
+      width: 120px;
+      height: 185px;
+    }
+
+    .b12-grifo-wrap {
+      position: absolute;
+      left: 162px;
+      top: 44px;
+      width: 136px;
+      height: 125px;
+    }
+
+    .b12-grifo-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .b12-bache-wrap {
+      position: absolute;
+      left: 145px;
+      bottom: 8px;
+      width: 180px;
+      height: 52px;
+    }
+
+    .b12-cartel-prevencion {
+      position: absolute;
+      right: 16px;
+      top: 18px;
+      width: 224px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(127, 29, 29, 0.94);
+      border: 3px solid var(--color-alerta);
+      text-align: center;
+      font-family: var(--fuente-titular);
+      font-weight: 900;
+      font-size: 26px;
+      line-height: 1.08;
+      color: var(--color-texto);
+      text-transform: uppercase;
+      box-shadow: 0 10px 24px rgba(2, 6, 23, 0.6);
+    }
+
+    .b12-barrio-etiq {
+      position: absolute;
+      right: 16px;
+      bottom: 14px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 2px solid var(--color-ecuador);
+      font-family: var(--fuente-mono);
+      font-weight: 800;
+      font-size: 24px;
+      color: var(--color-ecuador);
+      text-transform: uppercase;
+    }
+
+    /* Bloque medio: Carondelet tachada -> redirigida a Alcalde + Minimapa urbano */
+    .b12-redireccion {
+      width: 100%;
+      flex: 1;
+      min-height: 196px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 2px solid rgba(56, 189, 248, 0.45);
+      position: relative;
+    }
+
+    .b12-carondelet-col {
+      width: 166px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .b12-carondelet-caja {
+      width: 158px;
+      height: 92px;
+      border-radius: 12px;
+      background: #0F172A;
+      border: 2px solid #475569;
+      padding: 6px;
+      position: relative;
+    }
+
+    .b12-carondelet-caja svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .b12-chip-carondelet {
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: #1E293B;
+      border: 2px solid #64748B;
+      font-family: var(--fuente-mono);
+      font-weight: 800;
+      font-size: 24px;
+      color: var(--color-texto);
+      text-transform: uppercase;
+    }
+
+    .b12-flecha-tachada {
+      position: absolute;
+      inset: -4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .b12-flecha-redir {
+      width: 68px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .b12-alcalde-col {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 8px;
+    }
+
+    .b12-alcalde-svg {
+      width: 120px;
+      height: 176px;
+      flex-shrink: 0;
+    }
+
+    .b12-alcalde-svg svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .b12-minimapa {
+      width: 136px;
+      height: 146px;
+      border-radius: 12px;
+      background: #0B1120;
+      border: 2px solid var(--color-institucional);
+      padding: 6px;
+      flex-shrink: 0;
+    }
+
+    /* Sello principal 6. TU ALCALDE */
+    .b12-sello-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .b12-sello-grande {
+      width: 100%;
+      padding: 10px 20px;
+      font-size: 42px;
+      line-height: 1.05;
+    }
+  </style>
+
+  <div id="root" data-composition-id="beat_12" data-width="720" data-height="1280">
+    <div class="fondo-tema tema-cargos"></div>
+    <div class="vineta"></div>
+
+    <div class="zona-segura-v2">
+      <div id="b12-hud" style="width: 100%;"></div>
+
+      <div id="b12-escena" class="b12-escena clip" data-start="0" data-duration="10.000000">
+        <!-- 1. Calle de barrio de noche -->
+        <div id="b12-calle-caja" class="b12-calle-caja">
+          <!-- Poste que se apaga -->
+          <div id="b12-poste" class="b12-poste-wrap">
+            <svg viewBox="0 0 120 185" fill="none">
+              <polygon id="b12-poste-haz" points="62,36 16,178 112,178" fill="rgba(250, 204, 21, 0.36)" />
+              <rect x="26" y="16" width="12" height="164" rx="4" fill="#64748B" />
+              <path d="M32 22 H68" stroke="#94A3B8" stroke-width="8" stroke-linecap="round" />
+              <circle id="b12-poste-foco" cx="64" cy="28" r="10" fill="#FACC15" />
+            </svg>
+          </div>
+
+          <!-- Grifo seco -->
+          <div id="b12-grifo-wrap" class="b12-grifo-wrap"></div>
+
+          <!-- Asfalto y Bache -->
+          <div id="b12-bache-wrap" class="b12-bache-wrap">
+            <svg viewBox="0 0 180 52" fill="none">
+              <rect x="0" y="16" width="180" height="36" rx="8" fill="#0F172A" />
+              <ellipse cx="90" cy="30" rx="52" ry="14" fill="#450A0A" stroke="#EF4444" stroke-width="3.5" />
+            </svg>
+          </div>
+
+          <!-- Cartel SIN PREVENCIÓN -->
+          <div id="b12-cartel" class="b12-cartel-prevencion">SIN PREVENCIÓN</div>
+          <div id="b12-barrio-etiq" class="b12-barrio-etiq">OSCURO · BACHES</div>
+        </div>
+
+        <!-- 2. Flecha desde Carondelet TACHADA -> redirigida a Alcalde + Minimapa urbano -->
+        <div id="b12-redireccion" class="b12-redireccion">
+          <div class="b12-carondelet-col">
+            <div id="b12-carondelet-caja" class="b12-carondelet-caja">
+              <div id="b12-carondelet-svg" style="width: 100%; height: 100%;"></div>
+              <div id="b12-tachon" class="b12-flecha-tachada">
+                <svg viewBox="0 0 160 100" width="150" height="90" fill="none">
+                  <path d="M22 18 L138 82 M138 18 L22 82" stroke="#EF4444" stroke-width="11" stroke-linecap="round" />
+                </svg>
+              </div>
+            </div>
+            <div class="b12-chip-carondelet">CARONDELET</div>
+          </div>
+
+          <div id="b12-flecha-redir" class="b12-flecha-redir">
+            <svg viewBox="0 0 68 60" fill="none">
+              <path d="M6 30 H52 M38 14 L56 30 L38 46" stroke="#FACC15" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+
+          <div id="b12-alcalde-col" class="b12-alcalde-col">
+            <div id="b12-alcalde-svg" class="b12-alcalde-svg"></div>
+            <div id="b12-minimapa" class="b12-minimapa">
+              <svg viewBox="0 0 120 130" fill="none" width="100%" height="100%">
+                <rect x="6" y="6" width="46" height="48" rx="6" fill="#1E293B" />
+                <rect x="64" y="6" width="50" height="48" rx="6" fill="#1E293B" />
+                <rect x="6" y="66" width="56" height="58" rx="6" fill="#1E293B" />
+                <rect x="74" y="66" width="40" height="58" rx="6" fill="#1E293B" />
+                <path d="M0 60 H120 M58 0 V130" stroke="#38BDF8" stroke-width="4" stroke-opacity="0.55" />
+                <circle id="b12-pin-a" cx="30" cy="30" r="8" fill="#EF4444" stroke="#F8FAFC" stroke-width="2" />
+                <circle id="b12-pin-b" cx="90" cy="34" r="8" fill="#FACC15" stroke="#0F172A" stroke-width="2" />
+                <circle id="b12-pin-c" cx="42" cy="94" r="8" fill="#EF4444" stroke="#F8FAFC" stroke-width="2" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Sello 6. TU ALCALDE -->
+        <div class="b12-sello-wrap">
+          <div id="b12-sello" class="sello-impacto amarillo b12-sello-grande">6. TU ALCALDE</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="b12-subtitulos" class="zona-subtitulos clip" data-start="0" data-duration="10.000000"></div>
+  </div>
+
+  <script src="utileria/anclas.js"></script>
+  <script src="utileria/personajes.js"></script>
+  <script src="utileria/escenas.js"></script>
+  <script src="utileria/componentes.js"></script>
+  <script>
+    (function () {
+      const U = window.UtilEditorial;
+      const ancla = (window.ANCLAS && window.ANCLAS['beat_12']) || {};
+      const D = U.obtenerDuracionBeat('beat_12', ancla.duracion || 10.0);
+      const tAlerta = (ancla.sfx && ancla.sfx[0] && typeof ancla.sfx[0].t === 'number') ? ancla.sfx[0].t : 0.8;
+      const tImpacto = (ancla.sfx && ancla.sfx[1] && typeof ancla.sfx[1].t === 'number') ? ancla.sfx[1].t : 4.1;
+
+      const tl = gsap.timeline({ paused: true });
+
+      document.getElementById('b12-grifo-wrap').innerHTML = window.ESCENAS.grifoSeco();
+      document.getElementById('b12-carondelet-svg').innerHTML = window.ESCENAS.fachadaCarondelet();
+      document.getElementById('b12-alcalde-svg').innerHTML = window.PERSONAJES.alcalde();
+
+      // HUD CARGO 6/10 y Subtítulos sincronizados
+      U.hudCargos(tl, '#b12-hud', 6, 0);
+      U.subtitulos(tl, '#b12-subtitulos', 'beat_12');
+
+      // Transición de entrada (barrido-color, distinta a B11) — Frame 0 muestra calle + cartel
+      U.transicionEntrada(tl, '#b12-escena', 'barrido-color', 0);
+
+      // Estado inicial inmediato (frame 0 limpio)
+      gsap.set('#b12-tachon', { opacity: 0, scale: 1.6 });
+      gsap.set('#b12-flecha-redir', { opacity: 0.25, x: -16 });
+      gsap.set('#b12-alcalde-col', { opacity: 0.45, scale: 0.94 });
+      gsap.set('#b12-sello', { opacity: 0, scale: 1.8, rotation: -6 });
+
+      // 0.8s (alerta_ping): Poste de luz parpadea y se apaga; gota del grifo se seca; bache pulsa
+      tl.to('#b12-poste-haz', { opacity: 0.08, duration: 0.12 }, tAlerta);
+      tl.to('#b12-poste-haz', { opacity: 0.35, duration: 0.1 }, tAlerta + 0.14);
+      tl.to('#b12-poste-haz', { opacity: 0, duration: 0.22 }, tAlerta + 0.26);
+      tl.to('#b12-poste-foco', { fill: '#334155', duration: 0.22 }, tAlerta + 0.26);
+      tl.to('#b12-grifo-wrap .gota', { y: 18, opacity: 0, scale: 0.5, duration: 0.65, ease: 'power2.in' }, tAlerta + 0.4);
+      tl.fromTo('#b12-cartel', { scale: 1 }, { scale: 1.06, duration: 0.25, ease: 'back.out(1.6)' }, tAlerta + 1.1);
+      tl.to('#b12-cartel', { scale: 1, duration: 0.25, ease: 'power2.out' }, tAlerta + 1.45);
+
+      // 4.1s (impacto_suave): Se tacha Carondelet, se redirige al Alcalde y cae sello "6. TU ALCALDE"
+      U.golpe(tl, '#b12-escena', tImpacto, 10);
+      tl.fromTo('#b12-tachon', { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.28, ease: 'back.out(1.7)' }, tImpacto);
+      tl.to('#b12-carondelet-caja', { borderColor: '#EF4444', opacity: 0.65, duration: 0.28 }, tImpacto);
+      tl.fromTo('#b12-flecha-redir', { opacity: 0.25, x: -16 }, { opacity: 1, x: 0, duration: 0.32, ease: 'back.out(1.6)' }, tImpacto + 0.18);
+      tl.fromTo('#b12-alcalde-col', { opacity: 0.45, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.36, ease: 'back.out(1.5)' }, tImpacto + 0.22);
+
+      U.animarSelloImpacto(tl, '#b12-sello', tImpacto + 0.1, -2);
+
+      // Movimiento continuo en minimapa y cámara hasta el cierre
+      tl.to('#b12-pin-a', { scale: 1.35, duration: 0.6, ease: 'sine.inOut' }, tImpacto + 0.6);
+      tl.to('#b12-pin-a', { scale: 1, duration: 0.6, ease: 'sine.inOut' }, tImpacto + 1.2);
+      tl.to('#b12-pin-b', { scale: 1.35, duration: 0.6, ease: 'sine.inOut' }, tImpacto + 1.4);
+      tl.to('#b12-pin-b', { scale: 1, duration: 0.6, ease: 'sine.inOut' }, tImpacto + 2.0);
+      tl.to('#b12-alcalde-svg .prop', { y: -5, duration: 1.1, ease: 'sine.inOut' }, tImpacto + 1.8);
+      tl.to('#b12-alcalde-svg .prop', { y: 0, duration: 1.1, ease: 'sine.inOut' }, tImpacto + 3.0);
+
+      U.empujeCamara(tl, '#b12-calle-caja', 0, tImpacto - 0.1, 1, 1.05, '40% 50%');
+      U.empujeCamara(tl, '#b12-redireccion', tImpacto + 0.3, D - 0.35, 1, 1.04, '75% 50%');
+
+      // Transición de salida (deslizar-izq)
+      const tSalida = Math.max(0.6, D - 0.32);
+      U.transicionSalida(tl, '#b12-escena', 'deslizar-izq', tSalida);
+      tl.to('#b12-hud', { opacity: 0, duration: 0.24, ease: 'power2.in' }, tSalida);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['beat_12'] = tl;
+    })();
+  </script>
+</template>

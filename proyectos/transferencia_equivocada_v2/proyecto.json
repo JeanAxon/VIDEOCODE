@@ -1,0 +1,32 @@
+{
+  "id": "transferencia_equivocada_v2",
+  "titulo": "Los bancos SÍ pueden devolverte una transferencia equivocada (si activas esto en 24 horas)",
+  "fps": 30,
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "beats": [
+    { "id": "beat_01", "titulo": "¿SE PIERDE TU TRANSFERENCIA?", "duracion": 5.2, "archivo": "beats/beat_01.js" },
+    { "id": "beat_02", "titulo": "OPERACIÓN YA ACREDITADA", "duracion": 6.8, "archivo": "beats/beat_02.js" },
+    { "id": "beat_03", "titulo": "EL BUZÓN DE OTRO EDIFICIO", "duracion": 7.6, "archivo": "beats/beat_03.js" },
+    { "id": "beat_04", "titulo": "SOLO ÉL TIENE LA LLAVE", "duracion": 7.0, "archivo": "beats/beat_04.js" },
+    { "id": "beat_05", "titulo": "PROHIBIDO METER LA MANO", "duracion": 7.0, "archivo": "beats/beat_05.js" },
+    { "id": "beat_06", "titulo": "EL ERROR QUE CIERRA TODO", "duracion": 7.4, "archivo": "beats/beat_06.js" },
+    { "id": "beat_07", "titulo": "NO ES SUERTE, ES DELITO", "duracion": 7.4, "archivo": "beats/beat_07.js" },
+    { "id": "beat_08", "titulo": "TUS RECIBOS NO ESPERAN", "duracion": 7.0, "archivo": "beats/beat_08.js" },
+    { "id": "beat_09", "titulo": "EL PROTOCOLO QUE NO SE ACTIVA", "duracion": 7.4, "archivo": "beats/beat_09.js" },
+    { "id": "beat_10", "titulo": "CUENTA FANTASMA VS. REAL", "duracion": 7.6, "archivo": "beats/beat_10.js" },
+    { "id": "beat_11", "titulo": "PAUSA: COMPÁRTELO", "duracion": 8.0, "archivo": "beats/beat_11.js" },
+    { "id": "beat_12", "titulo": "UN DÍGITO ENFRÍA EL RASTRO", "duracion": 8.0, "archivo": "beats/beat_12.js" },
+    { "id": "beat_13", "titulo": "RESCATE EN 24 HORAS", "duracion": 6.2, "archivo": "beats/beat_13.js" },
+    { "id": "beat_14", "titulo": "1. GUARDA LA EVIDENCIA", "duracion": 7.6, "archivo": "beats/beat_14.js" },
+    { "id": "beat_15", "titulo": "2. FOLIO HOY + 3. ESCRITO", "duracion": 7.4, "archivo": "beats/beat_15.js" },
+    { "id": "beat_16", "titulo": "4. ESCALA SEGÚN TU PAÍS", "duracion": 7.4, "archivo": "beats/beat_16.js" },
+    { "id": "beat_17", "titulo": "DIEZ SEGUNDOS QUE TE SALVAN", "duracion": 7.6, "archivo": "beats/beat_17.js" },
+    { "id": "beat_18", "titulo": "ESCUDO 1: VERIFICA EL NOMBRE", "duracion": 6.8, "archivo": "beats/beat_18.js" },
+    { "id": "beat_19", "titulo": "ESCUDO 2: PRUEBA DEL DÓLAR", "duracion": 7.4, "archivo": "beats/beat_19.js" },
+    { "id": "beat_20", "titulo": "ESCUDO 3: CONTACTOS Y QR", "duracion": 6.8, "archivo": "beats/beat_20.js" },
+    { "id": "beat_21", "titulo": "GUARDA Y DECIDE", "duracion": 8.0, "archivo": "beats/beat_21.js" }
+  ]
+}

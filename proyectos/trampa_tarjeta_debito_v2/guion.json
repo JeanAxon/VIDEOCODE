@@ -1,0 +1,185 @@
+{
+  "voz": {
+    "motor": "qwen3tts",
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_v2.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_v2.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_v2"
+  },
+  "musica": {
+    "pista": "fondo_tension_v1",
+    "archivo": "libreria/audio/musica/fondo_tension_v1.wav",
+    "loop": true,
+    "volumenDb": -18,
+    "ducking": {
+      "threshold": 0.12,
+      "ratio": 3.5,
+      "attack": 30,
+      "release": 250
+    },
+    "fadeInSeg": 0.2,
+    "fadeOutSeg": 0.8
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "¿TU CUENTA EN CERO?",
+      "texto": "Amaneces con tu cuenta bancaria en cero por un cargo desconocido que jamás autorizaste.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.28,
+      "duracionMinSeg": 4.2,
+      "sfx": [
+        { "nombre": "alerta_ping", "enProgreso": 0.02, "volumenDb": -7, "clase": "ui", "pan": -0.2 },
+        { "nombre": "odometro_rodar", "enProgreso": 0.28, "volumenDb": -9, "clase": "ui", "pan": 0.2 },
+        { "nombre": "glitch_error", "enProgreso": 0.50, "volumenDb": -6, "clase": "impacto", "pan": -0.35 },
+        { "nombre": "succion_vacio", "enProgreso": 0.66, "volumenDb": -8, "clase": "impacto", "pan": 0.3 }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "",
+      "texto": "Reclamas y el banco abre una investigación, pero mientras tanto tu dinero no está.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.30,
+      "duracionMinSeg": 4.4,
+      "sfx": [
+        { "nombre": "pagina_voltea", "enProgreso": 0.04, "volumenDb": -9, "clase": "trans", "pan": 0.3 },
+        { "nombre": "tictac_reloj", "enProgreso": 0.28, "volumenDb": -10, "clase": "ui", "pan": -0.25 },
+        { "nombre": "sello_goma", "enProgreso": 0.54, "volumenDb": -7, "clase": "impacto", "pan": 0.2 },
+        { "nombre": "latido_grave", "enProgreso": 0.80, "volumenDb": -8, "clase": "impacto", "pan": -0.3 }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "DÉBITO VS CRÉDITO",
+      "texto": "Si pagaste con crédito, ese cobro suele quedar en disputa: el dinero retenido es del banco, no el tuyo.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "duracionMinSeg": 5.4,
+      "sfx": [
+        { "nombre": "barrido_papel", "enProgreso": 0.04, "volumenDb": -9, "clase": "trans", "pan": -0.35 },
+        { "nombre": "click_ui", "enProgreso": 0.24, "volumenDb": -9, "clase": "ui", "pan": 0.25 },
+        { "nombre": "puerta_boveda", "enProgreso": 0.50, "volumenDb": -7, "clase": "metal", "pan": -0.2 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.58, "volumenDb": -6, "clase": "bomba", "pan": 0.0 },
+        { "nombre": "cierre_feliz", "enProgreso": 0.84, "volumenDb": -8, "clase": "ui", "pan": 0.35 }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "",
+      "texto": "Además, al reservar un hotel, rentar un auto o cargar combustible, muchos comercios retienen un depósito, pero con débito te congelan saldo real por días.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.30,
+      "duracionMinSeg": 5.8,
+      "sfx": [
+        { "nombre": "whoosh_entrada", "enProgreso": 0.04, "volumenDb": -9, "clase": "movimiento", "pan": 0.3 },
+        { "nombre": "clank_metal", "enProgreso": 0.22, "volumenDb": -8, "clase": "metal", "pan": -0.3 },
+        { "nombre": "moneda_cae", "enProgreso": 0.44, "volumenDb": -8, "clase": "ui", "pan": 0.25 },
+        { "nombre": "hielo_crujir", "enProgreso": 0.68, "volumenDb": -6, "clase": "impacto", "pan": -0.25 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.90, "volumenDb": -9, "clase": "trans", "pan": 0.4 }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "SIN HISTORIAL",
+      "texto": "Y si nunca sales del débito, para los bancos prácticamente no existes: pasas años gastando sin construir historial.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 4.6,
+      "sfx": [
+        { "nombre": "solari_flip", "enProgreso": 0.04, "volumenDb": -9, "clase": "ui", "pan": -0.25 },
+        { "nombre": "tachon_marcador", "enProgreso": 0.35, "volumenDb": -8, "clase": "ui", "pan": 0.3 },
+        { "nombre": "odometro_rodar", "enProgreso": 0.58, "volumenDb": -9, "clase": "ui", "pan": -0.2 },
+        { "nombre": "glitch_error", "enProgreso": 0.78, "volumenDb": -7, "clase": "impacto", "pan": 0.25 }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "¿EL ENEMIGO?",
+      "texto": "Entonces, ¿el crédito es el enemigo? No. El error es usarlo como dinero extra.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 4.4,
+      "sfx": [
+        { "nombre": "pop_titulo", "enProgreso": 0.04, "volumenDb": -7, "clase": "titulo", "pan": 0.2 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.26, "volumenDb": -9, "clase": "movimiento", "pan": -0.3 },
+        { "nombre": "sello_goma", "enProgreso": 0.52, "volumenDb": -6, "clase": "impacto", "pan": 0.25 },
+        { "nombre": "impacto_suave", "enProgreso": 0.80, "volumenDb": -8, "clase": "impacto", "pan": -0.2 }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "EL ESCUDO",
+      "texto": "Úsalo como escudo: gasta únicamente el monto disponible en tu cuenta y liquida el saldo completo antes del corte.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.38,
+      "duracionMinSeg": 5.2,
+      "sfx": [
+        { "nombre": "anillo_tintineo", "enProgreso": 0.05, "volumenDb": -8, "clase": "ui", "pan": -0.25 },
+        { "nombre": "click_ui", "enProgreso": 0.28, "volumenDb": -9, "clase": "ui", "pan": 0.2 },
+        { "nombre": "sello_llenado", "enProgreso": 0.42, "volumenDb": -8, "clase": "ui", "pan": -0.15 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.58, "volumenDb": -6, "clase": "bomba", "pan": 0.0 },
+        { "nombre": "confeti_pop", "enProgreso": 0.82, "volumenDb": -8, "clase": "ui", "pan": 0.35 }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "1. SEPARA",
+      "texto": "¿Prefieres seguir sin crédito? Regla uno: abre una cuenta aparte para tus compras diarias y aísla tus ahorros.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.30,
+      "duracionMinSeg": 4.6,
+      "sfx": [
+        { "nombre": "solari_flip", "enProgreso": 0.04, "volumenDb": -8, "clase": "ui", "pan": 0.3 },
+        { "nombre": "llave_abrir", "enProgreso": 0.38, "volumenDb": -7, "clase": "metal", "pan": -0.25 },
+        { "nombre": "clank_metal", "enProgreso": 0.62, "volumenDb": -8, "clase": "metal", "pan": 0.25 },
+        { "nombre": "barrido_papel", "enProgreso": 0.88, "volumenDb": -9, "clase": "trans", "pan": -0.35 }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "2. VIRTUAL",
+      "texto": "Regla dos: compra en línea con tarjeta digital y tope bajo; si filtran tus datos, la borras al instante.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.30,
+      "duracionMinSeg": 4.8,
+      "sfx": [
+        { "nombre": "tecla_maquina", "enProgreso": 0.04, "volumenDb": -8, "clase": "ui", "pan": -0.25 },
+        { "nombre": "odometro_rodar", "enProgreso": 0.30, "volumenDb": -9, "clase": "ui", "pan": 0.2 },
+        { "nombre": "rasgado_ticket", "enProgreso": 0.68, "volumenDb": -7, "clase": "impacto", "pan": -0.3 },
+        { "nombre": "confeti_pop", "enProgreso": 0.84, "volumenDb": -8, "clase": "ui", "pan": 0.3 }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "3. APAGA + ALERTA",
+      "texto": "Regla tres: desactiva los pagos web e internacionales cuando no los necesites, y enciende notificaciones para cada movimiento.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.30,
+      "duracionMinSeg": 4.8,
+      "sfx": [
+        { "nombre": "click_ui", "enProgreso": 0.04, "volumenDb": -8, "clase": "ui", "pan": 0.25 },
+        { "nombre": "impacto_suave", "enProgreso": 0.32, "volumenDb": -8, "clase": "impacto", "pan": -0.2 },
+        { "nombre": "alerta_ping", "enProgreso": 0.66, "volumenDb": -6, "clase": "ui", "pan": 0.3 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.88, "volumenDb": -9, "clase": "trans", "pan": -0.35 }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "¿TE PASÓ?",
+      "texto": "¿Alguna vez te vaciaron la tarjeta o te retuvieron dinero por días? Cuéntamelo abajo y envíaselo a quien aún paga todo con débito.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.28,
+      "duracionMinSeg": 5.2,
+      "sfx": [
+        { "nombre": "pop_titulo", "enProgreso": 0.04, "volumenDb": -7, "clase": "titulo", "pan": -0.2 },
+        { "nombre": "pagina_voltea", "enProgreso": 0.26, "volumenDb": -9, "clase": "ui", "pan": 0.25 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.54, "volumenDb": -8, "clase": "movimiento", "pan": -0.3 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.74, "volumenDb": -6, "clase": "bomba", "pan": 0.0 },
+        { "nombre": "cierre_feliz", "enProgreso": 0.88, "volumenDb": -8, "clase": "ui", "pan": 0.2 }
+      ]
+    }
+  ]
+}

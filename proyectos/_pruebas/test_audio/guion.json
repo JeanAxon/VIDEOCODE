@@ -1,0 +1,52 @@
+{
+  "voz": {
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "idioma": "es",
+    "perfil": "narrador_principal"
+  },
+  "musica": {
+    "archivo": null,
+    "loop": true,
+    "volumenDb": -20,
+    "fadeInSeg": 0.4,
+    "fadeOutSeg": 0.6,
+    "ducking": {
+      "threshold": 0.03,
+      "ratio": 6,
+      "attack": 20,
+      "release": 300
+    }
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "texto": "Primero, colocamos las cuatro patas.",
+      "pausaPreSeg": 0.2,
+      "pausaPostSeg": 0.35,
+      "duracionMinSeg": 3.2,
+      "sfx": [
+        {
+          "nombre": "pop_titulo.wav",
+          "enSeg": 0.15,
+          "volumenDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "texto": "Después apretamos los tornillos y listo.",
+      "pausaPreSeg": 0.25,
+      "pausaPostSeg": 0.45,
+      "duracionMinSeg": 3.4,
+      "sfx": [
+        {
+          "nombre": "clank_metal.wav",
+          "enSeg": 0.3,
+          "volumenDb": -10
+        }
+      ]
+    }
+  ]
+}

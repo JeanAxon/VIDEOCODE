@@ -1,0 +1,167 @@
+{
+  "voz": {
+    "perfil": "narrador_principal"
+  },
+  "musica": {
+    "pista": "buffett_pulso_v2",
+    "loop": false,
+    "volumenDb": -12,
+    "fadeInSeg": 0.0,
+    "fadeOutSeg": 0.7,
+    "ducking": {
+      "threshold": 0.03,
+      "ratio": 5.0,
+      "attack": 12,
+      "release": 220
+    }
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "texto": "Warren Buffett murió el martes. Dejó más de cien mil millones de dólares.",
+      "pausaPreSeg": 0.04,
+      "pausaPostSeg": 0.10,
+      "duracionMinSeg": 4.0,
+      "sfx": [
+        { "nombre": "latido_grave", "enSeg": 0.02, "volumenDb": -6 },
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -9 },
+        { "nombre": "tictac_reloj", "enProgreso": 0.35, "volumenDb": -12 },
+        { "nombre": "odometro_rodar", "enProgreso": 0.40, "volumenDb": -8 },
+        { "nombre": "impacto_suave", "enProgreso": 0.62, "volumenDb": -6 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.94, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "texto": "A los seis años compraba seis refrescos por veinticinco centavos y vendía cada uno a cinco. Ganancia: cinco centavos.",
+      "pausaPreSeg": 0.04,
+      "pausaPostSeg": 0.10,
+      "duracionMinSeg": 6.0,
+      "sfx": [
+        { "nombre": "impacto_suave", "enSeg": 0.12, "volumenDb": -6 },
+        { "nombre": "pop_titulo", "enSeg": 0.65, "volumenDb": -9 },
+        { "nombre": "burbujas_gas", "enProgreso": 0.28, "volumenDb": -10 },
+        { "nombre": "moneda_cae", "enProgreso": 0.38, "volumenDb": -6 },
+        { "nombre": "moneda_cae", "enProgreso": 0.56, "volumenDb": -8 },
+        { "nombre": "moneda_cae", "enProgreso": 0.64, "volumenDb": -8 },
+        { "nombre": "moneda_cae", "enProgreso": 0.72, "volumenDb": -8 },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.82, "volumenDb": -7 },
+        { "nombre": "sello_llenado", "enProgreso": 0.90, "volumenDb": -8 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "texto": "Desde ahí siguió cuatro reglas. La cuarta casi nadie la cumple.",
+      "pausaPreSeg": 0.04,
+      "pausaPostSeg": 0.12,
+      "duracionMinSeg": 4.0,
+      "sfx": [
+        { "nombre": "barrido_papel", "enProgreso": 0.08, "volumenDb": -9 },
+        { "nombre": "barrido_papel", "enProgreso": 0.22, "volumenDb": -9 },
+        { "nombre": "barrido_papel", "enProgreso": 0.36, "volumenDb": -9 },
+        { "nombre": "barrido_papel", "enProgreso": 0.50, "volumenDb": -9 },
+        { "nombre": "clank_metal", "enProgreso": 0.72, "volumenDb": -9 },
+        { "nombre": "alerta_ping", "enProgreso": 0.76, "volumenDb": -11 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.96, "volumenDb": -6 }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "texto": "Uno: compra negocios, no números en una pantalla. Una panadería con fila en la puerta vale más que cualquier gráfico. Tú no preguntas cada hora cuánto te daría un desconocido por tu panadería; tú miras si el pan es bueno y si la gente vuelve cada mañana. En mil novecientos setenta y dos Buffett compró una chocolatería sencilla en California. No tenía tecnología rara ni modas pasajeras, solo clientes fieles que volvían cada fiesta por su caja de dulces. Ese negocio pequeño le devolvió miles de millones con los años. Pero dime algo: ¿y si el precio cae mañana?",
+      "pausaPreSeg": 0.04,
+      "pausaPostSeg": 0.12,
+      "duracionMinSeg": 32.0,
+      "sfx": [
+        { "nombre": "glitch_error", "enProgreso": 0.05, "volumenDb": -9 },
+        { "nombre": "tachon_marcador", "enProgreso": 0.10, "volumenDb": -7 },
+        { "nombre": "pagina_voltea", "enProgreso": 0.16, "volumenDb": -7 },
+        { "nombre": "vapor_silbido", "enProgreso": 0.22, "volumenDb": -12 },
+        { "nombre": "click_ui", "enProgreso": 0.28, "volumenDb": -11 },
+        { "nombre": "click_ui", "enProgreso": 0.33, "volumenDb": -11 },
+        { "nombre": "impacto_suave", "enProgreso": 0.42, "volumenDb": -7 },
+        { "nombre": "sello_llenado", "enProgreso": 0.46, "volumenDb": -8 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.56, "volumenDb": -8 },
+        { "nombre": "pop_titulo", "enProgreso": 0.62, "volumenDb": -9 },
+        { "nombre": "moneda_cae", "enProgreso": 0.76, "volumenDb": -8 },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.84, "volumenDb": -8 },
+        { "nombre": "alerta_ping", "enProgreso": 0.93, "volumenDb": -9 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.98, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "texto": "Dos: ignora al vecino nervioso. Cada mañana te grita cuánto vale tu casa. Hoy está feliz y te ofrece el doble; mañana se levanta asustado y te la vende regalada. ¿Cambió el techo? ¿Cayeron las paredes? No. La casa sigue igual; solo cambió el miedo del vecino. En la crisis de dos mil ocho los mercados se desplomaron y casi todos salieron corriendo. Buffett hizo lo contrario: sacó su efectivo y compró empresas sólidas mientras todos entraban en pánico. ¿Conoces a alguien así? Ese vecino nervioso que vende justo cuando más conviene esperar. Y la regla tres es la que más duele.",
+      "pausaPreSeg": 0.04,
+      "pausaPostSeg": 0.12,
+      "duracionMinSeg": 34.0,
+      "sfx": [
+        { "nombre": "alerta_ping", "enProgreso": 0.04, "volumenDb": -10 },
+        { "nombre": "cierre_feliz", "enProgreso": 0.12, "volumenDb": -10 },
+        { "nombre": "solari_flip", "enProgreso": 0.20, "volumenDb": -6 },
+        { "nombre": "impacto_suave", "enProgreso": 0.22, "volumenDb": -6 },
+        { "nombre": "pop_titulo", "enProgreso": 0.34, "volumenDb": -9 },
+        { "nombre": "glitch_error", "enProgreso": 0.48, "volumenDb": -8 },
+        { "nombre": "rasgado_ticket", "enProgreso": 0.54, "volumenDb": -9 },
+        { "nombre": "llave_abrir", "enProgreso": 0.64, "volumenDb": -7 },
+        { "nombre": "moneda_cae", "enProgreso": 0.70, "volumenDb": -8 },
+        { "nombre": "tictac_reloj", "enProgreso": 0.78, "volumenDb": -12 },
+        { "nombre": "pop_titulo", "enProgreso": 0.82, "volumenDb": -8 },
+        { "nombre": "alerta_ping", "enProgreso": 0.93, "volumenDb": -9 },
+        { "nombre": "barrido_papel", "enProgreso": 0.98, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "texto": "Tres: si no lo entiendes, no entres. Si no puedes explicárselo a un niño, pasa de largo. A finales de los años noventa todo el mundo compraba empresas de internet que subían cada semana. Muchos se burlaron de Buffett y dijeron que ya estaba viejo. Él prefirió invertir en lo cotidiano: refrescos, chocolates y seguros que veía todos los días. Cuando la burbuja estalló, su dinero siguió intacto. Pero la cuatro es la que lo hizo millonario.",
+      "pausaPreSeg": 0.04,
+      "pausaPostSeg": 0.12,
+      "duracionMinSeg": 24.0,
+      "sfx": [
+        { "nombre": "clank_metal", "enProgreso": 0.06, "volumenDb": -10 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.16, "volumenDb": -9 },
+        { "nombre": "glitch_error", "enProgreso": 0.22, "volumenDb": -9 },
+        { "nombre": "tecla_maquina", "enProgreso": 0.34, "volumenDb": -10 },
+        { "nombre": "impacto_suave", "enProgreso": 0.52, "volumenDb": -8 },
+        { "nombre": "burbujas_gas", "enProgreso": 0.62, "volumenDb": -9 },
+        { "nombre": "click_ui", "enProgreso": 0.68, "volumenDb": -9 },
+        { "nombre": "sello_llenado", "enProgreso": 0.76, "volumenDb": -8 },
+        { "nombre": "cierre_feliz", "enProgreso": 0.84, "volumenDb": -10 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.96, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "texto": "Y la cuatro: el tiempo. Buffett compró sus primeras acciones a los once años. No buscó hacerse rico antes del fin de semana; eligió una colina muy larga y empezó a rodar una bola de nieve pequeña. Al principio casi ni se nota. Pero casi todo su dinero llegó después de cumplir los cincuenta años. Cada año que esperas, la bola es más chica. Él empezó temprano y nunca la soltó.",
+      "pausaPreSeg": 0.04,
+      "pausaPostSeg": 0.35,
+      "duracionMinSeg": 22.0,
+      "sfx": [
+        { "nombre": "llave_abrir", "enProgreso": 0.06, "volumenDb": -7 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.10, "volumenDb": -6 },
+        { "nombre": "pagina_voltea", "enProgreso": 0.22, "volumenDb": -8 },
+        { "nombre": "pop_titulo", "enProgreso": 0.34, "volumenDb": -9 },
+        { "nombre": "hielo_crujir", "enProgreso": 0.46, "volumenDb": -9 },
+        { "nombre": "odometro_rodar", "enProgreso": 0.58, "volumenDb": -8 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.68, "volumenDb": -5 },
+        { "nombre": "hielo_crujir", "enProgreso": 0.72, "volumenDb": -7 },
+        { "nombre": "latido_grave", "enProgreso": 0.82, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "texto": "Se fue hace unos días, a los noventa y seis años… pero su bola de nieve sigue rodando. Empieza hoy, aunque sea con poco. ¿Tú eres el vecino nervioso o el que sabe esperar?",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.45,
+      "duracionMinSeg": 10.0,
+      "sfx": [
+        { "nombre": "bomba_riser_hit", "enSeg": 0.02, "volumenDb": -6 },
+        { "nombre": "odometro_rodar", "enProgreso": 0.15, "volumenDb": -10 },
+        { "nombre": "tictac_reloj", "enProgreso": 0.22, "volumenDb": -12 },
+        { "nombre": "pop_titulo", "enProgreso": 0.62, "volumenDb": -10 },
+        { "nombre": "click_ui", "enProgreso": 0.74, "volumenDb": -10 },
+        { "nombre": "tictac_reloj", "enProgreso": 0.94, "volumenDb": -12 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,331 @@
+<template>
+  <link rel="stylesheet" href="utileria/estilos_base.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      color: var(--color-texto);
+      font-family: var(--fuente-cuerpo);
+    }
+
+    .b07-hud-caja {
+      width: 460px;
+      align-self: flex-start;
+      margin-left: 16px;
+    }
+
+    .b07-escena {
+      position: relative;
+      width: 460px;
+      flex: 1;
+      min-height: 0;
+      align-self: flex-start;
+      margin-left: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 2px;
+    }
+
+    .b07-titulo {
+      font-family: var(--fuente-titular);
+      font-weight: 900;
+      font-size: 40px;
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      color: var(--color-ecuador);
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .b07-escenario {
+      position: relative;
+      width: 100%;
+      height: 274px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 2px solid rgba(56, 189, 248, 0.38);
+      overflow: hidden;
+    }
+
+    .b07-carondelet-fondo {
+      position: absolute;
+      left: 8px;
+      top: 12px;
+      width: 300px;
+      height: 160px;
+      opacity: 0.48;
+      z-index: 1;
+    }
+
+    .b07-carondelet-fondo svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .b07-presidente-wrap {
+      position: absolute;
+      left: 14px;
+      bottom: 0;
+      width: 148px;
+      height: 232px;
+      z-index: 3;
+    }
+
+    .b07-presidente-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .b07-podio {
+      position: absolute;
+      left: 16px;
+      bottom: 0;
+      width: 144px;
+      height: 78px;
+      background: linear-gradient(180deg, #1E293B 0%, #0F172A 100%);
+      border-top: 5px solid var(--color-ecuador);
+      border-left: 2px solid #475569;
+      border-right: 2px solid #475569;
+      border-radius: 8px 8px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+    }
+
+    .b07-podio-sello {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 3px solid var(--color-ecuador);
+      background: rgba(250, 204, 21, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--fuente-mono);
+      font-weight: 800;
+      font-size: 24px;
+      color: #FACC15;
+    }
+
+    .b07-flechas-lista {
+      position: absolute;
+      right: 12px;
+      top: 18px;
+      width: 280px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      z-index: 5;
+    }
+
+    .b07-flecha-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 12px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 2px solid var(--color-institucional);
+      box-shadow: 0 8px 20px rgba(2, 6, 23, 0.55);
+    }
+
+    .b07-flecha-txt {
+      font-family: var(--fuente-titular);
+      font-weight: 800;
+      font-size: 26px;
+      line-height: 1.05;
+      color: var(--color-texto);
+      text-transform: uppercase;
+    }
+
+    .b07-organigrama {
+      width: 100%;
+      padding: 10px 8px 12px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 2px solid rgba(56, 189, 248, 0.4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .b07-org-titulo {
+      font-family: var(--fuente-mono);
+      font-weight: 800;
+      font-size: 24px;
+      color: #38BDF8;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .b07-org-fila {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .b07-nodo {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #1E293B;
+      border: 2.5px solid #475569;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--fuente-mono);
+      font-weight: 800;
+      font-size: 24px;
+      color: #CBD5E1;
+    }
+
+    .b07-nodo.activo {
+      width: auto;
+      padding: 0 18px;
+      border-radius: 22px;
+      background: #FACC15;
+      border-color: #FEF08A;
+      color: #0F172A;
+      box-shadow: 0 0 20px rgba(250, 204, 21, 0.65);
+    }
+  </style>
+
+  <div id="root" data-composition-id="beat_07" data-width="720" data-height="1280">
+    <div class="fondo-tema tema-cargos"></div>
+    <div class="vineta"></div>
+
+    <div class="zona-segura-v2">
+      <div id="b07-hud" class="clip b07-hud-caja" data-start="0" data-duration="9.366667"></div>
+
+      <div id="b07-escena" class="b07-escena clip" data-start="0" data-duration="9.366667">
+        <div id="b07-titulo" class="b07-titulo">1. PRESIDENTE</div>
+
+        <div id="b07-escenario" class="b07-escenario">
+          <div id="b07-carondelet" class="b07-carondelet-fondo"></div>
+          <div id="b07-presidente" class="b07-presidente-wrap"></div>
+          <div id="b07-podio" class="b07-podio">
+            <div class="b07-podio-sello">EC</div>
+          </div>
+
+          <div class="b07-flechas-lista">
+            <div id="b07-pill-1" class="b07-flecha-pill">
+              <svg width="32" height="32" viewBox="0 0 34 34" fill="none">
+                <path d="M4 17H28M20 9L29 17L20 25" stroke="#FACC15" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="b07-flecha-txt">EJECUTIVO</span>
+            </div>
+            <div id="b07-pill-2" class="b07-flecha-pill">
+              <svg width="32" height="32" viewBox="0 0 34 34" fill="none">
+                <path d="M4 17H28M20 9L29 17L20 25" stroke="#38BDF8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="b07-flecha-txt">POLÍTICAS</span>
+            </div>
+            <div id="b07-pill-3" class="b07-flecha-pill">
+              <svg width="32" height="32" viewBox="0 0 34 34" fill="none">
+                <path d="M4 17H28M20 9L29 17L20 25" stroke="#FACC15" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="b07-flecha-txt">RUMBO</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Organigrama compacto de 10 nodos (nodo 1 iluminado) -->
+        <div id="b07-organigrama" class="b07-organigrama">
+          <div class="b07-org-titulo">ORGANIGRAMA · 10 CARGOS</div>
+          <div class="b07-org-fila">
+            <div id="b07-nodo-1" class="b07-nodo activo">1 · PRESIDENTE</div>
+          </div>
+          <div class="b07-org-fila">
+            <div class="b07-nodo">2</div>
+            <div class="b07-nodo">3</div>
+            <div class="b07-nodo">4</div>
+            <div class="b07-nodo">5</div>
+            <div class="b07-nodo">6</div>
+            <div class="b07-nodo">7</div>
+            <div class="b07-nodo">8</div>
+            <div class="b07-nodo">9</div>
+            <div class="b07-nodo">10</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="b07-subtitulos" class="zona-subtitulos clip" data-start="0" data-duration="9.366667"></div>
+  </div>
+
+  <script src="utileria/anclas.js"></script>
+  <script src="utileria/personajes.js"></script>
+  <script src="utileria/escenas.js"></script>
+  <script src="utileria/componentes.js"></script>
+  <script>
+    (function () {
+      const U = window.UtilEditorial;
+      const P = window.PERSONAJES;
+      const E = window.ESCENAS;
+      const A = (window.ANCLAS && window.ANCLAS['beat_07']) || { duracion: 9.366667, sfx: [] };
+      const D = U.obtenerDuracionBeat('beat_07', A.duracion || 9.366667);
+      const tl = gsap.timeline({ paused: true });
+
+      document.getElementById('b07-carondelet').innerHTML = E.fachadaCarondelet();
+      document.getElementById('b07-presidente').innerHTML = P.presidente();
+
+      // HUD CARGO 1/10 y subtítulos
+      U.hudCargos(tl, '#b07-hud', 1, 0);
+      U.subtitulos(tl, '#b07-subtitulos', 'beat_07');
+
+      // Entrada zoom (C9) con frame 0 legible (C2)
+      U.transicionEntrada(tl, '#b07-escena', 'zoom', 0);
+
+      const sfxPop = (A.sfx && A.sfx[0]) ? A.sfx[0].t : 0.05;
+      const sfxClick = (A.sfx && A.sfx[1]) ? A.sfx[1].t : 2.8;
+      U.golpe(tl, '#b07-escena', sfxPop, 6);
+
+      // Empuje continuo de cámara sobre el escenario del presidente (C4)
+      U.empujeCamara(tl, '#b07-escenario', 0, D - 0.34, 1, 1.045, '30% 55%');
+
+      // Al mencionar "El presidente" (~2.8s, click_ui): foco en el presidente y nodo 1
+      U.golpe(tl, '#b07-presidente', sfxClick, 5);
+      tl.fromTo(
+        '#b07-nodo-1',
+        { scale: 1 },
+        { scale: 1.08, duration: 0.35, ease: 'back.out(1.6)', yoyo: true, repeat: 1 },
+        sfxClick
+      );
+
+      // Tres pictogramas/flechas salen desde el presidente en sincronía con las palabras clave
+      const hitos = [
+        { sel: '#b07-pill-1', tIni: 0.45, tBrillo: 4.25 },
+        { sel: '#b07-pill-2', tIni: 0.75, tBrillo: 5.50 },
+        { sel: '#b07-pill-3', tIni: 1.05, tBrillo: 7.90 },
+      ];
+      hitos.forEach((h) => {
+        tl.fromTo(
+          h.sel,
+          { x: -28, opacity: 0.78 },
+          { x: 0, opacity: 1, duration: 0.38, ease: 'power3.out' },
+          h.tIni
+        );
+        tl.to(h.sel, { x: 4, borderColor: '#FACC15', duration: 0.24, ease: 'back.out(1.7)' }, h.tBrillo);
+        tl.to(h.sel, { x: 0, duration: 0.25, ease: 'power2.out' }, h.tBrillo + 0.28);
+      });
+
+      // Animación sutil del brazo del presidente al hablar
+      tl.to('#b07-presidente .brazo', { y: -5, duration: 0.85, ease: 'sine.inOut', repeat: 4, yoyo: true }, 2.8);
+
+      // Salida deslizar-izq (C9)
+      U.transicionSalida(tl, '#b07-escena', 'deslizar-izq', D - 0.32);
+      tl.to('#b07-hud', { opacity: 0, y: -12, duration: 0.24, ease: 'power2.in', overwrite: 'auto' }, D - 0.30);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['beat_07'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,326 @@
+{
+  "voz": {
+    "perfil": "narrador_v2",
+    "motor": "qwen3tts",
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_v2.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_v2.json",
+    "velocidadVoz": 1.08,
+    "textoReferencia": null,
+    "idioma": "es"
+  },
+  "musica": {
+    "pista": "fondo_ladrillo_v1",
+    "archivo": "libreria/audio/musica/fondo_ladrillo_v1.wav",
+    "loop": false,
+    "volumenDb": -12,
+    "ducking": {
+      "threshold": 0.04,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.3,
+    "fadeOutSeg": 0.4
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "acto": "Gancho",
+      "titularSugerido": "TERRENO DE TUS SUEGROS",
+      "bomba": "TUYA",
+      "texto": "Pagas cada ladrillo. Y aun así, para la ley esa casa no es tuya.",
+      "pausaPreSeg": 0.05,
+      "pausaPostSeg": 0.3,
+      "duracionMinSeg": 4,
+      "sfx": [
+        { "nombre": "latido_grave", "enSeg": 0.02, "volumenDb": -6, "clase": "impacto" },
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "encaje_pvc", "enProgreso": 0.45, "volumenDb": -9, "clase": "metal" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.9, "volumenDb": -6, "clase": "bomba" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.97, "volumenDb": -9, "clase": "trans", "pan": 0.45 }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "acto": "Gancho",
+      "titularSugerido": "LO QUE DICE LA LEY",
+      "bomba": "TERRENO",
+      "texto": "Te dicen con cariño: construye arriba, es tuyo. Tú mandas dinero cada mes. Pero todo lo pegado al suelo es del dueño del terreno.",
+      "pausaPreSeg": 0.05,
+      "pausaPostSeg": 0.25,
+      "duracionMinSeg": 6,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "impacto_suave", "enProgreso": 0.3, "volumenDb": -8, "clase": "impacto" },
+        { "nombre": "sello_goma", "enProgreso": 0.8, "volumenDb": -8, "clase": "sello" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.92, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "barrido_papel", "enProgreso": 0.97, "volumenDb": -9, "clase": "trans", "pan": -0.45 }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "acto": "Gancho",
+      "titularSugerido": "GUARDO LAS FACTURAS",
+      "bomba": "DUEÑO",
+      "texto": "Imagina a Luis: ocho años mandando dólares, con todos los recibos del cemento. Pero una factura no te hace dueño.",
+      "pausaPreSeg": 0.05,
+      "pausaPostSeg": 0.3,
+      "duracionMinSeg": 5.6,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "rasgado_ticket", "enProgreso": 0.3, "volumenDb": -9, "clase": "movimiento" },
+        { "nombre": "tachon_marcador", "enProgreso": 0.72, "volumenDb": -7, "clase": "ui" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.92, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.97, "volumenDb": -9, "clase": "trans", "pan": 0.3 }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "acto": "Gancho",
+      "titularSugerido": "TRES PAPELES CLAVE",
+      "bomba": "TERCERO",
+      "texto": "Había tres papeles que lo protegían. El tercero casi nadie lo conoce, y te lo muestro al final.",
+      "pausaPreSeg": 0.05,
+      "pausaPostSeg": 0.45,
+      "duracionMinSeg": 5.4,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "pagina_voltea", "enProgreso": 0.14, "volumenDb": -9, "clase": "movimiento", "pan": -0.4 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.4, "volumenDb": -6, "clase": "bomba" },
+        { "nombre": "clank_metal", "enProgreso": 0.58, "volumenDb": -8, "clase": "metal" },
+        { "nombre": "pagina_voltea", "enProgreso": 0.76, "volumenDb": -9, "clase": "movimiento", "pan": 0.4 },
+        { "nombre": "alerta_ping", "enProgreso": 0.95, "volumenDb": -9, "clase": "ui" }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "acto": "La Trampa",
+      "titularSugerido": "SI SE SEPARAN",
+      "bomba": "AFUERA",
+      "texto": "Primer golpe: Luis y su pareja se separan. Sin escritura a su nombre, se queda afuera de la casa que pagó.",
+      "pausaPreSeg": 0.05,
+      "pausaPostSeg": 0.3,
+      "duracionMinSeg": 6,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "hielo_crujir", "enProgreso": 0.34, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "clank_metal", "enProgreso": 0.6, "volumenDb": -8, "clase": "metal" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.78, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans", "pan": 0.3 }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "acto": "La Trampa",
+      "titularSugerido": "NO HACE FALTA PELEAR",
+      "bomba": "FALTEN",
+      "texto": "Pero ni siquiera hace falta pelear. Basta con que sus suegros falten.",
+      "pausaPreSeg": 0.05,
+      "pausaPostSeg": 0.55,
+      "duracionMinSeg": 4.4,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "latido_grave", "enProgreso": 0.36, "volumenDb": -9, "clase": "impacto" },
+        { "nombre": "tictac_reloj", "enProgreso": 0.55, "volumenDb": -10, "clase": "movimiento" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.92, "volumenDb": -6, "clase": "bomba" },
+        { "nombre": "succion_vacio", "enProgreso": 0.97, "volumenDb": -9, "clase": "ui" }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "acto": "Daño Oculto",
+      "titularSugerido": "ENTRA A LA HERENCIA",
+      "bomba": "HERENCIA",
+      "texto": "Cuando el dueño muere, el terreno entra a la herencia, con el segundo piso adentro. Y se reparte entre todos los hermanos.",
+      "pausaPreSeg": 0.05,
+      "pausaPostSeg": 0.25,
+      "duracionMinSeg": 6.2,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "puerta_boveda", "enProgreso": 0.3, "volumenDb": -8, "clase": "metal" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.42, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "rasgado_ticket", "enProgreso": 0.74, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans", "pan": 0.45 }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "acto": "Daño Oculto",
+      "titularSugerido": "CUÑADOS CON DERECHO",
+      "bomba": "PARTE",
+      "texto": "De pronto un cuñado que nunca puso un ladrillo exige su parte, o pide que vendan la casa completa.",
+      "pausaPreSeg": 0.05,
+      "pausaPostSeg": 0.25,
+      "duracionMinSeg": 5.6,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "moneda_cae", "enProgreso": 0.3, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.56, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "sello_goma", "enProgreso": 0.78, "volumenDb": -8, "clase": "sello" },
+        { "nombre": "barrido_papel", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans", "pan": -0.45 }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "acto": "Daño Oculto",
+      "titularSugerido": "DEUDAS DEL DUEÑO",
+      "bomba": "EMBARGO",
+      "texto": "Peor aún: si el dueño tiene deudas, un embargo puede alcanzar también lo que Luis construyó.",
+      "pausaPreSeg": 0.05,
+      "pausaPostSeg": 0.25,
+      "duracionMinSeg": 5,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "alerta_ping", "enProgreso": 0.28, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.5, "volumenDb": -6, "clase": "bomba" },
+        { "nombre": "impacto_suave", "enProgreso": 0.6, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "clank_metal", "enProgreso": 0.78, "volumenDb": -8, "clase": "metal" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans", "pan": 0.3 }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "acto": "Daño Oculto",
+      "titularSugerido": "TERRENO PRESTADO",
+      "bomba": "PRESTADO",
+      "texto": "Y miles construyen así, por no incomodar a la familia. Dime algo... ¿conoces a alguien construyendo en terreno prestado?",
+      "pausaPreSeg": 0.05,
+      "pausaPostSeg": 0.42,
+      "duracionMinSeg": 6.8,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "tictac_reloj", "enProgreso": 0.45, "volumenDb": -11, "clase": "movimiento" },
+        { "nombre": "alerta_ping", "enProgreso": 0.7, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.93, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.98, "volumenDb": -9, "clase": "trans", "pan": 0.45 }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "acto": "Por País",
+      "titularSugerido": "EN TU PAÍS",
+      "bomba": "REGLA",
+      "texto": "Y no pasa solo en México. En Estados Unidos, Colombia, Perú o Ecuador la regla es la misma: solo es tuyo lo que está inscrito a tu nombre.",
+      "pausaPreSeg": 0.05,
+      "pausaPostSeg": 0.3,
+      "duracionMinSeg": 6.8,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "click_ui", "enProgreso": 0.2, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "click_ui", "enProgreso": 0.34, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.56, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "solari_flip", "enProgreso": 0.78, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "barrido_papel", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans", "pan": -0.45 }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "acto": "Solución",
+      "titularSugerido": "PAPEL 1 Y PAPEL 2",
+      "bomba": "DONACIÓN",
+      "texto": "¿Cómo se protege Luis? Papel uno: dividir el lote o crear un condominio. Papel dos: una donación o compraventa ante notario.",
+      "pausaPreSeg": 0.05,
+      "pausaPostSeg": 0.24,
+      "duracionMinSeg": 6.2,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "click_ui", "enProgreso": 0.28, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "sello_llenado", "enProgreso": 0.5, "volumenDb": -8, "clase": "sello" },
+        { "nombre": "sello_goma", "enProgreso": 0.7, "volumenDb": -8, "clase": "sello" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.87, "volumenDb": -6, "clase": "bomba" },
+        { "nombre": "confeti_pop", "enProgreso": 0.93, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.97, "volumenDb": -9, "clase": "trans", "pan": 0.3 }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "acto": "Solución",
+      "titularSugerido": "EL PAPEL 3 SECRETO",
+      "bomba": "SUPERFICIE",
+      "texto": "Y el papel tres, el que casi nadie conoce: el derecho de superficie. El terreno sigue siendo de ellos, pero la construcción queda a tu nombre.",
+      "pausaPreSeg": 0.05,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 6.8,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.22, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "llave_abrir", "enProgreso": 0.38, "volumenDb": -6, "clase": "metal" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.55, "volumenDb": -5, "clase": "bomba" },
+        { "nombre": "confeti_pop", "enProgreso": 0.62, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "cierre_feliz", "enProgreso": 0.82, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "barrido_papel", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans", "pan": -0.45 }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "acto": "Solución",
+      "titularSugerido": "¿Y SI YA CONSTRUISTE?",
+      "bomba": "REGULARIZAR",
+      "texto": "¿Y si ya construiste sin papeles? Calma. Reúne tus comprobantes y pregunta a un notario qué figura existe en tu país para regularizar.",
+      "pausaPreSeg": 0.05,
+      "pausaPostSeg": 0.3,
+      "duracionMinSeg": 6.4,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "click_ui", "enProgreso": 0.28, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "pagina_voltea", "enProgreso": 0.48, "volumenDb": -9, "clase": "movimiento" },
+        { "nombre": "sello_llenado", "enProgreso": 0.7, "volumenDb": -8, "clase": "sello" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.92, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "cierre_feliz", "enProgreso": 0.96, "volumenDb": -9, "clase": "ui" }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "acto": "Solución",
+      "titularSugerido": "CUENTAS CLARAS",
+      "bomba": "PAZ",
+      "texto": "Ponerlo por escrito no es desconfiar de tus suegros. Es cuidar la paz de la familia.",
+      "pausaPreSeg": 0.05,
+      "pausaPostSeg": 0.3,
+      "duracionMinSeg": 4.8,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "impacto_suave", "enProgreso": 0.3, "volumenDb": -8, "clase": "impacto" },
+        { "nombre": "sello_goma", "enProgreso": 0.54, "volumenDb": -8, "clase": "sello" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.92, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.95, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.98, "volumenDb": -9, "clase": "trans", "pan": 0.3 }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "acto": "Cierre Práctico",
+      "titularSugerido": "ANTES DEL PRIMER BLOQUE",
+      "bomba": "FIRMA",
+      "texto": "Regla de oro: nunca pongas un ladrillo donde no puedas poner tu firma.",
+      "pausaPreSeg": 0.05,
+      "pausaPostSeg": 0.45,
+      "duracionMinSeg": 4.4,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "encaje_pvc", "enProgreso": 0.32, "volumenDb": -9, "clase": "metal" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.9, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "sello_llenado", "enProgreso": 0.93, "volumenDb": -8, "clase": "sello" },
+        { "nombre": "barrido_papel", "enProgreso": 0.97, "volumenDb": -9, "clase": "trans", "pan": -0.45 }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "acto": "Cierre + Loop",
+      "titularSugerido": "PROTEGE TU ESFUERZO",
+      "bomba": "PLEITO",
+      "texto": "Una charla incómoda hoy evita un pleito de diez años. Guarda estos tres papeles. ¿Construirías en terreno de tus suegros, o prefieres rentar? Y antes del próximo ladrillo, recuerda:",
+      "pausaPreSeg": 0.05,
+      "pausaPostSeg": 0.1,
+      "duracionMinSeg": 8,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.22, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "click_ui", "enProgreso": 0.48, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "cierre_feliz", "enProgreso": 0.64, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "tictac_reloj", "enProgreso": 0.95, "volumenDb": -11, "clase": "movimiento" }
+      ]
+    }
+  ]
+}

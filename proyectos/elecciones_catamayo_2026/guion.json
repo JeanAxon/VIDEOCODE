@@ -1,0 +1,583 @@
+{
+  "voz": {
+    "motor": "qwen3tts",
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal"
+  },
+  "musica": {
+    "archivo": null,
+    "loop": true,
+    "volumenDb": -1,
+    "ducking": {
+      "threshold": 0.12,
+      "ratio": 1.8,
+      "attack": 30,
+      "release": 250
+    },
+    "fadeInSeg": 0.4,
+    "fadeOutSeg": 1.2
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "texto": "A horas de votar en Catamayo, un modelo matemático arroja un escenario inesperado.",
+      "pausaPreSeg": 0.16,
+      "pausaPostSeg": 0.24,
+      "duracionMinSeg": 4.4,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.36,
+          "volumenDb": -4
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.48,
+          "volumenDb": -6
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "texto": "Armando Figheroa, Rommel Durán y Juan Altamirano llegan pegados en la recta final.",
+      "pausaPreSeg": 0.16,
+      "pausaPostSeg": 0.24,
+      "duracionMinSeg": 4.4,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.5,
+          "volumenDb": -6
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "texto": "Menos de dos puntos los separan. Ojo: no es encuesta, es una simulación matemática.",
+      "pausaPreSeg": 0.16,
+      "pausaPostSeg": 0.24,
+      "duracionMinSeg": 4.4,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.45,
+          "volumenDb": -6
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "texto": "Mira qué fácil es entenderlo. En dos mil veintitrés hubo siete candidatos y Yanet Guerrero ganó con cuarenta y tres por ciento. Cuando hay tantos, nadie necesita la mitad.",
+      "pausaPreSeg": 0.16,
+      "pausaPostSeg": 0.24,
+      "duracionMinSeg": 5.8,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "sello_llenado",
+          "enProgreso": 0.55,
+          "volumenDb": -5
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "texto": "Hoy vuelven siete nombres a la papeleta, así que los votos se vuelven a dividir.",
+      "pausaPreSeg": 0.16,
+      "pausaPostSeg": 0.24,
+      "duracionMinSeg": 4.4,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.35,
+          "volumenDb": -6
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "texto": "Nora Arias, Julio Peña, Guadalupe Herrera y Alondra Calva se reparten cerca de veintiuno de cada cien votos.",
+      "pausaPreSeg": 0.16,
+      "pausaPostSeg": 0.24,
+      "duracionMinSeg": 5.4,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.35,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "sello_llenado",
+          "enProgreso": 0.68,
+          "volumenDb": -6
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "texto": "Eso deja setenta y nueve de cada cien votos para una pelea entre tres. Para medirlos, les pusimos nota del uno al diez en cinco pruebas.",
+      "pausaPreSeg": 0.16,
+      "pausaPostSeg": 0.24,
+      "duracionMinSeg": 4.8,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.5,
+          "volumenDb": -6
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "texto": "Las tres primeras pruebas miden quién tiene partido más fuerte y valen sesenta por ciento. Prueba uno, organización en los barrios: Rommel Durán saca ocho coma cinco y arranca primero.",
+      "pausaPreSeg": 0.16,
+      "pausaPostSeg": 0.24,
+      "duracionMinSeg": 6.0,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.55,
+          "volumenDb": -4
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "texto": "Armando Figheroa saca ocho y le pisa los talones, mientras Juan Altamirano arranca tercero.",
+      "pausaPreSeg": 0.16,
+      "pausaPostSeg": 0.24,
+      "duracionMinSeg": 4.4,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.45,
+          "volumenDb": -6
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "texto": "Prueba dos: voto fiel, o sea la gente que siempre vota por ese partido. Aquí Figheroa saca nueve y pasa al primer lugar.",
+      "pausaPreSeg": 0.16,
+      "pausaPostSeg": 0.24,
+      "duracionMinSeg": 5.2,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.3,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.52,
+          "volumenDb": -4
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "texto": "Con eso Durán baja al segundo puesto y Altamirano sigue tercero.",
+      "pausaPreSeg": 0.16,
+      "pausaPostSeg": 0.24,
+      "duracionMinSeg": 3.8,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.48,
+          "volumenDb": -6
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "texto": "Prueba tres: fuerza de alianza. Durán y Figheroa sacan ocho coma cinco y se escapan muy arriba, mientras Altamirano queda atrás.",
+      "pausaPreSeg": 0.16,
+      "pausaPostSeg": 0.24,
+      "duracionMinSeg": 5.4,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.54,
+          "volumenDb": -4
+        }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "texto": "Si solo contara tener partido grande, ya estaría decidido... pero faltan dos pruebas que valen cuarenta por ciento y cambian todo.",
+      "pausaPreSeg": 0.16,
+      "pausaPostSeg": 0.24,
+      "duracionMinSeg": 4.8,
+      "sfx": [
+        {
+          "nombre": "disco_drop",
+          "enProgreso": 0.45,
+          "volumenDb": -4
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.58,
+          "volumenDb": -6
+        }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "texto": "Prueba cuatro: qué tanto rechazo tiene cada uno. Por tener más desgaste, Figheroa y Durán se frenan, y Durán pasa primero por poquito.",
+      "pausaPreSeg": 0.16,
+      "pausaPostSeg": 0.24,
+      "duracionMinSeg": 5.4,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.45,
+          "volumenDb": -5
+        }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "texto": "En cambio, Altamirano tiene mucho menos rechazo, saca ocho coma cinco y casi los alcanza de un salto.",
+      "pausaPreSeg": 0.16,
+      "pausaPostSeg": 0.24,
+      "duracionMinSeg": 4.6,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.3,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.56,
+          "volumenDb": -4
+        }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "texto": "Prueba cinco y última: el deseo de cambio de la gente. Aquí Altamirano vuelve a sacar la mejor nota: ocho coma cinco.",
+      "pausaPreSeg": 0.16,
+      "pausaPostSeg": 0.24,
+      "duracionMinSeg": 5.2,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.45,
+          "volumenDb": -6
+        }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "texto": "Con esa última prueba, Altamirano pasa a los dos y toma el primer lugar.",
+      "pausaPreSeg": 0.16,
+      "pausaPostSeg": 0.24,
+      "duracionMinSeg": 4.0,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.42,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.48,
+          "volumenDb": -4
+        }
+      ]
+    },
+    {
+      "id": "beat_18",
+      "texto": "Al juntar las cinco notas sobre diez: Figheroa termina con seis coma ochenta y ocho, Durán seis coma noventa y Altamirano siete coma treinta y tres.",
+      "pausaPreSeg": 0.16,
+      "pausaPostSeg": 0.24,
+      "duracionMinSeg": 5.2,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "sello_llenado",
+          "enProgreso": 0.55,
+          "volumenDb": -5
+        }
+      ]
+    },
+    {
+      "id": "beat_19",
+      "texto": "Ahora el paso más fácil: repartimos los setenta y nueve votos en disputa según esas tres notas. Quien tiene mejor nota se lleva una tajada apenas más grande.",
+      "pausaPreSeg": 0.16,
+      "pausaPostSeg": 0.24,
+      "duracionMinSeg": 4.8,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.45,
+          "volumenDb": -6
+        }
+      ]
+    },
+    {
+      "id": "beat_20",
+      "texto": "Con esa cuenta, en esta simulación Armando Figheroa se queda cerca del veinticinco coma siete por ciento.",
+      "pausaPreSeg": 0.16,
+      "pausaPostSeg": 0.24,
+      "duracionMinSeg": 4.8,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.3,
+          "volumenDb": -4
+        }
+      ]
+    },
+    {
+      "id": "beat_21",
+      "texto": "Rommel Durán queda prácticamente igualado, con veinticinco coma ocho por ciento.",
+      "pausaPreSeg": 0.16,
+      "pausaPostSeg": 0.24,
+      "duracionMinSeg": 4.8,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.3,
+          "volumenDb": -4
+        }
+      ]
+    },
+    {
+      "id": "beat_22",
+      "texto": "Y Juan Altamirano queda apenas arriba, con veintisiete coma cuatro por ciento.",
+      "pausaPreSeg": 0.16,
+      "pausaPostSeg": 0.24,
+      "duracionMinSeg": 4.8,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.3,
+          "volumenDb": -5
+        }
+      ]
+    },
+    {
+      "id": "beat_23",
+      "texto": "Mira qué cerca están: solo uno coma siete puntos separan al primero del tercero.",
+      "pausaPreSeg": 0.16,
+      "pausaPostSeg": 0.24,
+      "duracionMinSeg": 4.4,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.35,
+          "volumenDb": -5
+        }
+      ]
+    },
+    {
+      "id": "beat_24",
+      "texto": "En resumen, este ejercicio muestra un empate técnico entre tres: con siete candidatos, nadie tiene la victoria asegurada.",
+      "pausaPreSeg": 0.16,
+      "pausaPostSeg": 0.24,
+      "duracionMinSeg": 4.8,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "sello_llenado",
+          "enProgreso": 0.42,
+          "volumenDb": -4
+        }
+      ]
+    },
+    {
+      "id": "beat_25",
+      "texto": "¿Quién rompe el empate? Las cuatro parroquias rurales: El Tambo, San Pedro de la Bendita, Guayquichuma y Zambi.",
+      "pausaPreSeg": 0.16,
+      "pausaPostSeg": 0.24,
+      "duracionMinSeg": 5.6,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.35,
+          "volumenDb": -6
+        }
+      ]
+    },
+    {
+      "id": "beat_26",
+      "texto": "Con un margen así, entre mil y mil quinientos votos definen todo.",
+      "pausaPreSeg": 0.16,
+      "pausaPostSeg": 0.24,
+      "duracionMinSeg": 4.6,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.48,
+          "volumenDb": -5
+        }
+      ]
+    },
+    {
+      "id": "beat_27",
+      "texto": "La conclusión es simple: si el domingo pesa más la maquinaria de partido, ganan Durán o Figheroa; pero si pesa más el deseo de cambio y el menor rechazo, la ventaja es para Altamirano.",
+      "pausaPreSeg": 0.16,
+      "pausaPostSeg": 0.24,
+      "duracionMinSeg": 7.4,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.5,
+          "volumenDb": -6
+        }
+      ]
+    },
+    {
+      "id": "beat_28",
+      "texto": "Recuerda: esto es una guía matemática, no una encuesta. Al final decide tu voto: revisa propuestas, vota informado y cuéntanos en comentarios quién crees que ganará en Catamayo.",
+      "pausaPreSeg": 0.16,
+      "pausaPostSeg": 0.35,
+      "duracionMinSeg": 7.0,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "cierre_feliz",
+          "enProgreso": 0.52,
+          "volumenDb": -5
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,263 @@
+/* Estilos base editoriales 2D — culpa_del_presidente_ec (720x1280, 9:16) */
+
+:root {
+  --color-fondo: #0F172A;
+  --color-rejilla: #1E293B;
+  --color-texto: #F8FAFC;
+  --color-texto-suave: #94A3B8;
+  --color-alerta: #EF4444;
+  --color-alerta-oscuro: #7F1D1D;
+  --color-ecuador: #FACC15;
+  --color-institucional: #38BDF8;
+  --color-exito: #22C55E;
+  --color-tarjeta: #131F38;
+  --color-borde: #334155;
+  --fuente-titular: 'Montserrat', 'Archivo Black', sans-serif;
+  --fuente-cuerpo: 'Inter', 'Montserrat', sans-serif;
+  --fuente-mono: 'JetBrains Mono', 'Space Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.escena-base {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: var(--fuente-cuerpo);
+  overflow: hidden;
+}
+
+/* Fondo editorial con cuadrícula técnica en paneo continuo */
+.fondo-editorial {
+  position: absolute;
+  inset: -120px;
+  background-color: var(--color-fondo);
+  background-image:
+    linear-gradient(to right, rgba(30, 41, 59, 0.75) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 41, 59, 0.75) 1px, transparent 1px),
+    radial-gradient(circle at 35% 30%, rgba(56, 189, 248, 0.08), transparent 55%);
+  background-size: 48px 48px, 48px 48px, 100% 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.fondo-editorial-alerta {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 45% 45%, rgba(239, 68, 68, 0.16), transparent 65%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Zona segura estricta 9:16 (TikTok / Reels / Shorts):
+   - 15.3% libre arriba (196px)
+   - 23.7% libre abajo (304px)
+   - 27.7% libre derecha (200px, x <= 520px)
+   - 6.7% libre izquierda (48px) */
+.zona-segura {
+  position: absolute;
+  left: 48px;
+  top: 196px;
+  width: 472px;
+  height: 780px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  z-index: 5;
+}
+
+/* Tarjeta estilo expediente / informe */
+.tarjeta-expediente {
+  width: 100%;
+  background: linear-gradient(160deg, rgba(30, 41, 59, 0.96) 0%, rgba(15, 23, 42, 0.98) 100%);
+  border: 2.5px solid var(--color-institucional);
+  border-radius: 18px;
+  padding: 26px 24px;
+  box-shadow: 0 18px 40px rgba(2, 6, 23, 0.65);
+  position: relative;
+}
+
+.tarjeta-expediente.alerta {
+  border-color: var(--color-alerta);
+  background: linear-gradient(160deg, rgba(69, 10, 10, 0.45) 0%, rgba(15, 23, 42, 0.98) 100%);
+}
+
+.tarjeta-expediente.ecuador {
+  border-color: var(--color-ecuador);
+}
+
+.tarjeta-expediente.gris {
+  border-color: #475569;
+  background: rgba(30, 41, 59, 0.85);
+}
+
+.cabecera-expediente {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.insignia-numero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background-color: var(--color-ecuador);
+  color: #0F172A;
+  font-family: var(--fuente-mono);
+  font-weight: 800;
+  font-size: 27px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.insignia-numero.celeste {
+  background-color: var(--color-institucional);
+  color: #0F172A;
+}
+
+.insignia-numero.rojo {
+  background-color: var(--color-alerta);
+  color: var(--color-texto);
+}
+
+.titular-principal {
+  font-family: var(--fuente-titular);
+  font-weight: 900;
+  font-size: 44px;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--color-texto);
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.titular-tarjeta {
+  font-family: var(--fuente-titular);
+  font-weight: 800;
+  font-size: 32px;
+  line-height: 1.15;
+  color: var(--color-texto);
+  text-transform: uppercase;
+}
+
+.subtexto-tarjeta {
+  font-family: var(--fuente-cuerpo);
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.25;
+  color: var(--color-texto-suave);
+}
+
+.texto-amarillo {
+  color: var(--color-ecuador);
+}
+
+.texto-rojo {
+  color: var(--color-alerta);
+}
+
+.texto-celeste {
+  color: var(--color-institucional);
+}
+
+/* Sello animado de impacto */
+.sello-impacto {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 28px;
+  border: 5px solid var(--color-alerta);
+  border-radius: 12px;
+  background-color: rgba(127, 29, 29, 0.92);
+  color: var(--color-texto);
+  font-family: var(--fuente-titular);
+  font-weight: 900;
+  font-size: 36px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: 0 12px 30px rgba(239, 68, 68, 0.4);
+  text-align: center;
+}
+
+.sello-impacto.amarillo {
+  border-color: var(--color-ecuador);
+  background-color: rgba(250, 204, 21, 0.96);
+  color: #0F172A;
+  box-shadow: 0 12px 30px rgba(250, 204, 21, 0.35);
+}
+
+/* Franja horizontal de alerta */
+.franja-alerta {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 22px 24px;
+  border-radius: 16px;
+  background: linear-gradient(90deg, rgba(127, 29, 29, 0.92) 0%, rgba(30, 41, 59, 0.95) 100%);
+  border-left: 8px solid var(--color-alerta);
+  box-shadow: 0 14px 32px rgba(2, 6, 23, 0.55);
+}
+
+.franja-alerta-texto {
+  font-family: var(--fuente-titular);
+  font-weight: 800;
+  font-size: 30px;
+  line-height: 1.15;
+  color: var(--color-texto);
+  text-transform: uppercase;
+}
+
+/* Viñeta / ítem compacto */
+.item-lista {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1.5px solid var(--color-borde);
+  font-family: var(--fuente-cuerpo);
+  font-weight: 700;
+  font-size: 26px;
+  color: var(--color-texto);
+}
+
+.punto-amarillo {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--color-ecuador);
+  flex-shrink: 0;
+}
+
+.linea-subrayado {
+  height: 6px;
+  width: 100%;
+  border-radius: 4px;
+  background-color: var(--color-ecuador);
+  transform-origin: left center;
+}
+
+.icono-svg {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+}
+
+.icono-svg-grande {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+}

@@ -1,0 +1,827 @@
+{
+  "voz": {
+    "motor": "qwen3tts",
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal"
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -19,
+    "ducking": {
+      "threshold": 0.12,
+      "ratio": 1.8,
+      "attack": 30,
+      "release": 250
+    },
+    "fadeInSeg": 0.4,
+    "fadeOutSeg": 1.2
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "¿9 SALARIOS BÁSICOS SIN RIVALES?",
+      "texto": "Si hoy te reíste con los memes de la papeleta naranja, pero no sabes cuánto va a cobrar esa candidata, agárrate.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "volumenDb": -6,
+          "enSeg": 0.04
+        },
+        {
+          "nombre": "papel_urna",
+          "volumenDb": -5,
+          "enProgreso": 0.35
+        },
+        {
+          "nombre": "caja_registradora",
+          "volumenDb": -4,
+          "enProgreso": 0.72
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "$4.283 AL MES = 36 AÑOS TUYOS",
+      "texto": "Un vocal del Consejo de Participación cobra cuatro mil doscientos ochenta y tres dólares al mes. Eso equivale a más de nueve salarios básicos.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "disco_drop",
+          "volumenDb": -5,
+          "enSeg": 0.04
+        },
+        {
+          "nombre": "monedas_lluvia",
+          "volumenDb": -5,
+          "enProgreso": 0.45
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "volumenDb": -5,
+          "enProgreso": 0.82
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "$205.000 EN 4 AÑOS",
+      "texto": "En cuatro años se lleva más de doscientos cinco mil dólares base. Alguien con sueldo básico necesitaría casi treinta y seis años para ganar eso.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "whoosh_entrada",
+          "volumenDb": -6,
+          "enSeg": 0.04
+        },
+        {
+          "nombre": "burbujas_gas",
+          "volumenDb": -6,
+          "enProgreso": 0.48
+        },
+        {
+          "nombre": "impacto_suave",
+          "volumenDb": -5,
+          "enProgreso": 0.82
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "$7,45 MILLONES DE TUS IMPUESTOS",
+      "texto": "Pero eso es solo un sillón. Mantener todo el organismo nos cuesta más de siete millones cada año, casi todo en nómina.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "sello_llenado",
+          "volumenDb": -5,
+          "enSeg": 0.04
+        },
+        {
+          "nombre": "monedas_lluvia",
+          "volumenDb": -6,
+          "enProgreso": 0.3
+        },
+        {
+          "nombre": "click_ui",
+          "volumenDb": -7,
+          "enProgreso": 0.58
+        },
+        {
+          "nombre": "error_buzzer",
+          "volumenDb": -6,
+          "enProgreso": 0.85
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "NACIDO EN MONTECRISTI (2008)",
+      "texto": "Entonces, quién inventó este organismo. Nació en dos mil ocho en Montecristi, impulsado por el gobierno de Rafael Correa como quinto poder.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "hoja_libro",
+          "volumenDb": -5,
+          "enSeg": 0.04
+        },
+        {
+          "nombre": "aire_ventilacion",
+          "volumenDb": -7,
+          "enProgreso": 0.32
+        },
+        {
+          "nombre": "campana_verdad",
+          "volumenDb": -5,
+          "enProgreso": 0.62
+        },
+        {
+          "nombre": "encaje_pvc",
+          "volumenDb": -6,
+          "enProgreso": 0.88
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "EL SUPERPODER OCULTO",
+      "texto": "La promesa era quitarle poder a los partidos. En la práctica controla la designación de más de setenta autoridades clave del Estado.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "subida_tension",
+          "volumenDb": -6,
+          "enSeg": 0.04
+        },
+        {
+          "nombre": "alerta_ping",
+          "volumenDb": -6,
+          "enProgreso": 0.34
+        },
+        {
+          "nombre": "clank_metal",
+          "volumenDb": -6,
+          "enProgreso": 0.62
+        },
+        {
+          "nombre": "sello_llenado",
+          "volumenDb": -5,
+          "enProgreso": 0.88
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "¿QUIÉN VIGILA AL PODER?",
+      "texto": "Desde ahí salen el Fiscal, el Contralor, el Consejo Electoral, la Judicatura y las Superintendencias. Quien domina ese consejo controla a los árbitros.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "volumenDb": -6,
+          "enSeg": 0.04
+        },
+        {
+          "nombre": "click_ui",
+          "volumenDb": -7,
+          "enProgreso": 0.22
+        },
+        {
+          "nombre": "llave_abrir",
+          "volumenDb": -6,
+          "enProgreso": 0.44
+        },
+        {
+          "nombre": "mazo_juez",
+          "volumenDb": -5,
+          "enProgreso": 0.68
+        },
+        {
+          "nombre": "impacto_suave",
+          "volumenDb": -5,
+          "enProgreso": 0.88
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "2018: MORENO Y EL TRANSITORIO",
+      "texto": "Por eso tres gobiernos seguidos intentaron cambiarlo o borrarlo. En dos mil dieciocho Lenín Moreno usó una consulta e instaló el Transitorio.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "papel_urna",
+          "volumenDb": -5,
+          "enSeg": 0.04
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "volumenDb": -6,
+          "enProgreso": 0.26
+        },
+        {
+          "nombre": "sello_golpe",
+          "volumenDb": -5,
+          "enProgreso": 0.5
+        },
+        {
+          "nombre": "apriete_tuerca",
+          "volumenDb": -6,
+          "enProgreso": 0.72
+        },
+        {
+          "nombre": "campana_verdad",
+          "volumenDb": -6,
+          "enProgreso": 0.9
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "PERO EL ORGANISMO SOBREVIVIÓ",
+      "texto": "Ese transitorio destituyó a decenas de autoridades y creó el voto popular desde dos mil diecinueve. Pero el organismo siguió intacto.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "aire_ventilacion",
+          "volumenDb": -7,
+          "enSeg": 0.04
+        },
+        {
+          "nombre": "mazo_juez",
+          "volumenDb": -6,
+          "enProgreso": 0.28
+        },
+        {
+          "nombre": "papel_urna",
+          "volumenDb": -6,
+          "enProgreso": 0.52
+        },
+        {
+          "nombre": "encaje_pvc",
+          "volumenDb": -6,
+          "enProgreso": 0.74
+        },
+        {
+          "nombre": "alerta_ping",
+          "volumenDb": -6,
+          "enProgreso": 0.9
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "2023: LASSO PERDIÓ EN URNAS",
+      "texto": "Luego Guillermo Lasso quiso quitarle sus poderes en el referéndum de dos mil veintitrés. Pero el no ganó con más del cincuenta y cuatro por ciento.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "papel_urna",
+          "volumenDb": -6,
+          "enSeg": 0.04
+        },
+        {
+          "nombre": "subida_tension",
+          "volumenDb": -6,
+          "enProgreso": 0.26
+        },
+        {
+          "nombre": "error_buzzer",
+          "volumenDb": -5,
+          "enProgreso": 0.56
+        },
+        {
+          "nombre": "sello_golpe",
+          "volumenDb": -4,
+          "enProgreso": 0.76
+        },
+        {
+          "nombre": "rebote_agua",
+          "volumenDb": -6,
+          "enProgreso": 0.9
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "NOBOA VS. CORTE CONSTITUCIONAL",
+      "texto": "Después Daniel Noboa buscó eliminarlo con enmiendas rápidas. Pero la Corte Constitucional lo frenó porque borrar un poder exige reforma mayor.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "whoosh_entrada",
+          "volumenDb": -6,
+          "enSeg": 0.04
+        },
+        {
+          "nombre": "hoja_libro",
+          "volumenDb": -6,
+          "enProgreso": 0.26
+        },
+        {
+          "nombre": "mazo_juez",
+          "volumenDb": -4,
+          "enProgreso": 0.54
+        },
+        {
+          "nombre": "clank_metal",
+          "volumenDb": -6,
+          "enProgreso": 0.74
+        },
+        {
+          "nombre": "sello_llenado",
+          "volumenDb": -6,
+          "enProgreso": 0.9
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "EL EXPEDIENTE MÁS POLÉMICO",
+      "texto": "Y mientras tanto, mira las proezas del consejo elegido en urnas. Desde dos mil diecinueve ha sido una fábrica de escándalos.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "sirena_escandalo",
+          "volumenDb": -5,
+          "enSeg": 0.04
+        },
+        {
+          "nombre": "disco_drop",
+          "volumenDb": -5,
+          "enProgreso": 0.28
+        },
+        {
+          "nombre": "sello_golpe",
+          "volumenDb": -5,
+          "enProgreso": 0.54
+        },
+        {
+          "nombre": "alerta_ping",
+          "volumenDb": -6,
+          "enProgreso": 0.76
+        },
+        {
+          "nombre": "subida_tension",
+          "volumenDb": -6,
+          "enProgreso": 0.9
+        }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "2019: TUÁREZ SENTENCIADO",
+      "texto": "Su primer presidente electo, el cura José Tuárez, duró meses. Terminó destituido y sentenciado por asociación ilícita y tráfico de influencias.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "sirena_escandalo",
+          "volumenDb": -5,
+          "enSeg": 0.04
+        },
+        {
+          "nombre": "clank_metal",
+          "volumenDb": -5,
+          "enProgreso": 0.3
+        },
+        {
+          "nombre": "mazo_juez",
+          "volumenDb": -4,
+          "enProgreso": 0.56
+        },
+        {
+          "nombre": "sello_golpe",
+          "volumenDb": -5,
+          "enProgreso": 0.78
+        },
+        {
+          "nombre": "error_buzzer",
+          "volumenDb": -6,
+          "enProgreso": 0.92
+        }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "2023: VERA DURÓ 5 MESES",
+      "texto": "En dos mil veintitrés Alembert Vera duró apenas cinco meses en la presidencia. La Corte Constitucional lo destituyó por desacato directo.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "reloj_tictac",
+          "volumenDb": -5,
+          "enSeg": 0.04
+        },
+        {
+          "nombre": "hoja_libro",
+          "volumenDb": -6,
+          "enProgreso": 0.28
+        },
+        {
+          "nombre": "mazo_juez",
+          "volumenDb": -4,
+          "enProgreso": 0.56
+        },
+        {
+          "nombre": "succion_vacio",
+          "volumenDb": -6,
+          "enProgreso": 0.78
+        },
+        {
+          "nombre": "impacto_suave",
+          "volumenDb": -6,
+          "enProgreso": 0.92
+        }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "MULTA DE $32.000 A LA LIGA AZUL",
+      "texto": "Y en dos mil veinticinco cayó la llamada Liga Azul. El Tribunal Electoral los destituyó con multas de más de treinta y dos mil dólares por campaña partidista.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "disco_drop",
+          "volumenDb": -4,
+          "enSeg": 0.04
+        },
+        {
+          "nombre": "sirena_escandalo",
+          "volumenDb": -5,
+          "enProgreso": 0.2
+        },
+        {
+          "nombre": "mazo_juez",
+          "volumenDb": -4,
+          "enProgreso": 0.38
+        },
+        {
+          "nombre": "caja_registradora",
+          "volumenDb": -5,
+          "enProgreso": 0.56
+        },
+        {
+          "nombre": "sello_golpe",
+          "volumenDb": -5,
+          "enProgreso": 0.74
+        },
+        {
+          "nombre": "error_buzzer",
+          "volumenDb": -6,
+          "enProgreso": 0.9
+        }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "ENGRANAJES TRABADOS Y PRÓRROGAS",
+      "texto": "Entre juicios y medidas cautelares, los concursos quedaron congelados. Por eso vocales del Consejo Electoral siguen prorrogados cobrando sin relevo.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "reloj_tictac",
+          "volumenDb": -5,
+          "enSeg": 0.04
+        },
+        {
+          "nombre": "apriete_tuerca",
+          "volumenDb": -6,
+          "enProgreso": 0.2
+        },
+        {
+          "nombre": "clank_metal",
+          "volumenDb": -5,
+          "enProgreso": 0.38
+        },
+        {
+          "nombre": "error_buzzer",
+          "volumenDb": -6,
+          "enProgreso": 0.56
+        },
+        {
+          "nombre": "vapor_silbido",
+          "volumenDb": -6,
+          "enProgreso": 0.74
+        },
+        {
+          "nombre": "alerta_ping",
+          "volumenDb": -6,
+          "enProgreso": 0.9
+        }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "titularSugerido": "2026: 39 FUERA, 1 SOLA CANDIDATA",
+      "texto": "Así llegamos a hoy: de cuarenta inscritos en pueblos, treinta y nueve fueron descalificados y Martha Toapanta quedó sola en la papeleta.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "whoosh_entrada",
+          "volumenDb": -6,
+          "enSeg": 0.04
+        },
+        {
+          "nombre": "error_buzzer",
+          "volumenDb": -6,
+          "enProgreso": 0.2
+        },
+        {
+          "nombre": "clank_metal",
+          "volumenDb": -6,
+          "enProgreso": 0.38
+        },
+        {
+          "nombre": "encaje_pvc",
+          "volumenDb": -6,
+          "enProgreso": 0.56
+        },
+        {
+          "nombre": "campana_verdad",
+          "volumenDb": -5,
+          "enProgreso": 0.74
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "volumenDb": -5,
+          "enProgreso": 0.9
+        }
+      ]
+    },
+    {
+      "id": "beat_18",
+      "titularSugerido": "LA TRAMPA DEL VOTO NULO",
+      "texto": "Entonces miles votaron nulo creyendo castigar al sistema. Pero mira la trampa matemática que casi nadie te explicó antes de rayar.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "trazo_x",
+          "volumenDb": -4,
+          "enSeg": 0.04
+        },
+        {
+          "nombre": "subida_tension",
+          "volumenDb": -5,
+          "enProgreso": 0.22
+        },
+        {
+          "nombre": "alerta_ping",
+          "volumenDb": -5,
+          "enProgreso": 0.4
+        },
+        {
+          "nombre": "sello_golpe",
+          "volumenDb": -5,
+          "enProgreso": 0.58
+        },
+        {
+          "nombre": "succion_vacio",
+          "volumenDb": -6,
+          "enProgreso": 0.76
+        },
+        {
+          "nombre": "impacto_suave",
+          "volumenDb": -6,
+          "enProgreso": 0.9
+        }
+      ]
+    },
+    {
+      "id": "beat_19",
+      "titularSugerido": "GANAS CON SOLO 15 DE 100",
+      "texto": "Imagina cien votantes: si sesenta anulan, solo quedan cuarenta votos válidos. Entonces una maquinaria con apenas quince votos organizados gana el puesto.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "volumenDb": -6,
+          "enSeg": 0.04
+        },
+        {
+          "nombre": "trazo_x",
+          "volumenDb": -5,
+          "enProgreso": 0.2
+        },
+        {
+          "nombre": "error_buzzer",
+          "volumenDb": -6,
+          "enProgreso": 0.38
+        },
+        {
+          "nombre": "subida_tension",
+          "volumenDb": -5,
+          "enProgreso": 0.56
+        },
+        {
+          "nombre": "caja_registradora",
+          "volumenDb": -4,
+          "enProgreso": 0.74
+        },
+        {
+          "nombre": "campana_verdad",
+          "volumenDb": -5,
+          "enProgreso": 0.9
+        }
+      ]
+    },
+    {
+      "id": "beat_20",
+      "titularSugerido": "¿POR QUÉ CONVIENE AL GOBIERNO?",
+      "texto": "Críticos advierten que el nulo baja la barrera para aparatos organizados y alimenta el argumento del Gobierno actual para pedir eliminar el consejo.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "subida_tension",
+          "volumenDb": -5,
+          "enSeg": 0.04
+        },
+        {
+          "nombre": "aire_ventilacion",
+          "volumenDb": -7,
+          "enProgreso": 0.22
+        },
+        {
+          "nombre": "mazo_juez",
+          "volumenDb": -5,
+          "enProgreso": 0.4
+        },
+        {
+          "nombre": "alerta_ping",
+          "volumenDb": -6,
+          "enProgreso": 0.58
+        },
+        {
+          "nombre": "sello_llenado",
+          "volumenDb": -5,
+          "enProgreso": 0.76
+        },
+        {
+          "nombre": "clank_metal",
+          "volumenDb": -6,
+          "enProgreso": 0.9
+        }
+      ]
+    },
+    {
+      "id": "beat_21",
+      "titularSugerido": "REPETIR CUESTA MILLONES",
+      "texto": "Y si el nulo lograra anular una elección, repetirla costaría millones extras de tus impuestos. Mientras tanto, el aparato estatal sigue igual.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "caja_registradora",
+          "volumenDb": -5,
+          "enSeg": 0.04
+        },
+        {
+          "nombre": "monedas_lluvia",
+          "volumenDb": -5,
+          "enProgreso": 0.2
+        },
+        {
+          "nombre": "error_buzzer",
+          "volumenDb": -5,
+          "enProgreso": 0.38
+        },
+        {
+          "nombre": "reloj_tictac",
+          "volumenDb": -5,
+          "enProgreso": 0.58
+        },
+        {
+          "nombre": "sello_golpe",
+          "volumenDb": -5,
+          "enProgreso": 0.76
+        },
+        {
+          "nombre": "rebote_agua",
+          "volumenDb": -6,
+          "enProgreso": 0.9
+        }
+      ]
+    },
+    {
+      "id": "beat_22",
+      "titularSugerido": "LA OTRA CARA: VOTO PROTESTA",
+      "texto": "Del otro lado, promotores del nulo como Osvaldo Hurtado sostienen que anular es la única vía para quitarle legitimidad política.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "whoosh_entrada",
+          "volumenDb": -6,
+          "enSeg": 0.04
+        },
+        {
+          "nombre": "hoja_libro",
+          "volumenDb": -6,
+          "enProgreso": 0.44
+        },
+        {
+          "nombre": "campana_verdad",
+          "volumenDb": -6,
+          "enProgreso": 0.8
+        }
+      ]
+    },
+    {
+      "id": "beat_23",
+      "titularSugerido": "SE DEFINE HASTA 2031",
+      "texto": "Al final, el blanco no anula nada y este consejo definirá concursos clave hasta dos mil treinta y uno.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "reloj_tictac",
+          "volumenDb": -6,
+          "enSeg": 0.04
+        },
+        {
+          "nombre": "encaje_pvc",
+          "volumenDb": -6,
+          "enProgreso": 0.45
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "volumenDb": -6,
+          "enProgreso": 0.8
+        }
+      ]
+    },
+    {
+      "id": "beat_24",
+      "titularSugerido": "YA TIENES EL MAPA REAL",
+      "texto": "Ahora conoces el sueldo, los escándalos y la trampa del nulo. Ya puedes debatir con datos reales y sin tragarte el show.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "papel_urna",
+          "volumenDb": -6,
+          "enSeg": 0.04
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "volumenDb": -6,
+          "enProgreso": 0.42
+        },
+        {
+          "nombre": "cierre_feliz",
+          "volumenDb": -5,
+          "enProgreso": 0.7
+        }
+      ]
+    }
+  ]
+}

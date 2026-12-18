@@ -1,0 +1,362 @@
+{
+  "voz": {
+    "motor": "qwen3tts",
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal"
+  },
+  "musica": {
+    "pista": "fondo_hielo_v1",
+    "archivo": "libreria/audio/musica/fondo_hielo_v1.wav",
+    "loop": true,
+    "volumenDb": -12,
+    "ducking": {
+      "threshold": 0.12,
+      "ratio": 1.4,
+      "attack": 30,
+      "release": 250
+    },
+    "fadeInSeg": 0.4,
+    "fadeOutSeg": 1.2
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "LA CUENTA SE CONGELA",
+      "texto": "Cuando alguien fallece, su cuenta del banco se congela el mismo día, y nadie te lo avisa.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 4.7,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "hielo_crujir", "enSeg": 2.2, "volumenDb": -6, "clase": "metal" },
+        { "nombre": "bomba_riser_hit", "enSeg": 2.24, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "alerta_ping", "enSeg": 4.3, "volumenDb": -7, "clase": "ui" },
+        { "nombre": "whoosh_entrada", "enSeg": 5.2, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "NI UN DÓLAR SALE",
+      "texto": "La familia va al cajero con la tarjeta y la clave, pero el cajero solo responde saldo no disponible.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 5.4,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "tecla_maquina", "enProgreso": 0.3, "volumenDb": -11, "clase": "ui" },
+        { "nombre": "tecla_maquina", "enProgreso": 0.38, "volumenDb": -11, "clase": "ui" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.62, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "rasgado_ticket", "enProgreso": 0.95, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "EL CONGELADOR DEL BANCO",
+      "texto": "¿El banco se queda con ese dinero? No, pero tampoco lo entrega. Lo guarda en el congelador más estricto de la banca.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 6.4,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "aire_ventilacion", "enProgreso": 0.4, "volumenDb": -12, "clase": "ambiente" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.5, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "hielo_crujir", "enProgreso": 0.54, "volumenDb": -7, "clase": "metal" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.97, "volumenDb": -9, "clase": "trans", "tonoSt": -3 }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "DEJA DE SER SUYO",
+      "texto": "¿Por qué pasa esto? Porque al fallecer, ese dinero deja de ser de él. Se convierte en herencia, y una herencia todavía no tiene dueño legal.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 7.6,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.45, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "sello_goma", "enProgreso": 0.47, "volumenDb": -8, "clase": "sello" },
+        { "nombre": "barrido_papel", "enProgreso": 0.97, "volumenDb": -9, "clase": "trans", "pan": 0.5 }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "APENAS LLEGA LA NOTICIA",
+      "texto": "El bloqueo es automático. Apenas el banco recibe la noticia del fallecimiento, la cuenta amanece bajo cero.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 5.4,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "alerta_ping", "enProgreso": 0.25, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.62, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "clank_metal", "enProgreso": 0.72, "volumenDb": -9, "clase": "metal" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.97, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "POR QUÉ EXISTE EL HIELO",
+      "texto": "Imagina lo contrario. El primero que encuentra la tarjeta retira todo, o peor, un desconocido se lleva el ahorro completo.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 6.0,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "moneda_cae", "enProgreso": 0.4, "volumenDb": -10, "clase": "ui", "pan": -0.3 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.58, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "impacto_suave", "enProgreso": 0.82, "volumenDb": -8, "clase": "impacto" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.97, "volumenDb": -9, "clase": "trans", "tonoSt": 2 }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "NO ES HEREDAR, ES FRAUDE",
+      "texto": "Por eso el hielo existe, y por eso retirar con la clave del fallecido no es heredar. Es fraude, y lo termina pagando la familia.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 7.0,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "tachon_marcador", "enProgreso": 0.3, "volumenDb": -9, "clase": "letra" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.55, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "alerta_ping", "enProgreso": 0.78, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "barrido_papel", "enProgreso": 0.97, "volumenDb": -9, "clase": "trans", "pan": -0.5 }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "LA VIDA NO ESPERA",
+      "texto": "Mientras el dinero está congelado, la vida sigue. Llegan deudas, servicios y gastos, y el banco no negocia con nadie.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 6.0,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "pagina_voltea", "enProgreso": 0.3, "volumenDb": -10, "clase": "papel" },
+        { "nombre": "pagina_voltea", "enProgreso": 0.44, "volumenDb": -10, "clase": "papel" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.6, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "apriete_tuerca", "enProgreso": 0.64, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "clank_metal", "enProgreso": 0.85, "volumenDb": -9, "clase": "metal" },
+        { "nombre": "rasgado_ticket", "enProgreso": 0.97, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "SI NADIE RECLAMA",
+      "texto": "Ahora viene la parte que casi nadie conoce: si nadie reclama ese dinero, el banco no puede guardarlo para siempre.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 6.0,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.2, "volumenDb": -10, "clase": "movimiento" },
+        { "nombre": "tictac_reloj", "enProgreso": 0.42, "volumenDb": -11, "clase": "ambiente" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.62, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "impacto_suave", "enProgreso": 0.66, "volumenDb": -8, "clase": "impacto" },
+        { "nombre": "tictac_reloj", "enProgreso": 0.82, "volumenDb": -11, "clase": "ambiente" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.97, "volumenDb": -9, "clase": "trans", "tonoSt": -3 }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "CINCO O DIEZ AÑOS",
+      "texto": "En la mayoría de países, después de cinco o diez años sin reclamos, el saldo sale de la banca comercial y cambia de dueño.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 7.0,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "solari_flip", "enProgreso": 0.35, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.5, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "solari_flip", "enProgreso": 0.54, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "odometro_rodar", "enProgreso": 0.72, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "pagina_voltea", "enProgreso": 0.97, "volumenDb": -9, "clase": "trans", "pan": -0.4 }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "VA AL TESORO DEL ESTADO",
+      "texto": "¿Y adónde va? Va al tesoro del Estado: ahí el hielo se vuelve eterno y recuperarlo toma años más.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 6.0,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "puerta_boveda", "enProgreso": 0.45, "volumenDb": -8, "clase": "metal" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.5, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "succion_boveda", "enProgreso": 0.6, "volumenDb": -8, "clase": "metal" },
+        { "nombre": "latido_grave", "enProgreso": 0.75, "volumenDb": -11, "clase": "tension" },
+        { "nombre": "clank_metal", "enProgreso": 0.9, "volumenDb": -9, "clase": "metal" },
+        { "nombre": "barrido_papel", "enProgreso": 0.97, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "EL AHORRO SE EVAPORA",
+      "texto": "Puede ser el ahorro de toda una vida: se evapora por un trámite que la familia nunca supo que existía.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 6.0,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "burbujas_gas", "enProgreso": 0.3, "volumenDb": -11, "clase": "ambiente" },
+        { "nombre": "vapor_silbido", "enProgreso": 0.45, "volumenDb": -13, "clase": "ambiente" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.6, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "succion_vacio", "enProgreso": 0.66, "volumenDb": -9, "clase": "metal" },
+        { "nombre": "moneda_cae", "enProgreso": 0.85, "volumenDb": -10, "clase": "ui", "pan": 0.4 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.97, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "CUATRO PAPELES",
+      "texto": "¿Y cómo se derrite este hielo? Con cuatro papeles que son casi los mismos en todos los países.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 5.4,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "agua_chorro", "enProgreso": 0.35, "volumenDb": -11, "clase": "ambiente" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.5, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "confeti_pop", "enProgreso": 0.54, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "barrido_papel", "enProgreso": 0.97, "volumenDb": -9, "clase": "trans", "pan": 0.5 }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "1. CERTIFICADO DE DEFUNCIÓN",
+      "texto": "Primero, el certificado de defunción: sin ese documento, el congelador no abre ni un milímetro.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 4.8,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "sello_goma", "enProgreso": 0.5, "volumenDb": -8, "clase": "sello" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.52, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "impacto_suave", "enProgreso": 0.56, "volumenDb": -8, "clase": "impacto" },
+        { "nombre": "click_ui", "enProgreso": 0.8, "volumenDb": -11, "clase": "ui" },
+        { "nombre": "pagina_voltea", "enProgreso": 0.97, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "2. UBICA LAS CUENTAS",
+      "texto": "Segundo, ubicar todas las cuentas del fallecido: revisa contratos, estados de cuenta, el correo y la app del banco.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 5.8,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "click_ui", "enProgreso": 0.32, "volumenDb": -11, "clase": "ui" },
+        { "nombre": "click_ui", "enProgreso": 0.4, "volumenDb": -11, "clase": "ui" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.55, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.6, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "tecla_maquina", "enProgreso": 0.78, "volumenDb": -11, "clase": "ui" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.97, "volumenDb": -9, "clase": "trans", "tonoSt": 2 }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "3. HEREDEROS + 4. SOLICITUD",
+      "texto": "Tercero, probar quiénes son los herederos legales, y cuarto, la solicitud firmada por todos; un notario puede acelerar cada paso.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 6.4,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "sello_llenado", "enProgreso": 0.35, "volumenDb": -9, "clase": "sello" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.5, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "tecla_maquina", "enProgreso": 0.55, "volumenDb": -11, "clase": "ui" },
+        { "nombre": "impacto_suave", "enProgreso": 0.75, "volumenDb": -8, "clase": "impacto" },
+        { "nombre": "sello_goma", "enProgreso": 0.8, "volumenDb": -8, "clase": "sello" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.97, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "titularSugerido": "UNA CUENTA QUE NUNCA SE CONGELA",
+      "texto": "Pero existe una forma de que la cuenta jamás se congele, y depende del país donde vives.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 5.2,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.25, "volumenDb": -10, "clase": "movimiento" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.55, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "confeti_pop", "enProgreso": 0.6, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "cierre_feliz", "enProgreso": 0.9, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.97, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_18",
+      "titularSugerido": "MÉXICO: BENEFICIARIOS",
+      "texto": "En México puedes nombrar beneficiarios al abrir la cuenta. Si tú faltas, ellos cobran directo del banco, sin juicio y en semanas.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 7.0,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "click_ui", "enProgreso": 0.3, "volumenDb": -11, "clase": "ui" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.5, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.55, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "moneda_cae", "enProgreso": 0.72, "volumenDb": -10, "clase": "ui", "pan": 0.3 },
+        { "nombre": "cierre_feliz", "enProgreso": 0.88, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "barrido_papel", "enProgreso": 0.97, "volumenDb": -9, "clase": "trans", "pan": 0.5 }
+      ]
+    },
+    {
+      "id": "beat_19",
+      "titularSugerido": "EE. UU.: POD",
+      "texto": "En Estados Unidos se llama POD, pagadero al fallecimiento. Tu persona elegida cobra solo con el certificado de defunción y su identificación.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 7.0,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "encaje_pvc", "enProgreso": 0.35, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.5, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "sello_goma", "enProgreso": 0.55, "volumenDb": -8, "clase": "sello" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.75, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "cierre_feliz", "enProgreso": 0.9, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "pagina_voltea", "enProgreso": 0.97, "volumenDb": -9, "clase": "trans", "pan": -0.4 }
+      ]
+    },
+    {
+      "id": "beat_20",
+      "titularSugerido": "BUSCA: FALLECIMIENTO DEL TITULAR",
+      "texto": "En el resto de Latinoamérica cambia por país y por banco. Busca en la web de tu banco la frase exacta fallecimiento del titular.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 7.0,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "tecla_maquina", "enProgreso": 0.35, "volumenDb": -11, "clase": "ui" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.55, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "click_ui", "enProgreso": 0.6, "volumenDb": -11, "clase": "ui" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.8, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.97, "volumenDb": -9, "clase": "trans", "tonoSt": -3 }
+      ]
+    },
+    {
+      "id": "beat_21",
+      "titularSugerido": "DEJA TU LISTA HOY MISMO",
+      "texto": "El mejor regalo para tu familia no está en una bóveda. Está en una lista con tus bancos, tus beneficiarios y tus papeles por escrito, porque esa lista les ahorra años de hielo. Comparte este video con alguien que tenga una cuenta.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.4,
+      "duracionMinSeg": 12.5,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.42, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "tecla_maquina", "enProgreso": 0.5, "volumenDb": -11, "clase": "ui" },
+        { "nombre": "sello_goma", "enProgreso": 0.62, "volumenDb": -8, "clase": "sello" },
+        { "nombre": "confeti_pop", "enProgreso": 0.78, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "cierre_feliz", "enProgreso": 0.82, "volumenDb": -8, "clase": "ui" }
+      ]
+    }
+  ]
+}

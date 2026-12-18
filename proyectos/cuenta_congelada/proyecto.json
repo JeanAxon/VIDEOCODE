@@ -1,0 +1,35 @@
+{
+  "id": "cuenta_congelada",
+  "titulo": "La cuenta del banco se congela cuando alguien fallece: así se descongela",
+  "descripcion": "Short vertical (720x1280, 30 fps) sobre por que la cuenta bancaria de una persona fallecida se congela, como se descongela con documentos y como evitarlo con beneficiarios o POD. Concepto visual EL CONGELADOR (papel 2D cinetico, paleta hielo-calor por acto), ejemplo bancario generico sin marcas. Informativo, no es asesoria legal.",
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "duracionSeg": 155.0,
+  "estado": "activo",
+  "beats": [
+    { "id": "beat_01", "archivo": "beats/beat_01.js", "duracionSeg": 5.6, "titulo": "Gancho: la cuenta se congela" },
+    { "id": "beat_02", "archivo": "beats/beat_02.js", "duracionSeg": 6.2, "titulo": "El cajero dice saldo no disponible" },
+    { "id": "beat_03", "archivo": "beats/beat_03.js", "duracionSeg": 6.8, "titulo": "El congelador del banco" },
+    { "id": "beat_04", "archivo": "beats/beat_04.js", "duracionSeg": 8.0, "titulo": "Deja de ser suyo: es la herencia" },
+    { "id": "beat_05", "archivo": "beats/beat_05.js", "duracionSeg": 5.8, "titulo": "Bloqueo automatico bajo cero" },
+    { "id": "beat_06", "archivo": "beats/beat_06.js", "duracionSeg": 6.4, "titulo": "Por que existe el hielo" },
+    { "id": "beat_07", "archivo": "beats/beat_07.js", "duracionSeg": 7.4, "titulo": "Retirar con la clave es fraude" },
+    { "id": "beat_08", "archivo": "beats/beat_08.js", "duracionSeg": 6.4, "titulo": "La vida no espera al hielo" },
+    { "id": "beat_09", "archivo": "beats/beat_09.js", "duracionSeg": 6.4, "titulo": "Si nadie reclama" },
+    { "id": "beat_10", "archivo": "beats/beat_10.js", "duracionSeg": 7.4, "titulo": "Cinco o diez anos sin reclamos" },
+    { "id": "beat_11", "archivo": "beats/beat_11.js", "duracionSeg": 6.4, "titulo": "Va al tesoro del Estado" },
+    { "id": "beat_12", "archivo": "beats/beat_12.js", "duracionSeg": 6.4, "titulo": "El ahorro se evapora" },
+    { "id": "beat_13", "archivo": "beats/beat_13.js", "duracionSeg": 5.8, "titulo": "Cuatro papeles derriten el hielo" },
+    { "id": "beat_14", "archivo": "beats/beat_14.js", "duracionSeg": 5.2, "titulo": "Paso 1: certificado de defuncion" },
+    { "id": "beat_15", "archivo": "beats/beat_15.js", "duracionSeg": 6.2, "titulo": "Paso 2: ubicar las cuentas" },
+    { "id": "beat_16", "archivo": "beats/beat_16.js", "duracionSeg": 6.8, "titulo": "Paso 3 y 4: herederos y solicitud" },
+    { "id": "beat_17", "archivo": "beats/beat_17.js", "duracionSeg": 5.6, "titulo": "Una cuenta que nunca se congela" },
+    { "id": "beat_18", "archivo": "beats/beat_18.js", "duracionSeg": 7.4, "titulo": "Mexico: beneficiarios" },
+    { "id": "beat_19", "archivo": "beats/beat_19.js", "duracionSeg": 7.4, "titulo": "Estados Unidos: POD" },
+    { "id": "beat_20", "archivo": "beats/beat_20.js", "duracionSeg": 7.4, "titulo": "Resto de Latinoamerica" },
+    { "id": "beat_21", "archivo": "beats/beat_21.js", "duracionSeg": 13.5, "titulo": "Deja la lista y comparte" }
+  ]
+}

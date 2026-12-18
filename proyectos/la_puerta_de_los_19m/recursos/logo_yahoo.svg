@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 140" width="320" height="140">
+  <defs>
+    <filter id="sombra" x="-10%" y="-15%" width="120%" height="135%">
+      <feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#1A1A1A" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <g filter="url(#sombra)">
+    <rect x="12" y="14" width="296" height="112" rx="26" fill="#FFFFFF"/>
+    <rect x="22" y="24" width="276" height="92" rx="18" fill="#6001D2"/>
+    <text x="155" y="88" text-anchor="middle" font-family="Poppins, Montserrat, Arial Black, sans-serif" font-weight="900" font-size="56" letter-spacing="-2" fill="#FFFFFF">yahoo!</text>
+  </g>
+</svg>

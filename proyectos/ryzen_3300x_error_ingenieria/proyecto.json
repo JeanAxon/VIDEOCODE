@@ -1,0 +1,38 @@
+{
+  "id": "ryzen_3300x_error_ingenieria",
+  "titulo": "El procesador que AMD casi no debió fabricar",
+  "descripcion": "Short vertical Papel 2D Cinético (720x1280, 30 fps, 24 beats) sobre el AMD Ryzen 3 3300X, su arquitectura de un solo bloque CCX, la comparativa contra el Ryzen 7 3700X y por qué se volvió un mito del gaming.",
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "duracionSeg": 146.0,
+  "estado": "activo",
+  "beats": [
+    { "id": "beat_01", "archivo": "beats/beat_01.js", "duracionSeg": 5.5, "titulo": "Casi se dispara en el pie" },
+    { "id": "beat_02", "archivo": "beats/beat_02.js", "duracionSeg": 6.5, "titulo": "Ryzen 3 3300X" },
+    { "id": "beat_03", "archivo": "beats/beat_03.js", "duracionSeg": 6.0, "titulo": "Especificaciones aburridas" },
+    { "id": "beat_04", "archivo": "beats/beat_04.js", "duracionSeg": 6.0, "titulo": "Ahí está la trampa" },
+    { "id": "beat_05", "archivo": "beats/beat_05.js", "duracionSeg": 6.5, "titulo": "Dos habitaciones" },
+    { "id": "beat_06", "archivo": "beats/beat_06.js", "duracionSeg": 5.5, "titulo": "Cruzar el pasillo" },
+    { "id": "beat_07", "archivo": "beats/beat_07.js", "duracionSeg": 5.8, "titulo": "El retardo te cuesta FPS" },
+    { "id": "beat_08", "archivo": "beats/beat_08.js", "duracionSeg": 6.0, "titulo": "Una sola habitación" },
+    { "id": "beat_09", "archivo": "beats/beat_09.js", "duracionSeg": 5.5, "titulo": "Un solo bloque CCX" },
+    { "id": "beat_10", "archivo": "beats/beat_10.js", "duracionSeg": 5.5, "titulo": "Sin pasillo, sin retardo" },
+    { "id": "beat_11", "archivo": "beats/beat_11.js", "duracionSeg": 4.2, "titulo": "Una locura total" },
+    { "id": "beat_12", "archivo": "beats/beat_12.js", "duracionSeg": 7.0, "titulo": "Empata con 6 núcleos" },
+    { "id": "beat_13", "archivo": "beats/beat_13.js", "duracionSeg": 6.0, "titulo": "Su hermano mayor" },
+    { "id": "beat_14", "archivo": "beats/beat_14.js", "duracionSeg": 6.5, "titulo": "Casi el triple de precio" },
+    { "id": "beat_15", "archivo": "beats/beat_15.js", "duracionSeg": 6.2, "titulo": "¿El doble? ¡Ni de broma!" },
+    { "id": "beat_16", "archivo": "beats/beat_16.js", "duracionSeg": 6.5, "titulo": "Apenas 5% a 20%" },
+    { "id": "beat_17", "archivo": "beats/beat_17.js", "duracionSeg": 4.8, "titulo": "Ojo: solo en juegos" },
+    { "id": "beat_18", "archivo": "beats/beat_18.js", "duracionSeg": 6.5, "titulo": "Barre el piso" },
+    { "id": "beat_19", "archivo": "beats/beat_19.js", "duracionSeg": 4.8, "titulo": "La física es la física" },
+    { "id": "beat_20", "archivo": "beats/beat_20.js", "duracionSeg": 6.5, "titulo": "Monstruo disfrazado" },
+    { "id": "beat_21", "archivo": "beats/beat_21.js", "duracionSeg": 5.5, "titulo": "Demasiado bueno = mito" },
+    { "id": "beat_22", "archivo": "beats/beat_22.js", "duracionSeg": 6.5, "titulo": "Casi un unicornio" },
+    { "id": "beat_23", "archivo": "beats/beat_23.js", "duracionSeg": 7.0, "titulo": "Gana el que mejor conecta" },
+    { "id": "beat_24", "archivo": "beats/beat_24.js", "duracionSeg": 6.5, "titulo": "¿Tu procesador legendario?" }
+  ]
+}

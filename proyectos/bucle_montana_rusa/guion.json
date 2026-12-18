@@ -1,0 +1,175 @@
+{
+  "voz": {
+    "motor": "qwen3tts",
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "velocidadVoz": 1.1
+  },
+  "musica": {
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -14,
+    "fadeInSeg": 0.3,
+    "fadeOutSeg": 0.5,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    }
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "texto": "Si doblas el bucle de tu montaña rusa pareces loco. Pero era la primera en dar la vuelta de cabeza y le costó todo.",
+      "pausaPreSeg": 0.05,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "clank_metal", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.42, "volumenDb": -8 },
+        { "nombre": "impacto_suave", "enProgreso": 0.78, "volumenDb": -7 }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "texto": "Entonces, claro, su rival la copió al instante. Tornillo por tornillo. Exactamente igual.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "apriete_tuerca", "enProgreso": 0.45, "volumenDb": -7 },
+        { "nombre": "click_ui", "enProgreso": 0.80, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "texto": "Pero la noche antes de abrir pasó lo peor. Su maniquí de prueba volvió aplastado como una lata. Y no puede cancelar la inauguración.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        { "nombre": "alerta_ping", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.30, "volumenDb": -8 },
+        { "nombre": "puerta_golpe_cara", "enProgreso": 0.58, "volumenDb": -5 },
+        { "nombre": "latido_grave", "enProgreso": 0.84, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "texto": "Entonces toma un mazo y golpea la base en una curva larga y suave. ¿Sabe lo que está haciendo? En realidad, no.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        { "nombre": "clank_metal", "enSeg": 0.05, "volumenDb": -5 },
+        { "nombre": "clank_metal", "enProgreso": 0.32, "volumenDb": -6 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.62, "volumenDb": -8 },
+        { "nombre": "pop_titulo", "enProgreso": 0.86, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "texto": "Su rival se ríe a escondidas. Se cuela de noche y aprieta los lados. Hasta dejar el bucle alto y muy delgado.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "tictac_reloj", "enSeg": 0.04, "volumenDb": -8 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.30, "volumenDb": -8 },
+        { "nombre": "apriete_tuerca", "enProgreso": 0.56, "volumenDb": -6 },
+        { "nombre": "hielo_crujir", "enProgreso": 0.82, "volumenDb": -6 }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "texto": "Todo para que el primer carrito se parta como una rama seca. Un sabotaje perfecto.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        { "nombre": "latido_grave", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "hielo_crujir", "enProgreso": 0.45, "volumenDb": -5 },
+        { "nombre": "glitch_error", "enProgreso": 0.72, "volumenDb": -8 },
+        { "nombre": "impacto_suave", "enProgreso": 0.90, "volumenDb": -7 }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "texto": "A la mañana siguiente, el pueblo hace fila en el círculo perfecto del rival. Él sube al frente para presumir.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        { "nombre": "confeti_pop", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "pop_titulo", "enProgreso": 0.28, "volumenDb": -7 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.55, "volumenDb": -8 },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.80, "volumenDb": -7 }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "texto": "El creador sube al suyo. Al cruzar la primera colina, por fin ve el bucle alto y flaco adelante. Pero ya es tarde.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "odometro_rodar", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.22, "volumenDb": -7 },
+        { "nombre": "latido_grave", "enProgreso": 0.44, "volumenDb": -6 },
+        { "nombre": "alerta_ping", "enProgreso": 0.64, "volumenDb": -6 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.84, "volumenDb": -5 },
+        { "nombre": "impacto_suave", "enProgreso": 0.94, "volumenDb": -7 }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "texto": "Verás, un auto puede dar una curva cerrada a cinco por hora. Pero a sesenta, sale volando y se vuelca.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "odometro_rodar", "enProgreso": 0.24, "volumenDb": -7 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.48, "volumenDb": -6 },
+        { "nombre": "alerta_ping", "enProgreso": 0.64, "volumenDb": -7 },
+        { "nombre": "puerta_golpe_cara", "enProgreso": 0.78, "volumenDb": -5 },
+        { "nombre": "clank_metal", "enProgreso": 0.92, "volumenDb": -6 }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "texto": "Un carrito va más rápido abajo del bucle. Y un círculo perfecto pone una curva cerrada justo ahí. Eso aplastó al maniquí.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "whoosh_entrada", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "odometro_rodar", "enProgreso": 0.22, "volumenDb": -7 },
+        { "nombre": "alerta_ping", "enProgreso": 0.42, "volumenDb": -6 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.62, "volumenDb": -6 },
+        { "nombre": "puerta_golpe_cara", "enProgreso": 0.78, "volumenDb": -5 },
+        { "nombre": "impacto_suave", "enProgreso": 0.92, "volumenDb": -7 }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "texto": "Pero su mazo suavizó la base. Y el apretón del rival movió la curva cerrada a la cima. Justo donde el carrito casi se detiene.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "clank_metal", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.26, "volumenDb": -7 },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.52, "volumenDb": -7 },
+        { "nombre": "vapor_silbido", "enProgreso": 0.76, "volumenDb": -8 },
+        { "nombre": "cierre_feliz", "enProgreso": 0.92, "volumenDb": -7 }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "texto": "Entonces pasa flotando sin un rasguño. Justo cuando el rival golpea la base de su círculo perfecto. Ya puedes imaginar qué pasó.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.26,
+      "sfx": [
+        { "nombre": "whoosh_corto", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.56, "volumenDb": -4 },
+        { "nombre": "puerta_golpe_cara", "enProgreso": 0.78, "volumenDb": -5 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "id": "dinero_banco_fallecido",
+  "titulo": "¿Qué pasa con tu dinero del banco cuando mueres? Tu familia no siempre cobra primero",
+  "descripcion": "Short vertical (720x1280, 30 fps) sobre que pasa con el dinero de una cuenta bancaria cuando el titular fallece. Direccion de arte v2.1 TURNO (neo-brutalismo papel recortado), paleta pastel por acto; la unica pieza en colores de marca es la tarjeta Banco Pichincha. Informativo, no es asesoria legal.",
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "duracionSeg": 164.7,
+  "estado": "activo",
+  "beats": [
+    {
+      "id": "beat_01",
+      "archivo": "beats/beat_01.js",
+      "duracionSeg": 6.1,
+      "titulo": "Gancho: tu familia no cobra primero"
+    },
+    {
+      "id": "beat_02",
+      "archivo": "beats/beat_02.js",
+      "duracionSeg": 6.1,
+      "titulo": "El banco no se lo queda, pero alguien más sí puede"
+    },
+    {
+      "id": "beat_03",
+      "archivo": "beats/beat_03.js",
+      "duracionSeg": 6.1,
+      "titulo": "Ejemplo: cuenta de don Carlos"
+    },
+    {
+      "id": "beat_04",
+      "archivo": "beats/beat_04.js",
+      "duracionSeg": 6.1,
+      "titulo": "Fallece el titular"
+    },
+    {
+      "id": "beat_05",
+      "archivo": "beats/beat_05.js",
+      "duracionSeg": 6.1,
+      "titulo": "El banco bloquea la cuenta"
+    },
+    {
+      "id": "beat_06",
+      "archivo": "beats/beat_06.js",
+      "duracionSeg": 6.1,
+      "titulo": "Es dinero de la herencia"
+    },
+    {
+      "id": "beat_07",
+      "archivo": "beats/beat_07.js",
+      "duracionSeg": 6.1,
+      "titulo": "Ser hijo no basta"
+    },
+    {
+      "id": "beat_08",
+      "archivo": "beats/beat_08.js",
+      "duracionSeg": 6.1,
+      "titulo": "Saldo pequeño: carta de herederos"
+    },
+    {
+      "id": "beat_09",
+      "archivo": "beats/beat_09.js",
+      "duracionSeg": 6.1,
+      "titulo": "Saldo mayor: posesión efectiva"
+    },
+    {
+      "id": "beat_10",
+      "archivo": "beats/beat_10.js",
+      "duracionSeg": 6.1,
+      "titulo": "Cada banco tiene su límite"
+    },
+    {
+      "id": "beat_11",
+      "archivo": "beats/beat_11.js",
+      "duracionSeg": 6.1,
+      "titulo": "En persona y primero las deudas"
+    },
+    {
+      "id": "beat_12",
+      "archivo": "beats/beat_12.js",
+      "duracionSeg": 6.1,
+      "titulo": "¿Y si nadie reclama?"
+    },
+    {
+      "id": "beat_13",
+      "archivo": "beats/beat_13.js",
+      "duracionSeg": 6.1,
+      "titulo": "El banco no puede quedárselo"
+    },
+    {
+      "id": "beat_14",
+      "archivo": "beats/beat_14.js",
+      "duracionSeg": 6.1,
+      "titulo": "Pasan los años"
+    },
+    {
+      "id": "beat_15",
+      "archivo": "beats/beat_15.js",
+      "duracionSeg": 6.1,
+      "titulo": "Cinco años o diez años"
+    },
+    {
+      "id": "beat_16",
+      "archivo": "beats/beat_16.js",
+      "duracionSeg": 6.1,
+      "titulo": "El dinero pasa al Estado"
+    },
+    {
+      "id": "beat_17",
+      "archivo": "beats/beat_17.js",
+      "duracionSeg": 6.1,
+      "titulo": "Paso 1: partida de defunción"
+    },
+    {
+      "id": "beat_18",
+      "archivo": "beats/beat_18.js",
+      "duracionSeg": 6.1,
+      "titulo": "Paso 2: certificación de saldos"
+    },
+    {
+      "id": "beat_19",
+      "archivo": "beats/beat_19.js",
+      "duracionSeg": 6.1,
+      "titulo": "Paso 3: todos los herederos firman"
+    },
+    {
+      "id": "beat_20",
+      "archivo": "beats/beat_20.js",
+      "duracionSeg": 6.1,
+      "titulo": "Paso 4: posesión efectiva con notario"
+    },
+    {
+      "id": "beat_21",
+      "archivo": "beats/beat_21.js",
+      "duracionSeg": 6.1,
+      "titulo": "Paso 5: paciencia"
+    },
+    {
+      "id": "beat_22",
+      "archivo": "beats/beat_22.js",
+      "duracionSeg": 6.1,
+      "titulo": "México: beneficiarios en la cuenta"
+    },
+    {
+      "id": "beat_23",
+      "archivo": "beats/beat_23.js",
+      "duracionSeg": 6.1,
+      "titulo": "México: cobran sin juicio sucesorio"
+    },
+    {
+      "id": "beat_24",
+      "archivo": "beats/beat_24.js",
+      "duracionSeg": 6.1,
+      "titulo": "EE. UU.: cuentas POD"
+    },
+    {
+      "id": "beat_25",
+      "archivo": "beats/beat_25.js",
+      "duracionSeg": 6.1,
+      "titulo": "Resto de Latinoamérica"
+    },
+    {
+      "id": "beat_26",
+      "archivo": "beats/beat_26.js",
+      "duracionSeg": 6.1,
+      "titulo": "Deja a tu familia tu lista de bancos"
+    },
+    {
+      "id": "beat_27",
+      "archivo": "beats/beat_27.js",
+      "duracionSeg": 6.1,
+      "titulo": "Cierre: informativo y consulta a un notario"
+    }
+  ]
+}

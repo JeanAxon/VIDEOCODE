@@ -1,0 +1,140 @@
+{
+  "id": "buffett_rolls_royce",
+  "titulo": "El Rolls-Royce de 350 dólares: 3 hábitos para hacer crecer tu dinero",
+  "descripcion": "Short vertical (720x1280, 30 fps) sobre 3 hábitos accionables (TRABAJA, AHORRA, MIDE) ilustrados con la historia del Rolls-Royce de 1928 de Warren Buffett. Concepto visual EL REVELADO (papel 2D cinético, paleta sepia-oliva-tinta-turquesa por acto), sin fotos ni marcas reales. Informativo, no es asesoría financiera.",
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "duracionSeg": 152.4,
+  "estado": "activo",
+  "beats": [
+    {
+      "id": "beat_01",
+      "archivo": "beats/beat_01.js",
+      "duracionSeg": 6.2,
+      "titulo": "Gancho 1: estás ciego"
+    },
+    {
+      "id": "beat_02",
+      "archivo": "beats/beat_02.js",
+      "duracionSeg": 4.5,
+      "titulo": "Gancho 2: 3 hábitos para hoy"
+    },
+    {
+      "id": "beat_03",
+      "archivo": "beats/beat_03.js",
+      "duracionSeg": 5.3,
+      "titulo": "Gancho 3: la escena más aburrida"
+    },
+    {
+      "id": "beat_04",
+      "archivo": "beats/beat_04.js",
+      "duracionSeg": 5.133,
+      "titulo": "17 años y pinball en barberías"
+    },
+    {
+      "id": "beat_05",
+      "archivo": "beats/beat_05.js",
+      "duracionSeg": 7.433,
+      "titulo": "Hábito 1: el coche de 350 dólares"
+    },
+    {
+      "id": "beat_06",
+      "archivo": "beats/beat_06.js",
+      "duracionSeg": 8.567,
+      "titulo": "Hábito 1: que lo que compras trabaje"
+    },
+    {
+      "id": "beat_07",
+      "archivo": "beats/beat_07.js",
+      "duracionSeg": 7.7,
+      "titulo": "Hábito 1: él, de chófer y abrigo"
+    },
+    {
+      "id": "beat_08",
+      "archivo": "beats/beat_08.js",
+      "duracionSeg": 7,
+      "titulo": "Hábito 1: manivela, manivela"
+    },
+    {
+      "id": "beat_09",
+      "archivo": "beats/beat_09.js",
+      "duracionSeg": 6.933,
+      "titulo": "Hábito 2: el coche era lo de menos"
+    },
+    {
+      "id": "beat_10",
+      "archivo": "beats/beat_10.js",
+      "duracionSeg": 7.933,
+      "titulo": "Hábito 2: una casa normal en Omaha"
+    },
+    {
+      "id": "beat_11",
+      "archivo": "beats/beat_11.js",
+      "duracionSeg": 6.9,
+      "titulo": "Hábito 2: el desayuno de 3 dólares"
+    },
+    {
+      "id": "beat_12",
+      "archivo": "beats/beat_12.js",
+      "duracionSeg": 7.5,
+      "titulo": "Hábito 2: deja trabajar la diferencia"
+    },
+    {
+      "id": "beat_13",
+      "archivo": "beats/beat_13.js",
+      "duracionSeg": 6.767,
+      "titulo": "Hábito 3: la libreta aburrida"
+    },
+    {
+      "id": "beat_14",
+      "archivo": "beats/beat_14.js",
+      "duracionSeg": 6.667,
+      "titulo": "Hábito 3: lo que no mides, no crece"
+    },
+    {
+      "id": "beat_15",
+      "archivo": "beats/beat_15.js",
+      "duracionSeg": 8.433,
+      "titulo": "Resumen: TRABAJA, AHORRA, MIDE"
+    },
+    {
+      "id": "beat_16",
+      "archivo": "beats/beat_16.js",
+      "duracionSeg": 8.5,
+      "titulo": "El tiempo: 100 dólares al mes"
+    },
+    {
+      "id": "beat_17",
+      "archivo": "beats/beat_17.js",
+      "duracionSeg": 7,
+      "titulo": "Ejemplo, no promesa"
+    },
+    {
+      "id": "beat_18",
+      "archivo": "beats/beat_18.js",
+      "duracionSeg": 6.833,
+      "titulo": "Curiosidad: el tiempo premia"
+    },
+    {
+      "id": "beat_19",
+      "archivo": "beats/beat_19.js",
+      "duracionSeg": 6.133,
+      "titulo": "La prueba de 10 segundos"
+    },
+    {
+      "id": "beat_20",
+      "archivo": "beats/beat_20.js",
+      "duracionSeg": 7.467,
+      "titulo": "Bucle: recuerda el Rolls-Royce"
+    },
+    {
+      "id": "beat_21",
+      "archivo": "beats/beat_21.js",
+      "duracionSeg": 13.5,
+      "titulo": "Cierre: ¿cuál empiezas hoy?"
+    }
+  ]
+}

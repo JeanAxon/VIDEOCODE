@@ -1,0 +1,68 @@
+{
+  "id": "sifon_lavabo",
+  "titulo": "Ese tubo doblado debajo de tu lavabo NO es para atrapar anillos",
+  "descripcion": "Video corto de ingeniería cotidiana siguiendo la Fórmula Stupy Doo y la Biblia Visual de VIDEOCODE: cómo el sifón en U bloquea gases de alcantarilla con un sello de agua.",
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "duracionSeg": 47.6,
+  "estado": "produccion",
+  "beats": [
+    {
+      "id": "beat_01",
+      "archivo": "beats/beat_01.js",
+      "duracionSeg": 4.9,
+      "titulo": "SI PONES UN TUBO, YA DESAGUA"
+    },
+    {
+      "id": "beat_02",
+      "archivo": "beats/beat_02.js",
+      "duracionSeg": 5.2,
+      "titulo": "PERO SUBEN GASES MALOS"
+    },
+    {
+      "id": "beat_03",
+      "archivo": "beats/beat_03.js",
+      "duracionSeg": 5.4,
+      "titulo": "NO ES PARA ANILLOS"
+    },
+    {
+      "id": "beat_04",
+      "archivo": "beats/beat_04.js",
+      "duracionSeg": 5.5,
+      "titulo": "TAPÓN DE AGUA PERMANENTE"
+    },
+    {
+      "id": "beat_05",
+      "archivo": "beats/beat_05.js",
+      "duracionSeg": 5.2,
+      "titulo": "EL GAS CHOCA Y REBOTA"
+    },
+    {
+      "id": "beat_06",
+      "archivo": "beats/beat_06.js",
+      "duracionSeg": 5.2,
+      "titulo": "SI SE SECA, FALLA"
+    },
+    {
+      "id": "beat_07",
+      "archivo": "beats/beat_07.js",
+      "duracionSeg": 5.5,
+      "titulo": "TUBO DE VENTILACIÓN"
+    },
+    {
+      "id": "beat_08",
+      "archivo": "beats/beat_08.js",
+      "duracionSeg": 5.8,
+      "titulo": "Y SIN UNA SOLA VÁLVULA"
+    },
+    {
+      "id": "beat_09",
+      "archivo": "beats/beat_09.js",
+      "duracionSeg": 4.9,
+      "titulo": "FELICIDADES: CERO OLORES"
+    }
+  ]
+}

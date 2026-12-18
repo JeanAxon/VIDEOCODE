@@ -1,0 +1,53 @@
+{
+  "name": "videocode",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "preview": "node scripts/render_preview.mjs",
+    "render": "node scripts/render_video.mjs",
+    "render:rapido": "node scripts/render_video.mjs --incremental",
+    "reporte": "node scripts/reporte_proyecto.mjs",
+    "tokens": "node scripts/registrar_tokens.mjs",
+    "tokens:runs": "node scripts/registrar_tokens.mjs --importar-runs",
+    "aprendizajes": "node scripts/aprendizajes.mjs",
+    "pre:vuelo": "node scripts/pre_vuelo.mjs",
+    "lint:beats": "node scripts/lint_beats.mjs",
+    "auditar:audio": "node scripts/auditar_audio.mjs",
+    "estado:plan": "node scripts/estado_plan.mjs",
+    "esqueleto:beat": "node scripts/generar_esqueleto_beat.mjs",
+    "ideas": "node scripts/generar_ideas.mjs",
+    "consolidar": "node scripts/consolidar_duplicados.mjs",
+    "sfx:base": "node scripts/generar_sfx_base.mjs",
+    "audio": "node scripts/generar_audio.mjs",
+    "anclas:palabras": "node scripts/generar_anclas_palabras.mjs",
+    "mezcla:pro": "node scripts/mezcla_pro.mjs",
+    "ver:beats": "node scripts/ver_beats.mjs",
+    "qa": "node scripts/auditoria_qa.mjs",
+    "snapshots": "node scripts/snapshots.mjs",
+    "contexto": "node scripts/contexto_beat.mjs",
+    "mapa": "node scripts/actualizar_mapa.mjs",
+    "mapa:vigilar": "node scripts/actualizar_mapa.mjs --vigilar",
+    "catalogo:estilos": "node scripts/generar_catalogo_estilos.mjs",
+    "limpiar": "node scripts/limpiar_proyecto.mjs",
+    "limpiar:completo": "node scripts/limpiar_proyecto.mjs --completo",
+    "interfaz": "node interfaz/servidor.mjs",
+    "panel": "node scripts/panel_simple.mjs",
+    "referencias:indice": "node scripts/resumir_referencias.mjs",
+    "diagnostico:utileria": "node scripts/diagnostico_utileria.mjs",
+    "hecho": "node scripts/verificar_hecho.mjs",
+    "stupy:actualizar": "node scripts/actualizar_stupy_doo.mjs",
+    "stupy:video": "node scripts/actualizar_stupy_doo.mjs --video"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "three": "^0.187.0",
+    "three-bvh-csg": "^0.0.19"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.1",
+    "vite": "^8.4.0"
+  }
+}

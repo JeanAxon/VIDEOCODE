@@ -1,0 +1,41 @@
+// Anclas de la demo de gráficos (escritas a mano: la demo no sintetiza voz).
+// Tiempos en segundos DENTRO del beat; cada gráfico ocupa un tramo de 3 s.
+export const ANCLAS = {
+  beat_01: {
+    duracion: 15,
+    vozIni: 0.05,
+    vozFin: 14.6,
+    tBomba: 0.15,
+    titular: 'GRÁFICOS QUE SE ENTIENDEN',
+    palabras: [
+      { txt: 'GRÁFICOS', t0: 0.1, t1: 0.5, clave: 'bomba' },
+      { txt: 'donde', t0: 0.8, t1: 1.2, clave: null },
+      { txt: 'se', t0: 1.2, t1: 1.4, clave: null },
+      { txt: 'cruzan', t0: 1.4, t1: 1.9, clave: null },
+      { txt: 'dos', t0: 1.9, t1: 2.2, clave: null },
+      { txt: 'cosas,', t0: 2.2, t1: 2.8, clave: null },
+      { txt: 'de', t0: 3.2, t1: 3.5, clave: null },
+      { txt: 'cien', t0: 3.5, t1: 3.9, clave: null },
+      { txt: 'solo', t0: 3.9, t1: 4.3, clave: null },
+      { txt: 'quedan', t0: 4.3, t1: 4.9, clave: null },
+      { txt: 'doce,', t0: 4.9, t1: 5.6, clave: null },
+      { txt: 'el', t0: 6.2, t1: 6.4, clave: null },
+      { txt: 'sueldo', t0: 6.4, t1: 7.0, clave: null },
+      { txt: 'se', t0: 7.0, t1: 7.2, clave: null },
+      { txt: 'descompone', t0: 7.2, t1: 8.2, clave: null },
+      { txt: 'parte', t0: 8.2, t1: 8.6, clave: null },
+      { txt: 'por', t0: 8.6, t1: 8.8, clave: null },
+      { txt: 'parte,', t0: 8.8, t1: 9.3, clave: null },
+      { txt: 'antes', t0: 9.5, t1: 10.2, clave: null },
+      { txt: 'y', t0: 10.2, t1: 10.4, clave: null },
+      { txt: 'después,', t0: 10.4, t1: 11.4, clave: null },
+      { txt: 'primero,', t0: 12.2, t1: 13.0, clave: null },
+      { txt: 'luego,', t0: 13.0, t1: 13.5, clave: null },
+      { txt: 'hoy.', t0: 13.5, t1: 14.3, clave: null },
+    ],
+    sfx: {
+      pop_titulo: [0.05],
+      impacto_suave: [0.15],
+    },
+  },
+};

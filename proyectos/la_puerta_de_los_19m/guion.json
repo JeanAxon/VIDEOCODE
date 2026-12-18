@@ -1,0 +1,351 @@
+{
+  "voz": {
+    "motor": "qwen3tts",
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "velocidadVoz": 1.12
+  },
+  "musica": {
+    "pista": "stupy_doo_audio_1_original",
+    "archivo": "libreria/audio/musica/stupy_doo_audio_1_original.wav",
+    "loop": true,
+    "volumenDb": -14,
+    "ducking": {
+      "threshold": 0.03,
+      "ratio": 5.0,
+      "attack": 12,
+      "release": 220
+    },
+    "fadeInSeg": 0.3,
+    "fadeOutSeg": 0.7
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "DE $0 A $19,000M",
+      "texto": "Firmó una compra por diecinueve mil millones de dólares, pero hace solo unos años no tenía ni para comer en casa.",
+      "segmentos": [
+        { "texto": "Firmó una compra por diecinueve mil millones de dólares,", "actuacion": "golpe_seco", "pausaPostSeg": 0.14 },
+        { "texto": "pero hace solo unos años no tenía ni para comer en casa.", "actuacion": "normal" }
+      ],
+      "pausaPreSeg": 0.05,
+      "pausaPostSeg": 0.35,
+      "sfx": [
+        { "nombre": "pluma_firma", "enSeg": 0.05, "volumenDb": -7, "clase": "ui" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.36, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "impacto_suave", "enProgreso": 0.78, "volumenDb": -9, "clase": "impacto" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "LA PUERTA GRIS",
+      "texto": "Pero ese día se negó a firmar en Silicon Valley. Exigió hacerlo apoyado en la puerta de un edificio viejo y gris. ¿Qué escondía ese lugar?",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "tachon_marcador", "enProgreso": 0.28, "volumenDb": -8, "clase": "papel" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.78, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "UCRANIA, 1992",
+      "texto": "Él es Jan Koum. En 1992, con apenas 16 años, emigró de Ucrania a Estados Unidos junto a su madre. Llegaron al país prácticamente sin nada.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "pagina_voltea", "enProgreso": 0.32, "volumenDb": -9, "clase": "papel" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.82, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "barrido_papel", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "SOBREVIVIR",
+      "texto": "Vivían en un apartamento diminuto subsidiado por el gobierno. Para sobrevivir, su madre trabajaba como niñera y Jan barría pisos cada tarde en un supermercado.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "escoba_barrido", "enProgreso": 0.56, "volumenDb": -8, "clase": "ambiente" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.72, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "SIN CAPITAL",
+      "texto": "No tenía dinero para pagar la universidad. Ni siquiera para conservar libros propios. Pero tenía algo mucho más peligroso que el capital: obsesión.",
+      "segmentos": [
+        { "texto": "No tenía dinero para pagar la universidad. Ni siquiera para conservar libros propios.", "actuacion": "normal", "pausaPostSeg": 0.12 },
+        { "texto": "Pero tenía algo mucho más peligroso que el capital:", "actuacion": "normal", "pausaPostSeg": 0.25 },
+        { "texto": "obsesión.", "actuacion": "golpe_seco" }
+      ],
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.38,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "tecla_maquina", "enProgreso": 0.25, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "pagina_voltea", "enProgreso": 0.48, "volumenDb": -10, "clase": "papel" },
+        { "nombre": "latido_grave", "enProgreso": 0.66, "volumenDb": -8, "clase": "impacto" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.84, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "LIBROS PRESTADOS",
+      "texto": "Iba a una librería de segunda mano, compraba manuales de programación, los devoraba día y noche, y al terminarlos los devolvía para comprar el siguiente.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "pagina_voltea", "enProgreso": 0.30, "volumenDb": -9, "clase": "papel" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.50, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "moneda_cae", "enProgreso": 0.78, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "barrido_papel", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "EL GOLPE DE 2009",
+      "texto": "Así aprendió a programar por su cuenta y entró como ingeniero a Yahoo casi diez años. Renunció en 2007 buscando un reto mayor, pero en 2009 recibió un golpe brutal.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "click_ui", "enProgreso": 0.34, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "clank_metal", "enProgreso": 0.68, "volumenDb": -8, "clase": "metal" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.86, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "TWITTER Y FACEBOOK",
+      "texto": "Aplicó a las dos empresas tecnológicas más deseadas del planeta: Twitter y Facebook. Ambas le cerraron la puerta en la cara.",
+      "segmentos": [
+        { "texto": "Aplicó a las dos empresas tecnológicas más deseadas del planeta: Twitter y Facebook.", "actuacion": "normal", "pausaPostSeg": 0.26 },
+        { "texto": "Ambas le cerraron la puerta en la cara.", "actuacion": "golpe_seco" }
+      ],
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.38,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "sello_goma", "enProgreso": 0.46, "volumenDb": -7, "clase": "sello" },
+        { "nombre": "sello_goma", "enProgreso": 0.62, "volumenDb": -7, "clase": "sello" },
+        { "nombre": "puerta_golpe_cara", "enProgreso": 0.78, "volumenDb": -6, "clase": "impacto" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.82, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "EL ERROR MÁS CARO",
+      "texto": "Lo que nadie en esas oficinas sabía es que ese no le terminaría costando a Facebook diecinueve mil millones de dólares.",
+      "segmentos": [
+        { "texto": "Lo que nadie en esas oficinas sabía es que", "actuacion": "normal" },
+        { "texto": "ese no", "actuacion": "burlon", "pausaPostSeg": 0.12 },
+        { "texto": "le terminaría costando a Facebook diecinueve mil millones de dólares.", "actuacion": "golpe_seco" }
+      ],
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.46, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "moneda_cae", "enProgreso": 0.72, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "impacto_suave", "enProgreso": 0.84, "volumenDb": -8, "clase": "impacto" },
+        { "nombre": "barrido_papel", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "LA APP STORE",
+      "texto": "Con el rechazo todavía fresco, Jan se compró un iPhone. Al ver la nueva App Store, entonces vio el futuro.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "click_ui", "enProgreso": 0.36, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "alerta_ping", "enProgreso": 0.62, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.84, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "EL INCISO",
+      "texto": "Junto a su excompañero Brian Acton, a quien por cierto Facebook también había rechazado, decidió crear una aplicación simple para enviar mensajes sin pagar SMS.",
+      "segmentos": [
+        { "texto": "Junto a su excompañero Brian Acton,", "actuacion": "normal", "pausaPostSeg": 0.12 },
+        { "texto": "a quien por cierto Facebook también había rechazado,", "actuacion": "burlon", "pausaPostSeg": 0.12 },
+        { "texto": "decidió crear una aplicación simple para enviar mensajes sin pagar SMS.", "actuacion": "normal" }
+      ],
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "sello_goma", "enProgreso": 0.40, "volumenDb": -8, "clase": "sello" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.44, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "click_ui", "enProgreso": 0.64, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "tecla_maquina", "enProgreso": 0.78, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "FEBRERO 2009",
+      "texto": "No buscaba fama ni ruido, pero así nació WhatsApp para todos.",
+      "segmentos": [
+        { "texto": "No buscaba fama ni ruido,", "actuacion": "normal", "pausaPostSeg": 0.24 },
+        { "texto": "pero así nació WhatsApp para todos.", "actuacion": "golpe_seco" }
+      ],
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.05, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "alerta_ping", "enProgreso": 0.38, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.62, "volumenDb": -6, "clase": "bomba" },
+        { "nombre": "confeti_pop", "enProgreso": 0.68, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.80, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "LA REGLA DE JAN",
+      "texto": "Jan pegó una nota amarilla en su escritorio: sin anuncios, sin juegos, sin trucos. Cero dólares en marketing. Solo quería que tu mensaje llegara rápido y sin fallos.",
+      "segmentos": [
+        { "texto": "Jan pegó una nota amarilla en su escritorio:", "actuacion": "normal", "pausaPostSeg": 0.10 },
+        { "texto": "sin anuncios, sin juegos, sin trucos.", "actuacion": "lista_rapida", "pausaPostSeg": 0.14 },
+        { "texto": "Cero dólares en marketing.", "actuacion": "golpe_seco", "pausaPostSeg": 0.12 },
+        { "texto": "Solo quería que tu mensaje llegara rápido y sin fallos.", "actuacion": "normal" }
+      ],
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "pagina_voltea", "enProgreso": 0.22, "volumenDb": -9, "clase": "papel" },
+        { "nombre": "tachon_marcador", "enProgreso": 0.40, "volumenDb": -9, "clase": "papel" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.54, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "click_ui", "enProgreso": 0.80, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "barrido_papel", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "55 PERSONAS",
+      "texto": "En solo cinco años, WhatsApp superó los 450 millones de usuarios activos, operados por un equipo minúsculo de apenas 55 personas. Eran simplemente imparables.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "odometro_rodar", "enProgreso": 0.26, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "alerta_ping", "enProgreso": 0.44, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "sello_llenado", "enProgreso": 0.68, "volumenDb": -8, "clase": "sello" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.86, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "LA LLAMADA",
+      "texto": "Entonces sonó el teléfono. Era Mark Zuckerberg. La misma empresa que lo había rechazado cinco años atrás, ahora ponía diecinueve mil millones sobre la mesa para comprarlo.",
+      "segmentos": [
+        { "texto": "Entonces sonó el teléfono.", "actuacion": "normal", "pausaPostSeg": 0.22 },
+        { "texto": "Era Mark Zuckerberg.", "actuacion": "golpe_seco", "pausaPostSeg": 0.18 },
+        { "texto": "La misma empresa que lo había rechazado cinco años atrás, ahora ponía diecinueve mil millones sobre la mesa para comprarlo.", "actuacion": "normal" }
+      ],
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.38,
+      "sfx": [
+        { "nombre": "telefono_vibra", "enSeg": 0.06, "volumenDb": -7, "clase": "ui" },
+        { "nombre": "pop_titulo", "enProgreso": 0.18, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "alerta_ping", "enProgreso": 0.34, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "clank_metal", "enProgreso": 0.50, "volumenDb": -8, "clase": "metal" },
+        { "nombre": "moneda_cae", "enProgreso": 0.72, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.88, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "LA RESPUESTA",
+      "texto": "Y aquí está la respuesta a la pregunta del inicio. ¿Por qué Jan Koum se negó a firmar en una oficina de cristal y exigió hacerlo en aquella puerta gris?",
+      "pausaPreSeg": 0.10,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -7, "clase": "titulo" },
+        { "nombre": "latido_grave", "enProgreso": 0.28, "volumenDb": -9, "clase": "impacto" },
+        { "nombre": "pagina_voltea", "enProgreso": 0.50, "volumenDb": -9, "clase": "papel" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.72, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.88, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "barrido_papel", "enProgreso": 0.96, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "titularSugerido": "SERVICIOS SOCIALES",
+      "texto": "Porque ese era el centro de servicios sociales donde, siendo un adolescente inmigrante sin un centavo, hacía fila con su madre para recibir cupones de comida.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "puerta_metal_abrir", "enSeg": 0.06, "volumenDb": -8, "clase": "ambiente" },
+        { "nombre": "pop_titulo", "enProgreso": 0.18, "volumenDb": -8, "clase": "titulo" },
+        { "nombre": "pagina_voltea", "enProgreso": 0.42, "volumenDb": -9, "clase": "papel" },
+        { "nombre": "tecla_maquina", "enProgreso": 0.58, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "rasgado_ticket", "enProgreso": 0.72, "volumenDb": -9, "clase": "papel" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.88, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -10, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_18",
+      "titularSugerido": "CERRAR EL CÍRCULO",
+      "texto": "Entonces apoyó el contrato sobre el metal frío. Quiso cerrar el círculo exactamente donde todo empezó.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.38,
+      "sfx": [
+        { "nombre": "pluma_firma", "enSeg": 0.08, "volumenDb": -7, "clase": "ui" },
+        { "nombre": "pop_titulo", "enProgreso": 0.22, "volumenDb": -8, "clase": "titulo" },
+        { "nombre": "sello_llenado", "enProgreso": 0.50, "volumenDb": -8, "clase": "sello" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.72, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.86, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.96, "volumenDb": -10, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_19",
+      "titularSugerido": "NO ES EL FINAL",
+      "texto": "A veces, una puerta que te cierran en la cara no es el final de tu historia; es el empujón que necesitabas para construir tu propio edificio.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -8, "clase": "titulo" },
+        { "nombre": "cimientos_subir", "enProgreso": 0.58, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.84, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -10, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_20",
+      "titularSugerido": "PARA ALGUIEN HOY",
+      "texto": "Ya puedes compartir este video ahora mismo con esa persona que acaba de recibir un no y necesita recordar que su mejor capítulo apenas empieza.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -8, "clase": "titulo" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.56, "volumenDb": -8, "clase": "bomba" },
+        { "nombre": "cierre_feliz", "enProgreso": 0.88, "volumenDb": -9, "clase": "ui" }
+      ]
+    }
+  ]
+}

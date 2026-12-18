@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 380" width="320" height="380">
+  <defs>
+    <filter id="recorte" x="-12%" y="-10%" width="124%" height="124%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#1A1A1A" flood-opacity="0.24"/>
+    </filter>
+  </defs>
+  <g filter="url(#recorte)">
+    <!-- Borde blanco sticker collage -->
+    <path d="M160 28 C216 28 242 66 240 120 C239 144 232 162 226 174 C258 192 288 222 292 346 L28 346 C32 222 62 192 94 174 C88 162 81 144 80 120 C78 66 104 28 160 28 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="18" stroke-linejoin="round"/>
+    <!-- Camisa casual -->
+    <path d="M40 342 C46 238 78 202 126 190 L194 190 C242 202 274 238 280 342 Z" fill="#3B6E8C" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M126 190 L160 242 L194 190" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/>
+    <line x1="160" y1="242" x2="160" y2="340" stroke="#1A1A1A" stroke-width="4"/>
+    <!-- Cuello -->
+    <path d="M136 172 L136 204 C148 216 172 216 184 204 L184 172 Z" fill="#E8C0A2" stroke="#1A1A1A" stroke-width="4"/>
+    <!-- Orejas -->
+    <ellipse cx="94" cy="126" rx="11" ry="17" fill="#E8C0A2" stroke="#1A1A1A" stroke-width="4"/>
+    <ellipse cx="226" cy="126" rx="11" ry="17" fill="#E8C0A2" stroke="#1A1A1A" stroke-width="4"/>
+    <!-- Rostro Brian Acton (gafas + sonrisa irónica) -->
+    <path d="M98 106 C98 54 124 38 160 38 C196 38 222 54 222 106 C222 154 198 190 160 190 C122 190 98 154 98 106 Z" fill="#F5D0B4" stroke="#1A1A1A" stroke-width="5"/>
+    <!-- Cabello corto castaño -->
+    <path d="M96 98 C98 46 128 32 164 34 C202 36 224 56 224 98 C206 72 184 62 154 64 C126 66 108 78 96 98 Z" fill="#6D5442" stroke="#1A1A1A" stroke-width="4"/>
+    <!-- Cejas expresivas (una levantada irónica) -->
+    <path d="M116 98 Q134 90 150 98" fill="none" stroke="#1A1A1A" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M172 94 Q188 82 204 92" fill="none" stroke="#1A1A1A" stroke-width="4.5" stroke-linecap="round"/>
+    <!-- Gafas rectangulares -->
+    <rect x="112" y="102" width="42" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.45" stroke="#1A1A1A" stroke-width="4.5"/>
+    <rect x="166" y="102" width="42" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.45" stroke="#1A1A1A" stroke-width="4.5"/>
+    <line x1="154" y1="114" x2="166" y2="114" stroke="#1A1A1A" stroke-width="4.5"/>
+    <circle cx="133" cy="116" r="5" fill="#1A1A1A"/>
+    <circle cx="187" cy="116" r="5" fill="#1A1A1A"/>
+    <!-- Nariz y media sonrisa cómplice -->
+    <path d="M160 116 L157 139 L166 141" fill="none" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M138 156 Q164 168 188 150" fill="none" stroke="#1A1A1A" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+</svg>

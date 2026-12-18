@@ -1,0 +1,9 @@
+{
+  "id": "_pruebas/demo_graficos2d",
+  "titulo": "Demo gráficos 2D — 5 tipos en 15 s (cifras ilustrativas)",
+  "fps": 30,
+  "resolucion": { "ancho": 720, "alto": 1280 },
+  "beats": [
+    { "id": "beat_01", "titulo": "Tour de gráficos: venn, embudo, cascada, pendiente y línea de tiempo", "duracion": 15, "archivo": "beats/beat_01.js" }
+  ]
+}

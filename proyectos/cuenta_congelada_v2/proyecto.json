@@ -1,0 +1,26 @@
+{
+  "id": "cuenta_congelada_v2",
+  "titulo": "Cuenta bancaria congelada tras la muerte: ¿quién recupera el dinero?",
+  "fps": 30,
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "beats": [
+    { "id": "beat_01", "titulo": "CUENTA CONGELADA", "duracion": 9.0, "archivo": "beats/beat_01.js" },
+    { "id": "beat_02", "titulo": "EL BANCO SABE ANTES", "duracion": 9.0, "archivo": "beats/beat_02.js" },
+    { "id": "beat_03", "titulo": "POR QUÉ SE CONGELA", "duracion": 9.5, "archivo": "beats/beat_03.js" },
+    { "id": "beat_04", "titulo": "¿Y LOS HEREDEROS?", "duracion": 9.5, "archivo": "beats/beat_04.js" },
+    { "id": "beat_05", "titulo": "SIN TESTAMENTO ES PEOR", "duracion": 9.0, "archivo": "beats/beat_05.js" },
+    { "id": "beat_06", "titulo": "CON TESTAMENTO TAMBIÉN ESPERAS", "duracion": 9.5, "archivo": "beats/beat_06.js" },
+    { "id": "beat_07", "titulo": "CUENTA CONJUNTA TRAMPA", "duracion": 9.0, "archivo": "beats/beat_07.js" },
+    { "id": "beat_08", "titulo": "SEGURO DE VIDA ES LA SALIDA", "duracion": 9.5, "archivo": "beats/beat_08.js" },
+    { "id": "beat_09", "titulo": "BENEFICIARIO OLVIDADO", "duracion": 9.0, "archivo": "beats/beat_09.js" },
+    { "id": "beat_10", "titulo": "PODER NOTARIAL", "duracion": 9.5, "archivo": "beats/beat_10.js" },
+    { "id": "beat_11", "titulo": "FIDEICOMISO O HERENCIA", "duracion": 9.0, "archivo": "beats/beat_11.js" },
+    { "id": "beat_12", "titulo": "PASOS INMEDIATOS", "duracion": 9.5, "archivo": "beats/beat_12.js" },
+    { "id": "beat_13", "titulo": "¿QUÉ HARÍAS TÚ?", "duracion": 10.5, "archivo": "beats/beat_13.js" },
+    { "id": "beat_14", "titulo": "COMPÁRTELO", "duracion": 9.5, "archivo": "beats/beat_14.js" },
+    { "id": "beat_15", "titulo": "CIERRE Y LOOP", "duracion": 9.5, "archivo": "beats/beat_15.js" }
+  ]
+}

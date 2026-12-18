@@ -1,0 +1,21 @@
+{
+  "proyecto": "_pruebas/armado_mesa",
+  "idioma": "es",
+  "formato": {
+    "ancho": 720,
+    "alto": 1280,
+    "fps": 30
+  },
+  "voz": {
+    "perfil": "narrador_principal",
+    "idioma": "es",
+    "velocidadVoz": 1.1
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "loop": true,
+    "volumenDb": -12
+  },
+  "sfx": [],
+  "beats": []
+}

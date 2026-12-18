@@ -1,0 +1,387 @@
+{
+  "voz": {
+    "motor": "qwen3tts",
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal"
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -12,
+    "ducking": {
+      "threshold": 0.12,
+      "ratio": 1.4,
+      "attack": 30,
+      "release": 250
+    },
+    "fadeInSeg": 0.4,
+    "fadeOutSeg": 1.2
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "CASI SE DISPARA EN EL PIE",
+      "texto": "¿Sabías que aemede creó un procesador tan bueno que casi se dispara en el pie? Pero jamás debió existir.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 4.7,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "latido_grave", "enSeg": 0.12, "volumenDb": -6, "clase": "impacto" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.22, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "sello_goma", "enProgreso": 0.5, "volumenDb": -6, "clase": "impacto" },
+        { "nombre": "barrido_papel", "enProgreso": 0.96, "volumenDb": -8, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "RYZEN 3 3300X",
+      "texto": "Hoy te cuento la historia del Raisen tres, tres mil trescientos equis, el procesador que humilló a modelos mucho más caros de su propia familia.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.42, "volumenDb": -6, "clase": "bomba" },
+        { "nombre": "click_ui", "enProgreso": 0.7, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "barrido_papel", "enProgreso": 0.96, "volumenDb": -8, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "ESPECIFICACIONES ABURRIDAS",
+      "texto": "Si ves sus especificaciones en papel, te vas a aburrir. Cuatro núcleos y ocho hilos, nada que no hayamos visto antes, ¿verdad?",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "click_ui", "enProgreso": 0.3, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "tictac_reloj", "enProgreso": 0.55, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -8, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "AHÍ ESTÁ LA TRAMPA",
+      "texto": "Pues ahí está la trampa. El secreto no estaba en cuántos núcleos tenía, sino en cómo los acomodaron por dentro.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "alerta_ping", "enProgreso": 0.18, "volumenDb": -6, "clase": "ui" },
+        { "nombre": "tachon_marcador", "enProgreso": 0.3, "volumenDb": -6, "clase": "impacto" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -8, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "DOS HABITACIONES",
+      "texto": "Imagina cuatro personas trabajando en equipo. En la mayoría de procesadores de esa generación, aemede las ponía en dos habitaciones separadas.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.15, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "click_ui", "enProgreso": 0.5, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "barrido_papel", "enProgreso": 0.96, "volumenDb": -8, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "CRUZAR EL PASILLO",
+      "texto": "Dos aquí y dos allá. Cada vez que necesitaban pasarse información, tenían que cruzar el pasillo.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "click_ui", "enProgreso": 0.3, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "tictac_reloj", "enProgreso": 0.5, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "alerta_ping", "enProgreso": 0.7, "volumenDb": -6, "clase": "impacto" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -8, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "EL RETARDO TE CUESTA FPS",
+      "texto": "Ese viaje tomaba nanosegundos, pero en los videojuegos competitivos, ese pequeño retardo te cuesta efe pe ese.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "tictac_reloj", "enProgreso": 0.3, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "glitch_error", "enProgreso": 0.55, "volumenDb": -6, "clase": "impacto" },
+        { "nombre": "odometro_rodar", "enProgreso": 0.7, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -8, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "UNA SOLA HABITACIÓN",
+      "texto": "Pero con el tres mil trescientos equis, aemede hizo algo rarísimo. Metió a los cuatro núcleos en la misma habitación.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "rasgado_ticket", "enProgreso": 0.3, "volumenDb": -6, "clase": "movimiento" },
+        { "nombre": "encaje_pvc", "enProgreso": 0.55, "volumenDb": -6, "clase": "impacto" },
+        { "nombre": "cierre_feliz", "enProgreso": 0.75, "volumenDb": -8, "clase": "titulo" },
+        { "nombre": "barrido_papel", "enProgreso": 0.96, "volumenDb": -8, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "UN SOLO BLOQUE CCX",
+      "texto": "Eso se llama un solo bloque ce ce equis, y los cuatro comparten la misma memoria caché.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.2, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "sello_goma", "enProgreso": 0.5, "volumenDb": -6, "clase": "impacto" },
+        { "nombre": "click_ui", "enProgreso": 0.75, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -8, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "SIN PASILLO, SIN RETARDO",
+      "texto": "Entonces ya nadie tenía que cruzar el pasillo. La comunicación era instantánea y el retardo desapareció.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "click_ui", "enProgreso": 0.3, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "confeti_pop", "enProgreso": 0.5, "volumenDb": -6, "clase": "impacto" },
+        { "nombre": "odometro_rodar", "enProgreso": 0.7, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "alerta_ping", "enProgreso": 0.8, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "barrido_papel", "enProgreso": 0.96, "volumenDb": -8, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "UNA LOCURA TOTAL",
+      "texto": "¿Y qué pasó cuando lo pusieron a prueba? Una locura total.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        { "nombre": "bomba_riser_hit", "enSeg": 0.04, "volumenDb": -5, "clase": "bomba" },
+        { "nombre": "impacto_suave", "enSeg": 0.1, "volumenDb": -6, "clase": "impacto" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.3, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "pop_titulo", "enProgreso": 0.55, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "click_ui", "enProgreso": 0.75, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -8, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "EMPATA CON 6 NÚCLEOS",
+      "texto": "En Pasmark, este chiquito clavaba entre doce mil quinientos y trece mil puntos. En videojuegos, igualaba a procesadores de seis núcleos que costaban más.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "odometro_rodar", "enProgreso": 0.15, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "alerta_ping", "enProgreso": 0.5, "volumenDb": -6, "clase": "ui" },
+        { "nombre": "encaje_pvc", "enProgreso": 0.7, "volumenDb": -6, "clase": "impacto" },
+        { "nombre": "pop_titulo", "enProgreso": 0.85, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -8, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "SU HERMANO MAYOR",
+      "texto": "Pero lo más ridículo pasaba contra su hermano mayor, el poderosísimo Raisen siete, tres mil setecientos equis.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.2, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.4, "volumenDb": -6, "clase": "bomba" },
+        { "nombre": "click_ui", "enProgreso": 0.7, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "barrido_papel", "enProgreso": 0.96, "volumenDb": -8, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "CASI EL TRIPLE DE PRECIO",
+      "texto": "Costaba casi el triple, trescientos veintinueve dólares contra ciento veinte, y tenía el doble de núcleos y el doble de hilos.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "moneda_cae", "enProgreso": 0.3, "volumenDb": -6, "clase": "ui" },
+        { "nombre": "odometro_rodar", "enProgreso": 0.45, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "sello_goma", "enProgreso": 0.7, "volumenDb": -6, "clase": "impacto" },
+        { "nombre": "alerta_ping", "enProgreso": 0.85, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -8, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "¿EL DOBLE? ¡NI DE BROMA!",
+      "texto": "Cuando los ponías a correr videojuegos, ¿cuánta ventaja crees que le sacaba el Raisen siete, el doble? ¡Ni de broma!",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "click_ui", "enProgreso": 0.2, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "solari_flip", "enProgreso": 0.4, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "tachon_marcador", "enProgreso": 0.6, "volumenDb": -6, "clase": "impacto" },
+        { "nombre": "glitch_error", "enProgreso": 0.78, "volumenDb": -5, "clase": "impacto" },
+        { "nombre": "impacto_suave", "enProgreso": 0.8, "volumenDb": -6, "clase": "impacto" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -8, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "APENAS 5% A 20%",
+      "texto": "Apenas entre cinco y veinte por ciento de rendimiento real. Un Raisen tres le estaba respirando en la nuca a un Raisen siete.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.2, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "sello_goma", "enProgreso": 0.45, "volumenDb": -6, "clase": "impacto" },
+        { "nombre": "confeti_pop", "enProgreso": 0.65, "volumenDb": -6, "clase": "impacto" },
+        { "nombre": "click_ui", "enProgreso": 0.8, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "barrido_papel", "enProgreso": 0.96, "volumenDb": -8, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "titularSugerido": "OJO: SOLO EN JUEGOS",
+      "texto": "Ahora, ojo: no te emociones de más. Esto era solo en videojuegos.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.5,
+      "duracionMinSeg": 3,
+      "sfx": [
+        { "nombre": "latido_grave", "enSeg": 0.04, "volumenDb": -6, "clase": "impacto" },
+        { "nombre": "barrido_papel", "enProgreso": 0.45, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -8, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_18",
+      "titularSugerido": "BARRE EL PISO",
+      "texto": "Si te ponías a editar video, renderizar en cuatro ka o abrir veinte programas a la vez, el hermano mayor barría el piso.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "click_ui", "enProgreso": 0.25, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "tecla_maquina", "enProgreso": 0.5, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.7, "volumenDb": -6, "clase": "bomba" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -8, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_19",
+      "titularSugerido": "LA FÍSICA ES LA FÍSICA",
+      "texto": "La física es la física: el doble de núcleos aplasta en multitarea.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "clank_metal", "enProgreso": 0.45, "volumenDb": -6, "clase": "impacto" },
+        { "nombre": "impacto_suave", "enProgreso": 0.55, "volumenDb": -6, "clase": "impacto" },
+        { "nombre": "tachon_marcador", "enProgreso": 0.75, "volumenDb": -6, "clase": "impacto" },
+        { "nombre": "barrido_papel", "enProgreso": 0.96, "volumenDb": -8, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_20",
+      "titularSugerido": "MONSTRUO DISFRAZADO",
+      "texto": "Pero si solo querías prender la pe ce y jugar, el tres mil trescientos equis era un monstruo disfrazado de gama baja.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.2, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "rasgado_ticket", "enProgreso": 0.5, "volumenDb": -6, "clase": "movimiento" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.6, "volumenDb": -6, "clase": "bomba" },
+        { "nombre": "confeti_pop", "enProgreso": 0.75, "volumenDb": -6, "clase": "impacto" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -8, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_21",
+      "titularSugerido": "DEMASIADO BUENO = MITO",
+      "texto": "El problema de ser demasiado bueno por tan poco dinero es que te conviertes en un mito.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "sello_goma", "enProgreso": 0.55, "volumenDb": -6, "clase": "impacto" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.8, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "barrido_papel", "enProgreso": 0.96, "volumenDb": -8, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_22",
+      "titularSugerido": "CASI UN UNICORNIO",
+      "texto": "El tres mil trescientos equis voló de las tiendas y hoy es casi un unicornio. Conseguirlo de segunda mano es misión imposible.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "succion_vacio", "enProgreso": 0.25, "volumenDb": -6, "clase": "movimiento" },
+        { "nombre": "sello_goma", "enProgreso": 0.45, "volumenDb": -6, "clase": "impacto" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.75, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.96, "volumenDb": -8, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_23",
+      "titularSugerido": "GANA EL QUE MEJOR CONECTA",
+      "texto": "Pero quedó en la historia como una prueba definitiva. En el gaming, no siempre gana el que tiene más núcleos, sino el que mejor los conecta.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "click_ui", "enProgreso": 0.35, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "encaje_pvc", "enProgreso": 0.65, "volumenDb": -6, "clase": "impacto" },
+        { "nombre": "cierre_feliz", "enProgreso": 0.9, "volumenDb": -6, "clase": "titulo" }
+      ]
+    },
+    {
+      "id": "beat_24",
+      "titularSugerido": "¿TU PROCESADOR LEGENDARIO?",
+      "texto": "Felicidades, ya conoces la leyenda. Si pudieras enmarcar un solo procesador en tu pared, ¿cuál sería? Te leo en los comentarios.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "alerta_ping", "enProgreso": 0.55, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "click_ui", "enProgreso": 0.75, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "cierre_feliz", "enProgreso": 0.9, "volumenDb": -6, "clase": "titulo" }
+      ]
+    }
+  ]
+}

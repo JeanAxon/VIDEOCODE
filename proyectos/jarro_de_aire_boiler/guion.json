@@ -1,0 +1,850 @@
+{
+  "voz": {
+    "motor": "qwen3tts",
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "perfil": "narrador_principal",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "velocidadVoz": 1.12,
+    "sintetizarPorFrase": true,
+    "pausaEntreFrasesSeg": 0.18,
+    "nivelarRitmoPorBeat": true,
+    "wpmObjetivoBeat": 208,
+    "velocidadMaxBeat": 1.12,
+    "velocidadMinBeat": 1.06
+  },
+  "musica": {
+    "pista": "stupy_doo_audio_1_original",
+    "archivo": "libreria/audio/musica/stupy_doo_audio_1_original.wav",
+    "loop": true,
+    "volumenDb": -8,
+    "ducking": {
+      "threshold": 0.03,
+      "ratio": 4.8,
+      "attack": 15,
+      "release": 240
+    },
+    "fadeInSeg": 0.35,
+    "fadeOutSeg": 0.65
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "YA TIENES AGUA",
+      "texto": "Si pones una llave y la conectas al tubo de la calle, ya tienes agua en casa.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "llave_abrir",
+          "enSeg": 0.7,
+          "volumenDb": -7,
+          "clase": "metal"
+        },
+        {
+          "nombre": "agua_chorro",
+          "enSeg": 3.22,
+          "volumenDb": -7,
+          "clase": "liquido"
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "LLEGA SIN FUERZA",
+      "texto": "Pero el agua de la calle llega con poca fuerza, y en muchas colonias solo cae unas horas al día.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 0.04,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "pop_gota_01",
+          "enSeg": 1.98,
+          "volumenDb": -7,
+          "clase": "liquido"
+        },
+        {
+          "nombre": "tictac_reloj",
+          "enSeg": 4.64,
+          "volumenDb": -8,
+          "clase": "reloj"
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "LA CISTERNA",
+      "texto": "Entonces cavas un tanque debajo del patio para guardarla mientras llega. Ese depósito bajo tierra se llama cisterna.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "whoosh_entrada",
+          "enSeg": 0.04,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "cimientos_subir",
+          "enSeg": 4.24,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "burbuja_02",
+          "enSeg": 5.88,
+          "volumenDb": -8,
+          "clase": "liquido"
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "SE DESBORDA",
+      "texto": "Pero el día que el agua llega con mucha fuerza, la cisterna se llena por completo y se desborda.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "pop_entrada_01",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "ui"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enSeg": 2.08,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "rebote_agua",
+          "enSeg": 4.8,
+          "volumenDb": -7,
+          "clase": "liquido"
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "EL FLOTADOR",
+      "texto": "Entonces pones en la entrada una bola que flota sobre el agua. Cuando el nivel sube, la bola sube y cierra el paso.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "whoosh_aire_01",
+          "enSeg": 0.04,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "pop_01",
+          "enSeg": 1.96,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "sello_goma",
+          "enSeg": 5.8,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "ui_cerrar_01",
+          "enSeg": 6.26,
+          "volumenDb": -8,
+          "clase": "ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "NO SUBE SOLA",
+      "texto": "Ese mecanismo sencillo es el flotador mecánico. Pero el agua almacenada en la cisterna queda bajo el piso y no sube sola.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "click_suave_01",
+          "enSeg": 0.04,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "tick_cuenta_01",
+          "enSeg": 2.16,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "pop_gota_01",
+          "enSeg": 3.6,
+          "volumenDb": -8,
+          "clase": "liquido"
+        },
+        {
+          "nombre": "tachon_marcador",
+          "enSeg": 6.1,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "latido_grave",
+          "enSeg": 6.5,
+          "volumenDb": -8,
+          "clase": "impacto"
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "CONECTAS LA BOMBA",
+      "texto": "Entonces conectas una bomba eléctrica que succiona el agua del fondo y la empuja con fuerza hacia arriba.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "ui_abrir_01",
+          "enSeg": 0.04,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "clank_metal",
+          "enSeg": 1.5,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "succion_vacio",
+          "enSeg": 2.44,
+          "volumenDb": -7,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "agua_chorro",
+          "enSeg": 3.86,
+          "volumenDb": -8,
+          "clase": "liquido"
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "PRENDIDA TODO EL DÍA",
+      "texto": "Pero con ese sistema directo la bomba tendría que prenderse cada vez que alguien abre una llave en casa.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "whoosh_aire_02",
+          "enSeg": 0.04,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "interruptor_01",
+          "enSeg": 1.74,
+          "volumenDb": -7,
+          "clase": "ui"
+        },
+        {
+          "nombre": "tick_01",
+          "enSeg": 2.56,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enSeg": 3.92,
+          "volumenDb": -7,
+          "clase": "ui"
+        },
+        {
+          "nombre": "click_ui",
+          "enSeg": 4.6,
+          "volumenDb": -8,
+          "clase": "ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "EL TINACO ARRIBA",
+      "texto": "Entonces subes el agua hasta un tanque en la azotea y dejas que la altura la empuje. Ese tanque es el tinaco.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 0.04,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "encaje_pvc",
+          "enSeg": 2.04,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "agua_chorro",
+          "enSeg": 3.56,
+          "volumenDb": -8,
+          "clase": "liquido"
+        },
+        {
+          "nombre": "sello_llenado",
+          "enSeg": 5.02,
+          "volumenDb": -7,
+          "clase": "liquido"
+        },
+        {
+          "nombre": "pop_01",
+          "enSeg": 5.8,
+          "volumenDb": -8,
+          "clase": "ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "LA ALTURA EMPUJA",
+      "texto": "Entre más alto colocas el tinaco, con más fuerza baja el agua abajo. Pero alguien debe prender y apagar la bomba.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "odometro_rodar",
+          "enSeg": 1.46,
+          "volumenDb": -7,
+          "clase": "ui"
+        },
+        {
+          "nombre": "agua_chorro",
+          "enSeg": 2.56,
+          "volumenDb": -8,
+          "clase": "liquido"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enSeg": 4.98,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "tick_01",
+          "enSeg": 6.08,
+          "volumenDb": -9,
+          "clase": "ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "FLOTADOR ELÉCTRICO",
+      "texto": "Entonces instalas dentro del tinaco un flotador eléctrico con cable. Cuando baja el agua prende la bomba, y arriba la apaga.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "whoosh_entrada",
+          "enSeg": 0.04,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "ui_activar_01",
+          "enSeg": 2.1,
+          "volumenDb": -7,
+          "clase": "ui"
+        },
+        {
+          "nombre": "interruptor_01",
+          "enSeg": 4.9,
+          "volumenDb": -7,
+          "clase": "ui"
+        },
+        {
+          "nombre": "tick_cuenta_01",
+          "enSeg": 5.7,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "brillo_cristal_01",
+          "enSeg": 6.16,
+          "volumenDb": -8,
+          "clase": "ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "GIRA EN SECO",
+      "texto": "Pero si la cisterna de abajo se queda sin agua, la bomba sigue girando en seco, se calienta y se quema.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "latido_grave",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "succion_vacio",
+          "enSeg": 1.98,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "glitch_error",
+          "enSeg": 3.92,
+          "volumenDb": -6,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "vapor_silbido",
+          "enSeg": 4.76,
+          "volumenDb": -7,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "boom_profundo_01",
+          "enSeg": 5.64,
+          "volumenDb": -7,
+          "clase": "impacto"
+        }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "SEGUNDO SEGURO",
+      "texto": "Entonces colocas otro flotador eléctrico en la cisterna. Ese segundo seguro bloquea la bomba cuando abajo no queda nada de agua.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "whoosh_aire_01",
+          "enSeg": 0.04,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "click_suave_01",
+          "enSeg": 1.36,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "ui_confirmar_01",
+          "enSeg": 3.96,
+          "volumenDb": -7,
+          "clase": "ui"
+        },
+        {
+          "nombre": "interruptor_01",
+          "enSeg": 4.94,
+          "volumenDb": -7,
+          "clase": "ui"
+        },
+        {
+          "nombre": "sello_goma",
+          "enSeg": 6.26,
+          "volumenDb": -7,
+          "clase": "impacto"
+        }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "METE AIRE AL TUBO",
+      "texto": "Ahora sí la bomba prende y apaga completamente sola. Pero al detenerse, el agua del tubo regresa y la llena de aire.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "click_ui",
+          "enSeg": 0.04,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "succion_vacio",
+          "enSeg": 3.74,
+          "volumenDb": -7,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "burbujas_gas",
+          "enSeg": 5.18,
+          "volumenDb": -7,
+          "clase": "liquido"
+        },
+        {
+          "nombre": "aire_ventilacion",
+          "enSeg": 5.74,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enSeg": 6.08,
+          "volumenDb": -8,
+          "clase": "ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "VÁLVULA DE FONDO",
+      "texto": "Si entra aire a la bomba, gira sin sacar una gota. Entonces pones en el fondo una válvula que no deja bajar el agua.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 0.04,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "glitch_error",
+          "enSeg": 0.64,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "burbuja_02",
+          "enSeg": 2.5,
+          "volumenDb": -8,
+          "clase": "liquido"
+        },
+        {
+          "nombre": "apriete_tuerca",
+          "enSeg": 5.32,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "clank_metal",
+          "enSeg": 6.3,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "sello_llenado",
+          "enSeg": 6.7,
+          "volumenDb": -8,
+          "clase": "liquido"
+        }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "LA PICHANCHA",
+      "texto": "Esa válvula del fondo se llama pichancha y mantiene lleno el tubo. Pero todo cambia en cuanto conectas el boiler.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "ui_confirmar_01",
+          "enSeg": 1.78,
+          "volumenDb": -7,
+          "clase": "ui"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enSeg": 4.32,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enSeg": 5.24,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "burbujas_gas",
+          "enSeg": 5.9,
+          "volumenDb": -8,
+          "clase": "liquido"
+        }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "titularSugerido": "ESCUPE AIRE",
+      "texto": "Al calentar el agua, el boiler suelta burbujas de aire y vapor, y la regadera empieza a escupir chorros con aire.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "latido_grave",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "burbujas_gas",
+          "enSeg": 2.16,
+          "volumenDb": -7,
+          "clase": "liquido"
+        },
+        {
+          "nombre": "vapor_silbido",
+          "enSeg": 3.18,
+          "volumenDb": -7,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "rebote_agua",
+          "enSeg": 5.08,
+          "volumenDb": -7,
+          "clase": "liquido"
+        },
+        {
+          "nombre": "aire_ventilacion",
+          "enSeg": 5.46,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "pop_gota_01",
+          "enSeg": 6.04,
+          "volumenDb": -8,
+          "clase": "liquido"
+        }
+      ]
+    },
+    {
+      "id": "beat_18",
+      "titularSugerido": "EL JARRO DE AIRE",
+      "texto": "Entonces sacas del boiler un tubo abierto más alto que el tinaco. Ese es el jarro de aire y libera el vapor.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "whoosh_aire_02",
+          "enSeg": 0.04,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "encaje_pvc",
+          "enSeg": 1.74,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "cimientos_subir",
+          "enSeg": 2.72,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "aire_ventilacion",
+          "enSeg": 4.86,
+          "volumenDb": -7,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "vapor_silbido",
+          "enSeg": 5.68,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "brillo_cristal_01",
+          "enSeg": 6.02,
+          "volumenDb": -8,
+          "clase": "ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_19",
+      "titularSugerido": "LA MISMA ALTURA",
+      "texto": "El jarro debe quedar más alto que el tinaco porque el agua adentro sube al mismo nivel. Si fuera más bajo, tiraría agua todo el día.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "tick_cuenta_01",
+          "enSeg": 2.32,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "brillo_cristal_01",
+          "enSeg": 4.06,
+          "volumenDb": -7,
+          "clase": "ui"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enSeg": 5.56,
+          "volumenDb": -7,
+          "clase": "ui"
+        },
+        {
+          "nombre": "agua_chorro",
+          "enSeg": 6.14,
+          "volumenDb": -7,
+          "clase": "liquido"
+        },
+        {
+          "nombre": "rebote_agua",
+          "enSeg": 7.22,
+          "volumenDb": -8,
+          "clase": "liquido"
+        }
+      ]
+    },
+    {
+      "id": "beat_20",
+      "titularSugerido": "ARRIBA SALE DÉBIL",
+      "texto": "Por la misma razón, la regadera del segundo piso sale más débil que abajo. Tiene menos columna de agua encima.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 0.04,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "odometro_rodar",
+          "enSeg": 1.36,
+          "volumenDb": -7,
+          "clase": "ui"
+        },
+        {
+          "nombre": "pop_gota_01",
+          "enSeg": 3.16,
+          "volumenDb": -7,
+          "clase": "liquido"
+        },
+        {
+          "nombre": "agua_chorro",
+          "enSeg": 3.64,
+          "volumenDb": -8,
+          "clase": "liquido"
+        },
+        {
+          "nombre": "burbuja_02",
+          "enSeg": 4.86,
+          "volumenDb": -8,
+          "clase": "liquido"
+        },
+        {
+          "nombre": "tick_01",
+          "enSeg": 5.62,
+          "volumenDb": -9,
+          "clase": "ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_21",
+      "titularSugerido": "LE FALTA ALTURA",
+      "texto": "Si la regadera de arriba apenas moja, casi nunca está tapada. Lo que realmente le falta a tu tinaco es más altura.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "click_suave_01",
+          "enSeg": 0.04,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "tachon_marcador",
+          "enSeg": 2.98,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "cimientos_subir",
+          "enSeg": 5.06,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "ui_confirmar_01",
+          "enSeg": 5.86,
+          "volumenDb": -8,
+          "clase": "ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_22",
+      "titularSugerido": "YA TIENES EL SISTEMA",
+      "texto": "Felicidades, ya puedes entender toda la instalación de agua de tu casa. Ahora ya sabes por qué sube ese tubo.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "cierre_feliz",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "remate_exito_01",
+          "enSeg": 2.44,
+          "volumenDb": -6,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 5.34,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "pop_01",
+          "enSeg": 5.9,
+          "volumenDb": -8,
+          "clase": "ui"
+        }
+      ]
+    }
+  ]
+}

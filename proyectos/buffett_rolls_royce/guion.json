@@ -1,0 +1,942 @@
+{
+  "voz": {
+    "motor": "qwen3tts",
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "velocidadVoz": 1.12
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "fadeInSeg": 0.3,
+    "fadeOutSeg": 0.6,
+    "ducking": {
+      "threshold": 0.03,
+      "ratio": 5,
+      "attack": 12,
+      "release": 220
+    }
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "ESTÁS CIEGO",
+      "texto": "El dinero está en todas partes, pero estás ciego. Un chico de diecisiete años lo entendió y se hizo millonario.",
+      "pausaPreSeg": 0.05,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "latido_grave",
+          "enSeg": 0.1,
+          "volumenDb": -6,
+          "clase": "ambiente"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 2.09
+        },
+        {
+          "nombre": "sello_goma",
+          "volumenDb": -8,
+          "clase": "impacto",
+          "enSeg": 2.14
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.78,
+          "volumenDb": -9,
+          "clase": "trans"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.96,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "3 HÁBITOS PARA HOY",
+      "texto": "Pero lo explican tres hábitos que puedes copiar hoy, incluso con cien dólares al mes.",
+      "pausaPreSeg": 0.05,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.4,
+          "volumenDb": -11,
+          "clase": "ui"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.55,
+          "volumenDb": -11,
+          "clase": "ui",
+          "tonoSt": 2
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 1.15
+        },
+        {
+          "nombre": "moneda_cae",
+          "volumenDb": -9,
+          "clase": "ui",
+          "enSeg": 1.2
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.97,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "LA ESCENA MÁS ABURRIDA",
+      "texto": "Y el más poderoso está escondido en la escena más aburrida de su vida. Te la enseño en un segundo.",
+      "pausaPreSeg": 0.05,
+      "pausaPostSeg": 0.37,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "pagina_voltea",
+          "enProgreso": 0.22,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "pagina_voltea",
+          "enProgreso": 0.4,
+          "volumenDb": -8,
+          "clase": "ui",
+          "tonoSt": 2
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 2.17
+        },
+        {
+          "nombre": "latido_grave",
+          "enProgreso": 0.78,
+          "volumenDb": -8,
+          "clase": "ambiente"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.97,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "17 AÑOS Y PINBALL",
+      "texto": "Se llamaba Warren Buffett, y a esa edad ya ponía máquinas de pinball en barberías.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.25,
+          "volumenDb": -11,
+          "clase": "ui"
+        },
+        {
+          "nombre": "tecla_maquina",
+          "enProgreso": 0.45,
+          "volumenDb": -11,
+          "clase": "ui"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 3.54
+        },
+        {
+          "nombre": "impacto_suave",
+          "volumenDb": -8,
+          "clase": "impacto",
+          "enSeg": 3.59
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.97,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "EL COCHE DE 350 $",
+      "texto": "Entre él y su amigo Don Danly compraron un Rolls-Royce de mil novecientos veintiocho hecho polvo, por solo trescientos cincuenta dólares.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.3,
+          "volumenDb": -9,
+          "clase": "metal"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 5.58
+        },
+        {
+          "nombre": "moneda_cae",
+          "volumenDb": -8,
+          "clase": "ui",
+          "enSeg": 5.63
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.97,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "HÁBITO 1: QUE TRABAJE",
+      "texto": "Primer hábito: que lo que compras trabaje. El plan era alquilarlo a treinta y cinco dólares el día: diez alquileres, y el coche estaba pagado.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "solari_flip",
+          "enProgreso": 0.35,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "tictac_reloj",
+          "enProgreso": 0.45,
+          "volumenDb": -12,
+          "clase": "ambiente"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 1.84
+        },
+        {
+          "nombre": "sello_goma",
+          "volumenDb": -8,
+          "clase": "impacto",
+          "enSeg": 1.89
+        },
+        {
+          "nombre": "moneda_cae",
+          "enProgreso": 0.85,
+          "volumenDb": -9,
+          "clase": "ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "ÉL, DE CHÓFER",
+      "texto": "Entonces llegó la parte divertida. Danly se disfrazó de chófer, y Buffett se puso un abrigo de mapache y agarró un bastón.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.25,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 3.68
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.7,
+          "volumenDb": -9,
+          "clase": "metal"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.97,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "MANIVELA, MANIVELA…",
+      "texto": "El coche no arrancaba. Dieron manivela, y manivela, y manivela, mientras Warren dirigía la escena como un director de cine.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.3,
+          "volumenDb": -9,
+          "clase": "metal",
+          "tonoSt": 0,
+          "pan": -0.3
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.48,
+          "volumenDb": -9,
+          "clase": "metal",
+          "tonoSt": -2,
+          "pan": 0
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.64,
+          "volumenDb": -9,
+          "clase": "metal",
+          "tonoSt": -4,
+          "pan": 0.3
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 1.96
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.97,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "EL COCHE ERA LO DE MENOS",
+      "texto": "Era un juego. Pero mientras mirabas el coche, se te escapó el segundo hábito: gastar menos de lo que ganas.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.54,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "disco_drop",
+          "enProgreso": 0.28,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 2.96
+        },
+        {
+          "nombre": "pagina_voltea",
+          "enProgreso": 0.8,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.97,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "UNA CASA NORMAL",
+      "texto": "Una casa normal en Omaha, comprada en mil novecientos cincuenta y ocho por treinta y un mil quinientos dólares. Vivió ahí casi siete décadas.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.3,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 0.42
+        },
+        {
+          "nombre": "solari_flip",
+          "enProgreso": 0.72,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.85,
+          "volumenDb": -8,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.97,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "EL DESAYUNO",
+      "texto": "Y a la hora del desayuno, ni restaurante caro ni chef: una parada en McDonald's, por unos tres dólares.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "vapor_silbido",
+          "enProgreso": 0.3,
+          "volumenDb": -12,
+          "clase": "ambiente"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 0.76
+        },
+        {
+          "nombre": "moneda_cae",
+          "volumenDb": -10,
+          "clase": "ui",
+          "enSeg": 0.81
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.97,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "DEJA TRABAJAR LA DIFERENCIA",
+      "texto": "Pero ojo: gastar poco no te hace rico. Lo que te acerca es dejar la diferencia trabajando, cada mes, sin falta.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "moneda_cae",
+          "enProgreso": 0.45,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 4.44
+        },
+        {
+          "nombre": "sello_goma",
+          "volumenDb": -8,
+          "clase": "impacto",
+          "enSeg": 4.49
+        },
+        {
+          "nombre": "tachon_marcador",
+          "enProgreso": 0.8,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.97,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "ESCENA 3: LA LIBRETA",
+      "texto": "La tercera escena es la más aburrida: un chico de diecisiete años escribiendo a máquina las cuentas de su negocio de pinball.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "tecla_maquina",
+          "enProgreso": 0.25,
+          "volumenDb": -11,
+          "clase": "ui"
+        },
+        {
+          "nombre": "tecla_maquina",
+          "enProgreso": 0.35,
+          "volumenDb": -11,
+          "clase": "ui",
+          "tonoSt": 2
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 4.92
+        },
+        {
+          "nombre": "solari_flip",
+          "enProgreso": 0.72,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.97,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "HÁBITO 3: MIDE",
+      "texto": "En su libreta anotaba qué entraba y qué salía. Entonces ya sabía algo simple: lo que no mides, no crece.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.45,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "tecla_maquina",
+          "enProgreso": 0.25,
+          "volumenDb": -11,
+          "clase": "ui"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 5.16
+        },
+        {
+          "nombre": "sello_llenado",
+          "volumenDb": -8,
+          "clase": "impacto",
+          "enSeg": 5.21
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.85,
+          "volumenDb": -11,
+          "clase": "ui"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.97,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "TRABAJA · AHORRA · MIDE",
+      "texto": "Tres hábitos: que lo que compras trabaje, gastar menos de lo que ganas, y medirlo todo. Ninguno exige ser rico para empezar.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.25,
+          "volumenDb": -11,
+          "clase": "ui"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.38,
+          "volumenDb": -11,
+          "clase": "ui",
+          "tonoSt": 2
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.5,
+          "volumenDb": -11,
+          "clase": "ui",
+          "tonoSt": 4
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 7.56
+        },
+        {
+          "nombre": "confeti_pop",
+          "enProgreso": 0.82,
+          "volumenDb": -10,
+          "clase": "ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "100 $ AL MES",
+      "texto": "Entonces el tiempo hace el resto: cien dólares al mes, a siete por ciento anual, serían unos ciento veintidós mil en treinta años.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.4,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "tictac_reloj",
+          "enProgreso": 0.2,
+          "volumenDb": -12,
+          "clase": "ambiente"
+        },
+        {
+          "nombre": "odometro_rodar",
+          "enProgreso": 0.55,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 1.15
+        },
+        {
+          "nombre": "moneda_cae",
+          "volumenDb": -9,
+          "clase": "ui",
+          "enSeg": 1.2
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.97,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "titularSugerido": "EJEMPLO, NO PROMESA",
+      "texto": "Es un ejemplo, no una promesa: los rendimientos varían y pueden bajar. Pero empezar hoy pesa más que empezar perfecto.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.3,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 1.06
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.7,
+          "volumenDb": -11,
+          "clase": "ui"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.97,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_18",
+      "titularSugerido": "EL TIEMPO PREMIA",
+      "texto": "Murió a los noventa y seis años, y casi toda su fortuna llegó después de los cincuenta: el tiempo premia al que no se baja.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "tictac_reloj",
+          "enProgreso": 0.25,
+          "volumenDb": -12,
+          "clase": "ambiente"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 3.92
+        },
+        {
+          "nombre": "odometro_rodar",
+          "enProgreso": 0.6,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.85,
+          "volumenDb": -8,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.97,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_19",
+      "titularSugerido": "PRUEBA DE 10 SEGUNDOS",
+      "texto": "Antes de comprar algo, hazte una prueba de diez segundos: ¿esto me hace ver rico, o me ayuda a serlo?",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "solari_flip",
+          "enProgreso": 0.35,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 1.78
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.6,
+          "volumenDb": -11,
+          "clase": "ui"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.8,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.97,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_20",
+      "titularSugerido": "RECUERDA EL ROLLS-ROYCE",
+      "texto": "Entonces recuerda el Rolls-Royce: un chiste de un rato. Lo serio estaba en las cuentas, y eso nunca sale en la portada.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.5,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "pagina_voltea",
+          "enProgreso": 0.3,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 6.42
+        },
+        {
+          "nombre": "sello_goma",
+          "volumenDb": -8,
+          "clase": "impacto",
+          "enSeg": 6.47
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.97,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_21",
+      "titularSugerido": "¿CUÁL EMPIEZAS HOY?",
+      "texto": "Aparentar riqueza cuesta dinero; construirla cuesta disciplina. Ya puedes empezar hoy. Comenta tu hábito: TRABAJA, AHORRA o MIDE, y mándaselo a quien aún compra para que lo vean. Informativo, no es asesoría financiera.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.1,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "moneda_cae",
+          "enProgreso": 0.35,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 5.96
+        },
+        {
+          "nombre": "cierre_feliz",
+          "enProgreso": 0.92,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "confeti_pop",
+          "enProgreso": 0.94,
+          "volumenDb": -11,
+          "clase": "ui"
+        }
+      ]
+    }
+  ]
+}

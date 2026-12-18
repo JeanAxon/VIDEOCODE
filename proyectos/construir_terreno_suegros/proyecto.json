@@ -1,0 +1,117 @@
+{
+  "id": "construir_terreno_suegros",
+  "titulo": "Lo que pasa el día que construyes en el terreno de tus suegros (o de tus padres)",
+  "descripcion": "Short vertical (720x1280, 30 fps) sobre la regla de accesión: lo que se construye de forma fija en terreno de los suegros o de los padres pertenece al dueño del terreno salvo documento notarial previo. Los 3 papeles antes de construir y qué hacer si ya construiste. Concepto visual LOS LADRILLOS SIN NOMBRE (papel 2D cinético: plano arquitectónico azul, ladrillo terracota y escritura notarial), ejemplo genérico sin marcas. Informativo, no es asesoria legal ni notarial.",
+  "estilo": "papel2d",
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "duracionSeg": 167.667,
+  "estado": "activo",
+  "beats": [
+    {
+      "id": "beat_01",
+      "archivo": "beats/beat_01.js",
+      "duracionSeg": 6.167,
+      "titulo": "Gancho: la casa no es tuya"
+    },
+    {
+      "id": "beat_02",
+      "archivo": "beats/beat_02.js",
+      "duracionSeg": 7.2,
+      "titulo": "Gancho: lo que dice la ley"
+    },
+    {
+      "id": "beat_03",
+      "archivo": "beats/beat_03.js",
+      "duracionSeg": 6.167,
+      "titulo": "Gancho: tres papeles clave (bucle abierto)"
+    },
+    {
+      "id": "beat_04",
+      "archivo": "beats/beat_04.js",
+      "duracionSeg": 6.6,
+      "titulo": "Gancho: una factura no te hace dueño"
+    },
+    {
+      "id": "beat_05",
+      "archivo": "beats/beat_05.js",
+      "duracionSeg": 8.1,
+      "titulo": "La Trampa: regla de accesión"
+    },
+    {
+      "id": "beat_06",
+      "archivo": "beats/beat_06.js",
+      "duracionSeg": 7.433,
+      "titulo": "La Trampa: juicio largo y caro"
+    },
+    {
+      "id": "beat_07",
+      "archivo": "beats/beat_07.js",
+      "duracionSeg": 8.1,
+      "titulo": "La Trampa: si se separan"
+    },
+    {
+      "id": "beat_08",
+      "archivo": "beats/beat_08.js",
+      "duracionSeg": 6.9,
+      "titulo": "La Trampa: no hace falta pelear"
+    },
+    {
+      "id": "beat_09",
+      "archivo": "beats/beat_09.js",
+      "duracionSeg": 7.967,
+      "titulo": "Daño Oculto: entra a la herencia"
+    },
+    {
+      "id": "beat_10",
+      "archivo": "beats/beat_10.js",
+      "duracionSeg": 6.3,
+      "titulo": "Daño Oculto: cuñados con derecho"
+    },
+    {
+      "id": "beat_11",
+      "archivo": "beats/beat_11.js",
+      "duracionSeg": 7.5,
+      "titulo": "Daño Oculto: deudas del dueño"
+    },
+    {
+      "id": "beat_12",
+      "archivo": "beats/beat_12.js",
+      "duracionSeg": 7.967,
+      "titulo": "Daño Oculto: espejo terreno prestado"
+    },
+    {
+      "id": "beat_13",
+      "archivo": "beats/beat_13.js",
+      "duracionSeg": 6.8,
+      "titulo": "Por País: en tu país"
+    },
+    {
+      "id": "beat_14",
+      "archivo": "beats/beat_14.js",
+      "duracionSeg": 6.833,
+      "titulo": "Por País: México ante notario"
+    },
+    {
+      "id": "beat_15",
+      "archivo": "beats/beat_15.js",
+      "duracionSeg": 8.1,
+      "titulo": "Por País: EE. UU. title y deed"
+    },
+    {
+      "id": "beat_16",
+      "archivo": "beats/beat_16.js",
+      "duracionSeg": 8.967,
+      "titulo": "Por País: Latam inscrito"
+    },
+    {
+      "id": "beat_17",
+      "archivo": "beats/beat_17.js",
+      "duracionSeg": 8.967,
+      "titulo": "Solución: papel 1 y papel 2"
+    }
+  ]
+}

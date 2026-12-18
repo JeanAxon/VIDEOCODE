@@ -1,0 +1,50 @@
+{
+  "id": "democracia_parche_a_parche",
+  "titulo": "DEMOCRACIA: PARCHE A PARCHE — Cómo evoluciona la democracia",
+  "descripcion": "Video editorial Papel 2D Cinético, estilo nuevo «Colcha de Parches» (reglas/ESTILO_COLCHA_DE_PARCHES.md). Explica de forma progresiva cómo funciona la democracia: cada problema (grieta roja) genera una solución (parche cosido) que a su vez crea un nuevo problema, hasta llegar a la actualidad. Concepto rector «LA COLCHA REMENDADA». Sin fechas, sin nombres propios, sin cifras, no partidista; contenido educativo.",
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "duracionSeg": 152,
+  "estado": "plan",
+  "motor": "papel2d",
+  "estilo": "colcha_de_parches",
+  "idioma": "es",
+  "paleta": {
+    "papelCrema": "#F8EFDD",
+    "kraft": "#E6D2A8",
+    "tinta": "#1C1B25",
+    "hiloRojo": "#D63B2F",
+    "hiloVerde": "#1F9D63",
+    "dorado": "#F2B632",
+    "azulPueblo": "#2F5BD6",
+    "p1": "#FFD9B8",
+    "p2": "#BFDDFF",
+    "p3": "#CDEFC4",
+    "p4": "#DCCBFF",
+    "p5": "#FFF1A6",
+    "p6": "#FFCBD8",
+    "p7": "#BCEBE4",
+    "p8": "#D9E8A8",
+    "p9": "#FFC8BA",
+    "blanco": "#FFFFFF"
+  },
+  "audio": {
+    "voz": "narrador_principal",
+    "pista": "fondo_adictivo_v1",
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.03,
+      "ratio": 5.5,
+      "attack": 12,
+      "release": 240
+    },
+    "fadeInSeg": 0.3,
+    "fadeOutSeg": 0.6,
+    "objetivoLufs": -14,
+    "picoMaxDbtp": -1.5
+  },
+  "beats": []
+}

@@ -1,0 +1,723 @@
+// Genera y mantiene APRENDIZAJES.md: la memoria corta y accionable del repo.
+// Lee datos REALES (runs de agentmesh, gasto por proyecto y QA) y escribe reglas
+// de 1 línea para que los agentes lean ~40 líneas en vez de todo el historial.
+//
+// Uso CLI:
+//   node scripts/aprendizajes.mjs             (actualiza el archivo)
+//   node scripts/aprendizajes.mjs --json      (devuelve métricas y reglas)
+//   node scripts/aprendizajes.mjs --silencioso
+//
+// El bloque manual (entre <!-- manual:inicio --> y <!-- manual:fin -->) nunca se toca.
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import { leerFilasResumenReportes } from './motor_calificador.mjs';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const RAIZ = path.resolve(__dirname, '..');
+const RUTA_APRENDIZAJES = path.join(RAIZ, 'APRENDIZAJES.md');
+const MARCA_INICIO = '<!-- manual:inicio -->';
+const MARCA_FIN = '<!-- manual:fin -->';
+const MARCA_BITACORA_INICIO = '<!-- bitacora:inicio -->';
+const MARCA_BITACORA_FIN = '<!-- bitacora:fin -->';
+const MAX_BITACORA = 20;
+const MAX_REGLAS = 12;
+
+function esInvocacionDirecta() {
+  return Boolean(process.argv[1]) && path.resolve(process.argv[1]) === path.join(__dirname, 'aprendizajes.mjs');
+}
+
+function parsearArgs(argv) {
+  const args = { json: false, silencioso: false };
+  for (const a of argv) {
+    if (a === '--json') args.json = true;
+    else if (a === '--silencioso' || a === '--quiet') args.silencioso = true;
+  }
+  return args;
+}
+
+function leerJson(ruta) {
+  try {
+    return JSON.parse(fs.readFileSync(ruta, 'utf8').replace(/^\uFEFF/, ''));
+  } catch {
+    return null;
+  }
+}
+
+function fmtNum(n) {
+  return Number(n || 0).toLocaleString('en-US');
+}
+
+function fmtPct(parte, total) {
+  if (!total) return '0%';
+  return `${((parte / total) * 100).toFixed(0)}%`;
+}
+
+function listarRuns() {
+  const carpeta = path.join(RAIZ, '.agentmesh', 'runs');
+  if (!fs.existsSync(carpeta)) return [];
+  const runs = [];
+  for (const archivo of fs.readdirSync(carpeta)) {
+    if (!archivo.endsWith('.json')) continue;
+    const datos = leerJson(path.join(carpeta, archivo));
+    if (!datos || !datos.runId) continue;
+    runs.push(datos);
+  }
+  return runs;
+}
+
+function listarGastos() {
+  const carpeta = path.join(RAIZ, 'salida');
+  if (!fs.existsSync(carpeta)) return [];
+  const gastos = [];
+  for (const entrada of fs.readdirSync(carpeta, { withFileTypes: true })) {
+    if (!entrada.isDirectory() || entrada.name.startsWith('_')) continue;
+    const datos = leerJson(path.join(carpeta, entrada.name, 'gasto_tokens.json'));
+    if (!datos || !datos.totales) continue;
+    gastos.push({ proyecto: entrada.name, ...datos });
+  }
+  return gastos;
+}
+
+function listarQa() {
+  const carpeta = path.join(RAIZ, 'salida');
+  if (!fs.existsSync(carpeta)) return [];
+  const informes = [];
+  for (const entrada of fs.readdirSync(carpeta, { withFileTypes: true })) {
+    if (!entrada.isDirectory() || entrada.name.startsWith('_')) continue;
+    const datos = leerJson(path.join(carpeta, entrada.name, 'qa_resultados.json'));
+    if (!datos || !Array.isArray(datos.reglas)) continue;
+    informes.push({ proyecto: entrada.name, ...datos });
+  }
+  return informes;
+}
+
+function normalizarTexto(texto) {
+  return String(texto || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+}
+
+const STOPWORDS_ES = new Set([
+  'que', 'con', 'para', 'por', 'como', 'cuando', 'una', 'uno', 'unos', 'unas',
+  'las', 'los', 'del', 'pero', 'mas', 'muy', 'son', 'esta', 'este', 'esto',
+  'ese', 'esa', 'esos', 'esas', 'sus', 'tus', 'sin', 'sobre', 'solo', 'aqui',
+  'hay', 'puede', 'pueden', 'pasa', 'todo', 'todos', 'toda', 'todas', 'algo',
+  'donde', 'quien', 'cual', 'hacer', 'tiene', 'tienes', 'tienen', 'como',
+  'porque', 'entonces', 'asi', 'hoy', 'dia', 'dias', 'vez', 'cada', 'entre',
+  'desde', 'hasta', 'hace', 'ser', 'fue', 'era', 'eres', 'estan', 'habia',
+  'tus', 'mis', 'nos', 'les', 'mas', 'menos', 'mejor', 'peor', 'siempre',
+  'nunca', 'antes', 'despues', 'mismo', 'otra', 'otro', 'otros', 'otras',
+  'aqui', 'abajo', 'casi', 'nadie', 'alguien', 'sabes', 'sabe', 'crees',
+  'video', 'consejos', 'informacion', 'curiosidades', 'datos',
+]);
+
+function tokensTitulo(texto, { quitarHashtags = false } = {}) {
+  const base = quitarHashtags ? String(texto || '').replace(/#[^\s#]+/g, ' ') : String(texto || '');
+  return new Set(
+    normalizarTexto(base)
+      .split(/[^a-z0-9]+/)
+      .filter((w) => w.length >= 3 && !STOPWORDS_ES.has(w))
+  );
+}
+
+function tokensCoinciden(a, b) {
+  if (a === b) return true;
+  if (`${a}s` === b || `${b}s` === a || `${a}es` === b || `${b}es` === a) return true;
+  if (a.length >= 6 && b.length >= 6 && a.slice(0, 6) === b.slice(0, 6)) return true;
+  return false;
+}
+
+function similitudConjuntos(origen, destino) {
+  if (!origen.size || !destino.size) return 0;
+  let aciertos = 0;
+  for (const t of origen) {
+    for (const d of destino) {
+      if (tokensCoinciden(t, d)) {
+        aciertos += 1;
+        break;
+      }
+    }
+  }
+  return aciertos / origen.size;
+}
+
+function parsearFechaPublicacionMs(texto) {
+  const s = String(texto || '').trim();
+  if (!s) return null;
+  // Formato Facebook: MM/DD/YYYY HH:mm (o ISO)
+  const m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2}):(\d{2}))?/);
+  if (m) {
+    const [, mes, dia, anio, hh = '12', mm = '00'] = m;
+    const ms = Date.UTC(Number(anio), Number(mes) - 1, Number(dia), Number(hh), Number(mm));
+    return Number.isFinite(ms) ? ms : null;
+  }
+  const ms = Date.parse(s);
+  return Number.isFinite(ms) ? ms : null;
+}
+
+function duracionProyectoSeg(idProyecto, manifiesto) {
+  const audio = leerJson(path.join(RAIZ, 'salida', idProyecto, 'audio_tiempos.json'));
+  const durAudio = Number(audio?.duracionTotalSeg ?? audio?.duracion_total_seg);
+  if (Number.isFinite(durAudio) && durAudio > 0) return durAudio;
+  if (Array.isArray(audio?.beats) && audio.beats.length > 0) {
+    const suma = audio.beats.reduce((acc, b) => acc + (Number(b.duracionSeg ?? b.duracion) || 0), 0);
+    if (suma > 0) return suma;
+  }
+  const durMan = Number(manifiesto?.duracionSeg ?? manifiesto?.duracion_seg);
+  return Number.isFinite(durMan) && durMan > 0 ? durMan : null;
+}
+
+function fechaCreacionProyectoMs(dirProyecto) {
+  const candidatos = [
+    path.join(dirProyecto, 'guion.json'),
+    path.join(dirProyecto, 'proyecto.json'),
+  ];
+  let menor = null;
+  for (const ruta of candidatos) {
+    try {
+      const st = fs.statSync(ruta);
+      const ms = st.birthtimeMs && st.birthtimeMs > 0 ? Math.min(st.birthtimeMs, st.mtimeMs) : st.mtimeMs;
+      if (menor === null || ms < menor) menor = ms;
+    } catch {
+      // ignorar si no existe
+    }
+  }
+  return menor;
+}
+
+function listarTitulosProyectos() {
+  const carpeta = path.join(RAIZ, 'proyectos');
+  if (!fs.existsSync(carpeta)) return [];
+  const lista = [];
+  for (const entrada of fs.readdirSync(carpeta, { withFileTypes: true })) {
+    if (!entrada.isDirectory() || entrada.name.startsWith('_')) continue;
+    const dirProyecto = path.join(carpeta, entrada.name);
+    const manifiesto = leerJson(path.join(dirProyecto, 'proyecto.json'));
+    const guion = leerJson(path.join(dirProyecto, 'guion.json'));
+    const titulo = manifiesto?.titulo || guion?.titulo || entrada.name;
+    const beats = Array.isArray(guion?.beats) ? guion.beats : [];
+    const textoGancho = beats
+      .slice(0, 2)
+      .map((b) => b.texto || b.narracion || '')
+      .join(' ');
+    const textoGuion = beats.map((b) => b.texto || b.narracion || '').join(' ');
+    const nombreLimpio = entrada.name.replace(/_v\d+$|_original$/i, '').replace(/_/g, ' ');
+    lista.push({
+      proyecto: entrada.name,
+      titulo,
+      duracionSeg: duracionProyectoSeg(entrada.name, manifiesto),
+      fechaCreacionMs: fechaCreacionProyectoMs(dirProyecto),
+      tokensTitulo: tokensTitulo(`${titulo} ${nombreLimpio}`),
+      tokensGancho: tokensTitulo(textoGancho),
+      tokensGuion: tokensTitulo(`${titulo} ${nombreLimpio} ${textoGuion}`),
+    });
+  }
+  return lista;
+}
+
+/** Lee los CSV de resumen de `Reportes de rendimiento` y empareja cada video con su proyecto. */
+function listarRendimiento() {
+  const dir = path.join(RAIZ, 'Reportes de rendimiento');
+  if (!fs.existsSync(dir)) return { filas: [], mapeadas: 0, sinMapa: 0 };
+  const crudas = leerFilasResumenReportes(dir);
+  const proyectos = listarTitulosProyectos();
+  const filas = [];
+  for (const fila of crudas) {
+    const titulo = fila.titulo || '';
+    const vistas = Number(fila.visualizaciones) || 0;
+    const duracionSeg = Number(fila.duracion_segundos) || 0;
+    const segundosMedios = Number(fila.segundos_en_promedio_reproducidos) || 0;
+    if (!titulo || !duracionSeg) continue;
+
+    const tokensVideo = tokensTitulo(titulo, { quitarHashtags: true });
+    const tokensVideoConTags = tokensTitulo(titulo, { quitarHashtags: false });
+    const fechaPubMs = parsearFechaPublicacionMs(fila.hora_de_publicacion);
+
+    let mejor = null;
+    let mejorPuntaje = 0;
+    for (const p of proyectos) {
+      let bonoDur = 0;
+      if (p.duracionSeg !== null) {
+        const diffDur = Math.abs(p.duracionSeg - duracionSeg);
+        // Facebook redondea la duración al segundo; >3.5 s descarta falsos empates entre versiones o temas.
+        if (diffDur > 3.5) continue;
+        bonoDur = Math.max(0, 0.35 * (1 - diffDur / 3.5));
+      }
+
+      const simTitVid = similitudConjuntos(tokensVideo, p.tokensTitulo);
+      const simTitProy = similitudConjuntos(p.tokensTitulo, tokensVideo);
+      const simTit = Math.max(simTitVid, simTitProy);
+      const simGancho = Math.max(
+        similitudConjuntos(tokensVideo, p.tokensGancho),
+        similitudConjuntos(p.tokensGancho, tokensVideo)
+      );
+      const simGuion = similitudConjuntos(tokensVideoConTags, p.tokensGuion);
+      const senalLexica = Math.max(simTit, simGancho, simGuion);
+
+      // Sin señal léxica mínima, la sola coincidencia de duración no basta.
+      if (senalLexica < 0.15) continue;
+
+      let penalizacionFecha = 0;
+      if (fechaPubMs && p.fechaCreacionMs && p.fechaCreacionMs > fechaPubMs + 36 * 3600 * 1000) {
+        // Evita atribuir una publicación anterior a una v2 creada días después.
+        penalizacionFecha = 0.6;
+      }
+
+      const puntaje = simTit * 0.45 + simGancho * 0.30 + simGuion * 0.25 + bonoDur - penalizacionFecha;
+      if (puntaje > mejorPuntaje) {
+        mejorPuntaje = puntaje;
+        mejor = p;
+      }
+    }
+
+    filas.push({
+      idPublicacion: fila.identificador_de_la_publicacion || '',
+      titulo,
+      fecha: fila.hora_de_publicacion || fila.fecha || '',
+      vistas,
+      duracionSeg,
+      segundosMedios,
+      retencion: duracionSeg > 0 ? segundosMedios / duracionSeg : 0,
+      proyecto: mejor && mejorPuntaje >= 0.42 ? mejor.proyecto : null,
+      coincidencia: Number(Math.max(0, mejorPuntaje).toFixed(2)),
+    });
+  }
+  const mapeadas = filas.filter((f) => f.proyecto).length;
+  return { filas, mapeadas, sinMapa: filas.length - mapeadas };
+}
+
+function clasificarError(run) {
+  const texto = String(run.error || '').toLowerCase();
+  if (run.timedOut || texto.includes('timeout')) return 'timeout';
+  if (texto.includes('usage limit') || texto.includes('cuota')) return 'limite';
+  if (texto.includes('content safety') || texto.includes('seguridad')) return 'seguridad';
+  if (texto.includes('limit') || texto.includes('rate')) return 'limite';
+  return 'otro';
+}
+
+function calcularMetricas() {
+  const runs = listarRuns();
+  const gastos = listarGastos();
+  const informesQa = listarQa();
+
+  const tokensDe = (run) => Number(run?.usageNormalized?.totalTokens ?? run?.usage?.total ?? 0) || 0;
+  const cacheDe = (run) => Number(run?.usageNormalized?.cacheReadTokens ?? run?.usage?.cache?.read ?? 0) || 0;
+
+  const metricasRuns = {
+    total: runs.length,
+    correctos: runs.filter((r) => r.ok).length,
+    fallidos: runs.filter((r) => !r.ok).length,
+    timeouts: runs.filter((r) => r.timedOut).length,
+    porTipo: { timeout: 0, limite: 0, seguridad: 0, otro: 0 },
+    tokens: 0,
+    tokensPerdidos: 0,
+    cacheLeida: 0,
+    duracionMs: 0,
+    modelos: {},
+    presupuestoEntrada: 150000,
+    sobrePresupuesto: 0,
+    entradaMedia: 0,
+  };
+
+  for (const run of runs) {
+    const tokens = tokensDe(run);
+    metricasRuns.tokens += tokens;
+    metricasRuns.cacheLeida += cacheDe(run);
+    metricasRuns.duracionMs += Number(run.durationMs) || 0;
+    const entrada = Number(run?.usageNormalized?.inputTokens ?? run?.usage?.input ?? 0) || 0;
+    metricasRuns.entradaMedia += entrada;
+    if (entrada > metricasRuns.presupuestoEntrada) metricasRuns.sobrePresupuesto += 1;
+    if (!run.ok) metricasRuns.tokensPerdidos += tokens;
+    if (!run.ok) metricasRuns.porTipo[clasificarError(run)] += 1;
+
+    const modelo = String(run.model || 'desconocido');
+    if (!metricasRuns.modelos[modelo]) {
+      metricasRuns.modelos[modelo] = { runs: 0, correctos: 0, tokens: 0, perdidos: 0 };
+    }
+    const registro = metricasRuns.modelos[modelo];
+    registro.runs += 1;
+    if (run.ok) registro.correctos += 1;
+    registro.tokens += tokens;
+    if (!run.ok) registro.perdidos += tokens;
+  }
+
+  metricasRuns.entradaMedia = runs.length
+    ? Math.round(metricasRuns.entradaMedia / runs.length)
+    : 0;
+
+  const metricasGasto = {
+    proyectos: gastos.length,
+    tokens: 0,
+    exactos: 0,
+    estimados: 0,
+    perdidos: 0,
+    rehechos: [],
+    rondasAltas: [],
+  };
+  for (const gasto of gastos) {
+    const t = gasto.totales;
+    metricasGasto.tokens += Number(t.tokensTotal) || 0;
+    metricasGasto.exactos += Number(t.tokensExactos) || 0;
+    metricasGasto.estimados += Number(t.tokensEstimados) || 0;
+    metricasGasto.perdidos += Number(t.tokensPerdidos) || 0;
+    if (
+      Number(t.rondasModificacion) === 0 &&
+      Number(t.tokensTotal) > 150000
+    ) {
+      metricasGasto.rehechos.push({ proyecto: gasto.proyecto, tokens: Number(t.tokensTotal) });
+    }
+    if (Number(t.rondasModificacion) > 2) {
+      metricasGasto.rondasAltas.push({
+        proyecto: gasto.proyecto,
+        rondas: Number(t.rondasModificacion),
+        tokens: Number(t.tokensTotal),
+      });
+    }
+  }
+  metricasGasto.rehechos.sort((a, b) => b.tokens - a.tokens);
+  metricasGasto.rondasAltas.sort((a, b) => b.rondas - a.rondas || b.tokens - a.tokens);
+
+  const reglasQa = {};
+  for (const informe of informesQa) {
+    for (const regla of informe.reglas) {
+      if (regla.estado === 'aprobado') continue;
+      const clave = String(regla.id_regla || regla.nombre || 'desconocida');
+      if (!reglasQa[clave]) reglasQa[clave] = { proyectos: new Set(), estado: regla.estado, nombre: regla.nombre };
+      reglasQa[clave].proyectos.add(informe.proyecto);
+      if (regla.estado === 'fallo') reglasQa[clave].estado = 'fallo';
+    }
+  }
+  const qaProblematicas = Object.entries(reglasQa)
+    .map(([id, datos]) => ({
+      id,
+      nombre: String(datos.nombre || id),
+      estado: datos.estado,
+      proyectos: datos.proyectos.size,
+    }))
+    .sort((a, b) => b.proyectos - a.proyectos || (a.estado === 'fallo' ? -1 : 1));
+
+  const rendimientoCrudo = listarRendimiento();
+  const conVistas = [...rendimientoCrudo.filas].sort((a, b) => b.vistas - a.vistas);
+  const conRetencion = [...rendimientoCrudo.filas].sort((a, b) => b.retencion - a.retencion);
+  const retencionMedia =
+    rendimientoCrudo.filas.length > 0
+      ? rendimientoCrudo.filas.reduce((acc, f) => acc + f.retencion, 0) / rendimientoCrudo.filas.length
+      : 0;
+  const rendimiento = {
+    total: rendimientoCrudo.filas.length,
+    mapeadas: rendimientoCrudo.mapeadas,
+    sinMapa: rendimientoCrudo.sinMapa,
+    retencionMedia: Number(retencionMedia.toFixed(4)),
+    vistasTop: conVistas[0] || null,
+    retencionTop: conRetencion[0] || null,
+    topVistas: conVistas.slice(0, 5),
+    topRetencion: conRetencion.slice(0, 5),
+  };
+
+  return {
+    generadoEn: new Date().toISOString(),
+    runs: metricasRuns,
+    gasto: metricasGasto,
+    qa: { proyectosConInforme: informesQa.length, problematicas: qaProblematicas.slice(0, 8) },
+    rendimiento,
+  };
+}
+
+function construirReglas(metricas) {
+  const reglas = [];
+  const { runs, gasto, qa, rendimiento } = metricas;
+
+  reglas.push(
+    'Antes de invocar a cualquier agente corre `npm run pre:vuelo`: sintaxis, imports y JSON cuestan 0 tokens.'
+  );
+
+  if (rendimiento?.vistasTop) {
+    const v = rendimiento.vistasTop;
+    const tituloLinea = v.titulo.split('\n')[0].trim().slice(0, 70);
+    reglas.push(
+      `El video con más vistas fue «${tituloLinea}»${v.proyecto ? ` (\`${v.proyecto}\`)` : ''}: ${fmtNum(
+        v.vistas
+      )} vistas y ${(v.retencion * 100).toFixed(1)} % de retención. Copia su gancho y estructura, no solo el tema.`
+    );
+  }
+  if (rendimiento?.retencionTop && rendimiento.retencionTop !== rendimiento.vistasTop) {
+    const r = rendimiento.retencionTop;
+    const tituloLinea = r.titulo.split('\n')[0].trim().slice(0, 70);
+    reglas.push(
+      `Mejor retención: «${tituloLinea}»${r.proyecto ? ` (\`${r.proyecto}\`)` : ''} con ${(r.retencion * 100).toFixed(
+        1
+      )} % (${r.segundosMedios} s vistos). La retención mide el video, las vistas miden el tema.`
+    );
+  }
+
+  if (runs.fallidos > 0) {
+    reglas.push(
+      `Las corridas fallidas quemaron ${fmtNum(runs.tokensPerdidos)} tokens (${fmtPct(
+        runs.tokensPerdidos,
+        runs.tokens
+      )} del gasto de agente). Cierra el bucle antes de reintentar: revisa el error en \`.agentmesh/runs/*.json\`.`
+    );
+  }
+
+  if (runs.porTipo.timeout > 0) {
+    reglas.push(
+      `${runs.porTipo.timeout} corrida(s) agotaron el timeout de 15 min. Divide tareas largas en subtareas de <8 min y usa render incremental.`
+    );
+  }
+
+  if (runs.porTipo.limite > 0) {
+    reglas.push(
+      `${runs.porTipo.limite} corrida(s) murieron por límite de uso gratuito. Consulta \`mesh_models\` antes de lanzar y evita reintentos ciegos.`
+    );
+  }
+
+  if (runs.sobrePresupuesto > 0) {
+    reglas.push(
+      `${runs.sobrePresupuesto} corrida(s) superaron el presupuesto de ${fmtNum(
+        runs.presupuestoEntrada
+      )} tokens de entrada (media ${fmtNum(runs.entradaMedia)}). Parte la tarea en subtareas de <8 min y usa \`npm run contexto\`.`
+    );
+  }
+
+  if (gasto.rondasAltas.length > 0) {
+    const top = gasto.rondasAltas[0];
+    reglas.push(
+      `${gasto.rondasAltas.length} proyecto(s) acumulan más de 2 rondas de corrección (el mayor: \`${top.proyecto}\`, ${top.rondas} rondas, ${fmtNum(
+        top.tokens
+      )} tokens). Define "hecho" y valida con QA antes de la primera ronda.`
+    );
+  }
+
+  if (gasto.tokens > 0 && gasto.estimados / gasto.tokens > 0.3) {
+    reglas.push(
+      `${fmtPct(gasto.estimados, gasto.tokens)} del gasto registrado es estimado. Importa el uso real con \`npm run tokens:runs\` antes de optimizar.`
+    );
+  }
+
+  if (qa.problematicas.length > 0) {
+    const top = qa.problematicas[0];
+    reglas.push(
+      `QA: la regla \`${top.id}\` (${top.nombre}) falla o alerta en ${top.proyectos} proyecto(s). Revisa \`salida/<id>/qa_resultados.json\` antes del render.`
+    );
+  }
+
+  if (gasto.rehechos.length > 0) {
+    const top = gasto.rehechos[0];
+    reglas.push(
+      `${gasto.rehechos.length} proyecto(s) se rehicieron sin rondas de corrección (el mayor: \`${top.proyecto}\`, ${fmtNum(
+        top.tokens
+      )} tokens). Usa \`npm run contexto\` + \`npm run render:rapido\` en lugar de reescribir.`
+    );
+  }
+
+  if (runs.cacheLeida > runs.tokens * 2 && runs.tokens > 0) {
+    reglas.push(
+      `La caché de contexto ahorra: ${fmtNum(runs.cacheLeida)} tokens leídos de caché. Continúa sesiones en vez de abrir una nueva por cada ajuste.`
+    );
+  }
+
+  const modelos = Object.entries(runs.modelos).sort((a, b) => b[1].runs - a[1].runs);
+  const mejor = modelos.find(([, m]) => m.correctos > 0);
+  if (mejor) {
+    reglas.push(
+      `Modelo con mejor historial: \`${mejor[0]}\` (${mejor[1].correctos}/${mejor[1].runs} corridas OK, ${fmtNum(
+        mejor[1].perdidos
+      )} tokens perdidos).`
+    );
+  }
+
+  return reglas.slice(0, MAX_REGLAS);
+}
+
+function extraerBloque(texto, inicio, fin) {
+  const i = texto.indexOf(inicio);
+  if (i < 0) return null;
+  const j = texto.indexOf(fin, i + inicio.length);
+  if (j < 0) return null;
+  return texto.slice(i + inicio.length, j).trim();
+}
+
+function construirBitacora(metricas, anterior) {
+  const firma = crypto
+    .createHash('sha1')
+    .update(
+      JSON.stringify({
+        runs: metricas.runs.total,
+        ok: metricas.runs.correctos,
+        tokens: metricas.runs.tokens,
+        perdidos: metricas.runs.tokensPerdidos,
+        gasto: metricas.gasto.tokens,
+        qa: metricas.qa.problematicas,
+        rendimiento: metricas.rendimiento
+          ? {
+              vistas: metricas.rendimiento.vistasTop?.vistas ?? 0,
+              retencion: metricas.rendimiento.retencionTop?.retencion ?? 0,
+            }
+          : null,
+      })
+    )
+    .digest('hex')
+    .slice(0, 12);
+
+  const bloquePrevio = extraerBloque(anterior || '', MARCA_BITACORA_INICIO, MARCA_BITACORA_FIN) || '';
+  const firmaPrevia = (bloquePrevio.match(/<!--\s*firma:([a-f0-9]+)\s*-->/) || [])[1] || null;
+  const entradasPrevias = bloquePrevio
+    .split(/\r?\n/)
+    .filter((l) => l.startsWith('- '))
+    .slice(0, MAX_BITACORA);
+
+  if (firmaPrevia === firma) {
+    return entradasPrevias.length ? entradasPrevias.join('\n') : '- Sin datos todavía.';
+  }
+
+  const fecha = new Date().toISOString().slice(0, 10);
+  const topQa = metricas.qa.problematicas[0];
+  const nueva =
+    `- ${fecha} · ${metricas.runs.total} corridas (${metricas.runs.correctos} OK) · ` +
+    `${fmtNum(metricas.runs.tokens)} tokens de agente · ${fmtNum(metricas.runs.tokensPerdidos)} perdidos · ` +
+    `${metricas.runs.porTipo.timeout} timeout(s) · ${metricas.runs.porTipo.limite} límite(s)` +
+    (topQa ? ` · QA débil: ${topQa.id} (${topQa.proyectos})` : '') +
+    `<!-- firma:${firma} -->`;
+
+  return [nueva, ...entradasPrevias].slice(0, MAX_BITACORA).join('\n');
+}
+
+function bloqueManualPorDefecto() {
+  return [
+    '## Reglas manuales (no se sobrescriben)',
+    '',
+    'Añade aquí aprendizajes que un script no puede deducir. Una línea por regla, con el coste evitado:',
+    '',
+    '- Ejemplo: «No reescribas `proyecto.js` completo; edita solo el bloque del beat.»',
+    '',
+  ].join('\n');
+}
+
+function construirContenido(metricas, anterior) {
+  const reglas = construirReglas(metricas);
+  const bitacora = construirBitacora(metricas, anterior);
+  const manual = extraerBloque(anterior || '', MARCA_INICIO, MARCA_FIN) || bloqueManualPorDefecto();
+
+  const { runs, gasto, qa } = metricas;
+  const modelos = Object.entries(runs.modelos).sort((a, b) => b[1].runs - a[1].runs);
+
+  const lineas = [
+    '# APRENDIZAJES — VIDEOCODE',
+    '',
+    '> **Memoria corta del repo.** Léela al empezar (≈40 líneas) en vez de reconstruir el historial.',
+    '> Autogenerada por `npm run aprendizajes` desde `.agentmesh/runs/`, `salida/*/gasto_tokens.json`, `salida/*/qa_resultados.json` y `Reportes de rendimiento/*.csv`.',
+    '',
+    '## Reglas activas (leer solo esto)',
+    '',
+    ...reglas.map((r) => `- ${r}`),
+    '',
+    '## Datos reales acumulados',
+    '',
+    '| Métrica | Valor |',
+    '|---|---:|',
+    `| Corridas de agente | ${fmtNum(runs.total)} (${fmtNum(runs.correctos)} OK · ${fmtNum(runs.fallidos)} fallidas) |`,
+    `| Tokens de agente | ${fmtNum(runs.tokens)} |`,
+    `| Tokens perdidos en fallos/timeouts | ${fmtNum(runs.tokensPerdidos)} (${fmtPct(runs.tokensPerdidos, runs.tokens)}) |`,
+    `| Tokens leídos de caché (no sumados) | ${fmtNum(runs.cacheLeida)} |`,
+    `| Gasto por proyecto (${gasto.proyectos} con registro) | ${fmtNum(gasto.tokens)} |`,
+    `| Medición exacta vs estimada | ${fmtNum(gasto.exactos)} exactos · ${fmtNum(gasto.estimados)} estimados |`,
+    `| Proyectos con informe QA | ${fmtNum(qa.proyectosConInforme)} |`,
+    '',
+  ];
+
+  if (modelos.length > 0) {
+    lineas.push('| Modelo | Corridas | OK | Tokens | Perdidos |');
+    lineas.push('|---|---:|---:|---:|---:|');
+    for (const [modelo, m] of modelos) {
+      lineas.push(`| \`${modelo}\` | ${m.runs} | ${m.correctos} | ${fmtNum(m.tokens)} | ${fmtNum(m.perdidos)} |`);
+    }
+    lineas.push('');
+  }
+
+  if (qa.problematicas.length > 0) {
+    lineas.push('**Reglas QA que más fallan:**');
+    lineas.push('');
+    for (const r of qa.problematicas.slice(0, 5)) {
+      lineas.push(`- \`${r.id}\` — ${r.nombre} · ${r.estado} en ${r.proyectos} proyecto(s)`);
+    }
+    lineas.push('');
+  }
+
+  const rend = metricas.rendimiento;
+  if (rend && rend.topVistas.length > 0) {
+    lineas.push(
+      `**Rendimiento real (Facebook):** ${fmtNum(rend.total)} video(s), retención media ${(rend.retencionMedia * 100).toFixed(
+        1
+      )} % · ${rend.mapeadas} mapeado(s) a proyecto (${rend.sinMapa} sin mapa).`
+    );
+    lineas.push('');
+    lineas.push('| Video | Proyecto | Vistas | Retención |');
+    lineas.push('|---|---|---:|---:|');
+    for (const v of rend.topVistas) {
+      const titulo = v.titulo.split('\n')[0].slice(0, 48).replace(/\|/g, '/');
+      lineas.push(
+        `| ${titulo} | ${v.proyecto ? `\`${v.proyecto}\`` : '—'} | ${fmtNum(v.vistas)} | ${(v.retencion * 100).toFixed(1)} % |`
+      );
+    }
+    lineas.push('');
+    lineas.push('> Emparejamiento video → proyecto por duración, título/gancho y fecha (excluye desgloses diarios y fotos).');
+    lineas.push('');
+  }
+
+  lineas.push('## Bitácora automática (últimas sesiones)');
+  lineas.push('');
+  lineas.push(MARCA_BITACORA_INICIO);
+  lineas.push(bitacora);
+  lineas.push(MARCA_BITACORA_FIN);
+  lineas.push('');
+  lineas.push(MARCA_INICIO);
+  lineas.push(manual);
+  lineas.push(MARCA_FIN);
+  lineas.push('');
+
+  return lineas.join('\n');
+}
+
+/**
+ * Recalcula APRENDIZAJES.md a partir de los datos reales del repositorio.
+ */
+export function actualizarAprendizajes({ raiz = RAIZ, silencioso = false } = {}) {
+  const ruta = path.join(raiz, 'APRENDIZAJES.md');
+  const anterior = fs.existsSync(ruta) ? fs.readFileSync(ruta, 'utf8') : '';
+  const metricas = calcularMetricas();
+  const contenido = construirContenido(metricas, anterior);
+
+  const rutaTmp = `${ruta}.tmp_${process.pid}`;
+  try {
+    fs.writeFileSync(rutaTmp, contenido, 'utf8');
+    fs.renameSync(rutaTmp, ruta);
+  } finally {
+    if (fs.existsSync(rutaTmp)) fs.rmSync(rutaTmp, { force: true });
+  }
+
+  if (!silencioso) {
+    console.log(
+      `[aprendizajes] ${metricas.runs.total} corridas · ${fmtNum(metricas.runs.tokens)} tokens · ` +
+        `${fmtNum(metricas.runs.tokensPerdidos)} perdidos · ${metricas.qa.problematicas.length} regla(s) QA débiles -> APRENDIZAJES.md`
+    );
+  }
+  return { ruta, metricas };
+}
+
+function ejecutarCLI() {
+  const args = parsearArgs(process.argv.slice(2));
+  try {
+    const resultado = actualizarAprendizajes({ silencioso: args.json || args.silencioso });
+    if (args.json) console.log(JSON.stringify(resultado.metricas, null, 2));
+  } catch (error) {
+    console.error('[aprendizajes] Error fatal:', error.message);
+    process.exitCode = 1;
+  }
+}
+
+if (esInvocacionDirecta()) {
+  ejecutarCLI();
+}

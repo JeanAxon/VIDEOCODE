@@ -1,0 +1,822 @@
+{
+  "voz": {
+    "motor": "qwen3tts",
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal"
+  },
+  "musica": {
+    "archivo": null,
+    "loop": true,
+    "volumenDb": -10,
+    "fadeInSeg": 0.4,
+    "fadeOutSeg": 1.2,
+    "ducking": {
+      "threshold": 0.05,
+      "ratio": 2.5,
+      "attack": 25,
+      "release": 240
+    }
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "texto": "Si montas dos ruedas metálicas con borde sobre rieles paralelos, ya tienes un tren funcional.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.3,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.32,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.62,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "tick_sutil",
+          "enProgreso": 0.85,
+          "volumenDb": -11
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "texto": "Pero te engañaron por completo. Durante casi todo el viaje ese borde ni siquiera toca el riel.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "impacto_suave",
+          "enSeg": 0.04,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "error_mito",
+          "enProgreso": 0.25,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "tren_rodando",
+          "enProgreso": 0.56,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.84,
+          "volumenDb": -11
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "texto": "Un auto usa un diferencial para doblar. Pero en un tren las dos ruedas van soldadas a un eje sólido.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "swoosh_rapido",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.34,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "apriete_tuerca",
+          "enProgreso": 0.62,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.86,
+          "volumenDb": -10
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "texto": "Entonces las dos ruedas quedan no tan atrapadas juntas y giran siempre exactamente a las mismas revoluciones por minuto.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "traba_mecanica",
+          "enProgreso": 0.28,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "tick_sutil",
+          "enProgreso": 0.55,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "cota_medicion",
+          "enProgreso": 0.78,
+          "volumenDb": -7
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "texto": "Pero aquí empieza el problema grave. En cada curva el riel exterior es bastante más largo que el interior.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "swoosh_rapido",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "riser_tension",
+          "enProgreso": 0.24,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "cota_medicion",
+          "enProgreso": 0.54,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "giro_suave",
+          "enProgreso": 0.76,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.9,
+          "volumenDb": -11
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "texto": "Si usas ruedas cilíndricas planas, una patina sin control sobre el acero. Y el tren entero termina descarrilando.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "alerta_ping",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "patinazo_metal",
+          "enProgreso": 0.3,
+          "volumenDb": -4
+        },
+        {
+          "nombre": "chillido_riel",
+          "enProgreso": 0.58,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.8,
+          "volumenDb": -4
+        },
+        {
+          "nombre": "error_mito",
+          "enProgreso": 0.92,
+          "volumenDb": -7
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "texto": "Entonces cómo lo resolvieron hace casi dos siglos, mucho tiempo. Pegaron dos simples vasos cónicos de cartón por su base.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.25,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "vaso_carton",
+          "enProgreso": 0.5,
+          "volumenDb": -4
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.72,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "ding_idea",
+          "enProgreso": 0.88,
+          "volumenDb": -6
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "texto": "Mira este corte transversal de la rueda. No es plana, sino que tiene una pendiente cónica de uno en veinte.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "swoosh_rapido",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.24,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "cota_medicion",
+          "enProgreso": 0.48,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.7,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "tick_sutil",
+          "enProgreso": 0.88,
+          "volumenDb": -11
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "texto": "Por eso cada rueda del tren es más ancha hacia adentro y ligeramente más angosta hacia el borde exterior del riel.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "cota_medicion",
+          "enProgreso": 0.28,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.52,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.74,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "tick_sutil",
+          "enProgreso": 0.9,
+          "volumenDb": -11
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "texto": "Ahora fíjate qué pasa si el eje se corre apenas un centímetro a la derecha sobre la vía recta.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "alerta_ping",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "swoosh_rapido",
+          "enProgreso": 0.28,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "traba_mecanica",
+          "enProgreso": 0.52,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "destello_magia",
+          "enProgreso": 0.74,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "tick_sutil",
+          "enProgreso": 0.9,
+          "volumenDb": -11
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "texto": "En este corte la rueda derecha pisa su radio ancho. Mientras la rueda izquierda cae en su radio fino.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "swoosh_rapido",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "cota_medicion",
+          "enProgreso": 0.26,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.5,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "cota_medicion",
+          "enProgreso": 0.72,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "ding_idea",
+          "enProgreso": 0.88,
+          "volumenDb": -7
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "texto": "Entonces como giran igual, la rueda grande avanza más distancia y dobla todo el eje directo hacia el centro.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "giro_suave",
+          "enProgreso": 0.28,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.54,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "ding_idea",
+          "enProgreso": 0.76,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "tick_sutil",
+          "enProgreso": 0.9,
+          "volumenDb": -11
+        }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "texto": "No usa volante ni sensores ni computadora. Cien toneladas de acero se corrigen solas en cada metro de vía.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "boom_revelacion",
+          "enSeg": 0.05,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "tick_sutil",
+          "enProgreso": 0.26,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "tren_rodando",
+          "enProgreso": 0.5,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.74,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "destello_magia",
+          "enProgreso": 0.88,
+          "volumenDb": -7
+        }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "texto": "Y cuando el tren entra en una curva, la inercia empuja el eje completo hacia el riel de afuera.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "riser_tension",
+          "enProgreso": 0.26,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "swoosh_rapido",
+          "enProgreso": 0.54,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "traba_mecanica",
+          "enProgreso": 0.76,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "tick_sutil",
+          "enProgreso": 0.9,
+          "volumenDb": -11
+        }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "texto": "Al instante la rueda externa sube al diámetro grande. Así recorre más camino y toma la curva sin patinar.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "whoosh_entrada",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "giro_suave",
+          "enProgreso": 0.26,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "cota_medicion",
+          "enProgreso": 0.5,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "destello_magia",
+          "enProgreso": 0.72,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "ding_idea",
+          "enProgreso": 0.88,
+          "volumenDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "texto": "Pero en línea recta ese mismo ajuste crea un pequeño vaivén constante. Los ingenieros lo llaman oscilación de caza.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "tick_sutil",
+          "enProgreso": 0.24,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "tren_rodando",
+          "enProgreso": 0.44,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "giro_suave",
+          "enProgreso": 0.68,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.88,
+          "volumenDb": -10
+        }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "texto": "Por eso en trenes bala suavizan el cono a uno en cuarenta. Así viajan rápidos, estables y sin vibraciones.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "viento_tren_bala",
+          "enSeg": 0.05,
+          "volumenDb": -4
+        },
+        {
+          "nombre": "cota_medicion",
+          "enProgreso": 0.28,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "tren_acelerado",
+          "enProgreso": 0.52,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "swoosh_rapido",
+          "enProgreso": 0.74,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.9,
+          "volumenDb": -10
+        }
+      ]
+    },
+    {
+      "id": "beat_18",
+      "texto": "Entonces para qué le ponen esa pestaña vertical a la rueda. Abre el corte y mira su función real.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.24,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "swoosh_rapido",
+          "enProgreso": 0.48,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.7,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.88,
+          "volumenDb": -10
+        }
+      ]
+    },
+    {
+      "id": "beat_19",
+      "texto": "Entre la pestaña y la cabeza del riel siempre queda una holgura libre de seis a diez milímetros exactos.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "swoosh_rapido",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "cota_medicion",
+          "enProgreso": 0.25,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "tick_sutil",
+          "enProgreso": 0.48,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.68,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "cota_medicion",
+          "enProgreso": 0.86,
+          "volumenDb": -7
+        }
+      ]
+    },
+    {
+      "id": "beat_20",
+      "texto": "Ese borde funciona solo como un seguro de emergencia. Actúa únicamente en curvas muy cerradas o vientos laterales extremos.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "alerta_ping",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "viento_rafaga",
+          "enProgreso": 0.2,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "riser_tension",
+          "enProgreso": 0.4,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.62,
+          "volumenDb": -4
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.78,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "tick_sutil",
+          "enProgreso": 0.92,
+          "volumenDb": -10
+        }
+      ]
+    },
+    {
+      "id": "beat_21",
+      "texto": "Cuando oyes ese chillido agudo al entrar a la estación, no es freno. Ahí sí rozó la pestaña contra el acero.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "chillido_riel",
+          "enProgreso": 0.2,
+          "volumenDb": -4
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.42,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.6,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.78,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.92,
+          "volumenDb": -10
+        }
+      ]
+    },
+    {
+      "id": "beat_22",
+      "texto": "Y unes dos conos al mismo eje, y tallas la pendiente exacta, y dejas la pestaña lista como respaldo.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "whoosh_entrada",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.2,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "apriete_tuerca",
+          "enProgreso": 0.38,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "cota_medicion",
+          "enProgreso": 0.56,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "traba_mecanica",
+          "enProgreso": 0.74,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "ding_idea",
+          "enProgreso": 0.9,
+          "volumenDb": -6
+        }
+      ]
+    },
+    {
+      "id": "beat_23",
+      "texto": "Y así dos conos de acero llevan casi dos siglos moviendo ciudades enteras y doblando solos sobre los rieles.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "campana_estacion",
+          "enSeg": 0.06,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "tren_rodando",
+          "enProgreso": 0.35,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "tren_acelerado",
+          "enProgreso": 0.68,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "destello_magia",
+          "enProgreso": 0.88,
+          "volumenDb": -7
+        }
+      ]
+    },
+    {
+      "id": "beat_24",
+      "texto": "Felicidades, ya puedes construir un tren que dobla solo. Así que relájate, porque nadie va al volante.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.05,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "disco_drop",
+          "enProgreso": 0.45,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "ding_idea",
+          "enProgreso": 0.82,
+          "volumenDb": -6
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,827 @@
+{
+  "voz": {
+    "motor": "qwen3tts",
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal"
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -19,
+    "ducking": {
+      "threshold": 0.12,
+      "ratio": 1.8,
+      "attack": 30,
+      "release": 250
+    },
+    "fadeInSeg": 0.4,
+    "fadeOutSeg": 1.2
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "¿UNA SOLA CANDIDATA?",
+      "texto": "Si hoy abriste la papeleta naranja, viste una sola foto, pero no fue error de imprenta.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.42,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.78,
+          "volumenDb": -5
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "¿TRAMPA EN REDES?",
+      "texto": "Al instante la gente en redes gritó trampa y muchos creyeron que alguien manipuló la hoja.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.42,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.78,
+          "volumenDb": -5
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "MEMES Y VOTOS NULOS",
+      "texto": "Entonces estallaron memes sobre ganar tu propia rifa y miles decidieron anular o dejarla en blanco.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.42,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.78,
+          "volumenDb": -5
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "NO FUE MANIPULACIÓN",
+      "texto": "Pero detrás de esa hoja vacía no hay truco. Hay un filtro legal estricto que pocos vieron.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.28,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.56,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "sello_llenado",
+          "enProgreso": 0.84,
+          "volumenDb": -5
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "¿QUÉ ELIGE ESTA HOJA?",
+      "texto": "Esta papeleta elige un vocal del Consejo de Participación para pueblos, nacionalidades y migrantes del exterior.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.28,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.56,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "sello_llenado",
+          "enProgreso": 0.84,
+          "volumenDb": -5
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "40 INSCRITOS AL INICIO",
+      "texto": "Al inicio no había un solo nombre en carrera. En realidad se inscribieron cuarenta postulantes por ese puesto.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.28,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.56,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "sello_llenado",
+          "enProgreso": 0.84,
+          "volumenDb": -5
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "39 FUERA EN EL CNE",
+      "texto": "Pero el CNE revisó cada expediente y requisito legal. Entonces descalificó a treinta y nueve por incumplir la ley.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.22,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.46,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.68,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.88,
+          "volumenDb": -5
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "¿POR QUÉ CAYERON?",
+      "texto": "Faltaron certificados clave, avales válidos y pruebas de trayectoria social. Sin esos papeles al día quedas fuera.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.22,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.46,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.68,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.88,
+          "volumenDb": -5
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "EL TCE LO RATIFICÓ",
+      "texto": "Los excluidos apelaron para volver a la papeleta. Pero el TCE ratificó los fallos y dejó una sola en firme.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.22,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.46,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.68,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.88,
+          "volumenDb": -5
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "65 CALIFICADOS EN TOTAL",
+      "texto": "Así quedaron los sesenta y cinco calificados del consejo: treinta y ocho hombres, veintiséis mujeres y una en pueblos.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.22,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.46,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.68,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.88,
+          "volumenDb": -5
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "¿QUIÉN ES ELLA?",
+      "texto": "Entonces llega la gran duda: quién es ella. Es Martha Susana Toapanta Cuascota, de Pedro Moncayo en Pichincha.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.22,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.46,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.68,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.88,
+          "volumenDb": -5
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "RAÍCES E IDENTIDAD",
+      "texto": "Ella se autoidentifica como indígena del pueblo Kayambi y su rostro quedó solo en el casillero uno.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.22,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.46,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.68,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.88,
+          "volumenDb": -5
+        }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "FORMACIÓN ACADÉMICA",
+      "texto": "Es licenciada en Ciencias de la Educación por la Central y tiene una maestría en el IAEN.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.22,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.46,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.68,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.88,
+          "volumenDb": -5
+        }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "SIN PARTIDO POLÍTICO",
+      "texto": "Fue concejala y trabajó en el MIES. Pero se postuló a título personal, sin respaldo de partidos.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.22,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.46,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.68,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.88,
+          "volumenDb": -5
+        }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "ARTÍCULO 147: LA REGLA",
+      "texto": "Ahora viene lo que pocos sabían antes de rayar la hoja: manda el artículo ciento cuarenta y siete del Código de la Democracia.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "disco_drop",
+          "enSeg": 0.04,
+          "volumenDb": -4
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.18,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.36,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.54,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "sello_llenado",
+          "enProgreso": 0.72,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.9,
+          "volumenDb": -6
+        }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "BLANCO VS. VOTO NULO",
+      "texto": "Mucha gente cree que el voto en blanco anula elecciones. Pero en la ley solo los nulos tienen ese poder.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.18,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.36,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.54,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "sello_llenado",
+          "enProgreso": 0.72,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.9,
+          "volumenDb": -6
+        }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "titularSugerido": "SI GANAN LOS NULOS",
+      "texto": "Si los votos nulos superan a los válidos en esta papeleta, entonces la elección de esta dignidad se anula.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.18,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.36,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.54,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "sello_llenado",
+          "enProgreso": 0.72,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.9,
+          "volumenDb": -6
+        }
+      ]
+    },
+    {
+      "id": "beat_18",
+      "titularSugerido": "SOLO ESTA DIGNIDAD",
+      "texto": "Ojo: eso no anula las demás votaciones del día. Pero obliga a repetir el proceso solo para este puesto.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.18,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.36,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.54,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "sello_llenado",
+          "enProgreso": 0.72,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.9,
+          "volumenDb": -6
+        }
+      ]
+    },
+    {
+      "id": "beat_19",
+      "titularSugerido": "SI GANAN LOS VÁLIDOS",
+      "texto": "Ahora mira el otro lado de la balanza legal. Si los válidos superan a los nulos, ella asume principal.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.18,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.36,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.54,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "sello_llenado",
+          "enProgreso": 0.72,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.9,
+          "volumenDb": -6
+        }
+      ]
+    },
+    {
+      "id": "beat_20",
+      "titularSugerido": "¿Y EL SUPLENTE?",
+      "texto": "Pero si había una sola persona en la hoja naranja, quién sería su suplente. La ley resuelve ese vacío.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.18,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.36,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.54,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "sello_llenado",
+          "enProgreso": 0.72,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.9,
+          "volumenDb": -6
+        }
+      ]
+    },
+    {
+      "id": "beat_21",
+      "titularSugerido": "ASIGNACIÓN DE SUPLENTE",
+      "texto": "Su suplente saldría de las siguientes mayores votaciones en las listas de hombres y de mujeres del consejo.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.18,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.36,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.54,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "sello_llenado",
+          "enProgreso": 0.72,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.9,
+          "volumenDb": -6
+        }
+      ]
+    },
+    {
+      "id": "beat_22",
+      "titularSugerido": "CUIDADO CON EL RUMOR",
+      "texto": "Por eso una foto sin contexto engaña tan rápido. Sin ver el proceso previo, cualquier dato raro parece trampa.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.42,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.78,
+          "volumenDb": -5
+        }
+      ]
+    },
+    {
+      "id": "beat_23",
+      "titularSugerido": "EL MAPA EN 3 CLAVES",
+      "texto": "Ahora tienes el mapa completo: cuarenta inscritos, treinta y nueve fuera y una regla clara entre válidos y nulos.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.42,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.78,
+          "volumenDb": -5
+        }
+      ]
+    },
+    {
+      "id": "beat_24",
+      "titularSugerido": "¿VOTASTE NULO? YA LO SABES",
+      "texto": "Con estas reglas claras, ya puedes entender qué pasa si votaste nulo y debatir sin rumores. En democracia, informarse pesa más.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.0,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.42,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "cierre_feliz",
+          "enProgreso": 0.65,
+          "volumenDb": -5
+        }
+      ]
+    }
+  ]
+}

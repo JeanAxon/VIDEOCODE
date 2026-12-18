@@ -1,0 +1,88 @@
+{
+  "voz": {
+    "perfil": "narrador_principal"
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "loop": true,
+    "volumenDb": -20,
+    "fadeInSeg": 0.4,
+    "fadeOutSeg": 0.6,
+    "ducking": { "threshold": 0.03, "ratio": 6, "attack": 20, "release": 300 }
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "texto": "Si abres la llave de tu casa, el agua siempre sale con fuerza, pero nunca se regresa a la calle.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.28,
+      "duracionMinSeg": 4.5,
+      "sfx": [
+        { "nombre": "pop_titulo.wav", "enSeg": 0.1, "volumenDb": -8 },
+        { "nombre": "llave_abrir.wav", "enProgreso": 0.42, "volumenDb": -9 },
+        { "nombre": "agua_chorro.wav", "enProgreso": 0.68, "volumenDb": -11 }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "texto": "Sin una pieza oculta en tu tubería, cuando baja la presión todo el agua sucia volvería a tu red.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.28,
+      "duracionMinSeg": 4.3,
+      "sfx": [
+        { "nombre": "whoosh_entrada.wav", "enSeg": 0.08, "volumenDb": -10 },
+        { "nombre": "alerta_ping.wav", "enProgreso": 0.48, "volumenDb": -9 },
+        { "nombre": "succion_vacio.wav", "enProgreso": 0.78, "volumenDb": -10 }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "texto": "Pero adentro existe una válvula antirretorno, un cilindro simple con una bola metálica y un resorte.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.28,
+      "duracionMinSeg": 4.4,
+      "sfx": [
+        { "nombre": "encaje_pvc.wav", "enSeg": 0.08, "volumenDb": -9 },
+        { "nombre": "clank_metal.wav", "enProgreso": 0.45, "volumenDb": -10 },
+        { "nombre": "click_ui.wav", "enProgreso": 0.75, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "texto": "Cuando el agua empuja en el sentido correcto, vence al resorte, desplaza la bola y pasa libremente.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.28,
+      "duracionMinSeg": 4.5,
+      "sfx": [
+        { "nombre": "agua_chorro.wav", "enSeg": 0.08, "volumenDb": -10 },
+        { "nombre": "apriete_tuerca.wav", "enProgreso": 0.36, "volumenDb": -11 },
+        { "nombre": "whoosh_entrada.wav", "enProgreso": 0.64, "volumenDb": -10 },
+        { "nombre": "rebote_agua.wav", "enProgreso": 0.85, "volumenDb": -10 }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "texto": "Entonces, si el agua intenta devolverse, la propia presión y el resorte clavan la bola y sellan el paso.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.28,
+      "duracionMinSeg": 4.5,
+      "sfx": [
+        { "nombre": "alerta_ping.wav", "enSeg": 0.08, "volumenDb": -9 },
+        { "nombre": "clank_metal.wav", "enProgreso": 0.38, "volumenDb": -8 },
+        { "nombre": "sello_llenado.wav", "enProgreso": 0.62, "volumenDb": -9 },
+        { "nombre": "impacto_suave.wav", "enProgreso": 0.84, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "texto": "Cero electricidad, cero sensores y cien por ciento física pura; felicidades, ya puedes reconocer este truco en cualquier casa.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.3,
+      "duracionMinSeg": 4.4,
+      "sfx": [
+        { "nombre": "click_ui.wav", "enSeg": 0.1, "volumenDb": -9 },
+        { "nombre": "cierre_feliz.wav", "enProgreso": 0.72, "volumenDb": -8 }
+      ]
+    }
+  ]
+}

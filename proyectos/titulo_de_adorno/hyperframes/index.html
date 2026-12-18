@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #141414; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      .scene-host { position: absolute; inset: 0; isolation: isolate; z-index: 1; }
+      #host_captions { z-index: 100 !important; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="154.3335"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div id="host_pelicula" class="clip scene-host" data-composition-src="compositions/pelicula_continua.html" data-composition-id="pelicula_continua" data-start="0" data-duration="154.3335" data-track-index="0" data-track-kind="graphics"></div>
+      <div id="host_captions" class="clip scene-host" data-composition-src="compositions/captions.html" data-composition-id="captions" data-start="0" data-duration="154.3335" data-track-index="1" data-track-kind="captions"></div>
+
+      <!-- Mezcla principal -->
+      <audio id="mezcla-audio" class="clip" src="assets/mezcla.wav" data-start="0" data-duration="154.3335" data-track-index="2"></audio>
+
+      <!-- Nuevos SFX sincronizados a los letreros físicos y transiciones suaves de cámara -->
+      <audio id="sfx_clank_01" class="clip" src="assets/sfx/clank_metal.wav" data-start="2.10" data-duration="0.80" data-track-index="3"></audio>
+      <audio id="sfx_clank_02" class="clip" src="assets/sfx/clank_metal.wav" data-start="8.38" data-duration="0.80" data-track-index="3"></audio>
+      <audio id="sfx_whoosh_15" class="clip" src="assets/sfx/whoosh_corto.wav" data-start="14.90" data-duration="0.70" data-track-index="3"></audio>
+      <audio id="sfx_clank_05" class="clip" src="assets/sfx/clank_metal.wav" data-start="25.60" data-duration="0.80" data-track-index="3"></audio>
+      <audio id="sfx_glitch_07" class="clip" src="assets/sfx/glitch_error.wav" data-start="40.55" data-duration="0.75" data-track-index="3"></audio>
+      <audio id="sfx_whoosh_49" class="clip" src="assets/sfx/whoosh_corto.wav" data-start="49.10" data-duration="0.70" data-track-index="3"></audio>
+      <audio id="sfx_latido_09" class="clip" src="assets/sfx/latido_grave.wav" data-start="56.55" data-duration="0.90" data-track-index="3"></audio>
+      <audio id="sfx_whoosh_79" class="clip" src="assets/sfx/whoosh_corto.wav" data-start="78.90" data-duration="0.70" data-track-index="3"></audio>
+      <audio id="sfx_clank_13" class="clip" src="assets/sfx/clank_metal.wav" data-start="83.35" data-duration="0.80" data-track-index="3"></audio>
+      <audio id="sfx_whoosh_103" class="clip" src="assets/sfx/whoosh_corto.wav" data-start="102.90" data-duration="0.70" data-track-index="3"></audio>
+      <audio id="sfx_cierre_16" class="clip" src="assets/sfx/cierre_feliz.wav" data-start="107.05" data-duration="0.95" data-track-index="3"></audio>
+      <audio id="sfx_clank_21" class="clip" src="assets/sfx/clank_metal.wav" data-start="149.15" data-duration="0.85" data-track-index="3"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

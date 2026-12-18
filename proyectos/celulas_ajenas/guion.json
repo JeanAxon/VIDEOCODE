@@ -1,0 +1,1045 @@
+{
+  "perfil": "hibrido",
+  "voz": {
+    "motor": "qwen3tts",
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "velocidadVoz": 1.12,
+    "sintetizarPorFrase": true
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.03,
+      "ratio": 4.5,
+      "attack": 12,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.5
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "NO ERAN SUS HIJOS",
+      "texto": "Ella dio a luz a tres hijos, pero el ADN juró que no era su madre.",
+      "pausaPreSeg": 0.04,
+      "pausaPostSeg": 0.14,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/obturador_01",
+          "enSeg": 0.04,
+          "volumenDb": -9,
+          "clase": "ui",
+          "pan": -0.35
+        },
+        {
+          "nombre": "sello_llenado",
+          "enSeg": 2.38,
+          "volumenDb": -5,
+          "clase": "bomba",
+          "tonoSt": -2
+        },
+        {
+          "nombre": "escoba_barrido",
+          "enSeg": 3.59,
+          "volumenDb": -9,
+          "clase": "trans",
+          "tonoSt": -1,
+          "pan": 0.45
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "OTRO ADN EN ELLA",
+      "texto": "La acusaron de robarlos, pero cargaba el ADN de su gemela no nacida.",
+      "pausaPreSeg": 0.04,
+      "pausaPostSeg": 0.14,
+      "sfx": [
+        {
+          "nombre": "puerta_golpe_cara",
+          "enSeg": 0.08,
+          "volumenDb": -8,
+          "clase": "impacto",
+          "tonoSt": -2,
+          "pan": -0.35
+        },
+        {
+          "nombre": "babilonia_gong_oro",
+          "enSeg": 2.88,
+          "volumenDb": -6,
+          "clase": "bomba",
+          "tonoSt": 2
+        },
+        {
+          "nombre": "banco_cc0/whoosh_aire_01",
+          "enSeg": 3.89,
+          "volumenDb": -9,
+          "clase": "trans",
+          "pan": 0.45
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "TÚ TAMBIÉN LO TIENES",
+      "texto": "Creerás que fue un caso único, pero hoy tu corazón guarda células vivas de tu mamá.",
+      "pausaPreSeg": 0.04,
+      "pausaPostSeg": 0.14,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/interruptor_01",
+          "enSeg": 0.08,
+          "volumenDb": -8,
+          "clase": "ui",
+          "pan": -0.3
+        },
+        {
+          "nombre": "latido_grave",
+          "enSeg": 2.54,
+          "volumenDb": -5,
+          "clase": "impacto",
+          "tonoSt": -1
+        },
+        {
+          "nombre": "banco_cc0/brillo_cristal_01",
+          "enSeg": 2.79,
+          "volumenDb": -7,
+          "clase": "musical",
+          "tonoSt": 2,
+          "pan": 0.35
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enSeg": 4.29,
+          "volumenDb": -9,
+          "clase": "trans",
+          "tonoSt": -1,
+          "pan": 0.45
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "VIVEN EN TU CEREBRO",
+      "texto": "Y no solo ahí: esas células ajenas también viven dentro de tu cerebro ahora mismo.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/pop_entrada_01",
+          "enSeg": 0.08,
+          "volumenDb": -8,
+          "clase": "ui",
+          "pan": -0.35
+        },
+        {
+          "nombre": "disco_drop",
+          "enSeg": 3.86,
+          "volumenDb": -6,
+          "clase": "bomba",
+          "tonoSt": -1
+        },
+        {
+          "nombre": "succion_vacio",
+          "enSeg": 4.92,
+          "volumenDb": -8,
+          "clase": "trans",
+          "tonoSt": -1,
+          "pan": -0.45
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "MICROQUIMERISMO",
+      "texto": "La ciencia lo llama microquimerismo. Ocurre cuando células de otra persona cruzan tu sangre y se quedan a vivir en tus órganos.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "agua_chorro",
+          "enSeg": 0.1,
+          "volumenDb": -13,
+          "clase": "ambiente",
+          "tonoSt": -3,
+          "pan": -0.3
+        },
+        {
+          "nombre": "banco_cc0/burbuja_02",
+          "enSeg": 1.58,
+          "volumenDb": -7,
+          "clase": "liquido",
+          "tonoSt": 2,
+          "pan": 0.35
+        },
+        {
+          "nombre": "burbujas_gas",
+          "enSeg": 4.86,
+          "volumenDb": -10,
+          "clase": "liquido",
+          "pan": -0.25
+        },
+        {
+          "nombre": "banco_cc0/whoosh_aire_02",
+          "enSeg": 6.93,
+          "volumenDb": -9,
+          "clase": "trans",
+          "pan": 0.45
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "CRUZAN LA PLACENTA",
+      "texto": "Todo empieza antes de nacer: en el vientre, células de tu mamá cruzan la placenta y se quedan contigo durante décadas.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/pop_gota_01",
+          "enSeg": 0.12,
+          "volumenDb": -7,
+          "clase": "liquido",
+          "tonoSt": 1,
+          "pan": -0.4
+        },
+        {
+          "nombre": "rebote_agua",
+          "enSeg": 4.14,
+          "volumenDb": -7,
+          "clase": "liquido",
+          "tonoSt": -1,
+          "pan": 0.35
+        },
+        {
+          "nombre": "vapor_silbido",
+          "enSeg": 5.82,
+          "volumenDb": -11,
+          "clase": "ambiente",
+          "tonoSt": 2,
+          "pan": -0.2
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 6.56,
+          "volumenDb": -9,
+          "clase": "trans",
+          "pan": 0.45
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "VIAJE DE IDA Y VUELTA",
+      "texto": "Pero el vínculo viaja en ambos sentidos. Entonces toda madre guarda células vivas de sus hijos en su cuerpo para siempre.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "aire_ventilacion",
+          "enSeg": 0.12,
+          "volumenDb": -13,
+          "clase": "ambiente",
+          "tonoSt": 2,
+          "pan": -0.3
+        },
+        {
+          "nombre": "banco_cc0/whoosh_corto_01",
+          "enSeg": 1.42,
+          "volumenDb": -8,
+          "clase": "movimiento",
+          "tonoSt": 2,
+          "pan": 0.5
+        },
+        {
+          "nombre": "banco_cc0/burbuja_02",
+          "enSeg": 2.92,
+          "volumenDb": -8,
+          "clase": "liquido",
+          "tonoSt": -1,
+          "pan": -0.35
+        },
+        {
+          "nombre": "babilonia_fanfarria_oro",
+          "enSeg": 5.48,
+          "volumenDb": -8,
+          "clase": "musical",
+          "tonoSt": 1
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "HASTA TU CEREBRO",
+      "texto": "Esas células no desaparecen cuando creces. Se instalan en el hígado, los pulmones e incluso logran cruzar la barrera del cerebro.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/click_suave_01",
+          "enSeg": 3.58,
+          "volumenDb": -8,
+          "clase": "ui",
+          "tonoSt": 0,
+          "pan": -0.45
+        },
+        {
+          "nombre": "banco_cc0/pop_entrada_01",
+          "enSeg": 4.3,
+          "volumenDb": -8,
+          "clase": "ui",
+          "tonoSt": 2,
+          "pan": 0.45
+        },
+        {
+          "nombre": "banco_cc0/brillo_cristal_01",
+          "enSeg": 6.62,
+          "volumenDb": -6,
+          "clase": "bomba",
+          "tonoSt": 3
+        },
+        {
+          "nombre": "babilonia_viento_arena",
+          "enSeg": 0.15,
+          "volumenDb": -13,
+          "clase": "ambiente",
+          "pan": 0.2
+        },
+        {
+          "nombre": "banco_cc0/whoosh_aire_01",
+          "enSeg": 7.31,
+          "volumenDb": -9,
+          "clase": "trans",
+          "tonoSt": 1,
+          "pan": -0.45
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "DE TU ABUELA",
+      "texto": "Pero aquí viene lo más conmovedor: tu mamá también conserva células vivas de tu abuela y de tus hermanos mayores.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "cimientos_subir",
+          "enSeg": 0.1,
+          "volumenDb": -9,
+          "clase": "movimiento",
+          "tonoSt": 2
+        },
+        {
+          "nombre": "odometro_rodar",
+          "enSeg": 4.44,
+          "volumenDb": -9,
+          "clase": "ui",
+          "tonoSt": 1,
+          "pan": -0.35
+        },
+        {
+          "nombre": "banco_cc0/tick_cuenta_01",
+          "enSeg": 5.16,
+          "volumenDb": -8,
+          "clase": "ui",
+          "tonoSt": 2,
+          "pan": 0.35
+        },
+        {
+          "nombre": "banco_cc0/whoosh_aire_02",
+          "enSeg": 6.36,
+          "volumenDb": -9,
+          "clase": "trans",
+          "pan": 0.4
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "DE TU TATARABUELA",
+      "texto": "Entonces ese lazo salta de generación en generación. Hoy podrías llevar pedazos vivos de tu tatarabuela latiendo dentro de ti.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/tick_01",
+          "enSeg": 1.9,
+          "volumenDb": -9,
+          "clase": "ui",
+          "tonoSt": 0,
+          "pan": -0.4
+        },
+        {
+          "nombre": "banco_cc0/tick_cuenta_01",
+          "enSeg": 2.4,
+          "volumenDb": -8,
+          "clase": "ui",
+          "tonoSt": 3,
+          "pan": 0.4
+        },
+        {
+          "nombre": "babilonia_gong_oro",
+          "enSeg": 5.32,
+          "volumenDb": -5,
+          "clase": "bomba",
+          "tonoSt": -1
+        },
+        {
+          "nombre": "impacto_suave",
+          "enSeg": 5.88,
+          "volumenDb": -6,
+          "clase": "impacto",
+          "tonoSt": -2
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 7.31,
+          "volumenDb": -9,
+          "clase": "trans",
+          "tonoSt": 1,
+          "pan": -0.45
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "¿TE PROTEGEN?",
+      "texto": "Ahora hazte una pregunta clave: si esas células de tu familia llevan décadas ahí dentro, ¿solo acompañan o te están protegiendo?",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "tictac_reloj",
+          "enSeg": 4.2,
+          "volumenDb": -9,
+          "clase": "ambiente",
+          "pan": -0.3
+        },
+        {
+          "nombre": "telefono_vibra",
+          "enSeg": 6.12,
+          "volumenDb": -10,
+          "clase": "ui",
+          "tonoSt": -2,
+          "pan": 0.35
+        },
+        {
+          "nombre": "banco_cc0/interruptor_01",
+          "enSeg": 7.32,
+          "volumenDb": -6,
+          "clase": "impacto",
+          "tonoSt": 2
+        },
+        {
+          "nombre": "banco_cc0/whoosh_rapido_01",
+          "enSeg": 8.08,
+          "volumenDb": -8,
+          "clase": "trans",
+          "pan": 0.5
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "CIENCIA REAL",
+      "texto": "Científicos de la Universidad de Washington lo comprobaron. No son simples pasajeras, pero lo que hacen ante una herida parece imposible.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/ui_abrir_01",
+          "enSeg": 0.08,
+          "volumenDb": -8,
+          "clase": "ui",
+          "pan": -0.35
+        },
+        {
+          "nombre": "succion_boveda",
+          "enSeg": 5.94,
+          "volumenDb": -9,
+          "clase": "movimiento",
+          "tonoSt": 2,
+          "pan": 0.35
+        },
+        {
+          "nombre": "impacto_suave",
+          "enSeg": 6.5,
+          "volumenDb": -6,
+          "clase": "impacto",
+          "tonoSt": -1
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enSeg": 7.66,
+          "volumenDb": -8,
+          "clase": "trans",
+          "tonoSt": 2,
+          "pan": -0.5
+        }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "CIERRAN LA CICATRIZ",
+      "texto": "Cuando una madre tiene una cesárea, las células de su bebé viajan directo a la herida para ayudar a cerrar la cicatriz.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "babilonia_cincel_arcilla",
+          "enSeg": 0.12,
+          "volumenDb": -9,
+          "clase": "impacto",
+          "tonoSt": -2,
+          "pan": -0.3
+        },
+        {
+          "nombre": "apriete_tuerca",
+          "enSeg": 4.1,
+          "volumenDb": -9,
+          "clase": "metal",
+          "tonoSt": 2,
+          "pan": 0.35
+        },
+        {
+          "nombre": "encaje_pvc",
+          "enSeg": 5.14,
+          "volumenDb": -7,
+          "clase": "impacto",
+          "tonoSt": 1
+        },
+        {
+          "nombre": "sello_llenado",
+          "enSeg": 5.52,
+          "volumenDb": -6,
+          "clase": "impacto",
+          "tonoSt": 2
+        },
+        {
+          "nombre": "escoba_barrido",
+          "enSeg": 6.21,
+          "volumenDb": -9,
+          "clase": "trans",
+          "pan": 0.45
+        }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "RESCATISTAS VIVOS",
+      "texto": "Actúan como un equipo silencioso de rescatistas biológicos. Despiertan justo cuando un órgano tuyo empieza a fallar.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "babilonia_cofre_tesoro",
+          "enSeg": 1.9,
+          "volumenDb": -8,
+          "clase": "impacto",
+          "tonoSt": 2
+        },
+        {
+          "nombre": "banco_cc0/remate_exito_01",
+          "enSeg": 3.46,
+          "volumenDb": -6,
+          "clase": "musical",
+          "tonoSt": 1,
+          "pan": 0.3
+        },
+        {
+          "nombre": "banco_cc0/impacto_madera_01",
+          "enSeg": 6.1,
+          "volumenDb": -7,
+          "clase": "impacto",
+          "tonoSt": -2,
+          "pan": -0.3
+        },
+        {
+          "nombre": "banco_cc0/whoosh_corto_01",
+          "enSeg": 6.61,
+          "volumenDb": -9,
+          "clase": "trans",
+          "pan": -0.45
+        }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "REPARAN CORAZONES",
+      "texto": "Ya las encontraron concentradas en hígados enfermos, en páncreas dañados e incluso reparando tejido vivo en corazones heridos.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/pop_gota_01",
+          "enSeg": 1.84,
+          "volumenDb": -8,
+          "clase": "liquido",
+          "tonoSt": 0,
+          "pan": -0.45
+        },
+        {
+          "nombre": "rebote_agua",
+          "enSeg": 3.14,
+          "volumenDb": -8,
+          "clase": "liquido",
+          "tonoSt": 2,
+          "pan": 0.45
+        },
+        {
+          "nombre": "burbujas_gas",
+          "enSeg": 4.78,
+          "volumenDb": -10,
+          "clase": "liquido",
+          "pan": -0.25
+        },
+        {
+          "nombre": "latido_grave",
+          "enSeg": 6.2,
+          "volumenDb": -5,
+          "clase": "impacto",
+          "tonoSt": 0
+        },
+        {
+          "nombre": "banco_cc0/remate_exito_01",
+          "enSeg": 6.55,
+          "volumenDb": -6,
+          "clase": "musical",
+          "tonoSt": 2,
+          "pan": 0.3
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 7.25,
+          "volumenDb": -8,
+          "clase": "trans",
+          "pan": -0.5
+        }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "EL PRECIO OCULTO",
+      "texto": "Suena como un milagro perfecto, pero en biología casi nunca existe un regalo tan grande sin un precio oculto.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "anillo_tintineo",
+          "enSeg": 0.14,
+          "volumenDb": -8,
+          "clase": "musical",
+          "tonoSt": 2,
+          "pan": 0.35
+        },
+        {
+          "nombre": "banco_cc0/interruptor_01",
+          "enSeg": 2.08,
+          "volumenDb": -7,
+          "clase": "ui",
+          "tonoSt": -3
+        },
+        {
+          "nombre": "hielo_crujir",
+          "enSeg": 4.36,
+          "volumenDb": -8,
+          "clase": "ambiente",
+          "tonoSt": -1,
+          "pan": -0.45
+        },
+        {
+          "nombre": "vapor_silbido",
+          "enSeg": 5.62,
+          "volumenDb": -10,
+          "clase": "ambiente",
+          "pan": 0.4
+        },
+        {
+          "nombre": "banco_cc0/boom_profundo_01",
+          "enSeg": 5.92,
+          "volumenDb": -4,
+          "clase": "bomba",
+          "tonoSt": -2
+        },
+        {
+          "nombre": "banco_cc0/whoosh_rapido_01",
+          "enSeg": 6.71,
+          "volumenDb": -8,
+          "clase": "trans",
+          "pan": 0.5
+        }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "titularSugerido": "SISTEMA EN ALARMA",
+      "texto": "Como llevan un ADN distinto al tuyo, a veces confunden a tus defensas. Entonces tu sistema inmune entra en alarma y ataca.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "alerta_ping",
+          "enSeg": 0.12,
+          "volumenDb": -7,
+          "clase": "ui",
+          "tonoSt": -1,
+          "pan": -0.4
+        },
+        {
+          "nombre": "glitch_error",
+          "enSeg": 3.78,
+          "volumenDb": -6,
+          "clase": "ui",
+          "tonoSt": 1,
+          "pan": 0.4
+        },
+        {
+          "nombre": "tictac_reloj",
+          "enSeg": 5.8999999999999995,
+          "volumenDb": -9,
+          "clase": "ambiente",
+          "pan": -0.3
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 6.8,
+          "volumenDb": -5,
+          "clase": "bomba",
+          "tonoSt": 0
+        },
+        {
+          "nombre": "babilonia_vidrio_roto",
+          "enSeg": 7.32,
+          "volumenDb": -6,
+          "clase": "impacto",
+          "tonoSt": -2
+        },
+        {
+          "nombre": "succion_vacio",
+          "enSeg": 7.85,
+          "volumenDb": -8,
+          "clase": "trans",
+          "pan": -0.45
+        }
+      ]
+    },
+    {
+      "id": "beat_18",
+      "titularSugerido": "AUTOINMUNIDAD",
+      "texto": "Por eso la ciencia investiga una sospecha seria: estas células podrían disparar enfermedades autoinmunes donde el cuerpo se sabotea.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "glitch_error",
+          "enSeg": 1.48,
+          "volumenDb": -7,
+          "clase": "ui",
+          "tonoSt": -2,
+          "pan": -0.4
+        },
+        {
+          "nombre": "clank_metal",
+          "enSeg": 5,
+          "volumenDb": -7,
+          "clase": "metal",
+          "tonoSt": -1,
+          "pan": 0.4
+        },
+        {
+          "nombre": "hielo_crujir",
+          "enSeg": 5.45,
+          "volumenDb": -8,
+          "clase": "ambiente",
+          "tonoSt": 1,
+          "pan": -0.35
+        },
+        {
+          "nombre": "puerta_golpe_cara",
+          "enSeg": 6.62,
+          "volumenDb": -6,
+          "clase": "impacto",
+          "tonoSt": -2
+        },
+        {
+          "nombre": "banco_cc0/remate_gong_01",
+          "enSeg": 6.82,
+          "volumenDb": -6,
+          "clase": "bomba",
+          "tonoSt": -1
+        },
+        {
+          "nombre": "banco_cc0/whoosh_rapido_01",
+          "enSeg": 7.21,
+          "volumenDb": -8,
+          "clase": "trans",
+          "pan": 0.5
+        }
+      ]
+    },
+    {
+      "id": "beat_19",
+      "titularSugerido": "CASO POLICIAL REAL",
+      "texto": "Y esto no es poesía, hasta confundió a la policía: en Alaska, un inocente casi va preso por una prueba de ADN.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/obturador_01",
+          "enSeg": 0.08,
+          "volumenDb": -6,
+          "clase": "ui",
+          "tonoSt": 0,
+          "pan": -0.4
+        },
+        {
+          "nombre": "alerta_ping",
+          "enSeg": 3.28,
+          "volumenDb": -7,
+          "clase": "ui",
+          "tonoSt": 2,
+          "pan": 0.4
+        },
+        {
+          "nombre": "solari_flip",
+          "enSeg": 4.16,
+          "volumenDb": -8,
+          "clase": "ui",
+          "tonoSt": -1,
+          "pan": -0.3
+        },
+        {
+          "nombre": "puerta_boveda",
+          "enSeg": 5.08,
+          "volumenDb": -5,
+          "clase": "bomba",
+          "tonoSt": -2
+        },
+        {
+          "nombre": "llave_abrir",
+          "enSeg": 5.73,
+          "volumenDb": -8,
+          "clase": "metal",
+          "tonoSt": -1,
+          "pan": 0.35
+        },
+        {
+          "nombre": "banco_cc0/whoosh_aire_01",
+          "enSeg": 6.93,
+          "volumenDb": -8,
+          "clase": "trans",
+          "pan": -0.45
+        }
+      ]
+    },
+    {
+      "id": "beat_20",
+      "titularSugerido": "DONANTE DE MÉDULA",
+      "texto": "Él estaba en la cárcel el día del crimen. Pero su sangre llevaba el ADN del hombre que le donó médula ósea.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "puerta_metal_abrir",
+          "enSeg": 0.1,
+          "volumenDb": -8,
+          "clase": "metal",
+          "tonoSt": -1,
+          "pan": -0.4
+        },
+        {
+          "nombre": "banco_cc0/tick_01",
+          "enSeg": 2.9,
+          "volumenDb": -8,
+          "clase": "ui",
+          "tonoSt": 1,
+          "pan": 0.35
+        },
+        {
+          "nombre": "succion_boveda",
+          "enSeg": 4.430000000000001,
+          "volumenDb": -9,
+          "clase": "movimiento",
+          "tonoSt": 1
+        },
+        {
+          "nombre": "banco_cc0/boom_profundo_01",
+          "enSeg": 4.78,
+          "volumenDb": -5,
+          "clase": "bomba",
+          "tonoSt": 0
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enSeg": 5.13,
+          "volumenDb": -7,
+          "clase": "musical",
+          "tonoSt": 3,
+          "pan": 0.4
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enSeg": 5.81,
+          "volumenDb": -8,
+          "clase": "trans",
+          "pan": 0.45
+        }
+      ]
+    },
+    {
+      "id": "beat_21",
+      "titularSugerido": "NUNCA ESTUVISTE SOLO",
+      "texto": "Entonces la biología confirma algo que cambia tu forma de verte: nunca estuviste realmente solo ni por un segundo.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "cimientos_subir",
+          "enSeg": 0.12,
+          "volumenDb": -8,
+          "clase": "movimiento",
+          "tonoSt": 1
+        },
+        {
+          "nombre": "banco_cc0/whoosh_aire_02",
+          "enSeg": 2.78,
+          "volumenDb": -9,
+          "clase": "movimiento",
+          "tonoSt": 2,
+          "pan": -0.4
+        },
+        {
+          "nombre": "banco_cc0/remate_gong_01",
+          "enSeg": 4.42,
+          "volumenDb": -5,
+          "clase": "bomba",
+          "tonoSt": 1
+        },
+        {
+          "nombre": "banco_cc0/brillo_cristal_01",
+          "enSeg": 4.67,
+          "volumenDb": -7,
+          "clase": "musical",
+          "tonoSt": 2,
+          "pan": 0.4
+        },
+        {
+          "nombre": "impacto_suave",
+          "enSeg": 5.42,
+          "volumenDb": -8,
+          "clase": "impacto",
+          "tonoSt": 1
+        },
+        {
+          "nombre": "escoba_barrido",
+          "enSeg": 6.01,
+          "volumenDb": -9,
+          "clase": "trans",
+          "pan": -0.45
+        }
+      ]
+    },
+    {
+      "id": "beat_22",
+      "titularSugerido": "ERES UN MOSAICO VIVO",
+      "texto": "No eres un cuerpo aislado. Eres un mosaico vivo de tu madre, tus hijos y tus ancestros cuidándote en silencio.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "babilonia_viento_arena",
+          "enSeg": 0.12,
+          "volumenDb": -13,
+          "clase": "ambiente",
+          "pan": -0.25
+        },
+        {
+          "nombre": "babilonia_fanfarria_oro",
+          "enSeg": 2.3,
+          "volumenDb": -7,
+          "clase": "musical",
+          "tonoSt": 0
+        },
+        {
+          "nombre": "banco_cc0/whoosh_aire_01",
+          "enSeg": 6.42,
+          "volumenDb": -9,
+          "clase": "trans",
+          "pan": 0.4
+        }
+      ]
+    },
+    {
+      "id": "beat_23",
+      "titularSugerido": "ENVÍASELO A MAMÁ",
+      "texto": "Envíale este video a tu mamá o a tus hijos para recordarles que, aunque estén lejos, los llevas vivos en tu corazón.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/ui_confirmar_01",
+          "enSeg": 1.48,
+          "volumenDb": -8,
+          "clase": "ui",
+          "tonoSt": 2,
+          "pan": -0.3
+        },
+        {
+          "nombre": "latido_grave",
+          "enSeg": 5.88,
+          "volumenDb": -6,
+          "clase": "impacto",
+          "tonoSt": 1
+        },
+        {
+          "nombre": "banco_cc0/whoosh_aire_02",
+          "enSeg": 6.48,
+          "volumenDb": -9,
+          "clase": "trans",
+          "pan": -0.4
+        }
+      ]
+    },
+    {
+      "id": "beat_24",
+      "titularSugerido": "¿EMOCIÓN O ESCALOFRÍO?",
+      "texto": "Felicidades, ya puedes decir que tu familia vive en ti. Dime en comentarios: saber esto, ¿te emociona o te da escalofríos?",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "cierre_feliz",
+          "enSeg": 0.08,
+          "volumenDb": -6,
+          "clase": "musical",
+          "tonoSt": 0
+        },
+        {
+          "nombre": "confeti_pop",
+          "enSeg": 5.4,
+          "volumenDb": -9,
+          "clase": "musical",
+          "tonoSt": 1,
+          "pan": -0.35
+        },
+        {
+          "nombre": "hielo_crujir",
+          "enSeg": 6.34,
+          "volumenDb": -9,
+          "clase": "ambiente",
+          "tonoSt": 2,
+          "pan": 0.35
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "proyecto": "cuenta_embargada",
+  "idioma": "es",
+  "formato": {
+    "ancho": 720,
+    "alto": 1280,
+    "fps": 30
+  },
+  "voz": {
+    "motor": "qwen3tts",
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "velocidadVoz": 1.0,
+    "nivelarRitmoPorBeat": true,
+    "wpmObjetivoBeat": 202,
+    "velocidadMaxBeat": 1.12
+  },
+  "musica": {
+    "pista": "fondo_aval_v1",
+    "archivo": "libreria/audio/musica/fondo_aval_v1.wav",
+    "loop": true,
+    "volumenDb": -8,
+    "ducking": {
+      "threshold": 0.03,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.3,
+    "fadeOutSeg": 0.6
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "CUENTA EMBARGADA",
+      "palabraAcento": "EMBARGADA",
+      "texto": "Si pierdes un juicio por una deuda, el banco puede congelar tu cuenta, y nadie te avisa ese día.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "impacto_suave", "enSeg": 0.88, "volumenDb": -8, "clase": "impacto" },
+        { "nombre": "clank_metal", "enSeg": 3.26, "volumenDb": -7, "clase": "bomba" }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "FONDOS NO DISPONIBLES",
+      "palabraAcento": "NO DISPONIBLES",
+      "texto": "Un lunes pagas el súper. La tarjeta dice fondos no disponibles, y tu sueldo está ahí pero no puedes tocarlo.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "tecla_maquina", "enSeg": 0.60, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "glitch_error", "enSeg": 3.26, "volumenDb": -7, "clase": "bomba" }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "SE LLAMA EMBARGO",
+      "palabraAcento": "EMBARGO",
+      "texto": "No es un error del banco. Se llama embargo: suele ser una orden de un juez, y el banco está obligado a cumplirla.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "tachon_marcador", "enSeg": 0.64, "volumenDb": -8, "clase": "letra" },
+        { "nombre": "sello_goma", "enSeg": 2.58, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "barrido_papel", "enSeg": 3.92, "volumenDb": -8, "clase": "papel" }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "NO EMPIEZA AHÍ",
+      "palabraAcento": "AHÍ",
+      "texto": "Esto no pasa de un día para otro. Primero hay una deuda, luego una demanda, y entonces llega una sentencia.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "pagina_voltea", "enSeg": 3.06, "volumenDb": -8, "clase": "papel" },
+        { "nombre": "pagina_voltea", "enSeg": 4.32, "volumenDb": -8, "clase": "papel" },
+        { "nombre": "sello_llenado", "enSeg": 6.26, "volumenDb": -7, "clase": "bomba" }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "DEMANDA SIN RESPONDER",
+      "palabraAcento": "SIN RESPONDER",
+      "texto": "Muchas sentencias salen porque la persona nunca contestó la demanda. El juez da la razón al que sí apareció.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "alerta_ping", "enSeg": 2.28, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "impacto_suave", "enSeg": 4.18, "volumenDb": -8, "clase": "impacto" },
+        { "nombre": "click_ui", "enSeg": 5.10, "volumenDb": -8, "clase": "ui" }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "LA ORDEN AL BANCO",
+      "palabraAcento": "ORDEN",
+      "texto": "Entonces, con la sentencia, el acreedor manda la orden al banco. Y el banco congela lo que haya en ese momento.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "barrido_papel", "enSeg": 2.98, "volumenDb": -8, "clase": "papel" },
+        { "nombre": "puerta_boveda", "enSeg": 4.44, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "clank_metal", "enSeg": 4.54, "volumenDb": -8, "clase": "metal" },
+        { "nombre": "latido_grave", "enSeg": 5.84, "volumenDb": -8, "clase": "impacto" }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "SOLO LO QUE HAY",
+      "palabraAcento": "HAY",
+      "texto": "Por lo general se congela lo que hay en la cuenta cuando llega la orden. Pero lo que entre después depende de tu ley local y no siempre cae sin límite.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "clank_metal", "enSeg": 1.06, "volumenDb": -8, "clase": "metal" },
+        { "nombre": "odometro_rodar", "enSeg": 1.68, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "whoosh_corto", "enSeg": 4.66, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "alerta_ping", "enSeg": 7.70, "volumenDb": -8, "clase": "ui" }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "CUENTA CONJUNTA",
+      "palabraAcento": "CONJUNTA",
+      "texto": "Si la cuenta es conjunta, el dinero de tu pareja o tu familiar también puede quedar atrapado.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "moneda_cae", "enSeg": 1.82, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "babilonia_monedas_bolsa", "enSeg": 3.04, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "succion_boveda", "enSeg": 4.52, "volumenDb": -7, "clase": "bomba" }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "LO PROTEGIDO",
+      "palabraAcento": "PROTEGIDO",
+      "texto": "Algunos ingresos, como ciertos beneficios del gobierno, tienen protección especial. Pero en muchos casos tienes que reclamarla.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "barrido_papel", "enSeg": 0.58, "volumenDb": -8, "clase": "papel" },
+        { "nombre": "encaje_pvc", "enSeg": 3.24, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "alerta_ping", "enSeg": 6.04, "volumenDb": -8, "clase": "ui" }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "PASO 1: PIDE COPIA",
+      "palabraAcento": "PIDE COPIA",
+      "texto": "Primero: pide a tu banco y al juzgado una copia de la orden. Sin papel, no hay forma de discutirla.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "click_ui", "enSeg": 1.42, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "click_ui", "enSeg": 1.84, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "babilonia_pergamino_sello", "enSeg": 2.34, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "sello_goma", "enSeg": 4.02, "volumenDb": -8, "clase": "sello" },
+        { "nombre": "anillo_tintineo", "enSeg": 5.22, "volumenDb": -8, "clase": "ui" }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "PASO 2: RECLAMA",
+      "palabraAcento": "RECLAMA",
+      "texto": "Segundo: revisa si tu dinero entra en lo protegido. Luego presenta ese reclamo por escrito.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "pagina_voltea", "enSeg": 1.20, "volumenDb": -8, "clase": "papel" },
+        { "nombre": "solari_flip", "enSeg": 2.28, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "pluma_firma", "enSeg": 4.08, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "sello_goma", "enSeg": 4.62, "volumenDb": -8, "clase": "sello" }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "PASO 3: ABOGADO",
+      "palabraAcento": "ABOGADO",
+      "texto": "Tercero: habla con un abogado o una clínica legal gratuita antes de mover dinero a otra cuenta. Guarda estos tres pasos y mándaselos a quien tenga una deuda.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.42,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "anillo_tintineo", "enSeg": 1.44, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "click_ui", "enSeg": 2.28, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "tachon_marcador", "enSeg": 3.80, "volumenDb": -8, "clase": "letra" },
+        { "nombre": "bomba_riser_hit", "enSeg": 6.14, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "cierre_feliz", "enSeg": 7.94, "volumenDb": -8, "clase": "ui" }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "NO RETIRES TODO",
+      "palabraAcento": "NO",
+      "texto": "Y no retires todo corriendo ni lo pases a un familiar. Eso puede empeorar tu caso.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "rasgado_ticket", "enSeg": 0.50, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "whoosh_corto", "enSeg": 1.02, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "tachon_marcador", "enSeg": 2.52, "volumenDb": -8, "clase": "letra" },
+        { "nombre": "alerta_ping", "enSeg": 3.86, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "click_ui", "enSeg": 4.55, "volumenDb": -8, "clase": "ui" }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "EN ESTADOS UNIDOS",
+      "palabraAcento": "ESTADOS UNIDOS",
+      "texto": "En Estados Unidos, el acreedor normalmente necesita una sentencia antes de embargar tu cuenta bancaria.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "click_ui", "enSeg": 0.54, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "whoosh_entrada", "enSeg": 1.62, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "sello_goma", "enSeg": 2.86, "volumenDb": -8, "clase": "sello" },
+        { "nombre": "clank_metal", "enSeg": 3.86, "volumenDb": -8, "clase": "metal" }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "EN MÉXICO",
+      "palabraAcento": "MÉXICO",
+      "texto": "En México el embargo también pasa por un juez. Revisa qué pide tu entidad y qué tipo de deuda es.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "llave_abrir", "enSeg": 0.50, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "sello_llenado", "enSeg": 1.08, "volumenDb": -8, "clase": "sello" },
+        { "nombre": "click_ui", "enSeg": 4.00, "volumenDb": -8, "clase": "ui" }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "GUÁRDALO Y MÁNDALO",
+      "palabraAcento": "MÁNDALO",
+      "texto": "Con esto ya puedes actuar con más claridad. Guarda este video y mándaselo a quien tenga una deuda sin pagar. Y dime en comentarios: ¿te congelaron una cuenta alguna vez?",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.42,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "confeti_pop", "enSeg": 2.60, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "cierre_feliz", "enSeg": 7.46, "volumenDb": -8, "clase": "ui" }
+      ]
+    }
+  ]
+}

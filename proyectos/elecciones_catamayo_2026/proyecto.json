@@ -1,0 +1,42 @@
+{
+  "id": "elecciones_catamayo_2026",
+  "titulo": "Elecciones Catamayo 2026 — Simulación Matemática",
+  "descripcion": "Simulación matemática vertical (150 s, 30 fps) sobre los factores que deciden la Alcaldía de Catamayo (29 de noviembre de 2026).",
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "duracionSeg": 150.0,
+  "estado": "activo",
+  "beats": [
+    { "id": "beat_01", "archivo": "beats/beat_01.js", "duracionSeg": 5.0, "titulo": "Urna y Papeleta en el Parque Central" },
+    { "id": "beat_02", "archivo": "beats/beat_02.js", "duracionSeg": 5.0, "titulo": "Entran los 3 Punteros" },
+    { "id": "beat_03", "archivo": "beats/beat_03.js", "duracionSeg": 5.0, "titulo": "Menos de 2 Puntos (Simulación)" },
+    { "id": "beat_04", "archivo": "beats/beat_04.js", "duracionSeg": 7.0, "titulo": "Dato Real 2023: 7 Candidatos" },
+    { "id": "beat_05", "archivo": "beats/beat_05.js", "duracionSeg": 5.0, "titulo": "2026: 7 Nombres en la Papeleta" },
+    { "id": "beat_06", "archivo": "beats/beat_06.js", "duracionSeg": 6.0, "titulo": "4 Candidatos ≈ 21,1%" },
+    { "id": "beat_07", "archivo": "beats/beat_07.js", "duracionSeg": 4.0, "titulo": "78,9% en Duelo de Tres" },
+    { "id": "beat_08", "archivo": "beats/beat_08.js", "duracionSeg": 6.0, "titulo": "Bloque 1: Maquinaria (25%)" },
+    { "id": "beat_09", "archivo": "beats/beat_09.js", "duracionSeg": 5.0, "titulo": "Figueroa y Altamirano en Maquinaria" },
+    { "id": "beat_10", "archivo": "beats/beat_10.js", "duracionSeg": 6.0, "titulo": "Voto Duro (20%): ¡Cambio de Líder!" },
+    { "id": "beat_11", "archivo": "beats/beat_11.js", "duracionSeg": 4.0, "titulo": "Durán #2 y Altamirano #3" },
+    { "id": "beat_12", "archivo": "beats/beat_12.js", "duracionSeg": 6.0, "titulo": "Arrastre (15%): Se Escapan" },
+    { "id": "beat_13", "archivo": "beats/beat_13.js", "duracionSeg": 5.0, "titulo": "Re-Hook: Falta el 40% Decisivo" },
+    { "id": "beat_14", "archivo": "beats/beat_14.js", "duracionSeg": 6.0, "titulo": "Bloque 2: Bajo Antivoto (20%)" },
+    { "id": "beat_15", "archivo": "beats/beat_15.js", "duracionSeg": 5.0, "titulo": "Altamirano Recorta Distancia" },
+    { "id": "beat_16", "archivo": "beats/beat_16.js", "duracionSeg": 6.0, "titulo": "Voto de Cambio (20%)" },
+    { "id": "beat_17", "archivo": "beats/beat_17.js", "duracionSeg": 4.0, "titulo": "¡Remontada al #1!" },
+    { "id": "beat_18", "archivo": "beats/beat_18.js", "duracionSeg": 5.0, "titulo": "Puntaje Ponderado / 10" },
+    { "id": "beat_19", "archivo": "beats/beat_19.js", "duracionSeg": 4.0, "titulo": "Conversión a Porcentajes" },
+    { "id": "beat_20", "archivo": "beats/beat_20.js", "duracionSeg": 5.0, "titulo": "Simulación: Figueroa ~25,7%" },
+    { "id": "beat_21", "archivo": "beats/beat_21.js", "duracionSeg": 5.0, "titulo": "Simulación: Durán ~25,8%" },
+    { "id": "beat_22", "archivo": "beats/beat_22.js", "duracionSeg": 5.0, "titulo": "Simulación: Altamirano ~27,4%" },
+    { "id": "beat_23", "archivo": "beats/beat_23.js", "duracionSeg": 5.0, "titulo": "Diferencia: Solo 1,7 Puntos" },
+    { "id": "beat_24", "archivo": "beats/beat_24.js", "duracionSeg": 5.0, "titulo": "Triple Empate Técnico" },
+    { "id": "beat_25", "archivo": "beats/beat_25.js", "duracionSeg": 6.0, "titulo": "Los 4 Jueces Rurales" },
+    { "id": "beat_26", "archivo": "beats/beat_26.js", "duracionSeg": 5.0, "titulo": "1.000 a 1.500 Votos Deciden" },
+    { "id": "beat_27", "archivo": "beats/beat_27.js", "duracionSeg": 8.0, "titulo": "Balanza 3D en el Parque Central" },
+    { "id": "beat_28", "archivo": "beats/beat_28.js", "duracionSeg": 7.0, "titulo": "Vota Informado · Cierre Viral" }
+  ]
+}

@@ -1,0 +1,73 @@
+// Anclas del piloto de 10 s (escritas a mano: el piloto no sintetiza voz).
+// Tiempos en segundos DENTRO de cada beat; `sfx` alimenta sfxEn(ANCLAS, n).
+export const ANCLAS = {
+  beat_01: {
+    duracion: 3.4,
+    vozIni: 0.05,
+    vozFin: 3.15,
+    tBomba: 1.15,
+    titular: 'ESPERAR TAMBIÉN CUESTA',
+    palabras: [
+      { txt: 'ESPERAR', t0: 0.1, t1: 0.45, clave: null },
+      { txt: 'TAMBIÉN', t0: 0.45, t1: 0.85, clave: null },
+      { txt: 'CUESTA', t0: 0.85, t1: 1.15, clave: 'bomba' },
+      { txt: 'cada', t0: 1.35, t1: 1.55, clave: null },
+      { txt: 'minuto', t0: 1.55, t1: 1.85, clave: 'peligro' },
+      { txt: 'cuenta.', t0: 1.95, t1: 2.35, clave: null },
+      { txt: 'Y', t0: 2.55, t1: 2.65, clave: null },
+      { txt: 'no', t0: 2.65, t1: 2.8, clave: null },
+      { txt: 'vuelve.', t0: 2.8, t1: 3.15, clave: null },
+    ],
+    sfx: {
+      pop_titulo: [0.05],
+      whoosh_entrada: [0.95],
+      impacto_suave: [1.15],
+      moneda_cae: [2.7],
+    },
+  },
+  beat_02: {
+    duracion: 3.4,
+    vozIni: 0.05,
+    vozFin: 3.1,
+    tBomba: 1.3,
+    titular: 'AHORRAR NO ES HACERLO TRABAJAR',
+    palabras: [
+      { txt: 'AHORRAR', t0: 0.1, t1: 0.45, clave: null },
+      { txt: 'NO', t0: 0.45, t1: 0.6, clave: null },
+      { txt: 'ES', t0: 0.6, t1: 0.7, clave: null },
+      { txt: 'HACERLO', t0: 0.7, t1: 1.05, clave: 'bomba' },
+      { txt: 'TRABAJAR', t0: 1.05, t1: 1.35, clave: null },
+      { txt: 'tu', t0: 1.55, t1: 1.7, clave: null },
+      { txt: 'dinero', t0: 1.7, t1: 2.05, clave: 'dato' },
+      { txt: 'compone', t0: 2.05, t1: 2.45, clave: null },
+      { txt: 'solo.', t0: 2.45, t1: 2.8, clave: null },
+    ],
+    sfx: {
+      clank_metal: [0.05],
+      apriete_tuerca: [1.1],
+      anillo_tintineo: [1.3],
+      moneda_cae: [2.2],
+    },
+  },
+  beat_03: {
+    duracion: 3.2,
+    vozIni: 0.05,
+    vozFin: 2.9,
+    tBomba: 1.0,
+    titular: 'EMPIEZA HOY',
+    palabras: [
+      { txt: 'EMPIEZA', t0: 0.1, t1: 0.5, clave: null },
+      { txt: 'HOY', t0: 0.5, t1: 0.8, clave: 'bomba' },
+      { txt: 'El', t0: 1.05, t1: 1.15, clave: null },
+      { txt: 'mejor', t0: 1.15, t1: 1.4, clave: null },
+      { txt: 'momento', t0: 1.4, t1: 1.7, clave: null },
+      { txt: 'es', t0: 1.7, t1: 1.8, clave: null },
+      { txt: 'ahora.', t0: 1.8, t1: 2.1, clave: 'dato' },
+    ],
+    sfx: {
+      click_ui: [0.05],
+      confeti_pop: [0.95],
+      cierre_feliz: [2.2],
+    },
+  },
+};

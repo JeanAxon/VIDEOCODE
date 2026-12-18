@@ -1,0 +1,456 @@
+{
+  "voz": {
+    "motor": "qwen3tts",
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal"
+  },
+  "musica": {
+    "archivo": null,
+    "loop": true,
+    "volumenDb": -16,
+    "duckingDb": -8,
+    "fadeInSeg": 0.4,
+    "fadeOutSeg": 1.2
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "texto": "En mil novecientos trece, Henry Ford cambió la historia de la industria.",
+      "pausaPreSeg": 0.18,
+      "pausaPostSeg": 0.25,
+      "duracionMinSeg": 3.6,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.35,
+          "volumenDb": -6
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "texto": "En lugar de mover trabajadores, la banda transportadora nunca se detiene.",
+      "pausaPreSeg": 0.18,
+      "pausaPostSeg": 0.25,
+      "duracionMinSeg": 3.6,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.45,
+          "volumenDb": -7
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "texto": "Paso uno: cae el chasis tipo escalera directo sobre la línea móvil.",
+      "pausaPreSeg": 0.18,
+      "pausaPostSeg": 0.25,
+      "duracionMinSeg": 3.6,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.35,
+          "volumenDb": -4
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "texto": "Luego encaja el eje delantero con su característica ballesta transversal de acero.",
+      "pausaPreSeg": 0.18,
+      "pausaPostSeg": 0.25,
+      "duracionMinSeg": 3.6,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.4,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "apriete_tuerca",
+          "enProgreso": 0.7,
+          "volumenDb": -6
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "texto": "Atrás se acopla el eje trasero junto al diferencial para impulsar las ruedas.",
+      "pausaPreSeg": 0.18,
+      "pausaPostSeg": 0.25,
+      "duracionMinSeg": 3.6,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.45,
+          "volumenDb": -5
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "texto": "Ahora desciende el famoso motor de cuatro cilindros y veinte caballos.",
+      "pausaPreSeg": 0.18,
+      "pausaPostSeg": 0.25,
+      "duracionMinSeg": 3.6,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.4,
+          "volumenDb": -4
+        },
+        {
+          "nombre": "apriete_tuerca",
+          "enProgreso": 0.72,
+          "volumenDb": -6
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "texto": "Al frente se monta el icónico radiador de latón pulido para enfriarlo.",
+      "pausaPreSeg": 0.18,
+      "pausaPostSeg": 0.25,
+      "duracionMinSeg": 3.6,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.42,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.65,
+          "volumenDb": -7
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "texto": "Sigue la columna de dirección inclinada con el volante listo para conducir.",
+      "pausaPreSeg": 0.18,
+      "pausaPostSeg": 0.25,
+      "duracionMinSeg": 3.6,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "apriete_tuerca",
+          "enProgreso": 0.5,
+          "volumenDb": -5
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "texto": "Las cuatro ruedas con radios de madera entran y se aseguran al instante.",
+      "pausaPreSeg": 0.18,
+      "pausaPostSeg": 0.25,
+      "duracionMinSeg": 3.6,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.38,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "apriete_tuerca",
+          "enProgreso": 0.68,
+          "volumenDb": -6
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "texto": "Y en segundos ya tenemos todo el tren rodante avanzando por sí solo.",
+      "pausaPreSeg": 0.18,
+      "pausaPostSeg": 0.25,
+      "duracionMinSeg": 3.6,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.3,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.6,
+          "volumenDb": -7
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "texto": "Llega el momento clave: la carrocería completa baja directo desde el piso superior.",
+      "pausaPreSeg": 0.18,
+      "pausaPostSeg": 0.25,
+      "duracionMinSeg": 3.6,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.25,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.55,
+          "volumenDb": -4
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "texto": "Se ajustan los guardafangos curvos y la capota plegable para cerrar el diseño.",
+      "pausaPreSeg": 0.18,
+      "pausaPostSeg": 0.25,
+      "duracionMinSeg": 3.6,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.4,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "apriete_tuerca",
+          "enProgreso": 0.7,
+          "volumenDb": -6
+        }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "texto": "Así funcionaba esta fábrica pionera, reduciendo un proceso de doce horas...",
+      "pausaPreSeg": 0.18,
+      "pausaPostSeg": 0.25,
+      "duracionMinSeg": 3.6,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.5,
+          "volumenDb": -6
+        }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "texto": "A solo noventa y tres minutos por cada Modelo T completamente terminado.",
+      "pausaPreSeg": 0.18,
+      "pausaPostSeg": 0.25,
+      "duracionMinSeg": 4.2,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.4,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.78,
+          "volumenDb": -6
+        }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "texto": "El auto se va rodando... pero esta banda jamás se detiene.",
+      "pausaPreSeg": 0.18,
+      "pausaPostSeg": 0.25,
+      "duracionMinSeg": 3.6,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.35,
+          "volumenDb": -6
+        }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "texto": "Espera un segundo... ¿acaso la línea acaba de empezar a ensamblar una chica?",
+      "pausaPreSeg": 0.18,
+      "pausaPostSeg": 0.25,
+      "duracionMinSeg": 3.6,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.45,
+          "volumenDb": -4
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.72,
+          "volumenDb": -6
+        }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "texto": "Pues sí, le colocan los brazos con la misma precisión industrial de fábrica.",
+      "pausaPreSeg": 0.18,
+      "pausaPostSeg": 0.25,
+      "duracionMinSeg": 3.6,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.42,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "apriete_tuerca",
+          "enProgreso": 0.7,
+          "volumenDb": -6
+        }
+      ]
+    },
+    {
+      "id": "beat_18",
+      "texto": "Y la grúa baja con mucho cuidado la última pieza para completar el montaje.",
+      "pausaPreSeg": 0.18,
+      "pausaPostSeg": 0.25,
+      "duracionMinSeg": 3.6,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.35,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.65,
+          "volumenDb": -4
+        }
+      ]
+    },
+    {
+      "id": "beat_19",
+      "texto": "De pronto se apagan todas las luces de la fábrica... y baja la bola disco.",
+      "pausaPreSeg": 0.18,
+      "pausaPostSeg": 0.25,
+      "duracionMinSeg": 4.2,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "disco_drop",
+          "enProgreso": 0.42,
+          "volumenDb": -3
+        }
+      ]
+    },
+    {
+      "id": "beat_20",
+      "texto": "Definitivamente, la línea de ensamblaje más rara y genial de toda la historia.",
+      "pausaPreSeg": 0.18,
+      "pausaPostSeg": 0.25,
+      "duracionMinSeg": 4.2,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.55,
+          "volumenDb": -6
+        }
+      ]
+    }
+  ]
+}

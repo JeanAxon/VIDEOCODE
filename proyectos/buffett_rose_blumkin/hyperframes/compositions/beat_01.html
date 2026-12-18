@@ -1,0 +1,135 @@
+<template>
+  <link rel="stylesheet" href="utileria/estilos_base.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .b01-cabecera {
+      position: absolute;
+      top: 205px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      z-index: 6;
+    }
+    .pj-rose {
+      right: 44px;
+      bottom: 330px;
+      width: 290px;
+      height: 475px;
+      z-index: 5;
+    }
+    .pj-warren {
+      left: 52px;
+      bottom: 545px;
+      width: 170px;
+      height: 278px;
+      z-index: 4;
+    }
+    .pj-scooter {
+      position: absolute;
+      right: 26px;
+      bottom: 366px;
+      width: 190px;
+      height: 136px;
+      z-index: 3;
+    }
+    .pj-scooter svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    #b01-sombra-rose {
+      right: 70px;
+      bottom: 318px;
+      width: 240px;
+      z-index: 2;
+    }
+    #b01-sombra-warren {
+      left: 70px;
+      bottom: 533px;
+      width: 150px;
+      z-index: 2;
+    }
+  </style>
+
+  <div id="root" data-composition-id="beat_01" data-width="720" data-height="1280">
+    <div class="fondo-atardecer"></div>
+    <div id="b01-escena" class="clip" data-start="0" data-duration="3.9">
+      <div id="b01-camara" class="camara">
+        <div id="b01-calle" class="calle-fondo" data-layout-allow-overflow></div>
+        <div id="b01-sombra-warren" class="sombra-pj"></div>
+        <div id="b01-warren" class="pj pj-warren"></div>
+        <div id="b01-sombra-rose" class="sombra-pj"></div>
+        <div id="b01-scooter" class="pj-scooter"></div>
+        <div id="b01-rose" class="pj pj-rose"></div>
+        <div id="b01-destello" class="destello"></div>
+      </div>
+      <div class="b01-cabecera">
+        <h1 class="titular-piloto">UNA ABUELA RIVAL</h1>
+      </div>
+    </div>
+    <div class="vineta"></div>
+    <div id="b01-subtitulos" class="zona-subtitulos clip" data-start="0" data-duration="3.9"></div>
+  </div>
+
+  <script src="utileria/anclas.js"></script>
+  <script src="utileria/personajes.js"></script>
+  <script src="utileria/escenas.js"></script>
+  <script src="utileria/componentes.js"></script>
+  <script>
+    (function () {
+      const P = window.PERSONAJES_ROSE;
+      const E = window.ESCENAS_ROSE;
+      const U = window.UtilRose;
+      const ancla = (window.ANCLAS && window.ANCLAS['beat_01']) || {};
+      const D = ancla.duracion || 3.9;
+      const bomba = (ancla.palabras || []).find((p) => p.txt.toLowerCase().includes('rival'));
+      const TB = bomba ? bomba.t0 : 2.15;
+
+      document.getElementById('b01-calle').innerHTML = E.calleD();
+      document.getElementById('b01-rose').innerHTML = P.rose();
+      document.getElementById('b01-warren').innerHTML = P.warren();
+      document.getElementById('b01-scooter').innerHTML = E.scooterSVG();
+
+      gsap.set('#b01-camara', { scale: 1, transformOrigin: '50% 58%' });
+      gsap.set('#b01-rose', { transformOrigin: '50% 85%' });
+
+      const tl = gsap.timeline({ paused: true });
+
+      // Cámara: empuje lento continuo sobre el plano general bajo.
+      tl.fromTo('#b01-camara', { scale: 1 }, { scale: 1.07, duration: D, ease: 'none' }, 0);
+      // Nubes a la deriva y sol que respira.
+      tl.to('#b01-calle .nube-1', { x: 26, duration: D, ease: 'none' }, 0);
+      tl.to('#b01-calle .nube-2', { x: -18, duration: D, ease: 'none' }, 0);
+      tl.fromTo('#b01-calle .sol-brillo', { opacity: 0.35 }, { opacity: 0.6, duration: TB, ease: 'sine.inOut' }, 0);
+
+      // Rose: la cabeza lidera, los hombros siguen (inclinaciones suaves).
+      tl.to('#b01-rose .cabeza', { rotation: 1.6, svgOrigin: '110 168', duration: 0.9, ease: 'sine.inOut' }, 0.5);
+      tl.to('#b01-rose .cabeza', { rotation: 0, svgOrigin: '110 168', duration: 0.9, ease: 'sine.inOut' }, 1.4);
+      tl.to('#b01-rose .cabeza', { rotation: -1.2, svgOrigin: '110 168', duration: 0.7, ease: 'sine.inOut' }, 2.7);
+      tl.to('#b01-rose .cabeza', { rotation: 0, svgOrigin: '110 168', duration: 0.6, ease: 'sine.inOut' }, 3.4);
+
+      // Bomba «rival»: cartel que se enciende, pulso de Rose, sorpresa de Warren.
+      tl.to('#b01-calle .cartel-brillo', { opacity: 0.55, duration: 0.18, ease: 'power2.out' }, TB);
+      tl.to('#b01-calle .cartel-relleno', { attr: { fill: '#FF6A4D' }, duration: 0.18, ease: 'power2.out' }, TB);
+      tl.to('#b01-rose', { scale: 1.05, duration: 0.12, ease: 'back.out(2)' }, TB);
+      tl.to('#b01-rose', { scale: 1, duration: 0.35, ease: 'elastic.out(1, 0.5)' }, TB + 0.12);
+      tl.to('#b01-warren', { x: -16, duration: 0.35, ease: 'back.out(2)' }, TB);
+      tl.to('#b01-warren .cabeza', { rotation: -6, svgOrigin: '110 165', duration: 0.25, ease: 'power2.out' }, TB);
+      tl.to('#b01-warren .brazo-izq', { rotation: -0.55, svgOrigin: '66 170', duration: 0.3, ease: 'back.out(1.7)' }, TB);
+      tl.to('#b01-warren .brazo-der', { rotation: 0.55, svgOrigin: '154 170', duration: 0.3, ease: 'back.out(1.7)' }, TB);
+      tl.set('#b01-warren .boca-neutral', { opacity: 0 }, TB);
+      tl.set('#b01-warren .boca-sorpresa', { opacity: 1 }, TB);
+      tl.fromTo('#b01-destello', { opacity: 0 }, { opacity: 0.5, duration: 0.08, ease: 'power1.out' }, TB);
+      tl.to('#b01-destello', { opacity: 0, duration: 0.22, ease: 'power2.in' }, TB + 0.08);
+
+      U.subtitulos(tl, '#b01-subtitulos', 'beat_01');
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['beat_01'] = tl;
+    })();
+  </script>
+</template>

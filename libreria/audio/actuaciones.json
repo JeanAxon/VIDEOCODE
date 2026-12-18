@@ -1,0 +1,27 @@
+{
+  "normal": {
+    "velocidadRelativa": 1.0,
+    "tonoSemitonos": 0,
+    "filtroFfmpeg": ""
+  },
+  "burlon": {
+    "velocidadRelativa": 0.96,
+    "tonoSemitonos": 1.8,
+    "filtroFfmpeg": "highpass=f=260,equalizer=f=1850:t=q:w=1.4:g=4.5"
+  },
+  "quejumbroso": {
+    "velocidadRelativa": 1.08,
+    "tonoSemitonos": 1.3,
+    "filtroFfmpeg": "highpass=f=300,equalizer=f=2200:t=q:w=1.5:g=3.5"
+  },
+  "golpe_seco": {
+    "velocidadRelativa": 0.93,
+    "tonoSemitonos": -0.8,
+    "filtroFfmpeg": "lowshelf=g=3.5:f=180"
+  },
+  "lista_rapida": {
+    "velocidadRelativa": 1.12,
+    "tonoSemitonos": 0.2,
+    "filtroFfmpeg": ""
+  }
+}

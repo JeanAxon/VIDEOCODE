@@ -1,0 +1,33 @@
+{
+  "id": "firma_de_aval",
+  "titulo": "Lo que pasa el día que firmas de aval por un familiar",
+  "fps": 30,
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "beats": [
+    { "id": "beat_01", "titulo": "SI FIRMAS DE AVAL", "duracion": 5.2, "archivo": "beats/beat_01.js" },
+    { "id": "beat_02", "titulo": "SOLO ES UNA FIRMA", "duracion": 5.8, "archivo": "beats/beat_02.js" },
+    { "id": "beat_03", "titulo": "TRES CANDADOS", "duracion": 6.2, "archivo": "beats/beat_03.js" },
+    { "id": "beat_04", "titulo": "EL MITO DEL RESPALDO", "duracion": 5.6, "archivo": "beats/beat_04.js" },
+    { "id": "beat_05", "titulo": "VAN POR EL MÁS FÁCIL", "duracion": 6.5, "archivo": "beats/beat_05.js" },
+    { "id": "beat_06", "titulo": "NO LE COBRAN AL QUE DEBE", "duracion": 5.8, "archivo": "beats/beat_06.js" },
+    { "id": "beat_07", "titulo": "EL TELÉFONO NO PARA", "duracion": 6.2, "archivo": "beats/beat_07.js" },
+    { "id": "beat_08", "titulo": "PAGAR NO ES LO PEOR", "duracion": 6.4, "archivo": "beats/beat_08.js" },
+    { "id": "beat_09", "titulo": "TU HISTORIAL SE MANCHA", "duracion": 6.4, "archivo": "beats/beat_09.js" },
+    { "id": "beat_10", "titulo": "CUANDO TÚ LO NECESITAS", "duracion": 6.2, "archivo": "beats/beat_10.js" },
+    { "id": "beat_11", "titulo": "LA DEUDA QUE NO VES", "duracion": 6.2, "archivo": "beats/beat_11.js" },
+    { "id": "beat_12", "titulo": "EL PRECIO DE LA PENA", "duracion": 6.6, "archivo": "beats/beat_12.js" },
+    { "id": "beat_13", "titulo": "ASÍ FUNCIONA EN TU PAÍS", "duracion": 5.5, "archivo": "beats/beat_13.js" },
+    { "id": "beat_14", "titulo": "MÉXICO: AVAL Y BURÓ", "duracion": 6.8, "archivo": "beats/beat_14.js" },
+    { "id": "beat_15", "titulo": "EE. UU.: CO-SIGNER", "duracion": 6.8, "archivo": "beats/beat_15.js" },
+    { "id": "beat_16", "titulo": "LATAM: FIADOR SOLIDARIO", "duracion": 6.2, "archivo": "beats/beat_16.js" },
+    { "id": "beat_17", "titulo": "CANDADO 1 Y 2", "duracion": 6.4, "archivo": "beats/beat_17.js" },
+    { "id": "beat_18", "titulo": "EL CANDADO 3", "duracion": 6.8, "archivo": "beats/beat_18.js" },
+    { "id": "beat_19", "titulo": "¿Y SI YA FIRMASTE?", "duracion": 6.4, "archivo": "beats/beat_19.js" },
+    { "id": "beat_20", "titulo": "SEGURO Y GARANTÍA", "duracion": 6.2, "archivo": "beats/beat_20.js" },
+    { "id": "beat_21", "titulo": "CÓMO DECIR QUE NO", "duracion": 6.8, "archivo": "beats/beat_21.js" },
+    { "id": "beat_22", "titulo": "PROTEGE TU FIRMA", "duracion": 9.5, "archivo": "beats/beat_22.js" }
+  ]
+}

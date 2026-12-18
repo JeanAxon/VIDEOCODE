@@ -1,0 +1,1081 @@
+{
+  "voz": {
+    "motor": "qwen3tts",
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "velocidadVoz": 1,
+    "nivelarRitmoPorBeat": true,
+    "wpmObjetivoBeat": 190,
+    "velocidadMaxBeat": 1.06
+  },
+  "musica": {
+    "pista": "stupy_doo_audio_1_original",
+    "archivo": "libreria/audio/musica/stupy_doo_audio_1_original.wav",
+    "loop": true,
+    "volumenDb": -8,
+    "ducking": {
+      "threshold": 0.02,
+      "ratio": 5.5,
+      "attack": 12,
+      "release": 260
+    },
+    "fadeInSeg": 0.4,
+    "fadeOutSeg": 0.7
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "SI EL BANCO QUIEBRA",
+      "texto": "Si tu banco quiebra mañana, ¿tu dinero sigue siendo tuyo? Pero entonces, ¿banco o colchón?",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.42,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.25,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "puerta_boveda",
+          "enProgreso": 0.45,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.65,
+          "volumenDb": -9,
+          "clase": "ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "NO SE QUEDA TU DINERO",
+      "texto": "Pero el banco no se queda con tu dinero. Si cierra, responde un seguro de depósitos y paga hasta un monto límite.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.25,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "latido_grave",
+          "enProgreso": 0.45,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "solari_flip",
+          "enProgreso": 0.65,
+          "volumenDb": -9,
+          "clase": "ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "EJEMPLO: DON CARLOS",
+      "texto": "Mira a don Carlos: tiene doce mil dólares en el Banco Ejemplo, una cuenta ficticia. Guarda todo su ahorro en un solo banco.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.25,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.45,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.65,
+          "volumenDb": -9,
+          "clase": "ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "LA PUERTA CERRADA",
+      "texto": "Un día, don Carlos llega a la agencia y encuentra la puerta cerrada. El banco quebró y nadie puede entrar a retirar nada.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "pagina_voltea",
+          "enProgreso": 0.25,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.45,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.65,
+          "volumenDb": -9,
+          "clase": "ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "LA FILA DEL CAJERO",
+      "texto": "Afuera se forma una fila larga frente al cajero vacío. Todos miran el letrero y todos preguntan lo mismo: mi plata, ¿dónde está?",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.25,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "glitch_error",
+          "enProgreso": 0.45,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.65,
+          "volumenDb": -9,
+          "clase": "ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "CONGELADO, NO PERDIDO",
+      "texto": "Pero ojo: su dinero no desapareció. Está registrado a su nombre, solo que no lo puede tocar hasta que avance el proceso.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.42,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.25,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "latido_grave",
+          "enProgreso": 0.45,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "solari_flip",
+          "enProgreso": 0.65,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "odometro_rodar",
+          "enProgreso": 0.8,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "hielo_crujir",
+          "enProgreso": 0.9,
+          "volumenDb": -10,
+          "clase": "bomba"
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "MITO: LO PIERDES TODO",
+      "texto": "El mito dice: lo pierdes todo. Falso. Si tu banco es privado, el seguro cubre tus depósitos hasta el monto protegido vigente.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.25,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.45,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.65,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "moneda_cae",
+          "enProgreso": 0.8,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "sello_goma",
+          "enProgreso": 0.9,
+          "volumenDb": -10,
+          "clase": "bomba"
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "QUIÉN PAGA: EL SEGURO",
+      "texto": "Paga la Corporación del Seguro de Depósitos cuando hay liquidación forzosa. En bancos privados cubre hasta treinta y dos mil dólares por persona y por banco.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "pagina_voltea",
+          "enProgreso": 0.25,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.45,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.65,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "odometro_rodar",
+          "enProgreso": 0.8,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "babilonia_gong_oro",
+          "enProgreso": 0.9,
+          "volumenDb": -10,
+          "clase": "bomba"
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "LO QUE NO CUBRE",
+      "texto": "Pero no cubre todo. No cubre inversiones ni obligaciones del mercado, ni depósitos fuera del país, ni el exceso sobre el monto protegido.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.25,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "tachon_marcador",
+          "enProgreso": 0.45,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.65,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "moneda_cae",
+          "enProgreso": 0.8,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enProgreso": 0.9,
+          "volumenDb": -10,
+          "clase": "bomba"
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "NADIE COBRA AL DÍA SIGUIENTE",
+      "texto": "Y nadie cobra al día siguiente. Primero se declara la liquidación, luego se valida cada cuenta y recién entonces empieza el pago.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.25,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "latido_grave",
+          "enProgreso": 0.45,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "solari_flip",
+          "enProgreso": 0.65,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "odometro_rodar",
+          "enProgreso": 0.8,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "tictac_reloj",
+          "enProgreso": 0.9,
+          "volumenDb": -10,
+          "clase": "bomba"
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "EL FERIADO BANCARIO",
+      "texto": "Esto ya pasó en Ecuador. En marzo del año mil novecientos noventa y nueve hubo feriado bancario y los depósitos se congelaron.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.25,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.45,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.65,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "moneda_cae",
+          "enProgreso": 0.8,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "hielo_crujir",
+          "enProgreso": 0.9,
+          "volumenDb": -10,
+          "clase": "bomba"
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "PAUSA: COMPÁRTELO",
+      "texto": "Pausa un segundo. Si te gusta este contenido, compártelo con alguien que tenga ahorros en el banco y cuéntame en los comentarios si viviste ese feriado.",
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "pagina_voltea",
+          "enProgreso": 0.25,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.45,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.65,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "odometro_rodar",
+          "enProgreso": 0.8,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "confeti_pop",
+          "enProgreso": 0.9,
+          "volumenDb": -10,
+          "clase": "bomba"
+        }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "BANCO O COLCHÓN",
+      "texto": "En casa, la familia se divide. Una parte dice: banco siempre. La otra responde: mejor bajo el colchón, bajo mi control total.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.25,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "disco_drop",
+          "enProgreso": 0.45,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.65,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "moneda_cae",
+          "enProgreso": 0.8,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enProgreso": 0.9,
+          "volumenDb": -10,
+          "clase": "bomba"
+        }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "EL COLCHÓN TAMBIÉN FALLA",
+      "texto": "Suena tentador, pero el colchón también tiene riesgos. Con inflación pierde valor cada año, y si entra un ladrón, no hay seguro que te lo devuelva.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.25,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "latido_grave",
+          "enProgreso": 0.45,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "solari_flip",
+          "enProgreso": 0.65,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "odometro_rodar",
+          "enProgreso": 0.8,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "babilonia_vidrio_roto",
+          "enProgreso": 0.9,
+          "volumenDb": -10,
+          "clase": "bomba"
+        }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "A FAVOR DEL BANCO",
+      "texto": "El banco deja rastro digital, paga intereses en algunos productos y, además, entra el seguro de depósitos si la entidad quiebra sin aviso.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.25,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.45,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.65,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "moneda_cae",
+          "enProgreso": 0.8,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "llave_abrir",
+          "enProgreso": 0.9,
+          "volumenDb": -10,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.95,
+          "volumenDb": -10,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "EL RIESGO ES CONCENTRAR",
+      "texto": "La verdad incómoda es otra: el riesgo no es banco o colchón. El riesgo real es concentrar todo tu dinero en un solo lugar.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.42,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "pagina_voltea",
+          "enProgreso": 0.25,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.45,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.65,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "odometro_rodar",
+          "enProgreso": 0.8,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "succion_boveda",
+          "enProgreso": 0.9,
+          "volumenDb": -10,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.95,
+          "volumenDb": -10,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "titularSugerido": "PROTECCIÓN 1: VERIFICA",
+      "texto": "Primera protección: verifica que tu banco pertenezca al sistema cubierto por el seguro. Pregunta en la agencia y guarda la respuesta por escrito.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.25,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "pluma_firma",
+          "enProgreso": 0.45,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.65,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "moneda_cae",
+          "enProgreso": 0.8,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enProgreso": 0.9,
+          "volumenDb": -10,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.95,
+          "volumenDb": -10,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_18",
+      "titularSugerido": "PROTECCIÓN 2: REPARTE",
+      "texto": "Segunda protección: no dejes todo en una sola institución. Reparte tus ahorros entre dos bancos y baja el golpe si uno falla.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.25,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "latido_grave",
+          "enProgreso": 0.45,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "solari_flip",
+          "enProgreso": 0.65,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "odometro_rodar",
+          "enProgreso": 0.8,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "babilonia_monedas_bolsa",
+          "enProgreso": 0.9,
+          "volumenDb": -10,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.95,
+          "volumenDb": -10,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_19",
+      "titularSugerido": "PROTECCIÓN 3: REVISA",
+      "texto": "Tercera protección: mantén tus montos bajo el límite cubierto y actualiza tus datos. Revisa saldos, documentos y beneficiarios con calma cada año.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.42,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.25,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.45,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.65,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "moneda_cae",
+          "enProgreso": 0.8,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "sello_llenado",
+          "enProgreso": 0.9,
+          "volumenDb": -10,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.95,
+          "volumenDb": -10,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_20",
+      "titularSugerido": "EL PÁNICO SÍ RETIRA",
+      "texto": "Pero seamos realistas: las quiebras son raras, aunque el pánico no. El rumor retira dinero en horas y cobra su precio en filas.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "pagina_voltea",
+          "enProgreso": 0.25,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.45,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.65,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "odometro_rodar",
+          "enProgreso": 0.8,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "telefono_vibra",
+          "enProgreso": 0.9,
+          "volumenDb": -10,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.95,
+          "volumenDb": -10,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_21",
+      "titularSugerido": "SI CIERRAN TU BANCO",
+      "texto": "Si anuncian el cierre de tu banco, conserva tus comprobantes y documentos. Acércate a la agencia pagadora y sigue el proceso oficial.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.25,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "babilonia_pergamino_sello",
+          "enProgreso": 0.45,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.65,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "moneda_cae",
+          "enProgreso": 0.8,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enProgreso": 0.9,
+          "volumenDb": -10,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.95,
+          "volumenDb": -10,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_22",
+      "titularSugerido": "COMPARA CON CALMA",
+      "texto": "Entonces compara con calma: banco cubierto para moverte cada día, y otra parte fuera, según tus montos, tus plazos y tu tranquilidad.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.25,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "latido_grave",
+          "enProgreso": 0.45,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "solari_flip",
+          "enProgreso": 0.65,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "odometro_rodar",
+          "enProgreso": 0.8,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "encaje_pvc",
+          "enProgreso": 0.9,
+          "volumenDb": -10,
+          "clase": "bomba"
+        }
+      ]
+    },
+    {
+      "id": "beat_23",
+      "titularSugerido": "NI TODO NI NADA",
+      "texto": "Ni el Estado lo devuelve todo, ni el banco se queda con tu plata. Hay seguro, hay límite y hay proceso que seguir.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.42,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.25,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.45,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.65,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "moneda_cae",
+          "enProgreso": 0.8,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "babilonia_fanfarria_oro",
+          "enProgreso": 0.9,
+          "volumenDb": -10,
+          "clase": "bomba"
+        }
+      ]
+    },
+    {
+      "id": "beat_24",
+      "titularSugerido": "GUARDA ESTA LISTA",
+      "texto": "Esto es informativo, no asesoría financiera. Guarda esta lista, compártela con quien guarda todo en el colchón, y ya puedes dormir tranquilo.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "pagina_voltea",
+          "enProgreso": 0.25,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.45,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.65,
+          "volumenDb": -9,
+          "clase": "ui"
+        }
+      ]
+    }
+  ]
+}

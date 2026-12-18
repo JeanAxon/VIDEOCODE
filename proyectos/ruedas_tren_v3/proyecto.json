@@ -1,0 +1,159 @@
+{
+  "id": "ruedas_tren_v3",
+  "titulo": "Un tren de 500 toneladas dobla SIN VOLANTE (y ese borde ni toca el riel)",
+  "descripcion": "Remaster 3D Toon + Híbrido 2D de ruedas de tren: gancho de choque cognitivo, física cónica exacta sin clipping, locomotora completa, auto con diferencial, tren bala 1:40, CTA medio estilo Facebook, karaoke sincronizado y reto viral de los 2 vasos.",
+  "estilo": "hibrido_3d_2d",
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "duracionSeg": 168.866667,
+  "estado": "produccion",
+  "beats": [
+    {
+      "id": "beat_01",
+      "archivo": "beats/beat_01.js",
+      "duracionSeg": 6.6,
+      "titulo": "500 TONELADAS SIN VOLANTE"
+    },
+    {
+      "id": "beat_02",
+      "archivo": "beats/beat_02.js",
+      "duracionSeg": 6.4,
+      "titulo": "FLOTA EN EL AIRE"
+    },
+    {
+      "id": "beat_03",
+      "archivo": "beats/beat_03.js",
+      "duracionSeg": 6.8,
+      "titulo": "AUTO VS TREN: EJE SÓLIDO"
+    },
+    {
+      "id": "beat_04",
+      "archivo": "beats/beat_04.js",
+      "duracionSeg": 6.9,
+      "titulo": "MISMAS REVOLUCIONES"
+    },
+    {
+      "id": "beat_05",
+      "archivo": "beats/beat_05.js",
+      "duracionSeg": 6.6,
+      "titulo": "LA TRAMPA DE LA CURVA"
+    },
+    {
+      "id": "beat_06",
+      "archivo": "beats/beat_06.js",
+      "duracionSeg": 7.233333,
+      "titulo": "RUEDA PLANA = DESCARRILA"
+    },
+    {
+      "id": "beat_07",
+      "archivo": "beats/beat_07.js",
+      "duracionSeg": 7.233333,
+      "titulo": "EL TRUCO DE DOS VASOS"
+    },
+    {
+      "id": "beat_08",
+      "archivo": "beats/beat_08.js",
+      "duracionSeg": 6.9,
+      "titulo": "PENDIENTE DE 1 EN 20"
+    },
+    {
+      "id": "beat_09",
+      "archivo": "beats/beat_09.js",
+      "duracionSeg": 6.7,
+      "titulo": "ANCHA ADENTRO, FINA AFUERA"
+    },
+    {
+      "id": "beat_10",
+      "archivo": "beats/beat_10.js",
+      "duracionSeg": 6.7,
+      "titulo": "SE CORRE UN CENTÍMETRO"
+    },
+    {
+      "id": "beat_11",
+      "archivo": "beats/beat_11.js",
+      "duracionSeg": 6.9,
+      "titulo": "RADIOS DISTINTOS AL INSTANTE"
+    },
+    {
+      "id": "beat_12",
+      "archivo": "beats/beat_12.js",
+      "duracionSeg": 6.9,
+      "titulo": "PAUSA RÁPIDA"
+    },
+    {
+      "id": "beat_13",
+      "archivo": "beats/beat_13.js",
+      "duracionSeg": 7.3,
+      "titulo": "SE AUTOCENTRA SOLO"
+    },
+    {
+      "id": "beat_14",
+      "archivo": "beats/beat_14.js",
+      "duracionSeg": 7.4,
+      "titulo": "CERO SENSORES, PURA GEOMETRÍA"
+    },
+    {
+      "id": "beat_15",
+      "archivo": "beats/beat_15.js",
+      "duracionSeg": 6.6,
+      "titulo": "INERCIA EN LA CURVA"
+    },
+    {
+      "id": "beat_16",
+      "archivo": "beats/beat_16.js",
+      "duracionSeg": 7.966667,
+      "titulo": "OSCILACIÓN DE CAZA"
+    },
+    {
+      "id": "beat_17",
+      "archivo": "beats/beat_17.js",
+      "duracionSeg": 6.9,
+      "titulo": "TREN BALA: 1 EN 40"
+    },
+    {
+      "id": "beat_18",
+      "archivo": "beats/beat_18.js",
+      "duracionSeg": 6.9,
+      "titulo": "¿PARA QUÉ SIRVE LA PESTAÑA?"
+    },
+    {
+      "id": "beat_19",
+      "archivo": "beats/beat_19.js",
+      "duracionSeg": 6.3,
+      "titulo": "HOLGURA DE 6 A 10 MM"
+    },
+    {
+      "id": "beat_20",
+      "archivo": "beats/beat_20.js",
+      "duracionSeg": 8.433333,
+      "titulo": "SEGURO DE EMERGENCIA"
+    },
+    {
+      "id": "beat_21",
+      "archivo": "beats/beat_21.js",
+      "duracionSeg": 7.2,
+      "titulo": "NO SON LOS FRENOS"
+    },
+    {
+      "id": "beat_22",
+      "archivo": "beats/beat_22.js",
+      "duracionSeg": 6.666667,
+      "titulo": "CONOS + EJE + PESTAÑA"
+    },
+    {
+      "id": "beat_23",
+      "archivo": "beats/beat_23.js",
+      "duracionSeg": 7.433333,
+      "titulo": "RETO: ¿CUÁL SE CAE?"
+    },
+    {
+      "id": "beat_24",
+      "archivo": "beats/beat_24.js",
+      "duracionSeg": 7.9,
+      "titulo": "COMENTA Y COMPÁRTELO"
+    }
+  ]
+}

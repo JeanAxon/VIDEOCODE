@@ -1,0 +1,38 @@
+{
+  "id": "refrigerador_por_detras",
+  "titulo": "Por qué tu refrigerador quema por detrás para enfriar adentro",
+  "modo": "papel2d",
+  "perfil": "stupy_doo",
+  "estiloVisual": "Plano secuencia 2D continuo en Modo B oscuro",
+  "fps": 30,
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fondo": "#0C0E13",
+  "musica": "stupy_doo_audio_1_original",
+  "beats": [
+    { "id": "beat_01", "titulo": "QUEMA PARA ENFRIAR", "duracion": 5.4, "archivo": "beats/beat_01.js" },
+    { "id": "beat_02", "titulo": "NO FABRICA FRÍO", "duracion": 7.0, "archivo": "beats/beat_02.js" },
+    { "id": "beat_03", "titulo": "CALOR ATRAPADO", "duracion": 6.7, "archivo": "beats/beat_03.js" },
+    { "id": "beat_04", "titulo": "EL LÍQUIDO MENSAJERO", "duracion": 7.6, "archivo": "beats/beat_04.js" },
+    { "id": "beat_05", "titulo": "EL EVAPORADOR", "duracion": 7.3, "archivo": "beats/beat_05.js" },
+    { "id": "beat_06", "titulo": "SE VUELVE GAS", "duracion": 7.4, "archivo": "beats/beat_06.js" },
+    { "id": "beat_07", "titulo": "NO PUEDES TIRARLO", "duracion": 7.0, "archivo": "beats/beat_07.js" },
+    { "id": "beat_08", "titulo": "NO SALE SI ESTÁ FRÍO", "duracion": 6.7, "archivo": "beats/beat_08.js" },
+    { "id": "beat_09", "titulo": "EL COMPRESOR", "duracion": 7.0, "archivo": "beats/beat_09.js" },
+    { "id": "beat_10", "titulo": "PRESIÓN ES CALOR", "duracion": 7.0, "archivo": "beats/beat_10.js" },
+    { "id": "beat_11", "titulo": "LA REJILLA TRASERA", "duracion": 7.4, "archivo": "beats/beat_11.js" },
+    { "id": "beat_12", "titulo": "EL CONDENSADOR", "duracion": 7.3, "archivo": "beats/beat_12.js" },
+    { "id": "beat_13", "titulo": "AÚN VIENE TIBIO", "duracion": 7.3, "archivo": "beats/beat_13.js" },
+    { "id": "beat_14", "titulo": "EL TUBO CAPILAR", "duracion": 7.0, "archivo": "beats/beat_14.js" },
+    { "id": "beat_15", "titulo": "FRÍO DE GOLPE", "duracion": 7.6, "archivo": "beats/beat_15.js" },
+    { "id": "beat_16", "titulo": "CICLO CERRADO", "duracion": 7.4, "archivo": "beats/beat_16.js" },
+    { "id": "beat_17", "titulo": "NO LO PEGUES", "duracion": 7.3, "archivo": "beats/beat_17.js" },
+    { "id": "beat_18", "titulo": "LIMPIA EL POLVO", "duracion": 7.3, "archivo": "beats/beat_18.js" },
+    { "id": "beat_19", "titulo": "SIN OLLAS CALIENTES", "duracion": 7.3, "archivo": "beats/beat_19.js" },
+    { "id": "beat_20", "titulo": "PRUEBA DEL BILLETE", "duracion": 7.0, "archivo": "beats/beat_20.js" },
+    { "id": "beat_21", "titulo": "¿CUÁNTO DEJASTE?", "duracion": 7.1, "archivo": "beats/beat_21.js" },
+    { "id": "beat_22", "titulo": "YA CONOCES EL CICLO", "duracion": 7.0, "archivo": "beats/beat_22.js" }
+  ]
+}

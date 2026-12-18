@@ -1,0 +1,35 @@
+{
+  "id": "titulo_de_adorno",
+  "titulo": "Título de adorno: ¿respeto o ego?",
+  "descripcion": "Short vertical (720x1280, 30 fps) en estilo Sátira Editorial / Tinta Neo-Brutalista sobre quienes exigen que les llamen por su título universitario fuera de contexto.",
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "duracionSeg": 150.0,
+  "estado": "compuerta_1",
+  "beats": [
+    { "id": "beat_01", "archivo": "beats/beat_01.js", "duracionSeg": 6.0, "titulo": "¿TE MOLESTA?" },
+    { "id": "beat_02", "archivo": "beats/beat_02.js", "duracionSeg": 6.5, "titulo": "A TUS ESPALDAS" },
+    { "id": "beat_03", "archivo": "beats/beat_03.js", "duracionSeg": 6.0, "titulo": "MULETA DE EGO" },
+    { "id": "beat_04", "archivo": "beats/beat_04.js", "duracionSeg": 6.0, "titulo": "HOLA, CARLOS" },
+    { "id": "beat_05", "archivo": "beats/beat_05.js", "duracionSeg": 7.5, "titulo": "\"INGENIERO, POR FAVOR\"" },
+    { "id": "beat_06", "archivo": "beats/beat_06.js", "duracionSeg": 7.5, "titulo": "EN TODAS PARTES" },
+    { "id": "beat_07", "archivo": "beats/beat_07.js", "duracionSeg": 7.5, "titulo": "SE LES TRANSFORMA" },
+    { "id": "beat_08", "archivo": "beats/beat_08.js", "duracionSeg": 7.0, "titulo": "DETRÁS DE LA ETIQUETA" },
+    { "id": "beat_09", "archivo": "beats/beat_09.js", "duracionSeg": 8.0, "titulo": "NO ES RESPETO" },
+    { "id": "beat_10", "archivo": "beats/beat_10.js", "duracionSeg": 7.5, "titulo": "NO ES UN ADORNO" },
+    { "id": "beat_11", "archivo": "beats/beat_11.js", "duracionSeg": 8.0, "titulo": "SIN EL CARTÓN" },
+    { "id": "beat_12", "archivo": "beats/beat_12.js", "duracionSeg": 7.0, "titulo": "MURALLA DE MIEDO" },
+    { "id": "beat_13", "archivo": "beats/beat_13.js", "duracionSeg": 7.5, "titulo": "\"ME COSTÓ 5 AÑOS\"" },
+    { "id": "beat_14", "archivo": "beats/beat_14.js", "duracionSeg": 7.5, "titulo": "CERO PLEITESÍA" },
+    { "id": "beat_15", "archivo": "beats/beat_15.js", "duracionSeg": 7.5, "titulo": "HAMBRE DE VALIDACIÓN" },
+    { "id": "beat_16", "archivo": "beats/beat_16.js", "duracionSeg": 7.5, "titulo": "LOS MÁS BRILLANTES" },
+    { "id": "beat_17", "archivo": "beats/beat_17.js", "duracionSeg": 7.0, "titulo": "SOLO SU NOMBRE" },
+    { "id": "beat_18", "archivo": "beats/beat_18.js", "duracionSeg": 7.5, "titulo": "SE DEMUESTRA" },
+    { "id": "beat_19", "archivo": "beats/beat_19.js", "duracionSeg": 7.0, "titulo": "HECHOS REALES" },
+    { "id": "beat_20", "archivo": "beats/beat_20.js", "duracionSeg": 7.0, "titulo": "SONRÍE EN SILENCIO" },
+    { "id": "beat_21", "archivo": "beats/beat_21.js", "duracionSeg": 8.5, "titulo": "¿RESPETO O EGO?" }
+  ]
+}

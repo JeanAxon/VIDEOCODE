@@ -1,0 +1,659 @@
+{
+  "voz": {
+    "motor": "qwen3tts",
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "velocidadVoz": 1.12,
+    "nivelarRitmoPorBeat": false,
+    "pausaEntreFrasesSeg": 0.06
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -6,
+    "duckingVozDb": -5.5,
+    "duckingPausaDb": 2.0,
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45,
+    "ducking": {
+      "threshold": 0.04,
+      "ratio": 3.8,
+      "attack": 15,
+      "release": 160
+    }
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "CUENTA CONGELADA",
+      "texto": "Una persona fallece y su cuenta bancaria queda congelada. El dinero está ahí, pero nadie puede tocarlo.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "hielo_crujir",
+          "enProgreso": 0.42,
+          "volumenDb": -6,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.94,
+          "volumenDb": -9,
+          "clase": "movimiento"
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "EL BANCO SABE ANTES",
+      "texto": "El banco se entera del fallecimiento antes que la familia, por acta de defunción o reporte oficial. En ese momento bloquea la cuenta.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "moneda_cae",
+          "enProgreso": 0.3,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.62,
+          "volumenDb": -6,
+          "clase": "ui"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.94,
+          "volumenDb": -9,
+          "clase": "movimiento"
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "POR QUÉ SE CONGELA",
+      "texto": "Se congela porque ninguna operación puede hacerse sin autorización de los herederos legales o del albacea. Ni tarjetas ni transferencias siguen activas.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.28,
+          "volumenDb": -8,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "puerta_boveda",
+          "enProgreso": 0.56,
+          "volumenDb": -6,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.95,
+          "volumenDb": -9,
+          "clase": "movimiento"
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "¿Y LOS HEREDEROS?",
+      "texto": "Los herederos no pueden simplemente ir al banco con su identificación y retirar el dinero. Pero tampoco se pierde: entonces se necesita un proceso legal formal.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "tecla_maquina",
+          "enProgreso": 0.24,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "sello_goma",
+          "enProgreso": 0.48,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.72,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.95,
+          "volumenDb": -9,
+          "clase": "movimiento"
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "SIN TESTAMENTO ES PEOR",
+      "texto": "Si no hay testamento, la herencia se tramita por sucesión legítima ante un juez o notario. Ese juicio puede tardar meses o varios años según cada caso.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "telefono_vibra",
+          "enProgreso": 0.22,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "pagina_voltea",
+          "enProgreso": 0.4,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "tictac_reloj",
+          "enProgreso": 0.58,
+          "volumenDb": -7,
+          "clase": "ui"
+        },
+        {
+          "nombre": "latido_grave",
+          "enProgreso": 0.76,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.95,
+          "volumenDb": -9,
+          "clase": "movimiento"
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "CON TESTAMENTO TAMBIÉN ESPERAS",
+      "texto": "Incluso con testamento, el banco no libera la cuenta solo con mostrarlo. Primero exige sucesión testamentaria, validación de herederos y el pago de impuestos correspondiente.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "tachon_marcador",
+          "enProgreso": 0.22,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "glitch_error",
+          "enProgreso": 0.42,
+          "volumenDb": -6,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.6,
+          "volumenDb": -8,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "succion_vacio",
+          "enProgreso": 0.78,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.95,
+          "volumenDb": -9,
+          "clase": "movimiento"
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "CUENTA CONJUNTA TRAMPA",
+      "texto": "Una cuenta conjunta no siempre te salva. Si la otra persona era solo firma autorizada y no cotitular, su acceso también se bloquea al morir el titular.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "sello_llenado",
+          "enProgreso": 0.22,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "tachon_marcador",
+          "enProgreso": 0.44,
+          "volumenDb": -7,
+          "clase": "ui"
+        },
+        {
+          "nombre": "puerta_golpe_cara",
+          "enProgreso": 0.62,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.78,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.95,
+          "volumenDb": -9,
+          "clase": "movimiento"
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "SEGURO DE VIDA ES LA SALIDA",
+      "texto": "El seguro de vida es la salida más rápida. Paga directo al beneficiario designado sin pasar por la sucesión bancaria del fallecido ni esperar un juicio.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "pluma_firma",
+          "enProgreso": 0.22,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "llave_abrir",
+          "enProgreso": 0.46,
+          "volumenDb": -6,
+          "clase": "ui"
+        },
+        {
+          "nombre": "moneda_cae",
+          "enProgreso": 0.64,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.8,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.95,
+          "volumenDb": -9,
+          "clase": "movimiento"
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "BENEFICIARIO OLVIDADO",
+      "texto": "Pero si el beneficiario del seguro está olvidado o desactualizado, entonces el dinero puede quedar trabado igual que la cuenta bancaria. Revisa tus pólizas cada año.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.22,
+          "volumenDb": -8,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enProgreso": 0.46,
+          "volumenDb": -6,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "latido_grave",
+          "enProgreso": 0.64,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "glitch_error",
+          "enProgreso": 0.8,
+          "volumenDb": -8,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.95,
+          "volumenDb": -9,
+          "clase": "movimiento"
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "PODER NOTARIAL",
+      "texto": "Un poder notarial también se cancela automáticamente al morir el otorgante. Muchas familias creen que sigue vigente, pero no sirve para retirar dinero después del fallecimiento.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.18,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "pluma_firma",
+          "enProgreso": 0.32,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "rasgado_ticket",
+          "enProgreso": 0.48,
+          "volumenDb": -6,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "tachon_marcador",
+          "enProgreso": 0.64,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "glitch_error",
+          "enProgreso": 0.8,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.95,
+          "volumenDb": -9,
+          "clase": "movimiento"
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "FIDEICOMISO O HERENCIA",
+      "texto": "Un fideicomiso o una cuenta con beneficiarios registrados evita que el dinero quede congelado tanto tiempo. Entonces tus seres queridos reciben liquidez sin tanta demora.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.18,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "sello_goma",
+          "enProgreso": 0.34,
+          "volumenDb": -6,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "llave_abrir",
+          "enProgreso": 0.5,
+          "volumenDb": -7,
+          "clase": "ui"
+        },
+        {
+          "nombre": "moneda_cae",
+          "enProgreso": 0.66,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.82,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.95,
+          "volumenDb": -9,
+          "clase": "movimiento"
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "PASOS INMEDIATOS",
+      "texto": "Si te pasa hoy, sigue tres pasos claros. Pide el acta de defunción, reúne la identificación de herederos y acércate al banco con abogado o notario.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "tecla_maquina",
+          "enProgreso": 0.18,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "sello_llenado",
+          "enProgreso": 0.34,
+          "volumenDb": -6,
+          "clase": "ui"
+        },
+        {
+          "nombre": "pagina_voltea",
+          "enProgreso": 0.5,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "solari_flip",
+          "enProgreso": 0.66,
+          "volumenDb": -7,
+          "clase": "ui"
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.82,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.95,
+          "volumenDb": -9,
+          "clase": "movimiento"
+        }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "¿QUÉ HARÍAS TÚ?",
+      "texto": "La ley protege el dinero, pero solo si dejas las llaves bien repartidas antes de irte. Dime ahora: ¿tú tienes testamento o seguro con beneficiario vigente?",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.18,
+          "volumenDb": -6,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "solari_flip",
+          "enProgreso": 0.34,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "latido_grave",
+          "enProgreso": 0.5,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "tictac_reloj",
+          "enProgreso": 0.66,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.82,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.95,
+          "volumenDb": -9,
+          "clase": "movimiento"
+        }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "COMPÁRTELO",
+      "texto": "Pausa un segundo. Si este video te sirvió, compártelo con alguien que tenga cuenta bancaria y familia, y cuéntame en comentarios si ya revisaste tus beneficiarios.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "disco_drop",
+          "enProgreso": 0.24,
+          "volumenDb": -6,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "confeti_pop",
+          "enProgreso": 0.48,
+          "volumenDb": -7,
+          "clase": "ui"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.68,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.82,
+          "volumenDb": -8,
+          "clase": "ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "CIERRE Y LOOP",
+      "texto": "Ya puedes revisar tu banco, tu seguro y tu testamento antes de que sea tarde. Recuerda que este contenido es educativo y no constituye asesoría legal.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.35,
+          "volumenDb": -9,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "cierre_feliz",
+          "enProgreso": 0.68,
+          "volumenDb": -7,
+          "clase": "ui"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "version": 1,
+  "enrutamientoPorTarea": {
+    "editar_beat_3d": {
+      "etiqueta": "Editar beat 3D",
+      "preferido": "opencode_big_pickle",
+      "respaldos": ["opencode_flint", "opencode_deepseek", "opencode_nemotron_vl", "modo_portapapeles"]
+    },
+    "revisar_visual": {
+      "etiqueta": "Revisión visual (VL)",
+      "preferido": "opencode_nemotron_vl",
+      "respaldos": ["opencode_big_pickle", "opencode_flint", "modo_portapapeles"]
+    },
+    "editar_guion": {
+      "etiqueta": "Ajustar guion/SFX",
+      "preferido": "opencode_big_pickle",
+      "respaldos": ["opencode_flint", "opencode_deepseek", "opencode_nemotron_vl", "modo_portapapeles"]
+    },
+    "corregir_error_runtime": {
+      "etiqueta": "Corregir error runtime",
+      "preferido": "opencode_big_pickle",
+      "respaldos": ["opencode_flint", "opencode_deepseek", "opencode_nemotron_vl", "modo_portapapeles"]
+    },
+    "editar_guion_general": {
+      "etiqueta": "Editar guion general",
+      "preferido": "opencode_big_pickle",
+      "respaldos": ["opencode_flint", "opencode_deepseek", "opencode_nemotron_vl", "modo_portapapeles"]
+    },
+    "editar_visual_general": {
+      "etiqueta": "Editar visual general",
+      "preferido": "opencode_big_pickle",
+      "respaldos": ["opencode_flint", "opencode_nemotron_vl", "opencode_deepseek", "modo_portapapeles"]
+    },
+    "corregir_qa": {
+      "etiqueta": "Corregir fallos QA",
+      "preferido": "opencode_seaglass",
+      "respaldos": ["opencode_beam", "opencode_big_pickle", "opencode_flint", "modo_portapapeles"]
+    },
+    "generar_guion_y_beats": {
+      "etiqueta": "Generar guion y beats",
+      "preferido": "opencode_seaglass",
+      "respaldos": ["opencode_beam", "opencode_big_pickle", "opencode_flint", "modo_portapapeles"]
+    }
+  },
+  "agentes": [
+    {
+      "id": "opencode_big_pickle",
+      "nombre": "OpenCode · Big Pickle (Gratis)",
+      "adaptador": "cli",
+      "comando": "opencode",
+      "modelo": "opencode/big-pickle",
+      "argumentos": [
+        "run",
+        "--standalone",
+        "--auto",
+        "--archived",
+        "--model",
+        "opencode/big-pickle",
+        "--file",
+        "{archivo_prompt}",
+        "Lee y aplica exactamente las instrucciones del archivo adjunto dentro del proyecto {id_proyecto}."
+      ],
+      "soportaImagenes": false,
+      "habilitado": true
+    },
+    {
+      "id": "opencode_deepseek",
+      "nombre": "OpenCode · DeepSeek v4.1 Flash (Gratis)",
+      "adaptador": "cli",
+      "comando": "opencode",
+      "modelo": "opencode/deepseek-v4.1-flash-free",
+      "argumentos": [
+        "run",
+        "--standalone",
+        "--auto",
+        "--archived",
+        "--model",
+        "opencode/deepseek-v4.1-flash-free",
+        "--file",
+        "{archivo_prompt}",
+        "Lee y aplica exactamente las instrucciones del archivo adjunto dentro del proyecto {id_proyecto}."
+      ],
+      "soportaImagenes": false,
+      "habilitado": true
+    },
+    {
+      "id": "opencode_nemotron_vl",
+      "nombre": "OpenCode · Nemotron 3.5 Super VL (Gratis)",
+      "adaptador": "cli",
+      "comando": "opencode",
+      "modelo": "opencode/nemotron-3.5-super-vl-free",
+      "argumentos": [
+        "run",
+        "--standalone",
+        "--auto",
+        "--archived",
+        "--model",
+        "opencode/nemotron-3.5-super-vl-free",
+        "--file",
+        "{archivo_prompt}",
+        "--file",
+        "{archivo_imagen}",
+        "Lee y aplica exactamente las instrucciones del archivo adjunto dentro del proyecto {id_proyecto}."
+      ],
+      "soportaImagenes": true,
+      "habilitado": true
+    },
+    {
+      "id": "opencode_flint",
+      "nombre": "OpenCode · Flint 40B (Gratis)",
+      "adaptador": "cli",
+      "comando": "opencode",
+      "modelo": "opencode/flint-40b-free",
+      "argumentos": [
+        "run",
+        "--standalone",
+        "--auto",
+        "--archived",
+        "--model",
+        "opencode/flint-40b-free",
+        "--file",
+        "{archivo_prompt}",
+        "Lee y aplica exactamente las instrucciones del archivo adjunto dentro del proyecto {id_proyecto}."
+      ],
+      "soportaImagenes": false,
+      "habilitado": true
+    },
+    {
+      "id": "opencode_seaglass",
+      "nombre": "OpenCode · Seaglass Alpha (Gratis)",
+      "adaptador": "cli",
+      "comando": "opencode",
+      "modelo": "opencode/seaglass-alpha-free",
+      "argumentos": [
+        "run",
+        "--standalone",
+        "--auto",
+        "--archived",
+        "--model",
+        "opencode/seaglass-alpha-free",
+        "--file",
+        "{archivo_prompt}",
+        "Lee y aplica exactamente las instrucciones del archivo adjunto dentro del proyecto {id_proyecto}."
+      ],
+      "soportaImagenes": false,
+      "habilitado": true
+    },
+    {
+      "id": "opencode_beam",
+      "nombre": "OpenCode · Beam (Gratis)",
+      "adaptador": "cli",
+      "comando": "opencode",
+      "modelo": "opencode/beam-free",
+      "argumentos": [
+        "run",
+        "--standalone",
+        "--auto",
+        "--archived",
+        "--model",
+        "opencode/beam-free",
+        "--file",
+        "{archivo_prompt}",
+        "Lee y aplica exactamente las instrucciones del archivo adjunto dentro del proyecto {id_proyecto}."
+      ],
+      "soportaImagenes": false,
+      "habilitado": true
+    },
+    {
+      "id": "agentmesh_cli",
+      "nombre": "AgentMesh CLI (plantilla)",
+      "adaptador": "cli",
+      "comando": "agentmesh",
+      "modelo": "",
+      "argumentos": [
+        "run",
+        "--prompt-file",
+        "{archivo_prompt}"
+      ],
+      "soportaImagenes": false,
+      "habilitado": false
+    },
+    {
+      "id": "api_local_openai",
+      "nombre": "API Local OpenAI (RTX 3050 / Ollama)",
+      "adaptador": "api_openai",
+      "urlBase": "http://127.0.0.1:11434/v1",
+      "modelo": "",
+      "claveEnv": "OPENAI_API_KEY",
+      "soportaImagenes": false,
+      "habilitado": false
+    },
+    {
+      "id": "modo_portapapeles",
+      "nombre": "Modo Portapapeles (respaldo universal)",
+      "adaptador": "portapapeles",
+      "soportaImagenes": true,
+      "habilitado": true
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+ "theme": null,
+ "format": "wav",
+ "formats": [
+  "wav"
+ ],
+ "sounds": [
+  {
+   "name": "buzon_cierre",
+   "file": "buzon_cierre.wav",
+   "files": [
+    "buzon_cierre.wav"
+   ],
+   "sound": "boom/wide",
+   "dur_s": 4.62,
+   "lufs_max": -16.4,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 2,
+    "of": 3,
+    "recording": "recording 2 of 3"
+   }
+  },
+  {
+   "name": "sobre_ranura",
+   "file": "sobre_ranura.wav",
+   "files": [
+    "sobre_ranura.wav"
+   ],
+   "sound": "paper/card",
+   "dur_s": 0.359,
+   "lufs_max": -17.4,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "llave_cerradura",
+   "file": "llave_cerradura.wav",
+   "files": [
+    "llave_cerradura.wav"
+   ],
+   "sound": "lock/key",
+   "dur_s": 0.741,
+   "lufs_max": -15.6,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 2,
+    "recording": "recording 1 of 2"
+   }
+  },
+  {
+   "name": "doble_cerrojo",
+   "file": "doble_cerrojo.wav",
+   "files": [
+    "doble_cerrojo.wav"
+   ],
+   "sound": "lock/key",
+   "dur_s": 1.05,
+   "lufs_max": -17.9,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 2,
+    "of": 2,
+    "recording": "recording 2 of 2"
+   }
+  },
+  {
+   "name": "app_envio",
+   "file": "app_envio.wav",
+   "files": [
+    "app_envio.wav"
+   ],
+   "sound": "send/swoosh",
+   "dur_s": 0.339,
+   "lufs_max": -21.5,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "app_error",
+   "file": "app_error.wav",
+   "files": [
+    "app_error.wav"
+   ],
+   "sound": "error/knock",
+   "dur_s": 0.572,
+   "lufs_max": -18.3,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "sello_oficina",
+   "file": "sello_oficina.wav",
+   "files": [
+    "sello_oficina.wav"
+   ],
+   "sound": "stamp/press",
+   "dur_s": 0.358,
+   "lufs_max": -22.0,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "camara_evidencia",
+   "file": "camara_evidencia.wav",
+   "files": [
+    "camara_evidencia.wav"
+   ],
+   "sound": "camera/shutter",
+   "dur_s": 0.39,
+   "lufs_max": -15.0,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 3,
+    "of": 5,
+    "recording": "recording 3 of 5"
+   }
+  },
+  {
+   "name": "qr_verificado",
+   "file": "qr_verificado.wav",
+   "files": [
+    "qr_verificado.wav"
+   ],
+   "sound": "success/shutter",
+   "dur_s": 0.377,
+   "lufs_max": -15.2,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "moneda_prueba",
+   "file": "moneda_prueba.wav",
+   "files": [
+    "moneda_prueba.wav"
+   ],
+   "sound": "coin/drop",
+   "dur_s": 0.963,
+   "lufs_max": -14.0,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "palanca_oxidada",
+   "file": "palanca_oxidada.wav",
+   "files": [
+    "palanca_oxidada.wav"
+   ],
+   "sound": "toggle/key_down",
+   "dur_s": 0.231,
+   "lufs_max": -18.9,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "papel_recibos",
+   "file": "papel_recibos.wav",
+   "files": [
+    "papel_recibos.wav"
+   ],
+   "sound": "paper/ball",
+   "dur_s": 1.89,
+   "lufs_max": -16.0,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 1,
+    "recording": "recording 1 of 1"
+   }
+  }
+ ]
+}

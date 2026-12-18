@@ -1,0 +1,348 @@
+<template>
+  <link rel="stylesheet" href="utileria/estilos_base.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    #b02-escena {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    #b02-camara {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      padding: 16px 16px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 14px;
+    }
+
+    .b02-titular {
+      font-family: var(--fuente-titular);
+      font-weight: 900;
+      font-size: 44px;
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      color: #F8FAFC;
+      text-transform: uppercase;
+      text-align: center;
+      text-shadow: 0 4px 14px rgba(2, 6, 23, 0.9);
+    }
+
+    .b02-escenario {
+      position: relative;
+      width: 528px;
+      height: 350px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2.5px solid rgba(239, 68, 68, 0.55);
+      box-shadow: 0 18px 36px rgba(2, 6, 23, 0.75);
+      background: #0B1120;
+    }
+
+    .b02-ciudad {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .b02-ciudad svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .b02-resplandor-patrulla {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .b02-rotulo-asaltos {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: rgba(127, 29, 29, 0.95);
+      border: 2.5px solid #EF4444;
+      color: #F8FAFC;
+      font-family: var(--fuente-titular);
+      font-weight: 900;
+      font-size: 28px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      z-index: 6;
+    }
+
+    .b02-caminante {
+      position: absolute;
+      left: 32px;
+      bottom: 38px;
+      width: 102px;
+      height: 153px;
+      z-index: 5;
+    }
+
+    .b02-signo-miedo {
+      position: absolute;
+      left: 112px;
+      bottom: 178px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: #FACC15;
+      color: #0F172A;
+      font-family: var(--fuente-titular);
+      font-weight: 900;
+      font-size: 26px;
+      z-index: 6;
+    }
+
+    /* Local comercial con persiana enrollable bajo el letrero */
+    .b02-local {
+      position: absolute;
+      right: 16px;
+      bottom: 62px;
+      width: 184px;
+      height: 176px;
+      border-radius: 10px 10px 0 0;
+      background: #1E293B;
+      border: 3px solid #475569;
+      overflow: hidden;
+      z-index: 4;
+    }
+
+    .b02-escaparate {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      top: 42px;
+      bottom: 0;
+      background: rgba(250, 204, 21, 0.22);
+      border: 2px solid #FACC15;
+      border-bottom: none;
+    }
+
+    .b02-letrero-local {
+      position: absolute;
+      top: 4px;
+      left: 10px;
+      right: 10px;
+      height: 30px;
+      text-align: center;
+      font-family: var(--fuente-mono);
+      font-weight: 800;
+      font-size: 24px;
+      line-height: 30px;
+      color: #FACC15;
+      text-transform: uppercase;
+    }
+
+    .b02-persiana {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 38px;
+      bottom: 0;
+      background: repeating-linear-gradient(
+        180deg,
+        #334155 0px,
+        #334155 12px,
+        #1E293B 12px,
+        #1E293B 16px
+      );
+      border-bottom: 6px solid #EF4444;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      z-index: 7;
+    }
+
+    .b02-candado {
+      width: 56px;
+      height: 56px;
+    }
+
+    .b02-rotulo-vacuna {
+      padding: 4px 12px;
+      border-radius: 8px;
+      background: #EF4444;
+      color: #F8FAFC;
+      font-family: var(--fuente-titular);
+      font-weight: 900;
+      font-size: 28px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* Cierre: Sello TIERRA DE NADIE */
+    .b02-cierre {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding-top: 4px;
+    }
+
+    .b02-sello-tierra {
+      font-size: 40px;
+      padding: 14px 32px;
+      border-width: 5px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="beat_02" data-width="720" data-height="1280">
+    <div class="fondo-tema tema-crisis"></div>
+    <div class="vineta"></div>
+
+    <div class="zona-segura-v2">
+      <div id="b02-escena" class="clip" data-start="0" data-duration="8.800000">
+        <div id="b02-camara">
+          <h1 class="b02-titular">MIEDO EN LA CALLE</h1>
+
+          <div class="b02-escenario">
+            <div id="b02-ciudad" class="b02-ciudad"></div>
+            <div id="b02-resplandor-rojo" class="b02-resplandor-patrulla" style="background: radial-gradient(circle at 26% 30%, rgba(239,68,68,0.34), transparent 52%);"></div>
+            <div id="b02-resplandor-azul" class="b02-resplandor-patrulla" style="background: radial-gradient(circle at 36% 30%, rgba(56,189,248,0.32), transparent 52%);"></div>
+
+            <div id="b02-asaltos" class="b02-rotulo-asaltos">ASALTOS</div>
+
+            <div id="b02-caminante" class="b02-caminante"></div>
+            <div id="b02-miedo" class="b02-signo-miedo">¡!</div>
+
+            <div class="b02-local">
+              <div class="b02-letrero-local">LOCAL</div>
+              <div class="b02-escaparate"></div>
+              <div id="b02-persiana" class="b02-persiana">
+                <div id="b02-candado" class="b02-candado"></div>
+                <div class="b02-rotulo-vacuna">VACUNA</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="b02-cierre">
+            <div id="b02-sello" class="sello-impacto b02-sello-tierra">TIERRA DE NADIE</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="b02-subtitulos" class="zona-subtitulos clip" data-start="0" data-duration="8.800000"></div>
+  </div>
+
+  <script src="utileria/anclas.js"></script>
+  <script src="utileria/personajes.js"></script>
+  <script src="utileria/escenas.js"></script>
+  <script src="utileria/componentes.js"></script>
+  <script>
+    (function () {
+      const U = window.UtilEditorial;
+      const P = window.PERSONAJES;
+      const E = window.ESCENAS;
+      const ancla = (window.ANCLAS && window.ANCLAS['beat_02']) || {};
+      const D = ancla.duracion || U.obtenerDuracionBeat('beat_02', 8.8);
+      const tClick = (ancla.sfx && ancla.sfx[0] && ancla.sfx[0].t) || 0.06;
+      const tAlerta = (ancla.sfx && ancla.sfx[1] && ancla.sfx[1].t) || 2.6;
+
+      document.getElementById('b02-ciudad').innerHTML = E.ciudadNocturna();
+      document.getElementById('b02-caminante').innerHTML = P.ciudadano('#38BDF8');
+      document.getElementById('b02-candado').innerHTML = U.ICONOS_SVG.candado('#FACC15');
+
+      // Estado inicial explícito inmediato (persiana recogida, sello listo para impactar)
+      gsap.set('#b02-persiana', { scaleY: 0, opacity: 0, transformOrigin: 'top center' });
+      gsap.set('#b02-sello', { opacity: 0, scale: 1.5, rotation: -6 });
+
+      const tl = gsap.timeline({ paused: true });
+
+      U.subtitulos(tl, '#b02-subtitulos', 'beat_02');
+      U.transicionEntrada(tl, '#b02-escena', 'deslizar-izq', 0);
+
+      // Luces de patrulla rojo/azul alternando determinísticamente durante todo el beat
+      const luzRoja = '#b02-ciudad .luces circle:first-child';
+      const luzAzul = '#b02-ciudad .luces circle:last-child';
+      const pasoLuz = 0.28;
+      const ciclos = Math.floor((D - 0.45) / pasoLuz);
+      for (let i = 0; i < ciclos; i++) {
+        const esRojo = i % 2 === 0;
+        const t = i * pasoLuz;
+        tl.to(luzRoja, { opacity: esRojo ? 1 : 0.15, duration: 0.08, ease: 'none' }, t);
+        tl.to(luzAzul, { opacity: esRojo ? 0.15 : 1, duration: 0.08, ease: 'none' }, t);
+        tl.to('#b02-resplandor-rojo', { opacity: esRojo ? 1 : 0.1, duration: 0.14, ease: 'sine.inOut' }, t);
+        tl.to('#b02-resplandor-azul', { opacity: esRojo ? 0.1 : 1, duration: 0.14, ease: 'sine.inOut' }, t);
+      }
+
+      // Pop del rótulo ASALTOS anclado al primer SFX (click_ui)
+      tl.fromTo(
+        '#b02-asaltos',
+        { scale: 0.85 },
+        { scale: 1.06, duration: 0.16, ease: 'back.out(1.7)' },
+        tClick
+      );
+      tl.to('#b02-asaltos', { scale: 1, duration: 0.16, ease: 'power2.out' }, tClick + 0.16);
+
+      // Ciudadano caminando nervioso por la calle (movimiento continuo)
+      tl.fromTo(
+        '#b02-caminante',
+        { x: 0 },
+        { x: 165, duration: D - 0.6, ease: 'none' },
+        0
+      );
+      tl.fromTo(
+        '#b02-miedo',
+        { x: 0, y: 0 },
+        { x: 165, y: -6, duration: D - 0.6, ease: 'none' },
+        0
+      );
+      // Pasos de caminata (bobbing rítmico)
+      const pasos = Math.floor((D - 0.6) / 0.35);
+      for (let p = 0; p < pasos; p++) {
+        tl.to(
+          '#b02-caminante',
+          { y: p % 2 === 0 ? -7 : 0, rotation: p % 2 === 0 ? -3 : 3, duration: 0.17, ease: 'sine.inOut' },
+          p * 0.35
+        );
+      }
+
+      // En ~2.6s (SFX alerta_ping): baja persiana con candado y rótulo "VACUNA"
+      U.golpe(tl, '#b02-camara', tAlerta, 10);
+      tl.to(
+        '#b02-persiana',
+        { scaleY: 1, opacity: 1, duration: 0.42, ease: 'bounce.out' },
+        tAlerta
+      );
+      tl.fromTo(
+        '#b02-candado',
+        { scale: 0.5 },
+        { scale: 1.08, duration: 0.25, ease: 'back.out(1.8)' },
+        tAlerta + 0.28
+      );
+      tl.to('#b02-candado', { scale: 1, duration: 0.15 }, tAlerta + 0.53);
+
+      // Cierre: sello "TIERRA DE NADIE" alineado con "tierra de nadie" (~6.4s)
+      const tSello = Math.min(D - 1.6, 6.2);
+      tl.to(
+        '#b02-sello',
+        { opacity: 1, scale: 1, rotation: -2, duration: 0.36, ease: 'back.out(1.7)' },
+        tSello
+      );
+      U.golpe(tl, '#b02-camara', tSello + 0.18, 9);
+
+      U.empujeCamara(tl, '#b02-camara', 0, D - 0.32, 1.0, 1.05, '50% 50%');
+      U.transicionSalida(tl, '#b02-escena', 'barrido-color', D - 0.30);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['beat_02'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,16 @@
+{
+  "version": "2.0",
+  "perfil": "narrador_en",
+  "idioma": "en",
+  "origen": "referencias/The Second Punic War - OverSimplified (Part 2) [Q-nWA0WeF98].mp4 (00:02:41.85 - 00:02:53.20, vocals separados con Demucs htdemucs)",
+  "frecuencia_salida": 24000,
+  "canales": 1,
+  "duracion_segundos": 11.35,
+  "nivel_voz_db": -18.5,
+  "nivel_ruido_db": -60.4,
+  "snr_db": 41.9,
+  "pico_db": -3.7,
+  "saturacion_pct": 0.0,
+  "lufs_objetivo": -20.0,
+  "texto_referencia": "In the chaos, Scipio was wounded. Thankfully, according to some ancient writers, his handsome 17-year-old son, Scipio the Younger, saw his father fall."
+}

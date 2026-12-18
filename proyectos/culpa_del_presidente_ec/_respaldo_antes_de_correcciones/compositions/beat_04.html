@@ -1,0 +1,109 @@
+<template>
+  <link rel="stylesheet" href="utileria/estilos_base.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+
+    .b4-escena {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .b4-lista-tarjetas {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .b4-tarjeta {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 20px 22px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="beat_04" data-width="720" data-height="1280">
+    <div id="b4-fondo" class="fondo-editorial clip" data-start="0" data-duration="7.0"></div>
+
+    <div class="zona-segura">
+      <div id="b4-escena" class="b4-escena clip" data-start="0" data-duration="7.0">
+        <div id="b4-badge" class="insignia-numero rojo">SERVICIOS BÁSICOS</div>
+
+        <div class="b4-lista-tarjetas">
+          <div id="b4-tarjeta-1" class="tarjeta-expediente alerta b4-tarjeta">
+            <div id="b4-ico-1" class="icono-svg-grande"></div>
+            <div>
+              <div class="titular-tarjeta" style="font-size: 29px;">VÍAS DESTRUIDAS</div>
+              <div class="subtexto-tarjeta" style="font-size: 21px; color: #FCA5A5;">CALLES LLENAS DE HUECOS</div>
+            </div>
+          </div>
+
+          <div id="b4-tarjeta-2" class="tarjeta-expediente alerta b4-tarjeta">
+            <div id="b4-ico-2" class="icono-svg-grande"></div>
+            <div>
+              <div class="titular-tarjeta" style="font-size: 29px;">SIN AGUA</div>
+              <div class="subtexto-tarjeta" style="font-size: 21px; color: #FCA5A5;">CORTES SIN AVISO</div>
+            </div>
+          </div>
+
+          <div id="b4-tarjeta-3" class="tarjeta-expediente ecuador b4-tarjeta">
+            <div id="b4-ico-3" class="icono-svg-grande"></div>
+            <div>
+              <div class="titular-tarjeta" style="font-size: 29px;">TRÁMITES ETERNOS</div>
+              <div class="subtexto-tarjeta" style="font-size: 21px; color: #FDE047;">SERVICIO QUE CASTIGA</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="utileria/componentes.js"></script>
+  <script>
+    (function () {
+      const U = window.UtilEditorial;
+      const D = U.obtenerDuracionBeat('beat_04', 7.0);
+      const tl = gsap.timeline({ paused: true });
+
+      document.getElementById('b4-ico-1').innerHTML = U.ICONOS_SVG.carretera('#EF4444');
+      document.getElementById('b4-ico-2').innerHTML = U.ICONOS_SVG.gota_tachada('#EF4444');
+      document.getElementById('b4-ico-3').innerHTML = U.ICONOS_SVG.reloj('#FACC15');
+
+      U.animarFondoEditorial(tl, '#b4-fondo', D);
+
+      // 0.00 - 0.18*D: Entrada desde abajo con stagger de 0.22s
+      tl.fromTo(
+        '#b4-badge',
+        { opacity: 0, y: -22, scale: 0.9 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: 'power3.out' },
+        0
+      );
+
+      const tarjetas = ['#b4-tarjeta-1', '#b4-tarjeta-2', '#b4-tarjeta-3'];
+      tarjetas.forEach((sel, idx) => {
+        U.animarEntradaTarjeta(tl, sel, 0.12 + idx * 0.22, 0.44, 52);
+      });
+
+      // 0.18*D - 0.85*D: Flotación activa alternada
+      U.animarVidaActiva(tl, '#b4-tarjeta-1', D * 0.20, D * 0.85, 4);
+      U.animarVidaActiva(tl, '#b4-tarjeta-2', D * 0.24, D * 0.85, -4);
+      U.animarVidaActiva(tl, '#b4-tarjeta-3', D * 0.28, D * 0.85, 4);
+
+      // 0.85*D - 1.00*D: Salida limpia
+      U.animarSalidaLimpia(tl, '#b4-escena', D * 0.85, D * 0.14, -24);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['beat_04'] = tl;
+    })();
+  </script>
+</template>

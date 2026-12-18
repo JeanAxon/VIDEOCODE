@@ -1,0 +1,177 @@
+{
+  "generadoEn": "2026-12-02T01:55:46.117Z",
+  "archivo": "C:\\Users\\Jean\\Desktop\\VIDEOCODE\\salida\\dinero_banco_fallecido\\mezcla_pro.wav",
+  "sha256": "14eba8c061c0a49aec0ec39c1b2d2c5bf33d470710c701a340e89c1242366e67",
+  "eventosMezclados": 210,
+  "medicion": {
+    "lufs": -14.2,
+    "lra": 2,
+    "truePeak": -1.8
+  },
+  "margenVozSobreFondoDb": 14.9,
+  "correlacionFase": 0.997,
+  "beats": [
+    {
+      "id": "beat_01",
+      "inicioSeg": 0,
+      "duracionSeg": 4.7,
+      "sfxCount": 5
+    },
+    {
+      "id": "beat_02",
+      "inicioSeg": 4.7,
+      "duracionSeg": 7.2,
+      "sfxCount": 5
+    },
+    {
+      "id": "beat_03",
+      "inicioSeg": 11.9,
+      "duracionSeg": 7.533333,
+      "sfxCount": 7
+    },
+    {
+      "id": "beat_04",
+      "inicioSeg": 19.433333,
+      "duracionSeg": 6.566667,
+      "sfxCount": 6
+    },
+    {
+      "id": "beat_05",
+      "inicioSeg": 26,
+      "duracionSeg": 6.666667,
+      "sfxCount": 6
+    },
+    {
+      "id": "beat_06",
+      "inicioSeg": 32.666667,
+      "duracionSeg": 7.466667,
+      "sfxCount": 6
+    },
+    {
+      "id": "beat_07",
+      "inicioSeg": 40.133333,
+      "duracionSeg": 7.2,
+      "sfxCount": 7
+    },
+    {
+      "id": "beat_08",
+      "inicioSeg": 47.333333,
+      "duracionSeg": 8.966667,
+      "sfxCount": 6
+    },
+    {
+      "id": "beat_09",
+      "inicioSeg": 56.3,
+      "duracionSeg": 7.866667,
+      "sfxCount": 8
+    },
+    {
+      "id": "beat_10",
+      "inicioSeg": 64.166667,
+      "duracionSeg": 7.866667,
+      "sfxCount": 8
+    },
+    {
+      "id": "beat_11",
+      "inicioSeg": 72.033333,
+      "duracionSeg": 6,
+      "sfxCount": 8
+    },
+    {
+      "id": "beat_12",
+      "inicioSeg": 78.033333,
+      "duracionSeg": 6,
+      "sfxCount": 8
+    },
+    {
+      "id": "beat_13",
+      "inicioSeg": 84.033333,
+      "duracionSeg": 7.633333,
+      "sfxCount": 9
+    },
+    {
+      "id": "beat_14",
+      "inicioSeg": 91.666667,
+      "duracionSeg": 4.266667,
+      "sfxCount": 9
+    },
+    {
+      "id": "beat_15",
+      "inicioSeg": 95.933333,
+      "duracionSeg": 5.866667,
+      "sfxCount": 9
+    },
+    {
+      "id": "beat_16",
+      "inicioSeg": 101.8,
+      "duracionSeg": 7.533333,
+      "sfxCount": 11
+    },
+    {
+      "id": "beat_17",
+      "inicioSeg": 109.333333,
+      "duracionSeg": 6.833333,
+      "sfxCount": 9
+    },
+    {
+      "id": "beat_18",
+      "inicioSeg": 116.166667,
+      "duracionSeg": 6.666667,
+      "sfxCount": 9
+    },
+    {
+      "id": "beat_19",
+      "inicioSeg": 122.833333,
+      "duracionSeg": 7.866667,
+      "sfxCount": 9
+    },
+    {
+      "id": "beat_20",
+      "inicioSeg": 130.7,
+      "duracionSeg": 8.566667,
+      "sfxCount": 9
+    },
+    {
+      "id": "beat_21",
+      "inicioSeg": 139.266667,
+      "duracionSeg": 8.1,
+      "sfxCount": 9
+    },
+    {
+      "id": "beat_22",
+      "inicioSeg": 147.366667,
+      "duracionSeg": 7.7,
+      "sfxCount": 8
+    },
+    {
+      "id": "beat_23",
+      "inicioSeg": 155.066667,
+      "duracionSeg": 6.5,
+      "sfxCount": 9
+    },
+    {
+      "id": "beat_24",
+      "inicioSeg": 161.566667,
+      "duracionSeg": 9.3,
+      "sfxCount": 8
+    },
+    {
+      "id": "beat_25",
+      "inicioSeg": 170.866667,
+      "duracionSeg": 7.533333,
+      "sfxCount": 6
+    },
+    {
+      "id": "beat_26",
+      "inicioSeg": 178.4,
+      "duracionSeg": 7.366667,
+      "sfxCount": 5
+    },
+    {
+      "id": "beat_27",
+      "inicioSeg": 185.766667,
+      "duracionSeg": 7.766667,
+      "sfxCount": 5
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "_pruebas/escritorio_fiesta",
+  "titulo": "Escritorio Fiesta",
+  "descripcion": "Armado y pintura de un escritorio elegante que termina en una fiesta con bola disco.",
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "duracionSeg": 24,
+  "estado": "preview",
+  "beats": [
+    {
+      "id": "beat_01",
+      "archivo": "beats/beat_01.js",
+      "duracionSeg": 4.0,
+      "titulo": "UN ESCRITORIO ELEGANTE"
+    },
+    {
+      "id": "beat_02",
+      "archivo": "beats/beat_02.js",
+      "duracionSeg": 4.0,
+      "titulo": "ENSAMBLAJE PERFECTO"
+    },
+    {
+      "id": "beat_03",
+      "archivo": "beats/beat_03.js",
+      "duracionSeg": 4.0,
+      "titulo": "UNA CAPA DE PINTURA"
+    },
+    {
+      "id": "beat_04",
+      "archivo": "beats/beat_04.js",
+      "duracionSeg": 4.0,
+      "titulo": "FALTA UN DETALLE"
+    },
+    {
+      "id": "beat_05",
+      "archivo": "beats/beat_05.js",
+      "duracionSeg": 4.0,
+      "titulo": "MODO FIESTA"
+    },
+    {
+      "id": "beat_06",
+      "archivo": "beats/beat_06.js",
+      "duracionSeg": 4.0,
+      "titulo": "ESCRITORIO APROBADO"
+    }
+  ]
+}

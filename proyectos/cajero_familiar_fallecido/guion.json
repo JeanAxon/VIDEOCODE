@@ -1,0 +1,844 @@
+{
+  "perfil": "stupy_doo",
+  "estilo": "papel2d",
+  "voz": {
+    "motor": "qwen3tts",
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "velocidadVoz": 1.12,
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.03,
+      "ratio": 4.8,
+      "attack": 15,
+      "release": 240
+    },
+    "fadeInSeg": 0.35,
+    "fadeOutSeg": 0.65
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "¿SACAR SU DINERO?",
+      "texto": "Si sacas cinco mil dólares con la tarjeta de tu familiar recién fallecido, el cajero entrega el dinero, pero entonces activas una bomba legal.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "banco_cc0/click_suave_01",
+          "enProgreso": 0.22,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "moneda_cae",
+          "enProgreso": 0.44,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enProgreso": 0.81,
+          "volumenDb": -7,
+          "clase": "bomba"
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "EL GRAN MITO",
+      "texto": "Mucha gente cree que si nadie avisa al banco, el sistema jamás se entera y ese efectivo sirve sin problema para pagar el funeral rápido.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/pop_entrada_01",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "banco_cc0/whoosh_aire_01",
+          "enProgreso": 0.34,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "banco_cc0/papel_01",
+          "enProgreso": 0.77,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "EL CAJERO NO SABE",
+      "texto": "Y en parte tienen razón, porque el banco no tiene espías vigilando hospitales, pero esa falsa calma es exactamente lo que te deja expuesto.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/ui_abrir_01",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "sello_goma",
+          "enProgreso": 0.22,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "rasgado_ticket",
+          "enProgreso": 0.64,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "banco_cc0/interruptor_01",
+          "enProgreso": 0.89,
+          "volumenDb": -8,
+          "clase": "ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "EL RETIRO FÁCIL",
+      "texto": "Tú llegas al cajero automático con el plástico y la clave anotada, sacas los billetes en treinta segundos y crees que resolviste toda la emergencia.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/pop_01",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "encaje_pvc",
+          "enProgreso": 0.18,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "banco_cc0/tick_cuenta_01",
+          "enProgreso": 0.62,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "banco_cc0/ui_confirmar_01",
+          "enProgreso": 0.87,
+          "volumenDb": -8,
+          "clase": "ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "EL RELOJ YA CORRE",
+      "texto": "Entonces la máquina graba tu rostro en cámara frontal, sella el minuto exacto de la operación y crea una huella imposible de borrar después.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.16,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "banco_cc0/obturador_01",
+          "enProgreso": 0.44,
+          "volumenDb": -7,
+          "clase": "ui"
+        },
+        {
+          "nombre": "tecla_maquina",
+          "enProgreso": 0.75,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.9,
+          "volumenDb": -7,
+          "clase": "impacto"
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "¿QUIÉN DA EL AVISO?",
+      "texto": "Seguro te preguntas quién le lleva el chisme al banco si toda tu familia guarda silencio absoluto; existen tres alertas que delatan el fallecimiento.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/pop_entrada_01",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.21,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "solari_flip",
+          "enProgreso": 0.52,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "banco_cc0/pop_01",
+          "enProgreso": 0.68,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.89,
+          "volumenDb": -8,
+          "clase": "bomba"
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "ALERTA 1: REGISTRO",
+      "texto": "La primera ocurre cuando el Registro Civil emite el acta de defunción y cruza datos automáticos con seguridad social, pensiones y bases fiscales oficiales.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/ui_abrir_01",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "pagina_voltea",
+          "enProgreso": 0.16,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "sello_goma",
+          "enProgreso": 0.48,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "banco_cc0/whoosh_corto_01",
+          "enProgreso": 0.65,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.91,
+          "volumenDb": -9,
+          "clase": "ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "ALERTA 2: SEGUROS",
+      "texto": "La segunda se dispara apenas alguien reclama un seguro de vida, cancela una deuda pendiente o solicita bloquear tarjetas para frenar cobros mensuales.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/ui_activar_01",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "banco_cc0/papel_01",
+          "enProgreso": 0.24,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "rasgado_ticket",
+          "enProgreso": 0.51,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.78,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "banco_cc0/impacto_madera_01",
+          "enProgreso": 0.91,
+          "volumenDb": -7,
+          "clase": "impacto"
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "ALERTA 3: LA FAMILIA",
+      "texto": "Pero la más frecuente nace dentro de tu propia familia, cuando otro heredero revisa los estados de cuenta y descubre que faltan miles de dólares.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/pop_01",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.18,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "tachon_marcador",
+          "enProgreso": 0.53,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "babilonia_vidrio_roto",
+          "enProgreso": 0.79,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "latido_grave",
+          "enProgreso": 0.92,
+          "volumenDb": -7,
+          "clase": "bomba"
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "EL CRUCE FATAL",
+      "texto": "En ese instante el banco cruza dos marcas de tiempo: la hora exacta de muerte en el acta frente al minuto de tu retiro.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "banco_cc0/pagina_pasar_01",
+          "enProgreso": 0.16,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "odometro_rodar",
+          "enProgreso": 0.49,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.74,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "glitch_error",
+          "enProgreso": 0.9,
+          "volumenDb": -7,
+          "clase": "bomba"
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "PEOR EN LA APP",
+      "texto": "Y si en lugar del cajero usaste la aplicación bancaria para transferirte el saldo, entonces dejaste dirección de red, ubicación y cuenta destino exacta.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/ui_abrir_01",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "telefono_vibra",
+          "enProgreso": 0.18,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.52,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "banco_cc0/tick_01",
+          "enProgreso": 0.68,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "banco_cc0/boom_profundo_01",
+          "enProgreso": 0.92,
+          "volumenDb": -7,
+          "clase": "bomba"
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "EL PERMISO MUERE",
+      "texto": "Tal vez pienses que tu familiar te dio su clave en vida con confianza, pero legalmente cualquier autorización o poder muere en el mismo segundo.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/pop_entrada_01",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "llave_abrir",
+          "enProgreso": 0.2,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "tictac_reloj",
+          "enProgreso": 0.48,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "rasgado_ticket",
+          "enProgreso": 0.75,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "sello_goma",
+          "enProgreso": 0.91,
+          "volumenDb": -7,
+          "clase": "bomba"
+        }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "HERENCIA CONGELADA",
+      "texto": "Desde ese momento el saldo ya no pertenece a quien posee la tarjeta, sino a toda la masa hereditaria sujeta a reglas de sucesión.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/ui_activar_01",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "puerta_boveda",
+          "enProgreso": 0.14,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "hielo_crujir",
+          "enProgreso": 0.28,
+          "volumenDb": -8,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.58,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "moneda_cae",
+          "enProgreso": 0.77,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "succion_boveda",
+          "enProgreso": 0.92,
+          "volumenDb": -8,
+          "clase": "bomba"
+        }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "EL PLEITO LEGAL",
+      "texto": "Si un hermano, un acreedor o el banco impugna ese movimiento, entonces enfrentas devolución obligatoria, bloqueo de herencia y posible denuncia por disposición indebida.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "banco_cc0/impacto_madera_01",
+          "enProgreso": 0.16,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.3,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "solari_flip",
+          "enProgreso": 0.6,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "puerta_golpe_cara",
+          "enProgreso": 0.76,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enProgreso": 0.92,
+          "volumenDb": -7,
+          "clase": "bomba"
+        }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "¿Y SI ERA EL FUNERAL?",
+      "texto": "Incluso si pagaste el ataúd con buena intención, sin facturas válidas ni acuerdo escrito de todos los herederos, el juez puede obligarte a reintegrarlo.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/pop_01",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "banco_cc0/papel_01",
+          "enProgreso": 0.15,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "tachon_marcador",
+          "enProgreso": 0.31,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.61,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "banco_cc0/whoosh_rapido_01",
+          "enProgreso": 0.77,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "puerta_boveda",
+          "enProgreso": 0.93,
+          "volumenDb": -7,
+          "clase": "impacto"
+        }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "PASO 1: BENEFICIARIO",
+      "texto": "Cómo evitarlo desde hoy: primero, registra beneficiarios directos en cada cuenta bancaria para cobrar sin juicios interminables.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/ui_abrir_01",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "banco_cc0/whoosh_aire_02",
+          "enProgreso": 0.14,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "pagina_voltea",
+          "enProgreso": 0.29,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "pluma_firma",
+          "enProgreso": 0.59,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "llave_abrir",
+          "enProgreso": 0.77,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "banco_cc0/brillo_cristal_01",
+          "enProgreso": 0.93,
+          "volumenDb": -8,
+          "clase": "bomba"
+        }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "titularSugerido": "PASO 2: FONDO VIVO",
+      "texto": "Segundo, guarda un fondo de emergencia o seguro funerario a nombre de alguien vivo para cubrir los primeros tres días.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/pop_entrada_01",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "moneda_cae",
+          "enProgreso": 0.15,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "banco_cc0/whoosh_corto_01",
+          "enProgreso": 0.32,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "apriete_tuerca",
+          "enProgreso": 0.62,
+          "volumenDb": -8,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "banco_cc0/ui_confirmar_01",
+          "enProgreso": 0.78,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "banco_cc0/remate_exito_01",
+          "enProgreso": 0.93,
+          "volumenDb": -8,
+          "clase": "bomba"
+        }
+      ]
+    },
+    {
+      "id": "beat_18",
+      "titularSugerido": "PASO 3: FACTURA TODO",
+      "texto": "Y si ya ocurrió, no vacíes la cuenta; avisa al banco y guarda cada factura funeraria para pedir reembolso legal.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/ui_activar_01",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.16,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "banco_cc0/pagina_pasar_01",
+          "enProgreso": 0.45,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "sello_goma",
+          "enProgreso": 0.62,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "babilonia_pergamino_sello",
+          "enProgreso": 0.78,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "sello_llenado",
+          "enProgreso": 0.93,
+          "volumenDb": -7,
+          "clase": "bomba"
+        }
+      ]
+    },
+    {
+      "id": "beat_19",
+      "titularSugerido": "ENVÍALO A TU FAMILIA",
+      "texto": "Envía este video al grupo de tu familia hoy, porque un retiro impulsivo puede romper hermanos y vaciar ahorros en abogados.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/click_suave_01",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.15,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "banco_cc0/whoosh_aire_01",
+          "enProgreso": 0.46,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.62,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "banco_cc0/papel_01",
+          "enProgreso": 0.83,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        }
+      ]
+    },
+    {
+      "id": "beat_20",
+      "titularSugerido": "¿TÚ QUÉ HARÍAS?",
+      "texto": "Pero dime en comentarios: si urge pagar el funeral, ¿sacarías el efectivo antes de avisar o esperarías meses al trámite bancario?",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/interruptor_01",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "escoba_barrido",
+          "enProgreso": 0.22,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.61,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "telefono_vibra",
+          "enProgreso": 0.85,
+          "volumenDb": -8,
+          "clase": "ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_21",
+      "titularSugerido": "PROTEGE TU DINERO",
+      "texto": "Sígueme para destapar la siguiente trampa bancaria; hoy ya puedes proteger a tu familia antes de que el reloj juegue en contra.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/ui_confirmar_01",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "banco_cc0/brillo_cristal_01",
+          "enProgreso": 0.24,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "tictac_reloj",
+          "enProgreso": 0.64,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "cierre_feliz",
+          "enProgreso": 0.89,
+          "volumenDb": -7,
+          "clase": "bomba"
+        }
+      ]
+    }
+  ]
+}

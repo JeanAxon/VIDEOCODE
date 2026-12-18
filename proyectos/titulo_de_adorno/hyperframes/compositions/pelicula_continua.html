@@ -1,0 +1,1999 @@
+<!doctype html>
+<html lang="es"><head><meta charset="UTF-8" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<template><style>
+  @font-face { font-family: 'MontserratBlack'; src: url('assets/fonts/montserrat-900.woff2') format('woff2'); font-weight: 900; }
+  @font-face { font-family: 'JetBrainsMono'; src: url('assets/fonts/jetbrains-mono-800.woff2') format('woff2'); font-weight: 800; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  #root { width: 1080px; height: 1920px; position: relative; overflow: hidden; background: #141414; font-family: 'MontserratBlack', sans-serif; }
+  .escena-3d { position: absolute; inset: 0; perspective: 980px; perspective-origin: 540px 920px; overflow: hidden; z-index: 1; }
+  .camara-3d { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 540px 960px; }
+  .mundo-panoramico { position: absolute; left: 0; top: 0; width: 6480px; height: 1920px; transform-style: preserve-3d; }
+
+  /* CAPAS 2.5D CON PARALAJE REAL EN Z */
+  .piso-ext {
+    position: absolute; left: -600px; top: 1665px; width: 7680px; height: 960px;
+    transform: translateZ(-36px); border-top: 6px solid #141414;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(20,20,20,0.04) 0 4px, transparent 4px 14px),
+      linear-gradient(rgba(20,20,20,0.18) 2px, transparent 2px),
+      linear-gradient(90deg, rgba(20,20,20,0.18) 2px, transparent 2px),
+      linear-gradient(180deg, #D7C2A4 0%, #C2A884 100%);
+    background-size: 24px 24px, 110px 64px, 110px 64px, 100% 100%;
+  }
+  .suelo-panoramico {
+    position: absolute; left: -400px; top: 1665px; width: 7280px; height: 1400px;
+    transform-origin: 50% 0%; transform: translateZ(-30px) rotateX(58deg);
+    border-top: 6px solid #141414;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(20,20,20,0.04) 0 4px, transparent 4px 14px),
+      linear-gradient(rgba(20,20,20,0.22) 2.5px, transparent 2.5px),
+      linear-gradient(90deg, rgba(20,20,20,0.22) 2.5px, transparent 2.5px);
+    background-size: 24px 24px, 110px 110px, 110px 110px;
+    background-color: #D7C2A4;
+  }
+  .marca-piso { position: absolute; left: 0; top: 1755px; width: 6480px; height: 120px; transform: translateZ(-22px); pointer-events: none; }
+  .pared-panoramica { position: absolute; left: 0; top: -60px; width: 6480px; height: 1820px; transform: translateZ(-140px); pointer-events: none; }
+  /* PAREDES LATERALES 3D REALES ENTRE SALAS (CREAN CAJA 3D PARA CÁMARA ORBITAL E ISOMÉTRICA) */
+  .muro-3d {
+    position: absolute; top: -60px; width: 340px; height: 1760px;
+    transform-origin: 0% 50%; transform: translateZ(-140px) rotateY(-90deg);
+    border-left: 8px solid #141414; border-right: 8px solid #141414;
+    background: linear-gradient(90deg, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0.06) 55%, rgba(255,255,255,0.08) 100%);
+    pointer-events: none;
+  }
+  .elenco-fondo { position: absolute; left: 0; top: 530px; width: 6480px; height: 1220px; transform: translateZ(0px); overflow: visible; }
+  .heroe-frente { position: absolute; left: 0; top: 530px; width: 6480px; height: 1220px; transform: translateZ(55px); overflow: visible; pointer-events: none; }
+  .luces-sobre-personajes { position: absolute; left: 0; top: 0; width: 6480px; height: 1920px; transform: translateZ(88px); pointer-events: none; mix-blend-mode: screen; }
+
+  .letrero-wrap { position: absolute; left: 165px; width: 750px; top: 230px; transform-origin: 50% -120px; z-index: 26; pointer-events: none; opacity: 0; }
+  .cadena-izq, .cadena-der { position: absolute; top: -270px; width: 6px; height: 274px; background: repeating-linear-gradient(180deg, #141414 0 10px, #94A3B8 10px 16px); border-radius: 3px; }
+  .cadena-izq { left: 16%; } .cadena-der { right: 16%; }
+  .letrero-pendulo {
+    position: relative; border: 6px solid #141414; border-radius: 20px; padding: 14px 24px; text-align: center;
+    box-shadow: 0 20px 32px rgba(0,0,0,0.34), 8px 8px 0 #141414; overflow: hidden; font-size: 40px;
+  }
+  .brillo-letrero { position: absolute; top: -20%; left: -60%; width: 42%; height: 160%; background: linear-gradient(105deg, transparent 0%, rgba(255,255,255,0.6) 50%, transparent 100%); transform: skewX(-22deg); }
+  .diploma-prop { position: absolute; left: 250px; top: 175px; width: 580px; height: 318px; z-index: 28; pointer-events: none; opacity: 0; transform-origin: 50% 50%; }
+  .destello-lente { position: absolute; left: -120px; top: 560px; width: 1320px; height: 120px; background: radial-gradient(ellipse at center, rgba(255,245,200,0.85) 0%, rgba(255,200,80,0.22) 45%, transparent 72%); mix-blend-mode: screen; opacity: 0; pointer-events: none; z-index: 30; }
+</style>
+
+<div id="root" data-composition-id="pelicula_continua" data-start="0" data-duration="154.3335" data-width="1080" data-height="1920">
+  <!-- 21 LETREROS DINÁMICOS DE PALABRAS CLAVE (1 POR BEAT, CERO SEGUNDOS MUERTOS) -->
+  <div id="s01" class="clip letrero-wrap" data-start="0" data-duration="6.2667" data-track-index="1"><div class="cadena-izq"></div><div class="cadena-der"></div><div class="letrero-pendulo" style="background:#141414;color:#FFD23F;">¿TE MOLESTA TU TÍTULO?<div id="br_s01" class="brillo-letrero"></div></div></div>
+  <div id="s02" class="clip letrero-wrap" data-start="6.2667" data-duration="4.9333" data-track-index="1"><div class="cadena-izq"></div><div class="cadena-der"></div><div class="letrero-pendulo" style="background:#D94336;color:#FFFFFF;">A TUS ESPALDAS</div></div>
+  <div id="s03" class="clip letrero-wrap" data-start="11.2" data-duration="4.5" data-track-index="1"><div class="cadena-izq"></div><div class="cadena-der"></div><div class="letrero-pendulo" style="background:#FFD23F;color:#141414;">MULETA DE EGO</div></div>
+  <div id="s04" class="clip letrero-wrap" data-start="15.7" data-duration="6.5333" data-track-index="1"><div class="cadena-izq"></div><div class="cadena-der"></div><div class="letrero-pendulo" style="background:#141414;color:#FFD23F;">ESCENA ABSURDA</div></div>
+  <div id="s05" class="clip letrero-wrap" data-start="22.2333" data-duration="8.5667" data-track-index="1"><div class="cadena-izq"></div><div class="cadena-der"></div><div class="letrero-pendulo" style="background:#D94336;color:#FFFFFF;">"INGENIERO, POR FAVOR"<div id="br_s05" class="brillo-letrero"></div></div></div>
+  <div id="s06" class="clip letrero-wrap" data-start="30.8" data-duration="5.8667" data-track-index="1"><div class="cadena-izq"></div><div class="cadena-der"></div><div class="letrero-pendulo" style="background:#FFD23F;color:#141414;">HASTA CON EL MESERO</div></div>
+  <div id="s07" class="clip letrero-wrap" data-start="36.6667" data-duration="7.2667" data-track-index="1"><div class="cadena-izq"></div><div class="cadena-der"></div><div class="letrero-pendulo" style="background:#D94336;color:#FFFFFF;">¿MAL EDUCADO?</div></div>
+  <div id="s08" class="clip letrero-wrap" data-start="43.9333" data-duration="6.1667" data-track-index="1"><div class="cadena-izq"></div><div class="cadena-der"></div><div class="letrero-pendulo" style="background:#141414;color:#FFD23F;">DETRÁS DE LA ETIQUETA</div></div>
+  <div id="s09" class="clip letrero-wrap" data-start="50.1" data-duration="8" data-track-index="1"><div class="cadena-izq"></div><div class="cadena-der"></div><div class="letrero-pendulo" style="background:#D94336;color:#FFFFFF;">BAJA AUTOESTIMA<div id="br_s09" class="brillo-letrero"></div></div></div>
+  <div id="s10" class="clip letrero-wrap" data-start="58.1" data-duration="7.3333" data-track-index="1"><div class="cadena-izq"></div><div class="cadena-der"></div><div class="letrero-pendulo" style="background:#FFD23F;color:#141414;">NO ES UNA CORONA</div></div>
+  <div id="s11" class="clip letrero-wrap" data-start="65.4333" data-duration="8.4667" data-track-index="1"><div class="cadena-izq"></div><div class="cadena-der"></div><div class="letrero-pendulo" style="background:#141414;color:#38BDF8;">SIN CARTÓN NO VALEN</div></div>
+  <div id="s12" class="clip letrero-wrap" data-start="73.9" data-duration="6.1" data-track-index="1"><div class="cadena-izq"></div><div class="cadena-der"></div><div class="letrero-pendulo" style="background:#D94336;color:#FFFFFF;">SU ENORME MIEDO</div></div>
+  <div id="s13" class="clip letrero-wrap" data-start="80" data-duration="7.5667" data-track-index="1"><div class="cadena-izq"></div><div class="cadena-der"></div><div class="letrero-pendulo" style="background:#D94336;color:#FFFFFF;">"ME COSTÓ 5 AÑOS"</div></div>
+  <div id="s14" class="clip letrero-wrap" data-start="87.5667" data-duration="7.4667" data-track-index="1"><div class="cadena-izq"></div><div class="cadena-der"></div><div class="letrero-pendulo" style="background:#141414;color:#FFD23F;">NADIE TE DEBE PLEITESÍA</div></div>
+  <div id="s15" class="clip letrero-wrap" data-start="95.0333" data-duration="8.6333" data-track-index="1"><div class="cadena-izq"></div><div class="cadena-der"></div><div class="letrero-pendulo" style="background:#FFD23F;color:#141414;">HAMBRE DE VALIDACIÓN</div></div>
+  <div id="s16" class="clip letrero-wrap" data-start="103.6667" data-duration="7.4" data-track-index="1"><div class="cadena-izq"></div><div class="cadena-der"></div><div class="letrero-pendulo" style="background:#0E7C50;color:#FFFFFF;">LOS MÁS BRILLANTES</div></div>
+  <div id="s17" class="clip letrero-wrap" data-start="111.0667" data-duration="7.3333" data-track-index="1"><div class="cadena-izq"></div><div class="cadena-der"></div><div class="letrero-pendulo" style="background:#141414;color:#6EE7B7;">SOLO POR SU NOMBRE</div></div>
+  <div id="s18" class="clip letrero-wrap" data-start="118.4" data-duration="7.7667" data-track-index="1"><div class="cadena-izq"></div><div class="cadena-der"></div><div class="letrero-pendulo" style="background:#FFD23F;color:#141414;">SE DEMUESTRA CADA DÍA</div></div>
+  <div id="s19" class="clip letrero-wrap" data-start="126.1667" data-duration="7.4" data-track-index="1"><div class="cadena-izq"></div><div class="cadena-der"></div><div class="letrero-pendulo" style="background:#0E7C50;color:#FFFFFF;">CON HECHOS Y CRITERIO</div></div>
+  <div id="s20" class="clip letrero-wrap" data-start="133.5667" data-duration="7.3" data-track-index="1"><div class="cadena-izq"></div><div class="cadena-der"></div><div class="letrero-pendulo" style="background:#2155A4;color:#FFFFFF;">SONRÍE EN SILENCIO</div></div>
+  <div id="s21" class="clip letrero-wrap" data-start="140.8667" data-duration="13.4668" data-track-index="1"><div class="cadena-izq"></div><div class="cadena-der"></div><div class="letrero-pendulo" style="background:#FFD23F;color:#141414;">¿RESPETO O EGO?<div id="br_s21" class="brillo-letrero"></div></div></div>
+
+  <!-- DIPLOMA ILUSTRADO -->
+  <div id="prop_titulo" class="clip diploma-prop" data-start="0" data-duration="2.05" data-track-index="2">
+    <svg viewBox="0 0 640 350" style="width:100%;height:100%;overflow:visible;">
+      <rect x="20" y="20" width="600" height="310" rx="22" fill="#141414" transform="translate(12,12)"/>
+      <rect x="20" y="20" width="600" height="310" rx="22" fill="#FAF6EE" stroke="#141414" stroke-width="8"/>
+      <rect x="42" y="42" width="556" height="266" rx="12" fill="none" stroke="#E6B44C" stroke-width="5" stroke-dasharray="14 6"/>
+      <text x="320" y="108" text-anchor="middle" font-size="44" font-weight="900" fill="#141414">TÍTULO UNIVERSITARIO</text>
+      <line x1="120" y1="136" x2="520" y2="136" stroke="#141414" stroke-width="4"/>
+      <text x="320" y="184" text-anchor="middle" font-size="28" font-family="JetBrainsMono" fill="#D94336">ING. / LIC. / DR. / ARQ.</text>
+      <line x1="110" y1="262" x2="340" y2="262" stroke="#141414" stroke-width="4"/>
+      <text x="225" y="290" text-anchor="middle" font-size="22" font-family="JetBrainsMono" fill="#64748B" data-layout-ignore>FIRMA OFICIAL</text>
+      <polygon points="480,256 462,322 500,300 538,322 520,256" fill="#D94336" stroke="#141414" stroke-width="4"/>
+      <circle cx="500" cy="236" r="42" fill="#FFD23F" stroke="#141414" stroke-width="6"/>
+      <circle cx="500" cy="236" r="28" fill="none" stroke="#141414" stroke-width="3" stroke-dasharray="6 4"/>
+    </svg>
+  </div>
+
+  <!-- ESCENARIO 2.5D CONTINUO CON PARALAJE REAL EN PROFUNDIDAD Z -->
+  <div class="escena-3d">
+    <div id="camara_3d" class="camara-3d">
+      <div id="mundo_pan" class="mundo-panoramico">
+        <div class="piso-ext"></div>
+        <div class="suelo-panoramico"></div>
+        <svg class="marca-piso" viewBox="0 0 6480 120" data-layout-ignore>
+          
+            <g transform="translate(540, 64)" opacity="0.42">
+              <line x1="-290" y1="-28" x2="290" y2="-28" stroke="#141414" stroke-width="2.5" stroke-dasharray="10 8"/>
+              <text x="0" y="14" text-anchor="middle" font-family="MontserratBlack, sans-serif" font-size="38" letter-spacing="10" fill="#141414" data-layout-ignore>SOREN ROUSSEAU</text>
+              <line x1="-290" y1="30" x2="290" y2="30" stroke="#141414" stroke-width="2.5" stroke-dasharray="10 8"/>
+            </g>
+            <g transform="translate(1620, 64)" opacity="0.42">
+              <line x1="-290" y1="-28" x2="290" y2="-28" stroke="#141414" stroke-width="2.5" stroke-dasharray="10 8"/>
+              <text x="0" y="14" text-anchor="middle" font-family="MontserratBlack, sans-serif" font-size="38" letter-spacing="10" fill="#141414" data-layout-ignore>SOREN ROUSSEAU</text>
+              <line x1="-290" y1="30" x2="290" y2="30" stroke="#141414" stroke-width="2.5" stroke-dasharray="10 8"/>
+            </g>
+            <g transform="translate(2700, 64)" opacity="0.42">
+              <line x1="-290" y1="-28" x2="290" y2="-28" stroke="#141414" stroke-width="2.5" stroke-dasharray="10 8"/>
+              <text x="0" y="14" text-anchor="middle" font-family="MontserratBlack, sans-serif" font-size="38" letter-spacing="10" fill="#141414" data-layout-ignore>SOREN ROUSSEAU</text>
+              <line x1="-290" y1="30" x2="290" y2="30" stroke="#141414" stroke-width="2.5" stroke-dasharray="10 8"/>
+            </g>
+            <g transform="translate(3780, 64)" opacity="0.42">
+              <line x1="-290" y1="-28" x2="290" y2="-28" stroke="#141414" stroke-width="2.5" stroke-dasharray="10 8"/>
+              <text x="0" y="14" text-anchor="middle" font-family="MontserratBlack, sans-serif" font-size="38" letter-spacing="10" fill="#141414" data-layout-ignore>SOREN ROUSSEAU</text>
+              <line x1="-290" y1="30" x2="290" y2="30" stroke="#141414" stroke-width="2.5" stroke-dasharray="10 8"/>
+            </g>
+            <g transform="translate(4860, 64)" opacity="0.42">
+              <line x1="-290" y1="-28" x2="290" y2="-28" stroke="#141414" stroke-width="2.5" stroke-dasharray="10 8"/>
+              <text x="0" y="14" text-anchor="middle" font-family="MontserratBlack, sans-serif" font-size="38" letter-spacing="10" fill="#141414" data-layout-ignore>SOREN ROUSSEAU</text>
+              <line x1="-290" y1="30" x2="290" y2="30" stroke="#141414" stroke-width="2.5" stroke-dasharray="10 8"/>
+            </g>
+            <g transform="translate(5940, 64)" opacity="0.42">
+              <line x1="-290" y1="-28" x2="290" y2="-28" stroke="#141414" stroke-width="2.5" stroke-dasharray="10 8"/>
+              <text x="0" y="14" text-anchor="middle" font-family="MontserratBlack, sans-serif" font-size="38" letter-spacing="10" fill="#141414" data-layout-ignore>SOREN ROUSSEAU</text>
+              <line x1="-290" y1="30" x2="290" y2="30" stroke="#141414" stroke-width="2.5" stroke-dasharray="10 8"/>
+            </g>
+        </svg>
+
+        <!-- PAREDES LATERALES 3D REALES QUE SOBRESALEN HACIA CÁMARA (DIORAMA 3D + VISTA ISOMÉTRICA) -->
+        <div class="muro-3d" style="left:1080px;background-color:#B45309;"></div>
+        <div class="muro-3d" style="left:2160px;background-color:#991B1B;"></div>
+        <div class="muro-3d" style="left:3240px;background-color:#172554;"></div>
+        <div class="muro-3d" style="left:4320px;background-color:#9F1239;"></div>
+        <div class="muro-3d" style="left:5400px;background-color:#065F46;"></div>
+
+        <!-- PAREDES 2.5D EN Z=-140px (PARALAJE REAL AL ROTAR CÁMARA) -->
+        <svg class="pared-panoramica" viewBox="0 0 6480 1820">
+          
+  <defs>
+    <!-- 7 TEXTURAS VARIADAS PARA ROPA -->
+    <pattern id="tex-espiga" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M0,8 L8,0 L16,8 M0,16 L8,8 L16,16" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.8"/>
+      <path d="M0,4 L8,12 L16,4" fill="none" stroke="#000000" stroke-opacity="0.16" stroke-width="1.4"/>
+    </pattern>
+    <pattern id="tex-denim" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.4" fill="#FFFFFF" fill-opacity="0.16"/>
+      <circle cx="13" cy="11" r="1.8" fill="#000000" fill-opacity="0.16"/>
+      <path d="M2,14 Q6,12 10,14" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.4"/>
+    </pattern>
+    <pattern id="tex-tartan" width="20" height="20" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="10" height="10" fill="#FFFFFF" fill-opacity="0.10"/>
+      <rect x="10" y="10" width="10" height="10" fill="#000000" fill-opacity="0.12"/>
+      <path d="M10,0 L10,20 M0,10 L20,10" stroke="#FFD23F" stroke-opacity="0.22" stroke-width="1.5"/>
+    </pattern>
+    <pattern id="tex-punto" width="16" height="14" patternUnits="userSpaceOnUse">
+      <path d="M2,2 Q8,12 14,2" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="2" stroke-linecap="round"/>
+      <path d="M2,9 Q8,15 14,9" fill="none" stroke="#000000" stroke-opacity="0.16" stroke-width="1.6" stroke-linecap="round"/>
+    </pattern>
+    <pattern id="tex-algodon" width="16" height="16" patternUnits="userSpaceOnUse">
+      <polygon points="8,2 14,8 8,14 2,8" fill="none" stroke="#64748B" stroke-opacity="0.22" stroke-width="1.3"/>
+      <circle cx="8" cy="8" r="1.2" fill="#0D9488" fill-opacity="0.22"/>
+    </pattern>
+    <pattern id="tex-lona" width="18" height="18" patternUnits="userSpaceOnUse">
+      <rect x="2" y="2" width="6" height="6" rx="1" fill="#FFFFFF" fill-opacity="0.11"/>
+      <rect x="10" y="10" width="6" height="6" rx="1" fill="#000000" fill-opacity="0.18"/>
+      <circle cx="13" cy="5" r="1.4" fill="#FFD23F" fill-opacity="0.25"/>
+    </pattern>
+    <pattern id="tex-jacquard" width="18" height="22" patternUnits="userSpaceOnUse">
+      <polygon points="9,1 17,11 9,21 1,11" fill="#FFFFFF" fill-opacity="0.09" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.2"/>
+    </pattern>
+    <pattern id="tex-pantalon" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="4" r="1.3" fill="#000000" fill-opacity="0.20"/>
+      <circle cx="10" cy="10" r="1.1" fill="#FFFFFF" fill-opacity="0.12"/>
+      <path d="M0,12 Q7,9 14,12" fill="none" stroke="#000000" stroke-opacity="0.14" stroke-width="1.2"/>
+    </pattern>
+
+    <!-- 6 TEXTURAS VARIADAS PARA PAREDES -->
+    <pattern id="tex-terrazzo" width="90" height="90" patternUnits="userSpaceOnUse">
+      <polygon points="12,18 28,10 34,26 16,32" fill="#FFFFFF" fill-opacity="0.18"/>
+      <polygon points="58,12 76,20 68,36 52,28" fill="#9A3412" fill-opacity="0.16"/>
+      <polygon points="22,60 40,54 46,72 28,76" fill="#FDE68A" fill-opacity="0.22"/>
+      <circle cx="74" cy="68" r="7" fill="#141414" fill-opacity="0.10"/>
+    </pattern>
+    <pattern id="tex-arcos" width="60" height="44" patternUnits="userSpaceOnUse">
+      <path d="M0,44 A30,30 0 0,1 60,44" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="3"/>
+      <path d="M10,44 A20,20 0 0,1 50,44" fill="none" stroke="#B45309" stroke-opacity="0.18" stroke-width="2.2"/>
+      <path d="M-30,22 A30,30 0 0,1 30,22 M30,22 A30,30 0 0,1 90,22" fill="none" stroke="#FFFFFF" stroke-opacity="0.20" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="tex-ladrillo" width="64" height="32" patternUnits="userSpaceOnUse">
+      <rect x="2" y="2" width="60" height="13" rx="2" fill="#FFFFFF" fill-opacity="0.08" stroke="#141414" stroke-opacity="0.18" stroke-width="2"/>
+      <rect x="-30" y="17" width="60" height="13" rx="2" fill="#000000" fill-opacity="0.08" stroke="#141414" stroke-opacity="0.18" stroke-width="2"/>
+      <rect x="34" y="17" width="60" height="13" rx="2" fill="#FFFFFF" fill-opacity="0.06" stroke="#141414" stroke-opacity="0.18" stroke-width="2"/>
+    </pattern>
+    <pattern id="tex-constelacion" width="64" height="64" patternUnits="userSpaceOnUse">
+      <polygon points="32,6 58,32 32,58 6,32" fill="none" stroke="#38BDF8" stroke-opacity="0.18" stroke-width="1.8"/>
+      <circle cx="32" cy="6" r="2.6" fill="#7DD3FC" fill-opacity="0.30"/>
+      <circle cx="58" cy="32" r="2.2" fill="#FFFFFF" fill-opacity="0.22"/>
+    </pattern>
+    <pattern id="tex-ondas" width="80" height="44" patternUnits="userSpaceOnUse">
+      <path d="M0,12 Q20,0 40,12 T80,12" fill="none" stroke="#FFFFFF" stroke-opacity="0.20" stroke-width="3.2"/>
+      <path d="M0,32 Q20,20 40,32 T80,32" fill="none" stroke="#881337" stroke-opacity="0.16" stroke-width="2.6"/>
+    </pattern>
+    <pattern id="tex-botanico" width="72" height="72" patternUnits="userSpaceOnUse">
+      <path d="M8,36 Q8,8 36,8 Q36,36 8,36 Z" fill="#FFFFFF" fill-opacity="0.15"/>
+      <path d="M64,36 Q64,64 36,64 Q36,36 64,36 Z" fill="#064E3B" fill-opacity="0.14"/>
+      <circle cx="54" cy="18" r="6" fill="#A7F3D0" fill-opacity="0.24"/>
+    </pattern>
+    <pattern id="tex-hex" width="48" height="42" patternUnits="userSpaceOnUse">
+      <polygon points="24,2 44,12 44,30 24,40 4,30 4,12" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="2"/>
+    </pattern>
+    <pattern id="tex-terciopelo" width="36" height="36" patternUnits="userSpaceOnUse">
+      <polygon points="18,4 32,18 18,32 4,18" fill="#FFD23F" fill-opacity="0.08"/>
+      <circle cx="18" cy="18" r="1.8" fill="#FFD23F" fill-opacity="0.18"/>
+    </pattern>
+    <pattern id="tex-madera" width="24" height="16" patternUnits="userSpaceOnUse">
+      <path d="M0,4 Q12,1 24,4 M0,12 Q12,15 24,12" fill="none" stroke="#141414" stroke-opacity="0.14" stroke-width="1.6"/>
+    </pattern>
+
+    <linearGradient id="piel-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F6B89E"/><stop offset="68%" stop-color="#E5987B"/><stop offset="100%" stop-color="#CC7D60"/></linearGradient>
+    <linearGradient id="saco-azul" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#354F6B"/><stop offset="65%" stop-color="#25394F"/><stop offset="100%" stop-color="#192838"/></linearGradient>
+    <linearGradient id="saco-verde" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#169B62"/><stop offset="70%" stop-color="#0E7C50"/><stop offset="100%" stop-color="#095838"/></linearGradient>
+    <linearGradient id="denim-grad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#5B89B8"/><stop offset="70%" stop-color="#3F6B98"/><stop offset="100%" stop-color="#2C4E73"/></linearGradient>
+    <linearGradient id="bata-blanca" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="75%" stop-color="#E8EEF5"/><stop offset="100%" stop-color="#CBD5E1"/></linearGradient>
+    <linearGradient id="saco-terracota" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#E07A5F"/><stop offset="70%" stop-color="#C25D44"/><stop offset="100%" stop-color="#9E4530"/></linearGradient>
+    <linearGradient id="saco-grafito" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#475569"/><stop offset="70%" stop-color="#334155"/><stop offset="100%" stop-color="#1E293B"/></linearGradient>
+    <linearGradient id="bota-oro" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F3C85A"/><stop offset="100%" stop-color="#C9922A"/></linearGradient>
+    <linearGradient id="cielo-atardecer" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFE08A"/><stop offset="55%" stop-color="#FF9E64"/><stop offset="100%" stop-color="#E85D75"/></linearGradient>
+
+    <!-- Luces volumétricas suaves con bordes difuminados (CERO cortes duros) -->
+    <filter id="suave-luz" x="-15%" y="-10%" width="130%" height="120%"><feGaussianBlur stdDeviation="12"/></filter>
+    <linearGradient id="luz-oro" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFF0B3" stop-opacity="0.50"/><stop offset="65%" stop-color="#FFD23F" stop-opacity="0.16"/><stop offset="100%" stop-color="#FFD23F" stop-opacity="0"/></linearGradient>
+    <linearGradient id="luz-cian" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.52"/><stop offset="70%" stop-color="#38BDF8" stop-opacity="0.18"/><stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/></linearGradient>
+    <linearGradient id="luz-verde" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6EE7B7" stop-opacity="0.46"/><stop offset="100%" stop-color="#34D399" stop-opacity="0"/></linearGradient>
+    <linearGradient id="luz-rojo" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FCA5A5" stop-opacity="0.48"/><stop offset="100%" stop-color="#F87171" stop-opacity="0"/></linearGradient>
+    <radialGradient id="charco-oro" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFE08A" stop-opacity="0.55"/><stop offset="100%" stop-color="#FFE08A" stop-opacity="0"/></radialGradient>
+    <radialGradient id="charco-cian" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.55"/><stop offset="100%" stop-color="#7DD3FC" stop-opacity="0"/></radialGradient>
+    <radialGradient id="charco-verde" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#6EE7B7" stop-opacity="0.55"/><stop offset="100%" stop-color="#6EE7B7" stop-opacity="0"/></radialGradient>
+    <radialGradient id="charco-rojo" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FCA5A5" stop-opacity="0.55"/><stop offset="100%" stop-color="#FCA5A5" stop-opacity="0"/></radialGradient>
+  </defs>
+
+          <!-- HAB 1: Oficina -->
+          <rect x="-120" y="0" width="1200" height="1820" fill="#F59E0B"/><rect x="-120" y="0" width="1200" height="1820" fill="url(#tex-terrazzo)"/>
+          <rect x="-120" y="1300" width="1200" height="520" fill="#C2410C" stroke="#141414" stroke-width="6"/><rect x="-120" y="1300" width="1200" height="520" fill="url(#tex-hex)"/>
+          <rect x="60" y="220" width="480" height="1060" rx="8" fill="url(#cielo-atardecer)" stroke="#141414" stroke-width="8"/>
+          <g opacity="0.78"><rect x="95" y="700" width="85" height="580" fill="#475569" stroke="#141414" stroke-width="3"/><rect x="195" y="600" width="110" height="680" fill="#334155" stroke="#141414" stroke-width="3"/><rect x="325" y="660" width="100" height="620" fill="#1E293B" stroke="#141414" stroke-width="3"/><rect x="440" y="560" width="85" height="720" fill="#0F172A" stroke="#141414" stroke-width="3"/></g>
+          <line x1="300" y1="220" x2="300" y2="1280" stroke="#141414" stroke-width="8"/><line x1="60" y1="700" x2="540" y2="700" stroke="#141414" stroke-width="8"/>
+          <rect x="640" y="280" width="360" height="1140" rx="6" fill="#B45309" stroke="#141414" stroke-width="8"/><rect x="640" y="280" width="360" height="1140" fill="url(#tex-madera)"/>
+          <rect x="665" y="310" width="310" height="220" fill="#92400E" stroke="#141414" stroke-width="4"/><rect x="665" y="560" width="310" height="220" fill="#92400E" stroke="#141414" stroke-width="4"/>
+          <g id="cuadro_of"><rect x="820" y="340" width="130" height="110" rx="4" fill="#FAF6EE" stroke="#141414" stroke-width="6"/><rect x="832" y="352" width="106" height="86" fill="none" stroke="#E6B44C" stroke-width="3"/><text x="885" y="402" text-anchor="middle" font-family="JetBrainsMono, monospace" font-size="11" fill="#141414" fill-opacity="0.65" data-layout-ignore>S. ROUSSEAU</text></g>
+
+          <!-- HAB 2: Café -->
+          <rect x="1080" y="0" width="1080" height="1820" fill="#FACC15"/><rect x="1080" y="0" width="1080" height="1820" fill="url(#tex-arcos)"/>
+          <rect x="1080" y="1300" width="1080" height="520" fill="#B91C1C" stroke="#141414" stroke-width="6"/><rect x="1080" y="1300" width="1080" height="520" fill="url(#tex-ladrillo)"/>
+          <line x1="1080" y1="0" x2="1080" y2="1820" stroke="#141414" stroke-width="10"/>
+          <g transform="translate(1150,540) scale(1.08)">
+    <rect x="0" y="0" width="230" height="290" rx="8" fill="#8B5A2B" stroke="#141414" stroke-width="8"/>
+    <rect x="18" y="18" width="194" height="254" fill="#F6EFE2" stroke="#141414" stroke-width="4"/>
+    <polygon points="34,54 118,34 128,242 42,232" fill="#E8A825" stroke="#141414" stroke-width="4"/>
+    <polygon points="118,34 196,68 184,236 128,242" fill="#2B5B84" stroke="#141414" stroke-width="4"/>
+    <polygon points="82,110 156,124 124,202" fill="#D94336" stroke="#141414" stroke-width="4"/>
+    <ellipse cx="80" cy="108" rx="18" ry="11" fill="#FFFFFF" stroke="#141414" stroke-width="4"/><circle cx="82" cy="108" r="5" fill="#141414"/>
+    <ellipse cx="152" cy="96" rx="12" ry="18" fill="#FFFFFF" stroke="#141414" stroke-width="4"/><circle cx="152" cy="98" r="5" fill="#141414"/>
+    <path d="M118,52 L110,162 L132,166" fill="none" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+    <path d="M84,202 Q118,186 154,210" fill="none" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+    <text x="196" y="262" text-anchor="end" font-family="JetBrainsMono, monospace" font-size="11" fill="#141414" fill-opacity="0.58" data-layout-ignore>Soren Rousseau</text>
+  </g>
+          <g transform="translate(1820,560) scale(1.12)">
+    <rect x="0" y="0" width="210" height="210" rx="6" fill="#141414" stroke="#141414" stroke-width="8"/>
+    <rect x="10" y="10" width="190" height="190" fill="#FAF6EE"/>
+    <rect x="10" y="10" width="110" height="110" fill="#D94336" stroke="#141414" stroke-width="7"/>
+    <rect x="120" y="120" width="80" height="80" fill="#2155A4" stroke="#141414" stroke-width="7"/>
+    <rect x="10" y="120" width="52" height="80" fill="#FFD23F" stroke="#141414" stroke-width="7"/>
+    <text x="160" y="68" text-anchor="middle" font-family="MontserratBlack, sans-serif" font-size="11" fill="#141414" fill-opacity="0.45" data-layout-ignore>S.R.</text>
+  </g>
+          <g id="lamp_2a"><line x1="1360" y1="0" x2="1360" y2="310" stroke="#141414" stroke-width="6"/><path d="M1300,350 L1330,300 L1390,300 L1420,350 Z" fill="#141414"/><circle cx="1360" cy="362" r="20" fill="#FFF3B0" stroke="#141414" stroke-width="4"/></g>
+          <g id="lamp_2b"><line x1="1880" y1="0" x2="1880" y2="280" stroke="#141414" stroke-width="6"/><path d="M1820,320 L1850,270 L1910,270 L1940,320 Z" fill="#141414"/><circle cx="1880" cy="332" r="20" fill="#FFF3B0" stroke="#141414" stroke-width="4"/></g>
+
+          <!-- HAB 3: Sala Noir -->
+          <rect x="2160" y="0" width="1080" height="1820" fill="#1E3A8A"/><rect x="2160" y="0" width="1080" height="1820" fill="url(#tex-constelacion)"/>
+          <rect x="2160" y="1300" width="1080" height="520" fill="#172554" stroke="#141414" stroke-width="6"/><rect x="2160" y="1300" width="1080" height="520" fill="url(#tex-hex)"/>
+          <line x1="2160" y1="0" x2="2160" y2="1820" stroke="#141414" stroke-width="10"/>
+          <g transform="translate(2205,590) scale(0.98)">
+    <rect x="0" y="0" width="220" height="270" rx="8" fill="#C9A24B" stroke="#141414" stroke-width="8"/>
+    <rect x="16" y="16" width="188" height="238" fill="#38BDF8" stroke="#141414" stroke-width="4"/>
+    <ellipse cx="75" cy="70" rx="34" ry="14" fill="#FFFFFF" fill-opacity="0.9"/>
+    <ellipse cx="155" cy="105" rx="38" ry="14" fill="#FFFFFF" fill-opacity="0.9"/>
+    <path d="M58,125 Q110,70 162,125 Z" fill="#141414"/><rect x="44" y="122" width="132" height="14" rx="7" fill="#141414"/>
+    <circle cx="110" cy="186" r="34" fill="#22C55E" stroke="#141414" stroke-width="4"/>
+    <rect x="46" y="254" width="128" height="16" rx="3" fill="#141414"/>
+    <text x="110" y="266" text-anchor="middle" font-family="JetBrainsMono, monospace" font-size="10" fill="#FFD23F" data-layout-ignore>SOREN ROUSSEAU</text>
+  </g>
+          <g transform="translate(2960,590) scale(0.95)">
+    <rect x="0" y="0" width="230" height="290" rx="8" fill="#8B5A2B" stroke="#141414" stroke-width="8"/>
+    <rect x="18" y="18" width="194" height="254" fill="#F6EFE2" stroke="#141414" stroke-width="4"/>
+    <polygon points="34,54 118,34 128,242 42,232" fill="#E8A825" stroke="#141414" stroke-width="4"/>
+    <polygon points="118,34 196,68 184,236 128,242" fill="#2B5B84" stroke="#141414" stroke-width="4"/>
+    <polygon points="82,110 156,124 124,202" fill="#D94336" stroke="#141414" stroke-width="4"/>
+    <ellipse cx="80" cy="108" rx="18" ry="11" fill="#FFFFFF" stroke="#141414" stroke-width="4"/><circle cx="82" cy="108" r="5" fill="#141414"/>
+    <ellipse cx="152" cy="96" rx="12" ry="18" fill="#FFFFFF" stroke="#141414" stroke-width="4"/><circle cx="152" cy="98" r="5" fill="#141414"/>
+    <path d="M118,52 L110,162 L132,166" fill="none" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+    <path d="M84,202 Q118,186 154,210" fill="none" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+    <text x="196" y="262" text-anchor="end" font-family="JetBrainsMono, monospace" font-size="11" fill="#141414" fill-opacity="0.58" data-layout-ignore>Soren Rousseau</text>
+  </g>
+          <g id="foco_3"><line x1="2700" y1="0" x2="2700" y2="260" stroke="#94A3B8" stroke-width="6"/><path d="M2620,310 L2660,250 L2740,250 L2780,310 Z" fill="#0F172A" stroke="#94A3B8" stroke-width="5"/></g>
+          <g transform="translate(2450, 550)"><rect x="0" y="0" width="500" height="220" rx="20" fill="#F1F5F9" stroke="#141414" stroke-width="8"/><path d="M70,180 A180,180 0 0,1 430,180" fill="none" stroke="#141414" stroke-width="18" stroke-linecap="round"/><path d="M70,180 A180,180 0 0,1 190,26" fill="none" stroke="#EF4444" stroke-width="14" stroke-linecap="round"/><g id="aguja_3"><line x1="250" y1="180" x2="250" y2="34" stroke="#141414" stroke-width="9" stroke-linecap="round"/><circle cx="250" cy="180" r="16" fill="#EF4444" stroke="#141414" stroke-width="5"/></g></g>
+
+          <!-- HAB 4: Estudio Coral -->
+          <rect x="3240" y="0" width="1080" height="1820" fill="#F43F5E"/><rect x="3240" y="0" width="1080" height="1820" fill="url(#tex-ondas)"/>
+          <rect x="3240" y="1300" width="1080" height="520" fill="#9F1239" stroke="#141414" stroke-width="6"/><rect x="3240" y="1300" width="1080" height="520" fill="url(#tex-arcos)"/>
+          <line x1="3240" y1="0" x2="3240" y2="1820" stroke="#141414" stroke-width="10"/>
+          <g transform="translate(3675,520) scale(1.02)">
+    <rect x="0" y="0" width="210" height="210" rx="6" fill="#141414" stroke="#141414" stroke-width="8"/>
+    <rect x="10" y="10" width="190" height="190" fill="#FAF6EE"/>
+    <rect x="10" y="10" width="110" height="110" fill="#D94336" stroke="#141414" stroke-width="7"/>
+    <rect x="120" y="120" width="80" height="80" fill="#2155A4" stroke="#141414" stroke-width="7"/>
+    <rect x="10" y="120" width="52" height="80" fill="#FFD23F" stroke="#141414" stroke-width="7"/>
+    <text x="160" y="68" text-anchor="middle" font-family="MontserratBlack, sans-serif" font-size="11" fill="#141414" fill-opacity="0.45" data-layout-ignore>S.R.</text>
+  </g>
+          <rect x="3300" y="540" width="320" height="210" rx="16" fill="#1E293B" stroke="#141414" stroke-width="8"/><rect id="bar_a" x="3330" y="585" width="210" height="26" rx="8" fill="#FFD23F"/><rect id="bar_b" x="3330" y="635" width="250" height="26" rx="8" fill="#38BDF8"/>
+          <rect x="3940" y="540" width="320" height="210" rx="16" fill="#1E293B" stroke="#141414" stroke-width="8"/><rect id="bar_c" x="3970" y="585" width="230" height="26" rx="8" fill="#4ADE80"/><text x="3970" y="655" font-family="JetBrainsMono, monospace" font-size="16" fill="#94A3B8" fill-opacity="0.72" data-layout-ignore>// SOREN ROUSSEAU</text>
+
+          <!-- HAB 5: Estudio Esmeralda -->
+          <rect x="4320" y="0" width="1080" height="1820" fill="#10B981"/><rect x="4320" y="0" width="1080" height="1820" fill="url(#tex-botanico)"/>
+          <rect x="4320" y="1300" width="1080" height="520" fill="#065F46" stroke="#141414" stroke-width="6"/><rect x="4320" y="1300" width="1080" height="520" fill="url(#tex-hex)"/>
+          <line x1="4320" y1="0" x2="4320" y2="1820" stroke="#141414" stroke-width="10"/>
+          <g transform="translate(4380,590) scale(1.08)">
+    <rect x="0" y="0" width="260" height="210" rx="8" fill="#141414" stroke="#141414" stroke-width="8"/>
+    <rect x="14" y="14" width="232" height="182" fill="#FAF6EE" stroke="#141414" stroke-width="4"/>
+    <circle cx="88" cy="96" r="46" fill="#2155A4" fill-opacity="0.88" stroke="#141414" stroke-width="4"/>
+    <circle cx="88" cy="96" r="22" fill="#FFD23F" stroke="#141414" stroke-width="3"/>
+    <polygon points="140,164 195,54 226,164" fill="#D94336" fill-opacity="0.88" stroke="#141414" stroke-width="4"/>
+    <line x1="34" y1="168" x2="226" y2="42" stroke="#141414" stroke-width="5"/>
+    <text x="236" y="186" text-anchor="end" font-family="JetBrainsMono, monospace" font-size="10" fill="#141414" fill-opacity="0.52" data-layout-ignore>SOREN ROUSSEAU</text>
+  </g>
+          <g transform="translate(5120,560) scale(0.98)">
+    <rect x="0" y="0" width="230" height="290" rx="8" fill="#8B5A2B" stroke="#141414" stroke-width="8"/>
+    <rect x="18" y="18" width="194" height="254" fill="#F6EFE2" stroke="#141414" stroke-width="4"/>
+    <polygon points="34,54 118,34 128,242 42,232" fill="#E8A825" stroke="#141414" stroke-width="4"/>
+    <polygon points="118,34 196,68 184,236 128,242" fill="#2B5B84" stroke="#141414" stroke-width="4"/>
+    <polygon points="82,110 156,124 124,202" fill="#D94336" stroke="#141414" stroke-width="4"/>
+    <ellipse cx="80" cy="108" rx="18" ry="11" fill="#FFFFFF" stroke="#141414" stroke-width="4"/><circle cx="82" cy="108" r="5" fill="#141414"/>
+    <ellipse cx="152" cy="96" rx="12" ry="18" fill="#FFFFFF" stroke="#141414" stroke-width="4"/><circle cx="152" cy="98" r="5" fill="#141414"/>
+    <path d="M118,52 L110,162 L132,166" fill="none" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+    <path d="M84,202 Q118,186 154,210" fill="none" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+    <text x="196" y="262" text-anchor="end" font-family="JetBrainsMono, monospace" font-size="11" fill="#141414" fill-opacity="0.58" data-layout-ignore>Soren Rousseau</text>
+  </g>
+          <rect x="4520" y="190" width="680" height="190" rx="14" fill="#A7F3D0" stroke="#141414" stroke-width="8"/>
+          <line x1="4746" y1="190" x2="4746" y2="380" stroke="#141414" stroke-width="7"/><line x1="4973" y1="190" x2="4973" y2="380" stroke="#141414" stroke-width="7"/>
+          <polygon points="4540,205 4660,205 4580,365 4540,365" fill="#FFFFFF" fill-opacity="0.45"/><polygon points="4770,205 4890,205 4810,365 4770,365" fill="#FFFFFF" fill-opacity="0.45"/>
+
+          <!-- HAB 6: Escenario Teatral DE ALTA PRODUCCIÓN (marquesina + focos físicos + telón + cuadros) -->
+          <rect x="5400" y="0" width="1200" height="1820" fill="#18181B"/><rect x="5400" y="0" width="1200" height="1820" fill="url(#tex-terciopelo)"/>
+          <line x1="5400" y1="0" x2="5400" y2="1820" stroke="#141414" stroke-width="10"/>
+          <!-- Marquesina teatral con marca personal integrada como arte luminoso -->
+          <rect x="5560" y="108" width="760" height="68" rx="14" fill="#27272A" stroke="#E6B44C" stroke-width="5"/>
+          <text x="5940" y="152" text-anchor="middle" font-family="MontserratBlack, sans-serif" font-size="24" letter-spacing="8" fill="#FFD23F" data-layout-ignore>★ SOREN ROUSSEAU ★</text>
+          <g id="marquesina_luces">
+            <circle cx="5585" cy="142" r="9" fill="#FFD23F" stroke="#141414" stroke-width="3"/><circle cx="5645" cy="142" r="9" fill="#FEF08A" stroke="#141414" stroke-width="3"/><circle cx="5705" cy="142" r="9" fill="#FFD23F" stroke="#141414" stroke-width="3"/><circle cx="6175" cy="142" r="9" fill="#FEF08A" stroke="#141414" stroke-width="3"/><circle cx="6235" cy="142" r="9" fill="#FFD23F" stroke="#141414" stroke-width="3"/><circle cx="6295" cy="142" r="9" fill="#FEF08A" stroke="#141414" stroke-width="3"/>
+          </g>
+          <!-- Focos teatrales físicos arriba de cada personaje -->
+          <g id="foco_6a"><path d="M5650,176 L5770,176 L5795,226 L5625,226 Z" fill="#0F172A" stroke="#6EE7B7" stroke-width="4"/></g>
+          <g id="foco_6b"><path d="M6080,176 L6200,176 L6225,226 L6055,226 Z" fill="#0F172A" stroke="#FCA5A5" stroke-width="4"/></g>
+          <path d="M5400,0 L5600,0 Q5535,840 5610,1760 L5400,1760 Z" fill="#B91C1C" stroke="#141414" stroke-width="8"/>
+          <path d="M6480,0 L6280,0 Q6345,840 6270,1760 L6480,1760 Z" fill="#B91C1C" stroke="#141414" stroke-width="8"/>
+        </svg>
+
+        <!-- CAPA DE PERSONAJES DE FONDO ACTIVOS EN Z=0px (CAMINAN, GESTICULAN Y ACTÚAN) -->
+        <svg class="elenco-fondo" viewBox="0 0 6480 1220">
+          
+  <defs>
+    <!-- 7 TEXTURAS VARIADAS PARA ROPA -->
+    <pattern id="tex-espiga" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M0,8 L8,0 L16,8 M0,16 L8,8 L16,16" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.8"/>
+      <path d="M0,4 L8,12 L16,4" fill="none" stroke="#000000" stroke-opacity="0.16" stroke-width="1.4"/>
+    </pattern>
+    <pattern id="tex-denim" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.4" fill="#FFFFFF" fill-opacity="0.16"/>
+      <circle cx="13" cy="11" r="1.8" fill="#000000" fill-opacity="0.16"/>
+      <path d="M2,14 Q6,12 10,14" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.4"/>
+    </pattern>
+    <pattern id="tex-tartan" width="20" height="20" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="10" height="10" fill="#FFFFFF" fill-opacity="0.10"/>
+      <rect x="10" y="10" width="10" height="10" fill="#000000" fill-opacity="0.12"/>
+      <path d="M10,0 L10,20 M0,10 L20,10" stroke="#FFD23F" stroke-opacity="0.22" stroke-width="1.5"/>
+    </pattern>
+    <pattern id="tex-punto" width="16" height="14" patternUnits="userSpaceOnUse">
+      <path d="M2,2 Q8,12 14,2" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="2" stroke-linecap="round"/>
+      <path d="M2,9 Q8,15 14,9" fill="none" stroke="#000000" stroke-opacity="0.16" stroke-width="1.6" stroke-linecap="round"/>
+    </pattern>
+    <pattern id="tex-algodon" width="16" height="16" patternUnits="userSpaceOnUse">
+      <polygon points="8,2 14,8 8,14 2,8" fill="none" stroke="#64748B" stroke-opacity="0.22" stroke-width="1.3"/>
+      <circle cx="8" cy="8" r="1.2" fill="#0D9488" fill-opacity="0.22"/>
+    </pattern>
+    <pattern id="tex-lona" width="18" height="18" patternUnits="userSpaceOnUse">
+      <rect x="2" y="2" width="6" height="6" rx="1" fill="#FFFFFF" fill-opacity="0.11"/>
+      <rect x="10" y="10" width="6" height="6" rx="1" fill="#000000" fill-opacity="0.18"/>
+      <circle cx="13" cy="5" r="1.4" fill="#FFD23F" fill-opacity="0.25"/>
+    </pattern>
+    <pattern id="tex-jacquard" width="18" height="22" patternUnits="userSpaceOnUse">
+      <polygon points="9,1 17,11 9,21 1,11" fill="#FFFFFF" fill-opacity="0.09" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.2"/>
+    </pattern>
+    <pattern id="tex-pantalon" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="4" r="1.3" fill="#000000" fill-opacity="0.20"/>
+      <circle cx="10" cy="10" r="1.1" fill="#FFFFFF" fill-opacity="0.12"/>
+      <path d="M0,12 Q7,9 14,12" fill="none" stroke="#000000" stroke-opacity="0.14" stroke-width="1.2"/>
+    </pattern>
+
+    <!-- 6 TEXTURAS VARIADAS PARA PAREDES -->
+    <pattern id="tex-terrazzo" width="90" height="90" patternUnits="userSpaceOnUse">
+      <polygon points="12,18 28,10 34,26 16,32" fill="#FFFFFF" fill-opacity="0.18"/>
+      <polygon points="58,12 76,20 68,36 52,28" fill="#9A3412" fill-opacity="0.16"/>
+      <polygon points="22,60 40,54 46,72 28,76" fill="#FDE68A" fill-opacity="0.22"/>
+      <circle cx="74" cy="68" r="7" fill="#141414" fill-opacity="0.10"/>
+    </pattern>
+    <pattern id="tex-arcos" width="60" height="44" patternUnits="userSpaceOnUse">
+      <path d="M0,44 A30,30 0 0,1 60,44" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="3"/>
+      <path d="M10,44 A20,20 0 0,1 50,44" fill="none" stroke="#B45309" stroke-opacity="0.18" stroke-width="2.2"/>
+      <path d="M-30,22 A30,30 0 0,1 30,22 M30,22 A30,30 0 0,1 90,22" fill="none" stroke="#FFFFFF" stroke-opacity="0.20" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="tex-ladrillo" width="64" height="32" patternUnits="userSpaceOnUse">
+      <rect x="2" y="2" width="60" height="13" rx="2" fill="#FFFFFF" fill-opacity="0.08" stroke="#141414" stroke-opacity="0.18" stroke-width="2"/>
+      <rect x="-30" y="17" width="60" height="13" rx="2" fill="#000000" fill-opacity="0.08" stroke="#141414" stroke-opacity="0.18" stroke-width="2"/>
+      <rect x="34" y="17" width="60" height="13" rx="2" fill="#FFFFFF" fill-opacity="0.06" stroke="#141414" stroke-opacity="0.18" stroke-width="2"/>
+    </pattern>
+    <pattern id="tex-constelacion" width="64" height="64" patternUnits="userSpaceOnUse">
+      <polygon points="32,6 58,32 32,58 6,32" fill="none" stroke="#38BDF8" stroke-opacity="0.18" stroke-width="1.8"/>
+      <circle cx="32" cy="6" r="2.6" fill="#7DD3FC" fill-opacity="0.30"/>
+      <circle cx="58" cy="32" r="2.2" fill="#FFFFFF" fill-opacity="0.22"/>
+    </pattern>
+    <pattern id="tex-ondas" width="80" height="44" patternUnits="userSpaceOnUse">
+      <path d="M0,12 Q20,0 40,12 T80,12" fill="none" stroke="#FFFFFF" stroke-opacity="0.20" stroke-width="3.2"/>
+      <path d="M0,32 Q20,20 40,32 T80,32" fill="none" stroke="#881337" stroke-opacity="0.16" stroke-width="2.6"/>
+    </pattern>
+    <pattern id="tex-botanico" width="72" height="72" patternUnits="userSpaceOnUse">
+      <path d="M8,36 Q8,8 36,8 Q36,36 8,36 Z" fill="#FFFFFF" fill-opacity="0.15"/>
+      <path d="M64,36 Q64,64 36,64 Q36,36 64,36 Z" fill="#064E3B" fill-opacity="0.14"/>
+      <circle cx="54" cy="18" r="6" fill="#A7F3D0" fill-opacity="0.24"/>
+    </pattern>
+    <pattern id="tex-hex" width="48" height="42" patternUnits="userSpaceOnUse">
+      <polygon points="24,2 44,12 44,30 24,40 4,30 4,12" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="2"/>
+    </pattern>
+    <pattern id="tex-terciopelo" width="36" height="36" patternUnits="userSpaceOnUse">
+      <polygon points="18,4 32,18 18,32 4,18" fill="#FFD23F" fill-opacity="0.08"/>
+      <circle cx="18" cy="18" r="1.8" fill="#FFD23F" fill-opacity="0.18"/>
+    </pattern>
+    <pattern id="tex-madera" width="24" height="16" patternUnits="userSpaceOnUse">
+      <path d="M0,4 Q12,1 24,4 M0,12 Q12,15 24,12" fill="none" stroke="#141414" stroke-opacity="0.14" stroke-width="1.6"/>
+    </pattern>
+
+    <linearGradient id="piel-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F6B89E"/><stop offset="68%" stop-color="#E5987B"/><stop offset="100%" stop-color="#CC7D60"/></linearGradient>
+    <linearGradient id="saco-azul" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#354F6B"/><stop offset="65%" stop-color="#25394F"/><stop offset="100%" stop-color="#192838"/></linearGradient>
+    <linearGradient id="saco-verde" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#169B62"/><stop offset="70%" stop-color="#0E7C50"/><stop offset="100%" stop-color="#095838"/></linearGradient>
+    <linearGradient id="denim-grad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#5B89B8"/><stop offset="70%" stop-color="#3F6B98"/><stop offset="100%" stop-color="#2C4E73"/></linearGradient>
+    <linearGradient id="bata-blanca" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="75%" stop-color="#E8EEF5"/><stop offset="100%" stop-color="#CBD5E1"/></linearGradient>
+    <linearGradient id="saco-terracota" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#E07A5F"/><stop offset="70%" stop-color="#C25D44"/><stop offset="100%" stop-color="#9E4530"/></linearGradient>
+    <linearGradient id="saco-grafito" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#475569"/><stop offset="70%" stop-color="#334155"/><stop offset="100%" stop-color="#1E293B"/></linearGradient>
+    <linearGradient id="bota-oro" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F3C85A"/><stop offset="100%" stop-color="#C9922A"/></linearGradient>
+    <linearGradient id="cielo-atardecer" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFE08A"/><stop offset="55%" stop-color="#FF9E64"/><stop offset="100%" stop-color="#E85D75"/></linearGradient>
+
+    <!-- Luces volumétricas suaves con bordes difuminados (CERO cortes duros) -->
+    <filter id="suave-luz" x="-15%" y="-10%" width="130%" height="120%"><feGaussianBlur stdDeviation="12"/></filter>
+    <linearGradient id="luz-oro" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFF0B3" stop-opacity="0.50"/><stop offset="65%" stop-color="#FFD23F" stop-opacity="0.16"/><stop offset="100%" stop-color="#FFD23F" stop-opacity="0"/></linearGradient>
+    <linearGradient id="luz-cian" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.52"/><stop offset="70%" stop-color="#38BDF8" stop-opacity="0.18"/><stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/></linearGradient>
+    <linearGradient id="luz-verde" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6EE7B7" stop-opacity="0.46"/><stop offset="100%" stop-color="#34D399" stop-opacity="0"/></linearGradient>
+    <linearGradient id="luz-rojo" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FCA5A5" stop-opacity="0.48"/><stop offset="100%" stop-color="#F87171" stop-opacity="0"/></linearGradient>
+    <radialGradient id="charco-oro" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFE08A" stop-opacity="0.55"/><stop offset="100%" stop-color="#FFE08A" stop-opacity="0"/></radialGradient>
+    <radialGradient id="charco-cian" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.55"/><stop offset="100%" stop-color="#7DD3FC" stop-opacity="0"/></radialGradient>
+    <radialGradient id="charco-verde" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#6EE7B7" stop-opacity="0.55"/><stop offset="100%" stop-color="#6EE7B7" stop-opacity="0"/></radialGradient>
+    <radialGradient id="charco-rojo" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FCA5A5" stop-opacity="0.55"/><stop offset="100%" stop-color="#FCA5A5" stop-opacity="0"/></radialGradient>
+  </defs>
+
+          <g transform="translate(205,425) scale(1.66)"><g id="amigo_hab1">
+    <ellipse cx="0" cy="406" rx="92" ry="16" fill="#141414" fill-opacity="0.25"/>
+    <g id="amigo_hab1_pizq">
+      <path d="M-50,200 L-58,366 L-14,366 L-6,200 Z" fill="#335982" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+      <path d="M-50,200 L-58,366 L-14,366 L-6,200 Z" fill="url(#tex-pantalon)"/>
+      <path d="M-62,364 L-12,364 L-10,400 L-76,400 Q-78,374 -62,364 Z" fill="url(#bota-oro)" stroke="#141414" stroke-width="5"/>
+    </g>
+    <g id="amigo_hab1_pder">
+      <path d="M6,200 L14,366 L58,366 L50,200 Z" fill="#335982" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+      <path d="M6,200 L14,366 L58,366 L50,200 Z" fill="url(#tex-pantalon)"/>
+      <path d="M12,364 L62,364 Q78,374 76,400 L10,400 Z" fill="url(#bota-oro)" stroke="#141414" stroke-width="5"/>
+    </g>
+    <g id="amigo_hab1_bizq"><path d="M-52,74 L-74,160" fill="none" stroke="#141414" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M-52,74 L-74,160" fill="none" stroke="#4A77A6" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-74" cy="170" r="13" fill="url(#piel-grad)" stroke="#141414" stroke-width="4.5"/></g>
+       <g id="amigo_hab1_bder"><path d="M52,74 L98,38 L112,-8" fill="none" stroke="#141414" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M52,74 L98,38 L112,-8" fill="none" stroke="#4A77A6" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/><circle cx="114" cy="-18" r="14" fill="url(#piel-grad)" stroke="#141414" stroke-width="4.5"/></g>
+    <path d="M-62,206 L-56,70 Q-52,52 -28,48 L28,48 Q52,52 56,70 L62,206 Z" fill="url(#denim-grad)" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+    <path d="M-62,206 L-56,70 Q-52,52 -28,48 L28,48 Q52,52 56,70 L62,206 Z" fill="url(#tex-denim)"/>
+    <polygon points="-24,50 0,136 24,50" fill="#FAF6EE" stroke="#141414" stroke-width="4.5"/>
+    <line x1="0" y1="136" x2="0" y2="206" stroke="#141414" stroke-width="4.5"/>
+    <rect x="-52" y="196" width="104" height="14" rx="4" fill="#141414"/><rect x="-10" y="197" width="20" height="12" rx="2" fill="#E6B44C" stroke="#141414" stroke-width="2.5"/>
+    
+    <g id="amigo_hab1_cabeza">
+      
+      <rect x="-14" y="30" width="28" height="26" rx="7" fill="#D8886A" stroke="#141414" stroke-width="4.2"/>
+      <circle cx="-46" cy="-6" r="12" fill="url(#piel-grad)" stroke="#141414" stroke-width="4.5"/><circle cx="46" cy="-6" r="12" fill="#D8886A" stroke="#141414" stroke-width="4.5"/>
+      <path d="M-45,-16 C-45,-64 45,-64 45,-16 C45,22 26,44 0,46 C-26,44 -45,22 -45,-16 Z" fill="url(#piel-grad)" stroke="#141414" stroke-width="5.5"/>
+      <ellipse cx="-17" cy="-8" rx="9.5" ry="8" fill="#FFFFFF" stroke="#141414" stroke-width="3.5"/>
+      <ellipse cx="17" cy="-8" rx="9.5" ry="8" fill="#FFFFFF" stroke="#141414" stroke-width="3.5"/>
+      
+      <g id="amigo_hab1_pupilas">
+        <circle cx="-16.5" cy="-8" r="4.5" fill="#141414"/><circle cx="-15" cy="-10" r="1.8" fill="#FFFFFF"/>
+        <circle cx="16.5" cy="-8" r="4.5" fill="#141414"/><circle cx="18" cy="-10" r="1.8" fill="#FFFFFF"/>
+      </g>
+      <g id="amigo_hab1_parpados" opacity="0">
+        <line x1="-26" y1="-8" x2="-8" y2="-8" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+        <line x1="8" y1="-8" x2="26" y2="-8" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <path d="M0,-6 L4,6 L-3,9" fill="none" stroke="#141414" stroke-width="3.8" stroke-linecap="round"/>
+      <path d="M-28,-22 Q-17,-28 -7,-22" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round"/><path d="M7,-22 Q17,-28 28,-22" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round"/><g id="amigo_hab1_boca"><path d="M-16,18 Q0,31 16,18" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round"/></g>
+    <g id="amigo_hab1_boca_habla" opacity="0">
+      <ellipse cx="0" cy="23" rx="14" ry="11" fill="#7F1D1D" stroke="#141414" stroke-width="4"/>
+      <path d="M-10,17 L10,17" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="0" cy="29" rx="7" ry="4" fill="#F87171"/>
+    </g><path d="M-48,-22 C-54,-68 -18,-82 6,-72 C32,-82 54,-56 48,-22 C34,-40 12,-42 -6,-36 C-26,-42 -38,-34 -48,-22 Z" fill="#6B4226" stroke="#141414" stroke-width="5"/>
+      <g id="amigo_hab1_reac" opacity="0">
+        <path d="M-66,-58 L-84,-82 M0,-74 L0,-102 M66,-58 L84,-82" stroke="#FFD23F" stroke-width="8" stroke-linecap="round"/>
+        <path d="M-66,-58 L-84,-82 M0,-74 L0,-102 M66,-58 L84,-82" stroke="#141414" stroke-width="3.5" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g></g>
+          <g transform="translate(875,425) scale(1.66)"><g id="colega_hab1">
+    <ellipse cx="0" cy="406" rx="76" ry="16" fill="#141414" fill-opacity="0.25"/>
+    <!-- Silueta femenina estilizada: cintura entallada, falda lápiz/A-line, piernas finas y botines -->
+    <g id="colega_hab1_pizq">
+      <path d="M-36,248 L-38,366 L-12,366 L-8,248 Z" fill="url(#piel-grad)" stroke="#141414" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M-42,358 L-10,358 L-8,400 L-58,400 Q-58,372 -42,358 Z" fill="#7C2D12" stroke="#141414" stroke-width="4.5"/>
+    </g>
+    <g id="colega_hab1_pder">
+      <path d="M8,248 L12,366 L38,366 L36,248 Z" fill="url(#piel-grad)" stroke="#141414" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M10,358 L42,358 Q58,372 58,400 L8,400 Z" fill="#7C2D12" stroke="#141414" stroke-width="4.5"/>
+    </g>
+    <!-- Falda midi estilizada -->
+    <path d="M-42,188 L42,188 L56,282 Q0,292 -56,282 Z" fill="#1E293B" stroke="#141414" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M-42,188 L42,188 L56,282 Q0,292 -56,282 Z" fill="url(#tex-pantalon)"/>
+    <g id="colega_hab1_bizq"><path d="M-54,74 L-76,144 L-36,162" fill="none" stroke="#141414" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M-54,74 L-76,144 L-36,162" fill="none" stroke="#D16A50" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-30" cy="164" r="12" fill="url(#piel-grad)" stroke="#141414" stroke-width="4"/></g>
+    <!-- Torso femenino con hombros suaves y cintura marcada -->
+    <path d="M-46,192 Q-38,142 -48,74 Q-44,54 -22,50 L22,50 Q44,54 48,74 Q38,142 46,192 Z" fill="url(#saco-terracota)" stroke="#141414" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M-46,192 Q-38,142 -48,74 Q-44,54 -22,50 L22,50 Q44,54 48,74 Q38,142 46,192 Z" fill="url(#tex-tartan)"/>
+    <path d="M-20,52 Q0,104 20,52 Z" fill="#FAF6EE" stroke="#141414" stroke-width="4"/>
+    <!-- Collar delicado -->
+    <path d="M-16,58 Q0,74 16,58" fill="none" stroke="#FFD23F" stroke-width="3.2"/>
+    <circle cx="0" cy="70" r="4" fill="#FFD23F" stroke="#141414" stroke-width="1.8"/>
+    <rect x="-42" y="182" width="84" height="12" rx="4" fill="#141414"/><circle cx="0" cy="188" r="5" fill="#E6B44C"/>
+    <g id="colega_hab1_bder"><path d="M54,76 L72,124 L20,48" fill="none" stroke="#141414" stroke-width="33" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M54,76 L72,124 L20,48" fill="none" stroke="#D16A50" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="40" r="13" fill="url(#piel-grad)" stroke="#141414" stroke-width="4.5"/></g>
+    <g id="colega_hab1_cabeza">
+      <path d="M-48,-24 C-54,-72 54,-72 48,-24 C56,6 54,40 38,54 Q0,66 -38,54 C-54,40 -56,6 -48,-24 Z" fill="#6D3B1E" stroke="#141414" stroke-width="5"/>
+      <rect x="-10" y="30" width="20" height="26" rx="7" fill="#D8886A" stroke="#141414" stroke-width="4.2"/>
+      <circle cx="-39" cy="6" r="4.5" fill="#FFD23F" stroke="#141414" stroke-width="2"/><circle cx="39" cy="6" r="4.5" fill="#FFD23F" stroke="#141414" stroke-width="2"/>
+      <path d="M-39,-16 C-39,-58 39,-58 39,-16 C39,18 20,42 0,44 C-20,42 -39,18 -39,-16 Z" fill="url(#piel-grad)" stroke="#141414" stroke-width="5"/>
+       <ellipse cx="-24" cy="10" rx="8" ry="4.5" fill="#F43F5E" fill-opacity="0.24"/>
+       <ellipse cx="24" cy="10" rx="8" ry="4.5" fill="#F43F5E" fill-opacity="0.24"/>
+      <ellipse cx="-17" cy="-8" rx="9" ry="8.5" fill="#FFFFFF" stroke="#141414" stroke-width="3.5"/>
+      <ellipse cx="17" cy="-8" rx="9" ry="8.5" fill="#FFFFFF" stroke="#141414" stroke-width="3.5"/>
+      <path d="M-27,-12 L-33,-16 M-25,-15 L-29,-20 M27,-12 L33,-16 M25,-15 L29,-20" stroke="#141414" stroke-width="3.2" stroke-linecap="round"/>
+      <g id="colega_hab1_pupilas">
+        <circle cx="-16.5" cy="-8" r="4.5" fill="#141414"/><circle cx="-15" cy="-10" r="1.8" fill="#FFFFFF"/>
+        <circle cx="16.5" cy="-8" r="4.5" fill="#141414"/><circle cx="18" cy="-10" r="1.8" fill="#FFFFFF"/>
+      </g>
+      <g id="colega_hab1_parpados" opacity="0">
+        <line x1="-26" y1="-8" x2="-8" y2="-8" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+        <line x1="8" y1="-8" x2="26" y2="-8" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <path d="M0,-6 L2,5 L-2,7" fill="none" stroke="#141414" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-27,-22 Q-16,-29 -6,-23" fill="none" stroke="#141414" stroke-width="3.4" stroke-linecap="round"/><path d="M6,-23 Q16,-29 27,-22" fill="none" stroke="#141414" stroke-width="3.4" stroke-linecap="round"/><g id="colega_hab1_boca"><path d="M-13,18 Q0,29 13,18 Q0,22 -13,18 Z" fill="#D94E67" stroke="#141414" stroke-width="3.2" stroke-linejoin="round"/></g>
+    <g id="colega_hab1_boca_habla" opacity="0">
+      <ellipse cx="0" cy="23" rx="14" ry="11" fill="#7F1D1D" stroke="#141414" stroke-width="4"/>
+      <path d="M-10,17 L10,17" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="0" cy="29" rx="7" ry="4" fill="#F87171"/>
+    </g><path d="M-44,-24 C-42,-64 42,-64 44,-24 C24,-46 -6,-42 -26,-26 C-34,-20 -40,-20 -44,-24 Z" fill="#6D3B1E" stroke="#141414" stroke-width="4.5"/>
+       <path d="M-28,-44 Q0,-34 32,-38" fill="none" stroke="#9A5B32" stroke-width="3.5" stroke-linecap="round"/>
+      <g id="colega_hab1_reac" opacity="0">
+        <path d="M-66,-58 L-84,-82 M0,-74 L0,-102 M66,-58 L84,-82" stroke="#FFD23F" stroke-width="8" stroke-linecap="round"/>
+        <path d="M-66,-58 L-84,-82 M0,-74 L0,-102 M66,-58 L84,-82" stroke="#141414" stroke-width="3.5" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g></g>
+          <g transform="translate(1285,415) scale(1.72)"><g id="amigo_hab2">
+    <ellipse cx="0" cy="406" rx="92" ry="16" fill="#141414" fill-opacity="0.25"/>
+    <g id="amigo_hab2_pizq">
+      <path d="M-50,200 L-58,366 L-14,366 L-6,200 Z" fill="#335982" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+      <path d="M-50,200 L-58,366 L-14,366 L-6,200 Z" fill="url(#tex-pantalon)"/>
+      <path d="M-62,364 L-12,364 L-10,400 L-76,400 Q-78,374 -62,364 Z" fill="url(#bota-oro)" stroke="#141414" stroke-width="5"/>
+    </g>
+    <g id="amigo_hab2_pder">
+      <path d="M6,200 L14,366 L58,366 L50,200 Z" fill="#335982" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+      <path d="M6,200 L14,366 L58,366 L50,200 Z" fill="url(#tex-pantalon)"/>
+      <path d="M12,364 L62,364 Q78,374 76,400 L10,400 Z" fill="url(#bota-oro)" stroke="#141414" stroke-width="5"/>
+    </g>
+    <g id="amigo_hab2_bizq"><path d="M-52,74 L-94,112 L-112,72" fill="none" stroke="#141414" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M-52,74 L-94,112 L-112,72" fill="none" stroke="#4A77A6" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-114" cy="64" r="14" fill="url(#piel-grad)" stroke="#141414" stroke-width="4.5"/></g>
+       <g id="amigo_hab2_bder"><path d="M52,74 L94,112 L112,72" fill="none" stroke="#141414" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M52,74 L94,112 L112,72" fill="none" stroke="#4A77A6" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/><circle cx="114" cy="64" r="14" fill="url(#piel-grad)" stroke="#141414" stroke-width="4.5"/></g>
+    <path d="M-62,206 L-56,70 Q-52,52 -28,48 L28,48 Q52,52 56,70 L62,206 Z" fill="url(#denim-grad)" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+    <path d="M-62,206 L-56,70 Q-52,52 -28,48 L28,48 Q52,52 56,70 L62,206 Z" fill="url(#tex-denim)"/>
+    <polygon points="-24,50 0,136 24,50" fill="#FAF6EE" stroke="#141414" stroke-width="4.5"/>
+    <line x1="0" y1="136" x2="0" y2="206" stroke="#141414" stroke-width="4.5"/>
+    <rect x="-52" y="196" width="104" height="14" rx="4" fill="#141414"/><rect x="-10" y="197" width="20" height="12" rx="2" fill="#E6B44C" stroke="#141414" stroke-width="2.5"/>
+    
+    <g id="amigo_hab2_cabeza">
+      
+      <rect x="-14" y="30" width="28" height="26" rx="7" fill="#D8886A" stroke="#141414" stroke-width="4.2"/>
+      <circle cx="-46" cy="-6" r="12" fill="url(#piel-grad)" stroke="#141414" stroke-width="4.5"/><circle cx="46" cy="-6" r="12" fill="#D8886A" stroke="#141414" stroke-width="4.5"/>
+      <path d="M-45,-16 C-45,-64 45,-64 45,-16 C45,22 26,44 0,46 C-26,44 -45,22 -45,-16 Z" fill="url(#piel-grad)" stroke="#141414" stroke-width="5.5"/>
+      <ellipse cx="-17" cy="-8" rx="9.5" ry="8" fill="#FFFFFF" stroke="#141414" stroke-width="3.5"/>
+      <ellipse cx="17" cy="-8" rx="9.5" ry="8" fill="#FFFFFF" stroke="#141414" stroke-width="3.5"/>
+      
+      <g id="amigo_hab2_pupilas">
+        <circle cx="-16.5" cy="-8" r="4.5" fill="#141414"/><circle cx="-15" cy="-10" r="1.8" fill="#FFFFFF"/>
+        <circle cx="16.5" cy="-8" r="4.5" fill="#141414"/><circle cx="18" cy="-10" r="1.8" fill="#FFFFFF"/>
+      </g>
+      <g id="amigo_hab2_parpados" opacity="0">
+        <line x1="-26" y1="-8" x2="-8" y2="-8" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+        <line x1="8" y1="-8" x2="26" y2="-8" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <path d="M0,-6 L4,6 L-3,9" fill="none" stroke="#141414" stroke-width="3.8" stroke-linecap="round"/>
+      <path d="M-28,-22 Q-17,-28 -7,-22" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round"/><path d="M7,-22 Q17,-28 28,-22" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round"/><g id="amigo_hab2_boca"><path d="M-16,18 Q0,31 16,18" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round"/></g>
+    <g id="amigo_hab2_boca_habla" opacity="0">
+      <ellipse cx="0" cy="23" rx="14" ry="11" fill="#7F1D1D" stroke="#141414" stroke-width="4"/>
+      <path d="M-10,17 L10,17" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="0" cy="29" rx="7" ry="4" fill="#F87171"/>
+    </g><path d="M-48,-22 C-54,-68 -18,-82 6,-72 C32,-82 54,-56 48,-22 C34,-40 12,-42 -6,-36 C-26,-42 -38,-34 -48,-22 Z" fill="#6B4226" stroke="#141414" stroke-width="5"/>
+      <g id="amigo_hab2_reac" opacity="0">
+        <path d="M-66,-58 L-84,-82 M0,-74 L0,-102 M66,-58 L84,-82" stroke="#FFD23F" stroke-width="8" stroke-linecap="round"/>
+        <path d="M-66,-58 L-84,-82 M0,-74 L0,-102 M66,-58 L84,-82" stroke="#141414" stroke-width="3.5" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g></g>
+          <!-- Mesero en perfil que CAMINA con su bandeja -->
+          <g transform="translate(1975,425) scale(-1.64, 1.64)"><g id="mesero_hab2">
+    <ellipse cx="0" cy="406" rx="86" ry="15" fill="#141414" fill-opacity="0.25"/>
+    <g id="mesero_hab2_btras"><path d="M8,82 L-28,150 L-10,192" fill="none" stroke="#141414" stroke-width="33" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M8,82 L-28,150 L-10,192" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-6" cy="196" r="12" fill="#D8886A" stroke="#141414" stroke-width="4.5"/></g>
+    <g id="mesero_hab2_ptras">
+      <path d="M-16,202 L-34,366 L8,366 L22,202 Z" fill="#111827" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+      <path d="M-36,364 L12,364 Q36,372 34,400 L-40,400 Z" fill="#1F2937" stroke="#141414" stroke-width="5"/>
+    </g>
+    <g id="mesero_hab2_pdel">
+      <path d="M-12,202 L14,366 L56,366 L28,202 Z" fill="#111827" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+      <path d="M-12,202 L14,366 L56,366 L28,202 Z" fill="url(#tex-pantalon)"/>
+      <path d="M12,364 L60,364 Q86,374 84,400 L8,400 Z" fill="#1F2937" stroke="#141414" stroke-width="5"/>
+    </g>
+    <path d="M-40,206 L-36,70 Q-32,50 4,48 Q38,50 42,74 L44,206 Z" fill="#1E293B" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+    <path d="M-40,206 L-36,70 Q-32,50 4,48 Q38,50 42,74 L44,206 Z" fill="url(#tex-jacquard)"/>
+    <polygon points="24,54 44,64 26,76" fill="#D94336" stroke="#141414" stroke-width="3"/>
+    <rect x="-40" y="196" width="84" height="14" rx="4" fill="#141414"/>
+    <g id="mesero_hab2_bdel">
+      <path d="M4,84 L48,118 L86,96" fill="none" stroke="#141414" stroke-width="33" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M4,84 L48,118 L86,96" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+           <rect x="44" y="80" width="102" height="10" rx="5" fill="#94A3B8" stroke="#141414" stroke-width="4"/>
+           <rect x="78" y="54" width="32" height="26" rx="4" fill="#FAF6EE" stroke="#141414" stroke-width="4"/>
+    </g>
+    <g id="mesero_hab2_cabeza">
+      <rect x="-12" y="30" width="26" height="26" rx="7" fill="#D8886A" stroke="#141414" stroke-width="4.5"/>
+      <path d="M-38,-14 C-38,-62 34,-62 38,-18 L52,-4 L38,8 C36,34 18,46 -4,46 C-28,46 -38,24 -38,-14 Z" fill="url(#piel-grad)" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+      <circle cx="-18" cy="-4" r="12" fill="url(#piel-grad)" stroke="#141414" stroke-width="4.5"/>
+      <ellipse cx="22" cy="-12" rx="8.5" ry="8" fill="#FFFFFF" stroke="#141414" stroke-width="3.5"/>
+      <g id="mesero_hab2_pupilas"><circle cx="25" cy="-12" r="4.2" fill="#141414"/></g>
+      <path d="M12,-24 L34,-20" stroke="#141414" stroke-width="4.8" stroke-linecap="round"/>
+      <g id="mesero_hab2_boca"><path d="M20,20 Q30,24 38,18" fill="none" stroke="#141414" stroke-width="4.2" stroke-linecap="round"/></g>
+      <g id="mesero_hab2_boca_habla" opacity="0"><ellipse cx="29" cy="21" rx="9" ry="7" fill="#7F1D1D" stroke="#141414" stroke-width="3.5"/></g>
+      
+      <path d="M-42,-16 C-46,-68 38,-74 42,-28 C20,-42 -6,-36 -18,-18 C-26,-4 -32,6 -42,-16 Z" fill="#18181B" stroke="#141414" stroke-width="5"/>
+    </g>
+  </g></g>
+          <g transform="translate(3480,405) scale(1.76)"><g id="doc_hab4">
+    <ellipse cx="0" cy="406" rx="92" ry="16" fill="#141414" fill-opacity="0.25"/>
+    <g id="doc_hab4_pizq">
+      <path d="M-50,200 L-58,366 L-14,366 L-6,200 Z" fill="#0F766E" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+      <path d="M-50,200 L-58,366 L-14,366 L-6,200 Z" fill="url(#tex-pantalon)"/>
+      <path d="M-62,364 L-12,364 L-10,400 L-76,400 Q-78,374 -62,364 Z" fill="#334155" stroke="#141414" stroke-width="5"/>
+    </g>
+    <g id="doc_hab4_pder">
+      <path d="M6,200 L14,366 L58,366 L50,200 Z" fill="#0F766E" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+      <path d="M6,200 L14,366 L58,366 L50,200 Z" fill="url(#tex-pantalon)"/>
+      <path d="M12,364 L62,364 Q78,374 76,400 L10,400 Z" fill="#334155" stroke="#141414" stroke-width="5"/>
+    </g>
+    <g id="doc_hab4_bizq"><path d="M-54,74 L-86,130 L-58,170" fill="none" stroke="#141414" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M-54,74 L-86,130 L-58,170" fill="none" stroke="#F1F5F9" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-54" cy="174" r="13" fill="url(#piel-grad)" stroke="#141414" stroke-width="4.5"/></g>
+    <path d="M-62,206 L-56,70 Q-52,52 -28,48 L28,48 Q52,52 56,70 L62,206 Z" fill="url(#bata-blanca)" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+    <path d="M-62,206 L-56,70 Q-52,52 -28,48 L28,48 Q52,52 56,70 L62,206 Z" fill="url(#tex-algodon)"/>
+    <polygon points="-24,50 0,136 24,50" fill="#0D9488" stroke="#141414" stroke-width="4.5"/>
+    <path d="M-28,52 C-34,112 34,112 28,52" fill="none" stroke="#141414" stroke-width="6" stroke-linecap="round"/><circle cx="0" cy="112" r="11" fill="#94A3B8" stroke="#141414" stroke-width="4"/>
+    <rect x="-52" y="196" width="104" height="14" rx="4" fill="#141414"/><rect x="-10" y="197" width="20" height="12" rx="2" fill="#E6B44C" stroke="#141414" stroke-width="2.5"/>
+    <g id="doc_hab4_bder"><path d="M54,78 L80,140 L34,142" fill="none" stroke="#141414" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M54,78 L80,140 L34,142" fill="none" stroke="#F1F5F9" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="4" y="106" width="54" height="68" rx="6" fill="#B45309" stroke="#141414" stroke-width="4.5"/>
+      <rect x="12" y="116" width="38" height="50" fill="#FAF6EE" stroke="#141414" stroke-width="2.5"/>
+      <line x1="18" y1="130" x2="44" y2="130" stroke="#141414" stroke-width="3"/><line x1="18" y1="142" x2="40" y2="142" stroke="#141414" stroke-width="3"/>
+      <circle cx="44" cy="144" r="12" fill="url(#piel-grad)" stroke="#141414" stroke-width="4"/></g>
+    <g id="doc_hab4_cabeza">
+      
+      <rect x="-14" y="30" width="28" height="26" rx="7" fill="#D8886A" stroke="#141414" stroke-width="4.2"/>
+      <circle cx="-46" cy="-6" r="12" fill="url(#piel-grad)" stroke="#141414" stroke-width="4.5"/><circle cx="46" cy="-6" r="12" fill="#D8886A" stroke="#141414" stroke-width="4.5"/>
+      <path d="M-45,-16 C-45,-64 45,-64 45,-16 C45,22 26,44 0,46 C-26,44 -45,22 -45,-16 Z" fill="url(#piel-grad)" stroke="#141414" stroke-width="5.5"/>
+      <ellipse cx="-17" cy="-8" rx="9.5" ry="8" fill="#FFFFFF" stroke="#141414" stroke-width="3.5"/>
+      <ellipse cx="17" cy="-8" rx="9.5" ry="8" fill="#FFFFFF" stroke="#141414" stroke-width="3.5"/>
+      
+      <g id="doc_hab4_pupilas">
+        <circle cx="-16.5" cy="-8" r="4.5" fill="#141414"/><circle cx="-15" cy="-10" r="1.8" fill="#FFFFFF"/>
+        <circle cx="16.5" cy="-8" r="4.5" fill="#141414"/><circle cx="18" cy="-10" r="1.8" fill="#FFFFFF"/>
+      </g>
+      <g id="doc_hab4_parpados" opacity="0">
+        <line x1="-26" y1="-8" x2="-8" y2="-8" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+        <line x1="8" y1="-8" x2="26" y2="-8" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <path d="M0,-6 L4,6 L-3,9" fill="none" stroke="#141414" stroke-width="3.8" stroke-linecap="round"/>
+      <path d="M-28,-22 Q-17,-28 -7,-22" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round"/><path d="M7,-22 Q17,-28 28,-22" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round"/><g id="doc_hab4_boca"><path d="M-16,18 Q0,31 16,18" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round"/></g>
+    <g id="doc_hab4_boca_habla" opacity="0">
+      <ellipse cx="0" cy="23" rx="14" ry="11" fill="#7F1D1D" stroke="#141414" stroke-width="4"/>
+      <path d="M-10,17 L10,17" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="0" cy="29" rx="7" ry="4" fill="#F87171"/>
+    </g><g><rect x="-35" y="-17" width="30" height="22" rx="5" fill="#FFFFFF" fill-opacity="0.24" stroke="#141414" stroke-width="4"/><rect x="5" y="-17" width="30" height="22" rx="5" fill="#FFFFFF" fill-opacity="0.24" stroke="#141414" stroke-width="4"/><line x1="-5" y1="-7" x2="5" y2="-7" stroke="#141414" stroke-width="4"/></g><path d="M-46,-24 C-48,-72 48,-72 46,-24 C32,-44 10,-46 -10,-44 C-28,-42 -38,-36 -46,-24 Z" fill="#64748B" stroke="#141414" stroke-width="5"/>
+      <g id="doc_hab4_reac" opacity="0">
+        <path d="M-66,-58 L-84,-82 M0,-74 L0,-102 M66,-58 L84,-82" stroke="#FFD23F" stroke-width="8" stroke-linecap="round"/>
+        <path d="M-66,-58 L-84,-82 M0,-74 L0,-102 M66,-58 L84,-82" stroke="#141414" stroke-width="3.5" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g></g>
+          <g transform="translate(4505,420) scale(1.68)"><g id="arq_hab5">
+    <ellipse cx="0" cy="406" rx="92" ry="16" fill="#141414" fill-opacity="0.25"/>
+    <g id="arq_hab5_pizq">
+      <path d="M-50,200 L-58,366 L-14,366 L-6,200 Z" fill="#335982" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+      <path d="M-50,200 L-58,366 L-14,366 L-6,200 Z" fill="url(#tex-pantalon)"/>
+      <path d="M-62,364 L-12,364 L-10,400 L-76,400 Q-78,374 -62,364 Z" fill="url(#bota-oro)" stroke="#141414" stroke-width="5"/>
+    </g>
+    <g id="arq_hab5_pder">
+      <path d="M6,200 L14,366 L58,366 L50,200 Z" fill="#335982" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+      <path d="M6,200 L14,366 L58,366 L50,200 Z" fill="url(#tex-pantalon)"/>
+      <path d="M12,364 L62,364 Q78,374 76,400 L10,400 Z" fill="url(#bota-oro)" stroke="#141414" stroke-width="5"/>
+    </g>
+    <g id="arq_hab5_bizq"><path d="M-54,74 L-74,162" fill="none" stroke="#141414" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M-54,74 L-74,162" fill="none" stroke="#3B4A5E" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-74" cy="172" r="13" fill="url(#piel-grad)" stroke="#141414" stroke-width="4.5"/></g>
+      <g id="arq_hab5_bder"><rect x="34" y="-26" width="26" height="145" rx="8" fill="#FAF6EE" stroke="#141414" stroke-width="4.5" transform="rotate(24 47 46)"/><path d="M54,74 L86,96 L64,58" fill="none" stroke="#141414" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M54,74 L86,96 L64,58" fill="none" stroke="#3B4A5E" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/><circle cx="62" cy="54" r="13" fill="url(#piel-grad)" stroke="#141414" stroke-width="4.5"/></g>
+    <path d="M-62,206 L-56,70 Q-52,52 -28,48 L28,48 Q52,52 56,70 L62,206 Z" fill="url(#saco-grafito)" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+    <path d="M-62,206 L-56,70 Q-52,52 -28,48 L28,48 Q52,52 56,70 L62,206 Z" fill="url(#tex-lona)"/>
+    <polygon points="-24,50 0,136 24,50" fill="#FAF6EE" stroke="#141414" stroke-width="4.5"/>
+    <line x1="0" y1="136" x2="0" y2="206" stroke="#141414" stroke-width="4.5"/>
+    <rect x="-52" y="196" width="104" height="14" rx="4" fill="#141414"/><rect x="-10" y="197" width="20" height="12" rx="2" fill="#E6B44C" stroke="#141414" stroke-width="2.5"/>
+    
+    <g id="arq_hab5_cabeza">
+      
+      <rect x="-14" y="30" width="28" height="26" rx="7" fill="#D8886A" stroke="#141414" stroke-width="4.2"/>
+      <circle cx="-46" cy="-6" r="12" fill="url(#piel-grad)" stroke="#141414" stroke-width="4.5"/><circle cx="46" cy="-6" r="12" fill="#D8886A" stroke="#141414" stroke-width="4.5"/>
+      <path d="M-45,-16 C-45,-64 45,-64 45,-16 C45,22 26,44 0,46 C-26,44 -45,22 -45,-16 Z" fill="url(#piel-grad)" stroke="#141414" stroke-width="5.5"/>
+      <ellipse cx="-17" cy="-8" rx="9.5" ry="8" fill="#FFFFFF" stroke="#141414" stroke-width="3.5"/>
+      <ellipse cx="17" cy="-8" rx="9.5" ry="8" fill="#FFFFFF" stroke="#141414" stroke-width="3.5"/>
+      
+      <g id="arq_hab5_pupilas">
+        <circle cx="-16.5" cy="-8" r="4.5" fill="#141414"/><circle cx="-15" cy="-10" r="1.8" fill="#FFFFFF"/>
+        <circle cx="16.5" cy="-8" r="4.5" fill="#141414"/><circle cx="18" cy="-10" r="1.8" fill="#FFFFFF"/>
+      </g>
+      <g id="arq_hab5_parpados" opacity="0">
+        <line x1="-26" y1="-8" x2="-8" y2="-8" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+        <line x1="8" y1="-8" x2="26" y2="-8" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <path d="M0,-6 L4,6 L-3,9" fill="none" stroke="#141414" stroke-width="3.8" stroke-linecap="round"/>
+      <path d="M-28,-22 Q-17,-28 -7,-22" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round"/><path d="M7,-22 Q17,-28 28,-22" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round"/><g id="arq_hab5_boca"><path d="M-16,18 Q0,31 16,18" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round"/></g>
+    <g id="arq_hab5_boca_habla" opacity="0">
+      <ellipse cx="0" cy="23" rx="14" ry="11" fill="#7F1D1D" stroke="#141414" stroke-width="4"/>
+      <path d="M-10,17 L10,17" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="0" cy="29" rx="7" ry="4" fill="#F87171"/>
+    </g><path d="M-50,-22 C-52,-76 52,-76 50,-22 Z" fill="#FFD23F" stroke="#141414" stroke-width="5.5"/><rect x="-58" y="-26" width="116" height="12" rx="6" fill="#E6B44C" stroke="#141414" stroke-width="4.5"/>
+      <g id="arq_hab5_reac" opacity="0">
+        <path d="M-66,-58 L-84,-82 M0,-74 L0,-102 M66,-58 L84,-82" stroke="#FFD23F" stroke-width="8" stroke-linecap="round"/>
+        <path d="M-66,-58 L-84,-82 M0,-74 L0,-102 M66,-58 L84,-82" stroke="#141414" stroke-width="3.5" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g></g>
+          <g transform="translate(4850,390) scale(1.84)"><g id="brill_hab5">
+    <ellipse cx="0" cy="406" rx="76" ry="16" fill="#141414" fill-opacity="0.25"/>
+    <!-- Silueta femenina estilizada: cintura entallada, falda lápiz/A-line, piernas finas y botines -->
+    <g id="brill_hab5_pizq">
+      <path d="M-36,248 L-38,366 L-12,366 L-8,248 Z" fill="url(#piel-grad)" stroke="#141414" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M-42,358 L-10,358 L-8,400 L-58,400 Q-58,372 -42,358 Z" fill="#1F2937" stroke="#141414" stroke-width="4.5"/>
+    </g>
+    <g id="brill_hab5_pder">
+      <path d="M8,248 L12,366 L38,366 L36,248 Z" fill="url(#piel-grad)" stroke="#141414" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M10,358 L42,358 Q58,372 58,400 L8,400 Z" fill="#1F2937" stroke="#141414" stroke-width="4.5"/>
+    </g>
+    <!-- Falda midi estilizada -->
+    <path d="M-42,188 L42,188 L56,282 Q0,292 -56,282 Z" fill="#1E3A5F" stroke="#141414" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M-42,188 L42,188 L56,282 Q0,292 -56,282 Z" fill="url(#tex-pantalon)"/>
+    <g id="brill_hab5_bizq"><path d="M-54,74 L-88,136 L-58,176" fill="none" stroke="#141414" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M-54,74 L-88,136 L-58,176" fill="none" stroke="#128B58" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-56" cy="180" r="13" fill="url(#piel-grad)" stroke="#141414" stroke-width="4.5"/></g>
+       <g id="brill_hab5_bder"><path d="M54,74 L96,118 L116,96" fill="none" stroke="#141414" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M54,74 L96,118 L116,96" fill="none" stroke="#128B58" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/><circle cx="122" cy="92" r="14" fill="url(#piel-grad)" stroke="#141414" stroke-width="4.5"/></g>
+    <!-- Torso femenino con hombros suaves y cintura marcada -->
+    <path d="M-46,192 Q-38,142 -48,74 Q-44,54 -22,50 L22,50 Q44,54 48,74 Q38,142 46,192 Z" fill="url(#saco-verde)" stroke="#141414" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M-46,192 Q-38,142 -48,74 Q-44,54 -22,50 L22,50 Q44,54 48,74 Q38,142 46,192 Z" fill="url(#tex-punto)"/>
+    <path d="M-20,52 Q0,104 20,52 Z" fill="#FAF6EE" stroke="#141414" stroke-width="4"/>
+    <!-- Collar delicado -->
+    <path d="M-16,58 Q0,74 16,58" fill="none" stroke="#FFD23F" stroke-width="3.2"/>
+    <circle cx="0" cy="70" r="4" fill="#FFD23F" stroke="#141414" stroke-width="1.8"/>
+    <rect x="-42" y="182" width="84" height="12" rx="4" fill="#141414"/><circle cx="0" cy="188" r="5" fill="#E6B44C"/>
+    
+    <g id="brill_hab5_cabeza">
+      <path d="M-50,-28 C-56,-74 56,-74 50,-28 C58,12 62,56 46,74 Q24,84 0,76 Q-24,84 -46,74 C-62,56 -58,12 -50,-28 Z" fill="#1E1B24" stroke="#141414" stroke-width="5"/>
+      <rect x="-10" y="30" width="20" height="26" rx="7" fill="#D8886A" stroke="#141414" stroke-width="4.2"/>
+      <circle cx="-39" cy="6" r="4.5" fill="#FFD23F" stroke="#141414" stroke-width="2"/><circle cx="39" cy="6" r="4.5" fill="#FFD23F" stroke="#141414" stroke-width="2"/>
+      <path d="M-39,-16 C-39,-58 39,-58 39,-16 C39,18 20,42 0,44 C-20,42 -39,18 -39,-16 Z" fill="url(#piel-grad)" stroke="#141414" stroke-width="5"/>
+       <ellipse cx="-24" cy="10" rx="8" ry="4.5" fill="#F43F5E" fill-opacity="0.24"/>
+       <ellipse cx="24" cy="10" rx="8" ry="4.5" fill="#F43F5E" fill-opacity="0.24"/>
+      <ellipse cx="-17" cy="-8" rx="9" ry="8.5" fill="#FFFFFF" stroke="#141414" stroke-width="3.5"/>
+      <ellipse cx="17" cy="-8" rx="9" ry="8.5" fill="#FFFFFF" stroke="#141414" stroke-width="3.5"/>
+      <path d="M-27,-12 L-33,-16 M-25,-15 L-29,-20 M27,-12 L33,-16 M25,-15 L29,-20" stroke="#141414" stroke-width="3.2" stroke-linecap="round"/>
+      <g id="brill_hab5_pupilas">
+        <circle cx="-16.5" cy="-8" r="4.5" fill="#141414"/><circle cx="-15" cy="-10" r="1.8" fill="#FFFFFF"/>
+        <circle cx="16.5" cy="-8" r="4.5" fill="#141414"/><circle cx="18" cy="-10" r="1.8" fill="#FFFFFF"/>
+      </g>
+      <g id="brill_hab5_parpados" opacity="0">
+        <line x1="-26" y1="-8" x2="-8" y2="-8" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+        <line x1="8" y1="-8" x2="26" y2="-8" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <path d="M0,-6 L2,5 L-2,7" fill="none" stroke="#141414" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-27,-22 Q-16,-29 -6,-23" fill="none" stroke="#141414" stroke-width="3.4" stroke-linecap="round"/><path d="M6,-23 Q16,-29 27,-22" fill="none" stroke="#141414" stroke-width="3.4" stroke-linecap="round"/><g id="brill_hab5_boca"><path d="M-13,18 Q0,29 13,18 Q0,22 -13,18 Z" fill="#D94E67" stroke="#141414" stroke-width="3.2" stroke-linejoin="round"/></g>
+    <g id="brill_hab5_boca_habla" opacity="0">
+      <ellipse cx="0" cy="23" rx="14" ry="11" fill="#7F1D1D" stroke="#141414" stroke-width="4"/>
+      <path d="M-10,17 L10,17" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="0" cy="29" rx="7" ry="4" fill="#F87171"/>
+    </g><path d="M-44,-22 C-42,-66 42,-66 44,-22 C30,-38 14,-44 -2,-36 C-18,-44 -34,-34 -44,-22 Z" fill="#1E1B24" stroke="#141414" stroke-width="4.5"/>
+       <path d="M-42,-18 Q-36,12 -46,44 M42,-18 Q36,12 46,44" fill="none" stroke="#3F3F46" stroke-width="3.5" stroke-linecap="round"/>
+      <g id="brill_hab5_reac" opacity="0">
+        <path d="M-66,-58 L-84,-82 M0,-74 L0,-102 M66,-58 L84,-82" stroke="#FFD23F" stroke-width="8" stroke-linecap="round"/>
+        <path d="M-66,-58 L-84,-82 M0,-74 L0,-102 M66,-58 L84,-82" stroke="#141414" stroke-width="3.5" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g></g>
+          <g transform="translate(5185,410) scale(1.72)"><g id="amigo_hab5">
+    <ellipse cx="0" cy="406" rx="92" ry="16" fill="#141414" fill-opacity="0.25"/>
+    <g id="amigo_hab5_pizq">
+      <path d="M-50,200 L-58,366 L-14,366 L-6,200 Z" fill="#335982" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+      <path d="M-50,200 L-58,366 L-14,366 L-6,200 Z" fill="url(#tex-pantalon)"/>
+      <path d="M-62,364 L-12,364 L-10,400 L-76,400 Q-78,374 -62,364 Z" fill="url(#bota-oro)" stroke="#141414" stroke-width="5"/>
+    </g>
+    <g id="amigo_hab5_pder">
+      <path d="M6,200 L14,366 L58,366 L50,200 Z" fill="#335982" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+      <path d="M6,200 L14,366 L58,366 L50,200 Z" fill="url(#tex-pantalon)"/>
+      <path d="M12,364 L62,364 Q78,374 76,400 L10,400 Z" fill="url(#bota-oro)" stroke="#141414" stroke-width="5"/>
+    </g>
+    <g id="amigo_hab5_bizq"><path d="M-54,74 L-76,158" fill="none" stroke="#141414" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M-54,74 L-76,158" fill="none" stroke="#4A77A6" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-76" cy="168" r="13" fill="url(#piel-grad)" stroke="#141414" stroke-width="4.5"/></g>
+       <g id="amigo_hab5_bder"><path d="M54,74 L92,118 L108,84" fill="none" stroke="#141414" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M54,74 L92,118 L108,84" fill="none" stroke="#4A77A6" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/><circle cx="110" cy="78" r="14" fill="url(#piel-grad)" stroke="#141414" stroke-width="4.5"/><path d="M110,64 L110,46" stroke="#141414" stroke-width="13" stroke-linecap="round"/><path d="M110,64 L110,46" stroke="#F6B89E" stroke-width="6.5" stroke-linecap="round"/></g>
+    <path d="M-62,206 L-56,70 Q-52,52 -28,48 L28,48 Q52,52 56,70 L62,206 Z" fill="url(#denim-grad)" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+    <path d="M-62,206 L-56,70 Q-52,52 -28,48 L28,48 Q52,52 56,70 L62,206 Z" fill="url(#tex-denim)"/>
+    <polygon points="-24,50 0,136 24,50" fill="#FAF6EE" stroke="#141414" stroke-width="4.5"/>
+    <line x1="0" y1="136" x2="0" y2="206" stroke="#141414" stroke-width="4.5"/>
+    <rect x="-52" y="196" width="104" height="14" rx="4" fill="#141414"/><rect x="-10" y="197" width="20" height="12" rx="2" fill="#E6B44C" stroke="#141414" stroke-width="2.5"/>
+    
+    <g id="amigo_hab5_cabeza">
+      
+      <rect x="-14" y="30" width="28" height="26" rx="7" fill="#D8886A" stroke="#141414" stroke-width="4.2"/>
+      <circle cx="-46" cy="-6" r="12" fill="url(#piel-grad)" stroke="#141414" stroke-width="4.5"/><circle cx="46" cy="-6" r="12" fill="#D8886A" stroke="#141414" stroke-width="4.5"/>
+      <path d="M-45,-16 C-45,-64 45,-64 45,-16 C45,22 26,44 0,46 C-26,44 -45,22 -45,-16 Z" fill="url(#piel-grad)" stroke="#141414" stroke-width="5.5"/>
+      <ellipse cx="-17" cy="-8" rx="9.5" ry="8" fill="#FFFFFF" stroke="#141414" stroke-width="3.5"/>
+      <ellipse cx="17" cy="-8" rx="9.5" ry="8" fill="#FFFFFF" stroke="#141414" stroke-width="3.5"/>
+      
+      <g id="amigo_hab5_pupilas">
+        <circle cx="-16.5" cy="-8" r="4.5" fill="#141414"/><circle cx="-15" cy="-10" r="1.8" fill="#FFFFFF"/>
+        <circle cx="16.5" cy="-8" r="4.5" fill="#141414"/><circle cx="18" cy="-10" r="1.8" fill="#FFFFFF"/>
+      </g>
+      <g id="amigo_hab5_parpados" opacity="0">
+        <line x1="-26" y1="-8" x2="-8" y2="-8" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+        <line x1="8" y1="-8" x2="26" y2="-8" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <path d="M0,-6 L4,6 L-3,9" fill="none" stroke="#141414" stroke-width="3.8" stroke-linecap="round"/>
+      <path d="M-28,-22 Q-17,-28 -7,-22" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round"/><path d="M7,-22 Q17,-28 28,-22" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round"/><g id="amigo_hab5_boca"><path d="M-16,18 Q0,31 16,18" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round"/></g>
+    <g id="amigo_hab5_boca_habla" opacity="0">
+      <ellipse cx="0" cy="23" rx="14" ry="11" fill="#7F1D1D" stroke="#141414" stroke-width="4"/>
+      <path d="M-10,17 L10,17" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="0" cy="29" rx="7" ry="4" fill="#F87171"/>
+    </g><path d="M-48,-22 C-54,-68 -18,-82 6,-72 C32,-82 54,-56 48,-22 C34,-40 12,-42 -6,-36 C-26,-42 -38,-34 -48,-22 Z" fill="#6B4226" stroke="#141414" stroke-width="5"/>
+      <g id="amigo_hab5_reac" opacity="0">
+        <path d="M-66,-58 L-84,-82 M0,-74 L0,-102 M66,-58 L84,-82" stroke="#FFD23F" stroke-width="8" stroke-linecap="round"/>
+        <path d="M-66,-58 L-84,-82 M0,-74 L0,-102 M66,-58 L84,-82" stroke="#141414" stroke-width="3.5" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g></g>
+          <g transform="translate(5710,405) scale(1.76)"><g id="brill_hab6">
+    <ellipse cx="0" cy="406" rx="76" ry="16" fill="#141414" fill-opacity="0.25"/>
+    <!-- Silueta femenina estilizada: cintura entallada, falda lápiz/A-line, piernas finas y botines -->
+    <g id="brill_hab6_pizq">
+      <path d="M-36,248 L-38,366 L-12,366 L-8,248 Z" fill="url(#piel-grad)" stroke="#141414" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M-42,358 L-10,358 L-8,400 L-58,400 Q-58,372 -42,358 Z" fill="#1F2937" stroke="#141414" stroke-width="4.5"/>
+    </g>
+    <g id="brill_hab6_pder">
+      <path d="M8,248 L12,366 L38,366 L36,248 Z" fill="url(#piel-grad)" stroke="#141414" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M10,358 L42,358 Q58,372 58,400 L8,400 Z" fill="#1F2937" stroke="#141414" stroke-width="4.5"/>
+    </g>
+    <!-- Falda midi estilizada -->
+    <path d="M-42,188 L42,188 L56,282 Q0,292 -56,282 Z" fill="#1E3A5F" stroke="#141414" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M-42,188 L42,188 L56,282 Q0,292 -56,282 Z" fill="url(#tex-pantalon)"/>
+    
+    <!-- Torso femenino con hombros suaves y cintura marcada -->
+    <path d="M-46,192 Q-38,142 -48,74 Q-44,54 -22,50 L22,50 Q44,54 48,74 Q38,142 46,192 Z" fill="url(#saco-verde)" stroke="#141414" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M-46,192 Q-38,142 -48,74 Q-44,54 -22,50 L22,50 Q44,54 48,74 Q38,142 46,192 Z" fill="url(#tex-punto)"/>
+    <path d="M-20,52 Q0,104 20,52 Z" fill="#FAF6EE" stroke="#141414" stroke-width="4"/>
+    <!-- Collar delicado -->
+    <path d="M-16,58 Q0,74 16,58" fill="none" stroke="#FFD23F" stroke-width="3.2"/>
+    <circle cx="0" cy="70" r="4" fill="#FFD23F" stroke="#141414" stroke-width="1.8"/>
+    <rect x="-42" y="182" width="84" height="12" rx="4" fill="#141414"/><circle cx="0" cy="188" r="5" fill="#E6B44C"/>
+    <g id="brill_hab6_bizq"><path d="M-56,78 L-70,136 L26,136" fill="none" stroke="#141414" stroke-width="35" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M-56,78 L-70,136 L26,136" fill="none" stroke="#128B58" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="136" r="12" fill="url(#piel-grad)" stroke="#141414" stroke-width="4"/></g>
+       <g id="brill_hab6_bder"><path d="M56,78 L70,124 L-26,124" fill="none" stroke="#141414" stroke-width="35" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M56,78 L70,124 L-26,124" fill="none" stroke="#128B58" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-34" cy="124" r="12" fill="url(#piel-grad)" stroke="#141414" stroke-width="4"/></g>
+    <g id="brill_hab6_cabeza">
+      <path d="M-50,-28 C-56,-74 56,-74 50,-28 C58,12 62,56 46,74 Q24,84 0,76 Q-24,84 -46,74 C-62,56 -58,12 -50,-28 Z" fill="#1E1B24" stroke="#141414" stroke-width="5"/>
+      <rect x="-10" y="30" width="20" height="26" rx="7" fill="#D8886A" stroke="#141414" stroke-width="4.2"/>
+      <circle cx="-39" cy="6" r="4.5" fill="#FFD23F" stroke="#141414" stroke-width="2"/><circle cx="39" cy="6" r="4.5" fill="#FFD23F" stroke="#141414" stroke-width="2"/>
+      <path d="M-39,-16 C-39,-58 39,-58 39,-16 C39,18 20,42 0,44 C-20,42 -39,18 -39,-16 Z" fill="url(#piel-grad)" stroke="#141414" stroke-width="5"/>
+       <ellipse cx="-24" cy="10" rx="8" ry="4.5" fill="#F43F5E" fill-opacity="0.24"/>
+       <ellipse cx="24" cy="10" rx="8" ry="4.5" fill="#F43F5E" fill-opacity="0.24"/>
+      <ellipse cx="-17" cy="-8" rx="9" ry="8.5" fill="#FFFFFF" stroke="#141414" stroke-width="3.5"/>
+      <ellipse cx="17" cy="-8" rx="9" ry="8.5" fill="#FFFFFF" stroke="#141414" stroke-width="3.5"/>
+      <path d="M-27,-12 L-33,-16 M-25,-15 L-29,-20 M27,-12 L33,-16 M25,-15 L29,-20" stroke="#141414" stroke-width="3.2" stroke-linecap="round"/>
+      <g id="brill_hab6_pupilas">
+        <circle cx="-16.5" cy="-8" r="4.5" fill="#141414"/><circle cx="-15" cy="-10" r="1.8" fill="#FFFFFF"/>
+        <circle cx="16.5" cy="-8" r="4.5" fill="#141414"/><circle cx="18" cy="-10" r="1.8" fill="#FFFFFF"/>
+      </g>
+      <g id="brill_hab6_parpados" opacity="0">
+        <line x1="-26" y1="-8" x2="-8" y2="-8" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+        <line x1="8" y1="-8" x2="26" y2="-8" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <path d="M0,-6 L2,5 L-2,7" fill="none" stroke="#141414" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-27,-22 Q-16,-29 -6,-23" fill="none" stroke="#141414" stroke-width="3.4" stroke-linecap="round"/><path d="M6,-23 Q16,-29 27,-22" fill="none" stroke="#141414" stroke-width="3.4" stroke-linecap="round"/><g id="brill_hab6_boca"><path d="M-13,18 Q0,29 13,18 Q0,22 -13,18 Z" fill="#D94E67" stroke="#141414" stroke-width="3.2" stroke-linejoin="round"/></g>
+    <g id="brill_hab6_boca_habla" opacity="0">
+      <ellipse cx="0" cy="23" rx="14" ry="11" fill="#7F1D1D" stroke="#141414" stroke-width="4"/>
+      <path d="M-10,17 L10,17" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="0" cy="29" rx="7" ry="4" fill="#F87171"/>
+    </g><path d="M-44,-22 C-42,-66 42,-66 44,-22 C30,-38 14,-44 -2,-36 C-18,-44 -34,-34 -44,-22 Z" fill="#1E1B24" stroke="#141414" stroke-width="4.5"/>
+       <path d="M-42,-18 Q-36,12 -46,44 M42,-18 Q36,12 46,44" fill="none" stroke="#3F3F46" stroke-width="3.5" stroke-linecap="round"/>
+      <g id="brill_hab6_reac" opacity="0">
+        <path d="M-66,-58 L-84,-82 M0,-74 L0,-102 M66,-58 L84,-82" stroke="#FFD23F" stroke-width="8" stroke-linecap="round"/>
+        <path d="M-66,-58 L-84,-82 M0,-74 L0,-102 M66,-58 L84,-82" stroke="#141414" stroke-width="3.5" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g></g>
+        </svg>
+
+        <!-- CAPA HÉROE PRINCIPAL EN PRIMER PLANO Z=+55px (PARALAJE 2.5D + GLOBOS DE DIÁLOGO) -->
+        <svg class="heroe-frente" viewBox="0 0 6480 1220">
+          
+  <defs>
+    <!-- 7 TEXTURAS VARIADAS PARA ROPA -->
+    <pattern id="tex-espiga" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M0,8 L8,0 L16,8 M0,16 L8,8 L16,16" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.8"/>
+      <path d="M0,4 L8,12 L16,4" fill="none" stroke="#000000" stroke-opacity="0.16" stroke-width="1.4"/>
+    </pattern>
+    <pattern id="tex-denim" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.4" fill="#FFFFFF" fill-opacity="0.16"/>
+      <circle cx="13" cy="11" r="1.8" fill="#000000" fill-opacity="0.16"/>
+      <path d="M2,14 Q6,12 10,14" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.4"/>
+    </pattern>
+    <pattern id="tex-tartan" width="20" height="20" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="10" height="10" fill="#FFFFFF" fill-opacity="0.10"/>
+      <rect x="10" y="10" width="10" height="10" fill="#000000" fill-opacity="0.12"/>
+      <path d="M10,0 L10,20 M0,10 L20,10" stroke="#FFD23F" stroke-opacity="0.22" stroke-width="1.5"/>
+    </pattern>
+    <pattern id="tex-punto" width="16" height="14" patternUnits="userSpaceOnUse">
+      <path d="M2,2 Q8,12 14,2" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="2" stroke-linecap="round"/>
+      <path d="M2,9 Q8,15 14,9" fill="none" stroke="#000000" stroke-opacity="0.16" stroke-width="1.6" stroke-linecap="round"/>
+    </pattern>
+    <pattern id="tex-algodon" width="16" height="16" patternUnits="userSpaceOnUse">
+      <polygon points="8,2 14,8 8,14 2,8" fill="none" stroke="#64748B" stroke-opacity="0.22" stroke-width="1.3"/>
+      <circle cx="8" cy="8" r="1.2" fill="#0D9488" fill-opacity="0.22"/>
+    </pattern>
+    <pattern id="tex-lona" width="18" height="18" patternUnits="userSpaceOnUse">
+      <rect x="2" y="2" width="6" height="6" rx="1" fill="#FFFFFF" fill-opacity="0.11"/>
+      <rect x="10" y="10" width="6" height="6" rx="1" fill="#000000" fill-opacity="0.18"/>
+      <circle cx="13" cy="5" r="1.4" fill="#FFD23F" fill-opacity="0.25"/>
+    </pattern>
+    <pattern id="tex-jacquard" width="18" height="22" patternUnits="userSpaceOnUse">
+      <polygon points="9,1 17,11 9,21 1,11" fill="#FFFFFF" fill-opacity="0.09" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.2"/>
+    </pattern>
+    <pattern id="tex-pantalon" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="4" r="1.3" fill="#000000" fill-opacity="0.20"/>
+      <circle cx="10" cy="10" r="1.1" fill="#FFFFFF" fill-opacity="0.12"/>
+      <path d="M0,12 Q7,9 14,12" fill="none" stroke="#000000" stroke-opacity="0.14" stroke-width="1.2"/>
+    </pattern>
+
+    <!-- 6 TEXTURAS VARIADAS PARA PAREDES -->
+    <pattern id="tex-terrazzo" width="90" height="90" patternUnits="userSpaceOnUse">
+      <polygon points="12,18 28,10 34,26 16,32" fill="#FFFFFF" fill-opacity="0.18"/>
+      <polygon points="58,12 76,20 68,36 52,28" fill="#9A3412" fill-opacity="0.16"/>
+      <polygon points="22,60 40,54 46,72 28,76" fill="#FDE68A" fill-opacity="0.22"/>
+      <circle cx="74" cy="68" r="7" fill="#141414" fill-opacity="0.10"/>
+    </pattern>
+    <pattern id="tex-arcos" width="60" height="44" patternUnits="userSpaceOnUse">
+      <path d="M0,44 A30,30 0 0,1 60,44" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="3"/>
+      <path d="M10,44 A20,20 0 0,1 50,44" fill="none" stroke="#B45309" stroke-opacity="0.18" stroke-width="2.2"/>
+      <path d="M-30,22 A30,30 0 0,1 30,22 M30,22 A30,30 0 0,1 90,22" fill="none" stroke="#FFFFFF" stroke-opacity="0.20" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="tex-ladrillo" width="64" height="32" patternUnits="userSpaceOnUse">
+      <rect x="2" y="2" width="60" height="13" rx="2" fill="#FFFFFF" fill-opacity="0.08" stroke="#141414" stroke-opacity="0.18" stroke-width="2"/>
+      <rect x="-30" y="17" width="60" height="13" rx="2" fill="#000000" fill-opacity="0.08" stroke="#141414" stroke-opacity="0.18" stroke-width="2"/>
+      <rect x="34" y="17" width="60" height="13" rx="2" fill="#FFFFFF" fill-opacity="0.06" stroke="#141414" stroke-opacity="0.18" stroke-width="2"/>
+    </pattern>
+    <pattern id="tex-constelacion" width="64" height="64" patternUnits="userSpaceOnUse">
+      <polygon points="32,6 58,32 32,58 6,32" fill="none" stroke="#38BDF8" stroke-opacity="0.18" stroke-width="1.8"/>
+      <circle cx="32" cy="6" r="2.6" fill="#7DD3FC" fill-opacity="0.30"/>
+      <circle cx="58" cy="32" r="2.2" fill="#FFFFFF" fill-opacity="0.22"/>
+    </pattern>
+    <pattern id="tex-ondas" width="80" height="44" patternUnits="userSpaceOnUse">
+      <path d="M0,12 Q20,0 40,12 T80,12" fill="none" stroke="#FFFFFF" stroke-opacity="0.20" stroke-width="3.2"/>
+      <path d="M0,32 Q20,20 40,32 T80,32" fill="none" stroke="#881337" stroke-opacity="0.16" stroke-width="2.6"/>
+    </pattern>
+    <pattern id="tex-botanico" width="72" height="72" patternUnits="userSpaceOnUse">
+      <path d="M8,36 Q8,8 36,8 Q36,36 8,36 Z" fill="#FFFFFF" fill-opacity="0.15"/>
+      <path d="M64,36 Q64,64 36,64 Q36,36 64,36 Z" fill="#064E3B" fill-opacity="0.14"/>
+      <circle cx="54" cy="18" r="6" fill="#A7F3D0" fill-opacity="0.24"/>
+    </pattern>
+    <pattern id="tex-hex" width="48" height="42" patternUnits="userSpaceOnUse">
+      <polygon points="24,2 44,12 44,30 24,40 4,30 4,12" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="2"/>
+    </pattern>
+    <pattern id="tex-terciopelo" width="36" height="36" patternUnits="userSpaceOnUse">
+      <polygon points="18,4 32,18 18,32 4,18" fill="#FFD23F" fill-opacity="0.08"/>
+      <circle cx="18" cy="18" r="1.8" fill="#FFD23F" fill-opacity="0.18"/>
+    </pattern>
+    <pattern id="tex-madera" width="24" height="16" patternUnits="userSpaceOnUse">
+      <path d="M0,4 Q12,1 24,4 M0,12 Q12,15 24,12" fill="none" stroke="#141414" stroke-opacity="0.14" stroke-width="1.6"/>
+    </pattern>
+
+    <linearGradient id="piel-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F6B89E"/><stop offset="68%" stop-color="#E5987B"/><stop offset="100%" stop-color="#CC7D60"/></linearGradient>
+    <linearGradient id="saco-azul" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#354F6B"/><stop offset="65%" stop-color="#25394F"/><stop offset="100%" stop-color="#192838"/></linearGradient>
+    <linearGradient id="saco-verde" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#169B62"/><stop offset="70%" stop-color="#0E7C50"/><stop offset="100%" stop-color="#095838"/></linearGradient>
+    <linearGradient id="denim-grad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#5B89B8"/><stop offset="70%" stop-color="#3F6B98"/><stop offset="100%" stop-color="#2C4E73"/></linearGradient>
+    <linearGradient id="bata-blanca" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="75%" stop-color="#E8EEF5"/><stop offset="100%" stop-color="#CBD5E1"/></linearGradient>
+    <linearGradient id="saco-terracota" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#E07A5F"/><stop offset="70%" stop-color="#C25D44"/><stop offset="100%" stop-color="#9E4530"/></linearGradient>
+    <linearGradient id="saco-grafito" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#475569"/><stop offset="70%" stop-color="#334155"/><stop offset="100%" stop-color="#1E293B"/></linearGradient>
+    <linearGradient id="bota-oro" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F3C85A"/><stop offset="100%" stop-color="#C9922A"/></linearGradient>
+    <linearGradient id="cielo-atardecer" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFE08A"/><stop offset="55%" stop-color="#FF9E64"/><stop offset="100%" stop-color="#E85D75"/></linearGradient>
+
+    <!-- Luces volumétricas suaves con bordes difuminados (CERO cortes duros) -->
+    <filter id="suave-luz" x="-15%" y="-10%" width="130%" height="120%"><feGaussianBlur stdDeviation="12"/></filter>
+    <linearGradient id="luz-oro" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFF0B3" stop-opacity="0.50"/><stop offset="65%" stop-color="#FFD23F" stop-opacity="0.16"/><stop offset="100%" stop-color="#FFD23F" stop-opacity="0"/></linearGradient>
+    <linearGradient id="luz-cian" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.52"/><stop offset="70%" stop-color="#38BDF8" stop-opacity="0.18"/><stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/></linearGradient>
+    <linearGradient id="luz-verde" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6EE7B7" stop-opacity="0.46"/><stop offset="100%" stop-color="#34D399" stop-opacity="0"/></linearGradient>
+    <linearGradient id="luz-rojo" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FCA5A5" stop-opacity="0.48"/><stop offset="100%" stop-color="#F87171" stop-opacity="0"/></linearGradient>
+    <radialGradient id="charco-oro" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFE08A" stop-opacity="0.55"/><stop offset="100%" stop-color="#FFE08A" stop-opacity="0"/></radialGradient>
+    <radialGradient id="charco-cian" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.55"/><stop offset="100%" stop-color="#7DD3FC" stop-opacity="0"/></radialGradient>
+    <radialGradient id="charco-verde" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#6EE7B7" stop-opacity="0.55"/><stop offset="100%" stop-color="#6EE7B7" stop-opacity="0"/></radialGradient>
+    <radialGradient id="charco-rojo" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FCA5A5" stop-opacity="0.55"/><stop offset="100%" stop-color="#FCA5A5" stop-opacity="0"/></radialGradient>
+  </defs>
+
+          <g id="carlos_actor">
+            <g id="carlos_smug_v"><g transform="translate(540,380) scale(1.88)"><g id="cs">
+    <ellipse cx="0" cy="406" rx="92" ry="16" fill="#141414" fill-opacity="0.25"/>
+    <g id="cs_pizq">
+      <path d="M-50,200 L-58,366 L-14,366 L-6,200 Z" fill="#1F3145" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+      <path d="M-50,200 L-58,366 L-14,366 L-6,200 Z" fill="url(#tex-pantalon)"/>
+      <path d="M-62,364 L-12,364 L-10,400 L-76,400 Q-78,374 -62,364 Z" fill="#1F2937" stroke="#141414" stroke-width="5"/>
+    </g>
+    <g id="cs_pder">
+      <path d="M6,200 L14,366 L58,366 L50,200 Z" fill="#1F3145" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+      <path d="M6,200 L14,366 L58,366 L50,200 Z" fill="url(#tex-pantalon)"/>
+      <path d="M12,364 L62,364 Q78,374 76,400 L10,400 Z" fill="#1F2937" stroke="#141414" stroke-width="5"/>
+    </g>
+    <g id="cs_bizq"><path d="M-54,74 L-74,162 L-56,196" fill="none" stroke="#141414" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M-54,74 L-74,162 L-56,196" fill="none" stroke="#2A4059" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-54" cy="200" r="13" fill="url(#piel-grad)" stroke="#141414" stroke-width="4.5"/></g>
+       <g id="cs_bder"><path d="M54,74 L74,162 L56,196" fill="none" stroke="#141414" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M54,74 L74,162 L56,196" fill="none" stroke="#2A4059" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/><circle cx="54" cy="200" r="13" fill="url(#piel-grad)" stroke="#141414" stroke-width="4.5"/></g>
+    <path d="M-62,206 L-56,70 Q-52,52 -28,48 L28,48 Q52,52 56,70 L62,206 Z" fill="url(#saco-azul)" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+    <path d="M-62,206 L-56,70 Q-52,52 -28,48 L28,48 Q52,52 56,70 L62,206 Z" fill="url(#tex-espiga)"/>
+    <polygon points="-24,50 0,136 24,50" fill="#FAF6EE" stroke="#141414" stroke-width="4.5"/>
+    <polygon points="-24,50 -44,98 -18,114 -8,84" fill="#3B5572" stroke="#141414" stroke-width="3.5"/><polygon points="24,50 44,98 18,114 8,84" fill="#3B5572" stroke="#141414" stroke-width="3.5"/><polygon points="-7,54 7,54 10,68 0,74 -10,68" fill="#D94336" stroke="#141414" stroke-width="3.5"/><polygon points="-6,72 6,72 10,134 0,150 -10,134" fill="#D94336" stroke="#141414" stroke-width="3.5"/><polygon points="22,108 42,108 36,94 27,98" fill="#FFD23F" stroke="#141414" stroke-width="3"/>
+    <rect x="-52" y="196" width="104" height="14" rx="4" fill="#141414"/><rect x="-10" y="197" width="20" height="12" rx="2" fill="#E6B44C" stroke="#141414" stroke-width="2.5"/>
+    
+    <g id="cs_cabeza">
+      
+      <rect x="-14" y="30" width="28" height="26" rx="7" fill="#D8886A" stroke="#141414" stroke-width="4.2"/>
+      <circle cx="-46" cy="-6" r="12" fill="url(#piel-grad)" stroke="#141414" stroke-width="4.5"/><circle cx="46" cy="-6" r="12" fill="#D8886A" stroke="#141414" stroke-width="4.5"/>
+      <path d="M-45,-16 C-45,-64 45,-64 45,-16 C45,22 26,44 0,46 C-26,44 -45,22 -45,-16 Z" fill="url(#piel-grad)" stroke="#141414" stroke-width="5.5"/>
+      <ellipse cx="-17" cy="-8" rx="9.5" ry="8" fill="#FFFFFF" stroke="#141414" stroke-width="3.5"/>
+      <ellipse cx="17" cy="-8" rx="9.5" ry="8" fill="#FFFFFF" stroke="#141414" stroke-width="3.5"/>
+      
+      <g id="cs_pupilas">
+        <circle cx="-16.5" cy="-8" r="4.5" fill="#141414"/><circle cx="-15" cy="-10" r="1.8" fill="#FFFFFF"/>
+        <circle cx="16.5" cy="-8" r="4.5" fill="#141414"/><circle cx="18" cy="-10" r="1.8" fill="#FFFFFF"/>
+      </g>
+      <g id="cs_parpados" opacity="0">
+        <line x1="-26" y1="-8" x2="-8" y2="-8" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+        <line x1="8" y1="-8" x2="26" y2="-8" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <path d="M0,-6 L4,6 L-3,9" fill="none" stroke="#141414" stroke-width="3.8" stroke-linecap="round"/>
+      <path d="M-28,-22 Q-17,-28 -7,-22" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round"/><path d="M7,-22 Q17,-28 28,-22" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round"/><g id="cs_boca"><path d="M-16,18 Q0,31 16,18" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round"/></g>
+    <g id="cs_boca_habla" opacity="0">
+      <ellipse cx="0" cy="23" rx="14" ry="11" fill="#7F1D1D" stroke="#141414" stroke-width="4"/>
+      <path d="M-10,17 L10,17" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="0" cy="29" rx="7" ry="4" fill="#F87171"/>
+    </g><g><rect x="-35" y="-17" width="30" height="22" rx="5" fill="#FFFFFF" fill-opacity="0.24" stroke="#141414" stroke-width="4"/><rect x="5" y="-17" width="30" height="22" rx="5" fill="#FFFFFF" fill-opacity="0.24" stroke="#141414" stroke-width="4"/><line x1="-5" y1="-7" x2="5" y2="-7" stroke="#141414" stroke-width="4"/></g><path d="M-46,-26 C-50,-74 48,-78 48,-24 C36,-46 12,-48 -8,-44 C-28,-40 -38,-40 -46,-26 Z" fill="#18181B" stroke="#141414" stroke-width="5"/>
+      <g id="cs_reac" opacity="0">
+        <path d="M-66,-58 L-84,-82 M0,-74 L0,-102 M66,-58 L84,-82" stroke="#FFD23F" stroke-width="8" stroke-linecap="round"/>
+        <path d="M-66,-58 L-84,-82 M0,-74 L0,-102 M66,-58 L84,-82" stroke="#141414" stroke-width="3.5" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g></g></g>
+            <g id="carlos_cruzados_v" opacity="0"><g transform="translate(540,380) scale(1.88)"><g id="cc">
+    <ellipse cx="0" cy="406" rx="92" ry="16" fill="#141414" fill-opacity="0.25"/>
+    <g id="cc_pizq">
+      <path d="M-50,200 L-58,366 L-14,366 L-6,200 Z" fill="#1F3145" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+      <path d="M-50,200 L-58,366 L-14,366 L-6,200 Z" fill="url(#tex-pantalon)"/>
+      <path d="M-62,364 L-12,364 L-10,400 L-76,400 Q-78,374 -62,364 Z" fill="#1F2937" stroke="#141414" stroke-width="5"/>
+    </g>
+    <g id="cc_pder">
+      <path d="M6,200 L14,366 L58,366 L50,200 Z" fill="#1F3145" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+      <path d="M6,200 L14,366 L58,366 L50,200 Z" fill="url(#tex-pantalon)"/>
+      <path d="M12,364 L62,364 Q78,374 76,400 L10,400 Z" fill="#1F2937" stroke="#141414" stroke-width="5"/>
+    </g>
+    
+    <path d="M-62,206 L-56,70 Q-52,52 -28,48 L28,48 Q52,52 56,70 L62,206 Z" fill="url(#saco-azul)" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+    <path d="M-62,206 L-56,70 Q-52,52 -28,48 L28,48 Q52,52 56,70 L62,206 Z" fill="url(#tex-espiga)"/>
+    <polygon points="-24,50 0,136 24,50" fill="#FAF6EE" stroke="#141414" stroke-width="4.5"/>
+    <polygon points="-24,50 -44,98 -18,114 -8,84" fill="#3B5572" stroke="#141414" stroke-width="3.5"/><polygon points="24,50 44,98 18,114 8,84" fill="#3B5572" stroke="#141414" stroke-width="3.5"/><polygon points="-7,54 7,54 10,68 0,74 -10,68" fill="#D94336" stroke="#141414" stroke-width="3.5"/><polygon points="-6,72 6,72 10,134 0,150 -10,134" fill="#D94336" stroke="#141414" stroke-width="3.5"/><polygon points="22,108 42,108 36,94 27,98" fill="#FFD23F" stroke="#141414" stroke-width="3"/>
+    <rect x="-52" y="196" width="104" height="14" rx="4" fill="#141414"/><rect x="-10" y="197" width="20" height="12" rx="2" fill="#E6B44C" stroke="#141414" stroke-width="2.5"/>
+    <g id="cc_bizq"><path d="M-56,78 L-70,136 L26,136" fill="none" stroke="#141414" stroke-width="35" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M-56,78 L-70,136 L26,136" fill="none" stroke="#2A4059" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="136" r="12" fill="url(#piel-grad)" stroke="#141414" stroke-width="4"/></g>
+       <g id="cc_bder"><path d="M56,78 L70,124 L-26,124" fill="none" stroke="#141414" stroke-width="35" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M56,78 L70,124 L-26,124" fill="none" stroke="#2A4059" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-34" cy="124" r="12" fill="url(#piel-grad)" stroke="#141414" stroke-width="4"/></g>
+    <g id="cc_cabeza">
+      
+      <rect x="-14" y="30" width="28" height="26" rx="7" fill="#D8886A" stroke="#141414" stroke-width="4.2"/>
+      <circle cx="-46" cy="-6" r="12" fill="url(#piel-grad)" stroke="#141414" stroke-width="4.5"/><circle cx="46" cy="-6" r="12" fill="#D8886A" stroke="#141414" stroke-width="4.5"/>
+      <path d="M-45,-16 C-45,-64 45,-64 45,-16 C45,22 26,44 0,46 C-26,44 -45,22 -45,-16 Z" fill="url(#piel-grad)" stroke="#141414" stroke-width="5.5"/>
+      <ellipse cx="-17" cy="-8" rx="9.5" ry="8" fill="#FFFFFF" stroke="#141414" stroke-width="3.5"/>
+      <ellipse cx="17" cy="-8" rx="9.5" ry="8" fill="#FFFFFF" stroke="#141414" stroke-width="3.5"/>
+      
+      <g id="cc_pupilas">
+        <circle cx="-16.5" cy="-8" r="4.5" fill="#141414"/><circle cx="-15" cy="-10" r="1.8" fill="#FFFFFF"/>
+        <circle cx="16.5" cy="-8" r="4.5" fill="#141414"/><circle cx="18" cy="-10" r="1.8" fill="#FFFFFF"/>
+      </g>
+      <g id="cc_parpados" opacity="0">
+        <line x1="-26" y1="-8" x2="-8" y2="-8" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+        <line x1="8" y1="-8" x2="26" y2="-8" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <path d="M0,-6 L4,6 L-3,9" fill="none" stroke="#141414" stroke-width="3.8" stroke-linecap="round"/>
+      <path d="M-30,-20 L-8,-20" stroke="#141414" stroke-width="4.8" stroke-linecap="round"/><path d="M8,-26 Q19,-32 30,-22" fill="none" stroke="#141414" stroke-width="4.8" stroke-linecap="round"/><g id="cc_boca"><path d="M-14,22 Q4,20 18,14" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round"/></g>
+    <g id="cc_boca_habla" opacity="0">
+      <ellipse cx="0" cy="23" rx="14" ry="11" fill="#7F1D1D" stroke="#141414" stroke-width="4"/>
+      <path d="M-10,17 L10,17" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="0" cy="29" rx="7" ry="4" fill="#F87171"/>
+    </g><g><rect x="-35" y="-17" width="30" height="22" rx="5" fill="#FFFFFF" fill-opacity="0.24" stroke="#141414" stroke-width="4"/><rect x="5" y="-17" width="30" height="22" rx="5" fill="#FFFFFF" fill-opacity="0.24" stroke="#141414" stroke-width="4"/><line x1="-5" y1="-7" x2="5" y2="-7" stroke="#141414" stroke-width="4"/></g><path d="M-46,-26 C-50,-74 48,-78 48,-24 C36,-46 12,-48 -8,-44 C-28,-40 -38,-40 -46,-26 Z" fill="#18181B" stroke="#141414" stroke-width="5"/>
+      <g id="cc_reac" opacity="0">
+        <path d="M-66,-58 L-84,-82 M0,-74 L0,-102 M66,-58 L84,-82" stroke="#FFD23F" stroke-width="8" stroke-linecap="round"/>
+        <path d="M-66,-58 L-84,-82 M0,-74 L0,-102 M66,-58 L84,-82" stroke="#141414" stroke-width="3.5" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g></g></g>
+            <g id="carlos_angry_v" opacity="0"><g transform="translate(540,380) scale(1.88)"><g id="ca">
+    <ellipse cx="0" cy="406" rx="92" ry="16" fill="#141414" fill-opacity="0.25"/>
+    <g id="ca_pizq">
+      <path d="M-50,200 L-58,366 L-14,366 L-6,200 Z" fill="#1F3145" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+      <path d="M-50,200 L-58,366 L-14,366 L-6,200 Z" fill="url(#tex-pantalon)"/>
+      <path d="M-62,364 L-12,364 L-10,400 L-76,400 Q-78,374 -62,364 Z" fill="#1F2937" stroke="#141414" stroke-width="5"/>
+    </g>
+    <g id="ca_pder">
+      <path d="M6,200 L14,366 L58,366 L50,200 Z" fill="#1F3145" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+      <path d="M6,200 L14,366 L58,366 L50,200 Z" fill="url(#tex-pantalon)"/>
+      <path d="M12,364 L62,364 Q78,374 76,400 L10,400 Z" fill="#1F2937" stroke="#141414" stroke-width="5"/>
+    </g>
+    <g id="ca_bizq"><path d="M-54,74 L-90,130 L-62,174" fill="none" stroke="#141414" stroke-width="35" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M-54,74 L-90,130 L-62,174" fill="none" stroke="#2A4059" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-60" cy="176" r="14" fill="url(#piel-grad)" stroke="#141414" stroke-width="4.5"/></g>
+       <g id="ca_bder"><path d="M54,74 L106,46 L124,-4" fill="none" stroke="#141414" stroke-width="35" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M54,74 L106,46 L124,-4" fill="none" stroke="#2A4059" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><circle cx="126" cy="-12" r="14" fill="url(#piel-grad)" stroke="#141414" stroke-width="4.5"/><path d="M126,-24 L129,-46" stroke="#141414" stroke-width="14" stroke-linecap="round"/><path d="M126,-24 L129,-46" stroke="#F6B89E" stroke-width="7" stroke-linecap="round"/></g>
+    <path d="M-62,206 L-56,70 Q-52,52 -28,48 L28,48 Q52,52 56,70 L62,206 Z" fill="url(#saco-azul)" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+    <path d="M-62,206 L-56,70 Q-52,52 -28,48 L28,48 Q52,52 56,70 L62,206 Z" fill="url(#tex-espiga)"/>
+    <polygon points="-24,50 0,136 24,50" fill="#FAF6EE" stroke="#141414" stroke-width="4.5"/>
+    <polygon points="-24,50 -44,98 -18,114 -8,84" fill="#3B5572" stroke="#141414" stroke-width="3.5"/><polygon points="24,50 44,98 18,114 8,84" fill="#3B5572" stroke="#141414" stroke-width="3.5"/><polygon points="-7,54 7,54 10,68 0,74 -10,68" fill="#D94336" stroke="#141414" stroke-width="3.5"/><polygon points="-6,72 6,72 10,134 0,150 -10,134" fill="#D94336" stroke="#141414" stroke-width="3.5"/><polygon points="22,108 42,108 36,94 27,98" fill="#FFD23F" stroke="#141414" stroke-width="3"/>
+    <rect x="-52" y="196" width="104" height="14" rx="4" fill="#141414"/><rect x="-10" y="197" width="20" height="12" rx="2" fill="#E6B44C" stroke="#141414" stroke-width="2.5"/>
+    
+    <g id="ca_cabeza">
+      
+      <rect x="-14" y="30" width="28" height="26" rx="7" fill="#D8886A" stroke="#141414" stroke-width="4.2"/>
+      <circle cx="-46" cy="-6" r="12" fill="url(#piel-grad)" stroke="#141414" stroke-width="4.5"/><circle cx="46" cy="-6" r="12" fill="#D8886A" stroke="#141414" stroke-width="4.5"/>
+      <path d="M-45,-16 C-45,-64 45,-64 45,-16 C45,22 26,44 0,46 C-26,44 -45,22 -45,-16 Z" fill="url(#piel-grad)" stroke="#141414" stroke-width="5.5"/>
+      <ellipse cx="-17" cy="-8" rx="9.5" ry="8" fill="#FFFFFF" stroke="#141414" stroke-width="3.5"/>
+      <ellipse cx="17" cy="-8" rx="9.5" ry="8" fill="#FFFFFF" stroke="#141414" stroke-width="3.5"/>
+      
+      <g id="ca_pupilas">
+        <circle cx="-16.5" cy="-8" r="4.5" fill="#141414"/><circle cx="-15" cy="-10" r="1.8" fill="#FFFFFF"/>
+        <circle cx="16.5" cy="-8" r="4.5" fill="#141414"/><circle cx="18" cy="-10" r="1.8" fill="#FFFFFF"/>
+      </g>
+      <g id="ca_parpados" opacity="0">
+        <line x1="-26" y1="-8" x2="-8" y2="-8" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+        <line x1="8" y1="-8" x2="26" y2="-8" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <path d="M0,-6 L4,6 L-3,9" fill="none" stroke="#141414" stroke-width="3.8" stroke-linecap="round"/>
+      <path d="M-32,-24 L-7,-14" stroke="#141414" stroke-width="5.5" stroke-linecap="round"/><path d="M32,-24 L7,-14" stroke="#141414" stroke-width="5.5" stroke-linecap="round"/><g id="ca_boca"><path d="M-18,24 Q0,10 18,24 Q0,34 -18,24 Z" fill="#141414"/><line x1="-11" y1="21" x2="11" y2="21" stroke="#FFFFFF" stroke-width="3.5"/></g>
+    <g id="ca_boca_habla" opacity="0">
+      <ellipse cx="0" cy="23" rx="14" ry="11" fill="#7F1D1D" stroke="#141414" stroke-width="4"/>
+      <path d="M-10,17 L10,17" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="0" cy="29" rx="7" ry="4" fill="#F87171"/>
+    </g><g><rect x="-35" y="-17" width="30" height="22" rx="5" fill="#FFFFFF" fill-opacity="0.24" stroke="#141414" stroke-width="4"/><rect x="5" y="-17" width="30" height="22" rx="5" fill="#FFFFFF" fill-opacity="0.24" stroke="#141414" stroke-width="4"/><line x1="-5" y1="-7" x2="5" y2="-7" stroke="#141414" stroke-width="4"/></g><path d="M-46,-26 C-50,-74 48,-78 48,-24 C36,-46 12,-48 -8,-44 C-28,-40 -38,-40 -46,-26 Z" fill="#18181B" stroke="#141414" stroke-width="5"/>
+      <g id="ca_reac" opacity="0">
+        <path d="M-66,-58 L-84,-82 M0,-74 L0,-102 M66,-58 L84,-82" stroke="#FFD23F" stroke-width="8" stroke-linecap="round"/>
+        <path d="M-66,-58 L-84,-82 M0,-74 L0,-102 M66,-58 L84,-82" stroke="#141414" stroke-width="3.5" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g></g></g>
+            <g id="carlos_inseguro_v" opacity="0"><g transform="translate(540,380) scale(1.88)"><g id="ci">
+    <ellipse cx="0" cy="406" rx="92" ry="16" fill="#141414" fill-opacity="0.25"/>
+    <g id="ci_pizq">
+      <path d="M-50,200 L-58,366 L-14,366 L-6,200 Z" fill="#1F3145" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+      <path d="M-50,200 L-58,366 L-14,366 L-6,200 Z" fill="url(#tex-pantalon)"/>
+      <path d="M-62,364 L-12,364 L-10,400 L-76,400 Q-78,374 -62,364 Z" fill="#1F2937" stroke="#141414" stroke-width="5"/>
+    </g>
+    <g id="ci_pder">
+      <path d="M6,200 L14,366 L58,366 L50,200 Z" fill="#1F3145" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+      <path d="M6,200 L14,366 L58,366 L50,200 Z" fill="url(#tex-pantalon)"/>
+      <path d="M12,364 L62,364 Q78,374 76,400 L10,400 Z" fill="#1F2937" stroke="#141414" stroke-width="5"/>
+    </g>
+    
+    <path d="M-62,206 L-56,70 Q-52,52 -28,48 L28,48 Q52,52 56,70 L62,206 Z" fill="url(#saco-azul)" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+    <path d="M-62,206 L-56,70 Q-52,52 -28,48 L28,48 Q52,52 56,70 L62,206 Z" fill="url(#tex-espiga)"/>
+    <polygon points="-24,50 0,136 24,50" fill="#FAF6EE" stroke="#141414" stroke-width="4.5"/>
+    <polygon points="-24,50 -44,98 -18,114 -8,84" fill="#3B5572" stroke="#141414" stroke-width="3.5"/><polygon points="24,50 44,98 18,114 8,84" fill="#3B5572" stroke="#141414" stroke-width="3.5"/><polygon points="-7,54 7,54 10,68 0,74 -10,68" fill="#D94336" stroke="#141414" stroke-width="3.5"/><polygon points="-6,72 6,72 10,134 0,150 -10,134" fill="#D94336" stroke="#141414" stroke-width="3.5"/><polygon points="22,108 42,108 36,94 27,98" fill="#FFD23F" stroke="#141414" stroke-width="3"/>
+    <rect x="-52" y="196" width="104" height="14" rx="4" fill="#141414"/><rect x="-10" y="197" width="20" height="12" rx="2" fill="#E6B44C" stroke="#141414" stroke-width="2.5"/>
+    <g id="ci_bizq"><path d="M-54,78 L-76,144 L-16,128" fill="none" stroke="#141414" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M-54,78 L-76,144 L-16,128" fill="none" stroke="#2A4059" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-12" cy="126" r="13" fill="url(#piel-grad)" stroke="#141414" stroke-width="4.5"/></g>
+       <g id="ci_bder"><path d="M54,78 L78,136 L16,104" fill="none" stroke="#141414" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M54,78 L78,136 L16,104" fill="none" stroke="#2A4059" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="100" r="13" fill="url(#piel-grad)" stroke="#141414" stroke-width="4.5"/></g>
+    <g id="ci_cabeza">
+      
+      <rect x="-14" y="30" width="28" height="26" rx="7" fill="#D8886A" stroke="#141414" stroke-width="4.2"/>
+      <circle cx="-46" cy="-6" r="12" fill="url(#piel-grad)" stroke="#141414" stroke-width="4.5"/><circle cx="46" cy="-6" r="12" fill="#D8886A" stroke="#141414" stroke-width="4.5"/>
+      <path d="M-45,-16 C-45,-64 45,-64 45,-16 C45,22 26,44 0,46 C-26,44 -45,22 -45,-16 Z" fill="url(#piel-grad)" stroke="#141414" stroke-width="5.5"/>
+      <ellipse cx="-17" cy="-8" rx="9.5" ry="8" fill="#FFFFFF" stroke="#141414" stroke-width="3.5"/>
+      <ellipse cx="17" cy="-8" rx="9.5" ry="8" fill="#FFFFFF" stroke="#141414" stroke-width="3.5"/>
+      
+      <g id="ci_pupilas">
+        <circle cx="-16.5" cy="-8" r="4.5" fill="#141414"/><circle cx="-15" cy="-10" r="1.8" fill="#FFFFFF"/>
+        <circle cx="16.5" cy="-8" r="4.5" fill="#141414"/><circle cx="18" cy="-10" r="1.8" fill="#FFFFFF"/>
+      </g>
+      <g id="ci_parpados" opacity="0">
+        <line x1="-26" y1="-8" x2="-8" y2="-8" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+        <line x1="8" y1="-8" x2="26" y2="-8" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <path d="M0,-6 L4,6 L-3,9" fill="none" stroke="#141414" stroke-width="3.8" stroke-linecap="round"/>
+      <path d="M-32,-16 L-8,-25" stroke="#141414" stroke-width="5" stroke-linecap="round"/><path d="M32,-16 L8,-25" stroke="#141414" stroke-width="5" stroke-linecap="round"/><g id="ci_boca"><path d="M-16,24 Q-8,18 0,24 Q8,30 16,22" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round"/></g>
+    <g id="ci_boca_habla" opacity="0">
+      <ellipse cx="0" cy="23" rx="14" ry="11" fill="#7F1D1D" stroke="#141414" stroke-width="4"/>
+      <path d="M-10,17 L10,17" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="0" cy="29" rx="7" ry="4" fill="#F87171"/>
+    </g><g><rect x="-35" y="-17" width="30" height="22" rx="5" fill="#FFFFFF" fill-opacity="0.24" stroke="#141414" stroke-width="4"/><rect x="5" y="-17" width="30" height="22" rx="5" fill="#FFFFFF" fill-opacity="0.24" stroke="#141414" stroke-width="4"/><line x1="-5" y1="-7" x2="5" y2="-7" stroke="#141414" stroke-width="4"/></g><path d="M-46,-26 C-50,-74 48,-78 48,-24 C36,-46 12,-48 -8,-44 C-28,-40 -38,-40 -46,-26 Z" fill="#18181B" stroke="#141414" stroke-width="5"/><path d="M40,-42 Q52,-22 40,-12 Q28,-22 40,-42 Z" fill="#38BDF8" stroke="#141414" stroke-width="3.5"/>
+      <g id="ci_reac" opacity="0">
+        <path d="M-66,-58 L-84,-82 M0,-74 L0,-102 M66,-58 L84,-82" stroke="#FFD23F" stroke-width="8" stroke-linecap="round"/>
+        <path d="M-66,-58 L-84,-82 M0,-74 L0,-102 M66,-58 L84,-82" stroke="#141414" stroke-width="3.5" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g></g></g>
+            <g id="carlos_presumir_v" opacity="0"><g transform="translate(540,380) scale(1.88)"><g id="cpr">
+    <ellipse cx="0" cy="406" rx="92" ry="16" fill="#141414" fill-opacity="0.25"/>
+    <g id="cpr_pizq">
+      <path d="M-50,200 L-58,366 L-14,366 L-6,200 Z" fill="#1F3145" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+      <path d="M-50,200 L-58,366 L-14,366 L-6,200 Z" fill="url(#tex-pantalon)"/>
+      <path d="M-62,364 L-12,364 L-10,400 L-76,400 Q-78,374 -62,364 Z" fill="#1F2937" stroke="#141414" stroke-width="5"/>
+    </g>
+    <g id="cpr_pder">
+      <path d="M6,200 L14,366 L58,366 L50,200 Z" fill="#1F3145" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+      <path d="M6,200 L14,366 L58,366 L50,200 Z" fill="url(#tex-pantalon)"/>
+      <path d="M12,364 L62,364 Q78,374 76,400 L10,400 Z" fill="#1F2937" stroke="#141414" stroke-width="5"/>
+    </g>
+    <g id="cpr_bizq"><path d="M-54,74 L-116,44 L-134,-8" fill="none" stroke="#141414" stroke-width="35" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M-54,74 L-116,44 L-134,-8" fill="none" stroke="#2A4059" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-136" cy="-16" r="15" fill="url(#piel-grad)" stroke="#141414" stroke-width="4.5"/></g>
+       <g id="cpr_bder"><path d="M54,74 L116,44 L134,-8" fill="none" stroke="#141414" stroke-width="35" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M54,74 L116,44 L134,-8" fill="none" stroke="#2A4059" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><circle cx="136" cy="-16" r="15" fill="url(#piel-grad)" stroke="#141414" stroke-width="4.5"/></g>
+    <path d="M-62,206 L-56,70 Q-52,52 -28,48 L28,48 Q52,52 56,70 L62,206 Z" fill="url(#saco-azul)" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+    <path d="M-62,206 L-56,70 Q-52,52 -28,48 L28,48 Q52,52 56,70 L62,206 Z" fill="url(#tex-espiga)"/>
+    <polygon points="-24,50 0,136 24,50" fill="#FAF6EE" stroke="#141414" stroke-width="4.5"/>
+    <polygon points="-24,50 -44,98 -18,114 -8,84" fill="#3B5572" stroke="#141414" stroke-width="3.5"/><polygon points="24,50 44,98 18,114 8,84" fill="#3B5572" stroke="#141414" stroke-width="3.5"/><polygon points="-7,54 7,54 10,68 0,74 -10,68" fill="#D94336" stroke="#141414" stroke-width="3.5"/><polygon points="-6,72 6,72 10,134 0,150 -10,134" fill="#D94336" stroke="#141414" stroke-width="3.5"/><polygon points="22,108 42,108 36,94 27,98" fill="#FFD23F" stroke="#141414" stroke-width="3"/>
+    <rect x="-52" y="196" width="104" height="14" rx="4" fill="#141414"/><rect x="-10" y="197" width="20" height="12" rx="2" fill="#E6B44C" stroke="#141414" stroke-width="2.5"/>
+    
+    <g id="cpr_cabeza">
+      
+      <rect x="-14" y="30" width="28" height="26" rx="7" fill="#D8886A" stroke="#141414" stroke-width="4.2"/>
+      <circle cx="-46" cy="-6" r="12" fill="url(#piel-grad)" stroke="#141414" stroke-width="4.5"/><circle cx="46" cy="-6" r="12" fill="#D8886A" stroke="#141414" stroke-width="4.5"/>
+      <path d="M-45,-16 C-45,-64 45,-64 45,-16 C45,22 26,44 0,46 C-26,44 -45,22 -45,-16 Z" fill="url(#piel-grad)" stroke="#141414" stroke-width="5.5"/>
+      <ellipse cx="-17" cy="-8" rx="9.5" ry="8" fill="#FFFFFF" stroke="#141414" stroke-width="3.5"/>
+      <ellipse cx="17" cy="-8" rx="9.5" ry="8" fill="#FFFFFF" stroke="#141414" stroke-width="3.5"/>
+      
+      <g id="cpr_pupilas">
+        <circle cx="-16.5" cy="-8" r="4.5" fill="#141414"/><circle cx="-15" cy="-10" r="1.8" fill="#FFFFFF"/>
+        <circle cx="16.5" cy="-8" r="4.5" fill="#141414"/><circle cx="18" cy="-10" r="1.8" fill="#FFFFFF"/>
+      </g>
+      <g id="cpr_parpados" opacity="0">
+        <line x1="-26" y1="-8" x2="-8" y2="-8" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+        <line x1="8" y1="-8" x2="26" y2="-8" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <path d="M0,-6 L4,6 L-3,9" fill="none" stroke="#141414" stroke-width="3.8" stroke-linecap="round"/>
+      <path d="M-32,-24 L-7,-14" stroke="#141414" stroke-width="5.5" stroke-linecap="round"/><path d="M32,-24 L7,-14" stroke="#141414" stroke-width="5.5" stroke-linecap="round"/><g id="cpr_boca"><path d="M-20,16 Q0,38 20,16 Z" fill="#FFFFFF" stroke="#141414" stroke-width="4.5"/></g>
+    <g id="cpr_boca_habla" opacity="0">
+      <ellipse cx="0" cy="23" rx="14" ry="11" fill="#7F1D1D" stroke="#141414" stroke-width="4"/>
+      <path d="M-10,17 L10,17" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="0" cy="29" rx="7" ry="4" fill="#F87171"/>
+    </g><g><rect x="-35" y="-17" width="30" height="22" rx="5" fill="#FFFFFF" fill-opacity="0.24" stroke="#141414" stroke-width="4"/><rect x="5" y="-17" width="30" height="22" rx="5" fill="#FFFFFF" fill-opacity="0.24" stroke="#141414" stroke-width="4"/><line x1="-5" y1="-7" x2="5" y2="-7" stroke="#141414" stroke-width="4"/></g><path d="M-46,-26 C-50,-74 48,-78 48,-24 C36,-46 12,-48 -8,-44 C-28,-40 -38,-40 -46,-26 Z" fill="#18181B" stroke="#141414" stroke-width="5"/>
+      <g id="cpr_reac" opacity="0">
+        <path d="M-66,-58 L-84,-82 M0,-74 L0,-102 M66,-58 L84,-82" stroke="#FFD23F" stroke-width="8" stroke-linecap="round"/>
+        <path d="M-66,-58 L-84,-82 M0,-74 L0,-102 M66,-58 L84,-82" stroke="#141414" stroke-width="3.5" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g></g></g>
+            <g id="carlos_suplicar_v" opacity="0"><g transform="translate(540,380) scale(1.88)"><g id="csu">
+    <ellipse cx="0" cy="406" rx="92" ry="16" fill="#141414" fill-opacity="0.25"/>
+    <g id="csu_pizq">
+      <path d="M-50,200 L-58,366 L-14,366 L-6,200 Z" fill="#1F3145" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+      <path d="M-50,200 L-58,366 L-14,366 L-6,200 Z" fill="url(#tex-pantalon)"/>
+      <path d="M-62,364 L-12,364 L-10,400 L-76,400 Q-78,374 -62,364 Z" fill="#1F2937" stroke="#141414" stroke-width="5"/>
+    </g>
+    <g id="csu_pder">
+      <path d="M6,200 L14,366 L58,366 L50,200 Z" fill="#1F3145" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+      <path d="M6,200 L14,366 L58,366 L50,200 Z" fill="url(#tex-pantalon)"/>
+      <path d="M12,364 L62,364 Q78,374 76,400 L10,400 Z" fill="#1F2937" stroke="#141414" stroke-width="5"/>
+    </g>
+    
+    <path d="M-62,206 L-56,70 Q-52,52 -28,48 L28,48 Q52,52 56,70 L62,206 Z" fill="url(#saco-azul)" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+    <path d="M-62,206 L-56,70 Q-52,52 -28,48 L28,48 Q52,52 56,70 L62,206 Z" fill="url(#tex-espiga)"/>
+    <polygon points="-24,50 0,136 24,50" fill="#FAF6EE" stroke="#141414" stroke-width="4.5"/>
+    <polygon points="-24,50 -44,98 -18,114 -8,84" fill="#3B5572" stroke="#141414" stroke-width="3.5"/><polygon points="24,50 44,98 18,114 8,84" fill="#3B5572" stroke="#141414" stroke-width="3.5"/><polygon points="-7,54 7,54 10,68 0,74 -10,68" fill="#D94336" stroke="#141414" stroke-width="3.5"/><polygon points="-6,72 6,72 10,134 0,150 -10,134" fill="#D94336" stroke="#141414" stroke-width="3.5"/><polygon points="22,108 42,108 36,94 27,98" fill="#FFD23F" stroke="#141414" stroke-width="3"/>
+    <rect x="-52" y="196" width="104" height="14" rx="4" fill="#141414"/><rect x="-10" y="197" width="20" height="12" rx="2" fill="#E6B44C" stroke="#141414" stroke-width="2.5"/>
+    <g id="csu_bizq"><path d="M-54,78 L-68,142 L-10,118" fill="none" stroke="#141414" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M-54,78 L-68,142 L-10,118" fill="none" stroke="#2A4059" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/></g>
+       <g id="csu_bder"><path d="M54,78 L68,142 L10,118" fill="none" stroke="#141414" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M54,78 L68,142 L10,118" fill="none" stroke="#2A4059" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="0" cy="116" rx="18" ry="14" fill="url(#piel-grad)" stroke="#141414" stroke-width="4.5"/></g>
+    <g id="csu_cabeza">
+      
+      <rect x="-14" y="30" width="28" height="26" rx="7" fill="#D8886A" stroke="#141414" stroke-width="4.2"/>
+      <circle cx="-46" cy="-6" r="12" fill="url(#piel-grad)" stroke="#141414" stroke-width="4.5"/><circle cx="46" cy="-6" r="12" fill="#D8886A" stroke="#141414" stroke-width="4.5"/>
+      <path d="M-45,-16 C-45,-64 45,-64 45,-16 C45,22 26,44 0,46 C-26,44 -45,22 -45,-16 Z" fill="url(#piel-grad)" stroke="#141414" stroke-width="5.5"/>
+      <ellipse cx="-17" cy="-8" rx="9.5" ry="8" fill="#FFFFFF" stroke="#141414" stroke-width="3.5"/>
+      <ellipse cx="17" cy="-8" rx="9.5" ry="8" fill="#FFFFFF" stroke="#141414" stroke-width="3.5"/>
+      
+      <g id="csu_pupilas">
+        <circle cx="-16.5" cy="-8" r="4.5" fill="#141414"/><circle cx="-15" cy="-10" r="1.8" fill="#FFFFFF"/>
+        <circle cx="16.5" cy="-8" r="4.5" fill="#141414"/><circle cx="18" cy="-10" r="1.8" fill="#FFFFFF"/>
+      </g>
+      <g id="csu_parpados" opacity="0">
+        <line x1="-26" y1="-8" x2="-8" y2="-8" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+        <line x1="8" y1="-8" x2="26" y2="-8" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <path d="M0,-6 L4,6 L-3,9" fill="none" stroke="#141414" stroke-width="3.8" stroke-linecap="round"/>
+      <path d="M-32,-16 L-8,-25" stroke="#141414" stroke-width="5" stroke-linecap="round"/><path d="M32,-16 L8,-25" stroke="#141414" stroke-width="5" stroke-linecap="round"/><g id="csu_boca"><ellipse cx="0" cy="24" rx="12" ry="9" fill="#141414"/></g>
+    <g id="csu_boca_habla" opacity="0">
+      <ellipse cx="0" cy="23" rx="14" ry="11" fill="#7F1D1D" stroke="#141414" stroke-width="4"/>
+      <path d="M-10,17 L10,17" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="0" cy="29" rx="7" ry="4" fill="#F87171"/>
+    </g><g><rect x="-35" y="-17" width="30" height="22" rx="5" fill="#FFFFFF" fill-opacity="0.24" stroke="#141414" stroke-width="4"/><rect x="5" y="-17" width="30" height="22" rx="5" fill="#FFFFFF" fill-opacity="0.24" stroke="#141414" stroke-width="4"/><line x1="-5" y1="-7" x2="5" y2="-7" stroke="#141414" stroke-width="4"/></g><path d="M-46,-26 C-50,-74 48,-78 48,-24 C36,-46 12,-48 -8,-44 C-28,-40 -38,-40 -46,-26 Z" fill="#18181B" stroke="#141414" stroke-width="5"/><path d="M40,-42 Q52,-22 40,-12 Q28,-22 40,-42 Z" fill="#38BDF8" stroke="#141414" stroke-width="3.5"/>
+      <g id="csu_reac" opacity="0">
+        <path d="M-66,-58 L-84,-82 M0,-74 L0,-102 M66,-58 L84,-82" stroke="#FFD23F" stroke-width="8" stroke-linecap="round"/>
+        <path d="M-66,-58 L-84,-82 M0,-74 L0,-102 M66,-58 L84,-82" stroke="#141414" stroke-width="3.5" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g></g></g>
+            <g id="carlos_perfil_v" opacity="0"><g transform="translate(540,380) scale(1.88, 1.88)"><g id="cp">
+    <ellipse cx="0" cy="406" rx="86" ry="15" fill="#141414" fill-opacity="0.25"/>
+    <g id="cp_btras"><path d="M8,82 L-28,150 L-10,192" fill="none" stroke="#141414" stroke-width="33" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M8,82 L-28,150 L-10,192" fill="none" stroke="#2A4059" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-6" cy="196" r="12" fill="#D8886A" stroke="#141414" stroke-width="4.5"/></g>
+    <g id="cp_ptras">
+      <path d="M-16,202 L-34,366 L8,366 L22,202 Z" fill="#1F3145" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+      <path d="M-36,364 L12,364 Q36,372 34,400 L-40,400 Z" fill="#1F2937" stroke="#141414" stroke-width="5"/>
+    </g>
+    <g id="cp_pdel">
+      <path d="M-12,202 L14,366 L56,366 L28,202 Z" fill="#1F3145" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+      <path d="M-12,202 L14,366 L56,366 L28,202 Z" fill="url(#tex-pantalon)"/>
+      <path d="M12,364 L60,364 Q86,374 84,400 L8,400 Z" fill="#1F2937" stroke="#141414" stroke-width="5"/>
+    </g>
+    <path d="M-40,206 L-36,70 Q-32,50 4,48 Q38,50 42,74 L44,206 Z" fill="url(#saco-azul)" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+    <path d="M-40,206 L-36,70 Q-32,50 4,48 Q38,50 42,74 L44,206 Z" fill="url(#tex-espiga)"/>
+    <polygon points="18,52 42,102 28,144 12,118" fill="#D94336" stroke="#141414" stroke-width="3.5"/><polygon points="10,94 34,94 28,80" fill="#FFD23F" stroke="#141414" stroke-width="2.8"/>
+    <rect x="-40" y="196" width="84" height="14" rx="4" fill="#141414"/>
+    <g id="cp_bdel">
+      <path d="M-2,84 L38,146 L68,128" fill="none" stroke="#141414" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M-2,84 L38,146 L68,128" fill="none" stroke="#2A4059" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/><circle cx="74" cy="124" r="13" fill="url(#piel-grad)" stroke="#141414" stroke-width="4.5"/>
+    </g>
+    <g id="cp_cabeza">
+      <rect x="-12" y="30" width="26" height="26" rx="7" fill="#D8886A" stroke="#141414" stroke-width="4.5"/>
+      <path d="M-38,-14 C-38,-62 34,-62 38,-18 L52,-4 L38,8 C36,34 18,46 -4,46 C-28,46 -38,24 -38,-14 Z" fill="url(#piel-grad)" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+      <circle cx="-18" cy="-4" r="12" fill="url(#piel-grad)" stroke="#141414" stroke-width="4.5"/>
+      <ellipse cx="22" cy="-12" rx="8.5" ry="8" fill="#FFFFFF" stroke="#141414" stroke-width="3.5"/>
+      <g id="cp_pupilas"><circle cx="25" cy="-12" r="4.2" fill="#141414"/></g>
+      <path d="M12,-24 L34,-20" stroke="#141414" stroke-width="4.8" stroke-linecap="round"/>
+      <g id="cp_boca"><path d="M20,20 Q30,24 38,18" fill="none" stroke="#141414" stroke-width="4.2" stroke-linecap="round"/></g>
+      <g id="cp_boca_habla" opacity="0"><ellipse cx="29" cy="21" rx="9" ry="7" fill="#7F1D1D" stroke="#141414" stroke-width="3.5"/></g>
+      <rect x="8" y="-21" width="28" height="20" rx="4" fill="#FFFFFF" fill-opacity="0.24" stroke="#141414" stroke-width="4"/><line x1="-16" y1="-10" x2="8" y2="-11" stroke="#141414" stroke-width="4"/>
+      <path d="M-42,-16 C-46,-68 38,-74 42,-28 C20,-42 -6,-36 -18,-18 C-26,-4 -32,6 -42,-16 Z" fill="#18181B" stroke="#141414" stroke-width="5"/>
+    </g>
+  </g></g></g>
+            <g id="carlos_espalda_v" opacity="0"><g transform="translate(540,380) scale(1.88)"><g id="ce">
+    <ellipse cx="0" cy="406" rx="92" ry="16" fill="#141414" fill-opacity="0.25"/>
+    <g id="ce_pizq"><path d="M-50,200 L-58,366 L-14,366 L-6,200 Z" fill="#1F3145" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/><path d="M-50,200 L-58,366 L-14,366 L-6,200 Z" fill="url(#tex-pantalon)"/><rect x="-64" y="364" width="54" height="36" rx="8" fill="#1F2937" stroke="#141414" stroke-width="5"/></g>
+    <g id="ce_pder"><path d="M6,200 L14,366 L58,366 L50,200 Z" fill="#1F3145" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/><path d="M6,200 L14,366 L58,366 L50,200 Z" fill="url(#tex-pantalon)"/><rect x="10" y="364" width="54" height="36" rx="8" fill="#1F2937" stroke="#141414" stroke-width="5"/></g>
+    <path d="M-54,74 L-74,162 L-56,196" fill="none" stroke="#141414" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M-54,74 L-74,162 L-56,196" fill="none" stroke="#2A4059" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M54,74 L74,162 L56,196" fill="none" stroke="#141414" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M54,74 L74,162 L56,196" fill="none" stroke="#2A4059" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-62,206 L-56,70 Q-52,52 -28,48 L28,48 Q52,52 56,70 L62,206 Z" fill="url(#saco-azul)" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+    <path d="M-62,206 L-56,70 Q-52,52 -28,48 L28,48 Q52,52 56,70 L62,206 Z" fill="url(#tex-espiga)"/>
+    <line x1="0" y1="54" x2="0" y2="206" stroke="#141414" stroke-width="4" stroke-opacity="0.55"/>
+    <path d="M-26,48 Q0,62 26,48" fill="none" stroke="#141414" stroke-width="5"/>
+    <rect x="-15" y="28" width="30" height="26" rx="7" fill="#D8886A" stroke="#141414" stroke-width="4.5"/>
+    <circle cx="-46" cy="-6" r="12" fill="#D8886A" stroke="#141414" stroke-width="4.5"/>
+    <circle cx="46" cy="-6" r="12" fill="#D8886A" stroke="#141414" stroke-width="4.5"/>
+    <path d="M-46,-14 C-48,-66 48,-66 46,-14 C46,16 32,34 0,36 C-32,34 -46,16 -46,-14 Z" fill="#18181B" stroke="#141414" stroke-width="5.5"/>
+    <path d="M-22,-32 Q0,-44 22,-32" fill="none" stroke="#3F3F46" stroke-width="4" stroke-linecap="round"/>
+  </g></g></g>
+          </g>
+
+          <!-- 21 GLOBOS DE DIÁLOGO PEGADOS JUSTO ENCIMA DE LA CABEZA DE CADA PERSONAJE (y=headTop-118) -->
+          <g transform="translate(595, 195)" data-layout-ignore><g id="g_b1" opacity="0">
+    <rect x="7" y="7" width="410" height="84" rx="20" fill="#141414"/>
+    <rect x="0" y="0" width="410" height="84" rx="20" fill="#FFFFFF" stroke="#141414" stroke-width="5.5"/>
+    <polygon points="318,80 350,80 346,110" fill="#FFFFFF" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+       <line x1="321" y1="80" x2="347" y2="80" stroke="#FFFFFF" stroke-width="8"/>
+    <text x="205" y="52" text-anchor="middle" font-family="MontserratBlack, sans-serif" font-size="29" fill="#141414" data-layout-ignore>¿Ing. o solo Carlos?</text>
+  </g></g>
+          <g transform="translate(50, 195)" data-layout-ignore><g id="g_b2a" opacity="0">
+    <rect x="7" y="7" width="390" height="84" rx="20" fill="#141414"/>
+    <rect x="0" y="0" width="390" height="84" rx="20" fill="#FFFFFF" stroke="#141414" stroke-width="5.5"/>
+    <polygon points="60,80 92,80 64,110" fill="#FFFFFF" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+       <line x1="63" y1="80" x2="89" y2="80" stroke="#FFFFFF" stroke-width="8"/>
+    <text x="195" y="52" text-anchor="middle" font-family="MontserratBlack, sans-serif" font-size="29" fill="#141414" data-layout-ignore>Otra vez el título...</text>
+  </g></g>
+          <g transform="translate(610, 195)" data-layout-ignore><g id="g_b2b" opacity="0">
+    <rect x="7" y="7" width="380" height="84" rx="20" fill="#141414"/>
+    <rect x="0" y="0" width="380" height="84" rx="20" fill="#FFFFFF" stroke="#141414" stroke-width="5.5"/>
+    <polygon points="288,80 320,80 316,110" fill="#FFFFFF" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+       <line x1="291" y1="80" x2="317" y2="80" stroke="#FFFFFF" stroke-width="8"/>
+    <text x="190" y="52" text-anchor="middle" font-family="MontserratBlack, sans-serif" font-size="29" fill="#141414" data-layout-ignore>Nadie se lo dice</text>
+  </g></g>
+          <g transform="translate(350, 140)" data-layout-ignore><g id="g_b3" opacity="0">
+    <rect x="7" y="7" width="380" height="84" rx="20" fill="#141414"/>
+    <rect x="0" y="0" width="380" height="84" rx="20" fill="#FFD23F" stroke="#141414" stroke-width="5.5"/>
+    <polygon points="174,80 206,80 190,110" fill="#FFD23F" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+       <line x1="177" y1="80" x2="203" y2="80" stroke="#FFD23F" stroke-width="8"/>
+    <text x="190" y="52" text-anchor="middle" font-family="MontserratBlack, sans-serif" font-size="29" fill="#141414" data-layout-ignore>¡ES MI GRADO!</text>
+  </g></g>
+          <g transform="translate(1140, 185)" data-layout-ignore><g id="g_b4" opacity="0">
+    <rect x="7" y="7" width="360" height="84" rx="20" fill="#141414"/>
+    <rect x="0" y="0" width="360" height="84" rx="20" fill="#FFFFFF" stroke="#141414" stroke-width="5.5"/>
+    <polygon points="60,80 92,80 64,110" fill="#FFFFFF" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+       <line x1="63" y1="80" x2="89" y2="80" stroke="#FFFFFF" stroke-width="8"/>
+    <text x="180" y="52" text-anchor="middle" font-family="MontserratBlack, sans-serif" font-size="29" fill="#141414" data-layout-ignore>¡Hola, Carlos!</text>
+  </g></g>
+          <g transform="translate(1415, 138)" data-layout-ignore><g id="g_b5" opacity="0">
+    <rect x="7" y="7" width="470" height="84" rx="20" fill="#141414"/>
+    <rect x="0" y="0" width="470" height="84" rx="20" fill="#FFD23F" stroke="#141414" stroke-width="5.5"/>
+    <polygon points="219,80 251,80 235,110" fill="#FFD23F" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+       <line x1="222" y1="80" x2="248" y2="80" stroke="#FFD23F" stroke-width="8"/>
+    <text x="235" y="52" text-anchor="middle" font-family="MontserratBlack, sans-serif" font-size="29" fill="#141414" data-layout-ignore>¡INGENIERO, por favor!</text>
+  </g></g>
+          <g transform="translate(1585, 195)" data-layout-ignore><g id="g_b6" opacity="0">
+    <rect x="7" y="7" width="385" height="84" rx="20" fill="#141414"/>
+    <rect x="0" y="0" width="385" height="84" rx="20" fill="#FFFFFF" stroke="#141414" stroke-width="5.5"/>
+    <polygon points="293,80 325,80 321,110" fill="#FFFFFF" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+       <line x1="296" y1="80" x2="322" y2="80" stroke="#FFFFFF" stroke-width="8"/>
+    <text x="192.5" y="52" text-anchor="middle" font-family="MontserratBlack, sans-serif" font-size="29" fill="#141414" data-layout-ignore>¿Café, Ingeniero?</text>
+  </g></g>
+          <g transform="translate(1455, 140)" data-layout-ignore><g id="g_b7" opacity="0">
+    <rect x="7" y="7" width="380" height="84" rx="20" fill="#141414"/>
+    <rect x="0" y="0" width="380" height="84" rx="20" fill="#FFD23F" stroke="#141414" stroke-width="5.5"/>
+    <polygon points="174,80 206,80 190,110" fill="#FFD23F" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+       <line x1="177" y1="80" x2="203" y2="80" stroke="#FFD23F" stroke-width="8"/>
+    <text x="190" y="52" text-anchor="middle" font-family="MontserratBlack, sans-serif" font-size="29" fill="#141414" data-layout-ignore>¡MAL EDUCADO!</text>
+  </g></g>
+          <g transform="translate(1135, 185)" data-layout-ignore><g id="g_b8" opacity="0">
+    <rect x="7" y="7" width="460" height="84" rx="20" fill="#141414"/>
+    <rect x="0" y="0" width="460" height="84" rx="20" fill="#FFFFFF" stroke="#141414" stroke-width="5.5"/>
+    <polygon points="60,80 92,80 64,110" fill="#FFFFFF" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+       <line x1="63" y1="80" x2="89" y2="80" stroke="#FFFFFF" stroke-width="8"/>
+    <text x="230" y="52" text-anchor="middle" font-family="MontserratBlack, sans-serif" font-size="29" fill="#141414" data-layout-ignore>Solo olvidé una palabra...</text>
+  </g></g>
+          <g transform="translate(2485, 138)" data-layout-ignore><g id="g_b9" opacity="0">
+    <rect x="7" y="7" width="430" height="84" rx="40" fill="#141414"/>
+    <rect x="0" y="0" width="430" height="84" rx="40" fill="#E0F2FE" stroke="#141414" stroke-width="5.5"/>
+    <circle cx="215" cy="97" r="10" fill="#E0F2FE" stroke="#141414" stroke-width="4.5"/>
+       <circle cx="225" cy="114" r="6.5" fill="#E0F2FE" stroke="#141414" stroke-width="4"/>
+    <text x="215" y="52" text-anchor="middle" font-family="MontserratBlack, sans-serif" font-size="29" fill="#141414" data-layout-ignore>¿No me respetan?</text>
+  </g></g>
+          <g transform="translate(2515, 138)" data-layout-ignore><g id="g_b10" opacity="0">
+    <rect x="7" y="7" width="370" height="84" rx="20" fill="#141414"/>
+    <rect x="0" y="0" width="370" height="84" rx="20" fill="#FFD23F" stroke="#141414" stroke-width="5.5"/>
+    <polygon points="169,80 201,80 185,110" fill="#FFD23F" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+       <line x1="172" y1="80" x2="198" y2="80" stroke="#FFD23F" stroke-width="8"/>
+    <text x="185" y="52" text-anchor="middle" font-family="MontserratBlack, sans-serif" font-size="29" fill="#141414" data-layout-ignore>¡Es mi corona!</text>
+  </g></g>
+          <g transform="translate(2450, 138)" data-layout-ignore><g id="g_b11" opacity="0">
+    <rect x="7" y="7" width="500" height="84" rx="40" fill="#141414"/>
+    <rect x="0" y="0" width="500" height="84" rx="40" fill="#E0F2FE" stroke="#141414" stroke-width="5.5"/>
+    <circle cx="250" cy="97" r="10" fill="#E0F2FE" stroke="#141414" stroke-width="4.5"/>
+       <circle cx="260" cy="114" r="6.5" fill="#E0F2FE" stroke="#141414" stroke-width="4"/>
+    <text x="250" y="52" text-anchor="middle" font-family="MontserratBlack, sans-serif" font-size="29" fill="#141414" data-layout-ignore>Sin el cartón no valgo...</text>
+  </g></g>
+          <g transform="translate(3690, 138)" data-layout-ignore><g id="g_b13" opacity="0">
+    <rect x="7" y="7" width="440" height="84" rx="20" fill="#141414"/>
+    <rect x="0" y="0" width="440" height="84" rx="20" fill="#FFD23F" stroke="#141414" stroke-width="5.5"/>
+    <polygon points="204,80 236,80 220,110" fill="#FFD23F" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+       <line x1="207" y1="80" x2="233" y2="80" stroke="#FFD23F" stroke-width="8"/>
+    <text x="220" y="52" text-anchor="middle" font-family="MontserratBlack, sans-serif" font-size="29" fill="#141414" data-layout-ignore>¡ME COSTÓ 5 AÑOS!</text>
+  </g></g>
+          <g transform="translate(3325, 178)" data-layout-ignore><g id="g_b14" opacity="0">
+    <rect x="7" y="7" width="425" height="84" rx="20" fill="#141414"/>
+    <rect x="0" y="0" width="425" height="84" rx="20" fill="#FFFFFF" stroke="#141414" stroke-width="5.5"/>
+    <polygon points="60,80 92,80 64,110" fill="#FFFFFF" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+       <line x1="63" y1="80" x2="89" y2="80" stroke="#FFFFFF" stroke-width="8"/>
+    <text x="212.5" y="52" text-anchor="middle" font-family="MontserratBlack, sans-serif" font-size="29" fill="#141414" data-layout-ignore>Igual que a millones.</text>
+  </g></g>
+          <g transform="translate(3325, 178)" data-layout-ignore><g id="g_b15" opacity="0">
+    <rect x="7" y="7" width="435" height="84" rx="20" fill="#141414"/>
+    <rect x="0" y="0" width="435" height="84" rx="20" fill="#FFFFFF" stroke="#141414" stroke-width="5.5"/>
+    <polygon points="60,80 92,80 64,110" fill="#FFFFFF" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+       <line x1="63" y1="80" x2="89" y2="80" stroke="#FFFFFF" stroke-width="8"/>
+    <text x="217.5" y="52" text-anchor="middle" font-family="MontserratBlack, sans-serif" font-size="29" fill="#141414" data-layout-ignore>Fuera de ahí, es ego.</text>
+  </g></g>
+          <g transform="translate(4355, 195)" data-layout-ignore><g id="g_b16" opacity="0">
+    <rect x="7" y="7" width="370" height="84" rx="20" fill="#141414"/>
+    <rect x="0" y="0" width="370" height="84" rx="20" fill="#FFFFFF" stroke="#141414" stroke-width="5.5"/>
+    <polygon points="60,80 92,80 64,110" fill="#FFFFFF" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+       <line x1="63" y1="80" x2="89" y2="80" stroke="#FFFFFF" stroke-width="8"/>
+    <text x="185" y="52" text-anchor="middle" font-family="MontserratBlack, sans-serif" font-size="29" fill="#141414" data-layout-ignore>¿Te corrigieron?</text>
+  </g></g>
+          <g transform="translate(4675, 155)" data-layout-ignore><g id="g_b17" opacity="0">
+    <rect x="7" y="7" width="350" height="84" rx="20" fill="#141414"/>
+    <rect x="0" y="0" width="350" height="84" rx="20" fill="#FFFFFF" stroke="#141414" stroke-width="5.5"/>
+    <polygon points="159,80 191,80 175,110" fill="#FFFFFF" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+       <line x1="162" y1="80" x2="188" y2="80" stroke="#FFFFFF" stroke-width="8"/>
+    <text x="175" y="52" text-anchor="middle" font-family="MontserratBlack, sans-serif" font-size="29" fill="#141414" data-layout-ignore>Hola, soy Ana.</text>
+  </g></g>
+          <g transform="translate(4620, 155)" data-layout-ignore><g id="g_b18" opacity="0">
+    <rect x="7" y="7" width="460" height="84" rx="20" fill="#141414"/>
+    <rect x="0" y="0" width="460" height="84" rx="20" fill="#FFFFFF" stroke="#141414" stroke-width="5.5"/>
+    <polygon points="214,80 246,80 230,110" fill="#FFFFFF" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+       <line x1="217" y1="80" x2="243" y2="80" stroke="#FFFFFF" stroke-width="8"/>
+    <text x="230" y="52" text-anchor="middle" font-family="MontserratBlack, sans-serif" font-size="29" fill="#141414" data-layout-ignore>Se demuestra cada día.</text>
+  </g></g>
+          <g transform="translate(4885, 182)" data-layout-ignore><g id="g_b19" opacity="0">
+    <rect x="7" y="7" width="410" height="84" rx="20" fill="#141414"/>
+    <rect x="0" y="0" width="410" height="84" rx="20" fill="#FFFFFF" stroke="#141414" stroke-width="5.5"/>
+    <polygon points="318,80 350,80 346,110" fill="#FFFFFF" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+       <line x1="321" y1="80" x2="347" y2="80" stroke="#FFFFFF" stroke-width="8"/>
+    <text x="205" y="52" text-anchor="middle" font-family="MontserratBlack, sans-serif" font-size="29" fill="#141414" data-layout-ignore>¡Criterio y hechos!</text>
+  </g></g>
+          <g transform="translate(5920, 138)" data-layout-ignore><g id="g_b21a" opacity="0">
+    <rect x="7" y="7" width="430" height="84" rx="20" fill="#141414"/>
+    <rect x="0" y="0" width="430" height="84" rx="20" fill="#FFD23F" stroke="#141414" stroke-width="5.5"/>
+    <polygon points="199,80 231,80 215,110" fill="#FFD23F" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+       <line x1="202" y1="80" x2="228" y2="80" stroke="#FFD23F" stroke-width="8"/>
+    <text x="215" y="52" text-anchor="middle" font-family="MontserratBlack, sans-serif" font-size="29" fill="#141414" data-layout-ignore>¡EXIJO MI TÍTULO!</text>
+  </g></g>
+          <g transform="translate(5505, 175)" data-layout-ignore><g id="g_b21b" opacity="0">
+    <rect x="7" y="7" width="410" height="84" rx="20" fill="#141414"/>
+    <rect x="0" y="0" width="410" height="84" rx="20" fill="#FFFFFF" stroke="#141414" stroke-width="5.5"/>
+    <polygon points="60,80 92,80 64,110" fill="#FFFFFF" stroke="#141414" stroke-width="5.5" stroke-linejoin="round"/>
+       <line x1="63" y1="80" x2="89" y2="80" stroke="#FFFFFF" stroke-width="8"/>
+    <text x="205" y="52" text-anchor="middle" font-family="MontserratBlack, sans-serif" font-size="29" fill="#141414" data-layout-ignore>Los hechos hablan.</text>
+  </g></g>
+        </svg>
+
+        <!-- CAPA DE LUCES VOLUMÉTRICAS SINCRONIZADAS A CADA LÁMPARA (SIN DESFASES NI CORTES) -->
+        <svg class="luces-sobre-personajes" viewBox="0 0 6480 1920">
+          
+  <defs>
+    <!-- 7 TEXTURAS VARIADAS PARA ROPA -->
+    <pattern id="tex-espiga" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M0,8 L8,0 L16,8 M0,16 L8,8 L16,16" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.8"/>
+      <path d="M0,4 L8,12 L16,4" fill="none" stroke="#000000" stroke-opacity="0.16" stroke-width="1.4"/>
+    </pattern>
+    <pattern id="tex-denim" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.4" fill="#FFFFFF" fill-opacity="0.16"/>
+      <circle cx="13" cy="11" r="1.8" fill="#000000" fill-opacity="0.16"/>
+      <path d="M2,14 Q6,12 10,14" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.4"/>
+    </pattern>
+    <pattern id="tex-tartan" width="20" height="20" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="10" height="10" fill="#FFFFFF" fill-opacity="0.10"/>
+      <rect x="10" y="10" width="10" height="10" fill="#000000" fill-opacity="0.12"/>
+      <path d="M10,0 L10,20 M0,10 L20,10" stroke="#FFD23F" stroke-opacity="0.22" stroke-width="1.5"/>
+    </pattern>
+    <pattern id="tex-punto" width="16" height="14" patternUnits="userSpaceOnUse">
+      <path d="M2,2 Q8,12 14,2" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="2" stroke-linecap="round"/>
+      <path d="M2,9 Q8,15 14,9" fill="none" stroke="#000000" stroke-opacity="0.16" stroke-width="1.6" stroke-linecap="round"/>
+    </pattern>
+    <pattern id="tex-algodon" width="16" height="16" patternUnits="userSpaceOnUse">
+      <polygon points="8,2 14,8 8,14 2,8" fill="none" stroke="#64748B" stroke-opacity="0.22" stroke-width="1.3"/>
+      <circle cx="8" cy="8" r="1.2" fill="#0D9488" fill-opacity="0.22"/>
+    </pattern>
+    <pattern id="tex-lona" width="18" height="18" patternUnits="userSpaceOnUse">
+      <rect x="2" y="2" width="6" height="6" rx="1" fill="#FFFFFF" fill-opacity="0.11"/>
+      <rect x="10" y="10" width="6" height="6" rx="1" fill="#000000" fill-opacity="0.18"/>
+      <circle cx="13" cy="5" r="1.4" fill="#FFD23F" fill-opacity="0.25"/>
+    </pattern>
+    <pattern id="tex-jacquard" width="18" height="22" patternUnits="userSpaceOnUse">
+      <polygon points="9,1 17,11 9,21 1,11" fill="#FFFFFF" fill-opacity="0.09" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.2"/>
+    </pattern>
+    <pattern id="tex-pantalon" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="4" r="1.3" fill="#000000" fill-opacity="0.20"/>
+      <circle cx="10" cy="10" r="1.1" fill="#FFFFFF" fill-opacity="0.12"/>
+      <path d="M0,12 Q7,9 14,12" fill="none" stroke="#000000" stroke-opacity="0.14" stroke-width="1.2"/>
+    </pattern>
+
+    <!-- 6 TEXTURAS VARIADAS PARA PAREDES -->
+    <pattern id="tex-terrazzo" width="90" height="90" patternUnits="userSpaceOnUse">
+      <polygon points="12,18 28,10 34,26 16,32" fill="#FFFFFF" fill-opacity="0.18"/>
+      <polygon points="58,12 76,20 68,36 52,28" fill="#9A3412" fill-opacity="0.16"/>
+      <polygon points="22,60 40,54 46,72 28,76" fill="#FDE68A" fill-opacity="0.22"/>
+      <circle cx="74" cy="68" r="7" fill="#141414" fill-opacity="0.10"/>
+    </pattern>
+    <pattern id="tex-arcos" width="60" height="44" patternUnits="userSpaceOnUse">
+      <path d="M0,44 A30,30 0 0,1 60,44" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="3"/>
+      <path d="M10,44 A20,20 0 0,1 50,44" fill="none" stroke="#B45309" stroke-opacity="0.18" stroke-width="2.2"/>
+      <path d="M-30,22 A30,30 0 0,1 30,22 M30,22 A30,30 0 0,1 90,22" fill="none" stroke="#FFFFFF" stroke-opacity="0.20" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="tex-ladrillo" width="64" height="32" patternUnits="userSpaceOnUse">
+      <rect x="2" y="2" width="60" height="13" rx="2" fill="#FFFFFF" fill-opacity="0.08" stroke="#141414" stroke-opacity="0.18" stroke-width="2"/>
+      <rect x="-30" y="17" width="60" height="13" rx="2" fill="#000000" fill-opacity="0.08" stroke="#141414" stroke-opacity="0.18" stroke-width="2"/>
+      <rect x="34" y="17" width="60" height="13" rx="2" fill="#FFFFFF" fill-opacity="0.06" stroke="#141414" stroke-opacity="0.18" stroke-width="2"/>
+    </pattern>
+    <pattern id="tex-constelacion" width="64" height="64" patternUnits="userSpaceOnUse">
+      <polygon points="32,6 58,32 32,58 6,32" fill="none" stroke="#38BDF8" stroke-opacity="0.18" stroke-width="1.8"/>
+      <circle cx="32" cy="6" r="2.6" fill="#7DD3FC" fill-opacity="0.30"/>
+      <circle cx="58" cy="32" r="2.2" fill="#FFFFFF" fill-opacity="0.22"/>
+    </pattern>
+    <pattern id="tex-ondas" width="80" height="44" patternUnits="userSpaceOnUse">
+      <path d="M0,12 Q20,0 40,12 T80,12" fill="none" stroke="#FFFFFF" stroke-opacity="0.20" stroke-width="3.2"/>
+      <path d="M0,32 Q20,20 40,32 T80,32" fill="none" stroke="#881337" stroke-opacity="0.16" stroke-width="2.6"/>
+    </pattern>
+    <pattern id="tex-botanico" width="72" height="72" patternUnits="userSpaceOnUse">
+      <path d="M8,36 Q8,8 36,8 Q36,36 8,36 Z" fill="#FFFFFF" fill-opacity="0.15"/>
+      <path d="M64,36 Q64,64 36,64 Q36,36 64,36 Z" fill="#064E3B" fill-opacity="0.14"/>
+      <circle cx="54" cy="18" r="6" fill="#A7F3D0" fill-opacity="0.24"/>
+    </pattern>
+    <pattern id="tex-hex" width="48" height="42" patternUnits="userSpaceOnUse">
+      <polygon points="24,2 44,12 44,30 24,40 4,30 4,12" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="2"/>
+    </pattern>
+    <pattern id="tex-terciopelo" width="36" height="36" patternUnits="userSpaceOnUse">
+      <polygon points="18,4 32,18 18,32 4,18" fill="#FFD23F" fill-opacity="0.08"/>
+      <circle cx="18" cy="18" r="1.8" fill="#FFD23F" fill-opacity="0.18"/>
+    </pattern>
+    <pattern id="tex-madera" width="24" height="16" patternUnits="userSpaceOnUse">
+      <path d="M0,4 Q12,1 24,4 M0,12 Q12,15 24,12" fill="none" stroke="#141414" stroke-opacity="0.14" stroke-width="1.6"/>
+    </pattern>
+
+    <linearGradient id="piel-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F6B89E"/><stop offset="68%" stop-color="#E5987B"/><stop offset="100%" stop-color="#CC7D60"/></linearGradient>
+    <linearGradient id="saco-azul" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#354F6B"/><stop offset="65%" stop-color="#25394F"/><stop offset="100%" stop-color="#192838"/></linearGradient>
+    <linearGradient id="saco-verde" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#169B62"/><stop offset="70%" stop-color="#0E7C50"/><stop offset="100%" stop-color="#095838"/></linearGradient>
+    <linearGradient id="denim-grad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#5B89B8"/><stop offset="70%" stop-color="#3F6B98"/><stop offset="100%" stop-color="#2C4E73"/></linearGradient>
+    <linearGradient id="bata-blanca" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="75%" stop-color="#E8EEF5"/><stop offset="100%" stop-color="#CBD5E1"/></linearGradient>
+    <linearGradient id="saco-terracota" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#E07A5F"/><stop offset="70%" stop-color="#C25D44"/><stop offset="100%" stop-color="#9E4530"/></linearGradient>
+    <linearGradient id="saco-grafito" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#475569"/><stop offset="70%" stop-color="#334155"/><stop offset="100%" stop-color="#1E293B"/></linearGradient>
+    <linearGradient id="bota-oro" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F3C85A"/><stop offset="100%" stop-color="#C9922A"/></linearGradient>
+    <linearGradient id="cielo-atardecer" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFE08A"/><stop offset="55%" stop-color="#FF9E64"/><stop offset="100%" stop-color="#E85D75"/></linearGradient>
+
+    <!-- Luces volumétricas suaves con bordes difuminados (CERO cortes duros) -->
+    <filter id="suave-luz" x="-15%" y="-10%" width="130%" height="120%"><feGaussianBlur stdDeviation="12"/></filter>
+    <linearGradient id="luz-oro" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFF0B3" stop-opacity="0.50"/><stop offset="65%" stop-color="#FFD23F" stop-opacity="0.16"/><stop offset="100%" stop-color="#FFD23F" stop-opacity="0"/></linearGradient>
+    <linearGradient id="luz-cian" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.52"/><stop offset="70%" stop-color="#38BDF8" stop-opacity="0.18"/><stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/></linearGradient>
+    <linearGradient id="luz-verde" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6EE7B7" stop-opacity="0.46"/><stop offset="100%" stop-color="#34D399" stop-opacity="0"/></linearGradient>
+    <linearGradient id="luz-rojo" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FCA5A5" stop-opacity="0.48"/><stop offset="100%" stop-color="#F87171" stop-opacity="0"/></linearGradient>
+    <radialGradient id="charco-oro" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFE08A" stop-opacity="0.55"/><stop offset="100%" stop-color="#FFE08A" stop-opacity="0"/></radialGradient>
+    <radialGradient id="charco-cian" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.55"/><stop offset="100%" stop-color="#7DD3FC" stop-opacity="0"/></radialGradient>
+    <radialGradient id="charco-verde" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#6EE7B7" stop-opacity="0.55"/><stop offset="100%" stop-color="#6EE7B7" stop-opacity="0"/></radialGradient>
+    <radialGradient id="charco-rojo" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FCA5A5" stop-opacity="0.55"/><stop offset="100%" stop-color="#FCA5A5" stop-opacity="0"/></radialGradient>
+  </defs>
+
+          <g filter="url(#suave-luz)">
+            <polygon id="haz_f1" points="100,160 460,160 880,1760 200,1760" fill="url(#luz-oro)"/>
+            <polygon id="haz_f2a" points="1310,295 1410,295 1620,1760 1100,1760" fill="url(#luz-oro)"/>
+            <polygon id="haz_f2b" points="1830,265 1930,265 2130,1760 1630,1760" fill="url(#luz-oro)"/>
+            <polygon id="haz_f3" points="2625,250 2775,250 3110,1760 2290,1760" fill="url(#luz-cian)"/>
+            <polygon points="3540,120 4020,120 4260,1760 3300,1760" fill="url(#luz-rojo)"/>
+            <polygon points="4540,300 5180,300 5380,1760 4340,1760" fill="url(#luz-verde)"/>
+            <!-- Focos teatrales Hab 6 saliendo de sus carcasas físicas -->
+            <polygon id="haz_f6a" points="5635,180 5785,180 5970,1760 5450,1760" fill="url(#luz-verde)"/>
+            <polygon id="haz_f6b" points="6065,180 6215,180 6410,1760 5890,1760" fill="url(#luz-rojo)"/>
+          </g>
+          <ellipse cx="540" cy="1720" rx="300" ry="52" fill="url(#charco-oro)"/>
+          <ellipse cx="1640" cy="1720" rx="350" ry="55" fill="url(#charco-oro)"/>
+          <ellipse cx="2700" cy="1720" rx="320" ry="58" fill="url(#charco-cian)"/>
+          <ellipse cx="3780" cy="1720" rx="340" ry="55" fill="url(#charco-rojo)"/>
+          <ellipse cx="4860" cy="1720" rx="370" ry="55" fill="url(#charco-verde)"/>
+          <ellipse cx="5710" cy="1720" rx="230" ry="48" fill="url(#charco-verde)"/>
+          <ellipse cx="6140" cy="1720" rx="230" ry="48" fill="url(#charco-rojo)"/>
+          <!-- Motas de polvo doradas flotando en el escenario final -->
+          <g id="motas_6" fill="#FEF08A" opacity="0.72">
+            <circle cx="5660" cy="540" r="6"/><circle cx="5820" cy="780" r="4.5"/><circle cx="6040" cy="620" r="5.5"/>
+            <circle cx="6220" cy="860" r="6"/><circle cx="5740" cy="1040" r="4"/><circle cx="6120" cy="480" r="5"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div id="flare" class="destello-lente"></div>
+</div>
+
+<script>
+  const tl = gsap.timeline({ paused: true });
+
+  // Luces 100% sincronizadas con sus lámparas físicas (CERO desfase)
+  tl.to("#haz_f1", { x: 65, duration: 15.7, ease: "sine.inOut" }, 0);
+  tl.to(["#lamp_2a", "#haz_f2a"], { rotation: 5.5, svgOrigin: "1360 0", duration: 3.1, repeat: 48, yoyo: true, ease: "sine.inOut" }, 0);
+  tl.to(["#lamp_2b", "#haz_f2b"], { rotation: -4.5, svgOrigin: "1880 0", duration: 3.5, repeat: 42, yoyo: true, ease: "sine.inOut" }, 0);
+  tl.to(["#foco_3", "#haz_f3"], { rotation: 6.5, svgOrigin: "2700 0", duration: 3.3, repeat: 44, yoyo: true, ease: "sine.inOut" }, 0);
+  tl.to("#haz_f6a", { rotation: 3.5, svgOrigin: "5710 180", duration: 2.8, repeat: 52, yoyo: true, ease: "sine.inOut" }, 0);
+  tl.to("#haz_f6b", { rotation: -3.5, svgOrigin: "6140 180", duration: 3.0, repeat: 48, yoyo: true, ease: "sine.inOut" }, 0);
+  tl.to("#motas_6", { y: -65, x: 24, duration: 4.5, repeat: 32, yoyo: true, ease: "sine.inOut" }, 0);
+  tl.to("#marquesina_luces", { opacity: 0.65, duration: 0.45, repeat: 320, yoyo: true, ease: "steps(2)" }, 0);
+  tl.to("#bar_a", { scaleX: 1.25, duration: 1.5, repeat: 90, yoyo: true }, 0);
+  tl.to("#bar_b", { scaleX: 0.72, duration: 1.2, repeat: 110, yoyo: true }, 0);
+  tl.to("#bar_c", { scaleX: 1.18, duration: 1.7, repeat: 82, yoyo: true }, 0);
+
+  // Vida continua en TODOS los personajes: respiración + parpadeo natural + movimiento de ojos
+  const ACTORES = ["amigo_hab1","colega_hab1","amigo_hab2","doc_hab4","arq_hab5","brill_hab5","amigo_hab5","brill_hab6","cs","cc","ca","ci","cpr","csu"];
+  ACTORES.forEach((id, i) => {
+    tl.to("#" + id, { scaleY: 1.022, svgOrigin: "0 400", duration: 1.3 + (i % 4) * 0.2, repeat: 100, yoyo: true, ease: "sine.inOut" }, (i % 5) * 0.16);
+    // Parpadeo cada ~3.4s
+    for (let b = 1.4 + (i % 4) * 0.7; b < 153; b += 3.5 + (i % 3) * 0.6) {
+      tl.to("#" + id + "_pupilas", { opacity: 0, duration: 0.04 }, b);
+      tl.to("#" + id + "_parpados", { opacity: 1, duration: 0.04 }, b);
+      tl.to("#" + id + "_parpados", { opacity: 0, duration: 0.04 }, b + 0.12);
+      tl.to("#" + id + "_pupilas", { opacity: 1, duration: 0.04 }, b + 0.12);
+    }
+  });
+
+  // Mirada animada (pupilas mirando hacia el interlocutor o hacia arriba al letrero)
+  function mirar(id, dx, dy, t, dur = 1.4) {
+    tl.to("#" + id + "_pupilas", { x: dx, y: dy, duration: 0.18, ease: "power2.out" }, t);
+    tl.to("#" + id + "_pupilas", { x: 0, y: 0, duration: 0.22, ease: "power2.inOut" }, t + dur);
+  }
+
+  // Lip-sync + asentimiento + gesto de brazo al hablar
+  function hablar(id, tIni, dur) {
+    const ciclos = Math.max(2, Math.round(dur * 3.8));
+    const dt = dur / ciclos;
+    for (let k = 0; k < ciclos; k++) {
+      const tk = tIni + k * dt;
+      tl.to("#" + id + "_boca", { opacity: 0, duration: 0.03 }, tk);
+      tl.to("#" + id + "_boca_habla", { opacity: 1, scaleY: 0.75 + (k % 3) * 0.25, svgOrigin: "0 23", duration: dt * 0.45 }, tk);
+      tl.to("#" + id + "_boca_habla", { opacity: 0, duration: 0.04 }, tk + dt * 0.55);
+      tl.to("#" + id + "_boca", { opacity: 1, duration: 0.03 }, tk + dt * 0.58);
+    }
+    const nodos = Math.max(1, Math.round(dur * 1.4));
+    const dn = dur / nodos;
+    for (let n = 0; n < nodos; n++) {
+      tl.to("#" + id + "_cabeza", { rotation: (n % 2 === 0 ? 6 : -6), svgOrigin: "0 36", duration: dn * 0.5, yoyo: true, repeat: 1, ease: "sine.inOut" }, tIni + n * dn);
+      tl.to("#" + id + "_bder", { rotation: (n % 2 === 0 ? -12 : 8), svgOrigin: "54 74", duration: dn * 0.5, yoyo: true, repeat: 1, ease: "sine.inOut" }, tIni + n * dn);
+    }
+  }
+
+  // Caminar personaje de fondo (con zancada real de piernas)
+  function caminarFondo(id, tIni, dur, dx, esPerfil = false) {
+    tl.to("#" + id, { x: "+=" + dx, duration: dur, ease: "power2.inOut" }, tIni);
+    const pasos = Math.max(2, Math.round(dur * 2.8));
+    const dt = dur / pasos;
+    const p1 = esPerfil ? "#" + id + "_pdel" : "#" + id + "_pizq";
+    const p2 = esPerfil ? "#" + id + "_ptras" : "#" + id + "_pder";
+    for (let k = 0; k < pasos; k++) {
+      const ang = (k % 2 === 0 ? 18 : -18);
+      tl.to(p1, { rotation: ang, svgOrigin: "0 202", duration: dt * 0.5, ease: "sine.inOut" }, tIni + k * dt);
+      tl.to(p2, { rotation: -ang, svgOrigin: "0 202", duration: dt * 0.5, ease: "sine.inOut" }, tIni + k * dt);
+      tl.to("#" + id, { y: -12, duration: dt * 0.5, yoyo: true, repeat: 1, ease: "sine.inOut" }, tIni + k * dt);
+    }
+    tl.to([p1, p2], { rotation: 0, duration: 0.15 }, tIni + dur);
+  }
+
+  function mostrarGlobo(id, tIni, dur) {
+    // Animación elástica saliendo desde la cola del globo con rebote + pulso vivo mientras habla
+    tl.fromTo("#" + id, { opacity: 0, scale: 0.15, rotation: -6, y: 38, transformOrigin: "50% 100%" }, { opacity: 1, scale: 1.04, rotation: 1.5, y: 0, duration: 0.28, ease: "back.out(2.6)", immediateRender: false }, tIni);
+    tl.to("#" + id, { scale: 1, rotation: 0, duration: 0.18, ease: "power2.out" }, tIni + 0.28);
+    tl.to("#" + id, { y: -7, scale: 1.02, duration: Math.max(0.35, (dur - 0.65) * 0.35), yoyo: true, repeat: 2, ease: "sine.inOut" }, tIni + 0.46);
+    tl.to("#" + id, { opacity: 0, scale: 0.25, rotation: 5, y: 20, duration: 0.22, ease: "power2.in" }, tIni + dur - 0.22);
+  }
+
+  const POSES_CARLOS = ['smug', 'cruzados', 'angry', 'inseguro', 'presumir', 'suplicar', 'perfil', 'espalda'];
+  function vistaCarlos(modo, t) {
+    POSES_CARLOS.forEach(p => { tl.to("#carlos_" + p + "_v", { opacity: modo === p ? 1 : 0, duration: 0.06 }, t); });
+  }
+
+  function reaccionar(ids, t, { mirada = -12, saltar = -22, chispas = false } = {}) {
+    ids.forEach((id, idx) => {
+      const d = t + idx * 0.05;
+      tl.to("#" + id, { y: saltar, duration: 0.14, yoyo: true, repeat: 1, ease: "power2.out" }, d);
+      tl.to("#" + id + "_cabeza", { rotation: (idx % 2 === 0 ? mirada : -mirada), svgOrigin: "0 36", duration: 0.18, yoyo: true, repeat: 1, ease: "back.out(2)" }, d);
+      mirar(id, 0, -4, d, 0.9);
+      if (chispas) tl.fromTo("#" + id + "_reac", { opacity: 1, scale: 0.7 }, { opacity: 0, scale: 1.25, svgOrigin: "0 -60", duration: 0.55, immediateRender: false }, d);
+    });
+  }
+
+  // VERDADERA CÁMARA 2.5D: horizonte nivelado (NUNCA inclina la imagen como una tele de lado!)
+  // La perspectiva 2.5D real nace del paralaje en Z entre pared (-140px), fondo (0px), héroe (+55px) y luces (+88px)
+  // más desplazamientos reales de cámara (x, y, z) y escala/profundidad 3D en los personajes!
+  function moverCamara25D(t, dur, { z = 0, x = 0, y = 0, ease = "sine.inOut" } = {}) {
+    tl.to("#camara_3d", { z, x, y, rotationX: 0, rotationY: 0, rotationZ: 0, duration: dur, ease }, t);
+  }
+
+  function caminarCarlos(tIni, dur, destinoX, camX, { zCam = 45, modoFinal = 'angry' } = {}) {
+    vistaCarlos('perfil', tIni);
+    tl.to("#carlos_actor", { x: destinoX - 540, duration: dur, ease: "power2.inOut" }, tIni);
+    if (camX !== null) tl.to("#mundo_pan", { x: -camX, duration: dur, ease: "power2.inOut" }, tIni);
+    moverCamara25D(tIni, dur, { z: zCam, x: 0, y: 0, ease: "power2.inOut" });
+    const pasos = Math.max(3, Math.round(dur * 3));
+    const dt = dur / pasos;
+    for (let k = 0; k < pasos; k++) {
+      const ang = (k % 2 === 0 ? 22 : -22);
+      tl.to("#cp_pdel", { rotation: ang, svgOrigin: "8 202", duration: dt * 0.5, ease: "sine.inOut" }, tIni + k * dt);
+      tl.to("#cp_ptras", { rotation: -ang, svgOrigin: "4 202", duration: dt * 0.5, ease: "sine.inOut" }, tIni + k * dt);
+      tl.to("#cp_bdel", { rotation: -ang * 0.8, svgOrigin: "0 84", duration: dt * 0.5, ease: "sine.inOut" }, tIni + k * dt);
+      tl.to("#cp_btras", { rotation: ang * 0.8, svgOrigin: "4 82", duration: dt * 0.5, ease: "sine.inOut" }, tIni + k * dt);
+      tl.to("#carlos_actor", { y: -18, duration: dt * 0.5, yoyo: true, repeat: 1, ease: "sine.inOut" }, tIni + k * dt);
+    }
+    tl.to(["#cp_pdel", "#cp_ptras", "#cp_bdel", "#cp_btras"], { rotation: 0, duration: 0.15 }, tIni + dur - 0.12);
+    vistaCarlos(modoFinal, tIni + dur);
+  }
+
+  function caerLetrero(sel, tImpacto, brilloSel = null) {
+    tl.fromTo(sel, { y: -260, rotation: 12, opacity: 0 }, { y: 0, rotation: -6, opacity: 1, duration: 0.34, ease: "power2.in" }, tImpacto - 0.32);
+    tl.to(sel, { rotation: 3, duration: 0.40, ease: "sine.inOut" }, tImpacto + 0.02);
+    tl.to(sel, { rotation: 0, duration: 0.50, ease: "sine.out" }, tImpacto + 0.42);
+    tl.fromTo("#flare", { opacity: 0.38 }, { opacity: 0, duration: 0.24, immediateRender: false }, tImpacto);
+    if (brilloSel) tl.fromTo(brilloSel, { x: 0 }, { x: 880, duration: 0.65, immediateRender: false }, tImpacto + 0.05);
+  }
+
+  // Disparar TODOS los 21 letreros clave del guion
+  caerLetrero("#s01", 2.17, "#br_s01");
+  caerLetrero("#s02", 8.45);
+  caerLetrero("#s03", 13.68);
+  caerLetrero("#s04", 17.5);
+  caerLetrero("#s05", 25.71, "#br_s05");
+  caerLetrero("#s06", 31.6);
+  caerLetrero("#s07", 40.58);
+  caerLetrero("#s08", 45.2);
+  caerLetrero("#s09", 56.74, "#br_s09");
+  caerLetrero("#s10", 60.2);
+  caerLetrero("#s11", 67.8);
+  caerLetrero("#s12", 75.5);
+  caerLetrero("#s13", 83.42);
+  caerLetrero("#s14", 89.2);
+  caerLetrero("#s15", 101.8);
+  caerLetrero("#s16", 107.17);
+  caerLetrero("#s17", 112.5);
+  caerLetrero("#s18", 120.2);
+  caerLetrero("#s19", 127.8);
+  caerLetrero("#s20", 135.2);
+  caerLetrero("#s21", 149.24, "#br_s21");
+
+  // === ACTO 1 (0 -> 15.70s, HAB 1): Verdadero paralaje 2.5D (fondo fijo nivelado, cámara dolly/pan) ===
+  tl.fromTo("#prop_titulo", { scale: 0.72, y: 40, rotation: -6, opacity: 0 }, { scale: 1, y: 0, rotation: -2, opacity: 1, duration: 0.42, ease: "back.out(1.8)" }, 0.05);
+  reaccionar(["cs", "amigo_hab1", "colega_hab1"], 0.35, { mirada: -10, saltar: -16 });
+  hablar("cs", 0.35, 1.5);
+  tl.to("#prop_titulo", { scale: 0.85, y: -260, opacity: 0, duration: 0.28, ease: "power2.in" }, 1.72);
+  tl.fromTo("#camara_3d", { z: -20, x: -24, y: 0 }, { z: 95, x: 18, y: -12, duration: 2.3, ease: "power2.out" }, 0);
+  vistaCarlos('cruzados', 2.05);
+  reaccionar(["cc", "amigo_hab1", "colega_hab1"], 2.18, { mirada: 12, saltar: -24, chispas: true });
+  mirar("colega_hab1", -4, 0, 3.0, 2.5);
+  mostrarGlobo("g_b1", 3.10, 2.7);
+  hablar("colega_hab1", 3.10, 2.4);
+  tl.to("#cuadro_of", { rotation: 6, svgOrigin: "885 340", duration: 0.25, ease: "elastic.out(1,0.3)" }, 2.20);
+
+  // Beat 02: Carlos se gira de espaldas y se aleja en profundidad (scale 0.88); compañeros se acercan!
+  moverCamara25D(6.26, 1.2, { z: 15, x: 0, y: 0, ease: "power2.inOut" });
+  vistaCarlos('espalda', 6.50);
+  tl.to("#carlos_actor", { scale: 0.88, y: -32, duration: 1.2, ease: "power2.out" }, 6.50);
+  caminarFondo("amigo_hab1", 6.40, 1.1, 48);
+  caminarFondo("colega_hab1", 6.60, 1.1, -48);
+  mostrarGlobo("g_b2a", 6.60, 2.3);
+  hablar("amigo_hab1", 6.65, 2.1);
+  reaccionar(["amigo_hab1", "colega_hab1"], 8.46, { mirada: 14, saltar: -22, chispas: true });
+  mostrarGlobo("g_b2b", 8.85, 2.2);
+  hablar("colega_hab1", 8.90, 2.0);
+
+  // Beat 03: Carlos se acerca de frente (scale 1.04) + dolly-in 2.5D
+  tl.to("#carlos_actor", { scale: 1.02, y: 0, duration: 0.35, ease: "power2.out" }, 11.10);
+  moverCamara25D(11.20, 1.2, { z: 125, x: -12, y: -16, ease: "power2.out" });
+  vistaCarlos('angry', 11.20);
+  mostrarGlobo("g_b3", 11.45, 2.4);
+  hablar("ca", 11.50, 2.2);
+  reaccionar(["ca", "amigo_hab1"], 13.70, { mirada: -12, saltar: -20, chispas: true });
+
+  // === ACTO 2 (15.70 -> 50.10s, HAB 2 CAFÉ): Dolly 2.5D limpio + Mesero entrando en perfil ===
+  caminarCarlos(14.8, 1.7, 1660, 1080, { zCam: 20, modoFinal: 'smug' });
+  moverCamara25D(16.8, 3.8, { z: 90, x: 28, y: -10 });
+  caminarFondo("amigo_hab2", 17.2, 1.0, 45);
+  mirar("amigo_hab2", 4, 0, 18.0, 3.6);
+  mostrarGlobo("g_b4", 18.10, 3.8);
+  hablar("amigo_hab2", 18.15, 3.5);
+  caminarFondo("mesero_hab2", 21.0, 2.4, -125, true);
+  vistaCarlos('angry', 22.30);
+  moverCamara25D(25.40, 0.65, { z: 145, x: -16, y: -18, ease: "power2.out" });
+  mostrarGlobo("g_b5", 23.40, 5.2);
+  hablar("ca", 23.45, 5.0);
+  reaccionar(["ca", "amigo_hab2", "mesero_hab2"], 25.72, { mirada: -14, saltar: -24, chispas: true });
+  // Beat 06: Cámara retrocede y panea a la derecha hacia el Mesero (paralaje 2.5D real sin torcer el cuadro)
+  moverCamara25D(30.8, 1.8, { z: 35, x: -45, y: 0, ease: "power2.inOut" });
+  mostrarGlobo("g_b6", 31.20, 4.8);
+  hablar("mesero_hab2", 31.25, 4.4);
+  // Beat 07-08: Acercamiento 2.5D a Carlos -> Mesero y Amigo retroceden
+  vistaCarlos('cruzados', 36.66);
+  moverCamara25D(36.66, 2.2, { z: 125, x: 10, y: -14, ease: "power2.inOut" });
+  mostrarGlobo("g_b7", 37.60, 5.2);
+  hablar("cc", 37.65, 4.8);
+  caminarFondo("mesero_hab2", 38.2, 1.4, 75, true);
+  caminarFondo("amigo_hab2", 38.5, 1.2, -55);
+  reaccionar(["cc", "amigo_hab2"], 40.60, { mirada: 12, saltar: -18, chispas: true });
+  moverCamara25D(43.9, 3.5, { z: 30, x: 35, y: 0 });
+  mostrarGlobo("g_b8", 44.30, 4.3);
+  hablar("amigo_hab2", 44.35, 3.9);
+
+  // === ACTO 3 (50.10 -> 80.00s, HAB 3 SALA NOIR): Zoom 2.5D profundo con horizonte nivelado ===
+  caminarCarlos(49.0, 1.8, 2700, 2160, { zCam: 40, modoFinal: 'inseguro' });
+  mostrarGlobo("g_b9", 51.50, 4.6);
+  hablar("ci", 51.55, 4.2);
+  mirar("ci", -4, -3, 52.0, 3.0);
+  tl.to("#aguja_3", { rotation: -62, svgOrigin: "250 180", duration: 0.45, ease: "back.out(2)" }, 56.60);
+  moverCamara25D(56.60, 0.8, { z: 165, x: 0, y: -22, ease: "power2.out" });
+  reaccionar(["ci"], 56.75, { mirada: -15, saltar: -26, chispas: true });
+  vistaCarlos('presumir', 58.30);
+  moverCamara25D(58.30, 4.5, { z: 75, x: -25, y: -6 });
+  mostrarGlobo("g_b10", 59.00, 5.4);
+  hablar("cpr", 59.05, 5.0);
+  vistaCarlos('inseguro', 65.40);
+  moverCamara25D(65.40, 6.5, { z: 185, x: 12, y: -24 });
+  mostrarGlobo("g_b11", 66.20, 7.0);
+  hablar("ci", 66.25, 6.5);
+  vistaCarlos('suplicar', 73.90);
+  moverCamara25D(73.90, 4.2, { z: 50, x: 0, y: 0 });
+  hablar("csu", 74.10, 4.2);
+
+  // === ACTO 4 (80.00 -> 103.67s, HAB 4 CORAL): Debate con Doctor + paralaje 2.5D ===
+  caminarCarlos(78.8, 1.8, 3920, 3240, { zCam: 35, modoFinal: 'presumir' });
+  mostrarGlobo("g_b13", 81.20, 5.6);
+  hablar("cpr", 81.25, 5.2);
+  moverCamara25D(83.20, 1.4, { z: 125, x: -30, y: -14, ease: "power2.out" });
+  reaccionar(["cpr", "doc_hab4"], 83.44, { mirada: 13, saltar: -22, chispas: true });
+  caminarFondo("doc_hab4", 87.6, 1.1, 45);
+  mirar("doc_hab4", 4, 0, 88.0, 5.8);
+  moverCamara25D(87.6, 5.5, { z: 95, x: 42, y: -10 });
+  mostrarGlobo("g_b14", 88.10, 6.2);
+  hablar("doc_hab4", 88.15, 5.8);
+  vistaCarlos('suplicar', 95.03);
+  moverCamara25D(95.03, 5.5, { z: 55, x: 12, y: 0 });
+  mostrarGlobo("g_b15", 95.80, 5.6);
+  hablar("doc_hab4", 95.85, 5.2);
+  reaccionar(["csu", "doc_hab4"], 101.85, { mirada: -14, saltar: -24, chispas: true });
+
+  // === ACTO 5 (103.67 -> 140.87s, HAB 5 ESMERALDA): Carlos se queda atrás en Hab 4 ===
+  vistaCarlos('espalda', 102.8);
+  tl.to("#mundo_pan", { x: -4320, duration: 2.0, ease: "power2.inOut" }, 102.8);
+  moverCamara25D(102.8, 2.0, { z: 35, x: 0, y: 0, ease: "power2.inOut" });
+  caminarFondo("arq_hab5", 105.2, 1.2, 35);
+  mostrarGlobo("g_b16", 105.80, 4.8);
+  hablar("arq_hab5", 105.85, 4.4);
+  reaccionar(["arq_hab5", "brill_hab5", "amigo_hab5"], 107.19, { mirada: 11, saltar: -20 });
+  caminarFondo("brill_hab5", 111.1, 1.0, -20);
+  moverCamara25D(111.1, 5.8, { z: 120, x: 8, y: -14 });
+  mostrarGlobo("g_b17", 111.60, 6.0);
+  hablar("brill_hab5", 111.65, 5.6);
+  moverCamara25D(118.4, 5.8, { z: 45, x: -24, y: -4 });
+  mostrarGlobo("g_b18", 119.00, 6.4);
+  hablar("brill_hab5", 119.05, 6.0);
+  caminarFondo("amigo_hab5", 126.2, 1.1, -40);
+  moverCamara25D(126.2, 5.8, { z: 105, x: -38, y: -10 });
+  mostrarGlobo("g_b19", 126.60, 6.0);
+  hablar("amigo_hab5", 126.65, 5.6);
+  tl.to("#mundo_pan", { x: -4560, duration: 1.6, ease: "power2.inOut" }, 133.2);
+  moverCamara25D(133.2, 3.5, { z: 40, x: 0, y: 0 });
+  hablar("brill_hab5", 134.0, 5.2);
+  reaccionar(["brill_hab5", "amigo_hab5"], 135.25, { mirada: -10, saltar: -18 });
+
+  // === ACTO 6 (140.87 -> 154.33s, HAB 6 ESCENARIO): Carlos entra caminando en perfil + cierre limpio ===
+  tl.set("#carlos_actor", { x: 5250 - 540, scale: 1, y: 0 }, 138.8);
+  caminarCarlos(139.2, 2.4, 6140, 5400, { zCam: 45, modoFinal: 'presumir' });
+  mostrarGlobo("g_b21a", 142.00, 4.4);
+  hablar("cpr", 142.05, 4.0);
+  moverCamara25D(142.0, 4.5, { z: 125, x: -28, y: -14 });
+  caminarFondo("brill_hab6", 146.2, 1.0, 35);
+  mostrarGlobo("g_b21b", 146.60, 4.8);
+  hablar("brill_hab6", 146.65, 4.4);
+  moverCamara25D(146.8, 2.8, { z: 85, x: 24, y: -8 });
+  reaccionar(["brill_hab6", "cpr"], 149.26, { mirada: 14, saltar: -24, chispas: true });
+  vistaCarlos('cruzados', 151.80);
+  moverCamara25D(151.8, 2.2, { z: 30, x: 0, y: 0, ease: "power2.out" });
+
+  window.__timelines["pelicula_continua"] = tl;
+  tl.seek(0);
+</script>
+</template></head></html>

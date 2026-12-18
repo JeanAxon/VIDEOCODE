@@ -1,0 +1,278 @@
+<template>
+  <link rel="stylesheet" href="utileria/estilos_base.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    #b05-escena {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    #b05-camara {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      padding: 16px 16px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 8px;
+    }
+
+    .b05-titular {
+      font-family: var(--fuente-titular);
+      font-weight: 900;
+      font-size: 44px;
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      color: #F8FAFC;
+      text-transform: uppercase;
+      text-align: center;
+      text-shadow: 0 4px 14px rgba(2, 6, 23, 0.9);
+    }
+
+    /* Medidor semicircular a ancho completo como héroe */
+    .b05-medidor-hero {
+      position: relative;
+      width: 528px;
+      height: 264px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .b05-svg-medidor {
+      width: 520px;
+      height: 256px;
+      display: block;
+    }
+
+    /* Zona abierta inferior sin tarjetas: barras que se cruzan + billetes */
+    .b05-comparador {
+      position: relative;
+      width: 528px;
+      height: 236px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 10px 18px 10px;
+    }
+
+    .b05-cruces-svg {
+      position: absolute;
+      inset: 0;
+      width: 528px;
+      height: 236px;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .b05-columna {
+      position: relative;
+      width: 214px;
+      height: 214px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      z-index: 5;
+    }
+
+    .b05-barra {
+      width: 170px;
+      border-radius: 14px 14px 6px 6px;
+      transform-origin: bottom center;
+    }
+
+    .b05-barra-precios {
+      height: 168px;
+      background: linear-gradient(180deg, #EF4444 0%, #991B1B 100%);
+      border: 3px solid #FCA5A5;
+      box-shadow: 0 12px 26px rgba(239, 68, 68, 0.45);
+    }
+
+    .b05-barra-sueldo {
+      height: 168px;
+      background: linear-gradient(180deg, #38BDF8 0%, #1E293B 100%);
+      border: 3px solid #94A3B8;
+    }
+
+    .b05-etiqueta-barra {
+      font-family: var(--fuente-titular);
+      font-weight: 900;
+      font-size: 30px;
+      line-height: 1;
+      text-transform: uppercase;
+      text-align: center;
+      text-shadow: 0 3px 10px rgba(2, 6, 23, 0.9);
+    }
+
+    .b05-billete {
+      position: absolute;
+      width: 72px;
+      height: 44px;
+      z-index: 6;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="beat_05" data-width="720" data-height="1280">
+    <div class="fondo-tema tema-crisis"></div>
+    <div class="vineta"></div>
+
+    <div class="zona-segura-v2">
+      <div id="b05-escena" class="clip" data-start="0" data-duration="9.766667">
+        <div id="b05-camara">
+          <h1 class="b05-titular">PLATA NO ALCANZA</h1>
+
+          <!-- Medidor semicircular a ancho completo como héroe -->
+          <div class="b05-medidor-hero">
+            <svg class="b05-svg-medidor" viewBox="0 0 540 266" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Arco verde -->
+              <path d="M 62 222 A 208 208 0 0 1 162 46" stroke="#22C55E" stroke-width="34" stroke-linecap="round" />
+              <!-- Arco amarillo -->
+              <path d="M 184 36 A 208 208 0 0 1 356 36" stroke="#FACC15" stroke-width="34" stroke-linecap="round" />
+              <!-- Arco rojo -->
+              <path d="M 378 46 A 208 208 0 0 1 478 222" stroke="#EF4444" stroke-width="34" stroke-linecap="round" />
+
+              <!-- Marcas internas -->
+              <path d="M 110 222 A 160 160 0 0 1 430 222" stroke="#334155" stroke-width="3" stroke-dasharray="8 12" />
+
+              <!-- Aguja con pivote en (270, 222) -->
+              <g id="b05-aguja">
+                <polygon points="260,222 270,42 280,222" fill="#F8FAFC" />
+                <circle cx="270" cy="222" r="20" fill="#EF4444" stroke="#F8FAFC" stroke-width="5" />
+              </g>
+
+              <text x="270" y="258" text-anchor="middle" fill="#EF4444" font-family="Montserrat, sans-serif" font-weight="900" font-size="28" letter-spacing="1.5">NIVEL CRÍTICO</text>
+            </svg>
+          </div>
+
+          <!-- Barras cruzadas PRECIOS ↑ y SUELDO ↓ + billetes desvaneciéndose -->
+          <div class="b05-comparador">
+            <svg class="b05-cruces-svg" viewBox="0 0 560 244" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path id="b05-linea-sube" d="M 60 198 L 495 36" stroke="#EF4444" stroke-width="8" stroke-linecap="round" stroke-dasharray="14 10" />
+              <path id="b05-linea-baja" d="M 60 44 L 495 198" stroke="#94A3B8" stroke-width="7" stroke-linecap="round" stroke-dasharray="14 10" />
+            </svg>
+
+            <div class="b05-columna">
+              <div class="b05-etiqueta-barra" style="color: #FCA5A5;">PRECIOS ↑</div>
+              <div id="b05-barra-precios" class="b05-barra b05-barra-precios"></div>
+            </div>
+
+            <div class="b05-columna">
+              <div class="b05-etiqueta-barra" style="color: #CBD5E1;">SUELDO ↓</div>
+              <div id="b05-barra-sueldo" class="b05-barra b05-barra-sueldo"></div>
+            </div>
+
+            <!-- Billetes desvaneciéndose -->
+            <div id="b05-billete-1" class="b05-billete" style="right: 170px; top: 34px;"></div>
+            <div id="b05-billete-2" class="b05-billete" style="right: 76px; top: 18px;"></div>
+            <div id="b05-billete-3" class="b05-billete" style="right: 14px; top: 68px;"></div>
+            <div id="b05-billete-4" class="b05-billete" style="right: 110px; top: 88px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="b05-subtitulos" class="zona-subtitulos clip" data-start="0" data-duration="9.766667"></div>
+  </div>
+
+  <script src="utileria/anclas.js"></script>
+  <script src="utileria/personajes.js"></script>
+  <script src="utileria/escenas.js"></script>
+  <script src="utileria/componentes.js"></script>
+  <script>
+    (function () {
+      const U = window.UtilEditorial;
+      const ancla = (window.ANCLAS && window.ANCLAS['beat_05']) || {};
+      const D = ancla.duracion || U.obtenerDuracionBeat('beat_05', 9.766667);
+      const tAlert1 = (ancla.sfx && ancla.sfx[0] && ancla.sfx[0].t) || 0.1;
+      const tAlert2 = (ancla.sfx && ancla.sfx[1] && ancla.sfx[1].t) || 4.5;
+
+      // Inyectar billetes SVG
+      ['b05-billete-1', 'b05-billete-2', 'b05-billete-3', 'b05-billete-4'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = U.ICONOS_SVG.billete('#FACC15');
+      });
+
+      // Estado inicial explícito inmediato: aguja ya en zona de tensión, precios abajo, sueldo arriba
+      gsap.set('#b05-aguja', { rotation: -20, svgOrigin: '270 222' });
+      gsap.set('#b05-barra-precios', { scaleY: 0.35 });
+      gsap.set('#b05-barra-sueldo', { scaleY: 1.0 });
+
+      const tl = gsap.timeline({ paused: true });
+
+      U.subtitulos(tl, '#b05-subtitulos', 'beat_05');
+      U.transicionEntrada(tl, '#b05-escena', 'zoom', 0);
+
+      // SFX alerta_ping 1 (0.1s): aguja salta a zona roja + golpe
+      U.golpe(tl, '#b05-camara', tAlert1, 9);
+      tl.to(
+        '#b05-aguja',
+        { rotation: 64, svgOrigin: '270 222', duration: 0.9, ease: 'power3.out' },
+        tAlert1
+      );
+
+      // Barras cruzándose: PRECIOS ↑ sube mientras SUELDO ↓ cae
+      tl.to('#b05-barra-precios', { scaleY: 1.0, duration: 3.4, ease: 'power2.out' }, 0.8);
+      tl.to('#b05-barra-sueldo', { scaleY: 0.28, duration: 3.4, ease: 'power2.inOut' }, 1.1);
+
+      // Billetes se desvanecen progresivamente
+      const billetes = ['#b05-billete-1', '#b05-billete-2', '#b05-billete-3', '#b05-billete-4'];
+      billetes.forEach((sel, idx) => {
+        const tB = 1.4 + idx * 1.45;
+        tl.fromTo(
+          sel,
+          { opacity: 0.95, y: 0, rotation: idx % 2 === 0 ? -8 : 8 },
+          { opacity: 0, y: 58, rotation: idx % 2 === 0 ? 16 : -16, duration: 1.4, ease: 'power1.in' },
+          tB
+        );
+      });
+
+      // Vibración leve intermedia de la aguja antes del segundo alerta_ping
+      for (let i = 0; i < 16; i++) {
+        const ang = i % 2 === 0 ? 68 : 60;
+        tl.to(
+          '#b05-aguja',
+          { rotation: ang, svgOrigin: '270 222', duration: 0.18, ease: 'sine.inOut' },
+          1.2 + i * 0.18
+        );
+      }
+
+      // SFX alerta_ping 2 (4.5s): golpe fuerte, aguja al tope rojo y vibración intensa
+      U.golpe(tl, '#b05-camara', tAlert2, 12);
+      tl.to(
+        '#b05-aguja',
+        { rotation: 84, svgOrigin: '270 222', duration: 0.25, ease: 'power3.out' },
+        tAlert2
+      );
+
+      const tVibIni = tAlert2 + 0.26;
+      const tVibFin = D - 0.36;
+      const pasoVib = 0.08;
+      const pasos = Math.floor((tVibFin - tVibIni) / pasoVib);
+      for (let i = 0; i < pasos; i++) {
+        tl.to(
+          '#b05-aguja',
+          { rotation: i % 2 === 0 ? 87 : 79, svgOrigin: '270 222', duration: pasoVib, ease: 'sine.inOut' },
+          tVibIni + i * pasoVib
+        );
+      }
+
+      U.empujeCamara(tl, '#b05-camara', 0, D - 0.32, 1.0, 1.05, '50% 42%');
+      U.transicionSalida(tl, '#b05-escena', 'corte-flash', D - 0.30);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['beat_05'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,155 @@
+{
+  "voz": {
+    "motor": "qwen3tts",
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal"
+  },
+  "musica": {
+    "archivo": null,
+    "loop": true,
+    "volumenDb": -2,
+    "ducking": {
+      "threshold": 0.12,
+      "ratio": 1.8,
+      "attack": 30,
+      "release": 250
+    },
+    "fadeInSeg": 0.4,
+    "fadeOutSeg": 1.0
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "texto": "Si ya tienes un alcalde, ¿y si ese alcalde nunca pisó su ciudad? Mira este caso de Ecuador en dos mil veintiséis.",
+      "pausaPreSeg": 0.16,
+      "pausaPostSeg": 0.24,
+      "duracionMinSeg": 8.0,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.08, "volumenDb": -5 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.45, "volumenDb": -6 },
+        { "nombre": "alerta_ping", "enProgreso": 0.72, "volumenDb": -5 }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "texto": "En las alcaldías de Ecuador de este año ganaron candidatos que suenan a cuento, aunque los votos se contaron de verdad y el resultado fue oficial.",
+      "pausaPreSeg": 0.16,
+      "pausaPostSeg": 0.24,
+      "duracionMinSeg": 10.0,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.08, "volumenDb": -5 },
+        { "nombre": "click_ui", "enProgreso": 0.25, "volumenDb": -6 },
+        { "nombre": "sello_llenado", "enProgreso": 0.55, "volumenDb": -5 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.80, "volumenDb": -6 }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "texto": "Hubo un alcalde que ganó sin hacer campaña en la calle: todo lo hizo desde una videollamada, así que la gente nunca conoció su cara en persona, pero igual recibió los votos.",
+      "pausaPreSeg": 0.16,
+      "pausaPostSeg": 0.24,
+      "duracionMinSeg": 11.0,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.08, "volumenDb": -5 },
+        { "nombre": "click_ui", "enProgreso": 0.20, "volumenDb": -6 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.50, "volumenDb": -6 },
+        { "nombre": "alerta_ping", "enProgreso": 0.78, "volumenDb": -5 }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "texto": "Otro candidato prometió construir un puente desde su ciudad hasta el espacio exterior, y aunque suene imposible, ganó las elecciones y asumió el cargo como alcalde electo.",
+      "pausaPreSeg": 0.16,
+      "pausaPostSeg": 0.24,
+      "duracionMinSeg": 11.0,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.08, "volumenDb": -5 },
+        { "nombre": "impacto_suave", "enProgreso": 0.30, "volumenDb": -4 },
+        { "nombre": "disco_drop", "enProgreso": 0.60, "volumenDb": -5 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.85, "volumenDb": -6 }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "texto": "También está el alcalde que, desde prisión domiciliaria, sigue firmando órdenes por teléfono, porque no puede salir de su casa pero sigue gobernando igual.",
+      "pausaPreSeg": 0.16,
+      "pausaPostSeg": 0.24,
+      "duracionMinSeg": 9.5,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.08, "volumenDb": -5 },
+        { "nombre": "sello_llenado", "enProgreso": 0.45, "volumenDb": -5 },
+        { "nombre": "alerta_ping", "enProgreso": 0.72, "volumenDb": -5 },
+        { "nombre": "click_ui", "enProgreso": 0.90, "volumenDb": -6 }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "texto": "Pero el más surrealista de todos es el nuevo alcalde de Manabí, que según reportes está preso en Panamá: ¿cómo gobierna un cantón ecuatoriano desde una celda de otro país, sin estar presente?",
+      "pausaPreSeg": 0.16,
+      "pausaPostSeg": 0.24,
+      "duracionMinSeg": 12.0,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.08, "volumenDb": -5 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.18, "volumenDb": -6 },
+        { "nombre": "impacto_suave", "enProgreso": 0.50, "volumenDb": -4 },
+        { "nombre": "alerta_ping", "enProgreso": 0.80, "volumenDb": -5 },
+        { "nombre": "disco_drop", "enProgreso": 0.92, "volumenDb": -5 }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "texto": "Esto pasa porque cuando el voto se divide entre muchos candidatos, cualquiera puede ganar aunque no esté presente, y eso deja al cantón sin una autoridad real que responda.",
+      "pausaPreSeg": 0.16,
+      "pausaPostSeg": 0.24,
+      "duracionMinSeg": 10.5,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.08, "volumenDb": -5 },
+        { "nombre": "click_ui", "enProgreso": 0.28, "volumenDb": -6 },
+        { "nombre": "sello_llenado", "enProgreso": 0.60, "volumenDb": -5 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.85, "volumenDb": -6 }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "texto": "En dos mil veintiséis, varias alcaldías se decidieron con menos del treinta por ciento de los votos válidos, así que la mayoría de los votantes no eligió a quien finalmente ganó.",
+      "pausaPreSeg": 0.16,
+      "pausaPostSeg": 0.24,
+      "duracionMinSeg": 10.5,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.08, "volumenDb": -5 },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.40, "volumenDb": -5 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.68, "volumenDb": -6 },
+        { "nombre": "sello_llenado", "enProgreso": 0.88, "volumenDb": -5 }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "texto": "Un alcalde ausente no puede recoger la basura, no puede mejorar la seguridad ni puede llevar agua a los barrios, por eso el voto informado es la única defensa real que tiene la gente.",
+      "pausaPreSeg": 0.16,
+      "pausaPostSeg": 0.24,
+      "duracionMinSeg": 11.0,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.08, "volumenDb": -5 },
+        { "nombre": "impacto_suave", "enProgreso": 0.25, "volumenDb": -4 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.55, "volumenDb": -6 },
+        { "nombre": "sello_llenado", "enProgreso": 0.82, "volumenDb": -5 }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "texto": "¿Cuál te parece más surrealista? Comenta, comparte y ya puedes seguir informándote para no votar a ciegas en la próxima elección.",
+      "pausaPreSeg": 0.16,
+      "pausaPostSeg": 0.35,
+      "duracionMinSeg": 8.0,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.08, "volumenDb": -5 },
+        { "nombre": "cierre_feliz", "enProgreso": 0.52, "volumenDb": -5 },
+        { "nombre": "alerta_ping", "enProgreso": 0.85, "volumenDb": -5 }
+      ]
+    }
+  ]
+}

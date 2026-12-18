@@ -1,0 +1,37 @@
+{
+  "id": "cuenta_olvidada",
+  "titulo": "La cuenta que no usas puede dejar de ser tuya",
+  "descripcion": "Short vertical (720x1280, 30 fps) de 21 beats Papel 2D Cinético v4 (@libreria/papel2d): plano secuencia real, avatar estilizado en primer plano y testigo EL CAJÓN. Informativo, no es asesoría legal ni financiera.",
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "duracionSeg": 169.0,
+  "estado": "produccion",
+  "motor": "papel2d",
+  "idioma": "es",
+  "beats": [
+    { "id": "beat_01", "archivo": "beats/beat_01.js", "titulo": "¿Cuenta olvidada?" },
+    { "id": "beat_02", "archivo": "beats/beat_02.js", "titulo": "Marta se olvidó" },
+    { "id": "beat_03", "archivo": "beats/beat_03.js", "titulo": "El saldo baja solo" },
+    { "id": "beat_04", "archivo": "beats/beat_04.js", "titulo": "3 etapas" },
+    { "id": "beat_05", "archivo": "beats/beat_05.js", "titulo": "1: Se duerme" },
+    { "id": "beat_06", "archivo": "beats/beat_06.js", "titulo": "2: Sale de tu cuenta" },
+    { "id": "beat_07", "archivo": "beats/beat_07.js", "titulo": "El aviso" },
+    { "id": "beat_08", "archivo": "beats/beat_08.js", "titulo": "Todavía es tuyo" },
+    { "id": "beat_09", "archivo": "beats/beat_09.js", "titulo": "3: Ya no regresa" },
+    { "id": "beat_10", "archivo": "beats/beat_10.js", "titulo": "¿Y si es más?" },
+    { "id": "beat_11", "archivo": "beats/beat_11.js", "titulo": "Mándaselo" },
+    { "id": "beat_12", "archivo": "beats/beat_12.js", "titulo": "En EE. UU." },
+    { "id": "beat_13", "archivo": "beats/beat_13.js", "titulo": "Se puede reclamar" },
+    { "id": "beat_14", "archivo": "beats/beat_14.js", "titulo": "Resto de Latinoamérica" },
+    { "id": "beat_15", "archivo": "beats/beat_15.js", "titulo": "4 pasos" },
+    { "id": "beat_16", "archivo": "beats/beat_16.js", "titulo": "1: Haz la lista" },
+    { "id": "beat_17", "archivo": "beats/beat_17.js", "titulo": "2: Muévela" },
+    { "id": "beat_18", "archivo": "beats/beat_18.js", "titulo": "3: Tus datos" },
+    { "id": "beat_19", "archivo": "beats/beat_19.js", "titulo": "4: Beneficiarios" },
+    { "id": "beat_20", "archivo": "beats/beat_20.js", "titulo": "La que no uses" },
+    { "id": "beat_21", "archivo": "beats/beat_21.js", "titulo": "Revisa hoy" }
+  ]
+}

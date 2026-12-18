@@ -1,0 +1,352 @@
+{
+  "voz": {
+    "motor": "qwen3tts",
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal"
+  },
+  "musica": {
+    "archivo": "libreria/audio/musica/stupy_doo_audio_1_original.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "fadeInSeg": 0.4,
+    "fadeOutSeg": 1.2,
+    "ducking": {
+      "threshold": 0.05,
+      "ratio": 2.5,
+      "attack": 25,
+      "release": 240
+    }
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "texto": "Si enrollas una cinta fuerte en un carrete con resorte, ya tienes un cinturón que regresa solo.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.30,
+      "duracionMinSeg": 3.5,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.35, "volumenDb": -6 },
+        { "nombre": "odometro_rodar", "enProgreso": 0.72, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "texto": "Pero si frenas de golpe, ese resorte suave no te detiene y saldrías volando hacia el parabrisas.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.5,
+      "sfx": [
+        { "nombre": "impacto_suave", "enSeg": 0.04, "volumenDb": -5 },
+        { "nombre": "alerta_ping", "enProgreso": 0.42, "volumenDb": -7 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.78, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "texto": "Mucha gente cree que adentro hay un chip o un freno eléctrico. Pero no lleva ni un solo cable.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.5,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "glitch_error", "enProgreso": 0.48, "volumenDb": -8 },
+        { "nombre": "click_ui", "enProgreso": 0.82, "volumenDb": -11 }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "texto": "De hecho, aunque la batería del auto muera por completo, tu cinturón se traba igual de rápido.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.5,
+      "sfx": [
+        { "nombre": "whoosh_entrada", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "clank_metal", "enProgreso": 0.36, "volumenDb": -7 },
+        { "nombre": "impacto_suave", "enProgreso": 0.65, "volumenDb": -7 },
+        { "nombre": "click_ui", "enProgreso": 0.88, "volumenDb": -11 }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "texto": "Entonces, ¿qué lo frena? Adentro de esa cajita de plástico viven dos seguros cien por ciento mecánicos.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.5,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "encaje_pvc", "enProgreso": 0.30, "volumenDb": -7 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.58, "volumenDb": -8 },
+        { "nombre": "alerta_ping", "enProgreso": 0.84, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "texto": "Primero está el resorte espiral enrollado a un costado. Solo sirve para recoger la cinta cuando te bajas.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.5,
+      "sfx": [
+        { "nombre": "whoosh_entrada", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "odometro_rodar", "enProgreso": 0.32, "volumenDb": -8 },
+        { "nombre": "apriete_tuerca", "enProgreso": 0.62, "volumenDb": -8 },
+        { "nombre": "click_ui", "enProgreso": 0.86, "volumenDb": -11 }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "texto": "Pero del otro lado del carrete va soldado un engrane metálico muy especial llamado rueda de trinquete.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.5,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "clank_metal", "enProgreso": 0.34, "volumenDb": -6 },
+        { "nombre": "apriete_tuerca", "enProgreso": 0.60, "volumenDb": -7 },
+        { "nombre": "click_ui", "enProgreso": 0.84, "volumenDb": -11 }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "texto": "Sus dientes no son rectos como un reloj. Están inclinados en un solo sentido, como aletas de tiburón.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.5,
+      "sfx": [
+        { "nombre": "whoosh_corto", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "tictac_reloj", "enProgreso": 0.30, "volumenDb": -8 },
+        { "nombre": "clank_metal", "enProgreso": 0.62, "volumenDb": -7 },
+        { "nombre": "click_ui", "enProgreso": 0.86, "volumenDb": -11 }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "texto": "Justo debajo espera una uña de acero pivoteando libremente. Mientras no toque el engrane, la cinta corre suave.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.5,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.28, "volumenDb": -7 },
+        { "nombre": "clank_metal", "enProgreso": 0.56, "volumenDb": -7 },
+        { "nombre": "odometro_rodar", "enProgreso": 0.82, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "texto": "Entonces, ¿quién empuja esa uña en un choque? Una bolita pesada de metal sentada dentro de una copita.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.5,
+      "sfx": [
+        { "nombre": "impacto_suave", "enSeg": 0.04, "volumenDb": -5 },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.28, "volumenDb": -7 },
+        { "nombre": "clank_metal", "enProgreso": 0.54, "volumenDb": -6 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.74, "volumenDb": -8 },
+        { "nombre": "click_ui", "enProgreso": 0.90, "volumenDb": -11 }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "texto": "Esa bolita forma un péndulo de inercia. Cuando manejas tranquilo, la gravedad la mantiene quieta al fondo.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.5,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "tictac_reloj", "enProgreso": 0.26, "volumenDb": -8 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.52, "volumenDb": -8 },
+        { "nombre": "sello_goma", "enProgreso": 0.74, "volumenDb": -9 },
+        { "nombre": "click_ui", "enProgreso": 0.90, "volumenDb": -11 }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "texto": "Pero cuando el auto frena de golpe, la bolita quiere seguir avanzando, levanta la uña y traba el engrane.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.5,
+      "sfx": [
+        { "nombre": "bomba_riser_hit", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.24, "volumenDb": -6 },
+        { "nombre": "clank_metal", "enProgreso": 0.48, "volumenDb": -4 },
+        { "nombre": "puerta_boveda", "enProgreso": 0.70, "volumenDb": -6 },
+        { "nombre": "alerta_ping", "enProgreso": 0.88, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "texto": "Todo ocurre en menos de una décima de segundo. Pero espera: ¿por qué también se traba con el auto estacionado?",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.5,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "alerta_ping", "enProgreso": 0.25, "volumenDb": -7 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.48, "volumenDb": -8 },
+        { "nombre": "latido_grave", "enProgreso": 0.72, "volumenDb": -8 },
+        { "nombre": "click_ui", "enProgreso": 0.90, "volumenDb": -11 }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "texto": "Si jalas la cinta muy rápido sin mover el coche, la bolita ni se entera. Entonces entra el segundo seguro.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.5,
+      "sfx": [
+        { "nombre": "whoosh_entrada", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "odometro_rodar", "enProgreso": 0.24, "volumenDb": -8 },
+        { "nombre": "impacto_suave", "enProgreso": 0.46, "volumenDb": -6 },
+        { "nombre": "apriete_tuerca", "enProgreso": 0.68, "volumenDb": -7 },
+        { "nombre": "clank_metal", "enProgreso": 0.86, "volumenDb": -6 }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "texto": "Adentro del mismo carrete hay una pesita sujeta por un resorte diminuto que gira junto con la cinta.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.5,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.18, "volumenDb": -7 },
+        { "nombre": "odometro_rodar", "enProgreso": 0.34, "volumenDb": -8 },
+        { "nombre": "apriete_tuerca", "enProgreso": 0.50, "volumenDb": -7 },
+        { "nombre": "clank_metal", "enProgreso": 0.68, "volumenDb": -6 },
+        { "nombre": "tictac_reloj", "enProgreso": 0.84, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "texto": "Si jalas despacio, el resorte la retiene adentro. Pero si das un jalón brusco, la fuerza centrífuga la lanza afuera.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.5,
+      "sfx": [
+        { "nombre": "whoosh_entrada", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "click_ui", "enProgreso": 0.18, "volumenDb": -10 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.36, "volumenDb": -7 },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.54, "volumenDb": -6 },
+        { "nombre": "clank_metal", "enProgreso": 0.72, "volumenDb": -5 },
+        { "nombre": "puerta_boveda", "enProgreso": 0.88, "volumenDb": -6 }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "texto": "Al abrirse, esa pesita engancha el tambor exterior y clava la uña en el trinquete. ¡Clic instantáneo!",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.5,
+      "sfx": [
+        { "nombre": "clank_metal", "enSeg": 0.04, "volumenDb": -5 },
+        { "nombre": "apriete_tuerca", "enProgreso": 0.20, "volumenDb": -7 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.38, "volumenDb": -7 },
+        { "nombre": "impacto_suave", "enProgreso": 0.56, "volumenDb": -6 },
+        { "nombre": "llave_abrir", "enProgreso": 0.72, "volumenDb": -6 },
+        { "nombre": "alerta_ping", "enProgreso": 0.88, "volumenDb": -7 }
+      ]
+    },
+    {
+      "id": "beat_18",
+      "texto": "Y eso explica algo que te pasa siempre: cuando estacionas en una subida empinada, el cinturón se traba solo.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.5,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.20, "volumenDb": -7 },
+        { "nombre": "latido_grave", "enProgreso": 0.38, "volumenDb": -8 },
+        { "nombre": "clank_metal", "enProgreso": 0.56, "volumenDb": -6 },
+        { "nombre": "glitch_error", "enProgreso": 0.74, "volumenDb": -8 },
+        { "nombre": "click_ui", "enProgreso": 0.88, "volumenDb": -10 }
+      ]
+    },
+    {
+      "id": "beat_19",
+      "texto": "No está roto ni atascado. Simplemente la inclinación del auto hace que la bolita ruede hacia un borde y suba la uña.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.5,
+      "sfx": [
+        { "nombre": "impacto_suave", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.20, "volumenDb": -8 },
+        { "nombre": "odometro_rodar", "enProgreso": 0.38, "volumenDb": -8 },
+        { "nombre": "apriete_tuerca", "enProgreso": 0.56, "volumenDb": -7 },
+        { "nombre": "clank_metal", "enProgreso": 0.72, "volumenDb": -6 },
+        { "nombre": "click_ui", "enProgreso": 0.88, "volumenDb": -10 }
+      ]
+    },
+    {
+      "id": "beat_20",
+      "texto": "Entonces, para destrabarlo tienes que soltar un poco la cinta. Al girar atrás, el diente libera la uña y la bolita cae.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.5,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.18, "volumenDb": -7 },
+        { "nombre": "odometro_rodar", "enProgreso": 0.34, "volumenDb": -8 },
+        { "nombre": "llave_abrir", "enProgreso": 0.52, "volumenDb": -6 },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.70, "volumenDb": -7 },
+        { "nombre": "sello_goma", "enProgreso": 0.86, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_21",
+      "texto": "Y este mismo principio vive en carretes de cable, grúas de rescate y líneas de vida para escalar en altura.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.5,
+      "sfx": [
+        { "nombre": "whoosh_entrada", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "apriete_tuerca", "enProgreso": 0.18, "volumenDb": -7 },
+        { "nombre": "clank_metal", "enProgreso": 0.34, "volumenDb": -6 },
+        { "nombre": "whoosh_corto", "enProgreso": 0.50, "volumenDb": -7 },
+        { "nombre": "encaje_pvc", "enProgreso": 0.66, "volumenDb": -7 },
+        { "nombre": "alerta_ping", "enProgreso": 0.80, "volumenDb": -8 },
+        { "nombre": "click_ui", "enProgreso": 0.92, "volumenDb": -10 }
+      ]
+    },
+    {
+      "id": "beat_22",
+      "texto": "Entonces juntas un carrete con resorte, y le sumas un engrane trinquete, y abajo pones una uña con su bolita de inercia.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.5,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "clank_metal", "enProgreso": 0.34, "volumenDb": -6 },
+        { "nombre": "apriete_tuerca", "enProgreso": 0.68, "volumenDb": -7 }
+      ]
+    },
+    {
+      "id": "beat_23",
+      "texto": "Y le agregas la pesita centrífuga en el eje, y con eso ya puedes frenar a una persona entera usando pura física.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.5,
+      "sfx": [
+        { "nombre": "whoosh_entrada", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "puerta_boveda", "enProgreso": 0.45, "volumenDb": -6 },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.82, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_24",
+      "texto": "Felicidades, construiste un cinturón de seguridad sin una sola gota de electricidad. La próxima vez que haga clic, ya sabes quién te cuida.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "duracionMinSeg": 4.0,
+      "sfx": [
+        { "nombre": "cierre_feliz", "enSeg": 0.04, "volumenDb": -6 },
+        { "nombre": "confeti_pop", "enProgreso": 0.45, "volumenDb": -8 },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.80, "volumenDb": -9 }
+      ]
+    }
+  ]
+}

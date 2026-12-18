@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=720, height=1280, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>VIDEOCODE — Ese puntito rojo del timbre NO es un adorno</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { width: 720px; height: 1280px; overflow: hidden; background: #dee7d4; }
+      #app { position: relative; width: 720px; height: 1280px; overflow: hidden; }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script>
+      (function () {
+        function emitirErrorTemprano(origen, mensaje, extra) {
+          if (window.__VIDEOCODE_PUENTE_ERRORES_TIMELINE__) return;
+          var carga = Object.assign(
+            { canal: 'videocode', tipo: 'error', origen: origen, mensaje: String(mensaje || 'Error de carga') },
+            extra || {}
+          );
+          window.__VIDEOCODE_ERROR_PRECOZ__ = carga;
+          window.__VIDEOCODE_ERRORES__ = Array.isArray(window.__VIDEOCODE_ERRORES__) ? window.__VIDEOCODE_ERRORES__ : [];
+          window.__VIDEOCODE_ERRORES__.push(carga);
+          try { window.parent.postMessage(carga, '*'); } catch (_) {}
+          try { if (window.opener) window.opener.postMessage(carga, '*'); } catch (_) {}
+        }
+        window.addEventListener('error', function (ev) {
+          var err = ev && ev.error ? ev.error : null;
+          emitirErrorTemprano('window.error', err?.message || ev?.message || 'Error de script', {
+            detalle: err?.stack || String(ev?.filename || ''),
+          });
+        }, true);
+        window.addEventListener('unhandledrejection', function (ev) {
+          var r = ev && ev.reason !== undefined ? ev.reason : 'Promesa rechazada';
+          emitirErrorTemprano('unhandledrejection', r?.message || String(r), { detalle: r?.stack || '' });
+        });
+      })();
+    </script>
+    <script type="module" src="./proyecto.js"></script>
+  </body>
+</html>

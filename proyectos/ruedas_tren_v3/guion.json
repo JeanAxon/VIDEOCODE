@@ -1,0 +1,1049 @@
+{
+  "voz": {
+    "motor": "qwen3tts",
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "velocidadVoz": 1.1,
+    "nivelarRitmoPorBeat": true,
+    "wpmObjetivoBeat": 195,
+    "velocidadMaxBeat": 1.12
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -8,
+    "fadeInSeg": 0.35,
+    "fadeOutSeg": 0.55,
+    "ducking": {
+      "threshold": 0.03,
+      "ratio": 4.8,
+      "attack": 12,
+      "release": 240
+    }
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "500 TONELADAS SIN VOLANTE",
+      "texto": "Un tren de quinientas toneladas dobla sin volante, pero ese borde metálico de la rueda ni siquiera toca el riel.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "loco_traqueteo_largo",
+          "enSeg": 0.04,
+          "volumenDb": 0,
+          "clase": "impacto",
+          "pan": -0.15
+        },
+        {
+          "nombre": "cam_whoosh_aire_1",
+          "enProgreso": 0.36,
+          "volumenDb": -4,
+          "clase": "movimiento",
+          "pan": 0.25
+        },
+        {
+          "nombre": "mito_roto_impacto",
+          "enProgreso": 0.56,
+          "volumenDb": 0,
+          "clase": "impacto",
+          "pan": 0
+        },
+        {
+          "nombre": "vapor_silbido",
+          "enProgreso": 0.82,
+          "volumenDb": -6,
+          "clase": "movimiento",
+          "pan": 0.35
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "FLOTA EN EL AIRE",
+      "texto": "La pestaña metálica flota en el aire casi todo el viaje. Entonces, ¿qué evita que el tren salga volando?",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "cam_whoosh_aire_2",
+          "enSeg": 0.04,
+          "volumenDb": -4,
+          "clase": "movimiento",
+          "pan": -0.4
+        },
+        {
+          "nombre": "cota_precision_v1",
+          "enProgreso": 0.36,
+          "volumenDb": -5,
+          "clase": "ui",
+          "pan": 0.35
+        },
+        {
+          "nombre": "destello_cristal_v1",
+          "enProgreso": 0.58,
+          "volumenDb": -5,
+          "clase": "ui",
+          "pan": 0.3
+        },
+        {
+          "nombre": "riser_cinematico_v1",
+          "enProgreso": 0.78,
+          "volumenDb": -5,
+          "clase": "movimiento",
+          "pan": 0
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "AUTO VS TREN: EJE SÓLIDO",
+      "texto": "Un auto usa un diferencial para que cada rueda gire distinto, pero un tren suelda sus dos ruedas al mismo eje.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "cam_whoosh_rapido",
+          "enSeg": 0.04,
+          "volumenDb": -4,
+          "clase": "movimiento",
+          "pan": -0.55
+        },
+        {
+          "nombre": "auto_motor_diferencial",
+          "enProgreso": 0.18,
+          "volumenDb": 0,
+          "clase": "impacto",
+          "pan": -0.25
+        },
+        {
+          "nombre": "cam_whoosh_corto",
+          "enProgreso": 0.48,
+          "volumenDb": -4,
+          "clase": "movimiento",
+          "pan": 0.55
+        },
+        {
+          "nombre": "acero_soldadura_eje",
+          "enProgreso": 0.72,
+          "volumenDb": 0,
+          "clase": "impacto",
+          "pan": 0
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "MISMAS REVOLUCIONES",
+      "texto": "Al ir soldadas juntas, ambas ruedas quedan bloqueadas entre sí. Si la izquierda da una vuelta, la derecha da la misma.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "engrane_traba_v1",
+          "enSeg": 0.04,
+          "volumenDb": -1,
+          "clase": "impacto",
+          "pan": -0.35
+        },
+        {
+          "nombre": "odometro_rodar",
+          "enProgreso": 0.34,
+          "volumenDb": -6,
+          "clase": "movimiento",
+          "pan": 0.2
+        },
+        {
+          "nombre": "cota_precision_v2",
+          "enProgreso": 0.62,
+          "volumenDb": -5,
+          "clase": "ui",
+          "pan": -0.35
+        },
+        {
+          "nombre": "apriete_tuerca",
+          "enProgreso": 0.84,
+          "volumenDb": -5,
+          "clase": "impacto",
+          "pan": 0.35
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "LA TRAMPA DE LA CURVA",
+      "texto": "Pero en cada curva aparece un problema brutal. El riel exterior siempre es bastante más largo que el riel interior.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "grua_sube_aire",
+          "enSeg": 0.04,
+          "volumenDb": -1,
+          "clase": "movimiento",
+          "pan": 0.45
+        },
+        {
+          "nombre": "cota_precision_v3",
+          "enProgreso": 0.3,
+          "volumenDb": -5,
+          "clase": "ui",
+          "pan": 0.45
+        },
+        {
+          "nombre": "cota_precision_v1",
+          "enProgreso": 0.48,
+          "volumenDb": -5,
+          "clase": "ui",
+          "pan": -0.45
+        },
+        {
+          "nombre": "riser_cinematico_v2",
+          "enProgreso": 0.74,
+          "volumenDb": -5,
+          "clase": "movimiento",
+          "pan": 0
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "RUEDA PLANA = DESCARRILA",
+      "texto": "Si montas ruedas cilíndricas planas, una patina sin control sobre el acero y el tren entero termina descarrilando al instante.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "grua_baja_aire",
+          "enSeg": 0.04,
+          "volumenDb": -1,
+          "clase": "movimiento",
+          "pan": -0.3
+        },
+        {
+          "nombre": "chillido_acero_curva",
+          "enProgreso": 0.32,
+          "volumenDb": 0,
+          "clase": "impacto",
+          "pan": 0.35
+        },
+        {
+          "nombre": "descarrila_patinazo",
+          "enProgreso": 0.56,
+          "volumenDb": 1,
+          "clase": "impacto",
+          "pan": 0.15
+        },
+        {
+          "nombre": "sub_impacto_profundo",
+          "enProgreso": 0.78,
+          "volumenDb": 0,
+          "clase": "impacto",
+          "pan": 0
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "EL TRUCO DE DOS VASOS",
+      "texto": "Entonces, ¿cómo resolvieron las curvas hace dos siglos? Pega dos vasos desechables por su boca ancha, nunca por el fondo.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "cam_whoosh_aire_1",
+          "enSeg": 0.04,
+          "volumenDb": -4,
+          "clase": "movimiento",
+          "pan": -0.6
+        },
+        {
+          "nombre": "madera_golpe_mesa",
+          "enProgreso": 0.22,
+          "volumenDb": -4,
+          "clase": "impacto",
+          "pan": -0.15
+        },
+        {
+          "nombre": "vasos_carton_chocan",
+          "enProgreso": 0.46,
+          "volumenDb": 0.5,
+          "clase": "impacto",
+          "pan": 0
+        },
+        {
+          "nombre": "ui_cad_click_v1",
+          "enProgreso": 0.72,
+          "volumenDb": -6,
+          "clase": "ui",
+          "pan": 0.2
+        },
+        {
+          "nombre": "destello_cristal_v2",
+          "enProgreso": 0.88,
+          "volumenDb": -5,
+          "clase": "ui",
+          "pan": 0
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "PENDIENTE DE 1 EN 20",
+      "texto": "Mira este corte transversal de la rueda real. No es plana, sino que tiene una inclinación cónica de uno en veinte.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "cam_whoosh_aire_2",
+          "enSeg": 0.04,
+          "volumenDb": -4,
+          "clase": "movimiento",
+          "pan": 0.55
+        },
+        {
+          "nombre": "corte_cad_laser_v1",
+          "enProgreso": 0.24,
+          "volumenDb": -4,
+          "clase": "impacto",
+          "pan": 0.15
+        },
+        {
+          "nombre": "pendiente_trazo_cad",
+          "enProgreso": 0.52,
+          "volumenDb": -4,
+          "clase": "ui",
+          "pan": 0.3
+        },
+        {
+          "nombre": "cota_precision_v2",
+          "enProgreso": 0.74,
+          "volumenDb": -5,
+          "clase": "ui",
+          "pan": 0.35
+        },
+        {
+          "nombre": "ui_abrir_suave",
+          "enProgreso": 0.88,
+          "volumenDb": -6,
+          "clase": "ui",
+          "pan": 0
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "ANCHA ADENTRO, FINA AFUERA",
+      "texto": "Cada rueda es más ancha hacia el centro del eje y se vuelve más angosta hacia el borde exterior del riel.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "pop_suave_v1",
+          "enSeg": 0.04,
+          "volumenDb": -5,
+          "clase": "ui",
+          "pan": 0.2
+        },
+        {
+          "nombre": "cota_precision_v1",
+          "enProgreso": 0.28,
+          "volumenDb": -5,
+          "clase": "ui",
+          "pan": -0.4
+        },
+        {
+          "nombre": "cota_precision_v3",
+          "enProgreso": 0.52,
+          "volumenDb": -5,
+          "clase": "ui",
+          "pan": 0.45
+        },
+        {
+          "nombre": "ui_tick_mec_v1",
+          "enProgreso": 0.82,
+          "volumenDb": -7,
+          "clase": "ui",
+          "pan": 0.15
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "SE CORRE UN CENTÍMETRO",
+      "texto": "Cuando el eje rodando se corre apenas un centímetro a la derecha, cada rueda cambia al instante su punto de apoyo.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "cam_whoosh_corto",
+          "enSeg": 0.04,
+          "volumenDb": -4,
+          "clase": "movimiento",
+          "pan": -0.35
+        },
+        {
+          "nombre": "eje_desliza_lateral",
+          "enProgreso": 0.28,
+          "volumenDb": 0.5,
+          "clase": "impacto",
+          "pan": 0.35
+        },
+        {
+          "nombre": "engrane_traba_v2",
+          "enProgreso": 0.58,
+          "volumenDb": -1,
+          "clase": "impacto",
+          "pan": 0.4
+        },
+        {
+          "nombre": "pop_suave_v2",
+          "enProgreso": 0.82,
+          "volumenDb": -6,
+          "clase": "ui",
+          "pan": 0.25
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "RADIOS DISTINTOS AL INSTANTE",
+      "texto": "Al desplazarse a la derecha, la rueda derecha pisa su diámetro más ancho, mientras la izquierda apoya sobre su parte angosta.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "corte_cad_laser_v2",
+          "enSeg": 0.04,
+          "volumenDb": -4,
+          "clase": "impacto",
+          "pan": 0
+        },
+        {
+          "nombre": "cota_precision_v2",
+          "enProgreso": 0.28,
+          "volumenDb": -4,
+          "clase": "ui",
+          "pan": 0.55
+        },
+        {
+          "nombre": "cota_precision_v3",
+          "enProgreso": 0.52,
+          "volumenDb": -4,
+          "clase": "ui",
+          "pan": -0.55
+        },
+        {
+          "nombre": "destello_cristal_v1",
+          "enProgreso": 0.78,
+          "volumenDb": -5,
+          "clase": "ui",
+          "pan": 0
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "PAUSA RÁPIDA",
+      "texto": "Pausa un segundo. Si este truco de física ya te sorprendió, dale me gusta y compártelo con ese amigo curioso.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "cam_whoosh_rapido",
+          "enSeg": 0.04,
+          "volumenDb": -4,
+          "clase": "movimiento",
+          "pan": 0.45
+        },
+        {
+          "nombre": "pop_suave_v3",
+          "enProgreso": 0.2,
+          "volumenDb": -4,
+          "clase": "ui",
+          "pan": 0
+        },
+        {
+          "nombre": "cta_fb_like_ping",
+          "enProgreso": 0.54,
+          "volumenDb": -4,
+          "clase": "ui",
+          "pan": -0.35
+        },
+        {
+          "nombre": "ui_cad_click_v2",
+          "enProgreso": 0.72,
+          "volumenDb": -5,
+          "clase": "ui",
+          "pan": 0
+        },
+        {
+          "nombre": "confeti_pop",
+          "enProgreso": 0.84,
+          "volumenDb": -4,
+          "clase": "impacto",
+          "pan": 0.35
+        }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "SE AUTOCENTRA SOLO",
+      "texto": "Volvemos al tren. Como ambas ruedas giran igual, la más ancha avanza más distancia y devuelve todo el eje al centro.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "grua_sube_aire",
+          "enSeg": 0.04,
+          "volumenDb": -1,
+          "clase": "movimiento",
+          "pan": -0.45
+        },
+        {
+          "nombre": "loco_rodar_curva",
+          "enProgreso": 0.28,
+          "volumenDb": 0,
+          "clase": "impacto",
+          "pan": 0.25
+        },
+        {
+          "nombre": "ui_tick_mec_v2",
+          "enProgreso": 0.56,
+          "volumenDb": -6,
+          "clase": "ui",
+          "pan": 0
+        },
+        {
+          "nombre": "destello_cristal_v2",
+          "enProgreso": 0.8,
+          "volumenDb": -5,
+          "clase": "ui",
+          "pan": 0
+        }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "CERO SENSORES, PURA GEOMETRÍA",
+      "texto": "El tren no lleva volante, ni sensores, ni computadora. Quinientas toneladas de acero se alinean solas en cada metro de vía.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "grua_baja_aire",
+          "enSeg": 0.04,
+          "volumenDb": -1,
+          "clase": "movimiento",
+          "pan": 0
+        },
+        {
+          "nombre": "loco_traqueteo_largo",
+          "enProgreso": 0.22,
+          "volumenDb": 0,
+          "clase": "impacto",
+          "pan": -0.1
+        },
+        {
+          "nombre": "tachon_marcador",
+          "enProgreso": 0.5,
+          "volumenDb": -5,
+          "clase": "impacto",
+          "pan": -0.3
+        },
+        {
+          "nombre": "tachon_marcador",
+          "enProgreso": 0.66,
+          "volumenDb": -5,
+          "clase": "impacto",
+          "pan": 0.3,
+          "tonoSt": 1.5
+        },
+        {
+          "nombre": "gong_revelacion",
+          "enProgreso": 0.84,
+          "volumenDb": -4,
+          "clase": "impacto",
+          "pan": 0
+        }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "INERCIA EN LA CURVA",
+      "texto": "Al entrar en una curva, la inercia empuja el eje hacia afuera, sube su diámetro mayor y dobla sin patinar.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "cam_whoosh_aire_1",
+          "enSeg": 0.04,
+          "volumenDb": -3,
+          "clase": "movimiento",
+          "pan": 0.5
+        },
+        {
+          "nombre": "loco_rodar_curva",
+          "enProgreso": 0.18,
+          "volumenDb": 0,
+          "clase": "impacto",
+          "pan": 0.2
+        },
+        {
+          "nombre": "riser_cinematico_v1",
+          "enProgreso": 0.36,
+          "volumenDb": -5,
+          "clase": "movimiento",
+          "pan": 0.3
+        },
+        {
+          "nombre": "eje_desliza_lateral",
+          "enProgreso": 0.56,
+          "volumenDb": 0.5,
+          "clase": "impacto",
+          "pan": 0.45,
+          "tonoSt": -1.5
+        },
+        {
+          "nombre": "cota_precision_v1",
+          "enProgreso": 0.74,
+          "volumenDb": -5,
+          "clase": "ui",
+          "pan": 0.5
+        },
+        {
+          "nombre": "destello_cristal_v1",
+          "enProgreso": 0.9,
+          "volumenDb": -5,
+          "clase": "ui",
+          "pan": 0.25
+        }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "OSCILACIÓN DE CAZA",
+      "texto": "Pero en línea recta ese mismo autocentrador nunca se aquieta. Crea un ligero vaivén lateral constante llamado oscilación de caza.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "grua_sube_aire",
+          "enSeg": 0.04,
+          "volumenDb": -1,
+          "clase": "movimiento",
+          "pan": -0.5
+        },
+        {
+          "nombre": "vaiven_caza_oscila",
+          "enProgreso": 0.2,
+          "volumenDb": 0,
+          "clase": "movimiento",
+          "pan": 0
+        },
+        {
+          "nombre": "ui_tick_mec_v1",
+          "enProgreso": 0.42,
+          "volumenDb": -6,
+          "clase": "ui",
+          "pan": -0.45
+        },
+        {
+          "nombre": "ui_tick_mec_v2",
+          "enProgreso": 0.58,
+          "volumenDb": -6,
+          "clase": "ui",
+          "pan": 0.45
+        },
+        {
+          "nombre": "ui_tick_mec_v1",
+          "enProgreso": 0.74,
+          "volumenDb": -6,
+          "clase": "ui",
+          "pan": -0.45,
+          "tonoSt": -1.2
+        },
+        {
+          "nombre": "pop_suave_v1",
+          "enProgreso": 0.9,
+          "volumenDb": -6,
+          "clase": "ui",
+          "pan": 0
+        }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "titularSugerido": "TREN BALA: 1 EN 40",
+      "texto": "Por eso los trenes bala suavizan el cono a uno en cuarenta. Así vuelan a trescientos kilómetros por hora sin vibrar.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "cam_whoosh_rapido",
+          "enSeg": 0.04,
+          "volumenDb": -3,
+          "clase": "movimiento",
+          "pan": 0.6
+        },
+        {
+          "nombre": "tren_bala_doppler",
+          "enProgreso": 0.18,
+          "volumenDb": 0,
+          "clase": "movimiento",
+          "pan": 0.1
+        },
+        {
+          "nombre": "ui_cad_click_v1",
+          "enProgreso": 0.42,
+          "volumenDb": -6,
+          "clase": "ui",
+          "pan": -0.25
+        },
+        {
+          "nombre": "ui_cad_click_v2",
+          "enProgreso": 0.58,
+          "volumenDb": -6,
+          "clase": "ui",
+          "pan": 0.25
+        },
+        {
+          "nombre": "viento_rafaga_lateral",
+          "enProgreso": 0.74,
+          "volumenDb": -1,
+          "clase": "movimiento",
+          "pan": 0.4
+        },
+        {
+          "nombre": "destello_cristal_v2",
+          "enProgreso": 0.9,
+          "volumenDb": -5,
+          "clase": "ui",
+          "pan": 0
+        }
+      ]
+    },
+    {
+      "id": "beat_18",
+      "titularSugerido": "¿PARA QUÉ SIRVE LA PESTAÑA?",
+      "texto": "Entonces, ¿para qué le ponen esa pestaña vertical a la rueda? Abre el corte y mira su verdadera función de rescate.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "cam_whoosh_aire_2",
+          "enSeg": 0.04,
+          "volumenDb": -3,
+          "clase": "movimiento",
+          "pan": -0.55
+        },
+        {
+          "nombre": "corte_cad_laser_v1",
+          "enProgreso": 0.24,
+          "volumenDb": -3,
+          "clase": "impacto",
+          "pan": 0.2
+        },
+        {
+          "nombre": "puerta_metal_abrir",
+          "enProgreso": 0.4,
+          "volumenDb": -5,
+          "clase": "movimiento",
+          "pan": -0.2
+        },
+        {
+          "nombre": "cota_precision_v3",
+          "enProgreso": 0.58,
+          "volumenDb": -5,
+          "clase": "ui",
+          "pan": 0.3
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.76,
+          "volumenDb": -4,
+          "clase": "impacto",
+          "pan": 0.3
+        },
+        {
+          "nombre": "ui_abrir_suave",
+          "enProgreso": 0.9,
+          "volumenDb": -6,
+          "clase": "ui",
+          "pan": 0
+        }
+      ]
+    },
+    {
+      "id": "beat_19",
+      "titularSugerido": "HOLGURA DE 6 A 10 MM",
+      "texto": "Entre la pestaña y el acero del riel siempre queda un espacio libre de seis a diez milímetros en marcha normal.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "pop_suave_v2",
+          "enSeg": 0.04,
+          "volumenDb": -5,
+          "clase": "ui",
+          "pan": 0
+        },
+        {
+          "nombre": "cota_precision_v1",
+          "enProgreso": 0.24,
+          "volumenDb": -4,
+          "clase": "ui",
+          "pan": 0.35
+        },
+        {
+          "nombre": "ui_tick_mec_v2",
+          "enProgreso": 0.42,
+          "volumenDb": -6,
+          "clase": "ui",
+          "pan": 0.25
+        },
+        {
+          "nombre": "cota_precision_v2",
+          "enProgreso": 0.6,
+          "volumenDb": -5,
+          "clase": "ui",
+          "pan": 0.45
+        },
+        {
+          "nombre": "ui_cad_click_v1",
+          "enProgreso": 0.76,
+          "volumenDb": -6,
+          "clase": "ui",
+          "pan": 0.2
+        },
+        {
+          "nombre": "destello_cristal_v1",
+          "enProgreso": 0.9,
+          "volumenDb": -5,
+          "clase": "ui",
+          "pan": 0.3
+        }
+      ]
+    },
+    {
+      "id": "beat_20",
+      "titularSugerido": "SEGURO DE EMERGENCIA",
+      "texto": "Esa pestaña actúa solo como seguro de emergencia. Toca el riel únicamente en curvas cerradas, desvíos o vientos laterales extremos.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "cam_whoosh_aire_1",
+          "enSeg": 0.04,
+          "volumenDb": -3,
+          "clase": "movimiento",
+          "pan": 0.5
+        },
+        {
+          "nombre": "viento_rafaga_lateral",
+          "enProgreso": 0.18,
+          "volumenDb": -1,
+          "clase": "movimiento",
+          "pan": -0.3
+        },
+        {
+          "nombre": "riser_cinematico_v2",
+          "enProgreso": 0.36,
+          "volumenDb": -5,
+          "clase": "movimiento",
+          "pan": 0
+        },
+        {
+          "nombre": "roce_pestana_golpe",
+          "enProgreso": 0.56,
+          "volumenDb": 1,
+          "clase": "impacto",
+          "pan": 0.35
+        },
+        {
+          "nombre": "sub_impacto_profundo",
+          "enProgreso": 0.72,
+          "volumenDb": 0,
+          "clase": "impacto",
+          "pan": 0
+        },
+        {
+          "nombre": "engrane_traba_v1",
+          "enProgreso": 0.88,
+          "volumenDb": -1,
+          "clase": "impacto",
+          "pan": 0.2
+        }
+      ]
+    },
+    {
+      "id": "beat_21",
+      "titularSugerido": "NO SON LOS FRENOS",
+      "texto": "Cuando oyes ese chillido agudo al entrar a la estación, no son los frenos. Ahí sí rozó la pestaña contra el acero.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "grua_sube_aire",
+          "enSeg": 0.04,
+          "volumenDb": -1,
+          "clase": "movimiento",
+          "pan": -0.5
+        },
+        {
+          "nombre": "campana_estacion_real",
+          "enProgreso": 0.14,
+          "volumenDb": -1,
+          "clase": "impacto",
+          "pan": -0.45
+        },
+        {
+          "nombre": "chillido_estacion_agudo",
+          "enProgreso": 0.28,
+          "volumenDb": 0,
+          "clase": "impacto",
+          "pan": 0.35
+        },
+        {
+          "nombre": "mito_roto_impacto",
+          "enProgreso": 0.48,
+          "volumenDb": 0,
+          "clase": "impacto",
+          "pan": 0
+        },
+        {
+          "nombre": "chillido_acero_curva",
+          "enProgreso": 0.66,
+          "volumenDb": 0,
+          "clase": "impacto",
+          "pan": 0.4
+        },
+        {
+          "nombre": "roce_pestana_golpe",
+          "enProgreso": 0.86,
+          "volumenDb": 1,
+          "clase": "impacto",
+          "pan": 0.35,
+          "tonoSt": 1.5
+        }
+      ]
+    },
+    {
+      "id": "beat_22",
+      "titularSugerido": "CONOS + EJE + PESTAÑA",
+      "texto": "Unes dos conos al mismo eje, tallas la pendiente exacta y dejas la pestaña lista como cinturón de seguridad.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "cam_whoosh_corto",
+          "enSeg": 0.04,
+          "volumenDb": -4,
+          "clase": "movimiento",
+          "pan": 0
+        },
+        {
+          "nombre": "ensamble_bogie_triple",
+          "enProgreso": 0.24,
+          "volumenDb": 0,
+          "clase": "impacto",
+          "pan": 0
+        },
+        {
+          "nombre": "apriete_tuerca",
+          "enProgreso": 0.62,
+          "volumenDb": -4,
+          "clase": "impacto",
+          "pan": 0.25
+        },
+        {
+          "nombre": "destello_cristal_v2",
+          "enProgreso": 0.84,
+          "volumenDb": -5,
+          "clase": "ui",
+          "pan": 0
+        }
+      ]
+    },
+    {
+      "id": "beat_23",
+      "titularSugerido": "RETO: ¿CUÁL SE CAE?",
+      "texto": "Pero dime algo antes de irte: si pegas esos dos vasos por el fondo en vez de la boca, ¿doblan o se caen?",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "cam_whoosh_aire_2",
+          "enSeg": 0.04,
+          "volumenDb": -4,
+          "clase": "movimiento",
+          "pan": -0.55
+        },
+        {
+          "nombre": "madera_golpe_mesa",
+          "enProgreso": 0.2,
+          "volumenDb": -4,
+          "clase": "impacto",
+          "pan": -0.3
+        },
+        {
+          "nombre": "vasos_bamboleo_reto",
+          "enProgreso": 0.48,
+          "volumenDb": 0.5,
+          "clase": "impacto",
+          "pan": 0.45
+        },
+        {
+          "nombre": "ui_cad_click_v2",
+          "enProgreso": 0.8,
+          "volumenDb": -6,
+          "clase": "ui",
+          "pan": 0.35
+        }
+      ]
+    },
+    {
+      "id": "beat_24",
+      "titularSugerido": "COMENTA Y COMPÁRTELO",
+      "texto": "Felicidades, ya puedes explicar cómo dobla un tren sin volante. Comenta tu respuesta y mándaselo a quien juraba que eran los frenos.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "grua_sube_aire",
+          "enSeg": 0.04,
+          "volumenDb": -1,
+          "clase": "movimiento",
+          "pan": 0.45
+        },
+        {
+          "nombre": "triunfo_final_acorde",
+          "enProgreso": 0.16,
+          "volumenDb": 0,
+          "clase": "impacto",
+          "pan": 0
+        },
+        {
+          "nombre": "confeti_pop",
+          "enProgreso": 0.56,
+          "volumenDb": -4,
+          "clase": "impacto",
+          "pan": -0.3
+        },
+        {
+          "nombre": "cierre_feliz",
+          "enProgreso": 0.84,
+          "volumenDb": -5,
+          "clase": "ui",
+          "pan": 0
+        }
+      ]
+    }
+  ]
+}

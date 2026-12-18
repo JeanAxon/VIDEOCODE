@@ -1,0 +1,333 @@
+<template>
+  <link rel="stylesheet" href="utileria/estilos_base.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      color: var(--color-texto);
+      font-family: var(--fuente-cuerpo);
+    }
+
+    .b08-hud-caja {
+      width: 460px;
+      align-self: flex-start;
+      margin-left: 16px;
+    }
+
+    .b08-escena {
+      position: relative;
+      width: 460px;
+      flex: 1;
+      min-height: 0;
+      align-self: flex-start;
+      margin-left: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 2px;
+    }
+
+    .b08-org-tira {
+      width: 100%;
+      height: 58px;
+      padding: 0 10px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 2px solid rgba(56, 189, 248, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .b08-org-nodo {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #1E293B;
+      border: 2px solid #475569;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--fuente-mono);
+      font-weight: 800;
+      font-size: 24px;
+      color: #CBD5E1;
+      flex-shrink: 0;
+    }
+
+    .b08-org-nodo.hecho {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: #38BDF8;
+      color: #38BDF8;
+    }
+
+    .b08-org-nodo.activo {
+      width: auto;
+      padding: 0 12px;
+      border-radius: 18px;
+      background: #FACC15;
+      border-color: #FEF08A;
+      color: #0F172A;
+      box-shadow: 0 0 16px rgba(250, 204, 21, 0.65);
+    }
+
+    .b08-titulo {
+      font-family: var(--fuente-titular);
+      font-weight: 900;
+      font-size: 40px;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--color-texto);
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .b08-escenario {
+      position: relative;
+      width: 100%;
+      height: 288px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .b08-ministro-wrap {
+      width: 150px;
+      height: 260px;
+      flex-shrink: 0;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 2px solid rgba(56, 189, 248, 0.45);
+      padding: 6px 4px 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .b08-ministro-wrap svg {
+      width: 142px;
+      height: 240px;
+      display: block;
+    }
+
+    .b08-mapa-caja {
+      position: relative;
+      flex: 1;
+      height: 260px;
+      border-radius: 16px;
+      background: #0F172A;
+      border: 2.5px solid #38BDF8;
+      overflow: hidden;
+    }
+
+    .b08-mapa-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .b08-patrulla {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 50px;
+      height: 34px;
+      z-index: 4;
+    }
+
+    .b08-sello-responde {
+      position: absolute;
+      right: 16px;
+      bottom: 16px;
+      padding: 8px 18px;
+      border-radius: 12px;
+      border: 4px solid var(--color-ecuador);
+      background: rgba(127, 29, 29, 0.96);
+      color: #FACC15;
+      font-family: var(--fuente-titular);
+      font-weight: 900;
+      font-size: 30px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      box-shadow: 0 10px 26px rgba(2, 6, 23, 0.75);
+      z-index: 6;
+    }
+
+    .b08-chips-barra {
+      width: 100%;
+      padding: 12px 10px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 2px solid var(--color-institucional);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .b08-chips-texto {
+      font-family: var(--fuente-titular);
+      font-weight: 800;
+      font-size: 26px;
+      line-height: 1.1;
+      color: var(--color-texto);
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+    }
+  </style>
+
+  <div id="root" data-composition-id="beat_08" data-width="720" data-height="1280">
+    <div class="fondo-tema tema-cargos"></div>
+    <div class="vineta"></div>
+
+    <div class="zona-segura-v2">
+      <div id="b08-hud" class="clip b08-hud-caja" data-start="0" data-duration="7.666667"></div>
+
+      <div id="b08-escena" class="b08-escena clip" data-start="0" data-duration="7.666667">
+        <!-- Continuidad del organigrama: nodo 2 iluminado -->
+        <div id="b08-org-tira" class="b08-org-tira">
+          <div class="b08-org-nodo hecho">1</div>
+          <svg width="22" height="16" viewBox="0 0 26 18" fill="none">
+            <path d="M2 9H22M16 3L23 9L16 15" stroke="#FACC15" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <div id="b08-nodo-2" class="b08-org-nodo activo">2 · INTERIOR</div>
+          <div class="b08-org-nodo">3</div>
+          <div class="b08-org-nodo">4</div>
+          <div class="b08-org-nodo">5</div>
+          <div class="b08-org-nodo">6</div>
+        </div>
+
+        <div id="b08-titulo" class="b08-titulo">2. MIN. DEL INTERIOR</div>
+
+        <div id="b08-escenario" class="b08-escenario">
+          <div id="b08-ministro" class="b08-ministro-wrap"></div>
+
+          <div id="b08-mapa-caja" class="b08-mapa-caja">
+            <svg class="b08-mapa-svg" viewBox="0 0 308 260" fill="none">
+              <rect x="0" y="0" width="308" height="260" fill="#0B1324" />
+              <rect x="14" y="16" width="76" height="60" rx="8" fill="#1E293B" />
+              <rect x="114" y="16" width="80" height="60" rx="8" fill="#1E293B" />
+              <rect x="218" y="16" width="74" height="60" rx="8" fill="#1E293B" />
+              <rect x="14" y="102" width="76" height="60" rx="8" fill="#1E293B" />
+              <rect x="114" y="102" width="80" height="60" rx="8" fill="#1E293B" />
+              <rect x="218" y="102" width="74" height="60" rx="8" fill="#1E293B" />
+              <rect x="14" y="188" width="76" height="54" rx="8" fill="#1E293B" />
+              <rect x="114" y="188" width="80" height="54" rx="8" fill="#1E293B" />
+              <rect x="218" y="188" width="74" height="54" rx="8" fill="#1E293B" />
+
+              <path d="M102 8V252 M206 8V252 M8 90H300 M8 176H300" stroke="#334155" stroke-width="6" />
+
+              <!-- Ruta de patrullaje dibujada -->
+              <path
+                id="b08-ruta"
+                d="M28 176 H102 V90 H206 V46 H274"
+                stroke="#FACC15"
+                stroke-width="7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-dasharray="460"
+                stroke-dashoffset="460"
+              />
+              <circle cx="274" cy="46" r="10" fill="#EF4444" stroke="#F8FAFC" stroke-width="3" />
+            </svg>
+
+            <div id="b08-patrulla" class="b08-patrulla">
+              <svg viewBox="0 0 54 36" fill="none">
+                <rect x="4" y="12" width="46" height="18" rx="6" fill="#1D4ED8" stroke="#F8FAFC" stroke-width="2.5" />
+                <rect x="14" y="6" width="24" height="8" rx="3" fill="#0F172A" />
+                <rect id="b08-sirena-rojo" x="17" y="7" width="8" height="5" rx="2" fill="#EF4444" />
+                <rect id="b08-sirena-azul" x="27" y="7" width="8" height="5" rx="2" fill="#38BDF8" />
+                <circle cx="14" cy="30" r="5" fill="#0F172A" stroke="#CBD5E1" stroke-width="2" />
+                <circle cx="40" cy="30" r="5" fill="#0F172A" stroke="#CBD5E1" stroke-width="2" />
+              </svg>
+            </div>
+
+            <div id="b08-sello-responde" class="b08-sello-responde">RESPONDE</div>
+          </div>
+        </div>
+
+        <div id="b08-chips" class="b08-chips-barra">
+          <div class="b08-chips-texto">
+            POLICÍA <span class="texto-amarillo">·</span> CALLES <span class="texto-amarillo">·</span> SEGURIDAD
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="b08-subtitulos" class="zona-subtitulos clip" data-start="0" data-duration="7.666667"></div>
+  </div>
+
+  <script src="utileria/anclas.js"></script>
+  <script src="utileria/personajes.js"></script>
+  <script src="utileria/escenas.js"></script>
+  <script src="utileria/componentes.js"></script>
+  <script>
+    (function () {
+      const U = window.UtilEditorial;
+      const P = window.PERSONAJES;
+      const A = (window.ANCLAS && window.ANCLAS['beat_08']) || { duracion: 7.666667, sfx: [] };
+      const D = U.obtenerDuracionBeat('beat_08', A.duracion || 7.666667);
+      const tl = gsap.timeline({ paused: true });
+
+      document.getElementById('b08-ministro').innerHTML = P.ministroInterior();
+
+      // Estados iniciales inmediatos fuera del timeline
+      gsap.set('#b08-sello-responde', { opacity: 0, scale: 1.85, rotation: -14 });
+      gsap.set('#b08-patrulla', { x: 8, y: 158 });
+
+      // HUD CARGO 2/10 y subtítulos
+      U.hudCargos(tl, '#b08-hud', 2, 0);
+      U.subtitulos(tl, '#b08-subtitulos', 'beat_08');
+
+      // Entrada deslizar-izq (continuidad desde cargo 1)
+      U.transicionEntrada(tl, '#b08-escena', 'deslizar-izq', 0);
+
+      const sfxClick = (A.sfx && A.sfx[0]) ? A.sfx[0].t : 0.06;
+      const sfxPop = (A.sfx && A.sfx[1]) ? A.sfx[1].t : 4.0;
+      U.golpe(tl, '#b08-escena', sfxClick, 5);
+
+      // Empuje continuo de cámara sobre el escenario (C4)
+      U.empujeCamara(tl, '#b08-escenario', 0, D - 0.34, 1, 1.04, '62% 48%');
+
+      tl.fromTo('#b08-nodo-2', { scale: 0.85 }, { scale: 1, duration: 0.35, ease: 'back.out(1.6)' }, 0.1);
+
+      // Ruta dibujándose y patrulla recorriendo los tramos del mapa
+      tl.to('#b08-ruta', { strokeDashoffset: 0, duration: 3.6, ease: 'none' }, 0.25);
+
+      tl.to('#b08-patrulla', { x: 78, y: 158, duration: 1.0, ease: 'power1.inOut' }, 0.25);
+      tl.to('#b08-patrulla', { x: 78, y: 72, duration: 0.9, ease: 'power1.inOut' }, 1.25);
+      tl.to('#b08-patrulla', { x: 182, y: 72, duration: 1.1, ease: 'power1.inOut' }, 2.15);
+      tl.to('#b08-patrulla', { x: 182, y: 28, duration: 0.65, ease: 'power1.inOut' }, 3.25);
+      tl.to('#b08-patrulla', { x: 244, y: 28, duration: 1.1, ease: 'power1.out' }, 3.90);
+
+      // Sirena rojo/azul parpadeando
+      for (let i = 0; i < 14; i++) {
+        const ts = 0.2 + i * 0.48;
+        const rojoOn = i % 2 === 0;
+        tl.to('#b08-sirena-rojo', { opacity: rojoOn ? 1 : 0.2, duration: 0.14, ease: 'none' }, ts);
+        tl.to('#b08-sirena-azul', { opacity: rojoOn ? 0.2 : 1, duration: 0.14, ease: 'none' }, ts);
+      }
+
+      // Sello "RESPONDE" anclado a pop_titulo (4.0s) con golpe de cámara
+      tl.to(
+        '#b08-sello-responde',
+        { opacity: 1, scale: 1, rotation: -5, duration: 0.36, ease: 'back.out(1.7)' },
+        sfxPop
+      );
+      U.golpe(tl, '#b08-escena', sfxPop, 9);
+
+      tl.to('#b08-ministro', { borderColor: '#FACC15', duration: 0.3, ease: 'power2.out' }, 5.9);
+
+      // Salida barrido-color (C9)
+      U.transicionSalida(tl, '#b08-escena', 'barrido-color', D - 0.32);
+      tl.to('#b08-hud', { opacity: 0, y: -12, duration: 0.24, ease: 'power2.in', overwrite: 'auto' }, D - 0.30);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['beat_08'] = tl;
+    })();
+  </script>
+</template>

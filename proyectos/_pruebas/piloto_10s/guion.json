@@ -1,0 +1,56 @@
+{
+  "voz": {
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "velocidadVoz": 1.1
+  },
+  "musica": {
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -18,
+    "fadeInSeg": 0.3,
+    "fadeOutSeg": 0.5,
+    "ducking": { "threshold": 0.03, "ratio": 5, "attack": 15, "release": 250 }
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "texto": "Esperar también cuesta: cada minuto cuenta y no vuelve.",
+      "titularSugerido": "ESPERAR TAMBIÉN CUESTA",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.12,
+      "sfx": [
+        { "nombre": "pop_titulo.wav", "enSeg": 0.05, "volumenDb": -8 },
+        { "nombre": "impacto_suave.wav", "enSeg": 1.15, "volumenDb": -6 },
+        { "nombre": "moneda_cae.wav", "enSeg": 2.7, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "texto": "Ahorrar no es hacerlo trabajar: tu dinero compone solo.",
+      "titularSugerido": "AHORRAR NO ES HACERLO TRABAJAR",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.12,
+      "sfx": [
+        { "nombre": "clank_metal.wav", "enSeg": 0.05, "volumenDb": -9 },
+        { "nombre": "anillo_tintineo.wav", "enSeg": 1.3, "volumenDb": -8 },
+        { "nombre": "moneda_cae.wav", "enSeg": 2.2, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "texto": "Empieza hoy: el mejor momento es ahora. Felicidades, ya puedes decidir.",
+      "titularSugerido": "EMPIEZA HOY",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.12,
+      "sfx": [
+        { "nombre": "click_ui.wav", "enSeg": 0.05, "volumenDb": -9 },
+        { "nombre": "confeti_pop.wav", "enSeg": 0.95, "volumenDb": -7 },
+        { "nombre": "cierre_feliz.wav", "enSeg": 2.2, "volumenDb": -7 }
+      ]
+    }
+  ]
+}

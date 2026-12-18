@@ -1,0 +1,21 @@
+{
+  "id": "bucle_montana_rusa",
+  "titulo": "La forma que salvó las montañas rusas (Réplica visual 1:1)",
+  "fps": 30,
+  "ancho": 720,
+  "alto": 1280,
+  "estilo": "cartoon_3d_2d_hibrido",
+  "beats": [
+    { "id": "escena_01", "duracion": 6.9 },
+    { "id": "escena_02", "duracion": 3.1 },
+    { "id": "escena_03", "duracion": 6.2 },
+    { "id": "escena_04", "duracion": 4.8 },
+    { "id": "escena_05", "duracion": 7.7 },
+    { "id": "escena_06", "duracion": 5.5 },
+    { "id": "escena_07", "duracion": 7.2 },
+    { "id": "escena_08", "duracion": 4.9 },
+    { "id": "escena_09", "duracion": 6.1 },
+    { "id": "escena_10", "duracion": 6.8 },
+    { "id": "escena_11", "duracion": 4.0 }
+  ]
+}

@@ -1,0 +1,261 @@
+{
+  "version": "limites_duros/1",
+  "descripcion": "Fuente única de límites duros de VIDEOCODE. El motor (scripts/) lee este archivo y bloquea incumplimientos; los PLAN_MAESTRO solo lo citan.",
+  "voz": {
+    "velocidadObjetivo": 1.1,
+    "velocidadMin": 0.98,
+    "velocidadMax": 1.12,
+    "wpmMin": 175,
+    "wpmMax": 208,
+    "exigirLimitesDuracion": false
+  },
+  "duracion_total": { "min": 136, "max": 177 },
+  "palabras_totales": { "min": 436, "max": 559 },
+  "musica": {
+    "pistaRecomendada": "fondo_adictivo_v1",
+    "pistasPermitidas": [
+      "fondo_adictivo_v1",
+      "fondo_aval_v1",
+      "fondo_buzon_v1",
+      "fondo_casita_v1",
+      "fondo_hielo_v1",
+      "fondo_ladrillo_v1",
+      "fondo_tension_v1",
+      "buffett_pulso_v2",
+      "fondo_sobre_v1",
+      "stupy_doo_audio_1_original",
+      "stupy_doo_audio_2_original"
+    ],
+    "archivosPermitidos": [
+      "libreria/audio/musica/fondo_adictivo_v1.wav",
+      "libreria/audio/musica/fondo_aval_v1.wav",
+      "libreria/audio/musica/fondo_buzon_v1.wav",
+      "libreria/audio/musica/fondo_casita_v1.wav",
+      "libreria/audio/musica/fondo_hielo_v1.wav",
+      "libreria/audio/musica/fondo_ladrillo_v1.wav",
+      "libreria/audio/musica/fondo_tension_v1.wav",
+      "libreria/audio/musica/buffett_pulso_v2.wav",
+      "libreria/audio/musica/fondo_sobre_v1.wav",
+      "libreria/audio/musica/stupy_doo_audio_1_original.wav",
+      "libreria/audio/musica/stupy_doo_audio_2_original.wav"
+    ],
+    "scriptsGeneradoresProhibidosEnProyecto": [
+      "generar_musica.py",
+      "generar_musica_*.py",
+      "generar_fondo_*.py"
+    ],
+    "volumenDbObjetivo": -8,
+    "volumenDbMin": -18,
+    "volumenDbMax": -6,
+    "ducking": {
+      "thresholdMin": 0.02,
+      "thresholdMax": 0.05,
+      "ratioMin": 3.8,
+      "ratioMax": 6.0,
+      "attackMinMs": 5,
+      "attackMaxMs": 25,
+      "releaseMinMs": 150,
+      "releaseMaxMs": 320
+    },
+    "fades": {
+      "fadeInMinSeg": 0.1,
+      "fadeInMaxSeg": 0.5,
+      "fadeOutMinSeg": 0.25,
+      "fadeOutMaxSeg": 0.75
+    }
+  },
+  "zonasSeguras": {
+    "lienzo": {
+      "ancho": 720,
+      "alto": 1280
+    },
+    "prohibidoShorts": {
+      "xMin": 674,
+      "yMin": 980
+    },
+    "titular": {
+      "xMin": 48,
+      "xMax": 672,
+      "yMin": 64,
+      "yMax": 236
+    },
+    "bomba": {
+      "xMin": 48,
+      "xMax": 672,
+      "yMin": 240,
+      "yMax": 340
+    },
+    "heroe": {
+      "xMin": 36,
+      "xMax": 674,
+      "yMin": 340,
+      "yMax": 856
+    },
+    "subtitulos": {
+      "xMin": 48,
+      "xMax": 672,
+      "yMin": 872,
+      "yMax": 960
+    }
+  },
+  "congelamiento": {
+    "framesClave": [
+      0.08,
+      0.25,
+      0.5,
+      0.75,
+      0.92
+    ],
+    "areaHeroe": {
+      "xMin": 36,
+      "xMax": 674,
+      "yMin": 340,
+      "yMax": 850
+    },
+    "umbralDifMedia50_75_92": 0.0225,
+    "umbralPctPixelesCambiados": 0.068,
+    "umbralDifPixel": 12,
+    "maxBeatsCongeladosTanda": 0
+  },
+  "riquezaVisual": {
+    "descripcion": "Mide la riqueza real del render (no del código) sobre los 5 fotogramas clave de ver:beats. Evita videos planos o repetitivos.",
+    "movimientoMinPorBeat": 0.02,
+    "entropiaColorMinPorBeat": 1.8,
+    "densidadBordesMinPorBeat": 0.006,
+    "variedadEntreBeatsMin": 0.08,
+    "similitudMaxEntreBeats": 0.88,
+    "penalizacionMovimiento": 25,
+    "penalizacionEntropia": 25,
+    "penalizacionBordes": 20,
+    "penalizacionRepeticion": 30
+  },
+  "lintBeats": {
+    "duracionMinBeatLargoSeg": 5.0,
+    "minPorcentajeBeatsConFXPantalla": 0.25,
+    "exigirCapasMedioYFrente": true,
+    "prohibirTransicionX5": true,
+    "prohibirApisNoDeterministas": [
+      "Math.random",
+      "Date.now",
+      "performance.now",
+      "requestAnimationFrame"
+    ]
+  },
+  "audioObjetivo": {
+    "lufsMin": -16.5,
+    "lufsMax": -12.5,
+    "truePeakMaxDbfs": -1.0,
+    "relacionVozMusicaMinDb": 6.0,
+    "solapamientoSubtitulosMaxSeg": 0.015,
+    "anchoCajaSubtitulosPx": 620,
+    "gapMinSubtitulosPx": 18
+  },
+  "tandas": {
+    "tamanoPorDefecto": 6,
+    "tamanoSiDivisiblePor5": 5,
+    "maxBeatsPorTanda": 6
+  },
+  "perfilPorDefecto": "stupy_doo",
+  "perfiles": {
+    "stupy_doo": {
+      "descripcion": "Perfil editorial viral rápido por defecto (Stupy Doo / Papel 2D).",
+      "palabras_totales": { "min": 436, "max": 559, "exigir": false },
+      "duracion_total": { "min": 136, "max": 177, "exigir": false },
+      "voz": { "wpmMin": 175, "wpmMax": 208, "velocidadMin": 0.98, "velocidadMax": 1.12, "velocidadObjetivo": 1.1 },
+      "sfx": {
+        "densidadMin": 36.8,
+        "densidadMax": 66.4,
+        "porBeatMin": 3.5,
+        "porBeatMax": 6.5,
+        "cortesConSfxMinPct": 50,
+        "exigirSfxPorBeat": true,
+        "exigirDensidad": true,
+        "maxRepeticionesMismoSfx": 4,
+        "maxPorcentajeBeatsMismoSfx": 0.25,
+        "repeticionEsPuerta": false,
+        "escaleraEsPuerta": false,
+        "prohibirCategorias": []
+      },
+      "reglasStupyDooLiterales": {
+        "cierreRitual": true,
+        "conectoresGiro": true,
+        "curvaCrescendo": true
+      }
+    },
+    "editorial2d": {
+      "descripcion": "Perfil editorial 2D explicativo (menos rígido en muletillas literales).",
+      "palabras_totales": { "min": 380, "max": 560, "exigir": false },
+      "duracion_total": { "min": 120, "max": 180, "exigir": false },
+      "voz": { "wpmMin": 165, "wpmMax": 205, "velocidadMin": 0.98, "velocidadMax": 1.12, "velocidadObjetivo": 1.08 },
+      "sfx": {
+        "densidadMin": 20.0,
+        "densidadMax": 60.0,
+        "porBeatMin": 2.0,
+        "porBeatMax": 6.0,
+        "cortesConSfxMinPct": 40,
+        "exigirSfxPorBeat": true,
+        "exigirDensidad": true,
+        "maxRepeticionesMismoSfx": 4,
+        "maxPorcentajeBeatsMismoSfx": 0.25,
+        "repeticionEsPuerta": false,
+        "escaleraEsPuerta": true,
+        "prohibirCategorias": []
+      },
+      "reglasStupyDooLiterales": {
+        "cierreRitual": false,
+        "conectoresGiro": false,
+        "curvaCrescendo": true
+      }
+    },
+    "ingenieria_3d": {
+      "descripcion": "Perfil técnico 3D (ingeniería, arquitectura, mecanismos) con duración y palabras mínimas obligatorias y sin muletillas Stupy Doo.",
+      "palabras_totales": { "min": 400, "max": 620, "exigir": true },
+      "duracion_total": { "min": 125, "max": 200, "exigir": true },
+      "voz": { "wpmMin": 155, "wpmMax": 200, "velocidadMin": 0.98, "velocidadMax": 1.12, "velocidadObjetivo": 1.05 },
+      "sfx": {
+        "densidadMin": 12.0,
+        "densidadMax": 42.0,
+        "porBeatMin": 1.0,
+        "porBeatMax": 4.0,
+        "cortesConSfxMinPct": 30,
+        "exigirSfxPorBeat": false,
+        "exigirDensidad": false,
+        "maxRepeticionesMismoSfx": 4,
+        "maxPorcentajeBeatsMismoSfx": 0.25,
+        "repeticionEsPuerta": true,
+        "escaleraEsPuerta": true,
+        "prohibirCategorias": ["papel_oficina"]
+      },
+      "reglasStupyDooLiterales": {
+        "cierreRitual": false,
+        "conectoresGiro": false,
+        "curvaCrescendo": false
+      }
+    },
+    "hibrido": {
+      "descripcion": "Perfil híbrido (escena 3D + infografía 2D) con mínimo real de palabras/duración, sin muletillas Stupy Doo y auditoría semántica de SFX.",
+      "palabras_totales": { "min": 400, "max": 600, "exigir": true },
+      "duracion_total": { "min": 125, "max": 195, "exigir": true },
+      "voz": { "wpmMin": 160, "wpmMax": 205, "velocidadMin": 0.98, "velocidadMax": 1.12, "velocidadObjetivo": 1.08 },
+      "sfx": {
+        "densidadMin": 15.0,
+        "densidadMax": 48.0,
+        "porBeatMin": 1.5,
+        "porBeatMax": 4.5,
+        "cortesConSfxMinPct": 35,
+        "exigirSfxPorBeat": false,
+        "exigirDensidad": false,
+        "maxRepeticionesMismoSfx": 4,
+        "maxPorcentajeBeatsMismoSfx": 0.25,
+        "repeticionEsPuerta": true,
+        "escaleraEsPuerta": true,
+        "prohibirCategorias": ["papel_oficina"]
+      },
+      "reglasStupyDooLiterales": {
+        "cierreRitual": false,
+        "conectoresGiro": false,
+        "curvaCrescendo": false
+      }
+    }
+  }
+}

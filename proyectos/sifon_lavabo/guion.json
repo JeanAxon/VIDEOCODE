@@ -1,0 +1,257 @@
+{
+  "voz": {
+    "motor": "qwen3tts",
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal"
+  },
+  "musica": {
+    "archivo": null,
+    "loop": true,
+    "volumenDb": -3.0,
+    "fadeInSeg": 0.4,
+    "fadeOutSeg": 1.2,
+    "ducking": {
+      "threshold": 0.06,
+      "ratio": 1.8,
+      "attack": 25,
+      "release": 220
+    }
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "texto": "Si conectas un tubo recto desde tu lavabo hasta la alcantarilla, ya tienes un desagüe funcional.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.4,
+      "sfx": [
+        {
+          "nombre": "whoosh_entrada",
+          "enSeg": 0.04,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "encaje_pvc",
+          "enProgreso": 0.68,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "llave_abrir",
+          "enProgreso": 0.74,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "agua_chorro",
+          "enProgreso": 0.8,
+          "volumenDb": -7
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "texto": "Pero acabas de cometer un error terrible, porque ese tubo recto deja subir gases apestosos a casa.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.2,
+      "sfx": [
+        {
+          "nombre": "impacto_suave",
+          "enSeg": 0.04,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "burbujas_gas",
+          "enProgreso": 0.24,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.62,
+          "volumenDb": -10
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "texto": "Entonces doblas el tubo en forma de C. Muchos creen que es para atrapar anillos, pero tiene otro secreto.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.2,
+      "sfx": [
+        {
+          "nombre": "encaje_pvc",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.36,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "pop_titulo",
+          "enProgreso": 0.66,
+          "volumenDb": -9
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "texto": "Cuando cierras la llave, el agua limpia queda atrapada en la curva inferior formando un tapón líquido permanente.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.2,
+      "sfx": [
+        {
+          "nombre": "llave_abrir",
+          "enSeg": 0.04,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "agua_chorro",
+          "enProgreso": 0.14,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "sello_llenado",
+          "enProgreso": 0.42,
+          "volumenDb": -6
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "texto": "Entonces el gas de la alcantarilla intenta subir otra vez, pero choca contra el agua y rebota.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.2,
+      "sfx": [
+        {
+          "nombre": "burbujas_gas",
+          "enSeg": 0.06,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "rebote_agua",
+          "enProgreso": 0.44,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "rebote_agua",
+          "enProgreso": 0.78,
+          "volumenDb": -7
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "texto": "Pero si dejas ese lavabo sin usar durante semanas, el agua se evapora y el sello desaparece.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.2,
+      "sfx": [
+        {
+          "nombre": "vapor_silbido",
+          "enSeg": 0.08,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "burbujas_gas",
+          "enProgreso": 0.54,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.76,
+          "volumenDb": -10
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "texto": "Además, si cae mucha agua de golpe, succiona el agua de la curva y la vacía. Entonces conectan un tubo de aire.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.2,
+      "sfx": [
+        {
+          "nombre": "llave_abrir",
+          "enSeg": 0.03,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "agua_chorro",
+          "enProgreso": 0.09,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "succion_vacio",
+          "enProgreso": 0.24,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "encaje_pvc",
+          "enProgreso": 0.56,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "aire_ventilacion",
+          "enProgreso": 0.68,
+          "volumenDb": -7
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "texto": "Este mismo truco vive en tu ducha, y en tu inodoro, y en cada desagüe. Y funciona sin piezas móviles ni electricidad.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.2,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "agua_chorro",
+          "enProgreso": 0.3,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "rebote_agua",
+          "enProgreso": 0.66,
+          "volumenDb": -7
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "texto": "Felicidades, ya puedes construir un sifón casero y ahora sabes por qué tu baño no apesta.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "duracionMinSeg": 3.2,
+      "sfx": [
+        {
+          "nombre": "cierre_feliz",
+          "enSeg": 0.05,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "leon_rugido",
+          "enProgreso": 0.16,
+          "volumenDb": -3
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.36,
+          "volumenDb": -8
+        }
+      ]
+    }
+  ]
+}

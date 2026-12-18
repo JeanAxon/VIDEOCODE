@@ -1,0 +1,902 @@
+{
+  "voz": {
+    "motor": "qwen3tts",
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "perfil": "narrador_principal",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "velocidadVoz": 1.1
+  },
+  "musica": {
+    "pista": "stupy_doo_audio_1_original",
+    "archivo": "libreria/audio/musica/stupy_doo_audio_1_original.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.04,
+      "ratio": 3.8,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "YA TIENES OLLA",
+      "texto": "Si pones agua y frijoles en una cacerola con tapa sobre el fuego, ya tienes una olla.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "pop_texto_stupy",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "agua_chorro",
+          "enSeg": 0.6,
+          "volumenDb": -8,
+          "pan": -0.15,
+          "clase": "liquido"
+        },
+        {
+          "nombre": "frijoles_caen",
+          "enSeg": 1.14,
+          "volumenDb": -6,
+          "pan": 0.12,
+          "clase": "fisico"
+        },
+        {
+          "nombre": "tapa_bayoneta_traba",
+          "enSeg": 2.48,
+          "volumenDb": -7,
+          "clase": "metal"
+        },
+        {
+          "nombre": "flama_encendido",
+          "enSeg": 3.1,
+          "volumenDb": -6,
+          "clase": "fuego"
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "TOPE: 100 °C",
+      "texto": "Pero en cuanto el agua llega a cien grados, se vuelve vapor y se escapa por la tapa. Por más que subas la flama, nunca pasa de ahí.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "pop_texto_stupy",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "tonoSt": 1,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "hervor_olla",
+          "enSeg": 0.96,
+          "volumenDb": -7,
+          "clase": "liquido"
+        },
+        {
+          "nombre": "odometro_rodar",
+          "enSeg": 1.52,
+          "volumenDb": -8,
+          "pan": 0.25,
+          "clase": "ui"
+        },
+        {
+          "nombre": "fuga_empaque_reseco",
+          "enSeg": 2.6,
+          "volumenDb": -6,
+          "pan": -0.2,
+          "clase": "vapor"
+        },
+        {
+          "nombre": "flama_encendido",
+          "enSeg": 5.48,
+          "volumenDb": -7,
+          "clase": "fuego"
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "CALOR DESPERDICIADO",
+      "texto": "Todo ese calor extra solo sirve para evaporar el caldo mientras tus frijoles siguen duros, esperando horas enteras para ablandarse.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "pop_texto_stupy",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "tonoSt": -1,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "hervor_olla",
+          "enSeg": 0.58,
+          "volumenDb": -7,
+          "clase": "liquido"
+        },
+        {
+          "nombre": "fuga_empaque_reseco",
+          "enSeg": 2.06,
+          "volumenDb": -7,
+          "pan": 0.2,
+          "clase": "vapor"
+        },
+        {
+          "nombre": "tictac_reloj",
+          "enSeg": 5.3,
+          "volumenDb": -8,
+          "pan": 0.25,
+          "clase": "reloj"
+        },
+        {
+          "nombre": "whoosh_camara_stupy",
+          "enSeg": 6.6,
+          "volumenDb": -8,
+          "clase": "camara"
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "EL EMPAQUE",
+      "texto": "Entonces cambias la tapa por una que traba con pestañas de acero y le metes un aro grueso de goma por toda la orilla. Ese es el empaque.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "pop_texto_stupy",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "whoosh_camara_stupy",
+          "enSeg": 1.44,
+          "volumenDb": -8,
+          "pan": -0.25,
+          "clase": "camara"
+        },
+        {
+          "nombre": "tapa_bayoneta_traba",
+          "enSeg": 2.38,
+          "volumenDb": -5,
+          "clase": "metal"
+        },
+        {
+          "nombre": "sello_goma",
+          "enSeg": 5.5,
+          "volumenDb": -6,
+          "clase": "sello"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enSeg": 7.94,
+          "volumenDb": -6,
+          "clase": "bomba"
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "PRESIÓN ENCERRADA",
+      "texto": "Ahora el vapor no tiene por dónde salir. Se acumula adentro y aplasta el agua como una mano invisible, impidiendo que hierva a cien grados.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "pop_texto_stupy",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "tonoSt": -1,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "presion_creciendo_metal",
+          "enSeg": 0.64,
+          "volumenDb": -6,
+          "clase": "presion"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enSeg": 3.36,
+          "volumenDb": -6,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "hervor_olla",
+          "enSeg": 5.96,
+          "volumenDb": -8,
+          "clase": "liquido"
+        },
+        {
+          "nombre": "whoosh_camara_stupy",
+          "enSeg": 6.8,
+          "volumenDb": -8,
+          "clase": "camara"
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "120 °C ADENTRO",
+      "texto": "El agua sigue líquida hasta llegar a ciento veinte grados. Con veinte grados extra de calor, los frijoles quedan listos en un tercio del tiempo.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "pop_texto_stupy",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "tonoSt": 1.5,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "odometro_rodar",
+          "enSeg": 2.08,
+          "volumenDb": -7,
+          "pan": 0.25,
+          "clase": "ui"
+        },
+        {
+          "nombre": "flama_encendido",
+          "enSeg": 5.0,
+          "volumenDb": -7,
+          "clase": "fuego"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enSeg": 6.68,
+          "volumenDb": -7,
+          "pan": 0.2,
+          "clase": "ui"
+        },
+        {
+          "nombre": "whoosh_camara_stupy",
+          "enSeg": 8.1,
+          "volumenDb": -8,
+          "clase": "camara"
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "BOMBA EN LA ESTUFA",
+      "texto": "Pero si el fuego sigue prendido y nada deja salir el exceso de vapor, la presión crece sin freno. Tu olla se convierte en una bomba.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "pop_texto_stupy",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "tonoSt": -2,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "flama_encendido",
+          "enSeg": 0.66,
+          "volumenDb": -6,
+          "clase": "fuego"
+        },
+        {
+          "nombre": "presion_creciendo_metal",
+          "enSeg": 3.8,
+          "volumenDb": -5,
+          "clase": "presion"
+        },
+        {
+          "nombre": "latido_grave",
+          "enSeg": 4.96,
+          "volumenDb": -6,
+          "clase": "tension"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enSeg": 5.94,
+          "volumenDb": -7,
+          "clase": "alerta"
+        },
+        {
+          "nombre": "tapa_disparo_techo",
+          "enSeg": 7.26,
+          "volumenDb": -5,
+          "clase": "explosion"
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "SALIDA CONTROLADA",
+      "texto": "Entonces perforas un tubito hueco arriba de la tapa y le pones encima un tapón pesado de metal. Cuando la presión llega al límite, levanta el peso.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "pop_texto_stupy",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "apriete_tuerca",
+          "enSeg": 0.52,
+          "volumenDb": -6,
+          "clase": "metal"
+        },
+        {
+          "nombre": "whoosh_camara_stupy",
+          "enSeg": 1.3,
+          "volumenDb": -8,
+          "clase": "camara"
+        },
+        {
+          "nombre": "clank_metal",
+          "enSeg": 3.92,
+          "volumenDb": -6,
+          "clase": "metal"
+        },
+        {
+          "nombre": "valvula_chiflando_ritmo",
+          "enSeg": 7.28,
+          "volumenDb": -6,
+          "clase": "valvula"
+        },
+        {
+          "nombre": "whoosh_camara_stupy",
+          "enSeg": 7.9,
+          "volumenDb": -8,
+          "clase": "camara"
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "VÁLVULA REGULADORA",
+      "texto": "Suelta un chorro de vapor, vuelve a caer por su propio peso y mantiene la presión pareja todo el tiempo. Esa es la válvula reguladora.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "pop_texto_stupy",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "tonoSt": 1,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "valvula_chiflando_ritmo",
+          "enSeg": 0.62,
+          "volumenDb": -5,
+          "clase": "valvula"
+        },
+        {
+          "nombre": "clank_metal",
+          "enSeg": 1.88,
+          "volumenDb": -7,
+          "pan": -0.15,
+          "clase": "metal"
+        },
+        {
+          "nombre": "valvula_chiflando_ritmo",
+          "enSeg": 3.72,
+          "volumenDb": -6,
+          "tonoSt": 0.5,
+          "clase": "valvula"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enSeg": 6.48,
+          "volumenDb": -7,
+          "clase": "ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "TUBITO TAPADO",
+      "texto": "Pero a veces la espuma del caldo o una cáscara de frijol sube por ese tubito y lo tapa por completo. La válvula deja de chiflar.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "pop_texto_stupy",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "tonoSt": -1,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "valvula_chiflando_ritmo",
+          "enSeg": 0.42,
+          "volumenDb": -6,
+          "clase": "valvula"
+        },
+        {
+          "nombre": "hervor_olla",
+          "enSeg": 0.98,
+          "volumenDb": -7,
+          "clase": "liquido"
+        },
+        {
+          "nombre": "tubito_atascado_ahogo",
+          "enSeg": 4.68,
+          "volumenDb": -4,
+          "clase": "tapado"
+        },
+        {
+          "nombre": "glitch_error",
+          "enSeg": 6.76,
+          "volumenDb": -7,
+          "clase": "alerta"
+        },
+        {
+          "nombre": "whoosh_camara_stupy",
+          "enSeg": 7.25,
+          "volumenDb": -8,
+          "clase": "camara"
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "SILENCIO PELIGROSO",
+      "texto": "El silencio en una olla express nunca es buena noticia. La presión vuelve a subir a escondidas mientras el metal empieza a aguantar de más.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "pop_texto_stupy",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "tonoSt": -2,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "latido_grave",
+          "enSeg": 0.34,
+          "volumenDb": -6,
+          "clase": "tension"
+        },
+        {
+          "nombre": "presion_creciendo_metal",
+          "enSeg": 3.64,
+          "volumenDb": -5,
+          "clase": "presion"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enSeg": 5.88,
+          "volumenDb": -7,
+          "pan": 0.2,
+          "clase": "alerta"
+        },
+        {
+          "nombre": "latido_grave",
+          "enSeg": 6.92,
+          "volumenDb": -6,
+          "clase": "tension"
+        },
+        {
+          "nombre": "whoosh_camara_stupy",
+          "enSeg": 7.7,
+          "volumenDb": -8,
+          "clase": "camara"
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "VÁLVULA DE SEGURIDAD",
+      "texto": "Entonces abres un segundo agujero en la tapa y lo sellas con un botón de goma suave que se bota antes de que ceda el acero. Esa es la válvula de seguridad.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "pop_texto_stupy",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "apriete_tuerca",
+          "enSeg": 1.42,
+          "volumenDb": -7,
+          "clase": "metal"
+        },
+        {
+          "nombre": "sello_goma",
+          "enSeg": 3.06,
+          "volumenDb": -6,
+          "clase": "sello"
+        },
+        {
+          "nombre": "boton_seguridad_pop",
+          "enSeg": 4.16,
+          "volumenDb": -4,
+          "clase": "valvula"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enSeg": 6.8,
+          "volumenDb": -7,
+          "clase": "ui"
+        },
+        {
+          "nombre": "whoosh_camara_stupy",
+          "enSeg": 7.25,
+          "volumenDb": -8,
+          "clase": "camara"
+        }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "NUNCA LA ABRAS ASÍ",
+      "texto": "Pero todavía falta el peligro más común: alguien desesperado que intenta abrir la tapa cuando adentro todavía hay vapor a toda presión.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "pop_texto_stupy",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "tonoSt": -1.5,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enSeg": 1.46,
+          "volumenDb": -7,
+          "clase": "alerta"
+        },
+        {
+          "nombre": "tapa_bayoneta_traba",
+          "enSeg": 4.26,
+          "volumenDb": -6,
+          "pan": 0.25,
+          "clase": "metal"
+        },
+        {
+          "nombre": "presion_creciendo_metal",
+          "enSeg": 5.83,
+          "volumenDb": -6,
+          "clase": "presion"
+        },
+        {
+          "nombre": "clank_metal",
+          "enSeg": 6.42,
+          "volumenDb": -6,
+          "pan": 0.25,
+          "clase": "metal"
+        },
+        {
+          "nombre": "latido_grave",
+          "enSeg": 6.66,
+          "volumenDb": -6,
+          "clase": "tension"
+        },
+        {
+          "nombre": "whoosh_camara_stupy",
+          "enSeg": 7.2,
+          "volumenDb": -8,
+          "clase": "camara"
+        }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "SALIDA AL TECHO",
+      "texto": "Si la tapa girara en ese instante, la presión la dispararía directo al techo con todo y caldo hirviendo detrás.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "pop_texto_stupy",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "tonoSt": -2,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "tapa_bayoneta_traba",
+          "enSeg": 0.74,
+          "volumenDb": -7,
+          "clase": "metal"
+        },
+        {
+          "nombre": "tapa_disparo_techo",
+          "enSeg": 2.68,
+          "volumenDb": -4,
+          "clase": "explosion"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enSeg": 3.66,
+          "volumenDb": -5,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "agua_chorro",
+          "enSeg": 4.7,
+          "volumenDb": -7,
+          "clase": "liquido"
+        },
+        {
+          "nombre": "vapor_silbido",
+          "enSeg": 5.02,
+          "volumenDb": -6,
+          "clase": "vapor"
+        },
+        {
+          "nombre": "whoosh_camara_stupy",
+          "enSeg": 5.8,
+          "volumenDb": -8,
+          "clase": "camara"
+        }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "SEGURO DE BLOQUEO",
+      "texto": "Entonces escondes un perno ligero que sube con el vapor y traba los dos mangos entre sí. Mientras haya presión, no baja. Ese es el seguro de bloqueo.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "pop_texto_stupy",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "whoosh_camara_stupy",
+          "enSeg": 1.34,
+          "volumenDb": -8,
+          "pan": 0.25,
+          "clase": "camara"
+        },
+        {
+          "nombre": "aire_ventilacion",
+          "enSeg": 3.14,
+          "volumenDb": -7,
+          "clase": "vapor"
+        },
+        {
+          "nombre": "perno_seguro_click",
+          "enSeg": 3.9,
+          "volumenDb": -5,
+          "pan": 0.2,
+          "clase": "metal"
+        },
+        {
+          "nombre": "clank_metal",
+          "enSeg": 4.44,
+          "volumenDb": -6,
+          "pan": 0.2,
+          "clase": "metal"
+        },
+        {
+          "nombre": "perno_seguro_click",
+          "enSeg": 8.64,
+          "volumenDb": -6,
+          "tonoSt": 1,
+          "clase": "metal"
+        },
+        {
+          "nombre": "whoosh_camara_stupy",
+          "enSeg": 9.25,
+          "volumenDb": -8,
+          "clase": "camara"
+        }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "CALOR DISPAREJO",
+      "texto": "Pero el aluminio del fondo es delgado y la flama concentra el calor en un solo aro, quemando el centro mientras las orillas siguen tibias.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "pop_texto_stupy",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "tonoSt": -1,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "whoosh_camara_stupy",
+          "enSeg": 1.08,
+          "volumenDb": -8,
+          "clase": "camara"
+        },
+        {
+          "nombre": "flama_encendido",
+          "enSeg": 2.22,
+          "volumenDb": -6,
+          "clase": "fuego"
+        },
+        {
+          "nombre": "hervor_olla",
+          "enSeg": 3.86,
+          "volumenDb": -7,
+          "clase": "liquido"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enSeg": 4.56,
+          "volumenDb": -7,
+          "pan": -0.2,
+          "clase": "alerta"
+        },
+        {
+          "nombre": "whoosh_camara_stupy",
+          "enSeg": 7.05,
+          "volumenDb": -8,
+          "clase": "camara"
+        }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "titularSugerido": "FONDO DIFUSOR",
+      "texto": "Entonces pegas en la base un disco grueso de metal que reparte el calor parejo de pared a pared. Ese es el fondo difusor.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "pop_texto_stupy",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "whoosh_camara_stupy",
+          "enSeg": 1.46,
+          "volumenDb": -8,
+          "clase": "camara"
+        },
+        {
+          "nombre": "difusor_acople_metal",
+          "enSeg": 1.96,
+          "volumenDb": -4,
+          "clase": "metal"
+        },
+        {
+          "nombre": "hervor_olla",
+          "enSeg": 3.6,
+          "volumenDb": -7,
+          "clase": "liquido"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enSeg": 5.92,
+          "volumenDb": -8,
+          "tonoSt": 2,
+          "clase": "ui"
+        },
+        {
+          "nombre": "whoosh_camara_stupy",
+          "enSeg": 6.65,
+          "volumenDb": -8,
+          "clase": "camara"
+        }
+      ]
+    },
+    {
+      "id": "beat_18",
+      "titularSugerido": "VAPOR POR LOS LADOS",
+      "texto": "Por eso, si tu olla saca vapor por los lados en vez de por arriba, no está rota: el empaque de goma ya se resecó y toca cambiarlo.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "pop_texto_stupy",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "fuga_empaque_reseco",
+          "enSeg": 1.62,
+          "volumenDb": -6,
+          "pan": -0.25,
+          "clase": "vapor"
+        },
+        {
+          "nombre": "fuga_empaque_reseco",
+          "enSeg": 2.18,
+          "volumenDb": -6,
+          "pan": 0.25,
+          "tonoSt": 1,
+          "clase": "vapor"
+        },
+        {
+          "nombre": "sello_goma",
+          "enSeg": 5.26,
+          "volumenDb": -6,
+          "clase": "sello"
+        },
+        {
+          "nombre": "tapa_bayoneta_traba",
+          "enSeg": 6.96,
+          "volumenDb": -7,
+          "clase": "metal"
+        }
+      ]
+    },
+    {
+      "id": "beat_19",
+      "titularSugerido": "REGLA DE DOS TERCIOS",
+      "texto": "Y si nunca la llenas más arriba de dos tercios, le dejas espacio libre a la espuma para que jamás alcance a tapar el tubito.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "pop_texto_stupy",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "agua_chorro",
+          "enSeg": 0.94,
+          "volumenDb": -7,
+          "clase": "liquido"
+        },
+        {
+          "nombre": "hervor_olla",
+          "enSeg": 4.36,
+          "volumenDb": -8,
+          "clase": "liquido"
+        }
+      ]
+    },
+    {
+      "id": "beat_20",
+      "titularSugerido": "CONSTRUISTE UNA OLLA",
+      "texto": "Ya sabes por qué chifla y por qué no explota. Felicidades, construiste una olla express.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "pop_texto_stupy",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "valvula_chiflando_ritmo",
+          "enSeg": 1.16,
+          "volumenDb": -7,
+          "clase": "valvula"
+        },
+        {
+          "nombre": "tapa_bayoneta_traba",
+          "enSeg": 4.2,
+          "volumenDb": -6,
+          "clase": "metal"
+        },
+        {
+          "nombre": "cierre_feliz",
+          "enSeg": 5.56,
+          "volumenDb": -7,
+          "clase": "ui"
+        }
+      ]
+    }
+  ]
+}

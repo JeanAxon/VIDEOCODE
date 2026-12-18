@@ -1,0 +1,158 @@
+{
+  "id": "dinero_banco_quiebra",
+  "titulo": "Qué pasa con tu dinero en el banco si el banco quiebra (y cómo evitar perderlo)",
+  "descripcion": "Short vertical (720x1280, 30 fps) de 24 beats en Papel 2D Cinético (@libreria/papel2d): concepto LA BÓVEDA Y EL COLCHÓN. Voz Lex Luthor (Qwen3-TTS), música stupy_doo_audio_1_original. Informativo, no es asesoría financiera.",
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "duracionSeg": 171.9,
+  "estado": "activo",
+  "beats": [
+    {
+      "id": "beat_01",
+      "archivo": "beats/beat_01.js",
+      "duracionSeg": 5.9,
+      "titulo": "Gancho: si el banco quiebra, ¿banco o colchón?"
+    },
+    {
+      "id": "beat_02",
+      "archivo": "beats/beat_02.js",
+      "duracionSeg": 5.83,
+      "titulo": "El banco no se queda tu dinero: responde el seguro"
+    },
+    {
+      "id": "beat_03",
+      "archivo": "beats/beat_03.js",
+      "duracionSeg": 7.27,
+      "titulo": "Ejemplo ficticio: don Carlos y doce mil dólares"
+    },
+    {
+      "id": "beat_04",
+      "archivo": "beats/beat_04.js",
+      "duracionSeg": 7.03,
+      "titulo": "La noticia: la puerta cerrada"
+    },
+    {
+      "id": "beat_05",
+      "archivo": "beats/beat_05.js",
+      "duracionSeg": 7.83,
+      "titulo": "Fila en el cajero vacío"
+    },
+    {
+      "id": "beat_06",
+      "archivo": "beats/beat_06.js",
+      "duracionSeg": 6.83,
+      "titulo": "Congelado, no perdido"
+    },
+    {
+      "id": "beat_07",
+      "archivo": "beats/beat_07.js",
+      "duracionSeg": 7.27,
+      "titulo": "Mito: lo pierdes todo (falso hasta el monto cubierto)"
+    },
+    {
+      "id": "beat_08",
+      "archivo": "beats/beat_08.js",
+      "duracionSeg": 7.63,
+      "titulo": "Quién paga: el seguro de depósitos y su límite"
+    },
+    {
+      "id": "beat_09",
+      "archivo": "beats/beat_09.js",
+      "duracionSeg": 7.13,
+      "titulo": "Qué no cubre el seguro"
+    },
+    {
+      "id": "beat_10",
+      "archivo": "beats/beat_10.js",
+      "duracionSeg": 7.63,
+      "titulo": "Plazos: nadie cobra al día siguiente"
+    },
+    {
+      "id": "beat_11",
+      "archivo": "beats/beat_11.js",
+      "duracionSeg": 6.77,
+      "titulo": "Recuerdo: el feriado bancario"
+    },
+    {
+      "id": "beat_12",
+      "archivo": "beats/beat_12.js",
+      "duracionSeg": 7.7,
+      "titulo": "Pregunta a comentarios: ¿lo viviste?"
+    },
+    {
+      "id": "beat_13",
+      "archivo": "beats/beat_13.js",
+      "duracionSeg": 7.63,
+      "titulo": "En casa: la familia se divide"
+    },
+    {
+      "id": "beat_14",
+      "archivo": "beats/beat_14.js",
+      "duracionSeg": 7.33,
+      "titulo": "El argumento del colchón: inflación y robo"
+    },
+    {
+      "id": "beat_15",
+      "archivo": "beats/beat_15.js",
+      "duracionSeg": 7.63,
+      "titulo": "El argumento del banco: rastro, intereses y seguro"
+    },
+    {
+      "id": "beat_16",
+      "archivo": "beats/beat_16.js",
+      "duracionSeg": 7,
+      "titulo": "La verdad incómoda: concentrar es el riesgo"
+    },
+    {
+      "id": "beat_17",
+      "archivo": "beats/beat_17.js",
+      "duracionSeg": 7.07,
+      "titulo": "Checklist 1: verifica la cobertura"
+    },
+    {
+      "id": "beat_18",
+      "archivo": "beats/beat_18.js",
+      "duracionSeg": 6.63,
+      "titulo": "Checklist 2: reparte entre dos bancos"
+    },
+    {
+      "id": "beat_19",
+      "archivo": "beats/beat_19.js",
+      "duracionSeg": 8.13,
+      "titulo": "Checklist 3: montos bajo el límite y datos al día"
+    },
+    {
+      "id": "beat_20",
+      "archivo": "beats/beat_20.js",
+      "duracionSeg": 7.17,
+      "titulo": "Riesgo realista: el pánico sí retira"
+    },
+    {
+      "id": "beat_21",
+      "archivo": "beats/beat_21.js",
+      "duracionSeg": 6.63,
+      "titulo": "Qué hacer el día que anuncian el cierre"
+    },
+    {
+      "id": "beat_22",
+      "archivo": "beats/beat_22.js",
+      "duracionSeg": 7.83,
+      "titulo": "Comparativa serena: banco cubierto y otra parte fuera"
+    },
+    {
+      "id": "beat_23",
+      "archivo": "beats/beat_23.js",
+      "duracionSeg": 6.7,
+      "titulo": "Mitos finales: ni todo ni nada"
+    },
+    {
+      "id": "beat_24",
+      "archivo": "beats/beat_24.js",
+      "duracionSeg": 7.33,
+      "titulo": "Cierre: guarda la lista, ya puedes dormir tranquilo"
+    }
+  ]
+}

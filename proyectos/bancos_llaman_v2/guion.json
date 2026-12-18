@@ -1,0 +1,274 @@
+{
+  "proyecto": "bancos_llaman_v2",
+  "idioma": "es",
+  "formato": {
+    "ancho": 720,
+    "alto": 1280,
+    "fps": 30
+  },
+  "voz": {
+    "motor": "qwen3tts",
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "velocidadVoz": 1.0,
+    "nivelarRitmoPorBeat": true,
+    "wpmObjetivoBeat": 190,
+    "velocidadMaxBeat": 1.06
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -8,
+    "ducking": {
+      "threshold": 0.03,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.3,
+    "fadeOutSeg": 0.6
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "TE CAE EL SUELDO",
+      "palabraAcento": "SUELDO",
+      "texto": "Te cae el sueldo y ese mismo día te llaman a ofrecerte un crédito, y nadie te dice de dónde sacaron tu número.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "moneda_cae", "enSeg": 0.86, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "telefono_vibra", "enSeg": 2.62, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "alerta_ping", "enSeg": 4.86, "volumenDb": -8, "clase": "ui" }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "ES UNA LISTA",
+      "palabraAcento": "LISTA",
+      "texto": "No es mala suerte ni un vendedor insistente. Es una lista, y tu nombre está en ella.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "tachon_marcador", "enSeg": 0.74, "volumenDb": -8, "clase": "letra" },
+        { "nombre": "barrido_papel", "enSeg": 3.76, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "anillo_tintineo", "enSeg": 4.68, "volumenDb": -8, "clase": "ui" }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "NADIE ESCUCHA TU MIC",
+      "palabraAcento": "MIC",
+      "texto": "Primero, lo que no es: nadie te espía por el micrófono del teléfono. La explicación es más simple, y bastante más incómoda.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "glitch_error", "enSeg": 2.14, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "sello_goma", "enSeg": 2.68, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "rasgado_ticket", "enSeg": 6.60, "volumenDb": -8, "clase": "papel" }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "TU BANCO LO ANOTA",
+      "palabraAcento": "ANOTA",
+      "texto": "Empieza en tu propio banco. Cada depósito que recibes queda a la vista de tu banco, y su sistema lo anota.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "puerta_boveda", "enSeg": 1.30, "volumenDb": -8, "clase": "bomba" },
+        { "nombre": "moneda_cae", "enSeg": 2.38, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "click_ui", "enSeg": 5.34, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "pluma_firma", "enSeg": 5.86, "volumenDb": -7, "clase": "papel" }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "SE LE PUEDE PRESTAR",
+      "palabraAcento": "PRESTAR",
+      "texto": "Cuando tus ingresos suben o llegan con regularidad, te cambian de grupo: dejas de ser un cliente más y pasas a ser alguien a quien se le puede prestar.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_entrada", "enSeg": 1.10, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "barrido_papel", "enSeg": 3.96, "volumenDb": -8, "clase": "papel" },
+        { "nombre": "odometro_rodar", "enSeg": 6.90, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "babilonia_monedas_bolsa", "enSeg": 8.42, "volumenDb": -7, "clase": "bomba" }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "OFERTA A TU MEDIDA",
+      "palabraAcento": "TU MEDIDA",
+      "texto": "Y de pronto aparecen la tarjeta preaprobada y el préstamo a tu medida. No es un regalo: es una oferta pensada para el momento en que es más fácil que digas que sí.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "encaje_pvc", "enSeg": 1.94, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "pagina_voltea", "enSeg": 3.28, "volumenDb": -8, "clase": "papel" },
+        { "nombre": "click_ui", "enSeg": 8.04, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "latido_grave", "enSeg": 9.88, "volumenDb": -7, "clase": "ui" }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "EL BURÓ NO SABE",
+      "palabraAcento": "NO SABE",
+      "texto": "Pero ahí no termina. Ahora viene la parte que casi nadie conoce: los burós de crédito no saben cuánto ganas ni cuánto guardas. Lo que tienen es tu historial: qué debes y si pagas a tiempo.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "alerta_ping", "enSeg": 3.20, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "tachon_marcador", "enSeg": 6.24, "volumenDb": -7, "clase": "letra" },
+        { "nombre": "tachon_marcador", "enSeg": 7.14, "volumenDb": -8, "clase": "letra" },
+        { "nombre": "sello_llenado", "enSeg": 9.18, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "tecla_maquina", "enSeg": 10.88, "volumenDb": -8, "clase": "ui" }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "TU NOMBRE SE VENDE",
+      "palabraAcento": "SE VENDE",
+      "texto": "Y eso ya vale oro: en varios países, otras empresas pueden comprar listados de gente que paga bien. Tú eres uno de esos nombres.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "babilonia_monedas_bolsa", "enSeg": 0.84, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "barrido_papel", "enSeg": 2.96, "volumenDb": -8, "clase": "papel" },
+        { "nombre": "sello_goma", "enSeg": 3.22, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "impacto_suave", "enSeg": 5.76, "volumenDb": -8, "clase": "impacto" },
+        { "nombre": "alerta_ping", "enSeg": 6.84, "volumenDb": -8, "clase": "ui" }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "SIN SER CLIENTE",
+      "palabraAcento": "SIN",
+      "texto": "¿Y las llamadas de bancos donde jamás has tenido cuenta? Tu número pudo salir de un formulario, una tienda, una app o un contrato.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "llave_abrir", "enSeg": 2.34, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "click_ui", "enSeg": 4.46, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "click_ui", "enSeg": 5.72, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "click_ui", "enSeg": 7.04, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "whoosh_corto", "enSeg": 7.90, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "LA LETRA PEQUEÑA",
+      "palabraAcento": "PEQUEÑA",
+      "texto": "Casi siempre está en la letra pequeña: marcaste que aceptabas compartir tus datos con socios comerciales. Y esos listados se compran, se venden y se combinan.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "pagina_voltea", "enSeg": 1.16, "volumenDb": -8, "clase": "papel" },
+        { "nombre": "click_ui", "enSeg": 2.60, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "babilonia_pergamino_sello", "enSeg": 5.06, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "barrido_papel", "enSeg": 7.40, "volumenDb": -8, "clase": "papel" },
+        { "nombre": "encaje_pvc", "enSeg": 8.08, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "tecla_maquina", "enSeg": 8.74, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "whoosh_entrada", "enSeg": 9.20, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "¿DE CUÁL SALIÓ?",
+      "palabraAcento": "DE CUÁL",
+      "texto": "¿De cuál salió el tuyo? Casi nadie lo averigua, y esa es la parte que más les conviene.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "latido_grave", "enSeg": 0.56, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "alerta_ping", "enSeg": 1.20, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "whoosh_corto", "enSeg": 2.02, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "succion_boveda", "enSeg": 2.82, "volumenDb": -8, "clase": "impacto" },
+        { "nombre": "impacto_suave", "enSeg": 4.18, "volumenDb": -8, "clase": "impacto" },
+        { "nombre": "sello_goma", "enSeg": 5.12, "volumenDb": -7, "clase": "sello" },
+        { "nombre": "whoosh_entrada", "enSeg": 5.65, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "PASO 1: APAGA",
+      "palabraAcento": "APAGA",
+      "texto": "Si quieres bajarle al ruido, haz dos movimientos. Primero: dile a tu banco que no autorizas el uso de tus datos para publicidad, e inscríbete en el registro de no llamar de tu país, si existe.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_corto", "enSeg": 1.18, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "puerta_metal_abrir", "enSeg": 3.42, "volumenDb": -8, "clase": "metal" },
+        { "nombre": "impacto_suave", "enSeg": 4.74, "volumenDb": -8, "clase": "impacto" },
+        { "nombre": "click_ui", "enSeg": 5.32, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "anillo_tintineo", "enSeg": 6.72, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "sello_goma", "enSeg": 8.52, "volumenDb": -7, "clase": "sello" },
+        { "nombre": "barrido_papel", "enSeg": 10.78, "volumenDb": -8, "clase": "papel" }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "PASO 2: PREGUNTA",
+      "palabraAcento": "PREGUNTA",
+      "texto": "Segundo: cuando te llamen, pregunta: ¿de dónde obtuvieron mi número? En muchos países tienen la obligación de decírtelo.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "telefono_vibra", "enSeg": 1.46, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "alerta_ping", "enSeg": 1.92, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "tecla_maquina", "enSeg": 3.22, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "impacto_suave", "enSeg": 3.84, "volumenDb": -8, "clase": "impacto" },
+        { "nombre": "sello_llenado", "enSeg": 5.72, "volumenDb": -8, "clase": "sello" },
+        { "nombre": "barrido_papel", "enSeg": 6.34, "volumenDb": -8, "clase": "papel" },
+        { "nombre": "whoosh_corto", "enSeg": 6.95, "volumenDb": -9, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "NO ACEPTES HOY",
+      "palabraAcento": "HOY",
+      "texto": "Y una regla que cuida tu bolsillo: nunca aceptes un crédito el mismo día que te lo ofrecen por teléfono. Si es una buena oferta, seguirá ahí mañana.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "tachon_marcador", "enSeg": 2.74, "volumenDb": -7, "clase": "letra" },
+        { "nombre": "alerta_ping", "enSeg": 6.98, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "anillo_tintineo", "enSeg": 7.16, "volumenDb": -8, "clase": "ui" },
+        { "nombre": "pagina_voltea", "enSeg": 8.52, "volumenDb": -7, "clase": "bomba" }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "¿MISMO DÍA?",
+      "palabraAcento": "MISMO DÍA",
+      "texto": "Mándaselo a alguien al que ya le pasó. Y dime: ¿te llamaron el mismo día que te depositaron, o fue casualidad? Yo creo que casualidad no es. Demuéstrame que me equivoco.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.42,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_corto", "enSeg": 1.80, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "confeti_pop", "enSeg": 5.88, "volumenDb": -7, "clase": "bomba" },
+        { "nombre": "cierre_feliz", "enSeg": 9.16, "volumenDb": -8, "clase": "ui" }
+      ]
+    }
+  ]
+}

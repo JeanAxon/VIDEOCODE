@@ -1,0 +1,442 @@
+<template>
+  <link rel="stylesheet" href="utileria/estilos_editorial.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 720px;
+      height: 1280px;
+      overflow: hidden;
+      background: #0b0e14;
+    }
+    #b08-camara {
+      position: absolute;
+      inset: 0;
+      width: 720px;
+      height: 1280px;
+    }
+    /* Ilustración nocturna full-bleed y=120..1120 (compensando inset:-48px de .capa-fondo) */
+    #b08-ilust-sangre {
+      position: absolute;
+      left: 0;
+      top: 168px;
+      width: 100%;
+      height: 1000px;
+      overflow: hidden;
+      z-index: 3;
+    }
+    #b08-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 48% 40%;
+      display: block;
+    }
+    #b08-desvanecido {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        #0b0e14 0%,
+        rgba(11, 14, 20, 0.7) 10%,
+        rgba(11, 14, 20, 0.12) 24%,
+        rgba(11, 14, 20, 0.08) 64%,
+        rgba(11, 14, 20, 0.84) 86%,
+        #0b0e14 100%
+      );
+    }
+    #b08-luz-lampara {
+      position: absolute;
+      left: 292px;
+      top: 286px;
+      width: 416px;
+      height: 416px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 197, 24, 0.4) 0%, rgba(255, 208, 92, 0.14) 46%, transparent 74%);
+      mix-blend-mode: screen;
+      z-index: 12;
+      pointer-events: none;
+    }
+    #b08-luz-crt {
+      position: absolute;
+      left: 412px;
+      top: 448px;
+      width: 232px;
+      height: 232px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.34) 0%, rgba(56, 189, 248, 0.08) 52%, transparent 74%);
+      mix-blend-mode: screen;
+      z-index: 13;
+      pointer-events: none;
+    }
+    #b08-chip-turno {
+      position: absolute;
+      left: 48px;
+      top: 266px;
+      padding: 10px 18px;
+      border-left: 5px solid var(--cian-cristal);
+      font-family: var(--fuente-mono);
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--cian-cristal);
+      z-index: 20;
+    }
+    /* Tarjeta en vidrio Universidad de Shenzhen arriba derecha */
+    #b08-foto-uni {
+      position: absolute;
+      left: 400px;
+      top: 252px;
+      width: 248px;
+      padding: 9px;
+      overflow: hidden;
+      z-index: 22;
+    }
+    #b08-foto-uni img {
+      display: block;
+      width: 100%;
+      height: 118px;
+      object-fit: cover;
+      object-position: 50% 42%;
+      border-radius: 9px;
+    }
+    #b08-uni-pie {
+      margin-top: 7px;
+      text-align: center;
+      font-family: var(--fuente-mono);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--oro);
+      letter-spacing: 0.04em;
+    }
+    #b08-escalera-svg {
+      position: absolute;
+      inset: 0;
+      z-index: 24;
+      pointer-events: none;
+    }
+    /* 4 píldoras .panel-vidrio en escalera con borde oro/cian iluminadas al instante */
+    .b08-pildora {
+      position: absolute;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 18px 0 8px;
+      border-radius: 12px;
+      overflow: hidden;
+      white-space: nowrap;
+      z-index: 28;
+    }
+    .b08-pildora--oro {
+      border: 1.5px solid rgba(245, 197, 24, 0.85);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.52), 0 0 22px rgba(245, 197, 24, 0.22);
+    }
+    .b08-pildora--cian {
+      border: 1.5px solid rgba(56, 189, 248, 0.85);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.52), 0 0 22px rgba(56, 189, 248, 0.24);
+    }
+    .b08-pildora__num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 34px;
+      border-radius: 8px;
+      font-family: var(--fuente-mono);
+      font-size: 20px;
+      font-weight: 800;
+      color: #0b0e14;
+    }
+    .b08-pildora--oro .b08-pildora__num {
+      background: var(--oro);
+    }
+    .b08-pildora--cian .b08-pildora__num {
+      background: var(--cian-cristal);
+    }
+    .b08-pildora__txt {
+      font-family: var(--fuente-mono);
+      font-size: 21px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.04em;
+    }
+    #b08-chip-1 {
+      left: 48px;
+      top: 604px;
+      width: 310px;
+    }
+    #b08-chip-2 {
+      left: 112px;
+      top: 662px;
+      width: 322px;
+    }
+    #b08-chip-3 {
+      left: 186px;
+      top: 720px;
+      width: 260px;
+    }
+    #b08-chip-4 {
+      left: 254px;
+      top: 778px;
+      width: 272px;
+    }
+    #b08-ficha-baja {
+      position: absolute;
+      left: 48px;
+      right: 84px;
+      top: 994px;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 22;
+    }
+    #b08-ficha-top {
+      font-family: var(--fuente-mono);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--oro);
+      letter-spacing: 0.03em;
+    }
+    #b08-ficha-sub {
+      margin-top: 2px;
+      font-family: var(--fuente-editorial);
+      font-style: italic;
+      font-size: 21px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+    #b08-prog-oficios {
+      font-family: var(--fuente-mono);
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--cian-cristal);
+      white-space: nowrap;
+    }
+  </style>
+
+  <div id="root" data-composition-id="beat_08" data-width="720" data-height="1280">
+    <div id="b08-clip" class="clip escena escena--oscuro" data-start="0" data-duration="10.5667">
+      <div id="b08-camara" data-layout-allow-overflow>
+        <!-- Capa fondo: ilustración nocturna a sangre (y=120..1120) con desvanecido orgánico a obsidiana -->
+        <div id="b08-fondo" class="capa-fondo" data-layout-allow-overflow>
+          <div id="b08-ilust-sangre">
+            <img id="b08-img" src="assets/ilustraciones/ilust_clases_nocturnas.jpg" alt="Zhou estudiando de noche junto a una lámpara y una computadora" />
+            <div id="b08-desvanecido"></div>
+          </div>
+        </div>
+        <div class="textura-cine"></div>
+        <div class="marca-agua" style="left: -14px; bottom: 44px;" data-layout-ignore>NOCHE</div>
+
+        <!-- Capa media: halo cálido animado de la lámpara + brillo CRT + tarjeta en vidrio Univ. Shenzhen + guía escalera -->
+        <div id="b08-medio" class="capa-medio" data-layout-allow-overflow>
+          <div id="b08-luz-lampara"></div>
+          <div id="b08-luz-crt"></div>
+
+          <div id="b08-chip-turno" class="panel-vidrio">TURNO DE NOCHE</div>
+
+          <div id="b08-foto-uni" class="panel-vidrio">
+            <div id="b08-reflejo-uni" class="reflejo-optico" data-layout-ignore></div>
+            <img src="assets/fotos/foto_universidad_shenzhen.jpg" alt="Campus de la Universidad de Shenzhen" />
+            <div id="b08-uni-pie">SHENZHEN UNIV.</div>
+          </div>
+        </div>
+
+        <!-- Capa frente: conectores progresivos + 4 píldoras .panel-vidrio en escalera con borde oro/cian -->
+        <div id="b08-frente" class="capa-frente" data-layout-allow-overflow>
+          <svg id="b08-escalera-svg" width="720" height="1280" viewBox="0 0 720 1280">
+            <path id="b08-seg-1" d="M 76 654 L 76 686 L 112 686" fill="none" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path id="b08-seg-2" d="M 140 712 L 140 744 L 186 744" fill="none" stroke="#F5C518" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path id="b08-seg-3" d="M 214 770 L 214 802 L 254 802" fill="none" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+
+          <div id="b08-chip-1" class="panel-vidrio b08-pildora b08-pildora--oro">
+            <div id="b08-ref-1" class="reflejo-optico" data-layout-ignore></div>
+            <span class="b08-pildora__num">01</span>
+            <span class="b08-pildora__txt">CONTABILIDAD</span>
+          </div>
+          <div id="b08-chip-2" class="panel-vidrio b08-pildora b08-pildora--cian">
+            <div id="b08-ref-2" class="reflejo-optico" data-layout-ignore></div>
+            <span class="b08-pildora__num">02</span>
+            <span class="b08-pildora__txt">COMPUTADORAS</span>
+          </div>
+          <div id="b08-chip-3" class="panel-vidrio b08-pildora b08-pildora--oro">
+            <div id="b08-ref-3" class="reflejo-optico" data-layout-ignore></div>
+            <span class="b08-pildora__num">03</span>
+            <span class="b08-pildora__txt">ADUANAS</span>
+          </div>
+          <div id="b08-chip-4" class="panel-vidrio b08-pildora b08-pildora--cian">
+            <div id="b08-ref-4" class="reflejo-optico" data-layout-ignore></div>
+            <span class="b08-pildora__num">04</span>
+            <span class="b08-pildora__txt">LICENCIA</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interfaz editorial persistente -->
+      <div class="regla-lateral"></div>
+      <div class="cinta-crono">
+        <div class="cinta-crono__anio">1988 · NOCTURNA</div>
+        <div class="cinta-crono__rail">
+          <div id="b08-cinta-prog" class="cinta-crono__progreso"></div>
+          <div id="b08-cinta-punto" class="cinta-crono__punto"></div>
+        </div>
+      </div>
+
+      <div class="zona-titular">
+        <div class="titular-editorial">
+          SU <span id="b08-hl" class="hl"><span class="cursiva-editorial">universidad</span></span><br />
+          PAGADA
+        </div>
+      </div>
+
+      <div class="carril-subtitulos" data-layout-ignore><span id="b08-sub" class="carril-subtitulos__texto"></span></div>
+
+      <div id="b08-ficha-baja" class="panel-vidrio">
+        <div>
+          <div id="b08-ficha-top">LA FÁBRICA COMO UNIVERSIDAD</div>
+          <div id="b08-ficha-sub">Clases nocturnas tras el turno</div>
+        </div>
+        <div id="b08-prog-oficios">00 / 04</div>
+      </div>
+
+      <div class="pie-archivo" data-layout-ignore>
+        <span>ARCHIVO · FORMACIÓN NOCTURNA</span>
+        <span>08 / 21 · PREPARACIÓN</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const M = window.MotorCollage;
+      const g = window.gsap;
+      const D = M.datosBeat('beat_08').duracion || 10.5667;
+      const tUniversidad = M.tiempoPalabra('beat_08', 'universidad', 1.54);
+      const tDestruida = M.tiempoPalabra('beat_08', 'destruida', 3.28);
+      const tCorria = M.tiempoPalabra('beat_08', 'corria', 4.88);
+      const tContabilidad = M.tiempoPalabra('beat_08', 'contabilidad', 6.32);
+      const tComputadoras = M.tiempoPalabra('beat_08', 'computadoras', 7.28);
+      const tAduanas = M.tiempoPalabra('beat_08', 'aduanas', 8.48);
+      const tLicencia = M.tiempoPalabra('beat_08', 'licencia', 9.18);
+
+      const tl = g.timeline({ paused: true });
+
+      // Z +1 entry-safe: ningún elemento se encoge en 0..0.5s (escalas iniciales <= 1.0)
+      g.set('#b08-camara', { x: 0, y: 0, scale: 1.0 });
+      g.set('#b08-img', { scale: 0.95, filter: 'blur(0px)', transformOrigin: '48% 42%' });
+      g.set('#b08-luz-lampara', { opacity: 0.34, scale: 0.9, transformOrigin: '50% 50%' });
+      g.set('#b08-luz-crt', { opacity: 0.14, scale: 0.88, transformOrigin: '50% 50%' });
+      g.set('#b08-chip-turno', { opacity: 0, x: -28 });
+      g.set('#b08-foto-uni', { opacity: 0, x: 38, rotation: 2.2, transformOrigin: '50% 50%' });
+      g.set(['#b08-chip-1', '#b08-chip-2', '#b08-chip-3', '#b08-chip-4'], { opacity: 0, x: -38, scale: 0.94, transformOrigin: '0% 50%' });
+      g.set('#b08-ficha-baja', { opacity: 0, y: 24 });
+
+      // Paralaje 2.5D continuo en 3 capas durante todo el beat + cinta cronológica
+      M.paralajeCamara(tl, { fondo: '#b08-fondo', medio: '#b08-medio', frente: '#b08-frente' }, D, {
+        dx: -20,
+        dy: -8,
+        zoom: 0.075,
+        origen: '48% 46%',
+      });
+      M.animarCinta(tl, 8, 21, D);
+
+      // Llegada Z +1 suave de la ilustración nocturna y respiración cálida de la lámpara
+      tl.fromTo('#b08-img', { scale: 0.95 }, { scale: 1.02, duration: 0.65, ease: 'power2.out', immediateRender: false }, 0.02);
+      tl.fromTo('#b08-luz-lampara', { opacity: 0.34, scale: 0.9 }, { opacity: 0.62, scale: 1.0, duration: 2.2, ease: 'sine.inOut', immediateRender: false }, 0.1);
+
+      // En "universidad": tarjeta en vidrio Universidad de Shenzhen + resaltado oro + ficha inferior
+      tl.fromTo(
+        '#b08-foto-uni',
+        { opacity: 0, x: 38, rotation: 2.2 },
+        { opacity: 1, x: 0, rotation: 1.0, duration: 0.38, ease: M.stepEase('power3.out', 0.38, 12), immediateRender: false },
+        tUniversidad - 0.12
+      );
+      M.destelloOptico(tl, '#b08-reflejo-uni', tUniversidad + 0.14, 0.72);
+      M.flotarSuave(tl, '#b08-foto-uni', tUniversidad + 0.32, Math.max(1.8, D - tUniversidad - 0.36), { ampY: 7, ampRot: 0.9, rotBase: 1.0, ciclo: 2.5 });
+      M.resaltar(tl, '#b08-hl', tUniversidad - 0.08, 0.44);
+      tl.fromTo(
+        '#b08-ficha-baja',
+        { opacity: 0, y: 24 },
+        { opacity: 1, y: 0, duration: 0.36, ease: M.stepEase('power3.out', 0.36, 12), immediateRender: false },
+        tUniversidad + 0.24
+      );
+
+      // En "destruida": píldora de contexto TURNO DE NOCHE + pulso cálido en la lámpara
+      tl.fromTo(
+        '#b08-chip-turno',
+        { opacity: 0, x: -28 },
+        { opacity: 1, x: 0, duration: 0.34, ease: M.stepEase('power3.out', 0.34, 12), immediateRender: false },
+        tDestruida - 0.1
+      );
+      tl.fromTo('#b08-luz-lampara', { opacity: 0.62 }, { opacity: 0.44, duration: 0.7, ease: 'sine.inOut', immediateRender: false }, tDestruida);
+
+      // En "corría a clases nocturnas": se enciende fuerte el halo cálido de la lámpara + rack-focus suave
+      tl.fromTo('#b08-luz-lampara', { opacity: 0.44, scale: 1.0 }, { opacity: 0.98, scale: 1.14, duration: 0.58, ease: 'power2.out', immediateRender: false }, tCorria - 0.06);
+      M.rackFocus(tl, '#b08-img', tCorria + 0.08, 0, 2.6, 0.55);
+
+      // Contador determinista seek-safe sincronizado exactamente con cada píldora (00 -> 04)
+      const nodoProg = document.querySelector('#b08-prog-oficios');
+      const relojProg = { t: 0 };
+      const pintarProg = function (ahora) {
+        if (!nodoProg) return;
+        let n = 0;
+        if (ahora >= tContabilidad - 0.08) n = 1;
+        if (ahora >= tComputadoras - 0.08) n = 2;
+        if (ahora >= tAduanas - 0.08) n = 3;
+        if (ahora >= tLicencia - 0.08) n = 4;
+        nodoProg.textContent = '0' + n + ' / 04';
+      };
+      pintarProg(0);
+      tl.fromTo(
+        relojProg,
+        { t: 0 },
+        { t: D, duration: D, ease: 'none', immediateRender: false, onUpdate: function () { pintarProg(relojProg.t); } },
+        0
+      );
+
+      // En las 4 palabras clave: entran en escalera 4 píldoras .panel-vidrio con destello instantáneo y conectores progresivos
+      tl.fromTo(
+        '#b08-chip-1',
+        { opacity: 0, x: -38, scale: 0.94 },
+        { opacity: 1, x: 0, scale: 1.0, duration: 0.3, ease: M.stepEase('back.out(1.45)', 0.3, 12), immediateRender: false },
+        tContabilidad - 0.08
+      );
+      M.destelloOptico(tl, '#b08-ref-1', tContabilidad - 0.02, 0.55);
+
+      M.dibujarTrazo(tl, '#b08-seg-1', tComputadoras - 0.22, 0.24, 90);
+      tl.fromTo(
+        '#b08-chip-2',
+        { opacity: 0, x: -38, scale: 0.94 },
+        { opacity: 1, x: 0, scale: 1.0, duration: 0.3, ease: M.stepEase('back.out(1.45)', 0.3, 12), immediateRender: false },
+        tComputadoras - 0.08
+      );
+      tl.fromTo('#b08-luz-crt', { opacity: 0.14, scale: 0.88 }, { opacity: 0.88, scale: 1.12, duration: 0.45, ease: 'power2.out', immediateRender: false }, tComputadoras - 0.06);
+      M.destelloOptico(tl, '#b08-ref-2', tComputadoras - 0.02, 0.55);
+
+      M.dibujarTrazo(tl, '#b08-seg-2', tAduanas - 0.22, 0.24, 100);
+      tl.fromTo(
+        '#b08-chip-3',
+        { opacity: 0, x: -38, scale: 0.94 },
+        { opacity: 1, x: 0, scale: 1.0, duration: 0.3, ease: M.stepEase('back.out(1.45)', 0.3, 12), immediateRender: false },
+        tAduanas - 0.08
+      );
+      M.destelloOptico(tl, '#b08-ref-3', tAduanas - 0.02, 0.55);
+
+      M.dibujarTrazo(tl, '#b08-seg-3', tLicencia - 0.22, 0.24, 95);
+      tl.fromTo(
+        '#b08-chip-4',
+        { opacity: 0, x: -38, scale: 0.94 },
+        { opacity: 1, x: 0, scale: 1.0, duration: 0.3, ease: M.stepEase('back.out(1.45)', 0.3, 12), immediateRender: false },
+        tLicencia - 0.08
+      );
+      M.destelloOptico(tl, '#b08-ref-4', tLicencia - 0.02, 0.55);
+      M.golpeImpacto(tl, '#b08-camara', tLicencia + 0.08, 5);
+
+      M.montarSubtitulos(tl, '#b08-sub', 'beat_08');
+      window.__timelines = window.__timelines || {};
+      window.__timelines['beat_08'] = tl;
+    })();
+  </script>
+</template>

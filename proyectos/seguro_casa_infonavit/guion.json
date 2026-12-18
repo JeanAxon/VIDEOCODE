@@ -1,0 +1,1073 @@
+{
+  "voz": {
+    "motor": "qwen3tts",
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "velocidadVoz": 1.1
+  },
+  "musica": {
+    "pista": "fondo_casita_v1",
+    "archivo": "libreria/audio/musica/fondo_casita_v1.wav",
+    "loop": true,
+    "volumenDb": -12,
+    "ducking": {
+      "threshold": 0.04,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.4,
+    "fadeOutSeg": 1.2
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "SI MUERES DEBIENDO TU CASA",
+      "texto": "Si mueres debiendo tu casa del Infonavit, la deuda se cancela. Pero solo si alguien la pide.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 2.68
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.88,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.97,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "MUCHOS CREEN LO CONTRARIO",
+      "texto": "Mucha gente cree lo contrario: que la familia hereda la deuda, o peor, que se queda sin casa.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 4.78
+        },
+        {
+          "nombre": "tachon_marcador",
+          "enProgreso": 0.88,
+          "volumenDb": -9,
+          "clase": "letra"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.97,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "UN SEGURO ESCONDIDO",
+      "texto": "Pero todos los créditos del Infonavit traen un seguro por fallecimiento. Se llama Autoseguro por Defunción.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.3,
+          "volumenDb": -10,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 2.58
+        },
+        {
+          "nombre": "sello_goma",
+          "enProgreso": 0.54,
+          "volumenDb": -8,
+          "clase": "sello"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.97,
+          "volumenDb": -9,
+          "clase": "trans",
+          "pan": 0.5
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "NO SE ACTIVA SOLO",
+      "texto": "Y aquí está el problema: no se activa solo. Alguien de tu familia tiene que pedirlo, y muchos no saben cómo.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.25,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 2.08
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.44,
+          "volumenDb": -9,
+          "clase": "metal"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.97,
+          "volumenDb": -9,
+          "clase": "trans",
+          "tonoSt": -2
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "LO QUE VAS A SABER",
+      "texto": "Te digo los pasos, el plazo que no puedes perder, y un segundo botón que casi nadie presiona.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "tictac_reloj",
+          "enProgreso": 0.4,
+          "volumenDb": -11,
+          "clase": "ambiente"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 1.4
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.8,
+          "volumenDb": -11,
+          "clase": "ui"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.97,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "SI NADIE AVISA",
+      "texto": "Si nadie avisa, el crédito sigue en pie. Entonces pueden llegar avisos de cobro, justo cuando la familia está de luto.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "rasgado_ticket",
+          "enProgreso": 0.5,
+          "volumenDb": -9,
+          "clase": "trans"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 4.34
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.72,
+          "volumenDb": -8,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.97,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "AUNQUE ESTÉ ATRASADO",
+      "texto": "Pero escucha esto: el seguro se puede pedir aunque el crédito no estuviera al corriente.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "glitch_error",
+          "enProgreso": 0.2,
+          "volumenDb": -11,
+          "clase": "ui"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 2.08
+        },
+        {
+          "nombre": "cierre_feliz",
+          "enProgreso": 0.85,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.97,
+          "volumenDb": -9,
+          "clase": "trans",
+          "pan": -0.4
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "YA ESTÁ EN TU CRÉDITO",
+      "texto": "Cubre el total de lo que se debe. Es un seguro que ya está en tu crédito: solo falta que tu familia sepa que existe.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 0.64
+        },
+        {
+          "nombre": "odometro_rodar",
+          "enProgreso": 0.24,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "sello_llenado",
+          "enProgreso": 0.45,
+          "volumenDb": -9,
+          "clase": "sello"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.97,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "1. LLAMA A INFONATEL",
+      "texto": "Paso uno: tu familia llama a Infonatel y pide un número de caso por Autoseguro por Defunción.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 1.3
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.38,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "tecla_maquina",
+          "enProgreso": 0.6,
+          "volumenDb": -11,
+          "clase": "ui"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.85,
+          "volumenDb": -11,
+          "clase": "ui"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.97,
+          "volumenDb": -9,
+          "clase": "trans",
+          "tonoSt": 2
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "2. SOLO 5 DÍAS HÁBILES",
+      "texto": "Paso dos: tienen cinco días hábiles para subir los documentos al portal. Si se pasan, el caso se cancela solo.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 1.36
+        },
+        {
+          "nombre": "tictac_reloj",
+          "enProgreso": 0.4,
+          "volumenDb": -11,
+          "clase": "ambiente"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.5,
+          "volumenDb": -11,
+          "clase": "ui"
+        },
+        {
+          "nombre": "tachon_marcador",
+          "enProgreso": 0.88,
+          "volumenDb": -9,
+          "clase": "letra"
+        },
+        {
+          "nombre": "rasgado_ticket",
+          "enProgreso": 0.97,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "LOS CUATRO DOCUMENTOS",
+      "texto": "Necesitan cuatro documentos: acta de defunción, identificación de quien falleció, y la identificación y acta de nacimiento de quien hace el trámite.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 0.66
+        },
+        {
+          "nombre": "pagina_voltea",
+          "enProgreso": 0.3,
+          "volumenDb": -10,
+          "clase": "papel"
+        },
+        {
+          "nombre": "sello_goma",
+          "enProgreso": 0.5,
+          "volumenDb": -8,
+          "clase": "sello"
+        },
+        {
+          "nombre": "pagina_voltea",
+          "enProgreso": 0.7,
+          "volumenDb": -10,
+          "clase": "papel"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.97,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "3. ACUDE A TU CITA",
+      "texto": "Paso tres: van a su cita en el Centro de Servicio Infonavit con los documentos originales y copias.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 1.74
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.38,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "puerta_boveda",
+          "enProgreso": 0.6,
+          "volumenDb": -10,
+          "clase": "metal"
+        },
+        {
+          "nombre": "sello_goma",
+          "enProgreso": 0.82,
+          "volumenDb": -8,
+          "clase": "sello"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.97,
+          "volumenDb": -9,
+          "clase": "trans",
+          "pan": 0.4
+        }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "4. CANCELA LA HIPOTECA",
+      "texto": "Paso cuatro: cuando el seguro libera la deuda, piden cancelar la hipoteca, para que la casa quede limpia.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "llave_abrir",
+          "enProgreso": 0.3,
+          "volumenDb": -9,
+          "clase": "metal"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 3.58
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.6,
+          "volumenDb": -9,
+          "clase": "metal"
+        },
+        {
+          "nombre": "confeti_pop",
+          "enProgreso": 0.88,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.97,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "¿CRÉDITO DE PAREJA?",
+      "texto": "Un detalle importante: si el crédito era de pareja, solo se liquida la parte de quien falleció.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.2,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 2.54
+        },
+        {
+          "nombre": "rasgado_ticket",
+          "enProgreso": 0.56,
+          "volumenDb": -9,
+          "clase": "trans"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.8,
+          "volumenDb": -8,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.97,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "¿Y SI ES DE BANCO?",
+      "texto": "Si tu crédito es de un banco, cambia: el seguro tiene otras reglas y un plazo para avisar. Pide tu póliza y léela hoy.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 1.42
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.26,
+          "volumenDb": -9,
+          "clase": "metal"
+        },
+        {
+          "nombre": "tictac_reloj",
+          "enProgreso": 0.5,
+          "volumenDb": -11,
+          "clase": "ambiente"
+        },
+        {
+          "nombre": "pagina_voltea",
+          "enProgreso": 0.7,
+          "volumenDb": -10,
+          "clase": "papel"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.88,
+          "volumenDb": -11,
+          "clase": "ui"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.97,
+          "volumenDb": -9,
+          "clase": "trans",
+          "pan": -0.5
+        }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "LA CASA SÍ SE HEREDA",
+      "texto": "Y la casa, ¿de quién es? Lo que se hereda es la casa, no la deuda.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "llave_abrir",
+          "enProgreso": 0.35,
+          "volumenDb": -9,
+          "clase": "metal"
+        },
+        {
+          "nombre": "tachon_marcador",
+          "enProgreso": 0.78,
+          "volumenDb": -9,
+          "clase": "letra"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 4.06
+        },
+        {
+          "nombre": "succion_vacio",
+          "enProgreso": 0.86,
+          "volumenDb": -9,
+          "clase": "metal"
+        },
+        {
+          "nombre": "cierre_feliz",
+          "enProgreso": 0.92,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.97,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "titularSugerido": "DEJA UN TESTAMENTO",
+      "texto": "Pero para que la casa pase a tus herederos con menos trámites, ayuda dejar un testamento.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "pagina_voltea",
+          "enProgreso": 0.3,
+          "volumenDb": -10,
+          "clase": "papel"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 4.36
+        },
+        {
+          "nombre": "sello_goma",
+          "enProgreso": 0.78,
+          "volumenDb": -8,
+          "clase": "sello"
+        },
+        {
+          "nombre": "tecla_maquina",
+          "enProgreso": 0.9,
+          "volumenDb": -11,
+          "clase": "ui"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.97,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_18",
+      "titularSugerido": "EL SEGUNDO BOTÓN",
+      "texto": "Ahora sí, el segundo botón: tu Afore, el ahorro de todos los años que cotizaste.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.2,
+          "volumenDb": -10,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 1.93
+        },
+        {
+          "nombre": "moneda_cae",
+          "enProgreso": 0.6,
+          "volumenDb": -10,
+          "clase": "ui",
+          "pan": 0.3
+        },
+        {
+          "nombre": "moneda_cae",
+          "enProgreso": 0.75,
+          "volumenDb": -10,
+          "clase": "ui",
+          "pan": -0.3
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.97,
+          "volumenDb": -9,
+          "clase": "trans",
+          "pan": 0.5
+        }
+      ]
+    },
+    {
+      "id": "beat_19",
+      "titularSugerido": "MÁS DEL 90 %",
+      "texto": "Más del noventa por ciento de los trabajadores no ha designado beneficiarios en su Afore.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "solari_flip",
+          "enProgreso": 0.25,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 0.62
+        },
+        {
+          "nombre": "odometro_rodar",
+          "enProgreso": 0.4,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.7,
+          "volumenDb": -8,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.97,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_20",
+      "titularSugerido": "DECIDE LA LEY",
+      "texto": "Entonces, si no lo haces tú, decide la ley, y tu familia tiene que pasar primero por el IMSS o el ISSSTE.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 2.76
+        },
+        {
+          "nombre": "sello_goma",
+          "enProgreso": 0.38,
+          "volumenDb": -8,
+          "clase": "sello"
+        },
+        {
+          "nombre": "tictac_reloj",
+          "enProgreso": 0.6,
+          "volumenDb": -11,
+          "clase": "ambiente"
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.75,
+          "volumenDb": -9,
+          "clase": "metal"
+        },
+        {
+          "nombre": "rasgado_ticket",
+          "enProgreso": 0.97,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_21",
+      "titularSugerido": "REGÍSTRALOS GRATIS",
+      "texto": "Registrar beneficiarios es gratis, y se hace desde la app AforeMóvil en unos minutos.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 1.28
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.5,
+          "volumenDb": -11,
+          "clase": "ui"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.65,
+          "volumenDb": -11,
+          "clase": "ui"
+        },
+        {
+          "nombre": "cierre_feliz",
+          "enProgreso": 0.88,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.97,
+          "volumenDb": -9,
+          "clase": "trans",
+          "tonoSt": 2
+        }
+      ]
+    },
+    {
+      "id": "beat_22",
+      "titularSugerido": "¿NO SABES TU AFORE?",
+      "texto": "Pero ¿y si no sabes en cuál Afore estás? Llama a SARTEL, sin costo, con tu CURP en la mano.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.3,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 2.98
+        },
+        {
+          "nombre": "tecla_maquina",
+          "enProgreso": 0.7,
+          "volumenDb": -11,
+          "clase": "ui"
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.88,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.97,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_23",
+      "titularSugerido": "LA HOJA PARA TU FAMILIA",
+      "texto": "Ahora haz esto: en una hoja escribe tu número de seguridad social, tu crédito Infonavit, tu Afore y estos dos teléfonos. Y guárdala donde tu familia la encuentre.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.4,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 1.72
+        },
+        {
+          "nombre": "tecla_maquina",
+          "enProgreso": 0.5,
+          "volumenDb": -11,
+          "clase": "ui"
+        },
+        {
+          "nombre": "sello_goma",
+          "enProgreso": 0.82,
+          "volumenDb": -8,
+          "clase": "sello"
+        }
+      ]
+    },
+    {
+      "id": "beat_24",
+      "titularSugerido": "INFORMACIÓN GENERAL",
+      "texto": "Confirma los requisitos vigentes con el Infonavit: esto es información general, no asesoría legal.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -8,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -8,
+          "clase": "bomba",
+          "enSeg": 0.05
+        },
+        {
+          "nombre": "sello_goma",
+          "enProgreso": 0.7,
+          "volumenDb": -9,
+          "clase": "sello"
+        }
+      ]
+    },
+    {
+      "id": "beat_25",
+      "titularSugerido": "FELICIDADES",
+      "texto": "Felicidades: ya sabes lo que tu familia necesitaría saber. Y ya puedes mandárselo a quien lleve los papeles de tu casa.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.48,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "volumenDb": -7,
+          "clase": "bomba",
+          "enSeg": 0.05
+        },
+        {
+          "nombre": "confeti_pop",
+          "enProgreso": 0.12,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "cierre_feliz",
+          "enProgreso": 0.8,
+          "volumenDb": -9,
+          "clase": "ui"
+        }
+      ]
+    }
+  ]
+}

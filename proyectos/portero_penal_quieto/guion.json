@@ -1,0 +1,289 @@
+{
+  "perfil": "stupy_doo",
+  "voz": {
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "velocidadVoz": 1.1,
+    "sintetizarPorFrase": true
+  },
+  "musica": {
+    "archivo": "libreria/audio/musica/stupy_doo_audio_1_original.wav",
+    "loop": true,
+    "volumenDb": -8,
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    }
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "texto": "Si un portero no moviera un solo músculo en un penal, atajaría más del doble, pero nadie se atreve.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "banco_cc0/boom_profundo_01.wav", "enSeg": 0.01, "volumenDb": -5 },
+        { "nombre": "whoosh_entrada.wav", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "bomba_riser_hit.wav", "enProgreso": 0.54, "volumenDb": -5 },
+        { "nombre": "impacto_suave.wav", "enProgreso": 0.72, "volumenDb": -7 },
+        { "nombre": "whoosh_corto.wav", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "texto": "De cada cien penales, el arquero se lanza a un lado en noventa y cuatro. Y no es por valentía: la física lo acorrala.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        { "nombre": "pop_titulo.wav", "enSeg": 0.03, "volumenDb": -8 },
+        { "nombre": "odometro_rodar.wav", "enProgreso": 0.18, "volumenDb": -8 },
+        { "nombre": "banco_cc0/whoosh_aire_01.wav", "enProgreso": 0.44, "volumenDb": -8 },
+        { "nombre": "alerta_ping.wav", "enProgreso": 0.84, "volumenDb": -7 },
+        { "nombre": "escoba_barrido.wav", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "texto": "Ponte bajo la portería y mira al tirador. ¿De verdad un humano puede ver el disparo y alcanzar el poste?",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        { "nombre": "banco_cc0/whoosh_corto_01.wav", "enSeg": 0.04, "volumenDb": -8 },
+        { "nombre": "latido_grave.wav", "enProgreso": 0.28, "volumenDb": -7 },
+        { "nombre": "tictac_reloj.wav", "enProgreso": 0.56, "volumenDb": -9 },
+        { "nombre": "banco_cc0/click_suave_01.wav", "enProgreso": 0.80, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "texto": "El punto penal está a once metros y un tiro profesional supera cien kilómetros por hora. El balón llega en menos de cuatro décimas.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        { "nombre": "banco_cc0/whoosh_rapido_01.wav", "enSeg": 0.03, "volumenDb": -7 },
+        { "nombre": "tictac_reloj.wav", "enProgreso": 0.16, "volumenDb": -8 },
+        { "nombre": "banco_cc0/boom_profundo_01.wav", "enProgreso": 0.72, "volumenDb": -5 },
+        { "nombre": "sello_llenado.wav", "enProgreso": 0.78, "volumenDb": -7 },
+        { "nombre": "banco_cc0/whoosh_corto_01.wav", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "texto": "Pero tu cerebro tarda dos décimas solo en procesar hacia dónde salió la pelota. Cuando tus piernas despegan, el balón ya infló la red.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        { "nombre": "glitch_error.wav", "enSeg": 0.04, "volumenDb": -8 },
+        { "nombre": "latido_grave.wav", "enProgreso": 0.19, "volumenDb": -7 },
+        { "nombre": "disco_drop.wav", "enProgreso": 0.76, "volumenDb": -6 },
+        { "nombre": "impacto_suave.wav", "enProgreso": 0.83, "volumenDb": -7 },
+        { "nombre": "succion_vacio.wav", "enProgreso": 0.96, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "texto": "Entonces, ¿cómo logran los porteros tapar balones imposibles cada semana? No reaccionan al vuelo: adivinan antes del impacto.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        { "nombre": "banco_cc0/obturador_01.wav", "enSeg": 0.04, "volumenDb": -7 },
+        { "nombre": "banco_cc0/ui_abrir_01.wav", "enProgreso": 0.38, "volumenDb": -8 },
+        { "nombre": "pop_titulo.wav", "enProgreso": 0.68, "volumenDb": -7 },
+        { "nombre": "banco_cc0/whoosh_aire_02.wav", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "texto": "Mientras el tirador corre, el arquero lee tres pistas biomecánicas en milisegundos. Mira el pie de apoyo, la cadera y el ángulo del hombro.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        { "nombre": "banco_cc0/pop_entrada_01.wav", "enSeg": 0.04, "volumenDb": -8 },
+        { "nombre": "banco_cc0/tick_cuenta_01.wav", "enProgreso": 0.56, "volumenDb": -7 },
+        { "nombre": "banco_cc0/ui_activar_01.wav", "enProgreso": 0.68, "volumenDb": -7 },
+        { "nombre": "banco_cc0/ui_confirmar_01.wav", "enProgreso": 0.84, "volumenDb": -7 },
+        { "nombre": "whoosh_corto.wav", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "texto": "Pero si el tirador finta con la cadera, el portero queda vendido. Y aquí viene el dato que ningún entrenador quiere admitir.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        { "nombre": "banco_cc0/whoosh_aire_01.wav", "enSeg": 0.03, "volumenDb": -8 },
+        { "nombre": "encaje_pvc.wav", "enProgreso": 0.18, "volumenDb": -8 },
+        { "nombre": "glitch_error.wav", "enProgreso": 0.48, "volumenDb": -7 },
+        { "nombre": "puerta_golpe_cara.wav", "enProgreso": 0.54, "volumenDb": -7 },
+        { "nombre": "pagina_voltea.wav", "enProgreso": 0.96, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "texto": "En dos mil siete, el psicólogo Michael Bar-Eli analizó doscientos ochenta y seis penales de élite. Anotó a dónde fue el balón y el salto.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        { "nombre": "barrido_papel.wav", "enSeg": 0.04, "volumenDb": -8 },
+        { "nombre": "odometro_rodar.wav", "enProgreso": 0.34, "volumenDb": -8 },
+        { "nombre": "tecla_maquina.wav", "enProgreso": 0.62, "volumenDb": -8 },
+        { "nombre": "sello_goma.wav", "enProgreso": 0.84, "volumenDb": -7 }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "texto": "El resultado rompió el mito de que todos buscan las esquinas. Un tercio fue a cada lado y casi otro tercio al centro.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        { "nombre": "banco_cc0/pop_01.wav", "enSeg": 0.04, "volumenDb": -8 },
+        { "nombre": "banco_cc0/pop_entrada_01.wav", "enProgreso": 0.44, "volumenDb": -8 },
+        { "nombre": "banco_cc0/tick_01.wav", "enProgreso": 0.66, "volumenDb": -8 },
+        { "nombre": "click_ui.wav", "enProgreso": 0.84, "volumenDb": -7 },
+        { "nombre": "escoba_barrido.wav", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "texto": "Pero los porteros dejaron esa zona central vacía casi todo el tiempo. Apenas se quedaron quietos dieciocho veces en toda la muestra.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        { "nombre": "succion_boveda.wav", "enSeg": 0.04, "volumenDb": -8 },
+        { "nombre": "tachon_marcador.wav", "enProgreso": 0.36, "volumenDb": -7 },
+        { "nombre": "sello_goma.wav", "enProgreso": 0.68, "volumenDb": -6 },
+        { "nombre": "alerta_ping.wav", "enProgreso": 0.82, "volumenDb": -7 },
+        { "nombre": "whoosh_entrada.wav", "enProgreso": 0.96, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "texto": "En esas dieciocho veces atajaron uno de cada tres, contra uno de cada siete lanzándose. Entonces, ¿por qué siguen eligiendo la peor opción?",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        { "nombre": "banco_cc0/tick_cuenta_01.wav", "enSeg": 0.03, "volumenDb": -8 },
+        { "nombre": "bomba_riser_hit.wav", "enProgreso": 0.18, "volumenDb": -5 },
+        { "nombre": "banco_cc0/remate_exito_01.wav", "enProgreso": 0.25, "volumenDb": -6 },
+        { "nombre": "banco_cc0/brillo_cristal_01.wav", "enProgreso": 0.54, "volumenDb": -8 },
+        { "nombre": "glitch_error.wav", "enProgreso": 0.84, "volumenDb": -8 },
+        { "nombre": "banco_cc0/whoosh_corto_01.wav", "enProgreso": 0.96, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "texto": "Bar-Eli lo llamó sesgo de acción tras entrevistar a treinta y dos porteros. Si te meten gol volando cumples, pero parado parece que no hiciste nada.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        { "nombre": "banco_cc0/ui_abrir_01.wav", "enSeg": 0.03, "volumenDb": -8 },
+        { "nombre": "tecla_maquina.wav", "enProgreso": 0.14, "volumenDb": -8 },
+        { "nombre": "confeti_pop.wav", "enProgreso": 0.56, "volumenDb": -7 },
+        { "nombre": "latido_grave.wav", "enProgreso": 0.78, "volumenDb": -7 },
+        { "nombre": "banco_cc0/impacto_madera_01.wav", "enProgreso": 0.84, "volumenDb": -7 },
+        { "nombre": "barrido_papel.wav", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "texto": "El gol vale lo mismo, pero la culpa pública duele el doble. Y justo cuando crees que todos son irracionales, aparece un giro brutal.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        { "nombre": "clank_metal.wav", "enSeg": 0.03, "volumenDb": -8 },
+        { "nombre": "banco_cc0/boom_profundo_01.wav", "enProgreso": 0.20, "volumenDb": -6 },
+        { "nombre": "latido_grave.wav", "enProgreso": 0.62, "volumenDb": -7 },
+        { "nombre": "banco_cc0/interruptor_01.wav", "enProgreso": 0.82, "volumenDb": -7 },
+        { "nombre": "alerta_ping.wav", "enProgreso": 0.88, "volumenDb": -7 },
+        { "nombre": "pagina_voltea.wav", "enProgreso": 0.96, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "texto": "En dos mil nueve, el sociólogo Roger Berger revisó más de mil penales de la Bundesliga. Descubrió que el penal es un juego de dos.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        { "nombre": "odometro_rodar.wav", "enSeg": 0.04, "volumenDb": -8 },
+        { "nombre": "solari_flip.wav", "enProgreso": 0.16, "volumenDb": -7 },
+        { "nombre": "banco_cc0/whoosh_rapido_01.wav", "enProgreso": 0.52, "volumenDb": -8 },
+        { "nombre": "cimientos_subir.wav", "enProgreso": 0.74, "volumenDb": -7 },
+        { "nombre": "banco_cc0/remate_gong_01.wav", "enProgreso": 0.81, "volumenDb": -6 },
+        { "nombre": "whoosh_corto.wav", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "texto": "Si los arqueros se quedaran siempre al centro, los tiradores dejarían de patear ahí. Entonces esa ventaja moriría y las esquinas serían indefendibles.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        { "nombre": "llave_abrir.wav", "enSeg": 0.03, "volumenDb": -8 },
+        { "nombre": "puerta_boveda.wav", "enProgreso": 0.12, "volumenDb": -7 },
+        { "nombre": "banco_cc0/whoosh_aire_02.wav", "enProgreso": 0.48, "volumenDb": -8 },
+        { "nombre": "clank_metal.wav", "enProgreso": 0.55, "volumenDb": -7 },
+        { "nombre": "disco_drop.wav", "enProgreso": 0.82, "volumenDb": -6 },
+        { "nombre": "glitch_error.wav", "enProgreso": 0.90, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "texto": "Por eso los mejores mezclan lectura corporal, saltos y pausas al centro. Pero espera, porque tú caes en esta misma trampa todos los días.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        { "nombre": "solari_flip.wav", "enSeg": 0.03, "volumenDb": -8 },
+        { "nombre": "banco_cc0/tick_01.wav", "enProgreso": 0.15, "volumenDb": -8 },
+        { "nombre": "banco_cc0/ui_activar_01.wav", "enProgreso": 0.28, "volumenDb": -7 },
+        { "nombre": "banco_cc0/ui_confirmar_01.wav", "enProgreso": 0.68, "volumenDb": -7 },
+        { "nombre": "bomba_riser_hit.wav", "enProgreso": 0.80, "volumenDb": -6 },
+        { "nombre": "whoosh_entrada.wav", "enProgreso": 0.96, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_18",
+      "texto": "Lo haces al picar diez veces el botón del elevador o al cambiar de fila en el súper. Moverte te da la ilusión de controlar el resultado.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        { "nombre": "click_ui.wav", "enSeg": 0.05, "volumenDb": -8 },
+        { "nombre": "banco_cc0/click_suave_01.wav", "enProgreso": 0.14, "volumenDb": -8 },
+        { "nombre": "banco_cc0/interruptor_01.wav", "enProgreso": 0.22, "volumenDb": -8 },
+        { "nombre": "escoba_barrido.wav", "enProgreso": 0.62, "volumenDb": -8 },
+        { "nombre": "alerta_ping.wav", "enProgreso": 0.82, "volumenDb": -8 },
+        { "nombre": "puerta_metal_abrir.wav", "enProgreso": 0.96, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_19",
+      "texto": "Aunque las probabilidades jueguen en tu contra, esperar se siente como rendirte. Pero muchas veces quedarte quieto es la jugada que más ataja.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        { "nombre": "whoosh_corto.wav", "enSeg": 0.04, "volumenDb": -8 },
+        { "nombre": "impacto_suave.wav", "enProgreso": 0.48, "volumenDb": -7 },
+        { "nombre": "banco_cc0/remate_exito_01.wav", "enProgreso": 0.76, "volumenDb": -6 },
+        { "nombre": "banco_cc0/whoosh_aire_01.wav", "enProgreso": 0.96, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_20",
+      "texto": "Felicidades, ya puedes ver cada penal como un duelo de física y teoría de juegos. La próxima vez sabrás si el portero leyó la cadera o cayó en la trampa.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.30,
+      "sfx": [
+        { "nombre": "banco_cc0/brillo_cristal_01.wav", "enSeg": 0.05, "volumenDb": -8 },
+        { "nombre": "sello_llenado.wav", "enProgreso": 0.44, "volumenDb": -7 },
+        { "nombre": "cierre_feliz.wav", "enProgreso": 0.76, "volumenDb": -6 },
+        { "nombre": "banco_cc0/ui_cerrar_01.wav", "enProgreso": 0.94, "volumenDb": -9 }
+      ]
+    }
+  ]
+}

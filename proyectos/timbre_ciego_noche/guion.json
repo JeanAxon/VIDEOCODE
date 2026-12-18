@@ -1,0 +1,771 @@
+{
+  "voz": {
+    "motor": "qwen3tts",
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal"
+  },
+  "musica": {
+    "archivo": null,
+    "loop": true,
+    "volumenDb": -10,
+    "fadeInSeg": 0.4,
+    "fadeOutSeg": 1.2,
+    "ducking": {
+      "threshold": 0.05,
+      "ratio": 2.5,
+      "attack": 25,
+      "release": 240
+    }
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "texto": "Pega una cajita al timbre y la ves al celular, pero de noche se queda ciega.",
+      "pausaPreSeg": 0.03,
+      "pausaPostSeg": 0.36,
+      "duracionMinSeg": 2.4,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.25,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.5,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "glitch_error",
+          "enProgreso": 0.78,
+          "volumenDb": -8
+        },
+        "whoosh_small"
+      ]
+    },
+    {
+      "id": "beat_02",
+      "texto": "Ese puntito rojo no decora nada. Son dos lámparas diminutas que se encienden solas al anochecer.",
+      "pausaPreSeg": 0.03,
+      "pausaPostSeg": 0.36,
+      "duracionMinSeg": 2.4,
+      "sfx": [
+        {
+          "nombre": "click_ui",
+          "enSeg": 0.04,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "pop_titulo",
+          "enProgreso": 0.35,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.7,
+          "volumenDb": -9
+        },
+        "pop_small"
+      ]
+    },
+    {
+      "id": "beat_03",
+      "texto": "No alumbran como un foco, emiten luz invisible para tus ojos, pero el chip la aprovecha.",
+      "pausaPreSeg": 0.03,
+      "pausaPostSeg": 0.36,
+      "duracionMinSeg": 2.4,
+      "sfx": [
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 0.04,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.35,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.65,
+          "volumenDb": -8
+        },
+        "soft_click"
+      ]
+    },
+    {
+      "id": "beat_04",
+      "texto": "Por eso la imagen nocturna sale en grises. El sensor cuenta luz y no colores, y dibuja sombras limpias.",
+      "pausaPreSeg": 0.03,
+      "pausaPostSeg": 0.36,
+      "duracionMinSeg": 2.4,
+      "sfx": [
+        {
+          "nombre": "click_ui",
+          "enSeg": 0.04,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "sello_goma",
+          "enProgreso": 0.4,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "pop_titulo",
+          "enProgreso": 0.75,
+          "volumenDb": -9
+        },
+        "whoosh_small"
+      ]
+    },
+    {
+      "id": "beat_05",
+      "texto": "Pero de día pasa lo contrario. Un filtro ámbar bloquea esa luz para que el pasto no salga rosado.",
+      "pausaPreSeg": 0.03,
+      "pausaPostSeg": 0.36,
+      "duracionMinSeg": 2.4,
+      "sfx": [
+        {
+          "nombre": "whoosh_entrada",
+          "enSeg": 0.04,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "encaje_pvc",
+          "enProgreso": 0.35,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.7,
+          "volumenDb": -9
+        },
+        "soft_click"
+      ]
+    },
+    {
+      "id": "beat_06",
+      "texto": "Al oscurecer, un pequeño motor corre el filtro y ese click es la cajita cambiando de modo.",
+      "pausaPreSeg": 0.03,
+      "pausaPostSeg": 0.36,
+      "duracionMinSeg": 2.4,
+      "sfx": [
+        {
+          "nombre": "click_ui",
+          "enSeg": 0.05,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "encaje_pvc",
+          "enProgreso": 0.4,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.75,
+          "volumenDb": -6
+        },
+        "pop_small"
+      ]
+    },
+    {
+      "id": "beat_07",
+      "texto": "Pero si la pones tras una ventana, el vidrio devuelve los rayos y aparece una mancha lechosa.",
+      "pausaPreSeg": 0.03,
+      "pausaPostSeg": 0.36,
+      "duracionMinSeg": 2.4,
+      "sfx": [
+        {
+          "nombre": "glitch_error",
+          "enSeg": 0.04,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.45,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.75,
+          "volumenDb": -9
+        },
+        "whoosh_small"
+      ]
+    },
+    {
+      "id": "beat_08",
+      "texto": "Pégala afuera e inclínala abajo. El ángulo ancho recorta lo que tienes a los pies.",
+      "pausaPreSeg": 0.03,
+      "pausaPostSeg": 0.36,
+      "duracionMinSeg": 2.4,
+      "sfx": [
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 0.04,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "encaje_pvc",
+          "enProgreso": 0.45,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.75,
+          "volumenDb": -9
+        },
+        "soft_click"
+      ]
+    },
+    {
+      "id": "beat_09",
+      "texto": "Ahora el aviso: la app no reconoce ladrones, solo compara manchas claras y oscuras y avisa al cambiar.",
+      "pausaPreSeg": 0.03,
+      "pausaPostSeg": 0.36,
+      "duracionMinSeg": 2.4,
+      "sfx": [
+        {
+          "nombre": "alerta_ping",
+          "enSeg": 0.05,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.35,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "pop_titulo",
+          "enProgreso": 0.7,
+          "volumenDb": -8
+        },
+        "pop_small"
+      ]
+    },
+    {
+      "id": "beat_10",
+      "texto": "Cada cambio mueve una alerta. Así nace la detección por movimiento, sin conocer nombres.",
+      "pausaPreSeg": 0.03,
+      "pausaPostSeg": 0.36,
+      "duracionMinSeg": 2.4,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.45,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.75,
+          "volumenDb": -9
+        },
+        "whoosh_small"
+      ]
+    },
+    {
+      "id": "beat_11",
+      "texto": "Pero una rama con viento también cambia manchas. Dibuja una caja en el camino e ignora la calle.",
+      "pausaPreSeg": 0.03,
+      "pausaPostSeg": 0.36,
+      "duracionMinSeg": 2.4,
+      "sfx": [
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 0.04,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "sello_goma",
+          "enProgreso": 0.4,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.75,
+          "volumenDb": -9
+        },
+        "soft_click"
+      ]
+    },
+    {
+      "id": "beat_12",
+      "texto": "Aun así, lluvia y arañas tocan la alarma, pero puedes bajar la sensibilidad o pedir una segunda señal.",
+      "pausaPreSeg": 0.03,
+      "pausaPostSeg": 0.36,
+      "duracionMinSeg": 2.4,
+      "sfx": [
+        {
+          "nombre": "alerta_ping",
+          "enSeg": 0.04,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.4,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.75,
+          "volumenDb": -9
+        },
+        "pop_small"
+      ]
+    },
+    {
+      "id": "beat_13",
+      "texto": "La cajita necesita energía. El timbre clásico le da corriente por dos cables, aunque no estés.",
+      "pausaPreSeg": 0.03,
+      "pausaPostSeg": 0.36,
+      "duracionMinSeg": 2.4,
+      "sfx": [
+        {
+          "nombre": "encaje_pvc",
+          "enSeg": 0.04,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.45,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.75,
+          "volumenDb": -8
+        },
+        "whoosh_small"
+      ]
+    },
+    {
+      "id": "beat_14",
+      "texto": "Pero un transformador viejo cae al encender lámparas y la imagen parpadea y se reinicia.",
+      "pausaPreSeg": 0.03,
+      "pausaPostSeg": 0.36,
+      "duracionMinSeg": 2.4,
+      "sfx": [
+        {
+          "nombre": "glitch_error",
+          "enSeg": 0.04,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.4,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.75,
+          "volumenDb": -8
+        },
+        "soft_click"
+      ]
+    },
+    {
+      "id": "beat_15",
+      "texto": "Si es inalámbrica, vigila la batería en invierno porque el frío se la come antes de avisar.",
+      "pausaPreSeg": 0.03,
+      "pausaPostSeg": 0.36,
+      "duracionMinSeg": 2.4,
+      "sfx": [
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 0.04,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.5,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.8,
+          "volumenDb": -9
+        },
+        "pop_small"
+      ]
+    },
+    {
+      "id": "beat_16",
+      "texto": "Pero la imagen en vivo no basta. Sin grabación, un golpe desaparece al cerrar la app.",
+      "pausaPreSeg": 0.03,
+      "pausaPostSeg": 0.36,
+      "duracionMinSeg": 2.4,
+      "sfx": [
+        {
+          "nombre": "click_ui",
+          "enSeg": 0.04,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "glitch_error",
+          "enProgreso": 0.45,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.75,
+          "volumenDb": -9
+        },
+        "whoosh_small"
+      ]
+    },
+    {
+      "id": "beat_17",
+      "texto": "Con una tarjeta guarda clips aunque falle el wifi, pero la nube necesita red cuando vuelve.",
+      "pausaPreSeg": 0.03,
+      "pausaPostSeg": 0.36,
+      "duracionMinSeg": 2.4,
+      "sfx": [
+        {
+          "nombre": "encaje_pvc",
+          "enSeg": 0.04,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.35,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.6,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "pop_titulo",
+          "enProgreso": 0.85,
+          "volumenDb": -9
+        },
+        "soft_click"
+      ]
+    },
+    {
+      "id": "beat_18",
+      "texto": "Antes de fijarla, enmascara la ventana del vecino y cubre cualquier rincón privado que atrape el ángulo.",
+      "pausaPreSeg": 0.03,
+      "pausaPostSeg": 0.36,
+      "duracionMinSeg": 2.4,
+      "sfx": [
+        {
+          "nombre": "sello_goma",
+          "enSeg": 0.04,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.35,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.6,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.85,
+          "volumenDb": -9
+        },
+        "pop_small"
+      ]
+    },
+    {
+      "id": "beat_19",
+      "texto": "El micrófono oye más de lo que imaginas. Un poco de espuma recorta el viento y mejora el audio.",
+      "pausaPreSeg": 0.03,
+      "pausaPostSeg": 0.36,
+      "duracionMinSeg": 2.4,
+      "sfx": [
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 0.04,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.3,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "pop_titulo",
+          "enProgreso": 0.55,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.82,
+          "volumenDb": -9
+        },
+        "whoosh_small"
+      ]
+    },
+    {
+      "id": "beat_20",
+      "texto": "Si tu timbre tiene campana vieja, hace falta un puente, y sin adaptador el martillo no golpea.",
+      "pausaPreSeg": 0.03,
+      "pausaPostSeg": 0.36,
+      "duracionMinSeg": 2.4,
+      "sfx": [
+        {
+          "nombre": "encaje_pvc",
+          "enSeg": 0.04,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.3,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.55,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "pop_titulo",
+          "enProgreso": 0.82,
+          "volumenDb": -9
+        },
+        "soft_click"
+      ]
+    },
+    {
+      "id": "beat_21",
+      "texto": "Atornilla en soporte firme y no en placa delgada. Si vibra, cada paso sale borroso.",
+      "pausaPreSeg": 0.03,
+      "pausaPostSeg": 0.36,
+      "duracionMinSeg": 2.4,
+      "sfx": [
+        {
+          "nombre": "apriete_tuerca",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.28,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "apriete_tuerca",
+          "enProgreso": 0.5,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "glitch_error",
+          "enProgreso": 0.75,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.9,
+          "volumenDb": -9
+        },
+        "pop_small"
+      ]
+    },
+    {
+      "id": "beat_22",
+      "texto": "Limpia el cristal. Una telaraña mínima se enciende como halo blanco con los infrarrojos.",
+      "pausaPreSeg": 0.03,
+      "pausaPostSeg": 0.36,
+      "duracionMinSeg": 2.4,
+      "sfx": [
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 0.04,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.25,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "pop_titulo",
+          "enProgreso": 0.5,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.75,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.9,
+          "volumenDb": -9
+        },
+        "whoosh_small"
+      ]
+    },
+    {
+      "id": "beat_23",
+      "texto": "Prueba al atardecer: alguien se acerca, se detiene y vuelve, mira si la cara se distingue bien.",
+      "pausaPreSeg": 0.03,
+      "pausaPostSeg": 0.36,
+      "duracionMinSeg": 2.4,
+      "sfx": [
+        {
+          "nombre": "click_ui",
+          "enSeg": 0.04,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.25,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.45,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "pop_titulo",
+          "enProgreso": 0.65,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.85,
+          "volumenDb": -8
+        },
+        "soft_click"
+      ]
+    },
+    {
+      "id": "beat_24",
+      "texto": "Entonces con lente al escalón, lámparas listas y filtro cambiando, ya tienes la base.",
+      "pausaPreSeg": 0.03,
+      "pausaPostSeg": 0.36,
+      "duracionMinSeg": 2.4,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.25,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.5,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "sello_goma",
+          "enProgreso": 0.75,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.9,
+          "volumenDb": -9
+        },
+        "pop_small"
+      ]
+    },
+    {
+      "id": "beat_25",
+      "texto": "Y con tarjeta grabando, energía estable y timbre avisando, ya puedes vigilar sin depender de la suerte.",
+      "pausaPreSeg": 0.03,
+      "pausaPostSeg": 0.36,
+      "duracionMinSeg": 2.4,
+      "sfx": [
+        {
+          "nombre": "cierre_feliz",
+          "enSeg": 0.04,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "pop_titulo",
+          "enProgreso": 0.3,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.55,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.8,
+          "volumenDb": -9
+        },
+        "whoosh_small"
+      ]
+    },
+    {
+      "id": "beat_26",
+      "texto": "El mismo truco sirve en garaje, buzón o patio, cambia el objeto, ilumina, decide y guarda.",
+      "pausaPreSeg": 0.03,
+      "pausaPostSeg": 0.36,
+      "duracionMinSeg": 2.4,
+      "sfx": [
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 0.04,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.35,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "pop_titulo",
+          "enProgreso": 0.65,
+          "volumenDb": -8
+        },
+        "soft_click"
+      ]
+    },
+    {
+      "id": "beat_27",
+      "texto": "Felicidades, construiste un ojo que ve de noche. Cuando veas ese puntito rojo, ya sabrás qué hace.",
+      "pausaPreSeg": 0.03,
+      "pausaPostSeg": 0.36,
+      "duracionMinSeg": 2.4,
+      "sfx": [
+        {
+          "nombre": "cierre_feliz",
+          "enSeg": 0.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "pop_titulo",
+          "enProgreso": 0.35,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.7,
+          "volumenDb": -9
+        },
+        "pop_small"
+      ]
+    }
+  ]
+}

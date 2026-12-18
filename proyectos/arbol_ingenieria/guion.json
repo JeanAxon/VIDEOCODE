@@ -1,0 +1,929 @@
+{
+  "voz": {
+    "motor": "qwen3tts",
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/lexluthor.wav",
+    "referenciaJson": "libreria/audio/voces/lexluthor.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "lexluthor"
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -16,
+    "ducking": {
+      "threshold": 0.03,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 260
+    },
+    "fadeInSeg": 0.4,
+    "fadeOutSeg": 0.7
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "UN ÁRBOL NO ES UNA PLANTA",
+      "texto": "Un árbol no es una planta: es una fábrica con trescientos cincuenta millones de años de ventaja. Hoy la ponemos a competir contra la mejor ingeniería humana.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.26,
+      "duracionMinSeg": 8.7,
+      "sfx": [
+        {
+          "nombre": "whoosh_entrada",
+          "enSeg": 0.05,
+          "volumenDb": -7,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "pop_titulo",
+          "enProgreso": 0.3,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.52,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "latido_grave",
+          "enProgreso": 0.72,
+          "volumenDb": -8,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.9,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "5 RETOS · 1 MISMO OBJETO",
+      "texto": "Cinco retos, un mismo objeto en pantalla. Y en el último hay algo que hace por ti cada segundo, aunque nunca lo notes. Piénsalo bien.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.26,
+      "duracionMinSeg": 7.8,
+      "sfx": [
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 0.03,
+          "volumenDb": -9,
+          "clase": "trans"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enProgreso": 0.14,
+          "volumenDb": -8,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "solari_flip",
+          "enProgreso": 0.34,
+          "volumenDb": -8,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.54,
+          "volumenDb": -6,
+          "clase": "ui"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.74,
+          "volumenDb": -9,
+          "clase": "trans"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.92,
+          "volumenDb": -7,
+          "clase": "impacto"
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "RETO 1 · 400 L A 30 METROS",
+      "texto": "Reto uno: mover agua. Este árbol sube cuatrocientos litros a treinta metros cada día: dos bañeras llenas hasta un edificio de diez pisos.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.26,
+      "duracionMinSeg": 8.4,
+      "sfx": [
+        {
+          "nombre": "solari_flip",
+          "enSeg": 0.05,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "agua_chorro",
+          "enProgreso": 0.26,
+          "volumenDb": -9,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "odometro_rodar",
+          "enProgreso": 0.48,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "rebote_agua",
+          "enProgreso": 0.7,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.9,
+          "volumenDb": -7,
+          "clase": "impacto"
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "RETO 1 · 0 BOMBAS ELÉCTRICAS",
+      "texto": "Y lo hace sin una sola bomba eléctrica. Solo la tensión de sus vasos y la evaporación de sus hojas. Tu ciudad necesitaría motores, tuberías y facturas. Él trabaja en silencio, todos los días, sin pedir nada.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.26,
+      "duracionMinSeg": 11.4,
+      "sfx": [
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 0.03,
+          "volumenDb": -9,
+          "clase": "trans"
+        },
+        {
+          "nombre": "tachon_marcador",
+          "enProgreso": 0.14,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.32,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "tecla_maquina",
+          "enProgreso": 0.5,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.68,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enProgreso": 0.84,
+          "volumenDb": -8,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.94,
+          "volumenDb": -9,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "RETO 2 · 200.000 PANELES",
+      "texto": "Reto dos: energía. Sus hojas son doscientos mil paneles solares microscópicos, y se autorreparan solos.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.26,
+      "duracionMinSeg": 5.7,
+      "sfx": [
+        {
+          "nombre": "barrido_papel",
+          "enSeg": 0.05,
+          "volumenDb": -9,
+          "clase": "trans"
+        },
+        {
+          "nombre": "solari_flip",
+          "enProgreso": 0.28,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "pop_titulo",
+          "enProgreso": 0.5,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "odometro_rodar",
+          "enProgreso": 0.72,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.9,
+          "volumenDb": -8,
+          "clase": "impacto"
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "RETO 2 · 25 AÑOS VS 500",
+      "texto": "Un panel humano dura veinticinco años; un árbol trabaja quinientos, y al morir no deja basura: deja suelo fértil.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.26,
+      "duracionMinSeg": 6.3,
+      "sfx": [
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 0.03,
+          "volumenDb": -9,
+          "clase": "trans"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enProgreso": 0.14,
+          "volumenDb": -7,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.36,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.56,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.76,
+          "volumenDb": -6,
+          "clase": "ui"
+        },
+        {
+          "nombre": "tecla_maquina",
+          "enProgreso": 0.92,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "RETO 2 · COMIDA, MADERA, O2",
+      "texto": "Tu tecnología produce electricidad. La suya produce comida, madera y oxígeno al mismo tiempo. Sin minas, sin baterías y sin apagones.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.26,
+      "duracionMinSeg": 6.9,
+      "sfx": [
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 0.03,
+          "volumenDb": -9,
+          "clase": "trans"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.12,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.3,
+          "volumenDb": -9,
+          "clase": "trans"
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.48,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "odometro_rodar",
+          "enProgreso": 0.66,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.82,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.94,
+          "volumenDb": -8,
+          "clase": "trans"
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "RETO 3 · INTERNET BAJO TIERRA",
+      "texto": "Reto tres: comunicación. Bajo tierra, sus raíces se conectan con hongos en una red viva.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.26,
+      "duracionMinSeg": 6.4,
+      "sfx": [
+        {
+          "nombre": "solari_flip",
+          "enSeg": 0.05,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.28,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "tecla_maquina",
+          "enProgreso": 0.5,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.72,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.92,
+          "volumenDb": -7,
+          "clase": "impacto"
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "RETO 3 · 1 M³ = KILÓMETROS",
+      "texto": "Un metro cúbico puede guardar kilómetros de cables biológicos que envían alertas y comparten alimento. Un internet sin enchufe.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.26,
+      "duracionMinSeg": 7.8,
+      "sfx": [
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 0.03,
+          "volumenDb": -9,
+          "clase": "trans"
+        },
+        {
+          "nombre": "odometro_rodar",
+          "enProgreso": 0.14,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.34,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "latido_grave",
+          "enProgreso": 0.54,
+          "volumenDb": -8,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enProgreso": 0.74,
+          "volumenDb": -8,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.92,
+          "volumenDb": -6,
+          "clase": "ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "RETO 3 · ALERTAS Y NUTRIENTES",
+      "texto": "Cuando un árbol se enferma, otros lo saben. Y a veces, lo alimentan. Ninguna empresa te da ese servicio gratis.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.26,
+      "duracionMinSeg": 7.8,
+      "sfx": [
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 0.03,
+          "volumenDb": -9,
+          "clase": "trans"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.12,
+          "volumenDb": -9,
+          "clase": "trans"
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.3,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "tecla_maquina",
+          "enProgreso": 0.5,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.68,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.86,
+          "volumenDb": -7,
+          "clase": "impacto"
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "RETO 4 · CLIMA GRATIS",
+      "texto": "Reto cuatro: clima. Enfría su entorno como diez aires acondicionados trabajando veinte horas al día.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.26,
+      "duracionMinSeg": 5.3,
+      "sfx": [
+        {
+          "nombre": "aire_ventilacion",
+          "enSeg": 0.05,
+          "volumenDb": -9,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "solari_flip",
+          "enProgreso": 0.28,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "vapor_silbido",
+          "enProgreso": 0.5,
+          "volumenDb": -9,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "odometro_rodar",
+          "enProgreso": 0.72,
+          "volumenDb": -8,
+          "clase": "ui"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.9,
+          "volumenDb": -6,
+          "clase": "ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "RETO 4 · 0 VATIOS",
+      "texto": "Consumo: cero vatios. Tu aire acondicionado calienta la calle para enfriar tu casa.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.26,
+      "duracionMinSeg": 4.7,
+      "sfx": [
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 0.03,
+          "volumenDb": -9,
+          "clase": "trans"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.14,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "tecla_maquina",
+          "enProgreso": 0.34,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enProgreso": 0.54,
+          "volumenDb": -7,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.74,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.92,
+          "volumenDb": -8,
+          "clase": "impacto"
+        }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "RETO 4 · SIN FACTURA",
+      "texto": "El árbol enfría la calle y tu casa. Sin factura, sin ruido y filtrando el aire mientras trabaja. Y todo eso lo hace gratis.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.26,
+      "duracionMinSeg": 7.8,
+      "sfx": [
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 0.03,
+          "volumenDb": -9,
+          "clase": "trans"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.12,
+          "volumenDb": -9,
+          "clase": "ui"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.3,
+          "volumenDb": -9,
+          "clase": "trans"
+        },
+        {
+          "nombre": "latido_grave",
+          "enProgreso": 0.5,
+          "volumenDb": -8,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.7,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.88,
+          "volumenDb": -6,
+          "clase": "ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "RETO 5 · MADERA DE AIRE",
+      "texto": "Reto cinco: fabricar. Atrapa una tonelada de carbono al año y la convierte en tronco. Madera hecha de aire.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.26,
+      "duracionMinSeg": 6.6,
+      "sfx": [
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 0.03,
+          "volumenDb": -9,
+          "clase": "trans"
+        },
+        {
+          "nombre": "succion_vacio",
+          "enSeg": 0.05,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "solari_flip",
+          "enProgreso": 0.28,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "odometro_rodar",
+          "enProgreso": 0.5,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.72,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.9,
+          "volumenDb": -7,
+          "clase": "impacto"
+        }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "RETO 5 · OXÍGENO PARA 2",
+      "texto": "Y de paso suelta el oxígeno que respiran dos personas durante un año entero.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.26,
+      "duracionMinSeg": 5.0,
+      "sfx": [
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 0.03,
+          "volumenDb": -9,
+          "clase": "trans"
+        },
+        {
+          "nombre": "latido_grave",
+          "enProgreso": 0.14,
+          "volumenDb": -8,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.36,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enProgreso": 0.56,
+          "volumenDb": -7,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.76,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "click_ui",
+          "enProgreso": 0.92,
+          "volumenDb": -6,
+          "clase": "ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "RETO 5 · ESA RESPIRACIÓN ES SUYA",
+      "texto": "Ese es el reto que te toca a ti: cada respiración que acabas de dar... era suya. Sin pedir nada a cambio.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.26,
+      "duracionMinSeg": 7.2,
+      "sfx": [
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 0.03,
+          "volumenDb": -9,
+          "clase": "trans"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.12,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enProgreso": 0.3,
+          "volumenDb": -9,
+          "clase": "trans"
+        },
+        {
+          "nombre": "tecla_maquina",
+          "enProgreso": 0.5,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.7,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.9,
+          "volumenDb": -8,
+          "clase": "impacto"
+        }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "titularSugerido": "EL GIRO · NO TIENE CEREBRO",
+      "texto": "Y aquí está el giro. Ninguna de estas cinco máquinas tiene cerebro. No hay ingenieros, ni cables, ni código. Solo millones de años de prueba y error.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.26,
+      "duracionMinSeg": 9.6,
+      "sfx": [
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 0.03,
+          "volumenDb": -9,
+          "clase": "trans"
+        },
+        {
+          "nombre": "latido_grave",
+          "enSeg": 0.06,
+          "volumenDb": -8,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "solari_flip",
+          "enProgreso": 0.24,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.44,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "tachon_marcador",
+          "enProgreso": 0.62,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.82,
+          "volumenDb": -7,
+          "clase": "impacto"
+        }
+      ]
+    },
+    {
+      "id": "beat_18",
+      "titularSugerido": "EL GIRO · LA RUEDA Y EL OXÍGENO",
+      "texto": "Nosotros inventamos la rueda; ella ya sabía fabricar oxígeno. Y seguirá sabiendo hacerlo cuando nuestras máquinas se apaguen. Piensa en eso un segundo.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.26,
+      "duracionMinSeg": 8.7,
+      "sfx": [
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 0.03,
+          "volumenDb": -9,
+          "clase": "trans"
+        },
+        {
+          "nombre": "odometro_rodar",
+          "enProgreso": 0.14,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enProgreso": 0.34,
+          "volumenDb": -8,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.52,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "tecla_maquina",
+          "enProgreso": 0.72,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enProgreso": 0.9,
+          "volumenDb": -9,
+          "clase": "ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_19",
+      "titularSugerido": "ES INFRAESTRUCTURA, NO DECORACIÓN",
+      "texto": "Así que la próxima vez que respires, míralo distinto. No es decoración: es infraestructura. Agua, energía, red, clima y fábrica en un solo objeto, sin un solo ingeniero.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.26,
+      "duracionMinSeg": 9.9,
+      "sfx": [
+        {
+          "nombre": "latido_grave",
+          "enSeg": 0.06,
+          "volumenDb": -8,
+          "clase": "bomba"
+        },
+        {
+          "nombre": "solari_flip",
+          "enProgreso": 0.22,
+          "volumenDb": -7,
+          "clase": "titulo"
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.42,
+          "volumenDb": -8,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.6,
+          "volumenDb": -7,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.8,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        }
+      ]
+    },
+    {
+      "id": "beat_20",
+      "titularSugerido": "VUELVE A EMPEZAR · LOOP",
+      "texto": "Y tiene un truco más: cuando muere, deja el suelo listo para el siguiente. Compártelo con alguien que merece un respiro. Y vuelve a mirar el árbol del inicio: ya lleva trescientos cincuenta millones de años empezando.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.5,
+      "duracionMinSeg": 12.6,
+      "sfx": [
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 0.03,
+          "volumenDb": -9,
+          "clase": "trans"
+        },
+        {
+          "nombre": "odometro_rodar",
+          "enProgreso": 0.12,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "tecla_maquina",
+          "enProgreso": 0.3,
+          "volumenDb": -8,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "confeti_pop",
+          "enProgreso": 0.5,
+          "volumenDb": -8,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "cierre_feliz",
+          "enProgreso": 0.68,
+          "volumenDb": -8,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enProgreso": 0.82,
+          "volumenDb": -8,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.94,
+          "volumenDb": -8,
+          "clase": "trans"
+        }
+      ]
+    }
+  ]
+}

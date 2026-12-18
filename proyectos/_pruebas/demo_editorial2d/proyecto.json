@@ -1,0 +1,12 @@
+{
+  "id": "_pruebas/demo_editorial2d",
+  "titulo": "Piloto rig editorial 2D",
+  "fps": 30,
+  "ancho": 720,
+  "alto": 1280,
+  "beats": [
+    { "id": "beat_01", "duracion": 4.0 },
+    { "id": "beat_02", "duracion": 4.0 },
+    { "id": "beat_03", "duracion": 4.0 }
+  ]
+}

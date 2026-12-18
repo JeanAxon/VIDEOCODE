@@ -1,0 +1,426 @@
+{
+  "proyecto": "rentar_vs_comprar_casa",
+  "idioma": "es",
+  "formato": {
+    "ancho": 720,
+    "alto": 1280,
+    "fps": 30
+  },
+  "voz": {
+    "motor": "qwen3tts",
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "velocidadVoz": 1,
+    "nivelarRitmoPorBeat": true,
+    "wpmObjetivoBeat": 190,
+    "velocidadMaxBeat": 1.06
+  },
+  "musica": {
+    "pista": "stupy_doo_audio_1_original",
+    "archivo": "libreria/audio/musica/stupy_doo_audio_1_original.wav",
+    "loop": true,
+    "volumenDb": -8,
+    "ducking": {
+      "threshold": 0.02,
+      "ratio": 5.5,
+      "attack": 12,
+      "release": 260
+    },
+    "fadeInSeg": 0.4,
+    "fadeOutSeg": 0.7
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "¿COMPRAR O RENTAR?",
+      "palabraAcento": "CAMBIA TODO",
+      "texto": "Una casa: ¿es más rentable comprarla o rentarla? Aquí te explico cuál conviene, pero el resultado final es lo que cambia todo.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.42,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "llave_abrir", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "alerta_ping", "enProgreso": 0.65, "volumenDb": -9, "clase": "ui" }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "NO ES TAN OBVIO",
+      "palabraAcento": "COSTOS OCULTOS",
+      "texto": "Seguro crees que comprar una casa es siempre la mejor opción. Pero hay matices y costos ocultos que casi nadie toma en cuenta.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "barrido_papel", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "latido_grave", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "solari_flip", "enProgreso": 0.65, "volumenDb": -9, "clase": "ui" }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "EJEMPLO: LUIS Y ANA",
+      "palabraAcento": "VEINTE POR CIENTO",
+      "texto": "Te pongo un ejemplo ficticio: Luis y Ana empiezan exactamente igual, pero terminan muy diferente. Cada uno ahorró el veinte por ciento de la casa de sus sueños.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "clank_metal", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "click_ui", "enProgreso": 0.65, "volumenDb": -9, "clase": "ui" }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "DOS CAMINOS, CUATRO FILTROS",
+      "palabraAcento": "CUATRO FILTROS",
+      "texto": "Luis firma una hipoteca a treinta años, pero Ana decide rentar. Ambos pueden acertar si toman su decisión basada en los cuatro filtros que te contaré al final.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "pagina_voltea", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "impacto_suave", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.65, "volumenDb": -9, "clase": "ui" }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "EL COSTO REAL DE LUIS",
+      "palabraAcento": "EL DOBLE",
+      "texto": "Luis paga su cuota mensual con la seguridad de que la casa será suya. Pero entre capital e intereses terminará pagando casi el doble.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "glitch_error", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "alerta_ping", "enProgreso": 0.65, "volumenDb": -9, "clase": "ui" }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "LOS PRIMEROS AÑOS",
+      "palabraAcento": "INTERESES",
+      "texto": "Durante los primeros años, casi toda la cuota de Luis se va en intereses. Y su deuda real apenas baja mes tras mes.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.42,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "barrido_papel", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "latido_grave", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "solari_flip", "enProgreso": 0.65, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "odometro_rodar", "enProgreso": 0.8, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "succion_vacio", "enProgreso": 0.9, "volumenDb": -10, "clase": "bomba" }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "TRES GASTOS SORPRESA",
+      "palabraAcento": "SORPRESA",
+      "texto": "Además, aparecen tres gastos sorpresa que nadie que arrienda paga: impuestos anuales, seguro de vivienda y reparaciones constantes.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "clank_metal", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "click_ui", "enProgreso": 0.65, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "moneda_cae", "enProgreso": 0.8, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "sello_goma", "enProgreso": 0.9, "volumenDb": -10, "clase": "bomba" }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "ANA NO PAGA EL TECHO",
+      "palabraAcento": "ARREGLE",
+      "texto": "En cambio, Ana, que solo arrienda, no saca un centavo de su bolsillo. Si falla el techo, solo llama al dueño y exige que lo arregle.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "pagina_voltea", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "impacto_suave", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.65, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "odometro_rodar", "enProgreso": 0.8, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "rebote_agua", "enProgreso": 0.9, "volumenDb": -10, "clase": "bomba" }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "INVERTIR LA DIFERENCIA",
+      "palabraAcento": "PATRIMONIO",
+      "texto": "Aunque no lo creas, Ana tiene aún más ventajas que Luis. Si paga una renta menor que la cuota de él, puede invertir la diferencia y construir más patrimonio.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "tachon_marcador", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "alerta_ping", "enProgreso": 0.65, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "moneda_cae", "enProgreso": 0.8, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "babilonia_gong_oro", "enProgreso": 0.9, "volumenDb": -10, "clase": "bomba" }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "LA ENTRADA TRABAJANDO",
+      "palabraAcento": "MULTIPLICARSE",
+      "texto": "Además, el dinero que Ana tenía para la entrada de su casa no quedó congelado en ladrillos. Si lo invierte bien, puede multiplicarse con los años.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "barrido_papel", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "latido_grave", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "solari_flip", "enProgreso": 0.65, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "odometro_rodar", "enProgreso": 0.8, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "hielo_crujir", "enProgreso": 0.9, "volumenDb": -10, "clase": "bomba" }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "LIBERTAD PARA MOVERTE",
+      "palabraAcento": "LIBERTAD",
+      "texto": "Porque rentar le da algo que pocos valoran: libertad. Si le sale una oportunidad de empleo en otra ciudad, entrega las llaves y se muda sin problemas.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "clank_metal", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "click_ui", "enProgreso": 0.65, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "moneda_cae", "enProgreso": 0.8, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "cierre_feliz", "enProgreso": 0.9, "volumenDb": -10, "clase": "bomba" }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "PAUSA: COMPÁRTELO",
+      "palabraAcento": "COMPÁRTELO",
+      "texto": "Pausa un segundo. Si te está gustando, compártelo con alguien que esté pasando por el mismo dilema y deja en comentarios si tú compras o rentas.",
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "pagina_voltea", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "impacto_suave", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.65, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "odometro_rodar", "enProgreso": 0.8, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "confeti_pop", "enProgreso": 0.9, "volumenDb": -10, "clase": "bomba" }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "LA TRAMPA DE RENTAR",
+      "palabraAcento": "SIN AHORROS",
+      "texto": "Pero aquí está el detalle: rentar solo funciona si de verdad sabes invertir el dinero. Si gastas lo que sobra como si no hubiera un mañana, terminarás sin casa y sin ahorros.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "disco_drop", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "alerta_ping", "enProgreso": 0.65, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "moneda_cae", "enProgreso": 0.8, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "rasgado_ticket", "enProgreso": 0.9, "volumenDb": -10, "clase": "bomba" }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "LA RENTA SIEMPRE SUBE",
+      "palabraAcento": "INFLACIÓN",
+      "texto": "Y hay otro riesgo real: la renta sube cada año con la inflación. En cambio, una hipoteca a tasa fija mantiene tu cuota estable durante décadas.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "barrido_papel", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "latido_grave", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "solari_flip", "enProgreso": 0.65, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "odometro_rodar", "enProgreso": 0.8, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "babilonia_vidrio_roto", "enProgreso": 0.9, "volumenDb": -10, "clase": "bomba" }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "CUIDADO CON LA PRESIÓN",
+      "palabraAcento": "PRESIÓN",
+      "texto": "Otro factor es la presión familiar: cualquier decisión que tomes debe ser analizando datos, con la cabeza fría. Nunca decidas por lo que dice tu familia; solo tú conoces tu economía.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "clank_metal", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "click_ui", "enProgreso": 0.65, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "tecla_maquina", "enProgreso": 0.72, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "moneda_cae", "enProgreso": 0.8, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "alerta_ping", "enProgreso": 0.85, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "telefono_vibra", "enProgreso": 0.9, "volumenDb": -10, "clase": "bomba" },
+        { "nombre": "barrido_papel", "enProgreso": 0.95, "volumenDb": -10, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "LA PRUEBA DE LOS 4 FILTROS",
+      "palabraAcento": "CUATRO FILTROS",
+      "texto": "Entonces, ¿cómo saber si te conviene comprar como Luis o rentar como Ana? Si cumples estos cuatro filtros, comprar tiene sentido; si fallas alguno, mejor renta.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.42,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "pagina_voltea", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "impacto_suave", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.62, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "click_ui", "enProgreso": 0.72, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "odometro_rodar", "enProgreso": 0.8, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "solari_flip", "enProgreso": 0.85, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "succion_boveda", "enProgreso": 0.9, "volumenDb": -10, "clase": "bomba" },
+        { "nombre": "barrido_papel", "enProgreso": 0.95, "volumenDb": -10, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "titularSugerido": "FILTRO 1: ENTRADA Y COLCHÓN",
+      "palabraAcento": "VEINTE POR CIENTO",
+      "texto": "Primer filtro: junta al menos el veinte por ciento de entrada para pagar menos intereses, más un cinco por ciento extra del valor de la casa para emergencias. Nunca entres sin ahorros.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "pluma_firma", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "alerta_ping", "enProgreso": 0.62, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "tecla_maquina", "enProgreso": 0.72, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "moneda_cae", "enProgreso": 0.8, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "click_ui", "enProgreso": 0.85, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "babilonia_monedas_bolsa", "enProgreso": 0.9, "volumenDb": -10, "clase": "bomba" },
+        { "nombre": "barrido_papel", "enProgreso": 0.95, "volumenDb": -10, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_18",
+      "titularSugerido": "FILTRO 2: MÍNIMO 7 AÑOS",
+      "palabraAcento": "SIETE AÑOS",
+      "texto": "Segundo filtro: pregúntate si vivirás ahí al menos siete años. Si compras la casa y te vas antes, el papeleo, la notaría y los intereses iniciales te harán perder dinero. Si rentas la casa, no tendrás ningún problema en irte.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "barrido_papel", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "latido_grave", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "solari_flip", "enProgreso": 0.62, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "click_ui", "enProgreso": 0.72, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "odometro_rodar", "enProgreso": 0.8, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.85, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "tictac_reloj", "enProgreso": 0.9, "volumenDb": -10, "clase": "bomba" },
+        { "nombre": "barrido_papel", "enProgreso": 0.95, "volumenDb": -10, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_19",
+      "titularSugerido": "FILTRO 3: EL COSTO REAL",
+      "palabraAcento": "COSTO REAL",
+      "texto": "Tercer filtro: antes de pedir el préstamo, suma impuestos, seguro y reparaciones a la cuota. Si solo miras la cuota que te anuncian, te estás engañando; siempre saldrá más de lo que imaginas.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.42,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "clank_metal", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "click_ui", "enProgreso": 0.62, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "tecla_maquina", "enProgreso": 0.72, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "moneda_cae", "enProgreso": 0.8, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "alerta_ping", "enProgreso": 0.85, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "sello_llenado", "enProgreso": 0.9, "volumenDb": -10, "clase": "bomba" },
+        { "nombre": "barrido_papel", "enProgreso": 0.95, "volumenDb": -10, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_20",
+      "titularSugerido": "FILTRO 4: REGLA DEL 30%",
+      "palabraAcento": "TREINTA POR CIENTO",
+      "texto": "Cuarto filtro, el más importante: ese costo total mensual de vivienda no puede superar el treinta por ciento de tu ingreso neto. Si ganas cien al mes, nunca pagues más de treinta.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "pagina_voltea", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "impacto_suave", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.62, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "click_ui", "enProgreso": 0.72, "volumenDb": -10, "clase": "ui" },
+        { "nombre": "odometro_rodar", "enProgreso": 0.8, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "bomba_riser_hit", "enProgreso": 0.9, "volumenDb": -10, "clase": "bomba" },
+        { "nombre": "barrido_papel", "enProgreso": 0.95, "volumenDb": -10, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_21",
+      "titularSugerido": "LA CASA TE COMPRA A TI",
+      "palabraAcento": "CADENA",
+      "texto": "Porque si tu pago supera ese treinta por ciento, dejas de crear patrimonio y se vuelve una cadena. Ahí tú no compraste una casa: la casa te compró a ti.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_entrada", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "babilonia_pergamino_sello", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "alerta_ping", "enProgreso": 0.65, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "moneda_cae", "enProgreso": 0.8, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "puerta_boveda", "enProgreso": 0.9, "volumenDb": -10, "clase": "bomba" },
+        { "nombre": "barrido_papel", "enProgreso": 0.95, "volumenDb": -10, "clase": "trans" }
+      ]
+    },
+    {
+      "id": "beat_22",
+      "titularSugerido": "LA CONCLUSIÓN DE ORO",
+      "palabraAcento": "CON CALMA",
+      "texto": "Entonces compara con calma, y aquí va la conclusión de oro: compra cuando tus números aguanten sin ahogarte, o renta barato mientras inviertes con disciplina cada mes.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "barrido_papel", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "latido_grave", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "solari_flip", "enProgreso": 0.7, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "encaje_pvc", "enProgreso": 0.9, "volumenDb": -10, "clase": "bomba" }
+      ]
+    },
+    {
+      "id": "beat_23",
+      "titularSugerido": "NI OBLIGACIÓN NI FRACASO",
+      "palabraAcento": "TRANQUILIDAD",
+      "texto": "Ni comprar casa es obligación, ni rentar es un fracaso. La mejor decisión es la que construye tu patrimonio sin quitarte la tranquilidad.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.42,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "whoosh_corto", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "clank_metal", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "moneda_cae", "enProgreso": 0.7, "volumenDb": -9, "clase": "ui" },
+        { "nombre": "babilonia_fanfarria_oro", "enProgreso": 0.9, "volumenDb": -10, "clase": "bomba" }
+      ]
+    },
+    {
+      "id": "beat_24",
+      "titularSugerido": "GUARDA ESTOS FILTROS",
+      "palabraAcento": "CABEZA FRÍA",
+      "texto": "Esto es informativo, no asesoría financiera. Guarda estos cuatro filtros, compártelos con quien vaya a firmar hipoteca, y ya puedes decidir con la cabeza fría.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 0.04, "volumenDb": -6, "clase": "titulo" },
+        { "nombre": "pagina_voltea", "enProgreso": 0.25, "volumenDb": -8, "clase": "movimiento" },
+        { "nombre": "impacto_suave", "enProgreso": 0.45, "volumenDb": -7, "clase": "impacto" },
+        { "nombre": "anillo_tintineo", "enProgreso": 0.65, "volumenDb": -9, "clase": "ui" }
+      ]
+    }
+  ]
+}

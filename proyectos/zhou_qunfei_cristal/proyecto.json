@@ -1,0 +1,33 @@
+{
+  "id": "zhou_qunfei_cristal",
+  "titulo": "Zhou Qunfei: la obrera que convirtió un cristal de reloj en el imperio de tu pantalla",
+  "fps": 30,
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "estilo": "hyperframes_collage_documental",
+  "beats": [
+    { "id": "beat_01", "titulo": "NO NACIÓ EN SILICON VALLEY", "duracion": 5.6, "archivo": "hyperframes/compositions/beat_01.html" },
+    { "id": "beat_02", "titulo": "LA MENTIRA CORPORATIVA", "duracion": 7.6, "archivo": "hyperframes/compositions/beat_02.html" },
+    { "id": "beat_03", "titulo": "ALDEA RURAL EN HUNAN", "duracion": 7.8, "archivo": "hyperframes/compositions/beat_03.html" },
+    { "id": "beat_04", "titulo": "UN PADRE CASI CIEGO", "duracion": 7.6, "archivo": "hyperframes/compositions/beat_04.html" },
+    { "id": "beat_05", "titulo": "PRECISIÓN ABSOLUTA", "duracion": 7.4, "archivo": "hyperframes/compositions/beat_05.html" },
+    { "id": "beat_06", "titulo": "UN DÓLAR AL DÍA EN SHENZHEN", "duracion": 7.6, "archivo": "hyperframes/compositions/beat_06.html" },
+    { "id": "beat_07", "titulo": "DIECIOCHO HORAS DE TURNO", "duracion": 7.4, "archivo": "hyperframes/compositions/beat_07.html" },
+    { "id": "beat_08", "titulo": "LA FÁBRICA COMO UNIVERSIDAD", "duracion": 7.8, "archivo": "hyperframes/compositions/beat_08.html" },
+    { "id": "beat_09", "titulo": "EL PLANO COMPLETO", "duracion": 7.0, "archivo": "hyperframes/compositions/beat_09.html" },
+    { "id": "beat_10", "titulo": "LA CARTA DE RENUNCIA", "duracion": 7.6, "archivo": "hyperframes/compositions/beat_10.html" },
+    { "id": "beat_11", "titulo": "DE OBRERA A DIRECTORA", "duracion": 6.8, "archivo": "hyperframes/compositions/beat_11.html" },
+    { "id": "beat_12", "titulo": "1993: UN DEPARTAMENTO Y UN TALLER", "duracion": 8.0, "archivo": "hyperframes/compositions/beat_12.html" },
+    { "id": "beat_13", "titulo": "VENDIÓ SU CASA DOS VECES", "duracion": 7.8, "archivo": "hyperframes/compositions/beat_13.html" },
+    { "id": "beat_14", "titulo": "2003: LA LLAMADA DECISIVA", "duracion": 7.4, "archivo": "hyperframes/compositions/beat_14.html" },
+    { "id": "beat_15", "titulo": "EL ULTIMÁTUM DE MOTOROLA", "duracion": 7.8, "archivo": "hyperframes/compositions/beat_15.html" },
+    { "id": "beat_16", "titulo": "DIJO SÍ AL CALLEJÓN SIN SALIDA", "duracion": 7.6, "archivo": "hyperframes/compositions/beat_16.html" },
+    { "id": "beat_17", "titulo": "LA FUSIÓN RELOJERA", "duracion": 7.6, "archivo": "hyperframes/compositions/beat_17.html" },
+    { "id": "beat_18", "titulo": "DEL RAZR AL PRIMER IPHONE", "duracion": 7.6, "archivo": "hyperframes/compositions/beat_18.html" },
+    { "id": "beat_19", "titulo": "EL IMPERIO INVISIBLE", "duracion": 7.4, "archivo": "hyperframes/compositions/beat_19.html" },
+    { "id": "beat_20", "titulo": "DIECIOCHO MIL MILLONES", "duracion": 7.4, "archivo": "hyperframes/compositions/beat_20.html" },
+    { "id": "beat_21", "titulo": "DETRÁS DE TU PANTALLA", "duracion": 7.2, "archivo": "hyperframes/compositions/beat_21.html" }
+  ]
+}
