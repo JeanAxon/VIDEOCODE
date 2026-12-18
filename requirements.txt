@@ -1,0 +1,26 @@
+# === VIDEOCODE - dependencias Python del entorno .venv_qwen3 ===
+# Instalar con:  .venv_qwen3\Scripts\python.exe -m pip install -r requirements.txt
+# (torch y torchaudio se instalan aparte en el instalador: indice CUDA si hay NVIDIA, indice CPU si no)
+# Probado con Python 3.11 y torch 2.6.0.
+
+# --- Voz / clonacion (Qwen3-TTS) ---
+qwen-tts==0.1.1
+transformers==4.57.3
+accelerate==1.12.0
+soundfile==0.14.0
+librosa==0.11.0
+einops==0.8.2
+safetensors==0.8.0
+huggingface-hub==0.36.2
+
+# --- Transcripcion con marcas de tiempo (faster-whisper) ---
+faster-whisper==1.2.1
+ctranslate2==4.8.5
+av==18.1.0
+
+# --- Audio / analisis / extraccion Stupy Doo ---
+numpy==2.4.4
+scipy==1.17.1
+Pillow==12.3.0
+demucs
+yt-dlp==2026.12.12

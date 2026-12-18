@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # ============================================================
 #  VIDEOCODE - Instalador de dependencias para Ubuntu/Linux
-#  Instala: Node.js, ffmpeg, Python venv y las librerias del audio.
-#  Uso:  chmod +x instalar_dependencias.sh && ./instalar_dependencias.sh
+#  Instala: Node.js, ffmpeg, Python venv (.venv_qwen3) y requirements.txt
+#  Uso:  chmod +x scripts/lanzadores/instalar_dependencias.sh && ./scripts/lanzadores/instalar_dependencias.sh
 #  (pide sudo para los paquetes del sistema)
 # ============================================================
 set -u
@@ -32,45 +32,34 @@ fi
 echo "[3/5] npm install..."
 npm install || { echo "[ERROR] Fallo npm install."; exit 1; }
 
-# 4) Entorno Python para Qwen3-TTS + faster_whisper
+# 4) Entorno Python para Qwen3-TTS + faster_whisper + Demucs + yt-dlp
 echo "[4/5] Creando entorno Python (.venv_qwen3)..."
-python3 -m venv .venv_qwen3 || { echo "[ERROR] No se pudo crear el venv."; exit 1; }
-# shellcheck disable=SC1091
-source .venv_qwen3/bin/activate
-pip install -U pip setuptools wheel
-pip install soundfile numpy faster-whisper || echo "[AVISO] Fallo instalar soundfile/numpy/faster-whisper."
+[ -d .venv_qwen3 ] || python3 -m venv .venv_qwen3 || { echo "[ERROR] No se pudo crear el venv."; exit 1; }
+VENV_PY="$PWD/.venv_qwen3/bin/python"
+"$VENV_PY" -m pip install --upgrade pip setuptools wheel
 
 # PyTorch segun GPU
 if command -v nvidia-smi >/dev/null 2>&1; then
-  echo "  NVIDIA detectada: instalando PyTorch con CUDA (12.1)..."
-  pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu121 \
-    || echo "[AVISO] Fallo torch CUDA; puedes usar respaldo CPU con VIDEOCODE_TTS_DEVICE=cpu."
+  echo "  NVIDIA detectada: instalando PyTorch con CUDA 12.4..."
+  "$VENV_PY" -m pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cu124 \
+    || echo "[AVISO] Fallo torch CUDA; la voz usara respaldo CPU (VIDEOCODE_TTS_DEVICE=cpu)."
 else
   echo "  Sin NVIDIA detectada: instalando PyTorch CPU (funciona, pero mas lento)."
-  pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu \
+  "$VENV_PY" -m pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu \
     || echo "[AVISO] Fallo torch CPU."
   if command -v lspci >/dev/null 2>&1 && lspci | grep -Ei "vga|3d" | grep -qi "amd"; then
-    echo "  [NOTA] GPU AMD detectada. Para acelerar con ROCm instala PyTorch ROCm:"
-    echo "         https://pytorch.org/get-started/locally/ (elige ROCm). Si no, usara CPU."
+    echo "  [NOTA] GPU AMD detectada. ROCm en Linux solo acelera GPUs soportadas oficialmente"
+    echo "         (RDNA2+; la RX 580/gfx803 no esta soportada por PyTorch ROCm actual)."
+    echo "         Con RX 580 se usara CPU. Para forzar CPU: VIDEOCODE_TTS_DEVICE=cpu"
   fi
 fi
 
-# qwen_tts (paquete de Qwen3-TTS). Nombre del paquete puede variar segun su repo.
-if python -c "import qwen_tts" >/dev/null 2>&1; then
-  echo "  qwen_tts ya disponible."
-else
-  echo "  Intentando instalar qwen_tts..."
-  pip install -U qwen-tts >/dev/null 2>&1 || true
-  if python -c "import qwen_tts" >/dev/null 2>&1; then
-    echo "  qwen_tts instalado."
-  else
-    echo "  [PENDIENTE] Falta el paquete qwen_tts. Instalalo desde el repositorio oficial de Qwen3-TTS,"
-    echo "              por ejemplo:  pip install -U qwen-tts   (o el nombre que indique su repo)."
-    echo "              Verifica luego con:  .venv_qwen3/bin/python -c 'import qwen_tts'"
-  fi
-fi
+echo "  Instalando requirements.txt..."
+"$VENV_PY" -m pip install -r requirements.txt || { echo "[ERROR] Fallo requirements.txt."; exit 1; }
 
-deactivate 2>/dev/null || true
+echo "  Verificando imports..."
+"$VENV_PY" -c "import torch, qwen_tts, faster_whisper, soundfile, librosa, demucs, PIL, yt_dlp; print('OK | torch', torch.__version__, '| CUDA disponible:', torch.cuda.is_available())" \
+  || echo "[AVISO] Algun import fallo."
 
 # 5) Avisos
 echo "[5/5] Comprobaciones finales..."
@@ -80,6 +69,6 @@ echo "[5/5] Comprobaciones finales..."
 command -v ffmpeg >/dev/null && echo "  ffmpeg: OK" || echo "  [AVISO] ffmpeg no encontrado."
 
 echo
-echo "Listo. Ejecuta:  ./iniciar_videocode.sh"
+echo "Listo. Ejecuta:  ./iniciar_videocode.sh   (o scripts/lanzadores/iniciar_videocode.sh)"
 echo "El modelo Qwen3-TTS se descargara la primera vez (necesita internet),"
 echo "o define VIDEOCODE_TTS_MODEL=<ruta local> si ya lo tienes descargado."

@@ -1,39 +1,38 @@
 @echo off
 setlocal EnableExtensions
 chcp 65001 >nul
-title VIDEOCODE - Instalador de Dependencias
-
+title VIDEOCODE - Instalador de Dependencias (Windows)
 cd /d "%~dp0..\.."
 
 echo ==================================================
 echo   VIDEOCODE - Instalador de Dependencias
 echo ==================================================
 echo.
-echo   Este script instalara todo lo necesario para ejecutar VIDEOCODE:
+echo   Instala todo lo necesario en este PC:
 echo   - Node.js + dependencias npm
-echo   - Python + Qwen3-TTS (sintesis de voz local)
+echo   - Entorno Python .venv_qwen3 (Qwen3-TTS, faster-whisper, Demucs, yt-dlp)
 echo   - FFmpeg (mezcla de audio y render MP4)
-echo   - Soporte para GPU AMD RX 580 (ROCm/HIP)
+echo.
+echo   GPU: si hay NVIDIA se instala PyTorch CUDA.
+echo        Con AMD/Intel (p. ej. RX 580) se instala PyTorch CPU:
+echo        funciona, pero la voz se sintetiza mas lento.
 echo.
 
-REM --- Verificar Node.js ---
+REM --- [1/6] Node.js ---
 echo [1/6] Verificando Node.js...
 where node >nul 2>&1
 if errorlevel 1 (
   echo [ERROR] Node.js no esta instalado.
-  echo   Por favor instala Node.js LTS desde https://nodejs.org/
-  echo   y vuelve a ejecutar este script.
-  echo.
+  echo   Instala Node.js LTS desde https://nodejs.org/ y vuelve a ejecutar este script.
   pause
   exit /b 1
-) else (
-  echo [OK] Node.js encontrado: %CD% && node --version
 )
+for /f "delims=" %%v in ('node --version') do echo [OK] Node.js %%v
 
-REM --- Instalar dependencias npm ---
+REM --- [2/6] Dependencias npm ---
 echo.
 echo [2/6] Instalando dependencias npm...
-npm install
+call npm.cmd install
 if errorlevel 1 (
   echo [ERROR] Fallo npm install.
   pause
@@ -41,97 +40,101 @@ if errorlevel 1 (
 )
 echo [OK] Dependencias npm instaladas.
 
-REM --- Verificar/instalar Python ---
+REM --- [3/6] Python base ---
 echo.
-echo [3/6] Verificando Python...
-where python >nul 2>&1
+echo [3/6] Verificando Python base (se recomienda 3.11)...
+set "PY_BASE="
+py -3.11 --version >nul 2>&1 && set "PY_BASE=py -3.11"
+if not defined PY_BASE (
+  python --version >nul 2>&1 && set "PY_BASE=python"
+)
+if not defined PY_BASE (
+  echo [ERROR] Python no encontrado.
+  echo   Instala Python 3.11 desde https://www.python.org/downloads/ 
+  echo   y marca "Add Python to PATH" durante la instalacion.
+  pause
+  exit /b 1
+)
+echo [OK] Python base: %PY_BASE%
+
+REM --- [4/6] Entorno .venv_qwen3 + PyTorch ---
+echo.
+echo [4/6] Creando/verificando entorno .venv_qwen3...
+if not exist ".venv_qwen3\Scripts\python.exe" (
+  %PY_BASE% -m venv .venv_qwen3
+  if errorlevel 1 (
+    echo [ERROR] No se pudo crear .venv_qwen3.
+    pause
+    exit /b 1
+  )
+)
+set "VENV_PY=%CD%\.venv_qwen3\Scripts\python.exe"
+"%VENV_PY%" -m pip install --upgrade pip setuptools wheel >nul 2>&1
+
+set "HAY_NVIDIA=0"
+where nvidia-smi >nul 2>&1 && set "HAY_NVIDIA=1"
+if "%HAY_NVIDIA%"=="1" (
+  echo [INFO] GPU NVIDIA detectada: instalando PyTorch con CUDA 12.4...
+  "%VENV_PY%" -m pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cu124
+) else (
+  echo [INFO] Sin NVIDIA: instalando PyTorch CPU ^(valido para AMD RX 580 / Intel^).
+  echo [INFO] Nota: la RX 580 no tiene ROCm en Windows; en CPU la voz funciona pero es mas lenta.
+  "%VENV_PY%" -m pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+)
 if errorlevel 1 (
-  where python3 >nul 2>&1
-  if errorlevel 1 (
-    echo [ADVERTENCIA] Python no encontrado en PATH.
-    echo   Qwen3-TTS requiere Python. Instala Python 3.10+ desde https://python.org/
-    echo   y asegura de marcar "Add Python to PATH" durante la instalacion.
-    echo.
-    echo   O puedes continuar sin Python: la sintesis de voz no funcionara.
-    echo.
-    set "PYTHON_DISPONIBLE=0"
-  ) else (
-    echo [OK] Python (python3) encontrado.
-    set "PYTHON_DISPONIBLE=1"
-    set "CMD_PYTHON=python3"
-  )
-) else (
-  echo [OK] Python encontrado.
-  set "PYTHON_DISPONIBLE=1"
-  set "CMD_PYTHON=python"
+  echo [ERROR] Fallo la instalacion de PyTorch.
+  pause
+  exit /b 1
 )
 
-REM --- Instalar Qwen3-TTS y dependencias Python ---
-if "%PYTHON_DISPONIBLE%"=="1" (
-  echo.
-  echo [4/6] Instalando Qwen3-TTS y dependencias Python...
-  "%CMD_PYTHON%" -m pip install --upgrade pip >nul 2>&1
-  "%CMD_PYTHON%" -m pip install qwen_tts torch soundfile numpy faster-whisper
-  if errorlevel 1 (
-    echo [ADVERTENCIA] Fallo la instalacion de algunos paquetes Python.
-    echo   La sintesis de voz local puede no funcionar correctamente.
-    echo   Puedes instalar manualmente despues con:
-    echo     pip install qwen_tts torch soundfile numpy faster-whisper
-  ) else (
-    echo [OK] Qwen3-TTS y dependencias Python instaladas.
-  )
-) else (
-  echo [OK] Paso omitido (sin Python).
+echo.
+echo [4b/6] Instalando dependencias Python de requirements.txt...
+"%VENV_PY%" -m pip install -r requirements.txt
+if errorlevel 1 (
+  echo [ERROR] Fallo la instalacion de requirements.txt.
+  pause
+  exit /b 1
 )
+echo [OK] Entorno Python listo.
 
-REM --- Verificar/instalar FFmpeg ---
+REM --- [5/6] FFmpeg ---
 echo.
 echo [5/6] Verificando FFmpeg...
 where ffmpeg >nul 2>&1
 if errorlevel 1 (
-  echo [ADVERTENCIA] FFmpeg no encontrado en PATH.
-  echo   FFmpeg es necesario para mezclar audio y renderizar MP4.
-  echo   Instalalo desde https://ffmpeg.org/download.html
-  echo   o usa un gestor de paquetes (choco, winget, etc.).
-  echo.
-  echo   Opcional: puedes instalar con winget:
-  echo     winget install ffmpeg
-  echo.
-  set "FFMPEG_DISPONIBLE=0"
+  echo [AVISO] FFmpeg no encontrado en PATH. Intentando instalar con winget...
+  winget install --id Gyan.FFmpeg -e --accept-source-agreements --accept-package-agreements >nul 2>&1
+  where ffmpeg >nul 2>&1
+  if errorlevel 1 (
+    echo [AVISO] No se pudo instalar automaticamente. Instala FFmpeg desde https://ffmpeg.org/download.html
+    echo         o ejecuta:  winget install Gyan.FFmpeg
+    echo         y abre una terminal nueva antes de usar VIDEOCODE.
+  ) else (
+    echo [OK] FFmpeg instalado.
+  )
 ) else (
   echo [OK] FFmpeg encontrado.
-  set "FFMPEG_DISPONIBLE=1"
 )
 
-REM --- Configurar soporte para RX 580 / AMD GPU ---
+REM --- [6/6] Verificacion de imports ---
 echo.
-echo [6/6] Configurando soporte de GPU...
-echo [INFO] Si tienes una RX 580 (AMD), estas variables se configuraron:
-setx VIDEOCODE_GPU amd /M >nul 2>&1
-setx VIDEOCODE_TTS_DEVICE cpu /M >nul 2>&1
-echo [OK] Variables de entorno configuradas (requiere reiniciar terminal para aplicar).
-echo [INFO] Para usar la RX 580 con Qwen3-TTS, necesitas ROCm/HIP de AMD.
-echo [INFO] Por ahora se usa CPU como respaldo (funciona, pero es mas lento).
+echo [6/6] Verificando imports del entorno Python...
+"%VENV_PY%" -c "import torch, qwen_tts, faster_whisper, soundfile, librosa, demucs, PIL, yt_dlp; print('OK | torch', torch.__version__, '| CUDA disponible:', torch.cuda.is_available())"
+if errorlevel 1 (
+  echo [AVISO] Algun import fallo. Revisa los mensajes de arriba.
+) else (
+  echo [OK] Todos los modulos Python cargan correctamente.
+)
 
-REM --- Resumen ---
 echo.
 echo ==================================================
 echo   INSTALACION COMPLETADA
 echo ==================================================
 echo.
-echo   Resumen:
-echo   - Node.js: $(where node 2>nul | head -1)
-echo   - Python: %PYTHON_DISPONIBLE%
-echo   - FFmpeg: %FFMPEG_DISPONIBLE%
-echo   - Qwen3-TTS: instalado (si Python estaba disponible)
-echo.
-echo   Proximos pasos:
-echo   1. Ejecuta: iniciar_videocode.bat
-echo   2. Abre: http://127.0.0.1:3456/panel
-echo   3. Selecciona un proyecto y ejecuta el flujo de trabajo.
-echo.
-echo   Nota: El modelo de voz Qwen3-TTS (~1.5 GB) se descargara
-echo         automaticamente la primera vez que generes audio,
-echo         o puedes pre-descargarlo con VIDEOCODE_TTS_MODEL.
+echo   Notas:
+echo   - La primera sintesis de voz descarga el modelo Qwen3-TTS (~1-2 GB) a la cache de HuggingFace.
+echo   - La voz de referencia esta en libreria\audio\voces\narrador_principal.wav.
+echo   - Si no hay NVIDIA, Qwen3-TTS usa CPU automaticamente (VIDEOCODE_TTS_DEVICE=cpu lo fuerza).
+echo   - Siguiente paso: ejecuta iniciar_videocode.bat
 echo.
 pause
