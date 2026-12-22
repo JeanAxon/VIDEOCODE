@@ -41,6 +41,7 @@
     "ver:beats": "node scripts/ver_beats.mjs",
     "qa": "node scripts/auditoria_qa.mjs",
     "ritmo": "node scripts/auditoria_ritmo.mjs",
+    "auditar:visual": "node scripts/auditoria_visual.mjs",
     "snapshots": "node scripts/snapshots.mjs",
     "contexto": "node scripts/contexto_beat.mjs",
     "mapa": "node scripts/actualizar_mapa.mjs",

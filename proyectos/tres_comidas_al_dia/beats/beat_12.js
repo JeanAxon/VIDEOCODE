@@ -12,6 +12,7 @@ import {
   aplicarLookEstudio2D,
   crearOndaChoque2D,
   crearPersonajeCine,
+  crearPedestalCine,
 } from '@libreria/papel2d/index.js';
 import { crearFXPantalla } from '@libreria/fxPantalla.js';
 import { ANCLAS } from '../utileria/anclasPalabras.js';
@@ -46,18 +47,20 @@ export const beat12 = componerEscenaCine({
       construir({ capas }) {
         const lab = crearLaboratorioComidaCine(capas, {
           id: 'b12-p1',
-          tituloMonitor: 'PRECAUCIÓN CLÍNICA',
+          tituloMonitor: 'PRECAUCIÓN',
+          variante: 'consulta',
           conMesa: false,
         });
         const doc = crearPersonajeCine(capas.heroe, {
           id: 'b12-doc1',
           rol: 'medico',
-          x: 472,
+          x: 508,
           y: lab.sueloY,
           escala: 1.22,
           mirar: -1,
           expresionInicial: 'incomodo',
         });
+        crearPedestalCine(capas.medio, { id: 'b12-pd', x: 222, yTope: 672, yBase: 892, ancho: 296, estilo: 'laboratorio' });
         const ban = crearBandejaMultiCine(capas.heroe, {
           id: 'b12-b2',
           cantidad: 2,
@@ -71,9 +74,9 @@ export const beat12 = componerEscenaCine({
         o.lab.actualizar(t);
         o.doc.reaccionar(t, { expresion: 'incomodo', tInicio: 0.12 });
         o.ban.poner({
-          x: 242,
-          y: 550,
-          s: mezcla(0.76, 0.94, ease.back(tramo(p, 0.05, 0.48))),
+          x: 222,
+          y: 642,
+          s: mezcla(0.9, 1.08, ease.back(tramo(p, 0.05, 0.48))),
           tachado: tramo(p, 0.2, 0.58),
           op: 1,
         });
@@ -96,24 +99,25 @@ export const beat12 = componerEscenaCine({
       construir({ capas }) {
         const lab = crearLaboratorioComidaCine(capas, {
           id: 'b12-p2',
-          tituloMonitor: 'EVALUACIÓN MÉDICA',
+          tituloMonitor: '',
+          variante: 'consulta',
           conMesa: true,
         });
         const doc = crearPersonajeCine(lab.detrasMesa, {
           id: 'b12-doc2',
           rol: 'medico',
-          x: 256,
+          x: 222,
           y: lab.sueloY,
-          escala: 1.18,
+          escala: 1.36,
           mirar: 1,
           expresionInicial: 'pensativo',
         });
         const pac = crearPersonajeCine(lab.detrasMesa, {
           id: 'b12-pac2',
           ...PROTA_COMIDA,
-          x: 468,
+          x: 498,
           y: lab.sueloY,
-          escala: 1.18,
+          escala: 1.36,
           mirar: -1,
           expresionInicial: 'pensativo',
         });
@@ -123,14 +127,14 @@ export const beat12 = componerEscenaCine({
       render(o, t) {
         o.lab.actualizar(t);
         o.doc.hablar(t, {
-          socketAsiento: { x: 256, y: o.lab.socketAsiento?.y ?? 747 },
+          socketAsiento: { x: 222, y: o.lab.socketAsiento?.y ?? 747 },
           socketSuperficie: o.lab.socketSuperficie,
           sueloY: o.lab.sueloY,
           expresion: 'pensativo',
           semilla: 12,
         });
         o.pac.sentado(t, {
-          socketAsiento: { x: 468, y: o.lab.socketAsiento?.y ?? 747 },
+          socketAsiento: { x: 498, y: o.lab.socketAsiento?.y ?? 747 },
           socketSuperficie: o.lab.socketSuperficie,
           sueloY: o.lab.sueloY,
           expresion: 'pensativo',
@@ -145,12 +149,13 @@ export const beat12 = componerEscenaCine({
       desde: tCorteQuien,
       hasta: tCorteSufrir,
       atmosfera: { emocion: 'tension_urbana', dof: 'heroe', particulasLuz: 6 },
-      camara: { modo: 'pushIn', zoom: [1.46, 1.56], orig: [360, 485] },
+      camara: { modo: 'pushIn', zoom: [1.46, 1.56], orig: [360, 760] },
       construir({ capas }) {
         const lab = crearLaboratorioComidaCine(capas, {
           id: 'b12-p3',
-          tituloMonitor: 'INSULINA · DIABETES',
-          conMesa: false,
+          tituloMonitor: null,
+          variante: 'consulta',
+          conMesa: true,
           monitorY: 258,
         });
         const glu = crearGlucometroInsulinaCine(capas.heroe, { id: 'b12-glu1' });
@@ -161,8 +166,8 @@ export const beat12 = componerEscenaCine({
         o.lab.actualizar(t);
         o.glu.poner({
           x: 360,
-          y: 545,
-          s: mezcla(0.76, 0.88, ease.back(tramo(p, 0, 0.45))),
+          y: 636,
+          s: mezcla(0.84, 0.96, ease.back(tramo(p, 0, 0.45))),
           progresoBaja: ease.out(tramo(p, 0.25, 0.95)) * 0.35,
           t,
         });
@@ -179,14 +184,15 @@ export const beat12 = componerEscenaCine({
         modo: 'holandes',
         rot: [-1.4, 2.2],
         zoom: [1.32, 1.42],
-        orig: [360, 495],
+        orig: [360, 760],
         sacudidas: [{ t: tGolpeBajaLocal, amp: 12, dur: 0.24 }],
       },
       construir({ capas, ctx }) {
         const lab = crearLaboratorioComidaCine(capas, {
           id: 'b12-p4',
-          tituloMonitor: 'HIPOGLUCEMIA',
-          conMesa: false,
+          tituloMonitor: null,
+          variante: 'consulta',
+          conMesa: true,
           monitorY: 258,
         });
         const glu = crearGlucometroInsulinaCine(capas.heroe, { id: 'b12-glu2' });
@@ -199,12 +205,12 @@ export const beat12 = componerEscenaCine({
         o.lab.actualizar(t);
         o.glu.poner({
           x: 360,
-          y: 545,
-          s: 0.94,
+          y: 632,
+          s: 1.0,
           progresoBaja: mezcla(0.38, 1.0, ease.inOut(tramo(p, 0.04, 0.56))),
           t,
         });
-        o.onda.actualizar(t, tGolpeBajaLocal, { x: 425, y: 520, duracion: 0.62 });
+        o.onda.actualizar(t, tGolpeBajaLocal, { x: 438, y: 606, duracion: 0.62 });
         o.fx.flash(tramo(t, tGolpeBajaLocal, tGolpeBajaLocal + 0.14), { inicio: 0, duracion: 1, opacidadMax: 0.18 });
       },
     },

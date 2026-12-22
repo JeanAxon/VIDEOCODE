@@ -1105,7 +1105,7 @@ export async function verBeats({ proyecto, beatsSpec = null, soloAnalizar = fals
 
     await pagina.addInitScript((d) => { window.__VIDEOCODE_AUDIO_TIEMPOS__ = d; }, tiempos);
     await pagina.goto(url, { waitUntil: 'networkidle' });
-    await pagina.waitForFunction(() => window.__VIDEOCODE_LISTO__ === true, { timeout: 15000 });
+    await pagina.waitForFunction(() => window.__VIDEOCODE_LISTO__ === true, null, { timeout: 15000 });
 
     // Si es 3D o híbrido, preparar revisor espacial no destructivo (`motor/revisor.js`).
     if (esModo3dOHibrido) {

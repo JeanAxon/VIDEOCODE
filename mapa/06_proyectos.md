@@ -99,7 +99,7 @@
 | `transferencia_desconocida_trampa` | 16 | 122.93 s (audio_tiempos.json) | Sí | `anclasPalabras.js`, `escenaTrampa.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio`, `preview.png`, `qa(38/38)`, `transferencia_desconocida_trampa.mp4` |
 | `transferencia_equivocada` | 21 | — | Sí | `anclasPalabras.js`, `buzon.js` | — |
 | `transferencia_equivocada_v2` | 21 | — | Sí | `anclasPalabras.js`, `buzonV2.js`, `componentesBuzon.js`, `fuentes.js` | — |
-| `tres_comidas_al_dia` | 15 | 112.60 s (audio_tiempos.json) | Sí | `anclasPalabras.js`, `escenariosComidaCine.js`, `propsComidaCine.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio`, `preview.png`, `qa(33/33)`, `tres_comidas_al_dia.mp4` |
+| `tres_comidas_al_dia` | 15 | 112.60 s (audio_tiempos.json) | Sí | `anclasPalabras.js`, `escenariosComidaCine.js`, `propsComidaCine.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio`, `preview.png`, `qa(35/35)`, `tres_comidas_al_dia.mp4` |
 | `tres_errores_construccion` | 14 | — | Sí | `anclasPalabras.js`, `capas2DObra.js`, `construccionLego.js`, `escenaObra.js`, `maquetaCasa.js`, `paletaObra.js`, `personajeObra.js`, `rutaCamara.js` | — |
 | `valvula_check` | 6 | — | Sí | `sistemaValvula.js` | — |
 | `vigilancia_infrarroja` | 20 | 135.00 s (proyecto.json) | Sí | `entornoLocal.js`, `estadoEscena.js`, `rackControl.js`, `sensoresYIntruso.js`, `sistemaCamaras.js` | — |

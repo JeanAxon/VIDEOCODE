@@ -93,7 +93,7 @@ export const beat09 = componerEscenaCine({
       },
       render(o, t, p) {
         o.coc.actualizar(t);
-        o.cg.poner({ x: 360, y: 515, s: 0.82, avanceDia: 1, avanceNoche: ease.inOut(tramo(p, 0.06, 0.72)) });
+        o.cg.poner({ x: 360, y: 515, s: 0.74, avanceDia: 1, avanceNoche: ease.inOut(tramo(p, 0.06, 0.72)) });
         o.onda.actualizar(t, tGolpeNocheLocal, { x: 385, y: 452, duracion: 0.56 });
         o.fx.flash(tramo(t, tGolpeNocheLocal, tGolpeNocheLocal + 0.14), { inicio: 0, duracion: 1, opacidadMax: 0.18 });
       },

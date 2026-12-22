@@ -13,6 +13,7 @@ import {
   crearDestelloEstrella,
   crearOndaChoque2D,
   crearPersonajeCine,
+  crearPedestalCine,
 } from '@libreria/papel2d/index.js';
 import { crearFXPantalla } from '@libreria/fxPantalla.js';
 import { ANCLAS } from '../utileria/anclasPalabras.js';
@@ -51,12 +52,13 @@ export const beat05 = componerEscenaCine({
         const doc = crearPersonajeCine(capas.heroe, {
           id: 'b5-doc1',
           rol: 'medico',
-          x: 472,
+          x: 508,
           y: lab.sueloY,
           escala: 1.24,
           mirar: -1,
           expresionInicial: 'pensativo',
         });
+        crearPedestalCine(capas.medio, { id: 'b5-pd', x: 222, yTope: 672, yBase: 892, ancho: 296, estilo: 'laboratorio' });
         const ban = crearBandejaMultiCine(capas.heroe, { id: 'b5-p1-b', cantidad: 3, etiqueta: '3× DÍA', color: '#F0B44C' });
         aplicarLookEstudio2D(capas, 'kurzgesagt_vivo', { intensidad: 0.54, id: 'b5-p1-lk' });
         return { lab, doc, ban };
@@ -64,7 +66,7 @@ export const beat05 = componerEscenaCine({
       render(o, t, p) {
         o.lab.actualizar(t);
         o.doc.senalar(t, { tInicio: 0.14, expresion: 'pensativo' });
-        o.ban.poner({ x: 235, y: 540, s: mezcla(0.74, 0.96, ease.back(tramo(p, 0.06, 0.45))), op: 1 });
+        o.ban.poner({ x: 222, y: 642, s: mezcla(0.9, 1.08, ease.back(tramo(p, 0.06, 0.45))), op: 1 });
       },
     },
     // PLANO 2 (tCorteQuemar -> tCorteDos) — PM mesa clínica con médica comparando protocolo
@@ -76,13 +78,13 @@ export const beat05 = componerEscenaCine({
       atmosfera: { emocion: 'tecnico_preciso', dof: 'heroe', particulasLuz: 6 },
       camara: { modo: 'pushIn', zoom: [1.15, 1.24], orig: [360, 560] },
       construir({ capas }) {
-        const lab = crearLaboratorioComidaCine(capas, { id: 'b5-p2', tituloMonitor: 'ESTUDIO CLÍNICO', conMesa: true });
+        const lab = crearLaboratorioComidaCine(capas, { id: 'b5-p2', tituloMonitor: '', conMesa: true });
         const doc = crearPersonajeCine(lab.detrasMesa, {
           id: 'b5-doc2',
           rol: 'medico',
-          x: 268,
+          x: 160,
           y: lab.sueloY,
-          escala: 1.18,
+          escala: 1.2,
           mirar: 1,
           expresionInicial: 'pensativo',
         });
@@ -93,42 +95,50 @@ export const beat05 = componerEscenaCine({
       render(o, t, p) {
         o.lab.actualizar(t);
         o.doc.hablar(t, {
-          socketAsiento: { x: 268, y: o.lab.socketAsiento?.y ?? 747 },
+          socketAsiento: { x: 160, y: o.lab.socketAsiento?.y ?? 747 },
           socketSuperficie: o.lab.socketSuperficie,
           sueloY: o.lab.sueloY,
           expresion: 'pensativo',
           semilla: 5,
         });
-        o.comp.poner({ x: 452, y: 505, s: 0.56, progreso: ease.out(tramo(p, 0.15, 0.85)), revelarIgual: 0 });
+        o.comp.poner({ x: 446, y: 520, s: 0.68, progreso: ease.out(tramo(p, 0.15, 0.85)), revelarIgual: 0 });
       },
     },
     // PLANO 3 (tCorteDos -> tCorteSin) — PR tracking(desde/hasta) con bandejas 2×, 3×, 6× sincronizadas
     {
       id: 'b5_p3_opciones',
-      tipo: 'PR',
+      tipo: 'PM',
       desde: tCorteDos,
       hasta: tCorteSin,
       atmosfera: { emocion: 'tecnico_preciso', dof: 'heroe', particulasLuz: 6 },
       camara: {
         modo: 'tracking',
-        desde: [322, 565],
-        hasta: [398, 565],
-        zoom: [1.32, 1.4],
-        orig: [360, 565],
+        desde: [346, 560],
+        hasta: [374, 560],
+        zoom: [1.12, 1.18],
+        orig: [360, 620],
       },
       construir({ capas }) {
-        const lab = crearLaboratorioComidaCine(capas, { id: 'b5-p3', tituloMonitor: '2 · 3 · 6 COMIDAS', conMesa: false });
+        const lab = crearLaboratorioComidaCine(capas, { id: 'b5-p3', tituloMonitor: '', conMesa: true, mesaOpciones: { ancho: 660 } });
+        const doc = crearPersonajeCine(lab.detrasMesa, { id: 'b5-doc3', rol: 'medico', x: 360, y: lab.sueloY, escala: 1.3, mirar: 1, expresionInicial: 'pensativo' });
         const d2 = crearBandejaMultiCine(capas.heroe, { id: 'b5-d2', cantidad: 2, etiqueta: '2× DÍA', color: '#48C4A0' });
         const d3 = crearBandejaMultiCine(capas.heroe, { id: 'b5-d3', cantidad: 3, etiqueta: '3× DÍA', color: '#F0B44C' });
         const d6 = crearBandejaMultiCine(capas.heroe, { id: 'b5-d6', cantidad: 6, etiqueta: '6× DÍA', color: '#E3725B' });
         aplicarLookEstudio2D(capas, 'kurzgesagt_vivo', { intensidad: 0.56, id: 'b5-p3-lk' });
-        return { lab, d2, d3, d6 };
+        return { lab, doc, d2, d3, d6 };
       },
       render(o, t) {
         o.lab.actualizar(t);
-        o.d2.poner({ x: 196, y: 555, s: mezcla(0.42, 0.52, ease.back(tramo(t, 0.0, 0.34))), op: tramo(t, 0, 0.12) });
-        o.d3.poner({ x: 360, y: 555, s: mezcla(0.42, 0.52, ease.back(tramo(t, tTresLocal, tTresLocal + 0.34))), op: tramo(t, tTresLocal, tTresLocal + 0.12) });
-        o.d6.poner({ x: 524, y: 555, s: mezcla(0.42, 0.52, ease.back(tramo(t, tSeisLocal, tSeisLocal + 0.34))), op: tramo(t, tSeisLocal, tSeisLocal + 0.12) });
+        o.doc.hablar(t, {
+          socketAsiento: { x: 360, y: o.lab.socketAsiento?.y ?? 747 },
+          sueloY: o.lab.sueloY,
+          socketSuperficie: o.lab.socketSuperficie,
+          expresion: 'pensativo',
+          semilla: 9,
+        });
+        o.d2.poner({ x: 164, y: 742, s: mezcla(0.58, 0.7, ease.back(tramo(t, 0.0, 0.34))), op: tramo(t, 0, 0.12) });
+        o.d3.poner({ x: 360, y: 742, s: mezcla(0.58, 0.7, ease.back(tramo(t, tTresLocal, tTresLocal + 0.34))), op: tramo(t, tTresLocal, tTresLocal + 0.12) });
+        o.d6.poner({ x: 556, y: 742, s: mezcla(0.58, 0.7, ease.back(tramo(t, tSeisLocal, tSeisLocal + 0.34))), op: tramo(t, tSeisLocal, tSeisLocal + 0.12) });
       },
     },
     // PLANO 4 (tCorteSin -> duracion) — PD empate "= IGUAL" con onda, destello y flash (0 See-Say)
@@ -145,7 +155,7 @@ export const beat05 = componerEscenaCine({
         sacudidas: [{ t: tVentajaLocal, amp: 12, dur: 0.24 }],
       },
       construir({ capas, ctx }) {
-        const lab = crearLaboratorioComidaCine(capas, { id: 'b5-p4', tituloMonitor: 'MISMO RESULTADO', conMesa: false });
+        const lab = crearLaboratorioComidaCine(capas, { id: 'b5-p4', tituloMonitor: null, conMesa: false });
         const comp = crearComparativaGrasaCine(capas.heroe, { id: 'b5-comp' });
         const onda = crearOndaChoque2D(capas.heroe, { color: '#48C4A0', radioMax: 220, grosorBase: 10, id: 'b5-onda' });
         const star = crearDestelloEstrella(capas.heroe, { color: '#FFE69C', tamano: 36, id: 'b5-st' });

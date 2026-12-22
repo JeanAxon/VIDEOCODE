@@ -9,6 +9,7 @@ import {
   crearGradienteLuzRadial,
   registrarAcabadosSVG,
   crearMesaCine,
+  textoSvg,
 } from '@libreria/papel2d/index.js';
 
 export const PROTA_COMIDA = Object.freeze({
@@ -46,6 +47,15 @@ function gradLin(defs, id, c1, c2, vertical = true) {
   return `url(#${id})`;
 }
 
+/** Degradado vertical para haces de luz: nace y muere suave, sin cortes rectos. */
+function gradHaz(defs, id, color, yIni, yFin, fuerza = 1) {
+  const g = svgEl('linearGradient', { id, gradientUnits: 'userSpaceOnUse', x1: 0, y1: yIni, x2: 0, y2: yFin }, defs);
+  svgEl('stop', { offset: '0%', 'stop-color': color, 'stop-opacity': 0 }, g);
+  svgEl('stop', { offset: '22%', 'stop-color': color, 'stop-opacity': fuerza }, g);
+  svgEl('stop', { offset: '100%', 'stop-color': color, 'stop-opacity': 0 }, g);
+  return `url(#${id})`;
+}
+
 /**
  * Acopla `crearMesaCine` únicamente cuando el plano lo solicita (`conMesa: true`).
  * Cuando `conMesa` es `false`, devuelve un grupo `detrasMesa` válido en `capas.medio`
@@ -69,7 +79,7 @@ function acoplarMesaLocal(
     ySuperficie = 735,
     ancho = 620,
     profundidad = 96,
-    altoPatas = 175,
+    sueloY = 860,
     paleta = null,
     semilla = 1,
     mesaOpciones = {},
@@ -89,7 +99,7 @@ function acoplarMesaLocal(
     ySuperficie,
     ancho,
     profundidad,
-    altoPatas,
+    sueloY,
     paleta,
     semilla,
     ...mesaOpciones,
@@ -176,8 +186,11 @@ export function crearCocinaComidaCine(
     if (esNoche) {
       const lunaGlow = crearGradienteLuzRadial(svgF, `${id}-mglow`, '#B8D4FF', { opacidadCentro: 0.48, opacidadBorde: 0 });
       svgEl('circle', { cx: vx + 148, cy: vy + 74, r: 70, fill: lunaGlow }, gw);
-      svgEl('circle', { cx: vx + 148, cy: vy + 74, r: 28, fill: '#F7EBC0' }, gw);
-      svgEl('circle', { cx: vx + 160, cy: vy + 66, r: 23, fill: skyTop }, gw);
+      // Luna creciente recortada con máscara (sin disco oscuro sobre el halo)
+      const masc = svgEl('mask', { id: `${id}-luna` }, defsF);
+      svgEl('circle', { cx: vx + 148, cy: vy + 74, r: 28, fill: '#FFFFFF' }, masc);
+      svgEl('circle', { cx: vx + 160, cy: vy + 66, r: 23, fill: '#000000' }, masc);
+      svgEl('circle', { cx: vx + 148, cy: vy + 74, r: 28, fill: '#F7EBC0', mask: `url(#${id}-luna)` }, gw);
       for (let i = 0; i < 11; i++) {
         svgEl('circle', {
           cx: vx + 16 + ((i * 53) % (vw - 32)),
@@ -227,7 +240,7 @@ export function crearCocinaComidaCine(
     // Rayos de luz diagonal (luna fría o sol cálido)
     rayos = svgEl('polygon', {
       points: `${vx},${vy + 20} ${vx + vw},${vy + 60} ${vx - 190},890 ${vx - 410},890`,
-      fill: esNoche ? '#6FA3E8' : '#FFF0B8',
+      fill: gradHaz(defsF, `${id}-haz`, esNoche ? '#6FA3E8' : '#FFF0B8', vy + 10, 890, 1),
       opacity: esNoche ? 0.12 : 0.24,
     }, svgF);
   }
@@ -269,7 +282,6 @@ export function crearCocinaComidaCine(
     ySuperficie: 720,
     ancho: 616,
     profundidad: 88,
-    altoPatas: 168,
     paleta: pal,
     semilla: semillaDesdeId(id, esNoche ? 7 : 3),
     mesaOpciones,
@@ -288,7 +300,7 @@ export function crearCocinaComidaCine(
         n.el.setAttribute('transform', `translate(${(n.x0 + dx).toFixed(1)}, ${n.y0.toFixed(1)})`);
       }
       if (rayos) {
-        const br = (esNoche ? 0.12 : 0.23) + Math.sin(t * 0.9) * 0.03;
+        const br = (esNoche ? 0.2 : 0.36) + Math.sin(t * 0.9) * 0.03;
         rayos.setAttribute('opacity', br.toFixed(3));
       }
       if (agujaHora) agujaHora.setAttribute('transform', `rotate(${horaGrados.toFixed(1)})`);
@@ -334,7 +346,7 @@ export function crearEscenarioRomaCine(
     svgEl('line', { x1: cx + 14, y1: 205, x2: cx + 14, y2: 745, stroke: '#A8825A', 'stroke-width': 2, opacity: 0.45 }, svgM);
   }
   svgEl('rect', { x: 18, y: 112, width: 684, height: 56, rx: 6, fill: '#EED7B8', stroke: '#5C3F27', 'stroke-width': 3.5 }, svgM);
-  const tRoma = svgEl('text', { x: 360, y: 150, 'text-anchor': 'middle', 'font-family': 'Montserrat, sans-serif', 'font-weight': 900, 'font-size': 30, 'letter-spacing': 10, fill: '#5E3A22' }, svgM);
+  const tRoma = svgEl('text', { 'data-vc-ambiente': 'friso', x: 360, y: 150, 'text-anchor': 'middle', 'font-family': 'Montserrat, sans-serif', 'font-weight': 900, 'font-size': 30, 'letter-spacing': 10, fill: '#5E3A22' }, svgM);
   tRoma.textContent = 'ROMA';
 
   const acoplado = acoplarMesaLocal(capas, svgM, {
@@ -343,13 +355,13 @@ export function crearEscenarioRomaCine(
     ySuperficie: 720,
     ancho: 480,
     profundidad: 86,
-    altoPatas: 168,
     paleta: pal,
     semilla: semillaDesdeId(id, 22),
     mesaOpciones,
   });
 
-  const rayo = svgEl('polygon', { points: '250,168 470,168 620,900 100,900', fill: '#FFF2C2', opacity: 0.16 }, svgM);
+  const defsM = svgM.querySelector('defs') || svgEl('defs', {}, svgM);
+  const rayo = svgEl('polygon', { points: '250,168 470,168 620,900 100,900', fill: gradHaz(defsM, `${id}-haz`, '#FFF2C2', 168, 900, 1), opacity: 0.16 }, svgM);
 
   return {
     detrasMesa: acoplado.detrasMesa,
@@ -358,7 +370,7 @@ export function crearEscenarioRomaCine(
     socketAsiento: acoplado.socketAsiento,
     mesa: acoplado.mesa,
     actualizar(t = 0) {
-      rayo.setAttribute('opacity', (0.14 + Math.sin(t * 1.1) * 0.04).toFixed(3));
+      rayo.setAttribute('opacity', (0.26 + Math.sin(t * 1.1) * 0.05).toFixed(3));
     },
   };
 }
@@ -411,13 +423,12 @@ export function crearEscenarioMedievalCine(
     ySuperficie: 720,
     ancho: 560,
     profundidad: 88,
-    altoPatas: 168,
     paleta: pal,
     semilla: semillaDesdeId(id, 33),
     mesaOpciones,
   });
 
-  const haz = svgEl('polygon', { points: `${vx},${vy + 115} ${vx + vw},${vy + 115} 620,900 100,900`, fill: '#FFE4AC', opacity: 0.16 }, svgM);
+  const haz = svgEl('polygon', { points: `${vx},${vy + 115} ${vx + vw},${vy + 115} 620,900 100,900`, fill: gradHaz(svgM.querySelector('defs') || svgEl('defs', {}, svgM), `${id}-haz`, '#FFE4AC', vy + 115, 900, 1), opacity: 0.16 }, svgM);
 
   return {
     detrasMesa: acoplado.detrasMesa,
@@ -428,7 +439,7 @@ export function crearEscenarioMedievalCine(
     actualizar(t = 0) {
       const f = 1 + Math.sin(t * 7.2) * 0.08 + Math.sin(t * 13.1) * 0.04;
       llama.setAttribute('transform', `scale(${(1 / Math.sqrt(f)).toFixed(3)}, ${f.toFixed(3)})`);
-      haz.setAttribute('opacity', (0.14 + Math.sin(t * 1.4) * 0.025).toFixed(3));
+      haz.setAttribute('opacity', (0.26 + Math.sin(t * 1.4) * 0.04).toFixed(3));
     },
   };
 }
@@ -438,7 +449,7 @@ export function crearEscenarioMedievalCine(
  */
 export function crearExteriorFabricaCine(
   capas,
-  { id = 'fab', paleta = null, conMesa = false, mesaOpciones = {} } = {}
+  { id = 'fab', paleta = null, conMesa = false, conCartel = true, mesaOpciones = {} } = {}
 ) {
   const pal = resolverPaleta('tension_urbana', paleta);
   const svgF = asegurarSVG(capas.fondo, `${id}-f`);
@@ -471,8 +482,9 @@ export function crearExteriorFabricaCine(
 
   // Arco de entrada + cartel diegético "TURNO"
   svgEl('path', { d: 'M270 790 L270 670 Q360 612 450 670 L450 790 Z', fill: '#181416', stroke: '#120E10', 'stroke-width': 4 }, svgF);
-  svgEl('rect', { x: 256, y: 604, width: 208, height: 44, rx: 6, fill: '#222028', stroke: '#E0A95A', 'stroke-width': 3 }, svgF);
-  const tTurno = svgEl('text', { x: 360, y: 635, 'text-anchor': 'middle', 'font-family': 'Montserrat, sans-serif', 'font-weight': 900, 'font-size': 24, 'letter-spacing': 5, fill: '#F7D48C', stroke: '#16202E', 'stroke-width': 5, 'paint-order': 'stroke', 'stroke-linejoin': 'round' }, svgF);
+  const gCartel = svgEl('g', { display: conCartel ? 'inline' : 'none' }, svgF);
+  svgEl('rect', { x: 256, y: 604, width: 208, height: 44, rx: 6, fill: '#222028', stroke: '#E0A95A', 'stroke-width': 3 }, gCartel);
+  const tTurno = svgEl('text', { 'data-vc-ambiente': 'cartel', x: 360, y: 635, 'text-anchor': 'middle', 'font-family': 'Montserrat, sans-serif', 'font-weight': 900, 'font-size': 24, 'letter-spacing': 5, fill: '#F7D48C', stroke: '#16202E', 'stroke-width': 5, 'paint-order': 'stroke', 'stroke-linejoin': 'round' }, gCartel);
   tTurno.textContent = 'TURNO';
 
   // Calle empedrada
@@ -510,33 +522,89 @@ export function crearExteriorFabricaCine(
   };
 }
 
+const VARIANTES_LAB = Object.freeze({
+  ensayos: { pared1: '#4B748F', pared2: '#8CB2C9', lineas: '#CFEFF8', rejilla: 0.14, luz: '#A8F0FF', marco: '#5BB4D4', zocalo: '#2B4354', piso1: '#48687D', piso2: '#2D4556' },
+  metabolismo: { pared1: '#5B2F47', pared2: '#A8604F', lineas: '#FFD9A8', rejilla: 0.06, luz: '#FFC98A', marco: '#F0B44C', zocalo: '#3A1F2C', piso1: '#6E4038', piso2: '#3C2429' },
+  consulta: { pared1: '#A9CDBF', pared2: '#E6E4CC', lineas: '#FFFFFF', rejilla: 0.18, luz: '#FFF6D8', marco: '#5FA58C', zocalo: '#6F8F7C', piso1: '#B79A78', piso2: '#83684C' },
+});
+
 /**
  * 5) Laboratorio metabólico limpio (Beats 05, 06, 07, 12): azul acero contrastado, monitor y mesa clínica opcional.
  */
 export function crearLaboratorioComidaCine(
   capas,
-  { id = 'lab', tituloMonitor = '15 ENSAYOS', paleta = null, conMesa = false, mesaOpciones = {}, monitorY = 225 } = {}
+  { id = 'lab', tituloMonitor = '15 ENSAYOS', paleta = null, conMesa = false, mesaOpciones = {}, monitorY = 225, variante = 'ensayos' } = {}
 ) {
   const pal = resolverPaleta('tecnico_preciso', paleta);
   const svgF = asegurarSVG(capas.fondo, `${id}-f`);
   const defsF = defsBase(svgF, `${id}-f`, pal);
 
-  svgEl('rect', { x: 0, y: 0, width: 720, height: 1280, fill: gradLin(defsF, `${id}-lw`, '#4B748F', '#8CB2C9') }, svgF);
-  const gGrid = svgEl('g', { opacity: 0.16 }, svgF);
-  for (let x = 0; x <= 720; x += 60) svgEl('line', { x1: x, y1: 0, x2: x, y2: 780, stroke: '#CFEFF8', 'stroke-width': 1.5 }, gGrid);
-  for (let y = 0; y <= 780; y += 60) svgEl('line', { x1: 0, y1: y, x2: 720, y2: y, stroke: '#CFEFF8', 'stroke-width': 1.5 }, gGrid);
+  // Tres ambientes para no repetir el mismo cuarto azul: ensayos (laboratorio), metabolismo (sala cálida) y consulta (clínica clara)
+  const V = VARIANTES_LAB[variante] || VARIANTES_LAB.ensayos;
+  const tinta = '#1B2230';
+  svgEl('rect', { x: 0, y: 0, width: 720, height: 1280, fill: gradLin(defsF, `${id}-lw`, V.pared1, V.pared2) }, svgF);
+  const gGrid = svgEl('g', { opacity: V.rejilla }, svgF);
+  for (let x = 0; x <= 720; x += 60) svgEl('line', { x1: x, y1: 0, x2: x, y2: 780, stroke: V.lineas, 'stroke-width': 1.5 }, gGrid);
+  for (let y = 0; y <= 780; y += 60) svgEl('line', { x1: 0, y1: y, x2: 720, y2: y, stroke: V.lineas, 'stroke-width': 1.5 }, gGrid);
+  const glow = crearGradienteLuzRadial(svgF, `${id}-spot`, V.luz, { opacidadCentro: 0.3, opacidadBorde: 0 });
+  svgEl('circle', { cx: 360, cy: 480, r: 330, fill: glow }, svgF);
 
-  // Monitor de laboratorio en pared
-  const gm = svgEl('g', { transform: `translate(360, ${monitorY})` }, svgF);
-  svgEl('rect', { x: -245, y: -76, width: 490, height: 152, rx: 16, fill: '#122233', stroke: '#5BB4D4', 'stroke-width': 4 }, gm);
+  if (variante === 'ensayos') {
+    // Repisas con matraces y frascos a ambos lados
+    for (const [bx, by] of [[-30, 430], [540, 430], [-30, 590], [540, 590]]) {
+      svgEl('rect', { x: bx, y: by, width: 210, height: 16, rx: 4, fill: '#2F5068', stroke: tinta, 'stroke-width': 3 }, svgF);
+      for (let i = 0; i < 3; i++) {
+        const fx = bx + 44 + i * 60;
+        const col = ['#5ED0B0', '#F0B44C', '#E3725B'][(i + (by > 500 ? 1 : 0) + (bx > 0 ? 2 : 0)) % 3];
+        if (i % 2 === 0) {
+          svgEl('path', { d: `M${fx - 8} ${by - 74} L${fx - 8} ${by - 46} L${fx - 26} ${by - 4} Q${fx} ${by + 4} ${fx + 26} ${by - 4} L${fx + 8} ${by - 46} L${fx + 8} ${by - 74} Z`, fill: '#DDF1F8', stroke: tinta, 'stroke-width': 3, opacity: 0.92 }, svgF);
+          svgEl('path', { d: `M${fx - 17} ${by - 25} L${fx - 25} ${by - 5} Q${fx} ${by + 2} ${fx + 25} ${by - 5} L${fx + 17} ${by - 25} Z`, fill: col }, svgF);
+        } else {
+          svgEl('rect', { x: fx - 15, y: by - 56, width: 30, height: 56, rx: 7, fill: col, stroke: tinta, 'stroke-width': 3 }, svgF);
+          svgEl('rect', { x: fx - 12, y: by - 66, width: 24, height: 12, rx: 3, fill: '#EAF3F7', stroke: tinta, 'stroke-width': 2.5 }, svgF);
+        }
+      }
+    }
+  } else if (variante === 'metabolismo') {
+    // Sala cálida: gran disco de combustión y tuberías con válvulas
+    svgEl('circle', { cx: 360, cy: 430, r: 262, fill: '#F2A65A', opacity: 0.16 }, svgF);
+    svgEl('circle', { cx: 360, cy: 430, r: 196, fill: '#F2A65A', opacity: 0.16 }, svgF);
+    for (const px of [44, 676]) {
+      svgEl('rect', { x: px - 17, y: -10, width: 34, height: 790, fill: '#7A3F4C', stroke: tinta, 'stroke-width': 3.5 }, svgF);
+      svgEl('rect', { x: px - 9, y: -10, width: 7, height: 790, fill: '#C77C74', opacity: 0.6 }, svgF);
+      for (const py of [180, 420, 650]) {
+        svgEl('rect', { x: px - 26, y: py, width: 52, height: 24, rx: 5, fill: '#A65A58', stroke: tinta, 'stroke-width': 3.5 }, svgF);
+      }
+      svgEl('circle', { cx: px, cy: 310, r: 30, fill: '#F7E6C8', stroke: tinta, 'stroke-width': 4 }, svgF);
+      svgEl('line', { x1: px, y1: 310, x2: px + 13, y2: 293, stroke: '#D4483B', 'stroke-width': 5, 'stroke-linecap': 'round' }, svgF);
+    }
+  } else {
+    // Consulta: ventana con persiana, cuadro anatómico y botiquín
+    svgEl('rect', { x: 26, y: 370, width: 176, height: 230, rx: 8, fill: '#BFE3EF', stroke: '#8A6A4A', 'stroke-width': 9 }, svgF);
+    for (let i = 0; i < 8; i++) svgEl('rect', { x: 32, y: 380 + i * 27, width: 164, height: 13, fill: '#FFF9EC', opacity: 0.92 }, svgF);
+    svgEl('rect', { x: 528, y: 380, width: 152, height: 196, rx: 6, fill: '#FFF9EC', stroke: '#8A6A4A', 'stroke-width': 7 }, svgF);
+    svgEl('path', { d: 'M604 540 C548 500 556 438 604 462 C652 438 660 500 604 540 Z', fill: '#E3725B', stroke: tinta, 'stroke-width': 3 }, svgF);
+    svgEl('path', { d: 'M556 492 L588 492 L598 474 L610 512 L620 492 L652 492', fill: 'none', stroke: '#FFF9EC', 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, svgF);
+  }
+
+  // Monitor de pared. Con título va nítido en `heroe` y ajusta el cuerpo de letra al ancho; sin título es solo ambiente.
+  const conTitulo = Boolean(tituloMonitor); // null = sin monitor (planos detalle); '' = monitor de ambiente sin texto
+  const svgMon = conTitulo ? asegurarSVG(capas.heroe, `${id}-mon`) : svgF;
+  const gm = svgEl('g', { transform: `translate(360, ${monitorY})`, display: tituloMonitor === null ? 'none' : 'inline' }, svgMon);
+  svgEl('rect', { x: -245, y: -76, width: 490, height: 152, rx: 16, fill: '#122233', stroke: V.marco, 'stroke-width': 4 }, gm);
   svgEl('rect', { x: -230, y: -62, width: 460, height: 124, rx: 10, fill: '#0C1724' }, gm);
-  const tMon = svgEl('text', { x: 0, y: -12, 'text-anchor': 'middle', 'font-family': 'Montserrat, sans-serif', 'font-weight': 900, 'font-size': 30, 'letter-spacing': 4, fill: '#8CE8F7', stroke: '#101A26', 'stroke-width': 5, 'paint-order': 'stroke', 'stroke-linejoin': 'round' }, gm);
-  tMon.textContent = tituloMonitor;
-  const lineaPulso = svgEl('path', { d: 'M-190 30 L-120 30 L-95 10 L-72 48 L-48 22 L-22 30 L190 30', fill: 'none', stroke: '#48D1A0', 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, gm);
+  if (conTitulo) {
+    const fsMon = Math.min(44, Math.floor(430 / (tituloMonitor.length * 0.74)));
+    textoSvg(gm, tituloMonitor, { x: 0, y: 2, fs: Math.max(30, fsMon), color: '#8CE8F7', espaciado: 1 });
+  }
+  const yP = conTitulo ? 14 : -22;
+  const lineaPulso = svgEl('path', { d: 'M-190 30 L-120 30 L-95 10 L-72 48 L-48 22 L-22 30 L190 30', transform: `translate(0 ${conTitulo ? 6 : yP})`, fill: 'none', stroke: '#48D1A0', 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, gm);
 
-  svgEl('rect', { x: 0, y: 760, width: 720, height: 520, fill: gradLin(defsF, `${id}-lf`, '#48687D', '#2D4556') }, svgF);
-  const glow = crearGradienteLuzRadial(svgF, `${id}-spot`, '#A8F0FF', { opacidadCentro: 0.22, opacidadBorde: 0 });
-  svgEl('circle', { cx: 360, cy: 480, r: 300, fill: glow }, svgF);
+  svgEl('rect', { x: 0, y: 748, width: 720, height: 16, fill: V.zocalo }, svgF);
+  svgEl('rect', { x: 0, y: 762, width: 720, height: 518, fill: gradLin(defsF, `${id}-lf`, V.piso1, V.piso2) }, svgF);
+  for (let i = -4; i <= 4; i++) {
+    svgEl('line', { x1: 360 + i * 95, y1: 764, x2: 360 + i * 230, y2: 1280, stroke: V.zocalo, 'stroke-width': 2.5, opacity: 0.4 }, svgF);
+  }
 
   const svgM = asegurarSVG(capas.medio, `${id}-m`);
   const acoplado = acoplarMesaLocal(capas, svgM, {
@@ -545,7 +613,6 @@ export function crearLaboratorioComidaCine(
     ySuperficie: 725,
     ancho: 632,
     profundidad: 88,
-    altoPatas: 165,
     paleta: pal,
     semilla: semillaDesdeId(id, 55),
     mesaOpciones,
@@ -610,13 +677,12 @@ export function crearComedorSolCine(
     ySuperficie: 725,
     ancho: 560,
     profundidad: 88,
-    altoPatas: 165,
     paleta: pal,
     semilla: semillaDesdeId(id, 66),
     mesaOpciones,
   });
 
-  const haz = svgEl('polygon', { points: '160,210 560,210 680,900 40,900', fill: '#FFF7CE', opacity: 0.14 }, svgM);
+  const haz = svgEl('polygon', { points: '160,210 560,210 680,900 40,900', fill: gradHaz(svgM.querySelector('defs') || svgEl('defs', {}, svgM), `${id}-haz`, '#FFF7CE', 210, 900, 1), opacity: 0.14 }, svgM);
   return {
     detrasMesa: acoplado.detrasMesa,
     sueloY: 860,
@@ -624,7 +690,7 @@ export function crearComedorSolCine(
     socketAsiento: acoplado.socketAsiento,
     mesa: acoplado.mesa,
     actualizar(t = 0) {
-      haz.setAttribute('opacity', (0.12 + Math.sin(t * 1.1) * 0.03).toFixed(3));
+      haz.setAttribute('opacity', (0.24 + Math.sin(t * 1.1) * 0.05).toFixed(3));
     },
   };
 }

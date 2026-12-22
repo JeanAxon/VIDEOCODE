@@ -83,7 +83,13 @@ export const beat01 = componerEscenaCine({
           engDeg: t * 44,
         });
         const expP1 = p < 0.45 ? 'shock' : 'sorpresa';
-        o.pj.reaccionar(t, { expresion: expP1, tInicio: 0.1 });
+        o.pj.reaccionar(t, {
+          expresion: expP1,
+          tInicio: 0.1,
+          socketAsiento: { x: 472, y: o.coc.socketAsiento?.y ?? 742 },
+          socketSuperficie: o.coc.socketSuperficie,
+          sueloY: o.coc.sueloY,
+        });
         const ySurf = o.coc.socketSuperficie?.y ?? 720;
         o.p1.poner({ x: 168, y: ySurf + 8, s: 0.96, t, vapor: 0.85 });
         o.p2.poner({ x: 356, y: ySurf + 16, s: 1.02, t: t + 0.25, vapor: 0.8 });
@@ -108,7 +114,7 @@ export const beat01 = componerEscenaCine({
       construir({ capas, ctx }) {
         const fab = crearExteriorFabricaCine(capas, { id: 'b1-fab', conMesa: false });
         const reloj = crearRelojFabricaCine(capas.heroe, { id: 'b1-r2', etiqueta: '3×' });
-        const plato = crearPlatoComidaCine(capas.heroe, { id: 'b1-p2-pl', tipo: 'normal' });
+        const plato = crearPlatoComidaCine(capas.heroe, { id: 'b1-p2-pl', tipo: 'normal', flota: true });
         const onda = crearOndaChoque2D(capas.heroe, { color: '#F7D48C', radioMax: 240, grosorBase: 10, id: 'b1-onda' });
         const star = crearDestelloEstrella(capas.heroe, { color: '#FFE8A6', tamano: 44, id: 'b1-st' });
         const fx = crearFXPantalla(null, { ctx });

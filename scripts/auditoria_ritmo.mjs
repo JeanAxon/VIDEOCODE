@@ -67,7 +67,7 @@ export async function auditarRitmo(id) {
     const pagina = await navegador.newPage({ viewport: { width: 720, height: 1280 } });
     await pagina.addInitScript((d) => { window.__VIDEOCODE_AUDIO_TIEMPOS__ = d; }, tiempos);
     await pagina.goto(`http://127.0.0.1:${servidor.httpServer.address().port}/proyectos/${r.id}/index.html`, { waitUntil: 'networkidle' });
-    await pagina.waitForFunction(() => window.__VIDEOCODE_LISTO__ === true, { timeout: 30000 });
+    await pagina.waitForFunction(() => window.__VIDEOCODE_LISTO__ === true, null, { timeout: 30000 });
     for (const b of info) {
       for (let t = 0; t < b.duracionSeg; t += 0.25) {
         const tAbs = b.inicioSeg + t;

@@ -1,6 +1,7 @@
 // Beat 13 — Otros grupos con alta demanda energética: embarazo (~1.80 s), niñez (~2.66 s) y atletas (~3.52 s).
 // 4 micro-planos sincronizados exactamente con tiempoPalabra (-0.12..-0.14 s), 0 tarjetas pastel, 0 See-Say.
 import {
+  crearPedestalCine,
   componerEscenaCine,
   tiempoPalabra,
   tramo,
@@ -48,18 +49,20 @@ export const beat13 = componerEscenaCine({
           sueloColor2: '#181118',
           conMesa: false,
         });
+        const ped = crearPedestalCine(capas.medio, { id: 'b13-pd', x: 360, yTope: 600, yBase: 880, ancho: 250, estilo: 'madera' });
         const plato = crearPlatoComidaCine(capas.heroe, { id: 'b13-pl', tipo: 'normal' });
         const vineta = crearVinetaGrupoCine(capas.heroe, { id: 'b13-emb', tipo: 'embarazo', color: '#E8956B' });
         aplicarLookEstudio2D(capas, 'cine_dorado', { intensidad: 0.56, id: 'b13-p1-lk' });
-        return { esc, plato, vineta };
+        return { esc, ped, plato, vineta };
       },
       render(o, t) {
         o.esc.actualizar(t);
         const qCambio = ease.inOut(tramo(t, tEmbarazo - 0.12, tEmbarazo + 0.22));
+        o.ped.el.setAttribute('opacity', (1 - qCambio).toFixed(3));
         o.plato.poner({
           x: 360,
-          y: mezcla(520, 620, qCambio),
-          s: mezcla(1.42, 0.72, qCambio),
+          y: 600,
+          s: mezcla(1.5, 1.3, qCambio),
           op: 1 - qCambio,
           tachado: tramo(t, 0.55, 1.15),
           t,

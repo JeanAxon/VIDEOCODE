@@ -226,7 +226,7 @@ export async function renderizarPreview(opciones = {}) {
       });
 
       await pagina.goto(url, { waitUntil: 'networkidle' });
-      await pagina.waitForFunction(() => window.__VIDEOCODE_LISTO__ === true, {
+      await pagina.waitForFunction(() => window.__VIDEOCODE_LISTO__ === true, null, {
         timeout: 15000,
       });
 

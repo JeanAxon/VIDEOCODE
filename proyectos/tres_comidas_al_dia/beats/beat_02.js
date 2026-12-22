@@ -12,6 +12,7 @@ import {
   aplicarLookEstudio2D,
   crearOndaChoque2D,
   crearPersonajeCine,
+  crearPedestalCine,
 } from '@libreria/papel2d/index.js';
 import { crearFXPantalla } from '@libreria/fxPantalla.js';
 import { ANCLAS } from '../utileria/anclasPalabras.js';
@@ -32,6 +33,8 @@ const ROMANO_VEST = {
   piel: '#E8B28E',
   pelo: '#2A1D16',
   cabello: 'corto',
+  vestimenta: 'tunica',
+  calzado: '#8A5A34',
 };
 
 export const beat02 = componerEscenaCine({
@@ -55,13 +58,13 @@ export const beat02 = componerEscenaCine({
       atmosfera: { emocion: 'pasado_memoria', dof: 'heroe', rayosLuz: true, particulasLuz: 8 },
       camara: { modo: 'revealVertical', y: [-24, 12], zoom: [0.96, 1.04], orig: [360, 520] },
       construir({ capas }) {
-        const esc = crearEscenarioRomaCine(capas, { id: 'b2-p1', conMesa: false });
+        const esc = crearEscenarioRomaCine(capas, { id: 'b2-p1', conMesa: true, mesaOpciones: { x: 478, ancho: 372 } });
         const pj = crearPersonajeCine(capas.heroe, {
           id: 'b2-pj1',
           ...ROMANO_VEST,
-          x: 248,
-          y: esc.sueloY,
-          escala: 1.18,
+          x: 178,
+          y: esc.sueloY + 26,
+          escala: 1.24,
           mirar: 1,
           expresionInicial: 'pensativo',
         });
@@ -75,9 +78,9 @@ export const beat02 = componerEscenaCine({
         o.esc.actualizar(t);
         o.pj.hablar(t, { intensidad: 0.65, expresion: 'pensativo', semilla: 2 });
         const tach = tramo(p, 0.35, 0.72, ease.out);
-        o.c1.poner({ x: 430, y: 500, s: 0.92, op: 1 - tach * 0.45, tachado: tach });
-        o.c2.poner({ x: 520, y: 585, s: 0.92, op: 1 - tach * 0.45, tachado: tach });
-        o.c3.poner({ x: 430, y: 670, s: 0.92, op: 1 - tach * 0.45, tachado: tach });
+        o.c1.poner({ x: 378, y: 742, s: 1.1, op: 1 - tach * 0.45, tachado: tach });
+        o.c2.poner({ x: 478, y: 752, s: 1.1, op: 1 - tach * 0.45, tachado: tach });
+        o.c3.poner({ x: 578, y: 742, s: 1.1, op: 1 - tach * 0.45, tachado: tach });
       },
     },
     // PLANO 2 (tCorteRomanos -> tCorteFuerte) — PM mesa de piedra con ciudadano comiendo gran banquete
@@ -129,16 +132,16 @@ export const beat02 = componerEscenaCine({
       desde: tCorteFuerte,
       hasta: tCorteSeguido,
       atmosfera: { emocion: 'revelacion_editorial', dof: 'heroe', rayosLuz: true, particulasLuz: 6 },
-      camara: { modo: 'pushIn', zoom: [1.55, 1.66], orig: [360, 520] },
+      camara: { modo: 'pushIn', zoom: [1.55, 1.66], orig: [360, 800] },
       construir({ capas }) {
-        const esc = crearEscenarioRomaCine(capas, { id: 'b2-p3', conMesa: false });
+        const esc = crearEscenarioRomaCine(capas, { id: 'b2-p3', conMesa: true, mesaOpciones: { ancho: 620 } });
         const big = crearBanqueteRomanoCine(capas.heroe, { id: 'b2-big', etiqueta: '1× DÍA' });
         aplicarLookEstudio2D(capas, 'editorial_revista', { intensidad: 0.58, id: 'b2-p3-lk' });
         return { esc, big };
       },
       render(o, t, p) {
         o.esc.actualizar(t);
-        o.big.poner({ x: 360, y: 525, s: mezcla(1.06, 1.18, ease.out(p)), t, vapor: 0.92 });
+        o.big.poner({ x: 360, y: 742, s: mezcla(1.2, 1.32, ease.out(p)), t, vapor: 0.92 });
       },
     },
     // PLANO 4 (tCorteSeguido -> duracion) — PR holandés con rot canónico: 2 cuencos extra tachados
@@ -166,6 +169,8 @@ export const beat02 = componerEscenaCine({
           mirar: 1,
           expresionInicial: 'incomodo',
         });
+        crearPedestalCine(capas.medio, { id: 'b2-pd1', x: 172, yTope: 640, yBase: 890, ancho: 118, estilo: 'piedra' });
+        crearPedestalCine(capas.medio, { id: 'b2-pd2', x: 548, yTope: 640, yBase: 890, ancho: 118, estilo: 'piedra' });
         const ex1 = crearCuencoTerracotaCine(capas.heroe, { id: 'b2-ex1' });
         const ex2 = crearCuencoTerracotaCine(capas.heroe, { id: 'b2-ex2' });
         const onda = crearOndaChoque2D(capas.heroe, { color: '#FF9A8B', radioMax: 220, grosorBase: 10, id: 'b2-onda' });
@@ -177,8 +182,8 @@ export const beat02 = componerEscenaCine({
         o.esc.actualizar(t);
         o.pj.reaccionar(t, { expresion: 'incomodo', tInicio: 0.12 });
         const tach = tramo(p, 0.2, 0.56, ease.out);
-        o.ex1.poner({ x: 222, y: 525, s: 1.18, op: 1, tachado: tach });
-        o.ex2.poner({ x: 498, y: 525, s: 1.18, op: 1, tachado: tach });
+        o.ex1.poner({ x: 172, y: 634, s: 1.12, op: 1, tachado: tach });
+        o.ex2.poner({ x: 548, y: 634, s: 1.12, op: 1, tachado: tach });
         o.onda.actualizar(t, tGolpeGula, { x: 360, y: 525, duracion: 0.65 });
         o.fx.flash(tramo(t, tGolpeGula, tGolpeGula + 0.14), { inicio: 0, duracion: 1, opacidadMax: 0.18 });
       },

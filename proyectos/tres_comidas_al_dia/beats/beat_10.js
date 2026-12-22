@@ -75,7 +75,7 @@ export const beat10 = componerEscenaCine({
           expresionInicial: 'cansado',
         });
         const reloj = crearRelojFabricaCine(capas.heroe, { id: 'b10-r1', etiqueta: '10 PM', conEngranajes: false });
-        const pl = crearPlatoComidaCine(capas.heroe, { id: 'b10-pl', tipo: 'noche' });
+        const pl = crearPlatoComidaCine(capas.heroe, { id: 'b10-pl', tipo: 'noche', flota: true });
         aplicarLookEstudio2D(capas, 'noir_vibrante', { intensidad: 0.64, id: 'b10-p1-lk' });
         return { coc, pj, reloj, pl };
       },
@@ -205,12 +205,12 @@ export const beat10 = componerEscenaCine({
         o.pancreas.poner({
           x: 360,
           y: 495 + Math.sin(t * 1.6) * 4,
-          s: mezcla(0.86, 0.96, ease.out(p)),
+          s: mezcla(1.16, 1.28, ease.out(p)),
           op: 1,
           t,
           nivelInsulina: 0.25,
         });
-        o.star.actualizar(t, { x: 448, y: 418, tInicio: 0.2, duracion: 0.9, escala: 0.9 });
+        o.star.actualizar(t, { x: 474, y: 596, tInicio: 0.2, duracion: 0.9, escala: 0.9 });
       },
     },
   ],

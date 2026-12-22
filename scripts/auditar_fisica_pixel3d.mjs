@@ -31,7 +31,7 @@ async function main() {
   });
   const pagina = await navegador.newPage({ viewport: { width: 540, height: 960 } });
   await pagina.goto(`http://127.0.0.1:${puerto}/proyectos/${proyecto}/index.html?captura=1`, { waitUntil: 'networkidle' });
-  await pagina.waitForFunction(() => window.VIDEOCODE_LISTO === true, { timeout: 15000 });
+  await pagina.waitForFunction(() => window.VIDEOCODE_LISTO === true, null, { timeout: 15000 });
 
   const hallazgos = await pagina.evaluate(({ totalFrames, fps }) => {
     const mapa = {};

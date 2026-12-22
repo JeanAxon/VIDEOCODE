@@ -231,6 +231,29 @@ function evaluarCamaraPlano(cfg, tPlano, durPlano, pPlano, tipoPlano = null) {
   return { x, y, zoom, rot, vertigo, orig, rackBlur };
 }
 
+/**
+ * Escala mínima para que una capa de 720×1280 cubra todo el cuadro con el encuadre actual
+ * (traslación + rotación alrededor de `ox, oy`), dejando `margen` px fuera para que el desenfoque
+ * del borde nunca se vea.
+ */
+function escalaMinimaCobertura({ ox, oy, tx, ty, rotDeg, margen = 9 }) {
+  const r = (-rotDeg * Math.PI) / 180;
+  const cosR = Math.cos(r);
+  const sinR = Math.sin(r);
+  let z = 1;
+  for (const ex of [0, 720]) {
+    for (const ey of [0, 1280]) {
+      const dx = ex - tx - ox;
+      const dy = ey - ty - oy;
+      const vx = dx * cosR - dy * sinR;
+      const vy = dx * sinR + dy * cosR;
+      z = Math.max(z, vx > 0 ? vx / (720 - margen - ox) : -vx / (ox - margen));
+      z = Math.max(z, vy > 0 ? vy / (1280 - margen - oy) : -vy / (oy - margen));
+    }
+  }
+  return z;
+}
+
 function aplicarCamaraContenedores(contenedores, cam) {
   const ox = clamp(Number(cam.orig?.[0] ?? 360), 120, 600);
   const oy = clamp(Number(cam.orig?.[1] ?? 560), 220, 940);
@@ -242,11 +265,15 @@ function aplicarCamaraContenedores(contenedores, cam) {
     const fv = VERTIGO_CAPA[nombre] ?? 0;
     const tx = (cam.x * f).toFixed(2);
     const ty = (cam.y * f).toFixed(2);
-    // En PG (< 1.0) el fondo nunca baja de 1.0 para no exponer bordes vacíos en 720×1280.
     const zBruto = 1 + (cam.zoom - 1) * (0.55 + 0.45 * f) + v * fv;
-    const zMin = nombre === 'fondo' ? 1.0 : 0.65;
+    const rotCapa = cam.rot * (0.7 + 0.3 * f);
+    // `fondo` (decorado) y `frente` (viñeta y luz) son planos a sangre: siempre cubren el cuadro.
+    const zMin =
+      nombre === 'fondo' || nombre === 'frente'
+        ? escalaMinimaCobertura({ ox, oy, tx: cam.x * f, ty: cam.y * f, rotDeg: rotCapa })
+        : 0.65;
     const z = Math.max(zMin, zBruto).toFixed(4);
-    const r = (cam.rot * (0.7 + 0.3 * f)).toFixed(3);
+    const r = rotCapa.toFixed(3);
     el.style.transformOrigin = `${ox.toFixed(1)}px ${oy.toFixed(1)}px`;
     el.style.transform = `translate3d(${tx}px, ${ty}px, 0) rotate(${r}deg) scale(${z})`;
     if (cam.rackBlur) {

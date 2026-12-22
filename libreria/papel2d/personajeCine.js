@@ -167,7 +167,7 @@ export function resolverIK2Huesos(
 /**
  * Construye una pierna articulada de 2 segmentos (muslo + pantorrilla + rodilla continua + zapatilla).
  */
-function construirPiernaArticulada(padre, { x, y, color, esDelantera }) {
+function construirPiernaArticulada(padre, { x, y, color, esDelantera, calzado = null }) {
   const anchoMuslo = 22;
   const anchoPanto = 19;
   const rMuslo = anchoMuslo / 2;
@@ -231,12 +231,12 @@ function construirPiernaArticulada(padre, { x, y, color, esDelantera }) {
   if (esDelantera) {
     svgEl(
       'ellipse',
-      { cx: 6, cy: 1, rx: 18, ry: 8.5, fill: '#222634', stroke: C.tinta, 'stroke-width': 2.5 },
+      { cx: 6, cy: 1, rx: 18, ry: 8.5, fill: calzado || '#222634', stroke: C.tinta, 'stroke-width': 2.5 },
       gPie
     );
-    svgEl('rect', { x: -10, y: 4.5, width: 34, height: 4.5, rx: 2, fill: '#F7F3EA' }, gPie);
+    svgEl('rect', { x: -10, y: 4.5, width: 34, height: 4.5, rx: 2, fill: calzado ? oscurecerHex(calzado, 0.55) : '#F7F3EA' }, gPie);
   } else {
-    svgEl('ellipse', { cx: 6, cy: 2, rx: 17, ry: 8, fill: '#14141F' }, gPie);
+    svgEl('ellipse', { cx: 6, cy: 2, rx: 17, ry: 8, fill: calzado ? oscurecerHex(calzado, 0.7) : '#14141F' }, gPie);
   }
 
   return { gMuslo, gPantorrilla, gPie, xBase: x, yBase: y };
@@ -336,13 +336,17 @@ export function crearPersonajeCine(
     lentes,
     gorra,
     cabello,
+    vestimenta = null, // null (ropa moderna) | 'tunica' (época antigua: faldón, cinto y piernas descubiertas)
+    calzado = null,
+    silla = true, // dibuja una silla cuando se sienta a una mesa (socketAsiento + socketSuperficie)
     expresionInicial = 'neutral',
   } = {}
 ) {
   const baseRol = (rol && ROLES_PERSONAJE_CINE[rol]) || ROLES_PERSONAJE_CINE.casual;
   const colCamisa = camisa ?? baseRol.camisa;
   const colCamisaTras = oscurecerHex(colCamisa, 0.86);
-  const colPantalon = pantalon ?? baseRol.pantalon;
+  const esTunica = vestimenta === 'tunica';
+  const colPantalon = esTunica ? piel ?? baseRol.piel : pantalon ?? baseRol.pantalon;
   const colPantalonTras = oscurecerHex(colPantalon, 0.74);
   const colPiel = piel ?? baseRol.piel;
   const colPielTras = oscurecerHex(colPiel, 0.9);
@@ -353,10 +357,20 @@ export function crearPersonajeCine(
   const tipoCabello = cabello || baseRol.cabello || 'corto';
 
   const svg = asegurarSVG(capa, `cine-pers-${id}`);
-  const raiz = svgEl('g', { id: `pers-${id}` }, svg);
+  const raiz = svgEl('g', { id: `pers-${id}`, 'data-vc-personaje': id }, svg);
 
   // Sombra de contacto en el suelo (origen (0, 0) = pies del personaje)
   const sombraSuelo = svgEl('ellipse', { cx: 0, cy: 2, rx: 36, ry: 10, fill: '#14141F', opacity: 0.24 }, raiz);
+
+  // Silla: queda detrás del cuerpo y solo aparece cuando el personaje se sienta a una mesa
+  const gSilla = svgEl('g', { id: `silla-${id}`, display: 'none' }, raiz);
+  const patasSilla = [-36, 28].map((px) =>
+    svgEl('rect', { x: px, y: -96, width: 9, height: 96, rx: 3, fill: '#5A3B25', stroke: C.tinta, 'stroke-width': 3 }, gSilla)
+  );
+  const asientoSilla = svgEl('rect', { x: -43, y: -98, width: 86, height: 13, rx: 5, fill: '#8A5C39', stroke: C.tinta, 'stroke-width': 3.5 }, gSilla);
+  const gRespaldo = svgEl('g', {}, gSilla);
+  svgEl('rect', { x: -44, y: -82, width: 88, height: 84, rx: 12, fill: '#7A5032', stroke: C.tinta, 'stroke-width': 3.5 }, gRespaldo);
+  svgEl('rect', { x: -36, y: -73, width: 72, height: 10, rx: 5, fill: '#A87449', opacity: 0.8 }, gRespaldo);
 
   const cuerpo = svgEl('g', { id: `cuerpo-${id}` }, raiz);
 
@@ -366,6 +380,7 @@ export function crearPersonajeCine(
     y: RIG.caderaTrasY,
     color: colPantalonTras,
     esDelantera: false,
+    calzado,
   });
 
   // 2. Brazo trasero (2 segmentos)
@@ -383,6 +398,7 @@ export function crearPersonajeCine(
     y: RIG.caderaDelY,
     color: colPantalon,
     esDelantera: true,
+    calzado,
   });
 
   // 4. Torso con sombreado 2 tonos, solapa/cuello y rim light
@@ -391,12 +407,17 @@ export function crearPersonajeCine(
   svgEl('path', { d: 'M -28 16 Q -12 20 -12 92 L -14 92 Q -28 92 -28 76 Z', fill: '#14121F', opacity: 0.16 }, torso);
   svgEl('path', { d: 'M 20 8 Q 25 28 24 74', fill: 'none', stroke: '#FFF8E0', 'stroke-width': 3, 'stroke-linecap': 'round', opacity: 0.55 }, torso);
   svgEl('path', { d: 'M -12 2 L 0 15 L 12 2', fill: 'none', stroke: '#FFF8EC', 'stroke-width': 3.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: 0.72 }, torso);
+  if (esTunica) {
+    svgEl('path', { d: 'M -27 74 L -35 132 Q 0 142 35 132 L 27 74 Z', fill: colCamisa, stroke: C.tinta, 'stroke-width': 4, 'stroke-linejoin': 'round' }, torso);
+    svgEl('path', { d: 'M -13 88 L -17 130 M 3 88 L 4 134 M 17 88 L 22 130', fill: 'none', stroke: '#14121F', 'stroke-width': 2.5, 'stroke-linecap': 'round', opacity: 0.28 }, torso);
+    svgEl('rect', { x: -29, y: 70, width: 58, height: 12, rx: 4, fill: pantalon ?? '#8A5A34', stroke: C.tinta, 'stroke-width': 3 }, torso);
+  }
   if (colCorbata) {
     svgEl('polygon', { points: '-5,12 5,12 8,58 0,68 -8,58', fill: colCorbata, stroke: C.tinta, 'stroke-width': 2 }, torso);
   }
 
   // 5. Cabeza expresiva con rim light, rubor, párpados, ojeras y ojos con brillo especular
-  const cabeza = svgEl('g', { transform: `translate(0 ${RIG.cabezaY})` }, cuerpo);
+  const cabeza = svgEl('g', { transform: `translate(0 ${RIG.cabezaY})`, 'data-vc-rostro': id }, cuerpo);
   if (tipoCabello === 'largo') {
     svgEl('rect', { x: -36, y: -10, width: 26, height: 54, rx: 12, fill: colPelo, stroke: C.tinta, 'stroke-width': 3.5 }, cabeza);
   }
@@ -439,6 +460,18 @@ export function crearPersonajeCine(
   const cejaIzq = svgEl('line', { x1: -18, y1: -13, x2: -3, y2: -13, stroke: C.tinta, 'stroke-width': 3.5, 'stroke-linecap': 'round' }, cabeza);
   const cejaDer = svgEl('line', { x1: 7, y1: -13, x2: 22, y2: -13, stroke: C.tinta, 'stroke-width': 3.5, 'stroke-linecap': 'round' }, cabeza);
   const boca = svgEl('path', { d: 'M-6 15 Q4 20 14 15', fill: 'none', stroke: C.tinta, 'stroke-width': 3.5, 'stroke-linecap': 'round' }, cabeza);
+  // Interior de la boca al hablar: lengua visible para que la apertura no se lea como un bigote
+  const lengua = svgEl('ellipse', { cx: 4, cy: 24, rx: 5.5, ry: 3, fill: '#E27A78', opacity: 0 }, cabeza);
+  /** Boca abierta de verdad (óvalo con lengua) según apertura 0..1. */
+  function abrirBoca(q = 1) {
+    const alto = 5 + clamp(q, 0, 1) * 11;
+    const yA = 12;
+    boca.setAttribute('d', `M -5 ${yA} Q 4 ${yA - 2.5} 13 ${yA} Q 15 ${(yA + alto * 0.75).toFixed(1)} 4 ${(yA + alto).toFixed(1)} Q -7 ${(yA + alto * 0.75).toFixed(1)} -5 ${yA} Z`);
+    boca.setAttribute('fill', '#7C2530');
+    boca.setAttribute('stroke-width', '2.6');
+    lengua.setAttribute('cy', (yA + alto - 3.6).toFixed(1));
+    lengua.setAttribute('opacity', q > 0.3 ? '1' : '0');
+  }
   if (usaLentes) {
     svgEl('rect', { x: -18, y: -9, width: 15, height: 12, rx: 4, fill: 'rgba(255,255,255,0.22)', stroke: C.tinta, 'stroke-width': 2.2 }, cabeza);
     svgEl('rect', { x: 6, y: -9, width: 15, height: 12, rx: 4, fill: 'rgba(255,255,255,0.22)', stroke: C.tinta, 'stroke-width': 2.2 }, cabeza);
@@ -626,6 +659,7 @@ export function crearPersonajeCine(
     poseActual.cabezaY = RIG.cabezaY;
     poseActual.cabezaRot = 0;
     sombraSuelo.setAttribute('opacity', '0.24');
+    gSilla.setAttribute('display', 'none');
   }
 
   /**
@@ -653,6 +687,16 @@ export function crearPersonajeCine(
       // Anclamos la cadera exactamente sobre el asiento (caderaLocalY = -92)
       const caderaObjetivoLocalY = (socketAsiento.y - estado.y) / esc - 6;
       poseActual.cuerpoY = caderaObjetivoLocalY - RIG.caderaDelY + respiracion * 1.2;
+      if (silla && socketSuperficie) {
+        const yAsiento = caderaObjetivoLocalY + 10;
+        gSilla.setAttribute('display', 'inline');
+        asientoSilla.setAttribute('y', yAsiento.toFixed(1));
+        gRespaldo.setAttribute('transform', `translate(0 ${yAsiento.toFixed(1)})`);
+        for (const pata of patasSilla) {
+          pata.setAttribute('y', yAsiento.toFixed(1));
+          pata.setAttribute('height', Math.max(10, -yAsiento).toFixed(1));
+        }
+      }
       sombraSuelo.setAttribute('opacity', '0.16');
 
       // IK de piernas para que los pies apoyen en el suelo (yLocal = -poseActual.cuerpoY - 6)
@@ -809,6 +853,8 @@ export function crearPersonajeCine(
     ojeraIzq.setAttribute('opacity', '0');
     ojeraDer.setAttribute('opacity', '0');
     boca.setAttribute('fill', 'none');
+    boca.setAttribute('stroke-width', '3.5');
+    lengua.setAttribute('opacity', '0');
 
     if (tipo === 'furioso' || tipo === 'molesto') {
       cejaIzq.setAttribute('y1', '-15');
@@ -998,7 +1044,13 @@ export function crearPersonajeCine(
         opts = typeof opts === 'string' ? { expresion: opts } : {};
       }
       reiniciarPoseBase();
-      const { expresion: exp = 'shock', tInicio = 0.15 } = opts || {};
+      const {
+        expresion: exp = 'shock',
+        tInicio = 0.15,
+        socketAsiento = null,
+        socketSuperficie = null,
+        sueloY = null,
+      } = opts || {};
       const p = tramo(t, tInicio, tInicio + 0.22, ease.out);
       const salto = Math.sin(p * Math.PI) * 12;
       poseActual.cuerpoY = -salto;
@@ -1011,6 +1063,10 @@ export function crearPersonajeCine(
       poseActual.musloTrasDeg = 6 * p;
       poseActual.rodillaTrasDeg = 12 * p;
       poseActual.cabezaRot = Math.sin(t * 14) * 3 * p;
+      if (socketAsiento || socketSuperficie) {
+        aplicarAnclajeAsientoYSuperficie({ socketAsiento, socketSuperficie, sueloY, manoDelLibre: true });
+        poseActual.cuerpoY -= salto * 0.5;
+      }
       expresion(p > 0.15 ? exp : 'neutral');
       aplicarPoseDOM();
     },
@@ -1067,11 +1123,7 @@ export function crearPersonajeCine(
 
       expresion(exp);
       if (hablandoAhora && pulso > 0.25) {
-        const apertura = 15 + pulso * 9;
-        boca.setAttribute('d', `M-7 14 Q4 ${apertura.toFixed(1)} 15 14 Q4 11 -7 14 Z`);
-        boca.setAttribute('fill', '#4A1822');
-      } else {
-        boca.setAttribute('fill', 'none');
+        abrirBoca(pulso);
       }
       aplicarPoseDOM();
     },
@@ -1299,8 +1351,7 @@ export function crearPersonajeCine(
       expresion(exp);
       // Apertura de bocado / masticación determinista
       if (qBoca > 0.72) {
-        boca.setAttribute('d', 'M -5 13 Q 4 23 13 13 Q 4 10 -5 13 Z');
-        boca.setAttribute('fill', '#4A1822');
+        abrirBoca(0.7);
       } else if (masticando) {
         const masc = Math.abs(Math.sin(t * 13));
         const yInf = 16 + masc * 5;

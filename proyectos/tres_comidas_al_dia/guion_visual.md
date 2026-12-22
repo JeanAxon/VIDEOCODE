@@ -177,3 +177,17 @@
 | 1.82 – 3.54 s (`mandaselo` − 0.14 s) | **PM** | `crearComedorSolCine` (`conMesa: true`, `estiloMesa: 'madera'`) | Protagonista en `socketAsiento` ejecuta `comer(t, { expresion: 'feliz' })` con plato banquete `13:00` sobre `socketSuperficie`. | `dolly`, `zoom: [1.15, 1.24]`, `orig: [360, 585]` | `"13:00"` en plato |
 | 3.54 – 5.92 s (`seguro` − 0.14 s) | **PR** | `crearCocinaComidaCine` (`hora: 'noche'`, `conMesa: true`, reloj pared `23:00`) | Familiar (`abuelo`) en `socketAsiento` ejecuta `descansar(t, { expresion: 'cansado' })` junto a plato `23:00`; entra `crearCelularCompartirCine` en arco lanzando avioncito y onda en `"cena"`. | `tracking`, `desde: [330, 575]`, `hasta: [392, 568]`, `zoom: [1.32, 1.40]` | `"23:00"` en plato |
 | 5.92 – 7.73 s (`duracion`) | **PP** | `crearComedorSolCine` (`conMesa: false`) | Protagonista en `sueloY` en primer plano sereno ejecuta `descansar(t, { expresion: 'feliz', modo: 'respirar' })` + `crearDestelloEstrella` dorado en `"diferencia"`. | `pushIn`, `zoom: [1.44, 1.54]`, `orig: [360, 625]` | Ninguno |
+
+## Revisión visual 2026-12-22 (corrige las tablas anteriores)
+
+| Plano | Puesta en escena vigente |
+|---|---|
+| `beat_02` P1 / P3 / P4 | Tres cuencos sobre mesa de piedra; banquete sobre la mesa; cuencos tachados sobre dos columnas. Romano con túnica y sandalias. |
+| `beat_04` P3 | Fiambreras 06:00 y 12:00 sobre mesa de madera con el obrero cansado sentado entre ellas; sin cartel `TURNO`. |
+| `beat_05` P1 / P2 / P3 | Bandeja sobre mueble de laboratorio; médica a la izquierda y gráfica a la derecha sin tocarse; bandejas 2×, 3× y 6× sobre el mostrador con la médica detrás (`PM`). |
+| `beat_06` P1–P4 | Ambiente `metabolismo` (sala cálida); bandeja y balanza apoyadas en el mostrador. |
+| `beat_07` P1 | Bandeja de 6 sobre el mostrador con la médica explicando. |
+| `beat_12` P1–P4 | Ambiente `consulta`; bandeja sobre mueble; glucómetro y pluma sobre el mostrador. |
+| `beat_13` P1 | Plato tachado sobre pedestal de madera antes de la viñeta. |
+
+Solo los planos `PG` llevan título en el monitor; en el resto es ambiente sin texto.

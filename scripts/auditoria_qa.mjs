@@ -10,6 +10,7 @@ import { crearEmisorProgreso } from './progreso.mjs';
 import { actualizarMapaSilencioso } from './actualizar_mapa.mjs';
 import { sincronizarEstadoPlanSilencioso } from './estado_plan.mjs';
 import { auditarAudio } from './auditar_audio.mjs';
+import { aplicaAuditoriaVisual, motivosVisual } from './auditoria_visual.mjs';
 import {
   cargarLimitesDuros,
   resolverPerfilProyecto,
@@ -63,6 +64,16 @@ function crearSalida(modoJson, modoProgreso) {
     warn: (...partes) => (redirigirStderr ? console.error(...partes) : console.warn(...partes)),
     error: (...partes) => console.error(...partes),
   };
+}
+
+/** true si algún beat o utilería cambió después de generar preview.png (mediría un video que ya no existe). */
+function previewDesactualizada(rutaPng, carpetaProyecto) {
+  if (!fs.existsSync(rutaPng)) return false;
+  const tPreview = fs.statSync(rutaPng).mtimeMs;
+  return ['beats', 'utileria'].some((d) => {
+    const dir = path.join(carpetaProyecto, d);
+    return fs.existsSync(dir) && fs.readdirSync(dir).some((f) => f.endsWith('.js') && fs.statSync(path.join(dir, f)).mtimeMs > tPreview + 1000);
+  });
 }
 
 function medirImagenPreview(rutaPng, pythonEjecutable) {
@@ -925,6 +936,39 @@ export async function auditarProyecto(opciones = {}) {
       'blueprint_tecnico',
       'terminal_fosforo',
     ].includes(temaVisual);
+
+    const previewVieja = previewDesactualizada(rutaPreview, carpetaProyecto);
+    if (fs.existsSync(rutaPreview)) {
+      reglas.push(
+        crearRegla({
+          id_regla: 'preview_vigente',
+          nombre: 'Preview al día con los beats',
+          es_puerta: true,
+          estado: previewVieja ? 'fallo' : 'aprobado',
+          valor_actual: previewVieja ? 'desactualizada' : 'vigente',
+          objetivo: 'preview.png posterior al último cambio de beats y utilería',
+          alcance: 'global',
+          mensaje: previewVieja
+            ? `Brillo, contraste y saturación se midieron sobre una preview vieja. Corre \`npm run preview -- --proyecto=${idProyecto}\`.`
+            : 'La preview corresponde al código actual.',
+        })
+      );
+    }
+    if (aplicaAuditoriaVisual(idProyecto)) {
+      const motivos = motivosVisual(idProyecto);
+      reglas.push(
+        crearRegla({
+          id_regla: 'legibilidad_visual',
+          nombre: 'Rótulos legibles, rostros visibles y objetos apoyados',
+          es_puerta: true,
+          estado: motivos.length ? 'fallo' : 'aprobado',
+          valor_actual: motivos.length ? 'con fallos' : 'sin fallos',
+          objetivo: 'auditoria_visual.json en verde y vigente',
+          alcance: 'global',
+          mensaje: motivos.length ? motivos.join(' ') : 'Auditoría visual en verde.',
+        })
+      );
+    }
 
     evaluarPuertaNumerica({
       id_regla: 'brillo_visual',

@@ -14,6 +14,23 @@ function prepararSvg(padre, id) {
 }
 
 /**
+ * Etiqueta legible: conserva su tamaño en escena (36 px) aunque el prop se dibuje pequeño.
+ * `ajustar(s)` compensa la escala del prop; `yTop` es el borde superior en coordenadas del prop.
+ */
+function crearChip(g, { texto, x = 0, yTop = 12, fondo = '#1D2533', borde = '#E6D6BC', color = '#F7EFE0' }) {
+  const chip = svgEl('g', {}, g);
+  const w = Math.max(84, texto.length * 25 + 30);
+  svgEl('rect', { x: -w / 2, y: 0, width: w, height: 48, rx: 11, fill: fondo, stroke: borde, 'stroke-width': 2.6 }, chip);
+  const tx = svgEl('text', { x: 0, y: 37, 'text-anchor': 'middle', 'font-family': 'Montserrat, sans-serif', 'font-weight': 900, 'font-size': 36, fill: color }, chip);
+  tx.textContent = texto;
+  return {
+    ajustar(s = 1) {
+      chip.setAttribute('transform', `translate(${x} ${yTop}) scale(${(1 / Math.max(0.3, s)).toFixed(3)})`);
+    },
+  };
+}
+
+/**
  * Reloj industrial de bronce con engranajes girando y marcas de 3 comidas (08:00 · 13:00 · 20:00).
  */
 export function crearRelojFabricaCine(padre, { id = 'rfab', etiqueta = '3×', conEngranajes = true } = {}) {
@@ -56,7 +73,7 @@ export function crearRelojFabricaCine(padre, { id = 'rfab', etiqueta = '3×', co
   }
 
   if (etiqueta) {
-    const fsEt = etiqueta.length > 3 ? 19 : 24;
+    const fsEt = etiqueta.length > 3 ? 25 : 30;
     const txt = svgEl('text', { x: 0, y: 38, 'text-anchor': 'middle', 'font-family': 'Montserrat, sans-serif', 'font-weight': 900, 'font-size': fsEt, fill: '#8F2E24' }, g);
     txt.textContent = etiqueta;
   }
@@ -80,7 +97,7 @@ export function crearRelojFabricaCine(padre, { id = 'rfab', etiqueta = '3×', co
 /**
  * Plato de comida cel-shaded con variantes ('normal', 'banquete', 'cuenco', 'chico', 'noche').
  */
-export function crearPlatoComidaCine(padre, { id = 'plato', tipo = 'normal', etiqueta = '' } = {}) {
+export function crearPlatoComidaCine(padre, { id = 'plato', tipo = 'normal', etiqueta = '', flota = false } = {}) {
   const svg = prepararSvg(padre, `${id}-svg`);
   const g = svgEl('g', {}, svg);
   const ceramica = crearGradienteCel(svg, `${id}-cer`, tipo === 'cuenco' ? '#8F603B' : '#F3EBDD', { tinteSombra: tipo === 'cuenco' ? '#4A2F1C' : '#B5A894' });
@@ -88,7 +105,7 @@ export function crearPlatoComidaCine(padre, { id = 'plato', tipo = 'normal', eti
   const rY = tipo === 'banquete' ? 38 : tipo === 'chico' ? 16 : 24;
 
   // Sombra de contacto
-  svgEl('ellipse', { cx: 0, cy: 14, rx: rX * 1.04, ry: rY * 0.85, fill: '#1D1512', opacity: 0.32 }, g);
+  svgEl('ellipse', { cx: 0, cy: 14, rx: rX * 1.04, ry: rY * 0.85, fill: '#1D1512', opacity: flota ? 0 : 0.32, ...(flota ? {} : { 'data-vc-apoyo': id }) }, g);
 
   if (tipo === 'cuenco') {
     svgEl('path', { d: `M${-rX} -10 Q0 42 ${rX} -10 Z`, fill: ceramica, stroke: C.tinta, 'stroke-width': 3 }, g);
@@ -126,12 +143,8 @@ export function crearPlatoComidaCine(padre, { id = 'plato', tipo = 'normal', eti
     vapores.push(v);
   }
 
-  if (etiqueta) {
-    const wEt = Math.max(88, etiqueta.length * 13 + 26);
-    svgEl('rect', { x: -wEt / 2, y: 26, width: wEt, height: 28, rx: 8, fill: '#1D2533', stroke: '#E6D6BC', 'stroke-width': 1.8, opacity: 0.94 }, g);
-    const tx = svgEl('text', { x: 0, y: 45, 'text-anchor': 'middle', 'font-family': 'Montserrat, sans-serif', 'font-weight': 800, 'font-size': 15, fill: '#F7EFE0' }, g);
-    tx.textContent = etiqueta;
-  }
+  const chip = etiqueta ? crearChip(g, { texto: etiqueta, yTop: 8 }) : null;
+
 
   const tachon = svgEl('g', { opacity: 0 }, g);
   svgEl('line', { x1: -rX * 0.7, y1: -28, x2: rX * 0.7, y2: 18, stroke: '#D4483B', 'stroke-width': 9, 'stroke-linecap': 'round' }, tachon);
@@ -141,6 +154,7 @@ export function crearPlatoComidaCine(padre, { id = 'plato', tipo = 'normal', eti
     el: g,
     poner({ x = 360, y = 660, s = 1, r = 0, op = 1, t = 0, vapor = 0.6, tachado = 0 } = {}) {
       g.setAttribute('transform', `translate(${x.toFixed(1)}, ${y.toFixed(1)}) rotate(${r.toFixed(2)}) scale(${s.toFixed(3)})`);
+      if (chip) chip.ajustar(s);
       g.setAttribute('opacity', lim(op, 0, 1).toFixed(3));
       tachon.setAttribute('opacity', lim(tachado, 0, 1).toFixed(3));
       for (let i = 0; i < vapores.length; i++) {
@@ -183,9 +197,11 @@ export function crearSelloCine(padre, { id = 'sello', texto = 'REGLA 3×', color
 export function crearComparativaGrasaCine(padre, { id = 'cg5' } = {}) {
   const svg = prepararSvg(padre, `${id}-svg`);
   const g = svgEl('g', {}, svg);
-  svgEl('rect', { x: -290, y: -180, width: 580, height: 360, rx: 18, fill: '#223B54', stroke: '#7CC6DE', 'stroke-width': 4 }, g);
-  const tit = svgEl('text', { x: 0, y: -130, 'text-anchor': 'middle', 'font-family': 'Montserrat, sans-serif', 'font-weight': 900, 'font-size': 26, 'letter-spacing': 3, fill: '#A2E7F5', stroke: '#16202E', 'stroke-width': 5, 'paint-order': 'stroke', 'stroke-linejoin': 'round' }, g);
-  tit.textContent = 'GRASA PERDIDA (= CALORÍAS)';
+  svgEl('rect', { x: -290, y: -232, width: 580, height: 396, rx: 18, fill: '#223B54', stroke: '#7CC6DE', 'stroke-width': 4 }, g);
+  const tit = svgEl('text', { x: 0, y: -178, 'text-anchor': 'middle', 'font-family': 'Montserrat, sans-serif', 'font-weight': 900, 'font-size': 42, 'letter-spacing': 2, fill: '#A2E7F5', stroke: '#16202E', 'stroke-width': 5, 'paint-order': 'stroke', 'stroke-linejoin': 'round' }, g);
+  tit.textContent = 'GRASA PERDIDA';
+  const sub = svgEl('text', { x: 0, y: -132, 'text-anchor': 'middle', 'font-family': 'Montserrat, sans-serif', 'font-weight': 800, 'font-size': 36, fill: '#EAF3FA' }, g);
+  sub.textContent = 'MISMAS CALORÍAS';
 
   const items = [
     { label: '2× DÍA', x: -180, col: '#48C4A0' },
@@ -197,9 +213,9 @@ export function crearComparativaGrasaCine(padre, { id = 'cg5' } = {}) {
   for (const it of items) {
     svgEl('rect', { x: it.x - 46, y: -80, width: 92, height: 180, rx: 10, fill: '#16283C', stroke: '#325673', 'stroke-width': 2.5 }, g);
     const bar = svgEl('rect', { x: it.x - 42, y: 96, width: 84, height: 0, rx: 8, fill: it.col }, g);
-    const lbl = svgEl('text', { x: it.x, y: 132, 'text-anchor': 'middle', 'font-family': 'Montserrat, sans-serif', 'font-weight': 900, 'font-size': 22, fill: '#EAF3FA', stroke: '#16202E', 'stroke-width': 5, 'paint-order': 'stroke', 'stroke-linejoin': 'round' }, g);
+    const lbl = svgEl('text', { x: it.x, y: 143, 'text-anchor': 'middle', 'font-family': 'Montserrat, sans-serif', 'font-weight': 900, 'font-size': 38, fill: '#EAF3FA', stroke: '#16202E', 'stroke-width': 5, 'paint-order': 'stroke', 'stroke-linejoin': 'round' }, g);
     lbl.textContent = it.label;
-    const vt = svgEl('text', { x: it.x, y: -90, 'text-anchor': 'middle', 'font-family': 'Montserrat, sans-serif', 'font-weight': 800, 'font-size': 20, fill: it.col, opacity: 0 }, g);
+    const vt = svgEl('text', { x: it.x, y: -88, 'text-anchor': 'middle', 'font-family': 'Montserrat, sans-serif', 'font-weight': 800, 'font-size': 30, fill: it.col, opacity: 0 }, g);
     vt.textContent = '= IGUAL';
     barras.push(bar);
     valTexts.push(vt);
@@ -228,6 +244,7 @@ export function crearComparativaGrasaCine(padre, { id = 'cg5' } = {}) {
 export function crearBalanzaCaloriasCine(padre, { id = 'bal6' } = {}) {
   const svg = prepararSvg(padre, `${id}-svg`);
   const g = svgEl('g', {}, svg);
+  svgEl('ellipse', { cx: 0, cy: 168, rx: 104, ry: 12, fill: '#14121B', opacity: 0.32, 'data-vc-apoyo': id }, g);
   svgEl('rect', { x: -86, y: 140, width: 172, height: 28, rx: 8, fill: '#3A506B', stroke: '#152230', 'stroke-width': 3.5 }, g);
   svgEl('rect', { x: -12, y: -115, width: 24, height: 260, rx: 6, fill: '#5B7C99', stroke: '#152230', 'stroke-width': 3.5 }, g);
   svgEl('circle', { cx: 0, cy: -115, r: 18, fill: '#F0B44C', stroke: '#5C3A12', 'stroke-width': 3.5 }, g);
@@ -246,8 +263,8 @@ export function crearBalanzaCaloriasCine(padre, { id = 'bal6' } = {}) {
     svgEl('ellipse', { cx: cx - 4, cy: cy - 3, rx: 8, ry: 4, fill: '#D47B46' }, platIzq);
     svgEl('circle', { cx: cx + 6, cy: cy - 3, r: 4, fill: '#579655' }, platIzq);
   }
-  const tI = svgEl('text', { x: 0, y: 162, 'text-anchor': 'middle', 'font-family': 'Montserrat, sans-serif', 'font-weight': 900, 'font-size': 22, fill: '#FFE2A6', stroke: '#16202E', 'stroke-width': 5, 'paint-order': 'stroke', 'stroke-linejoin': 'round' }, platIzq);
-  tI.textContent = '6× CHICAS';
+  const tI = svgEl('text', { x: 0, y: 178, 'text-anchor': 'middle', 'font-family': 'Montserrat, sans-serif', 'font-weight': 900, 'font-size': 44, fill: '#FFE2A6', stroke: '#16202E', 'stroke-width': 5, 'paint-order': 'stroke', 'stroke-linejoin': 'round' }, platIzq);
+  tI.textContent = '6×';
 
   const platDer = svgEl('g', { transform: 'translate(185, 8)' }, brazo);
   svgEl('line', { x1: 0, y1: 0, x2: -62, y2: 118, stroke: '#8BA8C2', 'stroke-width': 3 }, platDer);
@@ -259,8 +276,8 @@ export function crearBalanzaCaloriasCine(padre, { id = 'bal6' } = {}) {
     svgEl('ellipse', { cx: cx - 5, cy: 96, rx: 11, ry: 5, fill: '#C87846' }, platDer);
     svgEl('ellipse', { cx: cx + 7, cy: 96, rx: 8, ry: 4, fill: '#579655' }, platDer);
   }
-  const tD = svgEl('text', { x: 0, y: 162, 'text-anchor': 'middle', 'font-family': 'Montserrat, sans-serif', 'font-weight': 900, 'font-size': 22, fill: '#A2F0D8', stroke: '#16202E', 'stroke-width': 5, 'paint-order': 'stroke', 'stroke-linejoin': 'round' }, platDer);
-  tD.textContent = '3× COMPLETAS';
+  const tD = svgEl('text', { x: 0, y: 178, 'text-anchor': 'middle', 'font-family': 'Montserrat, sans-serif', 'font-weight': 900, 'font-size': 44, fill: '#A2F0D8', stroke: '#16202E', 'stroke-width': 5, 'paint-order': 'stroke', 'stroke-linejoin': 'round' }, platDer);
+  tD.textContent = '3×';
 
   return {
     el: g,
@@ -281,20 +298,20 @@ export function crearMedidorHambreCine(padre, { id = 'mh7' } = {}) {
   const svg = prepararSvg(padre, `${id}-svg`);
   const g = svgEl('g', {}, svg);
   svgEl('rect', { x: -260, y: -180, width: 520, height: 350, rx: 18, fill: '#223B54', stroke: '#7CC6DE', 'stroke-width': 4 }, g);
-  const tit = svgEl('text', { x: 0, y: -130, 'text-anchor': 'middle', 'font-family': 'Montserrat, sans-serif', 'font-weight': 900, 'font-size': 26, 'letter-spacing': 3, fill: '#FFE2A6', stroke: '#16202E', 'stroke-width': 5, 'paint-order': 'stroke', 'stroke-linejoin': 'round' }, g);
+  const tit = svgEl('text', { x: 0, y: -130, 'text-anchor': 'middle', 'font-family': 'Montserrat, sans-serif', 'font-weight': 900, 'font-size': 36, 'letter-spacing': 1, fill: '#FFE2A6', stroke: '#16202E', 'stroke-width': 5, 'paint-order': 'stroke', 'stroke-linejoin': 'round' }, g);
   tit.textContent = 'NIVEL DE HAMBRE';
 
   svgEl('rect', { x: -165, y: -85, width: 94, height: 180, rx: 14, fill: '#16283C', stroke: '#3A5E82', 'stroke-width': 3 }, g);
   const bar3 = svgEl('rect', { x: -158, y: 88, width: 80, height: 0, rx: 10, fill: '#48C4A0' }, g);
-  const l3 = svgEl('text', { x: -118, y: 128, 'text-anchor': 'middle', 'font-family': 'Montserrat, sans-serif', 'font-weight': 900, 'font-size': 22, fill: '#A2F0D8', stroke: '#16202E', 'stroke-width': 5, 'paint-order': 'stroke', 'stroke-linejoin': 'round' }, g);
+  const l3 = svgEl('text', { x: -118, y: 134, 'text-anchor': 'middle', 'font-family': 'Montserrat, sans-serif', 'font-weight': 900, 'font-size': 30, fill: '#A2F0D8', stroke: '#16202E', 'stroke-width': 5, 'paint-order': 'stroke', 'stroke-linejoin': 'round' }, g);
   l3.textContent = '3× DÍA';
 
   svgEl('rect', { x: 71, y: -85, width: 94, height: 180, rx: 14, fill: '#16283C', stroke: '#3A5E82', 'stroke-width': 3 }, g);
   const bar6 = svgEl('rect', { x: 78, y: 88, width: 80, height: 0, rx: 10, fill: '#E35B4B' }, g);
-  const l6 = svgEl('text', { x: 118, y: 128, 'text-anchor': 'middle', 'font-family': 'Montserrat, sans-serif', 'font-weight': 900, 'font-size': 22, fill: '#FFB3A8', stroke: '#16202E', 'stroke-width': 5, 'paint-order': 'stroke', 'stroke-linejoin': 'round' }, g);
+  const l6 = svgEl('text', { x: 118, y: 134, 'text-anchor': 'middle', 'font-family': 'Montserrat, sans-serif', 'font-weight': 900, 'font-size': 30, fill: '#FFB3A8', stroke: '#16202E', 'stroke-width': 5, 'paint-order': 'stroke', 'stroke-linejoin': 'round' }, g);
   l6.textContent = '6× DÍA';
 
-  const alerta = svgEl('text', { x: 118, y: -96, 'text-anchor': 'middle', 'font-family': 'Montserrat, sans-serif', 'font-weight': 900, 'font-size': 22, fill: '#FF8C7A', stroke: '#16202E', 'stroke-width': 5, 'paint-order': 'stroke', 'stroke-linejoin': 'round', opacity: 0 }, g);
+  const alerta = svgEl('text', { x: 118, y: -95, 'text-anchor': 'middle', 'font-family': 'Montserrat, sans-serif', 'font-weight': 900, 'font-size': 30, fill: '#FF8C7A', stroke: '#16202E', 'stroke-width': 5, 'paint-order': 'stroke', 'stroke-linejoin': 'round', opacity: 0 }, g);
   alerta.textContent = '+ HAMBRE';
 
   return {
@@ -328,7 +345,7 @@ export function crearCurvaGlucosaCine(padre, { id = 'cg10', titulo = 'AZÚCAR EN
 
   const tit = svgEl('text', {
     x: 0, y: -140, 'text-anchor': 'middle',
-    'font-family': 'Montserrat, sans-serif', 'font-weight': 900, 'font-size': 25, 'letter-spacing': 3,
+    'font-family': 'Montserrat, sans-serif', 'font-weight': 900, 'font-size': 38, 'letter-spacing': 1,
     fill: '#ECF4FF', stroke: '#0D1524', 'stroke-width': 5, 'paint-order': 'stroke', 'stroke-linejoin': 'round',
   }, g);
   tit.textContent = titulo;
@@ -358,20 +375,20 @@ export function crearCurvaGlucosaCine(padre, { id = 'cg10', titulo = 'AZÚCAR EN
 
   // Etiqueta NOCHE despejada a la derecha del pico (sin chocar con la curva ni con el título)
   const gLblNoche = svgEl('g', { opacity: 0 }, g);
-  svgEl('rect', { x: -34, y: -104, width: 214, height: 34, rx: 10, fill: '#4A1B1E', stroke: '#F05B4B', 'stroke-width': 2.5 }, gLblNoche);
+  svgEl('rect', { x: -34, y: -106, width: 280, height: 42, rx: 10, fill: '#4A1B1E', stroke: '#F05B4B', 'stroke-width': 2.5 }, gLblNoche);
   const lblNoche = svgEl('text', {
-    x: 73, y: -81, 'text-anchor': 'middle',
-    'font-family': 'Montserrat, sans-serif', 'font-weight': 900, 'font-size': 19,
+    x: 106, y: -76, 'text-anchor': 'middle',
+    'font-family': 'Montserrat, sans-serif', 'font-weight': 900, 'font-size': 27,
     fill: '#FFD0C7',
   }, gLblNoche);
   lblNoche.textContent = modo === 'bajada' ? 'ESTABLE' : '10:00 PM · PICO';
 
   // Etiqueta DÍA en la franja inferior limpia (cero colisión con la curva roja nocturna)
   const gLblDia = svgEl('g', { opacity: 0 }, g);
-  svgEl('circle', { cx: -195, cy: 146, r: 8, fill: '#48D1A0' }, gLblDia);
+  svgEl('circle', { cx: -270, cy: 147, r: 8, fill: '#48D1A0' }, gLblDia);
   const lblDia = svgEl('text', {
-    x: -178, y: 153, 'text-anchor': 'start',
-    'font-family': 'Montserrat, sans-serif', 'font-weight': 900, 'font-size': 20,
+    x: -254, y: 157, 'text-anchor': 'start',
+    'font-family': 'Montserrat, sans-serif', 'font-weight': 900, 'font-size': modo === 'bajada' ? 31 : 27,
     fill: '#72EDBE',
   }, gLblDia);
   lblDia.textContent = modo === 'bajada' ? 'DE DÍA · INSULINA ESTABLE' : 'DE DÍA · CURVA SUAVE';
@@ -379,10 +396,10 @@ export function crearCurvaGlucosaCine(padre, { id = 'cg10', titulo = 'AZÚCAR EN
   // Indicador visual derecho de la barra inferior (si modo !== 'bajada')
   const gLblNochePie = svgEl('g', { opacity: 0 }, g);
   if (modo !== 'bajada') {
-    svgEl('circle', { cx: 104, cy: 146, r: 8, fill: '#F05B4B' }, gLblNochePie);
+    svgEl('circle', { cx: 134, cy: 147, r: 8, fill: '#F05B4B' }, gLblNochePie);
     const lblNP = svgEl('text', {
-      x: 120, y: 153, 'text-anchor': 'start',
-      'font-family': 'Montserrat, sans-serif', 'font-weight': 900, 'font-size': 20,
+      x: 148, y: 157, 'text-anchor': 'start',
+      'font-family': 'Montserrat, sans-serif', 'font-weight': 900, 'font-size': 27,
       fill: '#FFA496',
     }, gLblNochePie);
     lblNP.textContent = '10:00 PM';
@@ -416,11 +433,11 @@ export function crearArcoSolarCine(padre, { id = 'sol11' } = {}) {
   const arcoLuz = svgEl('path', { d: 'M-210 80 A210 190 0 0 1 210 80', fill: 'none', stroke: '#F7C96B', 'stroke-width': 22, 'stroke-linecap': 'round', 'stroke-dasharray': 660, 'stroke-dashoffset': 660 }, g);
   svgEl('line', { x1: -240, y1: 82, x2: 240, y2: 82, stroke: '#8BA8C4', 'stroke-width': 4 }, g);
 
-  const lAm = svgEl('text', { x: -185, y: 122, 'text-anchor': 'middle', 'font-family': 'Montserrat, sans-serif', 'font-weight': 900, 'font-size': 20, fill: '#FFE2A6', stroke: '#121D2E', 'stroke-width': 4, 'paint-order': 'stroke', 'stroke-linejoin': 'round' }, g);
+  const lAm = svgEl('text', { x: -185, y: 138, 'text-anchor': 'middle', 'font-family': 'Montserrat, sans-serif', 'font-weight': 900, 'font-size': 31, fill: '#FFE2A6', stroke: '#121D2E', 'stroke-width': 4, 'paint-order': 'stroke', 'stroke-linejoin': 'round' }, g);
   lAm.textContent = '07:00';
-  const lPm = svgEl('text', { x: 185, y: 122, 'text-anchor': 'middle', 'font-family': 'Montserrat, sans-serif', 'font-weight': 900, 'font-size': 20, fill: '#94B2D8', stroke: '#121D2E', 'stroke-width': 4, 'paint-order': 'stroke', 'stroke-linejoin': 'round' }, g);
+  const lPm = svgEl('text', { x: 185, y: 138, 'text-anchor': 'middle', 'font-family': 'Montserrat, sans-serif', 'font-weight': 900, 'font-size': 31, fill: '#94B2D8', stroke: '#121D2E', 'stroke-width': 4, 'paint-order': 'stroke', 'stroke-linejoin': 'round' }, g);
   lPm.textContent = '19:00';
-  const lCen = svgEl('text', { x: 0, y: 122, 'text-anchor': 'middle', 'font-family': 'Montserrat, sans-serif', 'font-weight': 900, 'font-size': 21, fill: '#6EE7B7', stroke: '#121D2E', 'stroke-width': 4, 'paint-order': 'stroke', 'stroke-linejoin': 'round' }, g);
+  const lCen = svgEl('text', { x: 0, y: 138, 'text-anchor': 'middle', 'font-family': 'Montserrat, sans-serif', 'font-weight': 900, 'font-size': 31, fill: '#6EE7B7', stroke: '#121D2E', 'stroke-width': 4, 'paint-order': 'stroke', 'stroke-linejoin': 'round' }, g);
   lCen.textContent = 'LUZ SOLAR';
 
   const sol = svgEl('g', {}, g);
@@ -744,7 +761,7 @@ export function crearBandejaMultiCine(padre, { id = 'bmulti', cantidad = 3, etiq
   const gradCer = crearGradienteCel(svg, `${id}-cer`, '#F5EDE0', { tinteSombra: '#BDB09B' });
 
   // Sombra de contacto + bandeja de madera con asas laterales y sombreado 2 tonos
-  svgEl('ellipse', { cx: 0, cy: 52, rx: 132, ry: 22, fill: '#14121B', opacity: 0.34 }, g);
+  svgEl('ellipse', { cx: 0, cy: 52, rx: 132, ry: 22, fill: '#14121B', opacity: 0.34, 'data-vc-apoyo': id }, g);
   // Asas metálicas
   svgEl('rect', { x: -136, y: 6, width: 18, height: 24, rx: 6, fill: '#6E4826', stroke: C.tinta, 'stroke-width': 3 }, g);
   svgEl('rect', { x: 118, y: 6, width: 18, height: 24, rx: 6, fill: '#6E4826', stroke: C.tinta, 'stroke-width': 3 }, g);
@@ -785,17 +802,14 @@ export function crearBandejaMultiCine(padre, { id = 'bmulti', cantidad = 3, etiq
     }
   }
 
-  if (etiqueta) {
-    const wEt = Math.max(108, etiqueta.length * 14 + 34);
-    svgEl('rect', { x: -wEt / 2, y: 58, width: wEt, height: 34, rx: 10, fill: '#192638', stroke: color, 'stroke-width': 3 }, g);
-    const tx = svgEl('text', { x: 0, y: 82, 'text-anchor': 'middle', 'font-family': 'Montserrat, sans-serif', 'font-weight': 900, 'font-size': 20, fill: '#FFF7EB' }, g);
-    tx.textContent = etiqueta;
-  }
+  const chip = etiqueta ? crearChip(g, { texto: etiqueta, yTop: 30, fondo: '#192638', borde: color, color: '#FFF7EB' }) : null;
+
 
   return {
     el: g,
     poner({ x = 360, y = 610, s = 1, r = 0, op = 1 } = {}) {
       g.setAttribute('transform', `translate(${x.toFixed(1)}, ${y.toFixed(1)}) rotate(${r.toFixed(2)}) scale(${s.toFixed(3)})`);
+      if (chip) chip.ajustar(s);
       g.setAttribute('opacity', lim(op, 0, 1).toFixed(3));
     },
   };
@@ -812,7 +826,7 @@ export function crearBanqueteRomanoCine(padre, { id = 'bqrom', etiqueta = 'CENA'
   const bronce = crearGradienteCel(svg, `${id}-brz`, '#D49A4A', { tinteSombra: '#6B4616', tinteLuz: '#FFE2A6' });
 
   // Sombra de contacto
-  svgEl('ellipse', { cx: 0, cy: 22, rx: 128, ry: 34, fill: '#2B1A10', opacity: 0.34 }, g);
+  svgEl('ellipse', { cx: 0, cy: 22, rx: 128, ry: 34, fill: '#2B1A10', opacity: 0.34, 'data-vc-apoyo': id }, g);
   // Ánfora romana a la derecha
   const gAnf = svgEl('g', { transform: 'translate(108, -28)' }, g);
   svgEl('path', { d: 'M-14 -36 L-10 -18 C-24 -6 -22 30 0 46 C22 30 24 -6 10 -18 L14 -36 Z', fill: terra, stroke: C.tinta, 'stroke-width': 3 }, gAnf);
@@ -846,17 +860,14 @@ export function crearBanqueteRomanoCine(padre, { id = 'bqrom', etiqueta = 'CENA'
     vapores.push(v);
   }
 
-  if (etiqueta) {
-    const wEt = Math.max(92, etiqueta.length * 14 + 28);
-    svgEl('rect', { x: -12 - wEt / 2, y: 34, width: wEt, height: 28, rx: 8, fill: '#4A2B18', stroke: '#F0C987', 'stroke-width': 2.2 }, g);
-    const tx = svgEl('text', { x: -12, y: 53, 'text-anchor': 'middle', 'font-family': 'Montserrat, sans-serif', 'font-weight': 900, 'font-size': 15, fill: '#FFF2D6' }, g);
-    tx.textContent = etiqueta;
-  }
+  const chip = etiqueta ? crearChip(g, { texto: etiqueta, x: -12, yTop: 20, fondo: '#4A2B18', borde: '#F0C987', color: '#FFF2D6' }) : null;
+
 
   return {
     el: g,
     poner({ x = 360, y = 660, s = 1, r = 0, op = 1, t = 0, vapor = 0.7 } = {}) {
       g.setAttribute('transform', `translate(${x.toFixed(1)}, ${y.toFixed(1)}) rotate(${r.toFixed(2)}) scale(${s.toFixed(3)})`);
+      if (chip) chip.ajustar(s);
       g.setAttribute('opacity', lim(op, 0, 1).toFixed(3));
       for (let i = 0; i < vapores.length; i++) {
         const ph = (t * 0.85 + i * 0.33) % 1;
@@ -874,7 +885,7 @@ export function crearCuencoTerracotaCine(padre, { id = 'cterr' } = {}) {
   const svg = prepararSvg(padre, `${id}-svg`);
   const g = svgEl('g', {}, svg);
   const terra = crearGradienteCel(svg, `${id}-t`, '#C26C42', { tinteSombra: '#6E351B', tinteLuz: '#E8A57D' });
-  svgEl('ellipse', { cx: 0, cy: 18, rx: 46, ry: 14, fill: '#2B1A10', opacity: 0.3 }, g);
+  svgEl('ellipse', { cx: 0, cy: 18, rx: 46, ry: 14, fill: '#2B1A10', opacity: 0.3, 'data-vc-apoyo': id }, g);
   svgEl('path', { d: 'M-44 -4 Q0 36 44 -4 Z', fill: terra, stroke: C.tinta, 'stroke-width': 3 }, g);
   svgEl('ellipse', { cx: 0, cy: -4, rx: 44, ry: 13, fill: '#D99B52', stroke: C.tinta, 'stroke-width': 3 }, g);
   svgEl('circle', { cx: -10, cy: -7, r: 8, fill: '#7B3E6E', stroke: C.tinta, 'stroke-width': 1.8 }, g);
@@ -901,7 +912,7 @@ export function crearCuencoMedievalCine(padre, { id = 'cmed', conPan = true } = 
   const svg = prepararSvg(padre, `${id}-svg`);
   const g = svgEl('g', {}, svg);
   const madera = crearGradienteCel(svg, `${id}-mad`, '#85522E', { tinteSombra: '#3E2413', tinteLuz: '#BA7E4E' });
-  svgEl('ellipse', { cx: 0, cy: 22, rx: 68, ry: 18, fill: '#1C130C', opacity: 0.36 }, g);
+  svgEl('ellipse', { cx: 0, cy: 22, rx: 68, ry: 18, fill: '#1C130C', opacity: 0.36, 'data-vc-apoyo': id }, g);
   // Cuchara de madera asomando
   svgEl('line', { x1: 24, y1: -8, x2: 58, y2: -38, stroke: '#B57B48', 'stroke-width': 8, 'stroke-linecap': 'round' }, g);
   svgEl('line', { x1: 24, y1: -8, x2: 58, y2: -38, stroke: C.tinta, 'stroke-width': 2.4, 'stroke-linecap': 'round' }, g);
@@ -942,7 +953,7 @@ export function crearCuencoMedievalCine(padre, { id = 'cmed', conPan = true } = 
 export function crearBandejaViajeroCine(padre, { id = 'bviaj' } = {}) {
   const svg = prepararSvg(padre, `${id}-svg`);
   const g = svgEl('g', {}, svg);
-  svgEl('ellipse', { cx: 0, cy: 18, rx: 66, ry: 16, fill: '#1C130C', opacity: 0.32 }, g);
+  svgEl('ellipse', { cx: 0, cy: 18, rx: 66, ry: 16, fill: '#1C130C', opacity: 0.32, 'data-vc-apoyo': id }, g);
   // Tabla rústica de madera
   svgEl('rect', { x: -64, y: -4, width: 128, height: 18, rx: 6, fill: '#9C683C', stroke: C.tinta, 'stroke-width': 3 }, g);
   // Trozo de pan rústico
@@ -967,7 +978,7 @@ export function crearFiambreraIndustrialCine(padre, { id = 'fiam', hora = '06:00
   const svg = prepararSvg(padre, `${id}-svg`);
   const g = svgEl('g', {}, svg);
   const acero = crearGradienteCel(svg, `${id}-ac`, '#7E8FA3', { tinteSombra: '#3B4859', tinteLuz: '#C4D2E0' });
-  svgEl('ellipse', { cx: 0, cy: 52, rx: 72, ry: 14, fill: '#14171F', opacity: 0.36 }, g);
+  svgEl('ellipse', { cx: 0, cy: 52, rx: 72, ry: 14, fill: '#14171F', opacity: 0.36, 'data-vc-apoyo': id }, g);
   // Asa superior de acero
   svgEl('path', { d: 'M-28 -44 C-28 -68 28 -68 28 -44', fill: 'none', stroke: '#3B4859', 'stroke-width': 7, 'stroke-linecap': 'round' }, g);
   svgEl('path', { d: 'M-28 -44 C-28 -68 28 -68 28 -44', fill: 'none', stroke: C.tinta, 'stroke-width': 2.5, 'stroke-linecap': 'round' }, g);
@@ -978,8 +989,8 @@ export function crearFiambreraIndustrialCine(padre, { id = 'fiam', hora = '06:00
   svgEl('rect', { x: -46, y: -28, width: 12, height: 20, rx: 3, fill: '#D49A4A', stroke: C.tinta, 'stroke-width': 2.2 }, g);
   svgEl('rect', { x: 34, y: -28, width: 12, height: 20, rx: 3, fill: '#D49A4A', stroke: C.tinta, 'stroke-width': 2.2 }, g);
   // Placa horaria diegética
-  svgEl('rect', { x: -44, y: 2, width: 88, height: 30, rx: 6, fill: '#1E2530', stroke: color, 'stroke-width': 2.8 }, g);
-  const tx = svgEl('text', { x: 0, y: 23, 'text-anchor': 'middle', 'font-family': 'Montserrat, sans-serif', 'font-weight': 900, 'font-size': 18, fill: '#FFF2D6' }, g);
+  svgEl('rect', { x: -50, y: 0, width: 100, height: 36, rx: 6, fill: '#1E2530', stroke: color, 'stroke-width': 2.8 }, g);
+  const tx = svgEl('text', { x: 0, y: 28, 'text-anchor': 'middle', 'font-family': 'Montserrat, sans-serif', 'font-weight': 900, 'font-size': 27, fill: '#FFF2D6' }, g);
   tx.textContent = hora;
 
   return {
@@ -997,9 +1008,9 @@ export function crearFiambreraIndustrialCine(padre, { id = 'fiam', hora = '06:00
 export function crearCalorimetroCine(padre, { id = 'cal6', modo = 'dual' } = {}) {
   const svg = prepararSvg(padre, `${id}-svg`);
   const g = svgEl('g', {}, svg);
-  svgEl('rect', { x: -245, y: -155, width: 490, height: 310, rx: 20, fill: '#17283D', stroke: '#7CC6DE', 'stroke-width': 4 }, g);
-  const tit = svgEl('text', { x: 0, y: -110, 'text-anchor': 'middle', 'font-family': 'Montserrat, sans-serif', 'font-weight': 900, 'font-size': 22, 'letter-spacing': 3, fill: '#A2E7F5' }, g);
-  tit.textContent = modo === 'mito' ? 'GASTO METABÓLICO' : 'CALORÍAS QUEMADAS';
+  svgEl('rect', { x: -245, y: -160, width: 490, height: 322, rx: 20, fill: '#17283D', stroke: '#7CC6DE', 'stroke-width': 4 }, g);
+  const tit = svgEl('text', { x: 0, y: -110, 'text-anchor': 'middle', 'font-family': 'Montserrat, sans-serif', 'font-weight': 900, 'font-size': 37, 'letter-spacing': 0, fill: '#A2E7F5' }, g);
+  tit.textContent = modo === 'mito' ? 'METABOLISMO' : 'CALORÍAS';
 
   const crearCamara = (cx, lbl, col) => {
     const gc = svgEl('g', { transform: `translate(${cx}, 12)` }, g);
@@ -1007,7 +1018,7 @@ export function crearCalorimetroCine(padre, { id = 'cal6', modo = 'dual' } = {})
     const llama = svgEl('g', { transform: 'translate(0, 44)' }, gc);
     svgEl('path', { d: 'M0 -96 C34 -46 38 -8 0 0 C-38 -8 -34 -46 0 -96 Z', fill: col }, llama);
     svgEl('path', { d: 'M0 -62 C18 -30 18 -6 0 0 C-18 -6 -18 -30 0 -62 Z', fill: '#FFE69C' }, llama);
-    const t = svgEl('text', { x: 0, y: 102, 'text-anchor': 'middle', 'font-family': 'Montserrat, sans-serif', 'font-weight': 900, 'font-size': 22, fill: '#F0F6FC' }, gc);
+    const t = svgEl('text', { x: 0, y: 110, 'text-anchor': 'middle', 'font-family': 'Montserrat, sans-serif', 'font-weight': 900, 'font-size': 36, fill: '#F0F6FC' }, gc);
     t.textContent = lbl;
     return llama;
   };
@@ -1097,7 +1108,7 @@ export function crearGlucometroInsulinaCine(padre, { id = 'glu12' } = {}) {
   const plumaGrad = crearGradienteCel(svg, `${id}-pen`, '#3D7EA6', { tinteSombra: '#1E4661', tinteLuz: '#7CC0E8' });
 
   // Sombra base suave
-  svgEl('ellipse', { cx: 0, cy: 138, rx: 195, ry: 22, fill: '#0E1926', opacity: 0.3 }, g);
+  svgEl('ellipse', { cx: 0, cy: 138, rx: 195, ry: 22, fill: '#0E1926', opacity: 0.3, 'data-vc-apoyo': id }, g);
 
   // Pluma de insulina a la izquierda (inclinada dinámicamente)
   const gPen = svgEl('g', { transform: 'translate(-128, 12) rotate(-14)' }, g);
@@ -1123,13 +1134,13 @@ export function crearGlucometroInsulinaCine(padre, { id = 'glu12' } = {}) {
 
   // Lectura numérica diegética de glucosa (95 -> 54 mg/dL)
   const txtVal = svgEl('text', {
-    x: 0, y: -22, 'text-anchor': 'middle', 'font-family': 'Montserrat, sans-serif',
+    x: 0, y: -26, 'text-anchor': 'middle', 'font-family': 'Montserrat, sans-serif',
     'font-weight': 900, 'font-size': 52, fill: '#5EE0A8',
   }, gMet);
   txtVal.textContent = '95';
   const txtUni = svgEl('text', {
-    x: 0, y: 8, 'text-anchor': 'middle', 'font-family': 'Montserrat, sans-serif',
-    'font-weight': 800, 'font-size': 16, 'letter-spacing': 2, fill: '#9AC2DC',
+    x: 0, y: 12, 'text-anchor': 'middle', 'font-family': 'Montserrat, sans-serif',
+    'font-weight': 800, 'font-size': 27, 'letter-spacing': 0, fill: '#9AC2DC',
   }, gMet);
   txtUni.textContent = 'mg/dL';
 

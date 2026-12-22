@@ -13,6 +13,7 @@
  *   node scripts/estado_plan.mjs --todos
  */
 import { motivosRitmo } from './auditoria_ritmo.mjs';
+import { motivosVisual } from './auditoria_visual.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -597,8 +598,8 @@ export async function verificarCompuertasPublicacion({
   const dirSalida = path.join(RAIZ, 'salida', proyecto);
   const rutaPlan = resolverRutaPlan(dirProyecto, proyecto);
 
-  // Compuerta de ritmo visual: aplica aunque el proyecto no tenga PLAN_MAESTRO.
-  const ritmo = motivosRitmo(proyecto);
+  // Compuertas de ritmo y auditoría visual: aplican aunque el proyecto no tenga PLAN_MAESTRO.
+  const ritmo = [...motivosRitmo(proyecto), ...motivosVisual(proyecto)];
   if (ritmo.length && !forzar) throw new Error(`[compuertas] ${comando} bloqueado:\n- ${ritmo.join('\n- ')}`);
 
   // Proyectos legacy sin PLAN_MAESTRO no bloquean

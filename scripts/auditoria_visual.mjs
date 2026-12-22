@@ -1,0 +1,237 @@
+#!/usr/bin/env node
+// Auditoría visual previa al render: revisa lo que un espectador ve mal y los promedios de color no detectan.
+//   1) Rótulos ilegibles   — tamaño real en pantalla (con cámara y escala) por debajo del mínimo, o desenfocados.
+//   2) Rostros tapados     — gráficas, etiquetas o subtítulos encima de la cara (`data-vc-rostro`).
+//   3) Objetos flotando    — props con sombra de contacto (`data-vc-apoyo`) sin superficie debajo (`data-vc-superficie`).
+// Uso: node scripts/auditoria_visual.mjs --proyecto=<id>
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import { cargarLimitesDuros } from './limites_duros.mjs';
+import { RAIZ_REPO as RAIZ, resolverRutasProyecto } from './nucleo_proyectos.mjs';
+import { aplicaRitmo } from './auditoria_ritmo.mjs';
+
+const DEFECTO = { rotuloMinPx: 28, rotuloPrincipalMinPx: 44, desenfoqueMaxPx: 1, rostroTapadoMax: 0.25, sinApoyoMax: 0.5, pasoSeg: 0.5 };
+const NOMBRE_INFORME = 'auditoria_visual.json';
+
+/** Proyectos nuevos en modo cine (los de `ritmoVisual.proyectosExentos` quedan fuera). */
+export function aplicaAuditoriaVisual(id) {
+  if (!aplicaRitmo(id)) return false;
+  const dir = path.join(resolverRutasProyecto(id, RAIZ).carpetaProyecto, 'beats');
+  return (
+    fs.existsSync(dir) &&
+    fs.readdirSync(dir).some((f) => f.endsWith('.js') && fs.readFileSync(path.join(dir, f), 'utf8').includes('componerEscenaCine'))
+  );
+}
+
+function hashVisual(r) {
+  const h = crypto.createHash('sha256');
+  const dirs = [
+    path.join(r.carpetaProyecto, 'beats'),
+    path.join(r.carpetaProyecto, 'utileria'),
+    path.join(RAIZ, 'libreria', 'papel2d'),
+  ];
+  for (const dir of dirs) {
+    if (!fs.existsSync(dir)) continue;
+    for (const f of fs.readdirSync(dir).filter((n) => n.endsWith('.js')).sort()) h.update(f).update(fs.readFileSync(path.join(dir, f)));
+  }
+  for (const a of [path.join(r.carpetaSalida, 'audio_tiempos.json'), path.join(RAIZ, 'reglas', 'limites_duros.json')]) {
+    if (fs.existsSync(a)) h.update(fs.readFileSync(a));
+  }
+  return h.digest('hex');
+}
+
+/** Motivos de bloqueo para QA y render (lista vacía = aprobado). */
+export function motivosVisual(id) {
+  if (!aplicaAuditoriaVisual(id)) return [];
+  const r = resolverRutasProyecto(id, RAIZ);
+  const cmd = `npm run auditar:visual -- --proyecto=${r.id}`;
+  let rep;
+  try { rep = JSON.parse(fs.readFileSync(path.join(r.carpetaSalida, NOMBRE_INFORME), 'utf8')); }
+  catch { return [`Falta la auditoría visual. Ejecuta: ${cmd}`]; }
+  if (rep.hash !== hashVisual(r)) return [`Los beats o la librería cambiaron después de la auditoría visual. Ejecuta: ${cmd}`];
+  return rep.ok ? [] : [`Auditoría visual en fallo (${rep.fallos.length}): ${rep.fallos.slice(0, 5).join(' | ')}. Ejecuta: ${cmd}`];
+}
+
+/** Se ejecuta dentro de la página: mide rótulos, rostros y apoyos del cuadro actual. */
+export function medirCuadro() {
+  const ANCHO = 720;
+  const ALTO = 1280;
+  const app = document.getElementById('app');
+  const estadoDe = (el) => {
+    let opacidad = 1;
+    let blur = 0;
+    for (let x = el; x && x !== app.parentElement; x = x.parentElement) {
+      const c = getComputedStyle(x);
+      if (c.display === 'none' || c.visibility === 'hidden') return { opacidad: 0, blur: 0 };
+      opacidad *= Number(c.opacity);
+      const m = /blur\(([\d.]+)px/.exec(c.filter);
+      if (m) blur = Math.max(blur, Number(m[1]));
+    }
+    return { opacidad, blur };
+  };
+  const planoDe = (el) => el.closest('[data-vc-plano]')?.dataset.vcPlano || 'beat';
+  const dentro = (x, y) => x > 0 && y > 0 && x < ANCHO && y < ALTO;
+
+  const rotulos = [];
+  for (const el of app.querySelectorAll('svg text')) {
+    const texto = el.textContent.trim();
+    if (texto.replace(/[^\p{L}\p{N}]/gu, '').length < 2) continue;
+    const { opacidad, blur } = estadoDe(el);
+    if (opacidad < 0.6) continue;
+    const b = el.getBoundingClientRect();
+    if (!dentro(b.left + b.width / 2, b.top + b.height / 2)) continue;
+    const m = el.getScreenCTM();
+    rotulos.push({
+      plano: planoDe(el), texto, px: parseFloat(getComputedStyle(el).fontSize) * Math.hypot(m.a, m.b), blur,
+      cortado: b.left < -2 || b.right > ANCHO + 2,
+      ambiente: Boolean(el.closest('[data-vc-ambiente]')),
+    });
+  }
+
+  // El DOM usa pointer-events:none; se activa solo durante la consulta de capas.
+  const estilo = document.createElement('style');
+  estilo.textContent = '#app *{pointer-events:auto!important}';
+  document.head.appendChild(estilo);
+  const rostros = [];
+  const apoyos = [];
+  try {
+    for (const cara of app.querySelectorAll('[data-vc-rostro]')) {
+      if (estadoDe(cara).opacidad < 0.6) continue;
+      const personaje = cara.closest('[data-vc-personaje]');
+      const b = cara.getBoundingClientRect();
+      let total = 0;
+      let tapados = 0;
+      for (let i = 1; i <= 5; i += 1) {
+        for (let j = 1; j <= 5; j += 1) {
+          const x = b.left + (b.width * (i + 0.5)) / 7;
+          const y = b.top + (b.height * (j + 0.5)) / 7;
+          if (!dentro(x, y)) continue;
+          total += 1;
+          for (const el of document.elementsFromPoint(x, y)) {
+            if (personaje.contains(el)) break;
+            if (!app.contains(el) || el === app || el.tagName === 'svg' || el.tagName === 'CANVAS') continue;
+            const r = el.getBoundingClientRect();
+            if (r.width * r.height > ANCHO * ALTO * 0.85) continue; // viñetas, flashes y luz a pantalla completa
+            const c = getComputedStyle(el);
+            const esSvg = Boolean(el.ownerSVGElement);
+            if (!esSvg && !el.textContent.trim()) continue;
+            if (esSvg && c.fill === 'none') continue; // trazos finos: vapor, ondas, líneas
+            if (estadoDe(el).opacidad * Number(esSvg ? c.fillOpacity : 1) < 0.5) continue;
+            tapados += 1;
+            break;
+          }
+        }
+      }
+      if (total >= 8) rostros.push({ plano: planoDe(cara), id: cara.dataset.vcRostro, tapado: tapados / total });
+    }
+    for (const sombra of app.querySelectorAll('[data-vc-apoyo]')) {
+      if (estadoDe(sombra.parentElement).opacidad < 0.6) continue;
+      const b = sombra.getBoundingClientRect();
+      const x = b.left + b.width / 2;
+      const y = b.top + b.height / 2;
+      if (!dentro(x, y)) continue;
+      const conApoyo = document.elementsFromPoint(x, y).some((el) => el.closest('[data-vc-superficie]') && estadoDe(el).opacidad > 0.4);
+      apoyos.push({ plano: planoDe(sombra), id: sombra.dataset.vcApoyo, conApoyo });
+    }
+  } finally {
+    estilo.remove();
+  }
+  return { rotulos, rostros, apoyos };
+}
+
+/** Convierte las mediciones por cuadro en fallos y avisos. */
+export function resumirMediciones(muestras, limites = {}) {
+  const cfg = { ...DEFECTO, ...limites };
+  const rot = new Map();
+  const caras = new Map();
+  const apo = new Map();
+  for (const { beat, t, rotulos, rostros, apoyos } of muestras) {
+    for (const r of rotulos) {
+      const k = `${beat}|${r.plano}|${r.texto}`;
+      const a = rot.get(k) || { beat, plano: r.plano, texto: r.texto, px: 0, blur: Infinity, cortes: 0, n: 0, ambiente: r.ambiente };
+      a.px = Math.max(a.px, r.px);
+      a.blur = Math.min(a.blur, r.blur);
+      a.cortes += r.cortado ? 1 : 0;
+      a.n += 1;
+      rot.set(k, a);
+    }
+    for (const r of rostros) {
+      const k = `${beat}|${r.plano}|${r.id}`;
+      const a = caras.get(k) || { beat, plano: r.plano, peor: 0, t: 0 };
+      if (r.tapado > a.peor) { a.peor = r.tapado; a.t = t; }
+      caras.set(k, a);
+    }
+    for (const r of apoyos) {
+      const k = `${beat}|${r.plano}|${r.id}`;
+      const a = apo.get(k) || { beat, plano: r.plano, id: r.id, sin: 0, n: 0 };
+      a.sin += r.conApoyo ? 0 : 1;
+      a.n += 1;
+      apo.set(k, a);
+    }
+  }
+  const fallos = [];
+  const avisos = [];
+  const mayorPorPlano = new Map();
+  for (const a of rot.values()) {
+    if (a.ambiente) continue; // letreros de decorado (p. ej. el friso "ROMA")
+    const donde = `${a.beat}/${a.plano} «${a.texto}»`;
+    if (a.px < cfg.rotuloMinPx - 0.05) fallos.push(`${donde}: rótulo de ${a.px.toFixed(1)} px (mínimo ${cfg.rotuloMinPx})`);
+    if (a.blur > cfg.desenfoqueMaxPx) fallos.push(`${donde}: rótulo desenfocado (${a.blur.toFixed(1)} px, máximo ${cfg.desenfoqueMaxPx})`);
+    if (a.cortes / a.n > 0.5) fallos.push(`${donde}: rótulo cortado por el borde del cuadro`);
+    const kp = `${a.beat}/${a.plano}`;
+    mayorPorPlano.set(kp, Math.max(mayorPorPlano.get(kp) || 0, a.px));
+  }
+  for (const [donde, px] of mayorPorPlano) {
+    if (px < cfg.rotuloPrincipalMinPx) avisos.push(`${donde}: el rótulo principal mide ${px.toFixed(0)} px (recomendado ${cfg.rotuloPrincipalMinPx})`);
+  }
+  for (const a of caras.values()) {
+    if (a.peor > cfg.rostroTapadoMax) fallos.push(`${a.beat}/${a.plano}: rostro tapado al ${(a.peor * 100).toFixed(0)} % en ${a.t.toFixed(1)} s`);
+  }
+  for (const a of apo.values()) {
+    if (a.sin / a.n > cfg.sinApoyoMax) fallos.push(`${a.beat}/${a.plano}: «${a.id}» flota sin superficie debajo`);
+  }
+  return { fallos, avisos, conteo: { rotulos: rot.size, rostros: caras.size, apoyos: apo.size, cuadros: muestras.length } };
+}
+
+export async function auditarVisual(id) {
+  const { createServer } = await import('vite');
+  const { chromium } = await import('playwright-core');
+  const cfg = { ...DEFECTO, ...(cargarLimitesDuros()?.legibilidadVisual || {}) };
+  const r = resolverRutasProyecto(id, RAIZ);
+  const tiempos = JSON.parse(fs.readFileSync(path.join(r.carpetaSalida, 'audio_tiempos.json'), 'utf8'));
+  const fps = tiempos.fps || 30;
+  const muestras = [];
+  const servidor = await createServer({ configFile: path.join(RAIZ, 'vite.config.mjs'), server: { host: '127.0.0.1', port: 0 }, logLevel: 'silent' });
+  let navegador;
+  try {
+    await servidor.listen();
+    navegador = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+    const pagina = await navegador.newPage({ viewport: { width: 720, height: 1280 } });
+    await pagina.addInitScript((d) => { window.__VIDEOCODE_AUDIO_TIEMPOS__ = d; }, tiempos);
+    await pagina.goto(`http://127.0.0.1:${servidor.httpServer.address().port}/proyectos/${r.id}/index.html`, { waitUntil: 'networkidle' });
+    await pagina.waitForFunction(() => window.__VIDEOCODE_LISTO__ === true, null, { timeout: 30000 });
+    for (const b of tiempos.beats) {
+      for (let t = cfg.pasoSeg / 2; t < b.duracionSeg; t += cfg.pasoSeg) {
+        await pagina.evaluate(([f, v]) => window.irAFrame(f, v), [Math.round((b.inicioSeg + t) * fps), fps]);
+        muestras.push({ beat: b.id, t, ...(await pagina.evaluate(medirCuadro)) });
+      }
+    }
+  } finally {
+    await navegador?.close();
+    await servidor.close();
+  }
+  const { fallos, avisos, conteo } = resumirMediciones(muestras, cfg);
+  const rep = { version: 'auditoria_visual/1', proyecto: r.id, hash: hashVisual(r), ok: fallos.length === 0, conteo, fallos, avisos };
+  fs.writeFileSync(path.join(r.carpetaSalida, NOMBRE_INFORME), `${JSON.stringify(rep, null, 2)}\n`);
+  return rep;
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const id = process.argv.find((a) => a.startsWith('--proyecto='))?.slice(11);
+  if (!id) { console.error('Uso: node scripts/auditoria_visual.mjs --proyecto=<id>'); process.exit(1); }
+  const rep = await auditarVisual(id);
+  console.log(JSON.stringify(rep, null, 2));
+  if (!rep.ok) process.exit(1);
+}

@@ -743,7 +743,7 @@ export function crearSubtitulos(
       let bIdx = -1;
       for (let i = 0; i < bloques.length; i += 1) {
         const b = bloques[i], sig = bloques[i + 1];
-        const tFin = sig && sig.t0 - b.t1 <= 0.35 ? sig.t0 - 0.03 : b.t1 + 0.14;
+        const tFin = sig && sig.t0 - b.t1 <= 0.35 ? sig.t0 - 0.02 : b.t1 + 0.14;
         if (tSeg >= b.t0 - 0.02 && tSeg <= tFin) { bIdx = i; break; }
       }
       if (bIdx === -1) { raiz.style.display = 'none'; return; }

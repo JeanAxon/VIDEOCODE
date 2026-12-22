@@ -50,16 +50,24 @@ export const beat06 = componerEscenaCine({
       atmosfera: { emocion: 'tecnico_preciso', dof: 'heroe', particulasLuz: 7 },
       camara: { modo: 'pushIn', zoom: [0.96, 1.05], orig: [360, 540] },
       construir({ capas }) {
-        const lab = crearLaboratorioComidaCine(capas, { id: 'b6-p1', tituloMonitor: 'MITO: 6 COMIDAS', conMesa: false });
+        const lab = crearLaboratorioComidaCine(capas, { id: 'b6-p1', tituloMonitor: 'MITO: 6 COMIDAS', variante: 'metabolismo', conMesa: true });
+        const pj = crearPersonajeCine(lab.detrasMesa, { id: 'b6-pj1', ...PROTA_COMIDA, x: 360, y: lab.sueloY, escala: 1.4, mirar: 1, expresionInicial: 'pensativo' });
         const vel = crearLineasVelocidad2D(capas.medio, { color: '#FFE69C', cantidad: 14, id: 'b6-vel' });
         const seis = crearBandejaMultiCine(capas.heroe, { id: 'b6-s6', cantidad: 6, etiqueta: '6× CHICAS', color: '#F0B44C' });
         aplicarLookEstudio2D(capas, 'kurzgesagt_vivo', { intensidad: 0.56, id: 'b6-p1-lk' });
-        return { lab, vel, seis };
+        return { lab, pj, vel, seis };
       },
       render(o, t, p) {
         o.lab.actualizar(t);
         o.vel.actualizar(t, { intensidad: 0.45 });
-        o.seis.poner({ x: 360, y: 540, s: mezcla(0.76, 1.24, ease.back(tramo(p, 0.0, 0.5))), op: 1 });
+        o.pj.sentado(t, {
+          socketAsiento: { x: 360, y: o.lab.socketAsiento?.y ?? 747 },
+          sueloY: o.lab.sueloY,
+          socketSuperficie: o.lab.socketSuperficie,
+          expresion: 'pensativo',
+          semilla: 5,
+        });
+        o.seis.poner({ x: 360, y: 724, s: mezcla(0.8, 1.2, ease.back(tramo(p, 0.0, 0.5))), op: 1 });
       },
     },
     // PLANO 2 (tCorteMetab -> tCortePruebas) — PM protagonista pensando + calorímetro mito
@@ -71,13 +79,13 @@ export const beat06 = componerEscenaCine({
       atmosfera: { emocion: 'tecnico_preciso', dof: 'heroe', particulasLuz: 6 },
       camara: { modo: 'dolly', zoom: [1.15, 1.24], orig: [360, 550] },
       construir({ capas }) {
-        const lab = crearLaboratorioComidaCine(capas, { id: 'b6-p2', tituloMonitor: 'METABOLISMO', conMesa: false });
+        const lab = crearLaboratorioComidaCine(capas, { id: 'b6-p2', tituloMonitor: '', variante: 'metabolismo', conMesa: false });
         const pj = crearPersonajeCine(capas.heroe, {
           id: 'b6-pj2',
           ...PROTA_COMIDA,
-          x: 232,
-          y: lab.sueloY,
-          escala: 1.14,
+          x: 196,
+          y: lab.sueloY + 8,
+          escala: 1.3,
           mirar: 1,
           expresionInicial: 'pensativo',
         });
@@ -88,7 +96,7 @@ export const beat06 = componerEscenaCine({
       render(o, t, p) {
         o.lab.actualizar(t);
         o.pj.pensar(t, { tInicio: 0.06, expresion: 'pensativo', semilla: 6 });
-        o.cal.poner({ x: 438, y: 515, s: 0.64, t, nivelIzq: mezcla(0.7, 1.25, ease.out(p)) });
+        o.cal.poner({ x: 452, y: 490, s: 0.72, t, nivelIzq: mezcla(0.7, 1.25, ease.out(p)) });
       },
     },
     // PLANO 3 (tCortePruebas -> tCorteQuemo) — PD holandés(rot) con balanza nivelándose a 0°
@@ -98,9 +106,9 @@ export const beat06 = componerEscenaCine({
       desde: tCortePruebas,
       hasta: tCorteQuemo,
       atmosfera: { emocion: 'revelacion_editorial', dof: 'heroe', particulasLuz: 6 },
-      camara: { modo: 'holandes', rot: [-1.8, 0.0], zoom: [1.55, 1.64], orig: [360, 535] },
+      camara: { modo: 'holandes', rot: [-1.8, 0.0], zoom: [1.55, 1.64], orig: [360, 740] },
       construir({ capas }) {
-        const lab = crearLaboratorioComidaCine(capas, { id: 'b6-p3', tituloMonitor: 'PRUEBA CIENTÍFICA', conMesa: false });
+        const lab = crearLaboratorioComidaCine(capas, { id: 'b6-p3', tituloMonitor: null, variante: 'metabolismo', conMesa: true });
         const bal = crearBalanzaCaloriasCine(capas.heroe, { id: 'b6-bal' });
         aplicarLookEstudio2D(capas, 'kurzgesagt_vivo', { intensidad: 0.56, id: 'b6-p3-lk' });
         return { lab, bal };
@@ -108,7 +116,7 @@ export const beat06 = componerEscenaCine({
       render(o, t, p) {
         o.lab.actualizar(t);
         const damp = Math.exp(-p * 4.5) * Math.sin(p * 16) * 9;
-        o.bal.poner({ x: 360, y: 540, s: mezcla(0.7, 0.78, ease.out(p)), anguloDeg: damp });
+        o.bal.poner({ x: 360, y: mezcla(636, 624, ease.out(p)), s: mezcla(0.72, 0.8, ease.out(p)), anguloDeg: damp });
       },
     },
     // PLANO 4 (tCorteQuemo -> duracion) — PR calorímetro dual empatado con onda, destello y flash (0 medallón)
@@ -125,7 +133,7 @@ export const beat06 = componerEscenaCine({
         sacudidas: [{ t: tMismoLocal, amp: 11, dur: 0.22 }],
       },
       construir({ capas, ctx }) {
-        const lab = crearLaboratorioComidaCine(capas, { id: 'b6-p4', tituloMonitor: 'MISMO GASTO', conMesa: false });
+        const lab = crearLaboratorioComidaCine(capas, { id: 'b6-p4', tituloMonitor: '', variante: 'metabolismo', conMesa: false });
         const cal = crearCalorimetroCine(capas.heroe, { id: 'b6-cal2', modo: 'dual' });
         const onda = crearOndaChoque2D(capas.heroe, { color: '#48C4A0', radioMax: 240, grosorBase: 10, id: 'b6-onda' });
         const star = crearDestelloEstrella(capas.heroe, { color: '#FFE69C', tamano: 38, id: 'b6-st' });

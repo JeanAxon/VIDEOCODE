@@ -107,18 +107,26 @@ export const beat04 = componerEscenaCine({
         orig: [360, 560],
       },
       construir({ capas }) {
-        const fab = crearExteriorFabricaCine(capas, { id: 'b4-p3', conMesa: false });
+        const fab = crearExteriorFabricaCine(capas, { id: 'b4-p3', conCartel: false, conMesa: true, mesaOpciones: { estilo: 'madera', ySuperficie: 725, ancho: 600, profundidad: 84 } });
+        const ob = crearPersonajeCine(fab.detrasMesa, { id: 'b4-ob3', rol: 'tecnico', x: 360, y: fab.sueloY, escala: 1.24, mirar: 1, expresionInicial: 'cansado' });
         const f1 = crearFiambreraIndustrialCine(capas.heroe, { id: 'b4-f1', hora: '06:00', color: '#F0B44C' });
         const f2 = crearFiambreraIndustrialCine(capas.heroe, { id: 'b4-f2', hora: '12:00', color: '#48C4A0' });
         aplicarLookEstudio2D(capas, 'editorial_revista', { intensidad: 0.58, id: 'b4-p3-lk' });
-        return { fab, f1, f2 };
+        return { fab, ob, f1, f2 };
       },
       render(o, t, p) {
         o.fab.actualizar(t);
+        o.ob.sentado(t, {
+          socketAsiento: { x: 360, y: o.fab.socketAsiento?.y ?? 747 },
+          sueloY: o.fab.sueloY,
+          socketSuperficie: o.fab.socketSuperficie,
+          expresion: 'cansado',
+          semilla: 3,
+        });
         const e1 = evaluarAccionConPeso(tramo(p, 0.0, 0.42));
         const e2 = evaluarAccionConPeso(tramo(p, 0.34, 0.78));
-        o.f1.poner({ x: 245, y: mezcla(710, 545, e1.q), s: mezcla(0.84, 1.12, e1.q), op: tramo(p, 0, 0.12) });
-        o.f2.poner({ x: 475, y: mezcla(710, 545, e2.q), s: mezcla(0.84, 1.12, e2.q), op: tramo(p, 0.3, 0.44) });
+        o.f1.poner({ x: 190, y: mezcla(560, 706, e1.q), s: mezcla(1.0, 1.22, e1.q), op: tramo(p, 0, 0.12) });
+        o.f2.poner({ x: 530, y: mezcla(560, 706, e2.q), s: mezcla(1.0, 1.22, e2.q), op: tramo(p, 0.3, 0.44) });
       },
     },
     // PLANO 4 (tCorteAlmuerzo -> duracion) — PR noche: 3ª fiambrera 21:00 + obrero cansado

@@ -574,7 +574,7 @@ async function main() {
       window.__VIDEOCODE_AUDIO_TIEMPOS__ = d;
     }, tiempos);
     await pagina.goto(url, { waitUntil: 'networkidle' });
-    await pagina.waitForFunction(() => window.__VIDEOCODE_LISTO__ === true, { timeout: 20000 });
+    await pagina.waitForFunction(() => window.__VIDEOCODE_LISTO__ === true, null, { timeout: 20000 });
 
     for (const id of idsSeleccionados) {
       const b = tiempos.beats.find((x) => String(x.id) === id);

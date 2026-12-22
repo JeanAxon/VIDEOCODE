@@ -67,7 +67,7 @@ async function main() {
   });
 
   await pagina.goto(url, { waitUntil: 'networkidle' });
-  await pagina.waitForFunction(() => window.VIDEOCODE_LISTO === true, { timeout: 15000 });
+  await pagina.waitForFunction(() => window.VIDEOCODE_LISTO === true, null, { timeout: 15000 });
 
   if (soloPreview) {
     // Capturar 12 frames clave (mosaico 4x3) para inspección visual rápida

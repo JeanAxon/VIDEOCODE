@@ -45,14 +45,22 @@ export const beat07 = componerEscenaCine({
       atmosfera: { emocion: 'tecnico_preciso', dof: 'heroe', particulasLuz: 6 },
       camara: { modo: 'dolly', zoom: [0.96, 1.04], orig: [360, 520] },
       construir({ capas }) {
-        const lab = crearLaboratorioComidaCine(capas, { id: 'b7-p1', tituloMonitor: 'MISMO ESTUDIO', conMesa: false });
+        const lab = crearLaboratorioComidaCine(capas, { id: 'b7-p1', tituloMonitor: 'MISMO ESTUDIO', conMesa: true });
+        const doc = crearPersonajeCine(lab.detrasMesa, { id: 'b7-doc', rol: 'medico', x: 520, y: lab.sueloY, escala: 1.36, mirar: -1, expresionInicial: 'sorpresa' });
         const seis = crearBandejaMultiCine(capas.heroe, { id: 'b7-s6', cantidad: 6, etiqueta: '6× DÍA', color: '#E35B4B' });
         aplicarLookEstudio2D(capas, 'kurzgesagt_vivo', { intensidad: 0.54, id: 'b7-p1-lk' });
-        return { lab, seis };
+        return { lab, doc, seis };
       },
       render(o, t, p) {
         o.lab.actualizar(t);
-        o.seis.poner({ x: 360, y: 545, s: mezcla(0.84, 1.18, ease.back(tramo(p, 0, 0.55))), op: 1 });
+        o.doc.hablar(t, {
+          socketAsiento: { x: 520, y: o.lab.socketAsiento?.y ?? 747 },
+          sueloY: o.lab.sueloY,
+          socketSuperficie: o.lab.socketSuperficie,
+          expresion: 'pensativo',
+          semilla: 7,
+        });
+        o.seis.poner({ x: 268, y: 728, s: mezcla(0.84, 1.18, ease.back(tramo(p, 0, 0.55))), op: 1 });
       },
     },
     // PLANO 2 (tCorteSeis -> tCorteCasa) — PD medidor de hambre vertical
@@ -66,7 +74,7 @@ export const beat07 = componerEscenaCine({
       construir({ capas }) {
         const lab = crearLaboratorioComidaCine(capas, {
           id: 'b7-p2',
-          tituloMonitor: 'PARADOJA DEL HAMBRE',
+          tituloMonitor: '',
           conMesa: false,
           monitorY: 262,
         });

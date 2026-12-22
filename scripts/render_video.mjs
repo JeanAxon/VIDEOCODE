@@ -41,6 +41,10 @@ const ALTO = 1280;
 // para no depender de un export posterior en `exportar:redes`.
 const ANCHO_SALIDA = 1080;
 const ALTO_SALIDA = 1920;
+// Nitidez: los SVG y textos se rasterizan directo al tamaño de entrega (1080×1920) en vez de ampliar 720p.
+// `--escala=1` recupera la captura rápida para pruebas.
+const ESCALAS_CAPTURA = [1, 1.5];
+const ESCALA_CAPTURA_DEFECTO = 1.5;
 const FPS = 30;
 const DURACION_LEGACY = 5.0;
 const UMBRAL_FRAMES_PARALELO = 40;
@@ -123,6 +127,11 @@ function parsearArgs(argv) {
     throw new Error(`Formato inválido para --formato: "${formato}". Usa "jpeg" o "png".`);
   }
 
+  const escalaCaptura = Number.parseFloat(valores['--escala'] ?? String(ESCALA_CAPTURA_DEFECTO));
+  if (!ESCALAS_CAPTURA.includes(escalaCaptura)) {
+    throw new Error(`Valor inválido para --escala: "${valores['--escala']}". Usa ${ESCALAS_CAPTURA.join(' o ')}.`);
+  }
+
   const submuestrasDefecto = valores['--motion-blur'] === '1' ? '4' : '1';
   const submuestras = Number.parseInt(valores['--submuestras'] ?? submuestrasDefecto, 10);
   if (!Number.isInteger(submuestras) || submuestras < 1 || submuestras > 16) {
@@ -146,6 +155,7 @@ function parsearArgs(argv) {
     encoder,
     workers,
     formato,
+    escalaCaptura,
     submuestras,
     obturador,
     aislarRed: valores['--aislar-red'] === '1',
@@ -463,10 +473,10 @@ async function abrirPaginaLista(
   movimientoReducido = false,
   opcionesExtra = {}
 ) {
-  const { motionBlur = null, aislarRed = false } = opcionesExtra || {};
+  const { motionBlur = null, aislarRed = false, escalaCaptura = ESCALA_CAPTURA_DEFECTO } = opcionesExtra || {};
   const pagina = await navegador.newPage({
     viewport: { width: ANCHO, height: ALTO },
-    deviceScaleFactor: 1,
+    deviceScaleFactor: escalaCaptura,
   });
 
   if (aislarRed) {
@@ -516,7 +526,7 @@ async function abrirPaginaLista(
   pagina.on('pageerror', (err) => console.error(`[video][${etiqueta}][pageerror]`, err));
 
   await pagina.goto(url, { waitUntil: 'networkidle' });
-  await pagina.waitForFunction(() => window.__VIDEOCODE_LISTO__ === true, {
+  await pagina.waitForFunction(() => window.__VIDEOCODE_LISTO__ === true, null, {
     timeout: 20000,
   });
 
@@ -657,11 +667,24 @@ function hashArchivoOpcional(hash, ruta) {
   }
 }
 
-function calcularHashComunProyecto(rutas, formato, encoderResuelto, fpsEfectivo) {
+/** Archivos .js de una carpeta y sus subcarpetas, en orden estable. */
+function listarJs(dir) {
+  if (!fs.existsSync(dir)) return [];
+  return fs
+    .readdirSync(dir, { withFileTypes: true })
+    .sort((a, b) => (a.name < b.name ? -1 : 1))
+    .flatMap((e) => (e.isDirectory() ? listarJs(path.join(dir, e.name)) : e.name.endsWith('.js') ? [path.join(dir, e.name)] : []));
+}
+
+function calcularHashComunProyecto(rutas, formato, encoderResuelto, fpsEfectivo, escalaCaptura = ESCALA_CAPTURA_DEFECTO) {
   const hash = crypto.createHash('sha256');
   hash.update(
-    `v2|entrada=${ANCHO}x${ALTO}|salida=${ANCHO_SALIDA}x${ALTO_SALIDA}|${fpsEfectivo}|${formato}|${encoderResuelto}`
+    `v3|captura=${escalaCaptura}|entrada=${ANCHO}x${ALTO}|salida=${ANCHO_SALIDA}x${ALTO_SALIDA}|${fpsEfectivo}|${formato}|${encoderResuelto}`
   );
+  // Un cambio en la librería o el motor también invalida los segmentos cacheados del render incremental.
+  for (const dir of ['motor', 'libreria']) {
+    for (const archivo of listarJs(path.join(RAIZ, dir))) hashArchivoOpcional(hash, archivo);
+  }
   hashArchivoOpcional(hash, path.join(rutas.carpetaProyecto, 'index.html'));
   hashArchivoOpcional(hash, path.join(rutas.carpetaProyecto, 'proyecto.js'));
   hashArchivoOpcional(hash, rutas.archivoProyectoJson);
@@ -795,6 +818,7 @@ export async function renderizarVideo(opciones = {}) {
     encoder: encoderSolicitado,
     workers: workersSolicitados,
     formato,
+    escalaCaptura = ESCALA_CAPTURA_DEFECTO,
     submuestras: submuestrasCli = 1,
     obturador: obturadorCli = 0.54,
     aislarRed = false,
@@ -835,6 +859,7 @@ export async function renderizarVideo(opciones = {}) {
   const opcionesPagina = {
     motionBlur: submuestrasEfectivas > 1 ? { submuestras: submuestrasEfectivas, obturador: obturadorEfectivo } : null,
     aislarRed: Boolean(aislarRed),
+    escalaCaptura,
   };
 
   if (!filtroBeat) {
@@ -1038,7 +1063,7 @@ export async function renderizarVideo(opciones = {}) {
         }
       }
 
-      const hashComun = calcularHashComunProyecto(rutas, formato, encoderResuelto, fpsEfectivo);
+      const hashComun = calcularHashComunProyecto(rutas, formato, encoderResuelto, fpsEfectivo, escalaCaptura);
       const tareasPendientes = [];
       const nuevosHashes = {};
       let framesARenderizar = 0;

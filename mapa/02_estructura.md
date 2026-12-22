@@ -56,6 +56,7 @@
 | `npm run ver:beats` | `node scripts/ver_beats.mjs` |
 | `npm run qa` | `node scripts/auditoria_qa.mjs` |
 | `npm run ritmo` | `node scripts/auditoria_ritmo.mjs` |
+| `npm run auditar:visual` | `node scripts/auditoria_visual.mjs` |
 | `npm run snapshots` | `node scripts/snapshots.mjs` |
 | `npm run contexto` | `node scripts/contexto_beat.mjs` |
 | `npm run mapa` | `node scripts/actualizar_mapa.mjs` |

@@ -73,14 +73,16 @@ export function crearMesaCine(
     ySuperficie = 785,
     ancho = 620,
     profundidad = 115,
-    altoPatas = 185,
+    altoPatas: altoPatasPedido = null,
+    sueloY = null, // piso de quien se sienta detrás: calcula patas coherentes con sus pies
     paleta = null,
     semilla = 1,
     conMonitor = false,
   } = {}
 ) {
   const estiloNorm = PALETAS_MESA[estilo] ? estilo : 'madera';
-  const uid = `mesa-${estiloNorm}-${Math.abs(Math.round(semilla * 59 + x + ySuperficie))}`;
+  // Identificador sin sumas: dos mesas distintas nunca deben compartir degradado (salía transparente)
+  const uid = `mesa-${estiloNorm}-${[semilla, x, ySuperficie, ancho].map((v) => Math.abs(Math.round(v))).join('-')}`;
   const { padre, svgRaiz } = resolverSvgPadre(contenedor, uid) || {};
   if (!padre) {
     return {
@@ -107,13 +109,19 @@ export function crearMesaCine(
   // Grupo detrás del tablero: los personajes colocados aquí quedan naturalmente detrás de la mesa
   const detrasMesa = svgEl('g', { id: `${uid}-detras` }, grupo);
   // Grupo del tablero + frente de la mesa
-  const tablero = svgEl('g', { id: `${uid}-tablero` }, grupo);
+  const tablero = svgEl('g', { id: `${uid}-tablero`, 'data-vc-superficie': 'mesa' }, grupo);
 
   const xIzq = x - ancho / 2;
   const xDer = x + ancho / 2;
   const fuga = Math.min(36, Math.round(ancho * 0.05));
   const yFrente = ySuperficie + profundidad;
   const grosorCanto = estiloNorm === 'piedra' ? 28 : 20;
+  // Con `sueloY`, la pata delantera mide lo mismo que la trasera (superficie -> piso) más una leve perspectiva.
+  const altoPatas = Number.isFinite(altoPatasPedido)
+    ? altoPatasPedido
+    : Number.isFinite(sueloY)
+      ? Math.max(70, Math.round((sueloY - ySuperficie) * 1.06 - grosorCanto + 6))
+      : 185;
 
   // Sombra proyectada debajo de la mesa
   svgEl(
@@ -273,9 +281,50 @@ export function crearMesaCine(
   };
 }
 
+/**
+ * Soporte para que un objeto nunca quede flotando: columna de piedra, mueble de laboratorio o cajón de madera.
+ * La cara superior queda en `yTope`; apoya el objeto ahí (ver `data-vc-apoyo` en la auditoría visual).
+ */
+export function crearPedestalCine(
+  contenedor,
+  { id = 'pedestal', x = 360, yTope = 680, yBase = 880, ancho = 150, estilo = 'madera' } = {}
+) {
+  const COLORES = {
+    piedra: { cuerpo: '#D9BF99', tapa: '#F0DCBF', detalle: '#A8825A' },
+    laboratorio: { cuerpo: '#D3DFE8', tapa: '#F1F7FB', detalle: '#7E9BB0' },
+    madera: { cuerpo: '#9A6A42', tapa: '#C99560', detalle: '#6E4826' },
+  };
+  const col = COLORES[estilo] || COLORES.madera;
+  const svg = asegurarSVG(contenedor, `ped-${id}`);
+  const g = svgEl('g', { id: `ped-g-${id}`, 'data-vc-superficie': 'pedestal' }, svg);
+  const alto = Math.max(30, yBase - yTope);
+  const wc = ancho * 0.86;
+  const fondoTapa = Math.max(16, ancho * 0.16);
+  svgEl('ellipse', { cx: x, cy: yBase, rx: ancho * 0.6, ry: 14, fill: '#14141F', opacity: 0.26 }, g);
+  svgEl('rect', { x: x - wc / 2, y: yTope + fondoTapa, width: wc, height: alto - fondoTapa, rx: 6, fill: col.cuerpo, stroke: C.tinta, 'stroke-width': 3.5 }, g);
+  svgEl('rect', { x: x - wc / 2 + 3, y: yTope + fondoTapa + 4, width: wc * 0.2, height: alto - fondoTapa - 8, fill: '#14121F', opacity: 0.13 }, g);
+  if (estilo === 'piedra') {
+    for (const q of [0.35, 0.5, 0.65]) {
+      svgEl('line', { x1: x - wc / 2 + wc * q, y1: yTope + fondoTapa + 26, x2: x - wc / 2 + wc * q, y2: yBase - 24, stroke: col.detalle, 'stroke-width': 3, 'stroke-linecap': 'round', opacity: 0.55 }, g);
+    }
+    svgEl('rect', { x: x - ancho / 2, y: yBase - 18, width: ancho, height: 20, rx: 5, fill: col.tapa, stroke: C.tinta, 'stroke-width': 3 }, g);
+  } else {
+    const filas = estilo === 'laboratorio' ? 2 : 3;
+    const hF = (alto - fondoTapa - 26) / filas;
+    for (let i = 0; i < filas; i += 1) {
+      const yF = yTope + fondoTapa + 18 + i * hF;
+      svgEl('rect', { x: x - wc / 2 + 10, y: yF, width: wc - 20, height: hF - 8, rx: 5, fill: 'none', stroke: col.detalle, 'stroke-width': 3 }, g);
+      if (estilo === 'laboratorio') svgEl('rect', { x: x - 16, y: yF + 10, width: 32, height: 6, rx: 3, fill: col.detalle }, g);
+    }
+  }
+  svgEl('polygon', { points: `${x - ancho / 2 + 10},${yTope} ${x + ancho / 2 - 10},${yTope} ${x + ancho / 2},${yTope + fondoTapa} ${x - ancho / 2},${yTope + fondoTapa}`, fill: col.tapa, stroke: C.tinta, 'stroke-width': 3.5, 'stroke-linejoin': 'round' }, g);
+  svgEl('rect', { x: x - ancho / 2, y: yTope + fondoTapa - 1, width: ancho, height: 12, rx: 3, fill: col.detalle, stroke: C.tinta, 'stroke-width': 3 }, g);
+  return { el: g, socketSuperficie: { x, y: yTope + fondoTapa * 0.55, ancho } };
+}
+
 function acoplarMesaOpcional(
   capas,
-  { conMesa = false, estiloMesa = 'madera', ySuperficie = 785, ancho = 640, paleta = null, semilla = 1, conMonitor = false, mesaOpciones = {} } = {}
+  { conMesa = false, estiloMesa = 'madera', ySuperficie = 785, ancho = 640, sueloY = null, paleta = null, semilla = 1, conMonitor = false, mesaOpciones = {} } = {}
 ) {
   if (!conMesa) {
     return {
@@ -289,6 +338,7 @@ function acoplarMesaOpcional(
     estilo: estiloMesa,
     ySuperficie,
     ancho,
+    sueloY,
     paleta,
     semilla,
     conMonitor,
