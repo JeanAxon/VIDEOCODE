@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { spawn } from 'node:child_process';
 import { resolverPythonTts } from './util_python.mjs';
 
@@ -379,7 +380,7 @@ export async function verificarEntorno() {
 
 // Solo ejecutar si se invoca directamente desde CLI
 const ejecutadoDirectamente =
-  process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.url);
+  process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
 
 if (ejecutadoDirectamente) {
   const args = process.argv.slice(2);

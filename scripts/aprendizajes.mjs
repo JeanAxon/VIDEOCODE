@@ -242,9 +242,9 @@ function listarRendimiento() {
       let bonoDur = 0;
       if (p.duracionSeg !== null) {
         const diffDur = Math.abs(p.duracionSeg - duracionSeg);
-        // Facebook redondea la duración al segundo; >3.5 s descarta falsos empates entre versiones o temas.
-        if (diffDur > 3.5) continue;
-        bonoDur = Math.max(0, 0.35 * (1 - diffDur / 3.5));
+        // La duración exportada puede diferir de la del audio (silencios/recortes): si coincide da un
+        // bono pequeño, pero no descarta al candidato (el título/gancho/guion decide el emparejamiento).
+        if (diffDur <= 3.5) bonoDur = 0.15 * (1 - diffDur / 3.5);
       }
 
       const simTitVid = similitudConjuntos(tokensVideo, p.tokensTitulo);
@@ -260,13 +260,9 @@ function listarRendimiento() {
       // Sin señal léxica mínima, la sola coincidencia de duración no basta.
       if (senalLexica < 0.15) continue;
 
-      let penalizacionFecha = 0;
-      if (fechaPubMs && p.fechaCreacionMs && p.fechaCreacionMs > fechaPubMs + 36 * 3600 * 1000) {
-        // Evita atribuir una publicación anterior a una v2 creada días después.
-        penalizacionFecha = 0.6;
-      }
-
-      const puntaje = simTit * 0.45 + simGancho * 0.30 + simGuion * 0.25 + bonoDur - penalizacionFecha;
+      // La fecha de archivo no es fiable como filtro (los proyectos pueden copiarse/migrarse
+      // después de publicarse): el emparejamiento se decide por título, gancho, guion y duración.
+      const puntaje = simTit * 0.45 + simGancho * 0.30 + simGuion * 0.25 + bonoDur;
       if (puntaje > mejorPuntaje) {
         mejorPuntaje = puntaje;
         mejor = p;
@@ -281,8 +277,19 @@ function listarRendimiento() {
       duracionSeg,
       segundosMedios,
       retencion: duracionSeg > 0 ? segundosMedios / duracionSeg : 0,
-      proyecto: mejor && mejorPuntaje >= 0.42 ? mejor.proyecto : null,
+      proyecto: mejor && mejorPuntaje >= 0.32 ? mejor.proyecto : null,
       coincidencia: Number(Math.max(0, mejorPuntaje).toFixed(2)),
+      ingresosUsd: Number(fila.ingresos_aproximados_usd) || 0,
+      compartidos: Number(fila.veces_que_se_compartio) || 0,
+      comentarios: Number(fila.comentarios) || 0,
+      guardados: Number(fila.veces_que_se_guardo) || 0,
+      reacciones: Number(fila.reacciones) || 0,
+      impresiones: Number(fila.impresiones) || 0,
+      distribucion: fila.distribucion || '',
+      enlace: fila.enlace_permanente || '',
+      compartidosPor1k: vistas > 0 ? Number(((Number(fila.veces_que_se_compartio) || 0) / vistas * 1000).toFixed(3)) : 0,
+      comentariosPor1k: vistas > 0 ? Number(((Number(fila.comentarios) || 0) / vistas * 1000).toFixed(3)) : 0,
+      rpmUsd: vistas > 0 ? Number(((Number(fila.ingresos_aproximados_usd) || 0) / vistas * 1000).toFixed(4)) : 0,
     });
   }
   const mapeadas = filas.filter((f) => f.proyecto).length;
@@ -415,7 +422,41 @@ function calcularMetricas() {
     retencionTop: conRetencion[0] || null,
     topVistas: conVistas.slice(0, 5),
     topRetencion: conRetencion.slice(0, 5),
+    filas: rendimientoCrudo.filas,
   };
+
+  // Tablero mínimo del plan P0/P2 (datos reales, no impresiones).
+  const filasRend = rendimientoCrudo.filas;
+  const vistasOrdenadas = filasRend.map((f) => f.vistas).sort((a, b) => a - b);
+  const mediana = (arr) => (arr.length === 0 ? 0 : arr.length % 2 ? arr[(arr.length - 1) / 2] : (arr[arr.length / 2 - 1] + arr[arr.length / 2]) / 2);
+  const indicadores = {
+    totalVideos: filasRend.length,
+    videosCon5SharesPor1k: filasRend.filter((f) => f.compartidosPor1k >= 5).length,
+    videosCon2ComentariosPor1k: filasRend.filter((f) => f.comentariosPor1k >= 2).length,
+    videosCon0Comentarios: filasRend.filter((f) => f.comentarios === 0).length,
+    medianaVistas: mediana(vistasOrdenadas),
+    retencionMedia: Number(retencionMedia.toFixed(4)),
+    ingresosTotalesUsd: Number(filasRend.reduce((a, f) => a + (f.ingresosUsd || 0), 0).toFixed(2)),
+  };
+  // Guardia de cadencia P0: máximo 1 publicación por día (detecta lotes).
+  const conteoPorDia = new Map();
+  for (const f of filasRend) {
+    const dia = String(f.fecha || '').slice(0, 10);
+    if (!dia) continue;
+    if (!conteoPorDia.has(dia)) conteoPorDia.set(dia, []);
+    conteoPorDia.get(dia).push(f);
+  }
+  const diasConLote = [...conteoPorDia.entries()]
+    .filter(([, lista]) => lista.length > 1)
+    .map(([dia, lista]) => ({
+      dia,
+      publicaciones: lista.length,
+      proyectos: lista.map((x) => x.proyecto || x.titulo?.split('\n')[0]?.slice(0, 50) || 'sin proyecto'),
+    }));
+  indicadores.maxPublicacionesPorDia = [...conteoPorDia.values()].reduce((m, l) => Math.max(m, l.length), 0);
+  indicadores.diasConMasDeUnaPublicacion = diasConLote.length;
+  indicadores.detalleLotesPorDia = diasConLote;
+  rendimiento.indicadores = indicadores;
 
   return {
     generadoEn: new Date().toISOString(),
@@ -450,6 +491,13 @@ function construirReglas(metricas) {
       `Mejor retención: «${tituloLinea}»${r.proyecto ? ` (\`${r.proyecto}\`)` : ''} con ${(r.retencion * 100).toFixed(
         1
       )} % (${r.segundosMedios} s vistos). La retención mide el video, las vistas miden el tema.`
+    );
+  }
+
+  const indRend = rendimiento?.indicadores;
+  if (indRend && indRend.maxPublicacionesPorDia > 1) {
+    reglas.push(
+      `Cadencia: hubo hasta ${indRend.maxPublicacionesPorDia} publicaciones el mismo día (${indRend.diasConMasDeUnaPublicacion} día(s) con lote). Límite operativo: 1 Reel/día; espacia las publicaciones para medir retención y comentarios sin canibalizarse.`
     );
   }
 
@@ -681,6 +729,78 @@ function construirContenido(metricas, anterior) {
   return lineas.join('\n');
 }
 
+/** Escribe salida/<proyecto>/rendimiento.json emparejando cada publicación real con su proyecto. */
+function escribirRendimientoPorProyecto(metricas) {
+  const filas = Array.isArray(metricas?.rendimiento?.filas) ? metricas.rendimiento.filas : [];
+  const porProyecto = new Map();
+  for (const f of filas) {
+    if (!f.proyecto) continue;
+    if (!porProyecto.has(f.proyecto)) porProyecto.set(f.proyecto, []);
+    porProyecto.get(f.proyecto).push({
+      idPublicacion: f.idPublicacion,
+      titulo: f.titulo,
+      fecha: f.fecha,
+      vistas: f.vistas,
+      duracionSeg: f.duracionSeg,
+      segundosMedios: f.segundosMedios,
+      retencion: Number(f.retencion.toFixed(4)),
+      retencionPct: Number((f.retencion * 100).toFixed(1)),
+      compartidos: f.compartidos,
+      comentarios: f.comentarios,
+      guardados: f.guardados,
+      reacciones: f.reacciones,
+      compartidosPor1k: f.compartidosPor1k,
+      comentariosPor1k: f.comentariosPor1k,
+      ingresosUsd: f.ingresosUsd,
+      rpmUsd: f.rpmUsd,
+      distribucion: f.distribucion,
+      enlace: f.enlace,
+      coincidenciaMapa: f.coincidencia,
+    });
+  }
+  const rutas = [];
+  for (const [proyecto, publicaciones] of porProyecto.entries()) {
+    const dir = path.join(RAIZ, 'salida', proyecto);
+    if (!fs.existsSync(path.join(RAIZ, 'proyectos', proyecto)) && !fs.existsSync(dir)) continue;
+    fs.mkdirSync(dir, { recursive: true });
+    const vistas = publicaciones.reduce((a, p) => a + p.vistas, 0);
+    const ingresos = publicaciones.reduce((a, p) => a + p.ingresosUsd, 0);
+    const retMedia = publicaciones.reduce((a, p) => a + p.retencion, 0) / Math.max(1, publicaciones.length);
+    const datos = {
+      version: 'rendimiento/1',
+      proyecto,
+      generadoEn: new Date().toISOString(),
+      fuente: 'Reportes de rendimiento/*.csv (Resumen por publicación)',
+      publicaciones,
+      totales: {
+        publicaciones: publicaciones.length,
+        vistas,
+        ingresosUsd: Number(ingresos.toFixed(2)),
+        rpmUsd: vistas > 0 ? Number((ingresos / vistas * 1000).toFixed(4)) : 0,
+        retencionMedia: Number(retMedia.toFixed(4)),
+        retencionMediaPct: Number((retMedia * 100).toFixed(1)),
+        compartidos: publicaciones.reduce((a, p) => a + p.compartidos, 0),
+        comentarios: publicaciones.reduce((a, p) => a + p.comentarios, 0),
+      },
+    };
+    const ruta = path.join(dir, 'rendimiento.json');
+    fs.writeFileSync(ruta, JSON.stringify(datos, null, 2) + '\n', 'utf8');
+    rutas.push(path.relative(RAIZ, ruta).split(path.sep).join('/'));
+  }
+  try {
+    const dirGlobal = path.join(RAIZ, 'salida', '_calificador');
+    fs.mkdirSync(dirGlobal, { recursive: true });
+    fs.writeFileSync(
+      path.join(dirGlobal, 'rendimiento_global.json'),
+      JSON.stringify({ version: 'rendimiento_global/1', generadoEn: new Date().toISOString(), indicadores: metricas?.rendimiento?.indicadores || {}, filas }, null, 2) + '\n',
+      'utf8'
+    );
+  } catch {
+    // El tablero global es un extra; los rendimientos por proyecto ya quedaron escritos.
+  }
+  return rutas;
+}
+
 /**
  * Recalcula APRENDIZAJES.md a partir de los datos reales del repositorio.
  */
@@ -688,6 +808,7 @@ export function actualizarAprendizajes({ raiz = RAIZ, silencioso = false } = {})
   const ruta = path.join(raiz, 'APRENDIZAJES.md');
   const anterior = fs.existsSync(ruta) ? fs.readFileSync(ruta, 'utf8') : '';
   const metricas = calcularMetricas();
+  const rutasRendimiento = escribirRendimientoPorProyecto(metricas);
   const contenido = construirContenido(metricas, anterior);
 
   const rutaTmp = `${ruta}.tmp_${process.pid}`;
@@ -704,7 +825,7 @@ export function actualizarAprendizajes({ raiz = RAIZ, silencioso = false } = {})
         `${fmtNum(metricas.runs.tokensPerdidos)} perdidos · ${metricas.qa.problematicas.length} regla(s) QA débiles -> APRENDIZAJES.md`
     );
   }
-  return { ruta, metricas };
+  return { ruta, metricas, rutasRendimiento };
 }
 
 function ejecutarCLI() {

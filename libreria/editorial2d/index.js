@@ -28,6 +28,7 @@ export {
   calibrarVelocidadSueloFK,
   calcularPiernaFK,
   evaluarEstadoFacialBase,
+  evaluarLipSyncAnclas,
 } from './personaje2d.js';
 
 export { crearEntornoEditorial2D, AMBIENTES_EDITORIALES } from './entorno2d.js';
@@ -37,7 +38,19 @@ export {
   crearArbolEditorial2D,
   crearMesaEditorial2D,
   crearSillaEditorial2D,
+  crearMostradorEditorial2D,
+  crearLaptopEditorial2D,
+  crearPropManoEditorial2D,
 } from './props2d.js';
+
+export {
+  crearAutoEditorial2D,
+  crearFarolaEditorial2D,
+  crearSofaEditorial2D,
+  crearPlantaMacetaEditorial2D,
+  crearEstanteriaEditorial2D,
+  crearCajeroEditorial2D,
+} from './propsExtra2d.js';
 
 export { crearPerroEditorial2D } from './criaturas2d.js';
 
@@ -48,6 +61,8 @@ export {
   calcularPlanoPersonaje,
   interpolarCamaraContinua,
   aplicarCamaraContinua,
+  aplicarRespiracionCamara,
+  aplicarSacudidaEditorial,
   aplicarEnfoqueCapas,
   crearBarridoFrente,
   aplicarAtmosferaEditorial,

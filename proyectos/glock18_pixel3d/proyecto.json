@@ -1,0 +1,12 @@
+{
+  "id": "glock18_pixel3d",
+  "titulo": "¿Cómo funciona una Glock 18?",
+  "estilo": "pixel3d_cutaway",
+  "duracionSeg": 28.8,
+  "fps": 30,
+  "ancho": 1080,
+  "alto": 1920,
+  "loopPerfecto": true,
+  "sinVoz": true,
+  "referencia": "Referencias/fb_1559405909376504/video.mp4"
+}

@@ -1,0 +1,226 @@
+{
+  "perfil": "corto_dinamico",
+  "estilo": "papel2d",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -8,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "CLAVES EN NOTAS",
+      "texto": "Si te roban el celular con tus claves en las notas en cinco minutos pueden vaciar tu cuenta.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.16,
+      "sfx": [
+        {
+          "nombre": "vuelo_whoosh_fintech",
+          "enSeg": 0.08,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "transicion_entra"
+        },
+        {
+          "nombre": "llave_abrir",
+          "enSeg": 1.56,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "candado_abrir"
+        },
+        {
+          "nombre": "holograma_impacto",
+          "enSeg": 2.34,
+          "volumenDb": -7,
+          "clase": "impacto",
+          "origenElemento": "sello_expuestas"
+        },
+        {
+          "nombre": "sello_goma",
+          "enSeg": 2.78,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "CELULAR ENCENDIDO",
+      "texto": "Crees que el bloqueo alcanza pero si te lo quitan encendido entran directo a tus apps del banco.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.16,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_corto_01",
+          "enSeg": 0.08,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "transicion_entra"
+        },
+        {
+          "nombre": "banco_cc0/interruptor_01",
+          "enSeg": 1.68,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "interruptor_off"
+        },
+        {
+          "nombre": "tachon_marcador",
+          "enSeg": 2.44,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "cruz_escudo"
+        },
+        {
+          "nombre": "vidrio_notificacion",
+          "enSeg": 2.94,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "EN TUS NOTAS",
+      "texto": "En tus notas hallan tu correo y tus claves para transferirse todo antes de que logres cancelar tu línea.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.16,
+      "sfx": [
+        {
+          "nombre": "vuelo_whoosh_fintech",
+          "enSeg": 0.08,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "transicion_entra"
+        },
+        {
+          "nombre": "odometro_rodar",
+          "enSeg": 1.84,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "saldo_rodar"
+        },
+        {
+          "nombre": "holograma_impacto",
+          "enSeg": 2.34,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        },
+        {
+          "nombre": "puerta_boveda",
+          "enSeg": 2.92,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "bloqueo_vaciada"
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "EN EL BANCO",
+      "texto": "Cuando reclamas en el banco te dicen que el pago salió de tu propio teléfono y no lo devuelven.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.16,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_aire_02",
+          "enSeg": 0.08,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "transicion_entra"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enSeg": 1,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "reclamo_sube"
+        },
+        {
+          "nombre": "sello_goma",
+          "enSeg": 2.56,
+          "volumenDb": -7,
+          "clase": "impacto",
+          "origenElemento": "sello_rechazado"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enSeg": 3.1,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "PROTEGE TU FAMILIA",
+      "texto": "Hoy borra tus claves de las notas pon clave aparte a tu banco y protege a tu familia.",
+      "pausaPreSeg": 0.06,
+      "pausaPostSeg": 0.16,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/pagina_pasar_01",
+          "enSeg": 0.08,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "transicion_entra"
+        },
+        {
+          "nombre": "vidrio_toque",
+          "enSeg": 0.56,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "paso_01"
+        },
+        {
+          "nombre": "banco_cc0/ui_confirmar_01",
+          "enSeg": 2.08,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "paso_02"
+        },
+        {
+          "nombre": "banco_cc0/brillo_cristal_01",
+          "enSeg": 3.48,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "paso_03"
+        },
+        {
+          "nombre": "banco_cc0/remate_exito_01",
+          "enSeg": 3.9,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        }
+      ]
+    }
+  ]
+}

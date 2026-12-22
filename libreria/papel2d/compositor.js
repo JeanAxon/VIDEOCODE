@@ -3,6 +3,7 @@
 import { ZONA_SEGURA, validarCajaSegura } from '@libreria/zonaSegura.js';
 import { crearSincronizadorAnclas } from '@libreria/ritmo.js';
 import { C, PALETAS_ESTUDIO, obtenerPapel, montarVelosProtectores } from './papel2d.js';
+import { crearAtmosferaEscena, obtenerPaletaEmocion, aplicarProfundidadCapas } from './acabado2d.js';
 import { hash01 } from './fx2d.js';
 import { crearTitular, crearBomba, crearSubtitulos } from './texto2d.js';
 import { camaraCapas } from './camara2d.js';
@@ -110,6 +111,7 @@ export function componerBeatPapel2D({
   id = null,
   anclas = null,
   fondo = null,
+  atmosfera = false,
   velos = undefined,
   titular = undefined,
   bomba = undefined,
@@ -125,6 +127,13 @@ export function componerBeatPapel2D({
   const idBeat = typeof id === 'string' && id.trim() ? id.trim() : `beat_${String(numBeat).padStart(2, '0')}`;
   const sem = Number.isFinite(Number(semilla)) ? Number(semilla) : 1;
   const sincro = crearSincronizadorAnclas(anclas, idBeat);
+  const cfgAtmosfera =
+    typeof atmosfera === 'string' && atmosfera.trim()
+      ? { emocion: atmosfera.trim() }
+      : atmosfera && typeof atmosfera === 'object'
+        ? atmosfera
+        : null;
+  const fondoDesdeAtmosfera = cfgAtmosfera ? obtenerPaletaEmocion(cfgAtmosfera.paleta || cfgAtmosfera.emocion).fondo : null;
 
   function construirUI(esc, ctxBase, colorFondoInicial) {
     let instVelos = null;
@@ -213,12 +222,21 @@ export function componerBeatPapel2D({
       const colorFondo =
         typeof fondo === 'function'
           ? fondo({ ctx, tLocal, progreso, sincro, numero: numBeat, id: idBeat, semilla: sem })
-          : resolverFondoBase(fondo, numBeat, sem);
+          : fondo !== null && fondo !== undefined
+            ? resolverFondoBase(fondo, numBeat, sem)
+            : fondoDesdeAtmosfera || resolverFondoBase(fondo, numBeat, sem);
 
       const esc = papel.escena(
         numBeat,
         colorFondo,
         (cont) => {
+          const instAtmosfera = cfgAtmosfera
+            ? crearAtmosferaEscena(cont.capas, {
+                semilla: sem + numBeat * 13,
+                idPrefijo: `vc-atm-b${numBeat}`,
+                ...cfgAtmosfera,
+              })
+            : null;
           const ctxConstruir = {
             esc: cont,
             capas: cont.capas,
@@ -229,10 +247,12 @@ export function componerBeatPapel2D({
             numero: numBeat,
             id: idBeat,
             semilla: sem,
+            atmosfera: instAtmosfera,
+            paleta: instAtmosfera ? instAtmosfera.paleta : null,
           };
           const propios = typeof construir === 'function' ? construir(ctxConstruir) || {} : {};
           const uiInterna = construirUI(cont, ctxConstruir, colorFondo);
-          return { propios, uiInterna };
+          return { propios, uiInterna, instAtmosfera };
         },
         progreso
       );
@@ -240,6 +260,7 @@ export function componerBeatPapel2D({
       const api = esc.api || {};
       const propios = api.propios ?? api;
       const uiInterna = api.uiInterna ?? {};
+      const instAtmosfera = api.instAtmosfera ?? null;
       const ctxRender = {
         ctx,
         esc,
@@ -260,7 +281,13 @@ export function componerBeatPapel2D({
         numero: numBeat,
         id: idBeat,
         semilla: sem,
+        atmosfera: instAtmosfera,
+        paleta: instAtmosfera ? instAtmosfera.paleta : null,
       };
+
+      if (instAtmosfera && typeof instAtmosfera.actualizar === 'function') {
+        instAtmosfera.actualizar(tLocal, progreso);
+      }
 
       if (typeof render === 'function') {
         render(propios, tLocal, ctxRender);
@@ -307,6 +334,15 @@ export function componerBeatPapel2D({
         camaraCapas(esc, progreso, sincro.duracion, { ...resolverCamaraDefecto(), ...camara });
       } else {
         camaraCapas(esc, progreso, sincro.duracion, resolverCamaraDefecto());
+      }
+
+      // Re-aplicar DoF declarativo de atmósfera después de la cámara si fue configurado
+      if (cfgAtmosfera && cfgAtmosfera.dof && cfgAtmosfera.dof !== 'ninguno') {
+        if (typeof cfgAtmosfera.dof === 'string') {
+          aplicarProfundidadCapas(esc.capas, { planoFoco: cfgAtmosfera.dof });
+        } else if (typeof cfgAtmosfera.dof === 'object') {
+          aplicarProfundidadCapas(esc.capas, cfgAtmosfera.dof);
+        }
       }
 
       // Transición determinista (omisible, declarativa, dinámica o automática por secuencia)

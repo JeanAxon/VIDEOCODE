@@ -1,5 +1,36 @@
 {
-  "vistos": {},
-  "vistosMeta": {},
-  "actualizadoEn": "2026-12-17T16:21:37.039Z"
+  "vistos": {
+    "6-10": "b1c1acd616fd",
+    "1-5": "e212cecbf074",
+    "11-15": "ff21d0ac1f32",
+    "16-20": "3091797dc9b4",
+    "mp4": "9fe62c52b08b"
+  },
+  "vistosMeta": {
+    "6-10": {
+      "hash": "b1c1acd616fd",
+      "vistoEn": "2026-12-19T14:28:36.586Z",
+      "mtimeEvidencia": 1797690409283
+    },
+    "1-5": {
+      "hash": "e212cecbf074",
+      "vistoEn": "2026-12-19T20:43:13.008Z",
+      "mtimeEvidencia": 1797712990134
+    },
+    "11-15": {
+      "hash": "ff21d0ac1f32",
+      "vistoEn": "2026-12-19T19:09:42.875Z",
+      "mtimeEvidencia": 1797707381472
+    },
+    "16-20": {
+      "hash": "3091797dc9b4",
+      "vistoEn": "2026-12-19T19:09:58.624Z",
+      "mtimeEvidencia": 1797707396993
+    },
+    "mp4": {
+      "hash": "9fe62c52b08b",
+      "vistoEn": "2026-12-19T14:45:13.799Z"
+    }
+  },
+  "actualizadoEn": "2026-12-19T21:01:08.164Z"
 }

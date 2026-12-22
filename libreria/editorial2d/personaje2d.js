@@ -62,9 +62,37 @@ function construirContornoRostro(giro, cabeceo) {
   ].join(' ');
 }
 
-export function evaluarEstadoFacialBase(tSeg, expresion) {
+/**
+ * Lip-sync determinista real amarrado a palabras alineadas (`ANCLAS.beat_NN.palabras`).
+ * Devuelve estrictamente `0` en silencios/pausas y `0.12..0.96` dentro de palabras activas.
+ */
+export function evaluarLipSyncAnclas(tSeg, palabras = []) {
+  if (!Array.isArray(palabras) || palabras.length === 0) return 0;
+  for (let i = 0; i < palabras.length; i += 1) {
+    const w = palabras[i];
+    if (!w) continue;
+    const t0 = Number(w.t0);
+    const t1 = Number(w.t1);
+    if (!Number.isFinite(t0) || !Number.isFinite(t1) || t1 <= t0) continue;
+    if (tSeg >= t0 && tSeg <= t1) {
+      const dur = t1 - t0;
+      const prog = lim((tSeg - t0) / dur, 0, 1);
+      const txt = String(w.txt || '').toLowerCase();
+      const vocales = (txt.match(/[aeiouáéíóúü]/g) || []).length;
+      const silabas = Math.max(1, Math.min(5, vocales || Math.ceil(txt.length / 3)));
+      const envolvente = Math.sin(Math.min(1, prog / 0.14) * Math.PI * 0.5) *
+        Math.sin(Math.min(1, (1 - prog) / 0.16) * Math.PI * 0.5);
+      const pulsoSilaba = 0.30 + 0.70 * Math.abs(Math.sin(prog * Math.PI * silabas));
+      return Number(lim(envolvente * pulsoSilaba * 0.92, 0.08, 0.95).toFixed(3));
+    }
+  }
+  return 0;
+}
+
+export function evaluarEstadoFacialBase(tSeg, expresion, faseParpadeo = 0) {
   const seq = SECUENCIA_FACIAL_ALEGRE;
   const t = modPositivo(tSeg, seq.duracion);
+  const tParp = modPositivo(tSeg + faseParpadeo, seq.duracion);
   let i = 0;
   while (i < seq.claves.length - 2 && t > seq.claves[i + 1].t) i++;
   const k0 = seq.claves[i];
@@ -78,8 +106,8 @@ export function evaluarEstadoFacialBase(tSeg, expresion) {
   let parpadeo = 0;
   for (let b = 0; b < seq.parpadeos.length; b++) {
     const pb = seq.parpadeos[b];
-    if (t >= pb.t && t <= pb.t + pb.dur) {
-      parpadeo = Math.max(parpadeo, Math.sin(((t - pb.t) / pb.dur) * Math.PI));
+    if (tParp >= pb.t && tParp <= pb.t + pb.dur) {
+      parpadeo = Math.max(parpadeo, Math.sin(((tParp - pb.t) / pb.dur) * Math.PI));
     }
   }
   est.parpadeo = parpadeo;
@@ -262,6 +290,12 @@ export function crearPersonajeEditorial2D(padreSvg, opciones = {}) {
   const sueterSombra = crearElSvg('path', { fill: col.prendaSuperiorSombra }, gSueterClip);
   const sueterBorde = crearElSvg('path', { fill: col.prendaSuperiorPuno }, gSueterClip);
   const sueterPliegue = crearElSvg('path', { fill: 'none', stroke: col.prendaSuperiorSombra, 'stroke-width': 2.0, 'stroke-linecap': 'round', opacity: 0.65 }, gSueterClip);
+  // Detalles opcionales de traje ejecutivo (solo si el preset los activa).
+  const gTrajeEjecutivo = (preset.solapas || preset.corbata) ? crearElSvg('g', {}, gTorso) : null;
+  const camisaV = gTrajeEjecutivo ? crearElSvg('path', { fill: col.camisa || '#f4f6f9' }, gTrajeEjecutivo) : null;
+  const solapaI = (gTrajeEjecutivo && preset.solapas) ? crearElSvg('path', { fill: col.prendaSuperiorSombra }, gTrajeEjecutivo) : null;
+  const solapaD = (gTrajeEjecutivo && preset.solapas) ? crearElSvg('path', { fill: col.prendaSuperiorSombra }, gTrajeEjecutivo) : null;
+  const corbataEl = (gTrajeEjecutivo && preset.corbata) ? crearElSvg('path', { fill: col.corbata || '#b83232' }, gTrajeEjecutivo) : null;
 
   // 7. Cuello y sombra de mentón
   const gCuello = crearElSvg('g', {}, raizCuerpo);
@@ -314,6 +348,15 @@ export function crearPersonajeEditorial2D(padreSvg, opciones = {}) {
   const bocaDientes = crearElSvg('path', { fill: '#F8F4EE', opacity: 0, 'clip-path': `url(#${idClipBoca})` }, gBoca);
   const bocaInferior = crearElSvg('path', { fill: col.labioInferior }, gBoca);
   const bocaSuperior = crearElSvg('path', { fill: col.labioSuperior }, gBoca);
+
+  // Lentes opcionales (ej. adulto_mayor): armazón limpio sobre gRasgos.
+  if (preset.lentes) {
+    const gLentes = crearElSvg('g', { fill: 'none', stroke: '#3a3430', 'stroke-width': 3.6, 'stroke-linecap': 'round' }, gRasgos);
+    crearElSvg('rect', { x: 230, y: 204, width: 58, height: 46, rx: 14, fill: '#eef6fc', 'fill-opacity': 0.14 }, gLentes);
+    crearElSvg('rect', { x: 312, y: 204, width: 58, height: 46, rx: 14, fill: '#eef6fc', 'fill-opacity': 0.14 }, gLentes);
+    crearElSvg('path', { d: 'M 288,224 Q 300,218 312,224' }, gLentes);
+    crearElSvg('path', { d: 'M 230,222 L 204,228 M 370,222 L 396,228', 'stroke-width': 3.0 }, gLentes);
+  }
 
   const gCabelloFrontal = crearElSvg('g', {}, gCabeza);
   const cabelloCoronaIzq = crearElSvg('path', { fill: col.cabello }, gCabelloFrontal);
@@ -466,60 +509,278 @@ export function crearPersonajeEditorial2D(padreSvg, opciones = {}) {
   }
 
   const velocidadSueloBase = calibrarVelocidadSueloFK(prop, preset.periodoPaso) * escala;
+  let hashId = 0;
+  for (let i = 0; i < idUnico.length; i += 1) {
+    hashId = ((hashId * 31) + idUnico.charCodeAt(i)) % 997;
+  }
+  const faseParpadeo = (hashId / 997) * 3.8;
+  const socketsMano = {
+    manoDer: { x: posX, y: sueloY - 180 * escala, ang: 0, angDeg: 0, angLocalDeg: 0, flipX: direccionInicial < 0 ? 1 : -1, escala, colorPiel: col.piel },
+    manoIzq: { x: posX, y: sueloY - 180 * escala, ang: 0, angDeg: 0, angLocalDeg: 0, flipX: direccionInicial < 0 ? 1 : -1, escala, colorPiel: col.pielLejana },
+    manoCercana: { x: posX, y: sueloY - 180 * escala, ang: 0, angDeg: 0, angLocalDeg: 0, flipX: direccionInicial < 0 ? 1 : -1, escala, colorPiel: col.piel },
+    manoLejana: { x: posX, y: sueloY - 180 * escala, ang: 0, angDeg: 0, angLocalDeg: 0, flipX: direccionInicial < 0 ? 1 : -1, escala, colorPiel: col.pielLejana },
+  };
 
-  function actualizar(tSeg, opc = {}) {
-    const accion = opc.accion || 'caminar';
-    const expresion = opc.expresion || 'alegre';
-    const direccion = opc.direccion !== undefined ? opc.direccion : direccionInicial;
-    const p = accion === 'caminar' ? modPositivo(tSeg / preset.periodoPaso, 1) : 0.25;
-    const pOp = modPositivo(p + 0.5, 1);
-    const angFase = p * Math.PI * 2;
-    const respiracion = Math.sin(tSeg * 2.4);
-    // Balanceo de peso lento para las acciones sin desplazamiento (parado/saludar/sentado).
-    const balanceoPeso = Math.sin(tSeg * 0.9);
-    const esParado = accion === 'parado' || accion === 'saludar';
-    const esSentado = accion === 'sentado';
+  function mezclarPierna(a, b, q) {
+    return {
+      rodX: mezcla(a.rodX, b.rodX, q),
+      rodY: mezcla(a.rodY, b.rodY, q),
+      tobX: mezcla(a.tobX, b.tobX, q),
+      tobY: mezcla(a.tobY, b.tobY, q),
+      inclPieDeg: mezcla(a.inclPieDeg, b.inclPieDeg, q),
+      pieMaxY: mezcla(a.pieMaxY, b.pieMaxY, q),
+    };
+  }
 
-    const facial = evaluarEstadoFacialBase(tSeg, expresion);
-    const giroCabeza = opc.giroCabeza !== undefined ? opc.giroCabeza : facial.giroCabeza;
-    const mirarX = opc.mirarX !== undefined ? opc.mirarX : facial.mirarX;
-    const mirarY = opc.mirarY !== undefined ? opc.mirarY : facial.mirarY;
-
-    // 1. Caderas centradas bajo la pelvis (+6px cercana, -6px lejana)
-    const giroCadera = accion === 'caminar' ? Math.sin(angFase) * CICLO_CAMINATA_FK.amplitudGiroCadera : 0;
-    const giroHombro = accion === 'caminar' ? -Math.sin(angFase) * CICLO_CAMINATA_FK.amplitudGiroHombro : 0;
-
-    const caderaLejanaX = -6 + giroCadera * 0.3 + (esParado ? balanceoPeso * 2.4 : 0);
-    const caderaLejanaY = -2;
-    const caderaCercanaX = 6 - giroCadera * 0.3 + (esParado ? balanceoPeso * 3.0 : 0);
-    const caderaCercanaY = 2;
-
-    // 2. Cinemática directa FK de ambas piernas
-    // Piernas sin caminata: parado relajado con pies separados; sentado con muslos al frente.
+  function calcularPoseIndividual(nombreAccion, tSeg, p, pOp, respiracion, balanceoPeso, nivelHabla, manoProp) {
+    const esCam = nombreAccion === 'caminar';
+    const esSen = nombreAccion === 'sentado';
     const pieParadoCercano = { rodX: -5, rodY: prop.largoMuslo - 2, tobX: -11, tobY: prop.largoMuslo + prop.largoPantorrilla - 5, inclPieDeg: 2, pieMaxY: prop.largoMuslo + prop.largoPantorrilla - 5 + prop.alturaZapatilla + 1 };
     const pieParadoLejano = { rodX: 4, rodY: prop.largoMuslo - 2, tobX: 9, tobY: prop.largoMuslo + prop.largoPantorrilla - 5, inclPieDeg: -1, pieMaxY: prop.largoMuslo + prop.largoPantorrilla - 5 + prop.alturaZapatilla + 1 };
     const pieSentadoCercano = { rodX: -prop.largoMuslo * 0.94, rodY: prop.largoMuslo * 0.16, tobX: -prop.largoMuslo * 0.94 + 7, tobY: prop.largoMuslo * 0.16 + prop.largoPantorrilla * 0.96, inclPieDeg: 4, pieMaxY: prop.largoMuslo * 0.16 + prop.largoPantorrilla * 0.96 + prop.alturaZapatilla + 1 };
     const pieSentadoLejano = { rodX: -prop.largoMuslo * 0.88, rodY: prop.largoMuslo * 0.20, tobX: -prop.largoMuslo * 0.88 + 16, tobY: prop.largoMuslo * 0.20 + prop.largoPantorrilla * 0.92, inclPieDeg: 6, pieMaxY: prop.largoMuslo * 0.20 + prop.largoPantorrilla * 0.92 + prop.alturaZapatilla + 1 };
 
-    const pCercana = accion === 'caminar'
-      ? calcularPiernaFK(p, prop)
-      : (esSentado ? pieSentadoCercano : pieParadoCercano);
+    const pCercana = esCam ? calcularPiernaFK(p, prop) : (esSen ? pieSentadoCercano : pieParadoCercano);
+    const pLejana = esCam ? calcularPiernaFK(pOp, prop) : (esSen ? pieSentadoLejano : pieParadoLejano);
 
-    const pLejana = accion === 'caminar'
-      ? calcularPiernaFK(pOp, prop)
-      : (esSentado ? pieSentadoLejano : pieParadoLejano);
+    let brazoCerDeg = -3 + Math.sin(tSeg * 2.4 + 0.6) * 2.2 + balanceoPeso * 1.5;
+    let flexCodoCerDeg = 12 + Math.sin(tSeg * 2.4 - 0.4) * 3;
+    let brazoLejDeg = 4 + Math.sin(tSeg * 2.4 + 2.1) * 2 + balanceoPeso * 1.2;
+    let flexCodoLejDeg = 14 + Math.sin(tSeg * 2.4 + 1.2) * 3;
+    let inclGrados = esSen ? 2.2 : 1.0 + balanceoPeso * 0.35;
+    let cabeceoExtra = 0;
+    let ladeoExtra = 0;
+    let giroCabezaExtra = 0;
+    let mirarXExtra = 0;
+    let mirarYExtra = 0;
+    const angFase = p * Math.PI * 2;
+    let reboteCabezaExtra = esCam ? -Math.sin(angFase * 2 - 0.75) * 2.4 : (esSen ? 0 : balanceoPeso * 0.7);
+    let giroCadera = 0;
+    let giroHombro = 0;
+    let factorBalanceo = esCam || esSen ? 0 : 1;
+
+    if (nombreAccion === 'caminar') {
+      brazoCerDeg = evaluarCurvaCiclica(CICLO_CAMINATA_FK.brazoGrados, pOp);
+      flexCodoCerDeg = Math.max(0, evaluarCurvaCiclica(CICLO_CAMINATA_FK.flexCodoGrados, modPositivo(pOp - 0.05, 1)));
+      brazoLejDeg = evaluarCurvaCiclica(CICLO_CAMINATA_FK.brazoGrados, p);
+      flexCodoLejDeg = Math.max(0, evaluarCurvaCiclica(CICLO_CAMINATA_FK.flexCodoGrados, modPositivo(p - 0.05, 1)));
+      inclGrados = CICLO_CAMINATA_FK.inclinacionTorsoGrados;
+      giroCadera = Math.sin(angFase) * CICLO_CAMINATA_FK.amplitudGiroCadera;
+      giroHombro = -Math.sin(angFase) * CICLO_CAMINATA_FK.amplitudGiroHombro;
+      // Si camina mirando/sosteniendo un celular en mano izquierda, mantener ese brazo elevado de forma natural.
+      if (manoProp === 'izq') {
+        brazoLejDeg = 22 + Math.sin(angFase) * 3.0;
+        flexCodoLejDeg = 96 + Math.cos(angFase) * 4.0;
+      }
+    } else if (nombreAccion === 'saludar') {
+      brazoCerDeg = 118 + Math.sin(tSeg * 4.5) * 14;
+      flexCodoCerDeg = 24 + Math.sin(tSeg * 4.5 + 1) * 10;
+      brazoLejDeg = manoProp === 'izq' ? (16 + respiracion * 1.4) : (8 + Math.sin(tSeg * 2.2) * 3);
+      flexCodoLejDeg = manoProp === 'izq' ? 42 : 18;
+      ladeoExtra = -2.2 + Math.sin(tSeg * 2.3) * 1.5;
+    } else if (nombreAccion === 'senalar') {
+      brazoCerDeg = 84 + Math.sin(tSeg * 3.2) * 4.0;
+      flexCodoCerDeg = 10 + Math.sin(tSeg * 3.2 + 0.6) * 2.5;
+      brazoLejDeg = manoProp === 'izq' ? 24 : 10;
+      flexCodoLejDeg = manoProp === 'izq' ? 88 : 24;
+      giroCabezaExtra = -0.18;
+      mirarXExtra = -0.25;
+    } else if (nombreAccion === 'firmar') {
+      brazoCerDeg = 46 + Math.sin(tSeg * 9.5) * 4.0;
+      flexCodoCerDeg = 68 + Math.cos(tSeg * 9.5) * 5.0;
+      brazoLejDeg = 36 + respiracion * 1.2;
+      flexCodoLejDeg = 62;
+      inclGrados = 7.5;
+      cabeceoExtra = 0.24;
+      mirarYExtra = 0.35;
+    } else if (nombreAccion === 'entregar') {
+      brazoCerDeg = 68 + Math.sin(tSeg * 2.1) * 2.4;
+      flexCodoCerDeg = 26 + Math.cos(tSeg * 2.1) * 2.2;
+      brazoLejDeg = 28 + respiracion * 1.4;
+      flexCodoLejDeg = 42;
+      inclGrados = 5.2;
+      cabeceoExtra = 0.08;
+    } else if (nombreAccion === 'pensando') {
+      brazoCerDeg = 48 + Math.sin(tSeg * 1.8) * 1.8;
+      flexCodoCerDeg = 114 + Math.sin(tSeg * 1.8 + 0.5) * 3.0;
+      // Si sostiene objeto en mano izquierda (ej. celular), lo mantiene arriba a media altura, nunca colgando suelto.
+      brazoLejDeg = manoProp === 'izq' ? (26 + respiracion * 1.6) : (18 + respiracion * 1.2);
+      flexCodoLejDeg = manoProp === 'izq' ? 104 : 36;
+      ladeoExtra = 4.6 + Math.sin(tSeg * 1.4) * 1.4;
+      mirarYExtra = -0.16;
+    } else if (nombreAccion === 'mirar_celular') {
+      const usarIzq = manoProp === 'izq';
+      if (usarIzq) {
+        brazoLejDeg = 22 + respiracion * 1.4;
+        flexCodoLejDeg = 110 + Math.sin(tSeg * 2.2) * 2.0;
+        brazoCerDeg = 16 + Math.sin(tSeg * 1.9 + 0.4) * 2.4;
+        flexCodoCerDeg = 82 + Math.cos(tSeg * 1.9) * 3.0;
+      } else {
+        brazoCerDeg = 22 + respiracion * 1.4;
+        flexCodoCerDeg = 112 + Math.sin(tSeg * 2.2) * 2.0;
+        brazoLejDeg = 14 + respiracion * 1.2;
+        flexCodoLejDeg = 28;
+      }
+      inclGrados = 3.5;
+      cabeceoExtra = 0.34 + Math.sin(tSeg * 1.7) * 0.04;
+      ladeoExtra = 2.0;
+      mirarYExtra = 0.48;
+      mirarXExtra = -0.20;
+    } else if (nombreAccion === 'hablar_gesto') {
+      const enfasis = 0.35 + nivelHabla * 0.65;
+      const ondaA = Math.sin(tSeg * 4.8);
+      const ondaB = Math.cos(tSeg * 3.9 + 0.7);
+      brazoCerDeg = 34 + ondaA * 18 * enfasis;
+      flexCodoCerDeg = 64 + ondaB * 22 * enfasis;
+      brazoLejDeg = manoProp === 'izq'
+        ? (24 + ondaB * 5.0 * enfasis)
+        : (26 - ondaA * 14 * enfasis);
+      flexCodoLejDeg = manoProp === 'izq'
+        ? (96 + ondaA * 4.0)
+        : (54 - ondaB * 16 * enfasis);
+      inclGrados = 2.4 + nivelHabla * 2.2;
+      cabeceoExtra = nivelHabla * 0.14 + Math.sin(tSeg * 3.1) * 0.04;
+      ladeoExtra = Math.sin(tSeg * 2.2) * (1.8 + nivelHabla * 1.8);
+    } else if (esSen) {
+      brazoCerDeg = 10 + respiracion * 1.5;
+      flexCodoCerDeg = 80;
+      brazoLejDeg = 14 + respiracion * 1.5;
+      flexCodoLejDeg = 72;
+    }
+
+    return {
+      pCercana, pLejana,
+      brazoCerDeg, flexCodoCerDeg, brazoLejDeg, flexCodoLejDeg,
+      inclGrados, cabeceoExtra, ladeoExtra, giroCabezaExtra,
+      mirarXExtra, mirarYExtra, reboteCabezaExtra,
+      giroCadera, giroHombro, factorBalanceo, esSen,
+    };
+  }
+
+  let ultimoTExplicito = NaN;
+
+  function actualizar(tSeg, opc = {}) {
+    // Evita que escena.actualizar(tSeg, { velocidadSuelo }) sobrescriba en el mismo frame
+    // una pose explícita recién fijada por el beat (ej. saludar/parado/sentado).
+    if (opc.accion === undefined && Number.isFinite(tSeg) && tSeg === ultimoTExplicito) {
+      return;
+    }
+    if (opc.accion !== undefined) {
+      ultimoTExplicito = tSeg;
+    }
+    const accion = opc.accion || 'caminar';
+    const accionAnt = opc.accionAnterior || accion;
+    const expresion = opc.expresion || 'alegre';
+    const expresionAnt = opc.expresionAnterior || expresion;
+    const qMezcla = opc.mezclaCambio !== undefined ? suavizarMas(lim(Number(opc.mezclaCambio), 0, 1)) : 1;
+    const direccion = opc.direccion !== undefined ? opc.direccion : direccionInicial;
+    const manoProp = opc.manoProp || null;
+    const tPaso = Number.isFinite(Number(opc.tPaso)) ? Number(opc.tPaso) : tSeg;
+    const p = (accion === 'caminar' || accionAnt === 'caminar') ? modPositivo(tPaso / preset.periodoPaso, 1) : 0.25;
+    const pOp = modPositivo(p + 0.5, 1);
+    const angFase = p * Math.PI * 2;
+    const respiracion = Math.sin(tSeg * 2.4);
+    const balanceoPeso = Math.sin(tSeg * 0.9);
+
+    // Nivel de habla previo (sirve tanto para boca como para énfasis gestual/cabeza)
+    const nbExplicito = (opc.nivelBoca !== undefined && Number.isFinite(Number(opc.nivelBoca)))
+      ? lim(Number(opc.nivelBoca), 0, 1)
+      : null;
+    const nivelHabla = nbExplicito !== null
+      ? nbExplicito
+      : (opc.hablando === true ? (0.18 + 0.68 * Math.abs(Math.sin(tSeg * 11.3) * Math.cos(tSeg * 4.7 + 0.6))) : 0);
+
+    const facialDest = evaluarEstadoFacialBase(tSeg, expresion, faseParpadeo);
+    const facial = (expresionAnt !== expresion && qMezcla < 0.999)
+      ? (() => {
+          const facialOri = evaluarEstadoFacialBase(tSeg, expresionAnt, faseParpadeo);
+          const m = {};
+          for (const k in facialDest) {
+            m[k] = mezcla(facialOri[k], facialDest[k], qMezcla);
+          }
+          return m;
+        })()
+      : facialDest;
+
+    // Sobresalto físico sutil al pasar a 'sorpresa'.
+    const sobresalto = (expresion === 'sorpresa' && expresionAnt !== 'sorpresa' && qMezcla < 0.999)
+      ? Math.sin(qMezcla * Math.PI)
+      : 0;
+
+    const poseDest = calcularPoseIndividual(accion, tSeg, p, pOp, respiracion, balanceoPeso, nivelHabla, manoProp);
+    const pose = (accionAnt !== accion && qMezcla < 0.999)
+      ? (() => {
+          const poseOri = calcularPoseIndividual(accionAnt, tSeg, p, pOp, respiracion, balanceoPeso, nivelHabla, manoProp);
+          return {
+            pCercana: mezclarPierna(poseOri.pCercana, poseDest.pCercana, qMezcla),
+            pLejana: mezclarPierna(poseOri.pLejana, poseDest.pLejana, qMezcla),
+            brazoCerDeg: mezcla(poseOri.brazoCerDeg, poseDest.brazoCerDeg, qMezcla),
+            flexCodoCerDeg: mezcla(poseOri.flexCodoCerDeg, poseDest.flexCodoCerDeg, qMezcla),
+            brazoLejDeg: mezcla(poseOri.brazoLejDeg, poseDest.brazoLejDeg, qMezcla),
+            flexCodoLejDeg: mezcla(poseOri.flexCodoLejDeg, poseDest.flexCodoLejDeg, qMezcla),
+            inclGrados: mezcla(poseOri.inclGrados, poseDest.inclGrados, qMezcla),
+            cabeceoExtra: mezcla(poseOri.cabeceoExtra, poseDest.cabeceoExtra, qMezcla),
+            ladeoExtra: mezcla(poseOri.ladeoExtra, poseDest.ladeoExtra, qMezcla),
+            giroCabezaExtra: mezcla(poseOri.giroCabezaExtra, poseDest.giroCabezaExtra, qMezcla),
+            mirarXExtra: mezcla(poseOri.mirarXExtra, poseDest.mirarXExtra, qMezcla),
+            mirarYExtra: mezcla(poseOri.mirarYExtra, poseDest.mirarYExtra, qMezcla),
+            reboteCabezaExtra: mezcla(poseOri.reboteCabezaExtra, poseDest.reboteCabezaExtra, qMezcla),
+            giroCadera: mezcla(poseOri.giroCadera, poseDest.giroCadera, qMezcla),
+            giroHombro: mezcla(poseOri.giroHombro, poseDest.giroHombro, qMezcla),
+            factorBalanceo: mezcla(poseOri.factorBalanceo, poseDest.factorBalanceo, qMezcla),
+            esSen: poseDest.esSen,
+          };
+        })()
+      : poseDest;
+
+    const esSentado = pose.esSen;
+    let giroCabeza = opc.giroCabeza !== undefined ? opc.giroCabeza : lim(facial.giroCabeza + pose.giroCabezaExtra, -0.78, 0.78);
+    let mirarX = opc.mirarX !== undefined ? opc.mirarX : lim(facial.mirarX + pose.mirarXExtra, -0.88, 0.88);
+    let mirarY = opc.mirarY !== undefined ? opc.mirarY : lim(facial.mirarY + pose.mirarYExtra, -0.82, 0.85);
+    const cabeceoExtra = pose.cabeceoExtra + (nivelHabla > 0.05 ? nivelHabla * 0.07 : 0) - sobresalto * 0.14;
+    const ladeoExtra = pose.ladeoExtra;
+    const cejaAlturaFinal = lim(facial.cejaAltura + nivelHabla * 0.14 + sobresalto * 0.28, -0.5, 1.0);
+
+    // Lip-sync determinista estricto: si `opc.nivelBoca` se envía (p. ej. desde ANCLAS),
+    // `0` cierra completamente la boca en silencios y > 0 la abre según la palabra activa.
+    let bocaApertura = facial.bocaApertura;
+    let bocaDientesVal = facial.bocaDientes;
+    if (nbExplicito !== null) {
+      bocaApertura = nbExplicito > 0.01 ? Math.max(0.08, nbExplicito) : 0;
+      bocaDientesVal = nbExplicito > 0.01 ? nbExplicito * 0.65 : 0;
+    } else if (opc.hablando === true) {
+      bocaApertura = Math.max(facial.bocaApertura * 0.35, nivelHabla);
+      bocaDientesVal = Math.max(facial.bocaDientes, nivelHabla * 0.65);
+    }
+
+    // 1. Caderas centradas bajo la pelvis (+6px cercana, -6px lejana)
+    const giroCadera = pose.giroCadera;
+    const giroHombro = pose.giroHombro;
+    const bal = pose.factorBalanceo * balanceoPeso;
+
+    const caderaLejanaX = -6 + giroCadera * 0.3 + bal * 2.4;
+    const caderaLejanaY = -2;
+    const caderaCercanaX = 6 - giroCadera * 0.3 + bal * 3.0;
+    const caderaCercanaY = 2;
+
+    // 2. Cinemática directa FK de ambas piernas (mezclada suavemente si hay transición)
+    const pCercana = pose.pCercana;
+    const pLejana = pose.pLejana;
 
     // Bloqueo vertical exacto al suelo: el punto más bajo de las dos suelas toca exactamente sueloY
     const pieCercanoMaxY = caderaCercanaY + pCercana.pieMaxY;
     const pieLejanoMaxY = caderaLejanaY + pLejana.pieMaxY;
     const maxPieY = Math.max(pieCercanoMaxY, pieLejanoMaxY);
-    // Raiz: suelo bloqueado salvo en sentado con socketAsiento (pelvis anclada al asiento).
     const socketAsiento = esSentado && opc.socketAsiento ? opc.socketAsiento : null;
     const sueloYActual = opc.sueloY !== undefined ? opc.sueloY : sueloY;
     const posXActual = socketAsiento ? socketAsiento.x : (opc.x !== undefined ? opc.x : posX);
-    const raizY = socketAsiento ? socketAsiento.y : sueloYActual - maxPieY * escala;
-    const raizX = posXActual + (esParado ? balanceoPeso * 4 : 0);
+    const raizY = (socketAsiento ? socketAsiento.y : sueloYActual - maxPieY * escala) - sobresalto * 7.5 * escala;
+    const raizX = posXActual + bal * 4;
     const flipX = direccion < 0 ? 1 : -1;
+
+    grupo.setAttribute('data-accion', accion);
+    grupo.setAttribute('data-nivel-boca', nivelHabla.toFixed(3));
+    grupo.setAttribute('data-x-mundo', posXActual.toFixed(2));
 
     raizCuerpo.setAttribute('transform', `translate(${raizX.toFixed(2)}, ${raizY.toFixed(2)}) scale(${(escala * flipX).toFixed(4)}, ${escala.toFixed(4)})`);
 
@@ -559,15 +820,13 @@ export function crearPersonajeEditorial2D(padreSvg, opciones = {}) {
     sombraCercana.setAttribute('rx', lim(38 - altCercana * 0.25, 16, 38).toFixed(1));
     sombraCercana.setAttribute('opacity', lim(0.36 - altCercana * 0.004, 0.06, 0.36).toFixed(2));
 
-    // 3. Pelvis y torso erguido (inclinación natural de 3° hacia adelante -X)
-    const inclGradosBase = accion === 'caminar'
-      ? CICLO_CAMINATA_FK.inclinacionTorsoGrados
-      : (esSentado ? 2.2 : 1.0 + balanceoPeso * 0.3);
+    // 3. Pelvis y torso erguido (inclinación interpolada suavemente entre acciones)
+    const inclGradosBase = pose.inclGrados - sobresalto * 2.2;
     const inclRad = inclGradosBase * GRADOS_A_RAD;
     const cinturaX = -Math.sin(inclRad) * 32;
     const cinturaY = -32;
     const pechoX = -Math.sin(inclRad) * prop.largoTorso;
-    const pechoY = -prop.largoTorso + respiracion * (accion === 'caminar' ? 1.3 : (esSentado ? 1.8 : 2.3));
+    const pechoY = -prop.largoTorso + respiracion * (accion === 'caminar' ? 1.3 : (esSentado ? 1.8 : 2.3)) - sobresalto * 3.0;
 
     const mCad = prop.anchoCadera * 0.5;
     const mCin = prop.anchoCintura * 0.5;
@@ -627,6 +886,30 @@ export function crearPersonajeEditorial2D(padreSvg, opciones = {}) {
       M ${(cinturaX - mCin * 0.50).toFixed(1)},${(cinturaY - 30).toFixed(1)}
       Q ${(cinturaX + 2).toFixed(1)},${(cinturaY - 22).toFixed(1)} ${(cinturaX + mCin * 0.54).toFixed(1)},${(cinturaY - 34).toFixed(1)}
     `);
+    if (gTrajeEjecutivo) {
+      const topY = pechoY - 2;
+      const escV = pechoY + 74;
+      camisaV.setAttribute('d', `
+        M ${(escoteIX + 6).toFixed(1)},${topY.toFixed(1)}
+        L ${(escoteDX - 6).toFixed(1)},${topY.toFixed(1)}
+        L ${pechoX.toFixed(1)},${escV.toFixed(1)} Z
+      `);
+      if (solapaI && solapaD) {
+        solapaI.setAttribute('d', `M ${(escoteIX + 5).toFixed(1)},${topY.toFixed(1)} L ${(escoteIX - 12).toFixed(1)},${(pechoY + 34).toFixed(1)} L ${pechoX.toFixed(1)},${escV.toFixed(1)} Z`);
+        solapaD.setAttribute('d', `M ${(escoteDX - 5).toFixed(1)},${topY.toFixed(1)} L ${(escoteDX + 12).toFixed(1)},${(pechoY + 34).toFixed(1)} L ${pechoX.toFixed(1)},${escV.toFixed(1)} Z`);
+      }
+      if (corbataEl) {
+        corbataEl.setAttribute('d', `
+          M ${(pechoX - 7).toFixed(1)},${(pechoY + 10).toFixed(1)}
+          L ${(pechoX + 7).toFixed(1)},${(pechoY + 10).toFixed(1)}
+          L ${(pechoX + 5).toFixed(1)},${(pechoY + 24).toFixed(1)}
+          L ${(pechoX + 9).toFixed(1)},${(pechoY + 64).toFixed(1)}
+          L ${pechoX.toFixed(1)},${(pechoY + 80).toFixed(1)}
+          L ${(pechoX - 9).toFixed(1)},${(pechoY + 64).toFixed(1)}
+          L ${(pechoX - 5).toFixed(1)},${(pechoY + 24).toFixed(1)} Z
+        `);
+      }
+    }
 
     // 4. Brazos FK (fase opuesta a piernas: brazo cercano usa pOp, lejano usa p)
     // +deg hacia adelante (-X), codo flexiona siempre hacia adelante (+flexCodoRad)
@@ -651,14 +934,8 @@ export function crearPersonajeEditorial2D(padreSvg, opciones = {}) {
       return { brazoDeg: angBrazo / GRADOS_A_RAD, flexDeg: flexRad / GRADOS_A_RAD };
     }
 
-    let brazoCerDeg = accion === 'caminar'
-      ? evaluarCurvaCiclica(CICLO_CAMINATA_FK.brazoGrados, pOp)
-      : (accion === 'saludar'
-        ? 118 + Math.sin(tSeg * 4.3) * 13
-        : (esSentado ? 10 + respiracion * 1.5 : -3 + Math.sin(tSeg * 2.4 + 0.6) * 2.2 + balanceoPeso * 1.5));
-    let flexCodoCerDeg = accion === 'caminar'
-      ? Math.max(0, evaluarCurvaCiclica(CICLO_CAMINATA_FK.flexCodoGrados, modPositivo(pOp - 0.05, 1)))
-      : (accion === 'saludar' ? 24 + Math.sin(tSeg * 4.3 + 1) * 9 : (esSentado ? 80 : 12 + Math.sin(tSeg * 2.4 - 0.4) * 3));
+    let brazoCerDeg = pose.brazoCerDeg;
+    let flexCodoCerDeg = pose.flexCodoCerDeg;
     if (esSentado && opc.socketSuperficie) {
       const destinoCer = ikSentado(
         homCerX, homCerY, prop.largoBrazo, prop.largoAntebrazo,
@@ -668,6 +945,9 @@ export function crearPersonajeEditorial2D(padreSvg, opciones = {}) {
       brazoCerDeg = destinoCer.brazoDeg;
       flexCodoCerDeg = destinoCer.flexDeg;
     }
+    // Límites anatómicos fisiológicos: evita dislocación de hombro y codo doblado hacia atrás
+    brazoCerDeg = lim(brazoCerDeg, -55, 165);
+    flexCodoCerDeg = lim(flexCodoCerDeg, 0, 145);
     const brazoCerRad = brazoCerDeg * GRADOS_A_RAD;
     const anteCerRad = brazoCerRad + flexCodoCerDeg * GRADOS_A_RAD;
 
@@ -682,12 +962,8 @@ export function crearPersonajeEditorial2D(padreSvg, opciones = {}) {
     punoCercano.setAttribute('d', construirCapsulaTangente(munCerX + Math.sin(anteCerRad) * 6, munCerY - Math.cos(anteCerRad) * 6, prop.radioMuneca, munCerX, munCerY, prop.radioMuneca * 0.96));
     dibujarMano(munCerX, munCerY, anteCerRad, manoCercana);
 
-    let brazoLejDeg = accion === 'caminar'
-      ? evaluarCurvaCiclica(CICLO_CAMINATA_FK.brazoGrados, p)
-      : (esSentado ? 14 + respiracion * 1.5 : 4 + Math.sin(tSeg * 2.4 + 2.1) * 2 + balanceoPeso * 1.2);
-    let flexCodoLejDeg = accion === 'caminar'
-      ? Math.max(0, evaluarCurvaCiclica(CICLO_CAMINATA_FK.flexCodoGrados, modPositivo(p - 0.05, 1)))
-      : (esSentado ? 72 : 14 + Math.sin(tSeg * 2.4 + 1.2) * 3);
+    let brazoLejDeg = pose.brazoLejDeg;
+    let flexCodoLejDeg = pose.flexCodoLejDeg;
     if (esSentado && opc.socketSuperficie) {
       const destinoLej = ikSentado(
         homLejX, homLejY, prop.largoBrazo * 0.96, prop.largoAntebrazo * 0.96,
@@ -697,6 +973,9 @@ export function crearPersonajeEditorial2D(padreSvg, opciones = {}) {
       brazoLejDeg = destinoLej.brazoDeg;
       flexCodoLejDeg = destinoLej.flexDeg;
     }
+    // Límites anatómicos fisiológicos para brazo lejano
+    brazoLejDeg = lim(brazoLejDeg, -55, 165);
+    flexCodoLejDeg = lim(flexCodoLejDeg, 0, 145);
     const brazoLejRad = brazoLejDeg * GRADOS_A_RAD;
     const anteLejRad = brazoLejRad + flexCodoLejDeg * GRADOS_A_RAD;
 
@@ -709,6 +988,38 @@ export function crearPersonajeEditorial2D(padreSvg, opciones = {}) {
     mangaLejanaInf.setAttribute('d', construirCapsulaTangente(codoLejX, codoLejY, prop.radioCodo * 0.92, munLejX, munLejY, prop.radioMuneca * 0.92));
     punoLejano.setAttribute('d', construirCapsulaTangente(munLejX + Math.sin(anteLejRad) * 5, munLejY - Math.cos(anteLejRad) * 5, prop.radioMuneca * 0.92, munLejX, munLejY, prop.radioMuneca * 0.88));
     dibujarMano(munLejX, munLejY, anteLejRad, manoLejana);
+
+    // Sockets de mano exactos en coordenadas del mundo SVG (centro real de la palma, 13 u tras la muñeca).
+    const palmCerLocalX = munCerX - Math.sin(anteCerRad) * 13;
+    const palmCerLocalY = munCerY + Math.cos(anteCerRad) * 13;
+    const palmLejLocalX = munLejX - Math.sin(anteLejRad) * 12;
+    const palmLejLocalY = munLejY + Math.cos(anteLejRad) * 12;
+    const angCerMundo = (anteCerRad / GRADOS_A_RAD) * flipX;
+    const angLejMundo = (anteLejRad / GRADOS_A_RAD) * flipX;
+    const socketCer = {
+      x: raizX + palmCerLocalX * escala * flipX,
+      y: raizY + palmCerLocalY * escala,
+      ang: angCerMundo,
+      angDeg: angCerMundo,
+      angLocalDeg: anteCerRad / GRADOS_A_RAD,
+      flipX,
+      escala,
+      colorPiel: col.piel,
+    };
+    const socketLej = {
+      x: raizX + palmLejLocalX * escala * flipX,
+      y: raizY + palmLejLocalY * escala,
+      ang: angLejMundo,
+      angDeg: angLejMundo,
+      angLocalDeg: anteLejRad / GRADOS_A_RAD,
+      flipX,
+      escala,
+      colorPiel: col.pielLejana,
+    };
+    socketsMano.manoCercana = socketCer;
+    socketsMano.manoLejana = socketLej;
+    socketsMano.manoDer = socketCer;
+    socketsMano.manoIzq = socketLej;
 
     // 5. Cuello y sombra de mentón
     const cuelloSupX = pechoX - 2;
@@ -724,7 +1035,7 @@ export function crearPersonajeEditorial2D(padreSvg, opciones = {}) {
     claviculaI.setAttribute('d', `M ${(escoteCentroX - 6).toFixed(1)},${(escoteCentroY - 14).toFixed(1)} Q ${(escoteIX + 9).toFixed(1)},${(escoteCentroY - 16).toFixed(1)} ${(escoteIX + 3).toFixed(1)},${(escoteCentroY - 11).toFixed(1)}`);
     claviculaD.setAttribute('d', `M ${(escoteCentroX + 6).toFixed(1)},${(escoteCentroY - 14).toFixed(1)} Q ${(escoteDX - 8).toFixed(1)},${(escoteCentroY - 16).toFixed(1)} ${(escoteDX - 3).toFixed(1)},${(escoteCentroY - 11).toFixed(1)}`);
 
-    const reboteCabeza = accion === 'caminar' ? -Math.sin(angFase * 2 - 0.75) * 2.4 : respiracion * 1.3 + (esParado ? balanceoPeso * 0.7 : 0);
+    const reboteCabeza = pose.reboteCabezaExtra + respiracion * 1.3;
     const pivoteCabezaX = cuelloSupX - 1;
     const pivoteCabezaY = cuelloSupY - 54 * (prop.escalaCabeza / 0.66) + reboteCabeza;
 
@@ -781,10 +1092,10 @@ export function crearPersonajeEditorial2D(padreSvg, opciones = {}) {
       `translate(${pivoteCabezaX.toFixed(2)}, ${pivoteCabezaY.toFixed(2)}) scale(${prop.escalaCabeza}) translate(-300, -240)`
     );
 
-    const ladeoPaso = facial.ladeo + (accion === 'caminar' ? Math.sin(angFase - 0.35) * 1.2 : (esSentado ? balanceoPeso * 0.3 : balanceoPeso * 0.9));
+    const ladeoPaso = facial.ladeo + ladeoExtra + (accion === 'caminar' ? Math.sin(angFase - 0.35) * 1.2 : (esSentado ? balanceoPeso * 0.3 : balanceoPeso * 0.9));
     gCabeza.setAttribute(
       'transform',
-      `translate(${(giroCabeza * 6).toFixed(2)}, ${(facial.cabeceo * 4.5).toFixed(2)}) rotate(${ladeoPaso.toFixed(2)}, 300, 240)`
+      `translate(${(giroCabeza * 6).toFixed(2)}, ${((facial.cabeceo + cabeceoExtra) * 4.5).toFixed(2)}) rotate(${ladeoPaso.toFixed(2)}, 300, 240)`
     );
 
     gOrejaI.setAttribute('transform', `translate(${(208 - giroCabeza * 12).toFixed(1)}, ${(230 + facial.cabeceo * 4).toFixed(1)})`);
@@ -808,14 +1119,14 @@ export function crearPersonajeEditorial2D(padreSvg, opciones = {}) {
     actualizarOjo(false, facial.parpadeo, facial.sonrisaOjos, ojoIEsclera, clipOjoIRuta, ojoIPestana);
     actualizarOjo(true,  facial.parpadeo, facial.sonrisaOjos, ojoDEsclera, clipOjoDRuta, ojoDPestana);
 
-    cejaI.setAttribute('d', construirCeja(259, 202, false, facial.cejaAltura, facial.cejaAnimo, escOjoI / prop.escalaOjos));
-    cejaD.setAttribute('d', construirCeja(340, 202, true,  facial.cejaAltura, facial.cejaAnimo, escOjoD / prop.escalaOjos));
+    cejaI.setAttribute('d', construirCeja(259, 202, false, cejaAlturaFinal, facial.cejaAnimo, escOjoI / prop.escalaOjos));
+    cejaD.setAttribute('d', construirCeja(340, 202, true,  cejaAlturaFinal, facial.cejaAnimo, escOjoD / prop.escalaOjos));
 
     gNariz.setAttribute('transform', `translate(${(299 + giroCabeza * 3.2).toFixed(2)}, ${(262 + facial.cabeceo * 2.2).toFixed(2)})`);
     narizTrazo.setAttribute('d', construirTrazoNariz(giroCabeza));
 
     gBoca.setAttribute('transform', `translate(${(300 + giroCabeza * 1.2).toFixed(2)}, ${(297 + facial.cabeceo * 1.4).toFixed(2)})`);
-    actualizarBoca(facial.bocaAncho, facial.bocaComisuraY, facial.bocaApertura, facial.bocaDientes);
+    actualizarBoca(facial.bocaAncho, facial.bocaComisuraY, bocaApertura, bocaDientesVal);
 
     // 8. Cabello frontal
     const fhX = giroCabeza * 3.6;
@@ -849,7 +1160,7 @@ export function crearPersonajeEditorial2D(padreSvg, opciones = {}) {
         C ${(432 + fhX * 0.4).toFixed(1)},${(238 + fhY).toFixed(1)} ${(422 + fhX * 0.5).toFixed(1)},${(170 + fhY).toFixed(1)} ${(398 + fhX * 0.6).toFixed(1)},${(132 + fhY).toFixed(1)}
         C ${(374 + fhX * 0.7).toFixed(1)},${(104 + fhY).toFixed(1)} ${(332 + fhX * 0.8).toFixed(1)},${(102 + fhY).toFixed(1)} ${(302 + fhX).toFixed(1)},${(116 + fhY).toFixed(1)} Z
       `);
-    } else if (preset.estiloCabello === 'corto_lateral') {
+    } else if (preset.estiloCabello === 'corto_lateral' || preset.estiloCabello === 'canoso_corto') {
       cabelloCoronaIzq.setAttribute('d', `
         M ${(216 + fhX).toFixed(1)},${(192 + fhY).toFixed(1)}
         C ${(218 + fhX).toFixed(1)},${(146 + fhY).toFixed(1)} ${(254 + fhX).toFixed(1)},${(116 + fhY).toFixed(1)} ${(304 + fhX).toFixed(1)},${(116 + fhY).toFixed(1)}
@@ -882,6 +1193,15 @@ export function crearPersonajeEditorial2D(padreSvg, opciones = {}) {
     preset,
     velocidadSueloBase,
     actualizar,
+    sockets: socketsMano,
+    obtenerSocketsMano() {
+      return {
+        manoDer: { ...socketsMano.manoDer },
+        manoIzq: { ...socketsMano.manoIzq },
+        manoCercana: { ...socketsMano.manoCercana },
+        manoLejana: { ...socketsMano.manoLejana },
+      };
+    },
     get zSuelo() { return sueloY; },
     get ySuelo() { return sueloY; },
     get sueloY() { return sueloY; },

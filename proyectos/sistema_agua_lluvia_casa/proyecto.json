@@ -1,0 +1,122 @@
+{
+  "id": "sistema_agua_lluvia_casa",
+  "titulo": "Cómo atrapar y limpiar agua de lluvia en casa paso a paso",
+  "descripcion": "Explicador en estilo diorama 2.5D en corte transversal continuo inspirado en el Reel viral de Un Dato (fb_reel_195pyjzx3k): cadena causal Pero -> Entonces sobre captación pluvial doméstica (desviador de primeras lluvias, malla de hojas, cisterna oscura, entrada calmada, toma flotante y desinfección).",
+  "modo": "3d",
+  "perfil": "stupy_doo",
+  "tema": "editorial_crema",
+  "postproceso": "ninguno",
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "estado": "activo",
+  "semillaReferencia": "Referencias/fb_reel_195pyjzx3k",
+  "ideaCentral": "Recoger agua de lluvia limpia en casa requiere apartar la primera agua sucia del techo, bloquear hojas y luz solar, calmar la entrada y desinfectar antes de usarla.",
+  "operacionMental": [
+    "Seguir el recorrido físico de una gota desde el techo sucio hasta el lavabo superando cada fallo con una pieza simple.",
+    "Visualizar la cisterna en tres capas (sedimento abajo, agua limpia al centro, espuma arriba) para entender la entrada calmada y la toma flotante."
+  ],
+  "lecturaEnFrio": "Si recoges lluvia directo del techo en un tambo el agua arrastra polvo, heces de aves, hojas y algas; sin seis piezas simples desperdicias miles de litros o terminas con agua contaminada.",
+  "lecturaEnFrioRevision": {
+    "revisor": "Antigravity (revisión en frío Compuerta 1)",
+    "metodo": "segundo_modelo",
+    "aprobado": true,
+    "fecha": "2026-12-19"
+  },
+  "rubricaEngagement": {
+    "nivel": 3,
+    "disparadorComentarios": "Cifra concreta verificable del techo (100 m² = 1,000 litros en un solo aguacero) con pregunta directa en el beat 9 (53 % del video) + contraste con recoger agua en tambos abiertos.",
+    "razonCompartir": "Enviar a familia o vecinos antes de la temporada de lluvias para aprovechar miles de litros gratis de forma segura.",
+    "revisor": "Antigravity (auditoría Compuerta 1)",
+    "fecha": "2026-12-19"
+  },
+  "descripcionPublicacion": {
+    "promesa": "Un techo común de 100 m² capta hasta 1,000 litros en un solo aguacero. Aquí tienes las 6 piezas clave para aprovechar el agua de lluvia sin tierra, hojas ni algas.",
+    "avisoLegal": "Contenido informativo y educativo de divulgación general; antes de destinar agua pluvial a consumo humano consulta las normas sanitarias locales y realiza pruebas de potabilidad."
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "duracionSeg": 4.7,
+      "titulo": "beat_01"
+    },
+    {
+      "id": "beat_02",
+      "duracionSeg": 6.466667,
+      "titulo": "beat_02"
+    },
+    {
+      "id": "beat_03",
+      "duracionSeg": 7.666667,
+      "titulo": "beat_03"
+    },
+    {
+      "id": "beat_04",
+      "duracionSeg": 6.266667,
+      "titulo": "beat_04"
+    },
+    {
+      "id": "beat_05",
+      "duracionSeg": 5.333333,
+      "titulo": "beat_05"
+    },
+    {
+      "id": "beat_06",
+      "duracionSeg": 8,
+      "titulo": "beat_06"
+    },
+    {
+      "id": "beat_07",
+      "duracionSeg": 6.133333,
+      "titulo": "beat_07"
+    },
+    {
+      "id": "beat_08",
+      "duracionSeg": 7.6,
+      "titulo": "beat_08"
+    },
+    {
+      "id": "beat_09",
+      "duracionSeg": 7.366667,
+      "titulo": "beat_09"
+    },
+    {
+      "id": "beat_10",
+      "duracionSeg": 6.4,
+      "titulo": "beat_10"
+    },
+    {
+      "id": "beat_11",
+      "duracionSeg": 6.766667,
+      "titulo": "beat_11"
+    },
+    {
+      "id": "beat_12",
+      "duracionSeg": 6.266667,
+      "titulo": "beat_12"
+    },
+    {
+      "id": "beat_13",
+      "duracionSeg": 7.4,
+      "titulo": "beat_13"
+    },
+    {
+      "id": "beat_14",
+      "duracionSeg": 5.933333,
+      "titulo": "beat_14"
+    },
+    {
+      "id": "beat_15",
+      "duracionSeg": 7.033333,
+      "titulo": "beat_15"
+    },
+    {
+      "id": "beat_16",
+      "duracionSeg": 6.766667,
+      "titulo": "beat_16"
+    }
+  ],
+  "duracionSeg": 106.1
+}

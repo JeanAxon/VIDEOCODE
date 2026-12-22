@@ -1,0 +1,10 @@
+{
+  "id": "_pruebas/demo_mejoras_2d",
+  "titulo": "Demo Visual — Mejoras Papel 2D, Cine 2D y Editorial 2D",
+  "beats": [
+    { "id": "beat_01", "texto": "Calle atardecer con acabado cel-shading, rayos de luz, auto, celular y plano OTS.", "duracionSeg": 4.0 },
+    { "id": "beat_02", "texto": "Escena cine multi-plano: sala cálida con personajes modulares y corte a clínica alerta.", "duracionSeg": 4.0 },
+    { "id": "beat_03", "texto": "Carretera nocturna con lluvia 2D, props cel-shaded y cámara dolly zoom.", "duracionSeg": 4.0 },
+    { "id": "beat_04", "texto": "Editorial 2D con doctora, técnico, comercio día, auto, farola y cajero.", "duracionSeg": 4.0 }
+  ]
+}

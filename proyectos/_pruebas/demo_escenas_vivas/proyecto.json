@@ -1,0 +1,23 @@
+{
+  "id": "_pruebas/demo_escenas_vivas",
+  "titulo": "Claves en notas: Papel 2D Cinético enriquecido (sin marionetas ni teléfonos)",
+  "descripcion": "Mini-Reel de 5 beats (25.63 s) reconstruido desde cero en Papel 2D Cinético estable y enriquecido: temas mixtos (fintech_vidrio, editorial_crema, noir_documental, ciencia_vibrante), cine16mm, tipografía mixta (Plus Jakarta Sans / Bricolage Grotesque + Instrument Serif / DM Serif Display / Fraunces), subtítulos cristal_editorial S2 y espejo_serif S3, tarjetas Liquid Glass, utilería SVG vectorial sólida y 21 SFX motivados (sin marionetas ni mockups de teléfono).",
+  "modo": "papel2d",
+  "perfil": "corto_dinamico",
+  "tema": "fintech_vidrio",
+  "postproceso": "cine16mm",
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "duracionSeg": 25.633,
+  "estado": "prueba",
+  "beats": [
+    { "id": "beat_01", "duracionSeg": 5.067, "titulo": "CLAVES EN notas" },
+    { "id": "beat_02", "duracionSeg": 4.933, "titulo": "CREES QUE alcanza" },
+    { "id": "beat_03", "duracionSeg": 5.533, "titulo": "EN TUS notas" },
+    { "id": "beat_04", "duracionSeg": 5.267, "titulo": "EN EL banco" },
+    { "id": "beat_05", "duracionSeg": 4.833, "titulo": "PROTEGE TU familia" }
+  ]
+}

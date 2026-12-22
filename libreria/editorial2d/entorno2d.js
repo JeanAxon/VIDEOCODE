@@ -41,6 +41,71 @@ export const AMBIENTES_EDITORIALES = {
     tronco: '#7a5236',
     flores: ['#ef6a6a', '#ffd66e', '#ffffff'],
     ventanaSilueta: '#f27a4a', ventanaLuz: '#ffe9bb'
+  },
+  banco_oficina: {
+    nombre: 'banco_oficina', tipo: 'banco',
+    cielo: '#e6edf4', cieloBajo: '#d4e0ec', sol: '#ffffff',
+    colinaLejana: '#c3d2e0', colinaMedia: '#9fb4c8',
+    suelo: '#c8d0d8', camino: '#d7dee6', caminoBorde: '#9aa8b8',
+    arbusto: '#4f7a68', arbustoClaro: '#6b9a84', cerca: '#364d63',
+    siluetasFachada: ['#dbe4ee', '#cad6e4'],
+    siluetasTecho: ['#8ea2b8'],
+    copas: ['#4c7a62', '#64947a'],
+    tronco: '#6c4f3b',
+    flores: ['#2f5d8a', '#c94a4a', '#e2b24e'],
+    ventanaSilueta: '#7ba3c4', ventanaLuz: '#f4f9fd'
+  },
+  interior_noche: {
+    nombre: 'interior_noche', tipo: 'interior_noche',
+    cielo: '#1b2236', cieloBajo: '#13192b', sol: '#ffd88a',
+    colinaLejana: '#252e47', colinaMedia: '#1c2338',
+    suelo: '#3a2d28', camino: '#4c3a32', caminoBorde: '#2a201c',
+    arbusto: '#2d3b52', arbustoClaro: '#3b4d68', cerca: '#22283a',
+    siluetasFachada: ['#1e263d', '#28324e'],
+    siluetasTecho: ['#141a2b'],
+    copas: ['#2c4a46', '#3c625b'],
+    tronco: '#3c2a22',
+    flores: ['#ffd88a', '#7aa2d4', '#e07a6a'],
+    ventanaSilueta: '#0c1224', ventanaLuz: '#ffd27d'
+  },
+  clinica_editorial: {
+    nombre: 'clinica_editorial', tipo: 'banco',
+    cielo: '#d6eceb', cieloBajo: '#bfe0df', sol: '#f4fbfa',
+    colinaLejana: '#9fc8c7', colinaMedia: '#7cb0b0',
+    suelo: '#c5d9da', camino: '#d8e7e8', caminoBorde: '#89a9ab',
+    arbusto: '#3d7d6e', arbustoClaro: '#579c8b', cerca: '#2c5459',
+    siluetasFachada: ['#cde4e3', '#b8d7d6'],
+    siluetasTecho: ['#7ca6a8'],
+    copas: ['#3d7d6e', '#559c8b'],
+    tronco: '#634a39',
+    flores: ['#d64c4c', '#2b8a82', '#e8b64c'],
+    ventanaSilueta: '#6da5ad', ventanaLuz: '#eef9f8'
+  },
+  comercio_dia: {
+    nombre: 'comercio_dia', tipo: 'calle',
+    cielo: '#9ad0eb', cieloBajo: '#f3e1c8', sol: '#ffe08a',
+    colinaLejana: '#6c8aa6', colinaMedia: '#58748f',
+    suelo: '#8d8782', camino: '#c9bfb5', caminoBorde: '#9c9288',
+    arbusto: '#3d825a', arbustoClaro: '#56a374', cerca: '#4a4542',
+    siluetasFachada: ['#e8a674', '#d97e6a', '#8cb5c9', '#e6c882', '#9ab89c'],
+    siluetasTecho: ['#8f4d3b', '#55687a', '#6e5848'],
+    copas: ['#3d825a', '#55a16f', '#2f6e49'],
+    tronco: '#6b4a33',
+    flores: ['#e86a5a', '#ffd266', '#f7f3eb'],
+    ventanaSilueta: '#3b4e63', ventanaLuz: '#ffe5a8'
+  },
+  ciudad_lluvia: {
+    nombre: 'ciudad_lluvia', tipo: 'calle',
+    cielo: '#5d728a', cieloBajo: '#3d4f66', sol: '#b8cadb',
+    colinaLejana: '#334357', colinaMedia: '#263445',
+    suelo: '#2d3745', camino: '#475566', caminoBorde: '#2b3542',
+    arbusto: '#2d4f49', arbustoClaro: '#3d6960', cerca: '#1e2733',
+    siluetasFachada: ['#394a5e', '#46586e', '#2f3e50', '#516378', '#334254'],
+    siluetasTecho: ['#222c38', '#2a3645', '#1c242e'],
+    copas: ['#294a44', '#365e56', '#213d38'],
+    tronco: '#3b2e26',
+    flores: ['#f0b254', '#7ea8d6', '#d97762'],
+    ventanaSilueta: '#1a232e', ventanaLuz: '#ffd07a'
   }
 };
 
@@ -135,12 +200,27 @@ function crearAmbienteEditorial(padreSvg, opciones = {}) {
   const paletaBase = AMBIENTES_EDITORIALES[nombreAmbiente] || AMBIENTES_EDITORIALES.parque_dia;
   const paleta = { ...paletaBase, ...(opciones.paleta || {}) };
   const sueloY = opciones.sueloY !== undefined ? opciones.sueloY : 975;
-  const esInterior = paleta.tipo === 'interior';
+  const esInterior =
+    paleta.tipo === 'interior' || paleta.tipo === 'banco' || paleta.tipo === 'interior_noche';
+  const esBanco = paleta.tipo === 'banco';
+  const esNoche = paleta.tipo === 'interior_noche';
   const yHorizonte = sueloY - 245;
   const elegir = (lista, semilla) => lista[Math.floor(hash01(semilla) * lista.length) % lista.length];
 
   const grupo = crearElSvg('g', { class: `entorno-editorial-2d ambiente-${nombreAmbiente}` }, padreSvg);
+  const defsEntorno = crearElSvg('defs', {}, grupo);
+  const idGradSuelo = `grad-suelo-${nombreAmbiente}-${Math.round(sueloY)}`;
+  const gradSuelo = crearElSvg('linearGradient', { id: idGradSuelo, x1: '0%', y1: '0%', x2: '0%', y2: '100%' }, defsEntorno);
+  const sombraProf = esNoche ? '#0d1018' : esBanco ? '#8d9fb0' : paleta.tipo === 'calle' ? '#2c2538' : paleta.tipo === 'parque' ? '#2e7548' : '#6c492c';
+  crearElSvg('stop', { offset: '0%', 'stop-color': paleta.suelo, 'stop-opacity': '1' }, gradSuelo);
+  crearElSvg('stop', { offset: '55%', 'stop-color': paleta.suelo, 'stop-opacity': '1' }, gradSuelo);
+  crearElSvg('stop', { offset: '100%', 'stop-color': sombraProf, 'stop-opacity': '1' }, gradSuelo);
   const capasParallax = [];
+  let agujaMinutos = null;
+  let agujaHoras = null;
+  let haloLamparaNoche = null;
+  const lucesVentanaNoche = [];
+  const reflejosCristalBanco = [];
 
   crearElSvg('rect', { x: -2600, y: -400, width: 6000, height: 2200, fill: paleta.cielo }, grupo);
   crearElSvg('rect', { x: -2600, y: 280, width: 6000, height: 480, fill: paleta.cieloBajo, opacity: 0.5 }, grupo);
@@ -226,6 +306,83 @@ function crearAmbienteEditorial(padreSvg, opciones = {}) {
         crearElSvg('circle', { cx: (xArbol + 40).toFixed(1), cy: (yHorizonte - 120).toFixed(1), r: 38, fill: elegir(paleta.copas, indiceArbol * 4.1 + 2) }, capaLejanaAmbiente);
       }
     }
+  } else if (esBanco) {
+    // Sucursal/oficina luminosa: columnas, ventanilla de vidrio, señalización sobria y reloj de pared.
+    crearElSvg('rect', { x: -2600, y: 690, width: 6000, height: 240, fill: '#b8c7d6' }, capaLejanaAmbiente);
+    crearElSvg('rect', { x: -2600, y: 682, width: 6000, height: 10, fill: '#8ca2b8' }, capaLejanaAmbiente);
+    for (const xCol of [40, 340, 640]) {
+      crearElSvg('rect', { x: xCol, y: 260, width: 42, height: 480, fill: '#cfdbe6' }, capaLejanaAmbiente);
+      crearElSvg('rect', { x: xCol + 28, y: 260, width: 14, height: 480, fill: '#000000', opacity: 0.08 }, capaLejanaAmbiente);
+    }
+    crearElSvg('rect', { x: 106, y: 408, width: 214, height: 210, rx: 10, fill: '#9eb6cc' }, capaLejanaAmbiente);
+    crearElSvg('rect', { x: 116, y: 418, width: 194, height: 190, rx: 6, fill: paleta.ventanaLuz }, capaLejanaAmbiente);
+    reflejosCristalBanco.push(crearElSvg('polygon', { points: '126,418 178,418 132,608 116,608', fill: '#9ec5e3', opacity: 0.35 }, capaLejanaAmbiente));
+    reflejosCristalBanco.push(crearElSvg('polygon', { points: '216,418 248,418 204,608 180,608', fill: '#9ec5e3', opacity: 0.25 }, capaLejanaAmbiente));
+    crearElSvg('rect', { x: 404, y: 408, width: 214, height: 210, rx: 10, fill: '#9eb6cc' }, capaLejanaAmbiente);
+    crearElSvg('rect', { x: 414, y: 418, width: 194, height: 190, rx: 6, fill: paleta.ventanaLuz }, capaLejanaAmbiente);
+    reflejosCristalBanco.push(crearElSvg('polygon', { points: '430,418 478,418 434,608 414,608', fill: '#9ec5e3', opacity: 0.30 }, capaLejanaAmbiente));
+    crearElSvg('rect', { x: 138, y: 374, width: 138, height: 26, rx: 6, fill: '#1f3550' }, capaLejanaAmbiente);
+    const txtVent = crearElSvg('text', { x: 207, y: 392, 'text-anchor': 'middle', fill: '#f4f8fc', 'font-size': 12, 'font-weight': 800, 'font-family': 'Inter, Arial, sans-serif', 'letter-spacing': 1.2 }, capaLejanaAmbiente);
+    txtVent.textContent = 'VENTANILLA 1';
+    crearElSvg('rect', { x: 422, y: 374, width: 124, height: 26, rx: 6, fill: '#1f3550' }, capaLejanaAmbiente);
+    const txtCaja = crearElSvg('text', { x: 484, y: 392, 'text-anchor': 'middle', fill: '#f4f8fc', 'font-size': 12, 'font-weight': 800, 'font-family': 'Inter, Arial, sans-serif', 'letter-spacing': 1.2 }, capaLejanaAmbiente);
+    txtCaja.textContent = 'ATENCIÓN';
+    crearElSvg('circle', { cx: 348, cy: 396, r: 24, fill: '#1f3550' }, capaLejanaAmbiente);
+    crearElSvg('circle', { cx: 348, cy: 396, r: 19, fill: '#f8fafc' }, capaLejanaAmbiente);
+    for (let i = 0; i < 12; i += 1) {
+      const a = (i * Math.PI) / 6;
+      crearElSvg('line', {
+        x1: (348 + Math.cos(a) * 14).toFixed(1),
+        y1: (396 + Math.sin(a) * 14).toFixed(1),
+        x2: (348 + Math.cos(a) * 17).toFixed(1),
+        y2: (396 + Math.sin(a) * 17).toFixed(1),
+        stroke: '#334155',
+        'stroke-width': i % 3 === 0 ? 2.1 : 1.1,
+      }, capaLejanaAmbiente);
+    }
+    agujaHoras = crearElSvg('line', { x1: 348, y1: 396, x2: 348, y2: 385, stroke: '#1e293b', 'stroke-width': 2.4, 'stroke-linecap': 'round' }, capaLejanaAmbiente);
+    agujaMinutos = crearElSvg('line', { x1: 348, y1: 396, x2: 348, y2: 380, stroke: '#c94a4a', 'stroke-width': 1.6, 'stroke-linecap': 'round' }, capaLejanaAmbiente);
+    crearElSvg('circle', { cx: 348, cy: 396, r: 2.2, fill: '#1e293b' }, capaLejanaAmbiente);
+  } else if (esNoche) {
+    // Sala/escritorio nocturno: ventanal con cielo estrellado, edificios con luces, lámpara cálida y cuadro.
+    crearElSvg('rect', { x: -2600, y: 616, width: 6000, height: 240, fill: '#141a2b' }, capaLejanaAmbiente);
+    crearElSvg('rect', { x: -2600, y: 608, width: 6000, height: 10, fill: '#2a3552' }, capaLejanaAmbiente);
+    crearElSvg('rect', { x: 82, y: 342, width: 274, height: 254, rx: 10, fill: '#2c3650' }, capaLejanaAmbiente);
+    crearElSvg('rect', { x: 94, y: 354, width: 250, height: 230, rx: 6, fill: paleta.ventanaSilueta }, capaLejanaAmbiente);
+    for (let i = 0; i < 16; i += 1) {
+      const sx = 108 + hash01(i * 11.7 + 3) * 220;
+      const sy = 368 + hash01(i * 19.3 + 5) * 105;
+      const sr = 1.2 + hash01(i * 7.1) * 1.4;
+      crearElSvg('circle', { cx: sx.toFixed(1), cy: sy.toFixed(1), r: sr.toFixed(1), fill: '#f8fafc', opacity: (0.45 + hash01(i * 5.9) * 0.5).toFixed(2) }, capaLejanaAmbiente);
+    }
+    crearElSvg('circle', { cx: 282, cy: 406, r: 22, fill: '#ffe8a3', opacity: 0.9 }, capaLejanaAmbiente);
+    crearElSvg('circle', { cx: 291, cy: 399, r: 19, fill: paleta.ventanaSilueta }, capaLejanaAmbiente);
+    for (const ed of [
+      { x: 96, w: 62, h: 98 },
+      { x: 164, w: 48, h: 126 },
+      { x: 218, w: 58, h: 86 },
+      { x: 282, w: 60, h: 112 },
+    ]) {
+      const yt = 584 - ed.h;
+      crearElSvg('rect', { x: ed.x, y: yt, width: ed.w, height: ed.h, fill: '#192238' }, capaLejanaAmbiente);
+      for (let fy = yt + 14; fy < 568; fy += 22) {
+        for (let fx = ed.x + 10; fx < ed.x + ed.w - 14; fx += 18) {
+          if (hash01(fx * 0.37 + fy * 0.71) > 0.42) {
+            const elLuz = crearElSvg('rect', { x: fx, y: fy, width: 8, height: 10, fill: '#ffd27d', opacity: 0.72 }, capaLejanaAmbiente);
+            lucesVentanaNoche.push({ el: elLuz, fase: hash01(fx * 1.13 + fy * 0.57) * Math.PI * 2 });
+          }
+        }
+      }
+    }
+    crearElSvg('rect', { x: 214, y: 354, width: 10, height: 230, fill: '#2c3650' }, capaLejanaAmbiente);
+    crearElSvg('rect', { x: 94, y: 472, width: 250, height: 10, fill: '#2c3650' }, capaLejanaAmbiente);
+    crearElSvg('rect', { x: 446, y: 376, width: 138, height: 102, rx: 6, fill: '#111626' }, capaLejanaAmbiente);
+    crearElSvg('rect', { x: 456, y: 386, width: 118, height: 82, fill: '#2f4568' }, capaLejanaAmbiente);
+    crearElSvg('circle', { cx: 492, cy: 416, r: 12, fill: '#ffd27d', opacity: 0.85 }, capaLejanaAmbiente);
+    crearElSvg('path', { d: 'M 456,468 L 502,424 L 542,448 L 574,422 L 574,468 Z', fill: '#1c2842' }, capaLejanaAmbiente);
+    crearElSvg('rect', { x: 616, y: 440, width: 8, height: 320, fill: '#101420' }, capaLejanaAmbiente);
+    crearElSvg('path', { d: 'M 588,448 L 604,402 L 636,402 L 652,448 Z', fill: '#e08b4a' }, capaLejanaAmbiente);
+    haloLamparaNoche = crearElSvg('circle', { cx: 620, cy: 456, r: 128, fill: '#ffd27d', opacity: 0.16 }, capaLejanaAmbiente);
   } else {
     // Pared interior: ventana al atardecer, juntas de panel y zocalo.
     crearElSvg('rect', { x: 86, y: 356, width: 252, height: 292, fill: '#8a5f3d' }, capaLejanaAmbiente);
@@ -292,6 +449,24 @@ function crearAmbienteEditorial(padreSvg, opciones = {}) {
         crearElSvg('circle', { cx: xFarola, cy: 630, r: 13, fill: paleta.ventanaLuz }, capaMediaAmbiente);
       }
     }
+  } else if (esBanco) {
+    // Plantas discretas y maceteros geométricos a los costados.
+    for (const xMac of [78, 642]) {
+      crearElSvg('rect', { x: xMac - 24, y: 690, width: 48, height: 68, rx: 6, fill: '#6c7c8e' }, capaMediaAmbiente);
+      crearElSvg('ellipse', { cx: xMac, cy: 656, rx: 28, ry: 34, fill: paleta.arbusto }, capaMediaAmbiente);
+      crearElSvg('ellipse', { cx: xMac + 12, cy: 668, rx: 20, ry: 24, fill: paleta.arbustoClaro }, capaMediaAmbiente);
+    }
+  } else if (esNoche) {
+    // Repisa con libros en tonos apagados.
+    crearElSvg('rect', { x: 432, y: 544, width: 174, height: 12, rx: 4, fill: '#4a3529' }, capaMediaAmbiente);
+    const colNoche = ['#6d4c41', '#455a64', '#8d6e63', '#3949ab', '#b0804c'];
+    let xLib = 446;
+    for (let i = 0; i < 6; i += 1) {
+      const wLib = 16 + (i % 3) * 4;
+      const hLib = 42 + ((i * 7) % 18);
+      crearElSvg('rect', { x: xLib, y: 544 - hLib, width: wLib, height: hLib, rx: 2, fill: colNoche[i % colNoche.length] }, capaMediaAmbiente);
+      xLib += wLib + 5;
+    }
   } else {
     const coloresLibros = [...paleta.flores, ...paleta.copas, '#b55242', '#33505e'];
     for (const yEstante of [548, 728]) {
@@ -315,28 +490,59 @@ function crearAmbienteEditorial(padreSvg, opciones = {}) {
     crearElSvg('rect', { x: 630, y: 528, width: 36, height: 20, fill: '#b55242' }, capaMediaAmbiente);
   }
 
-  // Suelo y camino/acera en mosaico movil (factor 1).
+  // Suelo y camino/acera en mosaico movil (factor 1) extendido full-bleed mas alla de y: 1280.
   const ySueloAmbiente = esInterior ? sueloY - 130 : yHorizonte;
-  crearElSvg('rect', { x: -2600, y: ySueloAmbiente, width: 6000, height: 1000, fill: paleta.suelo }, grupo);
+  const altoSueloFull = 1480;
+  crearElSvg('rect', { x: -2600, y: ySueloAmbiente, width: 6000, height: altoSueloFull, fill: `url(#${idGradSuelo})` }, grupo);
 
   const ANCHO_TILE_SUELO = 1200;
   const capaSueloAmbiente = crearElSvg('g', {}, grupo);
   capasParallax.push({ grupo: capaSueloAmbiente, factor: 1, tile: ANCHO_TILE_SUELO });
 
   if (esInterior) {
-    for (let t = -2; t <= 2; t++) {
-      const xTile = t * ANCHO_TILE_SUELO;
-      for (let fila = 0; fila < 5; fila++) {
-        const yLinea = 858 + fila * 36;
-        crearElSvg('line', { x1: xTile, y1: yLinea, x2: xTile + ANCHO_TILE_SUELO, y2: yLinea, stroke: paleta.caminoBorde, 'stroke-width': 4, opacity: 0.8 }, capaSueloAmbiente);
+    if (esBanco) {
+      for (let t = -2; t <= 2; t++) {
+        const xTile = t * ANCHO_TILE_SUELO;
+        let yLinea = ySueloAmbiente + 24;
+        for (let fila = 0; yLinea <= ySueloAmbiente + 920; fila++) {
+          crearElSvg('line', { x1: xTile, y1: yLinea, x2: xTile + ANCHO_TILE_SUELO, y2: yLinea, stroke: paleta.caminoBorde, 'stroke-width': fila > 6 ? 3 : 2.5, opacity: Math.max(0.22, 0.44 - fila * 0.014).toFixed(3) }, capaSueloAmbiente);
+          yLinea += 38 + fila * 4;
+        }
+        for (let x = xTile + 80; x < xTile + ANCHO_TILE_SUELO; x += 140) {
+          crearElSvg('line', { x1: x, y1: ySueloAmbiente, x2: x, y2: ySueloAmbiente + 960, stroke: paleta.caminoBorde, 'stroke-width': 2.5, opacity: 0.3 }, capaSueloAmbiente);
+        }
       }
-      for (let x = xTile + 90; x < xTile + ANCHO_TILE_SUELO; x += 180) {
-        crearElSvg('line', { x1: x, y1: 858, x2: x, y2: 1002, stroke: paleta.caminoBorde, 'stroke-width': 3, opacity: 0.45 }, capaSueloAmbiente);
+      crearElSvg('rect', { x: -2600, y: ySueloAmbiente, width: 6000, height: 14, fill: '#8ea2b8', opacity: 0.5 }, grupo);
+    } else if (esNoche) {
+      for (let t = -2; t <= 2; t++) {
+        const xTile = t * ANCHO_TILE_SUELO;
+        let yLinea = ySueloAmbiente + 22;
+        for (let fila = 0; yLinea <= ySueloAmbiente + 920; fila++) {
+          crearElSvg('line', { x1: xTile, y1: yLinea, x2: xTile + ANCHO_TILE_SUELO, y2: yLinea, stroke: paleta.caminoBorde, 'stroke-width': 3.5, opacity: Math.max(0.32, 0.72 - fila * 0.025).toFixed(3) }, capaSueloAmbiente);
+          yLinea += 36 + fila * 3;
+        }
+        for (let x = xTile + 90; x < xTile + ANCHO_TILE_SUELO; x += 180) {
+          crearElSvg('line', { x1: x, y1: ySueloAmbiente, x2: x, y2: ySueloAmbiente + 960, stroke: paleta.caminoBorde, 'stroke-width': 2.5, opacity: 0.38 }, capaSueloAmbiente);
+        }
       }
+      crearElSvg('ellipse', { cx: 360, cy: ySueloAmbiente + 128, rx: 280, ry: 38, fill: '#26324d', opacity: 0.9 }, grupo);
+      crearElSvg('ellipse', { cx: 360, cy: ySueloAmbiente + 128, rx: 210, ry: 26, fill: '#3c4c70', opacity: 0.7 }, grupo);
+    } else {
+      for (let t = -2; t <= 2; t++) {
+        const xTile = t * ANCHO_TILE_SUELO;
+        let yLinea = ySueloAmbiente + 24;
+        for (let fila = 0; yLinea <= ySueloAmbiente + 920; fila++) {
+          crearElSvg('line', { x1: xTile, y1: yLinea, x2: xTile + ANCHO_TILE_SUELO, y2: yLinea, stroke: paleta.caminoBorde, 'stroke-width': 4, opacity: Math.max(0.3, 0.76 - fila * 0.03).toFixed(3) }, capaSueloAmbiente);
+          yLinea += 38 + fila * 3;
+        }
+        for (let x = xTile + 90; x < xTile + ANCHO_TILE_SUELO; x += 180) {
+          crearElSvg('line', { x1: x, y1: ySueloAmbiente, x2: x, y2: ySueloAmbiente + 960, stroke: paleta.caminoBorde, 'stroke-width': 3, opacity: 0.4 }, capaSueloAmbiente);
+        }
+      }
+      crearElSvg('ellipse', { cx: 360, cy: 884, rx: 300, ry: 44, fill: '#b55242' }, grupo);
+      crearElSvg('ellipse', { cx: 360, cy: 884, rx: 232, ry: 31, fill: '#e89a7a' }, grupo);
+      crearElSvg('ellipse', { cx: 360, cy: 884, rx: 150, ry: 19, fill: '#f4d8a0' }, grupo);
     }
-    crearElSvg('ellipse', { cx: 360, cy: 884, rx: 300, ry: 44, fill: '#b55242' }, grupo);
-    crearElSvg('ellipse', { cx: 360, cy: 884, rx: 232, ry: 31, fill: '#e89a7a' }, grupo);
-    crearElSvg('ellipse', { cx: 360, cy: 884, rx: 150, ry: 19, fill: '#f4d8a0' }, grupo);
   } else {
     for (let t = -2; t <= 2; t++) {
       const xTile = t * ANCHO_TILE_SUELO;
@@ -348,11 +554,15 @@ function crearAmbienteEditorial(padreSvg, opciones = {}) {
         crearElSvg('line', { x1: x, y1: 752, x2: x, y2: 884, stroke: paleta.caminoBorde, 'stroke-width': 4, opacity: 0.85 }, capaSueloAmbiente);
       }
       if (paleta.tipo === 'calle') {
-        crearElSvg('rect', { x: xTile, y: 884, width: ANCHO_TILE_SUELO, height: 190, fill: '#463d5a' }, capaSueloAmbiente);
+        crearElSvg('rect', { x: xTile, y: 884, width: ANCHO_TILE_SUELO, height: 760, fill: '#463d5a' }, capaSueloAmbiente);
+        crearElSvg('rect', { x: xTile, y: 1080, width: ANCHO_TILE_SUELO, height: 564, fill: '#373047', opacity: 0.55 }, capaSueloAmbiente);
         for (let x = xTile + 40; x < xTile + ANCHO_TILE_SUELO; x += 170) {
-          crearElSvg('rect', { x, y: 962, width: 64, height: 10, fill: '#f2e7d0', opacity: 0.85 }, capaSueloAmbiente);
+          crearElSvg('rect', { x, y: 978, width: 68, height: 11, rx: 3, fill: '#f2e7d0', opacity: 0.85 }, capaSueloAmbiente);
+          crearElSvg('rect', { x: x + 85, y: 1148, width: 74, height: 12, rx: 3, fill: '#f2e7d0', opacity: 0.45 }, capaSueloAmbiente);
         }
       } else {
+        crearElSvg('rect', { x: xTile, y: 884, width: ANCHO_TILE_SUELO, height: 760, fill: '#42965a', opacity: 0.55 }, capaSueloAmbiente);
+        crearElSvg('rect', { x: xTile, y: 1080, width: ANCHO_TILE_SUELO, height: 564, fill: '#2f7545', opacity: 0.45 }, capaSueloAmbiente);
         for (let i = 0; i < 14; i++) {
           const cx = xTile + hash01(i * 13.7 + t * 7 + 1) * ANCHO_TILE_SUELO;
           const cy = 768 + hash01(i * 29.3 + t * 5 + 3) * 100;
@@ -363,12 +573,14 @@ function crearAmbienteEditorial(padreSvg, opciones = {}) {
           const cy = 780 + hash01(i * 23.7 + t * 3 + 8) * 84;
           crearElSvg('ellipse', { cx: cx.toFixed(1), cy: cy.toFixed(1), rx: 16 + hash01(i * 5.9) * 20, ry: 6, fill: '#9aa48f', opacity: 0.8 }, capaSueloAmbiente);
         }
-        for (let i = 0; i < 10; i++) {
+        for (let i = 0; i < 20; i++) {
           const cx = xTile + hash01(i * 31.7 + t * 13 + 9) * ANCHO_TILE_SUELO;
-          const cy = 792 + hash01(i * 17.3 + t * 7 + 11) * 76;
+          const cy = i < 10
+            ? 792 + hash01(i * 17.3 + t * 7 + 11) * 76
+            : 912 + hash01(i * 23.1 + t * 11 + 17) * 340;
           crearElSvg('path', {
             d: `M ${cx.toFixed(1)},${cy.toFixed(1)} L ${(cx - 5).toFixed(1)},${(cy - 13).toFixed(1)} M ${cx.toFixed(1)},${cy.toFixed(1)} L ${cx.toFixed(1)},${(cy - 16).toFixed(1)} M ${cx.toFixed(1)},${cy.toFixed(1)} L ${(cx + 6).toFixed(1)},${(cy - 12).toFixed(1)}`,
-            fill: 'none', stroke: '#2f7d4f', 'stroke-width': 3, 'stroke-linecap': 'round'
+            fill: 'none', stroke: i < 10 ? '#2f7d4f' : '#26613e', 'stroke-width': i < 10 ? 3 : 3.5, 'stroke-linecap': 'round'
           }, capaSueloAmbiente);
         }
       }
@@ -380,6 +592,29 @@ function crearAmbienteEditorial(padreSvg, opciones = {}) {
     for (const capa of capasParallax) {
       const dx = modPositivo(signo * ((capa.deriva || 0) + velocidadSueloPxSeg * capa.factor) * tSeg, capa.tile);
       capa.grupo.setAttribute('transform', `translate(${dx.toFixed(2)}, 0)`);
+    }
+    if (agujaMinutos) {
+      agujaMinutos.setAttribute('transform', `rotate(${(tSeg * 12).toFixed(1)} 348 396)`);
+    }
+    if (agujaHoras) {
+      agujaHoras.setAttribute('transform', `rotate(${(300 + tSeg * 1.2).toFixed(1)} 348 396)`);
+    }
+    if (haloLamparaNoche) {
+      const op = 0.14 + Math.sin(tSeg * 1.8) * 0.03;
+      haloLamparaNoche.setAttribute('opacity', op.toFixed(3));
+    }
+    if (lucesVentanaNoche.length > 0) {
+      for (let i = 0; i < lucesVentanaNoche.length; i += 1) {
+        const l = lucesVentanaNoche[i];
+        const opL = 0.56 + Math.sin(tSeg * 0.95 + l.fase) * 0.16;
+        l.el.setAttribute('opacity', opL.toFixed(3));
+      }
+    }
+    if (reflejosCristalBanco.length > 0) {
+      for (let i = 0; i < reflejosCristalBanco.length; i += 1) {
+        const base = i === 0 ? 0.33 : i === 1 ? 0.24 : 0.28;
+        reflejosCristalBanco[i].setAttribute('opacity', (base + Math.sin(tSeg * 1.1 + i * 1.4) * 0.04).toFixed(3));
+      }
     }
   }
 

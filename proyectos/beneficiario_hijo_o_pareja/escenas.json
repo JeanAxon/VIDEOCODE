@@ -1,0 +1,717 @@
+{
+  "version": "escenas/1",
+  "motor": "papel2d",
+  "tema": "comic_pop",
+  "postproceso": {
+    "preset": "ninguno"
+  },
+  "paleta": {
+    "fondo": "#7FC7B5",
+    "fondoSecundario": "#A9DED2",
+    "acento": "#B85100",
+    "acentoTexto": "#B85100",
+    "exito": "#1B8046",
+    "alerta": "#CC3333",
+    "peligro": "#CC3333",
+    "primario": "#CC3333"
+  },
+  "fondo": "papel_editorial",
+  "semilla": 45,
+  "beats": [
+    {
+      "id": "beat_01",
+      "plantilla": "portada_gancho",
+      "transicion": {
+        "entra": null,
+        "sale": "X1"
+      },
+      "titular": {
+        "texto": "EL BANCO NO PREGUNTA",
+        "palabraAcento": "PREGUNTA"
+      },
+      "bomba": {
+        "texto": "NO ES TU GUSTO",
+        "tono": "acento",
+        "dispararEn": {
+          "palabra": "dinero"
+        },
+        "sfx": "bomba_riser_hit"
+      },
+      "datos": {
+        "prop": "banco_edificio",
+        "insignia": "SI FALTAS HOY",
+        "sello": {
+          "texto": "NO ES TU DECISIÓN",
+          "dispararEn": {
+            "palabra": "quieras"
+          },
+          "sfx": "sello_goma"
+        }
+      },
+      "eventos": [
+        {
+          "elemento": "entrada",
+          "sfx": "whoosh_entrada",
+          "dispararEn": {
+            "seg": 0.08
+          }
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "plantilla": "mito_tachado",
+      "fondo": "estudio_limpio",
+      "transicion": {
+        "entra": "X1",
+        "sale": "X2"
+      },
+      "titular": {
+        "texto": "NADIE REVISA ESE NOMBRE",
+        "palabraAcento": "NOMBRE"
+      },
+      "bomba": {
+        "texto": "ESE NOMBRE MANDA",
+        "tono": "alerta",
+        "dispararEn": {
+          "fraccion": 0.4
+        },
+        "sfx": "pop_titulo"
+      },
+      "datos": {
+        "prop": "documento",
+        "afirmacion": "MI FAMILIA DECIDE",
+        "modo": "tachon_x",
+        "dispararEn": {
+          "palabra": "registraste"
+        },
+        "sfxOverlay": "tachon_marcador"
+      },
+      "eventos": [
+        {
+          "elemento": "entrada",
+          "sfx": "whoosh_corto",
+          "dispararEn": {
+            "seg": 0.08
+          }
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "plantilla": "cadena_pasos",
+      "fondo": "rejilla_tecnica",
+      "transicion": {
+        "entra": "X2",
+        "sale": "X3"
+      },
+      "titular": {
+        "texto": "TU PAREJA O TU HIJO",
+        "palabraAcento": "O"
+      },
+      "bomba": {
+        "texto": "UN PAPEL DECIDE",
+        "tono": "oscuro",
+        "dispararEn": {
+          "fraccion": 0.4
+        },
+        "sfx": "alerta_ping"
+      },
+      "datos": {
+        "disposicion": "vertical",
+        "pasos": [
+          {
+            "prop": "silueta",
+            "etiqueta": "LOS DOS TE CUIDAN",
+            "dispararEn": {
+              "palabra": "cuidan"
+            },
+            "sfx": "banco_cc0/pop_01"
+          },
+          {
+            "prop": "banco_edificio",
+            "etiqueta": "EL BANCO",
+            "dispararEn": {
+              "palabra": "banco"
+            }
+          },
+          {
+            "prop": "documento",
+            "etiqueta": "SOLO LEE UN PAPEL",
+            "dispararEn": {
+              "palabra": "papel"
+            }
+          }
+        ]
+      },
+      "camara": {
+        "preset": "acercamiento"
+      },
+      "eventos": [
+        {
+          "elemento": "entrada",
+          "sfx": "banco_cc0/whoosh_aire_01",
+          "dispararEn": {
+            "seg": 0.08
+          }
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "plantilla": "documento_sello",
+      "fondo": "papel_editorial",
+      "transicion": {
+        "entra": "X3",
+        "sale": "X4"
+      },
+      "titular": {
+        "texto": "QUÉ ES EL BENEFICIARIO",
+        "palabraAcento": "BENEFICIARIO"
+      },
+      "bomba": {
+        "texto": "ESE NOMBRE COBRA",
+        "tono": "acento",
+        "dispararEn": {
+          "fraccion": 0.4
+        },
+        "sfx": "impacto_suave"
+      },
+      "datos": {
+        "tituloDocumento": "TU CUENTA",
+        "subtituloDocumento": "BENEFICIARIO REGISTRADO",
+        "conFirmas": 1,
+        "sello": {
+          "texto": "ESE NOMBRE MANDA",
+          "dispararEn": {
+            "palabra": "faltas"
+          },
+          "sfx": "sello_goma"
+        },
+        "etiquetaPie": "SI FALTAS, ESE NOMBRE COBRA"
+      },
+      "eventos": [
+        {
+          "elemento": "entrada",
+          "sfx": "banco_cc0/whoosh_rapido_01",
+          "dispararEn": {
+            "seg": 0.08
+          }
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "plantilla": "ui_movil",
+      "fondo": "alerta_nocturna",
+      "transicion": {
+        "entra": "X4",
+        "sale": "X6"
+      },
+      "titular": {
+        "texto": "SI EL ESPACIO ESTÁ VACÍO",
+        "palabraAcento": "VACÍO"
+      },
+      "bomba": {
+        "texto": "TRÁMITE LARGO",
+        "tono": "oscuro",
+        "dispararEn": {
+          "fraccion": 0.4
+        },
+        "sfx": "glitch_error"
+      },
+      "datos": {
+        "escenaPantalla": "notificacion",
+        "tituloPantalla": "TU CUENTA",
+        "subtituloPantalla": "SIN BENEFICIARIO",
+        "notificacion": {
+          "remitente": "BANCO",
+          "mensaje": "CUENTA BLOQUEADA",
+          "etiqueta": "AHORA",
+          "dispararEn": {
+            "palabra": "público"
+          },
+          "sfx": "telefono_vibra"
+        }
+      },
+      "eventos": [
+        {
+          "elemento": "entrada",
+          "sfx": "banco_cc0/whoosh_corto_01",
+          "dispararEn": {
+            "seg": 0.08
+          }
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "plantilla": "cadena_pasos",
+      "fondo": "estudio_limpio",
+      "transicion": {
+        "entra": "X6",
+        "sale": "X1"
+      },
+      "titular": {
+        "texto": "EL ERROR CON LOS HIJOS",
+        "palabraAcento": "HIJOS"
+      },
+      "bomba": {
+        "texto": "PIDEN TUTOR",
+        "tono": "alerta",
+        "dispararEn": {
+          "palabra": "revisa"
+        },
+        "sfx": "bomba_riser_hit"
+      },
+      "datos": {
+        "disposicion": "diagonal",
+        "pasos": [
+          {
+            "prop": "silueta",
+            "etiqueta": "HIJO MENOR",
+            "dispararEn": {
+              "palabra": "menor"
+            }
+          },
+          {
+            "prop": "documento",
+            "etiqueta": "TUTOR LEGAL",
+            "dispararEn": {
+              "palabra": "tutor"
+            }
+          },
+          {
+            "prop": "alerta",
+            "etiqueta": "¿EL BANCO PAGA?",
+            "dispararEn": {
+              "palabra": "banco"
+            },
+            "sfx": "alerta_ping"
+          }
+        ]
+      },
+      "eventos": [
+        {
+          "elemento": "entrada",
+          "sfx": "barrido_papel",
+          "dispararEn": {
+            "seg": 0.08
+          }
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "plantilla": "balanza_debate",
+      "fondo": "papel_editorial",
+      "transicion": {
+        "entra": "X1",
+        "sale": "X2"
+      },
+      "titular": {
+        "texto": "SANGRE NO BASTA",
+        "palabraAcento": "SANGRE"
+      },
+      "bomba": {
+        "texto": "PAPELES SÍ",
+        "tono": "exito",
+        "dispararEn": {
+          "fraccion": 0.4
+        }
+      },
+      "datos": {
+        "modo": "dos_columnas",
+        "ganador": "derecha",
+        "ladoA": {
+          "titulo": "SANGRE",
+          "subtitulo": "HIJO",
+          "prop": "silueta",
+          "dispararEn": {
+            "seg": 0.6
+          },
+          "sfx": "banco_cc0/pop_01"
+        },
+        "ladoB": {
+          "titulo": "PAPELES",
+          "subtitulo": "CÓNYUGE",
+          "prop": "documento",
+          "dispararEn": {
+            "seg": 1.8
+          },
+          "sfx": "banco_cc0/pop_entrada_01"
+        },
+        "dispararEn": {
+          "palabra": "casados"
+        },
+        "sfxContraste": "alerta_ping"
+      },
+      "eventos": [
+        {
+          "elemento": "entrada",
+          "sfx": "banco_cc0/papel_01",
+          "dispararEn": {
+            "seg": 0.08
+          }
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "plantilla": "mapa_pines",
+      "fondo": "rejilla_tecnica",
+      "transicion": {
+        "entra": "X2",
+        "sale": "X3"
+      },
+      "titular": {
+        "texto": "CAMBIAN LAS REGLAS",
+        "palabraAcento": "REGLAS"
+      },
+      "bomba": {
+        "texto": "SEGÚN TU PAÍS",
+        "tono": "acento",
+        "dispararEn": {
+          "fraccion": 0.4
+        }
+      },
+      "datos": {
+        "pines": [
+          {
+            "region": "mexico",
+            "etiqueta": "MÉXICO",
+            "subtexto": "OTRO CÓDIGO",
+            "dispararEn": {
+              "fraccion": 0.12
+            },
+            "sfx": "banco_cc0/tick_01"
+          },
+          {
+            "region": "ecuador",
+            "etiqueta": "ECUADOR",
+            "subtexto": "SI HAY MATRIMONIO",
+            "dispararEn": {
+              "fraccion": 0.3
+            }
+          },
+          {
+            "region": "argentina",
+            "etiqueta": "ARGENTINA",
+            "subtexto": "OTRO RÉGIMEN",
+            "dispararEn": {
+              "fraccion": 0.5
+            }
+          },
+          {
+            "region": "eeuu",
+            "etiqueta": "EE. UU.",
+            "subtexto": "OTRO ACUERDO",
+            "dispararEn": {
+              "fraccion": 0.68
+            },
+            "sfx": "banco_cc0/burbuja_02"
+          }
+        ]
+      },
+      "eventos": [
+        {
+          "elemento": "entrada",
+          "sfx": "whoosh_entrada",
+          "dispararEn": {
+            "seg": 0.08
+          }
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "plantilla": "balanza_debate",
+      "fondo": "estudio_limpio",
+      "transicion": {
+        "entra": "X3",
+        "sale": "X4"
+      },
+      "titular": {
+        "texto": "HIJO O PAREJA",
+        "palabraAcento": "PAREJA"
+      },
+      "bomba": {
+        "texto": "HIJO = SANGRE",
+        "tono": "exito",
+        "dispararEn": {
+          "fraccion": 0.4
+        },
+        "sfx": "banco_cc0/ui_confirmar_01"
+      },
+      "datos": {
+        "modo": "balanza",
+        "inclinacion": "izquierda",
+        "ladoA": {
+          "titulo": "HIJO",
+          "etiquetaCorta": "HIJO",
+          "color": "#2E7D32"
+        },
+        "ladoB": {
+          "titulo": "PAREJA",
+          "etiquetaCorta": "PAREJA",
+          "color": "#C62828"
+        },
+        "dispararEn": {
+          "palabra": "tutor"
+        }
+      },
+      "eventos": [
+        {
+          "elemento": "entrada",
+          "sfx": "whoosh_corto",
+          "dispararEn": {
+            "seg": 0.08
+          }
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "plantilla": "mito_tachado",
+      "fondo": "papel_editorial",
+      "transicion": {
+        "entra": "X4",
+        "sale": "X6"
+      },
+      "titular": {
+        "texto": "EL OTRO LADO",
+        "palabraAcento": "OTRO"
+      },
+      "bomba": {
+        "texto": "CHOCA CON HERMANOS",
+        "tono": "alerta",
+        "dispararEn": {
+          "fraccion": 0.4
+        },
+        "sfx": "whoosh_corto"
+      },
+      "datos": {
+        "prop": "tarjeta_banco",
+        "afirmacion": "LA PAREJA SIEMPRE HEREDA",
+        "modo": "cortina_bloqueo",
+        "textoCortina": "DEPENDE",
+        "dispararEn": {
+          "palabra": "hermanos"
+        },
+        "sfxOverlay": "puerta_metal_abrir"
+      },
+      "eventos": [
+        {
+          "elemento": "entrada",
+          "sfx": "banco_cc0/whoosh_aire_01",
+          "dispararEn": {
+            "seg": 0.08
+          }
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "plantilla": "ui_movil",
+      "fondo": "estudio_limpio",
+      "transicion": {
+        "entra": "X6",
+        "sale": "X1"
+      },
+      "titular": {
+        "texto": "LA PRUEBA DE 5 SEGUNDOS",
+        "palabraAcento": "5"
+      },
+      "bomba": {
+        "texto": "5 SEGUNDOS",
+        "tono": "acento",
+        "dispararEn": {
+          "fraccion": 0.4
+        },
+        "sfx": "tictac_reloj"
+      },
+      "datos": {
+        "escenaPantalla": "boton_accion",
+        "tituloPantalla": "APP DEL BANCO",
+        "subtituloPantalla": "BUSCA: BENEFICIARIO",
+        "boton": {
+          "texto": "BUSCAR BENEFICIARIO",
+          "dispararEn": {
+            "palabra": "beneficiario"
+          },
+          "sfx": "click_ui"
+        }
+      },
+      "eventos": [
+        {
+          "elemento": "entrada",
+          "sfx": "banco_cc0/whoosh_rapido_01",
+          "dispararEn": {
+            "seg": 0.08
+          }
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "plantilla": "paso_candado",
+      "fondo": "alerta_nocturna",
+      "transicion": {
+        "entra": "X1",
+        "sale": "X2"
+      },
+      "titular": {
+        "texto": "EL HUECO QUE PAGAS",
+        "palabraAcento": "HUECO"
+      },
+      "bomba": {
+        "texto": "TU FAMILIA PAGA",
+        "tono": "alerta",
+        "dispararEn": {
+          "palabra": "familia"
+        },
+        "sfx": "bomba_riser_hit"
+      },
+      "datos": {
+        "pasoActual": 2,
+        "totalPasos": 2,
+        "prop": "banco_edificio",
+        "accion": {
+          "tipo": "cerrar",
+          "dispararEn": {
+            "palabra": "nombre"
+          },
+          "sfx": "clank_metal"
+        },
+        "etiquetaAntes": "SIN NOMBRE",
+        "etiquetaDespues": "CUENTA BLOQUEADA"
+      },
+      "eventos": [
+        {
+          "elemento": "entrada",
+          "sfx": "banco_cc0/whoosh_corto_01",
+          "dispararEn": {
+            "seg": 0.08
+          }
+        }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "plantilla": "ui_movil",
+      "fondo": "rejilla_tecnica",
+      "transicion": {
+        "entra": "X2",
+        "sale": "X3"
+      },
+      "titular": {
+        "texto": "DOS NOMBRES",
+        "palabraAcento": "DOS"
+      },
+      "bomba": {
+        "texto": "1 MINUTO",
+        "tono": "exito",
+        "dispararEn": {
+          "fraccion": 0.4
+        },
+        "sfx": "click_ui"
+      },
+      "datos": {
+        "escenaPantalla": "interruptor",
+        "tituloPantalla": "HAZLO HOY",
+        "subtituloPantalla": "3 AJUSTES",
+        "interruptores": [
+          {
+            "etiqueta": "DOS NOMBRES EN LA CUENTA",
+            "estadoFinal": true,
+            "dispararEn": {
+              "palabra": "nombres"
+            },
+            "sfx": "banco_cc0/interruptor_01"
+          },
+          {
+            "etiqueta": "BENEFICIARIO EN CADA UNA",
+            "estadoFinal": true,
+            "dispararEn": {
+              "palabra": "mismo"
+            }
+          },
+          {
+            "etiqueta": "DÍ DÓNDE ESTÁ EL PAPEL",
+            "estadoFinal": true,
+            "dispararEn": {
+              "palabra": "papel"
+            }
+          }
+        ]
+      },
+      "eventos": [
+        {
+          "elemento": "entrada",
+          "sfx": "barrido_papel",
+          "dispararEn": {
+            "seg": 0.08
+          }
+        }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "plantilla": "cierre_resumen",
+      "fondo": "estudio_limpio",
+      "transicion": {
+        "entra": "X3",
+        "sale": null
+      },
+      "titular": {
+        "texto": "ANTES DEL DÍA TRISTE",
+        "palabraAcento": "TRISTE"
+      },
+      "bomba": {
+        "texto": "HAZLO HOY",
+        "tono": "exito",
+        "dispararEn": {
+          "fraccion": 0.4
+        }
+      },
+      "datos": {
+        "tituloTarjeta": "HOY EN 1 MINUTO",
+        "propRemate": "escudo",
+        "remate": "MÁNDALO A TU FAMILIA",
+        "dispararEn": {
+          "palabra": "persona"
+        },
+        "puntos": [
+          {
+            "texto": "REVISA QUIÉN ESTÁ REGISTRADO",
+            "dispararEn": {
+              "palabra": "triste"
+            }
+          },
+          {
+            "texto": "DEJA DOS NOMBRES",
+            "dispararEn": {
+              "seg": 4.6
+            }
+          },
+          {
+            "texto": "DÍ DÓNDE ESTÁ EL PAPEL",
+            "dispararEn": {
+              "seg": 5.8
+            },
+            "sfx": "banco_cc0/tick_01"
+          }
+        ]
+      },
+      "eventos": [
+        {
+          "elemento": "entrada",
+          "sfx": "banco_cc0/papel_01",
+          "dispararEn": {
+            "seg": 0.08
+          }
+        }
+      ]
+    }
+  ]
+}

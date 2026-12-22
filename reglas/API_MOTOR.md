@@ -178,15 +178,15 @@ ctx.registrarFX(flujo);
 
 ---
 
-## 8. Props de `escritorio_fiesta` (`proyectos/escritorio_fiesta/utileria/` + `libreria/`)
+## 8. Props de `escritorio_fiesta` (`proyectos/_pruebas/escritorio_fiesta/utileria/` + `libreria/`)
 
-- `proyectos/escritorio_fiesta/utileria/oficina.js` — `crearEntornoOficina({ semilla = 404 })`
+- `proyectos/_pruebas/escritorio_fiesta/utileria/oficina.js` — `crearEntornoOficina({ semilla = 404 })`
   - Diorama de oficina en L sin techo (piso de duela cálida clara, 2 paredes mate, zócalo, ventana cielo/noche, cuadro minimalista y maceta con planta toon).
   - Retorna `{ grupo, cambiarModoFiesta(activo) }`.
-- `proyectos/escritorio_fiesta/utileria/escritorio.js` — `crearEscritorioElegante({ largo = 3.2, ancho = 1.6, alto = 1.35 })`
+- `proyectos/_pruebas/escritorio_fiesta/utileria/escritorio.js` — `crearEscritorioElegante({ largo = 3.2, ancho = 1.6, alto = 1.35 })`
   - Tablero nogal oscuro con capa de pintura laca revelable por plano de corte, patas metálicas negras mate, travesaño inferior y 4 escuadras con orificios alineados para `@libreria/tornillo.js`.
   - Retorna `{ grupo, partes: { tablero, patas, escuadras, posicionesTornillos }, planoCortePintura, actualizarPintado(progreso0a1), alturaSuperficie }`.
-- `proyectos/escritorio_fiesta/utileria/rodillo.js` — `crearRodilloPintura({ colorPintura = 0x1e4d5c })`
+- `proyectos/_pruebas/escritorio_fiesta/utileria/rodillo.js` — `crearRodilloPintura({ colorPintura = 0x1e4d5c })`
   - Rodillo toon con mango ergonómico, varilla doblada metálica y cilindro con pintura.
   - Retorna `{ grupo, cilindro, actualizarBarrido(progreso, tableroBounds) }`.
 - `libreria/bolaDisco.js` — `crearBolaDisco({ radio = 0.42, cantidadReflejos = 65, semilla = 808 })`
@@ -296,3 +296,13 @@ Con `--beat=<id>` se recorta la pista con `tInicio` y `duracion` del beat desde 
   * `node scripts/render_video.mjs --proyecto=<id> --incremental` cachea beats en `salida/<id>/cache_render/` y re-renderiza solo lo modificado.
   * Cada render genera/actualiza automáticamente `salida/<id>/gasto_tokens.md` y `gasto_tokens.json` (y `node scripts/registrar_tokens.mjs` suma gasto exacto por sesión/corrección).
   * `node scripts/limpiar_proyecto.mjs` (y el hook automático en `actualizar_mapa.mjs`) mantiene la raíz y `salida/` libres de `.log` y `.tmp`.
+
+---
+
+## 13. Óptica Cine, Reflejos PBR, Motion Blur y Curvas C2 (`escenaBase`, `camaraPlanos`, `postProceso`, `revisor`)
+
+* **Preset de entorno PBR (`@motor/escenaBase.js`):** `estudio_fintech` activa automáticamente `entornoPBR: true` (mapa de entorno de estudio procedural vía `THREE.PMREMGenerator`), `sinContornos: true` y DoF de **32 muestras en espiral áurea** con `modoCine: true` (bloom selectivo + viñeta óptica + micro-grano determinista). También disponibles `base.configurarEntornoPBR(activo, opts)` y `base.configurarMotionBlur({ submuestras, obturador })`.
+* **Render CLI (`scripts/render_video.mjs`):** soporta `--motion-blur` (4 submuestras), `--submuestras=1..16`, `--obturador=0.05..1.0` y `--aislar-red` (bloquea peticiones HTTP externas en Playwright). También configurable en `proyecto.json` con `"motionBlur": { "submuestras": 4, "obturador": 0.54 }`.
+* **Tema y Post-proceso (`@motor/temas.js`, `@motor/postProceso.js`):** tema `"fintech_vidrio"` y preset `"optica_cine"`.
+* **Curvas y continuidad (`@motor/camaraPlanos.js`):** `evaluarRelojVelocidad(nodos, t)` (time-remapping C2), `impulsoAmortiguado(t, t0, duracion)`, `calcularActitudOrganica(t, opts)`, `aplicarActitudCamara(camara, actitud, prof)`, `crearSplineC2(puntos)` y `proyectarPuenteEscena({ origenMundo, camaraOrigen, destinoMundo, camaraDestino, progreso })`.
+* **Calibración en vivo (`@motor/revisor.js`):** `montarPanelOpticaEnVivo(base)` (se activa en navegador interactivo con `?controles=1` y exporta el JSON de óptica).

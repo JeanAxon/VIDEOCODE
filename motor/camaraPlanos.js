@@ -261,4 +261,208 @@ export function sujetoDesdeObjeto(objeto3D, opts = {}) {
   };
 }
 
+/**
+ * Evalúa un reloj de velocidad (time-remapping quíntico C2) a partir de nodos
+ * `[tiempoSalida, desfase, velocidadRelativa]`.
+ * Útil para rampas de velocidad cinematográficas sin saltos bruscos de aceleración.
+ *
+ * @param {Array<[number, number, number]>} nodos Lista ordenada por `tiempoSalida`
+ * @param {number} t Tiempo de salida (en segundos o cuadros, en la misma unidad que los nodos)
+ * @returns {{ tiempo: number, velocidad: number }}
+ */
+export function evaluarRelojVelocidad(nodos, t) {
+  if (!Array.isArray(nodos) || nodos.length === 0) {
+    return { tiempo: t, velocidad: 1 };
+  }
+  if (nodos.length === 1 || t <= nodos[0][0]) {
+    const [a, ia = 0, va = 1] = nodos[0];
+    return { tiempo: a + ia + (t - a) * va, velocidad: va };
+  }
+  const ultimo = nodos[nodos.length - 1];
+  if (t >= ultimo[0]) {
+    const [b, ib = 0, vb = 1] = ultimo;
+    return { tiempo: b + ib + (t - b) * vb, velocidad: vb };
+  }
+
+  let izq = 0;
+  let der = nodos.length - 1;
+  while (der - izq > 1) {
+    const mid = (izq + der) >> 1;
+    if (nodos[mid][0] <= t) izq = mid;
+    else der = mid;
+  }
+
+  const [a, ia = 0, va = 1] = nodos[izq];
+  const [b, ib = 0, vb = 1] = nodos[der];
+  const h = Math.max(1e-6, b - a);
+  const u = (t - a) / h;
+  const p = (ib - ia) / h + 1;
+  const c = 10 * p - 6 * va - 4 * vb;
+  const d = -15 * p + 8 * va + 7 * vb;
+  const e = 6 * p - 3 * (va + vb);
+
+  const tiempo = a + ia + h * u * (va + u * u * (c + u * (d + u * e)));
+  const velocidad = va + u * u * (3 * c + u * (4 * d + 5 * u * e));
+  return { tiempo, velocidad };
+}
+
+/**
+ * Impulso amortiguado determinista (rebote físico breve para golpes de cámara o aterrizajes UI).
+ * @param {number} t Tiempo actual en segundos
+ * @param {number} t0 Instante de inicio del impulso
+ * @param {number} [duracion=0.24] Duración característica en segundos
+ * @returns {number}
+ */
+export function impulsoAmortiguado(t, t0, duracion = 0.24) {
+  const u = (t - t0) / Math.max(0.01, duracion);
+  if (u <= 0 || u > 2) return 0;
+  const s = Math.sin(Math.PI * u * 2);
+  const e = Math.exp(-4.05 * u);
+  const cola = u < 1.5 ? 1 : Math.pow(1 - (u - 1.5) * 2, 2);
+  return s * e * 2.43 * (1 - Math.exp(-u * 27)) * cola;
+}
+
+/**
+ * Calcula una actitud orgánica determinista de cámara (respiración + balanceo sutil).
+ * @param {number} t Tiempo en segundos
+ * @param {{ amplitudPx?: number, profundidadRel?: number, rollGrados?: number, fase?: number }} [opciones={}]
+ * @returns {{ xPx: number, yPx: number, zRel: number, rollGrados: number }}
+ */
+export function calcularActitudOrganica(t, opciones = {}) {
+  const {
+    amplitudPx = 12,
+    profundidadRel = 0.014,
+    rollGrados = 0.55,
+    fase = 0,
+  } = opciones || {};
+  const tt = (Number(t) || 0) + fase;
+  const xPx = amplitudPx * (0.62 * Math.sin(tt * 1.13) + 0.38 * Math.cos(tt * 2.17 + 0.7));
+  const yPx = amplitudPx * 0.65 * (0.58 * Math.cos(tt * 0.91 + 0.4) + 0.42 * Math.sin(tt * 1.83));
+  const zRel = profundidadRel * Math.sin(tt * 0.77 + 1.1);
+  const roll = rollGrados * (0.65 * Math.sin(tt * 0.84 + 0.3) + 0.35 * Math.cos(tt * 1.61));
+  return { xPx, yPx, zRel, rollGrados: roll };
+}
+
+/**
+ * Aplica desplazamiento en píxeles de pantalla, empuje relativo de profundidad y roll
+ * calibrados exactamente al FOV y a la distancia del plano focal de una cámara perspectiva.
+ *
+ * @param {THREE.PerspectiveCamera|THREE.Camera} camara
+ * @param {{ xPx?: number, yPx?: number, zRel?: number, rollGrados?: number }} actitud
+ * @param {number} profundidad Distancia cámara-sujeto en unidades de mundo
+ * @param {number} [alturaReferencia=1280] Altura del lienzo base en píxeles
+ */
+export function aplicarActitudCamara(camara, actitud, profundidad, alturaReferencia = 1280) {
+  if (!camara || !actitud) return;
+  const prof = Math.max(0.2, Number(profundidad) || 1);
+  const fov = typeof camara.fov === 'number' ? camara.fov : 40;
+  const unidadPorPx = (2 * Math.tan((fov * Math.PI) / 360) * prof) / Math.max(1, alturaReferencia);
+  const xPx = Number(actitud.xPx) || 0;
+  const yPx = Number(actitud.yPx) || 0;
+  const zRel = Number(actitud.zRel) || 0;
+  const rollGrados = Number(actitud.rollGrados) || 0;
+
+  camara.position.x -= xPx * unidadPorPx;
+  camara.position.y -= yPx * unidadPorPx;
+  camara.position.z -= prof * zRel;
+  if (rollGrados !== 0) {
+    camara.rotateZ((-rollGrados * Math.PI) / 180);
+  }
+  camara.updateMatrixWorld(true);
+}
+
+/**
+ * Crea un interpolador B-Spline cúbico C2 multidimensional a partir de filas
+ * `[t, v1, v2, ...]` ordenadas por `t`.
+ * Garantiza continuidad de posición, velocidad y aceleración en trayectorias de cámara u objetos.
+ *
+ * @param {Array<Array<number>>} puntos Mínimo 2 filas `[t, ...valores]`
+ * @returns {(t: number) => Array<number>} Valores interpolados `[v1, v2, ...]`
+ */
+export function crearSplineC2(puntos) {
+  if (!Array.isArray(puntos) || puntos.length === 0) {
+    return () => [];
+  }
+  if (puntos.length === 1) {
+    const fijo = puntos[0].slice(1);
+    return () => [...fijo];
+  }
+
+  const reflejar = (a, b) => a.map((v, i) => 2 * v - b[i]);
+  const filas = [
+    reflejar(puntos[0], puntos[1]),
+    ...puntos,
+    reflejar(puntos[puntos.length - 1], puntos[puntos.length - 2]),
+  ];
+  const ancho = filas[0].length;
+  const n = puntos.length - 1;
+
+  function evaluarEn(k, u, columnas) {
+    const q = 1 - u;
+    const w0 = (q * q * q) / 6;
+    const w1 = (4 - 6 * u * u + 3 * u * u * u) / 6;
+    const w2 = (1 + 3 * u + 3 * u * u - 3 * u * u * u) / 6;
+    const w3 = (u * u * u) / 6;
+    const salida = new Array(columnas).fill(0);
+    for (let c = 0; c < columnas; c++) {
+      salida[c] =
+        w0 * filas[k][c] +
+        w1 * filas[k + 1][c] +
+        w2 * filas[k + 2][c] +
+        w3 * filas[k + 3][c];
+    }
+    return salida;
+  }
+
+  return (t) => {
+    let izq = 0;
+    let der = n;
+    for (let i = 0; i < 24; i++) {
+      const mid = (izq + der) * 0.5;
+      const idx = Math.min(n - 1, Math.floor(mid));
+      if (evaluarEn(idx, mid - idx, 1)[0] < t) izq = mid;
+      else der = mid;
+    }
+    const v = (izq + der) * 0.5;
+    const k = Math.min(n - 1, Math.floor(v));
+    return evaluarEn(k, v - k, ancho).slice(1);
+  };
+}
+
+/**
+ * Proyecta un punto desde el espacio de una escena origen hacia el espacio 3D de una cámara
+ * destino manteniendo continuidad exacta en pantalla (match-cut entre escenas sin corte).
+ *
+ * @param {object} params
+ * @param {THREE.Vector3} params.origenMundo Posición en mundo de la escena origen
+ * @param {THREE.Camera} params.camaraOrigen Cámara de la escena origen
+ * @param {THREE.Vector3} params.destinoMundo Posición objetivo en mundo de la escena destino
+ * @param {THREE.Camera} params.camaraDestino Cámara de la escena destino
+ * @param {number} params.progreso Progreso [0..1] de la transición
+ * @returns {{ posicionMundo: THREE.Vector3, ndc: THREE.Vector3 }}
+ */
+export function proyectarPuenteEscena({
+  origenMundo,
+  camaraOrigen,
+  destinoMundo,
+  camaraDestino,
+  progreso = 0,
+}) {
+  const k = suaveQuintico(Math.max(0, Math.min(1, Number(progreso) || 0)));
+  const ndcOrigen = origenMundo.clone().project(camaraOrigen);
+  const ndcDestino = destinoMundo.clone().project(camaraDestino);
+  const ndc = ndcOrigen.lerp(ndcDestino, k);
+
+  camaraDestino.updateMatrixWorld(true);
+  const zLocalDestino = -destinoMundo.clone().applyMatrix4(camaraDestino.matrixWorldInverse).z;
+  const zSeguro = Math.max(0.2, zLocalDestino);
+  const escalaY = zSeguro / Math.max(1e-5, camaraDestino.projectionMatrix.elements[5]);
+  const escalaX = zSeguro / Math.max(1e-5, camaraDestino.projectionMatrix.elements[0]);
+
+  const posicionMundo = new THREE.Vector3(ndc.x * escalaX, ndc.y * escalaY, -zSeguro).applyMatrix4(
+    camaraDestino.matrixWorld
+  );
+  return { posicionMundo, ndc };
+}
+
 export { TIPO_PLANO, ANGULO, ALTURA, suaveQuintico };

@@ -2,15 +2,26 @@
   "version": "limites_duros/1",
   "descripcion": "Fuente única de límites duros de VIDEOCODE. El motor (scripts/) lee este archivo y bloquea incumplimientos; los PLAN_MAESTRO solo lo citan.",
   "voz": {
-    "velocidadObjetivo": 1.1,
-    "velocidadMin": 0.98,
+    "velocidadObjetivo": 1.08,
+    "velocidadMin": 1,
     "velocidadMax": 1.12,
-    "wpmMin": 175,
-    "wpmMax": 208,
+    "wpmMin": 150,
+    "wpmMax": 205,
     "exigirLimitesDuracion": false
   },
-  "duracion_total": { "min": 136, "max": 177 },
-  "palabras_totales": { "min": 436, "max": 559 },
+  "duracion_total": {
+    "min": 136,
+    "max": 177
+  },
+  "palabras_totales": {
+    "min": 436,
+    "max": 559
+  },
+  "palabrasPorFrase": {
+    "min": 10.7,
+    "max": 15.9,
+    "descripcion": "Promedio de palabras por frase de todo el guion (puerta QA palabras_por_frase cuando el perfil exige límites). En Fase A cada frase va con punto y ≤14 palabras (regla de prosodia), pero el promedio no debe bajar de min: frases de 6-8 palabras pasan Fase A y fallan la puerta por cortas. Objetivo práctico al redactar: promedio 11-14 palabras/frase."
+  },
   "musica": {
     "pistaRecomendada": "fondo_adictivo_v1",
     "pistasPermitidas": [
@@ -51,7 +62,7 @@
       "thresholdMin": 0.02,
       "thresholdMax": 0.05,
       "ratioMin": 3.8,
-      "ratioMax": 6.0,
+      "ratioMax": 6,
       "attackMinMs": 5,
       "attackMaxMs": 25,
       "releaseMinMs": 150,
@@ -129,8 +140,23 @@
     "penalizacionBordes": 20,
     "penalizacionRepeticion": 30
   },
+  "visualCine": {
+    "descripcion": "Umbrales visuales para proyectos en modo cine (componerEscenaCine) o escenas nocturnas, históricas y dramáticas. Evita forzar paletas lavadas pastel_claro manteniendo intactos los umbrales previos en proyectos que no usan modo cine.",
+    "brilloMin": 0.1,
+    "brilloMax": 0.85,
+    "contrasteMax": 0.42,
+    "saturacionMin": 0.14,
+    "saturacionMax": 0.72,
+    "temasDramaticos": [
+      "cine_dorado",
+      "noir_vibrante",
+      "nocturno_cine",
+      "historico_cine",
+      "dramatico_cine"
+    ]
+  },
   "lintBeats": {
-    "duracionMinBeatLargoSeg": 5.0,
+    "duracionMinBeatLargoSeg": 5,
     "minPorcentajeBeatsConFXPantalla": 0.25,
     "exigirCapasMedioYFrente": true,
     "prohibirTransicionX5": true,
@@ -144,8 +170,8 @@
   "audioObjetivo": {
     "lufsMin": -16.5,
     "lufsMax": -12.5,
-    "truePeakMaxDbfs": -1.0,
-    "relacionVozMusicaMinDb": 6.0,
+    "truePeakMaxDbfs": -1,
+    "relacionVozMusicaMinDb": 6,
     "solapamientoSubtitulosMaxSeg": 0.015,
     "anchoCajaSubtitulosPx": 620,
     "gapMinSubtitulosPx": 18
@@ -155,43 +181,144 @@
     "tamanoSiDivisiblePor5": 5,
     "maxBeatsPorTanda": 6
   },
+  "retencionEngagement": {
+    "descripcion": "Reglas calibradas con los 32 Reels reales en Reportes de rendimiento (cuenta_congelada 97.6k vs derivados <1k).",
+    "beatsInicioSinJerga": 3,
+    "jergaFriaInicio": [
+      "albacea",
+      "sucesion legitima",
+      "sucesion testamentaria",
+      "acta de defuncion",
+      "reporte oficial",
+      "masa hereditaria",
+      "disposicion indebida",
+      "enriquecimiento sin causa",
+      "apropiacion indebida",
+      "constituye asesoria",
+      "asesoria legal",
+      "asesoria financiera",
+      "autoseguro",
+      "fdic",
+      "infonavit",
+      "condusef"
+    ],
+    "minReenganchesArco": 3,
+    "minBeatsParaDisparadorTemprano": 10,
+    "tramoDisparadorComentarios": {
+      "desdeFraccion": 0.25,
+      "hastaFraccion": 0.88
+    },
+    "evitarDisclaimerHabladoFinal": true
+  },
+  "ritmoVisual": {"descripcion": "Compuerta antes del render: cambios reales de imagen (temblor/respiración no cuentan). Proyectos anteriores a 2026-12-21 exentos.", "planosMin": 2, "planosMax": 4, "cambiosMinPrimeros3s": 2, "narrativo": {"maxSegSinCambio": 3, "pctCambio": 0.15}, "infografico": {"maxSegSinCambio": 2, "pctCambio": 0.04}, "proyectosExentos": ["alcaldes_surrealistas_2026", "arbol_ingenieria", "babilonia_hombre_rico", "bancos_llaman_original", "bancos_llaman_v2", "beneficiario_hijo_o_pareja", "beneficiario_menor_edad", "broma_concepto_transferencia", "bucle_montana_rusa", "buffett_como_respirar_v2", "buffett_rolls_royce", "buffett_rose_blumkin", "cafe_en_ayunas_vs_desayuno", "cajero_familiar_fallecido", "calefon_gas_por_dentro", "casa_sin_testamento", "celular_cuando_falleces", "celular_robado_banco", "celulas_ajenas", "cinturon_inercia", "comer_rapido_saciedad", "construir_terreno_suegros", "cosas_de_antes", "cpccs_verdad_oculta_2026", "cuantas_veces_lavarse_dientes", "cuenta_congelada", "cuenta_congelada_v2", "cuenta_conjunta_trampa", "cuenta_embargada", "cuenta_olvidada", "cuenta_olvidada_v2", "culpa_del_presidente_ec", "democracia_parche_a_parche", "despertar_3am_todas_las_noches", "deudas_fallecido", "dinero_banco_fallecido", "dinero_banco_quiebra", "dinero_banco_quiebra_v2", "dormir_lado_izquierdo_vs_derecho", "ducha_electrica_por_dentro", "elecciones_catamayo_2026", "firma_de_aval", "ford_modelo_t", "glock18_pixel3d", "guitarra_electrica_por_dentro", "haz_que_importe_todo", "huevos_calcio", "huevos_calcio_p2", "isla_de_calor_urbana", "jarro_de_aire_boiler", "la_puerta_de_los_19m", "minutos_regalados", "olla_express_por_dentro", "pago_minimo_tarjeta", "papel_higienico_no_limpia", "papeleta_cpccs_2026", "perro_baltico", "piloto_skills_transferencia", "pizza_18_vs_12", "portero_penal_quieto", "prestar_dinero_familia", "refrigerador_por_detras", "rentar_vs_comprar_casa", "rentar_vs_comprar_casa_en", "ruedas_tren_v2", "ruedas_tren_v3", "ryzen_3300x_error_ingenieria", "seguro_beneficiario_olvidado", "seguro_casa_infonavit", "seguro_vida_ex_pareja", "sifon_lavabo", "sistema_agua_lluvia_casa", "telefono_segunda_mano", "terreno_sin_registrar", "test_ia_proyecto", "timbre_ciego_noche", "titulo_de_adorno", "trampa_cuenta_conjunta", "trampa_deuda_heredada", "trampa_tarjeta_debito", "trampa_tarjeta_debito_v2", "transferencia_desconocida_trampa", "transferencia_equivocada", "transferencia_equivocada_v2", "tres_comidas_al_dia", "tres_errores_construccion", "valvula_check", "vigilancia_infrarroja", "zhou_qunfei_cristal"]},
   "perfilPorDefecto": "stupy_doo",
   "perfiles": {
     "stupy_doo": {
-      "descripcion": "Perfil editorial viral rápido por defecto (Stupy Doo / Papel 2D).",
-      "palabras_totales": { "min": 436, "max": 559, "exigir": false },
-      "duracion_total": { "min": 136, "max": 177, "exigir": false },
-      "voz": { "wpmMin": 175, "wpmMax": 208, "velocidadMin": 0.98, "velocidadMax": 1.12, "velocidadObjetivo": 1.1 },
+      "descripcion": "Perfil editorial viral por defecto (Stupy Doo / Papel 2D), duración y palabras libres (decisión 2026-12-21; 90–130 s y 200–360 palabras quedan solo como referencia); velocidad y pausas adaptables según el tipo de video (150–205 WPM, 1.0–1.12x).",
+      "palabras_totales": {
+        "min": 200,
+        "max": 360,
+        "exigir": false
+      },
+      "duracion_total": {
+        "min": 90,
+        "max": 130,
+        "exigir": false
+      },
+      "voz": {
+        "wpmMin": 150,
+        "wpmMax": 205,
+        "velocidadMin": 1,
+        "velocidadMax": 1.12,
+        "velocidadObjetivo": 1.08,
+        "exigirLimitesDuracion": false
+      },
       "sfx": {
-        "densidadMin": 36.8,
-        "densidadMax": 66.4,
-        "porBeatMin": 3.5,
-        "porBeatMax": 6.5,
+        "densidadMin": 20,
+        "densidadMax": 30,
+        "porBeatMin": 1,
+        "porBeatMax": 3,
         "cortesConSfxMinPct": 50,
         "exigirSfxPorBeat": true,
         "exigirDensidad": true,
         "maxRepeticionesMismoSfx": 4,
         "maxPorcentajeBeatsMismoSfx": 0.25,
-        "repeticionEsPuerta": false,
-        "escaleraEsPuerta": false,
+        "repeticionEsPuerta": true,
+        "escaleraEsPuerta": true,
         "prohibirCategorias": []
       },
       "reglasStupyDooLiterales": {
-        "cierreRitual": true,
+        "cierreRitual": false,
         "conectoresGiro": true,
-        "curvaCrescendo": true
+        "curvaCrescendo": false,
+        "curvaSfxDecreciente": true
+      },
+      "pausas": {
+        "mediaMin": 0.32,
+        "mediaMax": 0.7,
+        "beatMaxSeg": 1.2,
+        "pausasLargasMin": 1,
+        "pausaLargaMinSeg": 0.8,
+        "pausaLargaMaxSeg": 1.2
+      },
+      "gancho": {
+        "duracionMinSeg": 3.2,
+        "duracionMaxSeg": 7,
+        "palabrasMax": 25
+      },
+      "accesibilidad": {
+        "maxFlashesPorSegundo": 3,
+        "textoMinimoEtiquetaPx": 28,
+        "textoMinimoPx": 24,
+        "movimientoReducidoFlag": "movimientoReducido"
+      },
+      "qaPuertasObligatorias": [
+        "ritmo_wpm",
+        "pausa_maxima",
+        "pausa_media",
+        "duracion_gancho",
+        "gancho_palabras",
+        "cierre_ritual",
+        "formula_retencion_sin_jerga_inicio",
+        "formula_estructura_gancho",
+        "formula_engagement_disparador_comentarios",
+        "formula_engagement_cierre_compartible",
+        "claridad_lectura_en_frio",
+        "una_sola_operacion_mental",
+        "pausas_largas_revelacion",
+        "lectura_en_frio_revisada",
+        "engagement_rubrica_3_niveles",
+        "descripcion_publicacion"
+      ],
+      "audioObjetivo": {
+        "lraMin": 3,
+        "lraObjetivo": 3
       }
     },
     "editorial2d": {
       "descripcion": "Perfil editorial 2D explicativo (menos rígido en muletillas literales).",
-      "palabras_totales": { "min": 380, "max": 560, "exigir": false },
-      "duracion_total": { "min": 120, "max": 180, "exigir": false },
-      "voz": { "wpmMin": 165, "wpmMax": 205, "velocidadMin": 0.98, "velocidadMax": 1.12, "velocidadObjetivo": 1.08 },
+      "palabras_totales": {
+        "min": 380,
+        "max": 560,
+        "exigir": false
+      },
+      "duracion_total": {
+        "min": 120,
+        "max": 180,
+        "exigir": false
+      },
+      "voz": {
+        "wpmMin": 165,
+        "wpmMax": 205,
+        "velocidadMin": 0.98,
+        "velocidadMax": 1.12,
+        "velocidadObjetivo": 1.08
+      },
       "sfx": {
-        "densidadMin": 20.0,
-        "densidadMax": 60.0,
-        "porBeatMin": 2.0,
-        "porBeatMax": 6.0,
+        "densidadMin": 20,
+        "densidadMax": 60,
+        "porBeatMin": 2,
+        "porBeatMax": 6,
         "cortesConSfxMinPct": 40,
         "exigirSfxPorBeat": true,
         "exigirDensidad": true,
@@ -205,18 +332,37 @@
         "cierreRitual": false,
         "conectoresGiro": false,
         "curvaCrescendo": true
+      },
+      "pausas": {
+        "mediaMin": 0.37,
+        "mediaMax": 0.47,
+        "beatMaxSeg": 0.62
       }
     },
     "ingenieria_3d": {
-      "descripcion": "Perfil técnico 3D (ingeniería, arquitectura, mecanismos) con duración y palabras mínimas obligatorias y sin muletillas Stupy Doo.",
-      "palabras_totales": { "min": 400, "max": 620, "exigir": true },
-      "duracion_total": { "min": 125, "max": 200, "exigir": true },
-      "voz": { "wpmMin": 155, "wpmMax": 200, "velocidadMin": 0.98, "velocidadMax": 1.12, "velocidadObjetivo": 1.05 },
+      "descripcion": "Perfil técnico 3D (ingeniería, arquitectura, mecanismos) con duración y palabras libres y sin muletillas Stupy Doo.",
+      "palabras_totales": {
+        "min": 400,
+        "max": 620,
+        "exigir": false
+      },
+      "duracion_total": {
+        "min": 125,
+        "max": 200,
+        "exigir": false
+      },
+      "voz": {
+        "wpmMin": 155,
+        "wpmMax": 200,
+        "velocidadMin": 0.98,
+        "velocidadMax": 1.12,
+        "velocidadObjetivo": 1.05
+      },
       "sfx": {
-        "densidadMin": 12.0,
-        "densidadMax": 42.0,
-        "porBeatMin": 1.0,
-        "porBeatMax": 4.0,
+        "densidadMin": 12,
+        "densidadMax": 42,
+        "porBeatMin": 1,
+        "porBeatMax": 4,
         "cortesConSfxMinPct": 30,
         "exigirSfxPorBeat": false,
         "exigirDensidad": false,
@@ -224,22 +370,43 @@
         "maxPorcentajeBeatsMismoSfx": 0.25,
         "repeticionEsPuerta": true,
         "escaleraEsPuerta": true,
-        "prohibirCategorias": ["papel_oficina"]
+        "prohibirCategorias": [
+          "papel_oficina"
+        ]
       },
       "reglasStupyDooLiterales": {
         "cierreRitual": false,
         "conectoresGiro": false,
         "curvaCrescendo": false
+      },
+      "pausas": {
+        "mediaMin": 0.37,
+        "mediaMax": 0.47,
+        "beatMaxSeg": 0.62
       }
     },
     "hibrido": {
-      "descripcion": "Perfil híbrido (escena 3D + infografía 2D) con mínimo real de palabras/duración, sin muletillas Stupy Doo y auditoría semántica de SFX.",
-      "palabras_totales": { "min": 400, "max": 600, "exigir": true },
-      "duracion_total": { "min": 125, "max": 195, "exigir": true },
-      "voz": { "wpmMin": 160, "wpmMax": 205, "velocidadMin": 0.98, "velocidadMax": 1.12, "velocidadObjetivo": 1.08 },
+      "descripcion": "Perfil híbrido (escena 3D + infografía 2D) con duración y palabras libres, sin muletillas Stupy Doo y auditoría semántica de SFX.",
+      "palabras_totales": {
+        "min": 400,
+        "max": 600,
+        "exigir": false
+      },
+      "duracion_total": {
+        "min": 125,
+        "max": 195,
+        "exigir": false
+      },
+      "voz": {
+        "wpmMin": 160,
+        "wpmMax": 205,
+        "velocidadMin": 0.98,
+        "velocidadMax": 1.12,
+        "velocidadObjetivo": 1.08
+      },
       "sfx": {
-        "densidadMin": 15.0,
-        "densidadMax": 48.0,
+        "densidadMin": 15,
+        "densidadMax": 48,
         "porBeatMin": 1.5,
         "porBeatMax": 4.5,
         "cortesConSfxMinPct": 35,
@@ -249,13 +416,213 @@
         "maxPorcentajeBeatsMismoSfx": 0.25,
         "repeticionEsPuerta": true,
         "escaleraEsPuerta": true,
-        "prohibirCategorias": ["papel_oficina"]
+        "prohibirCategorias": [
+          "papel_oficina"
+        ]
       },
       "reglasStupyDooLiterales": {
         "cierreRitual": false,
         "conectoresGiro": false,
         "curvaCrescendo": false
+      },
+      "pausas": {
+        "mediaMin": 0.37,
+        "mediaMax": 0.47,
+        "beatMaxSeg": 0.62
       }
+    },
+    "corto_dinamico": {
+      "descripcion": "Perfil ágil multi-estilo para shorts cortos y dinámicos (sin relleno de SFX en Compuerta 1 ni muletillas literales).",
+      "palabras_totales": {
+        "min": 100,
+        "max": 300,
+        "exigir": false
+      },
+      "duracion_total": {
+        "min": 35,
+        "max": 95,
+        "exigir": false
+      },
+      "voz": {
+        "wpmMin": 165,
+        "wpmMax": 210,
+        "velocidadMin": 0.98,
+        "velocidadMax": 1.12,
+        "velocidadObjetivo": 1
+      },
+      "sfx": {
+        "densidadMin": 0,
+        "densidadMax": 66.4,
+        "porBeatMin": 0,
+        "porBeatMax": 6.5,
+        "cortesConSfxMinPct": 0,
+        "exigirSfxPorBeat": false,
+        "exigirDensidad": false,
+        "maxRepeticionesMismoSfx": 4,
+        "maxPorcentajeBeatsMismoSfx": 0.25,
+        "repeticionEsPuerta": false,
+        "escaleraEsPuerta": false,
+        "prohibirCategorias": []
+      },
+      "reglasStupyDooLiterales": {
+        "cierreRitual": false,
+        "conectoresGiro": false,
+        "curvaCrescendo": false
+      },
+      "pausas": {
+        "mediaMin": 0.37,
+        "mediaMax": 0.47,
+        "beatMaxSeg": 0.62
+      }
+    },
+    "stupy_doo_legado": {
+      "descripcion": "Perfil histórico del stupy_doo anterior a la corrección P0/P1. Solo para proyectos existentes (proyectosLegados); no aplicar a videos nuevos.",
+      "palabras_totales": {
+        "min": 436,
+        "max": 559,
+        "exigir": false
+      },
+      "duracion_total": {
+        "min": 136,
+        "max": 177,
+        "exigir": false
+      },
+      "voz": {
+        "wpmMin": 175,
+        "wpmMax": 208,
+        "velocidadMin": 0.98,
+        "velocidadMax": 1.12,
+        "velocidadObjetivo": 1.1,
+        "exigirLimitesDuracion": false
+      },
+      "sfx": {
+        "densidadMin": 36.8,
+        "densidadMax": 66.4,
+        "porBeatMin": 3.5,
+        "porBeatMax": 6.5,
+        "cortesConSfxMinPct": 50,
+        "exigirSfxPorBeat": true,
+        "exigirDensidad": true,
+        "maxRepeticionesMismoSfx": 4,
+        "maxPorcentajeBeatsMismoSfx": 0.25,
+        "repeticionEsPuerta": true,
+        "escaleraEsPuerta": true,
+        "prohibirCategorias": []
+      },
+      "reglasStupyDooLiterales": {
+        "cierreRitual": false,
+        "conectoresGiro": true,
+        "curvaCrescendo": true
+      },
+      "pausas": {
+        "mediaMin": 0.37,
+        "mediaMax": 0.47,
+        "beatMaxSeg": 0.62
+      },
+      "gancho": {
+        "duracionMinSeg": 3.2,
+        "duracionMaxSeg": 6.9,
+        "palabrasMax": 25
+      },
+      "audioObjetivo": {
+        "lraMin": 0
+      },
+      "qaPuertasObligatorias": []
     }
-  }
+  },
+  "accesibilidad": {
+    "descripcion": "WCAG 2.2: sin más de 3 flashes/s; variante con movimiento reducido; etiquetas de datos >= 28 px.",
+    "maxFlashesPorSegundo": 3,
+    "textoMinimoEtiquetaPx": 28,
+    "textoMinimoPx": 24,
+    "movimientoReducidoFlag": "movimientoReducido",
+    "reduccionSfxPct": 50,
+    "contrasteTextoNormalMin": 4.5,
+    "contrasteTextoGrandeMin": 3,
+    "similitudMaximaSSIM": 0.92,
+    "similitudMaximaPHash": 0.92,
+    "cuadrosHojaContacto": 15
+  },
+  "publicacion": {
+    "descripcion": "Máximo 1 Reel publicado por día; prohibido publicar lotes el mismo día.",
+    "maxPorDia": 1
+  },
+  "qaPublicacion": {
+    "exigirQaCompleto": true,
+    "reglasCriticas": [
+      "saturacion_visual",
+      "contraste_visual"
+    ],
+    "estadoPermitido": [
+      "aprobado",
+      "alerta"
+    ],
+    "descripcion": "Bloquea si estado_general === fallo, modo != completo, faltan reglas o alguna regla crítica falla. Alerta sin fallos no bloquea (ver diagnóstico P0)."
+  },
+  "perfilLegado": "stupy_doo_legado",
+  "notaProyectosLegados": "Proyectos existentes antes de la corrección P0/P1: conservan el perfil histórico y no se reevalúan con las reglas nuevas. Los proyectos nuevos (ids fuera de esta lista) usan perfilPorDefecto=stupy_doo. Para optar por las reglas nuevas en un id legado, añade usarReglasNuevas:true en proyecto.json o guion.json.",
+  "proyectosLegados": [
+    "alcaldes_surrealistas_2026",
+    "arbol_ingenieria",
+    "babilonia_hombre_rico",
+    "bancos_llaman_original",
+    "bancos_llaman_v2",
+    "beneficiario_menor_edad",
+    "bucle_montana_rusa",
+    "buffett_como_respirar_v2",
+    "buffett_rolls_royce",
+    "buffett_rose_blumkin",
+    "cajero_familiar_fallecido",
+    "casa_sin_testamento",
+    "celular_robado_banco",
+    "celulas_ajenas",
+    "cinturon_inercia",
+    "construir_terreno_suegros",
+    "cosas_de_antes",
+    "cpccs_verdad_oculta_2026",
+    "cuenta_congelada",
+    "cuenta_congelada_v2",
+    "cuenta_embargada",
+    "cuenta_olvidada",
+    "cuenta_olvidada_v2",
+    "culpa_del_presidente_ec",
+    "democracia_parche_a_parche",
+    "deudas_fallecido",
+    "dinero_banco_fallecido",
+    "dinero_banco_quiebra",
+    "dinero_banco_quiebra_v2",
+    "elecciones_catamayo_2026",
+    "firma_de_aval",
+    "ford_modelo_t",
+    "jarro_de_aire_boiler",
+    "la_puerta_de_los_19m",
+    "minutos_regalados",
+    "olla_express_por_dentro",
+    "pago_minimo_tarjeta",
+    "papeleta_cpccs_2026",
+    "pizza_18_vs_12",
+    "portero_penal_quieto",
+    "prestar_dinero_familia",
+    "refrigerador_por_detras",
+    "rentar_vs_comprar_casa",
+    "rentar_vs_comprar_casa_en",
+    "ruedas_tren_v2",
+    "ruedas_tren_v3",
+    "ryzen_3300x_error_ingenieria",
+    "seguro_casa_infonavit",
+    "sifon_lavabo",
+    "telefono_segunda_mano",
+    "test_ia_proyecto",
+    "timbre_ciego_noche",
+    "titulo_de_adorno",
+    "trampa_cuenta_conjunta",
+    "trampa_tarjeta_debito",
+    "trampa_tarjeta_debito_v2",
+    "transferencia_equivocada",
+    "transferencia_equivocada_v2",
+    "tres_errores_construccion",
+    "valvula_check",
+    "vigilancia_infrarroja",
+    "zhou_qunfei_cristal"
+  ]
 }

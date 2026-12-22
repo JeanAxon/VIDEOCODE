@@ -1,0 +1,58 @@
+{
+  "id": "isla_de_calor_urbana",
+  "titulo": "Por qué tu ciudad sigue caliente de noche (y el pueblo de al lado no)",
+  "descripcion": "Explicador editorial en Papel 2D Cinético basado en la semilla viral fb_reel_1744138567341166: por qué el cemento y el asfalto guardan el calor del día, por qué los árboles y la tierra enfrían, la diferencia entre temperatura e índice de calor y soluciones baratas de sombra.",
+  "modo": "papel2d",
+  "perfil": "stupy_doo",
+  "tema": "editorial_crema",
+  "postproceso": "ninguno",
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "duracionSeg": 101.1,
+  "estado": "activo",
+  "semillaReferencia": "Referencias/fb_reel_1744138567341166",
+  "ideaCentral": "El cemento y el asfalto guardan el calor del día y lo sueltan de noche; los árboles y la tierra lo combaten de día sudando agua.",
+  "operacionMental": [
+    "Comparar una superficie que suda (árbol, tierra, techo claro) con una que no (asfalto, zinc, cemento)."
+  ],
+  "lecturaEnFrio": "Sales a la calle de noche y sigue haciendo un calor que no deja dormir, aunque el campo de al lado ya está fresco. Crees que es el sol, pero es el cemento que guardó el calor del día.",
+  "lecturaEnFrioRevision": {
+    "revisor": "Subagente general (OpenCode, contexto independiente)",
+    "metodo": "segundo_modelo",
+    "aprobado": true,
+    "fecha": "2026-12-19",
+    "nota": "Veredicto: APROBADO · claridad 8/10 · se entiende la escena, el error (culpar al sol) y la pérdida de sueño."
+  },
+  "rubricaEngagement": {
+    "nivel": 3,
+    "disparadorComentarios": "Prueba de la acera (beat 8): tocar la acera sin árboles y la de una cuadra arbolada, más las preguntas «¿cuántos árboles hay en tu cuadra?» (beat 6) y «¿cuántos grados marca tu barrio?» (cierre), dentro del tramo 25–88 %.",
+    "razonCompartir": "Es útil y local: se lo mandas al vecino que sufre el centro sin árboles o al que aparca bajo uno, y sirve para pedir sombra en tu cuadra.",
+    "revisor": "SubQ Savant (OpenCode) · auditoría Compuerta 1",
+    "fecha": "2026-12-19"
+  },
+  "descripcionPublicacion": {
+    "promesa": "Si sales de noche y tu ciudad sigue caliente aunque el campo de al lado ya está fresco, no es tu impresión: el asfalto y el concreto guardan el calor del día y lo sueltan de madrugada. Aquí te explico por qué pasa, por qué el termómetro no mide lo que siente tu piel y qué sombra barata sí ayuda.",
+    "avisoLegal": "Contenido divulgativo sobre clima y bienestar urbano; las temperaturas citadas corresponden a estudios publicados y pueden variar según la ciudad, la hora y el método de medición."
+  },
+  "beats": [
+    { "id": "beat_01", "duracionSeg": 5.133, "titulo": "EL HORNO DE NOCHE" },
+    { "id": "beat_02", "duracionSeg": 3.367, "titulo": "NO ES EL SOL" },
+    { "id": "beat_03", "duracionSeg": 6.7, "titulo": "LA OLLA TAPADA" },
+    { "id": "beat_04", "duracionSeg": 6.067, "titulo": "EL CAMPO SUDA" },
+    { "id": "beat_05", "duracionSeg": 8.033, "titulo": "EL ÁRBOL ENFRÍA" },
+    { "id": "beat_06", "duracionSeg": 8.6, "titulo": "CALLE SIN SUDOR" },
+    { "id": "beat_07", "duracionSeg": 5.833, "titulo": "MISMO GRADO, DISTINTO CUERPO" },
+    { "id": "beat_08", "duracionSeg": 6.5, "titulo": "LA PRUEBA DE LA ACERA" },
+    { "id": "beat_09", "duracionSeg": 5.833, "titulo": "EL TERMÓMETRO NO SIENTE" },
+    { "id": "beat_10", "duracionSeg": 7.5, "titulo": "SUDOR ATRAPADO" },
+    { "id": "beat_11", "duracionSeg": 7.433, "titulo": "32 QUE SIENTEN 41" },
+    { "id": "beat_12", "duracionSeg": 6.133, "titulo": "EL VENTILADOR TRAIDOR" },
+    { "id": "beat_13", "duracionSeg": 7.167, "titulo": "LA SOMBRA MÁS BARATA" },
+    { "id": "beat_14", "duracionSeg": 7.933, "titulo": "LOS CENTROS QUE NO DUERMEN" },
+    { "id": "beat_15", "duracionSeg": 2.267, "titulo": "TU CUADRA" },
+    { "id": "beat_16", "duracionSeg": 6.6, "titulo": "COMPARTIR" }
+  ]
+}

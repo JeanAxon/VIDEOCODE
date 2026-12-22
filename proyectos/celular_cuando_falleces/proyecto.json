@@ -1,0 +1,49 @@
+{
+  "id": "celular_cuando_falleces",
+  "titulo": "Si falleces hoy nadie podrá tocar tu teléfono",
+  "descripcion": "Short vertical (720x1280, 30 fps) de 17 beats en Papel 2D Cinético Modo Fábrica (escenas/1): perfil stupy_doo. Voz narrador_principal (Qwen3-TTS), música fondo_adictivo_v1. Contenido informativo general.",
+  "modo": "papel2d",
+  "perfil": "stupy_doo",
+  "tema": "editorial_crema",
+  "postproceso": "ninguno",
+  "resolucion": { "ancho": 720, "alto": 1280 },
+  "fps": 30,
+  "estado": "activo",
+  "ideaCentral": "Si falleces hoy nadie podrá tocar tu teléfono y tus fotos quedan tras un código que nadie conoce, salvo que prepares en vida el acceso de legado de tu sistema.",
+  "operacionMental": [
+    "entender que tu familia puede recibir acceso por la llave de legado sin que les entregues tu código",
+    "distinguir qué abre esa llave (nube y datos elegidos) y qué no (tu teléfono, tus contraseñas y tu banco)"
+  ],
+  "lecturaEnFrio": "Cuando alguien fallece su teléfono queda bloqueado con las fotos adentro y su familia no conoce el código. El error es no preparar el acceso en vida y pierde los recuerdos.",
+  "lecturaEnFrioRevision": { "revisor": "Jean (usuario)", "metodo": "humano", "aprobado": true, "fecha": "2026-12-20" },
+  "rubricaEngagement": {
+    "nivel": 3,
+    "disparadorComentarios": "Contraste iPhone vs Android en segunda persona, prueba verificable en ajustes y fricción familiar de dejar el papel en casa: cada quien revisa su propio sistema sin que se le haga ninguna pregunta.",
+    "razonCompartir": "Mándaselo a tu pareja o a tu mamá hoy mismo para que preparen juntos el acceso antes de que las fotos queden encerradas.",
+    "revisor": "pendiente_usuario",
+    "fecha": "2026-12-20"
+  },
+  "descripcionPublicacion": {
+    "promesa": "Qué pasa con tu celular, tus fotos y tus cuentas cuando falleces y cómo dejar acceso a tu familia sin darles tu código hoy.",
+    "avisoLegal": "Contenido informativo general. Las opciones de acceso y legado digital varían según plataforma, versión y país; verifica el nombre actual de cada función en la ayuda oficial antes de activarla."
+  },
+  "beats": [
+    { "id": "beat_01", "titulo": "TU CELULAR SE QUEDA BLOQUEADO" },
+    { "id": "beat_02", "titulo": "LO QUE LE PASÓ A UN CONOCIDO" },
+    { "id": "beat_03", "titulo": "NI LA PLATAFORMA TIENE TU CÓDIGO" },
+    { "id": "beat_04", "titulo": "LO QUE QUEDA ADENTRO" },
+    { "id": "beat_05", "titulo": "ADIVINAR EMPEORA TODO" },
+    { "id": "beat_06", "titulo": "EL PRECIO DEL SILENCIO" },
+    { "id": "beat_07", "titulo": "LA SALIDA SIN DAR TU CÓDIGO" },
+    { "id": "beat_08", "titulo": "SI TIENES IPHONE" },
+    { "id": "beat_09", "titulo": "SI TIENES ANDROID" },
+    { "id": "beat_10", "titulo": "LO QUE ESA LLAVE NO ABRE" },
+    { "id": "beat_11", "titulo": "EL PAPEL SIN CONTRASEÑAS" },
+    { "id": "beat_12", "titulo": "HAZME CASO Y REVISA" },
+    { "id": "beat_13", "titulo": "TU COPIA EN LA NUBE" },
+    { "id": "beat_14", "titulo": "FACEBOOK CONMEMORATIVO" },
+    { "id": "beat_15", "titulo": "TU CUENTA PUEDE BORRARSE" },
+    { "id": "beat_16", "titulo": "HAZTE ESTA LISTA HOY" },
+    { "id": "beat_17", "titulo": "MÁNDASELO A TU FAMILIA" }
+  ]
+}

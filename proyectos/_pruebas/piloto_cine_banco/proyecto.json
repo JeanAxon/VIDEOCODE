@@ -1,0 +1,9 @@
+{
+  "id": "_pruebas/piloto_cine_banco",
+  "titulo": "Piloto Cine Multi-Plano — Banco y Pelea",
+  "ancho": 720,
+  "alto": 1280,
+  "fps": 30,
+  "duracionSeg": 4.4,
+  "modo": "papel2d_cine"
+}

@@ -44,7 +44,7 @@ function distanciaEdicion(a, b) {
   return dp[m][n];
 }
 
-function alinearConWhisper(tokensGuion, palabrasWhisper, pausaPre, duracionVoz) {
+function alinearConWhisperDetallado(tokensGuion, palabrasWhisper, pausaPre, duracionVoz) {
   const G = tokensGuion.length, W = palabrasWhisper.length;
   if (W === 0) return null;
   const INF = 1e9;
@@ -109,7 +109,136 @@ function alinearConWhisper(tokensGuion, palabrasWhisper, pausaPre, duracionVoz) 
     salida[k].t0 = Number(salida[k].t0.toFixed(3));
     salida[k].t1 = Number(salida[k].t1.toFixed(3));
   }
-  return salida;
+  return { palabras: salida, asign };
+}
+
+function alinearConWhisper(tokensGuion, palabrasWhisper, pausaPre, duracionVoz) {
+  const res = alinearConWhisperDetallado(tokensGuion, palabrasWhisper, pausaPre, duracionVoz);
+  return res ? res.palabras : null;
+}
+
+/** Calcula RMS global y de los últimos 40 ms de un WAV PCM 16-bit estándar (sin dependencias externas). */
+function medirEnergiaFinalWav(rutaWav) {
+  try {
+    if (!rutaWav || !fs.existsSync(rutaWav)) return null;
+    const buf = fs.readFileSync(rutaWav);
+    if (buf.length < 44 || buf.toString('ascii', 0, 4) !== 'RIFF' || buf.toString('ascii', 8, 12) !== 'WAVE') {
+      return null;
+    }
+    let offset = 12;
+    let canales = 1;
+    let sampleRate = 24000;
+    let bitsPorMuestra = 16;
+    let dataOffset = -1;
+    let dataSize = 0;
+    while (offset + 8 <= buf.length) {
+      const id = buf.toString('ascii', offset, offset + 4);
+      const sz = buf.readUInt32LE(offset + 4);
+      if (id === 'fmt ' && offset + 24 <= buf.length) {
+        const audioFormat = buf.readUInt16LE(offset + 8);
+        if (audioFormat !== 1) return null;
+        canales = Math.max(1, buf.readUInt16LE(offset + 10));
+        sampleRate = Math.max(1, buf.readUInt32LE(offset + 12));
+        bitsPorMuestra = buf.readUInt16LE(offset + 22);
+      } else if (id === 'data') {
+        dataOffset = offset + 8;
+        dataSize = Math.min(sz, buf.length - dataOffset);
+        break;
+      }
+      offset += 8 + sz + (sz % 2);
+    }
+    if (dataOffset < 0 || bitsPorMuestra !== 16 || dataSize <= 0) return null;
+    const bytesPorFrame = 2 * canales;
+    const totalFrames = Math.floor(dataSize / bytesPorFrame);
+    if (totalFrames < 10) return null;
+    const frames40ms = Math.min(totalFrames, Math.max(1, Math.round(sampleRate * 0.04)));
+    const inicioCola = totalFrames - frames40ms;
+    let sumSqTotal = 0;
+    let sumSqCola = 0;
+    for (let f = 0; f < totalFrames; f += 1) {
+      let acc = 0;
+      const base = dataOffset + f * bytesPorFrame;
+      for (let c = 0; c < canales; c += 1) {
+        acc += buf.readInt16LE(base + c * 2) / 32768;
+      }
+      const val = acc / canales;
+      const sq = val * val;
+      sumSqTotal += sq;
+      if (f >= inicioCola) sumSqCola += sq;
+    }
+    const rmsGlobal = Math.sqrt(sumSqTotal / totalFrames);
+    const rmsFinal40ms = Math.sqrt(sumSqCola / frames40ms);
+    return {
+      rmsGlobal: Number(rmsGlobal.toFixed(4)),
+      rmsFinal40ms: Number(rmsFinal40ms.toFixed(4)),
+      ratioFinal: Number((rmsFinal40ms / Math.max(1e-6, rmsGlobal)).toFixed(3)),
+    };
+  } catch {
+    return null;
+  }
+}
+
+const CONECTORES_CORTOS_FIN = new Set(['y', 'a', 'o', 'u', 'e', 'de', 'la', 'el', 'un', 'en', 'si', 'se', 'no', 'tu', 'su', 'al', 'mi', 'lo', 'ni']);
+
+/**
+ * Evalúa un beat contra defectos típicos de Qwen3-TTS: frase truncada y pausas internas anómalas.
+ */
+export function diagnosticarVozBeat({ id, tokensGuion, asign, pausaPre = 0, rutaWav = null }) {
+  const tokens = Array.isArray(tokensGuion) ? tokensGuion : [];
+  const total = tokens.length;
+  const energia = rutaWav ? medirEnergiaFinalWav(rutaWav) : null;
+  const corteEnergiaFinal = Boolean(
+    energia && energia.rmsFinal40ms > Math.max(0.035, energia.rmsGlobal * 0.45)
+  );
+
+  const palabrasFaltantesFinal = [];
+  if (Array.isArray(asign) && total > 0) {
+    const ultIdx = total - 1;
+    const penIdx = total - 2;
+    const ultNorm = norm(tokens[ultIdx]);
+    if (ultNorm && !asign[ultIdx]) {
+      palabrasFaltantesFinal.push(tokens[ultIdx]);
+    }
+    if (penIdx >= 0) {
+      const penNorm = norm(tokens[penIdx]);
+      const esCortoIgnorable = penNorm.length <= 2 && CONECTORES_CORTOS_FIN.has(penNorm) && Boolean(asign[ultIdx]);
+      if (penNorm && !esCortoIgnorable && !asign[penIdx]) {
+        palabrasFaltantesFinal.unshift(tokens[penIdx]);
+      }
+    }
+  }
+
+  const fraseTruncada = palabrasFaltantesFinal.length > 0 || corteEnergiaFinal;
+
+  const pausasAnomalas = [];
+  if (Array.isArray(asign) && total > 1) {
+    for (let k = 1; k < total; k += 1) {
+      if (!asign[k - 1] || !asign[k]) continue;
+      const prevTxt = String(tokens[k - 1] || '');
+      if (/[.?!:;…]["»”)\]]*$/.test(prevTxt)) continue;
+      const hueco = Number((Number(asign[k].start) - Number(asign[k - 1].end)).toFixed(3));
+      if (hueco > 0.45) {
+        pausasAnomalas.push({
+          desde: tokens[k - 1],
+          hasta: tokens[k],
+          desdeIdx: k - 1,
+          hastaIdx: k,
+          duracionSeg: hueco,
+          enSeg: Number((Number(pausaPre) + Number(asign[k - 1].end)).toFixed(3)),
+        });
+      }
+    }
+  }
+
+  return {
+    id,
+    totalPalabras: total,
+    fraseTruncada,
+    palabrasFaltantesFinal,
+    corteEnergiaFinal,
+    energiaFinal: energia,
+    pausasAnomalas,
+  };
 }
 
 function planBSilabas(tokens, pausaPre, durVoz) {
@@ -165,6 +294,7 @@ print(json.dumps(out, ensure_ascii=False))
   }
 
   const anclas = {};
+  const diagnosticosBeats = [];
   for (const b of tiempos.beats || []) {
     const gb = mapaGuion.get(b.id) || {};
     const texto = String(b.texto || gb.texto || '').trim();
@@ -172,8 +302,22 @@ print(json.dumps(out, ensure_ascii=False))
     const pausaPre = Number(b.pausaPreSeg ?? 0.08);
     const durVoz = Number(b.duracionVozSeg ?? Math.max(0.5, b.duracionSeg - 0.4));
     const duracion = Number(Number(b.duracionSeg).toFixed(4));
-    let palabras = whisperData && whisperData[b.id]?.length ? alinearConWhisper(tokens, whisperData[b.id], pausaPre, durVoz) : null;
+    const alineacion = whisperData && whisperData[b.id]?.length
+      ? alinearConWhisperDetallado(tokens, whisperData[b.id], pausaPre, durVoz)
+      : null;
+    let palabras = alineacion ? alineacion.palabras : null;
     if (!palabras) palabras = planBSilabas(tokens, pausaPre, durVoz);
+
+    const rutaWavBeat = b.archivoVoz ? path.join(RAIZ_REPO, b.archivoVoz) : null;
+    diagnosticosBeats.push(
+      diagnosticarVozBeat({
+        id: b.id,
+        tokensGuion: tokens,
+        asign: alineacion ? alineacion.asign : null,
+        pausaPre,
+        rutaWav: rutaWavBeat,
+      })
+    );
 
     const sfxMapa = {};
     for (const s of gb.sfx || []) {
@@ -192,12 +336,52 @@ print(json.dumps(out, ensure_ascii=False))
     };
   }
 
+  const beatsConCorte = diagnosticosBeats.filter((d) => d.fraseTruncada);
+  const beatsConPausa = diagnosticosBeats.filter((d) => d.pausasAnomalas.length > 0);
+  const beatsAfectados = [...new Set([...beatsConCorte.map((d) => d.id), ...beatsConPausa.map((d) => d.id)])];
+  const comandoSugerido = beatsAfectados.length
+    ? `npm run audio -- --proyecto=${proyecto} --forzar-beats=${beatsAfectados.join(',')} --desfase-semilla=1`
+    : null;
+  const diagnosticoVoz = {
+    version: 'diagnostico_voz/1',
+    proyecto,
+    generadoEn: new Date().toISOString(),
+    resumen: {
+      totalBeats: diagnosticosBeats.length,
+      beatsConCorte: beatsConCorte.length,
+      beatsConPausaAnomala: beatsConPausa.length,
+      beatsAfectados,
+    },
+    comandoSugerido,
+    whisperDisponible: Boolean(whisperData),
+    beats: diagnosticosBeats,
+  };
+  const rutaDiag = path.join(rutas.carpetaSalida, 'diagnostico_voz.json');
+  fs.writeFileSync(rutaDiag, `${JSON.stringify(diagnosticoVoz, null, 2)}\n`, 'utf8');
+
   const dirUtileria = path.join(rutas.carpetaProyecto, 'utileria');
   fs.mkdirSync(dirUtileria, { recursive: true });
   const rutaOut = path.join(dirUtileria, 'anclasPalabras.js');
   fs.writeFileSync(rutaOut, `// AUTOGENERADO por scripts/generar_anclas_palabras.mjs\nexport const ANCLAS = ${JSON.stringify(anclas, null, 2)};\n`, 'utf8');
   sincronizarEstadoPlanSilencioso(proyecto);
   console.log(`[anclas_palabras] Escrito: ${rutaOut} (${Object.keys(anclas).length} beats)`);
+  if (beatsAfectados.length === 0) {
+    console.log(`[guardian_voz] OK: 0 cortes y 0 pausas internas anómalas (${diagnosticosBeats.length} beats) -> ${rutaDiag}`);
+  } else {
+    console.warn(`[guardian_voz] Hallazgos en ${beatsAfectados.length} beat(s): cortes=${beatsConCorte.length}, pausas_anomalas=${beatsConPausa.length} -> ${rutaDiag}`);
+    for (const d of diagnosticosBeats) {
+      if (d.fraseTruncada) {
+        const mot = [];
+        if (d.palabrasFaltantesFinal.length) mot.push(`faltan al final: ${d.palabrasFaltantesFinal.join(' ')}`);
+        if (d.corteEnergiaFinal) mot.push(`corte abrupto (rmsFinal=${d.energiaFinal?.rmsFinal40ms}, ratio=${d.energiaFinal?.ratioFinal})`);
+        console.warn(`  ⚠ [frase_truncada] ${d.id}: ${mot.join(' · ')}`);
+      }
+      for (const p of d.pausasAnomalas) {
+        console.warn(`  ⚠ [pausa_interna_anomala] ${d.id}: "${p.desde}" -> "${p.hasta}" (${p.duracionSeg} s @ ${p.enSeg} s)`);
+      }
+    }
+    console.warn(`  Sugerido: ${comandoSugerido}`);
+  }
   return rutaOut;
 }
 

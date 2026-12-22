@@ -1,0 +1,369 @@
+{
+  "version": "escenas/1",
+  "motor": "papel2d",
+  "tema": "editorial_crema",
+  "postproceso": "ninguno",
+  "paleta": {
+    "fondo": "#FBF6EE",
+    "fondoSecundario": "#F3EDE2",
+    "papel": "#FFFFFF",
+    "tinta": "#14121F",
+    "tintaSuave": "#475569",
+    "acento": "#E85D04",
+    "secundario": "#0F265C",
+    "alerta": "#D7261B",
+    "exito": "#19D46B",
+    "borde": "#14121F",
+    "halftone": "rgba(20,18,31,0.11)"
+  },
+  "fondo": "papel_editorial",
+  "semilla": 73,
+  "beats": [
+    {
+      "id": "beat_01",
+      "plantilla": "custom",
+      "fondo": "alerta_nocturna",
+      "transicion": { "entra": null, "sale": "X1" },
+      "titular": { "texto": "NADIE PODRÁ TOCARLO", "palabraAcento": "TOCARLO" },
+      "bomba": { "texto": "SIN TU CÓDIGO", "tono": "alerta", "dispararEn": { "palabra": "codigo" }, "sfx": "pop_titulo" },
+      "eventos": [
+        { "elemento": "telefono_entrada", "sfx": "whoosh_entrada", "dispararEn": { "seg": 0.05 } },
+        { "elemento": "candado_cierre", "sfx": "whoosh_corto", "dispararEn": { "palabra": "fotos" } }
+      ],
+      "datos": {}
+    },
+    {
+      "id": "beat_02",
+      "plantilla": "custom",
+      "fondo": "estudio_limpio",
+      "transicion": { "entra": "X1", "sale": "X2" },
+      "titular": { "texto": "BUSCAN UNA FOTO", "palabraAcento": "FOTO" },
+      "bomba": { "texto": "SOLO PIDE EL CÓDIGO", "tono": "alerta", "dispararEn": { "palabra": "codigo" }, "sfx": "click_ui" },
+      "eventos": [
+        { "elemento": "toque_rechazado", "sfx": "telefono_vibra", "dispararEn": { "palabra": "abrir" } },
+        { "elemento": "tarjeta_bloqueo", "sfx": "glitch_error", "dispararEn": { "palabra": "telefono" } }
+      ],
+      "datos": {}
+    },
+    {
+      "id": "beat_03",
+      "plantilla": "mito_tachado",
+      "fondo": "papel_editorial",
+      "transicion": { "entra": "X2", "sale": "X3" },
+      "titular": { "texto": "NI LA PLATAFORMA", "palabraAcento": "PLATAFORMA" },
+      "bomba": { "texto": "NO LO ENTREGA NADIE", "tono": "alerta", "dispararEn": { "palabra": "codigo" }, "sfx": "pop_titulo" },
+      "eventos": [
+        { "elemento": "telefono_entrada", "sfx": "whoosh_corto", "dispararEn": { "seg": 0.05 } }
+      ],
+      "datos": {
+        "prop": "smartphone",
+        "propOpciones": { "tituloPantalla": "SOPORTE" },
+        "afirmacion": "LA PLATAFORMA TE DA TU CÓDIGO",
+        "modo": "tachon_x",
+        "dispararEn": { "palabra": "entrega" },
+        "sfxOverlay": "tachon_marcador"
+      }
+    },
+    {
+      "id": "beat_04",
+      "plantilla": "cadena_pasos",
+      "fondo": "rejilla_tecnica",
+      "transicion": { "entra": "X3", "sale": "X4" },
+      "titular": { "texto": "ADENTRO QUEDA TODO", "palabraAcento": "TODO" },
+      "bomba": { "texto": "FOTOS Y CORREO", "tono": "acento", "dispararEn": { "palabra": "cuentas" }, "sfx": "vidrio_notificacion" },
+      "datos": {
+        "disposicion": "vertical",
+        "pasos": [
+          {
+            "prop": "smartphone",
+            "propOpciones": { "tituloPantalla": "FOTOS" },
+            "etiqueta": "FOTOS Y VIDEOS",
+            "dispararEn": { "palabra": "fotos" }
+          },
+          {
+            "prop": "silueta",
+            "etiqueta": "MENSAJES SIN LEER",
+            "dispararEn": { "palabra": "mensajes" },
+            "sfx": "click_ui"
+          },
+          {
+            "prop": "documento",
+            "propOpciones": { "titulo": "CORREO", "acento": "#5B2EFF" },
+            "etiqueta": "TU CORREO",
+            "dispararEn": { "palabra": "correo" },
+            "sfx": "alerta_ping"
+          }
+        ]
+      }
+    },
+    {
+      "id": "beat_05",
+      "plantilla": "paso_candado",
+      "fondo": "alerta_nocturna",
+      "transicion": { "entra": "X4", "sale": "X6" },
+      "titular": { "texto": "ADIVINAR SALE PEOR", "palabraAcento": "PEOR" },
+      "bomba": { "texto": "CADA INTENTO BLOQUEA", "tono": "alerta", "dispararEn": { "palabra": "bloqueo" }, "sfx": "tictac_reloj" },
+      "eventos": [
+        { "elemento": "contador_intentos", "sfx": "apriete_tuerca", "dispararEn": { "palabra": "alarga" } }
+      ],
+      "datos": {
+        "pasoActual": 3,
+        "totalPasos": 5,
+        "prop": "smartphone",
+        "propOpciones": { "tituloPantalla": "INTENTOS" },
+        "accion": { "tipo": "cerrar", "sfx": "glitch_error", "dispararEn": { "palabra": "intento" } },
+        "etiquetaAntes": "INTENTO FALLIDO",
+        "etiquetaDespues": "BLOQUEO MAYOR"
+      }
+    },
+    {
+      "id": "beat_06",
+      "plantilla": "balanza_debate",
+      "fondo": "papel_editorial",
+      "transicion": { "entra": "X6", "sale": "X1" },
+      "titular": { "texto": "EL PRECIO DEL SILENCIO", "palabraAcento": "SILENCIO" },
+      "bomba": { "texto": "TU FAMILIA LO PAGA", "tono": "alerta", "dispararEn": { "palabra": "paga" }, "sfx": "impacto_suave" },
+      "datos": {
+        "modo": "dos_columnas",
+        "ladoA": {
+          "titulo": "TU PRIVACIDAD",
+          "subtitulo": "Tu código es tuyo",
+          "prop": "candado",
+          "color": "#15803D",
+          "dispararEn": { "palabra": "tuyo" },
+          "sfx": "whoosh_corto"
+        },
+        "ladoB": {
+          "titulo": "SUS RECUERDOS",
+          "subtitulo": "Fotos de años",
+          "prop": "calendario",
+          "color": "#B91C1C",
+          "dispararEn": { "palabra": "precio" },
+          "sfx": "pop_titulo"
+        },
+        "dispararEn": { "palabra": "paga" }
+      }
+    },
+    {
+      "id": "beat_07",
+      "plantilla": "ui_movil",
+      "fondo": "estudio_limpio",
+      "transicion": { "entra": "X1", "sale": "X2" },
+      "titular": { "texto": "SIN ENTREGAR TU CÓDIGO", "palabraAcento": "CÓDIGO" },
+      "bomba": { "texto": "YA ESTÁ EN TU TELÉFONO", "tono": "exito", "dispararEn": { "palabra": "opcion" }, "sfx": "pop_titulo" },
+      "eventos": [
+        { "elemento": "telefono_entrada", "sfx": "whoosh_entrada", "dispararEn": { "palabra": "familia" } }
+      ],
+      "datos": {
+        "escenaPantalla": "interruptor",
+        "tituloPantalla": "AJUSTES",
+        "interruptores": [
+          { "etiqueta": "ACCESO FAMILIA", "estadoFinal": true, "dispararEn": { "palabra": "acceso" }, "sfx": "vidrio_toque" }
+        ],
+        "dispararEn": { "palabra": "acceso" }
+      }
+    },
+    {
+      "id": "beat_08",
+      "plantilla": "paso_candado",
+      "fondo": "estudio_limpio",
+      "transicion": { "entra": "X2", "sale": "X3" },
+      "titular": { "texto": "SI TIENES IPHONE", "palabraAcento": "IPHONE" },
+      "bomba": { "texto": "LLAVE PARA TU HEREDERO", "tono": "exito", "dispararEn": { "palabra": "heredero" }, "sfx": "llave_abrir" },
+      "eventos": [
+        { "elemento": "telefono_entrada", "sfx": "click_ui", "dispararEn": { "seg": 0.05 } }
+      ],
+      "datos": {
+        "pasoActual": 1,
+        "totalPasos": 2,
+        "prop": "smartphone",
+        "propOpciones": { "tituloPantalla": "LEGADO" },
+        "accion": { "tipo": "abrir", "sfx": "vidrio_toque", "dispararEn": { "palabra": "certificado" } },
+        "etiquetaAntes": "SIN ACCESO",
+        "etiquetaDespues": "LLAVE GUARDADA"
+      }
+    },
+    {
+      "id": "beat_09",
+      "plantilla": "medidor_impacto",
+      "fondo": "rejilla_tecnica",
+      "transicion": { "entra": "X3", "sale": "X4" },
+      "titular": { "texto": "SI TIENES ANDROID", "palabraAcento": "ANDROID" },
+      "bomba": { "texto": "HASTA DIEZ CONTACTOS", "tono": "exito", "dispararEn": { "palabra": "diez" }, "sfx": "alerta_ping" },
+      "eventos": [
+        { "elemento": "telefono_entrada", "sfx": "whoosh_entrada", "dispararEn": { "seg": 0.05 } }
+      ],
+      "datos": {
+        "tipoMedidor": "cronometro",
+        "valorInicial": 0,
+        "valorFinal": 12,
+        "inicio": 0.08,
+        "fin": 0.9,
+        "etiqueta": "TU PLAZO",
+        "textoFinal": "UN MES",
+        "prop": "smartphone",
+        "propOpciones": { "tituloPantalla": "CUENTA INACTIVA" },
+        "umbral": { "dispararEn": { "palabra": "antes" }, "sfx": "vidrio_toque" }
+      }
+    },
+    {
+      "id": "beat_10",
+      "plantilla": "mito_tachado",
+      "fondo": "papel_editorial",
+      "transicion": { "entra": "X4", "sale": "X6" },
+      "titular": { "texto": "ESA LLAVE NO ABRE", "palabraAcento": "ABRE" },
+      "bomba": { "texto": "EL BANCO VA APARTE", "tono": "alerta", "dispararEn": { "palabra": "banco" }, "sfx": "glitch_error" },
+      "eventos": [
+        { "elemento": "candado_entrada", "sfx": "impacto_suave", "dispararEn": { "seg": 0.05 } }
+      ],
+      "datos": {
+        "prop": "candado_articulado",
+        "afirmacion": "ESA LLAVE ABRE TODO",
+        "modo": "tachon_x",
+        "dispararEn": { "palabra": "telefono" },
+        "sfxOverlay": "tachon_marcador"
+      }
+    },
+    {
+      "id": "beat_11",
+      "plantilla": "documento_sello",
+      "fondo": "papel_editorial",
+      "transicion": { "entra": "X6", "sale": "X1" },
+      "titular": { "texto": "TU PAPEL EN CASA", "palabraAcento": "CASA" },
+      "bomba": { "texto": "SIN CONTRASEÑAS ESCRITAS", "tono": "exito", "dispararEn": { "palabra": "contrasena" }, "sfx": "pagina_voltea" },
+      "eventos": [
+        { "elemento": "entrada", "sfx": "barrido_papel", "dispararEn": { "seg": 0.05 } }
+      ],
+      "datos": {
+        "tituloDocumento": "TUS FOTOS",
+        "subtituloDocumento": "Sin claves escritas",
+        "conFirmas": 1,
+        "sello": { "texto": "GUARDADO EN CASA", "dispararEn": { "palabra": "casa" }, "sfx": "sello_llenado" },
+        "etiquetaPie": "TU LLAVE IMPRESA",
+        "dispararEn": { "palabra": "casa" }
+      }
+    },
+    {
+      "id": "beat_12",
+      "plantilla": "cadena_pasos",
+      "fondo": "rejilla_tecnica",
+      "transicion": { "entra": "X1", "sale": "X2" },
+      "titular": { "texto": "HAZME CASO Y REVISA", "palabraAcento": "REVISA" },
+      "bomba": { "texto": "TU CORREO ES LA LLAVE", "tono": "acento", "dispararEn": { "palabra": "recuperacion" }, "sfx": "click_ui" },
+      "datos": {
+        "disposicion": "vertical",
+        "pasos": [
+          {
+            "prop": "tarjeta_banco",
+            "etiqueta": "SUSCRIPCIONES",
+            "dispararEn": { "palabra": "cobran" },
+            "sfx": "vidrio_toque"
+          },
+          {
+            "prop": "smartphone",
+            "etiqueta": "TU CORREO",
+            "dispararEn": { "palabra": "correo" },
+            "sfx": "alerta_ping"
+          }
+        ]
+      }
+    },
+    {
+      "id": "beat_13",
+      "plantilla": "ui_movil",
+      "fondo": "estudio_limpio",
+      "transicion": { "entra": "X2", "sale": "X3" },
+      "titular": { "texto": "TU COPIA EN LA NUBE", "palabraAcento": "NUBE" },
+      "bomba": { "texto": "LA COPIA SALVA FOTOS", "tono": "exito", "dispararEn": { "palabra": "copia" }, "sfx": "whoosh_entrada" },
+      "datos": {
+        "escenaPantalla": "notificacion",
+        "tituloPantalla": "TU NUBE",
+        "notificacion": {
+          "remitente": "TU COPIA",
+          "mensaje": "Fotos a salvo",
+          "etiqueta": "EN LA NUBE",
+          "dispararEn": { "palabra": "nube" },
+          "sfx": "alerta_ping"
+        }
+      }
+    },
+    {
+      "id": "beat_14",
+      "plantilla": "documento_sello",
+      "fondo": "alerta_nocturna",
+      "transicion": { "entra": "X3", "sale": "X4" },
+      "titular": { "texto": "FACEBOOK CONMEMORATIVO", "palabraAcento": "CONMEMORATIVO" },
+      "bomba": { "texto": "LO CUIDA TU HEREDERO", "tono": "acento", "dispararEn": { "palabra": "facebook" }, "sfx": "sello_goma" },
+      "eventos": [
+        { "elemento": "entrada", "sfx": "banco_cc0/whoosh_aire_01", "dispararEn": { "seg": 0.05 } }
+      ],
+      "datos": {
+        "tituloDocumento": "MEMORIAL",
+        "subtituloDocumento": "Tu heredero lo cuida",
+        "conFirmas": 0,
+        "sello": { "texto": "RECORDANDO", "dispararEn": { "palabra": "cuida" }, "sfx": "impacto_suave" },
+        "etiquetaPie": "SIN MENSAJES PRIVADOS",
+        "dispararEn": { "palabra": "cuida" }
+      }
+    },
+    {
+      "id": "beat_15",
+      "plantilla": "medidor_impacto",
+      "fondo": "rejilla_tecnica",
+      "transicion": { "entra": "X4", "sale": "X6" },
+      "titular": { "texto": "SE BORRA A LOS DOS AÑOS", "palabraAcento": "DOS AÑOS" },
+      "bomba": { "texto": "CUENTA INACTIVA", "tono": "alerta", "dispararEn": { "palabra": "anos" }, "sfx": "glitch_error" },
+      "eventos": [
+        { "elemento": "entrada", "sfx": "banco_cc0/whoosh_aire_02", "dispararEn": { "seg": 0.05 } }
+      ],
+      "datos": {
+        "tipoMedidor": "velocimetro",
+        "valorInicial": 0,
+        "valorFinal": 24,
+        "prefijo": "",
+        "sufijo": " MESES",
+        "inicio": 0.1,
+        "fin": 0.9,
+        "etiqueta": "SIN USO",
+        "prop": "calendario",
+        "umbral": { "dispararEn": { "palabra": "cuenta" }, "sfx": "tictac_reloj" }
+      }
+    },
+    {
+      "id": "beat_16",
+      "plantilla": "cierre_resumen",
+      "fondo": "estudio_limpio",
+      "transicion": { "entra": "X6", "sale": "X1" },
+      "titular": { "texto": "TU LISTA DE DOS MINUTOS", "palabraAcento": "DOS MINUTOS" },
+      "bomba": { "texto": "GUARDA ESTOS CUATRO", "tono": "exito", "dispararEn": { "palabra": "minutos" }, "sfx": "sello_llenado" },
+      "datos": {
+        "tituloTarjeta": "CUATRO COSAS",
+        "puntos": [
+          { "texto": "LEGADO ACTIVO", "dispararEn": { "palabra": "legado" }, "sfx": "pagina_voltea" },
+          "LLAVE IMPRESA EN CASA",
+          "COPIA EN LA NUBE",
+          { "texto": "PAPEL SIN CONTRASEÑAS", "dispararEn": { "palabra": "contrasenas" }, "sfx": "cierre_feliz" }
+        ],
+        "propRemate": "escudo",
+        "remate": "PARA TU FAMILIA",
+        "dispararEn": { "palabra": "minutos" }
+      }
+    },
+    {
+      "id": "beat_17",
+      "plantilla": "portada_gancho",
+      "fondo": "papel_editorial",
+      "transicion": { "entra": "X1", "sale": "X6" },
+      "titular": { "texto": "PARA TU FAMILIA", "palabraAcento": "FAMILIA" },
+      "bomba": { "texto": "QUE NO MUERAN", "tono": "exito", "dispararEn": { "palabra": "mama" }, "sfx": "cierre_feliz" },
+      "eventos": [
+        { "elemento": "entrada", "sfx": "vuelo_whoosh_fintech", "dispararEn": { "seg": 0.05 } }
+      ],
+      "datos": {
+        "prop": "smartphone",
+        "insignia": "COMPÁRTELO HOY",
+        "sello": { "texto": "TUS FOTOS VIVEN", "dispararEn": { "palabra": "fotos" }, "sfx": "sello_goma" }
+      }
+    }
+  ]
+}

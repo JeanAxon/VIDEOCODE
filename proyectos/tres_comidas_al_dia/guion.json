@@ -1,0 +1,385 @@
+{
+  "perfil": "stupy_doo",
+  "estilo": "papel2d",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1.12,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "LA INDUSTRIA DEL TRES",
+      "texto": "Crees que tu estómago necesita tres comidas al día. La industria inventó esa regla y te hace comer aunque no tengas hambre.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.15,
+      "sfx": [
+        {
+          "archivo": "tictac_reloj.wav",
+          "enSeg": 0.08,
+          "volDb": -6
+        },
+        {
+          "archivo": "sello_goma.wav",
+          "enSeg": 2.95,
+          "volDb": -5
+        },
+        {
+          "archivo": "tachon_marcador.wav",
+          "enSeg": 5.55,
+          "volDb": -7
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "ANTES DEL RELOJ",
+      "texto": "Antes nadie comía tres veces al día. Los romanos hacían una sola comida fuerte al día porque comer seguido parecía gula.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "archivo": "babilonia_viento_arena.wav",
+          "enSeg": 0.12,
+          "volDb": -9
+        },
+        {
+          "archivo": "babilonia_gong_oro.wav",
+          "enSeg": 2.75,
+          "volDb": -8
+        },
+        {
+          "archivo": "tachon_marcador.wav",
+          "enSeg": 5.45,
+          "volDb": -7
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "SIN DESAYUNO MEDIEVAL",
+      "texto": "En la Edad Media casi todos comían dos veces al día. El desayuno era solo para enfermos y ancianos o viajeros muy cansados.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "archivo": "barrido_papel.wav",
+          "enSeg": 0.1,
+          "volDb": -8
+        },
+        {
+          "archivo": "pagina_voltea.wav",
+          "enSeg": 2.95,
+          "volDb": -7
+        },
+        {
+          "archivo": "pop_titulo.wav",
+          "enSeg": 5.8,
+          "volDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "LA REVOLUCIÓN INDUSTRIAL",
+      "texto": "Pero las fábricas cambiaron el horario de toda la gente. El turno largo fijó desayuno temprano y almuerzo corto y cena nocturna.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "archivo": "vapor_silbido.wav",
+          "enSeg": 0.1,
+          "volDb": -8
+        },
+        {
+          "archivo": "clank_metal.wav",
+          "enSeg": 2.85,
+          "volDb": -7
+        },
+        {
+          "archivo": "sello_goma.wav",
+          "enSeg": 5.1,
+          "volDb": -6
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "QUINCE ENSAYOS CLÍNICOS",
+      "texto": "Incluso la ciencia probó si ese horario sirve para quemar grasa. Quince ensayos compararon comer dos. O tres. O seis veces. Sin hallar ventaja.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "archivo": "whoosh_entrada.wav",
+          "enSeg": 0.08,
+          "volDb": -8
+        },
+        {
+          "archivo": "click_ui.wav",
+          "enSeg": 3.35,
+          "volDb": -7
+        },
+        {
+          "archivo": "impacto_suave.wav",
+          "enSeg": 6.45,
+          "volDb": -6
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "EL MITO DE LAS SEIS",
+      "texto": "Muchos creen que comer seis veces acelera el metabolismo todo el día. Pero en las pruebas científicas. El cuerpo quemó lo mismo que con tres comidas.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        {
+          "archivo": "whoosh_corto.wav",
+          "enSeg": 0.08,
+          "volDb": -8
+        },
+        {
+          "archivo": "apriete_tuerca.wav",
+          "enSeg": 3.1,
+          "volDb": -8
+        },
+        {
+          "archivo": "anillo_tintineo.wav",
+          "enSeg": 5.85,
+          "volDb": -7
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "PARADOJA DEL PICOTEO",
+      "texto": "Ese mismo estudio detectó que comer seis veces te deja con más hambre. En tu casa unos despiertan con apetito y otros desayunan por costumbre.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "archivo": "vidrio_toque.wav",
+          "enSeg": 0.1,
+          "volDb": -8
+        },
+        {
+          "archivo": "disco_drop.wav",
+          "enSeg": 3.45,
+          "volDb": -7
+        },
+        {
+          "archivo": "pop_titulo.wav",
+          "enSeg": 5.65,
+          "volDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "EL TOTAL MANDA",
+      "texto": "La verdad es que no existe un horario fijo para todos. Solo importa el total que comes y que no sea de noche.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "archivo": "tachon_marcador.wav",
+          "enSeg": 0.1,
+          "volDb": -7
+        },
+        {
+          "archivo": "whoosh_entrada.wav",
+          "enSeg": 2.15,
+          "volDb": -8
+        },
+        {
+          "archivo": "latido_grave.wav",
+          "enSeg": 4.1,
+          "volDb": -6
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "LA HORA ESCONDIDA",
+      "texto": "Porque tu cuerpo procesa mejor el azúcar de día. Pero peor de noche. Casi nadie nota ese detalle cuando se sienta a cenar.",
+      "semilla": 902,
+      "pausaPreSeg": 0.25,
+      "pausaPostSeg": 0.65,
+      "sfx": [
+        {
+          "archivo": "vidrio_notificacion.wav",
+          "enSeg": 0.1,
+          "volDb": -8
+        },
+        {
+          "archivo": "bomba_riser_hit.wav",
+          "enSeg": 3.15,
+          "volDb": -6
+        },
+        {
+          "archivo": "solari_flip.wav",
+          "enSeg": 5.45,
+          "volDb": -7
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "EL PÁNCREAS DE NOCHE",
+      "texto": "El mismo plato del almuerzo. A las diez de la noche golpea más fuerte. Tu páncreas libera menos insulina porque tu cuerpo ya entró en reposo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        {
+          "archivo": "vuelo_whoosh_fintech.wav",
+          "enSeg": 0.08,
+          "volDb": -8
+        },
+        {
+          "archivo": "holograma_impacto.wav",
+          "enSeg": 3.1,
+          "volDb": -6
+        },
+        {
+          "archivo": "tictac_reloj.wav",
+          "enSeg": 5.65,
+          "volDb": -7
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "LA CLAVE ES LA LUZ",
+      "texto": "Por eso come mientras hay luz del día. Cortar comidas nocturnas mejora tu insulina y te ayuda a bajar peso. Descansa tu estómago.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "archivo": "whoosh_corto.wav",
+          "enSeg": 0.1,
+          "volDb": -8
+        },
+        {
+          "archivo": "anillo_tintineo.wav",
+          "enSeg": 3.35,
+          "volDb": -8
+        },
+        {
+          "archivo": "impacto_suave.wav",
+          "enSeg": 6.1,
+          "volDb": -7
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "QUIÉN NO DEBE AYUNAR",
+      "texto": "Pero comer menos veces no es una regla segura para cualquier persona. Quien usa insulina en diabetes puede sufrir una baja peligrosa de azúcar.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "archivo": "alerta_ping.wav",
+          "enSeg": 0.08,
+          "volDb": -7
+        },
+        {
+          "archivo": "sello_llenado.wav",
+          "enSeg": 2.95,
+          "volDb": -7
+        },
+        {
+          "archivo": "click_ui.wav",
+          "enSeg": 5.55,
+          "volDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "OTROS GRUPOS CUIDADOS",
+      "texto": "Tampoco conviene saltarse platos en el embarazo ni en plena niñez. Los atletas de alto desgaste también necesitan repartir energía para rendir y recuperarse.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "archivo": "pagina_voltea.wav",
+          "enSeg": 0.1,
+          "volDb": -8
+        },
+        {
+          "archivo": "vidrio_toque.wav",
+          "enSeg": 3.05,
+          "volDb": -8
+        },
+        {
+          "archivo": "whoosh_entrada.wav",
+          "enSeg": 5.65,
+          "volDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "REGLA CLARA",
+      "texto": "Entonces si estás sano. No necesitas comer tres veces al día. Eso da igual. Siempre que respetes la luz.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "archivo": "escoba_barrido.wav",
+          "enSeg": 0.1,
+          "volDb": -8
+        },
+        {
+          "archivo": "pop_titulo.wav",
+          "enSeg": 2.65,
+          "volDb": -7
+        }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "PRUEBA DE ESTA SEMANA",
+      "texto": "Haz la prueba esta semana comiendo solo de día y con hambre real. Mándaselo a ese familiar que cena casi dormido. Seguro notarás la diferencia.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "archivo": "confeti_pop.wav",
+          "enSeg": 0.1,
+          "volDb": -8
+        },
+        {
+          "archivo": "cierre_feliz.wav",
+          "enSeg": 5.55,
+          "volDb": -6
+        }
+      ]
+    }
+  ]
+}

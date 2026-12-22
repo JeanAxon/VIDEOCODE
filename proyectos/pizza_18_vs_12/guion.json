@@ -1,0 +1,107 @@
+{
+  "perfil": "corto_dinamico",
+  "estilo": "hibrido",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1.06,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -14,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.8,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "En la pizza el tamaño sí importa",
+      "texto": "En la pizza el tamaño sí importa. Esta mujer la pidió grande y terminó mucho más satisfecha que su amiga que pidió dos medianas y además pagó menos.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.5,
+      "sfx": [
+        { "nombre": "pop_titulo", "enSeg": 1.1, "volumenDb": -10, "clase": "ui", "origenElemento": "apertura_escena" },
+        { "nombre": "alerta_ping", "enSeg": 4.8, "volumenDb": -11, "clase": "transicion", "origenElemento": "gancho_familiar" }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "Presume sus dos cajas",
+      "texto": "Su amiga jura que coronó. Abre sus dos cajas y presume dieciséis rebanadas como toda una experta.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.8,
+      "sfx": [
+        { "nombre": "click_ui", "enSeg": 1.8, "volumenDb": -10, "clase": "ui", "origenElemento": "dos_cajas_16" }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "Diámetro vs superficie",
+      "texto": "Pero la geometría no perdona. Cuando una pizza crece la mitad de ancho su superficie se multiplica.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 1.1,
+      "sfx": [
+        { "nombre": "whoosh_entrada", "enSeg": 0.3, "volumenDb": -11, "clase": "transicion", "origenElemento": "corte_cenital" }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "Dos medianas dentro de una familiar",
+      "texto": "Mira esto desde arriba. Si metes dos medianas enteras dentro de una familiar todavía sobra pizza alrededor.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 1.3,
+      "sfx": [
+        { "nombre": "tecla_maquina", "enSeg": 2.2, "volumenDb": -10, "clase": "ui", "origenElemento": "caida_disco_medianas" },
+        { "nombre": "anillo_tintineo", "enSeg": 4.4, "volumenDb": -10, "clase": "impacto", "origenElemento": "anillo_sobrante" }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "Dos rebanadas extra y menos borde",
+      "texto": "Esa diferencia equivale a dos rebanadas extra de pura masa y con muchísimo menos borde seco.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 1.2,
+      "sfx": [
+        { "nombre": "bomba_riser_hit", "enSeg": 2.0, "volumenDb": -11, "clase": "bomba", "origenElemento": "dos_rebanadas_extra" },
+        { "nombre": "confeti_pop", "enSeg": 4.1, "volumenDb": -11, "clase": "impacto", "origenElemento": "barras_borde" }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "Lleva cinta métrica a la pizzería",
+      "texto": "Solo lleva una cinta métrica a la pizzería y revisa que mida cuarenta y cinco centímetros. Si te la venden más chica ahí sí ganan las dos medianas.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 1.0,
+      "sfx": [
+        { "nombre": "impacto_suave", "enSeg": 1.7, "volumenDb": -10, "clase": "ui", "origenElemento": "cinta_salero" }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "Compártelo antes del próximo pedido",
+      "texto": "Guarda este truco y envíaselo a esa persona que siempre pide dos medianas creyendo que ganó.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 1.2,
+      "sfx": [
+        { "nombre": "cierre_feliz", "enSeg": 2.5, "volumenDb": -11, "clase": "cierre", "origenElemento": "cierre_derrotada" }
+      ]
+    }
+  ]
+}

@@ -97,11 +97,13 @@ export function crearEscenaEditorial2D(padreSvg, opciones = {}) {
       );
     }
 
-    for (const registro of entidades) {
-      if (registro.actualizar) {
-        registro.actualizar(tSeg, contexto);
-      } else if (registro.entidad && typeof registro.entidad.actualizar === 'function') {
-        registro.entidad.actualizar(tSeg, contexto);
+    if (contexto.actualizarEntidades !== false) {
+      for (const registro of entidades) {
+        if (registro.actualizar) {
+          registro.actualizar(tSeg, contexto);
+        } else if (registro.entidad && typeof registro.entidad.actualizar === 'function') {
+          registro.entidad.actualizar(tSeg, contexto);
+        }
       }
     }
   }

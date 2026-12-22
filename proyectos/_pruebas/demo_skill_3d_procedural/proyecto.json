@@ -1,0 +1,13 @@
+{
+  "id": "_pruebas/demo_skill_3d_procedural",
+  "titulo": "Demo Skill video-3d-procedural-remotion en VIDEOCODE (Sin Audio)",
+  "fps": 30,
+  "ancho": 720,
+  "alto": 1280,
+  "beats": [
+    { "id": "beat_01_problema", "duracion": 3.5 },
+    { "id": "beat_02_gato_hidraulico", "duracion": 3.5 },
+    { "id": "beat_03_cambio_llanta", "duracion": 3.5 },
+    { "id": "beat_04_solucion", "duracion": 3.5 }
+  ]
+}

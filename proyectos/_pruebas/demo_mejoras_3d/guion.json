@@ -1,0 +1,9 @@
+{
+  "id": "_pruebas/demo_mejoras_3d",
+  "titulo": "Demo Visual — Mejoras Estudio 3D",
+  "beats": [
+    { "id": "beat_01", "texto": "Calle urbana atardecer con look Pixar dorado, personaje y sedán 3D.", "duracionSeg": 3.0 },
+    { "id": "beat_02", "texto": "Oficina 3D vibrante con plano OTS y personaje trabajando.", "duracionSeg": 3.0 },
+    { "id": "beat_03", "texto": "Calle nocturna noir eléctrico con contrapicado heroico y chispas 3D.", "duracionSeg": 3.0 }
+  ]
+}

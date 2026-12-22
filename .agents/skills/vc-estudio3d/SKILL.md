@@ -1,0 +1,48 @@
+---
+name: vc-estudio3d
+description: Estación 3C de VIDEOCODE: diseña y anima escenas 3D estilizadas con @libreria/estudio3d/index.js (personajes articulados con 16 expresiones y 13 animaciones, escenarios cotidianos y de feria, 4 looks de iluminación 3 puntos + rim light, 8 planos cinematográficos 3D y VFX volumétricos). Úsala cuando el video sea en estilo Estudio 3D / Pixar estilizado o híbrido 2D↔3D.
+---
+
+# Estación 3C: Estudio 3D Animado — VIDEOCODE
+
+Construye escenas 3D estilizadas y cinematográficas usando `@libreria/estudio3d/index.js`, **enfocado 100 % en dirección visual 3D, iluminación, cámara y actuación** (0 `Math.random` / `Date.now` / `performance.now`).
+
+## Referencias bajo demanda
+
+- **Guía de arquitectura Estudio 3D:** `reglas/ESTUDIO_3D.md`.
+- **Dirección cinematográfica y continuidad (8 leyes de cine):** `reglas/DIRECCION_CINEMATOGRAFICA.md`.
+- **API completa de primitivas:** `reglas/API_LIBRERIA.md` (§8).
+
+## Flujo paso a paso
+
+1. **Guion visual previo:** planifica en `proyectos/<id>/guion_visual.md` los planos 3D por beat (`PG / PM / PP / OTS / Contrapicado / Holandés / Órbita`) y la continuidad entre beats.
+2. **Compuerta de Styleframes (obligatoria con el usuario):** muestra primero los frames iniciales de la tanda (`npm run ver:beats -- --proyecto=<id> --beats=A..B`) para validar iluminación, proporciones y composición antes de animar toda la secuencia.
+3. **Construir en tandas de ≤ 6 beats** usando `componerEscena3D` y `node scripts/contexto_beat.mjs <id> <beat>` para ediciones puntuales.
+4. **Validar visualmente y renderizar** pasando a `vc-render-qa`.
+
+## Reglas duras de calidad visual 3D
+
+1. **Iluminación cinematográfica, texturas PBR y efectos volumétricos (prohibido cajas lisas sin textura):**
+   - Nunca dejes materiales de color plano liso ni iluminación neutra. Usa `aplicarLookCine3D(ctx, preset)` (`pixar_dorado` | `noir_electrico` | `estudio_vibrante` | `alerta_dramatica`), texturas Canvas + `bumpMap` (`crearTexturaPintada`), sombras de contacto (`crearSombraContacto3D`) y efectos atmosféricos 3D (`crearEfectosAtmosfera3D`: `polvo_dorado`, `lluvia_neon`, god rays y halos aditivos en farolas/lámparas).
+2. **Escenarios habitables a escala humana real (adulto ≈ 1.75 u):**
+   - **Cotidianos (`escenariosCotidianos3d.js`):** `crearEscenarioCalleUrbana3D({ modo: 'dia'|'tarde'|'noche' })`, `crearEscenarioOficina3D()`, `crearEscenarioSalaHogar3D()`.
+   - **Exteriores/feria (`escenarios3d.js`):** `crearEscenario3D('parque_dia'|'parque_noche'|'feria_dia'|'feria_noche'|'atardecer_colinas'|'estudio')`.
+   - **Prohibido personas gigantes:** respeta altura real de muebles (`escritorio 0.78 u`, `sofá 0.95 u`), farolas (`4.4 u`) y vehículos frente al personaje (`1.75 u`).
+3. **Variedad real de planos 3D (`construirPlanoCine3D`):**
+   - Nunca mantengas cámara frontal estática. Alterna entre `PG_ESTABLECIMIENTO`, `PM_ACCION`, `PP_EMOCION`, `OTS_CONFRONTACION`, `CONTRAPICADO_HEROE`, `HOLANDES_TENSION`, `ORBITA_REVELACION` y `DOLLY_ZOOM_SHOCK`.
+4. **Personajes con actuación viva y mezcla suave:** usa `crearPersonajeEstudio3D` con `animacion` / `animacionAnterior` / `mezclaAnimacion` y `expresion` / `expresionAnterior` / `mezclaExpresion`; pies siempre apoyados en `y = 0` (`sueloY`).
+5. **Continuidad, plano secuencia y regla de los 180°:** conserva vestuario, posición de props y orientación de miradas entre beats de la misma locación; usa `enlazado: true` / `transicionSeg` en `camaraCine` para planos secuencia sin cortes bruscos.
+6. **Mundo vivo, cinemática física y fauna 3D (`@libreria/estudio3d/mundoVivo3d.js`):**
+   - **Vehículos sin patinaje:** usa siempre `animarVehiculoConRuedas(vehiculo, { desde, hasta, progreso, radioRueda })` para girar las 4 llantas exactamente `distancia / radioRueda` con suspensión real (nunca arrastres un carro moviendo solo `.position.x`).
+   - **Naturaleza viva:** añade `crearNubes3D`, `crearViento3D` + `aplicarVientoObjeto(arbol, t)`, `crearAguaCorriente3D` y `crearCicloSolar3D` (amanecer/atardecer dinámico).
+   - **Animales 3D articulados:** `crearPerro3D` (trote diagonal real + cola/orejas) y `crearBandadaPajaros3D` (aleteo en vuelo).
+7. **Física, anti-interpenetración y objetos rompibles (`@libreria/estudio3d/fisicaEstudio3d.js`):**
+   - **Cero traspasos ni flotación:** usa `apoyarSobreSuperficie3D(obj, sueloOMesa)` para clavar apoyos exactos (`0 mm`), `separarSinTraspasar3D(personaje, obstaculos)` para evitar que personajes/props se atraviesen, y `auditarColisiones3D(pares)` para verificar `ok === true`.
+   - **Choques y fractura física:** usa `simularChoque3D` para impactos con fricción y `crearObjetoRompible3D({ forma: 'vidrio'|'caja'|'pared'|'placa', ... })` para romper objetos en pedazos con gravedad, rebote real y escombros persistentes en el suelo.
+8. **VFX y ritmo:** combina `crearSistemaChispas3D`, `crearNubeHumo3D`, `crearExplosionHongo3D`, `crearConfeti3D`, `crearEstelaLuminosa3D` y `sacudidaImpacto` sincronizados a `tBomba` / SFX.
+
+## Principios de movimiento y dirección de arte (aplicar siempre)
+
+- **Un solo lenguaje de movimiento por proyecto:** fija 1 familia de easing (`ease-out` entradas `300–500 ms`, `ease-in` salidas `200–300 ms`, `ease-in-out` cámara/reposición; `linear` **solo** en loops continuos) y escala duraciones al tamaño/distancia del objeto (objetos grandes/pesados +30–50 % más lentos y menos overshoot).
+- **Jerarquía Hero / Support / Texture:** exactamente **1 sujeto/acción dominante por plano**; props secundarios y clima/fauna nunca compiten por el ojo.
+- **Peso físico y contención:** aplica anticipación (`60–120 ms`), arcos orgánicos y *follow-through* (`40–80 ms`) en extremidades/props; evita mover más de 1/3 de los elementos a la vez y respeta pausas de lectura (*holds* ≥ `0.3 s`) tras impactos o revelaciones.

@@ -1,0 +1,9 @@
+{
+  "id": "_pruebas/demo_mejoras_3d",
+  "titulo": "Demo Visual — Mejoras Estudio 3D",
+  "ancho": 720,
+  "alto": 1280,
+  "fps": 30,
+  "duracionSeg": 9.0,
+  "modo": "estudio3d"
+}

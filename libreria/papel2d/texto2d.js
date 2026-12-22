@@ -6,19 +6,37 @@ import { ZONA_SEGURA, validarCajaSegura, ajustarTextoZona } from '@libreria/zona
 
 let fuentesCargadas = false;
 
-/** Precarga Montserrat 800/900 y JetBrains Mono 800 desde /libreria/fuentes/ antes del primer fotograma. */
+/** Precarga Montserrat, JetBrains Mono y las 10 familias editoriales locales desde /libreria/fuentes/ antes del primer fotograma. */
 export async function precargarFuentes(rutaBase = '/libreria/fuentes') {
   if (fuentesCargadas) return;
   const defs = [
-    ['Montserrat', `${rutaBase}/montserrat-900.woff2`, '900'],
-    ['Montserrat', `${rutaBase}/montserrat-800.woff2`, '800'],
-    ['JetBrains Mono', `${rutaBase}/jetbrains-mono-800.woff2`, '800'],
-    ['JetBrains Mono', `${rutaBase}/jetbrains-mono-700.woff2`, '700'],
+    ['Montserrat', `${rutaBase}/montserrat-900.woff2`, '900', 'normal'],
+    ['Montserrat', `${rutaBase}/montserrat-800.woff2`, '800', 'normal'],
+    ['JetBrains Mono', `${rutaBase}/jetbrains-mono-800.woff2`, '800', 'normal'],
+    ['JetBrains Mono', `${rutaBase}/jetbrains-mono-700.woff2`, '700', 'normal'],
+    ['Plus Jakarta Sans', `${rutaBase}/plus-jakarta-sans-700.woff2`, '700', 'normal'],
+    ['Plus Jakarta Sans', `${rutaBase}/plus-jakarta-sans-800.woff2`, '800', 'normal'],
+    ['Instrument Serif', `${rutaBase}/instrument-serif-400.woff2`, '400', 'normal'],
+    ['Instrument Serif', `${rutaBase}/instrument-serif-400-italic.woff2`, '400', 'italic'],
+    ['DM Serif Display', `${rutaBase}/dm-serif-display-400.woff2`, '400', 'normal'],
+    ['DM Serif Display', `${rutaBase}/dm-serif-display-400-italic.woff2`, '400', 'italic'],
+    ['Fraunces', `${rutaBase}/fraunces-700.woff2`, '700', 'normal'],
+    ['Fraunces', `${rutaBase}/fraunces-700-italic.woff2`, '700', 'italic'],
+    ['Playfair Display', `${rutaBase}/playfair-display-700.woff2`, '700', 'normal'],
+    ['Playfair Display', `${rutaBase}/playfair-display-700-italic.woff2`, '700', 'italic'],
+    ['Bricolage Grotesque', `${rutaBase}/bricolage-grotesque-700.woff2`, '700', 'normal'],
+    ['Bricolage Grotesque', `${rutaBase}/bricolage-grotesque-800.woff2`, '800', 'normal'],
+    ['Syne', `${rutaBase}/syne-800.woff2`, '800', 'normal'],
+    ['Outfit', `${rutaBase}/outfit-700.woff2`, '700', 'normal'],
+    ['Outfit', `${rutaBase}/outfit-800.woff2`, '800', 'normal'],
+    ['Sora', `${rutaBase}/sora-700.woff2`, '700', 'normal'],
+    ['Sora', `${rutaBase}/sora-800.woff2`, '800', 'normal'],
+    ['Space Grotesk', `${rutaBase}/space-grotesk-700.woff2`, '700', 'normal'],
   ];
   await Promise.all(
-    defs.map(async ([familia, url, weight]) => {
+    defs.map(async ([familia, url, weight, style]) => {
       try {
-        const ff = new FontFace(familia, `url(${url})`, { weight, style: 'normal' });
+        const ff = new FontFace(familia, `url(${url})`, { weight, style });
         await ff.load();
         document.fonts.add(ff);
       } catch (_) {}
@@ -28,6 +46,8 @@ export async function precargarFuentes(rutaBase = '/libreria/fuentes') {
     await Promise.all([
       document.fonts.load('900 54px "Montserrat"'),
       document.fonts.load('800 42px "JetBrains Mono"'),
+      document.fonts.load('800 48px "Plus Jakarta Sans"'),
+      document.fonts.load('italic 400 56px "Instrument Serif"'),
     ]);
   } catch (_) {}
   fuentesCargadas = true;
@@ -148,6 +168,7 @@ export function crearTexto(
     texto = '', fs = 54, fuente = 'titulo', peso = 900, relleno = C.tinta, trazo = 7, trazoColor = '#FFFFFF',
     sombra = { dx: 0, dy: 5, color: 'rgba(20,18,31,0.22)' }, ancho = 624, alinear = 'center',
     mayus = true, maxLineas = 2, palabraAcento = '', colorAcento = C.naranja,
+    fuenteAcento = null, estiloAcento = null, pesoAcento = null, escalaAcento = 1,
     banda = 'heroe', validarZona = true, altoMax = null, fsMin = 20, factorAncho = null,
   } = {}
 ) {
@@ -186,16 +207,20 @@ export function crearTexto(
     anchoTextoEst = Math.min(ancho, lineaMasLarga * fsAjustado * factorAnchoEfectivo);
   }
 
+  const familiaResuelta = fuente === 'mono' ? FUENTE_MONO : (fuente === 'titulo' || !fuente ? FUENTE : fuente);
   const cont = document.createElement('div');
   Object.assign(cont.style, {
     position: 'absolute', left: '0px', top: '0px', width: `${anchoEfectivo}px`, textAlign: alinear,
-    fontFamily: fuente === 'mono' ? FUENTE_MONO : FUENTE, fontWeight: String(peso), fontSize: `${fsAjustado}px`,
-    lineHeight: '1.08', letterSpacing: '0.01em', color: relleno, transformOrigin: '50% 50%', pointerEvents: 'none', display: 'none', userSelect: 'none',
+    fontFamily: familiaResuelta, fontWeight: String(peso), fontSize: `${fsAjustado}px`,
+    lineHeight: '1.08', letterSpacing: mayus ? '0.01em' : '-0.02em', color: relleno, transformOrigin: '50% 50%', pointerEvents: 'none', display: 'none', userSelect: 'none',
   });
   if (trazo > 0) { cont.style.webkitTextStroke = `${trazo}px ${trazoColor}`; cont.style.paintOrder = 'stroke fill'; }
-  if (sombra) cont.style.textShadow = `${sombra.dx}px ${sombra.dy}px 0 ${sombra.color}`;
+  if (sombra) {
+    const blur = Number.isFinite(sombra.blur) ? sombra.blur : 0;
+    cont.style.textShadow = `${sombra.dx}px ${sombra.dy}px ${blur}px ${sombra.color}`;
+  }
 
-  const normAcento = norm(palabraAcento);
+  const tokensAcento = String(palabraAcento || '').trim().split(/\s+/).map(norm).filter(Boolean);
   const letras = [];
   let idxGlobal = 0;
   lineas.forEach((lineaTxt, numLinea) => {
@@ -203,9 +228,19 @@ export function crearTexto(
     divLinea.style.whiteSpace = 'nowrap';
     const palabras = lineaTxt.split(' ');
     palabras.forEach((pal, pIdx) => {
-      const esAcento = normAcento && norm(pal).includes(normAcento);
+      const pNorm = norm(pal);
+      const esAcento = tokensAcento.length > 0 && tokensAcento.some((t) => pNorm === t || (t.length >= 3 && pNorm.includes(t)));
       const wrapPal = document.createElement('span');
       wrapPal.style.display = 'inline-block';
+      if (esAcento) {
+        if (fuenteAcento) wrapPal.style.fontFamily = fuenteAcento;
+        if (estiloAcento) wrapPal.style.fontStyle = estiloAcento;
+        if (pesoAcento) wrapPal.style.fontWeight = String(pesoAcento);
+        if (escalaAcento && escalaAcento !== 1) {
+          wrapPal.style.fontSize = `${Math.round(fsAjustado * escalaAcento)}px`;
+          wrapPal.style.letterSpacing = '0';
+        }
+      }
       for (const ch of pal) {
         const sp = document.createElement('span');
         sp.textContent = ch;
@@ -336,7 +371,10 @@ export function crearTitular(
   padre,
   {
     texto, palabraAcento = '', colorAcento = C.naranja, sobrio = false, efecto = 'T1',
-    t0 = 0.04, x = 360, y = 136, relleno = C.tinta, trazoColor = '#FFFFFF',
+    t0 = 0.04, x = 360, y = 136, relleno = C.tinta, trazo = 8, trazoColor = '#FFFFFF',
+    sombra = { dx: 0, dy: 5, color: 'rgba(20,18,31,0.22)' },
+    fuente = 'titulo', peso = 900, mayus = true,
+    fuenteAcento = null, estiloAcento = null, pesoAcento = null, escalaAcento = 1,
     fs = 52, maxLineas = 2, validarZona = true, ancho = 608, factorAncho = 0.74,
   } = {}
 ) {
@@ -347,7 +385,7 @@ export function crearTitular(
   );
   const factorAnchoTitular = Number.isFinite(factorAncho) && factorAncho > 0 ? factorAncho : 0.74;
   const ajuste = ajustarTextoZona({
-    texto: String(texto ?? '').toUpperCase(),
+    texto: mayus ? String(texto ?? '').toUpperCase() : String(texto ?? ''),
     fs,
     anchoMax: anchoTitularMax,
     altoMax: ZONA_SEGURA.titular.altoMax,
@@ -369,9 +407,10 @@ export function crearTitular(
     : { x, y };
 
   const txt = crearTexto(padre, {
-    texto, fs: ajuste.fs, peso: 900, relleno, trazo: 8, trazoColor,
-    sombra: { dx: 0, dy: 5, color: 'rgba(20,18,31,0.22)' },
+    texto, fs: ajuste.fs, fuente, peso, mayus, relleno, trazo, trazoColor,
+    sombra,
     ancho: anchoTitularMax, maxLineas, palabraAcento, colorAcento,
+    fuenteAcento, estiloAcento, pesoAcento, escalaAcento,
     banda: 'titular', validarZona, factorAncho: factorAnchoTitular,
   });
   return {
@@ -598,38 +637,101 @@ const COLOR_PILDORA = {
   normal: { bg: C.tinta, fg: '#FFFFFF' },
 };
 
-/** Subtítulos karaoke palabra por palabra genéricos para cualquier beat (recibe `anclasBeat = ANCLAS.beat_NN`). */
-export function crearSubtitulos(padre, anclasBeat, { colorBomba = null } = {}) {
+/**
+ * Subtítulos karaoke palabra por palabra para cualquier beat (`anclasBeat = ANCLAS.beat_NN`).
+ * Soporta `estilo`: `'clasico'` (por defecto) | `'palabra_sola'` (1 palabra a la vez, limpio) | `'cristal_editorial'` (S2) | `'dorado_limpio'` (S1) | `'espejo_serif'` (S3).
+ */
+export function crearSubtitulos(
+  padre,
+  anclasBeat,
+  {
+    colorBomba = null,
+    estilo = null,
+    fuente = null,
+    colorActivo = '#FFD166',
+    colorBase = 'rgba(241,247,255,0.84)',
+    bordeCristal = 'rgba(114,239,221,0.28)',
+    fondoCristal = 'rgba(7,18,46,0.72)',
+  } = {}
+) {
+  const estiloTema = typeof document !== 'undefined' ? document.documentElement?.dataset?.vcSubtituloEstilo : null;
+  const estiloEfectivo = estilo || estiloTema || 'clasico';
+  const esPalabraSola = estiloEfectivo === 'palabra_sola';
+  const esEditorial = estiloEfectivo !== 'clasico' && !esPalabraSola;
+  const esCristal = estiloEfectivo === 'cristal_editorial';
+  const esDoradoLimpio = estiloEfectivo === 'dorado_limpio';
+  const esEspejoSerif = estiloEfectivo === 'espejo_serif';
+
   const palabras = anclasBeat && Array.isArray(anclasBeat.palabras) ? anclasBeat.palabras : [];
   const bloques = [];
-  let actual = [], lenActual = 0;
-  const cerrar = () => {
-    if (actual.length > 0) { bloques.push({ palabras: actual, t0: actual[0].t0, t1: actual[actual.length - 1].t1 }); actual = []; lenActual = 0; }
-  };
-  for (let i = 0; i < palabras.length; i += 1) {
-    const w = palabras[i];
-    if (i > 0 && w.t0 - palabras[i - 1].t1 > 0.35) cerrar();
-    const nuevoLen = actual.length === 0 ? w.txt.length : lenActual + 1 + w.txt.length;
-    if (actual.length >= 3 || (actual.length >= 1 && nuevoLen > 16)) {
-      if (actual.length >= 2 && NO_SEPARAR.has(norm(actual[actual.length - 1].txt))) {
-        const mov = actual.pop(); cerrar(); actual.push(mov, w); lenActual = mov.txt.length + 1 + w.txt.length;
-      } else { cerrar(); actual.push(w); lenActual = w.txt.length; }
-    } else { actual.push(w); lenActual = nuevoLen; }
-    if (/[.?!:]$/.test(w.txt)) cerrar();
+  if (esPalabraSola) {
+    for (let i = 0; i < palabras.length; i += 1) {
+      const w = palabras[i];
+      bloques.push({ palabras: [w], t0: w.t0, t1: w.t1 });
+    }
+  } else {
+    let actual = [], lenActual = 0;
+    const cerrar = () => {
+      if (actual.length > 0) { bloques.push({ palabras: actual, t0: actual[0].t0, t1: actual[actual.length - 1].t1 }); actual = []; lenActual = 0; }
+    };
+    const maxCharsBloque = esEditorial ? 24 : 16;
+    const maxPalabrasBloque = esEditorial ? 4 : 3;
+    for (let i = 0; i < palabras.length; i += 1) {
+      const w = palabras[i];
+      if (i > 0 && w.t0 - palabras[i - 1].t1 > 0.35) cerrar();
+      const nuevoLen = actual.length === 0 ? w.txt.length : lenActual + 1 + w.txt.length;
+      if (actual.length >= maxPalabrasBloque || (actual.length >= 1 && nuevoLen > maxCharsBloque)) {
+        if (actual.length >= 2 && NO_SEPARAR.has(norm(actual[actual.length - 1].txt))) {
+          const mov = actual.pop(); cerrar(); actual.push(mov, w); lenActual = mov.txt.length + 1 + w.txt.length;
+        } else { cerrar(); actual.push(w); lenActual = w.txt.length; }
+      } else { actual.push(w); lenActual = nuevoLen; }
+      if (/[.?!:]$/.test(w.txt)) cerrar();
+    }
+    cerrar();
   }
-  cerrar();
 
   const raiz = document.createElement('div');
   Object.assign(raiz.style, { position: 'absolute', left: '50px', top: '872px', width: '620px', height: '88px', display: 'none', alignItems: 'center', justifyContent: 'center', pointerEvents: 'none', overflow: 'visible' });
   const pildora = document.createElement('div');
   Object.assign(pildora.style, { position: 'absolute', left: '0px', top: '5px', height: '76px', borderRadius: '22px', border: `6px solid ${C.tinta}`, background: C.tinta, boxSizing: 'border-box', filter: `drop-shadow(5px 5px 0 ${C.tinta})`, display: 'none', zIndex: '1' });
   raiz.appendChild(pildora);
+
   const fila = document.createElement('div');
-  Object.assign(fila.style, { position: 'relative', zIndex: '2', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '20px', whiteSpace: 'nowrap', fontFamily: FUENTE, fontWeight: '900', fontSize: '50px', lineHeight: '1', letterSpacing: '0.01em', color: '#FFFFFF', webkitTextStroke: `9px ${C.tinta}`, paintOrder: 'stroke fill', textShadow: `0 6px 0 ${C.tinta}` });
+  if (esPalabraSola) {
+    Object.assign(fila.style, {
+      position: 'relative', zIndex: '2', display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+      whiteSpace: 'nowrap',
+      fontFamily: fuente || "'Bricolage Grotesque', 'Plus Jakarta Sans', 'Montserrat', sans-serif",
+      fontWeight: '800', fontSize: '54px', lineHeight: '1.05',
+      letterSpacing: '0.01em', color: '#FFFFFF',
+      webkitTextStroke: '7px #080B10',
+      paintOrder: 'stroke fill',
+      textShadow: '0 6px 16px rgba(8,11,16,0.6)',
+    });
+  } else if (esEditorial) {
+    Object.assign(fila.style, {
+      position: 'relative', zIndex: '2', display: 'inline-flex', alignItems: 'baseline', justifyContent: 'center',
+      gap: '10px', whiteSpace: 'nowrap',
+      fontFamily: fuente || "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif",
+      fontWeight: '700', fontSize: esCristal ? '32px' : '35px', lineHeight: '1.15',
+      letterSpacing: '-0.015em', color: colorBase,
+      webkitTextStroke: '0px transparent',
+      textShadow: esCristal ? 'none' : '0 4px 18px rgba(3,10,34,0.75)',
+      ...(esCristal ? {
+        padding: '12px 26px',
+        borderRadius: '18px',
+        background: fondoCristal,
+        border: 'none',
+        boxShadow: '0 10px 26px rgba(3,10,34,0.38)',
+      } : {}),
+    });
+  } else {
+    Object.assign(fila.style, { position: 'relative', zIndex: '2', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '20px', whiteSpace: 'nowrap', fontFamily: fuente || FUENTE, fontWeight: '900', fontSize: '50px', lineHeight: '1', letterSpacing: '0.01em', color: '#FFFFFF', webkitTextStroke: `9px ${C.tinta}`, paintOrder: 'stroke fill', textShadow: `0 6px 0 ${C.tinta}` });
+  }
   raiz.appendChild(fila);
-  const spans = Array.from({ length: 4 }, () => {
+  const spans = Array.from({ length: 5 }, () => {
     const sp = document.createElement('span');
-    sp.style.display = 'none'; sp.style.transformOrigin = '50% 50%'; sp.style.padding = '0 6px';
+    sp.style.display = 'none'; sp.style.transformOrigin = '50% 50%'; sp.style.padding = esEditorial ? '0 2px' : '0 6px';
     fila.appendChild(sp); return sp;
   });
   padre.appendChild(raiz);
@@ -649,17 +751,70 @@ export function crearSubtitulos(padre, anclasBeat, { colorBomba = null } = {}) {
       raiz.style.display = 'flex';
       if (bIdx !== ultimoBloqueIdx) {
         ultimoBloqueIdx = bIdx;
-        const txt = bloque.palabras.map((w) => w.txt.toUpperCase()).join(' ');
-        fila.style.fontSize = `${txt.length > 13 ? Math.max(36, Math.round(50 * (13 / txt.length))) : 50}px`;
+        const txt = esEditorial
+          ? bloque.palabras.map((w) => w.txt).join(' ')
+          : bloque.palabras.map((w) => w.txt.toUpperCase()).join(' ');
+        if (esPalabraSola) {
+          const fsBase = 54;
+          fila.style.fontSize = `${txt.length > 10 ? Math.max(36, Math.round(fsBase * (10 / txt.length))) : fsBase}px`;
+        } else if (esEditorial) {
+          const fsBase = esCristal ? 32 : 35;
+          fila.style.fontSize = `${txt.length > 22 ? Math.max(24, Math.round(fsBase * (22 / txt.length))) : fsBase}px`;
+        } else {
+          fila.style.fontSize = `${txt.length > 13 ? Math.max(36, Math.round(50 * (13 / txt.length))) : 50}px`;
+        }
         for (let i = 0; i < spans.length; i += 1) {
-          if (i < bloque.palabras.length) { spans[i].textContent = bloque.palabras[i].txt.toUpperCase(); spans[i].style.display = 'inline-block'; }
-          else spans[i].style.display = 'none';
+          if (i < bloque.palabras.length) {
+            spans[i].textContent = esEditorial ? bloque.palabras[i].txt : bloque.palabras[i].txt.toUpperCase();
+            spans[i].style.display = 'inline-block';
+          } else spans[i].style.display = 'none';
         }
       }
-      const qEnt = tramo(tSeg, bloque.t0 - 0.02, bloque.t0 + 0.04, ease.back);
-      raiz.style.transform = `translateY(${mezcla(10, 0, qEnt).toFixed(2)}px) scale(${mezcla(0.85, 1, qEnt).toFixed(4)})`;
+      const qEnt = tramo(tSeg, bloque.t0 - 0.02, bloque.t0 + 0.04, esEditorial ? ease.out : ease.back);
+      raiz.style.transform = `translateY(${mezcla(esEditorial ? 6 : 8, 0, qEnt).toFixed(2)}px) scale(${mezcla(esPalabraSola ? 0.88 : (esEditorial ? 0.96 : 0.85), 1, qEnt).toFixed(4)})`;
       let pAct = 0;
       for (let i = 0; i < bloque.palabras.length; i += 1) if (tSeg >= bloque.palabras[i].t0) pAct = i;
+
+      if (esPalabraSola) {
+        pildora.style.display = 'none';
+        const w = bloque.palabras[0];
+        const sp = spans[0];
+        const clave = w?.clave || 'normal';
+        sp.style.color = clave === 'peligro'
+          ? '#FF4D5A'
+          : (clave === 'dinero' || clave === 'bomba' ? '#FFD166' : '#FFFFFF');
+        sp.style.transform = 'none';
+        return;
+      }
+
+      if (esEditorial) {
+        pildora.style.display = 'none';
+        for (let i = 0; i < bloque.palabras.length; i += 1) {
+          const w = bloque.palabras[i], sp = spans[i];
+          const activa = i === pAct && tSeg >= w.t0 - 0.02 && tSeg <= w.t1 + 0.14;
+          if (activa) {
+            sp.style.color = colorActivo;
+            sp.style.fontWeight = esEspejoSerif ? '400' : '800';
+            sp.style.fontFamily = esEspejoSerif ? "'Instrument Serif', Georgia, serif" : '';
+            sp.style.fontStyle = esEspejoSerif ? 'italic' : 'normal';
+            sp.style.fontSize = esEspejoSerif ? '1.38em' : '';
+            sp.style.borderBottom = esDoradoLimpio ? '3px solid rgba(255,209,102,0.85)' : 'none';
+            sp.style.textShadow = esCristal ? '0 0 14px rgba(255,209,102,0.28)' : '0 0 18px rgba(255,209,102,0.42)';
+            sp.style.transform = 'scale(1.03)';
+          } else {
+            sp.style.color = colorBase;
+            sp.style.fontWeight = '700';
+            sp.style.fontFamily = '';
+            sp.style.fontStyle = 'normal';
+            sp.style.fontSize = '';
+            sp.style.borderBottom = 'none';
+            sp.style.textShadow = '';
+            sp.style.transform = 'none';
+          }
+        }
+        return;
+      }
+
       const rRaiz = raiz.getBoundingClientRect();
       let pillX = 0, pillW = 0, estiloPill = COLOR_PILDORA.normal;
       for (let i = 0; i < bloque.palabras.length; i += 1) {

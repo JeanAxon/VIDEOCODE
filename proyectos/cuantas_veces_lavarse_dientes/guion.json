@@ -1,0 +1,220 @@
+{
+  "perfil": "stupy_doo",
+  "estilo": "papel2d",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": true,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1.08,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -14,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.8,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45,
+    "duckingVozDb": -13,
+    "duckingPausaDb": 3.5
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "Después de los 40",
+      "texto": "Después de los cuarenta tus dientes ya no son lo mismo. Cepillarte después de cada comida no es tan sano como crees.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.35,
+      "sfx": [
+        { "nombre": "impacto_suave", "tiempoSeg": 0.06, "volumenDb": -8 },
+        { "nombre": "escoba_barrido", "tiempoSeg": 2.95, "volumenDb": -8 },
+        { "nombre": "alerta_ping", "tiempoSeg": 5.1, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "Esmalte sin vuelta atrás",
+      "texto": "El esmalte dental no se regenera jamás. Cada capa que desgastas con los años se pierde para siempre.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        { "nombre": "banco_cc0/brillo_cristal_01", "tiempoSeg": 0.12, "volumenDb": -8 },
+        { "nombre": "hielo_crujir", "tiempoSeg": 2.35, "volumenDb": -8 },
+        { "nombre": "latido_grave", "tiempoSeg": 4.45, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "El ataque ácido",
+      "texto": "Cada vez que comes, tomas café o fruta, los ácidos ablandan esa capa externa durante treinta minutos.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        { "nombre": "banco_cc0/whoosh_aire_01", "tiempoSeg": 0.08, "volumenDb": -8 },
+        { "nombre": "burbujas_gas", "tiempoSeg": 2.15, "volumenDb": -8 },
+        { "nombre": "tictac_reloj", "tiempoSeg": 4.35, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "Efecto lija",
+      "texto": "En esa media hora tu esmalte actúa como tiza húmeda. Frotar con cerdas en ese instante no limpia; lija la superficie.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        { "nombre": "banco_cc0/pop_gota_01", "tiempoSeg": 0.15, "volumenDb": -8 },
+        { "nombre": "escoba_barrido", "tiempoSeg": 3.1, "volumenDb": -8 },
+        { "nombre": "hielo_crujir", "tiempoSeg": 4.85, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "Encías hacia atrás",
+      "texto": "Entonces, correr al cepillo después de cada comida adelgaza el diente y empuja las encías hacia atrás.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        { "nombre": "whoosh_corto", "tiempoSeg": 0.08, "volumenDb": -8 },
+        { "nombre": "succion_vacio", "tiempoSeg": 2.75, "volumenDb": -8 },
+        { "nombre": "latido_grave", "tiempoSeg": 4.6, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "Dos bandos en casa",
+      "texto": "La mayoría jura que lavarse tres veces al día es la regla perfecta. En cada casa hay dos bandos: los que corren tras comer y los de dos cepillados.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        { "nombre": "banco_cc0/pop_entrada_01", "tiempoSeg": 0.1, "volumenDb": -8 },
+        { "nombre": "banco_cc0/click_suave_01", "tiempoSeg": 3.65, "volumenDb": -8 },
+        { "nombre": "banco_cc0/impacto_madera_01", "tiempoSeg": 6.4, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "El número real",
+      "texto": "Los datos dentales no dejan dudas. Dos cepillados al día de dos minutos frenan la caries sin destruir tus encías.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        { "nombre": "sello_goma", "tiempoSeg": 0.09, "volumenDb": -8 },
+        { "nombre": "banco_cc0/ui_confirmar_01", "tiempoSeg": 2.55, "volumenDb": -8 },
+        { "nombre": "banco_cc0/tick_01", "tiempoSeg": 4.9, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "El reloj de la placa",
+      "texto": "Ahora viene la parte que casi nadie sabe. La placa bacteriana tarda entre doce y veinticuatro horas en madurar sobre el diente.",
+      "pausaPreSeg": 0.25,
+      "pausaPostSeg": 0.65,
+      "sfx": [
+        { "nombre": "banco_cc0/whoosh_aire_02", "tiempoSeg": 0.08, "volumenDb": -8 },
+        { "nombre": "tictac_reloj", "tiempoSeg": 3.4, "volumenDb": -8 },
+        { "nombre": "alerta_ping", "tiempoSeg": 5.85, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "El punto ciego 40+",
+      "texto": "Además, el cepillo nunca entra entre los dientes, donde nacen los peores problemas después de los cuarenta. Pero el hilo dental en la noche sí cambia todo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        { "nombre": "banco_cc0/whoosh_corto_01", "tiempoSeg": 0.12, "volumenDb": -8 },
+        { "nombre": "banco_cc0/brillo_cristal_01", "tiempoSeg": 5.3, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "Después del almuerzo",
+      "texto": "Después del almuerzo no corras al cepillo. Un buche de agua neutraliza el ácido, pero si insistes en lavarte espera media hora.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        { "nombre": "agua_chorro", "tiempoSeg": 1.95, "volumenDb": -8 },
+        { "nombre": "banco_cc0/tick_cuenta_01", "tiempoSeg": 5.2, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "El error de 3 segundos",
+      "texto": "Pero aquí viene el error que arruina esos dos cepillados. Hay gente que lleva años lavándose bien y destruye el efecto en tres segundos.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        { "nombre": "banco_cc0/boom_profundo_01", "tiempoSeg": 0.14, "volumenDb": -8 },
+        { "nombre": "glitch_error", "tiempoSeg": 4.9, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "El flúor al desagüe",
+      "texto": "Al enjuagarte con un vaso lleno de agua justo al terminar, tiras por el lavabo el flúor que sella tu esmalte.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        { "nombre": "agua_chorro", "tiempoSeg": 0.45, "volumenDb": -8 },
+        { "nombre": "rebote_agua", "tiempoSeg": 3.7, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "Creencia vs escudo",
+      "texto": "Todo el mundo jura que sin enjuague la boca queda sucia. Pero cuidado: el flúor necesita quedarse sobre el diente para endurecerlo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        { "nombre": "banco_cc0/pop_01", "tiempoSeg": 0.16, "volumenDb": -8 },
+        { "nombre": "banco_cc0/burbuja_02", "tiempoSeg": 4.15, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "La rutina exacta",
+      "texto": "La rutina que evita sensibilidad y cuentas enormes en el dentista es simple. Dos veces al día, cerdas suaves, hilo en la noche y escupir sin enjuagar.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        { "nombre": "banco_cc0/ui_activar_01", "tiempoSeg": 0.18, "volumenDb": -8 },
+        { "nombre": "banco_cc0/ui_confirmar_01", "tiempoSeg": 5.1, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "Salva esmalte y encías",
+      "texto": "Mándale esto a quien corre al lavabo apenas termina de comer. Ese solo cambio salva esmalte y encías durante décadas.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        { "nombre": "whoosh_entrada", "tiempoSeg": 0.1, "volumenDb": -8 },
+        { "nombre": "banco_cc0/remate_exito_01", "tiempoSeg": 4.2, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "Hábitos que cobran factura",
+      "texto": "Quien llega a los cuarenta entiende que el cuerpo cobra cada hábito mal hecho. Quédate por aquí que mañana desmontamos otro fallo diario.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        { "nombre": "banco_cc0/pop_entrada_01", "tiempoSeg": 0.2, "volumenDb": -8 },
+        { "nombre": "cierre_feliz", "tiempoSeg": 4.9, "volumenDb": -8 }
+      ]
+    }
+  ]
+}

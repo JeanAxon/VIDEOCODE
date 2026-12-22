@@ -22,12 +22,21 @@ proyectos/**/assets/mezcla.wav
 
 # === Material de referencia y videos descargados (se regeneran/re-descarga con el flujo Stupy) ===
 referencias/
+Referencias/
+libreria/audio/modelos/
 
 # === Herramientas externas clonadas (ya eliminadas del disco) ===
 herramientas_externas/
+
+# === Variables locales y secretos (nunca versionar) ===
+.env
+.env.local
 
 # === Logs y temporales ===
 *.log
 *.tmp
 .DS_Store
 Thumbs.db
+
+# === Reportes con ingresos (no publicar: el repositorio es público) ===
+Reportes de rendimiento/*.csv

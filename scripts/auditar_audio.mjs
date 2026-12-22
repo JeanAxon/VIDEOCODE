@@ -16,7 +16,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { cargarLimitesDuros } from './limites_duros.mjs';
+import { cargarLimitesDuros, resolverPerfilProyecto } from './limites_duros.mjs';
 import {
   RAIZ_REPO as RAIZ,
   leerJsonOpcional,
@@ -177,9 +177,16 @@ async function auditarSubtitulosKaraoke(carpetaProyecto, limites) {
  */
 export async function auditarAudio({ proyecto, silencioso = false, json = false } = {}) {
   if (!proyecto) throw new Error('Indica --proyecto=<id> para ejecutar auditar_audio.');
-  const limites = cargarLimitesDuros();
+  const limitesBase = cargarLimitesDuros();
   const rutas = resolverRutasProyecto(proyecto, RAIZ);
   const guion = leerJsonOpcional(rutas.archivoGuionJson);
+  const proyectoJson = leerJsonOpcional(rutas.archivoProyectoJson);
+  const { nombrePerfil, limitesEfectivos: limites } = resolverPerfilProyecto({
+    guion,
+    proyectoJson,
+    limites: limitesBase,
+    proyectoId: proyecto,
+  });
   const tiempos = leerJsonOpcional(path.join(rutas.carpetaSalida, 'audio_tiempos.json'));
 
   const rutaPro = path.join(rutas.carpetaSalida, 'mezcla_pro.wav');
@@ -192,6 +199,9 @@ export async function auditarAudio({ proyecto, silencioso = false, json = false 
   const lufsMin = limAud.lufsMin ?? -16.5;
   const lufsMax = limAud.lufsMax ?? -12.5;
   const tpMax = limAud.truePeakMaxDbfs ?? -1.0;
+  const lraMinRaw = Number(limAud.lraMin);
+  const exigirLra = Number.isFinite(lraMinRaw) && lraMinRaw > 0;
+  const lraMin = exigirLra ? lraMinRaw : null;
 
   let okLufsPico = true;
   let detalleLufsPico = 'Sin mezcla generada aún.';
@@ -201,6 +211,13 @@ export async function auditarAudio({ proyecto, silencioso = false, json = false 
     okLufsPico = lufsOk && tpOk;
     detalleLufsPico = `LUFS=${ebur.lufs} (objetivo ${lufsMin}..${lufsMax}), TruePeak=${ebur.truePeak} dBFS (máx ${tpMax} dBFS)`;
   }
+  const lraValor = ebur?.lra ?? null;
+  const okLra = !exigirLra ? true : !rutaAudioAnalizado ? false : lraValor !== null && lraValor >= lraMin;
+  const detalleLra = !exigirLra
+    ? 'Regla LRA no exigida en este perfil.'
+    : rutaAudioAnalizado
+      ? `LRA=${lraValor ?? 'N/D'} LU (objetivo >= ${lraMin} LU)`
+      : 'Sin mezcla generada aún.';
 
   // 2) WPM real + velocidadVoz aplicada (no "sin aceleración"; `atempo` está permitido en [velocidadMin..velocidadMax]).
   //    Preferir el valor realmente aplicado (audio_tiempos.velocidadVoz) sobre lo declarado en guion.json.
@@ -211,8 +228,8 @@ export async function auditarAudio({ proyecto, silencioso = false, json = false 
     : Number.isFinite(Number(velDeclarada))
       ? Number(velDeclarada)
       : (limites?.voz?.velocidadObjetivo ?? 1.0);
-  const vMin = limites?.voz?.velocidadMin ?? 0.98;
-  const vMax = limites?.voz?.velocidadMax ?? 1.12;
+  const vMin = limites?.voz?.velocidadMin ?? 1.0;
+  const vMax = limites?.voz?.velocidadMax ?? 1.06;
   const velOk = Number.isFinite(velVoz) && velVoz >= vMin && velVoz <= vMax;
 
   let palabrasTotales = 0;
@@ -221,8 +238,8 @@ export async function auditarAudio({ proyecto, silencioso = false, json = false 
   }
   const durTotal = Number(tiempos?.duracionTotalSeg || 0);
   const wpmReal = durTotal > 0 ? Number(((palabrasTotales / durTotal) * 60).toFixed(1)) : null;
-  const wpmMin = limites?.voz?.wpmMin ?? 175;
-  const wpmMax = limites?.voz?.wpmMax ?? 208;
+  const wpmMin = limites?.voz?.wpmMin ?? 150;
+  const wpmMax = limites?.voz?.wpmMax ?? 180;
   // `exigirLimitesDuracion` (reglas/limites_duros.json): si false (defecto), el guion dura lo que
   // necesite; `wpmReal` se informa pero NO bloquea. `velocidadVoz` sigue en [velocidadMin..velocidadMax].
   const exigirLimitesDuracion =
@@ -284,7 +301,7 @@ export async function auditarAudio({ proyecto, silencioso = false, json = false 
       id: 'audio_wpm_sin_aceleracion',
       ok: okWpmSinAceleracion,
       valor: { velocidadVoz: velVoz, wpm: wpmReal },
-      objetivo: `velocidadVoz en [${vMin}..${vMax}] (objetivo ${limites?.voz?.velocidadObjetivo ?? 1.1}) y WPM en [${wpmMin}..${wpmMax}]`,
+      objetivo: `velocidadVoz en [${vMin}..${vMax}] (objetivo ${limites?.voz?.velocidadObjetivo ?? 1.0}) y WPM en [${wpmMin}..${wpmMax}]`,
       mensaje: okWpmSinAceleracion
         ? `Ritmo correcto (velocidadVoz=${velVoz}, WPM=${wpmReal ?? 'N/D'}).`
         : `Fallo en ritmo/velocidad: velocidadVoz=${velVoz} (permitido ${vMin}..${vMax}), WPM=${wpmReal ?? 'N/D'} (objetivo ${wpmMin}..${wpmMax}).`,
@@ -307,6 +324,19 @@ export async function auditarAudio({ proyecto, silencioso = false, json = false 
         ? `Niveles maestros correctos: ${detalleLufsPico}.`
         : `Niveles maestros fuera de rango: ${detalleLufsPico}. Ejecuta mezcla:pro.`,
     },
+    ...(exigirLra
+      ? [
+          {
+            id: 'audio_rango_dinamico_lra',
+            ok: okLra,
+            valor: { lra: lraValor },
+            objetivo: `LRA >= ${lraMin} LU (no comprimir la mezcla a 1.4–1.9 LU)`,
+            mensaje: okLra
+              ? `Rango dinámico correcto: ${detalleLra}.`
+              : `Rango dinámico insuficiente: ${detalleLra}. Abre la mezcla (menos compresión/limitación, variar intensidad voz-música).`,
+          },
+        ]
+      : []),
     {
       id: 'audio_subtitulos_karaoke',
       ok: okKaraoke,
@@ -322,6 +352,7 @@ export async function auditarAudio({ proyecto, silencioso = false, json = false 
   const informe = {
     version: 'auditoria_audio/1',
     proyecto,
+    perfil: nombrePerfil,
     generadoEn: new Date().toISOString(),
     archivoAudioAnalizado: rutaAudioAnalizado ? rutaRelativa(rutaAudioAnalizado) : null,
     ok: okGeneral,

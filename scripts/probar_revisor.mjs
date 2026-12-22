@@ -26,6 +26,7 @@ function crearRenderizadorMock(ancho, alto, pixelesRGBA) {
 const escena = new THREE.Scene();
 const camara = new THREE.PerspectiveCamera(34, 720/1280, 0.2, 160);
 camara.position.set(0, 3, 10);
+camara.lookAt(0, 0, 0); // sin esto la cámara mira al vacío (-Z) y todo sujeto sale "recortado"
 
 // Test 1: etiquetar sólido
 console.log('Probando crearRevisor + etiquetar...');

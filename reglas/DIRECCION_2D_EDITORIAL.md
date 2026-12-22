@@ -58,13 +58,25 @@ El beat no debe dejar «colas muertas» (> 0.6 s sin acción antes de salir).
 
 - **Duraciones:** todo `.clip` interno debe tener el mismo `data-duration` que su host en `index.html` → `node scripts/sincronizar_duraciones_beats.mjs --proyecto=<id>` tras regenerar audio o índice.
 - **Zona segura:** contenido en `.zona-segura-v2` (x 44, y 196, 560×600); subtítulos en `.zona-subtitulos` (y 816–956). Libres: 196 px arriba, 304 px abajo, ≈116 px a la derecha.
-- **Tipografía (lienzo 720×1280):** principal ≥ 40 px, secundaria ≥ 26 px, etiquetas ≥ 24 px. Nada de texto pequeño con opacidad reducida.
+- **Tipografía (lienzo 720×1280):** principal ≥ 40 px, secundaria ≥ 26 px, etiquetas y datos ≥ 28 px. Nada de texto pequeño con opacidad reducida.
+- **Máximo 3 textos principales simultáneos** (titular + 1 etiqueta/dato + subtítulo). Prohibido repetir con insignias/badges/decoraciones lo que ya dice la voz; si la escena necesita más texto, se divide en otro beat.
+- **Accesibilidad (WCAG 2.2):** sin más de **3 flashes por segundo** (evitar bucles GSAP < 0.34 s), texto normal con contraste **≥ 4.5:1** y grande **≥ 3:1**, etiquetas de datos ≥ 28 px, y variante con **movimiento reducido** antes de publicar: `npm run mezcla:pro -- --proyecto=<id> --movimiento-reducido` (SFX a −6 dB) + `npm run render -- --proyecto=<id> --movimiento-reducido` (desactiva `flash`, `lineasImpacto`, `whipPan` y micro-flicker; sale `<id>_movimiento_reducido.mp4`). `"movimientoReducido": true` en `proyecto.json` activa la variante por defecto en ambos comandos.
 - **Determinismo:** prohibido `Math.random()`, `Date.now()`, `performance.now()`. Todo en función del tiempo del timeline.
 - **Registro:** cada beat termina con `window.__timelines['beat_NN'] = tl;` y usa ids con prefijo `bNN-`.
 - **Sin recursos externos:** fuentes (`utileria/fuentes/`) y GSAP (`utileria/vendor/`) locales; sin CDNs.
 - **Sin cifras inventadas** (porcentajes, contadores): quitar o rotular «EJEMPLO ILUSTRATIVO».
 - **Variedad:** no más de 2 beats seguidos con la misma estructura de componentes.
+- **Ritmo y SFX:** cortes cada **1.5–2.5 s** con variación de escena/encuadre; **≤ 1 SFX por acción física** y **20–30 SFX/min**; curva de SFX **decreciente** (inicio ≥ clímax, cierre sin relleno). Alternar al menos 3 tipos de escena/transición en el arco y no repetir la misma estructura más de 2 beats seguidos.
 - **Obsoletos:** no usar `animarVidaActiva` ni `animarSalidaLimpia`.
+
+La auditoría estática (`scripts/auditoria_diseno_2d.mjs`) añade D14 (máx. 3 textos), D15 (tarjeta + insignia + viñetas), D16 (etiquetas < 28 px), D17 (posible parpadeo > 3/s) y P03 (sin variante de movimiento reducido).
+
+**Auditorías dinámicas post-render (sobre el MP4 real, perfil estricto):** `npm run auditar:video -- --proyecto=<id>` ejecuta y guarda en `salida/<id>/`:
+- `frame_0.png` + `hoja_contacto.png/json` (`npm run hoja:contacto`): frame 0 y 15 cuadros distribuidos para revisión visual.
+- `auditoria_flashes.json` (`npm run auditar:flashes`): muestreo de luminancia a ~30 fps; falla si supera **3 flashes/s**.
+- `auditoria_similitud_visual.json` (`npm run auditar:similitud`): SSIM y pHash por beat; falla si dos beats consecutivos superan 0.92.
+- `auditoria_contraste.json` (`npm run auditar:contraste`): contraste WCAG del texto DOM/SVG (normal ≥ 4.5:1, grande ≥ 3:1; mediana por muestras y detección de halo/trazo). El texto dibujado dentro de canvas/raster queda fuera y exige revisión visual.
+Los scripts individuales de flashes, similitud y hoja de contacto aceptan `--movimiento-reducido` y/o `--video=<ruta>` para auditar la variante reducida. Umbrales en `reglas/limites_duros.json.accesibilidad`. `npm run hecho -- --proyecto=<id> --con-render` exige estos artefactos en proyectos nuevos.
 
 ---
 
@@ -125,7 +137,9 @@ Rediseña SOLO el beat <beat_NN> del proyecto <id>.
 | Flotación ±4 px en todo | Ruido sin significado | `empujeCamara` + `golpe` |
 | Cifras de adorno | Desinformación | Quitar o «EJEMPLO ILUSTRATIVO» |
 | Imagen que contradice la voz | Confusión | Verificar semántica con `guion.json` |
-| Etiquetas de 19–21 px | Ilegible en teléfono | ≥ 24 px |
+| Etiquetas de 19–21 px | Ilegible en teléfono | ≥ 28 px para etiquetas/datos |
+| Más de 3 textos principales o badge que repite la voz | Ruido visual | Titular + 1 dato + subtítulo; quitar decoración |
+| Bucle < 0.34 s o flash rápido | Riesgo de parpadeo (> 3/s) | Reducir frecuencia o eliminar flash |
 | Hook que aparece tarde | Se pierde la audiencia | Titular legible en el fotograma 0 |
 | Golpes visuales sin SFX | Se siente desfasado | `ANCLAS.sfx` |
 | Sin subtítulos | Menor retención | `UtilEditorial.subtitulos` |

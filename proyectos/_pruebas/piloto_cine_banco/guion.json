@@ -1,0 +1,15 @@
+{
+  "id": "_pruebas/piloto_cine_banco",
+  "titulo": "Piloto Cine Multi-Plano — Banco y Pelea",
+  "beats": [
+    {
+      "id": "beat_01",
+      "texto": "Debes ir al banco a reclamar tu depósito, pelearte con la persona que no lo hizo.",
+      "duracionSeg": 4.4,
+      "sfx": [
+        { "nombre": "whoosh_corto", "t": 1.15 },
+        { "nombre": "bomba_riser_hit", "t": 2.58 }
+      ]
+    }
+  ]
+}

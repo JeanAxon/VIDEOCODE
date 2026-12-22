@@ -643,7 +643,7 @@ const servidor = http.createServer(async (req, res) => {
 });
 
 const ejecutadoDirectamente =
-  process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.url);
+  process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
 
 if (ejecutadoDirectamente) {
   servidor.listen(PUERTO, '127.0.0.1', () => {

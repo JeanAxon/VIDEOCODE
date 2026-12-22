@@ -72,6 +72,22 @@ export const PRESETS_ENTORNO = {
     // Nota: el kit descartó GTAO porque manchaba alrededor de los personajes;
     // si se prueba AO, revisar ese riesgo.
   },
+  estudio_fintech: {
+    fondoHex: 0x071022,
+    luzSolIntensidad: 2.65,
+    luzSolColor: 0xf4f9ff,
+    luzHemiIntensidad: 1.35,
+    mostrarCesped: false,
+    entornoPBR: true,
+    sinContornos: true,
+    desenfoqueOptico: {
+      activo: true,
+      modoCine: true,
+      zonaNitida: 2.2,
+      rangoDesenfoque: 9.0,
+      radioMaxPx: 6.5,
+    },
+  },
 };
 
 /**
@@ -250,7 +266,8 @@ const ShaderContornos = {
 };
 
 /**
- * Shader de desenfoque óptico de profundidad de campo (Depth of Field / Bokeh determinista).
+ * Shader de desenfoque óptico de profundidad de campo (Depth of Field / Bokeh determinista
+ * en espiral de ángulo áureo de 32 muestras) + bloom selectivo, viñeta óptica y grano fílmico opcionales.
  * Mantiene el sujeto enfocado 100% nítido y desenfoca suavemente el fondo lejano y el primer plano fuera de foco.
  */
 const ShaderDesenfoqueOptico = {
@@ -266,6 +283,10 @@ const ShaderDesenfoqueOptico = {
     uZonaNitida: { value: 2.6 },
     uRangoDesenfoque: { value: 10.0 },
     uRadioMaxPx: { value: 5.5 },
+    uBloomIntensidad: { value: 0.0 },
+    uVinetaIntensidad: { value: 0.0 },
+    uGranoIntensidad: { value: 0.0 },
+    uTiempo: { value: 0.0 },
   },
   vertexShader: /* glsl */ `
     varying vec2 vUv;
@@ -286,8 +307,18 @@ const ShaderDesenfoqueOptico = {
     uniform float uZonaNitida;
     uniform float uRangoDesenfoque;
     uniform float uRadioMaxPx;
+    uniform float uBloomIntensidad;
+    uniform float uVinetaIntensidad;
+    uniform float uGranoIntensidad;
+    uniform float uTiempo;
 
     varying vec2 vUv;
+
+    float hashOptico(vec2 p) {
+      vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+      p3 += dot(p3, p3.yzx + 33.33);
+      return fract((p3.x + p3.y) * p3.z);
+    }
 
     float linealizar(float d) {
       if (uEsPerspectiva > 0.5) {
@@ -306,51 +337,83 @@ const ShaderDesenfoqueOptico = {
 
     void main() {
       vec4 centro = texture2D(tDiffuse, vUv);
-      if (uActivo < 0.5) {
+      bool sinEfectos =
+        uActivo < 0.5 &&
+        uBloomIntensidad < 0.001 &&
+        uVinetaIntensidad < 0.001 &&
+        uGranoIntensidad < 0.001;
+      if (sinEfectos) {
         gl_FragColor = centro;
         return;
       }
 
-      float dCentro = texture2D(tProfundidadCompleta, vUv).r;
-      float zCentro = dCentro >= 0.9999 ? uLejos : linealizar(dCentro);
-      float cocCentro = calcularCoc(zCentro);
+      vec3 rgb = centro.rgb;
 
-      if (cocCentro < 0.02) {
-        gl_FragColor = centro;
-        return;
+      // 1. Bokeh óptico en espiral de ángulo áureo (32 muestras deterministas)
+      if (uActivo > 0.5) {
+        float dCentro = texture2D(tProfundidadCompleta, vUv).r;
+        float zCentro = dCentro >= 0.9999 ? uLejos : linealizar(dCentro);
+        float cocCentro = calcularCoc(zCentro);
+        float radioPx = cocCentro * uRadioMaxPx;
+
+        if (radioPx > 0.35) {
+          vec3 acum = centro.rgb;
+          float pesoTotal = 1.0;
+          float giro = hashOptico(floor(gl_FragCoord.xy)) * 0.63;
+
+          for (int i = 0; i < 32; i++) {
+            float j = float(i) + 0.5;
+            float ang = j * 2.3999632 + giro;
+            float dist = radioPx * sqrt(j / 32.0);
+            vec2 uvM = clamp(vUv + (dist * vec2(cos(ang), sin(ang))) / uResolucion, vec2(0.001), vec2(0.999));
+            float dM = texture2D(tProfundidadCompleta, uvM).r;
+            float zM = dM >= 0.9999 ? uLejos : linealizar(dM);
+            // Evitar que el sujeto nítido sangre hacia el fondo desenfocado
+            float puerta = smoothstep(uDistanciaFoco - uZonaNitida * 0.6, uDistanciaFoco + uZonaNitida * 0.9, zM);
+            puerta = mix(puerta, 1.0, step(zCentro, uDistanciaFoco));
+            vec3 muestra = texture2D(tDiffuse, uvM).rgb;
+            float brilloM = max(muestra.r, max(muestra.g, muestra.b));
+            float peso = puerta * (0.925 + 0.51 * smoothstep(0.68, 1.0, brilloM));
+            acum += muestra * peso;
+            pesoTotal += peso;
+          }
+
+          rgb = mix(centro.rgb, acum / pesoTotal, smoothstep(0.35, 1.25, radioPx));
+        }
       }
 
-      // Disco Poisson de 12 muestras para bokeh óptico suave y determinista
-      vec2 poisson[12];
-      poisson[0]  = vec2(-0.326, -0.406);
-      poisson[1]  = vec2(-0.840, -0.074);
-      poisson[2]  = vec2(-0.696,  0.457);
-      poisson[3]  = vec2(-0.203,  0.621);
-      poisson[4]  = vec2( 0.962, -0.195);
-      poisson[5]  = vec2( 0.473, -0.480);
-      poisson[6]  = vec2( 0.519,  0.767);
-      poisson[7]  = vec2( 0.185, -0.893);
-      poisson[8]  = vec2( 0.507,  0.064);
-      poisson[9]  = vec2( 0.896,  0.412);
-      poisson[10] = vec2(-0.322, -0.933);
-      poisson[11] = vec2(-0.792, -0.598);
-
-      vec2 escalaUv = (cocCentro * uRadioMaxPx) / uResolucion;
-      vec3 acum = centro.rgb;
-      float pesoTotal = 1.0;
-
-      for (int i = 0; i < 12; i++) {
-        vec2 uvM = clamp(vUv + poisson[i] * escalaUv, vec2(0.001), vec2(0.999));
-        float dM = texture2D(tProfundidadCompleta, uvM).r;
-        float zM = dM >= 0.9999 ? uLejos : linealizar(dM);
-        // Evitar que el sujeto nítido sangre hacia el fondo desenfocado
-        float peso = smoothstep(uDistanciaFoco - uZonaNitida * 0.6, uDistanciaFoco + uZonaNitida * 0.9, zM);
-        peso = mix(peso, 1.0, step(zCentro, uDistanciaFoco));
-        acum += texture2D(tDiffuse, uvM).rgb * peso;
-        pesoTotal += peso;
+      // 2. Halo/bloom selectivo en altas luces (8 muestras en anillo doble)
+      if (uBloomIntensidad > 0.001) {
+        vec3 halo = vec3(0.0);
+        float escalaRes = uResolucion.y / 1080.0;
+        for (int j = 0; j < 8; j++) {
+          float ang = 6.2831853 * float(j) / 8.0;
+          vec2 dir = vec2(cos(ang), sin(ang)) * escalaRes / uResolucion;
+          vec3 m1 = texture2D(tDiffuse, clamp(vUv + dir * 6.0, vec2(0.001), vec2(0.999))).rgb;
+          vec3 m2 = texture2D(tDiffuse, clamp(vUv + dir * 18.0, vec2(0.001), vec2(0.999))).rgb;
+          float lum1 = dot(m1, vec3(0.245, 0.68, 0.075));
+          float lum2 = dot(m2, vec3(0.245, 0.68, 0.075));
+          halo += m1 * smoothstep(0.64, 1.0, lum1) * 0.075;
+          halo += m2 * smoothstep(0.68, 1.0, lum2) * 0.05;
+        }
+        float lumBase = dot(rgb, vec3(0.2126, 0.7152, 0.0722));
+        rgb += halo * uBloomIntensidad * (1.0 - smoothstep(0.45, 0.98, lumBase)) * (1.0 - rgb * 0.48);
       }
 
-      gl_FragColor = vec4(acum / pesoTotal, centro.a);
+      // 3. Viñeta óptica suave
+      if (uVinetaIntensidad > 0.001) {
+        vec2 p = vUv - 0.5;
+        float d2 = dot(p, p);
+        rgb *= (1.0 + 0.02 * uVinetaIntensidad - 0.22 * uVinetaIntensidad * d2);
+      }
+
+      // 4. Micro-grano fílmico determinista
+      if (uGranoIntensidad > 0.001) {
+        float g = hashOptico(gl_FragCoord.xy + fract(uTiempo * 9.0) * 53.0) - 0.5;
+        rgb += g * uGranoIntensidad;
+      }
+
+      gl_FragColor = vec4(clamp(rgb, 0.0, 1.0), centro.a);
     }
   `,
 };
@@ -507,8 +570,15 @@ export function crearEscenaBase(opciones = {}) {
 
   const materialNormal = new THREE.MeshNormalMaterial();
 
-  // Compositor de post-procesado
-  const compositor = new EffectComposer(renderizador);
+  // Compositor de post-procesado con MSAA 4x en WebGL 2 (evita bordes escalonados/pixelados)
+  const esWebGL2 = Boolean(renderizador.capabilities?.isWebGL2);
+  const targetCompositor = new THREE.WebGLRenderTarget(ancho, alto, {
+    samples: esWebGL2 ? 4 : 0,
+    minFilter: THREE.LinearFilter,
+    magFilter: THREE.LinearFilter,
+    format: THREE.RGBAFormat,
+  });
+  const compositor = new EffectComposer(renderizador, targetCompositor);
   compositor.setPixelRatio(1);
   compositor.setSize(ancho, alto);
 
@@ -534,15 +604,99 @@ export function crearEscenaBase(opciones = {}) {
   compositor.addPass(paseDesenfoque);
 
   let dofAutoFoco = true;
+  let configMotionBlur = { submuestras: 1, obturador: 0.54 };
+  let recursosAcumulacion = null;
+
+  function asegurarRecursosAcumulacion() {
+    if (recursosAcumulacion) return recursosAcumulacion;
+    const soportaFloat = renderizador.extensions.has('EXT_color_buffer_float');
+    const targetAcum = new THREE.WebGLRenderTarget(ancho, alto, {
+      minFilter: THREE.LinearFilter,
+      magFilter: THREE.LinearFilter,
+      format: THREE.RGBAFormat,
+      type: soportaFloat ? THREE.HalfFloatType : THREE.UnsignedByteType,
+    });
+    const camaraOrto = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    const geometriaPlano = new THREE.PlaneGeometry(2, 2);
+
+    const materialAcum = new THREE.ShaderMaterial({
+      uniforms: {
+        tEntrada: { value: null },
+        uPeso: { value: 1.0 },
+      },
+      vertexShader: /* glsl */ `
+        varying vec2 vUv;
+        void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }
+      `,
+      fragmentShader: /* glsl */ `
+        uniform sampler2D tEntrada;
+        uniform float uPeso;
+        varying vec2 vUv;
+        void main() {
+          vec4 c = texture2D(tEntrada, vUv);
+          gl_FragColor = vec4(c.rgb * uPeso, c.a * uPeso);
+        }
+      `,
+      transparent: true,
+      depthTest: false,
+      depthWrite: false,
+      blending: THREE.CustomBlending,
+      blendEquation: THREE.AddEquation,
+      blendSrc: THREE.OneFactor,
+      blendDst: THREE.OneFactor,
+    });
+    const escenaAcum = new THREE.Scene();
+    escenaAcum.add(new THREE.Mesh(geometriaPlano, materialAcum));
+
+    const materialCopia = new THREE.ShaderMaterial({
+      uniforms: { tEntrada: { value: targetAcum.texture } },
+      vertexShader: /* glsl */ `
+        varying vec2 vUv;
+        void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }
+      `,
+      fragmentShader: /* glsl */ `
+        uniform sampler2D tEntrada;
+        varying vec2 vUv;
+        void main() { gl_FragColor = vec4(clamp(texture2D(tEntrada, vUv).rgb, 0.0, 1.0), 1.0); }
+      `,
+      depthTest: false,
+      depthWrite: false,
+    });
+    const escenaCopia = new THREE.Scene();
+    escenaCopia.add(new THREE.Mesh(geometriaPlano, materialCopia));
+
+    recursosAcumulacion = { targetAcum, camaraOrto, materialAcum, escenaAcum, escenaCopia };
+    return recursosAcumulacion;
+  }
+
+  function configurarMotionBlur(cfg = {}) {
+    if (!cfg || typeof cfg !== 'object') return;
+    if (cfg.submuestras !== undefined) {
+      const n = Math.max(1, Math.min(16, Math.round(Number(cfg.submuestras) || 1)));
+      configMotionBlur.submuestras = n;
+    }
+    if (cfg.obturador !== undefined) {
+      const o = Math.max(0.05, Math.min(1.0, Number(cfg.obturador) || 0.54));
+      configMotionBlur.obturador = o;
+    }
+  }
 
   function configurarDesenfoqueOptico(cfg = {}) {
     if (!cfg) return;
+    if (cfg.modoCine) {
+      if (cfg.bloomIntensidad === undefined) paseDesenfoque.uniforms.uBloomIntensidad.value = 0.28;
+      if (cfg.vinetaIntensidad === undefined) paseDesenfoque.uniforms.uVinetaIntensidad.value = 0.75;
+      if (cfg.granoIntensidad === undefined) paseDesenfoque.uniforms.uGranoIntensidad.value = 0.011;
+    }
     if (cfg.activo !== undefined) paseDesenfoque.uniforms.uActivo.value = cfg.activo ? 1.0 : 0.0;
     if (cfg.autoFoco !== undefined) dofAutoFoco = Boolean(cfg.autoFoco);
     if (cfg.distanciaFoco !== undefined) paseDesenfoque.uniforms.uDistanciaFoco.value = cfg.distanciaFoco;
     if (cfg.zonaNitida !== undefined) paseDesenfoque.uniforms.uZonaNitida.value = cfg.zonaNitida;
     if (cfg.rangoDesenfoque !== undefined) paseDesenfoque.uniforms.uRangoDesenfoque.value = cfg.rangoDesenfoque;
     if (cfg.radioMaxPx !== undefined) paseDesenfoque.uniforms.uRadioMaxPx.value = cfg.radioMaxPx;
+    if (cfg.bloomIntensidad !== undefined) paseDesenfoque.uniforms.uBloomIntensidad.value = Math.max(0, Number(cfg.bloomIntensidad) || 0);
+    if (cfg.vinetaIntensidad !== undefined) paseDesenfoque.uniforms.uVinetaIntensidad.value = Math.max(0, Number(cfg.vinetaIntensidad) || 0);
+    if (cfg.granoIntensidad !== undefined) paseDesenfoque.uniforms.uGranoIntensidad.value = Math.max(0, Number(cfg.granoIntensidad) || 0);
   }
 
   if (desenfoqueOptico) {
@@ -623,11 +777,64 @@ export function crearEscenaBase(opciones = {}) {
     callbackActualizar = fnActualizar;
 
     window.irAFrame = (frame, fps = 30) => {
-      const t = frame / fps;
-      if (callbackActualizar) {
-        callbackActualizar(t, frame, fps);
+      const cfgGlobal =
+        typeof window !== 'undefined' && window.__VIDEOCODE_MOTION_BLUR__
+          ? window.__VIDEOCODE_MOTION_BLUR__
+          : null;
+      const submuestras = Math.max(
+        1,
+        Math.min(16, Math.round(Number(cfgGlobal?.submuestras ?? configMotionBlur.submuestras) || 1))
+      );
+      const obturador = Math.max(
+        0.05,
+        Math.min(1.0, Number(cfgGlobal?.obturador ?? configMotionBlur.obturador) || 0.54)
+      );
+
+      if (submuestras <= 1) {
+        const t = frame / fps;
+        paseDesenfoque.uniforms.uTiempo.value = t;
+        if (callbackActualizar) {
+          callbackActualizar(t, frame, fps);
+        }
+        renderizar();
+        return;
       }
-      renderizar();
+
+      // Acumulación temporal determinista (Motion Blur real por ángulo de obturador)
+      const rec = asegurarRecursosAcumulacion();
+      const autoClearPrev = renderizador.autoClear;
+      const compositorToScreenPrev = compositor.renderToScreen;
+      compositor.renderToScreen = false;
+      rec.materialAcum.uniforms.uPeso.value = 1.0 / submuestras;
+
+      try {
+        for (let k = 0; k < submuestras; k++) {
+          const desplazamiento = ((k + 0.5) / submuestras - 0.5) * obturador;
+          const frameSub = Math.max(0, frame + desplazamiento);
+          const tSub = frameSub / fps;
+          paseDesenfoque.uniforms.uTiempo.value = tSub;
+          if (callbackActualizar) {
+            callbackActualizar(tSub, frameSub, fps);
+          }
+          renderizar();
+
+          rec.materialAcum.uniforms.tEntrada.value = compositor.readBuffer.texture;
+          renderizador.setRenderTarget(rec.targetAcum);
+          renderizador.autoClear = false;
+          if (k === 0) {
+            renderizador.setClearColor(0x000000, 0);
+            renderizador.clear(true, false, false);
+          }
+          renderizador.render(rec.escenaAcum, rec.camaraOrto);
+        }
+
+        renderizador.setRenderTarget(null);
+        renderizador.clear(true, false, false);
+        renderizador.render(rec.escenaCopia, rec.camaraOrto);
+      } finally {
+        compositor.renderToScreen = compositorToScreenPrev;
+        renderizador.autoClear = autoClearPrev;
+      }
     };
 
     if (diferirListo) {
@@ -640,9 +847,63 @@ export function crearEscenaBase(opciones = {}) {
     window.__VIDEOCODE_LISTO__ = true;
   }
 
+  let envMapPBRCache = null;
+
+  /**
+   * Genera un mapa de entorno PBR procedural de estudio (softbox superior + paneles cian/coral)
+   * mediante `THREE.PMREMGenerator` (0 archivos HDR externos, 0 ms por frame).
+   * Hace que metales y vidrio (`MeshStandardMaterial` / `MeshPhysicalMaterial`) tengan reflejos realistas.
+   */
+  function configurarEntornoPBR(activo = true, opciones = {}) {
+    if (!activo) {
+      escena.environment = null;
+      return;
+    }
+    if (!envMapPBRCache) {
+      const {
+        colorTecho = 0xffffff,
+        colorIzq = 0x5ce1ff,
+        colorDer = 0xff7b54,
+        colorFondo = 0x09142b,
+      } = opciones || {};
+      const pmrem = new THREE.PMREMGenerator(renderizador);
+      pmrem.compileEquirectangularShader();
+      const sala = new THREE.Scene();
+      sala.background = new THREE.Color(colorFondo);
+
+      const panel = (color, intensidad, w, h, x, y, z, rx = 0, ry = 0) => {
+        const colHdr = new THREE.Color(color).multiplyScalar(intensidad);
+        const m = new THREE.Mesh(
+          new THREE.PlaneGeometry(w, h),
+          new THREE.MeshBasicMaterial({ color: colHdr, side: THREE.DoubleSide, toneMapped: false })
+        );
+        m.position.set(x, y, z);
+        m.rotation.set(rx, ry, 0);
+        sala.add(m);
+      };
+      // Softbox cenital HDR principal (reflejo amplio y sedoso estilo estudio comercial)
+      panel(colorTecho, 3.6, 18, 18, 0, 7.8, 0, Math.PI / 2, 0);
+      // Softbox frontal amplio inclinado (brillo suave sin punto quemado)
+      panel(0xf4f9ff, 2.8, 18, 8.0, -1.0, 3.5, 9.0, 0.25, Math.PI - 0.15);
+      // Paneles laterales frío (cian) y cálido (coral) para recortes vivos en cantos metálicos
+      panel(colorIzq, 3.2, 14, 9, -8.5, 2, 3.0, 0, Math.PI / 2);
+      panel(colorDer, 2.8, 12, 8, 8.5, 1.5, 1.5, 0, -Math.PI / 2);
+      // Relleno frontal inferior suave
+      panel(0x7dd3fc, 1.5, 14, 5, 0, -4.5, 8.0, -0.35, Math.PI);
+
+      const rt = pmrem.fromScene(sala, 0.04);
+      envMapPBRCache = rt.texture;
+      pmrem.dispose();
+    }
+    escena.environment = envMapPBRCache;
+    if (opciones?.intensidad !== undefined && 'environmentIntensity' in escena) {
+      escena.environmentIntensity = Math.max(0, Number(opciones.intensidad) || 1);
+    }
+  }
+
   /**
    * Configura fondo, iluminación y visibilidad del césped desde cualquier beat.
-   * Acepta el nombre de un preset ("exterior_sol", "tormenta", "estudio_claro", "estudio_oscuro")
+   * Acepta el nombre de un preset ("exterior_sol", "tormenta", "estudio_claro", "estudio_oscuro", "estudio_fintech")
    * o un objeto de configuración parcial (con `preset` opcional como base).
    */
   function configurarEntorno(config = {}) {
@@ -679,6 +940,12 @@ export function crearEscenaBase(opciones = {}) {
         escena.fog = new THREE.Fog(colorNiebla, cfg.niebla.cerca ?? 14, cfg.niebla.lejos ?? 42);
       }
     }
+    if (cfg.entornoPBR !== undefined) {
+      configurarEntornoPBR(Boolean(cfg.entornoPBR), typeof cfg.entornoPBR === 'object' ? cfg.entornoPBR : {});
+    }
+    if (cfg.sinContornos !== undefined) {
+      paseContornos.enabled = !cfg.sinContornos;
+    }
     if (cfg.desenfoqueOptico !== undefined) {
       configurarDesenfoqueOptico(cfg.desenfoqueOptico);
     }
@@ -697,7 +964,9 @@ export function crearEscenaBase(opciones = {}) {
     ancho,
     alto,
     configurarEntorno,
+    configurarEntornoPBR,
     configurarDesenfoqueOptico,
+    configurarMotionBlur,
     crearPlanoCorte,
     renderizar,
     registrarBucle,

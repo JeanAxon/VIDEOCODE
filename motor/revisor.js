@@ -421,3 +421,168 @@ export function crearRevisor(escena, camara, renderizador, opciones = {}) {
 
   return { revisarFotograma, revisarEtiquetados, etiquetar };
 }
+
+/**
+ * Monta un panel flotante de calibración óptica en vivo (DoF, Bloom, Viñeta, Grano, PBR, Contornos)
+ * con exportación directa a JSON para pegar en `configurarEntorno(...)`.
+ * Por defecto solo se activa en navegador interactivo cuando la URL incluye `?controles=1`
+ * o se pasa `{ forzar: true }`; nunca interfiere con renders headless de Playwright.
+ *
+ * @param {object} base Instancia devuelta por `crearEscenaBase(...)`.
+ * @param {{ forzar?: boolean }} [opciones={}]
+ * @returns {{ elemento: HTMLElement|null, exportarJson: () => object, destruir: () => void }}
+ */
+export function montarPanelOpticaEnVivo(base, opciones = {}) {
+  const { forzar = false } = opciones || {};
+  const enNavegador = typeof window !== 'undefined' && typeof document !== 'undefined';
+  const activoPorUrl = enNavegador && /[?&]controles=1\b/.test(window.location?.search || '');
+  if (!enNavegador || !base || (!forzar && !activoPorUrl)) {
+    return { elemento: null, exportarJson: () => ({}), destruir: () => {} };
+  }
+
+  const uDof = base.paseDesenfoque?.uniforms;
+  const estado = {
+    dofActivo: (uDof?.uActivo?.value ?? 0) > 0.5,
+    radioMaxPx: uDof?.uRadioMaxPx?.value ?? 5.5,
+    bloomIntensidad: uDof?.uBloomIntensidad?.value ?? 0,
+    vinetaIntensidad: uDof?.uVinetaIntensidad?.value ?? 0,
+    granoIntensidad: uDof?.uGranoIntensidad?.value ?? 0,
+    entornoPBR: Boolean(base.escena?.environment),
+    sinContornos: base.paseContornos ? !base.paseContornos.enabled : false,
+  };
+
+  function aplicar() {
+    base.configurarDesenfoqueOptico?.({
+      activo: estado.dofActivo,
+      radioMaxPx: estado.radioMaxPx,
+      bloomIntensidad: estado.bloomIntensidad,
+      vinetaIntensidad: estado.vinetaIntensidad,
+      granoIntensidad: estado.granoIntensidad,
+    });
+    base.configurarEntornoPBR?.(estado.entornoPBR);
+    if (base.paseContornos) base.paseContornos.enabled = !estado.sinContornos;
+    base.renderizar?.();
+  }
+
+  function exportarJson() {
+    return {
+      entornoPBR: estado.entornoPBR,
+      sinContornos: estado.sinContornos,
+      desenfoqueOptico: {
+        activo: estado.dofActivo,
+        radioMaxPx: Number(estado.radioMaxPx.toFixed(2)),
+        bloomIntensidad: Number(estado.bloomIntensidad.toFixed(3)),
+        vinetaIntensidad: Number(estado.vinetaIntensidad.toFixed(3)),
+        granoIntensidad: Number(estado.granoIntensidad.toFixed(4)),
+      },
+    };
+  }
+
+  const panel = document.createElement('aside');
+  panel.id = 'vc-panel-optica-vivo';
+  Object.assign(panel.style, {
+    position: 'fixed',
+    top: '12px',
+    right: '12px',
+    zIndex: '9999',
+    width: '236px',
+    padding: '12px',
+    borderRadius: '14px',
+    background: 'rgba(9, 18, 38, 0.88)',
+    backdropFilter: 'blur(12px)',
+    border: '1px solid rgba(255,255,255,0.22)',
+    color: '#F8FAFC',
+    fontFamily: "'Inter', system-ui, sans-serif",
+    fontSize: '12px',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '8px',
+    boxShadow: '0 12px 30px rgba(0,0,0,0.45)',
+  });
+
+  const titulo = document.createElement('div');
+  titulo.textContent = 'Óptica VIDEOCODE (en vivo)';
+  titulo.style.fontWeight = '700';
+  titulo.style.color = '#4FD1FF';
+  panel.appendChild(titulo);
+
+  const agregarCheck = (etiqueta, clave) => {
+    const lab = document.createElement('label');
+    lab.style.display = 'flex';
+    lab.style.justifyContent = 'space-between';
+    lab.style.alignItems = 'center';
+    const inp = document.createElement('input');
+    inp.type = 'checkbox';
+    inp.checked = Boolean(estado[clave]);
+    inp.onchange = () => {
+      estado[clave] = inp.checked;
+      aplicar();
+    };
+    lab.append(etiqueta, inp);
+    panel.appendChild(lab);
+  };
+
+  const agregarSlider = (etiqueta, clave, min, max, step) => {
+    const wrap = document.createElement('div');
+    const cab = document.createElement('div');
+    cab.style.display = 'flex';
+    cab.style.justifyContent = 'space-between';
+    const valSpan = document.createElement('span');
+    valSpan.textContent = String(Number(estado[clave]).toFixed(step < 0.01 ? 3 : 2));
+    cab.append(etiqueta, valSpan);
+    const inp = document.createElement('input');
+    inp.type = 'range';
+    inp.min = String(min);
+    inp.max = String(max);
+    inp.step = String(step);
+    inp.value = String(estado[clave]);
+    inp.style.width = '100%';
+    inp.oninput = () => {
+      estado[clave] = Number(inp.value);
+      valSpan.textContent = String(estado[clave].toFixed(step < 0.01 ? 3 : 2));
+      aplicar();
+    };
+    wrap.append(cab, inp);
+    panel.appendChild(wrap);
+  };
+
+  agregarCheck('DoF 32 muestras', 'dofActivo');
+  agregarCheck('Reflejos PBR estudio', 'entornoPBR');
+  agregarCheck('Sin contornos ink', 'sinContornos');
+  agregarSlider('Radio Bokeh (px)', 'radioMaxPx', 0, 14, 0.25);
+  agregarSlider('Bloom altas luces', 'bloomIntensidad', 0, 1, 0.02);
+  agregarSlider('Viñeta óptica', 'vinetaIntensidad', 0, 1.4, 0.05);
+  agregarSlider('Grano fílmico', 'granoIntensidad', 0, 0.04, 0.002);
+
+  const btn = document.createElement('button');
+  btn.textContent = 'Copiar JSON de óptica';
+  Object.assign(btn.style, {
+    marginTop: '4px',
+    padding: '7px 10px',
+    borderRadius: '8px',
+    border: 'none',
+    background: '#2563EB',
+    color: '#FFFFFF',
+    fontWeight: '700',
+    cursor: 'pointer',
+  });
+  btn.onclick = () => {
+    const texto = JSON.stringify(exportarJson(), null, 2);
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(texto).catch(() => {});
+    }
+    console.log('[VIDEOCODE][optica_json]\n' + texto);
+    btn.textContent = 'Copiado ✓';
+    setTimeout(() => {
+      btn.textContent = 'Copiar JSON de óptica';
+    }, 1200);
+  };
+  panel.appendChild(btn);
+
+  document.body.appendChild(panel);
+  return {
+    elemento: panel,
+    exportarJson,
+    destruir: () => panel.remove(),
+  };
+}

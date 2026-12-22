@@ -35,6 +35,10 @@ export const REGLAS_CALIFICACION = new Set([
   'cierre_ritual',
   'formula_curva_sfx_crescendo',
   'formula_estructura_gancho',
+  'formula_retencion_sin_jerga_inicio',
+  'formula_retencion_reenganches_arco',
+  'formula_engagement_disparador_comentarios',
+  'formula_engagement_cierre_compartible',
 ]);
 
 const PREFIJOS_CALIFICACION = ['formula_', 'calificacion_'];
@@ -68,21 +72,22 @@ export function motorCalificador(reglas, pesos = {}) {
   const lista = Array.isArray(reglas) ? reglas : [];
   const porRegla = lista.map((r) => {
     const id = String(r?.id_regla || r?.id || '');
-    const calificacion = calificarRegla(r);
-    const peso = Number.isFinite(Number(pesos[id])) ? Number(pesos[id]) : 1;
+    const esOmitida = String(r?.estado || '').toLowerCase() === 'omitida';
+    const calificacion = esOmitida ? null : calificarRegla(r);
+    const peso = esOmitida ? 0 : (Number.isFinite(Number(pesos[id])) ? Number(pesos[id]) : 1);
     return {
       id_regla: id,
       calificacion,
       peso,
-      es_calificacion: esCalificacion(id) || r?.es_puerta === false,
-      es_puerta: r?.es_puerta === true,
+      es_calificacion: !esOmitida && (esCalificacion(id) || r?.es_puerta === false),
+      es_puerta: !esOmitida && r?.es_puerta === true,
       estado_original: r?.estado ?? null,
     };
   });
 
   const totalPeso = porRegla.reduce((a, r) => a + r.peso, 0);
   const global = totalPeso > 0
-    ? Number((porRegla.reduce((a, r) => a + r.calificacion * r.peso, 0) / totalPeso).toFixed(2))
+    ? Number((porRegla.reduce((a, r) => a + (Number(r.calificacion) || 0) * r.peso, 0) / totalPeso).toFixed(2))
     : 100;
 
   const puertas = porRegla.filter((r) => r.es_puerta);

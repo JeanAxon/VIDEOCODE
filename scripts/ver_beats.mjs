@@ -14,6 +14,8 @@ import { chromium } from 'playwright-core';
 import { resolverRutasProyecto, RAIZ_REPO } from './nucleo_proyectos.mjs';
 import { sincronizarEstadoPlanSilencioso } from './estado_plan.mjs';
 import { cargarLimitesDuros, calcularHashUtileria } from './limites_duros.mjs';
+import { detectarModoDeclarativo, leerEscenasProyecto } from './nucleo_proyectos.mjs';
+import { calcularHashBeatDeclarativo } from './esquema_escenas.mjs';
 import { resolverPythonTts } from './util_python.mjs';
 
 const LIMITE_TITULAR_ANCHO = 620;
@@ -880,9 +882,30 @@ function guardarManifiestoEvidencia({ proyecto, dirProyecto, dirSalida, beatNums
   const clave = `${inicio}-${fin}`;
   const hGrupo = crypto.createHash('sha1');
   const hashesPorBeat = {};
+  const esDeclarativo = detectarModoDeclarativo(dirProyecto);
+  const escenas = esDeclarativo ? leerEscenasProyecto(dirProyecto) : null;
+
   for (const n of beatNums) {
     const id = `beat_${String(n).padStart(2, '0')}`;
     const rutaBeat = path.join(dirProyecto, 'beats', `${id}.js`);
+
+    if (esDeclarativo && escenas && Array.isArray(escenas.beats)) {
+      const nodoBeat = escenas.beats.find((b) => b && b.id === id);
+      if (nodoBeat) {
+        let hashBeat = calcularHashBeatDeclarativo(escenas, id);
+        if (nodoBeat.plantilla === 'custom' && fs.existsSync(rutaBeat)) {
+          const txtCustom = fs.readFileSync(rutaBeat, 'utf8');
+          hashBeat = crypto.createHash('sha256').update(`${hashBeat}|${txtCustom}`).digest('hex');
+        }
+        hGrupo.update(`${n}:${hashBeat}`);
+        hashesPorBeat[id] = hashBeat.slice(0, 12);
+      } else {
+        hGrupo.update(`${n}:FALTA`);
+        hashesPorBeat[id] = 'FALTA';
+      }
+      continue;
+    }
+
     if (fs.existsSync(rutaBeat)) {
       const txt = fs.readFileSync(rutaBeat, 'utf8');
       hGrupo.update(`${n}:${txt}`);
@@ -923,7 +946,7 @@ function guardarManifiestoEvidencia({ proyecto, dirProyecto, dirSalida, beatNums
   return rutaMeta;
 }
 
-function resolverConfigBombaBeat({ rutaBeatJs, idBeat, anclaBeat, tiemposSfx }) {
+function resolverConfigBombaBeat({ rutaBeatJs, idBeat, anclaBeat, tiemposSfx, beatDecl = null }) {
   const txtRaw = fs.existsSync(rutaBeatJs) ? fs.readFileSync(rutaBeatJs, 'utf8') : '';
   const txt = txtRaw
     .replace(/\/\*[\s\S]*?\*\//g, '')
@@ -971,6 +994,27 @@ function resolverConfigBombaBeat({ rutaBeatJs, idBeat, anclaBeat, tiemposSfx }) 
   if (tBomba === null && Number.isFinite(Number(anclaBeat?.tBomba))) {
     tBomba = Number(anclaBeat.tBomba);
   }
+  // Proyectos declarativos (`escenas/1`, sin `beats/*.js`): la bomba se dispara en una
+  // palabra (o fracción) declarada en `escenas.json`; resolverla con las anclas reales
+  // evita evaluar la visibilidad en un tBomba inventado (0.4 × duración).
+  const bombaDecl = beatDecl && typeof beatDecl.bomba === 'object' && beatDecl.bomba ? beatDecl.bomba : null;
+  if (tBomba === null && bombaDecl && bombaDecl.dispararEn) {
+    const ev = bombaDecl.dispararEn;
+    const desfase = Number.isFinite(Number(ev.desfase)) ? Number(ev.desfase) : 0;
+    const durBeat = Number(anclaBeat?.duracion ?? 0);
+    if (typeof ev.palabra === 'string' && ev.palabra.trim()) {
+      const normPal = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9ñ]/g, '');
+      const objetivo = normPal(ev.palabra);
+      const coincidencias = (anclaBeat?.palabras || []).filter((w) => w && normPal(w.txt) === objetivo);
+      const occRaw = Number(ev.ocurrencia);
+      const idxOcc = Number.isFinite(occRaw) && occRaw >= 1 ? Math.floor(occRaw - 1) : 0;
+      const w = coincidencias[idxOcc] || coincidencias[0];
+      if (w && Number.isFinite(Number(w.t0))) tBomba = Math.max(0, Number(w.t0) + desfase);
+    }
+    if (tBomba === null && Number.isFinite(Number(ev.fraccion)) && durBeat > 0) {
+      tBomba = Math.max(0, durBeat * Number(ev.fraccion) + desfase);
+    }
+  }
   if (tBomba === null) {
     tBomba = buscarSfx('bomba_riser_hit');
   }
@@ -988,7 +1032,13 @@ function resolverConfigBombaBeat({ rutaBeatJs, idBeat, anclaBeat, tiemposSfx }) 
 export async function verBeats({ proyecto, beatsSpec = null, soloAnalizar = false }) {
   if (!proyecto) throw new Error('Indica --proyecto=<id>');
   const rutas = resolverRutasProyecto(proyecto, RAIZ_REPO);
-  const tiempos = JSON.parse(fs.readFileSync(path.join(rutas.carpetaSalida, 'audio_tiempos.json'), 'utf8'));
+  const rutaTiempos = path.join(rutas.carpetaSalida, 'audio_tiempos.json');
+  if (!fs.existsSync(rutaTiempos)) {
+    throw new Error(
+      `Falta ${rutaTiempos}. ver:beats necesita la Estación 2 (vc-audio) antes de renderizar: corre primero \`npm run audio -- --proyecto=${proyecto}\`.`
+    );
+  }
+  const tiempos = JSON.parse(fs.readFileSync(rutaTiempos, 'utf8'));
   const proyectoJson = leerJsonSeguro(path.join(rutas.carpetaProyecto, 'proyecto.json'));
   const guionJson = leerJsonSeguro(path.join(rutas.carpetaProyecto, 'guion.json'));
   const modoProyecto = String(proyectoJson?.modo || guionJson?.estilo || '').toLowerCase();
@@ -1016,6 +1066,7 @@ export async function verBeats({ proyecto, beatsSpec = null, soloAnalizar = fals
       ANCLAS = null;
     }
   }
+  const escenasDecl = detectarModoDeclarativo(rutas.carpetaProyecto) ? leerEscenasProyecto(rutas.carpetaProyecto) : null;
 
   let outPng = path.join(rutas.carpetaSalida, 'ver_beats.png');
   const errores = [];
@@ -1146,6 +1197,7 @@ export async function verBeats({ proyecto, beatsSpec = null, soloAnalizar = fals
         idBeat: id,
         anclaBeat,
         tiemposSfx: tiempos.sfx,
+        beatDecl: escenasDecl?.beats?.find((x) => x && x.id === id) || null,
       });
       const bombaHabilitada =
         !cfgBomba.deshabilitadaExplicita &&

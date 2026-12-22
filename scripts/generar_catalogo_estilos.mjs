@@ -57,6 +57,7 @@ export default function generarCatalogoEstilos() {
   lineas.push('| **2D editorial** | 2D | `reglas/DIRECCION_2D_EDITORIAL.md` | Videos cívicos, informativos, con personajes planos y metáforas visuales. |');
   lineas.push('| **Papel 2D Cinético de estudio** | 2D capas | `reglas/ESTUDIO_PAPEL2D.md` | Shorts verticales rápidos, subtítulos karaoke, ritmo cinético. |');
   lineas.push('| **Híbrido 2D + 3D** | Híbrido | `reglas/API_LIBRERIA.md` (§4, §5) | Escenas 3D de fondo con HUD, etiquetas, comparativas y barras de progreso 2D al frente. |');
+  lineas.push('| **Fintech Vidrio Líquido (`fintech_vidrio`)** | 3D / Híbrido / Papel 2D | `motor/temas.js` + `libreria/estudioFintech.js` | Comerciales tech/banca, tarjetas metálicas 3D, apps en celular con Liquid Glass, DoF cine y motion blur. |');
   lineas.push('');
   lineas.push('> **Cómo pedirlo:** declara el estilo explícitamente en `guion.json` o al agente. El motor valida que el beat use las librerías y reglas correspondientes.');
   lineas.push('');
@@ -239,6 +240,7 @@ export default function generarCatalogoEstilos() {
     lineas.push('| `maqueta_diorama` | Dioramas 3D tipo maqueta. |');
     lineas.push('| `blueprint_luminoso` | Estilo plano técnico/luminoso. |');
     lineas.push('| `clay_mate` | Estilo arcilla mate. |');
+    lineas.push('| `estudio_fintech` | Estudio oscuro comercial con DoF 32 muestras, bloom selectivo y grano cine. |');
   }
   lineas.push('');
   lineas.push('También acepta configuración personalizada: { fondoHex, luzSolIntensidad, luzSolColor, luzHemiIntensidad, mostrarCesped }.');
@@ -256,6 +258,8 @@ export default function generarCatalogoEstilos() {
   lineas.push('| Objeto 3D con texturas realistas (madera, metal, tejido) | 3D toon + mundo vivo | `reglas/ESTILO.md` §7 |');
   lineas.push('| Cámara que orbita o hace dolly alrededor de un sujeto | 3D toon | `reglas/ESTILO.md` §5 |');
   lineas.push('| Transiciones cinéticas entre beats 2D | Papel 2D Cinético | `reglas/ESTUDIO_PAPEL2D.md` |');
+  lineas.push('| Apps bancarias, tarjetas 3D, notificaciones Liquid Glass y óptica cine | Fintech Vidrio Líquido (`tema: "fintech_vidrio"`, `postProceso: "optica_cine"`) | `libreria/estudioFintech.js` + `libreria/vidrioLiquido.js` |');
+  lineas.push('| Enjambres físicos, desintegración en fragmentos 3D, estelas luminosas, splines C2 y match-cuts | VFX y Movimiento Cinematográfico | `libreria/vfxMovimiento.js` + `motor/camaraPlanos.js` |');
   lineas.push('');
 
   // ---------- 8. Cómo añadir un nuevo estilo ----------

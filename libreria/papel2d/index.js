@@ -13,3 +13,15 @@ export {
   crearFondoPinturaFluida,
   crearPlanoSecuencia2D,
 } from './planoSecuencia2d.js';
+export * from './catalogoFabrica.js';
+export * from './svgPapel.js';
+export * from './fondos2d.js';
+export * from './acabado2d.js';
+export * from './acting2d.js';
+export * from './vfx2d.js';
+export * from './escenariosCine.js';
+export * from './propsEstudio.js';
+export * from './propsFabrica.js';
+export * from './plantillas/registro.js';
+export { construirBeatsDeclarativos } from './fabrica.js';
+export * from './cine.js';

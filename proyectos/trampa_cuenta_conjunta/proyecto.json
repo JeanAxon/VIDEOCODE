@@ -1,0 +1,36 @@
+{
+  "id": "trampa_cuenta_conjunta",
+  "titulo": "Si abriste una cuenta de banco compartida con tu pareja o hijo, ten cuidado",
+  "descripcion": "Short vertical (720x1280, 30 fps) de 20 beats en Papel 2D Cinético (@libreria/papel2d), perfil stupy_doo. Historia en primera persona + 4 mecanismos bancarios reales + regla 90/10. Informativo, no es asesoría legal.",
+  "modo": "papel2d",
+  "perfil": "stupy_doo",
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "duracionSeg": 156,
+  "estado": "activo",
+  "beats": [
+    { "id": "beat_01", "archivo": "beats/beat_01.js", "duracionSeg": 6.0, "titulo": "CUENTA COMPARTIDA" },
+    { "id": "beat_02", "archivo": "beats/beat_02.js", "duracionSeg": 8.0, "titulo": "SALDO EN CERO" },
+    { "id": "beat_03", "archivo": "beats/beat_03.js", "duracionSeg": 8.0, "titulo": "EL CHOQUE AJENO" },
+    { "id": "beat_04", "archivo": "beats/beat_04.js", "duracionSeg": 8.0, "titulo": "EL GERENTE VOLTEÓ" },
+    { "id": "beat_05", "archivo": "beats/beat_05.js", "duracionSeg": 8.0, "titulo": "ESA SOLA CASILLA" },
+    { "id": "beat_06", "archivo": "beats/beat_06.js", "duracionSeg": 7.8, "titulo": "SOLO PERMISO" },
+    { "id": "beat_07", "archivo": "beats/beat_07.js", "duracionSeg": 8.2, "titulo": "EL PERMISO MUERE" },
+    { "id": "beat_08", "archivo": "beats/beat_08.js", "duracionSeg": 8.0, "titulo": "LETRA Y: DOS FIRMAS" },
+    { "id": "beat_09", "archivo": "beats/beat_09.js", "duracionSeg": 8.0, "titulo": "BLOQUEO TOTAL" },
+    { "id": "beat_10", "archivo": "beats/beat_10.js", "duracionSeg": 8.0, "titulo": "LETRA O: SACA SOLO" },
+    { "id": "beat_11", "archivo": "beats/beat_11.js", "duracionSeg": 8.0, "titulo": "PARTE DE LA HERENCIA" },
+    { "id": "beat_12", "archivo": "beats/beat_12.js", "duracionSeg": 8.2, "titulo": "FAMILIAS ROTAS" },
+    { "id": "beat_13", "archivo": "beats/beat_13.js", "duracionSeg": 8.0, "titulo": "EMBARGO EN VIDA" },
+    { "id": "beat_14", "archivo": "beats/beat_14.js", "duracionSeg": 8.0, "titulo": "DEUDAS QUE NO SON TUYAS" },
+    { "id": "beat_15", "archivo": "beats/beat_15.js", "duracionSeg": 8.0, "titulo": "PROBAR TU PROPIA PLATA" },
+    { "id": "beat_16", "archivo": "beats/beat_16.js", "duracionSeg": 8.0, "titulo": "BENEFICIARIO DIRECTO" },
+    { "id": "beat_17", "archivo": "beats/beat_17.js", "duracionSeg": 8.0, "titulo": "REGLA 90 / 10" },
+    { "id": "beat_18", "archivo": "beats/beat_18.js", "duracionSeg": 7.8, "titulo": "HOJA DE FIRMAS" },
+    { "id": "beat_19", "archivo": "beats/beat_19.js", "duracionSeg": 7.0, "titulo": "ENVÍALO HOY" },
+    { "id": "beat_20", "archivo": "beats/beat_20.js", "duracionSeg": 7.0, "titulo": "BLINDA TUS AHORROS" }
+  ]
+}

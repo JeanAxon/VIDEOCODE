@@ -1,0 +1,380 @@
+{
+  "perfil": "stupy_doo",
+  "estilo": "papel2d",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1.1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45,
+    "duckingVozDb": -10,
+    "duckingPausaDb": 1.5
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "El bucle del rollo",
+      "texto": "Si el papel higiénico sigue saliendo sucio pero tú ya pasaste medio rollo entonces escucha esto.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/papel_01",
+          "tiempoSeg": 0.08,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "barrido_papel",
+          "tiempoSeg": 2.1,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "impacto_suave",
+          "tiempoSeg": 4,
+          "volumenDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "No te limpias mal",
+      "texto": "No es que te limpies mal ni que tengas prisa. El papel seco simplemente no está quitando nada.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        {
+          "nombre": "whoosh_corto",
+          "tiempoSeg": 0.08,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "escoba_barrido",
+          "tiempoSeg": 2.2,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "banco_cc0/papel_01",
+          "tiempoSeg": 4.1,
+          "volumenDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "La piel tiene pliegues",
+      "texto": "Allá abajo la piel no es lisa como una mesa. Está llena de pliegues como una bolsa fruncida.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_aire_01",
+          "tiempoSeg": 0.08,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "succion_vacio",
+          "tiempoSeg": 2.4,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "apriete_tuerca",
+          "tiempoSeg": 4.3,
+          "volumenDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "Efecto mantequilla",
+      "texto": "Cuando el residuo sale blando se mete entre esos surcos y el papel seco lo aplasta como mantequilla.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        {
+          "nombre": "pagina_voltea",
+          "tiempoSeg": 0.08,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "escoba_barrido",
+          "tiempoSeg": 2,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "sello_goma",
+          "tiempoSeg": 3.9,
+          "volumenDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "El bucle eterno",
+      "texto": "Cada pasada nueva abre un pliegue distinto y lo mancha otra vez. ¿Te ha pasado ese bucle eterno?",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        {
+          "nombre": "barrido_papel",
+          "tiempoSeg": 0.08,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "banco_cc0/pop_entrada_01",
+          "tiempoSeg": 2.3,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "alerta_ping",
+          "tiempoSeg": 4.4,
+          "volumenDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "Microcortes invisibles",
+      "texto": "Pero mientras más fuerte frotas peor se pone. La celulosa seca raspa la piel delicada y deja microcortes invisibles.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        {
+          "nombre": "rasgado_ticket",
+          "tiempoSeg": 0.08,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "hielo_crujir",
+          "tiempoSeg": 3.1,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "latido_grave",
+          "tiempoSeg": 5.4,
+          "volumenDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "La prueba de la mano",
+      "texto": "Piénsalo un segundo. Si te mancharas la mano de lodo ¿la limpiarías solo con una servilleta seca?",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_corto_01",
+          "tiempoSeg": 0.08,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "banco_cc0/papel_01",
+          "tiempoSeg": 2.6,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "banco_cc0/pop_01",
+          "tiempoSeg": 4.6,
+          "volumenDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "Dos mundos en el baño",
+      "texto": "En países como Argentina o Japón usan agua desde siempre. En el resto de América seguimos gastando miles de rollos.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/pop_gota_01",
+          "tiempoSeg": 0.1,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "rebote_agua",
+          "tiempoSeg": 3,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "banco_cc0/impacto_madera_01",
+          "tiempoSeg": 5.8,
+          "volumenDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "La trampa de los 90 grados",
+      "texto": "Pero hay otra trampa escondida que casi nadie nota. Sentarte recto a noventa grados dobla tu intestino.",
+      "pausaPreSeg": 0.25,
+      "pausaPostSeg": 0.55,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_aire_02",
+          "tiempoSeg": 0.08,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "alerta_ping",
+          "tiempoSeg": 3.2,
+          "volumenDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "La manguera doblada",
+      "texto": "Un músculo rodea el conducto como una manguera doblada y frena la salida dejando restos a medias.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        {
+          "nombre": "apriete_tuerca",
+          "tiempoSeg": 0.12,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "succion_vacio",
+          "tiempoSeg": 3.1,
+          "volumenDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "Doble esfuerzo",
+      "texto": "Entonces el cuerpo trabaja el doble y lo que sale queda atrapado justo en los pliegues.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        {
+          "nombre": "latido_grave",
+          "tiempoSeg": 0.1,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "vapor_silbido",
+          "tiempoSeg": 2.7,
+          "volumenDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "El poder de la fibra",
+      "texto": "En cambio cuando comes suficiente fibra el cuerpo envuelve todo en una capa natural que resbala casi sin manchar.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/burbuja_02",
+          "tiempoSeg": 0.12,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "banco_cc0/brillo_cristal_01",
+          "tiempoSeg": 3.2,
+          "volumenDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "Por qué gana el agua",
+      "texto": "¿Y por qué el agua gana siempre? Porque entra en cada pliegue y arrastra sin frotar ni raspar.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        {
+          "nombre": "agua_chorro",
+          "tiempoSeg": 0.1,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "rebote_agua",
+          "tiempoSeg": 3.1,
+          "volumenDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "Solución sin gastar de más",
+      "texto": "No necesitas un baño japonés de lujo. Un pequeño banquito para los pies y agua tibia cambian todo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/impacto_madera_01",
+          "tiempoSeg": 0.15,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "banco_cc0/pop_gota_01",
+          "tiempoSeg": 3.6,
+          "volumenDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "Untar vs lavar",
+      "texto": "Así que no era falta de papel. Era estar untando en seco lo que solo sale lavando.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        {
+          "nombre": "whoosh_corto",
+          "tiempoSeg": 0.08,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "agua_chorro",
+          "tiempoSeg": 2.5,
+          "volumenDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "Ahorro y alivio",
+      "texto": "Mándale esto a tu pareja o a tu familia antes del próximo rollo. Su piel y su bolsillo te lo agradecerán.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/remate_exito_01",
+          "tiempoSeg": 0.15,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "cierre_feliz",
+          "tiempoSeg": 4.5,
+          "volumenDb": -8
+        }
+      ]
+    }
+  ]
+}

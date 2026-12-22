@@ -13,7 +13,9 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.resolve(__dirname, '..');
-const RUTA_REFERENCIAS = path.join(RAIZ, 'referencias');
+const RUTA_REFERENCIAS = fs.existsSync(path.join(RAIZ, 'Referencias'))
+  ? path.join(RAIZ, 'Referencias')
+  : path.join(RAIZ, 'referencias');
 const RUTA_SALIDA_DEFECTO = path.join(RAIZ, 'salida', '_agente', 'referencias_indice.json');
 
 const EXT_IMAGEN = new Set(['.png', '.jpg', '.jpeg', '.webp', '.gif']);

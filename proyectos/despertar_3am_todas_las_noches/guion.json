@@ -1,0 +1,368 @@
+{
+  "perfil": "stupy_doo",
+  "estilo": "papel2d",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "El reloj a las tres",
+      "texto": "Tus ojos se abren solos a las tres de la mañana. Agarras el celular y pierdes el sueño.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        {
+          "archivo": "tictac_reloj.wav",
+          "enSeg": 0.08,
+          "volDb": -6
+        },
+        {
+          "archivo": "latido_grave.wav",
+          "enSeg": 1.9,
+          "volDb": -5
+        },
+        {
+          "archivo": "alerta_ping.wav",
+          "enSeg": 3.1,
+          "volDb": -7
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "No es culpa tuya",
+      "texto": "La mayoría culpa al estrés o al colchón. Pero ese despertar puntual nace dentro de tu cuerpo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        {
+          "archivo": "banco_cc0/whoosh_corto_01.wav",
+          "enSeg": 0.06,
+          "volDb": -8
+        },
+        {
+          "archivo": "tachon_marcador.wav",
+          "enSeg": 1.4,
+          "volDb": -6
+        },
+        {
+          "archivo": "pop_titulo.wav",
+          "enSeg": 3.2,
+          "volDb": -7
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "El cambio de ciclo",
+      "texto": "Tu cerebro duerme en ciclos de noventa minutos. Entre las dos y las cuatro el sueño baja.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        {
+          "archivo": "banco_cc0/whoosh_aire_01.wav",
+          "enSeg": 0.08,
+          "volDb": -8
+        },
+        {
+          "archivo": "banco_cc0/tick_01.wav",
+          "enSeg": 1.6,
+          "volDb": -9
+        },
+        {
+          "archivo": "banco_cc0/brillo_cristal_01.wav",
+          "enSeg": 3.1,
+          "volDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "La caída de glucosa",
+      "texto": "Cenaste muy dulce o tomaste vino. Tu azúcar cae de golpe de madrugada. El cuerpo pide energía urgente.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        {
+          "archivo": "whoosh_entrada.wav",
+          "enSeg": 0.06,
+          "volDb": -8
+        },
+        {
+          "archivo": "banco_cc0/burbuja_02.wav",
+          "enSeg": 2,
+          "volDb": -7
+        },
+        {
+          "archivo": "impacto_suave.wav",
+          "enSeg": 4.1,
+          "volDb": -6
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "La señal de alarma",
+      "texto": "Entonces libera cortisol y adrenalina. Esas hormonas despejan tu mente en pocos segundos.",
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.78,
+      "sfx": [
+        {
+          "archivo": "bomba_riser_hit.wav",
+          "enSeg": 0.08,
+          "volDb": -6
+        },
+        {
+          "archivo": "holograma_impacto.wav",
+          "enSeg": 2.4,
+          "volDb": -7
+        },
+        {
+          "archivo": "alerta_ping.wav",
+          "enSeg": 4.2,
+          "volDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "El debate de las tres",
+      "texto": "Unos despiertan a las tres con la cabeza acelerada. Otros a las cuatro esperando el amanecer.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        {
+          "archivo": "barrido_papel.wav",
+          "enSeg": 0.08,
+          "volDb": -8
+        },
+        {
+          "archivo": "banco_cc0/click_suave_01.wav",
+          "enSeg": 2.2,
+          "volDb": -8
+        },
+        {
+          "archivo": "banco_cc0/pop_01.wav",
+          "enSeg": 3.8,
+          "volDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "El pico de la madrugada",
+      "texto": "Casi nadie nota el reloj interno trabajando de noche. Desde las tres el cortisol sube solo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        {
+          "archivo": "tictac_reloj.wav",
+          "enSeg": 0.08,
+          "volDb": -7
+        },
+        {
+          "archivo": "odometro_rodar.wav",
+          "enSeg": 2.2,
+          "volDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "El error de dos segundos",
+      "texto": "Pero tu peor error dura dos segundos. Miras la pantalla brillante para ver la hora.",
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.78,
+      "sfx": [
+        {
+          "archivo": "telefono_vibra.wav",
+          "enSeg": 0.08,
+          "volDb": -6
+        },
+        {
+          "archivo": "glitch_error.wav",
+          "enSeg": 2.4,
+          "volDb": -7
+        },
+        {
+          "archivo": "banco_cc0/boom_profundo_01.wav",
+          "enSeg": 3.5,
+          "volDb": -6
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "Luz azul y cuentas",
+      "texto": "Esa luz engaña a tu cerebro como si amaneciera. Y contar horas restantes dispara más alerta.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        {
+          "archivo": "vidrio_notificacion.wav",
+          "enSeg": 0.08,
+          "volDb": -7
+        },
+        {
+          "archivo": "succion_vacio.wav",
+          "enSeg": 2.6,
+          "volDb": -7
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "La trampa de quedarse quieto",
+      "texto": "Te quedas quieto mirando el techo. Tu cerebro une la cama con angustia. Dormir se vuelve más difícil.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        {
+          "archivo": "banco_cc0/papel_01.wav",
+          "enSeg": 0.08,
+          "volDb": -8
+        },
+        {
+          "archivo": "latido_grave.wav",
+          "enSeg": 2.7,
+          "volDb": -6
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "La prueba de cinco segundos",
+      "texto": "Haz la prueba esta noche. Gira el reloj contra la pared. Deja el celular lejos de tu brazo.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.36,
+      "sfx": [
+        {
+          "archivo": "banco_cc0/interruptor_01.wav",
+          "enSeg": 0.08,
+          "volDb": -7
+        },
+        {
+          "archivo": "banco_cc0/ui_confirmar_01.wav",
+          "enSeg": 2.8,
+          "volDb": -7
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "Qué cenar tres horas antes",
+      "texto": "Cena tres horas antes de acostarte. Si vuelve el hambre come proteína ligera. Evita el azúcar nocturno.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        {
+          "archivo": "banco_cc0/pagina_pasar_01.wav",
+          "enSeg": 0.08,
+          "volDb": -8
+        },
+        {
+          "archivo": "banco_cc0/pop_entrada_01.wav",
+          "enSeg": 2.9,
+          "volDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "El alcohol engaña",
+      "texto": "El alcohol te duerme rápido al inicio. Pero rompe la segunda mitad de la noche y te despierta.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        {
+          "archivo": "banco_cc0/whoosh_rapido_01.wav",
+          "enSeg": 0.08,
+          "volDb": -8
+        },
+        {
+          "archivo": "babilonia_vidrio_roto.wav",
+          "enSeg": 2.7,
+          "volDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "Si ya pasaron veinte minutos",
+      "texto": "Llevas veinte minutos sin dormir. Levántate con luz muy baja. Lee papel aburrido hasta sentir sueño.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        {
+          "archivo": "pagina_voltea.wav",
+          "enSeg": 0.08,
+          "volDb": -8
+        },
+        {
+          "archivo": "banco_cc0/ui_abrir_01.wav",
+          "enSeg": 3,
+          "volDb": -9
+        }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "Tu alarma natural",
+      "texto": "Entonces dejas de pelear con tu cuerpo. No era locura ni mal carácter. Eran señales claras.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        {
+          "archivo": "click_ui.wav",
+          "enSeg": 0.08,
+          "volDb": -8
+        },
+        {
+          "archivo": "banco_cc0/remate_exito_01.wav",
+          "enSeg": 3.2,
+          "volDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "Mándalo antes de dormir",
+      "texto": "Mándaselo hoy a quien ya se cansó de mirar el techo. Un cambio chico salva la madrugada.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.24,
+      "sfx": [
+        {
+          "archivo": "cierre_feliz.wav",
+          "enSeg": 0.25,
+          "volDb": -7
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "version": "catalogo_sfx/2",
-  "descripcion": "Catálogo semántico determinista y recursivo de los 76 efectos de sonido WAV en libreria/audio/sfx/ (raíz + banco_cc0/).",
+  "descripcion": "Catálogo semántico determinista y recursivo de los efectos de sonido WAV en libreria/audio/sfx/ (raíz + banco_cc0/).",
   "categorias": [
     "impacto",
     "metal",
@@ -66,10 +66,12 @@
     "escoba_barrido": { "archivo": "escoba_barrido.wav", "categoria": "movimiento", "descripcion": "Barrido rápido de transición" },
     "glitch_error": { "archivo": "glitch_error.wav", "categoria": "ui", "descripcion": "Fallo digital corto de advertencia" },
     "hielo_crujir": { "archivo": "hielo_crujir.wav", "categoria": "ambiente", "descripcion": "Crujido cristalino de hielo o fractura fría" },
+    "holograma_impacto": { "archivo": "holograma_impacto.wav", "categoria": "impacto", "descripcion": "Sub-golpe profundo con destello cristalino de materialización holográfica" },
     "impacto_suave": { "archivo": "impacto_suave.wav", "categoria": "impacto", "descripcion": "Golpe amortiguado de asentamiento" },
     "latido_grave": { "archivo": "latido_grave.wav", "categoria": "impacto", "descripcion": "Pulso subgrave de tensión" },
     "leon_rugido": { "archivo": "leon_rugido.wav", "categoria": "ambiente", "descripcion": "Rugido animal dramático" },
     "llave_abrir": { "archivo": "llave_abrir.wav", "categoria": "metal", "descripcion": "Giro metálico de cerradura" },
+    "metal_abanico": { "archivo": "metal_abanico.wav", "categoria": "metal", "descripcion": "Deslizamiento metálico fino de tarjetas desplegándose en abanico" },
     "moneda_cae": { "archivo": "moneda_cae.wav", "categoria": "papel_oficina", "descripcion": "Caída de moneda sobre escritorio" },
     "odometro_rodar": { "archivo": "odometro_rodar.wav", "categoria": "ui", "descripcion": "Giro rápido de contador mecánico" },
     "pagina_voltea": { "archivo": "pagina_voltea.wav", "categoria": "papel_oficina", "descripcion": "Paso de página de libro o documento" },
@@ -90,6 +92,9 @@
     "telefono_vibra": { "archivo": "telefono_vibra.wav", "categoria": "ui", "descripcion": "Vibración breve de teléfono" },
     "tictac_reloj": { "archivo": "tictac_reloj.wav", "categoria": "ui", "descripcion": "Tic-tac de reloj o temporizador" },
     "vapor_silbido": { "archivo": "vapor_silbido.wav", "categoria": "liquido", "descripcion": "Escape sibilante de vapor" },
+    "vidrio_notificacion": { "archivo": "vidrio_notificacion.wav", "categoria": "ui", "descripcion": "Campana cristalina ascendente de notificación fintech o transferencia recibida" },
+    "vidrio_toque": { "archivo": "vidrio_toque.wav", "categoria": "ui", "descripcion": "Clic táctil vítreo suave estilo Liquid Glass" },
+    "vuelo_whoosh_fintech": { "archivo": "vuelo_whoosh_fintech.wav", "categoria": "movimiento", "descripcion": "Barrido aerodinámico limpio para transiciones rápidas fintech" },
     "whoosh_corto": { "archivo": "whoosh_corto.wav", "categoria": "movimiento", "descripcion": "Desplazamiento aéreo breve" },
     "whoosh_entrada": { "archivo": "whoosh_entrada.wav", "categoria": "movimiento", "descripcion": "Transición de entrada con barrido de aire" }
   }

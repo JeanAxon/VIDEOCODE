@@ -1,0 +1,53 @@
+{
+  "id": "tres_comidas_al_dia",
+  "titulo": "Necesitamos comer 3 veces al día o es una costumbre de fábrica",
+  "descripcion": "Short vertical (720x1280, 30 fps) de 15 beats en Papel 2D Cinético: origen industrial de las tres comidas, evidencia clínica de quince ensayos y calorímetro metabólico (tres vs seis comidas), ritmo circadiano nocturno de la glucosa y grupos que no deben saltarse comidas. Perfil stupy_doo. Voz narrador_principal (Qwen3-TTS), música fondo_adictivo_v1.",
+  "modo": "papel2d",
+  "perfil": "stupy_doo",
+  "tema": "editorial_crema",
+  "postproceso": "ninguno",
+  "resolucion": { "ancho": 720, "alto": 1280 },
+  "fps": 30,
+  "estado": "en_guion",
+  "arquetipo": "error_comun",
+  "ideaCentral": "Comer tres veces al día es una regla de la industria y las fábricas; si estás sano, importa más comer mientras hay luz del día que contar platos.",
+  "operacionMental": [
+    "desarmar la regla fija de tres o seis comidas mostrando que el total diario y la hora mandan más que el contador",
+    "aplicar una regla práctica: comer cuando hay hambre real en ventana diurna y respetar las excepciones clínicas"
+  ],
+  "lecturaEnFrio": "Crees que tu estómago exige tres comidas al día. La industria inventó esa regla y te hace comer sin hambre. Importa más respetar la luz del día que contar platos.",
+  "lecturaEnFrioRevision": {
+    "revisor": "Jean (usuario)",
+    "metodo": "humano",
+    "aprobado": true,
+    "fecha": "2026-12-21"
+  },
+  "rubricaEngagement": {
+    "nivel": 3,
+    "disparadorComentarios": "Contraste cotidiano de dos bandos en el Beat 07 entre quienes despiertan con apetito real y quienes se obligan a desayunar solo por costumbre heredada.",
+    "razonCompartir": "Mandárselo a ese familiar que se obliga a desayunar sin hambre o cena casi dormido todas las noches.",
+    "revisor": "Agente VIDEOCODE (Compuerta 1)",
+    "fecha": "2026-12-21"
+  },
+  "descripcionPublicacion": {
+    "promesa": "Por qué las tres comidas al día nacieron con los turnos de fábrica, qué muestran los estudios sobre comer dos, tres o seis veces y por qué cenar tarde importa más que contar platos. #salud #nutricion #habitos #ayuno",
+    "avisoLegal": "Información general de divulgación sobre historia y nutrición basada en evidencia; no sustituye evaluación médica o nutricional individual, especialmente en personas con diabetes, embarazo, lactancia, menores en crecimiento o historial de trastornos alimentarios."
+  },
+  "beats": [
+    { "id": "beat_01", "titulo": "LA INDUSTRIA DEL TRES" },
+    { "id": "beat_02", "titulo": "ANTES DEL RELOJ" },
+    { "id": "beat_03", "titulo": "SIN DESAYUNO MEDIEVAL" },
+    { "id": "beat_04", "titulo": "LA REVOLUCIÓN INDUSTRIAL" },
+    { "id": "beat_05", "titulo": "QUINCE ENSAYOS CLÍNICOS" },
+    { "id": "beat_06", "titulo": "EL MITO DE LAS SEIS" },
+    { "id": "beat_07", "titulo": "PARADOJA DEL PICOTEO" },
+    { "id": "beat_08", "titulo": "EL TOTAL MANDA" },
+    { "id": "beat_09", "titulo": "LA HORA ESCONDIDA" },
+    { "id": "beat_10", "titulo": "EL PÁNCREAS DE NOCHE" },
+    { "id": "beat_11", "titulo": "LA CLAVE ES LA LUZ" },
+    { "id": "beat_12", "titulo": "QUIÉN NO DEBE AYUNAR" },
+    { "id": "beat_13", "titulo": "OTROS GRUPOS CUIDADOS" },
+    { "id": "beat_14", "titulo": "REGLA CLARA" },
+    { "id": "beat_15", "titulo": "PRUEBA DE ESTA SEMANA" }
+  ]
+}

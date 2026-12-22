@@ -181,7 +181,88 @@ function sintetizarClick(t, duracion, estado) {
   return chasquido + tono;
 }
 
-// Definición de los 8 efectos: nombre, duración aproximada y sintetizador.
+// Toque cristalino Liquid Glass: gota vítrea con parciales limpios y ataque ultra-suave.
+function sintetizarVidrioToque(t, duracion, estado) {
+  const fDrop = 920 + 780 * Math.exp(-t / 0.016);
+  estado.fase += (DOS_PI * fDrop) / FRECUENCIA_MUESTREO;
+  const gota = Math.sin(estado.fase) * ataque(t, 0.001) * Math.exp(-t / 0.032) * 0.55;
+  const parciales = [
+    { frecuencia: 2480, amplitud: 0.42, decaimiento: 0.045 },
+    { frecuencia: 3720, amplitud: 0.28, decaimiento: 0.032, desfase: 0.5 },
+    { frecuencia: 5180, amplitud: 0.14, decaimiento: 0.02, desfase: 1.1 },
+  ];
+  const cristal = sumarParciales(parciales, t) * ataque(t, 0.0008);
+  const aire = estado.ruido() * 0.08 * Math.exp(-t / 0.0025);
+  return gota + cristal + aire;
+}
+
+// Notificación vítrea de transferencia recibida: díada cristalina ascendente (C6 -> G6).
+function sintetizarVidrioNotificacion(t) {
+  const notas = [
+    { inicio: 0.0, f: 1046.5, amp: 0.72, dec: 0.22 },
+    { inicio: 0.085, f: 1567.98, amp: 0.85, dec: 0.34 },
+  ];
+  let total = 0;
+  for (const n of notas) {
+    const dt = t - n.inicio;
+    if (dt < 0) continue;
+    const env = ataque(dt, 0.003) * Math.exp(-dt / n.dec);
+    const fundamental = Math.sin(DOS_PI * n.f * dt);
+    const brillo = 0.28 * Math.sin(DOS_PI * n.f * 2.0 * dt) * Math.exp(-dt / (n.dec * 0.55));
+    const aireCristal = 0.12 * Math.sin(DOS_PI * n.f * 3.01 * dt) * Math.exp(-dt / (n.dec * 0.35));
+    total += n.amp * env * (fundamental + brillo + aireCristal);
+  }
+  return total;
+}
+
+// Deslizamiento metálico fino de tarjetas en abanico: micro-roces escalonados + brillo agudo.
+function sintetizarMetalAbanico(t, duracion, estado) {
+  const cartas = [0.0, 0.048, 0.095, 0.142];
+  let total = 0;
+  for (let i = 0; i < cartas.length; i++) {
+    const dt = t - cartas[i];
+    if (dt < 0 || dt > 0.12) continue;
+    const corte = 2200 + i * 520 + 1800 * Math.exp(-dt / 0.02);
+    const roce = estado.filtro(estado.ruido(), corte) * Math.exp(-dt / 0.022) * 0.55;
+    const ping =
+      0.32 *
+      Math.sin(DOS_PI * (3100 + i * 410) * dt) *
+      ataque(dt, 0.0008) *
+      Math.exp(-dt / 0.028);
+    total += (roce + ping) * (0.75 + i * 0.08);
+  }
+  return total;
+}
+
+// Barrido aerodinámico fintech: curva de banda amplia con zumbido limpio de velocidad.
+function sintetizarVueloWhooshFintech(t, duracion, estado) {
+  const u = t / duracion;
+  const campana = Math.pow(Math.sin(Math.PI * u), 1.35);
+  const corte = 240 + 4200 * Math.pow(Math.sin(Math.PI * u), 1.8);
+  const aire = estado.filtro(estado.ruido(), corte);
+  const fSub = 95 + 160 * Math.sin(Math.PI * u);
+  estado.fase += (DOS_PI * fSub) / FRECUENCIA_MUESTREO;
+  const turbina = 0.18 * Math.sin(estado.fase) + 0.08 * Math.sin(2 * estado.fase);
+  return (aire * 0.85 + turbina) * campana;
+}
+
+// Impacto holográfico: sub-golpe profundo + destello cristalino de materialización.
+function sintetizarHologramaImpacto(t, duracion, estado) {
+  const fSub = 48 + 135 * Math.exp(-t / 0.036);
+  estado.fase += (DOS_PI * fSub) / FRECUENCIA_MUESTREO;
+  const sub = Math.sin(estado.fase) * ataque(t, 0.0012) * Math.exp(-t / 0.14) * 0.9;
+  const parciales = [
+    { frecuencia: 1318.5, amplitud: 0.34, decaimiento: 0.18 },
+    { frecuencia: 1975.5, amplitud: 0.24, decaimiento: 0.13, desfase: 0.8 },
+    { frecuencia: 2637.0, amplitud: 0.18, decaimiento: 0.09, desfase: 1.4 },
+    { frecuencia: 3951.1, amplitud: 0.1, decaimiento: 0.055, desfase: 2.1 },
+  ];
+  const destello = sumarParciales(parciales, t) * ataque(t, 0.004);
+  const trans = estado.ruido() * 0.14 * Math.exp(-t / 0.006);
+  return sub + destello + trans;
+}
+
+// Definición de efectos base + pack fintech: nombre, duración y sintetizador.
 const EFECTOS = [
   { nombre: 'pop_titulo.wav', duracion: 0.16, sintetizar: sintetizarPop },
   { nombre: 'whoosh_entrada.wav', duracion: 0.28, sintetizar: sintetizarWhoosh },
@@ -191,6 +272,11 @@ const EFECTOS = [
   { nombre: 'alerta_ping.wav', duracion: 0.35, sintetizar: sintetizarPing },
   { nombre: 'disco_drop.wav', duracion: 0.65, sintetizar: sintetizarDiscoDrop },
   { nombre: 'click_ui.wav', duracion: 0.06, sintetizar: sintetizarClick },
+  { nombre: 'vidrio_toque.wav', duracion: 0.14, sintetizar: sintetizarVidrioToque },
+  { nombre: 'vidrio_notificacion.wav', duracion: 0.52, sintetizar: sintetizarVidrioNotificacion },
+  { nombre: 'metal_abanico.wav', duracion: 0.32, sintetizar: sintetizarMetalAbanico },
+  { nombre: 'vuelo_whoosh_fintech.wav', duracion: 0.42, sintetizar: sintetizarVueloWhooshFintech },
+  { nombre: 'holograma_impacto.wav', duracion: 0.48, sintetizar: sintetizarHologramaImpacto },
 ];
 
 // Normaliza a PICO_OBJETIVO y aplica fundidos suaves para evitar clics y saturación.

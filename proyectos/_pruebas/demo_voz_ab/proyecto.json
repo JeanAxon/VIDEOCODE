@@ -1,0 +1,12 @@
+{
+  "id": "_pruebas/demo_voz_ab",
+  "titulo": "Benchmark A/B de voz TTS (Qwen3 vs Kokoro)",
+  "fps": 30,
+  "resolucion": { "ancho": 720, "alto": 1280 },
+  "estado": "prueba",
+  "beats": [
+    { "id": "beat_01", "titulo": "Gancho", "duracionSeg": 6, "archivo": "beats/beat_01.js" },
+    { "id": "beat_02", "titulo": "Desarrollo y pregunta", "duracionSeg": 7, "archivo": "beats/beat_02.js" },
+    { "id": "beat_03", "titulo": "Giro y cierre", "duracionSeg": 7, "archivo": "beats/beat_03.js" }
+  ]
+}

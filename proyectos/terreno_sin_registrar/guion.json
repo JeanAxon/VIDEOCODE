@@ -1,0 +1,390 @@
+{
+  "perfil": "stupy_doo",
+  "estilo": "papel2d",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "La llave no basta",
+      "texto": "Entregaste años de ahorro. Firmaste con sello y llave. Pero llega otro dueño con título oficial.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "llave_abrir",
+          "tiempoSeg": 0.08,
+          "gananciaDb": -3
+        },
+        {
+          "nombre": "sello_goma",
+          "tiempoSeg": 2.2,
+          "gananciaDb": -2
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "tiempoSeg": 3.8,
+          "gananciaDb": -2
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "Un papel que solo ata a dos",
+      "texto": "Muchos creen que firmar ante abogado te vuelve dueño legal. Ese papel solo obliga a quien vendió. Casi nadie sabe que no frena a nadie más.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        {
+          "nombre": "barrido_papel",
+          "tiempoSeg": 0.06,
+          "gananciaDb": -4
+        },
+        {
+          "nombre": "pluma_firma",
+          "tiempoSeg": 2,
+          "gananciaDb": -3
+        },
+        {
+          "nombre": "whoosh_corto",
+          "tiempoSeg": 4.4,
+          "gananciaDb": -4
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "Dos papeles frente a frente",
+      "texto": "Tu contrato en un cajón pierde siempre contra un registro oficial. La inscripción le avisa al mundo entero que ese lote ya es tuyo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "whoosh_entrada",
+          "tiempoSeg": 0.05,
+          "gananciaDb": -4
+        },
+        {
+          "nombre": "pagina_voltea",
+          "tiempoSeg": 1.9,
+          "gananciaDb": -3
+        },
+        {
+          "nombre": "impacto_suave",
+          "tiempoSeg": 3.9,
+          "gananciaDb": -2
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "El truco de la doble venta",
+      "texto": "El vendedor abusivo aprovecha ese silencio. Vende el mismo terreno a otra persona. Quien inscribe primero gana la propiedad.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "rasgado_ticket",
+          "tiempoSeg": 0.08,
+          "gananciaDb": -3
+        },
+        {
+          "nombre": "llave_abrir",
+          "tiempoSeg": 2.1,
+          "gananciaDb": -4
+        },
+        {
+          "nombre": "alerta_ping",
+          "tiempoSeg": 4,
+          "gananciaDb": -3
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "Hipoteca ajena sobre tu lote",
+      "texto": "El peligro también llega por deudas viejas del vendedor. Un banco puede embargar ese lote. Casi nadie conoce ese riesgo hasta perderlo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "latido_grave",
+          "tiempoSeg": 0.08,
+          "gananciaDb": -3
+        },
+        {
+          "nombre": "puerta_boveda",
+          "tiempoSeg": 2.4,
+          "gananciaDb": -2
+        },
+        {
+          "nombre": "hielo_crujir",
+          "tiempoSeg": 4.5,
+          "gananciaDb": -4
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "El ahorro que sale caro",
+      "texto": "Mucha gente pospone escriturar para ahorrar impuestos y notaría. Ese ahorro parece listo al inicio. Pero luego un juicio cuesta varias veces más.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "moneda_cae",
+          "tiempoSeg": 0.06,
+          "gananciaDb": -3
+        },
+        {
+          "nombre": "clank_metal",
+          "tiempoSeg": 2.8,
+          "gananciaDb": -3
+        },
+        {
+          "nombre": "babilonia_monedas_bolsa",
+          "tiempoSeg": 4.6,
+          "gananciaDb": -4
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "Prueba de cinco segundos",
+      "texto": "Haz una prueba rápida de cinco segundos si ya compraste. Revisa tu papel principal. Sin sello del registro todavía dependes de la buena fe ajena.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "tictac_reloj",
+          "tiempoSeg": 0.06,
+          "gananciaDb": -3
+        },
+        {
+          "nombre": "pop_titulo",
+          "tiempoSeg": 2.8,
+          "gananciaDb": -3
+        },
+        {
+          "nombre": "alerta_ping",
+          "tiempoSeg": 4.8,
+          "gananciaDb": -4
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "Si el vendedor fallece",
+      "texto": "La trampa se pone peor si el vendedor muere. Sus herederos ven el terreno a su nombre. Entonces debes probar ante juez tu pago.",
+      "pausaPreSeg": 0.35,
+      "pausaPostSeg": 0.55,
+      "sfx": [
+        {
+          "nombre": "pagina_voltea",
+          "tiempoSeg": 0.08,
+          "gananciaDb": -4
+        },
+        {
+          "nombre": "puerta_boveda",
+          "tiempoSeg": 2.8,
+          "gananciaDb": -3
+        },
+        {
+          "nombre": "impacto_suave",
+          "tiempoSeg": 4.6,
+          "gananciaDb": -4
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "Paso uno revisa deudas",
+      "texto": "Antes de dar dinero ve directo al Registro Público. Existe una forma simple de cuidarte. Pide un certificado actualizado libre de deudas.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "whoosh_corto",
+          "tiempoSeg": 0.06,
+          "gananciaDb": -4
+        },
+        {
+          "nombre": "sello_goma",
+          "tiempoSeg": 2.6,
+          "gananciaDb": -3
+        },
+        {
+          "nombre": "babilonia_pergamino_sello",
+          "tiempoSeg": 4.4,
+          "gananciaDb": -4
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "Paso dos revisa quién firma",
+      "texto": "Confirma que el vendedor coincida exacto con el titular inscrito. Si está casado pregunta por la firma de su pareja.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "click_ui",
+          "tiempoSeg": 0.08,
+          "gananciaDb": -4
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "tiempoSeg": 2.4,
+          "gananciaDb": -3
+        },
+        {
+          "nombre": "encaje_pvc",
+          "tiempoSeg": 3.8,
+          "gananciaDb": -4
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "Paso tres pagos y medidas",
+      "texto": "Pide el último recibo del impuesto del terreno al día. Camina el lote y mide cada lado. Pero nunca te fíes solo del plano en papel.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        {
+          "nombre": "barrido_papel",
+          "tiempoSeg": 0.06,
+          "gananciaDb": -4
+        },
+        {
+          "nombre": "odometro_rodar",
+          "tiempoSeg": 2.6,
+          "gananciaDb": -4
+        },
+        {
+          "nombre": "escoba_barrido",
+          "tiempoSeg": 4.2,
+          "gananciaDb": -4
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "Paso cuatro inscribe rápido",
+      "texto": "Firma la escritura definitiva con notario. Llévala a inscribir cuanto antes. Sin esa inscripción tu compra sigue a medias.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "pluma_firma",
+          "tiempoSeg": 0.06,
+          "gananciaDb": -4
+        },
+        {
+          "nombre": "sello_llenado",
+          "tiempoSeg": 2.8,
+          "gananciaDb": -3
+        },
+        {
+          "nombre": "cimientos_subir",
+          "tiempoSeg": 4.2,
+          "gananciaDb": -4
+        }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "El escudo en cada país",
+      "texto": "En cada país la oficina cambia de nombre. En México es Registro Público de la Propiedad. En Perú es SUNARP.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "vidrio_toque",
+          "tiempoSeg": 0.08,
+          "gananciaDb": -4
+        },
+        {
+          "nombre": "click_ui",
+          "tiempoSeg": 2.5,
+          "gananciaDb": -4
+        },
+        {
+          "nombre": "solari_flip",
+          "tiempoSeg": 4.1,
+          "gananciaDb": -4
+        }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "Colombia y Ecuador",
+      "texto": "En Colombia es la Oficina de Registro de Instrumentos Públicos. En Ecuador lo lleva tu cantón. Entonces la protección nace solo al inscribir.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "vidrio_notificacion",
+          "tiempoSeg": 0.08,
+          "gananciaDb": -4
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "tiempoSeg": 2.6,
+          "gananciaDb": -4
+        },
+        {
+          "nombre": "metal_abanico",
+          "tiempoSeg": 4.4,
+          "gananciaDb": -4
+        }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "Cierre para compartir",
+      "texto": "Un apretón de manos jamás reemplaza al registro oficial. Mándaselo hoy a tu pareja o familiar. Un trámite a tiempo cuida años de ahorro.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "vuelo_whoosh_fintech",
+          "tiempoSeg": 0.08,
+          "gananciaDb": -4
+        },
+        {
+          "nombre": "cierre_feliz",
+          "tiempoSeg": 3.4,
+          "gananciaDb": -3
+        }
+      ]
+    }
+  ],
+  "velocidadVoz": 1.1
+}

@@ -1,0 +1,38 @@
+{
+  "proyecto": "_pruebas/demo_voz_ab",
+  "voz": {
+    "motor": "qwen3tts",
+    "idioma": "es",
+    "referenciaWav": "libreria/audio/voces/lexluthor.wav",
+    "velocidadVoz": 1,
+    "semilla": "auto",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true
+  },
+  "musica": {
+    "archivo": "ninguna"
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "texto": "Si dejas tu dinero quieto en el banco, no está tan seguro como crees. Cada año pierde valor sin que nadie te avise.",
+      "pausaPreSeg": 0.05,
+      "pausaPostSeg": 0.12,
+      "sfx": []
+    },
+    {
+      "id": "beat_02",
+      "texto": "¿Alguna vez revisaste cuánto paga tu cuenta de ahorros? Casi siempre rinde menos que la inflación, y eso significa que tu saldo compra menos cada mes.",
+      "pausaPreSeg": 0.05,
+      "pausaPostSeg": 0.12,
+      "sfx": []
+    },
+    {
+      "id": "beat_03",
+      "texto": "El banco no te roba un centavo, pero usa tu dinero para prestarlo mucho más caro. Entonces, si quieres proteger tus ahorros, separa tu fondo hoy mismo.",
+      "pausaPreSeg": 0.05,
+      "pausaPostSeg": 0.15,
+      "sfx": []
+    }
+  ]
+}

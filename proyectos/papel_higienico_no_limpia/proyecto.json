@@ -1,0 +1,122 @@
+{
+  "id": "papel_higienico_no_limpia",
+  "titulo": "Por qué el papel higiénico no limpia de verdad (y qué sí funciona)",
+  "descripcion": "Explicador editorial en Papel 2D Cinético basado en la semilla viral fb_reel_19hwyzidri: por qué el papel seco unta en vez de limpiar, el papel de la postura a 90 grados y por qué el agua resuelve el problema.",
+  "modo": "papel2d",
+  "perfil": "stupy_doo",
+  "tema": "editorial_crema",
+  "postproceso": "ninguno",
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "duracionSeg": 91.2,
+  "estado": "activo",
+  "semillaReferencia": "Referencias/fb_reel_19hwyzidri",
+  "ideaCentral": "El papel higiénico seco no limpia porque aplasta y reparte residuos entre los pliegues; el agua y la postura correcta solucionan el problema sin irritar.",
+  "operacionMental": [
+    "Visualizar los pliegues como una bolsa fruncida donde el papel seco aplasta y unta en vez de arrastrar.",
+    "Comparar el frotado en seco con el arrastre del agua y la postura natural que libera el conducto."
+  ],
+  "lecturaEnFrio": "Te limpias varias veces con papel higiénico y sigue saliendo sucio; crees que te falta papel pero el papel seco solo aplasta y esparce el residuo entre los pliegues, irritando la piel y gastando rollos sin limpiar.",
+  "lecturaEnFrioRevision": {
+    "revisor": "Antigravity (revisión en frío Compuerta 1)",
+    "metodo": "segundo_modelo",
+    "aprobado": true,
+    "fecha": "2026-12-19"
+  },
+  "rubricaEngagement": {
+    "nivel": 3,
+    "disparadorComentarios": "Prueba mental de la mano con lodo (beat 7) + contraste cultural Argentina/Japón con agua vs resto de América con rollos de papel (beat 8, 50% del video).",
+    "razonCompartir": "Enviar a un familiar o pareja que gasta demasiado papel cada semana para cuidar su piel y ahorrar rollos.",
+    "revisor": "Antigravity (auditoría Compuerta 1)",
+    "fecha": "2026-12-19"
+  },
+  "descripcionPublicacion": {
+    "promesa": "Si sientes que el papel higiénico nunca sale limpio, no es tu culpa: es pura física. Aquí te explicamos por qué el papel seco unta en vez de limpiar y dos cambios simples que cuidan tu piel.",
+    "avisoLegal": "Contenido informativo y educativo de divulgación general; no sustituye la consulta ni el diagnóstico de un profesional de la salud."
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "duracionSeg": 5.4,
+      "titulo": "EL BUCLE DEL ROLLO"
+    },
+    {
+      "id": "beat_02",
+      "duracionSeg": 5.5,
+      "titulo": "NO TE LIMPIAS MAL"
+    },
+    {
+      "id": "beat_03",
+      "duracionSeg": 5.833333,
+      "titulo": "LA PIEL TIENE PLIEGUES"
+    },
+    {
+      "id": "beat_04",
+      "duracionSeg": 4.966667,
+      "titulo": "EFECTO MANTEQUILLA"
+    },
+    {
+      "id": "beat_05",
+      "duracionSeg": 5.533333,
+      "titulo": "EL BUCLE ETERNO"
+    },
+    {
+      "id": "beat_06",
+      "duracionSeg": 7.333333,
+      "titulo": "MICROCORTES INVISIBLES"
+    },
+    {
+      "id": "beat_07",
+      "duracionSeg": 5.966667,
+      "titulo": "LA PRUEBA DE LA MANO"
+    },
+    {
+      "id": "beat_08",
+      "duracionSeg": 6.566667,
+      "titulo": "DOS MUNDOS EN EL BAÑO"
+    },
+    {
+      "id": "beat_09",
+      "duracionSeg": 5.966667,
+      "titulo": "LA TRAMPA DE LOS 90 GRADOS"
+    },
+    {
+      "id": "beat_10",
+      "duracionSeg": 5.466667,
+      "titulo": "LA MANGUERA DOBLADA"
+    },
+    {
+      "id": "beat_11",
+      "duracionSeg": 4.8,
+      "titulo": "DOBLE ESFUERZO"
+    },
+    {
+      "id": "beat_12",
+      "duracionSeg": 5.833333,
+      "titulo": "EL PODER DE LA FIBRA"
+    },
+    {
+      "id": "beat_13",
+      "duracionSeg": 4.933333,
+      "titulo": "POR QUÉ GANA EL AGUA"
+    },
+    {
+      "id": "beat_14",
+      "duracionSeg": 6.133333,
+      "titulo": "SOLUCIÓN SIN GASTAR DE MÁS"
+    },
+    {
+      "id": "beat_15",
+      "duracionSeg": 4.333333,
+      "titulo": "UNTAR VS LAVAR"
+    },
+    {
+      "id": "beat_16",
+      "duracionSeg": 6.633333,
+      "titulo": "AHORRO Y ALIVIO"
+    }
+  ]
+}

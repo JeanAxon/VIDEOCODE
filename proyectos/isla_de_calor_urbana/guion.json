@@ -1,0 +1,423 @@
+{
+  "perfil": "stupy_doo",
+  "estilo": "papel2d",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "El horno de noche",
+      "texto": "Tu ciudad sigue caliente a medianoche, pero el pueblo de al lado ya está fresco.",
+      "pausaPreSeg": 0.2,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "alerta_ping",
+          "enSeg": 2.4,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "cambio_chica"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enSeg": 2.6,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "callout"
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "No es el sol",
+      "texto": "No es el sol: es el cemento.",
+      "pausaPreSeg": 0.25,
+      "pausaPostSeg": 0.35,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_corto_01",
+          "enSeg": 0.08,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "transicion_entra"
+        },
+        {
+          "nombre": "sello_goma",
+          "enSeg": 1.2,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "callout"
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "La olla tapada",
+      "texto": "El asfalto y el concreto son una olla tapada: reciben sol todo el día y lo sueltan toda la noche.",
+      "pausaPreSeg": 0.25,
+      "pausaPostSeg": 0.35,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_aire_01",
+          "enSeg": 0.08,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "transicion_entra"
+        },
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 2.8,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "callout"
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "El campo suda",
+      "texto": "En el campo la tierra y las plantas sacan agua y esa agua al evaporarse se lleva el calor.",
+      "pausaPreSeg": 0.25,
+      "pausaPostSeg": 0.35,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_aire_02",
+          "enSeg": 0.08,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "transicion_entra"
+        },
+        {
+          "nombre": "banco_cc0/brillo_cristal_01",
+          "enSeg": 2.6,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "callout"
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "El árbol enfría",
+      "texto": "En el día un árbol da sombra y suda: enfría la calle como varios aires acondicionados, pero sin gastar luz.",
+      "pausaPreSeg": 0.25,
+      "pausaPostSeg": 0.35,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/pagina_pasar_01",
+          "enSeg": 0.08,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "transicion_entra"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enSeg": 3.2,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "callout"
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "Calle sin sudor",
+      "texto": "Una calle sin árboles no suda: solo se calienta, y de noche te devuelve el horno. ¿Cuántos árboles hay en tu cuadra?",
+      "pausaPreSeg": 0.35,
+      "pausaPostSeg": 0.55,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_corto_01",
+          "enSeg": 0.08,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "transicion_entra"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enSeg": 3.4,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "cambio_chico"
+        },
+        {
+          "nombre": "sello_goma",
+          "enSeg": 3.6,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "callout"
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "Mismo grado, distinto cuerpo",
+      "texto": "Por eso la misma tarde se siente distinta en el parque que en el centro, con los mismos grados.",
+      "pausaPreSeg": 0.25,
+      "pausaPostSeg": 0.35,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_aire_01",
+          "enSeg": 0.08,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "transicion_entra"
+        },
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 2.2,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "callout"
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "La prueba de la acera",
+      "texto": "Haz la prueba: toca la acera de tu casa y una cuadra con árboles. ¿Cuántos grados crees que cambia?",
+      "pausaPreSeg": 0.25,
+      "pausaPostSeg": 0.35,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_aire_02",
+          "enSeg": 0.08,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "transicion_entra"
+        },
+        {
+          "nombre": "click_ui",
+          "enSeg": 2.4,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "callout"
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "El termómetro no siente",
+      "texto": "Y ojo: el termómetro mide el aire a la sombra, no lo que siente tu piel.",
+      "pausaPreSeg": 0.35,
+      "pausaPostSeg": 0.55,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/pagina_pasar_01",
+          "enSeg": 0.08,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "transicion_entra"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enSeg": 1.8,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "callout"
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "Sudor atrapado",
+      "texto": "Si el sol pega directo recibes más radiación; y con humedad el sudor no se evapora y no logras enfriarte.",
+      "pausaPreSeg": 0.25,
+      "pausaPostSeg": 0.35,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_corto_01",
+          "enSeg": 0.08,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "transicion_entra"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enSeg": 3.2,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "cambio_chica"
+        },
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 3.4,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "callout"
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "32 que sienten 41",
+      "texto": "Por eso 32 grados con 70 por ciento de humedad se sienten como 41: es el índice de calor.",
+      "pausaPreSeg": 0.25,
+      "pausaPostSeg": 0.35,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_aire_01",
+          "enSeg": 0.08,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "transicion_entra"
+        },
+        {
+          "nombre": "puerta_boveda",
+          "enSeg": 2.4,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "El ventilador traidor",
+      "texto": "Pero el ventilador no es magia: si el aire pasa de 35 grados, sopla un horno más rápido.",
+      "pausaPreSeg": 0.25,
+      "pausaPostSeg": 0.35,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_aire_02",
+          "enSeg": 0.08,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "transicion_entra"
+        },
+        {
+          "nombre": "banco_cc0/brillo_cristal_01",
+          "enSeg": 2.2,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "callout"
+        }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "La sombra más barata",
+      "texto": "Entonces la solución más barata es la sombra: un árbol, plantas en la ventana, un techo claro.",
+      "pausaPreSeg": 0.35,
+      "pausaPostSeg": 0.55,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/pagina_pasar_01",
+          "enSeg": 0.08,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "transicion_entra"
+        },
+        {
+          "nombre": "banco_cc0/brillo_cristal_01",
+          "enSeg": 2.8,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "callout"
+        }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "Los centros que no duermen",
+      "texto": "En Madrid y Barcelona el centro amanece siete u ocho grados más caliente que sus parques. ¿Y el centro de tu ciudad?",
+      "pausaPreSeg": 0.25,
+      "pausaPostSeg": 0.35,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_corto_01",
+          "enSeg": 0.08,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "transicion_entra"
+        },
+        {
+          "nombre": "puerta_boveda",
+          "enSeg": 3,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "callout"
+        }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "Tu cuadra",
+      "texto": "Tu cuadra puede empezar hoy.",
+      "pausaPreSeg": 0.25,
+      "pausaPostSeg": 0.35,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.9,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "callout"
+        }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "Compartir",
+      "texto": "Mándale esto al vecino que aparca bajo el árbol y al que vive en el centro sin uno. ¿Cuántos grados marca tu barrio?",
+      "pausaPreSeg": 0.25,
+      "pausaPostSeg": 0.35,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/remate_exito_01",
+          "enSeg": 0.08,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "transicion_entra"
+        },
+        {
+          "nombre": "click_ui",
+          "enSeg": 1.6,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "punto_1"
+        },
+        {
+          "nombre": "click_ui",
+          "enSeg": 2.8,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "punto_2"
+        },
+        {
+          "nombre": "click_ui",
+          "enSeg": 4,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "punto_3"
+        }
+      ]
+    }
+  ]
+}

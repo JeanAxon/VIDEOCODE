@@ -17,7 +17,7 @@ import {
   leerJsonOpcional,
   rutaRelativaRepo as rutaRelativa,
 } from './nucleo_proyectos.mjs';
-import { cargarLimitesDuros } from './limites_duros.mjs';
+import { cargarLimitesDuros, resolverPerfilProyecto } from './limites_duros.mjs';
 import { ejecutarPreVuelo } from './pre_vuelo.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -62,10 +62,27 @@ export async function verificarHecho({ proyecto, conRender = false, sinPreVuelo 
 
   const beatsManifiesto = Array.isArray(manifiesto?.beats) ? manifiesto.beats : [];
   agregar('beats_declarados', beatsManifiesto.length > 0, `${beatsManifiesto.length} beat(s) en proyecto.json`);
+  // Modo Fábrica (`escenas/1`): los beats se declaran en escenas.json; `beats/*.js` solo
+  // existe para beats ★ custom opcionales, así que no se exige un archivo por beat.
+  const rutaEscenas = path.join(rutas.carpetaProyecto, 'escenas.json');
+  const escenasDecl = existe(rutaEscenas) ? leerJsonOpcional(rutaEscenas) : null;
+  const idsEscenas = new Set((Array.isArray(escenasDecl?.beats) ? escenasDecl.beats : []).map((b) => b?.id).filter(Boolean));
   const beatsFaltantes = beatsManifiesto
-    .filter((b) => !existe(path.join(rutas.carpetaProyecto, b.archivo || `beats/${b.id}.js`)))
+    .filter((b) =>
+      escenasDecl
+        ? !idsEscenas.has(b.id)
+        : !existe(path.join(rutas.carpetaProyecto, b.archivo || `beats/${b.id}.js`))
+    )
     .map((b) => b.id);
-  agregar('beats_archivos', beatsFaltantes.length === 0, beatsFaltantes.length ? `faltan: ${beatsFaltantes.join(', ')}` : 'todos los beats existen');
+  agregar(
+    'beats_archivos',
+    beatsFaltantes.length === 0,
+    beatsFaltantes.length
+      ? `faltan: ${beatsFaltantes.join(', ')}`
+      : escenasDecl
+        ? 'beats declarados en escenas.json (Modo Fábrica)'
+        : 'todos los beats existen'
+  );
 
   // 2) Pre-vuelo (sintaxis, imports, JSON, límites del guion y lint de beats)
   let preVuelo = null;
@@ -124,6 +141,67 @@ export async function verificarHecho({ proyecto, conRender = false, sinPreVuelo 
   // 6) Render final (opcional)
   const rutaMp4 = path.join(rutas.carpetaSalida, `${path.basename(proyecto)}.mp4`);
   if (conRender) agregar('render_mp4', existe(rutaMp4), rutaRelativa(rutaMp4));
+
+  // 6b) Auditorías post-render (solo perfil estricto; proyectos legados exentos salvo opt-in).
+  const guionProyecto = leerJsonOpcional(rutas.archivoGuionJson);
+  const perfilProyecto = resolverPerfilProyecto({
+    proyectoId: proyecto,
+    guion: guionProyecto,
+    proyectoJson: manifiesto,
+    limites,
+  });
+  if (conRender && !perfilProyecto.esLegado) {
+    const cmdAuditoria = `npm run auditar:video -- --proyecto=${proyecto}`;
+    const rutaFrame0 = path.join(rutas.carpetaSalida, 'frame_0.png');
+    const rutaHoja = path.join(rutas.carpetaSalida, 'hoja_contacto.png');
+    const hojaJson = leerJsonOpcional(path.join(rutas.carpetaSalida, 'hoja_contacto.json'));
+    agregar(
+      'hoja_contacto',
+      existe(rutaFrame0) && existe(rutaHoja),
+      existe(rutaFrame0) && existe(rutaHoja)
+        ? `frame_0.png + hoja_contacto.png (${hojaJson?.cuadros ?? '?'} cuadros)`
+        : `faltan frame_0.png y/o hoja_contacto.png. Ejecuta: ${cmdAuditoria}`
+    );
+
+    const flashes = leerJsonOpcional(path.join(rutas.carpetaSalida, 'auditoria_flashes.json'));
+    if (!flashes?.resumen) {
+      agregar('auditoria_flashes', false, `falta auditoria_flashes.json. Ejecuta: ${cmdAuditoria}`);
+    } else {
+      agregar(
+        'auditoria_flashes',
+        flashes.resumen.aprobado === true,
+        flashes.resumen.aprobado === true
+          ? `${flashes.resumen.flashesPorSegundoMax}/s máx (límite ${flashes.muestreo?.maxFlashesPorSegundoPermitido ?? 3}/s)`
+          : `${flashes.motivos?.join(' ') || 'flashes excesivos'}`
+      );
+    }
+
+    const similitud = leerJsonOpcional(path.join(rutas.carpetaSalida, 'auditoria_similitud_visual.json'));
+    if (!similitud?.resumen) {
+      agregar('auditoria_similitud_visual', false, `falta auditoria_similitud_visual.json. Ejecuta: ${cmdAuditoria}`);
+    } else {
+      agregar(
+        'auditoria_similitud_visual',
+        similitud.resumen.aprobado === true,
+        similitud.resumen.aprobado === true
+          ? `${similitud.resumen.beatsAnalizados} beats · 0 pares consecutivos similares`
+          : `${similitud.resumen.paresSimilaresConsecutivos} par(es) consecutivos similares (${similitud.motivos?.[0] || 'revisar informe'})`
+      );
+    }
+
+    const contraste = leerJsonOpcional(path.join(rutas.carpetaSalida, 'auditoria_contraste.json'));
+    if (!contraste?.resumen) {
+      agregar('auditoria_contraste', false, `falta auditoria_contraste.json. Ejecuta: ${cmdAuditoria}`);
+    } else {
+      agregar(
+        'auditoria_contraste',
+        contraste.resumen.aprobado === true,
+        contraste.resumen.aprobado === true
+          ? `0 violaciones · mínimo ${contraste.resumen.contrasteMinimo ?? 'n/d'}:1`
+          : `${contraste.resumen.violacionesUnicas} violación(es) de contraste (mín. ${contraste.resumen.contrasteMinimo ?? 'n/d'}:1)`
+      );
+    }
+  }
 
   // 7) Medición de gasto (informativa)
   const rutaGasto = path.join(rutas.carpetaSalida, 'gasto_tokens.json');

@@ -1,0 +1,418 @@
+{
+  "perfil": "editorial2d",
+  "estilo": "editorial2d",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "SIETE MINUTOS Y NADA",
+      "texto": "Comes en siete minutos y tu cerebro aún no sabe que ya comiste. Por eso repites plato sin haberlo decidido todavía.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "whoosh_entrada",
+          "tiempoSeg": 0.05,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "tictac_reloj",
+          "tiempoSeg": 1.2,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "impacto_suave",
+          "tiempoSeg": 4.3,
+          "volumenDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "LA SEÑAL DEL ESTÓMAGO",
+      "texto": "Tu estómago se estira cada vez que recibe comida nueva. Esos sensores avisan a tu cerebro pero el aviso tarda en llegar.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/pop_entrada_01",
+          "tiempoSeg": 0.08,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "burbujas_gas",
+          "tiempoSeg": 3.0,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "latido_grave",
+          "tiempoSeg": 5.6,
+          "volumenDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "LAS HORMONAS DE LLENURA",
+      "texto": "La comida llega a tu intestino y tu cuerpo libera hormonas de llenura. Esas hormonas refuerzan la señal pero tampoco llegan al instante.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "whoosh_entrada",
+          "tiempoSeg": 0.06,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "banco_cc0/burbuja_02",
+          "tiempoSeg": 3.4,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "tictac_reloj",
+          "tiempoSeg": 6.3,
+          "volumenDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "VEINTE MINUTOS DE VENTAJA",
+      "texto": "Tu cerebro necesita unos veinte minutos para registrar la llenura. Entonces comer en siete minutos deja trece minutos de ventaja perdidos.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/tick_cuenta_01",
+          "tiempoSeg": 0.1,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "tictac_reloj",
+          "tiempoSeg": 2.2,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "impacto_suave",
+          "tiempoSeg": 5.4,
+          "volumenDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "TRECE MINUTOS EXTRA",
+      "texto": "En esos trece minutos caben bocados que tu boca sigue pidiendo. Tu estómago ya va lleno y casi nadie sabe ese detalle.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "tiempoSeg": 0.08,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "banco_cc0/pop_01",
+          "tiempoSeg": 2.6,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "sello_llenado",
+          "tiempoSeg": 5.2,
+          "volumenDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "DOS BANDOS EN LA MESA",
+      "texto": "En tu casa hay dos bandos sentados a la misma mesa. Unos terminan en siete minutos y otros tardan veinte minutos.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "whoosh_corto",
+          "tiempoSeg": 0.07,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "banco_cc0/click_suave_01",
+          "tiempoSeg": 2.0,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "pop_titulo",
+          "tiempoSeg": 4.4,
+          "volumenDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "EL MÓVIL EN LA MANO",
+      "texto": "Comes mirando el móvil y tu cerebro apenas registra lo que comiste. Y sin ese recuerdo vuelves a picar mucho antes de lo normal.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "telefono_vibra",
+          "tiempoSeg": 0.1,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "alerta_ping",
+          "tiempoSeg": 1.4,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "latido_grave",
+          "tiempoSeg": 5.0,
+          "volumenDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "SEIS CONTRA VEINTICUATRO",
+      "texto": "Un estudio comparó comer en seis minutos contra tardar veinticuatro. Quienes comieron despacio picaron menos tres horas después en ese estudio.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/tick_cuenta_01",
+          "tiempoSeg": 0.09,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "odometro_rodar",
+          "tiempoSeg": 2.8,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "banco_cc0/remate_exito_01",
+          "tiempoSeg": 6.0,
+          "volumenDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "BOCADOS GRANDES",
+      "texto": "Tragas bocados grandes y recibes trozos que tu boca debió partir. Masticar de verdad también le da tiempo a la señal de llenura.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/pop_01",
+          "tiempoSeg": 0.08,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "hielo_crujir",
+          "tiempoSeg": 2.4,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "sello_llenado",
+          "tiempoSeg": 5.6,
+          "volumenDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "LA SIGUIENTE COMIDA",
+      "texto": "Comer distraído también te hace comer más en la siguiente comida. Entonces casi nadie conoce el hambre que vuelve tras comer distraído.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/pagina_pasar_01",
+          "tiempoSeg": 0.1,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "glitch_error",
+          "tiempoSeg": 2.6,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "latido_grave",
+          "tiempoSeg": 5.8,
+          "volumenDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "DEJA EL TENEDOR",
+      "texto": "Deja el tenedor en la mesa entre cada bocado durante esta comida. Ese simple gesto estira tu plato sin cambiar lo que serviste.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "whoosh_entrada",
+          "tiempoSeg": 0.06,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "banco_cc0/ui_abrir_01",
+          "tiempoSeg": 2.2,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "tictac_reloj",
+          "tiempoSeg": 5.4,
+          "volumenDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "AGUA Y PAUSA",
+      "texto": "Toma sorbos de agua entre bocados y respira antes de seguir comiendo. Parar justo a la mitad es el gesto que casi nadie conoce.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/pop_gota_01",
+          "tiempoSeg": 0.09,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "agua_chorro",
+          "tiempoSeg": 1.8,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "impacto_suave",
+          "tiempoSeg": 4.6,
+          "volumenDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "MÓVIL LEJOS DEL PLATO",
+      "texto": "Apaga la pantalla pero deja el móvil lejos de tu plato. Tu cerebro por fin registra el sabor y la cantidad de hoy.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/ui_activar_01",
+          "tiempoSeg": 0.07,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "banco_cc0/brillo_cristal_01",
+          "tiempoSeg": 2.5,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "banco_cc0/ui_confirmar_01",
+          "tiempoSeg": 5.0,
+          "volumenDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "SIN DIETA NUEVA",
+      "texto": "No necesitas una dieta nueva para sentirte lleno antes. Necesitas darle a tu cerebro unos veinte minutos de ventaja.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "whoosh_corto",
+          "tiempoSeg": 0.08,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "banco_cc0/click_suave_01",
+          "tiempoSeg": 2.0,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "banco_cc0/remate_exito_01",
+          "tiempoSeg": 5.2,
+          "volumenDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "EL PLATO NORMAL ALCANZA",
+      "texto": "Entonces tu plato normal sí puede llenarte sin repetir plato. La señal llega a tiempo cuando tú le das tiempo de llegar.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/pop_entrada_01",
+          "tiempoSeg": 0.06,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "burbujas_gas",
+          "tiempoSeg": 2.4,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "banco_cc0/remate_gong_01",
+          "tiempoSeg": 5.0,
+          "volumenDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "ANTES QUE TODOS EN LA MESA",
+      "texto": "Mándaselo a quien termina de comer antes que todos en la mesa. Su cerebro necesita esos veinte minutos tanto como el tuyo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "whoosh_corto",
+          "tiempoSeg": 0.07,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "pagina_voltea",
+          "tiempoSeg": 2.2,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "banco_cc0/remate_exito_01",
+          "tiempoSeg": 5.4,
+          "volumenDb": -8
+        }
+      ]
+    }
+  ]
+}

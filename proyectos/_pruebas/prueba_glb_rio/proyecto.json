@@ -1,0 +1,13 @@
+{
+  "id": "_pruebas/prueba_glb_rio",
+  "titulo": "Prueba piloto GLB Kenney + Diagrama 3D→2D (Río 16 m)",
+  "fps": 30,
+  "ancho": 720,
+  "alto": 1280,
+  "beats": [
+    { "id": "beat_01_gancho", "duracion": 3.0 },
+    { "id": "beat_02_caminata_orbital", "duracion": 3.0 },
+    { "id": "beat_03_pizarra_cenital", "duracion": 3.0 },
+    { "id": "beat_04_reaccion_loop", "duracion": 3.0 }
+  ]
+}

@@ -1,0 +1,1147 @@
+{
+  "version": "escenas/1",
+  "motor": "papel2d",
+  "tema": "editorial_crema",
+  "postproceso": "ninguno",
+  "paleta": "tema",
+  "fondo": "papel_editorial",
+  "semilla": 2026,
+  "beats": [
+    {
+      "id": "beat_01",
+      "plantilla": "portada_gancho",
+      "fondo": "estudio_limpio",
+      "transicion": {
+        "entra": null,
+        "sale": "X1"
+      },
+      "titular": {
+        "texto": "HIJO MENOR",
+        "palabraAcento": "MENOR"
+      },
+      "bomba": {
+        "texto": "BLOQUEADO",
+        "tono": "alerta",
+        "dispararEn": {
+          "palabra": "entregar",
+          "ocurrencia": 1
+        },
+        "sfx": "bomba_riser_hit"
+      },
+      "datos": {
+        "prop": "candado_articulado",
+        "y": 585,
+        "insignia": "ALERTA FAMILIAR",
+        "sello": {
+          "texto": "SIN ACCESO",
+          "dispararEn": {
+            "palabra": "dinero",
+            "ocurrencia": 1
+          },
+          "sfx": "sello_goma"
+        }
+      },
+      "eventos": [
+        {
+          "dispararEn": {
+            "seg": 0.08
+          },
+          "sfx": "whoosh_entrada"
+        },
+        {
+          "dispararEn": {
+            "palabra": "banco",
+            "ocurrencia": 1
+          },
+          "sfx": "pop_titulo"
+        },
+        {
+          "dispararEn": {
+            "fraccion": 0.92
+          },
+          "sfx": "whoosh_corto"
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "plantilla": "documento_sello",
+      "fondo": "papel_editorial",
+      "transicion": {
+        "entra": "X1",
+        "sale": "X2"
+      },
+      "titular": {
+        "texto": "UNA FIRMA DE AMOR",
+        "palabraAcento": "AMOR"
+      },
+      "datos": {
+        "tituloDocumento": "BENEFICIARIO",
+        "subtituloDocumento": "CUENTA O SEGURO",
+        "conFirmas": 1,
+        "sello": {
+          "texto": "SIN AVISO",
+          "dispararEn": {
+            "palabra": "sistema",
+            "ocurrencia": 1
+          },
+          "sfx": "banco_cc0/click_suave_01"
+        },
+        "etiquetaPie": "ESCRIBES EL NOMBRE DE TU HIJO"
+      },
+      "eventos": [
+        {
+          "dispararEn": {
+            "seg": 0.14
+          },
+          "sfx": "banco_cc0/pagina_pasar_01"
+        },
+        {
+          "dispararEn": {
+            "palabra": "amor",
+            "ocurrencia": 1
+          },
+          "sfx": "pluma_firma"
+        },
+        {
+          "dispararEn": {
+            "palabra": "peor",
+            "ocurrencia": 1
+          },
+          "sfx": "pop_titulo"
+        },
+        {
+          "dispararEn": {
+            "fraccion": 0.92
+          },
+          "sfx": "barrido_papel"
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "plantilla": "cadena_pasos",
+      "fondo": "estudio_limpio",
+      "transicion": {
+        "entra": "X2",
+        "sale": "X3"
+      },
+      "titular": {
+        "texto": "LO QUE IMAGINAS",
+        "palabraAcento": "IMAGINAS"
+      },
+      "bomba": {
+        "texto": "PARECE FÁCIL",
+        "tono": "exito",
+        "dispararEn": {
+          "palabra": "dinero",
+          "ocurrencia": 1
+        },
+        "sfx": "banco_cc0/ui_confirmar_01"
+      },
+      "datos": {
+        "disposicion": "diagonal",
+        "pasos": [
+          {
+            "prop": "tarjeta_banco",
+            "etiqueta": "AHORROS",
+            "dispararEn": {
+              "seg": 0.3
+            },
+            "sfx": "banco_cc0/pop_01"
+          },
+          {
+            "prop": "documento",
+            "etiqueta": "ESTUDIOS",
+            "dispararEn": {
+              "palabra": "directo",
+              "ocurrencia": 1
+            },
+            "sfx": "banco_cc0/pop_entrada_01"
+          },
+          {
+            "prop": "escudo",
+            "etiqueta": "HOGAR",
+            "dispararEn": {
+              "palabra": "casa",
+              "ocurrencia": 1
+            },
+            "sfx": "banco_cc0/whoosh_corto_01"
+          }
+        ]
+      },
+      "eventos": [
+        {
+          "dispararEn": {
+            "seg": 0.1
+          },
+          "sfx": "whoosh_entrada"
+        },
+        {
+          "dispararEn": {
+            "fraccion": 0.92
+          },
+          "sfx": "banco_cc0/ui_cerrar_01"
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "plantilla": "mito_tachado",
+      "tema": "noir_documental",
+      "fondo": "alerta_nocturna",
+      "transicion": {
+        "entra": "X3",
+        "sale": "X4"
+      },
+      "titular": {
+        "texto": "AL COBRARLO",
+        "palabraAcento": "COBRARLO",
+        "relleno": "#F8FAFC",
+        "trazoColor": "#090D16"
+      },
+      "bomba": {
+        "texto": "DETENIDO",
+        "tono": "alerta",
+        "dispararEn": {
+          "palabra": "cobrarlo",
+          "ocurrencia": 1
+        },
+        "sfx": "banco_cc0/boom_profundo_01"
+      },
+      "datos": {
+        "prop": "documento",
+        "afirmacion": "PAGO INMEDIATO",
+        "modo": "cortina_bloqueo",
+        "dispararEn": {
+          "palabra": "edad",
+          "ocurrencia": 1
+        },
+        "sfxOverlay": "tachon_marcador"
+      },
+      "eventos": [
+        {
+          "dispararEn": {
+            "palabra": "empleado",
+            "ocurrencia": 1
+          },
+          "sfx": "glitch_error"
+        },
+        {
+          "dispararEn": {
+            "palabra": "mira",
+            "ocurrencia": 1
+          },
+          "sfx": "impacto_suave"
+        },
+        {
+          "dispararEn": {
+            "seg": 0.1
+          },
+          "sfx": "banco_cc0/whoosh_rapido_01"
+        },
+        {
+          "dispararEn": {
+            "fraccion": 0.92
+          },
+          "sfx": "succion_boveda"
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "plantilla": "cadena_pasos",
+      "fondo": "rejilla_tecnica",
+      "transicion": {
+        "entra": "X4",
+        "sale": "X6"
+      },
+      "titular": {
+        "texto": "REGLA UNIVERSAL",
+        "palabraAcento": "UNIVERSAL"
+      },
+      "bomba": {
+        "texto": "3 REGIONES",
+        "tono": "oscuro",
+        "dispararEn": {
+          "palabra": "dinero",
+          "ocurrencia": 1
+        },
+        "sfx": "banco_cc0/tick_cuenta_01"
+      },
+      "datos": {
+        "disposicion": "diagonal",
+        "pasos": [
+          {
+            "prop": "candado_articulado",
+            "etiqueta": "LATAM",
+            "dispararEn": {
+              "seg": 0.3
+            },
+            "sfx": "banco_cc0/whoosh_aire_01"
+          },
+          {
+            "prop": "candado_articulado",
+            "etiqueta": "EE. UU.",
+            "dispararEn": {
+              "palabra": "solo",
+              "ocurrencia": 1
+            },
+            "sfx": "banco_cc0/tick_01"
+          },
+          {
+            "prop": "candado_articulado",
+            "etiqueta": "ESPAÑA",
+            "dispararEn": {
+              "palabra": "toda",
+              "ocurrencia": 1
+            },
+            "sfx": "click_ui"
+          }
+        ]
+      },
+      "eventos": [
+        {
+          "dispararEn": {
+            "seg": 0.1
+          },
+          "sfx": "whoosh_corto"
+        },
+        {
+          "dispararEn": {
+            "fraccion": 0.92
+          },
+          "sfx": "click_ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "plantilla": "medidor_impacto",
+      "tema": "noir_documental",
+      "fondo": "alerta_nocturna",
+      "transicion": {
+        "entra": "X6",
+        "sale": "X1"
+      },
+      "titular": {
+        "texto": "FONDO CONGELADO",
+        "palabraAcento": "CONGELADO",
+        "relleno": "#F8FAFC",
+        "trazoColor": "#090D16"
+      },
+      "bomba": {
+        "texto": "MESES PARADO",
+        "tono": "alerta",
+        "dispararEn": {
+          "palabra": "frena",
+          "ocurrencia": 1
+        },
+        "sfx": "puerta_boveda"
+      },
+      "datos": {
+        "tipoMedidor": "cronometro",
+        "inicio": 0.06,
+        "fin": 0.72,
+        "valorInicial": 1,
+        "valorFinal": 18,
+        "prefijo": "",
+        "sufijo": " MESES",
+        "etiqueta": "ESPERA JUDICIAL",
+        "umbral": {
+          "dispararEn": {
+            "palabra": "pago",
+            "ocurrencia": 1
+          },
+          "sfx": "clank_metal"
+        }
+      },
+      "eventos": [
+        {
+          "dispararEn": {
+            "palabra": "banco",
+            "ocurrencia": 1
+          },
+          "sfx": "tictac_reloj"
+        },
+        {
+          "dispararEn": {
+            "palabra": "entonces",
+            "ocurrencia": 1
+          },
+          "sfx": "latido_grave"
+        },
+        {
+          "dispararEn": {
+            "seg": 0.08
+          },
+          "sfx": "banco_cc0/whoosh_aire_02"
+        },
+        {
+          "dispararEn": {
+            "fraccion": 0.92
+          },
+          "sfx": "banco_cc0/impacto_madera_01"
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "plantilla": "custom",
+      "fondo": "papel_editorial",
+      "transicion": {
+        "entra": "X1",
+        "sale": "X2"
+      },
+      "titular": {
+        "texto": "GASTOS NO ESPERAN",
+        "palabraAcento": "ESPERAN"
+      },
+      "bomba": {
+        "texto": "CADA MES",
+        "tono": "acento",
+        "dispararEn": {
+          "palabra": "gastos",
+          "ocurrencia": 1
+        },
+        "sfx": "odometro_rodar"
+      },
+      "eventos": [
+        {
+          "dispararEn": {
+            "palabra": "meses",
+            "ocurrencia": 1
+          },
+          "sfx": "moneda_cae"
+        },
+        {
+          "dispararEn": {
+            "palabra": "años",
+            "ocurrencia": 1
+          },
+          "sfx": "rasgado_ticket"
+        },
+        {
+          "dispararEn": {
+            "palabra": "escuela",
+            "ocurrencia": 1
+          },
+          "sfx": "banco_cc0/ui_cerrar_01"
+        },
+        {
+          "dispararEn": {
+            "seg": 0.1
+          },
+          "sfx": "barrido_papel"
+        },
+        {
+          "dispararEn": {
+            "fraccion": 0.92
+          },
+          "sfx": "rasgado_ticket"
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "plantilla": "ui_movil",
+      "fondo": "estudio_limpio",
+      "transicion": {
+        "entra": "X2",
+        "sale": "X3"
+      },
+      "titular": {
+        "texto": "REVISA EN 5 SEG",
+        "palabraAcento": "5 SEG"
+      },
+      "bomba": {
+        "texto": "¿QUÉ DICE?",
+        "tono": "acento",
+        "dispararEn": {
+          "palabra": "nombre",
+          "ocurrencia": 1
+        },
+        "sfx": "alerta_ping"
+      },
+      "datos": {
+        "escenaPantalla": "notificacion",
+        "tituloPantalla": "TU APP",
+        "notificacion": {
+          "titulo": "BENEFICIARIO",
+          "mensaje": "Revisa tu beneficiario",
+          "dispararEn": {
+            "seg": 1.05
+          },
+          "sfx": "telefono_vibra"
+        }
+      },
+      "eventos": [
+        {
+          "dispararEn": {
+            "seg": 0.25
+          },
+          "sfx": "banco_cc0/ui_abrir_01"
+        },
+        {
+          "dispararEn": {
+            "palabra": "nadie",
+            "ocurrencia": 1
+          },
+          "sfx": "banco_cc0/obturador_01"
+        },
+        {
+          "dispararEn": {
+            "fraccion": 0.92
+          },
+          "sfx": "banco_cc0/obturador_01"
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "plantilla": "documento_sello",
+      "fondo": "papel_editorial",
+      "transicion": {
+        "entra": "X3",
+        "sale": "X4"
+      },
+      "titular": {
+        "texto": "CASILLA EN BLANCO",
+        "palabraAcento": "BLANCO"
+      },
+      "bomba": {
+        "texto": "SIN RUTA",
+        "tono": "alerta",
+        "dispararEn": {
+          "palabra": "blanco",
+          "ocurrencia": 1
+        },
+        "sfx": "glitch_error"
+      },
+      "datos": {
+        "tituloDocumento": "NÓMINA 2018",
+        "subtituloDocumento": "BENEFICIARIO: ________",
+        "conFirmas": 1,
+        "sello": {
+          "texto": "VACÍO",
+          "dispararEn": {
+            "palabra": "problema",
+            "ocurrencia": 1
+          },
+          "sfx": "sello_goma"
+        },
+        "etiquetaPie": "NADIE DESIGNADO EN EL PAPEL"
+      },
+      "eventos": [
+        {
+          "dispararEn": {
+            "palabra": "cuenta",
+            "ocurrencia": 1
+          },
+          "sfx": "banco_cc0/papel_01"
+        },
+        {
+          "dispararEn": {
+            "palabra": "nómina",
+            "ocurrencia": 1
+          },
+          "sfx": "barrido_papel"
+        },
+        {
+          "dispararEn": {
+            "seg": 0.1
+          },
+          "sfx": "banco_cc0/pagina_pasar_01"
+        },
+        {
+          "dispararEn": {
+            "fraccion": 0.92
+          },
+          "sfx": "tecla_maquina"
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "plantilla": "balanza_debate",
+      "fondo": "estudio_limpio",
+      "transicion": {
+        "entra": "X4",
+        "sale": "X6"
+      },
+      "titular": {
+        "texto": "LA GRAN DUDA",
+        "palabraAcento": "DUDA"
+      },
+      "bomba": {
+        "texto": "PAREJA",
+        "tono": "oscuro",
+        "dispararEn": {
+          "palabra": "duda",
+          "ocurrencia": 1
+        },
+        "sfx": "banco_cc0/impacto_madera_01"
+      },
+      "datos": {
+        "modo": "balanza",
+        "inclinacion": "izquierda",
+        "ladoA": {
+          "titulo": "PAREJA",
+          "subtitulo": "¿Y SI SE SEPARAN?",
+          "prop": "documento",
+          "dispararEn": {
+            "seg": 0.35
+          },
+          "sfx": "banco_cc0/whoosh_aire_02"
+        },
+        "ladoB": {
+          "titulo": "FAMILIAR",
+          "subtitulo": "¿Y SI CAMBIA TODO?",
+          "prop": "escudo",
+          "dispararEn": {
+            "palabra": "padres",
+            "ocurrencia": 1
+          },
+          "sfx": "solari_flip"
+        },
+        "dispararEn": {
+          "palabra": "pones",
+          "ocurrencia": 1
+        },
+        "sfxContraste": "latido_grave"
+      },
+      "eventos": [
+        {
+          "dispararEn": {
+            "seg": 0.2
+          },
+          "sfx": "banco_cc0/tick_01"
+        },
+        {
+          "dispararEn": {
+            "palabra": "quieres",
+            "ocurrencia": 1
+          },
+          "sfx": "whoosh_corto"
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "plantilla": "balanza_debate",
+      "tema": "noir_documental",
+      "fondo": "alerta_nocturna",
+      "transicion": {
+        "entra": "X6",
+        "sale": "X1"
+      },
+      "titular": {
+        "texto": "¿Y EN 10 AÑOS?",
+        "palabraAcento": "10 AÑOS",
+        "relleno": "#F8FAFC",
+        "trazoColor": "#090D16"
+      },
+      "bomba": {
+        "texto": "TODO CAMBIA",
+        "tono": "acento",
+        "dispararEn": {
+          "palabra": "abuelo",
+          "ocurrencia": 1
+        },
+        "sfx": "bomba_riser_hit"
+      },
+      "datos": {
+        "modo": "dos_columnas",
+        "ganador": "derecha",
+        "ladoA": {
+          "titulo": "HERMANO",
+          "subtitulo": "CONFIANZA HOY",
+          "prop": "escudo",
+          "dispararEn": {
+            "seg": 0.3
+          },
+          "sfx": "banco_cc0/interruptor_01"
+        },
+        "ladoB": {
+          "titulo": "ABUELO",
+          "subtitulo": "EL PASO DEL TIEMPO",
+          "prop": "cronometro",
+          "dispararEn": {
+            "seg": 1.1
+          },
+          "sfx": "tecla_maquina"
+        },
+        "dispararEn": {
+          "palabra": "confianza",
+          "ocurrencia": 1
+        },
+        "sfxContraste": "tictac_reloj"
+      },
+      "eventos": [
+        {
+          "dispararEn": {
+            "seg": 0.15
+          },
+          "sfx": "banco_cc0/whoosh_aire_01"
+        },
+        {
+          "dispararEn": {
+            "palabra": "hoy",
+            "ocurrencia": 1
+          },
+          "sfx": "impacto_suave"
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "plantilla": "custom",
+      "fondo": "estudio_limpio",
+      "transicion": {
+        "entra": "X1",
+        "sale": "X2"
+      },
+      "titular": {
+        "texto": "LA SOLUCIÓN REAL",
+        "palabraAcento": "SOLUCIÓN"
+      },
+      "bomba": {
+        "texto": "3 PASOS",
+        "tono": "exito",
+        "dispararEn": {
+          "palabra": "clave",
+          "ocurrencia": 1
+        },
+        "sfx": "disco_drop"
+      },
+      "eventos": [
+        {
+          "dispararEn": {
+            "seg": 0.16
+          },
+          "sfx": "banco_cc0/whoosh_rapido_01"
+        },
+        {
+          "dispararEn": {
+            "palabra": "amarrar",
+            "ocurrencia": 1
+          },
+          "sfx": "pop_titulo"
+        },
+        {
+          "dispararEn": {
+            "palabra": "quitarlo",
+            "ocurrencia": 1
+          },
+          "sfx": "banco_cc0/brillo_cristal_01"
+        },
+        {
+          "dispararEn": {
+            "palabra": "dinero",
+            "ocurrencia": 1
+          },
+          "sfx": "banco_cc0/ui_activar_01"
+        },
+        {
+          "dispararEn": {
+            "fraccion": 0.92
+          },
+          "sfx": "encaje_pvc"
+        }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "plantilla": "paso_candado",
+      "fondo": "estudio_limpio",
+      "transicion": {
+        "entra": "X2",
+        "sale": "X3"
+      },
+      "titular": {
+        "texto": "PASO 1: ADULTO",
+        "palabraAcento": "ADULTO"
+      },
+      "bomba": {
+        "texto": "CONFIANZA",
+        "tono": "exito",
+        "dispararEn": {
+          "palabra": "confianza",
+          "ocurrencia": 1
+        },
+        "sfx": "banco_cc0/remate_exito_01"
+      },
+      "datos": {
+        "pasoActual": 1,
+        "totalPasos": 3,
+        "prop": "escudo",
+        "accion": {
+          "tipo": "abrir",
+          "dispararEn": {
+            "palabra": "dinero",
+            "ocurrencia": 1
+          },
+          "sfx": "llave_abrir"
+        },
+        "etiquetaAntes": "SOLO UN MENOR",
+        "etiquetaDespues": "ADULTO DE CONFIANZA"
+      },
+      "eventos": [
+        {
+          "dispararEn": {
+            "palabra": "crece",
+            "ocurrencia": 1
+          },
+          "sfx": "puerta_metal_abrir"
+        },
+        {
+          "dispararEn": {
+            "palabra": "persona",
+            "ocurrencia": 1
+          },
+          "sfx": "banco_cc0/ui_activar_01"
+        },
+        {
+          "dispararEn": {
+            "palabra": "antes",
+            "ocurrencia": 1
+          },
+          "sfx": "banco_cc0/tick_cuenta_01"
+        },
+        {
+          "dispararEn": {
+            "seg": 0.1
+          },
+          "sfx": "escoba_barrido"
+        }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "plantilla": "documento_sello",
+      "fondo": "papel_editorial",
+      "transicion": {
+        "entra": "X3",
+        "sale": "X4"
+      },
+      "titular": {
+        "texto": "PASO 2: RESPALDO",
+        "palabraAcento": "RESPALDO"
+      },
+      "bomba": {
+        "texto": "2 NOMBRES",
+        "tono": "exito",
+        "dispararEn": {
+          "palabra": "segundo",
+          "ocurrencia": 1
+        },
+        "sfx": "anillo_tintineo"
+      },
+      "datos": {
+        "tituloDocumento": "DOS LÍNEAS",
+        "subtituloDocumento": "TITULAR + SUSTITUTO",
+        "conFirmas": 2,
+        "sello": {
+          "texto": "100 %",
+          "dispararEn": {
+            "palabra": "seguro",
+            "ocurrencia": 1
+          },
+          "sfx": "sello_llenado"
+        },
+        "etiquetaPie": "PLAN DE PAGOS POR ESCRITO"
+      },
+      "eventos": [
+        {
+          "dispararEn": {
+            "palabra": "sustituto",
+            "ocurrencia": 1
+          },
+          "sfx": "babilonia_pergamino_sello"
+        },
+        {
+          "dispararEn": {
+            "palabra": "plan",
+            "ocurrencia": 1
+          },
+          "sfx": "pluma_firma"
+        },
+        {
+          "dispararEn": {
+            "palabra": "pagos",
+            "ocurrencia": 1
+          },
+          "sfx": "banco_cc0/pop_01"
+        },
+        {
+          "dispararEn": {
+            "seg": 0.1
+          },
+          "sfx": "banco_cc0/papel_01"
+        }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "plantilla": "cadena_pasos",
+      "fondo": "rejilla_tecnica",
+      "transicion": {
+        "entra": "X4",
+        "sale": "X6"
+      },
+      "titular": {
+        "texto": "PASO 3: CADA AÑO",
+        "palabraAcento": "CADA AÑO"
+      },
+      "bomba": {
+        "texto": "ACTUALIZA",
+        "tono": "acento",
+        "dispararEn": {
+          "palabra": "año",
+          "ocurrencia": 1
+        },
+        "sfx": "banco_cc0/ui_confirmar_01"
+      },
+      "datos": {
+        "disposicion": "diagonal",
+        "pasos": [
+          {
+            "prop": "cronometro",
+            "etiqueta": "ANUAL",
+            "dispararEn": {
+              "seg": 0.3
+            },
+            "sfx": "pagina_voltea"
+          },
+          {
+            "prop": "alerta",
+            "etiqueta": "CAMBIOS",
+            "dispararEn": {
+              "palabra": "cambiar",
+              "ocurrencia": 1
+            },
+            "sfx": "banco_cc0/click_suave_01"
+          },
+          {
+            "prop": "documento",
+            "etiqueta": "AL DÍA",
+            "dispararEn": {
+              "palabra": "hijo",
+              "ocurrencia": 1
+            },
+            "sfx": "banco_cc0/pop_entrada_01"
+          }
+        ]
+      },
+      "eventos": [
+        {
+          "dispararEn": {
+            "palabra": "dejan",
+            "ocurrencia": 1
+          },
+          "sfx": "banco_cc0/whoosh_corto_01"
+        },
+        {
+          "dispararEn": {
+            "seg": 0.1
+          },
+          "sfx": "pagina_voltea"
+        }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "plantilla": "cadena_pasos",
+      "fondo": "estudio_limpio",
+      "transicion": {
+        "entra": "X6",
+        "sale": "X1"
+      },
+      "titular": {
+        "texto": "NO SOLO EL BANCO",
+        "palabraAcento": "BANCO"
+      },
+      "bomba": {
+        "texto": "×3 CUENTAS",
+        "tono": "oscuro",
+        "dispararEn": {
+          "palabra": "solo",
+          "ocurrencia": 1
+        },
+        "sfx": "babilonia_gong_oro"
+      },
+      "datos": {
+        "disposicion": "diagonal",
+        "pasos": [
+          {
+            "prop": "tarjeta_banco",
+            "etiqueta": "BANCO",
+            "dispararEn": {
+              "seg": 0.3
+            },
+            "sfx": "banco_cc0/pop_01"
+          },
+          {
+            "prop": "escudo",
+            "etiqueta": "SEGURO",
+            "dispararEn": {
+              "palabra": "seguros",
+              "ocurrencia": 1
+            },
+            "sfx": "babilonia_monedas_bolsa"
+          },
+          {
+            "prop": "banco_edificio",
+            "etiqueta": "RETIRO",
+            "dispararEn": {
+              "palabra": "vida",
+              "ocurrencia": 1
+            },
+            "sfx": "babilonia_cofre_tesoro"
+          }
+        ]
+      },
+      "eventos": [
+        {
+          "dispararEn": {
+            "seg": 0.1
+          },
+          "sfx": "banco_cc0/whoosh_aire_01"
+        },
+        {
+          "dispararEn": {
+            "fraccion": 0.92
+          },
+          "sfx": "banco_cc0/remate_gong_01"
+        }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "plantilla": "ui_movil",
+      "tema": "noir_documental",
+      "fondo": "alerta_nocturna",
+      "transicion": {
+        "entra": "X1",
+        "sale": "X2"
+      },
+      "titular": {
+        "texto": "EL OTRO CANDADO",
+        "palabraAcento": "CANDADO",
+        "relleno": "#F8FAFC",
+        "trazoColor": "#090D16"
+      },
+      "bomba": {
+        "texto": "TU CELULAR",
+        "tono": "acento",
+        "dispararEn": {
+          "palabra": "candado",
+          "ocurrencia": 1
+        },
+        "sfx": "telefono_vibra"
+      },
+      "datos": {
+        "escenaPantalla": "notificacion",
+        "tituloPantalla": "CANDADO 2",
+        "notificacion": {
+          "titulo": "ACCESO BLOQUEADO",
+          "mensaje": "Apps y avisos de tu banco",
+          "dispararEn": {
+            "seg": 1.05
+          },
+          "sfx": "clank_metal"
+        }
+      },
+      "eventos": [
+        {
+          "dispararEn": {
+            "palabra": "frena",
+            "ocurrencia": 1
+          },
+          "sfx": "banco_cc0/whoosh_corto_01"
+        },
+        {
+          "dispararEn": {
+            "palabra": "muchísimas",
+            "ocurrencia": 1
+          },
+          "sfx": "alerta_ping"
+        },
+        {
+          "dispararEn": {
+            "seg": 0.1
+          },
+          "sfx": "succion_vacio"
+        }
+      ]
+    },
+    {
+      "id": "beat_18",
+      "plantilla": "cierre_resumen",
+      "fondo": "estudio_limpio",
+      "transicion": {
+        "entra": "X2",
+        "sale": null
+      },
+      "titular": {
+        "texto": "AMOR BIEN HECHO",
+        "palabraAcento": "BIEN HECHO"
+      },
+      "bomba": {
+        "texto": "COMPÁRTELO",
+        "tono": "exito",
+        "dispararEn": {
+          "palabra": "amor",
+          "ocurrencia": 1
+        },
+        "sfx": "confeti_pop"
+      },
+      "datos": {
+        "tituloTarjeta": "PROTEGE A TUS HIJOS",
+        "propRemate": "escudo",
+        "remate": "ENVÍALO HOY",
+        "dispararEn": {
+          "palabra": "envíale",
+          "ocurrencia": 1
+        },
+        "puntos": [
+          {
+            "texto": "1. ADULTO DE CONFIANZA",
+            "dispararEn": {
+              "seg": 0.9
+            },
+            "sfx": "banco_cc0/brillo_cristal_01"
+          },
+          {
+            "texto": "2. NOMBRE SUSTITUTO",
+            "dispararEn": {
+              "seg": 2.3
+            },
+            "sfx": "banco_cc0/remate_exito_01"
+          },
+          {
+            "texto": "3. REVISIÓN CADA AÑO",
+            "dispararEn": {
+              "seg": 3.7
+            },
+            "sfx": "cierre_feliz"
+          }
+        ]
+      },
+      "eventos": [
+        {
+          "dispararEn": {
+            "seg": 0.1
+          },
+          "sfx": "banco_cc0/ui_abrir_01"
+        },
+        {
+          "dispararEn": {
+            "fraccion": 0.94
+          },
+          "sfx": "cierre_feliz"
+        }
+      ]
+    }
+  ]
+}

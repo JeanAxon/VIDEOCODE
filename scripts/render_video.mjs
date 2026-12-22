@@ -1,7 +1,9 @@
-// Render de video con modo de máxima potencia (RTX 3050 + NVENC + todos los núcleos) y caché incremental por beat.
+// Render de video con aceleración GPU (NVIDIA + NVENC + todos los núcleos) y caché incremental por beat.
 // Uso: node scripts/render_video.mjs --proyecto=<nombre> [--beat=<id>] [--modo=max|normal]
 //      [--incremental] [--exigir-qa] [--gpu=auto|nvidia|intel] [--encoder=auto|nvenc|x264]
 //      [--workers=N] [--formato=jpeg|png] [--json] [--json-progreso] [--mudo] [--audio=<ruta>]
+//      [--movimiento-reducido]  (genera <id>_movimiento_reducido.mp4 sin flashes/animaciones CSS y con SFX -6 dB)
+//      [--motion-blur] [--submuestras=1..16] [--obturador=0.05..1.0] [--aislar-red]
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -21,15 +23,24 @@ import {
 import {
   RAIZ_REPO as RAIZ,
   cargarTiemposProyecto,
+  detectarModoDeclarativo,
+  leerEscenasProyecto,
   reconciliarTimeline,
   resolverRutasProyecto,
   rutaRelativaRepo as rutaRelativa,
 } from './nucleo_proyectos.mjs';
+import { calcularHashBeatDeclarativo } from './esquema_escenas.mjs';
+import { cargarEnvLocal } from './proveedores_voz/registro.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
+// Lienzo de composición (DOM + WebGL): QA, zonas seguras y escenas se calibran aquí.
 const ANCHO = 720;
 const ALTO = 1280;
+// Entrega: el MP4 final se codifica directo al formato de publicación (Facebook Reels),
+// para no depender de un export posterior en `exportar:redes`.
+const ANCHO_SALIDA = 1080;
+const ALTO_SALIDA = 1920;
 const FPS = 30;
 const DURACION_LEGACY = 5.0;
 const UMBRAL_FRAMES_PARALELO = 40;
@@ -66,6 +77,9 @@ function parsearArgs(argv) {
       arg === '--json' ||
       arg === '--json-progreso' ||
       arg === '--mudo' ||
+      arg === '--movimiento-reducido' ||
+      arg === '--motion-blur' ||
+      arg === '--aislar-red' ||
       arg === '--incremental' ||
       arg === '--exigir-qa' ||
       arg === '--forzar'
@@ -109,6 +123,21 @@ function parsearArgs(argv) {
     throw new Error(`Formato inválido para --formato: "${formato}". Usa "jpeg" o "png".`);
   }
 
+  const submuestrasDefecto = valores['--motion-blur'] === '1' ? '4' : '1';
+  const submuestras = Number.parseInt(valores['--submuestras'] ?? submuestrasDefecto, 10);
+  if (!Number.isInteger(submuestras) || submuestras < 1 || submuestras > 16) {
+    throw new Error(
+      `Valor inválido para --submuestras: "${valores['--submuestras']}". Debe ser un entero entre 1 y 16.`
+    );
+  }
+
+  const obturador = Number.parseFloat(valores['--obturador'] ?? '0.54');
+  if (!Number.isFinite(obturador) || obturador < 0.05 || obturador > 1.0) {
+    throw new Error(
+      `Valor inválido para --obturador: "${valores['--obturador']}". Debe ser un número entre 0.05 y 1.0.`
+    );
+  }
+
   return {
     proyecto,
     beat,
@@ -117,6 +146,9 @@ function parsearArgs(argv) {
     encoder,
     workers,
     formato,
+    submuestras,
+    obturador,
+    aislarRed: valores['--aislar-red'] === '1',
     incremental: valores['--incremental'] === '1',
     exigirQa: valores['--exigir-qa'] === '1',
     forzar: valores['--forzar'] === '1',
@@ -124,6 +156,7 @@ function parsearArgs(argv) {
     jsonProgreso: valores['--json-progreso'] === '1',
     mudo: valores['--mudo'] === '1',
     audio: valores['--audio'] ?? null,
+    movimientoReducido: valores['--movimiento-reducido'] === '1',
   };
 }
 
@@ -131,7 +164,7 @@ function parsearArgs(argv) {
  * Resuelve la pista a muxear sin recodificar el video.
  * Prioridad: --mudo > --audio=<ruta> > salida/<proyecto>/mezcla.wav > render mudo.
  */
-function resolverAudio({ rutas, mudo, audioManual }) {
+function resolverAudio({ rutas, mudo, audioManual, movimientoReducido = false }) {
   if (mudo) return { ruta: null, origen: 'mudo' };
 
   if (audioManual) {
@@ -142,6 +175,18 @@ function resolverAudio({ rutas, mudo, audioManual }) {
       );
     }
     return { ruta, origen: 'manual' };
+  }
+
+  if (movimientoReducido) {
+    const candidatas = [
+      path.join(rutas.carpetaSalida, 'mezcla_pro_movimiento_reducido.wav'),
+      path.join(rutas.carpetaSalida, 'mezcla_movimiento_reducido.wav'),
+    ];
+    for (const rutaVar of candidatas) {
+      if (fs.existsSync(rutaVar) && fs.statSync(rutaVar).isFile()) {
+        return { ruta: rutaVar, origen: 'automatico_movimiento_reducido' };
+      }
+    }
   }
 
   const rutaAutomatica = rutas.archivoMezcla;
@@ -296,23 +341,56 @@ function forzarGpuNvidiaWindows(ejecutable, salida) {
 
 function informarWebGL(info, salida) {
   const renderer = String(info?.renderer || 'No disponible');
-  const esNvidia = /nvidia|geforce|rtx|quadro/i.test(renderer);
-  const esRTX3050 = /rtx\s*3050/i.test(renderer);
+  const esNvidia = /nvidia|geforce|rtx|quadro|tesla/i.test(renderer);
   const esIntel = /intel|uhd|iris/i.test(renderer);
 
   if (esNvidia) {
-    const nombre = esRTX3050 ? 'NVIDIA GeForce RTX 3050' : 'GPU NVIDIA';
-    salida.log(`[gpu] ✅ WebGL corriendo en ${nombre}: ${renderer}`);
+    salida.log(`[gpu] WebGL corriendo en GPU NVIDIA: ${renderer}`);
   } else if (esIntel) {
-    salida.warn(`[gpu] ⚠️ WebGL cayó en Intel UHD (NO RTX 3050): ${renderer}`);
+    salida.log(`[gpu] WebGL corriendo en GPU integrada Intel: ${renderer}`);
   } else {
-    salida.warn(`[gpu] ⚠️ No se pudo confirmar RTX 3050 en WebGL: ${renderer}`);
+    salida.log(`[gpu] WebGL corriendo por software/CPU: ${renderer}`);
   }
 
-  return { esNvidia, esRTX3050, esIntel };
+  return { esNvidia, esIntel };
+}
+
+/**
+ * Escala el lienzo 720×1280 al tamaño de entrega y fija el color en BT.709 de rango limitado.
+ * La captura (JPEG/PNG) llega en rango completo y matriz BT.601 (JPEG), así que se convierte
+ * explícitamente para que el archivo etiquetado como BT.709 se vea como debe en las redes.
+ */
+function filtroEntrega() {
+  return [
+    `scale=${ANCHO_SALIDA}:${ALTO_SALIDA}:flags=lanczos:in_range=full:out_range=limited:in_color_matrix=bt601:out_color_matrix=bt709`,
+    'setsar=1',
+    'format=yuv420p',
+  ].join(',');
 }
 
 function argsCodificador(codificador, rutaSegmento) {
+  // Parámetros comunes de entrega: mismo perfil y color para todos los codificadores,
+  // porque los segmentos se concatenan con `-c copy` y deben ser compatibles.
+  const entrega = [
+    '-vf',
+    filtroEntrega(),
+    '-profile:v',
+    'high',
+    '-colorspace',
+    'bt709',
+    '-color_primaries',
+    'bt709',
+    '-color_trc',
+    'bt709',
+    '-color_range',
+    'tv',
+    '-maxrate',
+    '10M',
+    '-bufsize',
+    '20M',
+    '-pix_fmt',
+    'yuv420p',
+  ];
   const comun = ['-r', String(FPS), rutaSegmento];
   if (codificador === 'nvenc') {
     return [
@@ -323,11 +401,10 @@ function argsCodificador(codificador, rutaSegmento) {
       '-rc',
       'vbr',
       '-cq',
-      '24',
+      '19',
       '-b:v',
       '0',
-      '-pix_fmt',
-      'yuv420p',
+      ...entrega,
       ...comun,
     ];
   }
@@ -337,9 +414,8 @@ function argsCodificador(codificador, rutaSegmento) {
     '-preset',
     'veryfast',
     '-crf',
-    '22',
-    '-pix_fmt',
-    'yuv420p',
+    '18',
+    ...entrega,
     ...comun,
   ];
 }
@@ -379,16 +455,62 @@ function dividirEnBloques(frameInicio, frameFin, numWorkers) {
   return bloques;
 }
 
-async function abrirPaginaLista(navegador, url, etiqueta, tiemposAudioCrudo = null) {
+async function abrirPaginaLista(
+  navegador,
+  url,
+  etiqueta,
+  tiemposAudioCrudo = null,
+  movimientoReducido = false,
+  opcionesExtra = {}
+) {
+  const { motionBlur = null, aislarRed = false } = opcionesExtra || {};
   const pagina = await navegador.newPage({
     viewport: { width: ANCHO, height: ALTO },
     deviceScaleFactor: 1,
   });
 
-  if (tiemposAudioCrudo) {
-    await pagina.addInitScript((datosAudio) => {
-      window.__VIDEOCODE_AUDIO_TIEMPOS__ = datosAudio;
-    }, tiemposAudioCrudo);
+  if (aislarRed) {
+    await pagina.route(/^https?:\/\//i, (ruta) => {
+      const destino = ruta.request().url();
+      if (/^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?(\/|$)/i.test(destino)) {
+        return ruta.continue();
+      }
+      return ruta.abort();
+    });
+  }
+
+  if (tiemposAudioCrudo || movimientoReducido || (motionBlur && motionBlur.submuestras > 1)) {
+    await pagina.addInitScript(
+      ({ datosAudio, reducido, blurCfg }) => {
+        if (datosAudio) window.__VIDEOCODE_AUDIO_TIEMPOS__ = datosAudio;
+        if (blurCfg && blurCfg.submuestras > 1) {
+          window.__VIDEOCODE_MOTION_BLUR__ = {
+            submuestras: blurCfg.submuestras,
+            obturador: blurCfg.obturador,
+          };
+        }
+        window.__VIDEOCODE_MOVIMIENTO_REDUCIDO__ = Boolean(reducido);
+        if (!reducido) return;
+        const aplicar = () => {
+          try {
+            document.documentElement.classList.add('movimiento-reducido');
+            const estilo = document.createElement('style');
+            estilo.id = 'videocode-movimiento-reducido';
+            estilo.textContent =
+              '*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}';
+            (document.head || document.documentElement).appendChild(estilo);
+          } catch {
+            /* DOM aún no disponible */
+          }
+        };
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', aplicar, { once: true });
+        } else {
+          aplicar();
+        }
+      },
+      { datosAudio: tiemposAudioCrudo, reducido: Boolean(movimientoReducido), blurCfg: motionBlur }
+    );
   }
 
   pagina.on('pageerror', (err) => console.error(`[video][${etiqueta}][pageerror]`, err));
@@ -537,7 +659,9 @@ function hashArchivoOpcional(hash, ruta) {
 
 function calcularHashComunProyecto(rutas, formato, encoderResuelto, fpsEfectivo) {
   const hash = crypto.createHash('sha256');
-  hash.update(`v1|${ANCHO}x${ALTO}|${fpsEfectivo}|${formato}|${encoderResuelto}`);
+  hash.update(
+    `v2|entrada=${ANCHO}x${ALTO}|salida=${ANCHO_SALIDA}x${ALTO_SALIDA}|${fpsEfectivo}|${formato}|${encoderResuelto}`
+  );
   hashArchivoOpcional(hash, path.join(rutas.carpetaProyecto, 'index.html'));
   hashArchivoOpcional(hash, path.join(rutas.carpetaProyecto, 'proyecto.js'));
   hashArchivoOpcional(hash, rutas.archivoProyectoJson);
@@ -554,6 +678,20 @@ function calcularHashComunProyecto(rutas, formato, encoderResuelto, fpsEfectivo)
 function calcularHashBeatRender({ rutas, idBeat, hashComun, frameInicio, frameFin }) {
   const hash = crypto.createHash('sha256');
   hash.update(`${hashComun}|${idBeat}|${frameInicio}..${frameFin}`);
+  if (detectarModoDeclarativo(rutas.carpetaProyecto)) {
+    const escenas = leerEscenasProyecto(rutas.carpetaProyecto);
+    const nodoBeat =
+      escenas && Array.isArray(escenas.beats)
+        ? escenas.beats.find((b) => b && b.id === idBeat)
+        : null;
+    if (nodoBeat) {
+      hash.update(calcularHashBeatDeclarativo(escenas, idBeat));
+      if (nodoBeat.plantilla === 'custom') {
+        hashArchivoOpcional(hash, rutas.rutaCodigoBeat(idBeat));
+      }
+      return hash.digest('hex');
+    }
+  }
   hashArchivoOpcional(hash, rutas.rutaCodigoBeat(idBeat));
   return hash.digest('hex');
 }
@@ -657,6 +795,9 @@ export async function renderizarVideo(opciones = {}) {
     encoder: encoderSolicitado,
     workers: workersSolicitados,
     formato,
+    submuestras: submuestrasCli = 1,
+    obturador: obturadorCli = 0.54,
+    aislarRed = false,
     incremental,
     exigirQa,
     forzar,
@@ -664,6 +805,7 @@ export async function renderizarVideo(opciones = {}) {
     jsonProgreso,
     mudo,
     audio: audioManual,
+    movimientoReducido = false,
   } = args;
   const salida = crearSalida(modoJson, jsonProgreso);
   const progreso = crearEmisorProgreso(jsonProgreso);
@@ -674,6 +816,26 @@ export async function renderizarVideo(opciones = {}) {
   if (!fs.existsSync(rutas.carpetaProyecto) || !fs.statSync(rutas.carpetaProyecto).isDirectory()) {
     throw new Error(`No existe el proyecto: proyectos/${proyecto}`);
   }
+  let proyectoJsonRender = {};
+  try {
+    proyectoJsonRender = JSON.parse(fs.readFileSync(rutas.archivoProyectoJson, 'utf8').replace(/^\uFEFF/, ''));
+  } catch {
+    proyectoJsonRender = {};
+  }
+  // Variante accesible si se pide por CLI o si el proyecto la declara en proyecto.json.
+  const modoReducido = Boolean(movimientoReducido) || proyectoJsonRender?.movimientoReducido === true;
+  const submuestrasEfectivas =
+    submuestrasCli > 1
+      ? submuestrasCli
+      : Math.max(1, Math.min(16, Math.round(Number(proyectoJsonRender?.motionBlur?.submuestras) || 1)));
+  const obturadorEfectivo =
+    submuestrasCli > 1
+      ? obturadorCli
+      : Math.max(0.05, Math.min(1.0, Number(proyectoJsonRender?.motionBlur?.obturador) || 0.54));
+  const opcionesPagina = {
+    motionBlur: submuestrasEfectivas > 1 ? { submuestras: submuestrasEfectivas, obturador: obturadorEfectivo } : null,
+    aislarRed: Boolean(aislarRed),
+  };
 
   if (!filtroBeat) {
     await verificarCompuertasPublicacion({
@@ -690,7 +852,7 @@ export async function renderizarVideo(opciones = {}) {
   const tiemposAudioInyectar =
     tiemposDisco?.fuente === 'audio_tiempos.json' ? tiemposDisco.crudo : null;
 
-  const audio = resolverAudio({ rutas, mudo, audioManual });
+  const audio = resolverAudio({ rutas, mudo, audioManual, movimientoReducido: modoReducido });
   salida.log(
     audio.ruta
       ? `[audio] Mux ${audio.origen}: ${rutaRelativa(audio.ruta)}`
@@ -707,7 +869,9 @@ export async function renderizarVideo(opciones = {}) {
   const sufijoBeat = filtroBeat ? `_${filtroBeat}` : '';
   const rutaVideo = filtroBeat
     ? rutas.rutaVideoBeat(filtroBeat)
-    : rutas.archivoVideo;
+    : modoReducido
+      ? path.join(rutas.carpetaSalida, `${rutas.nombreBase}_movimiento_reducido.mp4`)
+      : rutas.archivoVideo;
 
   fs.mkdirSync(path.dirname(rutaVideo), { recursive: true });
 
@@ -754,7 +918,7 @@ export async function renderizarVideo(opciones = {}) {
       fuenteTiempos: tiemposDisco?.fuente || 'navegador',
     },
     video: {
-      resolucion: `${ANCHO}x${ALTO}`,
+      resolucion: `${ANCHO_SALIDA}x${ALTO_SALIDA}`,
       duracionSeg: tiemposDisco?.duracionTotalSeg ?? DURACION_LEGACY,
       beats: tiemposDisco?.beats?.length ?? 0,
       beatIds: (tiemposDisco?.beats || []).map((b) => b.id),
@@ -769,13 +933,23 @@ export async function renderizarVideo(opciones = {}) {
     forzarGpuNvidiaWindows(ejecutable, salida);
   }
 
-  const argumentosChromium = [
-    '--use-gl=angle',
-    '--use-angle=d3d11',
-    '--enable-webgl',
-    '--ignore-gpu-blocklist',
-    '--no-sandbox',
-  ];
+  const argumentosChromium =
+    process.platform === 'win32'
+      ? [
+          '--use-gl=angle',
+          '--use-angle=d3d11',
+          '--enable-webgl',
+          '--ignore-gpu-blocklist',
+          '--no-sandbox',
+        ]
+      : [
+          '--use-gl=angle',
+          '--use-angle=gl-egl',
+          '--enable-webgl',
+          '--ignore-gpu-blocklist',
+          '--no-sandbox',
+          '--disable-dev-shm-usage',
+        ];
   if (gpuResuelta === 'nvidia') {
     argumentosChromium.unshift('--force_high_performance_gpu');
   }
@@ -800,7 +974,14 @@ export async function renderizarVideo(opciones = {}) {
   const procesosActivos = new Set();
 
   try {
-    const paginaInicial = await abrirPaginaLista(navegador, url, 'w0', tiemposAudioInyectar);
+    const paginaInicial = await abrirPaginaLista(
+      navegador,
+      url,
+      'w0',
+      tiemposAudioInyectar,
+      modoReducido,
+      opcionesPagina
+    );
     const timelineNavegador = await paginaInicial.evaluate(() => window.__TIMELINE_INFO__ || null);
     const timelineInfo = reconciliarTimeline(timelineNavegador, tiemposDisco);
     const fpsEfectivo = timelineInfo?.fpsPorDefecto ?? tiemposDisco?.fps ?? FPS;
@@ -810,7 +991,7 @@ export async function renderizarVideo(opciones = {}) {
     informarWebGL(webgl, salida);
 
     monitor.registrarVideo({
-      resolucion: `${ANCHO}x${ALTO}`,
+      resolucion: `${ANCHO_SALIDA}x${ALTO_SALIDA}`,
       duracionSeg: timelineInfo?.duracionTotal ?? DURACION_LEGACY,
       beats: timelineInfo?.beats?.length ?? 0,
       beatIds: (timelineInfo?.beats || []).map((b) => b.id),
@@ -910,7 +1091,7 @@ export async function renderizarVideo(opciones = {}) {
           workersInc > 1
             ? await Promise.all(
                 Array.from({ length: workersInc - 1 }, (_, idx) =>
-                  abrirPaginaLista(navegador, url, `w${idx + 1}`, tiemposAudioInyectar)
+                  abrirPaginaLista(navegador, url, `w${idx + 1}`, tiemposAudioInyectar, modoReducido, opcionesPagina)
                 )
               )
             : [];
@@ -988,7 +1169,7 @@ export async function renderizarVideo(opciones = {}) {
         numWorkers > 1
           ? await Promise.all(
               Array.from({ length: numWorkers - 1 }, (_, idx) =>
-                abrirPaginaLista(navegador, url, `w${idx + 1}`, tiemposAudioInyectar)
+                abrirPaginaLista(navegador, url, `w${idx + 1}`, tiemposAudioInyectar, modoReducido, opcionesPagina)
               )
             )
           : [];
@@ -1115,6 +1296,7 @@ function manejarErrorCLI(error, modoJson) {
 }
 
 async function ejecutarCLI() {
+  cargarEnvLocal();
   const argv = process.argv.slice(2);
   let args;
   try {
@@ -1123,7 +1305,45 @@ async function ejecutarCLI() {
     manejarErrorCLI(error, argv.includes('--json') && !argv.includes('--json-progreso'));
     return;
   }
+  const pidLocal = argv.includes('--local');
+  if (
+    pidLocal &&
+    process.env.VIDEOCODE_RENDER_COLAB === '1' &&
+    !argv.includes('--confirmar-local') &&
+    !process.env.COLAB_RELEASE_TAG &&
+    !process.env.VIDEOCODE_EN_COLAB
+  ) {
+    manejarErrorCLI(
+      new Error(
+        'Render local bloqueado por política del usuario (VIDEOCODE_RENDER_COLAB=1). Pregunta al usuario antes de pasar --local --confirmar-local.'
+      ),
+      args.json === true && !args.jsonProgreso
+    );
+    return;
+  }
+  const usarColab =
+    process.env.VIDEOCODE_RENDER_COLAB === '1' &&
+    !pidLocal &&
+    !process.env.COLAB_RELEASE_TAG &&
+    !process.env.VIDEOCODE_EN_COLAB;
   try {
+    if (usarColab) {
+      const { ejecutarRenderColab } = await import('./render_colab.mjs');
+      await ejecutarRenderColab({
+        proyecto: args.proyecto,
+        beat: args.beat || '',
+        modo: args.modo,
+        incremental: Boolean(args.incremental),
+        motionBlur: Boolean(args.motionBlur),
+        mudo: Boolean(args.mudo),
+        workers: argv.some((a) => a.startsWith('--workers=')) ? String(args.workers) : '2',
+        encoder: args.encoder,
+        gpu: args.gpu,
+        formato: args.formato,
+        incluirModelos3d: argv.includes('--incluir-modelos-3d'),
+      });
+      return;
+    }
     await renderizarVideo(args);
   } catch (error) {
     manejarErrorCLI(error, args.json === true && !args.jsonProgreso);

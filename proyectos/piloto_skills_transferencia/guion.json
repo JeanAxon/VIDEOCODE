@@ -1,0 +1,66 @@
+{
+  "perfil": "corto_dinamico",
+  "estilo": "3d_procedural",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "Broma en la transferencia",
+      "texto": "Una broma en tu transferencia puede bloquear tu cuenta hoy mismo. El filtro automático del banco no tiene sentido del humor.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "El filtro automático",
+      "texto": "Palabras como drogas armas o lavado disparan alertas en segundos. Entonces el sistema congela tu dinero antes de que un humano revise nada.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "Semanas bloqueado",
+      "texto": "Pero lo peor pasa cuando intentas explicar que era un chiste. Desbloquearla puede tardar semanas enteras. Te pedirán facturas y pruebas de origen. Hasta un pago entre amigos se vuelve un problema serio.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.28,
+      "sfx": []
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "Concepto limpio",
+      "texto": "Escribe siempre conceptos claros como cena renta o pago de deuda. Mándaselo a ese amigo que siempre pone tonterías al transferir.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    }
+  ]
+}

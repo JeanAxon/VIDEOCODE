@@ -8,6 +8,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   leerGuionProyecto,
   cargarTiemposProyecto,
@@ -132,7 +133,7 @@ function main() {
   console.log(`[generar_anclas_beats] Generado ${res.rutaSalida} (${res.beats} beats).`);
 }
 
-const esPrincipal = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
+const esPrincipal = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
 if (esPrincipal) {
   try {
     main();

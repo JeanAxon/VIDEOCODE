@@ -15,27 +15,27 @@
 > 6. **Escucha humana obligatoria antes de publicar:** reproducir completo `salida/trampa_cuenta_conjunta/mezcla_pro.wav` y revisar fotogramas clave del MP4 final.
 
 <!-- AUTO:ESTADO_PLAN:INICIO -->
-## Estado vivo automático *(0 tokens · actualizado: 17/12/2026, 11:21:37)*
+## Estado vivo automático *(0 tokens · actualizado: 19/12/2026, 16:01:08)*
 > **No edites este bloque a mano.** Refresca con `node scripts/estado_plan.mjs --proyecto=trampa_cuenta_conjunta` · Marca tandas revisadas con visión con `--visto=1-5`, `--visto=6-10`, `--visto=11-15`, `--visto=16-20`, `--visto=mp4`.
 
-**Progreso:** **0/9 pasos listos** · **Gasto:** sin medición aún (`npm run tokens:runs` al cerrar cada fase)
+**Progreso:** **8/9 pasos listos** · **Gasto:** 1,326,371 tokens (estimados) · 143% más vs. `cuenta_congelada` (545,827)
 
-### ▶ SIGUIENTE PASO: `C1.1` — Guion y manifiesto (`proyecto.json` + `guion.json`)
+### ▶ SIGUIENTE PASO: `C2.5` — QA completo + mezcla pro (`−14 LUFS`) + render MP4
 ```bash
-Ver Prompt Compuerta 1 (Fase 1A) en este plan
+npm run qa -- --proyecto=trampa_cuenta_conjunta && npm run mezcla:pro -- --proyecto=trampa_cuenta_conjunta --publicar && npm run render:rapido -- --proyecto=trampa_cuenta_conjunta && npm run tokens:runs
 ```
 
 | Hecho | ID | Paso | Evidencia real en disco |
 |---|---|---|---|
-| [ ] | C1.1 | Guion y manifiesto (`proyecto.json` + `guion.json`) | falta crear |
-| [ ] | C1.2 | Voz TTS + alineación (`audio` + `anclas:palabras`) | sin audio · sin anclas |
-| [ ] | C1.3 | Compuerta 1 QA (`--solo-guion-audio`) | sin ejecutar |
-| [ ] | C2.0 | Base visual + esqueletos (`--modo=papel2d`) + utilería | modo:papel2d · index:no · proyecto.js:no · utilería:0 · beats:0/20 |
-| [ ] | C2.1 | Tanda visual beats 1..5 + visión | 0/5 beats en disco |
-| [ ] | C2.2 | Tanda visual beats 6..10 + visión | 0/5 beats en disco |
-| [ ] | C2.3 | Tanda visual beats 11..15 + visión | 0/5 beats en disco |
-| [ ] | C2.4 | Tanda visual beats 16..20 + visión | 0/5 beats en disco |
-| [ ] | C2.5 | QA completo + mezcla pro (`−14 LUFS`) + render MP4 | qa:no · mezcla_pro:no · mp4:no |
+| [x] | C1.1 | Guion y manifiesto (`proyecto.json` + `guion.json`) | 20 beats · música: fondo_adictivo_v1 |
+| [x] | C1.2 | Voz TTS + alineación (`audio` + `anclas:palabras`) | audio OK · anclas OK |
+| [x] | C1.3 | Compuerta 1 QA (`--solo-guion-audio`) | puertas 5/5 · Stupy Doo 73/100 (VERDE) |
+| [x] | C2.0 | Base visual + esqueletos (`--modo=papel2d`) + utilería | modo:papel2d · index:OK · proyecto.js:OK · utilería:3 · beats:20/20 |
+| [x] | C2.1 | Tanda visual beats 1..5 + visión | revisado con visión (hash e212cecbf074) |
+| [x] | C2.2 | Tanda visual beats 6..10 + visión | revisado con visión (hash b1c1acd616fd) |
+| [x] | C2.3 | Tanda visual beats 11..15 + visión | revisado con visión (hash ff21d0ac1f32) |
+| [x] | C2.4 | Tanda visual beats 16..20 + visión | revisado con visión (hash 3091797dc9b4) |
+| [ ] | C2.5 | QA completo + mezcla pro (`−14 LUFS`) + render MP4 | qa:puertas 14/18 (73/100) · mezcla_pro:OK · mp4:generado, falta --visto=mp4 |
 <!-- AUTO:ESTADO_PLAN:FIN -->
 
 ---

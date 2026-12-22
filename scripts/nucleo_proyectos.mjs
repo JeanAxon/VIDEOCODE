@@ -257,6 +257,23 @@ export function leerGuionProyecto(idProyecto, { obligatorio = false, raiz = RAIZ
 }
 
 /**
+ * Devuelve `true` si la carpeta del proyecto contiene `escenas.json` (Modo Fábrica declarativo).
+ */
+export function detectarModoDeclarativo(dirProyecto) {
+  if (!dirProyecto || typeof dirProyecto !== 'string') return false;
+  const ruta = path.join(dirProyecto, 'escenas.json');
+  return fs.existsSync(ruta) && fs.statSync(ruta).isFile();
+}
+
+/**
+ * Lee y parsea `escenas.json` dentro de `dirProyecto` (devuelve `null` si no existe o falla).
+ */
+export function leerEscenasProyecto(dirProyecto) {
+  if (!detectarModoDeclarativo(dirProyecto)) return null;
+  return leerJsonOpcional(path.join(dirProyecto, 'escenas.json'));
+}
+
+/**
  * Lista los proyectos disponibles dentro de `proyectos/` (incluyendo anidados como `_pruebas/*`).
  */
 export function listarProyectos({ raiz = RAIZ_REPO } = {}) {

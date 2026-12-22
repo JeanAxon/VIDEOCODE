@@ -1,0 +1,1023 @@
+{
+  "version": "escenas/1",
+  "motor": "papel2d",
+  "tema": "editorial_crema",
+  "postproceso": "ninguno",
+  "paleta": "tema",
+  "fondo": "estudio_limpio",
+  "semilla": 1744,
+  "beats": [
+    {
+      "id": "beat_01",
+      "plantilla": "escena_editorial",
+      "fondo": "alerta_nocturna",
+      "transicion": {
+        "entra": null,
+        "sale": "X1"
+      },
+      "titular": {
+        "texto": "EL HORNO DE NOCHE",
+        "palabraAcento": "NOCHE"
+      },
+      "subtitulos": true,
+      "datos": {
+        "ambiente": "calle_tarde",
+        "atmosfera": "atardecer",
+        "camaraEditorial": {
+          "desde": {
+            "plano": "plano_general"
+          },
+          "hasta": {
+            "plano": "plano_americano",
+            "objetivo": "chica"
+          }
+        },
+        "props": [
+          {
+            "tipo": "casa",
+            "x": 540,
+            "y": 786,
+            "escala": 0.72
+          }
+        ],
+        "personajes": [
+          {
+            "id": "chica",
+            "preset": "chica_editorial",
+            "x": 250,
+            "xHasta": 360,
+            "y": 822,
+            "direccion": 1,
+            "escala": 0.56,
+            "accion": "caminar",
+            "expresion": "neutral",
+            "mirarA": "camara",
+            "hablar": true,
+            "cambioEn": {
+              "dispararEn": {
+                "seg": 2.4
+              },
+              "accion": "parado",
+              "expresion": "sorpresa",
+              "mirarA": "camara",
+              "sfx": "alerta_ping"
+            }
+          }
+        ],
+        "callout": {
+          "texto": "30° A MEDIANOCHE",
+          "tono": "alerta",
+          "dispararEn": {
+            "seg": 2.6
+          },
+          "sfx": "impacto_suave"
+        }
+      }
+    },
+    {
+      "id": "beat_02",
+      "plantilla": "escena_editorial",
+      "fondo": "estudio_limpio",
+      "transicion": {
+        "entra": "X1",
+        "sale": "X2"
+      },
+      "titular": {
+        "texto": "NO ES EL SOL",
+        "palabraAcento": "SOL"
+      },
+      "subtitulos": true,
+      "eventos": [
+        {
+          "elemento": "transicion_entra",
+          "dispararEn": {
+            "seg": 0.08
+          },
+          "sfx": "banco_cc0/whoosh_corto_01"
+        }
+      ],
+      "datos": {
+        "ambiente": "calle_tarde",
+        "atmosfera": "calido",
+        "camaraEditorial": {
+          "desde": {
+            "plano": "plano_medio",
+            "objetivo": "chico"
+          },
+          "hasta": {
+            "plano": "primer_plano",
+            "objetivo": "chico"
+          }
+        },
+        "props": [
+          {
+            "tipo": "casa",
+            "x": 520,
+            "y": 786,
+            "escala": 0.74
+          }
+        ],
+        "personajes": [
+          {
+            "id": "chico",
+            "preset": "hombre_casual",
+            "x": 250,
+            "y": 822,
+            "direccion": 1,
+            "escala": 0.58,
+            "accion": "senalar",
+            "expresion": "seria",
+            "mirarA": "prop",
+            "hablar": true
+          }
+        ],
+        "callout": {
+          "texto": "ES EL CEMENTO",
+          "tono": "oscuro",
+          "dispararEn": {
+            "seg": 1.2
+          },
+          "sfx": "sello_goma"
+        }
+      }
+    },
+    {
+      "id": "beat_03",
+      "plantilla": "escena_editorial",
+      "fondo": "papel_editorial",
+      "transicion": {
+        "entra": "X2",
+        "sale": "X3"
+      },
+      "titular": {
+        "texto": "LA OLLA TAPADA",
+        "palabraAcento": "TAPADA"
+      },
+      "subtitulos": true,
+      "eventos": [
+        {
+          "elemento": "transicion_entra",
+          "dispararEn": {
+            "seg": 0.08
+          },
+          "sfx": "banco_cc0/whoosh_aire_01"
+        }
+      ],
+      "datos": {
+        "ambiente": "interior_calido",
+        "atmosfera": "calido",
+        "camaraEditorial": {
+          "desde": {
+            "plano": "plano_general"
+          },
+          "hasta": {
+            "plano": "plano_americano",
+            "objetivo": "chica"
+          }
+        },
+        "props": [
+          {
+            "tipo": "mesa",
+            "x": 470,
+            "y": 820,
+            "escala": 0.8
+          }
+        ],
+        "personajes": [
+          {
+            "id": "chica",
+            "preset": "chica_editorial",
+            "x": 240,
+            "y": 822,
+            "direccion": 1,
+            "escala": 0.56,
+            "accion": "pensando",
+            "expresion": "seria",
+            "mirarA": "camara",
+            "hablar": true
+          }
+        ],
+        "callout": {
+          "texto": "GUARDA CALOR",
+          "tono": "acento",
+          "dispararEn": {
+            "seg": 2.8
+          },
+          "sfx": "pop_titulo"
+        }
+      }
+    },
+    {
+      "id": "beat_04",
+      "plantilla": "escena_editorial",
+      "fondo": "estudio_limpio",
+      "transicion": {
+        "entra": "X3",
+        "sale": "X4"
+      },
+      "titular": {
+        "texto": "EL CAMPO SUDA",
+        "palabraAcento": "SUDA"
+      },
+      "subtitulos": true,
+      "eventos": [
+        {
+          "elemento": "transicion_entra",
+          "dispararEn": {
+            "seg": 0.08
+          },
+          "sfx": "banco_cc0/whoosh_aire_02"
+        }
+      ],
+      "datos": {
+        "ambiente": "parque_dia",
+        "atmosfera": "neutro",
+        "camaraEditorial": {
+          "desde": {
+            "plano": "plano_general"
+          },
+          "hasta": {
+            "plano": "plano_medio",
+            "objetivo": "chica"
+          }
+        },
+        "props": [
+          {
+            "tipo": "arbol",
+            "x": 520,
+            "y": 798,
+            "escala": 0.86
+          }
+        ],
+        "personajes": [
+          {
+            "id": "chica",
+            "preset": "chica_editorial",
+            "x": 240,
+            "y": 822,
+            "direccion": 1,
+            "escala": 0.56,
+            "accion": "caminar",
+            "expresion": "alegre",
+            "mirarA": "prop",
+            "hablar": true
+          }
+        ],
+        "callout": {
+          "texto": "SUDA Y ENFRÍA",
+          "tono": "exito",
+          "dispararEn": {
+            "seg": 2.6
+          },
+          "sfx": "banco_cc0/brillo_cristal_01"
+        }
+      }
+    },
+    {
+      "id": "beat_05",
+      "plantilla": "escena_editorial",
+      "fondo": "estudio_limpio",
+      "transicion": {
+        "entra": "X4",
+        "sale": "X6"
+      },
+      "titular": {
+        "texto": "EL ÁRBOL ENFRÍA",
+        "palabraAcento": "ENFRÍA"
+      },
+      "subtitulos": true,
+      "eventos": [
+        {
+          "elemento": "transicion_entra",
+          "dispararEn": {
+            "seg": 0.08
+          },
+          "sfx": "banco_cc0/pagina_pasar_01"
+        }
+      ],
+      "datos": {
+        "ambiente": "parque_dia",
+        "atmosfera": "neutro",
+        "camaraEditorial": {
+          "desde": {
+            "plano": "plano_americano",
+            "objetivo": "chico"
+          },
+          "hasta": {
+            "plano": "plano_general"
+          }
+        },
+        "props": [
+          {
+            "tipo": "arbol",
+            "x": 480,
+            "y": 798,
+            "escala": 0.95
+          },
+          {
+            "tipo": "arbol",
+            "x": 120,
+            "y": 800,
+            "escala": 0.72
+          }
+        ],
+        "personajes": [
+          {
+            "id": "chico",
+            "preset": "hombre_casual",
+            "x": 300,
+            "y": 822,
+            "direccion": -1,
+            "escala": 0.56,
+            "accion": "senalar",
+            "expresion": "alegre",
+            "mirarA": "prop",
+            "hablar": true
+          }
+        ],
+        "callout": {
+          "texto": "SOMBRA GRATIS",
+          "tono": "exito",
+          "dispararEn": {
+            "seg": 3.2
+          },
+          "sfx": "impacto_suave"
+        }
+      }
+    },
+    {
+      "id": "beat_06",
+      "plantilla": "escena_editorial",
+      "fondo": "rejilla_tecnica",
+      "transicion": {
+        "entra": "X6",
+        "sale": "X1"
+      },
+      "titular": {
+        "texto": "CALLE SIN SUDOR",
+        "palabraAcento": "SIN SUDOR"
+      },
+      "subtitulos": true,
+      "eventos": [
+        {
+          "elemento": "transicion_entra",
+          "dispararEn": {
+            "seg": 0.08
+          },
+          "sfx": "banco_cc0/whoosh_corto_01"
+        }
+      ],
+      "datos": {
+        "ambiente": "calle_tarde",
+        "atmosfera": "tension",
+        "camaraEditorial": {
+          "desde": {
+            "plano": "plano_general"
+          },
+          "hasta": {
+            "plano": "plano_americano",
+            "objetivo": "chico"
+          }
+        },
+        "personajes": [
+          {
+            "id": "chico",
+            "preset": "hombre_casual",
+            "x": 260,
+            "xHasta": 420,
+            "y": 822,
+            "direccion": 1,
+            "escala": 0.56,
+            "accion": "caminar",
+            "expresion": "seria",
+            "mirarA": "camara",
+            "hablar": true,
+            "cambioEn": {
+              "dispararEn": {
+                "seg": 3.4
+              },
+              "accion": "parado",
+              "expresion": "sorpresa",
+              "mirarA": "camara",
+              "sfx": "alerta_ping"
+            }
+          }
+        ],
+        "callout": {
+          "texto": "¿Y AQUÍ?",
+          "tono": "alerta",
+          "dispararEn": {
+            "seg": 3.6
+          },
+          "sfx": "sello_goma"
+        }
+      }
+    },
+    {
+      "id": "beat_07",
+      "plantilla": "escena_editorial",
+      "fondo": "estudio_limpio",
+      "transicion": {
+        "entra": "X1",
+        "sale": "X2"
+      },
+      "titular": {
+        "texto": "MISMO GRADO",
+        "palabraAcento": "MISMO"
+      },
+      "subtitulos": true,
+      "eventos": [
+        {
+          "elemento": "transicion_entra",
+          "dispararEn": {
+            "seg": 0.08
+          },
+          "sfx": "banco_cc0/whoosh_aire_01"
+        }
+      ],
+      "datos": {
+        "ambiente": "parque_dia",
+        "atmosfera": "neutro",
+        "camaraEditorial": {
+          "desde": {
+            "plano": "plano_general"
+          },
+          "hasta": {
+            "plano": "plano_general"
+          }
+        },
+        "props": [
+          {
+            "tipo": "arbol",
+            "x": 520,
+            "y": 798,
+            "escala": 0.84
+          },
+          {
+            "tipo": "casa",
+            "x": 130,
+            "y": 790,
+            "escala": 0.58
+          }
+        ],
+        "personajes": [
+          {
+            "id": "chica",
+            "preset": "chica_editorial",
+            "x": 340,
+            "y": 822,
+            "direccion": 1,
+            "escala": 0.56,
+            "accion": "parado",
+            "expresion": "sorpresa",
+            "mirarA": "camara",
+            "hablar": true
+          }
+        ],
+        "callout": {
+          "texto": "MISMOS GRADOS",
+          "tono": "acento",
+          "dispararEn": {
+            "seg": 2.2
+          },
+          "sfx": "pop_titulo"
+        }
+      }
+    },
+    {
+      "id": "beat_08",
+      "plantilla": "escena_editorial",
+      "fondo": "papel_editorial",
+      "transicion": {
+        "entra": "X2",
+        "sale": "X3"
+      },
+      "titular": {
+        "texto": "PRUEBA DE ACERA",
+        "palabraAcento": "ACERA"
+      },
+      "subtitulos": true,
+      "eventos": [
+        {
+          "elemento": "transicion_entra",
+          "dispararEn": {
+            "seg": 0.08
+          },
+          "sfx": "banco_cc0/whoosh_aire_02"
+        }
+      ],
+      "datos": {
+        "ambiente": "calle_tarde",
+        "atmosfera": "calido",
+        "camaraEditorial": {
+          "desde": {
+            "plano": "plano_americano",
+            "objetivo": "chica"
+          },
+          "hasta": {
+            "plano": "primer_plano",
+            "objetivo": "chica"
+          }
+        },
+        "personajes": [
+          {
+            "id": "chica",
+            "preset": "chica_editorial",
+            "x": 330,
+            "y": 822,
+            "direccion": -1,
+            "escala": 0.58,
+            "accion": "senalar",
+            "expresion": "sorpresa",
+            "mirarA": "camara",
+            "hablar": true
+          }
+        ],
+        "callout": {
+          "texto": "TOCA Y COMPARA",
+          "tono": "alerta",
+          "dispararEn": {
+            "seg": 2.4
+          },
+          "sfx": "click_ui"
+        }
+      }
+    },
+    {
+      "id": "beat_09",
+      "plantilla": "escena_editorial",
+      "fondo": "estudio_limpio",
+      "transicion": {
+        "entra": "X3",
+        "sale": "X4"
+      },
+      "titular": {
+        "texto": "NO MIDE TU PIEL",
+        "palabraAcento": "PIEL"
+      },
+      "subtitulos": true,
+      "eventos": [
+        {
+          "elemento": "transicion_entra",
+          "dispararEn": {
+            "seg": 0.08
+          },
+          "sfx": "banco_cc0/pagina_pasar_01"
+        }
+      ],
+      "datos": {
+        "ambiente": "interior_calido",
+        "atmosfera": "calido",
+        "camaraEditorial": {
+          "desde": {
+            "plano": "plano_medio",
+            "objetivo": "chico"
+          },
+          "hasta": {
+            "plano": "primer_plano",
+            "objetivo": "chico"
+          }
+        },
+        "personajes": [
+          {
+            "id": "chico",
+            "preset": "hombre_casual",
+            "x": 330,
+            "y": 822,
+            "direccion": 1,
+            "escala": 0.58,
+            "accion": "mirar_celular",
+            "expresion": "seria",
+            "mirarA": "camara",
+            "propMano": {
+              "tipo": "celular",
+              "mano": "izq"
+            },
+            "hablar": true
+          }
+        ],
+        "callout": {
+          "texto": "A LA SOMBRA",
+          "tono": "oscuro",
+          "dispararEn": {
+            "seg": 1.8
+          },
+          "sfx": "alerta_ping"
+        }
+      }
+    },
+    {
+      "id": "beat_10",
+      "plantilla": "escena_editorial",
+      "fondo": "alerta_nocturna",
+      "transicion": {
+        "entra": "X4",
+        "sale": "X6"
+      },
+      "titular": {
+        "texto": "SUDOR ATRAPADO",
+        "palabraAcento": "ATRAPADO"
+      },
+      "subtitulos": true,
+      "eventos": [
+        {
+          "elemento": "transicion_entra",
+          "dispararEn": {
+            "seg": 0.08
+          },
+          "sfx": "banco_cc0/whoosh_corto_01"
+        }
+      ],
+      "datos": {
+        "ambiente": "interior_calido",
+        "atmosfera": "tension",
+        "camaraEditorial": {
+          "desde": {
+            "plano": "plano_general"
+          },
+          "hasta": {
+            "plano": "plano_americano",
+            "objetivo": "chica"
+          }
+        },
+        "personajes": [
+          {
+            "id": "chica",
+            "preset": "chica_editorial",
+            "x": 300,
+            "y": 822,
+            "direccion": 1,
+            "escala": 0.56,
+            "accion": "pensando",
+            "expresion": "seria",
+            "mirarA": "camara",
+            "hablar": true,
+            "cambioEn": {
+              "dispararEn": {
+                "seg": 3.2
+              },
+              "accion": "hablar_gesto",
+              "expresion": "sorpresa",
+              "mirarA": "camara",
+              "sfx": "alerta_ping"
+            }
+          }
+        ],
+        "callout": {
+          "texto": "HUMEDAD",
+          "tono": "alerta",
+          "dispararEn": {
+            "seg": 3.4
+          },
+          "sfx": "pop_titulo"
+        }
+      }
+    },
+    {
+      "id": "beat_11",
+      "plantilla": "medidor_impacto",
+      "fondo": "estudio_limpio",
+      "transicion": {
+        "entra": "X6",
+        "sale": "X1"
+      },
+      "titular": {
+        "texto": "32 SE SIENTEN 41",
+        "palabraAcento": "41"
+      },
+      "bomba": {
+        "texto": "ÍNDICE DE CALOR",
+        "tono": "alerta",
+        "dispararEn": {
+          "seg": 2.4
+        },
+        "sfx": "puerta_boveda"
+      },
+      "subtitulos": true,
+      "eventos": [
+        {
+          "elemento": "transicion_entra",
+          "dispararEn": {
+            "seg": 0.08
+          },
+          "sfx": "banco_cc0/whoosh_aire_01"
+        }
+      ],
+      "datos": {
+        "tipoMedidor": "odometro",
+        "inicio": 0.08,
+        "fin": 0.85,
+        "valorInicial": 32,
+        "valorFinal": 41,
+        "etiqueta": "SE SIENTEN",
+        "umbralEn": {
+          "seg": 2.6
+        }
+      }
+    },
+    {
+      "id": "beat_12",
+      "plantilla": "escena_editorial",
+      "fondo": "estudio_limpio",
+      "transicion": {
+        "entra": "X1",
+        "sale": "X2"
+      },
+      "titular": {
+        "texto": "EL VENTILADOR TRAIDOR",
+        "palabraAcento": "TRAIDOR"
+      },
+      "subtitulos": true,
+      "eventos": [
+        {
+          "elemento": "transicion_entra",
+          "dispararEn": {
+            "seg": 0.08
+          },
+          "sfx": "banco_cc0/whoosh_aire_02"
+        }
+      ],
+      "datos": {
+        "ambiente": "interior_calido",
+        "atmosfera": "calido",
+        "camaraEditorial": {
+          "desde": {
+            "plano": "plano_americano",
+            "objetivo": "chico"
+          },
+          "hasta": {
+            "plano": "plano_medio",
+            "objetivo": "chico"
+          }
+        },
+        "personajes": [
+          {
+            "id": "chico",
+            "preset": "hombre_casual",
+            "x": 330,
+            "y": 822,
+            "direccion": 1,
+            "escala": 0.56,
+            "accion": "hablar_gesto",
+            "expresion": "seria",
+            "mirarA": "camara",
+            "hablar": true
+          }
+        ],
+        "callout": {
+          "texto": "35° O MÁS",
+          "tono": "alerta",
+          "dispararEn": {
+            "seg": 2.2
+          },
+          "sfx": "banco_cc0/brillo_cristal_01"
+        }
+      }
+    },
+    {
+      "id": "beat_13",
+      "plantilla": "escena_editorial",
+      "fondo": "estudio_limpio",
+      "transicion": {
+        "entra": "X2",
+        "sale": "X3"
+      },
+      "titular": {
+        "texto": "LA SOMBRA MÁS BARATA",
+        "palabraAcento": "BARATA"
+      },
+      "subtitulos": true,
+      "eventos": [
+        {
+          "elemento": "transicion_entra",
+          "dispararEn": {
+            "seg": 0.08
+          },
+          "sfx": "banco_cc0/pagina_pasar_01"
+        }
+      ],
+      "datos": {
+        "ambiente": "parque_dia",
+        "atmosfera": "neutro",
+        "camaraEditorial": {
+          "desde": {
+            "plano": "plano_general"
+          },
+          "hasta": {
+            "plano": "plano_americano",
+            "objetivo": "chica"
+          }
+        },
+        "props": [
+          {
+            "tipo": "arbol",
+            "x": 500,
+            "y": 798,
+            "escala": 0.9
+          },
+          {
+            "tipo": "casa",
+            "x": 140,
+            "y": 790,
+            "escala": 0.6
+          }
+        ],
+        "personajes": [
+          {
+            "id": "chica",
+            "preset": "chica_editorial",
+            "x": 330,
+            "y": 822,
+            "direccion": -1,
+            "escala": 0.56,
+            "accion": "senalar",
+            "expresion": "alegre",
+            "mirarA": "prop",
+            "hablar": true
+          }
+        ],
+        "callout": {
+          "texto": "SOMBRA BARATA",
+          "tono": "exito",
+          "dispararEn": {
+            "seg": 2.8
+          },
+          "sfx": "banco_cc0/brillo_cristal_01"
+        }
+      }
+    },
+    {
+      "id": "beat_14",
+      "plantilla": "escena_editorial",
+      "fondo": "rejilla_tecnica",
+      "transicion": {
+        "entra": "X3",
+        "sale": "X4"
+      },
+      "titular": {
+        "texto": "CENTROS QUE NO DUERMEN",
+        "palabraAcento": "NO DUERMEN"
+      },
+      "subtitulos": true,
+      "eventos": [
+        {
+          "elemento": "transicion_entra",
+          "dispararEn": {
+            "seg": 0.08
+          },
+          "sfx": "banco_cc0/whoosh_corto_01"
+        }
+      ],
+      "datos": {
+        "ambiente": "calle_tarde",
+        "atmosfera": "atardecer",
+        "camaraEditorial": {
+          "desde": {
+            "plano": "plano_general"
+          },
+          "hasta": {
+            "plano": "plano_americano",
+            "objetivo": "chico"
+          }
+        },
+        "props": [
+          {
+            "tipo": "casa",
+            "x": 520,
+            "y": 786,
+            "escala": 0.74
+          }
+        ],
+        "personajes": [
+          {
+            "id": "chico",
+            "preset": "hombre_casual",
+            "x": 260,
+            "y": 822,
+            "direccion": 1,
+            "escala": 0.56,
+            "accion": "parado",
+            "expresion": "sorpresa",
+            "mirarA": "camara",
+            "hablar": true
+          }
+        ],
+        "callout": {
+          "texto": "+8° EL CENTRO",
+          "tono": "alerta",
+          "dispararEn": {
+            "seg": 3.0
+          },
+          "sfx": "puerta_boveda"
+        }
+      }
+    },
+    {
+      "id": "beat_15",
+      "plantilla": "escena_editorial",
+      "fondo": "estudio_limpio",
+      "transicion": {
+        "entra": "X4",
+        "sale": "X6"
+      },
+      "titular": {
+        "texto": "TU CUADRA",
+        "palabraAcento": "TU"
+      },
+      "subtitulos": true,
+      "datos": {
+        "ambiente": "parque_dia",
+        "atmosfera": "neutro",
+        "camaraEditorial": {
+          "desde": {
+            "plano": "plano_general"
+          },
+          "hasta": {
+            "plano": "plano_general"
+          }
+        },
+        "props": [
+          {
+            "tipo": "arbol",
+            "x": 360,
+            "y": 798,
+            "escala": 1.0
+          }
+        ],
+        "personajes": [
+          {
+            "id": "chica",
+            "preset": "chica_editorial",
+            "x": 250,
+            "y": 822,
+            "direccion": 1,
+            "escala": 0.56,
+            "accion": "senalar",
+            "expresion": "alegre",
+            "mirarA": "prop",
+            "hablar": true
+          }
+        ],
+        "callout": {
+          "texto": "EMPIEZA HOY",
+          "tono": "exito",
+          "dispararEn": {
+            "seg": 0.9
+          },
+          "sfx": "pop_titulo"
+        }
+      }
+    },
+    {
+      "id": "beat_16",
+      "plantilla": "cierre_resumen",
+      "fondo": "estudio_limpio",
+      "transicion": {
+        "entra": "X6",
+        "sale": null
+      },
+      "titular": {
+        "texto": "3 SOMBRAS QUE SÍ ENFRÍAN",
+        "palabraAcento": "SÍ"
+      },
+      "subtitulos": true,
+      "eventos": [
+        {
+          "elemento": "transicion_entra",
+          "dispararEn": {
+            "seg": 0.08
+          },
+          "sfx": "banco_cc0/remate_exito_01"
+        }
+      ],
+      "datos": {
+        "tituloTarjeta": "SOMBRA EN TU CUADRA",
+        "propRemate": "escudo",
+        "remate": "MÁNDALO A TU VECINO",
+        "puntos": [
+          {
+            "texto": "Un árbol en tu acera",
+            "dispararEn": {
+              "seg": 1.6
+            },
+            "sfx": "click_ui"
+          },
+          {
+            "texto": "Plantas en la ventana",
+            "dispararEn": {
+              "seg": 2.8
+            },
+            "sfx": "click_ui"
+          },
+          {
+            "texto": "Techo claro, no oscuro",
+            "dispararEn": {
+              "seg": 4.0
+            },
+            "sfx": "click_ui"
+          }
+        ]
+      }
+    }
+  ]
+}

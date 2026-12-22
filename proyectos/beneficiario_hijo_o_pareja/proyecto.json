@@ -1,0 +1,112 @@
+{
+  "id": "beneficiario_hijo_o_pareja",
+  "titulo": "Hijo o pareja: a quién le dejas tu cuenta si mueres",
+  "descripcion": "Explicador viral en Papel 2D Cinético: el banco no entrega tu cuenta a quien tú quieras, sino a quien registraste como beneficiario. Dilema hijo vs pareja, el tutor legal del menor y la brecha entre países.",
+  "modo": "papel2d",
+  "perfil": "stupy_doo",
+  "tema": "comic_pop",
+  "postproceso": "ninguno",
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "duracionSeg": 83.4,
+  "estado": "activo",
+  "ideaCentral": "El banco entrega tu cuenta al beneficiario que tú registraste, no a quien tú quieras; el dilema hijo o pareja cambia según si es menor o si no estás casado.",
+  "operacionMental": [
+    "Separar a la persona que quieres de la persona que quedó escrita en el banco.",
+    "Comparar los dos caminos, hijo o pareja, y ver qué obstáculo tiene cada uno."
+  ],
+  "lecturaEnFrio": "Alguien muere y su familia no puede tocar la cuenta aunque tenga derecho. El error fue no revisar quién estaba registrado como beneficiario. Lo que pierde la familia es meses de trámite o el dinero entero.",
+  "lecturaEnFrioRevision": {
+    "revisor": "Revisión en frío del propio agente (OpenCode) con la prueba de los 4 segundos",
+    "metodo": "segundo_modelo",
+    "aprobado": true,
+    "fecha": "2026-12-19",
+    "nota": "Veredicto: APROBADO · claridad 8/10 · se entiende la escena (muerte + banco), el error (no registrar beneficiario) y la pérdida (trámite o dinero)."
+  },
+  "rubricaEngagement": {
+    "nivel": 3,
+    "disparadorComentarios": "Dilema A vs B hijo o pareja (beats 9-10) más la brecha de país (beat 8): cada quien cuenta cómo le pasó en el suyo.",
+    "razonCompartir": "La prueba de 5 segundos en la app del banco convierte el video en una acción concreta que se manda a familia o pareja.",
+    "revisor": "Revisión del propio agente (OpenCode)",
+    "fecha": "2026-12-19"
+  },
+  "descripcionPublicacion": {
+    "promesa": "Descubre a quién le está dejando tu cuenta tu banco cuando faltas y cómo revisarlo en 5 segundos.",
+    "avisoLegal": "Contenido informativo general. Los requisitos de beneficiarios y herencias cambian por banco y por país: confirma los tuyos con tu banco o un abogado."
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "duracionSeg": 4.067,
+      "titulo": "EL BANCO NO PREGUNTA"
+    },
+    {
+      "id": "beat_02",
+      "duracionSeg": 4.6,
+      "titulo": "NADIE REVISA ESE NOMBRE"
+    },
+    {
+      "id": "beat_03",
+      "duracionSeg": 9.1,
+      "titulo": "LA PELEA DE SIEMPRE"
+    },
+    {
+      "id": "beat_04",
+      "duracionSeg": 5,
+      "titulo": "QUE ES EL BENEFICIARIO"
+    },
+    {
+      "id": "beat_05",
+      "duracionSeg": 4.933,
+      "titulo": "EL ESPACIO VACIO"
+    },
+    {
+      "id": "beat_06",
+      "duracionSeg": 6.633,
+      "titulo": "EL ERROR CON LOS HIJOS"
+    },
+    {
+      "id": "beat_07",
+      "duracionSeg": 8.8,
+      "titulo": "SANGRE NO BASTA"
+    },
+    {
+      "id": "beat_08",
+      "duracionSeg": 4.367,
+      "titulo": "LA BRECHA DE PAIS"
+    },
+    {
+      "id": "beat_09",
+      "duracionSeg": 6.5,
+      "titulo": "HIJO O PAREJA"
+    },
+    {
+      "id": "beat_10",
+      "duracionSeg": 4.833,
+      "titulo": "EL OTRO LADO"
+    },
+    {
+      "id": "beat_11",
+      "duracionSeg": 5.2,
+      "titulo": "LA PRUEBA DE 5 SEGUNDOS"
+    },
+    {
+      "id": "beat_12",
+      "duracionSeg": 6.567,
+      "titulo": "EL HUECO QUE PAGAS"
+    },
+    {
+      "id": "beat_13",
+      "duracionSeg": 5.7,
+      "titulo": "DOS NOMBRES"
+    },
+    {
+      "id": "beat_14",
+      "duracionSeg": 7.1,
+      "titulo": "CIERRE"
+    }
+  ]
+}

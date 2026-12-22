@@ -1,0 +1,122 @@
+{
+  "id": "cafe_en_ayunas_vs_desayuno",
+  "titulo": "Si tomas café en ayunas a las 7 AM, esto le pasa a tu estómago y a tu energía a las 2 PM",
+  "descripcion": "Explicador editorial en Papel 2D Cinético de la línea de salud cotidiana 40+ (alto RPM EE. UU./MX): por qué tomar café con el estómago vacío irrita la mucosa (incluso descafeinado), cómo choca con el pico natural de cortisol, la trampa de la adenosina que causa el bajón de las 2 PM y la rutina exacta (agua, desayuno sólido, espera de 45 min).",
+  "modo": "papel2d",
+  "perfil": "stupy_doo",
+  "tema": "editorial_crema",
+  "postproceso": "optica_cine",
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "duracionSeg": 116.77,
+  "estado": "activo",
+  "ideaCentral": "El café en ayunas dispara ácido sobre un estómago sin alimento, choca con el pico natural de cortisol y acumula adenosina que te tumba a las 2 PM; primero agua, luego comida sólida y esperar 45 minutos protege tu estómago y estabiliza tu energía.",
+  "operacionMental": [
+    "Visualizar el estómago vacío sin colchón de comida frente al ácido que libera el café (normal y descafeinado).",
+    "Entender el doble efecto cortisol + adenosina acumulada que explica el temblor matutino y el bajón de las 2 de la tarde."
+  ],
+  "lecturaEnFrio": "Tomas café apenas te levantas buscando energía, pero sin comida el ácido irrita tu estómago, el cortisol choca con la cafeína y a las dos de la tarde te desplomas; agua, desayuno y 45 minutos de espera cambian todo.",
+  "lecturaEnFrioRevision": {
+    "revisor": "Usuario (aprobación explícita del guion Fase A)",
+    "metodo": "humano",
+    "aprobado": true,
+    "fecha": "2026-12-20"
+  },
+  "rubricaEngagement": {
+    "nivel": 3,
+    "disparadorComentarios": "Doble bando matutino (taza en ayunas vs desayuno primero en Beat 05), bajón concreto de las 2 PM (Beat 09) y prueba práctica de tres mañanas (Beat 10).",
+    "razonCompartir": "Enviar a la pareja o familiar que prende la cafetera antes de desayunar para evitar meses de acidez, ansiedad matutina y cansancio de media tarde.",
+    "palancaSeguidores": "Cierre práctico de salud cotidiana para adultos 40+ conectado con comentario fijado en el minuto 1.",
+    "revisor": "Antigravity (Compuerta 1)",
+    "fecha": "2026-12-20"
+  },
+  "descripcionPublicacion": {
+    "promesa": "Si tomas café en ayunas a las 7 AM, te mostramos qué ocurre dentro de tu estómago (incluso con descafeinado), por qué llega el bajón de las 2 PM y el orden simple para que el mismo café te dé energía pareja.",
+    "avisoLegal": "Contenido informativo y educativo de divulgación general; no sustituye la consulta ni el diagnóstico de un médico o nutricionista."
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "duracionSeg": 6.766667,
+      "titulo": "EL PRIMER ERROR DE LA MAÑANA"
+    },
+    {
+      "id": "beat_02",
+      "duracionSeg": 6.233333,
+      "titulo": "TU ESTÓMAGO A LAS SIETE"
+    },
+    {
+      "id": "beat_03",
+      "duracionSeg": 8.233333,
+      "titulo": "ACIDEZ Y ARDOR SILENCIOSO"
+    },
+    {
+      "id": "beat_04",
+      "duracionSeg": 7.133333,
+      "titulo": "EL DESCAFEINADO TAMPOCO SALVA"
+    },
+    {
+      "id": "beat_05",
+      "duracionSeg": 7.166667,
+      "titulo": "DOS BANDOS CADA MAÑANA"
+    },
+    {
+      "id": "beat_06",
+      "duracionSeg": 7.233333,
+      "titulo": "TU DESPERTADOR NATURAL"
+    },
+    {
+      "id": "beat_07",
+      "duracionSeg": 8.266667,
+      "titulo": "CAFÉ SOBRE LA OLA ALTA"
+    },
+    {
+      "id": "beat_08",
+      "duracionSeg": 7.733333,
+      "titulo": "LA TRAMPA DE LA ADENOSINA"
+    },
+    {
+      "id": "beat_09",
+      "duracionSeg": 8.466667,
+      "titulo": "EL BAJÓN DE LAS DOS"
+    },
+    {
+      "id": "beat_10",
+      "duracionSeg": 7.466667,
+      "titulo": "HAZ LA PRUEBA TRES DÍAS"
+    },
+    {
+      "id": "beat_11",
+      "duracionSeg": 6.866667,
+      "titulo": "PRIMERO AGUA Y COMIDA"
+    },
+    {
+      "id": "beat_12",
+      "duracionSeg": 6.733333,
+      "titulo": "ESPERA CUARENTA Y CINCO MINUTOS"
+    },
+    {
+      "id": "beat_13",
+      "duracionSeg": 6.2,
+      "titulo": "MENOS ACIDEZ MÁS CALMA"
+    },
+    {
+      "id": "beat_14",
+      "duracionSeg": 7.933333,
+      "titulo": "SEÑAL DE ESTÓMAGO SENSIBLE"
+    },
+    {
+      "id": "beat_15",
+      "duracionSeg": 7.133333,
+      "titulo": "EL ORDEN LO CAMBIA TODO"
+    },
+    {
+      "id": "beat_16",
+      "duracionSeg": 7.2,
+      "titulo": "COMPÁRTELO ANTES DE MAÑANA"
+    }
+  ]
+}

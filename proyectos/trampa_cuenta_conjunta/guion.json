@@ -1,0 +1,278 @@
+{
+  "perfil": "stupy_doo",
+  "estilo": "papel2d",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": true,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1.06,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.8,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "12 AÑOS EN CERO",
+      "texto": "El banco me vació doce años de ahorros. Y fue completamente legal. Por una casilla que tú también firmaste al abrir tu cuenta.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.18,
+      "sfx": [
+        { "nombre": "bomba_riser_hit", "enSeg": 0.06, "volumenDb": -9, "clase": "bomba", "origenElemento": "saldo_cero_gancho" },
+        { "nombre": "alerta_ping", "enSeg": 2.1, "volumenDb": -10, "clase": "impacto", "origenElemento": "alerta_cajero" },
+        { "nombre": "banco_cc0/impacto_madera_01", "enSeg": 3.8, "volumenDb": -10, "clase": "impacto", "origenElemento": "golpe_hermano" }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "ORDEN DE UN JUEZ",
+      "texto": "Llamé al banco temblando. Me dijeron que había una orden de un juez. Y el nombre en la demanda no era el mío.",
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        { "nombre": "barrido_papel", "enSeg": 0.08, "volumenDb": -11, "clase": "transicion", "origenElemento": "llamada_banco" },
+        { "nombre": "banco_cc0/tick_01", "enSeg": 2.0, "volumenDb": -11, "clase": "ui", "origenElemento": "orden_juez" },
+        { "nombre": "banco_cc0/boom_profundo_01", "enSeg": 4.4, "volumenDb": -9, "clase": "bomba", "origenElemento": "nombre_oculto" }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "EL CHOQUE AJENO",
+      "texto": "Era el de mi hermano. Lo puse en mi cuenta por si me pasaba algo. Él chocó una camioneta de lujo sin seguro y el juez se llevó mi dinero.",
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        { "nombre": "banco_cc0/whoosh_rapido_01", "enSeg": 0.08, "volumenDb": -11, "clase": "transicion", "origenElemento": "entrada_choque" },
+        { "nombre": "babilonia_vidrio_roto", "enSeg": 3.0, "volumenDb": -10, "clase": "impacto", "origenElemento": "choque_camioneta" },
+        { "nombre": "banco_cc0/boom_profundo_01", "enSeg": 5.2, "volumenDb": -9, "clase": "bomba", "origenElemento": "sello_juez" }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "EL GERENTE VOLTEÓ",
+      "texto": "Llegué furioso a reclamarle al gerente. Yo ahorré cada centavo solo. Él solo volteó su pantalla. Señaló una casilla en mi contrato y me dejó helado.",
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        { "nombre": "banco_cc0/impacto_madera_01", "enSeg": 0.08, "volumenDb": -10, "clase": "transicion", "origenElemento": "golpe_escritorio" },
+        { "nombre": "banco_cc0/whoosh_corto_01", "enSeg": 3.2, "volumenDb": -11, "clase": "movimiento", "origenElemento": "giro_monitor" },
+        { "nombre": "babilonia_gong_oro", "enSeg": 5.4, "volumenDb": -11, "clase": "bomba", "origenElemento": "tension_helado" }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "ESA SOLA CASILLA",
+      "texto": "Me dijo tranquilo señor. Usted no le dio permiso a su hermano. Usted firmó que él también es dueño. Y esa casilla lo cambia todo.",
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        { "nombre": "banco_cc0/pagina_pasar_01", "enSeg": 0.08, "volumenDb": -11, "clase": "transicion", "origenElemento": "contrato_frente" },
+        { "nombre": "banco_cc0/pop_01", "enSeg": 2.4, "volumenDb": -10, "clase": "ui", "origenElemento": "check_dueno" },
+        { "nombre": "bomba_riser_hit", "enSeg": 4.0, "volumenDb": -10, "clase": "bomba", "origenElemento": "sello_codueno" }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "SOLO PERMISO",
+      "texto": "Si yo hubiera marcado persona autorizada el choque jamás tocaba mi cuenta. Porque el dinero sigue siendo mío. Pero hay un truco oculto.",
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        { "nombre": "barrido_papel", "enSeg": 0.08, "volumenDb": -11, "clase": "transicion", "origenElemento": "casilla_autorizado" },
+        { "nombre": "banco_cc0/ui_confirmar_01", "enSeg": 2.6, "volumenDb": -10, "clase": "impacto", "origenElemento": "escudo_titular" },
+        { "nombre": "alerta_ping", "enSeg": 5.0, "volumenDb": -10, "clase": "ui", "origenElemento": "truco_oculto" }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "EL PERMISO MUERE",
+      "texto": "Ese permiso muere en el segundo exacto en que falleces. Sacar efectivo del cajero después deja hora grabada y puede acabar en demanda.",
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        { "nombre": "banco_cc0/interruptor_01", "enSeg": 0.08, "volumenDb": -10, "clase": "transicion", "origenElemento": "apagon_permiso" },
+        { "nombre": "banco_cc0/obturador_01", "enSeg": 3.4, "volumenDb": -10, "clase": "ui", "origenElemento": "hora_grabada" },
+        { "nombre": "bomba_riser_hit", "enSeg": 5.2, "volumenDb": -10, "clase": "bomba", "origenElemento": "sello_demanda" }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "LETRA Y: DOS FIRMAS",
+      "texto": "Entonces el gerente me mostró las dos letras peligrosas. Primera trampa. La letra Y. Ningún billete sale sin las dos firmas juntas.",
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        { "nombre": "banco_cc0/whoosh_aire_01", "enSeg": 0.08, "volumenDb": -11, "clase": "transicion", "origenElemento": "giro_letra_y" },
+        { "nombre": "banco_cc0/pop_entrada_01", "enSeg": 2.6, "volumenDb": -10, "clase": "ui", "origenElemento": "icono_letra_y" },
+        { "nombre": "apriete_tuerca", "enSeg": 4.4, "volumenDb": -10, "clase": "impacto", "origenElemento": "candado_doble" }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "BLOQUEO TOTAL",
+      "texto": "Suena seguro contra robos. Pero si uno muere o entran en un divorcio feo pasa lo peor. El banco bloquea todo durante meses.",
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        { "nombre": "banco_cc0/ui_cerrar_01", "enSeg": 0.08, "volumenDb": -10, "clase": "transicion", "origenElemento": "cierre_boveda" },
+        { "nombre": "alerta_ping", "enSeg": 2.4, "volumenDb": -10, "clase": "ui", "origenElemento": "llave_apagada" },
+        { "nombre": "banco_cc0/boom_profundo_01", "enSeg": 4.4, "volumenDb": -10, "clase": "bomba", "origenElemento": "escarcha_bloqueo" }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "LETRA O: SACA SOLO",
+      "texto": "Por eso casi todos firman la letra O. Cualquiera vacía la cuenta solo sin avisar. Pero ahí explotan los peores pleitos familiares.",
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        { "nombre": "banco_cc0/whoosh_aire_02", "enSeg": 0.08, "volumenDb": -11, "clase": "transicion", "origenElemento": "giro_letra_o" },
+        { "nombre": "babilonia_monedas_bolsa", "enSeg": 2.2, "volumenDb": -10, "clase": "ui", "origenElemento": "retiro_total" },
+        { "nombre": "babilonia_vidrio_roto", "enSeg": 4.5, "volumenDb": -10, "clase": "bomba", "origenElemento": "grieta_familiar" }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "PARTE DE LA HERENCIA",
+      "texto": "Porque sacar todo del cajero no te vuelve dueño de todo. En casi todas las regiones la parte del fallecido sigue siendo herencia.",
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        { "nombre": "barrido_papel", "enSeg": 0.08, "volumenDb": -11, "clase": "transicion", "origenElemento": "balanza_legal" },
+        { "nombre": "banco_cc0/papel_01", "enSeg": 2.4, "volumenDb": -10, "clase": "ui", "origenElemento": "expediente_herencia" },
+        { "nombre": "banco_cc0/impacto_madera_01", "enSeg": 4.5, "volumenDb": -10, "clase": "bomba", "origenElemento": "mazo_juez" }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "FAMILIAS ROTAS",
+      "texto": "Y ahí se rompen las familias para siempre. El hijo que cuidó a su madre siente que es suyo. Pero los hermanos ausentes llegan con abogado. Yo digo que el que la cuidó merece todo.",
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        { "nombre": "banco_cc0/whoosh_corto_01", "enSeg": 0.08, "volumenDb": -11, "clase": "transicion", "origenElemento": "siluetas_familia" },
+        { "nombre": "banco_cc0/pop_gota_01", "enSeg": 2.2, "volumenDb": -10, "clase": "ui", "origenElemento": "hijo_cuidador" },
+        { "nombre": "banco_cc0/boom_profundo_01", "enSeg": 4.6, "volumenDb": -9, "clase": "bomba", "origenElemento": "llegada_abogado" },
+        { "nombre": "babilonia_pergamino_sello", "enSeg": 5.8, "volumenDb": -10, "clase": "impacto", "origenElemento": "demanda_hermanos" }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "EMBARGO EN VIDA",
+      "texto": "Pero lo que me destruyó ocurre estando los dos vivos. En la letra Y y en la O la ley presume que la mitad es suya.",
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        { "nombre": "banco_cc0/whoosh_rapido_01", "enSeg": 0.08, "volumenDb": -10, "clase": "transicion", "origenElemento": "puente_legal" },
+        { "nombre": "banco_cc0/ui_activar_01", "enSeg": 1.6, "volumenDb": -10, "clase": "ui", "origenElemento": "alerta_en_vida" },
+        { "nombre": "banco_cc0/tick_cuenta_01", "enSeg": 3.0, "volumenDb": -10, "clase": "ui", "origenElemento": "presuncion_50" },
+        { "nombre": "bomba_riser_hit", "enSeg": 4.4, "volumenDb": -9, "clase": "bomba", "origenElemento": "embargo_activo" }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "DEUDAS AJENAS",
+      "texto": "Si tu pareja tiene un lío fiscal o tu hijo pierde una demanda pasa lo impensable. Un juez retiene tu cuenta por deudas ajenas.",
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        { "nombre": "banco_cc0/pop_entrada_01", "enSeg": 0.08, "volumenDb": -10, "clase": "transicion", "origenElemento": "ficha_fisco" },
+        { "nombre": "banco_cc0/pop_01", "enSeg": 1.5, "volumenDb": -10, "clase": "ui", "origenElemento": "ficha_demanda" },
+        { "nombre": "banco_cc0/boom_profundo_01", "enSeg": 4.0, "volumenDb": -9, "clase": "bomba", "origenElemento": "retencion_total" },
+        { "nombre": "banco_cc0/ui_cerrar_01", "enSeg": 5.2, "volumenDb": -10, "clase": "impacto", "origenElemento": "rejas_cuenta" }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "PROBAR TU DINERO",
+      "texto": "Para destrabar mis ahorros tuve que pagar abogado. Me pidieron facturas y estados de cuenta de años atrás. Todo para probar que era mi dinero.",
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        { "nombre": "barrido_papel", "enSeg": 0.08, "volumenDb": -10, "clase": "transicion", "origenElemento": "pila_documentos" },
+        { "nombre": "banco_cc0/pagina_pasar_01", "enSeg": 1.7, "volumenDb": -10, "clase": "ui", "origenElemento": "roles_pago" },
+        { "nombre": "banco_cc0/papel_01", "enSeg": 3.1, "volumenDb": -10, "clase": "ui", "origenElemento": "facturas" },
+        { "nombre": "babilonia_gong_oro", "enSeg": 5.0, "volumenDb": -10, "clase": "bomba", "origenElemento": "peso_prueba" }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "BENEFICIARIO DIRECTO",
+      "texto": "Ahí aprendí la casilla que nadie pide en ventanilla. En muchas regiones puedes nombrar un beneficiario directo. No toca tu dinero en vida pero cobra si faltas.",
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        { "nombre": "banco_cc0/ui_abrir_01", "enSeg": 0.08, "volumenDb": -10, "clase": "transicion", "origenElemento": "hoja_beneficiario" },
+        { "nombre": "banco_cc0/brillo_cristal_01", "enSeg": 2.0, "volumenDb": -10, "clase": "ui", "origenElemento": "escudo_verde" },
+        { "nombre": "banco_cc0/ui_confirmar_01", "enSeg": 3.8, "volumenDb": -10, "clase": "impacto", "origenElemento": "candado_1" },
+        { "nombre": "banco_cc0/remate_exito_01", "enSeg": 5.4, "volumenDb": -10, "clase": "bomba", "origenElemento": "beneficiario_ok" }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "titularSugerido": "REGLA 90 / 10",
+      "texto": "Y donde no existe esa opción la salida es simple. Usa dos cuentas. Noventa por ciento solo a tu nombre y diez por ciento aparte para emergencias.",
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        { "nombre": "banco_cc0/whoosh_aire_01", "enSeg": 0.08, "volumenDb": -10, "clase": "transicion", "origenElemento": "division_90_10" },
+        { "nombre": "banco_cc0/pop_entrada_01", "enSeg": 2.2, "volumenDb": -10, "clase": "ui", "origenElemento": "boveda_90" },
+        { "nombre": "banco_cc0/pop_01", "enSeg": 4.0, "volumenDb": -10, "clase": "ui", "origenElemento": "caja_10" },
+        { "nombre": "banco_cc0/ui_confirmar_01", "enSeg": 5.4, "volumenDb": -10, "clase": "bomba", "origenElemento": "candado_2" }
+      ]
+    },
+    {
+      "id": "beat_18",
+      "titularSugerido": "HOJA DE FIRMAS",
+      "texto": "Pide hoy copia de tu hoja de firmas para ver qué casilla marcaste. Y guarda comprobantes de ingresos. Son tu escudo ante embargos.",
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        { "nombre": "banco_cc0/pagina_pasar_01", "enSeg": 0.08, "volumenDb": -10, "clase": "transicion", "origenElemento": "hoja_firmas" },
+        { "nombre": "banco_cc0/click_suave_01", "enSeg": 2.0, "volumenDb": -10, "clase": "ui", "origenElemento": "lupa_casilla" },
+        { "nombre": "banco_cc0/ui_confirmar_01", "enSeg": 4.4, "volumenDb": -10, "clase": "bomba", "origenElemento": "candado_3" }
+      ]
+    },
+    {
+      "id": "beat_19",
+      "titularSugerido": "ENVÍALO HOY",
+      "texto": "Envíale esto hoy a tu pareja o familiar antes de que pase un accidente. Y guárdalo para revisar tu contrato con calma.",
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        { "nombre": "banco_cc0/whoosh_corto_01", "enSeg": 0.08, "volumenDb": -11, "clase": "transicion", "origenElemento": "avion_envio" },
+        { "nombre": "banco_cc0/ui_activar_01", "enSeg": 3.0, "volumenDb": -11, "clase": "ui", "origenElemento": "icono_guardar" }
+      ]
+    },
+    {
+      "id": "beat_20",
+      "titularSugerido": "BLINDA TUS AHORROS",
+      "texto": "Felicidades ya puedes blindar tus ahorros hoy mismo. Esto es informativo verifica siempre las reglas exactas de tu banco y tu región.",
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        { "nombre": "banco_cc0/remate_exito_01", "enSeg": 0.08, "volumenDb": -10, "clase": "transicion", "origenElemento": "sello_blindado" },
+        { "nombre": "cierre_feliz", "enSeg": 3.5, "volumenDb": -10, "clase": "cierre", "origenElemento": "cierre_final" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "beneficiario_menor_edad",
+  "titulo": "Si pusiste a tu hijo menor de beneficiario, el banco no le va a entregar ese dinero",
+  "descripcion": "Short Papel 2D Cinético (escenas/1 Modo Fábrica + 2 beats ★ custom) basado en el análisis de los 32 Reels reales. Explica por qué designar directamente a un menor como beneficiario bloquea fondos y cómo protegerlo en 3 pasos universales.",
+  "modo": "papel2d",
+  "perfil": "stupy_doo",
+  "tema": "editorial_crema",
+  "postproceso": "ninguno",
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "duracionSeg": 157,
+  "estado": "borrador_plan",
+  "beats": [
+    { "id": "beat_01", "duracionSeg": 8.0, "titulo": "El error de amor" },
+    { "id": "beat_02", "duracionSeg": 8.5, "titulo": "La escena cotidiana" },
+    { "id": "beat_03", "duracionSeg": 8.5, "titulo": "Lo que crees que pasará" },
+    { "id": "beat_04", "duracionSeg": 8.2, "titulo": "El muro legal" },
+    { "id": "beat_05", "duracionSeg": 8.0, "titulo": "La regla universal" },
+    { "id": "beat_06", "duracionSeg": 9.2, "titulo": "A dónde se va el dinero" },
+    { "id": "beat_07", "duracionSeg": 8.8, "titulo": "El costo escondido" },
+    { "id": "beat_08", "duracionSeg": 8.5, "titulo": "La prueba de 5 segundos" },
+    { "id": "beat_09", "duracionSeg": 8.8, "titulo": "Otro peligro olvidado" },
+    { "id": "beat_10", "duracionSeg": 9.5, "titulo": "El dilema familiar" },
+    { "id": "beat_11", "duracionSeg": 9.8, "titulo": "La segunda cara del dilema" },
+    { "id": "beat_12", "duracionSeg": 8.8, "titulo": "¿Entonces qué haces?" },
+    { "id": "beat_13", "duracionSeg": 9.6, "titulo": "Paso 1: Adulto de respaldo" },
+    { "id": "beat_14", "duracionSeg": 9.5, "titulo": "Paso 2: Segundo nombre y límite" },
+    { "id": "beat_15", "duracionSeg": 8.6, "titulo": "Paso 3: Carpeta y revisión" },
+    { "id": "beat_16", "duracionSeg": 8.0, "titulo": "Lo que nadie te avisa" },
+    { "id": "beat_17", "duracionSeg": 8.5, "titulo": "El segundo bloqueo" },
+    { "id": "beat_18", "duracionSeg": 9.0, "titulo": "Cierre compartible" }
+  ]
+}

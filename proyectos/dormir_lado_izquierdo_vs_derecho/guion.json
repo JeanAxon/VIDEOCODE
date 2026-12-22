@@ -1,0 +1,383 @@
+{
+  "perfil": "stupy_doo",
+  "estilo": "papel2d",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "El lado que sube el ácido",
+      "texto": "Si duermes del lado derecho tras cenar el ácido sube a tu garganta. Y no es por lo que comiste.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "whoosh_aire_01",
+          "tSeg": 0.08,
+          "volDb": -12
+        },
+        {
+          "nombre": "alerta_ping",
+          "tSeg": 1.9,
+          "volDb": -14
+        },
+        {
+          "nombre": "burbujas_gas",
+          "tSeg": 3.1,
+          "volDb": -13
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "Tu estómago en forma de J",
+      "texto": "Tu estómago tiene forma de letra J cargada hacia la izquierda. No es una bolsa redonda y pareja.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        {
+          "nombre": "pop_entrada_01",
+          "tSeg": 0.08,
+          "volDb": -13
+        },
+        {
+          "nombre": "brillo_cristal_01",
+          "tSeg": 2.1,
+          "volDb": -14
+        },
+        {
+          "nombre": "agua_chorro",
+          "tSeg": 3.4,
+          "volDb": -15
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "La puerta no está arriba",
+      "texto": "La entrada desde tu garganta queda en un costado. La gravedad decide hacia dónde se mueve el ácido.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "whoosh_corto_01",
+          "tSeg": 0.08,
+          "volDb": -13
+        },
+        {
+          "nombre": "burbuja_02",
+          "tSeg": 2.2,
+          "volDb": -13
+        },
+        {
+          "nombre": "click_suave_01",
+          "tSeg": 3.9,
+          "volDb": -14
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "Qué ocurre del lado derecho",
+      "texto": "Del lado derecho esa puerta queda bajo el líquido. Entonces cualquier presión empuja el ardor hacia arriba.",
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.78,
+      "sfx": [
+        {
+          "nombre": "whoosh_rapido_01",
+          "tSeg": 0.08,
+          "volDb": -12
+        },
+        {
+          "nombre": "boom_profundo_01",
+          "tSeg": 2.4,
+          "volDb": -14
+        },
+        {
+          "nombre": "burbujas_gas",
+          "tSeg": 3.8,
+          "volDb": -13
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "El bolsillo natural izquierdo",
+      "texto": "Del lado izquierdo la curva actúa como bolsillo natural. El ácido se queda abajo y lejos de tu garganta.",
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.78,
+      "sfx": [
+        {
+          "nombre": "whoosh_aire_02",
+          "tSeg": 0.08,
+          "volDb": -13
+        },
+        {
+          "nombre": "pop_gota_01",
+          "tSeg": 2.1,
+          "volDb": -13
+        },
+        {
+          "nombre": "ui_confirmar_01",
+          "tSeg": 3.6,
+          "volDb": -14
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "El debate de cada cama",
+      "texto": "En cada casa hay dos bandos claros. Unos solo duermen a la derecha y otros juran por el lado izquierdo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "pagina_pasar_01",
+          "tSeg": 0.08,
+          "volDb": -13
+        },
+        {
+          "nombre": "ui_abrir_01",
+          "tSeg": 2,
+          "volDb": -14
+        },
+        {
+          "nombre": "ui_activar_01",
+          "tSeg": 3.5,
+          "volDb": -14
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "La prueba de cinco segundos",
+      "texto": "Si te despierta un golpe ácido haz esta prueba. Gira despacio hacia tu izquierda y nota el alivio.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "whoosh_entrada",
+          "tSeg": 0.08,
+          "volDb": -12
+        },
+        {
+          "nombre": "rebote_agua",
+          "tSeg": 2.3,
+          "volDb": -13
+        },
+        {
+          "nombre": "brillo_cristal_01",
+          "tSeg": 4.1,
+          "volDb": -14
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "La compuerta que se relaja",
+      "texto": "Entre esófago y estómago hay un anillo muscular. Tras cenar pesado se relaja más y deja escapar líquido.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        {
+          "nombre": "ui_cerrar_01",
+          "tSeg": 0.08,
+          "volDb": -13
+        },
+        {
+          "nombre": "succion_vacio",
+          "tSeg": 2.1,
+          "volDb": -14
+        },
+        {
+          "nombre": "vapor_silbido",
+          "tSeg": 3.7,
+          "volDb": -15
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "La excepción del corazón",
+      "texto": "Del lado izquierdo sientes distinto el latido al acostarte. Si tienes molestias cardíacas consulta antes con tu médico.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "latido_grave",
+          "tSeg": 0.08,
+          "volDb": -12
+        },
+        {
+          "nombre": "alerta_ping",
+          "tSeg": 2.6,
+          "volDb": -15
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "El reloj de la cena",
+      "texto": "El lado ayuda mucho pero no hace milagros. Espera dos o tres horas entre la cena y tu colchón.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "tictac_reloj",
+          "tSeg": 0.08,
+          "volDb": -13
+        },
+        {
+          "nombre": "tick_cuenta_01",
+          "tSeg": 2,
+          "volDb": -14
+        },
+        {
+          "nombre": "remate_exito_01",
+          "tSeg": 4.2,
+          "volDb": -14
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "El truco de la cabecera",
+      "texto": "Dos almohadas apiladas solo doblan tu cuello. Eleva toda la cabecera para que la gravedad trabaje contigo.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        {
+          "nombre": "impacto_suave",
+          "tSeg": 0.08,
+          "volDb": -13
+        },
+        {
+          "nombre": "whoosh_corto",
+          "tSeg": 2.8,
+          "volDb": -13
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "La cena pesada de noche",
+      "texto": "Las comidas grasosas o picantes tardan horas en vaciarse. Entonces el ácido sigue ahí cuando te acuestas.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "tachon_marcador",
+          "tSeg": 0.08,
+          "volDb": -12
+        },
+        {
+          "nombre": "glitch_error",
+          "tSeg": 2.5,
+          "volDb": -15
+        }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "De día te salva la saliva",
+      "texto": "De pie cada trago de saliva limpia tu garganta. Pero acostado pierdes esa ayuda y el ardor dura más.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "pop_gota_01",
+          "tSeg": 0.08,
+          "volDb": -13
+        },
+        {
+          "nombre": "click_ui",
+          "tSeg": 2.6,
+          "volDb": -14
+        }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "Boca arriba tampoco ayuda",
+      "texto": "Dormir boca arriba con la cabeza plana tampoco favorece. Apoya mejor tu descanso sobre el costado izquierdo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "barrido_papel",
+          "tSeg": 0.08,
+          "volDb": -14
+        },
+        {
+          "nombre": "pop_01",
+          "tSeg": 2.7,
+          "volDb": -14
+        }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "El detalle que casi nadie nota",
+      "texto": "Casi nadie culpa a la postura cuando amanece con tos seca. Cambiar de lado no te cuesta nada.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "pagina_voltea",
+          "tSeg": 0.08,
+          "volDb": -14
+        },
+        {
+          "nombre": "pop_titulo",
+          "tSeg": 2.3,
+          "volDb": -14
+        }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "Mándalo antes de la cena",
+      "texto": "Si alguien en casa despierta con ardor o garganta irritada probablemente sea esto. Mándaselo hoy antes de cenar.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "cierre_feliz",
+          "tSeg": 0.08,
+          "volDb": -12
+        },
+        {
+          "nombre": "confeti_pop",
+          "tSeg": 1.8,
+          "volDb": -14
+        }
+      ]
+    }
+  ]
+}

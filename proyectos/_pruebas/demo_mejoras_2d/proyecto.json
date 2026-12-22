@@ -1,0 +1,9 @@
+{
+  "id": "_pruebas/demo_mejoras_2d",
+  "titulo": "Demo Visual — Mejoras Papel 2D, Cine 2D y Editorial 2D",
+  "ancho": 720,
+  "alto": 1280,
+  "fps": 30,
+  "duracionSeg": 16.0,
+  "modo": "papel2d_cine"
+}

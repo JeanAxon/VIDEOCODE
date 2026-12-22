@@ -1,0 +1,218 @@
+{
+  "perfil": "stupy_doo",
+  "estilo": "papel2d",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "El primer error de la mañana",
+      "texto": "Tomas café en ayunas buscando energía rápida. Pero ese sorbo irrita tu estómago y te cobra factura en la tarde.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        { "tipo": "vapor_silbido", "tRel": 0.08, "vol": 0.35 },
+        { "tipo": "tictac_reloj", "tRel": 1.2, "vol": 0.3 },
+        { "tipo": "bomba_riser_hit", "tRel": 3.4, "vol": 0.55 }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "Tu estómago a las siete",
+      "texto": "Tu estómago lleva horas vacío al despertar. El café dispara ácido aunque todavía no haya comida adentro.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.26,
+      "sfx": [
+        { "tipo": "whoosh_entrada", "tRel": 0.06, "vol": 0.35 },
+        { "tipo": "burbujas_gas", "tRel": 1.8, "vol": 0.42 },
+        { "tipo": "rebote_agua", "tRel": 3.3, "vol": 0.35 }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "Acidez y ardor silencioso",
+      "texto": "Sin un bocado de colchón ese ácido golpea directo las paredes. Entonces aparece el ardor o el reflujo antes del mediodía.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.26,
+      "sfx": [
+        { "tipo": "latido_grave", "tRel": 0.08, "vol": 0.4 },
+        { "tipo": "burbujas_gas", "tRel": 2.2, "vol": 0.42 },
+        { "tipo": "alerta_ping", "tRel": 4.2, "vol": 0.4 }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "El descafeinado tampoco salva",
+      "texto": "Cambiar al descafeinado tampoco te libra del golpe. Los compuestos amargos también activan el ácido sin tener cafeína.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.26,
+      "sfx": [
+        { "tipo": "barrido_papel", "tRel": 0.06, "vol": 0.35 },
+        { "tipo": "glitch_error", "tRel": 2.1, "vol": 0.42 },
+        { "tipo": "rebote_agua", "tRel": 3.8, "vol": 0.34 }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "Dos bandos cada mañana",
+      "texto": "En casa siempre hay dos bandos tercos. Unos lo toman en ayunas y otros nunca lo prueban sin desayunar primero.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.26,
+      "sfx": [
+        { "tipo": "pagina_voltea", "tRel": 0.06, "vol": 0.34 },
+        { "tipo": "pop_titulo", "tRel": 2.4, "vol": 0.38 },
+        { "tipo": "whoosh_corto", "tRel": 4.5, "vol": 0.3 }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "Tu despertador natural",
+      "texto": "Tu cuerpo enciende su propio despertador antes de la cafetera. Sube tu cortisol durante los primeros cuarenta y cinco minutos.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.26,
+      "sfx": [
+        { "tipo": "tictac_reloj", "tRel": 0.08, "vol": 0.34 },
+        { "tipo": "anillo_tintineo", "tRel": 3.1, "vol": 0.36 },
+        { "tipo": "whoosh_entrada", "tRel": 4.6, "vol": 0.28 }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "Café sobre la ola alta",
+      "texto": "Sumarle cafeína a ese pico te acelera en vez de enfocarte. Pero mucha gente confunde ese temblor con falta de sueño.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.26,
+      "sfx": [
+        { "tipo": "whoosh_corto", "tRel": 0.06, "vol": 0.36 },
+        { "tipo": "glitch_error", "tRel": 2.8, "vol": 0.42 },
+        { "tipo": "latido_grave", "tRel": 4.4, "vol": 0.38 }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "La trampa de la adenosina",
+      "texto": "La cafeína no fabrica energía nueva. Solo bloquea la señal de sueño mientras el cansancio real se acumula detrás.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.26,
+      "sfx": [
+        { "tipo": "puerta_boveda", "tRel": 0.08, "vol": 0.38 },
+        { "tipo": "succion_vacio", "tRel": 3.2, "vol": 0.35 },
+        { "tipo": "click_ui", "tRel": 4.8, "vol": 0.28 }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "El bajón de las dos",
+      "texto": "Horas después el efecto se suelta y cae todo de golpe. Entonces a las dos de la tarde buscas otra taza urgente.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.9,
+      "sfx": [
+        { "tipo": "holograma_impacto", "tRel": 0.08, "vol": 0.44 },
+        { "tipo": "impacto_suave", "tRel": 2.9, "vol": 0.46 },
+        { "tipo": "succion_boveda", "tRel": 4.6, "vol": 0.32 }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "Haz la prueba tres días",
+      "texto": "Haz una prueba simple durante tres mañanas seguidas. Mide tu energía a las tres de la tarde desayunando antes del café.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.26,
+      "sfx": [
+        { "tipo": "click_ui", "tRel": 0.06, "vol": 0.32 },
+        { "tipo": "sello_goma", "tRel": 2.9, "vol": 0.38 }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "Primero agua y comida",
+      "texto": "Empieza siempre con un vaso de agua al levantarte. Después come algo con proteína o fibra que proteja tu estómago.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.26,
+      "sfx": [
+        { "tipo": "agua_chorro", "tRel": 0.06, "vol": 0.38 },
+        { "tipo": "sello_llenado", "tRel": 2.9, "vol": 0.34 }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "Espera cuarenta y cinco minutos",
+      "texto": "Espera unos cuarenta y cinco minutos tras abrir los ojos. Tu taza entra cuando el cuerpo ya está listo para usarla.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.26,
+      "sfx": [
+        { "tipo": "tictac_reloj", "tRel": 0.08, "vol": 0.3 },
+        { "tipo": "vidrio_notificacion", "tRel": 3.0, "vol": 0.34 }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "Menos acidez más calma",
+      "texto": "No tienes que dejar tu café favorito. Solo cambia el orden para tener menos acidez y energía más pareja.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.26,
+      "sfx": [
+        { "tipo": "barrido_papel", "tRel": 0.06, "vol": 0.32 },
+        { "tipo": "anillo_tintineo", "tRel": 2.8, "vol": 0.32 }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "Señal de estómago sensible",
+      "texto": "Si ya sufres gastritis o reflujo el daño se nota antes. Pero casi nadie relaciona ese ardor con la hora exacta.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.26,
+      "sfx": [
+        { "tipo": "alerta_ping", "tRel": 0.08, "vol": 0.34 }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "El orden lo cambia todo",
+      "texto": "Importa menos el precio del grano que el orden del desayuno. Agua primero comida después y luego tu taza tranquila.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.26,
+      "sfx": [
+        { "tipo": "pop_titulo", "tRel": 0.06, "vol": 0.32 },
+        { "tipo": "vidrio_toque", "tRel": 2.9, "vol": 0.34 }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "Compártelo antes de mañana",
+      "texto": "Mándale esto a quien prende la cafetera antes de desayunar. Puede ahorrarle meses de acidez y el bajón de cada tarde.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        { "tipo": "vuelo_whoosh_fintech", "tRel": 0.08, "vol": 0.34 },
+        { "tipo": "cierre_feliz", "tRel": 3.4, "vol": 0.38 }
+      ]
+    }
+  ]
+}

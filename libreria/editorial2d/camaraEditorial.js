@@ -10,10 +10,13 @@ const CENTRO_X = 360;
 const CENTRO_Y = 640;
 
 export const PLANOS_EDITORIALES = Object.freeze({
-  plano_general: Object.freeze({ zoom: 1.0, fraccionFocoY: 0.48, objetivoY: 640 }),
-  plano_americano: Object.freeze({ zoom: 1.35, fraccionFocoY: 0.58, objetivoY: 620 }),
-  plano_medio: Object.freeze({ zoom: 1.85, fraccionFocoY: 0.72, objetivoY: 600 }),
-  primer_plano: Object.freeze({ zoom: 2.4, fraccionFocoY: 0.88, objetivoY: 560 })
+  plano_general: Object.freeze({ zoom: 1.0, fraccionFocoY: 0.48, objetivoY: 640, rot: 0 }),
+  plano_americano: Object.freeze({ zoom: 1.35, fraccionFocoY: 0.58, objetivoY: 620, rot: 0 }),
+  plano_medio: Object.freeze({ zoom: 1.85, fraccionFocoY: 0.72, objetivoY: 600, rot: 0 }),
+  primer_plano: Object.freeze({ zoom: 2.4, fraccionFocoY: 0.88, objetivoY: 560, rot: 0 }),
+  plano_detalle: Object.freeze({ zoom: 2.85, fraccionFocoY: 0.78, objetivoY: 580, rot: 0 }),
+  plano_holandes: Object.freeze({ zoom: 1.65, fraccionFocoY: 0.68, objetivoY: 600, rot: -3.8 }),
+  plano_ots: Object.freeze({ zoom: 1.95, fraccionFocoY: 0.76, objetivoY: 590, rot: 0.6 })
 });
 
 /**
@@ -93,7 +96,7 @@ export function calcularPlanoPersonaje(personaje, tipoPlano = 'plano_medio', opc
   if (focoPantalla > maxFoco) y -= focoPantalla - maxFoco;
 
   return {
-    x, y, zoom, rot: 0,
+    x, y, zoom, rot: opciones.rot !== undefined ? opciones.rot : (plano.rot || 0),
     foco: { x: focoX, y: focoY },
     tipoPlano: PLANOS_EDITORIALES[tipoPlano] ? tipoPlano : 'plano_medio'
   };
@@ -285,9 +288,51 @@ const ATMOSFERAS_EDITORIALES = Object.freeze({
   neutro: Object.freeze({ color: '#ffffff', opacidadTinte: 0, vineta: 0 }),
   calido: Object.freeze({ color: '#ff9a3c', opacidadTinte: 0.16, vineta: 0.18 }),
   atardecer: Object.freeze({ color: '#e86a4a', opacidadTinte: 0.22, vineta: 0.24 }),
-  tension: Object.freeze({ color: '#3a4a7a', opacidadTinte: 0.18, vineta: 0.38 }),
-  frio: Object.freeze({ color: '#5a8ac2', opacidadTinte: 0.16, vineta: 0.2 })
+  tension: Object.freeze({ color: '#3a4a7a', opacidadTinte: 0.18, vineta: 0.34 }),
+  frio: Object.freeze({ color: '#5a8ac2', opacidadTinte: 0.16, vineta: 0.2 }),
+  alerta: Object.freeze({ color: '#d9483b', opacidadTinte: 0.2, vineta: 0.32 }),
+  noche_cine: Object.freeze({ color: '#1e3557', opacidadTinte: 0.24, vineta: 0.36 }),
+  esperanza: Object.freeze({ color: '#38a878', opacidadTinte: 0.14, vineta: 0.16 })
 });
+
+/**
+ * Agrega micro-respiración orgánica determinista a un estado de cámara `{ x, y, zoom, rot }`.
+ */
+export function aplicarRespiracionCamara(
+  estado = {},
+  tSeg = 0,
+  { amplitudX = 4.5, amplitudY = 3.0, amplitudRot = 0.28, frecuencia = 0.75 } = {}
+) {
+  const ts = Number.isFinite(tSeg) ? tSeg : 0;
+  return {
+    ...estado,
+    x: (estado.x || 0) + Math.sin(ts * frecuencia * Math.PI * 2) * amplitudX,
+    y: (estado.y || 0) + Math.cos(ts * frecuencia * 0.78 * Math.PI * 2) * amplitudY,
+    rot: (estado.rot || 0) + Math.sin(ts * frecuencia * 0.55 * Math.PI * 2) * amplitudRot,
+  };
+}
+
+/**
+ * Agrega sacudida de impacto determinista sobre un estado de cámara `{ x, y, zoom, rot }`.
+ */
+export function aplicarSacudidaEditorial(
+  estado = {},
+  tSeg = 0,
+  tImpacto = 0,
+  { intensidad = 12, duracion = 0.32 } = {}
+) {
+  const dt = tSeg - tImpacto;
+  if (dt < 0 || dt > duracion) return estado;
+  const k = 1 - dt / Math.max(0.02, duracion);
+  const dec = k * k;
+  return {
+    ...estado,
+    x: (estado.x || 0) + Math.sin(dt * 92) * intensidad * dec,
+    y: (estado.y || 0) + Math.cos(dt * 78) * intensidad * 0.72 * dec,
+    rot: (estado.rot || 0) + Math.sin(dt * 64) * (intensidad * 0.1) * dec,
+    zoom: (estado.zoom || 1) + 0.03 * dec,
+  };
+}
 
 /**
  * Grado de color y vineta deterministas sobre la raiz SVG (reutiliza los mismos nodos).
@@ -306,22 +351,35 @@ export function aplicarAtmosferaEditorial(svgRaiz, opciones = {}) {
   const defs = asegurarDefs(raiz);
   let gradiente = defs.querySelector('#vineta-atmosfera-editorial');
   if (!gradiente) {
-    gradiente = crearElSvg('radialGradient', { id: 'vineta-atmosfera-editorial', cx: '50%', cy: '50%', r: '75%' }, defs);
-    crearElSvg('stop', { offset: '55%', 'stop-color': '#000000', 'stop-opacity': '0' }, gradiente);
-    crearElSvg('stop', { offset: '100%', 'stop-color': '#000000', 'stop-opacity': '1' }, gradiente);
+    gradiente = crearElSvg('radialGradient', { id: 'vineta-atmosfera-editorial', cx: '50%', cy: '48%', r: '72%' }, defs);
+    crearElSvg('stop', { offset: '52%', 'stop-color': '#18142b', 'stop-opacity': '0' }, gradiente);
+    crearElSvg('stop', { offset: '100%', 'stop-color': '#18142b', 'stop-opacity': '1' }, gradiente);
+  }
+  let gradBloom = defs.querySelector('#bloom-atmosfera-editorial');
+  if (!gradBloom) {
+    gradBloom = crearElSvg('radialGradient', { id: 'bloom-atmosfera-editorial', cx: '18%', cy: '12%', r: '58%' }, defs);
+    crearElSvg('stop', { offset: '0%', 'stop-color': '#fff6d6', 'stop-opacity': '0.52' }, gradBloom);
+    crearElSvg('stop', { offset: '42%', 'stop-color': '#ffd080', 'stop-opacity': '0.2' }, gradBloom);
+    crearElSvg('stop', { offset: '100%', 'stop-color': '#ffd080', 'stop-opacity': '0' }, gradBloom);
   }
 
   let tinte = null;
   let vineta = null;
+  let bloom = null;
   try {
     tinte = raiz.querySelector(':scope > rect.atmosfera-editorial-tinte');
     vineta = raiz.querySelector(':scope > rect.atmosfera-editorial-vineta');
+    bloom = raiz.querySelector(':scope > rect.atmosfera-editorial-bloom');
   } catch (error) {
     tinte = null;
     vineta = null;
+    bloom = null;
   }
   if (!tinte) {
     tinte = crearElSvg('rect', { class: 'atmosfera-editorial-tinte', x: 0, y: 0, width: ancho, height: alto, style: 'mix-blend-mode:soft-light;pointer-events:none' }, raiz);
+  }
+  if (!bloom) {
+    bloom = crearElSvg('rect', { class: 'atmosfera-editorial-bloom', x: 0, y: 0, width: ancho, height: alto, fill: 'url(#bloom-atmosfera-editorial)', style: 'mix-blend-mode:screen;pointer-events:none' }, raiz);
   }
   if (!vineta) {
     vineta = crearElSvg('rect', { class: 'atmosfera-editorial-vineta', x: 0, y: 0, width: ancho, height: alto, fill: 'url(#vineta-atmosfera-editorial)', style: 'pointer-events:none' }, raiz);
@@ -331,9 +389,12 @@ export function aplicarAtmosferaEditorial(svgRaiz, opciones = {}) {
   tinte.setAttribute('height', alto);
   tinte.setAttribute('fill', ajuste.color);
   tinte.setAttribute('opacity', (ajuste.opacidadTinte * intensidad).toFixed(3));
+  bloom.setAttribute('width', ancho);
+  bloom.setAttribute('height', alto);
+  bloom.setAttribute('opacity', (0.65 * intensidad).toFixed(3));
   vineta.setAttribute('width', ancho);
   vineta.setAttribute('height', alto);
   vineta.setAttribute('opacity', (ajuste.vineta * intensidad).toFixed(3));
 
-  return { tinte, vineta, preset };
+  return { tinte, bloom, vineta, preset };
 }

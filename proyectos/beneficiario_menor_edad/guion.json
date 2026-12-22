@@ -1,0 +1,924 @@
+{
+  "perfil": "stupy_doo",
+  "estilo": "papel2d",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -8,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "El error de amor",
+      "texto": "Si pusiste a tu hijo menor como beneficiario el banco no le va a entregar ese dinero. Crees que lo protegiste pero en realidad lo dejaste bloqueado.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        {
+          "nombre": "whoosh_entrada",
+          "enSeg": 0.08,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_1"
+        },
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 2.3,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_2"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 3.32,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        },
+        {
+          "nombre": "sello_goma",
+          "enSeg": 3.84,
+          "volumenDb": -7,
+          "clase": "impacto",
+          "origenElemento": "sello"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 7.299,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_3"
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "La escena cotidiana",
+      "texto": "Cuando abres una cuenta o un seguro te piden un nombre y por amor escribes el de tu hijo. Lo peor es que el sistema te deja firmarlo sin darte una sola advertencia.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/pagina_pasar_01",
+          "enSeg": 0.14,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_1"
+        },
+        {
+          "nombre": "pluma_firma",
+          "enSeg": 3.88,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_2"
+        },
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 6.28,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_3"
+        },
+        {
+          "nombre": "banco_cc0/click_suave_01",
+          "enSeg": 7.14,
+          "volumenDb": -7,
+          "clase": "impacto",
+          "origenElemento": "sello"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enSeg": 10.181,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_4"
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "Lo que crees que pasará",
+      "texto": "Sales tranquilo creyendo que si un día faltas ese dinero irá directo a sus estudios y su casa. Nadie te dice que acabas de ponerle un candado legal.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        {
+          "nombre": "whoosh_entrada",
+          "enSeg": 0.1,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_1"
+        },
+        {
+          "nombre": "banco_cc0/pop_01",
+          "enSeg": 0.3,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "paso_1"
+        },
+        {
+          "nombre": "banco_cc0/ui_confirmar_01",
+          "enSeg": 2.72,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        },
+        {
+          "nombre": "banco_cc0/pop_entrada_01",
+          "enSeg": 3.48,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "paso_2"
+        },
+        {
+          "nombre": "banco_cc0/whoosh_corto_01",
+          "enSeg": 4.92,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "paso_3"
+        },
+        {
+          "nombre": "banco_cc0/ui_cerrar_01",
+          "enSeg": 8.249,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_2"
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "El muro legal",
+      "texto": "Pero ¿qué pasa el día que realmente van a cobrarlo? El empleado mira la edad en el documento y detiene todo el trámite.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_rapido_01",
+          "enSeg": 0.1,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_3"
+        },
+        {
+          "nombre": "banco_cc0/boom_profundo_01",
+          "enSeg": 2.11,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        },
+        {
+          "nombre": "glitch_error",
+          "enSeg": 3.33,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_1"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enSeg": 3.75,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_2"
+        },
+        {
+          "nombre": "tachon_marcador",
+          "enSeg": 4.13,
+          "volumenDb": -7,
+          "clase": "impacto",
+          "origenElemento": "cortina_bloqueo"
+        },
+        {
+          "nombre": "succion_boveda",
+          "enSeg": 6.409,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_4"
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "La regla universal",
+      "texto": "Un menor de edad no puede firmar ni recibir dinero grande solo. Eso pasa en casi toda Latinoamérica, Estados Unidos y España.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 0.1,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_1"
+        },
+        {
+          "nombre": "banco_cc0/whoosh_aire_01",
+          "enSeg": 0.3,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "paso_1"
+        },
+        {
+          "nombre": "banco_cc0/tick_cuenta_01",
+          "enSeg": 2.6,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        },
+        {
+          "nombre": "banco_cc0/tick_01",
+          "enSeg": 3.3,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "paso_2"
+        },
+        {
+          "nombre": "click_ui",
+          "enSeg": 5.14,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "paso_3"
+        },
+        {
+          "nombre": "click_ui",
+          "enSeg": 7.912,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_2"
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "A dónde se va el dinero",
+      "texto": "Y aunque llegue el otro padre o un abuelo con el acta de nacimiento el banco igual frena el pago. Entonces ese fondo se queda congelado esperando la orden de un juez.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_aire_02",
+          "enSeg": 0.08,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_3"
+        },
+        {
+          "nombre": "tictac_reloj",
+          "enSeg": 3.9,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_1"
+        },
+        {
+          "nombre": "puerta_boveda",
+          "enSeg": 4.4,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        },
+        {
+          "nombre": "clank_metal",
+          "enSeg": 4.92,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "umbral_alerta"
+        },
+        {
+          "nombre": "latido_grave",
+          "enSeg": 5.6,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_2"
+        },
+        {
+          "nombre": "banco_cc0/impacto_madera_01",
+          "enSeg": 9.445,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_4"
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "El costo escondido",
+      "texto": "Mientras se decide quién lo administra pasan meses o incluso años. Y los gastos de la escuela y el hogar no esperan ni un solo día.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        {
+          "nombre": "barrido_papel",
+          "enSeg": 0.1,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_4"
+        },
+        {
+          "nombre": "moneda_cae",
+          "enSeg": 2.26,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_1"
+        },
+        {
+          "nombre": "rasgado_ticket",
+          "enSeg": 3.22,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_2"
+        },
+        {
+          "nombre": "odometro_rodar",
+          "enSeg": 4.48,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        },
+        {
+          "nombre": "banco_cc0/ui_cerrar_01",
+          "enSeg": 5.02,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_3"
+        },
+        {
+          "nombre": "rasgado_ticket",
+          "enSeg": 7.299,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_5"
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "La prueba de 5 segundos",
+      "texto": "¿De verdad te acuerdas qué nombre escribiste hace años? Casi nadie revisa esa casilla en la app ni guarda copia de esa hoja.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/ui_abrir_01",
+          "enSeg": 0.25,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_1"
+        },
+        {
+          "nombre": "telefono_vibra",
+          "enSeg": 1.05,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "notificacion"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enSeg": 1.52,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        },
+        {
+          "nombre": "banco_cc0/obturador_01",
+          "enSeg": 3.84,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_2"
+        },
+        {
+          "nombre": "banco_cc0/obturador_01",
+          "enSeg": 7.145,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_3"
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "Otro peligro olvidado",
+      "texto": "Peor aún muchos la dejaron en blanco al abrir la cuenta de nómina. Y entonces el problema se multiplica porque tampoco existe una ruta clara.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/pagina_pasar_01",
+          "enSeg": 0.1,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_3"
+        },
+        {
+          "nombre": "glitch_error",
+          "enSeg": 1.78,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        },
+        {
+          "nombre": "banco_cc0/papel_01",
+          "enSeg": 2.56,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_1"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enSeg": 2.98,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_2"
+        },
+        {
+          "nombre": "sello_goma",
+          "enSeg": 4.88,
+          "volumenDb": -7,
+          "clase": "impacto",
+          "origenElemento": "sello"
+        },
+        {
+          "nombre": "tecla_maquina",
+          "enSeg": 7.789,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_4"
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "El dilema familiar",
+      "texto": "Por eso miles de padres caen en la duda más incómoda. Si no quieres bloquearlo pones a tu pareja, pero ¿y si un día se separan y nunca cambiaste el papel?",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.26,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/tick_01",
+          "enSeg": 0.2,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_1"
+        },
+        {
+          "nombre": "banco_cc0/whoosh_aire_02",
+          "enSeg": 0.35,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "lado_a"
+        },
+        {
+          "nombre": "solari_flip",
+          "enSeg": 1.06,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "lado_b"
+        },
+        {
+          "nombre": "banco_cc0/impacto_madera_01",
+          "enSeg": 2.12,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 4.26,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_2"
+        },
+        {
+          "nombre": "latido_grave",
+          "enSeg": 5.12,
+          "volumenDb": -7,
+          "clase": "impacto",
+          "origenElemento": "balanza_contraste"
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "La segunda cara del dilema",
+      "texto": "Y si eliges a un hermano o a un abuelo suena muy seguro hoy. Pero ¿y si con los años esa confianza ya no es la misma o esa persona ya no está?",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.26,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_aire_01",
+          "enSeg": 0.15,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_1"
+        },
+        {
+          "nombre": "banco_cc0/interruptor_01",
+          "enSeg": 0.3,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "lado_a"
+        },
+        {
+          "nombre": "tecla_maquina",
+          "enSeg": 1.1,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "lado_b"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 1.94,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enSeg": 3.26,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_2"
+        },
+        {
+          "nombre": "tictac_reloj",
+          "enSeg": 5.76,
+          "volumenDb": -7,
+          "clase": "impacto",
+          "origenElemento": "balanza_contraste"
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "¿Entonces qué haces?",
+      "texto": "Entonces ¿cómo proteges de verdad a un hijo menor sin amarrar ese dinero? La clave no es quitarlo sino planear quién sí puede cobrar mientras crece.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_rapido_01",
+          "enSeg": 0.16,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_1"
+        },
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 3,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_2"
+        },
+        {
+          "nombre": "banco_cc0/ui_activar_01",
+          "enSeg": 3.58,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_4"
+        },
+        {
+          "nombre": "disco_drop",
+          "enSeg": 4.72,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        },
+        {
+          "nombre": "banco_cc0/brillo_cristal_01",
+          "enSeg": 5.3,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_3"
+        },
+        {
+          "nombre": "encaje_pvc",
+          "enSeg": 8.219,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_5"
+        }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "Paso 1: Adulto de respaldo",
+      "texto": "Primero define a un adulto de total confianza que administre ese dinero mientras tu hijo crece. Habla con esa persona antes de anotarla porque un solo nombre depende de una sola vida.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        {
+          "nombre": "escoba_barrido",
+          "enSeg": 0.1,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_4"
+        },
+        {
+          "nombre": "banco_cc0/remate_exito_01",
+          "enSeg": 1.86,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        },
+        {
+          "nombre": "llave_abrir",
+          "enSeg": 3.42,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "candado_accion"
+        },
+        {
+          "nombre": "puerta_metal_abrir",
+          "enSeg": 4.84,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_1"
+        },
+        {
+          "nombre": "banco_cc0/ui_activar_01",
+          "enSeg": 6.36,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_2"
+        },
+        {
+          "nombre": "banco_cc0/tick_cuenta_01",
+          "enSeg": 6.8,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_3"
+        }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "Paso 2: Segundo nombre y límite",
+      "texto": "Por eso el segundo paso es pedir un beneficiario sustituto o un plan de pagos en tu banco o seguro. Así el dinero nunca queda atrapado en una sola persona.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/papel_01",
+          "enSeg": 0.1,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_4"
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enSeg": 0.92,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        },
+        {
+          "nombre": "babilonia_pergamino_sello",
+          "enSeg": 2.92,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_1"
+        },
+        {
+          "nombre": "pluma_firma",
+          "enSeg": 4.14,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_2"
+        },
+        {
+          "nombre": "banco_cc0/pop_01",
+          "enSeg": 4.42,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_3"
+        },
+        {
+          "nombre": "sello_llenado",
+          "enSeg": 5.66,
+          "volumenDb": -7,
+          "clase": "impacto",
+          "origenElemento": "sello"
+        }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "Paso 3: Carpeta y revisión",
+      "texto": "Tercero revisa tus beneficiarios una vez al año igual que tus facturas. Cambiar de pareja o tener otro hijo dejan esa hoja vieja y muchos solo corrigen su cuenta bancaria.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        {
+          "nombre": "pagina_voltea",
+          "enSeg": 0.1,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_2"
+        },
+        {
+          "nombre": "pagina_voltea",
+          "enSeg": 0.3,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "paso_1"
+        },
+        {
+          "nombre": "banco_cc0/ui_confirmar_01",
+          "enSeg": 2.52,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        },
+        {
+          "nombre": "banco_cc0/click_suave_01",
+          "enSeg": 4.48,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "paso_2"
+        },
+        {
+          "nombre": "banco_cc0/pop_entrada_01",
+          "enSeg": 6.22,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "paso_3"
+        },
+        {
+          "nombre": "banco_cc0/whoosh_corto_01",
+          "enSeg": 6.42,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_1"
+        }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "Lo que nadie te avisa",
+      "texto": "¿Pensaste que esto solo pasaba en una cuenta de banco? También ocurre en seguros de vida, cuentas de ahorro y planes de retiro.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_aire_01",
+          "enSeg": 0.1,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_1"
+        },
+        {
+          "nombre": "banco_cc0/pop_01",
+          "enSeg": 0.3,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "paso_1"
+        },
+        {
+          "nombre": "babilonia_gong_oro",
+          "enSeg": 1.26,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        },
+        {
+          "nombre": "babilonia_monedas_bolsa",
+          "enSeg": 4.38,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "paso_2"
+        },
+        {
+          "nombre": "babilonia_cofre_tesoro",
+          "enSeg": 4.86,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "paso_3"
+        },
+        {
+          "nombre": "banco_cc0/remate_gong_01",
+          "enSeg": 7.053,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_2"
+        }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "titularSugerido": "El segundo bloqueo",
+      "texto": "Y cuando ya resolviste el papel queda un segundo candado silencioso que frena a muchísimas familias. El celular donde viven tus aplicaciones y avisos del banco.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        {
+          "nombre": "succion_vacio",
+          "enSeg": 0.1,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_3"
+        },
+        {
+          "nombre": "clank_metal",
+          "enSeg": 1.05,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "notificacion"
+        },
+        {
+          "nombre": "telefono_vibra",
+          "enSeg": 2.18,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        },
+        {
+          "nombre": "banco_cc0/whoosh_corto_01",
+          "enSeg": 3.54,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_1"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enSeg": 3.9,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_2"
+        }
+      ]
+    },
+    {
+      "id": "beat_18",
+      "titularSugerido": "Cierre compartible",
+      "texto": "Hoy no cambias nada por miedo sino por amor bien hecho. Si alguien en tu familia tiene hijos menores envíale esto hoy antes de que una firma lo bloquee todo.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/ui_abrir_01",
+          "enSeg": 0.1,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_1"
+        },
+        {
+          "nombre": "banco_cc0/brillo_cristal_01",
+          "enSeg": 0.9,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "punto_1"
+        },
+        {
+          "nombre": "confeti_pop",
+          "enSeg": 2.1,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        },
+        {
+          "nombre": "banco_cc0/remate_exito_01",
+          "enSeg": 2.3,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "punto_2"
+        },
+        {
+          "nombre": "cierre_feliz",
+          "enSeg": 3.7,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "punto_3"
+        },
+        {
+          "nombre": "cierre_feliz",
+          "enSeg": 8.805,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "evento_2"
+        }
+      ]
+    }
+  ]
+}

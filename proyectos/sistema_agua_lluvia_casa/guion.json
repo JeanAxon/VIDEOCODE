@@ -1,0 +1,162 @@
+{
+  "perfil": "stupy_doo",
+  "estilo": "papel2d",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "LLUVIA GRATIS EN TU TECHO",
+      "texto": "Si pones un tambo debajo de tu techo cuando llueve consigues agua gratis en minutos.",
+      "pausaPreSeg": 0.2,
+      "pausaPostSeg": 0.3,
+      "sfx": []
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "EL VENENO DEL TECHO",
+      "texto": "Pero esa primera lluvia lava polvo y caca de pájaros del techo. Todo eso cae directo a tu tambo.",
+      "pausaPreSeg": 0.25,
+      "pausaPostSeg": 0.35,
+      "sfx": []
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "DESVIADOR DE PRIMERAS LLUVIAS",
+      "texto": "Entonces desvías los primeros litros hacia un tubo aparte con flotador. Cuando se llena cierra el paso de golpe.",
+      "pausaPreSeg": 0.25,
+      "pausaPostSeg": 0.35,
+      "sfx": []
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "SOLO PASA AGUA LIMPIA",
+      "texto": "Ese es el desviador de primeras lluvias. El agua más sucia se aparta antes de tocar tu tanque.",
+      "pausaPreSeg": 0.25,
+      "pausaPostSeg": 0.35,
+      "sfx": []
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "HOJAS QUE PUDREN TODO",
+      "texto": "Pero las hojas secas y los insectos siguen bajando por el canal. ¿Sabes qué pasa adentro?",
+      "pausaPreSeg": 0.25,
+      "pausaPostSeg": 0.35,
+      "sfx": []
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "MALLA Y FILTRO DE HOJAS",
+      "texto": "En pocos días esas hojas se pudren y arruinan el olor. Entonces pones una malla inclinada que las expulsa.",
+      "pausaPreSeg": 0.35,
+      "pausaPostSeg": 0.55,
+      "sfx": []
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "EL SOL CREA ALGAS",
+      "texto": "Ese es el filtro de hojas. Pero si guardas el agua en un tanque claro pasa algo terrible.",
+      "pausaPreSeg": 0.25,
+      "pausaPostSeg": 0.35,
+      "sfx": []
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "CISTERNA OSCURA CERRADA",
+      "texto": "La luz del sol dispara algas verdes y el agua se vuelve baba. Entonces usas una cisterna negra opaca.",
+      "pausaPreSeg": 0.25,
+      "pausaPostSeg": 0.35,
+      "sfx": []
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "CUÁNTA AGUA PIERDES HOY",
+      "texto": "Un techo común de cien metros capta mil litros en un aguacero. ¿En tu país aprovechan esa lluvia o se pierde?",
+      "pausaPreSeg": 0.35,
+      "pausaPostSeg": 0.55,
+      "sfx": []
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "EL CHORRO REVUELVE EL FONDO",
+      "texto": "Pero el chorro que cae desde arriba golpea el fondo de la cisterna. Ese golpe levanta todo el polvo.",
+      "pausaPreSeg": 0.25,
+      "pausaPostSeg": 0.35,
+      "sfx": []
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "ENTRADA CALMADA EN J",
+      "texto": "Entonces bajas un tubo hasta el fondo y lo doblas hacia arriba. El agua entra suave sin revolver nada.",
+      "pausaPreSeg": 0.25,
+      "pausaPostSeg": 0.35,
+      "sfx": []
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "EL PUNTO MÁS LIMPIO",
+      "texto": "Esa es la entrada calmada. Pero ¿de qué parte del tanque sacas el agua más limpia para tu casa?",
+      "pausaPreSeg": 0.25,
+      "pausaPostSeg": 0.35,
+      "sfx": []
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "TOMA FLOTANTE ALTA",
+      "texto": "El polvo pesado duerme abajo y la espuma flota arriba. Entonces pones una manguera con boya justo al medio.",
+      "pausaPreSeg": 0.35,
+      "pausaPostSeg": 0.55,
+      "sfx": []
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "BACTERIAS INVISIBLES",
+      "texto": "Esa es la toma flotante. Pero el agua cristalina todavía puede cargar bacterias que no puedes ver.",
+      "pausaPreSeg": 0.25,
+      "pausaPostSeg": 0.35,
+      "sfx": []
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "FILTRO Y DESINFECCIÓN",
+      "texto": "Entonces pasas esa agua por un filtro de carbón y luz ultravioleta o cloro medido. Recién ahí queda lista.",
+      "pausaPreSeg": 0.25,
+      "pausaPostSeg": 0.35,
+      "sfx": []
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "COMPARTE ESTA IDEA",
+      "texto": "Así conviertes cada aguacero en miles de litros útiles. Mándale esto a tu familia antes de la próxima lluvia.",
+      "pausaPreSeg": 0.25,
+      "pausaPostSeg": 0.35,
+      "sfx": []
+    }
+  ]
+}

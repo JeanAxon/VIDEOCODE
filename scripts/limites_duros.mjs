@@ -3,6 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { VERSION_FABRICA_PAPEL2D } from '../libreria/papel2d/catalogoFabrica.js';
+import { detectarModoDeclarativo } from './nucleo_proyectos.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const RAIZ_REPO = path.resolve(__dirname, '..');
@@ -28,6 +30,9 @@ const ALIAS_PERFILES = {
   hibrido: 'hibrido',
   'híbrido': 'hibrido',
   hybrid: 'hibrido',
+  corto_dinamico: 'corto_dinamico',
+  cortodinamico: 'corto_dinamico',
+  corto: 'corto_dinamico',
 };
 
 /**
@@ -65,43 +70,70 @@ export function normalizarNombrePerfil(valor, limites = null) {
 /**
  * Resuelve el perfil efectivo de un proyecto a partir de `guion.json` (`perfil`/`estilo`)
  * y `proyecto.json` (`perfil`/`modo`), con fallback garantizado a `stupy_doo`.
+ * Los proyectos existentes listados en `proyectosLegados` conservan el perfil histórico
+ * salvo que declaren `usarReglasNuevas: true`; las reglas nuevas aplican a proyectos nuevos.
  */
-export function resolverPerfilProyecto({ guion = null, proyectoJson = null, limites = null } = {}) {
+export function esProyectoLegado(proyectoId, limites = null) {
+  const lim = limites || cargarLimitesDuros();
+  if (!proyectoId) return false;
+  const lista = Array.isArray(lim?.proyectosLegados) ? lim.proyectosLegados : [];
+  return lista.includes(String(proyectoId));
+}
+
+export function resolverPerfilProyecto({ guion = null, proyectoJson = null, limites = null, proyectoId = null } = {}) {
   const lim = limites || cargarLimitesDuros();
   const perfiles = lim?.perfiles || {};
   const defecto = lim?.perfilPorDefecto || 'stupy_doo';
-  const candidato =
-    guion?.perfil ||
-    guion?.estilo ||
-    proyectoJson?.perfil ||
-    proyectoJson?.modo ||
-    defecto;
+  const perfilLegado = lim?.perfilLegado || 'stupy_doo_legado';
+  const optIn = proyectoJson?.usarReglasNuevas === true || guion?.usarReglasNuevas === true;
+  const esLegado = esProyectoLegado(proyectoId, lim) && !optIn;
+  const candidato = esLegado
+    ? perfilLegado
+    : guion?.perfil ||
+      guion?.estilo ||
+      proyectoJson?.perfil ||
+      proyectoJson?.modo ||
+      defecto;
   const nombrePerfil = normalizarNombrePerfil(candidato, lim);
-  const perfilBase = perfiles[defecto] || {};
-  const perfilSeleccionado = perfiles[nombrePerfil] || perfilBase;
+  const perfilSeleccionado = perfiles[nombrePerfil] || perfiles[defecto] || {};
 
   const vozBase = lim?.voz || {};
   const vozPerfil = perfilSeleccionado?.voz || {};
   const palPerfil = perfilSeleccionado?.palabras_totales || lim?.palabras_totales || {};
   const durPerfil = perfilSeleccionado?.duracion_total || lim?.duracion_total || {};
-  const sfxPerfil = {
-    ...(perfilBase?.sfx || {}),
-    ...(perfilSeleccionado?.sfx || {}),
+  const sfxPerfil = { ...(perfilSeleccionado?.sfx || {}) };
+  const reglasLiterales = { ...(perfilSeleccionado?.reglasStupyDooLiterales || {}) };
+  const pausasPerfil = {
+    ...(lim?.pausas || {}),
+    ...(perfilSeleccionado?.pausas || {}),
   };
-  const reglasLiterales = {
-    ...(perfilBase?.reglasStupyDooLiterales || {}),
-    ...(perfilSeleccionado?.reglasStupyDooLiterales || {}),
+  const accesibilidadPerfil = {
+    ...(lim?.accesibilidad || {}),
+    ...(perfilSeleccionado?.accesibilidad || {}),
   };
+  const ganchoPerfil = {
+    ...(perfilSeleccionado?.gancho || {}),
+  };
+  const audioObjetivo = {
+    ...(lim?.audioObjetivo || {}),
+    ...(perfilSeleccionado?.audioObjetivo || {}),
+  };
+  const qaPuertasObligatorias = Array.isArray(perfilSeleccionado?.qaPuertasObligatorias)
+    ? [...perfilSeleccionado.qaPuertasObligatorias]
+    : [];
+  const exigirLimitesDuracion =
+    typeof vozPerfil.exigirLimitesDuracion === 'boolean'
+      ? vozPerfil.exigirLimitesDuracion
+      : vozBase.exigirLimitesDuracion === true ||
+        palPerfil.exigir === true ||
+        durPerfil.exigir === true;
 
   const limitesEfectivos = {
     ...lim,
     voz: {
       ...vozBase,
       ...vozPerfil,
-      exigirLimitesDuracion:
-        vozBase.exigirLimitesDuracion === true ||
-        palPerfil.exigir === true ||
-        durPerfil.exigir === true,
+      exigirLimitesDuracion,
     },
     palabras_totales: {
       ...(lim?.palabras_totales || {}),
@@ -113,27 +145,105 @@ export function resolverPerfilProyecto({ guion = null, proyectoJson = null, limi
     },
     sfx: sfxPerfil,
     reglasStupyDooLiterales: reglasLiterales,
+    pausas: pausasPerfil,
+    accesibilidad: accesibilidadPerfil,
+    gancho: ganchoPerfil,
+    audioObjetivo,
+    qaPuertasObligatorias,
   };
 
   return {
     nombrePerfil,
-    origenPerfil: guion?.perfil
-      ? 'guion.perfil'
-      : guion?.estilo
-        ? 'guion.estilo'
-        : proyectoJson?.perfil
-          ? 'proyecto.perfil'
-          : proyectoJson?.modo
-            ? 'proyecto.modo'
-            : 'defecto',
+    esLegado,
+    origenPerfil: esLegado
+      ? 'proyectosLegados'
+      : guion?.perfil
+        ? 'guion.perfil'
+        : guion?.estilo
+          ? 'guion.estilo'
+          : proyectoJson?.perfil
+            ? 'proyecto.perfil'
+            : proyectoJson?.modo
+              ? 'proyecto.modo'
+              : 'defecto',
     perfil: {
-      ...perfilBase,
       ...perfilSeleccionado,
       sfx: sfxPerfil,
       reglasStupyDooLiterales: reglasLiterales,
+      pausas: pausasPerfil,
+      accesibilidad: accesibilidadPerfil,
+      gancho: ganchoPerfil,
+      audioObjetivo,
+      qaPuertasObligatorias,
     },
     limitesEfectivos,
   };
+}
+
+/**
+ * Evalúa la compuerta de publicación (`qaPublicacion` de `limites_duros.json`) contra un informe QA.
+ * Bloquea si: no hay `qa_resultados.json`, el modo no es completo, el `estado_general` no está
+ * permitido, falta alguna regla crítica o alguna regla crítica está en fallo. Las alertas no bloquean.
+ * Devuelve `{ ok, motivos, estado, modo }`.
+ */
+export function evaluarQaPublicacion({ qa = null, limites = null, proyecto = null } = {}) {
+  const lim = limites || cargarLimitesDuros();
+  const cfg = lim?.qaPublicacion || {};
+  const id = proyecto || '<id>';
+  const motivos = [];
+
+  if (!qa || typeof qa !== 'object') {
+    return {
+      ok: false,
+      motivos: [`Falta el QA completo (salida/${id}/qa_resultados.json). Ejecuta: npm run qa -- --proyecto=${id}`],
+      estado: null,
+      modo: null,
+    };
+  }
+
+  const modo = qa.modo || null;
+  if (cfg.exigirQaCompleto !== false && modo !== 'completo') {
+    motivos.push(
+      `El QA no es de modo completo (modo="${modo || 'n/d'}"). Ejecuta: npm run qa -- --proyecto=${id}`
+    );
+  }
+
+  if (proyecto && qa.proyecto && qa.proyecto !== proyecto) {
+    motivos.push(
+      `El QA pertenece a otro proyecto ("${qa.proyecto}" ≠ "${proyecto}"). Regenera: npm run qa -- --proyecto=${proyecto}`
+    );
+  }
+
+  const estado = qa?.resumen?.estado_general || 'fallo';
+  const permitidos = Array.isArray(cfg.estadoPermitido) ? cfg.estadoPermitido : ['aprobado', 'alerta'];
+  if (!permitidos.includes(estado)) {
+    motivos.push(
+      `estado_general="${estado}" no permitido (permitidos: ${permitidos.join(', ')}). Corrige y repite: npm run qa -- --proyecto=${id}`
+    );
+  }
+
+  const reglas = Array.isArray(qa.reglas) ? qa.reglas : [];
+  const criticas = Array.isArray(cfg.reglasCriticas) ? cfg.reglasCriticas : [];
+  for (const idCritica of criticas) {
+    const encontradas = reglas.filter((r) => r?.id_regla === idCritica);
+    if (encontradas.length === 0) {
+      motivos.push(
+        `Falta la regla crítica "${idCritica}" en qa_resultados.json. Regenera el QA: npm run qa -- --proyecto=${id}`
+      );
+      continue;
+    }
+    const enFallo = encontradas.filter((r) => r?.estado === 'fallo');
+    if (enFallo.length > 0) {
+      const detalle = String(enFallo[0]?.mensaje || '')
+        .replace(/\s+/g, ' ')
+        .slice(0, 140);
+      motivos.push(
+        `La regla crítica "${idCritica}" está en fallo (${enFallo.length} de ${encontradas.length})${detalle ? `: ${detalle}` : ''}`
+      );
+    }
+  }
+
+  return { ok: motivos.length === 0, motivos, estado, modo };
 }
 
 /**
@@ -148,8 +258,8 @@ export function estimarDuracionGuion(guion, limitesEfectivos = null) {
     0
   );
   const voz = limitesEfectivos?.voz || {};
-  const wpmMin = Number(voz.wpmMin ?? 175);
-  const wpmMax = Number(voz.wpmMax ?? 208);
+  const wpmMin = Number(voz.wpmMin ?? 150);
+  const wpmMax = Number(voz.wpmMax ?? 180);
   const wpmObjetivo = Number(guion?.voz?.wpmObjetivoBeat);
   const wpmEstimado = Number.isFinite(wpmObjetivo) && wpmObjetivo > 80
     ? wpmObjetivo
@@ -395,6 +505,11 @@ export function calcularHashUtileria(dirProyecto) {
     }
   }
 
+  if (detectarModoDeclarativo(dirProyecto)) {
+    h.update(`fabrica_papel2d:${VERSION_FABRICA_PAPEL2D}\n`);
+    archivos.push(`fabrica_papel2d@${VERSION_FABRICA_PAPEL2D}`);
+  }
+
   if (archivos.length === 0) {
     h.update('SIN_UTILERIA');
   }
@@ -407,11 +522,27 @@ export function calcularHashUtileria(dirProyecto) {
 export function registrarUsoForzar({ comando, proyecto, motivos = [] }) {
   const dir = path.join(RAIZ_REPO, 'salida', '_agente');
   fs.mkdirSync(dir, { recursive: true });
+  const fecha = new Date().toISOString();
   const linea = JSON.stringify({
-    fecha: new Date().toISOString(),
+    fecha,
     comando,
     proyecto,
     motivos,
   });
   fs.appendFileSync(path.join(dir, 'forzados.jsonl'), `${linea}\n`, 'utf8');
+  // Trazabilidad exigida por el plan P0: todo --forzar queda también en APRENDIZAJES.md.
+  try {
+    const rutaAp = path.join(RAIZ_REPO, 'APRENDIZAJES.md');
+    if (!fs.existsSync(rutaAp)) return;
+    const actual = fs.readFileSync(rutaAp, 'utf8');
+    const ini = '<!-- bitacora:inicio -->';
+    const fin = '<!-- bitacora:fin -->';
+    if (!actual.includes(ini) || !actual.includes(fin)) return;
+    const resumen = motivos.map((m) => String(m).replace(/\s+/g, ' ').slice(0, 120)).slice(0, 3).join(' | ');
+    const entrada = `- ${fecha.slice(0, 10)} · ⚠ FORZADO \`${comando}\` en \`${proyecto}\` saltó ${motivos.length} compuerta(s): ${resumen}`;
+    const nuevo = actual.replace(ini, `${ini}\n${entrada}`);
+    fs.writeFileSync(rutaAp, nuevo, 'utf8');
+  } catch {
+    // El registro en APRENDIZAJES es best-effort; forzados.jsonl ya quedó escrito.
+  }
 }

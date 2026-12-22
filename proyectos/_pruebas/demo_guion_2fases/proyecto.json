@@ -1,0 +1,26 @@
+{
+  "id": "_pruebas/demo_guion_2fases",
+  "titulo": "El mito del cargador: lo que de verdad infla tu recibo de luz",
+  "descripcion": "Prueba E2E declarativa Modo Fábrica (escenas/1 · papel2d v1.1.0) de 8 beats sin carpeta beats/ ni utilería custom.",
+  "modo": "papel2d",
+  "perfil": "corto_dinamico",
+  "tema": "editorial_crema",
+  "postproceso": "ninguno",
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "duracionSeg": 65,
+  "estado": "activo",
+  "beats": [
+    { "id": "beat_01", "duracionSeg": 7.633, "titulo": "EL MITO DEL CARGADOR" },
+    { "id": "beat_02", "duracionSeg": 8.133, "titulo": "CUANTO GASTA DE VERDAD" },
+    { "id": "beat_03", "duracionSeg": 7.967, "titulo": "EL ROUTER POR LA NOCHE" },
+    { "id": "beat_04", "duracionSeg": 7.8, "titulo": "EL GIGANTE SILENCIOSO" },
+    { "id": "beat_05", "duracionSeg": 8.2, "titulo": "EL TRUCO DEL BILLETE" },
+    { "id": "beat_06", "duracionSeg": 9.6, "titulo": "EL HABITO INVISIBLE" },
+    { "id": "beat_07", "duracionSeg": 8.433, "titulo": "DOS AJUSTES EN 1 MIN" },
+    { "id": "beat_08", "duracionSeg": 7.233, "titulo": "COMPARTE ESTE AHORRO" }
+  ]
+}

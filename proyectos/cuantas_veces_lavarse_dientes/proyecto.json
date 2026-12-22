@@ -1,0 +1,123 @@
+{
+  "id": "cuantas_veces_lavarse_dientes",
+  "titulo": "Después de los 40 tus dientes ya no son lo mismo (2 vs 3 veces al día)",
+  "descripcion": "Explicador editorial en Papel 2D Cinético de la línea de salud cotidiana 40+ (alto RPM EE. UU./MX): por qué cepillarte justo después de cada comida desgasta el esmalte reblandecido, el debate 2 vs 3 veces al día, el hilo dental nocturno y el error de enjuagar el flúor.",
+  "modo": "papel2d",
+  "perfil": "stupy_doo",
+  "tema": "ciencia_vibrante",
+  "postproceso": "optica_cine",
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "duracionSeg": 113.33,
+  "estado": "activo",
+  "ideaCentral": "El esmalte no se regenera; cepillarse justo después de cada comida desgasta el diente reblandecido por los ácidos y retrae las encías. Dos cepillados suaves al día, hilo dental en la noche y escupir sin enjuagar con agua protegen los dientes después de los cuarenta.",
+  "operacionMental": [
+    "Visualizar el esmalte como una capa finita que el ácido vuelve tiza húmeda durante 30 minutos y que las cerdas lijan si te cepillas de inmediato.",
+    "Entender el ciclo de 12–24 horas de la placa bacteriana y el rol del flúor sin enjuague para ver por qué 2 cepillados suaves + hilo nocturno superan a 3 cepillados apurados."
+  ],
+  "lecturaEnFrio": "Después de los cuarenta te cepillas tras cada comida creyendo cuidarte, pero los ácidos ablandan el esmalte y las cerdas lo desgastan y retraen encías; dos cepillados suaves, hilo nocturno y no enjuagar el flúor protegen tus dientes.",
+  "lecturaEnFrioRevision": {
+    "revisor": "Antigravity + revisión editorial del usuario (Paso 1)",
+    "metodo": "segundo_modelo",
+    "aprobado": true,
+    "fecha": "2026-12-20"
+  },
+  "rubricaEngagement": {
+    "nivel": 3,
+    "disparadorComentarios": "Triple fricción psicológica declarativa sin preguntas: bandos 3 vs 2 cepillados (Beat 06), regla seca tras el almuerzo (Beat 10) y choque de no enjuagarse con agua al terminar (Beats 11–13).",
+    "razonCompartir": "Enviar a pareja o familia que corre al lavabo apenas termina de comer para evitar sensibilidad, encías retraídas y tratamientos dentales caros.",
+    "palancaSeguidores": "Cierre firme orientado a adultos 40+ con promesa de serie sobre fallos diarios (Beat 16) + comentario fijado en el minuto 1.",
+    "revisor": "Antigravity (Compuerta 1)",
+    "fecha": "2026-12-20"
+  },
+  "descripcionPublicacion": {
+    "promesa": "Después de los 40 tus dientes ya no son lo mismo: te explicamos por qué cepillarte justo después de cada comida desgasta tu esmalte, por qué 2 cepillados suaves + hilo nocturno bastan y el error de enjuagarte con agua al terminar.",
+    "avisoLegal": "Contenido informativo y educativo de divulgación general; no sustituye la consulta ni el diagnóstico de un odontólogo o profesional de la salud."
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "duracionSeg": 6.733333,
+      "titulo": "DESPUÉS DE LOS 40"
+    },
+    {
+      "id": "beat_02",
+      "duracionSeg": 5.6,
+      "titulo": "ESMALTE SIN VUELTA ATRÁS"
+    },
+    {
+      "id": "beat_03",
+      "duracionSeg": 6.5,
+      "titulo": "EL ATAQUE ÁCIDO"
+    },
+    {
+      "id": "beat_04",
+      "duracionSeg": 7.2,
+      "titulo": "EFECTO LIJA"
+    },
+    {
+      "id": "beat_05",
+      "duracionSeg": 5.766667,
+      "titulo": "ENCÍAS HACIA ATRÁS"
+    },
+    {
+      "id": "beat_06",
+      "duracionSeg": 8.866667,
+      "titulo": "DOS BANDOS EN CASA"
+    },
+    {
+      "id": "beat_07",
+      "duracionSeg": 6.433333,
+      "titulo": "EL NÚMERO REAL"
+    },
+    {
+      "id": "beat_08",
+      "duracionSeg": 7.5,
+      "titulo": "EL RELOJ DE LA PLACA"
+    },
+    {
+      "id": "beat_09",
+      "duracionSeg": 8.433333,
+      "titulo": "EL PUNTO CIEGO 40+"
+    },
+    {
+      "id": "beat_10",
+      "duracionSeg": 7.666667,
+      "titulo": "DESPUÉS DEL ALMUERZO"
+    },
+    {
+      "id": "beat_11",
+      "duracionSeg": 7.166667,
+      "titulo": "EL ERROR DE 3 SEGUNDOS"
+    },
+    {
+      "id": "beat_12",
+      "duracionSeg": 5.666667,
+      "titulo": "EL FLÚOR AL DESAGÜE"
+    },
+    {
+      "id": "beat_13",
+      "duracionSeg": 6.933333,
+      "titulo": "CREENCIA VS ESCUDO"
+    },
+    {
+      "id": "beat_14",
+      "duracionSeg": 9.5,
+      "titulo": "LA RUTINA EXACTA"
+    },
+    {
+      "id": "beat_15",
+      "duracionSeg": 6.633333,
+      "titulo": "SALVA ESMALTE Y ENCÍAS"
+    },
+    {
+      "id": "beat_16",
+      "duracionSeg": 6.733333,
+      "titulo": "HÁBITOS QUE COBRAN FACTURA"
+    }
+  ],
+  "arquetipo": "error_comun"
+}

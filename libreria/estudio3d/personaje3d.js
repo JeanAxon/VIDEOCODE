@@ -1122,18 +1122,22 @@ function crearPeloYGorro3D(aspecto, mats) {
   const grupo = new THREE.Group();
   grupo.name = 'cabeza_pelo_gorro';
 
-  const tieneGorro = Boolean(aspecto.gorro && aspecto.gorro !== 'ninguno');
+  // Compatibilidad: si se pasó gorro='copete'|'pelo_largo'|'pelo_corto', tratarlo como pelo sin gorro
+  const gorroEsPelo = aspecto.gorro === 'copete' || aspecto.gorro === 'pelo_largo' || aspecto.gorro === 'pelo_corto';
+  const tipoPelo = gorroEsPelo ? aspecto.gorro : (aspecto.pelo || 'pelo_corto');
+  const tipoGorro = gorroEsPelo ? 'ninguno' : (aspecto.gorro || 'ninguno');
+  const tieneGorro = Boolean(tipoGorro && tipoGorro !== 'ninguno');
 
   // Nuca y patillas discretas (compatibles incluso cuando el personaje usa gorra o casco)
-  if (aspecto.pelo !== 'ninguno') {
-    const nuca = new THREE.Mesh(new THREE.SphereGeometry(0.195, 18, 14), mats.pelo);
-    nuca.position.set(0, -0.018, -0.062);
-    nuca.scale.set(0.92, 0.74, 0.78);
+  if (tipoPelo !== 'ninguno') {
+    const nuca = new THREE.Mesh(new THREE.SphereGeometry(0.205, 20, 16), mats.pelo);
+    nuca.position.set(0, -0.014, -0.058);
+    nuca.scale.set(0.95, 0.82, 0.84);
     grupo.add(nuca);
 
     for (const sx of [-1, 1]) {
-      const patilla = new THREE.Mesh(new THREE.CapsuleGeometry(0.02, 0.048, 6, 10), mats.pelo);
-      patilla.position.set(sx * 0.196, 0.028, 0.026);
+      const patilla = new THREE.Mesh(new THREE.CapsuleGeometry(0.022, 0.056, 6, 10), mats.pelo);
+      patilla.position.set(sx * 0.194, 0.022, 0.024);
       patilla.rotation.z = sx * 0.08;
       grupo.add(patilla);
     }
@@ -1141,65 +1145,109 @@ function crearPeloYGorro3D(aspecto, mats) {
 
   // Cabello superior esculpido únicamente si NO hay gorro (evita que mechones atraviesen la gorra/casco)
   // y con línea frontal alta (thetaLength 0.43π) para dejar frente y cejas 100 % despejadas.
-  if (!tieneGorro && aspecto.pelo === 'pelo_corto') {
-    const casqueteGeo = new THREE.SphereGeometry(0.222, 26, 20, 0, Math.PI * 2, 0, Math.PI * 0.43);
+  if (!tieneGorro && tipoPelo === 'pelo_corto') {
+    const casqueteGeo = new THREE.SphereGeometry(0.224, 28, 20, 0, Math.PI * 2, 0, Math.PI * 0.44);
     const casquete = new THREE.Mesh(casqueteGeo, mats.pelo);
     casquete.position.set(0, 0.042, -0.018);
     casquete.rotation.x = -0.34;
-    casquete.scale.set(0.99, 1.0, 0.99);
+    casquete.scale.set(1.0, 1.02, 1.0);
     casquete.castShadow = true;
     agregarContornoSilueta(casquete);
     grupo.add(casquete);
 
     // Flequillo alto y estilizado que enmarca la frente sin tapar nunca las cejas
-    const flequilloCentro = new THREE.Mesh(new THREE.CapsuleGeometry(0.036, 0.1, 8, 14), mats.pelo);
-    flequilloCentro.position.set(-0.015, 0.19, 0.118);
+    const flequilloCentro = new THREE.Mesh(new THREE.CapsuleGeometry(0.038, 0.11, 8, 14), mats.pelo);
+    flequilloCentro.position.set(-0.015, 0.196, 0.12);
     flequilloCentro.rotation.set(0.55, 0.1, 1.32);
-    flequilloCentro.scale.set(1.0, 1.0, 0.65);
+    flequilloCentro.scale.set(1.0, 1.0, 0.68);
     agregarContornoSilueta(flequilloCentro, 1.02, 0.42);
     grupo.add(flequilloCentro);
 
-    const flequilloDer = new THREE.Mesh(new THREE.CapsuleGeometry(0.03, 0.085, 8, 12), mats.pelo);
-    flequilloDer.position.set(0.088, 0.172, 0.105);
+    const flequilloDer = new THREE.Mesh(new THREE.CapsuleGeometry(0.032, 0.09, 8, 12), mats.pelo);
+    flequilloDer.position.set(0.09, 0.175, 0.108);
     flequilloDer.rotation.set(0.45, -0.35, -1.05);
-    flequilloDer.scale.set(1.0, 1.0, 0.65);
+    flequilloDer.scale.set(1.0, 1.0, 0.68);
     grupo.add(flequilloDer);
 
-    const flequilloIzq = new THREE.Mesh(new THREE.CapsuleGeometry(0.028, 0.075, 8, 12), mats.pelo);
-    flequilloIzq.position.set(-0.105, 0.165, 0.095);
+    const flequilloIzq = new THREE.Mesh(new THREE.CapsuleGeometry(0.03, 0.08, 8, 12), mats.pelo);
+    flequilloIzq.position.set(-0.105, 0.168, 0.098);
     flequilloIzq.rotation.set(0.4, 0.42, 0.85);
-    flequilloIzq.scale.set(1.0, 1.0, 0.65);
+    flequilloIzq.scale.set(1.0, 1.0, 0.68);
     grupo.add(flequilloIzq);
-  } else if (!tieneGorro && aspecto.pelo === 'copete') {
-    const base = new THREE.Mesh(new THREE.SphereGeometry(0.22, 26, 18, 0, Math.PI * 2, 0, Math.PI * 0.42), mats.pelo);
+  } else if (!tieneGorro && tipoPelo === 'copete') {
+    const base = new THREE.Mesh(new THREE.SphereGeometry(0.224, 28, 20, 0, Math.PI * 2, 0, Math.PI * 0.44), mats.pelo);
     base.position.set(0, 0.042, -0.018);
     base.rotation.x = -0.32;
-    base.scale.set(0.99, 1.0, 0.99);
+    base.scale.set(1.0, 1.02, 1.0);
     base.castShadow = true;
     agregarContornoSilueta(base);
     grupo.add(base);
 
-    const ola1 = new THREE.Mesh(new THREE.CapsuleGeometry(0.056, 0.13, 10, 16), mats.pelo);
-    ola1.position.set(0.012, 0.245, 0.075);
+    const ola1 = new THREE.Mesh(new THREE.CapsuleGeometry(0.058, 0.14, 10, 16), mats.pelo);
+    ola1.position.set(0.012, 0.248, 0.078);
     ola1.rotation.set(0.76, 0.12, -0.25);
-    ola1.scale.set(1.06, 1.0, 0.82);
+    ola1.scale.set(1.08, 1.0, 0.84);
     ola1.castShadow = true;
     agregarContornoSilueta(ola1, 1.02, 0.48);
     grupo.add(ola1);
 
-    const ola2 = new THREE.Mesh(new THREE.SphereGeometry(0.06, 16, 14), mats.pelo);
-    ola2.position.set(-0.045, 0.228, 0.12);
-    ola2.scale.set(1.18, 0.8, 1.08);
+    const ola2 = new THREE.Mesh(new THREE.SphereGeometry(0.062, 16, 14), mats.pelo);
+    ola2.position.set(-0.045, 0.23, 0.122);
+    ola2.scale.set(1.18, 0.82, 1.08);
     grupo.add(ola2);
 
-    const ola3 = new THREE.Mesh(new THREE.CapsuleGeometry(0.03, 0.08, 8, 12), mats.pelo);
-    ola3.position.set(0.088, 0.182, 0.102);
+    const ola3 = new THREE.Mesh(new THREE.CapsuleGeometry(0.032, 0.085, 8, 12), mats.pelo);
+    ola3.position.set(0.09, 0.184, 0.104);
     ola3.rotation.set(0.42, -0.32, -0.88);
     grupo.add(ola3);
+  } else if (!tieneGorro && tipoPelo === 'pelo_largo') {
+    const base = new THREE.Mesh(new THREE.SphereGeometry(0.228, 28, 20, 0, Math.PI * 2, 0, Math.PI * 0.46), mats.pelo);
+    base.position.set(0, 0.044, -0.016);
+    base.rotation.x = -0.3;
+    agregarContornoSilueta(base);
+    grupo.add(base);
+
+    // Melena trasera y mechones laterales suaves
+    const melena = new THREE.Mesh(new THREE.CapsuleGeometry(0.175, 0.24, 10, 18), mats.pelo);
+    melena.position.set(0, -0.09, -0.095);
+    melena.scale.set(1.08, 1.0, 0.65);
+    agregarContornoSilueta(melena, 1.02, 0.45);
+    grupo.add(melena);
+
+    for (const sx of [-1, 1]) {
+      const mechon = new THREE.Mesh(new THREE.CapsuleGeometry(0.048, 0.24, 8, 12), mats.pelo);
+      mechon.position.set(sx * 0.175, -0.035, 0.015);
+      mechon.rotation.z = sx * 0.12;
+      grupo.add(mechon);
+    }
+    const fleq = new THREE.Mesh(new THREE.CapsuleGeometry(0.034, 0.11, 8, 12), mats.pelo);
+    fleq.position.set(0.03, 0.195, 0.115);
+    fleq.rotation.set(0.48, -0.18, 1.28);
+    grupo.add(fleq);
+  }
+
+  // Lentes 3D estilizados opcionales asentados sobre el puente nasal (0 clipping con cabello)
+  if (aspecto.lentes) {
+    const matAro = crearMaterialEstilizado({ color: 0x1b2230, metalicidad: 0.45, rugosidad: 0.3 });
+    const matCristal = crearMaterialEstilizado({ color: 0xdff5ff, transparente: true, opacidad: 0.24, rugosidad: 0.1 });
+    for (const sx of [-1, 1]) {
+      const aro = new THREE.Mesh(new THREE.TorusGeometry(0.048, 0.0065, 10, 22), matAro);
+      aro.position.set(sx * 0.068, 0.012, 0.205);
+      aro.rotation.y = sx * 0.12;
+      const cristal = new THREE.Mesh(new THREE.CircleGeometry(0.044, 18), matCristal);
+      cristal.position.set(sx * 0.068, 0.012, 0.205);
+      cristal.rotation.y = sx * 0.12;
+      const patilla = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.008, 0.15), matAro);
+      patilla.position.set(sx * 0.122, 0.014, 0.125);
+      grupo.add(aro, cristal, patilla);
+    }
+    const puente = new THREE.Mesh(new THREE.BoxGeometry(0.042, 0.008, 0.008), matAro);
+    puente.position.set(0, 0.016, 0.21);
+    grupo.add(puente);
   }
 
   // Gorro 3D opcional elevado con holgura sobre la frente (nunca corta cejas ni deja atravesar pelo)
-  if (aspecto.gorro === 'gorra') {
+  if (tipoGorro === 'gorra') {
     const copa = new THREE.Mesh(new THREE.SphereGeometry(0.232, 26, 18, 0, Math.PI * 2, 0, Math.PI * 0.48), mats.gorro);
     copa.position.set(0, 0.092, -0.008);
     copa.scale.set(1.0, 0.94, 1.01);
@@ -1224,7 +1272,7 @@ function crearPeloYGorro3D(aspecto, mats) {
     const boton = new THREE.Mesh(new THREE.SphereGeometry(0.022, 12, 10), mats.acento);
     boton.position.set(0, 0.312, -0.008);
     grupo.add(boton);
-  } else if (aspecto.gorro === 'casco') {
+  } else if (tipoGorro === 'casco') {
     const domo = new THREE.Mesh(new THREE.SphereGeometry(0.242, 26, 18, 0, Math.PI * 2, 0, Math.PI * 0.5), mats.gorro);
     domo.position.set(0, 0.098, 0);
     domo.castShadow = true;
@@ -1245,7 +1293,7 @@ function crearPeloYGorro3D(aspecto, mats) {
     const banda = new THREE.Mesh(new THREE.CylinderGeometry(0.238, 0.242, 0.026, 24), mats.acento);
     banda.position.set(0, 0.142, 0);
     grupo.add(banda);
-  } else if (aspecto.gorro === 'sombrero') {
+  } else if (tipoGorro === 'sombrero') {
     const ala = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.38, 0.022, 30), mats.gorro);
     ala.position.set(0, 0.165, 0);
     ala.castShadow = true;
@@ -1802,14 +1850,14 @@ function construirPersonaje3DCompleto(aspecto, estadoRostro) {
     const s = lado === 'Izq' ? -1 : 1;
     const hombro = new THREE.Group();
     hombro.name = `hombro${lado}`;
-    hombro.position.set(s * 0.215, 0.355, 0);
+    hombro.position.set(s * 0.178, 0.348, 0);
     torso.add(hombro);
 
-    // Hombro redondeado sin huecos
-    const bolaHombro = new THREE.Mesh(new THREE.SphereGeometry(0.068, 16, 14), mats.ropa);
-    bolaHombro.scale.set(1.02, 0.96, 0.92);
+    // Hombro redondeado integrado orgánicamente al torso (sin bolitas sobresalientes)
+    const bolaHombro = new THREE.Mesh(new THREE.SphereGeometry(0.056, 16, 14), mats.ropa);
+    bolaHombro.scale.set(0.94, 0.92, 0.88);
     bolaHombro.castShadow = true;
-    agregarContornoSilueta(bolaHombro, 1.02, 0.45);
+    agregarContornoSilueta(bolaHombro, 1.018, 0.4);
     hombro.add(bolaHombro);
 
     const brazo = new THREE.Group();

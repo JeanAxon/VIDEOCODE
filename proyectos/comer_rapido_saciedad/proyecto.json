@@ -1,0 +1,57 @@
+{
+  "id": "comer_rapido_saciedad",
+  "titulo": "Comes en siete minutos y tu cerebro aún no sabe que ya comiste",
+  "descripcion": "Explicador editorial 2D de salud cotidiana: por qué terminar el plato en siete minutos deja trece minutos sin señal de llenura, cómo el móvil borra el recuerdo de la comida y qué gestos simples (tenedor en la mesa, agua, pausa a mitad) le dan al cerebro sus veinte minutos.",
+  "modo": "editorial2d",
+  "perfil": "editorial2d",
+  "tema": "ciencia_vibrante",
+  "postproceso": "optica_cine",
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "estado": "activo",
+  "ideaCentral": "Tu cerebro tarda unos veinte minutos en registrar la llenura; si terminas en siete, comes de más antes de enterarte, y tres gestos simples le dan ese tiempo sin cambiar el plato.",
+  "operacionMental": [
+    "Ver la señal de llenura como un mensaje que tarda unos veinte minutos entre el estómago y el cerebro, perdiendo la carrera contra un plato de siete minutos.",
+    "Entender que comer distraído borra el recuerdo de la comida, por lo que vuelves a picar antes y comes más en la siguiente comida."
+  ],
+  "lecturaEnFrio": "Terminas de comer en siete minutos creyendo que ya no tienes hambre, pero tu cerebro tarda unos veinte en enterarse y repites sin decidirlo; darle ese tiempo con pausas simples evita comer de más.",
+  "lecturaEnFrioRevision": {
+    "revisor": "Agente VIDEOCODE (rúbrica vc-guion, lectura en frío Paso 2)",
+    "metodo": "segundo_modelo",
+    "aprobado": true,
+    "fecha": "2026-12-20"
+  },
+  "rubricaEngagement": {
+    "nivel": 3,
+    "disparadorComentarios": "Contraste de dos bandos en la misma mesa (Beat 06): unos terminan en siete minutos y otros tardan veinte; cada espectador se reconoce en un bando sin pregunta forzada.",
+    "razonCompartir": "Mandárselo a quien termina de comer antes que todos en la mesa, para que le dé a su cerebro los veinte minutos que la señal de llenura necesita.",
+    "revisor": "Agente VIDEOCODE (Compuerta 1)",
+    "fecha": "2026-12-20"
+  },
+  "descripcionPublicacion": {
+    "promesa": "Comes en siete minutos y tu cerebro aún no sabe que ya comiste: por qué la señal de llenura tarda unos veinte minutos, cómo el móvil te hace picar antes y tres gestos para darle tiempo a tu cerebro sin cambiar tu plato.",
+    "avisoLegal": "Contenido informativo y educativo de divulgación general; no sustituye la consulta ni el diagnóstico de un profesional de la salud."
+  },
+  "arquetipo": "error_comun",
+  "beats": [
+    { "id": "beat_01", "duracionSeg": 7.4 },
+    { "id": "beat_02", "duracionSeg": 7.467 },
+    { "id": "beat_03", "duracionSeg": 8.3 },
+    { "id": "beat_04", "duracionSeg": 8.633 },
+    { "id": "beat_05", "duracionSeg": 7.033 },
+    { "id": "beat_06", "duracionSeg": 7.2 },
+    { "id": "beat_07", "duracionSeg": 7.5 },
+    { "id": "beat_08", "duracionSeg": 8.733 },
+    { "id": "beat_09", "duracionSeg": 6.8 },
+    { "id": "beat_10", "duracionSeg": 7.6 },
+    { "id": "beat_11", "duracionSeg": 7.3 },
+    { "id": "beat_12", "duracionSeg": 7.867 },
+    { "id": "beat_13", "duracionSeg": 6.833 },
+    { "id": "beat_14", "duracionSeg": 7.533 },
+    { "id": "beat_15", "duracionSeg": 7.433 },
+    { "id": "beat_16", "duracionSeg": 7.067 }
+  ]
+}

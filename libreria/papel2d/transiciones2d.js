@@ -1,4 +1,4 @@
-// Transiciones cinéticas X1–X6 sin corte visible (@libreria/papel2d/transiciones2d.js).
+// Transiciones cinéticas X1–X8 sin corte visible (@libreria/papel2d/transiciones2d.js).
 import { C } from './papel2d.js';
 import { lim, mezcla, ease, hash01 } from './fx2d.js';
 
@@ -36,8 +36,11 @@ function asegurarCortinilla(papel) {
   const x5Der = mk({ width: '380px', height: '1280px', background: C.violeta, borderLeft: `8px solid ${C.tinta}`, boxSizing: 'border-box' });
   const x5Rueda = mk({ width: '220px', height: '220px', transformOrigin: '50% 50%' }, `<svg width="220" height="220" viewBox="0 0 220 220" style="display:block"><circle cx="110" cy="110" r="100" fill="#7C5CFF" stroke="${C.tinta}" stroke-width="10"/><circle cx="110" cy="110" r="64" fill="${C.violeta}" stroke="${C.tinta}" stroke-width="8"/><line x1="110" y1="30" x2="110" y2="190" stroke="${C.tinta}" stroke-width="10" stroke-linecap="round"/><line x1="30" y1="110" x2="190" y2="110" stroke="${C.tinta}" stroke-width="10" stroke-linecap="round"/><circle cx="110" cy="110" r="18" fill="${C.tinta}"/></svg>`);
   const x6Iris = mk({ width: '720px', height: '1280px' }, `<svg width="720" height="1280" viewBox="0 0 720 1280" style="display:block"><path class="iris-path" fill="${C.tinta}" fill-rule="evenodd" d=""/></svg>`);
+  const x7Luz = mk({ width: '720px', height: '1280px', mixBlendMode: 'screen' });
+  const x8BandaA = mk({ width: '1150px', height: '1750px', transformOrigin: '50% 50%' });
+  const x8BandaB = mk({ width: '1150px', height: '1750px', transformOrigin: '50% 50%' });
 
-  papel._cortinilla = { x1Panel, x1Tira, x2Izq, x2Der, x2Papeles, x3Sello, x4Wrap, x4Hoja, x4Sombra, x5Izq, x5Der, x5Rueda, x6Iris };
+  papel._cortinilla = { x1Panel, x1Tira, x2Izq, x2Der, x2Papeles, x3Sello, x4Wrap, x4Hoja, x4Sombra, x5Izq, x5Der, x5Rueda, x6Iris, x7Luz, x8BandaA, x8BandaB };
   return papel._cortinilla;
 }
 
@@ -48,6 +51,9 @@ function ocultarTodo(c) {
   c.x3Sello.style.display = 'none'; c.x4Wrap.style.display = 'none'; c.x4Sombra.style.display = 'none';
   c.x5Izq.style.display = 'none'; c.x5Der.style.display = 'none'; c.x5Rueda.style.display = 'none';
   c.x6Iris.style.display = 'none';
+  c.x7Luz.style.display = 'none';
+  c.x8BandaA.style.display = 'none';
+  c.x8BandaB.style.display = 'none';
 }
 
 function pintarIris(c, r, fx = 360, fy = 560, color = C.tinta) {
@@ -145,6 +151,26 @@ function ejecutarFase(c, cfg, fase, q) {
     pintarIris(c, fase === 'sale' ? mezcla(980, 0, q) : mezcla(0, 980, q), foco[0], foco[1], C.tinta);
   } else if (tipo === 'X6_INICIAL') {
     pintarIris(c, mezcla(460, 980, q), foco[0], foco[1], C.tinta);
+  } else if (tipo === 'X7') {
+    // Light Leak cinematográfico suave
+    c.x7Luz.style.display = 'block';
+    const col = color || '#FFE2A8';
+    const op = fase === 'sale' ? ease.in(q) * 0.92 : (1 - ease.out(q)) * 0.92;
+    c.x7Luz.style.opacity = op.toFixed(3);
+    c.x7Luz.style.background = `radial-gradient(circle at ${foco[0]}px ${foco[1]}px, #FFFDF5 0%, ${col} 48%, rgba(255,226,168,0) 85%)`;
+  } else if (tipo === 'X8') {
+    // Doble banda diagonal editorial con follow-through
+    c.x8BandaA.style.display = 'block';
+    c.x8BandaB.style.display = 'block';
+    c.x8BandaA.style.background = color || C.naranja;
+    c.x8BandaB.style.background = cfg.colorSecundario || C.tinta;
+    const ang = dir === 'izq' ? 12 : -12;
+    const qA = fase === 'sale' ? ease.in(q) : ease.out(q);
+    const qB = fase === 'sale' ? ease.in(lim(q * 1.18 - 0.12)) : ease.out(lim(q * 1.15));
+    const xA = fase === 'sale' ? (dir === 'izq' ? mezcla(920, -210, qA) : mezcla(-1300, -210, qA)) : (dir === 'izq' ? mezcla(-210, -1320, qA) : mezcla(-210, 940, qA));
+    const xB = fase === 'sale' ? (dir === 'izq' ? mezcla(980, -210, qB) : mezcla(-1360, -210, qB)) : (dir === 'izq' ? mezcla(-210, -1380, qB) : mezcla(-210, 1000, qB));
+    c.x8BandaA.style.transform = `translate(${xA.toFixed(1)}px,-220px) rotate(${ang}deg)`;
+    c.x8BandaB.style.transform = `translate(${xB.toFixed(1)}px,-220px) rotate(${ang}deg)`;
   }
 }
 

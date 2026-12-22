@@ -1,0 +1,33 @@
+{
+  "id": "terreno_sin_registrar",
+  "titulo": "El terreno sin registrar",
+  "descripcion": "Por qué un contrato privado con sello no protege tu terreno frente a terceros y los 4 pasos exactos para blindarlo en el Registro Público antes de pagar.",
+  "estilo": "papel2d",
+  "fps": 30,
+  "ancho": 720,
+  "alto": 1280,
+  "perfil": "stupy_doo",
+  "ideaCentral": "Firmar un contrato privado no te protege frente a terceros; solo inscribir la escritura en el Registro Público asegura tu terreno.",
+  "operacionMental": [
+    "Distinguir entre contrato privado (solo obliga al vendedor) e inscripción registral (protege frente a todos).",
+    "Verificar 4 filtros concretos antes de pagar e inscribir sin demora."
+  ],
+  "lecturaEnFrio": "Una persona entrega años de ahorro por un terreno y firma un contrato con sello, pero por no inscribirlo en el Registro Público aparece otro dueño con título oficial y pierde su lote.",
+  "lecturaEnFrioRevision": {
+    "revisor": "editorial_videocode",
+    "metodo": "segundo_modelo",
+    "aprobado": true,
+    "fecha": "2026-12-20"
+  },
+  "rubricaEngagement": {
+    "nivel": 3,
+    "disparadorComentarios": "Prueba de 5 segundos en Beat 07 (revisar si tu documento tiene sello del registro) más brecha de nombres por país en Beats 13 y 14.",
+    "razonCompartir": "Evita que un familiar o pareja pierda años de ahorro al comprar un terreno o una casa sin inscribirla.",
+    "revisor": "editorial_videocode",
+    "fecha": "2026-12-20"
+  },
+  "descripcionPublicacion": {
+    "promesa": "Si compras un terreno con contrato privado pero sin inscribirlo, ¿realmente es tuyo?",
+    "avisoLegal": "Contenido informativo general; los requisitos registrales y notariales varían según el país y municipio."
+  }
+}

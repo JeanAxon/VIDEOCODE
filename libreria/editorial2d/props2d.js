@@ -180,11 +180,12 @@ export function crearArbolEditorial2D(padreSvg, opciones = {}) {
   }
 
   function actualizar(tSeg) {
-    const vaiven = Math.sin(tSeg * 1.35 + semilla) * (tipo === 'pino' ? 1.3 : 2.4);
-    grupoCopa.setAttribute('transform', `rotate(${vaiven.toFixed(2)}, 4, -120)`);
+    const vaiven = Math.sin(tSeg * 1.35 + semilla) * (tipo === 'pino' ? 1.1 : 2.1);
+    // Pivote estricto en la unión tronco-copa: tronco y sombra permanecen 100 % inmóviles.
+    grupoCopa.setAttribute('transform', `rotate(${vaiven.toFixed(2)}, 4, -124)`);
   }
 
-  return { grupo, actualizar, x, sueloY, zSuelo: sueloY, ySuelo: sueloY };
+  return { grupo, grupoCopa, actualizar, x, sueloY, zSuelo: sueloY, ySuelo: sueloY };
 }
 
 export function crearMesaEditorial2D(padreSvg, opciones = {}) {
@@ -276,4 +277,186 @@ export function crearSillaEditorial2D(padreSvg, opciones = {}) {
     grupo, socketAsiento, tipo, x, sueloY, zSuelo: sueloY, ySuelo: sueloY,
     actualizar() {}
   };
+}
+
+/** Mostrador bancario/oficina con frente de madera, cubierta pulida y cristal separador. */
+export function crearMostradorEditorial2D(padreSvg, opciones = {}) {
+  const ancho = opciones.ancho !== undefined ? opciones.ancho : 380;
+  const alto = opciones.alto !== undefined ? opciones.alto : 162;
+  const escala = opciones.escala !== undefined ? opciones.escala : 1;
+  const altoCristal = opciones.altoCristal !== undefined ? opciones.altoCristal : 92;
+  const color = colorDe(opciones, 'color', 'mostrador', '#53687e');
+  const colorCubierta = colorDe(opciones, 'colorCubierta', 'cubierta', '#dce4ec');
+  const { x, sueloY } = resolverPosicion(opciones);
+
+  const contenedor = asegurarSvgContenedor(padreSvg);
+  const grupo = crearElSvg('g', { class: 'prop-mostrador-editorial' }, contenedor);
+  grupo.setAttribute('transform', `translate(${x.toFixed(2)}, ${sueloY.toFixed(2)}) scale(${escala.toFixed(4)})`);
+
+  // Sombra suave en el suelo
+  crearElSvg('ellipse', { cx: 0, cy: 4, rx: ancho * 0.56, ry: 10, fill: '#1f2d3a', opacity: 0.24 }, grupo);
+  // Cuerpo principal
+  crearElSvg('rect', { x: (-ancho / 2).toFixed(1), y: (-alto).toFixed(1), width: ancho, height: alto, rx: 8, fill: color }, grupo);
+  // Paneles decorativos
+  const cantPaneles = 3;
+  const anchoPanel = (ancho - 48) / cantPaneles;
+  for (let i = 0; i < cantPaneles; i += 1) {
+    const px = -ancho / 2 + 16 + i * (anchoPanel + 8);
+    crearElSvg('rect', { x: px.toFixed(1), y: (-alto + 28).toFixed(1), width: anchoPanel.toFixed(1), height: (alto - 52).toFixed(1), rx: 5, fill: '#ffffff', opacity: 0.10 }, grupo);
+  }
+  // Zócalo inferior oscuro
+  crearElSvg('rect', { x: (-ancho / 2).toFixed(1), y: -16, width: ancho, height: 16, rx: 3, fill: '#1e293b', opacity: 0.35 }, grupo);
+  // Cubierta superior pulida
+  crearElSvg('rect', { x: (-ancho / 2 - 12).toFixed(1), y: (-alto - 14).toFixed(1), width: ancho + 24, height: 22, rx: 7, fill: colorCubierta }, grupo);
+  crearElSvg('rect', { x: (-ancho / 2 - 12).toFixed(1), y: (-alto + 3).toFixed(1), width: ancho + 24, height: 5, fill: '#000000', opacity: 0.14 }, grupo);
+
+  // Cristal separador translúcido (si no se desactiva)
+  if (opciones.cristal !== false && altoCristal > 0) {
+    const yCristal = -alto - 14 - altoCristal;
+    crearElSvg('rect', {
+      x: (-ancho * 0.44).toFixed(1), y: yCristal.toFixed(1),
+      width: (ancho * 0.88).toFixed(1), height: altoCristal.toFixed(1),
+      rx: 6, fill: '#cfe6f7', opacity: 0.28, stroke: '#9ab6cc', 'stroke-width': 3,
+    }, grupo);
+    crearElSvg('polygon', {
+      points: `${(-ancho * 0.38).toFixed(1)},${yCristal.toFixed(1)} ${(-ancho * 0.24).toFixed(1)},${yCristal.toFixed(1)} ${(-ancho * 0.34).toFixed(1)},${(-alto - 14).toFixed(1)} ${(-ancho * 0.44).toFixed(1)},${(-alto - 14).toFixed(1)}`,
+      fill: '#ffffff', opacity: 0.32,
+    }, grupo);
+    // Ranura de atención para documentos
+    crearElSvg('rect', { x: -46, y: (-alto - 32).toFixed(1), width: 92, height: 18, rx: 5, fill: '#1e293b', opacity: 0.25 }, grupo);
+  }
+
+  const socketSuperficie = { x, y: sueloY + (-alto - 14) * escala, ancho: ancho * escala };
+  return {
+    grupo, socketSuperficie, x, sueloY, zSuelo: sueloY, ySuelo: sueloY,
+    ancho: ancho * escala, alto: (alto + altoCristal + 14) * escala,
+    actualizar() {},
+  };
+}
+
+/** Laptop estilizada de escritorio con pulso suave de pantalla. */
+export function crearLaptopEditorial2D(padreSvg, opciones = {}) {
+  const ancho = opciones.ancho !== undefined ? opciones.ancho : 118;
+  const alto = opciones.alto !== undefined ? opciones.alto : 74;
+  const escala = opciones.escala !== undefined ? opciones.escala : 1;
+  const { x, sueloY } = resolverPosicion(opciones);
+
+  const contenedor = asegurarSvgContenedor(padreSvg);
+  const grupo = crearElSvg('g', { class: 'prop-laptop-editorial' }, contenedor);
+  grupo.setAttribute('transform', `translate(${x.toFixed(2)}, ${sueloY.toFixed(2)}) scale(${escala.toFixed(4)})`);
+
+  // Tapa y pantalla
+  crearElSvg('rect', { x: (-ancho * 0.46).toFixed(1), y: (-alto - 6).toFixed(1), width: (ancho * 0.92).toFixed(1), height: alto, rx: 7, fill: '#2c3646' }, grupo);
+  const pantalla = crearElSvg('rect', { x: (-ancho * 0.40).toFixed(1), y: (-alto + 1).toFixed(1), width: (ancho * 0.80).toFixed(1), height: (alto - 14).toFixed(1), rx: 4, fill: '#63a4d8' }, grupo);
+  crearElSvg('rect', { x: (-ancho * 0.34).toFixed(1), y: (-alto + 12).toFixed(1), width: (ancho * 0.42).toFixed(1), height: 6, rx: 3, fill: '#e6f3fc', opacity: 0.82 }, grupo);
+  crearElSvg('rect', { x: (-ancho * 0.34).toFixed(1), y: (-alto + 24).toFixed(1), width: (ancho * 0.62).toFixed(1), height: 5, rx: 2, fill: '#d6ecfb', opacity: 0.65 }, grupo);
+  crearElSvg('rect', { x: (-ancho * 0.34).toFixed(1), y: (-alto + 35).toFixed(1), width: (ancho * 0.48).toFixed(1), height: 5, rx: 2, fill: '#d6ecfb', opacity: 0.55 }, grupo);
+  const brillo = crearElSvg('rect', { x: (-ancho * 0.40).toFixed(1), y: (-alto + 1).toFixed(1), width: (ancho * 0.80).toFixed(1), height: (alto - 14).toFixed(1), rx: 4, fill: '#ffffff', opacity: 0.14 }, grupo);
+  // Base de aluminio
+  crearElSvg('path', { d: `M ${(-ancho * 0.52).toFixed(1)},-6 L ${(ancho * 0.52).toFixed(1)},-6 L ${(ancho * 0.46).toFixed(1)},3 L ${(-ancho * 0.46).toFixed(1)},3 Z`, fill: '#94a3b8' }, grupo);
+
+  function actualizar(tSeg) {
+    const pulso = 0.08 + Math.sin(tSeg * 2.3) * 0.07;
+    brillo.setAttribute('opacity', pulso.toFixed(3));
+    pantalla.setAttribute('opacity', (0.94 + Math.sin(tSeg * 1.7) * 0.06).toFixed(3));
+  }
+
+  return {
+    grupo, actualizar, x, sueloY, zSuelo: sueloY, ySuelo: sueloY,
+    ancho: ancho * escala, alto: alto * escala,
+  };
+}
+
+/**
+ * Prop compacto acoplable a socket de mano (`manoDer`/`manoIzq`) con pivote en el punto de agarre real (0, 0).
+ * Tipos: `'documento' | 'celular' | 'carpeta' | 'llave' | 'billete'`.
+ */
+export function crearPropManoEditorial2D(padreSvg, opciones = {}) {
+  const tipo = String(opciones.tipo || 'documento');
+  const escalaBase = opciones.escala !== undefined ? opciones.escala : 1;
+  const contenedor = asegurarSvgContenedor(padreSvg);
+  const grupo = crearElSvg('g', { class: `prop-mano-editorial tipo-${tipo}` }, contenedor);
+  let brilloPantalla = null;
+
+  if (tipo === 'celular') {
+    // Pivote (0, 0) en el borde inferior/central donde los dedos sujetan el teléfono; cuerpo hacia arriba (-Y).
+    crearElSvg('rect', { x: -14, y: -48, width: 28, height: 52, rx: 6, fill: '#1e293b', stroke: '#0f172a', 'stroke-width': 1.8 }, grupo);
+    crearElSvg('rect', { x: -11, y: -43, width: 22, height: 40, rx: 3, fill: '#7ec0ee' }, grupo);
+    crearElSvg('rect', { x: -8, y: -36, width: 16, height: 5, rx: 2, fill: '#ffffff', opacity: 0.88 }, grupo);
+    crearElSvg('rect', { x: -8, y: -27, width: 11, height: 4, rx: 2, fill: '#ffffff', opacity: 0.65 }, grupo);
+    brilloPantalla = crearElSvg('rect', { x: -11, y: -43, width: 22, height: 40, rx: 3, fill: '#dff3ff', opacity: 0.16 }, grupo);
+    crearElSvg('circle', { cx: 0, cy: 0, r: 2.0, fill: '#94a3b8' }, grupo);
+  } else if (tipo === 'carpeta') {
+    // Pivote (0, 0) en la pestaña/borde superior de agarre; la carpeta cuelga naturalmente hacia abajo (+Y).
+    crearElSvg('path', { d: 'M -28,-4 L -8,-4 L -2,4 L 28,4 L 28,44 L -28,44 Z', fill: '#d6a44e', stroke: '#7a5a24', 'stroke-width': 2.5 }, grupo);
+    crearElSvg('rect', { x: -20, y: 12, width: 40, height: 24, rx: 2, fill: '#f8fafc', opacity: 0.92 }, grupo);
+    crearElSvg('rect', { x: -10, y: -6, width: 20, height: 6, rx: 2.5, fill: '#b58432' }, grupo);
+  } else if (tipo === 'llave') {
+    // Pivote (0, 0) en el centro de la argolla; la hoja y dientes se extienden limpiamente hacia abajo (+Y).
+    crearElSvg('circle', { cx: 0, cy: 0, r: 10.5, fill: 'none', stroke: '#e2b24e', 'stroke-width': 5.5 }, grupo);
+    crearElSvg('circle', { cx: 0, cy: 0, r: 10.5, fill: 'none', stroke: '#9e7220', 'stroke-width': 1.2, opacity: 0.55 }, grupo);
+    crearElSvg('rect', { x: -3.2, y: 9, width: 6.4, height: 32, rx: 2.5, fill: '#e2b24e' }, grupo);
+    crearElSvg('rect', { x: 2.2, y: 24, width: 9.5, height: 4.5, rx: 1.4, fill: '#e2b24e' }, grupo);
+    crearElSvg('rect', { x: 2.2, y: 32, width: 11.5, height: 4.5, rx: 1.4, fill: '#e2b24e' }, grupo);
+  } else if (tipo === 'billete') {
+    // Pivote (0, 0) en el extremo izquierdo donde se pellizca el billete.
+    crearElSvg('rect', { x: -4, y: -15, width: 54, height: 30, rx: 4, fill: '#4fa36b', stroke: '#1e5030', 'stroke-width': 2.5 }, grupo);
+    crearElSvg('circle', { cx: 23, cy: 0, r: 8, fill: '#a9e0b8' }, grupo);
+    const signo = crearElSvg('text', { x: 23, y: 4.5, 'text-anchor': 'middle', fill: '#1e5030', 'font-size': 13, 'font-weight': 900, 'font-family': 'Inter, Arial, sans-serif' }, grupo);
+    signo.textContent = '$';
+  } else {
+    // documento: pivote (0, 0) en la esquina/borde inferior de agarre; la hoja se eleva legible (-Y).
+    crearElSvg('rect', { x: -24, y: -56, width: 48, height: 60, rx: 4, fill: '#fdfcf8', stroke: '#334155', 'stroke-width': 2.5 }, grupo);
+    crearElSvg('rect', { x: -17, y: -46, width: 34, height: 6, rx: 2, fill: '#d97706' }, grupo);
+    for (const ly of [-32, -23, -14, -5]) {
+      crearElSvg('rect', { x: -17, y: ly, width: ly === -5 ? 20 : 34, height: 3.6, rx: 1.5, fill: '#94a3b8' }, grupo);
+    }
+  }
+
+  // Dedos/pulgar sutil de agarre delante del pivote (0, 0) para que el objeto se vea sujeto en la mano.
+  const gAgarre = crearElSvg('g', { class: 'prop-dedo-agarre' }, grupo);
+  const pulgar = crearElSvg('ellipse', { cx: 0, cy: 0, rx: 6.2, ry: 4.6, fill: '#eab892', stroke: '#c78c68', 'stroke-width': 1.2 }, gAgarre);
+
+  function actualizar(tSeg, socket = null, opcAct = {}) {
+    if (!socket) {
+      if (opcAct.visible === false) grupo.setAttribute('opacity', '0');
+      return;
+    }
+    const vis = opcAct.visible !== false ? 1 : 0;
+    const esc = escalaBase * (opcAct.escala !== undefined ? opcAct.escala : 1);
+    const flip = socket.flipX !== undefined ? socket.flipX : 1;
+    const angMano = socket.ang !== undefined ? socket.ang : (socket.angDeg || 0);
+    // Orientación física por tipo respecto al ángulo real del antebrazo/mano:
+    let rot;
+    if (tipo === 'celular') {
+      // Sigue la muñeca con compensación ergonómica para mantener la pantalla legible frente al rostro.
+      const angRef = 132 * flip;
+      const deltaMuneca = Math.max(-28, Math.min(28, (angMano - angRef) * 0.45));
+      rot = 12 * flip + deltaMuneca;
+    } else if (tipo === 'documento') {
+      // Mantiene la hoja legible al presentarla/entregarla y acompañando el ángulo del brazo.
+      const angRef = 94 * flip;
+      const delta = Math.max(-34, Math.min(34, (angMano - angRef) * 0.55));
+      rot = 8 * flip + delta;
+    } else if (tipo === 'llave') {
+      // La llave cuelga por gravedad desde la argolla con inercia sutil del antebrazo.
+      rot = Math.max(-42, Math.min(42, angMano * 0.45));
+    } else if (tipo === 'carpeta') {
+      rot = Math.max(-30, Math.min(30, angMano * 0.35));
+    } else {
+      rot = angMano * 0.55;
+    }
+    rot += (opcAct.rot || 0);
+    if (socket.colorPiel) {
+      pulgar.setAttribute('fill', socket.colorPiel);
+    }
+    if (brilloPantalla) {
+      const pBr = 0.10 + Math.sin((tSeg || 0) * 3.1) * 0.08;
+      brilloPantalla.setAttribute('opacity', pBr.toFixed(3));
+    }
+    grupo.setAttribute('opacity', String(vis));
+    grupo.setAttribute('transform', `translate(${socket.x.toFixed(1)}, ${socket.y.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${esc.toFixed(3)})`);
+  }
+
+  return { grupo, tipo, actualizar };
 }

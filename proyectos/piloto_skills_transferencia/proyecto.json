@@ -1,0 +1,29 @@
+{
+  "id": "piloto_skills_transferencia",
+  "titulo": "Por qué una broma en tu transferencia bloquea tu cuenta",
+  "perfil": "corto_dinamico",
+  "estilo": "3d_procedural",
+  "fps": 30,
+  "ancho": 720,
+  "alto": 1280,
+  "ideaCentral": "Escribir palabras de broma o sin sentido en el concepto de una transferencia dispara alertas automáticas que pueden congelar tu cuenta bancaria.",
+  "operacionMental": "Asociar una broma inofensiva en el concepto bancario con un bloqueo automático real por filtros antilavado.",
+  "lecturaEnFrio": "Pones una broma en el concepto de una transferencia a un amigo y el filtro automático del banco bloquea tu cuenta semanas hasta que pruebes el origen del dinero.",
+  "lecturaEnFrioRevision": {
+    "revisor": "vc-guion",
+    "metodo": "segundo_modelo",
+    "aprobado": true,
+    "fecha": "2026-12-20"
+  },
+  "rubricaEngagement": {
+    "nivel": 3,
+    "disparadorComentarios": "Fricción de hábito cotidiano: casi todos tienen un amigo que pone conceptos de broma al transferir dinero.",
+    "razonCompartir": "Avisar a ese amigo o familiar que siempre pone tonterías en el concepto antes de que le bloqueen la cuenta.",
+    "revisor": "vc-guion",
+    "fecha": "2026-12-20"
+  },
+  "descripcionPublicacion": {
+    "promesa": "Qué pasa realmente cuando pones una broma en el concepto de tu transferencia bancaria y cómo evitar un bloqueo de semanas.",
+    "avisoLegal": "Contenido informativo general sobre prevención de alertas bancarias. Las políticas de revisión y plazos varían según cada banco y país."
+  }
+}

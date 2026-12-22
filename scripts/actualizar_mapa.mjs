@@ -312,7 +312,7 @@ export function construirContenidoMapa() {
   lineas.push('## 1. Reglas obligatorias y convenciones');
   lineas.push('');
   lineas.push('- **Idioma:** Todo el código, rutas, variables, comentarios, eventos JSON y documentación van en **español**.');
-  lineas.push('- **Formato base:** `720×1280` (9:16), `30 fps`, Three.js cel-shaded/toon determinista (`window.irAFrame(frame, fps)`). Prohibido `Date.now()`, `performance.now()` o `Math.random()` dentro de animaciones de beats.');
+  lineas.push('- **Formato:** composición `720×1280` (9:16) y entrega final `1080×1920` H.264 High BT.709, `30 fps`, Three.js cel-shaded/toon determinista (`window.irAFrame(frame, fps)`). Prohibido `Date.now()`, `performance.now()` o `Math.random()` dentro de animaciones de beats.');
   lineas.push('- **Alias Vite (`vite.config.mjs`):** `@motor` → `motor/`, `@libreria` → `libreria/`, `@proyectos` → `proyectos/`.');
   lineas.push('- **Memoria y pre-vuelo:** lee `APRENDIZAJES.md` (reglas aprendidas) y corre `npm run pre:vuelo` antes de invocar agentes. Para el mapa, usa `mapa/INDICE.md` y lee solo el área que vas a tocar.');
   lineas.push('- **Fuente única de duraciones:** `proyectos/<id>/proyecto.json` es solo manifiesto editable de configuración/intención (nunca sobrescrito por audio). Las duraciones reales viven en `salida/<id>/audio_tiempos.json` y `proyecto.json` se usa solo como respaldo.');

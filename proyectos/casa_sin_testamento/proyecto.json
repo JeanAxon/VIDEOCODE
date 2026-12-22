@@ -1,0 +1,142 @@
+{
+  "id": "casa_sin_testamento",
+  "titulo": "Qué pasa con la casa de tus padres si fallecen sin testamento (y el error que divide hermanos).",
+  "descripcion": "Short vertical (720x1280, 30 fps) de 21 beats en Papel 2D Cinético (@libreria/papel2d): perfil stupy_doo. Voz narrador_principal (Qwen3-TTS), música fondo_casita_v1. Contenido informativo general.",
+  "modo": "papel2d",
+  "perfil": "stupy_doo",
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "duracionSeg": 158.47,
+  "estado": "activo",
+  "beats": [
+    {
+      "id": "beat_01",
+      "archivo": "beats/beat_01.js",
+      "duracionSeg": 5.8,
+      "titulo": "CASA BLOQUEADA"
+    },
+    {
+      "id": "beat_02",
+      "archivo": "beats/beat_02.js",
+      "duracionSeg": 6.467,
+      "titulo": "NADIE PUEDE VENDER"
+    },
+    {
+      "id": "beat_03",
+      "archivo": "beats/beat_03.js",
+      "duracionSeg": 7,
+      "titulo": "¿SE LA QUEDA EL ESTADO?"
+    },
+    {
+      "id": "beat_04",
+      "archivo": "beats/beat_04.js",
+      "duracionSeg": 6.567,
+      "titulo": "¿POR QUÉ SE TRABA?"
+    },
+    {
+      "id": "beat_05",
+      "archivo": "beats/beat_05.js",
+      "duracionSeg": 7.9,
+      "titulo": "UN SOLO NO FRENA TODO"
+    },
+    {
+      "id": "beat_06",
+      "archivo": "beats/beat_06.js",
+      "duracionSeg": 9.067,
+      "titulo": "AÑOS DE JUICIO"
+    },
+    {
+      "id": "beat_07",
+      "archivo": "beats/beat_07.js",
+      "duracionSeg": 8.067,
+      "titulo": "GASTOS QUE NO ESPERAN"
+    },
+    {
+      "id": "beat_08",
+      "archivo": "beats/beat_08.js",
+      "duracionSeg": 6.833,
+      "titulo": "LA SALIDA PELIGROSA"
+    },
+    {
+      "id": "beat_09",
+      "archivo": "beats/beat_09.js",
+      "duracionSeg": 8.233,
+      "titulo": "CONFIANZA SIN PAPEL"
+    },
+    {
+      "id": "beat_10",
+      "archivo": "beats/beat_10.js",
+      "duracionSeg": 8.833,
+      "titulo": "¿QUÉ PASA SI FALTA?"
+    },
+    {
+      "id": "beat_11",
+      "archivo": "beats/beat_11.js",
+      "duracionSeg": 9.4,
+      "titulo": "HEREDEROS AJENOS"
+    },
+    {
+      "id": "beat_12",
+      "archivo": "beats/beat_12.js",
+      "duracionSeg": 7.533,
+      "titulo": "PADRES SIN CONTROL"
+    },
+    {
+      "id": "beat_13",
+      "archivo": "beats/beat_13.js",
+      "duracionSeg": 7.2,
+      "titulo": "¿CÓMO SE EVITA?"
+    },
+    {
+      "id": "beat_14",
+      "archivo": "beats/beat_14.js",
+      "duracionSeg": 8,
+      "titulo": "PASO 1: TESTAMENTO"
+    },
+    {
+      "id": "beat_15",
+      "archivo": "beats/beat_15.js",
+      "duracionSeg": 7.967,
+      "titulo": "PASO 2: USUFRUCTO"
+    },
+    {
+      "id": "beat_16",
+      "archivo": "beats/beat_16.js",
+      "duracionSeg": 6.267,
+      "titulo": "DUEÑOS HASTA EL FINAL"
+    },
+    {
+      "id": "beat_17",
+      "archivo": "beats/beat_17.js",
+      "duracionSeg": 7.9,
+      "titulo": "PASO 3: ESCRITURAS"
+    },
+    {
+      "id": "beat_18",
+      "archivo": "beats/beat_18.js",
+      "duracionSeg": 5.633,
+      "titulo": "CAMBIA POR PAÍS"
+    },
+    {
+      "id": "beat_19",
+      "archivo": "beats/beat_19.js",
+      "duracionSeg": 7.967,
+      "titulo": "MÉXICO Y EE. UU."
+    },
+    {
+      "id": "beat_20",
+      "archivo": "beats/beat_20.js",
+      "duracionSeg": 8.367,
+      "titulo": "RESTO DE LATAM"
+    },
+    {
+      "id": "beat_21",
+      "archivo": "beats/beat_21.js",
+      "duracionSeg": 7.467,
+      "titulo": "PROTEGE A TU FAMILIA"
+    }
+  ]
+}

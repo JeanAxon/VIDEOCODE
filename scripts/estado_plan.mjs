@@ -12,12 +12,15 @@
  *   node scripts/estado_plan.mjs --proyecto=<id> --reiniciar-visual
  *   node scripts/estado_plan.mjs --todos
  */
+import { motivosRitmo } from './auditoria_ritmo.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { cargarLimitesDuros, registrarUsoForzar, calcularHashUtileria } from './limites_duros.mjs';
+import { cargarLimitesDuros, registrarUsoForzar, calcularHashUtileria, resolverPerfilProyecto } from './limites_duros.mjs';
 import { asegurarSnapshotAntesDeReescribir } from './snapshots.mjs';
+import { detectarModoDeclarativo, leerEscenasProyecto } from './nucleo_proyectos.mjs';
+import { calcularHashBeatDeclarativo } from './esquema_escenas.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -49,10 +52,38 @@ export function hashGrupoBeats(dirProyecto, inicio, fin) {
   let maxMtimeMs = 0;
   const total = fin - inicio + 1;
   const rutasBeats = [];
+  const esDeclarativo = detectarModoDeclarativo(dirProyecto);
+  const escenas = esDeclarativo ? leerEscenasProyecto(dirProyecto) : null;
+  const rutaEscenas = path.join(dirProyecto, 'escenas.json');
+  const mtimeEscenas = esDeclarativo && fs.existsSync(rutaEscenas) ? fs.statSync(rutaEscenas).mtimeMs : 0;
+
   for (let n = inicio; n <= fin; n++) {
     const id = `beat_${String(n).padStart(2, '0')}`;
     const f = path.join(dirProyecto, 'beats', `${id}.js`);
-    rutasBeats.push({ n, id, ruta: f });
+    rutasBeats.push({ n, id, ruta: esDeclarativo ? rutaEscenas : f });
+
+    if (esDeclarativo && escenas && Array.isArray(escenas.beats)) {
+      const nodoBeat = escenas.beats.find((b) => b && b.id === id);
+      if (nodoBeat) {
+        existen++;
+        if (mtimeEscenas > maxMtimeMs) maxMtimeMs = mtimeEscenas;
+        let hashBeat = calcularHashBeatDeclarativo(escenas, id);
+        if (nodoBeat.plantilla === 'custom' && fs.existsSync(f)) {
+          const stat = fs.statSync(f);
+          if (stat.mtimeMs > maxMtimeMs) maxMtimeMs = stat.mtimeMs;
+          const txtCustom = fs.readFileSync(f, 'utf8');
+          hashBeat = crypto.createHash('sha256').update(`${hashBeat}|${txtCustom}`).digest('hex');
+        }
+        const hashCorto = hashBeat.slice(0, 12);
+        h.update(`${n}:${hashBeat}`);
+        hashesPorBeat[id] = hashCorto;
+      } else {
+        h.update(`${n}:FALTA`);
+        hashesPorBeat[id] = 'FALTA';
+      }
+      continue;
+    }
+
     if (fs.existsSync(f)) {
       existen++;
       const stat = fs.statSync(f);
@@ -550,8 +581,10 @@ export function sincronizarEstadoPlanSilencioso(proyecto) {
 
 /**
  * Verifica las compuertas obligatorias antes de renderizar o publicar audio (`mezcla:pro --publicar`).
- * Si falta Compuerta 1 en verde, algún `--visto` de tanda (o su hash está invalidado), o falla `lint_beats`,
- * lanza un error claro con los comandos exactos que faltan, salvo que se pase `forzar: true` (queda registrado).
+ * Exige Compuerta 1 (`qa_guion_audio.json`) y QA completo (`qa_resultados.json`) en verde,
+ * algún `--visto` de tanda (o su hash está invalidado), y `lint_beats` sin fallos;
+ * lanza un error claro con los comandos exactos que faltan, salvo que se pase `forzar: true` (queda registrado
+ * en `salida/_agente/forzados.jsonl` y en `APRENDIZAJES.md`).
  */
 export async function verificarCompuertasPublicacion({
   proyecto,
@@ -564,8 +597,25 @@ export async function verificarCompuertasPublicacion({
   const dirSalida = path.join(RAIZ, 'salida', proyecto);
   const rutaPlan = resolverRutaPlan(dirProyecto, proyecto);
 
+  // Compuerta de ritmo visual: aplica aunque el proyecto no tenga PLAN_MAESTRO.
+  const ritmo = motivosRitmo(proyecto);
+  if (ritmo.length && !forzar) throw new Error(`[compuertas] ${comando} bloqueado:\n- ${ritmo.join('\n- ')}`);
+
   // Proyectos legacy sin PLAN_MAESTRO no bloquean
   if (!rutaPlan) return { ok: true, omitido: true, motivos: [] };
+  // Proyectos existentes antes de la corrección P0/P1: las reglas nuevas solo aplican a videos nuevos,
+  // salvo opt-in explícito con `usarReglasNuevas: true` en proyecto.json o guion.json.
+  const guionProyecto = leerJson(path.join(dirProyecto, 'guion.json'));
+  const proyectoJsonProyecto = leerJson(path.join(dirProyecto, 'proyecto.json'));
+  const perfilProyecto = resolverPerfilProyecto({
+    proyectoId: proyecto,
+    guion: guionProyecto,
+    proyectoJson: proyectoJsonProyecto,
+    limites: cargarLimitesDuros(),
+  });
+  if (perfilProyecto.esLegado) {
+    return { ok: true, omitido: true, legado: true, motivos: [] };
+  }
 
   const motivos = [];
 
@@ -585,11 +635,79 @@ export async function verificarCompuertasPublicacion({
     );
   }
 
+  // 1a) Congelamiento del guion tras Compuerta 1: si cambió, debe volver a borrador y re-auditarse.
+  if (qaC1?.guionHash) {
+    const rutaGuionActual = path.join(dirProyecto, 'guion.json');
+    const guionHashActual = fs.existsSync(rutaGuionActual)
+      ? crypto.createHash('sha256').update(fs.readFileSync(rutaGuionActual)).digest('hex')
+      : null;
+    if (guionHashActual !== qaC1.guionHash) {
+      motivos.push(
+        `El guion cambió después de Compuerta 1 (hash actual ${String(guionHashActual || 'n/d').slice(0, 12)} ≠ hash congelado ${String(qaC1.guionHash).slice(0, 12)}). ` +
+          `No re-sintetices por cambios de texto sin re-auditar: vuelve a borrador y ejecuta node scripts/auditoria_qa.mjs --proyecto=${proyecto} --solo-guion-audio`
+      );
+    }
+  }
+
+  // 1b) Calendario editorial: máximo 1 publicación/día (configurable) cuando existe calendario.
+  {
+    const cal = leerJson(path.join(RAIZ, 'salida', '_calendario_publicacion.json'));
+    if (cal && Array.isArray(cal.publicaciones)) {
+      const maxDia = Math.max(1, Number(cargarLimitesDuros()?.publicacion?.maxPorDia ?? 1));
+      const porFecha = new Map();
+      for (const e of cal.publicaciones) {
+        if (!e || !e.fecha) continue;
+        const lista = porFecha.get(e.fecha) || [];
+        lista.push(e.proyecto || 'sin_proyecto');
+        porFecha.set(e.fecha, lista);
+      }
+      for (const [fecha, lista] of porFecha) {
+        if (lista.length > maxDia) {
+          motivos.push(
+            `Calendario: ${fecha} tiene ${lista.length} publicaciones (${lista.join(', ')}); máximo ${maxDia}/día. ` +
+              `Reprograma con: node scripts/calendario_publicacion.mjs --planificar=<id> --fecha=YYYY-MM-DD`
+          );
+        }
+      }
+    }
+  }
+
+  // 1c) QA completo bloqueante (qa_resultados.json): no basta con Compuerta 1.
+  const rutaQaFull = path.join(dirSalida, 'qa_resultados.json');
+  const qaFull = leerJson(rutaQaFull);
+  if (!qaFull) {
+    motivos.push(
+      `Falta QA completo (salida/${proyecto}/qa_resultados.json). Ejecuta: npm run qa -- --proyecto=${proyecto}`
+    );
+  } else {
+    const estFull = qaFull?.resumen?.estado_general || 'fallo';
+    const fallosFull = qaFull?.resumen?.reglas_fallo ?? 0;
+    if (qaFull.modo !== 'completo') {
+      motivos.push(
+        `qa_resultados.json no es de modo completo (modo="${qaFull.modo || 'n/d'}"). Ejecuta: npm run qa -- --proyecto=${proyecto}`
+      );
+    } else if (fallosFull > 0 || estFull === 'fallo') {
+      motivos.push(
+        `QA completo NO está en verde (estado_general="${estFull}", fallos=${fallosFull}, alertas=${qaFull?.resumen?.reglas_alerta ?? '?'}). ` +
+          `Corrige y vuelve a correr: npm run qa -- --proyecto=${proyecto}`
+      );
+    }
+    const reglasFull = Array.isArray(qaFull?.reglas) ? qaFull.reglas : [];
+    for (const idCritica of ['saturacion_visual', 'contraste_visual']) {
+      const r = reglasFull.find((x) => x?.id_regla === idCritica);
+      if (r && r.estado === 'fallo') {
+        motivos.push(
+          `QA completo: la regla crítica "${idCritica}" está en fallo (${r.mensaje || 'sin detalle'}). Revisa salida/${proyecto}/qa_resultados.json y regenera preview/QA.`
+        );
+      }
+    }
+  }
+
   // 2) Tandas vistas con hash vigente en .estado_plan.json
   const estado = leerJson(path.join(dirProyecto, '.estado_plan.json')) || { vistos: {} };
   const vistos = estado.vistos || {};
-  const guionJson = leerJson(path.join(dirProyecto, 'guion.json'));
-  const proyectoJson = leerJson(path.join(dirProyecto, 'proyecto.json'));
+  const guionJson = guionProyecto;
+  const proyectoJson = proyectoJsonProyecto;
   const totalBeats = (guionJson?.beats?.length) || (proyectoJson?.beats?.length) || 22;
   const tandas = calcularTandas(totalBeats);
 

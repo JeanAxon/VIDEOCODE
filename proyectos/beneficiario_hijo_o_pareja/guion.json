@@ -1,0 +1,447 @@
+{
+  "perfil": "stupy_doo",
+  "estilo": "papel2d",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -18,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "El banco no pregunta",
+      "texto": "Si mueres hoy, el banco no le entrega tu dinero a quien tú quieras.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.26,
+      "sfx": [
+        {
+          "nombre": "whoosh_entrada",
+          "enSeg": 0.08,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "entrada"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 2.34,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        },
+        {
+          "nombre": "sello_goma",
+          "enSeg": 3.2,
+          "volumenDb": -7,
+          "clase": "impacto",
+          "origenElemento": "sello"
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "Nadie revisa ese nombre",
+      "texto": "Se lo entrega a quien tú registraste, y casi nadie revisa ese nombre.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.26,
+      "sfx": [
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 0.08,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "entrada"
+        },
+        {
+          "nombre": "tachon_marcador",
+          "enSeg": 1.28,
+          "volumenDb": -7,
+          "clase": "impacto",
+          "origenElemento": "tachon_x"
+        },
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 1.84,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "La pelea de siempre",
+      "texto": "Ahí empieza la discusión más común: tu pareja o tu hijo. Los dos te cuidan, pero ojo: el banco solo lee un papel.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_aire_01",
+          "enSeg": 0.08,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "entrada"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enSeg": 3.64,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        },
+        {
+          "nombre": "banco_cc0/pop_01",
+          "enSeg": 5.26,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "paso_1"
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "Qué es el beneficiario",
+      "texto": "El beneficiario es el nombre que tú pones en el banco para que reciba tu cuenta si faltas.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_rapido_01",
+          "enSeg": 0.08,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "entrada"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enSeg": 2,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        },
+        {
+          "nombre": "sello_goma",
+          "enSeg": 4.12,
+          "volumenDb": -7,
+          "clase": "impacto",
+          "origenElemento": "sello"
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "El espacio vacío",
+      "texto": "Si ese espacio está vacío, tu dinero entra a un trámite largo y público.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.26,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_corto_01",
+          "enSeg": 0.08,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "entrada"
+        },
+        {
+          "nombre": "glitch_error",
+          "enSeg": 1.973,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        },
+        {
+          "nombre": "telefono_vibra",
+          "enSeg": 4.04,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "notificacion"
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "El error con los hijos",
+      "texto": "Pero aquí viene lo que casi nadie revisa: si pones a un hijo menor, el banco puede pedir un tutor legal.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "barrido_papel",
+          "enSeg": 0.08,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "entrada"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 1.67,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enSeg": 4.53,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "paso_3"
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "Sangre no basta",
+      "texto": "Sangre directa no basta. Papeles sí. Y si pones a tu pareja sin estar casados, en muchos países no cuenta como heredera automática.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/papel_01",
+          "enSeg": 0.08,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "entrada"
+        },
+        {
+          "nombre": "banco_cc0/pop_01",
+          "enSeg": 0.6,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "lado_a"
+        },
+        {
+          "nombre": "banco_cc0/pop_entrada_01",
+          "enSeg": 1.8,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "lado_b"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enSeg": 4.68,
+          "volumenDb": -7,
+          "clase": "impacto",
+          "origenElemento": "balanza_contraste"
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "La brecha de país",
+      "texto": "Según tu país eso cambia y ahí es donde se llevan la sorpresa.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.26,
+      "sfx": [
+        {
+          "nombre": "whoosh_entrada",
+          "enSeg": 0.08,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "entrada"
+        },
+        {
+          "nombre": "banco_cc0/tick_01",
+          "enSeg": 0.524,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "pin_mexico"
+        },
+        {
+          "nombre": "banco_cc0/burbuja_02",
+          "enSeg": 2.969,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "pin_eeuu"
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "Hijo o pareja",
+      "texto": "Entonces, hijo o pareja. Hijo: te asegura sangre, pero puede terminar en manos de un tutor.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 0.08,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "entrada"
+        },
+        {
+          "nombre": "banco_cc0/ui_confirmar_01",
+          "enSeg": 2.6,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "El otro lado",
+      "texto": "Pareja: te asegura cuidado diario, pero puede chocar con tus hermanos.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.26,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_aire_01",
+          "enSeg": 0.08,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "entrada"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 1.933,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        },
+        {
+          "nombre": "puerta_metal_abrir",
+          "enSeg": 3.58,
+          "volumenDb": -7,
+          "clase": "impacto",
+          "origenElemento": "cortina_bloqueo"
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "La prueba de 5 segundos",
+      "texto": "Haz la prueba ahora: entra a tu app del banco y busca la palabra beneficiario.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_rapido_01",
+          "enSeg": 0.08,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "entrada"
+        },
+        {
+          "nombre": "tictac_reloj",
+          "enSeg": 2.08,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        },
+        {
+          "nombre": "click_ui",
+          "enSeg": 4,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "boton_accion"
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "El hueco que pagas",
+      "texto": "Ahora viene el dato que importa: si no aparece ningún nombre, ese es el hueco que tu familia va a pagar.",
+      "pausaPreSeg": 0.4,
+      "pausaPostSeg": 0.5,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_corto_01",
+          "enSeg": 0.08,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "entrada"
+        },
+        {
+          "nombre": "clank_metal",
+          "enSeg": 3.22,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "candado_accion"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 4.9,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "Dos nombres",
+      "texto": "Abre la cuenta con dos nombres si el banco lo permite, y dile a tu familia dónde está ese papel.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "barrido_papel",
+          "enSeg": 0.08,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "entrada"
+        },
+        {
+          "nombre": "banco_cc0/interruptor_01",
+          "enSeg": 1.16,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "interruptor_1"
+        },
+        {
+          "nombre": "click_ui",
+          "enSeg": 2.28,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "Cierre",
+      "texto": "No dejes esta decisión para el día más triste. Mándale esto a la persona que tendría que entrar a tu banco mañana.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/papel_01",
+          "enSeg": 0.08,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "entrada"
+        },
+        {
+          "nombre": "banco_cc0/tick_01",
+          "enSeg": 5.8,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "punto_3"
+        }
+      ]
+    }
+  ]
+}

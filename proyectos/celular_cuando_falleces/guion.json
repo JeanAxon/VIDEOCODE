@@ -1,0 +1,537 @@
+{
+  "perfil": "stupy_doo",
+  "estilo": "papel2d",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "Tu celular se queda bloqueado",
+      "texto": "Si falleces hoy nadie podrá tocar tu teléfono. Tus fotos quedan tras un código que nadie conoce.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "whoosh_entrada",
+          "enSeg": 0.05,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "telefono_entrada"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 3.12,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "candado_cierre"
+        },
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 4.38,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "Lo que le pasó a un conocido",
+      "texto": "Te cuento lo de un conocido. Murió su papá y nadie pudo abrir el teléfono para buscar fotos.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "click_ui",
+          "enSeg": 3.208,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        },
+        {
+          "nombre": "telefono_vibra",
+          "enSeg": 3.7,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "toque_rechazado"
+        },
+        {
+          "nombre": "glitch_error",
+          "enSeg": 4.06,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "tarjeta_bloqueo"
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "Ni la plataforma tiene tu código",
+      "texto": "Sin esa llave preparada cada plataforma te pide un trámite distinto pero ninguna te entrega el código.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 0.05,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "telefono_entrada"
+        },
+        {
+          "nombre": "tachon_marcador",
+          "enSeg": 4.76,
+          "volumenDb": -7,
+          "clase": "impacto",
+          "origenElemento": "tachon_x"
+        },
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 5.18,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "Lo que queda adentro",
+      "texto": "Adentro quedan tus fotos y videos de años y tus mensajes sin leer y el correo donde te llegan tus cuentas.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "click_ui",
+          "enSeg": 2.78,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "paso_2"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enSeg": 4.14,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "paso_3"
+        },
+        {
+          "nombre": "vidrio_notificacion",
+          "enSeg": 5.84,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "Adivinar empeora todo",
+      "texto": "Si tu familia se pone a adivinar tu código peor todavía. Cada intento alarga el bloqueo pero nadie consigue abrirlo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "glitch_error",
+          "enSeg": 3.92,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "candado_accion"
+        },
+        {
+          "nombre": "apriete_tuerca",
+          "enSeg": 4.32,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "contador_intentos"
+        },
+        {
+          "nombre": "tictac_reloj",
+          "enSeg": 4.68,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "El precio del silencio",
+      "texto": "Tú no compartes tu código porque es tuyo. Pero casi nadie sabe el precio hasta que tu familia lo paga.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 1.82,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "lado_a"
+        },
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 4.08,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "lado_b"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enSeg": 5.56,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "La salida sin dar tu código",
+      "texto": "Tu familia puede recibir acceso sin entregar tu código hoy. Entonces activas una opción que tu teléfono trae en ajustes.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "whoosh_entrada",
+          "enSeg": 0.22,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "telefono_entrada"
+        },
+        {
+          "nombre": "vidrio_toque",
+          "enSeg": 1.16,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "interruptor_1"
+        },
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 5.18,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "Si tienes iPhone",
+      "texto": "Si tienes iPhone activa el contacto de legado para tu heredero. Con llave y certificado tu familia recupera fotos de iCloud y mensajes.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.77,
+      "sfx": [
+        {
+          "nombre": "click_ui",
+          "enSeg": 0.05,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "telefono_entrada"
+        },
+        {
+          "nombre": "llave_abrir",
+          "enSeg": 3.38,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        },
+        {
+          "nombre": "vidrio_toque",
+          "enSeg": 5.1,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "candado_accion"
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "Si tienes Android",
+      "texto": "Si tienes Android elige tu plazo y hasta diez contactos. Google te avisa un mes antes pero tú decides qué recibe cada uno.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "whoosh_entrada",
+          "enSeg": 0.05,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "telefono_entrada"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enSeg": 2.56,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        },
+        {
+          "nombre": "vidrio_toque",
+          "enSeg": 5.46,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "umbral_alerta"
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "Lo que esa llave no abre",
+      "texto": "Esa llave no abre tu teléfono. No trae contraseñas ni pagos ni suscripciones y el banco sigue su trámite ese que casi nadie conoce hasta necesitarlo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.38,
+      "sfx": [
+        {
+          "nombre": "impacto_suave",
+          "enSeg": 0.05,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "candado_entrada"
+        },
+        {
+          "nombre": "tachon_marcador",
+          "enSeg": 1.16,
+          "volumenDb": -7,
+          "clase": "impacto",
+          "origenElemento": "tachon_x"
+        },
+        {
+          "nombre": "glitch_error",
+          "enSeg": 5.38,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "El papel sin contraseñas",
+      "texto": "Deja en papel guardado en tu casa dónde están tus fotos y agrega la llave impresa sin escribir ninguna contraseña.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "barrido_papel",
+          "enSeg": 0.05,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "entrada"
+        },
+        {
+          "nombre": "sello_llenado",
+          "enSeg": 1.44,
+          "volumenDb": -7,
+          "clase": "impacto",
+          "origenElemento": "sello"
+        },
+        {
+          "nombre": "pagina_voltea",
+          "enSeg": 5.84,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "Hazme caso y revisa tus suscripciones",
+      "texto": "Hazme caso y revisa qué suscripciones te cobran. Cuida tu correo de recuperación como llave maestra la parte que casi nadie asegura fuera del teléfono.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "vidrio_toque",
+          "enSeg": 2.52,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "paso_1"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enSeg": 3.8,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "paso_2"
+        },
+        {
+          "nombre": "click_ui",
+          "enSeg": 4.18,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "Tu copia en la nube",
+      "texto": "Tu copia en la nube vale tanto como la llave y una foto que solo vive en tu teléfono queda encerrada.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "whoosh_entrada",
+          "enSeg": 0.24,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enSeg": 0.78,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "notificacion"
+        }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "Facebook conmemorativo",
+      "texto": "En Facebook tú eliges quién lo cuida. No entra como tú ni lee tus mensajes pero sí descarga lo compartido si diste permiso.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_aire_01",
+          "enSeg": 0.05,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "entrada"
+        },
+        {
+          "nombre": "sello_goma",
+          "enSeg": 0.28,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enSeg": 1.9,
+          "volumenDb": -7,
+          "clase": "impacto",
+          "origenElemento": "sello"
+        }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "Tu cuenta puede borrarse",
+      "texto": "Si no activas tu cuenta inactiva puede borrarse a los dos años y ahí se pierden tus correos y tus recuerdos guardados.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_aire_02",
+          "enSeg": 0.05,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "entrada"
+        },
+        {
+          "nombre": "tictac_reloj",
+          "enSeg": 1.06,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "umbral_alerta"
+        },
+        {
+          "nombre": "glitch_error",
+          "enSeg": 3.28,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "Hazte esta lista hoy",
+      "texto": "Hazte esta lista de dos minutos. Legado activo. Llave impresa fuera del teléfono. Copia en la nube. Papel sin contraseñas.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        {
+          "nombre": "sello_llenado",
+          "enSeg": 1.34,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        },
+        {
+          "nombre": "pagina_voltea",
+          "enSeg": 2.1,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "punto_1"
+        },
+        {
+          "nombre": "cierre_feliz",
+          "enSeg": 7.04,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "punto_4"
+        }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "titularSugerido": "Mándaselo a tu familia",
+      "texto": "Mándaselo hoy a tu pareja o a tu mamá y que tus fotos no mueran por un código sin preparar.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.42,
+      "sfx": [
+        {
+          "nombre": "vuelo_whoosh_fintech",
+          "enSeg": 0.05,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "entrada"
+        },
+        {
+          "nombre": "cierre_feliz",
+          "enSeg": 2.06,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        },
+        {
+          "nombre": "sello_goma",
+          "enSeg": 3.06,
+          "volumenDb": -7,
+          "clase": "impacto",
+          "origenElemento": "sello"
+        }
+      ]
+    }
+  ]
+}

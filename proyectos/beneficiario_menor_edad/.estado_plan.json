@@ -1,0 +1,25 @@
+{
+  "vistos": {
+    "1-6": "a3228253bfd7",
+    "7-12": "0ba704cf6cba",
+    "13-18": "a0f857f47ced"
+  },
+  "vistosMeta": {
+    "1-6": {
+      "hash": "a3228253bfd7",
+      "vistoEn": "2026-12-18T18:39:25.058Z",
+      "mtimeEvidencia": 1797619163329
+    },
+    "7-12": {
+      "hash": "0ba704cf6cba",
+      "vistoEn": "2026-12-18T18:39:43.962Z",
+      "mtimeEvidencia": 1797619181857
+    },
+    "13-18": {
+      "hash": "a0f857f47ced",
+      "vistoEn": "2026-12-18T18:40:03.866Z",
+      "mtimeEvidencia": 1797619201945
+    }
+  },
+  "actualizadoEn": "2026-12-18T19:36:19.095Z"
+}

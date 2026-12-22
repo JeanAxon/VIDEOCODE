@@ -418,18 +418,24 @@ function flujoCompleto() {
   }
 }
 
-try {
-  if (opciones.video !== null) {
-    const id = extraerId(opciones.video);
-    if (!id) throw new Error('Uso: node scripts/actualizar_stupy_doo.mjs --video=<id|url de YouTube>');
-    descargarPorId(id);
-    const locales = [...listarArchivos(DIR_SHORTS)].filter((n) => n.includes(`[${id}]`) && n.endsWith('.mp4'));
-    if (locales.length) console.log(`[stupy] Video listo: ${path.join(DIR_SHORTS, locales[0])}`);
-    else process.exitCode = 1;
-  } else {
-    flujoCompleto();
+// Sin guarda, importar este módulo ejecutaba el flujo completo (con efectos en disco).
+const esInvocacionDirecta =
+  Boolean(process.argv[1]) && path.resolve(process.argv[1]) === path.join(__dirname, 'actualizar_stupy_doo.mjs');
+
+if (esInvocacionDirecta) {
+  try {
+    if (opciones.video !== null) {
+      const id = extraerId(opciones.video);
+      if (!id) throw new Error('Uso: node scripts/actualizar_stupy_doo.mjs --video=<id|url de YouTube>');
+      descargarPorId(id);
+      const locales = [...listarArchivos(DIR_SHORTS)].filter((n) => n.includes(`[${id}]`) && n.endsWith('.mp4'));
+      if (locales.length) console.log(`[stupy] Video listo: ${path.join(DIR_SHORTS, locales[0])}`);
+      else process.exitCode = 1;
+    } else {
+      flujoCompleto();
+    }
+  } catch (error) {
+    console.error(`\n[stupy] ERROR: ${error.message}`);
+    process.exitCode = 1;
   }
-} catch (error) {
-  console.error(`\n[stupy] ERROR: ${error.message}`);
-  process.exitCode = 1;
 }

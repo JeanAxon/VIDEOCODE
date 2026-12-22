@@ -1,0 +1,120 @@
+#!/usr/bin/env node
+// Compuerta de ritmo visual: captura la escena (sin subtítulos) a 4 fps y exige cambios reales.
+// Un temblor o la respiración de cámara no alcanzan el umbral, así que no cuentan.
+// Uso: node scripts/auditoria_ritmo.mjs --proyecto=<id>
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { cargarLimitesDuros } from './limites_duros.mjs';
+import { RAIZ_REPO as RAIZ, resolverRutasProyecto } from './nucleo_proyectos.mjs';
+
+export const aplicaRitmo = (id) => {
+  const c = cargarLimitesDuros()?.ritmoVisual;
+  return Boolean(c) && !id.startsWith('_pruebas') && !c.proyectosExentos.includes(id);
+};
+
+function hashFuentes(r) {
+  const h = crypto.createHash('sha256');
+  const archivos = ['beats', 'utileria'].flatMap((d) => {
+    const dir = path.join(r.carpetaProyecto, d);
+    return fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.js')).sort().map((f) => path.join(dir, f)) : [];
+  });
+  archivos.push(path.join(r.carpetaSalida, 'audio_tiempos.json'), path.join(RAIZ, 'reglas', 'limites_duros.json'));
+  for (const a of archivos) if (fs.existsSync(a)) h.update(path.basename(a)).update(fs.readFileSync(a));
+  return h.digest('hex');
+}
+
+/** Motivos de bloqueo para el render (lista vacía = aprobado). */
+export function motivosRitmo(id) {
+  if (!aplicaRitmo(id)) return [];
+  const r = resolverRutasProyecto(id, RAIZ);
+  const cmd = `npm run ritmo -- --proyecto=${r.id}`;
+  let rep;
+  try { rep = JSON.parse(fs.readFileSync(path.join(r.carpetaSalida, 'ritmo_visual.json'), 'utf8')); }
+  catch { return [`Falta la compuerta de ritmo visual. Ejecuta: ${cmd}`]; }
+  if (rep.hash !== hashFuentes(r)) return [`Los beats cambiaron después de medir el ritmo. Ejecuta: ${cmd}`];
+  return rep.ok ? [] : [`Ritmo visual en fallo (${rep.fallos.length}): ${rep.fallos.slice(0, 5).join(' | ')}. Ejecuta: ${cmd}`];
+}
+
+export async function auditarRitmo(id) {
+  const { createServer } = await import('vite');
+  const { chromium } = await import('playwright-core');
+  const cfg = cargarLimitesDuros().ritmoVisual;
+  const r = resolverRutasProyecto(id, RAIZ);
+  const tiempos = JSON.parse(fs.readFileSync(path.join(r.carpetaSalida, 'audio_tiempos.json'), 'utf8'));
+  const fps = 30;
+  const fallos = [];
+  const info = tiempos.beats.map((b) => {
+    const ruta = path.join(r.carpetaProyecto, 'beats', `${b.id}.js`);
+    const txt = fs.existsSync(ruta) ? fs.readFileSync(ruta, 'utf8') : '';
+    const infografico = /@modo\s+infografico/.test(txt);
+    const planos = (txt.match(/\btipo\s*:\s*['"](PG|PM|PP|PD|PR|POV|OTS)['"]/g) || []).length;
+    if (!infografico && (planos < cfg.planosMin || planos > cfg.planosMax)) {
+      fallos.push(`${b.id}: ${planos} plano(s), se exigen ${cfg.planosMin}-${cfg.planosMax} (o marca // @modo infografico)`);
+    }
+    return { ...b, infografico };
+  });
+
+  const servidor = await createServer({ configFile: path.join(RAIZ, 'vite.config.mjs'), server: { host: '127.0.0.1', port: 0 }, logLevel: 'silent' });
+  let navegador;
+  const capturas = [];
+  const muestras = [];
+  try {
+    await servidor.listen();
+    navegador = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+    const pagina = await navegador.newPage({ viewport: { width: 720, height: 1280 } });
+    await pagina.addInitScript((d) => { window.__VIDEOCODE_AUDIO_TIEMPOS__ = d; }, tiempos);
+    await pagina.goto(`http://127.0.0.1:${servidor.httpServer.address().port}/proyectos/${r.id}/index.html`, { waitUntil: 'networkidle' });
+    await pagina.waitForFunction(() => window.__VIDEOCODE_LISTO__ === true, { timeout: 30000 });
+    for (const b of info) {
+      for (let t = 0; t < b.duracionSeg; t += 0.25) {
+        const tAbs = b.inicioSeg + t;
+        await pagina.evaluate(([f, v]) => window.irAFrame(f, v), [Math.round(tAbs * fps), fps]);
+        capturas.push(await pagina.screenshot({ type: 'jpeg', quality: 70, clip: { x: 0, y: 0, width: 720, height: 860 } }));
+        muestras.push({ t: tAbs, b });
+      }
+    }
+  } finally {
+    await navegador?.close();
+    await servidor.close();
+  }
+
+  const W = 45, H = 54, N = W * H;
+  const ff = spawnSync('ffmpeg', ['-v', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-i', '-', '-vf', `scale=${W}:${H}:flags=area,format=gray`, '-f', 'rawvideo', '-'],
+    { input: Buffer.concat(capturas), maxBuffer: 256 * 1024 * 1024 });
+  if (ff.status !== 0 || ff.stdout.length !== N * muestras.length) throw new Error(`ffmpeg falló: ${ff.stderr}`);
+
+  let ref = null, ultimo = 0, iniciales = 0, peor = 0;
+  const marcados = new Set();
+  muestras.forEach(({ t, b }, i) => {
+    const fr = ff.stdout.subarray(i * N, (i + 1) * N);
+    if (!ref) { ref = fr; return; }
+    const modo = b.infografico ? cfg.infografico : cfg.narrativo;
+    let dif = 0;
+    for (let k = 0; k < N; k++) if (Math.abs(fr[k] - ref[k]) > 28) dif++;
+    if (dif / N >= modo.pctCambio && t - ultimo >= 0.5) {
+      ref = fr; ultimo = t;
+      if (t <= 3) iniciales++;
+    }
+    peor = Math.max(peor, t - ultimo);
+    if (t - ultimo > modo.maxSegSinCambio && !marcados.has(`${b.id}|${ultimo}`)) {
+      marcados.add(`${b.id}|${ultimo}`);
+      fallos.push(`${b.id}: sin novedad desde ${ultimo.toFixed(1)} s (máximo ${modo.maxSegSinCambio} s)`);
+    }
+  });
+  if (iniciales < cfg.cambiosMinPrimeros3s) fallos.push(`gancho: ${iniciales} cambio(s) en los primeros 3 s, se exigen ${cfg.cambiosMinPrimeros3s}`);
+
+  const rep = { version: 'ritmo_visual/1', proyecto: r.id, hash: hashFuentes(r), ok: fallos.length === 0, tramoMaximoSeg: Number(peor.toFixed(2)), cambiosPrimeros3s: iniciales, fallos };
+  fs.writeFileSync(path.join(r.carpetaSalida, 'ritmo_visual.json'), `${JSON.stringify(rep, null, 2)}\n`);
+  return rep;
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const id = process.argv.find((a) => a.startsWith('--proyecto='))?.slice(11);
+  if (!id) { console.error('Uso: node scripts/auditoria_ritmo.mjs --proyecto=<id>'); process.exit(1); }
+  const rep = await auditarRitmo(id);
+  console.log(JSON.stringify(rep, null, 2));
+  if (!rep.ok) process.exit(1);
+}

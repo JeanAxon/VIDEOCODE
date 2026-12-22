@@ -4,7 +4,7 @@
 //   - salida/<id>/gasto_tokens.md
 //
 // Uso CLI:
-//   node scripts/registrar_tokens.mjs --proyecto=<id> --fase=creacion|correccion|guion|beat|qa
+//   node scripts/registrar_tokens.mjs --proyecto=<id> --fase=creacion|correccion|guion|beat|qa [--presupuesto=produccion|exploracion]
 //        --modelo=<nombre> --tokens-in=<N> --tokens-out=<N> [--nota="..."]
 //   node scripts/registrar_tokens.mjs --proyecto=<id> --sincronizar
 //   node scripts/registrar_tokens.mjs --importar-runs            (real, desde .agentmesh/runs/)
@@ -36,6 +36,7 @@ function parsearArgs(argv) {
   const args = {
     proyecto: null,
     fase: 'correccion',
+    presupuesto: null,
     modelo: 'desconocido',
     tokensIn: 0,
     tokensOut: 0,
@@ -50,6 +51,7 @@ function parsearArgs(argv) {
     else if (a === '--json') args.json = true;
     else if (a.startsWith('--proyecto=')) args.proyecto = a.slice('--proyecto='.length).trim();
     else if (a.startsWith('--fase=')) args.fase = a.slice('--fase='.length).trim().toLowerCase();
+    else if (a.startsWith('--presupuesto=')) args.presupuesto = a.slice('--presupuesto='.length).trim().toLowerCase();
     else if (a.startsWith('--modelo=')) args.modelo = a.slice('--modelo='.length).trim();
     else if (a.startsWith('--tokens-in=')) args.tokensIn = Math.max(0, Number.parseInt(a.slice('--tokens-in='.length), 10) || 0);
     else if (a.startsWith('--tokens-out=')) args.tokensOut = Math.max(0, Number.parseInt(a.slice('--tokens-out='.length), 10) || 0);
@@ -116,6 +118,10 @@ function leerRegistroExistente(rutaJson, idProyecto) {
       tokensAgente: 0,
       tokensPerdidos: 0,
       tokensCache: 0,
+      tokensExploracion: 0,
+      tokensProduccion: 0,
+      sesionesExploracion: 0,
+      sesionesProduccion: 0,
       runsImportados: 0,
       sesionesTotales: 0,
       rondasModificacion: 0,
@@ -143,6 +149,10 @@ function recalcularTotales(registro) {
   let tokensCache = 0;
   let runsImportados = 0;
   let rondasModificacion = 0;
+  let tokensExploracion = 0;
+  let tokensProduccion = 0;
+  let sesionesExploracion = 0;
+  let sesionesProduccion = 0;
 
   for (const s of registro.sesiones) {
     const tin = Number(s.tokensIn) || 0;
@@ -158,6 +168,15 @@ function recalcularTotales(registro) {
 
     if (String(s.origen || '').startsWith('estimado')) tokensEstimados += tot;
     else tokensExactos += tot;
+
+    const esExploracion = s.presupuesto === 'exploracion' || s.fase === 'exploracion';
+    if (esExploracion) {
+      tokensExploracion += tot;
+      sesionesExploracion += 1;
+    } else {
+      tokensProduccion += tot;
+      sesionesProduccion += 1;
+    }
 
     if (s.fase === 'creacion' || s.fase === 'guion') {
       tokensCreacion += tot;
@@ -181,6 +200,10 @@ function recalcularTotales(registro) {
     tokensAgente,
     tokensPerdidos,
     tokensCache,
+    tokensExploracion,
+    tokensProduccion,
+    sesionesExploracion,
+    sesionesProduccion,
     runsImportados,
     sesionesTotales: registro.sesiones.length,
     rondasModificacion,
@@ -214,6 +237,8 @@ function construirMarkdown(registro) {
     `| Modificaciones / correcciones (${t.rondasModificacion} ronda(s)) | ${fmtNum(t.tokensModificaciones)} (${pctMod}%) |`,
     `| Tokens perdidos en fallos/timeouts | ${fmtNum(t.tokensPerdidos || 0)} |`,
     `| Caché de contexto leída (aparte, no sumada) | ${fmtNum(t.tokensCache || 0)} |`,
+    `| Presupuesto de exploración (${t.sesionesExploracion || 0} sesión(es)) | ${fmtNum(t.tokensExploracion || 0)} |`,
+    `| Presupuesto de producción (${t.sesionesProduccion || 0} sesión(es)) | ${fmtNum(t.tokensProduccion || 0)} |`,
     `| Fuente exacta (medición real) | ${fmtNum(t.tokensExactos)} |`,
     `| Fuente estimada (cambios detectados en código) | ${fmtNum(t.tokensEstimados)} |`,
     `| Código actual del proyecto | ${c.archivos} archivos · ${fmtNum(c.lineas)} líneas (~${fmtNum(c.tokensCodigoActual)} tokens de código) |`,
@@ -238,7 +263,7 @@ function construirMarkdown(registro) {
     '---',
     '_Para sumar gasto exacto tras una sesión o corrección:_',
     '```bash',
-    `node scripts/registrar_tokens.mjs --proyecto=${registro.proyecto} --fase=correccion --modelo=<modelo> --tokens-in=<N> --tokens-out=<N> --nota="Ajuste beat_02"`,
+    `node scripts/registrar_tokens.mjs --proyecto=${registro.proyecto} --fase=correccion --presupuesto=produccion --modelo=<modelo> --tokens-in=<N> --tokens-out=<N> --nota="Ajuste beat_02"`,
     '# O importa la medición real de las corridas de agentmesh:',
     `node scripts/registrar_tokens.mjs --proyecto=${registro.proyecto} --importar-runs`,
     '```',
@@ -276,6 +301,7 @@ function actualizarEstadoCodigo(registro, huellasActuales) {
 export function registrarGastoTokens({
   proyecto,
   fase = 'correccion',
+  presupuesto = 'produccion',
   modelo = 'desconocido',
   tokensIn = 0,
   tokensOut = 0,
@@ -289,9 +315,11 @@ export function registrarGastoTokens({
   const registro = leerRegistroExistente(rutaJson, rutas.id);
   const huellasActuales = escanearArchivosProyecto(rutas.carpetaProyecto);
 
+  const presupuestoNormalizado = String(presupuesto || '').toLowerCase() === 'exploracion' ? 'exploracion' : 'produccion';
   registro.sesiones.push({
     fecha: new Date().toISOString(),
     fase,
+    presupuesto: presupuestoNormalizado,
     origen,
     modelo,
     tokensIn: Math.max(0, Math.round(Number(tokensIn) || 0)),

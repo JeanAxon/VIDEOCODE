@@ -9,6 +9,8 @@ a stderr para no ensuciar el canal de control.
 from __future__ import annotations
 
 import argparse
+import hashlib
+import inspect
 import json
 import logging
 import os
@@ -150,7 +152,141 @@ def crear_prompt(modelo, ruta_referencia: str, texto_referencia: str):
     )
 
 
-def generar_tarea(modelo, prompt, tarea: dict, idioma_defecto: str) -> None:
+def recortar_silencio_extremos(
+    audio,
+    sr: int,
+    umbral_db: float = -55.0,
+    margen_inicio_ms: float = 60.0,
+    margen_fin_ms: float = 110.0,
+):
+    """Recorta únicamente aire muerto largo al inicio/final protegiendo sibilantes suaves.
+
+    Usa ventanas RMS cortas (10 ms, paso 5 ms) sin tocar pausas internas y aplica
+    un micro-fade lineal suave de 6 ms en los bordes recortados.
+    Devuelve `(audio_recortado, recorte_inicio_ms, recorte_fin_ms)`.
+    """
+    import numpy as np
+
+    arr = np.asarray(audio, dtype=np.float32).reshape(-1)
+    if arr.size == 0 or sr <= 0:
+        return arr, 0.0, 0.0
+
+    umbral = float(10.0 ** (float(umbral_db) / 20.0))
+    win = max(1, int(round(sr * 0.010)))
+    hop = max(1, int(round(sr * 0.005)))
+
+    if arr.size < win:
+        activos = np.flatnonzero(np.abs(arr) >= umbral)
+        if activos.size == 0:
+            return arr, 0.0, 0.0
+        primer_muestra = int(activos[0])
+        ultima_muestra = int(activos[-1]) + 1
+    else:
+        cs = np.concatenate(([0.0], np.cumsum(arr.astype(np.float64) ** 2)))
+        inicios_win = np.arange(0, arr.size - win + 1, hop, dtype=np.int64)
+        rms = np.sqrt(np.maximum(0.0, (cs[inicios_win + win] - cs[inicios_win]) / float(win)))
+        activos = np.flatnonzero(rms >= umbral)
+        if activos.size == 0:
+            return arr, 0.0, 0.0
+        primer_muestra = int(inicios_win[activos[0]])
+        ultima_muestra = min(arr.size, int(inicios_win[activos[-1]]) + win)
+
+    margen_ini = max(0, int(round(sr * float(margen_inicio_ms) / 1000.0)))
+    margen_fin = max(0, int(round(sr * float(margen_fin_ms) / 1000.0)))
+    inicio = max(0, primer_muestra - margen_ini)
+    fin = min(arr.size, ultima_muestra + margen_fin)
+    if inicio >= fin:
+        return arr, 0.0, 0.0
+
+    recortado = arr[inicio:fin].copy()
+    n_fade = min(int(round(sr * 0.006)), recortado.size // 4)
+    if n_fade > 1:
+        if inicio > 0:
+            recortado[:n_fade] *= np.linspace(0.0, 1.0, n_fade, dtype=np.float32)
+        if fin < arr.size:
+            recortado[-n_fade:] *= np.linspace(1.0, 0.0, n_fade, dtype=np.float32)
+
+    rec_inicio_ms = (inicio / float(sr)) * 1000.0
+    rec_fin_ms = ((arr.size - fin) / float(sr)) * 1000.0
+    return recortado, rec_inicio_ms, rec_fin_ms
+
+
+def resolver_config_recorte(lote: dict, tarea: dict) -> dict | None:
+    """Devuelve parámetros de recorte si `recortarSilencio` está activo; si no, `None`."""
+    valor = tarea.get("recortarSilencio")
+    if valor is None:
+        valor = lote.get("recortarSilencio")
+    if not valor:
+        return None
+    if isinstance(valor, dict):
+        return {
+            "umbral_db": float(valor.get("umbralDb", -55.0)),
+            "margen_inicio_ms": float(valor.get("margenInicioMs", 60.0)),
+            "margen_fin_ms": float(valor.get("margenFinMs", 110.0)),
+        }
+    return {"umbral_db": -55.0, "margen_inicio_ms": 60.0, "margen_fin_ms": 110.0}
+
+
+def resolver_semilla(lote: dict, tarea: dict) -> int | None:
+    """Resuelve semilla determinista opcional (`int` o `'auto'` derivado del hash/id)."""
+    valor = tarea.get("semilla")
+    if valor is None:
+        valor = lote.get("semilla")
+    if valor is None or valor is False or valor == "":
+        return None
+    if isinstance(valor, str) and valor.strip().lower() == "auto":
+        base = str(tarea.get("hash") or tarea.get("id") or tarea.get("texto") or "videocode")
+        return int(hashlib.sha256(base.encode("utf-8")).hexdigest()[:8], 16) & 0x7FFFFFFF
+    try:
+        return int(valor) & 0x7FFFFFFF
+    except (TypeError, ValueError):
+        logger.warning("Semilla inválida ignorada (%r).", valor)
+        return None
+
+
+def filtrar_kwargs_generacion(modelo, lote: dict, tarea: dict) -> dict:
+    """Inspecciona `modelo.generate_voice_clone` y filtra kwargs opcionales soportados."""
+    mapa = (
+        ("temperatura", "temperature", float),
+        ("topP", "top_p", float),
+        ("penalizacionRepeticion", "repetition_penalty", float),
+        ("maxTokens", "max_new_tokens", int),
+    )
+    solicitados = {}
+    for clave_es, clave_en, convertir in mapa:
+        val = tarea.get(clave_es)
+        if val is None:
+            val = lote.get(clave_es)
+        if val is not None:
+            try:
+                solicitados[clave_en] = convertir(val)
+            except (TypeError, ValueError):
+                logger.warning("Parámetro %s inválido (%r); se omite.", clave_es, val)
+
+    if not solicitados:
+        return {}
+
+    try:
+        firma = inspect.signature(modelo.generate_voice_clone)
+        params = firma.parameters
+        acepta_var_kw = any(p.kind == inspect.Parameter.VAR_KEYWORD for p in params.values())
+    except (TypeError, ValueError):
+        params = {}
+        acepta_var_kw = False
+
+    aceptados = {}
+    for k, v in solicitados.items():
+        if acepta_var_kw or k in params:
+            aceptados[k] = v
+        else:
+            logger.warning(
+                "generate_voice_clone no acepta el parámetro '%s' en esta versión de qwen_tts; se omite.",
+                k,
+            )
+    return aceptados
+
+
+def generar_tarea(modelo, prompt, tarea: dict, idioma_defecto: str, lote: dict, torch) -> None:
     """Sintetiza una tarea individual y guarda el WAV en PCM_16."""
     import numpy as np
     import soundfile as sf
@@ -171,15 +307,36 @@ def generar_tarea(modelo, prompt, tarea: dict, idioma_defecto: str) -> None:
     carpeta = os.path.dirname(salida)
     if carpeta:
         os.makedirs(carpeta, exist_ok=True)
+
+    semilla = resolver_semilla(lote, tarea)
+    if semilla is not None:
+        torch.manual_seed(semilla)
+        if torch.cuda.is_available():
+            torch.cuda.manual_seed_all(semilla)
+
+    kwargs_extra = filtrar_kwargs_generacion(modelo, lote, tarea)
+
     inicio = time.perf_counter()
     wavs, frecuencia = modelo.generate_voice_clone(
         text=texto,
         language=idioma,
         voice_clone_prompt=prompt,
+        **kwargs_extra,
     )
     wav = np.asarray(wavs[0], dtype=np.float32).reshape(-1)
     if wav.size == 0:
         raise RuntimeError(f"Beat {identificador}: Qwen3-TTS devolvió audio vacío.")
+
+    cfg_recorte = resolver_config_recorte(lote, tarea)
+    if cfg_recorte is not None:
+        wav, rec_ini_ms, rec_fin_ms = recortar_silencio_extremos(wav, int(frecuencia), **cfg_recorte)
+        logger.info(
+            "[recorte_tts] id=%s inicio_ms=%.1f fin_ms=%.1f",
+            identificador,
+            rec_ini_ms,
+            rec_fin_ms,
+        )
+
     # Escritura atómica: no dejar un WAV parcial que la caché pueda reusar.
     tmp_salida = salida + ".parcial"
     sf.write(tmp_salida, wav, int(frecuencia), subtype="PCM_16", format="WAV")
@@ -231,21 +388,33 @@ def main() -> int:
     )
     try:
         modelo = cargar_modelo(torch, identificador_modelo)
-        prompt = crear_prompt(
-            modelo,
-            lote.get("referenciaWav", ""),
-            lote.get("textoReferencia", ""),
-        )
+        prompts_por_referencia: dict[tuple[str, str], object] = {}
+
+        def obtener_prompt_cacheado(ruta_ref: str, texto_ref: str):
+            clave = (os.path.abspath(ruta_ref), (texto_ref or "").strip())
+            if clave not in prompts_por_referencia:
+                prompts_por_referencia[clave] = crear_prompt(modelo, clave[0], clave[1])
+            return prompts_por_referencia[clave]
+
+        ref_global_wav = (lote.get("referenciaWav") or "").strip()
+        ref_global_txt = (lote.get("textoReferencia") or "").strip()
         idioma = traducir_idioma(lote.get("idioma"))
         logger.info("Generando %d tareas incrementales con idioma=%s", len(tareas), idioma)
         responder({"tipo": "inicio", "total": len(tareas), "modelo": identificador_modelo})
 
         for tarea in tareas:
             identificador = tarea.get("id", "")
+            ref_wav = (tarea.get("referenciaWav") or "").strip() or ref_global_wav
+            ref_txt = (
+                tarea.get("textoReferencia")
+                if tarea.get("textoReferencia") is not None
+                else ref_global_txt
+            )
             generado = False
             for intento in (1, 2):
                 try:
-                    generar_tarea(modelo, prompt, tarea, idioma)
+                    prompt_tarea = obtener_prompt_cacheado(ref_wav, ref_txt)
+                    generar_tarea(modelo, prompt_tarea, tarea, idioma, lote, torch)
                     generado = True
                     break
                 except Exception as error:

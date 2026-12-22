@@ -16,6 +16,17 @@ function numeroSeguro(valor, respaldo = 0) {
   return Number.isFinite(n) ? n : respaldo;
 }
 
+/** Verdadero cuando el render corre la variante accesible (--movimiento-reducido). */
+export function movimientoReducidoActivo() {
+  if (typeof window === 'undefined') return false;
+  if (window.__VIDEOCODE_MOVIMIENTO_REDUCIDO__ === true) return true;
+  try {
+    return Boolean(document.documentElement?.classList?.contains('movimiento-reducido'));
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Crea o reutiliza de forma idempotente una capa determinista de efectos de pantalla
  * (`flash`, `vigneta`, `barrasCine`, `lineasImpacto`, `whipPan`, `desaturarCanvas`, `insigniaLateral`).
@@ -182,6 +193,11 @@ export function crearFXPantalla(contenedor = null, { id = 'fx-pantalla-videocode
 
   /** Pulso de flash limpio 0 → intensidad → 0 dentro de [inicio, inicio + duracion]. */
   function flash(p, { inicio = 0, duracion = 0.08, intensidad = 0.35, color = '#fff7ed' } = {}) {
+    if (movimientoReducidoActivo()) {
+      elFlash.style.display = 'none';
+      elFlash.style.opacity = '0';
+      return;
+    }
     const q = progresoTramo(numeroSeguro(p, 0), inicio, inicio + Math.max(0.001, duracion), easing.lineal);
     if (q <= 0.001 || q >= 0.999) {
       elFlash.style.display = 'none';
@@ -232,6 +248,11 @@ export function crearFXPantalla(contenedor = null, { id = 'fx-pantalla-videocode
     p,
     { inicio = 0.1, duracion = 0.22, cantidad = 12, color = 'rgba(20,20,20,0.18)', centro = [360, 520], intensidad = 0.9 } = {}
   ) {
+    if (movimientoReducidoActivo()) {
+      elLineas.style.display = 'none';
+      elLineas.style.opacity = '0';
+      return;
+    }
     const q = progresoTramo(numeroSeguro(p, 0), inicio, inicio + Math.max(0.01, duracion), easing.easeOutCubic);
     if (q <= 0.005 || q >= 0.995) {
       elLineas.style.display = 'none';
@@ -266,8 +287,14 @@ export function crearFXPantalla(contenedor = null, { id = 'fx-pantalla-videocode
     p,
     { inicio = 0.85, duracion = 0.15, direccion = 1, colores = ['#F5EFE4', '#FFD23F', '#14161A'], desplazarCanvas = true } = {}
   ) {
-    const q = progresoTramo(numeroSeguro(p, 0), inicio, inicio + Math.max(0.01, duracion), easing.easeInOutCubic);
     const canvas = obtenerCanvas();
+    if (movimientoReducidoActivo()) {
+      elWhip.style.display = 'none';
+      elWhip.style.opacity = '0';
+      if (desplazarCanvas && canvas?.style) canvas.style.transform = '';
+      return;
+    }
+    const q = progresoTramo(numeroSeguro(p, 0), inicio, inicio + Math.max(0.01, duracion), easing.easeInOutCubic);
     if (q <= 0.005 || q >= 0.995) {
       elWhip.style.display = 'none';
       elWhip.style.opacity = '0';

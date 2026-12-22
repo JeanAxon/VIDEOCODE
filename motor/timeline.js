@@ -15,6 +15,9 @@
  *   3. beat.duracion declarado en código
  */
 
+import { TEMA_DEFECTO, listarTemas, obtenerTema, aplicarTemaDOM } from './temas.js';
+import { listarPostProcesos, resolverPostProceso, crearPostProceso } from './postProceso.js';
+
 const CANAL_MENSAJES = 'videocode';
 
 function detectarIdProyecto() {
@@ -196,6 +199,9 @@ export function crearTimeline(base, hud, beats, opciones = {}) {
     tiemposAudio: tiemposAudioOpcion = null,
     cargarTiemposAudio: debeCargarTiempos = true,
     urlAudioMezcla: urlAudioOpcion = null,
+    manifiesto = null,
+    tema: temaOpcion = null,
+    postproceso: postProcesoOpcion = null,
   } = opciones;
 
   if (!Array.isArray(beats) || beats.length === 0) {
@@ -241,6 +247,107 @@ export function crearTimeline(base, hud, beats, opciones = {}) {
   // Objetivo de cámara fijado en vivo (no participa en el render determinista).
   let objetivoEnVivo = null;
 
+  // --- Sistema de Temas y Post-procesado (perezoso: 0 mutaciones DOM si no se configuran) ---
+  const contenedorEstilos =
+    hud?.capa?.parentElement ||
+    base?.renderizador?.domElement?.parentElement ||
+    (typeof document !== 'undefined' ? document.getElementById('app') || document.body : null);
+
+  const temaBase = temaOpcion ?? manifiesto?.tema ?? null;
+  const postProcesoBase = postProcesoOpcion ?? manifiesto?.postproceso ?? null;
+
+  const mapaEstilosManifiesto = new Map();
+  if (manifiesto && Array.isArray(manifiesto.beats)) {
+    for (const entrada of manifiesto.beats) {
+      if (!entrada || !entrada.id) continue;
+      if (entrada.tema !== undefined || entrada.postproceso !== undefined) {
+        mapaEstilosManifiesto.set(String(entrada.id), {
+          tema: entrada.tema ?? null,
+          postproceso: entrada.postproceso ?? null,
+        });
+      }
+    }
+  }
+
+  const motorPostProceso = crearPostProceso({ contenedor: contenedorEstilos });
+  const apiPostProcesoCtx = {
+    configurar(presetOConfig, temaOpcional = null) {
+      return motorPostProceso.configurar(presetOConfig, temaOpcional ?? ctx.tema);
+    },
+    obtenerEstado() {
+      return motorPostProceso.obtenerEstado();
+    },
+    limpiar() {
+      motorPostProceso.limpiar();
+    },
+  };
+
+  let overrideManualTema = undefined;
+  let overrideManualPostProceso = undefined;
+  let temaConfiguradoActivo = null;
+  let firmaTemaAplicado = '';
+  let firmaPostAplicado = '';
+
+  function serializarEstilo(valor) {
+    if (valor === null || valor === undefined) return 'null';
+    if (typeof valor === 'string') return `str:${valor}`;
+    try {
+      return `obj:${JSON.stringify(valor)}`;
+    } catch {
+      return String(valor);
+    }
+  }
+
+  function aplicarTemaEfectivo(configTema) {
+    const firma = serializarEstilo(configTema);
+    if (firma === firmaTemaAplicado) return;
+    firmaTemaAplicado = firma;
+
+    if (configTema === null || configTema === undefined || configTema === '') {
+      temaConfiguradoActivo = null;
+      ctx.tema = obtenerTema(TEMA_DEFECTO);
+      return;
+    }
+
+    const resuelto = aplicarTemaDOM(contenedorEstilos, configTema);
+    temaConfiguradoActivo = resuelto;
+    ctx.tema = resuelto;
+  }
+
+  function aplicarPostProcesoEfectivo(configPost) {
+    const temaRef = temaConfiguradoActivo || ctx.tema;
+    const firma = `${serializarEstilo(configPost)}|${temaRef?.id || ''}`;
+    if (firma === firmaPostAplicado) return;
+    firmaPostAplicado = firma;
+
+    if (configPost === null || configPost === undefined || configPost === '' || configPost === 'ninguno') {
+      motorPostProceso.limpiar();
+      return;
+    }
+
+    const resuelto = resolverPostProceso(configPost, temaRef);
+    if (resuelto.preset === 'ninguno' || resuelto.intensidad <= 0.001) {
+      motorPostProceso.limpiar();
+      return;
+    }
+
+    motorPostProceso.configurar(configPost, temaRef);
+  }
+
+  function resolverEstilosParaSegmento(seg) {
+    const idSeg = seg?.id ? String(seg.id) : null;
+    const estiloManifiesto = idSeg ? mapaEstilosManifiesto.get(idSeg) : null;
+    const temaSeg =
+      overrideManualTema !== undefined
+        ? overrideManualTema
+        : (seg?.beat?.tema ?? estiloManifiesto?.tema ?? temaBase);
+    const postSeg =
+      overrideManualPostProceso !== undefined
+        ? overrideManualPostProceso
+        : (seg?.beat?.postproceso ?? estiloManifiesto?.postproceso ?? postProcesoBase);
+    return { temaSeg, postSeg };
+  }
+
   const claveEstadoRecarga = idProyecto ? `videocode_recarga_${idProyecto}` : null;
 
   // Contexto persistente compartido entre todos los beats
@@ -256,6 +363,16 @@ export function crearTimeline(base, hud, beats, opciones = {}) {
     tGlobal: 0,
     duracionTotal,
     beatActual: null,
+    tema: obtenerTema(temaBase ?? TEMA_DEFECTO),
+    postProceso: apiPostProcesoCtx,
+    establecerTema(idOConfig) {
+      aplicarTemaEfectivo(idOConfig);
+      return ctx.tema;
+    },
+    establecerPostProceso(presetOConfig) {
+      aplicarPostProcesoEfectivo(presetOConfig);
+      return motorPostProceso.obtenerEstado();
+    },
     /**
      * Registra un efecto determinista (con método `actualizar(tGlobal)`)
      * para que se sincronice automáticamente en cada frame.
@@ -267,6 +384,13 @@ export function crearTimeline(base, hud, beats, opciones = {}) {
       return efecto;
     },
   };
+
+  if (temaBase !== null && temaBase !== undefined) {
+    aplicarTemaEfectivo(temaBase);
+  }
+  if (postProcesoBase !== null && postProcesoBase !== undefined) {
+    aplicarPostProcesoEfectivo(postProcesoBase);
+  }
 
   function emitirMensaje(payload) {
     if (typeof window === 'undefined') return;
@@ -374,6 +498,7 @@ export function crearTimeline(base, hud, beats, opciones = {}) {
   function obtenerEstado() {
     const zonaSegura =
       typeof hud?.estaZonaSeguraActiva === 'function' ? hud.estaZonaSeguraActiva() : false;
+    const estadoPost = motorPostProceso.obtenerEstado();
     return {
       idProyecto,
       listo,
@@ -388,6 +513,14 @@ export function crearTimeline(base, hud, beats, opciones = {}) {
       zonaSegura,
       audioDisponible,
       fuenteTiempos,
+      tema: temaConfiguradoActivo ? temaConfiguradoActivo.id : null,
+      postproceso: estadoPost.activo
+        ? {
+            preset: estadoPost.preset,
+            intensidad: estadoPost.intensidad,
+            alcance: estadoPost.alcance,
+          }
+        : null,
       beats: segmentos.map((s) => ({
         indice: s.indice,
         id: s.id,
@@ -416,9 +549,21 @@ export function crearTimeline(base, hud, beats, opciones = {}) {
 
   /**
    * Actualización 100% determinista para cualquier tGlobal (acceso aleatorio a cualquier frame).
+   * Acepta `actualizarEnTiempo(t, { emitirCambioBeat, frame, fps })` o `(t, frame, fps)`.
    */
-  function actualizarEnTiempo(t, { emitirCambioBeat = false } = {}) {
+  function actualizarEnTiempo(t, opcionesOFrame = {}, fpsOpcional = null) {
+    const esObjetoOpciones =
+      opcionesOFrame !== null && typeof opcionesOFrame === 'object' && !Array.isArray(opcionesOFrame);
+    const emitirCambioBeat = esObjetoOpciones ? Boolean(opcionesOFrame.emitirCambioBeat) : false;
+    const frameArg = esObjetoOpciones ? opcionesOFrame.frame : opcionesOFrame;
+    const fpsArg = esObjetoOpciones ? opcionesOFrame.fps : fpsOpcional;
+
     const tGlobal = Math.max(0, Math.min(duracionTotal, Number(t) || 0));
+    const fpsEfectivo = Number.isFinite(Number(fpsArg)) && Number(fpsArg) > 0 ? Number(fpsArg) : fpsActivo;
+    const frameEfectivo = Number.isFinite(Number(frameArg))
+      ? Math.max(0, Math.round(Number(frameArg)))
+      : Math.round(tGlobal * fpsEfectivo);
+
     const seg = buscarSegmento(tGlobal);
     const tLocal = Math.max(0, Math.min(seg.duracion, tGlobal - seg.tInicio));
     const progreso = seg.duracion > 0 ? Math.max(0, Math.min(1, tLocal / seg.duracion)) : 1;
@@ -432,6 +577,11 @@ export function crearTimeline(base, hud, beats, opciones = {}) {
     ctx.tGlobal = tGlobal;
     ctx.duracionTotal = duracionTotal;
     ctx.beatActual = seg.id;
+
+    // Aplicar tema y post-procesado efectivo (override manual > beat > manifiesto > base proyecto)
+    const { temaSeg, postSeg } = resolverEstilosParaSegmento(seg);
+    aplicarTemaEfectivo(temaSeg);
+    aplicarPostProcesoEfectivo(postSeg);
 
     // Limpiar etiquetas 3D del frame anterior antes de evaluar el beat actual
     hud.limpiarEtiquetas3D();
@@ -448,6 +598,11 @@ export function crearTimeline(base, hud, beats, opciones = {}) {
     // Actualizar todos los efectos deterministas registrados
     for (const efecto of ctx.fx) {
       efecto.actualizar(tGlobal);
+    }
+
+    // Actualizar post-procesado determinista solo si está activo
+    if (motorPostProceso.obtenerEstado().activo) {
+      motorPostProceso.actualizar(frameEfectivo, fpsEfectivo);
     }
 
     if (emitirCambioBeat && beatAnterior !== seg.id) {
@@ -889,10 +1044,56 @@ export function crearTimeline(base, hud, beats, opciones = {}) {
   }
 
   /**
+   * Fija override manual de tema desde `VIDEOCODE_CONTROL`, aplica en DOM y re-renderiza el frame actual.
+   */
+  function establecerTemaControl(entrada) {
+    const valor =
+      entrada && typeof entrada === 'object' && Object.prototype.hasOwnProperty.call(entrada, 'tema')
+        ? entrada.tema
+        : entrada;
+    overrideManualTema = valor === undefined ? null : valor;
+    aplicarTemaEfectivo(overrideManualTema);
+    const frameActual = Math.round(tiempoActual * fpsActivo);
+    actualizarEnTiempo(tiempoActual, { emitirCambioBeat: false, frame: frameActual, fps: fpsActivo });
+    renderizarEscena();
+    return obtenerEstado();
+  }
+
+  /**
+   * Fija override manual de post-procesado desde `VIDEOCODE_CONTROL` (`null` o `'ninguno'` desactiva)
+   * y re-renderiza el frame actual.
+   */
+  function establecerPostProcesoControl(entrada) {
+    const valor =
+      entrada && typeof entrada === 'object' && Object.prototype.hasOwnProperty.call(entrada, 'postproceso')
+        ? entrada.postproceso
+        : entrada;
+    overrideManualPostProceso =
+      valor === undefined || valor === null || valor === '' || valor === 'ninguno' ? null : valor;
+    aplicarPostProcesoEfectivo(overrideManualPostProceso);
+    const frameActual = Math.round(tiempoActual * fpsActivo);
+    actualizarEnTiempo(tiempoActual, { emitirCambioBeat: false, frame: frameActual, fps: fpsActivo });
+    renderizarEscena();
+    return obtenerEstado();
+  }
+
+  /**
+   * Devuelve el catálogo de temas y presets de post-procesado disponibles.
+   */
+  function listarEstilosControl() {
+    return {
+      temas: listarTemas(),
+      postprocesos: listarPostProcesos(),
+    };
+  }
+
+  /**
    * Descarta los ajustes manuales y reevalúa el frame actual de forma determinista.
    */
   function restablecerEnVivo() {
     objetivoEnVivo = null;
+    overrideManualTema = undefined;
+    overrideManualPostProceso = undefined;
     actualizarEnTiempo(tiempoActual, { emitirCambioBeat: false });
     renderizarEscena();
     return obtenerInspeccion();
@@ -912,6 +1113,9 @@ export function crearTimeline(base, hud, beats, opciones = {}) {
     obtenerInspeccion,
     aplicarAjusteEnVivo,
     restablecerEnVivo,
+    establecerTema: establecerTemaControl,
+    establecerPostProceso: establecerPostProcesoControl,
+    listarEstilos: listarEstilosControl,
   };
 
   if (typeof window !== 'undefined') {
@@ -974,6 +1178,15 @@ export function crearTimeline(base, hud, beats, opciones = {}) {
           case 'restablecerEnVivo':
             resultado = control.restablecerEnVivo();
             break;
+          case 'establecerTema':
+            resultado = control.establecerTema(params);
+            break;
+          case 'establecerPostProceso':
+            resultado = control.establecerPostProceso(params);
+            break;
+          case 'listarEstilos':
+            resultado = control.listarEstilos();
+            break;
           default:
             throw new Error(`Comando desconocido en VIDEOCODE_CONTROL: "${comando}"`);
         }
@@ -1032,9 +1245,9 @@ export function crearTimeline(base, hud, beats, opciones = {}) {
 
   // Registrar el bucle determinista (frame a frame para Playwright)
   base.registrarBucle(
-    (t) => {
+    (t, frame, fps) => {
       if (reproduciendo) detenerBucleInteractivo();
-      actualizarEnTiempo(t, { emitirCambioBeat: false });
+      actualizarEnTiempo(t, { emitirCambioBeat: false, frame, fps });
     },
     { diferirListo: requiereCargaRemota }
   );

@@ -1,6 +1,6 @@
 // Generación incremental de voces con Qwen3-TTS y mezcla final voz + música + SFX.
-// Uso: node scripts/generar_audio.mjs --proyecto=<id> [--forzar] [--python=<ruta>]
-//      [--json] [--json-progreso]
+// Uso: node scripts/generar_audio.mjs --proyecto=<id> [--forzar] [--forzar-beats=beat_04,beat_11]
+//      [--desfase-semilla=<entero>] [--python=<ruta>] [--json] [--json-progreso]
 // Nota: Nunca modifica proyectos/<id>/proyecto.json; las duraciones reales viven en
 //       salida/<id>/audio_tiempos.json y el caché por beat en salida/<id>/cache_audio/.
 import fs from 'node:fs';
@@ -20,6 +20,7 @@ import {
   rutaRelativaRepo as rutaRelativa,
 } from './nucleo_proyectos.mjs';
 import { cargarLimitesDuros } from './limites_duros.mjs';
+import { resolverMotorVoz } from './proveedores_voz/registro.mjs';
 import {
   cargarActuaciones,
   normalizarSegmentos,
@@ -116,9 +117,24 @@ function parsearArgs(argv) {
   let modoSfx = null;
   if (sfxRaw === 'cc0') modoSfx = 'cc0';
   else if (sfxRaw !== undefined && sfxRaw !== null) modoSfx = sfxRaw;
+  const forzarBeatsRaw = valores['--forzar-beats'] || '';
+  const forzarBeats = forzarBeatsRaw
+    ? forzarBeatsRaw
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean)
+    : [];
+  const desfaseRaw = valores['--desfase-semilla'];
+  const desfaseSemilla =
+    desfaseRaw !== undefined && desfaseRaw !== null && desfaseRaw !== '' && Number.isFinite(Number(desfaseRaw))
+      ? Math.trunc(Number(desfaseRaw))
+      : 0;
   return {
     proyecto: valores['--proyecto'] || 'armado_mesa',
     forzar: valores['--forzar'] === '1',
+    forzarBeats,
+    desfaseSemilla,
+    motor: valores['--motor'] || null,
     python: valores['--python'] || PYTHON_DEFECTO,
     sfx: modoSfx,
     json: valores['--json'] === '1',
@@ -345,8 +361,99 @@ function concatenarFrasesBeat({ archivos, destino, pausaSeg = 0.18 }) {
   ejecutarFfmpegSimple(args, `concat frases ${path.basename(destino)}`);
 }
 
+const CLAVES_OPCIONALES_LOTE_VOZ = [
+  'semilla',
+  'temperatura',
+  'topP',
+  'penalizacionRepeticion',
+  'maxTokens',
+  'recortarSilencio',
+  'vozKokoro',
+  'velocidadBase',
+  'rutaModeloKokoro',
+];
+
+function extraerOpcionalesLoteVoz(voz) {
+  const extra = {};
+  if (!voz || typeof voz !== 'object') return extra;
+  for (const clave of CLAVES_OPCIONALES_LOTE_VOZ) {
+    if (voz[clave] !== undefined) {
+      extra[clave] = voz[clave];
+    }
+  }
+  return extra;
+}
+
+function resolverRutaReferenciaVoz(valor, catalogoAudio = null) {
+  const limpio = String(valor || '').trim();
+  if (!limpio) return null;
+  if (catalogoAudio?.voces?.[limpio]?.referenciaWav) {
+    return rutaDesdeRaiz(catalogoAudio.voces[limpio].referenciaWav);
+  }
+  if (!limpio.includes('/') && !limpio.includes('\\')) {
+    const nombreWav = limpio.toLowerCase().endsWith('.wav') ? limpio : `${limpio}.wav`;
+    return path.join(RAIZ, 'libreria', 'audio', 'voces', nombreWav);
+  }
+  return rutaDesdeRaiz(limpio);
+}
+
+function leerTextoReferenciaDeWav(rutaWav, salida = null) {
+  if (!rutaWav) return '';
+  const rutaJson = rutaWav.replace(/\.wav$/i, '.json');
+  const datos = leerJsonOpcional(rutaJson);
+  if (!datos) {
+    if (salida) salida.warn(`[audio] No se encontró transcripción de referencia en ${rutaRelativa(rutaJson)}`);
+    return '';
+  }
+  return String(datos.texto_referencia ?? datos.textoReferencia ?? '').trim();
+}
+
+/**
+ * Resuelve la configuración de voz efectiva de un beat concreto.
+ * Si el beat no declara `emocion` ni `referenciaWav`, devuelve exactamente `configuracionVoz`
+ * sin alterar su hash SHA-256 (0 % invalidación de caché en proyectos existentes).
+ */
+export function resolverConfigVozBeat({ beat, voz, configuracionVoz, catalogoAudio = null, salida = null }) {
+  const emocion = typeof beat?.emocion === 'string' ? beat.emocion.trim() : '';
+  const refDirecta = typeof beat?.referenciaWav === 'string' ? beat.referenciaWav.trim() : '';
+  const mapaEmociones =
+    voz?.referenciasEmocion && typeof voz.referenciasEmocion === 'object' ? voz.referenciasEmocion : null;
+
+  let refValor = refDirecta || null;
+  if (!refValor && emocion && mapaEmociones && mapaEmociones[emocion]) {
+    refValor = String(mapaEmociones[emocion]).trim();
+  }
+
+  if (!refValor) {
+    return {
+      configuracionVozBeat: configuracionVoz,
+      referenciaWav: null,
+      textoReferencia: null,
+    };
+  }
+
+  const rutaRef = resolverRutaReferenciaVoz(refValor, catalogoAudio);
+  const textoRef =
+    typeof beat?.textoReferencia === 'string' && beat.textoReferencia.trim()
+      ? beat.textoReferencia.trim()
+      : leerTextoReferenciaDeWav(rutaRef, salida);
+
+  const configuracionVozBeat = {
+    ...configuracionVoz,
+    referenciaWav: rutaRef ? rutaRelativa(rutaRef).split(path.sep).join('/') : configuracionVoz.referenciaWav,
+    textoReferencia: textoRef,
+    ...(emocion ? { emocion } : {}),
+  };
+
+  return {
+    configuracionVozBeat,
+    referenciaWav: rutaRef,
+    textoReferencia: textoRef,
+  };
+}
+
 /** Normaliza la configuración de voz para que el hash refleje cualquier parámetro relevante. */
-function normalizarConfigVoz({ voz, modelo, idioma, rutaReferencia, textoReferencia }) {
+export function normalizarConfigVoz({ voz, modelo, idioma, rutaReferencia, textoReferencia }) {
   const copia = { ...(voz || {}) };
   // velocidadVoz es solo post-proceso (atempo sobre el wav ya sintetizado):
   // no cambia la síntesis y por tanto NO debe entrar al hash de caché.
@@ -356,6 +463,8 @@ function normalizarConfigVoz({ voz, modelo, idioma, rutaReferencia, textoReferen
   delete copia.wpmObjetivoBeat;
   delete copia.velocidadMaxBeat;
   delete copia.velocidadMinBeat;
+  // El mapa global de emociones no debe invalidar beats que no declaran `emocion`.
+  delete copia.referenciasEmocion;
   // Síntesis frase por frase activa por defecto en el motor (solo se desactiva con sintetizarPorFrase: false)
   const sintetizarPorFrase = copia.sintetizarPorFrase !== false;
   const pausaEntreFrasesSeg = numero(copia.pausaEntreFrasesSeg, 0.18);
@@ -375,22 +484,65 @@ function normalizarConfigVoz({ voz, modelo, idioma, rutaReferencia, textoReferen
 /**
  * Calcula el hash SHA-256 de la voz de un beat combinando texto + configuración de voz.
  * `velocidadVoz` NO entra (post-proceso `atempo`, no cambia la síntesis).
+ * `semillaBeat` solo entra si el beat declara explícitamente `beat.semilla` (retrocompatibilidad bit a bit).
  * Los SFX se mezclan después en FFmpeg y no requieren re-sintetizar la voz en GPU.
  */
-export function calcularHashBeat({ texto, configuracionVoz, segmentos }) {
+export function calcularHashBeat({ texto, configuracionVoz, segmentos, semillaBeat }) {
+  const tieneSemillaBeat = semillaBeat !== undefined && semillaBeat !== null && semillaBeat !== '';
   const contenido = serializarCanonico({
     version: VERSION_CACHE,
     texto: String(texto || '').trim(),
     voz: configuracionVoz,
+    ...(tieneSemillaBeat ? { semillaBeat } : {}),
     // Micro-segmentos + parámetros efectivos de sus presets entran al hash; `velocidadVoz` global NO (no re-sintetiza Qwen3-TTS).
     ...(Array.isArray(segmentos) && segmentos.length > 0 ? { segmentos } : {}),
   });
   return crypto.createHash('sha256').update(contenido, 'utf8').digest('hex');
 }
 
-function invocarPython({ python, rutaLote, salida, alProgresar }) {
+/**
+ * Resuelve la semilla determinista efectiva para una tarea de síntesis de un beat.
+ * Solo modifica la semilla cuando el beat declara `beat.semilla` o se fuerza con `--forzar-beats` + `--desfase-semilla`.
+ */
+export function resolverSemillaTareaBeat({
+  beat,
+  id,
+  hashBase,
+  forzadoBeat = false,
+  desfaseSemilla = 0,
+}) {
+  const tieneSemillaBeat = beat?.semilla !== undefined && beat?.semilla !== null && beat?.semilla !== '';
+  const desfase = forzadoBeat || tieneSemillaBeat ? Math.trunc(Number(desfaseSemilla) || 0) : 0;
+
+  if (tieneSemillaBeat) {
+    const crudo = beat.semilla;
+    const num = typeof crudo === 'number' ? crudo : /^-?\d+$/.test(String(crudo).trim()) ? Number(crudo) : NaN;
+    if (Number.isFinite(num)) {
+      return (Math.trunc(num) + desfase) & 0x7fffffff;
+    }
+    const s = String(crudo).trim();
+    if (s.toLowerCase() === 'auto' && desfase === 0) return 'auto';
+    const digest = crypto.createHash('sha256').update(`${s}:${id}:${hashBase}`, 'utf8').digest('hex');
+    return (Number.parseInt(digest.slice(0, 8), 16) + desfase) & 0x7fffffff;
+  }
+
+  if (forzadoBeat && desfase !== 0) {
+    const baseNum = Number.parseInt(String(hashBase || '').slice(0, 8) || '0', 16) || 0;
+    return (baseNum + desfase) & 0x7fffffff;
+  }
+
+  return undefined;
+}
+
+function invocarPython({
+  python,
+  rutaWorker = path.join(__dirname, 'tts_qwen3.py'),
+  motorNombre = 'Qwen3-TTS',
+  rutaLote,
+  salida,
+  alProgresar,
+}) {
   return new Promise((resolver, rechazar) => {
-    const rutaWorker = path.join(__dirname, 'tts_qwen3.py');
     const proceso = spawn(python, [rutaWorker, '--entrada', rutaLote], {
       stdio: ['ignore', 'pipe', 'pipe'],
       windowsHide: true,
@@ -455,7 +607,7 @@ function invocarPython({ python, rutaLote, salida, alProgresar }) {
             `\`npm run audio\` NO se re-sintetizan. NO reintentes a ciegas: revisa la causa (CUDA/VRAM, modelo, referencia, texto) en stderr.`
           : '';
         rechazar(
-          new Error(`Python Qwen3-TTS terminó con código ${codigo}.${pista}\n${colaErrores.trim()}`)
+          new Error(`Python ${motorNombre} terminó con código ${codigo}.${pista}\n${colaErrores.trim()}`)
         );
         return;
       }
@@ -503,6 +655,8 @@ async function procesarBeatsSegmentados({
   beatsPreparados,
   carpetaCache,
   configuracionVoz,
+  proveedorVoz,
+  opcionalesLote,
   rutaReferencia,
   textoReferencia,
   idioma,
@@ -561,9 +715,24 @@ async function procesarBeatsSegmentados({
       if (pendientes.length > 0) {
         hizoQwen = true;
         const rutaLoteTmp = path.join(carpetaTmp, 'lote_segmentos.json');
-        const lote = { modelo, referenciaWav: rutaReferencia, textoReferencia, idioma, tareas: pendientes };
+        const lote = {
+          modelo,
+          ...(proveedorVoz?.requiereReferencia !== false
+            ? { referenciaWav: rutaReferencia, textoReferencia }
+            : {}),
+          idioma,
+          ...opcionalesLote,
+          tareas: pendientes,
+        };
         fs.writeFileSync(rutaLoteTmp, `${JSON.stringify(lote, null, 2)}\n`, 'utf8');
-        await invocarPython({ python, rutaLote: rutaLoteTmp, salida, alProgresar: () => {} });
+        await invocarPython({
+          python,
+          rutaWorker: proveedorVoz?.rutaScript,
+          motorNombre: proveedorVoz?.nombre,
+          rutaLote: rutaLoteTmp,
+          salida,
+          alProgresar: () => {},
+        });
         for (const p of pendientes) {
           try {
             fs.writeFileSync(`${p.salidaWav}.hash`, p.hash);
@@ -718,7 +887,7 @@ async function mezclarAudio({
   const argumentos = [
     '-y',
     ...entradas,
-    '-filter_complex_script',
+    '-/filter_complex',
     rutaFiltro,
     '-map',
     '[mezcla]',
@@ -832,11 +1001,19 @@ export async function generarAudio(opciones = {}) {
   const {
     proyecto: proyectoRaw,
     forzar,
+    forzarBeats = [],
+    desfaseSemilla = 0,
+    motor = null,
     python,
     sfx: modoSfx,
     json: modoJson,
     jsonProgreso,
   } = args;
+  const setForzarBeats = new Set(
+    (Array.isArray(forzarBeats) ? forzarBeats : String(forzarBeats || '').split(','))
+      .map((s) => String(s || '').trim())
+      .filter(Boolean)
+  );
   const salida = crearSalida(modoJson, jsonProgreso);
   const progreso = crearEmisorProgreso(jsonProgreso);
   const inicioProceso = Date.now();
@@ -881,11 +1058,16 @@ export async function generarAudio(opciones = {}) {
   const beatsGuion = Array.isArray(guion.beats) ? guion.beats : [];
   if (beatsGuion.length === 0) throw new Error('guion.json no contiene beats[]');
 
+  const proveedorVoz = resolverMotorVoz(voz, motor);
   const fps = numero(proyectoDatos.fps, 30) > 0 ? numero(proyectoDatos.fps, 30) : 30;
-  const modelo = voz.modelo || MODELO_DEFECTO;
+  const modelo =
+    voz.modelo || (proveedorVoz.id === 'kokoro' ? 'kokoro-v1.0.onnx' : MODELO_DEFECTO);
   const idioma = traducirIdioma(voz.idioma || 'es');
-  const rutaReferencia = rutaDesdeRaiz(voz.referenciaWav || 'libreria/audio/voces/narrador_principal.wav');
-  const textoReferencia = resolverTextoReferencia(voz, salida);
+  const rutaReferencia = proveedorVoz.requiereReferencia
+    ? rutaDesdeRaiz(voz.referenciaWav || 'libreria/audio/voces/narrador_principal.wav')
+    : null;
+  const textoReferencia = proveedorVoz.requiereReferencia ? resolverTextoReferencia(voz, salida) : '';
+  const opcionalesLote = extraerOpcionalesLoteVoz(voz);
   const configuracionVoz = normalizarConfigVoz({
     voz,
     modelo,
@@ -894,12 +1076,17 @@ export async function generarAudio(opciones = {}) {
     textoReferencia,
   });
 
-  if (!rutaReferencia || !fs.existsSync(rutaReferencia)) {
+  if (proveedorVoz.requiereReferencia && (!rutaReferencia || !fs.existsSync(rutaReferencia))) {
     salida.warn(`[audio] Referencia de voz no encontrada: ${rutaReferencia || '(sin ruta)'}`);
   }
 
+  const etiquetaForzar = forzar
+    ? ' | --forzar'
+    : setForzarBeats.size > 0
+      ? ` | --forzar-beats=${[...setForzarBeats].join(',')}${desfaseSemilla ? ` (desfase=${desfaseSemilla})` : ''}`
+      : '';
   salida.log(
-    `[audio] Proyecto: ${proyecto} | Beats: ${beatsGuion.length} | fps: ${fps} | Modelo: ${modelo}${forzar ? ' | --forzar' : ''}`
+    `[audio] Proyecto: ${proyecto} | Beats: ${beatsGuion.length} | fps: ${fps} | Motor: ${proveedorVoz.id} | Modelo: ${modelo}${etiquetaForzar}`
   );
   salida.json({
     tipo: 'inicio',
@@ -941,13 +1128,44 @@ export async function generarAudio(opciones = {}) {
     const rutaWav = path.join(carpetaCache, `${id}.wav`);
     // Micro-segmentos opcionales: valida contra el catálogo cerrado y normaliza. `null` si no hay `segmentos`.
     const segmentosNorm = normalizarSegmentos(beat, actuacionesVocales);
+    const refBeat = resolverConfigVozBeat({
+      beat,
+      voz,
+      configuracionVoz,
+      catalogoAudio,
+      salida,
+    });
+    const configVozEfectiva = refBeat.configuracionVozBeat;
+    const semillaBeatExplicita =
+      beat.semilla !== undefined && beat.semilla !== null && beat.semilla !== ''
+        ? beat.semilla
+        : undefined;
     const hash = calcularHashBeat({
       texto,
-      configuracionVoz,
+      configuracionVoz: configVozEfectiva,
+      ...(semillaBeatExplicita !== undefined ? { semillaBeat: semillaBeatExplicita } : {}),
       // SFX no entra en el hash: se remezcla sin re-sintetizar.
       // Micro-segmentos + presets efectivos SÍ entran; `velocidadVoz` global NO re-sintetiza Qwen3-TTS.
       segmentos: segmentosParaHash(segmentosNorm),
     });
+    const forzadoBeat = forzar || setForzarBeats.has(id);
+    const semillaTarea = resolverSemillaTareaBeat({
+      beat,
+      id,
+      hashBase: hash,
+      forzadoBeat,
+      desfaseSemilla,
+    });
+    const maxTokensTarea =
+      beat.maxTokens !== undefined && beat.maxTokens !== null
+        ? beat.maxTokens
+        : voz.maxTokens !== undefined && voz.maxTokens !== null
+          ? voz.maxTokens
+          : undefined;
+    const extrasParamsTarea = {
+      ...(semillaTarea !== undefined ? { semilla: semillaTarea } : {}),
+      ...(maxTokensTarea !== undefined ? { maxTokens: maxTokensTarea } : {}),
+    };
 
     const resultado = {
       id,
@@ -960,6 +1178,9 @@ export async function generarAudio(opciones = {}) {
       duracionMinSeg: numero(beat.duracionMinSeg, 0),
       esSegmentado: Boolean(segmentosNorm),
       segmentos: segmentosNorm,
+      configVozEfectiva,
+      referenciaWavBeat: refBeat.referenciaWav,
+      textoReferenciaBeat: refBeat.textoReferencia,
     };
 
     if (!texto) {
@@ -974,10 +1195,10 @@ export async function generarAudio(opciones = {}) {
 
     const entradaPrevia = manifiestoHashesPrevio?.beats?.[id] || null;
     const hashAnterior = typeof entradaPrevia?.hash === 'string' ? entradaPrevia.hash : null;
-    let reusable = !forzar && hashAnterior === hash && fs.existsSync(rutaWav);
+    let reusable = !forzadoBeat && hashAnterior === hash && fs.existsSync(rutaWav);
 
     // Migración automática de caché heredada solo si NO está activa la síntesis frase por frase
-    if (!reusable && !forzar && !sintetizarPorFrase && tiemposPrevios && Array.isArray(tiemposPrevios.beats)) {
+    if (!reusable && !forzadoBeat && !sintetizarPorFrase && tiemposPrevios && Array.isArray(tiemposPrevios.beats)) {
       const mismoModelo = !tiemposPrevios.modelo || tiemposPrevios.modelo === modelo;
       const mismoIdioma = !tiemposPrevios.idioma || traducirIdioma(tiemposPrevios.idioma) === idioma;
       const beatPrevio = tiemposPrevios.beats.find((b) => b && b.id === id);
@@ -1015,14 +1236,22 @@ export async function generarAudio(opciones = {}) {
 
     resultado.archivoVoz = rutaWav;
     const frases = sintetizarPorFrase ? dividirEnFrases(texto) : [texto];
+    const extrasRefTarea =
+      refBeat.referenciaWav
+        ? { referenciaWav: refBeat.referenciaWav, textoReferencia: refBeat.textoReferencia || '' }
+        : {};
     if (sintetizarPorFrase && frases.length > 1) {
       const listaFrases = frases.map((frase, idxF) => {
-        const hashF = calcularHashBeat({ texto: frase, configuracionVoz });
+        const hashF = calcularHashBeat({
+          texto: frase,
+          configuracionVoz: configVozEfectiva,
+          ...(semillaBeatExplicita !== undefined ? { semillaBeat: semillaBeatExplicita } : {}),
+        });
         const wavF = path.join(carpetaFrases, `${id}__f${idxF}.wav`);
         const sidecarF = `${wavF}.hash`;
         let okF = false;
         try {
-          okF = !forzar && fs.existsSync(wavF) && fs.readFileSync(sidecarF, 'utf8').trim() === hashF;
+          okF = !forzadoBeat && fs.existsSync(wavF) && fs.readFileSync(sidecarF, 'utf8').trim() === hashF;
         } catch {
           okF = false;
         }
@@ -1035,6 +1264,8 @@ export async function generarAudio(opciones = {}) {
             idioma,
             salidaWav: wavF,
             sidecarHash: sidecarF,
+            ...extrasRefTarea,
+            ...extrasParamsTarea,
           });
         }
         return { wav: wavF, hash: hashF, reutilizada: okF };
@@ -1049,12 +1280,15 @@ export async function generarAudio(opciones = {}) {
       hash,
       idioma,
       salidaWav: rutaWav,
+      ...extrasRefTarea,
+      ...extrasParamsTarea,
     });
     return resultado;
   });
 
   // Beats con micro-segmentos también necesitan la referencia `narrador_principal` (síntesis por segmento).
   if (
+    proveedorVoz.requiereReferencia &&
     (tareasPendientes.length > 0 || beatsPreparados.some((b) => b.esSegmentado)) &&
     (!rutaReferencia || !fs.existsSync(rutaReferencia))
   ) {
@@ -1062,7 +1296,7 @@ export async function generarAudio(opciones = {}) {
   }
 
   if (tareasPendientes.length > 0) {
-    if (!rutaReferencia || !fs.existsSync(rutaReferencia)) {
+    if (proveedorVoz.requiereReferencia && (!rutaReferencia || !fs.existsSync(rutaReferencia))) {
       throw new Error(`No se puede generar voz sin la referencia: ${rutaReferencia || '(sin ruta)'}`);
     }
     const pythonEsRuta = path.isAbsolute(python) || python.includes('/') || python.includes('\\');
@@ -1079,14 +1313,14 @@ export async function generarAudio(opciones = {}) {
     const rutaLote = path.join(carpetaSalida, '.tmp_tts_lote.json');
     const lote = {
       modelo,
-      referenciaWav: rutaReferencia,
-      textoReferencia,
+      ...(proveedorVoz.requiereReferencia ? { referenciaWav: rutaReferencia, textoReferencia } : {}),
       idioma,
+      ...opcionalesLote,
       tareas: tareasPendientes,
     };
     fs.writeFileSync(rutaLote, `${JSON.stringify(lote, null, 2)}\n`, 'utf8');
     salida.log(
-      `[audio] Generando ${tareasPendientes.length} voces con ${python} en GPU.`
+      `[audio] Generando ${tareasPendientes.length} voces con ${proveedorVoz.nombre} (${python}).`
     );
 
     const hashesProgresivos = {
@@ -1117,6 +1351,8 @@ export async function generarAudio(opciones = {}) {
     try {
       await invocarPython({
         python,
+        rutaWorker: proveedorVoz.rutaScript,
+        motorNombre: proveedorVoz.nombre,
         rutaLote,
         salida,
         alProgresar: (id, origen) => {
@@ -1209,6 +1445,8 @@ export async function generarAudio(opciones = {}) {
     beatsPreparados,
     carpetaCache,
     configuracionVoz,
+    proveedorVoz,
+    opcionalesLote,
     rutaReferencia,
     textoReferencia,
     idioma,

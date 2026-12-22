@@ -1,0 +1,384 @@
+{
+  "perfil": "stupy_doo",
+  "estilo": "3d_procedural",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "Broma en la transferencia",
+      "texto": "Una broma en tu transferencia puede bloquear tu cuenta hoy mismo. El filtro automático del banco no tiene sentido del humor.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "whoosh_entrada",
+          "offsetSeg": 0.15,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "click_ui",
+          "offsetSeg": 2.8,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "alerta_ping",
+          "offsetSeg": 3.35,
+          "volumenDb": -7
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "La escena de siempre",
+      "texto": "Le pagas una cena a un amigo y escribes un chiste tonto. Te ríes dos segundos y pulsas enviar sin pensar en nada.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "offsetSeg": 0.55,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "vidrio_toque",
+          "offsetSeg": 3.65,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "vuelo_whoosh_fintech",
+          "offsetSeg": 5.2,
+          "volumenDb": -9
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "El escáner invisible",
+      "texto": "Los bancos revisan millones de pagos diarios con programas automáticos de seguridad. Esos sistemas leen cada palabra que escribes en el concepto.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "tecla_maquina",
+          "offsetSeg": 0.4,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "whoosh_corto",
+          "offsetSeg": 4.55,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "holograma_impacto",
+          "offsetSeg": 6,
+          "volumenDb": -9
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "Palabras que disparan alerta",
+      "texto": "Palabras como drogas armas soborno secuestro o lavado disparan alertas al instante. También caen chistes con nombres de carteles o delitos falsos.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "glitch_error",
+          "offsetSeg": 0.6,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "offsetSeg": 2,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "alerta_ping",
+          "offsetSeg": 4.6,
+          "volumenDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "El doble golpe inmediato",
+      "texto": "Entonces el sistema congela el envío antes de que nadie revise nada. Pero casi nadie sabe que también bloquean el resto de tu dinero.",
+      "pausaPreSeg": 0.25,
+      "pausaPostSeg": 0.65,
+      "sfx": [
+        {
+          "nombre": "hielo_crujir",
+          "offsetSeg": 1.35,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "puerta_boveda",
+          "offsetSeg": 4.95,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "tachon_marcador",
+          "offsetSeg": 6.2,
+          "volumenDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "Prueba de cinco segundos",
+      "texto": "Haz la prueba hoy en tu celular y revisa tus pagos viejos. Casi seguro tienes algún amigo que manda conceptos absurdos.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "vidrio_notificacion",
+          "offsetSeg": 0.35,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "pagina_voltea",
+          "offsetSeg": 3.95,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "pop_titulo",
+          "offsetSeg": 4.5,
+          "volumenDb": -10
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "Decir que era chiste no sirve",
+      "texto": "El problema empeora cuando llamas al banco y explicas que era broma. El agente telefónico no tiene permiso para levantar ese bloqueo.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "telefono_vibra",
+          "offsetSeg": 0.3,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "whoosh_corto",
+          "offsetSeg": 3.75,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "sello_goma",
+          "offsetSeg": 4.8,
+          "volumenDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "Quién revisa tu caso",
+      "texto": "Tu transferencia pasa a un equipo interno que investiga movimientos sospechosos reales. Casi nadie conoce esa fila gigante que no resuelve en minutos.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "barrido_papel",
+          "offsetSeg": 0.5,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "pagina_voltea",
+          "offsetSeg": 2.6,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "impacto_suave",
+          "offsetSeg": 5.1,
+          "volumenDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "Días o semanas y facturas",
+      "texto": "Entonces recuperar tu saldo puede tardar varios días o semanas enteras. Te pedirán facturas recibos y pruebas claras del origen de ese dinero.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "tictac_reloj",
+          "offsetSeg": 0.4,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "odometro_rodar",
+          "offsetSeg": 2.2,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "barrido_papel",
+          "offsetSeg": 4.8,
+          "volumenDb": -10
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "El efecto dominó diario",
+      "texto": "Tus pagos automáticos y tus tarjetas pueden rebotar durante toda esa revisión. Un chiste de veinte dólares te complica renta servicios y comida.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "glitch_error",
+          "offsetSeg": 1.45,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "tachon_marcador",
+          "offsetSeg": 2.1,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "latido_grave",
+          "offsetSeg": 5.05,
+          "volumenDb": -9
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "El segundo afectado",
+      "texto": "El golpe también alcanza a quien recibe el dinero. Casi nadie sabe que la cuenta de tu amigo puede quedar marcada.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "vidrio_notificacion",
+          "offsetSeg": 0.95,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "alerta_ping",
+          "offsetSeg": 1.3,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "impacto_suave",
+          "offsetSeg": 3.6,
+          "volumenDb": -9
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "Símbolos raros y vacío",
+      "texto": "Muchos evitan las bromas y ponen símbolos raros o letras al azar. Eso tampoco te ayuda si después necesitas demostrar qué pagaste realmente.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "tecla_maquina",
+          "offsetSeg": 0.5,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "tachon_marcador",
+          "offsetSeg": 2.2,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "pluma_firma",
+          "offsetSeg": 5.8,
+          "volumenDb": -10
+        }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "Qué escribir siempre",
+      "texto": "Escribe siempre conceptos claros como cena renta préstamo o pago de deuda. Si compras algo pon el producto exacto como ropa o reparación.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "llave_abrir",
+          "offsetSeg": 0.3,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "vidrio_toque",
+          "offsetSeg": 4.1,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "offsetSeg": 5.2,
+          "volumenDb": -10
+        }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "Si ya te bloquearon",
+      "texto": "Guarda de inmediato el chat donde acordaron ese pago si queda retenido. Entrega tu comprobante al banco y explica el motivo real sin rodeos.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "click_ui",
+          "offsetSeg": 0.6,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "sello_llenado",
+          "offsetSeg": 5.8,
+          "volumenDb": -9
+        }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "Cierre práctico y compartible",
+      "texto": "Escribir un buen concepto te toma dos segundos antes de enviar. Mándaselo a ese amigo que siempre pone tonterías cuando te transfiere dinero.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "cierre_feliz",
+          "offsetSeg": 0.3,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "confeti_pop",
+          "offsetSeg": 4.2,
+          "volumenDb": -9
+        }
+      ]
+    }
+  ]
+}

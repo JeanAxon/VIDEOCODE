@@ -1,0 +1,260 @@
+{
+  "perfil": "corto_dinamico",
+  "estilo": "papel2d",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "El mito del cargador",
+      "texto": "Desconectas el cargador cada noche para ahorrar luz, pero casi no mueve tu recibo. El verdadero culpable está en tu cocina.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 4.44,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        },
+        {
+          "nombre": "sello_goma",
+          "enSeg": 6.96,
+          "volumenDb": -7,
+          "clase": "impacto",
+          "origenElemento": "sello"
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "Cuánto gasta de verdad",
+      "texto": "Un cargador enchufado sin celular consume menos de medio vatio. Al final del año completo eso suma apenas unos cuantos centavos.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "tachon_marcador",
+          "enSeg": 2.34,
+          "volumenDb": -7,
+          "clase": "impacto",
+          "origenElemento": "tachon_x"
+        },
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 3.14,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "Lo mismo pasa con el router",
+      "texto": "¿Y apagar el router antes de dormir? Suena súper disciplinado, pero un módem normal gasta tan poco que apenas lo notas al mes.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "alerta_ping",
+          "enSeg": 6.36,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "umbral_alerta"
+        },
+        {
+          "nombre": "click_ui",
+          "enSeg": 7.38,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "El gigante silencioso",
+      "texto": "Entonces, ¿qué aparato sí te infla la factura sin hacer ruido? Tu refrigerador cuando la goma de la puerta ya no sella bien.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "click_ui",
+          "enSeg": 0.5,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "paso_1"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enSeg": 2.19,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "paso_2"
+        },
+        {
+          "nombre": "moneda_cae",
+          "enSeg": 4.46,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "paso_3"
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enSeg": 6.86,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "El truco del billete",
+      "texto": "Cada vez que entra aire tibio por esa rendija, el motor arranca otra vez. Haz la prueba: cierra la puerta mordiendo un billete.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "impacto_suave",
+          "enSeg": 3,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        },
+        {
+          "nombre": "sello_goma",
+          "enSeg": 5.16,
+          "volumenDb": -7,
+          "clase": "impacto",
+          "origenElemento": "sello"
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "El hábito invisible",
+      "texto": "Si el billete sale fácil estás pagando frío que se escapa todo el día. Casi nadie sabe que una nevera de más de diez años pierde sellado aunque enfríe igual.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/pop_01",
+          "enSeg": 0.9,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "lado_a"
+        },
+        {
+          "nombre": "banco_cc0/pop_entrada_01",
+          "enSeg": 2.2,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "lado_b"
+        },
+        {
+          "nombre": "aire_ventilacion",
+          "enSeg": 2.86,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enSeg": 7.66,
+          "volumenDb": -7,
+          "clase": "impacto",
+          "origenElemento": "balanza_contraste"
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "Dos ajustes de un minuto",
+      "texto": "Limpia esa goma con agua tibia y deja cinco centímetros detrás del refrigerador para que respire. Solo eso baja el esfuerzo del motor.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/ui_confirmar_01",
+          "enSeg": 2.9,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        },
+        {
+          "nombre": "llave_abrir",
+          "enSeg": 5.08,
+          "volumenDb": -7,
+          "clase": "ui",
+          "origenElemento": "candado_accion"
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "Comparte este ahorro",
+      "texto": "Deja de pelearte con el cargador cada noche y revisa esa puerta hoy. Mándale esto a tu familia antes del próximo recibo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/pop_01",
+          "enSeg": 0.9,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "punto_1"
+        },
+        {
+          "nombre": "banco_cc0/pop_01",
+          "enSeg": 2.3,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "punto_2"
+        },
+        {
+          "nombre": "banco_cc0/pop_01",
+          "enSeg": 3.7,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "origenElemento": "punto_3"
+        },
+        {
+          "nombre": "banco_cc0/remate_exito_01",
+          "enSeg": 5.04,
+          "volumenDb": -7,
+          "clase": "bomba",
+          "origenElemento": "bomba"
+        }
+      ]
+    }
+  ]
+}

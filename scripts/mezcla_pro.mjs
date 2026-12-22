@@ -1,7 +1,8 @@
 // Mezclador profesional genérico Float32 48 kHz estéreo para cualquier proyecto de VIDEOCODE.
 // Cadena de voz (EQ + de-esser + compresor + loudnorm lineal -16 LUFS) + música con ducking calculado +
 // buses SFX con variación determinista, paneo, cola Schroeder y masterización -14 LUFS / <= -1.5 dBTP.
-// Uso: node scripts/mezcla_pro.mjs --proyecto=<id> [--publicar]
+// Uso: node scripts/mezcla_pro.mjs --proyecto=<id> [--publicar] [--movimiento-reducido]
+//   --movimiento-reducido: variante accesible -> mezcla_pro_movimiento_reducido.wav con SFX a -6 dB (50 %).
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -111,7 +112,7 @@ function escribirWav(ruta, L, R) {
   fs.writeFileSync(ruta, buf);
 }
 
-export async function mezclarPro({ proyecto, publicar = false, forzar = false }) {
+export async function mezclarPro({ proyecto, publicar = false, forzar = false, movimientoReducido = false }) {
   if (!proyecto) throw new Error('Indica --proyecto=<id>');
   if (publicar) {
     await verificarCompuertasPublicacion({
@@ -124,6 +125,15 @@ export async function mezclarPro({ proyecto, publicar = false, forzar = false })
   const rutas = resolverRutasProyecto(proyecto, RAIZ_REPO);
   const tiempos = JSON.parse(fs.readFileSync(path.join(rutas.carpetaSalida, 'audio_tiempos.json'), 'utf8'));
   const guion = JSON.parse(fs.readFileSync(path.join(rutas.carpetaProyecto, 'guion.json'), 'utf8'));
+  let proyectoJson = {};
+  try {
+    proyectoJson = JSON.parse(fs.readFileSync(rutas.archivoProyectoJson, 'utf8'));
+  } catch {
+    proyectoJson = {};
+  }
+  const proyectoReducido = proyectoJson?.movimientoReducido === true;
+  const aplicarReduccion = Boolean(movimientoReducido) || proyectoReducido;
+  const factorSfxReducido = aplicarReduccion ? 0.5 : 1;
   const mapaGuion = new Map((guion.beats || []).map((b) => [b.id, b]));
   const dirSfxLocal = path.join(rutas.carpetaProyecto, 'audio', 'sfx');
 
@@ -137,13 +147,27 @@ export async function mezclarPro({ proyecto, publicar = false, forzar = false })
 
   console.log(`[mezcla_pro] Procesando voz de "${proyecto}" (${tiempos.beats.length} beats)...`);
   const intervalosVoz = [];
-  for (const b of tiempos.beats || []) {
-    if (!b.archivoVoz) continue;
+  const totalBeatsVoz = Math.max(1, (tiempos.beats || []).length);
+  (tiempos.beats || []).forEach((b, idxBeat) => {
+    if (!b.archivoVoz) return;
     const voz = procesarVozBeat(path.join(RAIZ_REPO, b.archivoVoz));
+    // Curva dinámica editorial por arco narrativo (evita ladrillo plano LRA < 3 LU sin perder claridad)
+    const frac = totalBeatsVoz > 1 ? idxBeat / (totalBeatsVoz - 1) : 0;
+    let arcoDb = 0;
+    if (frac <= 0.12) arcoDb = 1.4;           // Gancho firme
+    else if (frac <= 0.38) arcoDb = -2.0;     // Explicación íntima
+    else if (frac <= 0.56) arcoDb = 1.5;      // Debate / revelación central
+    else if (frac <= 0.74) arcoDb = -1.8;     // Respiración / contraste
+    else if (frac <= 0.88) arcoDb = 1.6;      // Clímax / giro #2
+    else arcoDb = -0.6;                       // Cierre cálido
+    const gArco = dbAGanancia(arcoDb);
     const i0 = Math.round((b.inicioSeg + (b.pausaPreSeg ?? 0.08)) * SR);
-    for (let i = 0; i < voz.n && i0 + i < totalMuestras; i += 1) { busVozL[i0 + i] += voz.L[i]; busVozR[i0 + i] += voz.R[i]; }
+    for (let i = 0; i < voz.n && i0 + i < totalMuestras; i += 1) {
+      busVozL[i0 + i] += voz.L[i] * gArco;
+      busVozR[i0 + i] += voz.R[i] * gArco;
+    }
     intervalosVoz.push({ ini: b.inicioSeg + (b.pausaPreSeg ?? 0.08), fin: b.inicioSeg + (b.pausaPreSeg ?? 0.08) + (b.duracionVozSeg ?? b.duracionSeg - 0.4) });
-  }
+  });
 
   // Música con loop crossfade + ducking calculado
   if (tiempos.musica?.archivo) {
@@ -229,6 +253,7 @@ export async function mezclarPro({ proyecto, publicar = false, forzar = false })
     cache.set(n, a); return a;
   };
 
+  const factorGananciaSfx = factorSfxReducido;
   let idxGlobalSfx = 0;
   for (const b of tiempos.beats || []) {
     const gb = mapaGuion.get(b.id);
@@ -263,7 +288,7 @@ export async function mezclarPro({ proyecto, publicar = false, forzar = false })
       const tAbs = b.inicioSeg + (typeof s.enSeg === 'number' ? s.enSeg : (s.enProgreso ?? 0) * b.duracionSeg);
       const enVoz = intervalosVoz.some((iv) => tAbs >= iv.ini && tAbs <= iv.fin);
       const duckDb = (clase === 'ui' || clase === 'letra' || clase === 'movimiento') && enVoz ? -4.5 : esImp && enVoz ? -1.5 : 0;
-      const gain = dbAGanancia((s.volumenDb ?? -8) + (s.gananciaDb ?? 0) + (hash01(idxGlobalSfx * 13 + 7) - 0.5) * 2.2 + duckDb - 4.2);
+      const gain = dbAGanancia((s.volumenDb ?? -8) + (s.gananciaDb ?? 0) + (hash01(idxGlobalSfx * 13 + 7) - 0.5) * 2.2 + duckDb - 4.2) * factorGananciaSfx;
       const i0 = Math.max(0, Math.round((tAbs + ((hash01(idxGlobalSfx * 29 + 3) - 0.5) * 14) / 1000) * SR));
       const [dL, dR] = esImp ? [busImpL, busImpR] : esMov ? [busMovL, busMovR] : [busUiL, busUiR];
 
@@ -300,7 +325,10 @@ export async function mezclarPro({ proyecto, publicar = false, forzar = false })
   }
 
   const rutaCruda = path.join(rutas.carpetaSalida, '_mezcla_cruda_tmp.wav');
-  const rutaPro = path.join(rutas.carpetaSalida, 'mezcla_pro.wav');
+  const rutaPro = path.join(
+    rutas.carpetaSalida,
+    aplicarReduccion ? 'mezcla_pro_movimiento_reducido.wav' : 'mezcla_pro.wav'
+  );
   escribirWav(rutaCruda, mastL, mastR);
   const errM1 = ejecutarFfmpeg(['-i', rutaCruda, '-af', 'loudnorm=I=-14.2:TP=-1.8:LRA=7:print_format=json', '-f', 'null', '-']);
   const mm = errM1.match(/\{[\s\S]*"input_i"[\s\S]*?\}/);
@@ -322,25 +350,29 @@ export async function mezclarPro({ proyecto, publicar = false, forzar = false })
   const sha256 = crypto.createHash('sha256').update(fs.readFileSync(rutaPro)).digest('hex');
 
   if (publicar) {
-    const dest = path.join(rutas.carpetaSalida, 'mezcla.wav');
-    const resp = path.join(rutas.carpetaSalida, 'mezcla_base.wav');
+    const dest = path.join(rutas.carpetaSalida, aplicarReduccion ? 'mezcla_movimiento_reducido.wav' : 'mezcla.wav');
+    const resp = path.join(rutas.carpetaSalida, aplicarReduccion ? 'mezcla_base_movimiento_reducido.wav' : 'mezcla_base.wav');
     if (fs.existsSync(dest) && !fs.existsSync(resp)) fs.copyFileSync(dest, resp);
     fs.copyFileSync(rutaPro, dest);
   }
   sincronizarEstadoPlanSilencioso(proyecto);
-  console.log(`[mezcla_pro] Listo (${proyecto}):`, JSON.stringify({ ...med, publicado: publicar, sha256: sha256.slice(0, 16) }));
-  return { rutaPro, med, sha256 };
+  console.log(
+    `[mezcla_pro] Listo (${proyecto}${aplicarReduccion ? ' · movimiento reducido' : ''}):`,
+    JSON.stringify({ ...med, publicado: publicar, sfxFactor: factorSfxReducido, sha256: sha256.slice(0, 16) })
+  );
+  return { rutaPro, med, sha256, movimientoReducido: aplicarReduccion, sfxFactor: factorSfxReducido };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) {
-  let proyecto = null, publicar = false, forzar = false;
+  let proyecto = null, publicar = false, forzar = false, movimientoReducido = false;
   for (const a of process.argv.slice(2)) {
     if (a.startsWith('--proyecto=')) proyecto = a.slice('--proyecto='.length).trim();
     if (a === '--publicar') publicar = true;
     if (a === '--forzar') forzar = true;
+    if (a === '--movimiento-reducido') movimientoReducido = true;
   }
   try {
-    await mezclarPro({ proyecto, publicar, forzar });
+    await mezclarPro({ proyecto, publicar, forzar, movimientoReducido });
   } catch (err) {
     console.error(err.message);
     process.exit(1);

@@ -20,9 +20,15 @@ import {
   normalizarNombrePerfil,
   estimarDuracionGuion,
   auditarSfxGuion,
+  esProyectoLegado,
 } from './limites_duros.mjs';
 import { cargarActuaciones, validarSegmentosBeat } from './actuaciones.mjs';
 import { auditarLintBeats } from './lint_beats.mjs';
+import { detectarModoDeclarativo, leerEscenasProyecto } from './nucleo_proyectos.mjs';
+import { validarEscenasJson } from './esquema_escenas.mjs';
+import { TEMAS } from '../motor/temas.js';
+import { POSTPROCESO_PRESETS } from '../motor/postProceso.js';
+import { PROVEEDORES_VOZ } from './proveedores_voz/registro.mjs';
 
 const ejecutarProceso = promisify(execFile);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -461,9 +467,12 @@ function alcanceArchivos(proyecto) {
   const proyectos = path.join(RAIZ, 'proyectos');
   if (fs.existsSync(proyectos)) {
     const dirigidos = proyecto ? [proyecto] : null;
+    const limitesLegado = cargarLimitesDuros();
     for (const entrada of fs.readdirSync(proyectos, { withFileTypes: true })) {
       if (!entrada.isDirectory() || CARPETAS_IGNORADAS.has(entrada.name)) continue;
       if (dirigidos && !dirigidos.includes(entrada.name)) continue;
+      // En la revisión global no se evalúan proyectos legados existentes: las reglas nuevas son para videos nuevos.
+      if (!dirigidos && esProyectoLegado(entrada.name, limitesLegado)) continue;
       const base = path.join(proyectos, entrada.name);
       archivos.push(...listarArchivos(base, EXTENSIONES_JS));
       if (entrada.name === '_pruebas' && !dirigidos) {
@@ -542,6 +551,7 @@ export function revisarGuionProyecto(proyecto) {
     guion,
     proyectoJson,
     limites: limitesBase,
+    proyectoId: proyecto,
   });
   const relGuion = rutaRelativa(rutaGuion);
 
@@ -554,15 +564,65 @@ export function revisarGuionProyecto(proyecto) {
     }
   }
 
+  // Validación de motor de voz opcional (`voz.motor`) contra `PROVEEDORES_VOZ`.
+  if (guion?.voz?.motor !== undefined && guion.voz.motor !== null) {
+    const motorClave = String(guion.voz.motor).trim().toLowerCase();
+    if (!PROVEEDORES_VOZ[motorClave]) {
+      fallos.push({
+        regla: 'guion_motor_voz_invalido',
+        archivo: relGuion,
+        error: `voz.motor="${guion.voz.motor}" no existe. Motores válidos: ${Object.keys(PROVEEDORES_VOZ).join(', ')}.`,
+      });
+    }
+  }
+
+  // Validación opcional de `voz.referenciasEmocion` y `beats[].emocion` (0 avisos si no se usan).
+  const mapaEmociones =
+    guion?.voz?.referenciasEmocion && typeof guion.voz.referenciasEmocion === 'object'
+      ? guion.voz.referenciasEmocion
+      : null;
+  if (mapaEmociones) {
+    for (const [emocion, ref] of Object.entries(mapaEmociones)) {
+      const limpio = String(ref || '').trim();
+      const rutaWav = !limpio
+        ? null
+        : !limpio.includes('/') && !limpio.includes('\\')
+          ? path.join(RAIZ, 'libreria', 'audio', 'voces', limpio.toLowerCase().endsWith('.wav') ? limpio : `${limpio}.wav`)
+          : path.isAbsolute(limpio)
+            ? limpio
+            : path.join(RAIZ, limpio);
+      if (!rutaWav || !fs.existsSync(rutaWav)) {
+        fallos.push({
+          regla: 'guion_referencia_emocion_faltante',
+          archivo: relGuion,
+          error: `voz.referenciasEmocion["${emocion}"] apunta a un WAV inexistente: "${limpio}" (${rutaWav ? rutaRelativa(rutaWav) : 'vacío'}).`,
+        });
+      }
+    }
+  }
+  for (const beat of Array.isArray(guion.beats) ? guion.beats : []) {
+    if (beat?.emocion !== undefined && beat.emocion !== null && String(beat.emocion).trim() !== '') {
+      const em = String(beat.emocion).trim();
+      if (!mapaEmociones || !Object.prototype.hasOwnProperty.call(mapaEmociones, em)) {
+        const disponibles = mapaEmociones ? Object.keys(mapaEmociones).join(', ') : '(ninguna declarada)';
+        fallos.push({
+          regla: 'guion_beat_emocion_invalida',
+          archivo: relGuion,
+          error: `Beat ${beat.id || '?'} declara emocion="${em}" que no existe en voz.referenciasEmocion. Disponibles: ${disponibles}.`,
+        });
+      }
+    }
+  }
+
   if (proyecto.startsWith('_pruebas')) return fallos;
 
   // 1) velocidadVoz
   const vel = guion?.voz?.velocidadVoz;
   if (vel !== undefined && vel !== null) {
     const vNum = Number(vel);
-    const vMin = limites?.voz?.velocidadMin ?? 0.98;
-    const vMax = limites?.voz?.velocidadMax ?? 1.12;
-    const vObjetivo = limites?.voz?.velocidadObjetivo ?? 1.1;
+    const vMin = limites?.voz?.velocidadMin ?? 1.0;
+    const vMax = limites?.voz?.velocidadMax ?? 1.06;
+    const vObjetivo = limites?.voz?.velocidadObjetivo ?? 1.0;
     if (!Number.isFinite(vNum) || vNum < vMin || vNum > vMax) {
       fallos.push({
         regla: 'guion_velocidad_voz',
@@ -570,7 +630,7 @@ export function revisarGuionProyecto(proyecto) {
         error:
           `velocidadVoz=${vel} fuera de rango permitido [${vMin}..${vMax}]. ` +
           `Omite velocidadVoz o usa el objetivo ${vObjetivo} (fuente: reglas/limites_duros.json voz.velocidadObjetivo). ` +
-          `Ajusta texto/pausas para que ritmo_wpm caiga en ${limites?.voz?.wpmMin ?? 175}–${limites?.voz?.wpmMax ?? 208}.`,
+          `Ajusta texto/pausas para que ritmo_wpm caiga en ${limites?.voz?.wpmMin ?? 150}–${limites?.voz?.wpmMax ?? 180}.`,
       });
     }
   }
@@ -684,8 +744,8 @@ export function revisarGuionProyecto(proyecto) {
   const palLim = limites?.palabras_totales || {};
   const durLim = limites?.duracion_total || {};
   if (palLim.exigir === true) {
-    const pMin = Number(palLim.min ?? 400);
-    const pMax = Number(palLim.max ?? 600);
+    const pMin = Number(palLim.min ?? 200);
+    const pMax = Number(palLim.max ?? 360);
     if (est.palabras < pMin || est.palabras > pMax) {
       fallos.push({
         regla: 'guion_palabras_fuera_rango',
@@ -695,8 +755,8 @@ export function revisarGuionProyecto(proyecto) {
     }
   }
   if (durLim.exigir === true) {
-    const dMin = Number(durLim.min ?? 125);
-    const dMax = Number(durLim.max ?? 195);
+    const dMin = Number(durLim.min ?? 90);
+    const dMax = Number(durLim.max ?? 130);
     if (est.duracionProyectadaSeg < dMin || est.duracionProyectadaSeg > dMax) {
       fallos.push({
         regla: 'guion_duracion_proyectada',
@@ -781,6 +841,40 @@ export function revisarGuionProyecto(proyecto) {
     }
   }
 
+  // 8) Modo Fábrica declarativo (`escenas.json`): validar esquema y puente en `proyecto.js`
+  if (detectarModoDeclarativo(dirProyecto)) {
+    const rutaEscenas = path.join(dirProyecto, 'escenas.json');
+    const relEscenas = rutaRelativa(rutaEscenas);
+    const escenas = leerEscenasProyecto(dirProyecto);
+    if (!escenas) {
+      fallos.push({
+        regla: 'escenas_json_invalido',
+        archivo: relEscenas,
+        error: 'escenas.json no es un JSON válido.',
+      });
+    } else {
+      const resEsq = validarEscenasJson(escenas, { guionJson: guion });
+      for (const e of resEsq.errores) {
+        fallos.push({
+          regla: e.regla,
+          archivo: relEscenas,
+          error: `${e.beat ? `[${e.beat}] ` : ''}${e.mensaje}`,
+        });
+      }
+    }
+    const rutaProyJs = path.join(dirProyecto, 'proyecto.js');
+    if (fs.existsSync(rutaProyJs)) {
+      const txtProy = fs.readFileSync(rutaProyJs, 'utf8');
+      if (!/construirBeatsDeclarativos|escenas\.json/.test(txtProy)) {
+        fallos.push({
+          regla: 'proyecto_js_sin_fabrica',
+          archivo: rutaRelativa(rutaProyJs),
+          error: 'Proyecto declarativo con escenas.json pero proyecto.js no importa construirBeatsDeclarativos ni escenas.json.',
+        });
+      }
+    }
+  }
+
   return fallos;
 }
 
@@ -795,7 +889,7 @@ export function revisarAvisosGuionProyecto(proyecto) {
   if (!guion) return avisos;
   const proyectoJson = leerJsonOpcional(path.join(dirProyecto, 'proyecto.json'));
   const limitesBase = cargarLimitesDuros();
-  const { nombrePerfil, perfil } = resolverPerfilProyecto({ guion, proyectoJson, limites: limitesBase });
+  const { nombrePerfil, perfil } = resolverPerfilProyecto({ guion, proyectoJson, limites: limitesBase, proyectoId: proyecto });
   const aud = auditarSfxGuion({ guion, perfil, dirProyecto });
 
   if (aud.repetidos.length > 0) {
@@ -825,6 +919,126 @@ export function revisarAvisosGuionProyecto(proyecto) {
 }
 
 /**
+ * Valida las claves opcionales `tema` y `postproceso` de un `proyecto.json`
+ * (raíz y elementos de `beats[]`) contra `TEMAS` y `POSTPROCESO_PRESETS`.
+ * Si no existen esas claves, devuelve arreglo vacío sin avisos.
+ */
+export function validarEstilosProyectoJson(proyectoJson, relArchivo = 'proyecto.json') {
+  const fallos = [];
+  if (!proyectoJson || typeof proyectoJson !== 'object') return fallos;
+
+  const temasValidos = Object.keys(TEMAS);
+  const presetsValidos = Object.keys(POSTPROCESO_PRESETS);
+
+  const validarTema = (valor, ubicacion) => {
+    if (valor === undefined || valor === null) return;
+    if (typeof valor === 'string') {
+      const clave = valor.trim();
+      if (!TEMAS[clave]) {
+        fallos.push({
+          regla: 'proyecto_tema_invalido',
+          archivo: relArchivo,
+          error: `${ubicacion}: tema "${valor}" no existe. Válidos: ${temasValidos.join(', ')}.`,
+        });
+      }
+      return;
+    }
+    if (typeof valor === 'object' && !Array.isArray(valor)) {
+      const ref = valor.base ?? valor.id;
+      if (ref !== undefined && ref !== null && !TEMAS[String(ref).trim()]) {
+        fallos.push({
+          regla: 'proyecto_tema_invalido',
+          archivo: relArchivo,
+          error: `${ubicacion}: tema.base/id "${ref}" no existe. Válidos: ${temasValidos.join(', ')}.`,
+        });
+      }
+      return;
+    }
+    fallos.push({
+      regla: 'proyecto_tema_invalido',
+      archivo: relArchivo,
+      error: `${ubicacion}: tema debe ser string o objeto ({ base, paleta, ... }). Válidos: ${temasValidos.join(', ')}.`,
+    });
+  };
+
+  const validarPostProceso = (valor, ubicacion) => {
+    if (valor === undefined || valor === null) return;
+    if (typeof valor === 'string') {
+      const clave = valor.trim();
+      if (!POSTPROCESO_PRESETS[clave]) {
+        fallos.push({
+          regla: 'proyecto_postproceso_invalido',
+          archivo: relArchivo,
+          error: `${ubicacion}: postproceso "${valor}" no existe. Válidos: ${presetsValidos.join(', ')}.`,
+        });
+      }
+      return;
+    }
+    if (typeof valor === 'object' && !Array.isArray(valor)) {
+      const ref = valor.preset ?? valor.id;
+      if (ref !== undefined && ref !== null && !POSTPROCESO_PRESETS[String(ref).trim()]) {
+        fallos.push({
+          regla: 'proyecto_postproceso_invalido',
+          archivo: relArchivo,
+          error: `${ubicacion}: postproceso.preset "${ref}" no existe. Válidos: ${presetsValidos.join(', ')}.`,
+        });
+      }
+      if (valor.alcance !== undefined && !['escena', 'todo', 'canvas3d'].includes(valor.alcance)) {
+        fallos.push({
+          regla: 'proyecto_postproceso_invalido',
+          archivo: relArchivo,
+          error: `${ubicacion}: postproceso.alcance "${valor.alcance}" inválido. Válidos: escena, todo, canvas3d.`,
+        });
+      }
+      return;
+    }
+    fallos.push({
+      regla: 'proyecto_postproceso_invalido',
+      archivo: relArchivo,
+      error: `${ubicacion}: postproceso debe ser string o objeto ({ preset, intensidad, alcance }). Válidos: ${presetsValidos.join(', ')}.`,
+    });
+  };
+
+  validarTema(proyectoJson.tema, 'raíz');
+  validarPostProceso(proyectoJson.postproceso, 'raíz');
+
+  if (Array.isArray(proyectoJson.beats)) {
+    proyectoJson.beats.forEach((beat, idx) => {
+      if (!beat || typeof beat !== 'object') return;
+      const etiqueta = `beats[${beat.id || idx}]`;
+      validarTema(beat.tema, etiqueta);
+      validarPostProceso(beat.postproceso, etiqueta);
+    });
+  }
+
+  return fallos;
+}
+
+function revisarEstilosProyectos(proyecto = null) {
+  const fallos = [];
+  const rutas = [];
+  if (proyecto) {
+    const ruta = path.join(RAIZ, 'proyectos', proyecto, 'proyecto.json');
+    if (fs.existsSync(ruta)) rutas.push(ruta);
+  } else {
+    const dirProyectos = path.join(RAIZ, 'proyectos');
+    if (fs.existsSync(dirProyectos)) {
+      for (const entrada of fs.readdirSync(dirProyectos, { withFileTypes: true })) {
+        if (!entrada.isDirectory()) continue;
+        const ruta = path.join(dirProyectos, entrada.name, 'proyecto.json');
+        if (fs.existsSync(ruta)) rutas.push(ruta);
+      }
+    }
+  }
+  for (const ruta of rutas) {
+    const datos = leerJsonOpcional(ruta);
+    if (!datos) continue;
+    fallos.push(...validarEstilosProyectoJson(datos, rutaRelativa(ruta)));
+  }
+  return fallos;
+}
+
+/**
  * Ejecuta el pre-vuelo completo y devuelve un informe estructurado.
  */
 export async function ejecutarPreVuelo(opciones = {}) {
@@ -843,6 +1057,7 @@ export async function ejecutarPreVuelo(opciones = {}) {
   const sintaxis = await revisarSintaxis(archivos, { sinCache, concurrencia });
   const imports = soloSintaxis ? [] : revisarImports(archivos);
   const jsonInvalido = soloSintaxis ? [] : revisarJson();
+  const estilosFallos = soloSintaxis ? [] : revisarEstilosProyectos(proyecto);
   const guionFallos = !soloSintaxis && proyecto ? revisarGuionProyecto(proyecto) : [];
   const lintRes = !soloSintaxis && proyecto ? auditarLintBeats({ proyecto, silencioso: true }) : null;
   const lintFallos = lintRes ? lintRes.fallos : [];
@@ -863,6 +1078,7 @@ export async function ejecutarPreVuelo(opciones = {}) {
     sintaxis.fallos.length +
     imports.length +
     jsonInvalido.length +
+    estilosFallos.length +
     guionFallos.length +
     lintFallos.length;
   const informe = {
@@ -872,6 +1088,7 @@ export async function ejecutarPreVuelo(opciones = {}) {
     sintaxis: { revisados: sintaxis.revisados, reutilizadosCache: sintaxis.reutilizados, fallos: sintaxis.fallos },
     imports,
     jsonInvalido,
+    estilosFallos,
     guionFallos,
     lintFallos,
     qa,
@@ -887,6 +1104,7 @@ export async function ejecutarPreVuelo(opciones = {}) {
     console.log(
       `[pre-vuelo] ${archivos.length} archivo(s) JS · ${sintaxis.fallos.length} error(es) de sintaxis · ` +
         `${imports.length} import(s) roto(s) · ${jsonInvalido.length} JSON inválido(s)` +
+        (estilosFallos.length > 0 ? ` · ${estilosFallos.length} fallo(s) estilos` : '') +
         (proyecto ? ` · ${guionFallos.length} fallo(s) guion · ${lintFallos.length} fallo(s) lint_beats` : '') +
         ` · ${avisos.length} aviso(s)` +
         (qa ? ` · QA: ${qa.reglas.length} regla(s) pendiente(s)` : '')
@@ -895,6 +1113,7 @@ export async function ejecutarPreVuelo(opciones = {}) {
       ...sintaxis.fallos.map((f) => `  ✗ sintaxis ${f.archivo}: ${f.error}`),
       ...imports.map((f) => `  ✗ import ${f.archivo} → ${f.import} (${f.error})`),
       ...jsonInvalido.map((f) => `  ✗ JSON ${f.archivo}: ${f.error}`),
+      ...estilosFallos.map((f) => `  ✗ [${f.regla}] ${f.archivo}: ${f.error}`),
       ...guionFallos.map((f) => `  ✗ [${f.regla}] ${f.archivo}: ${f.error}`),
       ...lintFallos.map((f) => `  ✗ [${f.regla}] ${f.archivo}: ${f.mensaje}`),
       ...avisos.map((a) => `  ⚠ ${a}`),

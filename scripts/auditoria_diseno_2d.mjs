@@ -17,12 +17,15 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { resolverRutasProyecto, validarIdProyecto } from './nucleo_proyectos.mjs';
 
 const PUNTOS = { alta: 3, media: 2, baja: 1 };
 const CLASES_FIRMA = ['tarjeta-expediente', 'item-lista', 'insignia-numero', 'sello-impacto', 'franja-alerta', 'titular-tarjeta'];
 const MINIMO_FUENTE_PX = 24;
 const UMBRAL_APROBADO = 90;
+const MAX_TEXTOS_PRINCIPALES = 3;
+const MINIMO_ETIQUETA_PX = 28;
 
 function analizarArgumentos(argv) {
   const r = { proyecto: '', json: false, generarPlan: false, forzar: false, estricto: false, ayuda: false };
@@ -107,6 +110,7 @@ function construirContexto(carpeta) {
     tieneAnclas: existe('anclas.js'),
     tienePersonajes: existe('personajes.js'),
     tieneEscenas: existe('escenas.js'),
+    tieneMovimientoReducido: /prefers-reduced-motion|movimientoReducido|reduced-motion/.test(css + '\n' + comp),
   };
 }
 
@@ -184,6 +188,58 @@ function analizarBeat(idBeat, html, duracionHost, ctx) {
     agregar('D13', 'baja', 'No usa transicionSalida (salida genérica o ausente)');
   }
 
+  // D14 — máximo 3 textos principales simultáneos (titular + 1 etiqueta/dato + subtítulo)
+  const esMarkupHtml = /<html|<div|<span|<section/i.test(html);
+  let textosPrincipales = 0;
+  if (esMarkupHtml) {
+    const sinBloques = html
+      .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+      .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<!--[\s\S]*?-->/g, ' ');
+    const reTexto = /<(span|strong|b|em|small|h[1-6]|p|li|text)\b[^>]*>([^<]{2,})<\/\1>/gi;
+    let mt;
+    while ((mt = reTexto.exec(sinBloques)) !== null) {
+      if (String(mt[2]).trim().replace(/[.,;:¡!¿?]/g, '').length > 1) textosPrincipales += 1;
+    }
+  } else {
+    textosPrincipales = (html.match(/textoSeguro\s*\(/g) || []).length;
+  }
+  if (textosPrincipales > MAX_TEXTOS_PRINCIPALES) {
+    agregar('D14', 'media', `${textosPrincipales} textos principales (máx ${MAX_TEXTOS_PRINCIPALES}: titular + 1 etiqueta/dato + subtítulo). Quita textos que repitan la voz.`);
+  }
+
+  // D15 — antipatrón tarjeta + insignia/etiqueta + viñetas (metáfora visual ausente)
+  const tieneTarjeta = /tarjeta|card/i.test(html);
+  const tieneInsignia = /badge|insignia|pill|chip/i.test(html);
+  const vinetas = esMarkupHtml ? (html.match(/<li\b/gi) || []).length : (html.match(/viñeta|vineta|bullet/gi) || []).length;
+  if (tieneTarjeta && tieneInsignia && vinetas >= 2) {
+    agregar('D15', 'media', 'Estructura tarjeta + insignia + viñetas: usar una escena/metáfora visual con acción causal en su lugar.');
+  }
+
+  // D16 — etiquetas de datos menores de 28 px (WCAG/legibilidad en móvil)
+  const reEtiqueta = /<([a-z0-9]+)\b([^>]*(?:class|style)=["'][^"']*(?:etiqueta|label|dato|badge|pill|insignia)[^"']*["'][^>]*)>/gi;
+  let me;
+  while ((me = reEtiqueta.exec(html)) !== null) {
+    const attrs = me[2];
+    const fsMatch = attrs.match(/font-size\s*:\s*(\d+(?:\.\d+)?)px/i) || attrs.match(/data-font-size=["'](\d+(?:\.\d+)?)["']/i);
+    if (fsMatch && Number(fsMatch[1]) < MINIMO_ETIQUETA_PX) {
+      agregar('D16', 'baja', `Etiqueta de datos de ${fsMatch[1]}px (< ${MINIMO_ETIQUETA_PX}px recomendado para móvil).`);
+      break;
+    }
+  }
+
+  // D17 — parpadeo potencial (>3 flashes/s, WCAG 2.3.1): tweens cortos en bucle infinito.
+  const reRepeat = /repeat:s*-1/g;
+  let mr;
+  while ((mr = reRepeat.exec(html)) !== null) {
+    const ventana = html.slice(Math.max(0, mr.index - 160), mr.index + 200);
+    const durs = [...ventana.matchAll(/duration:s*(0?.d+|[01](?:.d+)?)/g)].map((x) => Number(x[1]));
+    if (durs.some((d) => d > 0 && d < 0.34)) {
+      agregar('D17', 'media', 'Animación en bucle con duración < 0.34 s (posible parpadeo > 3 flashes/s; WCAG 2.3.1).');
+      break;
+    }
+  }
+
   const firma = CLASES_FIRMA.filter((c) => html.includes(c)).join('+');
   const usaRecursos = /PERSONAJES\.|ESCENAS\./.test(html);
   return { hallazgos: h, firma, usaRecursos };
@@ -223,6 +279,13 @@ function hallazgosProyecto(carpeta, ctx, indexHtml) {
   }
   if (/--fuente-/.test(ctx.css) && !ctx.cssTieneFuentes) {
     h.push({ codigo: 'P02', sev: 'media', msg: 'Se declaran fuentes pero no hay @font-face local (utileria/fuentes/)' });
+  }
+  if (!ctx.tieneMovimientoReducido) {
+    h.push({
+      codigo: 'P03',
+      sev: 'baja',
+      msg: 'Sin variante de movimiento reducido (prefers-reduced-motion / movimientoReducido) en el sistema compartido; añade una versión accesible antes de publicar.',
+    });
   }
   const faltan = [];
   if (!ctx.tieneAnclas) faltan.push('anclas.js');
@@ -464,7 +527,7 @@ function main() {
 
 const esPrincipal =
   process.argv[1] &&
-  path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
+  path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
 if (esPrincipal) {
   try {
     main();

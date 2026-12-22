@@ -1,0 +1,279 @@
+{
+  "perfil": "stupy_doo",
+  "estilo": "papel2d",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": true,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1.06,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.8,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "TU EX COBRA TODO",
+      "texto": "Casarte de nuevo no borra a tu ex de tu seguro de vida. Ni un testamento la saca de ahí. Un solo papel olvidado decide quién cobra todo.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.18,
+      "sfx": [
+        { "nombre": "bomba_riser_hit", "enSeg": 0.08, "volumenDb": -9, "clase": "bomba", "origenElemento": "gancho_poliza" },
+        { "nombre": "alerta_ping", "enSeg": 2.3, "volumenDb": -10, "clase": "impacto", "origenElemento": "testamento_tachado" },
+        { "nombre": "banco_cc0/impacto_madera_01", "enSeg": 4.2, "volumenDb": -10, "clase": "impacto", "origenElemento": "papel_olvidado" }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "LA ASEGURADORA",
+      "texto": "Una esposa llegó a la aseguradora con su acta de matrimonio y sus hijos. Su marido falleció en un accidente. La asesora abrió el expediente y se quedó helada.",
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        { "nombre": "barrido_papel", "enSeg": 0.08, "volumenDb": -11, "clase": "transicion", "origenElemento": "acta_matrimonio" },
+        { "nombre": "banco_cc0/tick_01", "enSeg": 2.4, "volumenDb": -11, "clase": "ui", "origenElemento": "pantalla_asesora" },
+        { "nombre": "vidrio_notificacion", "enSeg": 4.7, "volumenDb": -10, "clase": "bomba", "origenElemento": "rostro_helado" }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "OTRO NOMBRE",
+      "texto": "Le dijo lo siento señora pero este dinero no es para usted. El cheque salió a nombre de la ex novia de hace doce años. Con la que ya ni hablaba.",
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        { "nombre": "vuelo_whoosh_fintech", "enSeg": 0.08, "volumenDb": -11, "clase": "transicion", "origenElemento": "giro_cheque" },
+        { "nombre": "vidrio_notificacion", "enSeg": 2.4, "volumenDb": -10, "clase": "impacto", "origenElemento": "shock_esposa" },
+        { "nombre": "banco_cc0/boom_profundo_01", "enSeg": 4.6, "volumenDb": -9, "clase": "bomba", "origenElemento": "nombre_ex" }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "LA HOJA OLVIDADA",
+      "texto": "Él puso a su ex como beneficiaria en su primer trabajo. Luego terminaron se casó y tuvo hijos. Pero jamás actualizó esa sola hoja.",
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        { "nombre": "banco_cc0/pagina_pasar_01", "enSeg": 0.08, "volumenDb": -11, "clase": "transicion", "origenElemento": "hoja_primer_trabajo" },
+        { "nombre": "banco_cc0/click_suave_01", "enSeg": 2.2, "volumenDb": -11, "clase": "ui", "origenElemento": "linea_tiempo" },
+        { "nombre": "banco_cc0/impacto_madera_01", "enSeg": 4.4, "volumenDb": -10, "clase": "bomba", "origenElemento": "hoja_sin_cambiar" }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "DE QUIÉN ES CULPA",
+      "texto": "Muchos dicen que una ex no tiene vergüenza si cobra ese cheque viendo a los hijos. Otros dicen que la culpa fue de él por no cambiar un papel.",
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        { "nombre": "banco_cc0/whoosh_corto_01", "enSeg": 0.08, "volumenDb": -11, "clase": "transicion", "origenElemento": "balanza_debate" },
+        { "nombre": "banco_cc0/pop_gota_01", "enSeg": 2.3, "volumenDb": -10, "clase": "ui", "origenElemento": "lado_ex" },
+        { "nombre": "bomba_riser_hit", "enSeg": 4.5, "volumenDb": -10, "clase": "bomba", "origenElemento": "lado_culpa" }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "ACTA NO BORRA",
+      "texto": "Un matrimonio nuevo no borra al beneficiario anterior. Para la aseguradora solo manda el último nombre firmado en la póliza.",
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        { "nombre": "barrido_papel", "enSeg": 0.08, "volumenDb": -11, "clase": "transicion", "origenElemento": "acta_vs_poliza" },
+        { "nombre": "banco_cc0/ui_cerrar_01", "enSeg": 2.0, "volumenDb": -10, "clase": "ui", "origenElemento": "anillo_tachado" },
+        { "nombre": "babilonia_pergamino_sello", "enSeg": 4.0, "volumenDb": -10, "clase": "bomba", "origenElemento": "firma_poliza" }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "NI EL TESTAMENTO",
+      "texto": "Peor aún. En casi todas las regiones ni un testamento cambia quién cobra el seguro. Porque se paga directo por fuera de la herencia.",
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        { "nombre": "banco_cc0/interruptor_01", "enSeg": 0.08, "volumenDb": -10, "clase": "transicion", "origenElemento": "testamento_fuera" },
+        { "nombre": "banco_cc0/papel_01", "enSeg": 2.2, "volumenDb": -10, "clase": "ui", "origenElemento": "contrato_directo" },
+        { "nombre": "banco_cc0/boom_profundo_01", "enSeg": 4.3, "volumenDb": -10, "clase": "bomba", "origenElemento": "fuera_herencia" }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "TRES LUGARES MÁS",
+      "texto": "Pero esto no pasa solo en un seguro privado. La misma trampa está escondida en otros tres lugares que casi seguro tienes hoy.",
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        { "nombre": "banco_cc0/whoosh_aire_01", "enSeg": 0.08, "volumenDb": -11, "clase": "transicion", "origenElemento": "giro_lugares" },
+        { "nombre": "alerta_ping", "enSeg": 2.2, "volumenDb": -10, "clase": "ui", "origenElemento": "alerta_trampa" },
+        { "nombre": "banco_cc0/pop_entrada_01", "enSeg": 4.0, "volumenDb": -10, "clase": "impacto", "origenElemento": "tres_tarjetas" }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "TUS 4 PÓLIZAS",
+      "texto": "Tu seguro del trabajo. Tu cuenta bancaria principal. Tu fondo de retiro laboral. Y cualquier póliza vieja de un crédito.",
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        { "nombre": "metal_abanico", "enSeg": 0.08, "volumenDb": -10, "clase": "transicion", "origenElemento": "lugar_1" },
+        { "nombre": "vidrio_toque", "enSeg": 1.6, "volumenDb": -10, "clase": "ui", "origenElemento": "lugar_2" },
+        { "nombre": "banco_cc0/ui_activar_01", "enSeg": 3.0, "volumenDb": -10, "clase": "ui", "origenElemento": "lugar_3" },
+        { "nombre": "apriete_tuerca", "enSeg": 4.2, "volumenDb": -10, "clase": "bomba", "origenElemento": "lugar_4" }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "HIJO MENOR",
+      "texto": "Entonces viene el segundo error de millones de padres. Ponen a su hijo pequeño como beneficiario directo creyendo que queda protegido. Pero pasa lo contrario.",
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        { "nombre": "banco_cc0/whoosh_aire_02", "enSeg": 0.08, "volumenDb": -11, "clase": "transicion", "origenElemento": "escena_menor" },
+        { "nombre": "banco_cc0/pop_gota_01", "enSeg": 2.2, "volumenDb": -10, "clase": "ui", "origenElemento": "casilla_hijo" },
+        { "nombre": "babilonia_vidrio_roto", "enSeg": 4.5, "volumenDb": -10, "clase": "bomba", "origenElemento": "contrario" }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "DINERO CONGELADO",
+      "texto": "Una aseguradora no entrega un cheque gigante a un niño. El dinero se congela hasta que un juez nombre un tutor. Y suele ser tu ex pareja.",
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        { "nombre": "banco_cc0/ui_cerrar_01", "enSeg": 0.08, "volumenDb": -10, "clase": "transicion", "origenElemento": "candado_menor" },
+        { "nombre": "banco_cc0/tick_cuenta_01", "enSeg": 2.3, "volumenDb": -10, "clase": "ui", "origenElemento": "espera_juez" },
+        { "nombre": "holograma_impacto", "enSeg": 4.5, "volumenDb": -9, "clase": "bomba", "origenElemento": "tutor_ex" }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "CASILLA EN BLANCO",
+      "texto": "El tercer error es dejar la casilla en blanco o con alguien fallecido. El dinero no se paga en días. Cae en un juicio largo de herencia.",
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        { "nombre": "barrido_papel", "enSeg": 0.08, "volumenDb": -10, "clase": "transicion", "origenElemento": "hoja_vacia" },
+        { "nombre": "banco_cc0/obturador_01", "enSeg": 2.0, "volumenDb": -10, "clase": "ui", "origenElemento": "casilla_blanca" },
+        { "nombre": "banco_cc0/impacto_madera_01", "enSeg": 4.2, "volumenDb": -10, "clase": "bomba", "origenElemento": "mazo_juicio" },
+        { "nombre": "banco_cc0/papel_01", "enSeg": 5.1, "volumenDb": -11, "clase": "ui", "origenElemento": "expediente_largo" }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "GASTOS NO ESPERAN",
+      "texto": "Mientras el juicio tarda meses la renta la comida y la escuela no esperan. Y en pleno duelo empiezan las peleas familiares por cada centavo.",
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        { "nombre": "banco_cc0/whoosh_rapido_01", "enSeg": 0.08, "volumenDb": -10, "clase": "transicion", "origenElemento": "reloj_meses" },
+        { "nombre": "banco_cc0/tick_01", "enSeg": 1.6, "volumenDb": -10, "clase": "ui", "origenElemento": "recibo_renta" },
+        { "nombre": "alerta_ping", "enSeg": 2.9, "volumenDb": -10, "clase": "ui", "origenElemento": "recibo_escuela" },
+        { "nombre": "bomba_riser_hit", "enSeg": 4.3, "volumenDb": -9, "clase": "bomba", "origenElemento": "pelea_familiar" }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "CINCO MINUTOS",
+      "texto": "Mucha gente trabaja treinta años por su familia. Pero por pereza de llenar una hoja de cinco minutos le deja todo a la persona equivocada.",
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        { "nombre": "banco_cc0/pagina_pasar_01", "enSeg": 0.08, "volumenDb": -10, "clase": "transicion", "origenElemento": "treinta_anos" },
+        { "nombre": "banco_cc0/tick_cuenta_01", "enSeg": 1.8, "volumenDb": -10, "clase": "ui", "origenElemento": "reloj_5min" },
+        { "nombre": "banco_cc0/interruptor_01", "enSeg": 3.2, "volumenDb": -10, "clase": "ui", "origenElemento": "formulario" },
+        { "nombre": "babilonia_gong_oro", "enSeg": 4.5, "volumenDb": -10, "clase": "bomba", "origenElemento": "persona_equivocada" }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "PASO 1: LISTA",
+      "texto": "Entonces evitas esto hoy en tres pasos simples. Primero anota tus cuatro lugares. Seguro de vida seguro del trabajo cuentas bancarias y fondo de retiro.",
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        { "nombre": "banco_cc0/ui_abrir_01", "enSeg": 0.08, "volumenDb": -10, "clase": "transicion", "origenElemento": "checklist_4" },
+        { "nombre": "banco_cc0/pop_entrada_01", "enSeg": 1.7, "volumenDb": -10, "clase": "ui", "origenElemento": "item_1" },
+        { "nombre": "banco_cc0/pop_01", "enSeg": 3.0, "volumenDb": -10, "clase": "ui", "origenElemento": "item_2" },
+        { "nombre": "banco_cc0/ui_confirmar_01", "enSeg": 4.5, "volumenDb": -10, "clase": "bomba", "origenElemento": "lista_completa" }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "PASO 2: COMPROBANTE",
+      "texto": "Segundo actualiza tus beneficiarios y exige un comprobante firmado o digital. Y llena siempre la casilla de beneficiario sustituto por si el primero falta.",
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        { "nombre": "banco_cc0/pagina_pasar_01", "enSeg": 0.08, "volumenDb": -10, "clase": "transicion", "origenElemento": "hoja_actualizada" },
+        { "nombre": "babilonia_pergamino_sello", "enSeg": 1.9, "volumenDb": -10, "clase": "impacto", "origenElemento": "comprobante_firmado" },
+        { "nombre": "anillo_tintineo", "enSeg": 3.5, "volumenDb": -10, "clase": "ui", "origenElemento": "sustituto" },
+        { "nombre": "vidrio_notificacion", "enSeg": 4.8, "volumenDb": -10, "clase": "bomba", "origenElemento": "respaldo_ok" }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "titularSugerido": "PASO 3: MENORES",
+      "texto": "Tercero si tus hijos son menores pregunta cómo designar un administrador o fideicomiso. Así el dinero se usa para ellos sin quedar atrapado.",
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        { "nombre": "banco_cc0/whoosh_aire_01", "enSeg": 0.08, "volumenDb": -10, "clase": "transicion", "origenElemento": "escudo_hijos" },
+        { "nombre": "banco_cc0/ui_activar_01", "enSeg": 1.9, "volumenDb": -10, "clase": "ui", "origenElemento": "fideicomiso" },
+        { "nombre": "banco_cc0/ui_confirmar_01", "enSeg": 3.6, "volumenDb": -10, "clase": "impacto", "origenElemento": "proteccion_menores" },
+        { "nombre": "banco_cc0/brillo_cristal_01", "enSeg": 4.8, "volumenDb": -10, "clase": "bomba", "origenElemento": "dinero_libre" }
+      ]
+    },
+    {
+      "id": "beat_18",
+      "titularSugerido": "REGLA DE REVISIÓN",
+      "texto": "Crea una regla simple. Cada vez que te cases te divorcies tengas un hijo o cambies de empleo revisa tus beneficiarios esa semana.",
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        { "nombre": "banco_cc0/click_suave_01", "enSeg": 0.08, "volumenDb": -10, "clase": "transicion", "origenElemento": "calendario_regla" },
+        { "nombre": "banco_cc0/pop_entrada_01", "enSeg": 2.0, "volumenDb": -10, "clase": "ui", "origenElemento": "hitos_vida" },
+        { "nombre": "banco_cc0/ui_confirmar_01", "enSeg": 4.2, "volumenDb": -10, "clase": "bomba", "origenElemento": "habito_ok" }
+      ]
+    },
+    {
+      "id": "beat_19",
+      "titularSugerido": "ENVÍALO HOY",
+      "texto": "Envíale este video hoy a tu pareja antes de que sea tarde. Y guárdalo para revisar tus cuatro papeles este fin de semana.",
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        { "nombre": "banco_cc0/whoosh_corto_01", "enSeg": 0.08, "volumenDb": -11, "clase": "transicion", "origenElemento": "avion_envio" },
+        { "nombre": "banco_cc0/ui_activar_01", "enSeg": 2.8, "volumenDb": -11, "clase": "ui", "origenElemento": "guardar_video" }
+      ]
+    },
+    {
+      "id": "beat_20",
+      "titularSugerido": "PROTEGE A TU FAMILIA",
+      "texto": "Felicidades ya puedes revisar tus beneficiarios hoy y proteger a tu familia. Esto es informativo verifica siempre las reglas de tu aseguradora y tu región.",
+      "pausaPreSeg": 0.14,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        { "nombre": "banco_cc0/remate_exito_01", "enSeg": 0.08, "volumenDb": -10, "clase": "transicion", "origenElemento": "sello_protegido" },
+        { "nombre": "cierre_feliz", "enSeg": 3.5, "volumenDb": -10, "clase": "cierre", "origenElemento": "cierre_final" }
+      ]
+    }
+  ]
+}

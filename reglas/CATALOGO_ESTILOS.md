@@ -11,6 +11,7 @@
 | **2D editorial** | 2D | `reglas/DIRECCION_2D_EDITORIAL.md` | Videos cívicos, informativos, con personajes planos y metáforas visuales. |
 | **Papel 2D Cinético de estudio** | 2D capas | `reglas/ESTUDIO_PAPEL2D.md` | Shorts verticales rápidos, subtítulos karaoke, ritmo cinético. |
 | **Híbrido 2D + 3D** | Híbrido | `reglas/API_LIBRERIA.md` (§4, §5) | Escenas 3D de fondo con HUD, etiquetas, comparativas y barras de progreso 2D al frente. |
+| **Fintech Vidrio Líquido (`fintech_vidrio`)** | 3D / Híbrido / Papel 2D | `motor/temas.js` + `libreria/estudioFintech.js` | Comerciales tech/banca, tarjetas metálicas 3D, apps en celular con Liquid Glass, DoF cine y motion blur. |
 
 > **Cómo pedirlo:** declara el estilo explícitamente en `guion.json` o al agente. El motor valida que el beat use las librerías y reglas correspondientes.
 
@@ -174,6 +175,7 @@ const g = crearGestorEscena(ctx, { clave: 'gestorEscena', construir: (c, gs) => 
 | `maqueta_diorama` | Dioramas 3D tipo maqueta. |
 | `blueprint_luminoso` | Estilo plano técnico/luminoso. |
 | `clay_mate` | Estilo arcilla mate. |
+| `estudio_fintech` | Estudio oscuro comercial con DoF 32 muestras, bloom selectivo y grano cine. |
 
 También acepta configuración personalizada: { fondoHex, luzSolIntensidad, luzSolColor, luzHemiIntensidad, mostrarCesped }.
 
@@ -188,6 +190,8 @@ También acepta configuración personalizada: { fondoHex, luzSolIntensidad, luzS
 | Objeto 3D con texturas realistas (madera, metal, tejido) | 3D toon + mundo vivo | `reglas/ESTILO.md` §7 |
 | Cámara que orbita o hace dolly alrededor de un sujeto | 3D toon | `reglas/ESTILO.md` §5 |
 | Transiciones cinéticas entre beats 2D | Papel 2D Cinético | `reglas/ESTUDIO_PAPEL2D.md` |
+| Apps bancarias, tarjetas 3D, notificaciones Liquid Glass y óptica cine | Fintech Vidrio Líquido (`tema: "fintech_vidrio"`, `postProceso: "optica_cine"`) | `libreria/estudioFintech.js` + `libreria/vidrioLiquido.js` |
+| Enjambres físicos, desintegración en fragmentos 3D, estelas luminosas, splines C2 y match-cuts | VFX y Movimiento Cinematográfico | `libreria/vfxMovimiento.js` + `motor/camaraPlanos.js` |
 
 ## 8. Cómo añadir un nuevo estilo
 

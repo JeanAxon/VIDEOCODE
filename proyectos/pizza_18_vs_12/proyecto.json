@@ -1,0 +1,16 @@
+{
+  "id": "pizza_18_vs_12",
+  "titulo": "En la pizza el tamaño sí importa (Familiar vs 2 Medianas)",
+  "fps": 30,
+  "ancho": 720,
+  "alto": 1280,
+  "beats": [
+    { "id": "beat_01", "duracion": 7.5 },
+    { "id": "beat_02", "duracion": 6.2 },
+    { "id": "beat_03", "duracion": 6.0 },
+    { "id": "beat_04", "duracion": 6.8 },
+    { "id": "beat_05", "duracion": 6.5 },
+    { "id": "beat_06", "duracion": 7.5 },
+    { "id": "beat_07", "duracion": 5.8 }
+  ]
+}

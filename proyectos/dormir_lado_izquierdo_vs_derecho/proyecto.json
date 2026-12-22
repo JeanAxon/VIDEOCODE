@@ -1,0 +1,53 @@
+{
+  "id": "dormir_lado_izquierdo_vs_derecho",
+  "titulo": "Por qué dormir del lado derecho despierta la acidez nocturna",
+  "descripcion": "Short vertical (720x1280, 30 fps) de 16 beats en Papel 2D Cinético: anatomía exacta del estómago en forma de J y física de la gravedad al dormir de lado izquierdo vs derecho. Perfil stupy_doo. Voz narrador_principal (Qwen3-TTS), música fondo_adictivo_v1.",
+  "modo": "papel2d",
+  "perfil": "stupy_doo",
+  "tema": "editorial_crema",
+  "postproceso": "ninguno",
+  "resolucion": { "ancho": 720, "alto": 1280 },
+  "fps": 30,
+  "estado": "en_guion",
+  "ideaCentral": "Tu estómago tiene forma de J cargada a la izquierda; dormir del lado derecho sumerge la entrada del esófago bajo el líquido ácido y favorece el reflujo, mientras que dormir del lado izquierdo la mantiene arriba y despejada.",
+  "operacionMental": [
+    "visualizar la curva en J del estómago y cómo el nivel horizontal del ácido cubre o libera la entrada del esófago según el lado en que duermes",
+    "combinar lado izquierdo con esperar dos a tres horas tras cenar y elevar la cabecera si hay reflujo"
+  ],
+  "lecturaEnFrio": "Si te acuestas del lado derecho después de cenar el ácido sube a tu garganta. Tu estómago es una J curva y la gravedad decide si el líquido cubre la puerta del esófago.",
+  "lecturaEnFrioRevision": {
+    "revisor": "Jean (usuario)",
+    "metodo": "humano",
+    "aprobado": true,
+    "fecha": "2026-12-20"
+  },
+  "rubricaEngagement": {
+    "nivel": 3,
+    "disparadorComentarios": "Contraste natural entre los dos bandos de cada cama (lado derecho vs lado izquierdo) y la prueba verificable de girar a la izquierda en 5 segundos al sentir acidez nocturna.",
+    "razonCompartir": "Mándaselo hoy antes de la cena a quien amanece con ardor, garganta irritada o tos seca al acostarse.",
+    "revisor": "Jean (usuario)",
+    "fecha": "2026-12-20"
+  },
+  "descripcionPublicacion": {
+    "promesa": "Qué le pasa exactamente a tu estómago en forma de J cuando duermes del lado derecho vs el lado izquierdo, cuándo conviene tener cuidado y qué hábitos nocturnos sí reducen el reflujo. #salud #digestion #descanso #habitos",
+    "avisoLegal": "Contenido informativo general sobre anatomía y hábitos de descanso. No sustituye valoración ni tratamiento médico individual; si tienes acidez frecuente, molestias cardíacas o falta de aire al acostarte consulta a tu médico."
+  },
+  "beats": [
+    { "id": "beat_01", "titulo": "EL LADO QUE SUBE EL ÁCIDO" },
+    { "id": "beat_02", "titulo": "TU ESTÓMAGO EN FORMA DE J" },
+    { "id": "beat_03", "titulo": "LA PUERTA NO ESTÁ ARRIBA" },
+    { "id": "beat_04", "titulo": "QUÉ OCURRE DEL LADO DERECHO" },
+    { "id": "beat_05", "titulo": "EL BOLSILLO NATURAL IZQUIERDO" },
+    { "id": "beat_06", "titulo": "EL DEBATE DE CADA CAMA" },
+    { "id": "beat_07", "titulo": "LA PRUEBA DE CINCO SEGUNDOS" },
+    { "id": "beat_08", "titulo": "LA COMPUERTA QUE SE RELAJA" },
+    { "id": "beat_09", "titulo": "LA EXCEPCIÓN DEL CORAZÓN" },
+    { "id": "beat_10", "titulo": "EL RELOJ DE LA CENA" },
+    { "id": "beat_11", "titulo": "EL TRUCO DE LA CABECERA" },
+    { "id": "beat_12", "titulo": "LA CENA PESADA DE NOCHE" },
+    { "id": "beat_13", "titulo": "DE DÍA TE SALVA LA SALIVA" },
+    { "id": "beat_14", "titulo": "BOCA ARRIBA TAMPOCO AYUDA" },
+    { "id": "beat_15", "titulo": "EL DETALLE QUE CASI NADIE NOTA" },
+    { "id": "beat_16", "titulo": "MÁNDALO ANTES DE LA CENA" }
+  ]
+}

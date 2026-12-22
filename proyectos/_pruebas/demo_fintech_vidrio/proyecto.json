@@ -1,0 +1,43 @@
+{
+  "id": "_pruebas/demo_fintech_vidrio",
+  "titulo": "Demo visual: Fintech Vidrio Líquido + PBR + VFX",
+  "descripcion": "Piloto de validación real en WebGL 2 para tema fintech_vidrio, reflejos PBR (PMREMGenerator), DoF 32 muestras, Motion Blur, Liquid Glass y vfxMovimiento.",
+  "modo": "hibrido",
+  "fps": 30,
+  "duracionSeg": 6,
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "estado": "prueba",
+  "tema": "fintech_vidrio",
+  "postproceso": {
+    "preset": "optica_cine",
+    "intensidad": 0.65,
+    "alcance": "escena"
+  },
+  "motionBlur": {
+    "submuestras": 3,
+    "obturador": 0.54
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titulo": "Abanico Metálico PBR · Reflejos Estudio",
+      "duracionSeg": 2,
+      "archivo": "beats/beat_01.js"
+    },
+    {
+      "id": "beat_02",
+      "titulo": "Celular Liquid Glass · Toque y Notificación",
+      "duracionSeg": 2,
+      "archivo": "beats/beat_02.js"
+    },
+    {
+      "id": "beat_03",
+      "titulo": "Globo 3D + Estela Luminosa + Enjambre",
+      "duracionSeg": 2,
+      "archivo": "beats/beat_03.js"
+    }
+  ]
+}

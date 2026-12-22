@@ -1,0 +1,53 @@
+{
+  "id": "despertar_3am_todas_las_noches",
+  "titulo": "Por qué te despiertas a las 3 de la mañana y el error de 2 segundos que te arruina el sueño",
+  "descripcion": "Short vertical (720x1280, 30 fps) de 16 beats en Papel 2D Cinético: ciclos de sueño de 90 minutos, caída nocturna de glucosa, subida temprana de cortisol y el error de mirar el celular en la oscuridad. Perfil stupy_doo. Voz narrador_principal (Qwen3-TTS), música fondo_adictivo_v1.",
+  "modo": "papel2d",
+  "perfil": "stupy_doo",
+  "tema": "editorial_crema",
+  "postproceso": "ninguno",
+  "resolucion": { "ancho": 720, "alto": 1280 },
+  "fps": 30,
+  "estado": "en_guion",
+  "ideaCentral": "Despertarte cerca de las 3 AM nace de ciclos de sueño ligero, caída de glucosa y cortisol temprano, y mirar el teléfono en la oscuridad bloquea el regreso al sueño.",
+  "operacionMental": [
+    "conectar la bajada de sueño profundo entre las 2 y 4 AM con la caída de glucosa y el pico temprano de cortisol",
+    "cambiar dos hábitos concretos: cerrar la cena 3 h antes y no mirar la pantalla ni calcular horas restantes"
+  ],
+  "lecturaEnFrio": "Te despiertas a las tres de la mañana y miras el celular para ver la hora. Tu cuerpo disparó glucosa y cortisol en sueño ligero, y esa pantalla apaga tus ganas de dormir.",
+  "lecturaEnFrioRevision": {
+    "revisor": "Jean (usuario)",
+    "metodo": "humano",
+    "aprobado": true,
+    "fecha": "2026-12-20"
+  },
+  "rubricaEngagement": {
+    "nivel": 3,
+    "disparadorComentarios": "Contraste entre los dos horarios reales (despertar a las 3 AM con mente acelerada vs a las 4 AM esperando el amanecer) y la prueba de esta misma noche de girar el reloj contra la pared y alejar el celular.",
+    "razonCompartir": "Mándaselo hoy antes de dormir a quien ya se cansó de mirar el techo de madrugada.",
+    "revisor": "Jean (usuario)",
+    "fecha": "2026-12-20"
+  },
+  "descripcionPublicacion": {
+    "promesa": "Qué dispara exactamente tu cuerpo entre las 2 y 4 de la mañana, por qué mirar el celular arruina el resto de la noche y qué cambios simples sí ayudan a volver a dormir. #salud #sueno #descanso #habitos",
+    "avisoLegal": "Contenido informativo general sobre hábitos de sueño y biología cotidiana. No sustituye valoración ni diagnóstico médico; si el insomnio es frecuente o tienes otros síntomas consulta a un profesional de la salud."
+  },
+  "beats": [
+    { "id": "beat_01", "titulo": "EL RELOJ A LAS TRES" },
+    { "id": "beat_02", "titulo": "NO ES CULPA TUYA" },
+    { "id": "beat_03", "titulo": "EL CAMBIO DE CICLO" },
+    { "id": "beat_04", "titulo": "LA CAÍDA DE GLUCOSA" },
+    { "id": "beat_05", "titulo": "LA SEÑAL DE ALARMA" },
+    { "id": "beat_06", "titulo": "EL DEBATE DE LAS TRES" },
+    { "id": "beat_07", "titulo": "EL PICO DE LA MADRUGADA" },
+    { "id": "beat_08", "titulo": "EL ERROR DE DOS SEGUNDOS" },
+    { "id": "beat_09", "titulo": "LUZ AZUL Y CUENTAS" },
+    { "id": "beat_10", "titulo": "LA TRAMPA DE QUEDARSE QUIETO" },
+    { "id": "beat_11", "titulo": "LA PRUEBA DE CINCO SEGUNDOS" },
+    { "id": "beat_12", "titulo": "QUÉ CENAR TRES HORAS ANTES" },
+    { "id": "beat_13", "titulo": "EL ALCOHOL ENGAÑA" },
+    { "id": "beat_14", "titulo": "SI YA PASARON VEINTE MINUTOS" },
+    { "id": "beat_15", "titulo": "TU ALARMA NATURAL" },
+    { "id": "beat_16", "titulo": "MÁNDALO ANTES DE DORMIR" }
+  ]
+}
