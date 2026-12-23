@@ -502,16 +502,10 @@
           "camara": "fija"
         },
         {
-          "en": "inicio",
-          "hacer": "salir",
+          "en": "alguien",
+          "hacer": "accionar",
           "actor": "ladron",
           "camara": "fija"
-        },
-        {
-          "en": "alguien",
-          "hacer": "subrayar",
-          "actor": "cajero",
-          "fila": "ranura"
         },
         {
           "en": "ranura",
@@ -525,6 +519,12 @@
           "en": "plástico",
           "hacer": "resaltar",
           "actor": "tapa",
+          "camara": "fija"
+        },
+        {
+          "en": "Tus",
+          "hacer": "salir",
+          "actor": "ladron",
           "camara": "fija"
         },
         {

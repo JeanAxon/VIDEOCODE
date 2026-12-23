@@ -1,5 +1,5 @@
-<!-- huella:5715483fdc3da798 -->
-<!-- actualizado:2026-12-23T01:53:10.230Z -->
+<!-- huella:4a9b46e3d4b54937 -->
+<!-- actualizado:2026-12-23T02:00:03.630Z -->
 # Arquitectura actual — VIDEOCODE
 
 > **Documento autogenerado.** Lo escribe `scripts/actualizar_mapa.mjs` en cada `npm run mapa` (y tras cada render). No editar a mano.
@@ -270,7 +270,7 @@ motor/     →  WebGL determinista, materiales toon, HUD, timeline
 | `buffett_rose_blumkin` | 23 | 150.70 s (proyecto.json) | Sí | No | No |
 | `cafe_en_ayunas_vs_desayuno` | 16 | 116.77 s (audio_tiempos.json) | Sí | Sí | qa(37/38) |
 | `cajero_familiar_fallecido` | 21 | 156.00 s (proyecto.json) | Sí | No | No |
-| `cajero_no_entrego_dinero` | 16 | 114.30 s (audio_tiempos.json) | Sí | No | qa(27/33) |
+| `cajero_no_entrego_dinero` | 16 | 114.30 s (audio_tiempos.json) | Sí | No | qa(31/34) |
 | `casa_sin_testamento` | 21 | 158.47 s (audio_tiempos.json) | Sí | Sí | qa(17/18) |
 | `celular_cuando_falleces` | 2 | 123.83 s (audio_tiempos.json) | Sí | Sí | qa(36/38) |
 | `celular_robado_banco` | 21 | 167.07 s (audio_tiempos.json) | Sí | Sí | qa(17/18) |
@@ -396,4 +396,4 @@ npm run mapa:vigilar  # modo continuo mientras trabaja el agente
 npm run pre:vuelo     # verifica sintaxis, imports, JSON y salud del repo
 ```
 
-_Generado: 2026-12-23T01:53:10.230Z_
+_Generado: 2026-12-23T02:00:03.630Z_

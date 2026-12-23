@@ -43,7 +43,7 @@
 | `buffett_rose_blumkin` | 23 | 150.70 s (proyecto.json) | Sí | `anclasPalabras.js`, `escenaCompartida.js`, `estadoMundo.js`, `fuentes.js`, `mundoCalle.js`, `mundoCamino.js`, `mundoRing.js`, `mundoSotano.js`, `mundoTienda.js`, `props.js`, `reparto.js` | — |
 | `cafe_en_ayunas_vs_desayuno` | 16 | 116.77 s (audio_tiempos.json) | Sí | `anclasPalabras.js`, `escenaCafe.js`, `escenariosCafe.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio`, `preview.png`, `qa(37/38)`, `cafe_en_ayunas_vs_desayuno.mp4` |
 | `cajero_familiar_fallecido` | 21 | 156.00 s (proyecto.json) | Sí | `anclasPalabras.js`, `escenaCajero.js` | — |
-| `cajero_no_entrego_dinero` | 16 | 114.30 s (audio_tiempos.json) | Sí | `anclasPalabras.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio`, `qa(27/33)` |
+| `cajero_no_entrego_dinero` | 16 | 114.30 s (audio_tiempos.json) | Sí | `anclasPalabras.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio`, `qa(31/34)` |
 | `casa_sin_testamento` | 21 | 158.47 s (audio_tiempos.json) | Sí | `anclasPalabras.js`, `escenaCasa.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio`, `preview.png`, `qa(17/18)`, `casa_sin_testamento.mp4` |
 | `celular_cuando_falleces` | 2 | 123.83 s (audio_tiempos.json) | Sí | `anclasPalabras.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio`, `preview.png`, `qa(36/38)`, `celular_cuando_falleces.mp4` |
 | `celular_robado_banco` | 21 | 167.07 s (audio_tiempos.json) | Sí | `anclasPalabras.js`, `escenaCelular.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio`, `preview.png`, `qa(17/18)`, `celular_robado_banco.mp4` |

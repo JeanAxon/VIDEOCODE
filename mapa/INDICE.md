@@ -1,6 +1,6 @@
 # Índice del mapa — VIDEOCODE
 
-> Actualizado: `2026-12-23T01:53:10.230Z` (huella `2a3a488ba8f96ec4`).
+> Actualizado: `2026-12-23T02:00:03.630Z` (huella `1f76db878fdb6243`).
 > Lee solo el archivo del área que vas a modificar; no cargues el mapa completo.
 
 | Archivo | Contenido | Líneas | ~Tokens |

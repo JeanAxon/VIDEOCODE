@@ -1,10 +1,10 @@
 # VIDEOCODE
 
-Estudio local para producir shorts (9:16) de principio a fin:
+Estudio determinista para producir shorts verticales (9:16) de principio a fin:
 
-**guion → voz clonada con Qwen3-TTS + música/SFX → QA automático → render determinista (HTML/Three.js + Playwright + FFmpeg) → MP4.**
+**investigación → dirección creativa (`storyboard.md`) → guion → voz clonada con Qwen3-TTS + música/SFX → plano secuencia 2D (`laboratorio2d`) o 3D → jueces automáticos (ritmo, visual, dirección, estética y sin-audio) → render en GPU Tesla T4 de Google Colab (o local) → MP4.**
 
-Todo corre en tu máquina (salvo la primera descarga de modelos y `yt-dlp` si usas el flujo Stupy Doo). No requiere claves de API ni servicios en la nube.
+Diseñado para producir con calidad consistente y 0 tokens en ejecución de motor, librería y scripts. La síntesis de voz y el render se ejecutan por defecto en la **GPU Tesla T4 de Google Colab** (`google-colab-cli`, `0 %` GPU local); también soporta ejecución local.
 
 ---
 
@@ -85,8 +85,13 @@ Comprobación rápida:
 | `VIDEOCODE_TTS_DEVICE` | `cpu`, `cuda` o `cuda:0` | `cuda:0` si `torch.cuda.is_available()`, si no `cpu` |
 | `VIDEOCODE_TTS_MODEL` | Id de HuggingFace o **ruta local** del modelo TTS (modo offline) | `Qwen/Qwen3-TTS-12Hz-0.6B-Base` |
 | `VIDEOCODE_GPU` | Marca de GPU para la interfaz (informativa) | — |
+| `VIDEOCODE_TTS_MOTOR` | `qwen3tts_colab` (recomendado, Tesla T4) o `qwen3tts` (local) | según `.env.local` |
+| `VIDEOCODE_RENDER_COLAB` | `1` para renderizar en Google Colab T4 por defecto | según `.env.local` |
+| `GEMINI_API_KEY` | Opcional: activa la puntuación automática de visión en `npm run juez:sin-audio` | — |
 | `PORT` | Puerto del servidor (también `--puerto=`) | `3456` |
 | `HF_HOME` | Carpeta de caché de modelos | `~/.cache/huggingface` (Windows: `C:\Users\<user>\.cache\huggingface`) |
+
+Copia `.env.local.ejemplo` → `.env.local` para configurar Colab y claves opcionales (`.env.local` está en `.gitignore`).
 
 ---
 
@@ -95,7 +100,9 @@ Comprobación rápida:
 | Ruta | Contenido |
 |---|---|
 | `motor/` | Núcleo determinista WebGL/Three.js: timeline, materiales, HUD, puente interactivo |
-| `libreria/` | Primitivas reutilizables (`@libreria/*`), estilos (papel 2D, editorial 2D, 3D), SFX, música, voces de referencia y fuentes |
+| `libreria/` | Primitivas reutilizables (`@libreria/*`): **`laboratorio2d/`** (motor 2D actual de plano secuencia), `estudio3d/`, `papel2d/` y `editorial2d/` (solo proyectos existentes), SFX, música, voces y fuentes |
+| `.agents/skills/` | Skills de estación activas (`vc-direccion`, `vc-laboratorio2d`, `vc-estudio3d`, `vc-audio`, `vc-guion`, `vc-render-qa`, `vc-aprender`, etc.); las retiradas (`vc-papel2d`, `animated-infographic`, `chart-animation`) están en `.agents/skills_retiradas/` |
+| `.githooks/` | Hook `pre-commit` de regresión visual (se instala con `npm run hooks:instalar`) |
 | `scripts/` | CLI y módulos Node/Python: audio, QA, render, snapshots, contexto, mapa, Stupy Doo |
 | `scripts/lanzadores/` | `instalar_dependencias.*`, `iniciar_videocode.sh`, `agentmesh-control.bat` (Windows) |
 | `scripts/extraccion_stupy_doo/` | Fases 01–08 de extracción del dataset de Stupy Doo |
@@ -135,23 +142,31 @@ Notas de audio:
 - Si un beat falla, los demás quedan en caché: lee el error (`stderr`), corrige la causa y reintenta **una vez**; no reescribas el guion entero.
 - La caché y `salida/` no vienen en el repo: al clonar, el primer `npm run audio` re-sintetiza la voz del proyecto.
 
-### Compuerta 2 — gráficos, QA y render
+### Compuerta 2 — dirección, gráficos, jueces y render
+
+Para videos 2D nuevos se usa **Laboratorio 2D** (`escenas/2`, sin cortes ni `beats/` manuales):
 
 ```bash
-npm run esqueleto:beat -- --proyecto=<id> --modo=papel2d --todos   # o: 3d | hibrido
-# leer reglas/API_LIBRERIA.md (y DIRECCION_2D_EDITORIAL.md o ESTUDIO_PAPEL2D.md según estilo)
-npm run ver:beats -- --proyecto=<id> --beats=1..5                 # captura frames + detector de congelamiento
-node scripts/estado_plan.mjs --proyecto=<id> --visto=1-5          # aprueba la tanda revisada
-npm run pre:vuelo -- --proyecto=<id>
-npm run qa -- --proyecto=<id>                                     # QA completo → salida/<id>/qa_resultados.json
-npm run auditar:audio -- --proyecto=<id>
-npm run mezcla:pro -- --proyecto=<id> --publicar                  # loudness/ducking → mezcla_pro.wav y mezcla.wav
-npm run render:rapido -- --proyecto=<id>                          # MP4 incremental
-npm run render -- --proyecto=<id>                                 # MP4 completo
+npm run laboratorio:preparar -- --proyecto=<id>          # genera estructura escenas/2
+# 1) Dirección creativa (vc-direccion): direccion.md + storyboard.md aprobado
+# 2) Editar proyectos/<id>/escenas.json (actores, relaciones y verbos atados a palabras)
+npm run partitura -- --proyecto=<id>                     # valida ritmo de acciones (sin huecos > 2,6 s ni atascos)
+npm run pre:vuelo -- --proyecto=<id>                     # sintaxis, imports, esquema y lint
+npm run ver:beats -- --proyecto=<id> --beats=1..N        # captura styleframes + detector de congelamiento
+node scripts/estado_plan.mjs --proyecto=<id> --visto=1-N # aprueba la tanda revisada
+npm run ritmo -- --proyecto=<id>                         # ningún tramo > 3 s sin novedad (≤ 2 s infografía)
+npm run auditar:visual -- --proyecto=<id>                # rótulos ≥ 28 px reales, sin desenfoque ni objetos flotando
+npm run juez:direccion -- --proyecto=<id>                # lectura, cifras, velocidad de cámara y cumplimiento del storyboard
+npm run mezcla:pro -- --proyecto=<id> --publicar         # loudness/ducking → mezcla_pro.wav y mezcla.wav
+npm run render:colab -- --proyecto=<id>                  # render MP4 en GPU Tesla T4 de Google Colab (recomendado)
+npm run auditar:estetica -- --proyecto=<id>              # puntúa el MP4 0–100 contra el modelo calibrado
+npm run juez:sin-audio -- --proyecto=<id>                # genera hoja ciega sin subtítulos (y puntúa si hay GEMINI_API_KEY)
 ```
 
-- Hay una **compuerta de styleframes** con el usuario: valida los frames iniciales de cada escena antes de animarla.
-- `mezcla:pro --publicar` y `render` bloquean si la Compuerta 1 no está aprobada.
+- **Compuerta de styleframes:** muestra `salida/<id>/ver_beats.png` al usuario antes de seguir al render final.
+- **Google Colab T4 (por defecto):** apaga la sesión al terminar con `npm run colab:apagar` (tiene auto-apagado tras 15 min sin uso). `render` / `render:rapido` son para ejecución local cuando corresponda.
+- **Regresión visual (cambios en `libreria/` o `motor/`):** el hook `.githooks/pre-commit` exige `npm run regresion:visual` en verde. Si un cambio visual en `libreria/` es intencional, el dueño lo aprueba con `npm run regresion:aprobar`.
+- `mezcla:pro --publicar` y `render` bloquean si la Compuerta 1 o las compuertas estéticas/visuales no están aprobadas.
 - Requiere escucha humana de `mezcla_pro.wav` antes de publicar.
 
 ### Artefactos por proyecto en `salida/<id>/`
@@ -178,10 +193,23 @@ npm run render -- --proyecto=<id>                                 # MP4 completo
 | `npm run qa -- --proyecto=<id>` | QA completo (guion, audio, visual) |
 | `npm run auditar:audio -- --proyecto=<id>` | LUFS, pico, ducking sobre `mezcla_pro.wav` |
 | `npm run mezcla:pro -- --proyecto=<id> [--publicar]` | Masterizado pro; `--publicar` actualiza `mezcla.wav` |
-| `npm run render -- --proyecto=<id>` / `render:rapido` | Render MP4 (completo / incremental) |
+| `npm run render:colab -- --proyecto=<id>` | Render MP4 en GPU Tesla T4 de Google Colab (`h264_nvenc`, 0 % GPU local) |
+| `npm run colab:estado` / `colab:cuota` / `colab:apagar` | Estado, cuota y apagado de la sesión de Google Colab |
+| `npm run render -- --proyecto=<id>` / `render:rapido` | Render MP4 local (completo / incremental) |
 | `npm run preview -- --proyecto=<id> [--beat=<id>]` | Hoja de contactos / preview |
-| `npm run ver:beats -- --proyecto=<id> --beats=A..B` | Frames clave + análisis de congelamiento |
-| `npm run esqueleto:beat -- --proyecto=<id> --modo=<papel2d\|3d\|hibrido> --todos` | Esqueletos de beats desde `guion.json` + anclas |
+| `npm run ver:beats -- --proyecto=<id> --beats=A..B` | Frames clave + análisis de congelamiento y riqueza |
+| `npm run laboratorio:preparar -- --proyecto=<id>` | Prepara un proyecto nuevo con el director `laboratorio2d` (`escenas/2`) |
+| `npm run partitura -- --proyecto=<id>` | Timeline textual de acciones por palabra (huecos y atascos de cámara) |
+| `npm run ritmo -- --proyecto=<id>` | Compuerta de ritmo visual |
+| `npm run auditar:visual -- --proyecto=<id>` | Compuerta de legibilidad (≥ 28 px reales), desenfoque y apoyos |
+| `npm run juez:direccion -- --proyecto=<id>` | Juez de dirección: lectura, cifras, velocidad de cámara y storyboard |
+| `npm run juez:sin-audio -- --proyecto=<id>` | Hoja ciega sin subtítulos (y evaluación con visión si hay `GEMINI_API_KEY`) |
+| `npm run auditar:estetica -- --proyecto=<id> [--video=<ruta.mp4>]` | Puntaje estético 0–100 contra `reglas/modelo_estetico.json` |
+| `npm run calibrar:estetica` | Re-entrena el modelo estético con referencias buenas y `salida/` |
+| `npm run regresion:visual` / `regresion:aprobar` | Regresión visual del set dorado (`.githooks/pre-commit`) |
+| `npm run hooks:instalar` | Activa los hooks de git (`.githooks`) |
+| `npm run verificar:sistema` | Verifica consistencia entre skills, comandos citados y `package.json` |
+| `npm run esqueleto:beat -- --proyecto=<id> --modo=<papel2d\|3d\|hibrido> --todos` | Esqueletos de beats clásicos (mantenimiento / 3D) |
 | `npm run contexto -- <id> <beat>` | JSON compacto de un beat para editarlo con IA |
 | `npm run snapshots -- crear --proyecto=<id> --etiqueta=<motivo>` | Respaldo/restauración en `.snapshots/` |
 | `npm run hecho -- --proyecto=<id>` | “Definición de hecho”: pre-vuelo + QA (+ render opcional) |
@@ -256,6 +284,8 @@ Opciones: `--simular` (plan sin ejecutar), `--conservar` (no borra mp4), `--sin-
 
 ## 11. Estado del proyecto
 
-- Desarrollado y probado en Windows (Python 3.11, Node LTS, NVIDIA con CUDA 12.4).
-- Soporte Linux (Ubuntu/Debian) añadido en el código: rutas relativas, Chromium multiplataforma, instalador `.sh` con CUDA/CPU y detección de GPU; no está probado end-to-end en Linux todavía. Tras instalar, haz un smoke test con un proyecto corto (`pre:vuelo`, `audio`, `render:rapido`).
+- Desarrollado y probado en **Windows** y **Linux (Ubuntu/Debian)** con **Node LTS**, **Python 3.11** y render/TTS en **Google Colab Tesla T4** (`h264_nvenc`, `0 %` GPU local) o GPU NVIDIA local.
+- **Laboratorio 2D (`escenas/2`, plano secuencia sin cortes):** activo como motor 2D principal con cámara anticipatoria, suelo en perspectiva, escenas concretas (`pantalla` y `documento` en modo oscuro editorial) y batería completa de jueces (`ritmo`, `auditar:visual`, `juez:direccion`, `juez:sin-audio`, `auditar:estetica`).
+- Referencia de validación actual: `proyectos/_pruebas/demo_pago_minimo/` (`auditar:estetica`: **`90.9/100`**, `juez:direccion`: **`APROBADO`, 0 fallos, 15/15 filas de storyboard verificadas**, `ritmo`: `tramoMáx 1.25 s`, `auditar:visual`: `152` rótulos, 0 fallos).
+- `papel2d` y `editorial2d` se conservan solo para mantener proyectos existentes.
 - Sin licencia definida en el repositorio.
