@@ -57,13 +57,23 @@ Antes de publicar, los jueces capturan y evalúan el video completo para confirm
 
 ## 1. Requisitos
 
-| Herramienta | Nota |
+### Requisitos del computador
+
+| Componente | Mínimo (con Google Colab T4) | Mínimo (100 % local) | Recomendado (100 % local) |
+|---|---|---|---|
+| **CPU** | 4 núcleos (x64 o Apple Silicon) | 4 núcleos | 6–8+ núcleos modernos |
+| **RAM** | **8 GB** | **16 GB** | **16–32 GB** |
+| **GPU** | Integrada (sin GPU dedicada) + **Google AI Pro** | Integrada / CPU *(funciona, pero lento)* | **NVIDIA con ≥ 6–8 GB VRAM** (CUDA 12.4 + NVENC; ej. RTX 3050/3060 o superior; 4 GB funciona cerrando otras apps) |
+| **Disco libre** | **3 GB** (repo + Chromium + salidas) | **12 GB** (incluye `.venv_qwen3` + modelos Qwen3-TTS y Whisper) | **20+ GB SSD** (más espacio si descargas referencias Stupy Doo) |
+| **Sistema** | Linux, macOS o Windows (WSL2 para Colab CLI) | Linux, macOS o Windows 10/11 | Linux (Ubuntu/Debian) o Windows 11 |
+
+### Software necesario
+
+| Herramienta | Versión / nota |
 |---|---|
 | **Node.js** | LTS ≥ 18 (probado con 20/22), incluye `npm` |
 | **Python** | **3.11 recomendado** (`qwen-tts` acepta 3.9–3.13) |
 | **FFmpeg + ffprobe** | En `PATH` (`librubberband` opcional) |
-| **GPU** | **Google Colab T4** (requiere **Google AI Pro**) **o** gráfica local (NVIDIA CUDA recomendada; en CPU/Mac funciona más lento) |
-| **Disco** | ~11 GB si usas TTS local (`.venv_qwen3` + modelos HuggingFace). Con Colab, mucho menos en disco local |
 
 ---
 
