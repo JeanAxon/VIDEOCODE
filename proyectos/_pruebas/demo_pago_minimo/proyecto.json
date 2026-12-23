@@ -1,0 +1,20 @@
+{
+  "id": "_pruebas/demo_pago_minimo",
+  "titulo": "La trampa del pago mínimo",
+  "descripcion": "Demo de capacidad del estilo Laboratorio 2D (2026-12-22). Ejemplo numérico calculado, no publicar sin revisión.",
+  "modo": "laboratorio2d",
+  "perfil": "corto_dinamico",
+  "postproceso": "ninguno",
+  "resolucion": { "ancho": 720, "alto": 1280 },
+  "fps": 30,
+  "duracionSeg": 0,
+  "estado": "activo",
+  "ideaCentral": "Pagar solo el mínimo de la tarjeta convierte una deuda pequeña en décadas de intereses.",
+  "operacionMental": ["comparar lo que pagas pagando el mínimo contra un pago fijo"],
+  "lecturaEnFrio": "Si pagas solo el mínimo de tu tarjeta casi todo se va en intereses y mil dólares de deuda terminan costando más de cuatro mil en veintidós años.",
+  "lecturaEnFrioRevision": { "revisor": "claude", "metodo": "segundo_modelo", "aprobado": true, "fecha": "2026-12-22" },
+  "rubricaEngagement": { "nivel": 2, "disparadorComentarios": "cifra que sorprende: veintidós años por mil dólares", "razonCompartir": "avisar a un familiar que paga solo el mínimo", "revisor": "claude", "fecha": "2026-12-22" },
+  "arquetipo": "cifra_oculta",
+  "descripcionPublicacion": { "promesa": "Cuánto te cuesta de verdad pagar solo el mínimo de tu tarjeta.", "avisoLegal": "Ejemplo ilustrativo con 2,5 % mensual y mínimo del 3 % (piso de 10 dólares). Tu tarjeta puede tener otras condiciones." },
+  "beats": []
+}

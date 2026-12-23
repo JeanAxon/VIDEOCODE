@@ -1,0 +1,658 @@
+{
+  "version": "escenas/2",
+  "motor": "laboratorio2d",
+  "fondo": "noche",
+  "subtitulos": "completos",
+  "actores": {
+    "tarjeta": {
+      "tipo": "objeto",
+      "objeto": "tarjeta",
+      "texto": "•••• 4821",
+      "subtexto": "CRÉDITO",
+      "acento": "azul"
+    },
+    "tu": {
+      "tipo": "objeto",
+      "objeto": "persona",
+      "texto": "tú",
+      "acento": "azul",
+      "tamano": "chico"
+    },
+    "pago_minimo": {
+      "tipo": "etiqueta",
+      "texto": "pago mínimo",
+      "acento": "lima"
+    },
+    "alivio": {
+      "tipo": "etiqueta",
+      "texto": "se siente alivio",
+      "acento": "verde"
+    },
+    "deuda": {
+      "tipo": "cifra",
+      "valor": 1000,
+      "desde": 0,
+      "prefijo": "$",
+      "etiqueta": "tu deuda",
+      "acento": "naranja"
+    },
+    "calendario": {
+      "tipo": "objeto",
+      "objeto": "calendario",
+      "valor": 2026,
+      "hasta": 2048,
+      "subtexto": "año",
+      "acento": "naranja",
+      "tamano": "chico"
+    },
+    "monedas": {
+      "tipo": "puntos",
+      "cantidad": 200,
+      "maximo": 205,
+      "forma": "rejilla",
+      "columnas": 20,
+      "acento": "naranja"
+    },
+    "lectura": {
+      "tipo": "etiqueta",
+      "texto": "cada punto = 5 dólares",
+      "acento": "ambar"
+    },
+    "interes": {
+      "tipo": "etiqueta",
+      "texto": "+2,5 % cada mes",
+      "acento": "naranja"
+    },
+    "lupa": {
+      "tipo": "objeto",
+      "objeto": "lupa",
+      "texto": "3 %",
+      "tamano": "chico"
+    },
+    "banco": {
+      "tipo": "objeto",
+      "objeto": "banco",
+      "acento": "naranja",
+      "tamano": "chico"
+    },
+    "saldo": {
+      "tipo": "cifra",
+      "valor": 994,
+      "desde": 1000,
+      "prefijo": "$",
+      "etiqueta": "deuda real",
+      "acento": "azul"
+    },
+    "reloj": {
+      "tipo": "objeto",
+      "objeto": "reloj_arena",
+      "acento": "ambar",
+      "tamano": "chico"
+    },
+    "meses": {
+      "tipo": "puntos",
+      "cantidad": 0,
+      "maximo": 263,
+      "forma": "rejilla",
+      "columnas": 12,
+      "acento": "naranja"
+    },
+    "contador_meses": {
+      "tipo": "cifra",
+      "valor": 263,
+      "desde": 0,
+      "etiqueta": "meses",
+      "acento": "naranja"
+    },
+    "filas": {
+      "tipo": "etiqueta",
+      "texto": "cada fila = 1 año",
+      "acento": "lima"
+    },
+    "cadena": {
+      "tipo": "objeto",
+      "objeto": "cadena",
+      "texto": "22",
+      "tamano": "chico"
+    },
+    "barra_minimo": {
+      "tipo": "barra",
+      "valor": 4288,
+      "maximo": 4400,
+      "prefijo": "$",
+      "etiqueta": "solo el mínimo",
+      "acento": "naranja"
+    },
+    "barra_deuda": {
+      "tipo": "barra",
+      "valor": 1000,
+      "maximo": 4400,
+      "prefijo": "$",
+      "etiqueta": "lo que debías",
+      "acento": "azul"
+    },
+    "barra_fijo": {
+      "tipo": "barra",
+      "valor": 1165,
+      "maximo": 4400,
+      "prefijo": "$",
+      "etiqueta": "100 al mes",
+      "acento": "verde"
+    },
+    "cal_fijo": {
+      "tipo": "objeto",
+      "objeto": "calendario",
+      "valor": 1,
+      "hasta": 12,
+      "subtexto": "mes",
+      "acento": "verde",
+      "tamano": "chico"
+    },
+    "pago": {
+      "tipo": "deslizador",
+      "izquierda": "mínimo",
+      "derecha": "100 fijos",
+      "etiqueta": "Tu pago mensual",
+      "valor": 0,
+      "acento": "verde"
+    },
+    "familia": {
+      "tipo": "objeto",
+      "objeto": "persona",
+      "texto": "familia",
+      "acento": "lila",
+      "tamano": "chico"
+    },
+    "ahorro": {
+      "tipo": "cifra",
+      "valor": 3123,
+      "desde": 0,
+      "prefijo": "$",
+      "etiqueta": "lo que se ahorra",
+      "acento": "verde"
+    }
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "enfasis": [
+        "veintidós"
+      ],
+      "acciones": [
+        {
+          "en": "Pagar",
+          "hacer": "aparecer",
+          "actor": "tarjeta"
+        },
+        {
+          "en": "mínimo",
+          "hacer": "aparecer",
+          "actor": "pago_minimo",
+          "debajo_de": "tarjeta"
+        },
+        {
+          "en": "siente",
+          "hacer": "aparecer",
+          "actor": "tu",
+          "a_la_izquierda_de": "tarjeta"
+        },
+        {
+          "en": "alivio",
+          "hacer": "transformar",
+          "actor": "pago_minimo",
+          "a": "alivio",
+          "camara": "fija"
+        },
+        {
+          "en": "Pero",
+          "hacer": "accionar",
+          "actor": "tu",
+          "dur": 0.8
+        },
+        {
+          "en": "mil",
+          "hacer": "aparecer",
+          "actor": "deuda",
+          "encima_de": "tarjeta"
+        },
+        {
+          "en": "mil",
+          "hacer": "contar",
+          "actor": "deuda",
+          "valor": 1000,
+          "dur": 1.0
+        },
+        {
+          "en": "durar",
+          "hacer": "aparecer",
+          "actor": "calendario",
+          "junto_a": "tarjeta"
+        },
+        {
+          "en": "veintidós",
+          "hacer": "accionar",
+          "actor": "calendario",
+          "dur": 1.4
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "acciones": [
+        {
+          "en": "Haz",
+          "hacer": "salir",
+          "actor": "calendario",
+          "camara": "fija"
+        },
+        {
+          "en": "Haz",
+          "hacer": "salir",
+          "actor": "tu",
+          "camara": "fija"
+        },
+        {
+          "en": "Haz",
+          "hacer": "salir",
+          "actor": "tarjeta",
+          "camara": "fija"
+        },
+        {
+          "en": "cuenta",
+          "hacer": "salir",
+          "actor": "alivio",
+          "camara": "fija"
+        },
+        {
+          "en": "cuenta",
+          "hacer": "transformar",
+          "actor": "deuda",
+          "a": "monedas"
+        },
+        {
+          "en": "dos",
+          "hacer": "aparecer",
+          "actor": "lectura",
+          "encima_de": "monedas"
+        },
+        {
+          "en": "interés",
+          "hacer": "sumar",
+          "actor": "monedas",
+          "cantidad": 5
+        },
+        {
+          "en": "mes",
+          "hacer": "aparecer",
+          "actor": "interes",
+          "debajo_de": "monedas"
+        },
+        {
+          "en": "mínimo",
+          "hacer": "aparecer",
+          "actor": "lupa",
+          "junto_a": "monedas"
+        },
+        {
+          "en": "mínimo",
+          "hacer": "accionar",
+          "actor": "lupa",
+          "dur": 1.0
+        },
+        {
+          "en": "tres",
+          "hacer": "marcar",
+          "actor": "monedas",
+          "cantidad": 6
+        },
+        {
+          "en": "saldo",
+          "hacer": "resaltar",
+          "actor": "monedas"
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "enfasis": [
+        "intereses"
+      ],
+      "acciones": [
+        {
+          "en": "nadie",
+          "hacer": "salir",
+          "actor": "lupa",
+          "camara": "fija"
+        },
+        {
+          "en": "adónde",
+          "hacer": "aparecer",
+          "actor": "banco",
+          "junto_a": "monedas"
+        },
+        {
+          "en": "pago",
+          "hacer": "conectar",
+          "actor": "monedas",
+          "a": "banco",
+          "texto": "tu pago",
+          "acento": "lima"
+        },
+        {
+          "en": "mes",
+          "hacer": "marcar",
+          "actor": "monedas",
+          "cantidad": 6
+        },
+        {
+          "en": "todo",
+          "hacer": "resaltar",
+          "actor": "banco"
+        },
+        {
+          "en": "intereses",
+          "hacer": "viajar",
+          "actor": "monedas",
+          "cantidad": 5,
+          "a": "banco"
+        },
+        {
+          "en": "banco",
+          "hacer": "crecer",
+          "actor": "banco",
+          "factor": 1.25
+        },
+        {
+          "en": "deuda",
+          "hacer": "restar",
+          "actor": "monedas",
+          "cantidad": 1,
+          "camara": "fija"
+        },
+        {
+          "en": "deuda",
+          "hacer": "transformar",
+          "actor": "interes",
+          "a": "saldo"
+        },
+        {
+          "en": "apenas",
+          "hacer": "contar",
+          "actor": "saldo",
+          "valor": 994,
+          "dur": 1.0
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "enfasis": [
+        "veintidós"
+      ],
+      "acciones": [
+        {
+          "en": "Con",
+          "hacer": "salir",
+          "actor": "lectura",
+          "camara": "fija"
+        },
+        {
+          "en": "ritmo",
+          "hacer": "aparecer",
+          "actor": "reloj",
+          "debajo_de": "saldo"
+        },
+        {
+          "en": "tarda",
+          "hacer": "accionar",
+          "actor": "reloj",
+          "dur": 5.0
+        },
+        {
+          "en": "tarda",
+          "hacer": "aparecer",
+          "actor": "meses",
+          "junto_a": "reloj",
+          "camara": "fija"
+        },
+        {
+          "en": "doscientos",
+          "hacer": "sumar",
+          "actor": "meses",
+          "cantidad": 263
+        },
+        {
+          "en": "meses",
+          "hacer": "aparecer",
+          "actor": "contador_meses",
+          "debajo_de": "reloj"
+        },
+        {
+          "en": "meses",
+          "hacer": "contar",
+          "actor": "contador_meses",
+          "valor": 263,
+          "dur": 0.8
+        },
+        {
+          "en": "desaparecer",
+          "hacer": "crecer",
+          "actor": "contador_meses",
+          "factor": 1.35
+        },
+        {
+          "en": "veintidós",
+          "hacer": "resaltar",
+          "actor": "meses"
+        },
+        {
+          "en": "años",
+          "hacer": "aparecer",
+          "actor": "filas",
+          "encima_de": "meses"
+        },
+        {
+          "en": "tarjeta",
+          "hacer": "aparecer",
+          "actor": "cadena",
+          "debajo_de": "meses"
+        },
+        {
+          "en": "sin",
+          "hacer": "accionar",
+          "actor": "cadena",
+          "dur": 0.9
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "acciones": [
+        {
+          "en": "Al",
+          "hacer": "salir",
+          "actor": "reloj",
+          "camara": "fija"
+        },
+        {
+          "en": "Al",
+          "hacer": "salir",
+          "actor": "filas",
+          "camara": "fija"
+        },
+        {
+          "en": "final",
+          "hacer": "salir",
+          "actor": "cadena",
+          "camara": "fija"
+        },
+        {
+          "en": "final",
+          "hacer": "salir",
+          "actor": "contador_meses",
+          "camara": "fija"
+        },
+        {
+          "en": "pagas",
+          "hacer": "transformar",
+          "actor": "meses",
+          "a": "barra_minimo"
+        },
+        {
+          "en": "cuatro",
+          "hacer": "contar",
+          "actor": "barra_minimo",
+          "valor": 4288,
+          "dur": 1.4
+        },
+        {
+          "en": "dólares",
+          "hacer": "sacudir",
+          "actor": "barra_minimo"
+        },
+        {
+          "en": "mil#2",
+          "hacer": "aparecer",
+          "actor": "barra_deuda",
+          "a_la_izquierda_de": "barra_minimo"
+        },
+        {
+          "en": "mil#2",
+          "hacer": "contar",
+          "actor": "barra_deuda",
+          "valor": 1000,
+          "dur": 0.7
+        },
+        {
+          "en": "cien",
+          "hacer": "aparecer",
+          "actor": "barra_fijo",
+          "junto_a": "barra_minimo"
+        },
+        {
+          "en": "fijos",
+          "hacer": "contar",
+          "actor": "barra_fijo",
+          "valor": 1165,
+          "dur": 0.9
+        },
+        {
+          "en": "terminas",
+          "hacer": "aparecer",
+          "actor": "cal_fijo",
+          "encima_de": "barra_fijo"
+        },
+        {
+          "en": "año",
+          "hacer": "accionar",
+          "actor": "cal_fijo",
+          "dur": 0.9
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "acciones": [
+        {
+          "en": "Entonces",
+          "hacer": "salir",
+          "actor": "cal_fijo",
+          "camara": "fija"
+        },
+        {
+          "en": "sube",
+          "hacer": "aparecer",
+          "actor": "pago",
+          "debajo_de": "barra_minimo"
+        },
+        {
+          "en": "poco",
+          "hacer": "valor",
+          "actor": "pago",
+          "valor": 0.3,
+          "dur": 1.0
+        },
+        {
+          "en": "poco",
+          "hacer": "contar",
+          "actor": "barra_minimo",
+          "valor": 1842,
+          "dur": 1.0,
+          "camara": "fija"
+        },
+        {
+          "en": "dólar",
+          "hacer": "conectar",
+          "actor": "pago",
+          "a": "barra_minimo",
+          "texto": "a tu deuda",
+          "acento": "verde"
+        },
+        {
+          "en": "extra",
+          "hacer": "valor",
+          "actor": "pago",
+          "valor": 0.65,
+          "dur": 0.8
+        },
+        {
+          "en": "baja",
+          "hacer": "contar",
+          "actor": "barra_minimo",
+          "valor": 1450,
+          "dur": 0.9
+        },
+        {
+          "en": "engorda",
+          "hacer": "tachar",
+          "actor": "banco",
+          "camara": "acercar"
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "enfasis": [
+        "miles"
+      ],
+      "acciones": [
+        {
+          "en": "Mándale",
+          "hacer": "resaltar",
+          "actor": "barra_fijo",
+          "camara": "alejar"
+        },
+        {
+          "en": "persona",
+          "hacer": "aparecer",
+          "actor": "familia",
+          "junto_a": "barra_fijo"
+        },
+        {
+          "en": "mínimo",
+          "hacer": "accionar",
+          "actor": "familia",
+          "dur": 0.8
+        },
+        {
+          "en": "número",
+          "hacer": "aparecer",
+          "actor": "ahorro",
+          "debajo_de": "familia"
+        },
+        {
+          "en": "miles",
+          "hacer": "contar",
+          "actor": "ahorro",
+          "valor": 3123,
+          "dur": 1.1
+        },
+        {
+          "en": "más",
+          "hacer": "resaltar",
+          "actor": "ahorro"
+        }
+      ]
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import { componerBeatPapel2D, secuenciaTransiciones } from './compositor.js';
 import { resolverPaletaEscena, crearFondoAmbiental } from './fondos2d.js';
 import { crearTitular } from './texto2d.js';
 import { obtenerPlantillaPapel2D, resolverTiempoEvento } from './plantillas/registro.js';
+import { esPlanoMaestro, crearPlanoMaestro } from './planosMaestros.js';
 import {
   VERSION_ESQUEMA_ESCENAS,
   VERSION_FABRICA_PAPEL2D,
@@ -127,6 +128,14 @@ function construirBeatIndividual(beat, indice, escenasJson, anclas, opciones = {
       _plantilla: 'custom',
       _versionFabrica: VERSION_FABRICA_PAPEL2D,
     };
+  }
+
+  if (esPlanoMaestro(beat.plantilla)) {
+    const escena = crearPlanoMaestro(beat, { indice, anclas });
+    if (temaEfectivo !== undefined) escena.tema = temaEfectivo;
+    if (postProcesoEfectivo !== undefined) escena.postproceso = postProcesoEfectivo;
+    escena._versionFabrica = VERSION_FABRICA_PAPEL2D;
+    return escena;
   }
 
   const plantillaFn = obtenerPlantillaPapel2D(beat.plantilla);

@@ -1,0 +1,90 @@
+{
+  "perfil": "corto_dinamico",
+  "estilo": "laboratorio2d",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "El mínimo te atrapa",
+      "texto": "Pagar solo el mínimo de tu tarjeta se siente como alivio. Pero así mil dólares de deuda te pueden durar veintidós años.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "Haz la cuenta",
+      "texto": "Haz la cuenta con dos y medio por ciento de interés al mes. En muchas tarjetas el mínimo es solo el tres por ciento del saldo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.28,
+      "sfx": []
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "Adónde va tu pago",
+      "texto": "Casi nadie sabe adónde va ese pago cada mes. Casi todo se queda en intereses para el banco. Tu deuda real apenas se mueve.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "Doscientos sesenta y tres meses",
+      "texto": "Con ese ritmo tu deuda tarda doscientos sesenta y tres meses en desaparecer. Son casi veintidós años pagando la misma tarjeta sin parar.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "Mínimo contra fijo",
+      "texto": "Al final pagas cuatro mil doscientos ochenta y ocho dólares por esos mil. Pero si pagas cien fijos al mes terminas en un año.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "Paga un poco más",
+      "texto": "Entonces sube tu pago aunque sea un poco sobre el mínimo. Cada dólar extra baja tu deuda real y no engorda al banco.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "Compártelo",
+      "texto": "Mándale esto a esa persona de tu familia que vive pagando el mínimo. Este número le puede ahorrar miles de dólares sin que trabaje más.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    }
+  ]
+}

@@ -11,9 +11,9 @@ Construye escenas 2D cinematográficas y vivas usando `@libreria/papel2d/*`, **e
 
 - **Dirección cinematográfica (obligatoria para beats narrativos):** `reglas/DIRECCION_CINEMATOGRAFICA.md`.
 - **API de primitivas (en vez de leer `libreria/*.js` completos):** `reglas/API_LIBRERIA.md`.
-- **Modo Fábrica (beats infográficos/declarativos sin `beats/*.js`):** `reglas/GUIA_MODO_FABRICA.md`.
+- **Modo Fábrica (beats infográficos/declarativos sin `beats/*.js`):** `reglas/GUIA_MODO_FABRICA.md`. **Proyectos nuevos: usa los planos maestros** (`situacion_cercana`, `objeto_heroe`, `dos_personas`, `comparacion`, `dato_grande`, `lugar`): solo llenas datos y el motor compone; las plantillas clásicas quedan para proyectos `legado` y `custom` exige `npm run aprobar:custom` del dueño.
 - **Beats artesanales/custom:** `reglas/ESTUDIO_PAPEL2D.md`.
-- **Proyectos de referencia:** `proyectos/_pruebas/piloto_cine_banco/` (cine multi-plano), `proyectos/dinero_banco_fallecido/` (clásico), `proyectos/_pruebas/demo_guion_2fases/` (Modo Fábrica).
+- **Proyectos de referencia:** `proyectos/_pruebas/piloto_cine_banco/` (cine multi-plano), `proyectos/dinero_banco_fallecido/` (clásico), `proyectos/_pruebas/demo_guion_2fases/` (Modo Fábrica clásico), `proyectos/_pruebas/fabrica_planos/` (planos maestros).
 
 ## Flujo paso a paso
 

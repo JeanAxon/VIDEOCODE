@@ -128,7 +128,7 @@ export async function sincronizarSfxEscenas({
   }
 
   const anclas = await cargarAnclasDesdeProyecto(carpetaProyecto, proyecto);
-  const resValidacion = validarEscenasJson(escenas, { guionJson, anclas });
+  const resValidacion = validarEscenasJson(escenas, { guionJson, anclas, dirProyecto: carpetaProyecto });
   if (!resValidacion.ok) {
     return {
       ok: false,

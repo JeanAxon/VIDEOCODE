@@ -14,7 +14,7 @@ VIDEOCODE es una fábrica determinista (`motor/`, `libreria/`, `scripts/`) opera
 | 0 | **Investigación** *(recomendada si hay leyes, finanzas, ciencia o cifras)* | `vc-investigar` | Tema o premisa | `proyectos/<id>/investigacion.md` (hechos verificados + alcance + URLs) |
 | 1 | **Guion** | `vc-guion` (+ `voz-canal`) | Tema + `investigacion.md` (si existe) | `proyectos/<id>/guion.json` con `pre:vuelo` en verde |
 | 2 | **Audio** | `vc-audio` | `guion.json` | `salida/<id>/audio_tiempos.json` + `qa_guion_audio.json` en verde (`estado_general === "aprobado"`) |
-| 3 | **Visual** *(elige 1 sola)* | `vc-estudio3d` (Estudio 3D) · `video-3d-procedural-remotion` (3D PBR+IK) · `vc-papel2d` (Papel 2D/Cine) | `guion.json` + `audio_tiempos.json` | **Styleframes aprobados por el usuario** → escenas/beats terminados |
+| 3 | **Visual** *(primero `vc-direccion`, luego elige 1 sola)* | `vc-laboratorio2d` (2D editorial oscuro, por defecto) · `vc-estudio3d` (Estudio 3D) · `video-3d-procedural-remotion` (3D PBR+IK) | `guion.json` + `audio_tiempos.json` | **Styleframes aprobados por el usuario** → escenas/beats terminados |
 | 4 | **Render y QA** | `vc-render-qa` | Proyecto visual completo | `qa_resultados.json` sin fallos (alertas permitidas, siempre indicadas) + `mezcla_pro.wav` (escucha humana) + `salida/<id>/<id>.mp4` |
 | 5 | **Publicación** | `distribucion-multired` + `ffmpeg-postrender` | `<id>.mp4` + `proyecto.json` | `proyectos/<id>/publicacion.md` + `salida/<id>/exportes/` |
 | 6 | **Aprendizaje** *(cierre de bucle, no bloquea la siguiente producción)* | `vc-aprender` | CSV de rendimiento + `proyecto.json` | `proyectos/<id>/postmortem.md` (Día 2 / Día 7) → realimenta la Estación 1 |

@@ -1,0 +1,116 @@
+{
+  "version": "escenas/1",
+  "motor": "papel2d",
+  "tema": "editorial_crema",
+  "postproceso": "ninguno",
+  "beats": [
+    {
+      "id": "beat_01",
+      "plantilla": "situacion_cercana",
+      "datos": {
+        "escenario": "sala",
+        "personaje": {
+          "cabello": "raya",
+          "camisa": "#2D6CDF",
+          "expresionInicial": "neutral",
+          "accion": "reaccionar",
+          "expresion": "shock"
+        },
+        "objeto": {
+          "prop": "celular_pro",
+          "texto": "CUENTA",
+          "subtexto": "CERRADA"
+        },
+        "golpe": "congeló"
+      }
+    },
+    {
+      "id": "beat_02",
+      "plantilla": "objeto_heroe",
+      "datos": {
+        "escenario": "sala",
+        "objeto": {
+          "prop": "celular_pro",
+          "texto": "SALDO",
+          "subtexto": "$0.00"
+        },
+        "golpe": "cero"
+      }
+    },
+    {
+      "id": "beat_03",
+      "plantilla": "dos_personas",
+      "datos": {
+        "escenario": "calle",
+        "izquierda": {
+          "camisa": "#2D6CDF",
+          "accion": "senalar",
+          "expresion": "feliz"
+        },
+        "derecha": {
+          "camisa": "#D9534F",
+          "cabello": "rizado",
+          "accion": "frustrarse"
+        },
+        "reacciona": "derecha",
+        "golpe": "nadie"
+      }
+    },
+    {
+      "id": "beat_04",
+      "plantilla": "comparacion",
+      "datos": {
+        "escenario": "sala",
+        "personaje": {
+          "cabello": "raya",
+          "camisa": "#2D6CDF"
+        },
+        "antes": {
+          "etiqueta": "ANTES",
+          "expresion": "feliz",
+          "accion": "hablar",
+          "objeto": {
+            "prop": "billetera_monedas"
+          }
+        },
+        "despues": {
+          "etiqueta": "AHORA",
+          "expresion": "cansado",
+          "accion": "frustrarse",
+          "escenario": "calle"
+        },
+        "golpe": "ahora"
+      }
+    },
+    {
+      "id": "beat_05",
+      "plantilla": "dato_grande",
+      "datos": {
+        "escenario": "oficina",
+        "personaje": {
+          "cabello": "rizado",
+          "camisa": "#8E44AD",
+          "expresion": "shock"
+        },
+        "dato": {
+          "valor": "$1,250",
+          "unidad": "en comisiones"
+        },
+        "golpe": "mil"
+      }
+    },
+    {
+      "id": "beat_06",
+      "plantilla": "lugar",
+      "datos": {
+        "escenario": "calle",
+        "personaje": {
+          "cabello": "corto",
+          "camisa": "#2B8A6E",
+          "accion": "pensar"
+        },
+        "golpe": "banco"
+      }
+    }
+  ]
+}

@@ -13,6 +13,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { leerFilasResumenReportes } from './motor_calificador.mjs';
+import { ejecutarAprendizaje, lineasParaAprendizajes } from './aprender_direccion.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.resolve(__dirname, '..');
@@ -576,6 +577,12 @@ function construirReglas(metricas) {
       )} tokens perdidos).`
     );
   }
+
+  // Fallos de dirección repetidos en varios proyectos (registro de los jueces).
+  try {
+    ejecutarAprendizaje();
+    reglas.push(...lineasParaAprendizajes().slice(0, 2));
+  } catch { /* el registro es ayuda: nunca rompe los aprendizajes */ }
 
   return reglas.slice(0, MAX_REGLAS);
 }

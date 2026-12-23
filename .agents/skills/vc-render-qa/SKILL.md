@@ -54,7 +54,7 @@ node scripts/estado_plan.mjs --proyecto=<id> --visto=1-6
 
 `estado_plan.mjs` exige que los beats existan en disco, que la tanda esté completa y que existan el manifiesto `ver_beats_meta.json`, las capturas de `_ver_beats_tmp/` y `ver_beats_congelamiento.json` sin beats congelados. Si rechaza, **lee el motivo y corrige**; no lo saltes.
 
-`--forzar` existe, pero queda registrado en `salida/_agente/forzados.jsonl`: úsalo solo con un motivo real y explícalo al usuario.
+`--forzar` es **solo del dueño**: exige una terminal interactiva y teclear el id del proyecto, así que un agente no puede usarlo. Si una compuerta te bloquea, corrige la causa o explícale al usuario el motivo para que él decida forzar.
 
 Otros modos de estado: `--visto=mp4|todo`, `--reiniciar-visual`, `--todos`; y en cualquier momento `node scripts/estado_plan.mjs --proyecto=<id>` para ver el estado sin cambiar nada.
 
@@ -190,9 +190,12 @@ Si se tocaron módulos o scripts, actualiza el mapa: `npm run mapa`.
 
 - [ ] Todas las tandas aprobadas en `estado_plan` con evidencia, sin `--forzar`.
 - [ ] `pre:vuelo` en verde.
+- [ ] Laboratorio 2D: `juez:direccion` en verde (lo dicho se lee, cifras, cámara y storyboard); informe de `juez:sin-audio` revisado con el dueño.
 - [ ] `qa_resultados.json` con 0 fallos (`aprobado` o `alerta`) y todas las alertas indicadas al usuario.
 - [ ] `mezcla_pro.wav` publicado y escuchado por una persona.
 - [ ] `salida/<id>/<id>.mp4` generado.
+- [ ] `npm run auditar:estetica -- --proyecto=<id>` sobre el umbral calibrado (bloquea `mezcla:pro --publicar`). Si falla, abre `salida/<id>/estetica_peores.png`, corrige los beats peor puntuados según sus motivos, re-renderiza y vuelve a medir.
+- [ ] Si tocaste `libreria/` o `motor/`: `npm run regresion:visual` en verde, o el dueño aprobó el cambio con `npm run regresion:aprobar` tras ver `salida/_agente/regresion_visual_diferencias.png`.
 - [ ] `auditoria_video.json` con `ok: true` en todas las auditorías ejecutadas.
 - [ ] `tokens:runs` y `aprendizajes` ejecutados.
 - [ ] Si se tocó código del motor: `npm run mapa` actualizado.

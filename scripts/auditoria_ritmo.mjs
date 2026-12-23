@@ -8,6 +8,8 @@ import crypto from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { cargarLimitesDuros } from './limites_duros.mjs';
+import { PLANOS_MAESTROS_PAPEL2D } from '../libreria/papel2d/catalogoFabrica.js';
+import { PLANOS_POR_PLANTILLA_LAB } from '../libreria/laboratorio2d/catalogo.js';
 import { RAIZ_REPO as RAIZ, resolverRutasProyecto } from './nucleo_proyectos.mjs';
 
 export const aplicaRitmo = (id) => {
@@ -21,7 +23,9 @@ function hashFuentes(r) {
     const dir = path.join(r.carpetaProyecto, d);
     return fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.js')).sort().map((f) => path.join(dir, f)) : [];
   });
-  archivos.push(path.join(r.carpetaSalida, 'audio_tiempos.json'), path.join(RAIZ, 'reglas', 'limites_duros.json'));
+  archivos.push(path.join(r.carpetaSalida, 'audio_tiempos.json'), path.join(RAIZ, 'reglas', 'limites_duros.json'), path.join(r.carpetaProyecto, 'escenas.json'));
+  const lab = path.join(RAIZ, 'libreria', 'laboratorio2d');
+  if (fs.existsSync(lab)) archivos.push(...fs.readdirSync(lab).filter((f) => f.endsWith('.js')).sort().map((f) => path.join(lab, f)));
   for (const a of archivos) if (fs.existsSync(a)) h.update(path.basename(a)).update(fs.readFileSync(a));
   return h.digest('hex');
 }
@@ -46,11 +50,21 @@ export async function auditarRitmo(id) {
   const tiempos = JSON.parse(fs.readFileSync(path.join(r.carpetaSalida, 'audio_tiempos.json'), 'utf8'));
   const fps = 30;
   const fallos = [];
+  // Modo Fábrica: un plano maestro de escenas.json siempre compone 2 planos con corte seco.
+  const rutaEscenas = path.join(r.carpetaProyecto, 'escenas.json');
+  const escenas = fs.existsSync(rutaEscenas) ? JSON.parse(fs.readFileSync(rutaEscenas, 'utf8').replace(/^\uFEFF/, '')) : null;
+  const plantillaDe = (idBeat) => escenas?.beats?.find((x) => x.id === idBeat)?.plantilla || null;
   const info = tiempos.beats.map((b) => {
     const ruta = path.join(r.carpetaProyecto, 'beats', `${b.id}.js`);
     const txt = fs.existsSync(ruta) ? fs.readFileSync(ruta, 'utf8') : '';
-    const infografico = /@modo\s+infografico/.test(txt);
-    const planos = (txt.match(/\btipo\s*:\s*['"](PG|PM|PP|PD|PR|POV|OTS)['"]/g) || []).length;
+    // escenas/2 (plano secuencia): no hay cortes ni planos que contar; cada acción hace entrar,
+    // transformarse o salir un elemento → se mide con la vara de infografía (cambio cada ≤ 2 s).
+    const infografico = /@modo\s+infografico/.test(txt) || escenas?.version === 'escenas/2';
+    const planos = escenas?.motor === 'laboratorio2d'
+      ? PLANOS_POR_PLANTILLA_LAB[plantillaDe(b.id)] || 0
+      : PLANOS_MAESTROS_PAPEL2D.includes(plantillaDe(b.id))
+      ? 2
+      : (txt.match(/\btipo\s*:\s*['"](PG|PM|PP|PD|PR|POV|OTS)['"]/g) || []).length;
     if (!infografico && (planos < cfg.planosMin || planos > cfg.planosMax)) {
       fallos.push(`${b.id}: ${planos} plano(s), se exigen ${cfg.planosMin}-${cfg.planosMax} (o marca // @modo infografico)`);
     }

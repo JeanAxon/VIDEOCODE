@@ -22,6 +22,7 @@ Las estaciones 1–5 producen y publican; **nadie era dueño de aprender**. Sin 
    npm run congelar:rasgos -- --todos   # congela los rasgos del guion y añade la lectura de hoy a proyectos/<id>/rasgos.json (historial Día 2 → Día 7)
    ```
    Entrada manual: CSV de rendimiento de Facebook en `Reportes de rendimiento/` (export del canal). `npm run aprendizajes` empareja publicación ↔ proyecto y escribe `salida/<id>/rendimiento.json`. Si un vídeo no empareja, dilo: no inventes el mapeo.
+   **Fallos de dirección (0 tokens):** `npm run aprender:direccion` cuenta los fallos de los jueces por código y proyecto (`reglas/aprendizajes_direccion.json`, autogenerado). Solo un código repetido en 3 o más proyectos puede volverse regla, y va primero al motor, luego al validador y, como último recurso, a una línea de skill (máximo 8 por skill, en la sección «Errores frecuentes (aprendidos)»): `npm run aprender:direccion -- --promover=<codigo> --donde=motor|validador|skill ...`. Las reglas se retiran solas si su código no reaparece en 5 proyectos. Nunca crees skills ni toques los jueces o sus umbrales.
 2. **Predicción vs realidad.** Recupera lo que el guion prometió registrar en `proyecto.json` (`rubricaEngagement.disparadorComentarios`, `razonCompartir`, `ideaCentral`) y contrasta con lo real usando la tabla comparada 0 tokens:
 
    ```bash

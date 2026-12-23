@@ -1,6 +1,7 @@
 {
   "version": "escenas/1",
   "motor": "papel2d",
+  "legado": true,
   "tema": "editorial_crema",
   "postproceso": "ninguno",
   "paleta": "tema",
@@ -906,7 +907,7 @@
           "texto": "+8° EL CENTRO",
           "tono": "alerta",
           "dispararEn": {
-            "seg": 3.0
+            "seg": 3
           },
           "sfx": "puerta_boveda"
         }
@@ -941,7 +942,7 @@
             "tipo": "arbol",
             "x": 360,
             "y": 798,
-            "escala": 1.0
+            "escala": 1
           }
         ],
         "personajes": [
@@ -1012,7 +1013,7 @@
           {
             "texto": "Techo claro, no oscuro",
             "dispararEn": {
-              "seg": 4.0
+              "seg": 4
             },
             "sfx": "click_ui"
           }

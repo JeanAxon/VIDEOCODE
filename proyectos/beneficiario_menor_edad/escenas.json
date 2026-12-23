@@ -1,6 +1,7 @@
 {
   "version": "escenas/1",
   "motor": "papel2d",
+  "legado": true,
   "tema": "editorial_crema",
   "postproceso": "ninguno",
   "paleta": "tema",

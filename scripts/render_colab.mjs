@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { cargarEnvLocal } from './proveedores_voz/registro.mjs';
 import { motivosRitmo } from './auditoria_ritmo.mjs';
 import { motivosVisual } from './auditoria_visual.mjs';
+import { motivosJuezDireccion } from './juez_direccion.mjs';
 import { registrarActividadColab } from './colab_vigilante.mjs';
 import { RAIZ_REPO as RAIZ, resolverRutasProyecto, rutaRelativaRepo as rutaRelativa } from './nucleo_proyectos.mjs';
 
@@ -150,7 +151,7 @@ export async function ejecutarRenderColab(opciones) {
   }
 
   const rutas = resolverRutasProyecto(opciones.proyecto, RAIZ);
-  const bloqueoRitmo = opciones.beat ? [] : [...motivosRitmo(rutas.id), ...motivosVisual(rutas.id)];
+  const bloqueoRitmo = opciones.beat ? [] : [...motivosRitmo(rutas.id), ...motivosVisual(rutas.id), ...(rutas.id.startsWith('_pruebas') ? [] : motivosJuezDireccion(rutas.id))];
   if (bloqueoRitmo.length) throw new Error(`[compuertas] render:colab bloqueado:\n- ${bloqueoRitmo.join("\n- ")}`);
   if (!fs.existsSync(rutas.carpetaProyecto)) {
     throw new Error(`No existe el proyecto: proyectos/${rutas.id}`);

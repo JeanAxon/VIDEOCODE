@@ -1,0 +1,100 @@
+{
+  "version": "aprendizajes_direccion/1",
+  "politica": {
+    "umbralCandidato": 3,
+    "ventanaRetiro": 5,
+    "topePorSkill": 8,
+    "maxTexto": 160
+  },
+  "proyectosEvaluados": 7,
+  "ultimos": [
+    "tres_comidas_al_dia",
+    "_pruebas/planos_maestros",
+    "_pruebas/fabrica_planos",
+    "_pruebas/laboratorio_2d",
+    "_pruebas/demo_pago_minimo"
+  ],
+  "codigos": {
+    "ritmo_sin_novedad": {
+      "descripcion": "Más de lo permitido sin nada nuevo en pantalla",
+      "destinoSugerido": "validador",
+      "pista": "la partitura debe rechazar el hueco antes del render",
+      "proyectos": [
+        "comer_rapido_saciedad",
+        "broma_concepto_transferencia"
+      ],
+      "enUltimos": "0/5",
+      "candidato": false,
+      "ejemplo": "beat_04: sin novedad desde 27.6 s (máximo 3 s)"
+    },
+    "ritmo_arranque": {
+      "descripcion": "Menos de 2 cambios en los primeros 3 s",
+      "destinoSugerido": "validador",
+      "pista": "dos acciones antes de los 3 s",
+      "proyectos": [
+        "comer_rapido_saciedad"
+      ],
+      "enUltimos": "0/5",
+      "candidato": false,
+      "ejemplo": "gancho: 0 cambio(s) en los primeros 3 s, se exigen 2"
+    }
+  },
+  "proyectos": [
+    {
+      "id": "comer_rapido_saciedad",
+      "fecha": 1797896790006.7761,
+      "prueba": false,
+      "codigos": {
+        "ritmo_sin_novedad": {
+          "n": 10,
+          "ejemplo": "beat_01: sin novedad desde 3.8 s (máximo 3 s)"
+        },
+        "ritmo_arranque": {
+          "n": 1,
+          "ejemplo": "gancho: 0 cambio(s) en los primeros 3 s, se exigen 2"
+        }
+      }
+    },
+    {
+      "id": "broma_concepto_transferencia",
+      "fecha": 1797897005404.7397,
+      "prueba": false,
+      "codigos": {
+        "ritmo_sin_novedad": {
+          "n": 2,
+          "ejemplo": "beat_04: sin novedad desde 27.6 s (máximo 3 s)"
+        }
+      }
+    },
+    {
+      "id": "tres_comidas_al_dia",
+      "fecha": 1797920109514.2803,
+      "prueba": false,
+      "codigos": {}
+    },
+    {
+      "id": "_pruebas/planos_maestros",
+      "fecha": 1797922223634.8125,
+      "prueba": true,
+      "codigos": {}
+    },
+    {
+      "id": "_pruebas/fabrica_planos",
+      "fecha": 1797963194746.8127,
+      "prueba": true,
+      "codigos": {}
+    },
+    {
+      "id": "_pruebas/laboratorio_2d",
+      "fecha": 1797971374167.2908,
+      "prueba": true,
+      "codigos": {}
+    },
+    {
+      "id": "_pruebas/demo_pago_minimo",
+      "fecha": 1797982477922.992,
+      "prueba": true,
+      "codigos": {}
+    }
+  ]
+}

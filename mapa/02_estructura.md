@@ -8,7 +8,7 @@
 | `proyectos/<id>/` | Escenas por proyecto (`index.html`, `proyecto.js`, `proyecto.json`, `guion.json`, `beats/`, `utileria/`, `.snapshots/`). |
 | `salida/<id>/` | Artefactos generados: `cache_audio/`, `audio_tiempos.json`, `mezcla.wav`, `preview.png`, `qa_resultados.json`, `<id>.mp4`, métricas. |
 | `interfaz/` | Espacio de la interfaz web local (20 archivo(s): `interfaz/agentes.json`, `interfaz/ejecutor_agentes.mjs`, `interfaz/ejecutor_tareas.mjs`, `interfaz/gestor_proyectos.mjs`, `interfaz/panel.html`, `interfaz/publico/app.js`, `interfaz/publico/estilos.css`, `interfaz/publico/index.html`, `interfaz/publico/modulos/consola_tareas.js`, `interfaz/publico/modulos/director_guion.js`, `interfaz/publico/modulos/editor_beat.js`, `interfaz/publico/modulos/inspector_vivo.js`, `interfaz/publico/modulos/linea_tiempo.js`, `interfaz/publico/modulos/modal_nuevo_proyecto.js`, `interfaz/publico/modulos/panel_ia.js`, `interfaz/publico/modulos/panel_qa.js`, `interfaz/publico/modulos/puente_iframe.js`, `interfaz/publico/modulos/visor_entregables.js`, `interfaz/README.md`, `interfaz/servidor.mjs`). |
-| `reglas/` | Contratos y biblia visual (`reglas/API_LIBRERIA.md`, `reglas/API_MOTOR.md`, `reglas/CATALOGO_ESTILOS.md`, `reglas/catalogo_video_skills.json`, `reglas/DIRECCION_2D_EDITORIAL.md`, `reglas/DIRECCION_CINEMATOGRAFICA.md`, `reglas/ESTILO_CARTOON_3D_2D.md`, `reglas/ESTILO_COLCHA_DE_PARCHES.md`, `reglas/ESTILO.md`, `reglas/ESTUDIO_3D.md`, `reglas/ESTUDIO_EDITORIAL2D.md`, `reglas/ESTUDIO_PAPEL2D.md`, `reglas/GUIA_BORRADOR_GUION.md`, `reglas/GUIA_MODO_FABRICA.md`, `reglas/limites_duros.json`, `reglas/PLANTILLA_PLAN_MAESTRO.md`, `reglas/T10_PERSONAJES_STICKMAN.md`). |
+| `reglas/` | Contratos y biblia visual (`reglas/API_LIBRERIA.md`, `reglas/API_MOTOR.md`, `reglas/aprendizajes_direccion.json`, `reglas/CATALOGO_ESTILOS.md`, `reglas/catalogo_video_skills.json`, `reglas/DIRECCION_2D_EDITORIAL.md`, `reglas/DIRECCION_CINEMATOGRAFICA.md`, `reglas/ESTILO_CARTOON_3D_2D.md`, `reglas/ESTILO_COLCHA_DE_PARCHES.md`, `reglas/ESTILO.md`, `reglas/ESTUDIO_3D.md`, `reglas/ESTUDIO_EDITORIAL2D.md`, `reglas/ESTUDIO_PAPEL2D.md`, `reglas/GUIA_BORRADOR_GUION.md`, `reglas/GUIA_MODO_FABRICA.md`, `reglas/limites_duros.json`, `reglas/modelo_estetico.json`, `reglas/PLANTILLA_PLAN_MAESTRO.md`, `reglas/reglas_aprendidas.json`, `reglas/T10_PERSONAJES_STICKMAN.md`). |
 | `mapa/` | Vista dividida de este mapa por área (`INDICE.md` + `01_reglas.md` … `07_contratos.md`) para lectura selectiva. |
 | `archivo/` | Proyectos duplicados retirados con su código y salidas intactos (`archivo/CONSOLIDACION.md`). |
 
@@ -57,6 +57,8 @@
 | `npm run qa` | `node scripts/auditoria_qa.mjs` |
 | `npm run ritmo` | `node scripts/auditoria_ritmo.mjs` |
 | `npm run auditar:visual` | `node scripts/auditoria_visual.mjs` |
+| `npm run auditar:estetica` | `node scripts/medidor_estetico.mjs` |
+| `npm run calibrar:estetica` | `node scripts/medidor_estetico.mjs --calibrar` |
 | `npm run snapshots` | `node scripts/snapshots.mjs` |
 | `npm run contexto` | `node scripts/contexto_beat.mjs` |
 | `npm run mapa` | `node scripts/actualizar_mapa.mjs` |
@@ -81,5 +83,14 @@
 | `npm run calendario` | `node scripts/calendario_publicacion.mjs` |
 | `npm run paquete:publicacion` | `node scripts/paquete_publicacion.mjs` |
 | `npm run exportar:redes` | `node scripts/exportar_redes.mjs` |
+| `npm run aprobar:custom` | `node scripts/aprobar_custom.mjs` |
+| `npm run regresion:visual` | `node scripts/regresion_visual.mjs` |
+| `npm run regresion:aprobar` | `node scripts/regresion_visual.mjs --aprobar` |
+| `npm run hooks:instalar` | `git config core.hooksPath .githooks` |
+| `npm run laboratorio:preparar` | `node scripts/preparar_laboratorio.mjs` |
+| `npm run partitura` | `node scripts/partitura.mjs` |
+| `npm run juez:direccion` | `node scripts/juez_direccion.mjs` |
+| `npm run juez:sin-audio` | `node scripts/juez_sin_audio.mjs` |
+| `npm run aprender:direccion` | `node scripts/aprender_direccion.mjs` |
 
 **Dependencias:** `three@^0.187.0`, `three-bvh-csg@^0.0.19` · **Dev:** `playwright-core@^1.65.1`, `vite@^8.4.0`

@@ -1,0 +1,9 @@
+{
+  "id": "_pruebas/planos_maestros",
+  "titulo": "Planos maestros papel2d — composición a sangre",
+  "ancho": 720,
+  "alto": 1280,
+  "fps": 30,
+  "duracionSeg": 24,
+  "modo": "papel2d_cine"
+}

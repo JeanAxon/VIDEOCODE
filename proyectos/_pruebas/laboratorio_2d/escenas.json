@@ -1,0 +1,79 @@
+{
+  "version": "escenas/1",
+  "motor": "laboratorio2d",
+  "fondo": "noche",
+  "beats": [
+    {
+      "id": "beat_01",
+      "plantilla": "objeto",
+      "datos": {
+        "objeto": { "tipo": "celular", "app": "MI BANCO", "texto": "CUENTA", "subtexto": "$0", "acento": "naranja" },
+        "titular": "Tu cuenta se congela",
+        "resaltar": "congela",
+        "corte": "banco",
+        "golpe": "congela",
+        "llamadas": [{ "parte": "pantalla", "texto": "acceso bloqueado" }],
+        "enfasis": ["congela"]
+      }
+    },
+    {
+      "id": "beat_02",
+      "plantilla": "dato",
+      "datos": { "valor": 7, "sufijo": " de 10", "contexto": "familias", "visual": "matriz", "total": 10, "marcados": 7, "acento": "naranja", "etiqueta": "se enteran tarde", "corte": "tarde", "enfasis": ["tarde"] }
+    },
+    {
+      "id": "beat_03",
+      "plantilla": "ficha",
+      "datos": {
+        "nombre": "Superintendencia de Bancos",
+        "rol": "ente de control",
+        "anio": "2024",
+        "acento": "azul",
+        "objeto": { "tipo": "contrato", "texto": "DEFUNCIÓN", "subtexto": "VALIDADO", "acento": "ambar" },
+        "etiqueta": "certificado obligatorio",
+        "corte": "certificado",
+        "golpe": "liberar"
+      }
+    },
+    {
+      "id": "beat_04",
+      "plantilla": "mecanismo",
+      "datos": {
+        "acento": "naranja",
+        "pasos": [
+          { "objeto": { "tipo": "contrato", "texto": "CERTIFICADO" }, "etiqueta": "certificado" },
+          { "objeto": { "tipo": "candado", "acento": "ambar" }, "etiqueta": "posesión efectiva" },
+          { "objeto": { "tipo": "banco", "acento": "azul" }, "etiqueta": "el banco abre" }
+        ],
+        "corte": "Primero"
+      }
+    },
+    {
+      "id": "beat_05",
+      "plantilla": "comparacion",
+      "datos": {
+        "titular": "¿Testamento o no?",
+        "resaltar": "Testamento",
+        "izquierda": { "etiqueta": "con testamento", "valor": 30, "sufijo": " días", "acento": "verde", "objeto": { "tipo": "contrato", "texto": "TESTAMENTO", "acento": "verde" } },
+        "derecha": { "etiqueta": "sin testamento", "valor": 180, "sufijo": " días", "acento": "naranja", "objeto": { "tipo": "cronometro", "valor": 180, "acento": "naranja" } },
+        "corte": "son"
+      }
+    },
+    {
+      "id": "beat_06",
+      "plantilla": "objeto",
+      "datos": {
+        "objeto": { "tipo": "caja_fuerte", "accion": "abrir", "acento": "naranja" },
+        "corte": "cuenta",
+        "golpe": "abre",
+        "llamadas": [{ "parte": "dial", "texto": "papeles listos" }, { "parte": "interior", "texto": "a los herederos" }],
+        "enfasis": ["herederos"]
+      }
+    },
+    {
+      "id": "beat_07",
+      "plantilla": "particulas",
+      "datos": { "figura": "casa", "acento": "naranja", "acento2": "ambar", "titular": "Protege a tu familia", "resaltar": "familia", "etiqueta": "haz tu testamento", "corte": "protege", "enfasis": ["hoy"] }
+    }
+  ]
+}

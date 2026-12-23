@@ -24,4 +24,5 @@ export * from './propsEstudio.js';
 export * from './propsFabrica.js';
 export * from './plantillas/registro.js';
 export { construirBeatsDeclarativos } from './fabrica.js';
+export { crearPlanoMaestro, encuadrarPorOjos, esPlanoMaestro } from './planosMaestros.js';
 export * from './cine.js';

@@ -1,0 +1,242 @@
+{
+  "version": "modelo_estetico/1",
+  "generado": "2026-12-22T05:59:01.836Z",
+  "analisis": {
+    "ancho": 180,
+    "alto": 320,
+    "fps": 1,
+    "celdas": [
+      6,
+      10
+    ],
+    "umbralCeldaPlana": 0.018
+  },
+  "rasgos": [
+    "celdas_planas",
+    "banda_plana",
+    "inferior_plano",
+    "superior_plano",
+    "foco",
+    "nitidez",
+    "colorido",
+    "saturacion",
+    "contraste",
+    "rango",
+    "brillo",
+    "entropia",
+    "detalle",
+    "altura_detalle",
+    "cambio_1s"
+  ],
+  "media": [
+    0.318035,
+    0.147343,
+    0.496953,
+    0.330146,
+    0.320502,
+    0.842097,
+    0.506636,
+    0.377364,
+    0.184858,
+    0.577871,
+    0.443541,
+    0.651893,
+    0.07302,
+    0.456885,
+    0.075667
+  ],
+  "desv": [
+    0.198255,
+    0.12237,
+    0.3503,
+    0.261774,
+    0.099911,
+    0.12143,
+    0.21677,
+    0.176964,
+    0.065457,
+    0.216869,
+    0.237082,
+    0.178734,
+    0.030065,
+    0.087002,
+    0.087708
+  ],
+  "pesos": [
+    -0.50183,
+    -0.2252,
+    -0.61107,
+    0.29356,
+    0.02311,
+    0.09539,
+    0.5508,
+    -0.35346,
+    -0.38565,
+    -0.2996,
+    -0.40295,
+    -0.43539,
+    0.14613,
+    0.46366,
+    0.39116
+  ],
+  "sesgo": 0.1153,
+  "umbral": 43.1,
+  "validacion": {
+    "metodo": "validación cruzada de 5 pliegues agrupada por proyecto",
+    "auc": 0.882,
+    "exactitudVideos": 0.893,
+    "buenos": 30,
+    "malos": 26
+  },
+  "referencia": {
+    "celdas_planas": {
+      "p10": 0,
+      "p50": 0.2167,
+      "p90": 0.5833
+    },
+    "banda_plana": {
+      "p10": 0,
+      "p50": 0.1,
+      "p90": 0.3
+    },
+    "inferior_plano": {
+      "p10": 0,
+      "p50": 0.2222,
+      "p90": 0.8889
+    },
+    "superior_plano": {
+      "p10": 0,
+      "p50": 0.2778,
+      "p90": 0.7778
+    },
+    "foco": {
+      "p10": 0.1941,
+      "p50": 0.289,
+      "p90": 0.444
+    },
+    "nitidez": {
+      "p10": 0.7057,
+      "p50": 0.8325,
+      "p90": 1.0273
+    },
+    "colorido": {
+      "p10": 0.2118,
+      "p50": 0.5453,
+      "p90": 0.8154
+    },
+    "saturacion": {
+      "p10": 0.1959,
+      "p50": 0.3802,
+      "p90": 0.6004
+    },
+    "contraste": {
+      "p10": 0.0944,
+      "p50": 0.1586,
+      "p90": 0.2612
+    },
+    "rango": {
+      "p10": 0.25,
+      "p50": 0.5313,
+      "p90": 0.8125
+    },
+    "brillo": {
+      "p10": 0.1079,
+      "p50": 0.4641,
+      "p90": 0.7279
+    },
+    "entropia": {
+      "p10": 0.3621,
+      "p50": 0.7083,
+      "p90": 0.8643
+    },
+    "detalle": {
+      "p10": 0.0349,
+      "p50": 0.0664,
+      "p90": 0.1104
+    },
+    "altura_detalle": {
+      "p10": 0.3761,
+      "p50": 0.4865,
+      "p90": 0.5984
+    },
+    "cambio_1s": {
+      "p10": 0.008,
+      "p50": 0.0658,
+      "p90": 0.1985
+    }
+  },
+  "conjunto": {
+    "buenos": [
+      "Referencias/12millones/video_2026-12-18_14-56-52.mp4",
+      "Referencias/1millon/video_2026-12-18_15-00-06.mp4",
+      "Referencias/fb_1559405909376504/video.mp4",
+      "Referencias/fb_reel_1744138567341166/video.mp4",
+      "Referencias/fb_reel_195pyjzx3k/video.mp4",
+      "Referencias/fb_reel_19hwyzidri/video.mp4",
+      "referencias/Stupy_Doo_shorts/20260228 - Hice la IA que juega al Flappy Bird [G_SXfVzu88c].mp4",
+      "referencias/Stupy_Doo_shorts/20261016 - Hay un virus que te puede curar [YOn_M0lS1nk].mp4",
+      "referencias/Stupy_Doo_shorts/20261020 - Tu gato no ronronea porque es feliz [iEvhxcw2tW0].mp4",
+      "referencias/Stupy_Doo_shorts/20261024 - Ya tenemos el cerebro entero de una mosca, y todavía no sabemos cómo piensa 🪰 [DQPDp1rbR4s].mp4",
+      "referencias/Stupy_Doo_shorts/20261030 - ¿Por qué nunca debes vaciar una alberca por completo？ 🏊 [DE8UcTBslY8].mp4",
+      "referencias/Stupy_Doo_shorts/20261101 - Los hombres no piensan en sexo cada 7 segundos 🧠 [YxompzByzBI].mp4",
+      "referencias/Stupy_Doo_shorts/20261103 - Tu silla plegable no se cierra contigo encima, y es por un escalón que casi nadie ve [RTXKs9vxyiY].mp4",
+      "referencias/Stupy_Doo_shorts/20261106 - Esas ruedas del trabuquete NO están ahí para moverlo de lugar [MBFO1xywPBM].mp4",
+      "referencias/Stupy_Doo_shorts/20261109 - Las rayas de este pez se mueven [W2nhHQQxvko].mp4",
+      "referencias/Stupy_Doo_shorts/20261113 - Esos tubos de vidrio de tu calentador solar no son tubos： son termos [vx1uWaemfN8].mp4",
+      "referencias/Stupy_Doo_shorts/20261118 - ¿Para qué le ponen una gota de aceite a la lente más fuerte del microscopio？ [xmiWBElYwUk].mp4",
+      "referencias/Stupy_Doo_shorts/20261128 - Cómo cambiar la llanta de tu carro (pieza por pieza) [aTkn3AE4S7M].mp4",
+      "referencias/Stupy_Doo_shorts/20261211 - Una Harley por dentro, a ritmo [RkNtkQhWQp4].mp4",
+      "referencias/Stupy_Doo_shorts/20261215 - Asi se chipeaba el PlayStation 2 [Ezmftaxi6fI].mp4",
+      "referencias/Stupy_Doo_shorts/20261215 - Y así funciona tu pastor alemán [tvz8M9tajLs].mp4",
+      "referencias/Stupy_Doo_shorts/20261216 - Así protege una mamá coneja a sus crías de un zorro [ah0gcsob5uo].mp4",
+      "referencias/Stupy_Doo_shorts/20261216 - Tu Xbox portátil es la Xbox número 12 [HJoej8h6bA0].mp4",
+      "referencias/Stupy_Doo_shorts/20261216 - Y así funciona tu tiranosaurio [1d-n7QLZoaU].mp4",
+      "referencias/Stupy_Doo_shorts/20261217 - Los motores de antes no eran más fuertes [7VeVOxhI9iw].mp4",
+      "referencias/Stupy_Doo_shorts/20261217 - Si te estás hundiendo en arena movediza, lo peor que puedes hacer es jalar la pierna [mryLdREJ0II].mp4",
+      "referencias/Stupy_Doo_shorts/20261217 - Una esclusa sube barcos sin una sola bomba [Qq3r282ilTw].mp4",
+      "referencias/Stupy_Doo_shorts/20261219 - Así protege una mamá ardilla a sus crías de una víbora de cascabel [JuhKG04zpU4].mp4",
+      "referencias/Stupy_Doo_shorts/20261221 - Así protege una mamá avispa a sus crías de las hormigas [gVwnFO7qsTw].mp4",
+      "referencias/Stupy_Doo_shorts/20261221 - Y así funciona el elefante [F3rckoHXsJo].mp4"
+    ],
+    "malos": [
+      "salida/beneficiario_hijo_o_pareja/beneficiario_hijo_o_pareja.mp4",
+      "salida/beneficiario_menor_edad/beneficiario_menor_edad.mp4",
+      "salida/broma_concepto_transferencia/broma_concepto_transferencia.mp4",
+      "salida/cafe_en_ayunas_vs_desayuno/cafe_en_ayunas_vs_desayuno.mp4",
+      "salida/casa_sin_testamento/casa_sin_testamento.mp4",
+      "salida/celular_cuando_falleces/celular_cuando_falleces.mp4",
+      "salida/celular_cuando_falleces/celular_cuando_falleces_movimiento_reducido.mp4",
+      "salida/celular_robado_banco/celular_robado_banco.mp4",
+      "salida/comer_rapido_saciedad/comer_rapido_saciedad.mp4",
+      "salida/cuantas_veces_lavarse_dientes/cuantas_veces_lavarse_dientes.mp4",
+      "salida/despertar_3am_todas_las_noches/despertar_3am_todas_las_noches.mp4",
+      "salida/papel_higienico_no_limpia/papel_higienico_no_limpia.mp4",
+      "salida/piloto_skills_transferencia/piloto_skills_transferencia.mp4",
+      "salida/pizza_18_vs_12/pizza_18_vs_12.mp4",
+      "salida/pizza_18_vs_12/pizza_18_vs_12_blender.mp4",
+      "salida/pizza_18_vs_12/pizza_18_vs_12_borrador.mp4",
+      "salida/seguro_vida_ex_pareja/muestra_gancho_b1_b4.mp4",
+      "salida/seguro_vida_ex_pareja/seguro_vida_ex_pareja.mp4",
+      "salida/sistema_agua_lluvia_casa/prueba_animacion_19s.mp4",
+      "salida/terreno_sin_registrar/terreno_sin_registrar.mp4",
+      "salida/trampa_cuenta_conjunta/muestra_b1_b5_animado.mp4",
+      "salida/trampa_cuenta_conjunta/muestra_comic_articulado_b1_b4.mp4",
+      "salida/trampa_cuenta_conjunta/muestra_editorial2d_b1_b4.mp4",
+      "salida/trampa_cuenta_conjunta/trampa_cuenta_conjunta.mp4",
+      "salida/transferencia_desconocida_trampa/transferencia_desconocida_trampa.mp4",
+      "salida/tres_comidas_al_dia/tres_comidas_al_dia.mp4"
+    ],
+    "excluidos": [
+      {
+        "ruta": "Referencias/yt_labs_chatgpt_motion_design/video.mp4",
+        "etiqueta": "bueno",
+        "motivo": "no vertical (1280x720)"
+      },
+      {
+        "ruta": "referencias/Stupy_Doo_shorts/20261215 - Lo que me da la IA vs cuando lo edito yo [sKcQ_GAbP3Q].mp4",
+        "etiqueta": "bueno",
+        "motivo": "compara a propósito una versión mala (IA) con la buena: mezcla ambas clases"
+      }
+    ]
+  }
+}

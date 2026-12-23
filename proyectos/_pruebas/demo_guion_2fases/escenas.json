@@ -1,6 +1,7 @@
 {
   "version": "escenas/1",
   "motor": "papel2d",
+  "legado": true,
   "tema": "editorial_crema",
   "postproceso": "ninguno",
   "paleta": "tema",
@@ -10,12 +11,21 @@
     {
       "id": "beat_01",
       "plantilla": "portada_gancho",
-      "transicion": { "entra": null, "sale": "X1" },
-      "titular": { "texto": "EL MITO DEL CARGADOR", "palabraAcento": "CARGADOR" },
+      "transicion": {
+        "entra": null,
+        "sale": "X1"
+      },
+      "titular": {
+        "texto": "EL MITO DEL CARGADOR",
+        "palabraAcento": "CARGADOR"
+      },
       "bomba": {
         "texto": "NO MUEVE TU RECIBO",
         "tono": "alerta",
-        "dispararEn": { "palabra": "recibo", "ocurrencia": 1 },
+        "dispararEn": {
+          "palabra": "recibo",
+          "ocurrencia": 1
+        },
         "sfx": "bomba_riser_hit"
       },
       "datos": {
@@ -23,7 +33,10 @@
         "insignia": "AHORRO REAL",
         "sello": {
           "texto": "EN TU COCINA",
-          "dispararEn": { "palabra": "cocina", "ocurrencia": 1 },
+          "dispararEn": {
+            "palabra": "cocina",
+            "ocurrencia": 1
+          },
           "sfx": "sello_goma"
         }
       }
@@ -32,19 +45,31 @@
       "id": "beat_02",
       "plantilla": "mito_tachado",
       "fondo": "estudio_limpio",
-      "transicion": { "entra": "X1", "sale": "X2" },
-      "titular": { "texto": "CUANTO GASTA DE VERDAD", "palabraAcento": "VERDAD" },
+      "transicion": {
+        "entra": "X1",
+        "sale": "X2"
+      },
+      "titular": {
+        "texto": "CUANTO GASTA DE VERDAD",
+        "palabraAcento": "VERDAD"
+      },
       "bomba": {
         "texto": "MEDIO VATIO",
         "tono": "oscuro",
-        "dispararEn": { "palabra": "vatio", "ocurrencia": 1 },
+        "dispararEn": {
+          "palabra": "vatio",
+          "ocurrencia": 1
+        },
         "sfx": "pop_titulo"
       },
       "datos": {
         "prop": "enchufe",
         "afirmacion": "TE DISPARA LA FACTURA",
         "modo": "tachon_x",
-        "dispararEn": { "palabra": "menos", "ocurrencia": 1 },
+        "dispararEn": {
+          "palabra": "menos",
+          "ocurrencia": 1
+        },
         "sfxOverlay": "tachon_marcador"
       }
     },
@@ -52,12 +77,21 @@
       "id": "beat_03",
       "plantilla": "medidor_impacto",
       "fondo": "rejilla_tecnica",
-      "transicion": { "entra": "X2", "sale": "X3" },
-      "titular": { "texto": "EL ROUTER POR LA NOCHE", "palabraAcento": "ROUTER" },
+      "transicion": {
+        "entra": "X2",
+        "sale": "X3"
+      },
+      "titular": {
+        "texto": "EL ROUTER POR LA NOCHE",
+        "palabraAcento": "ROUTER"
+      },
       "bomba": {
         "texto": "APENAS SE NOTA",
         "tono": "acento",
-        "dispararEn": { "palabra": "mes", "ocurrencia": 1 },
+        "dispararEn": {
+          "palabra": "mes",
+          "ocurrencia": 1
+        },
         "sfx": "click_ui"
       },
       "datos": {
@@ -71,7 +105,10 @@
         "sufijo": "/MES",
         "etiqueta": "CONSUMO MINIMO",
         "umbral": {
-          "dispararEn": { "palabra": "apenas", "ocurrencia": 1 },
+          "dispararEn": {
+            "palabra": "apenas",
+            "ocurrencia": 1
+          },
           "sfx": "alerta_ping"
         }
       }
@@ -80,9 +117,16 @@
       "id": "beat_04",
       "plantilla": "cadena_pasos",
       "tema": "noir_documental",
-      "postproceso": { "preset": "cine16mm", "alcance": "escena", "intensidad": 0.45 },
+      "postproceso": {
+        "preset": "cine16mm",
+        "alcance": "escena",
+        "intensidad": 0.45
+      },
       "fondo": "alerta_nocturna",
-      "transicion": { "entra": "X3", "sale": "X4" },
+      "transicion": {
+        "entra": "X3",
+        "sale": "X4"
+      },
       "titular": {
         "texto": "EL GIGANTE SILENCIOSO",
         "palabraAcento": "SILENCIOSO",
@@ -92,15 +136,41 @@
       "bomba": {
         "texto": "GOMA SIN SELLO",
         "tono": "alerta",
-        "dispararEn": { "palabra": "sella", "ocurrencia": 1 },
+        "dispararEn": {
+          "palabra": "sella",
+          "ocurrencia": 1
+        },
         "sfx": "bomba_riser_hit"
       },
       "datos": {
         "disposicion": "diagonal",
         "pasos": [
-          { "prop": "nevera", "etiqueta": "NEVERA", "dispararEn": { "seg": 0.5 }, "sfx": "click_ui" },
-          { "prop": "rayo_energia", "etiqueta": "MAS GASTO", "dispararEn": { "palabra": "factura", "ocurrencia": 1 }, "sfx": "alerta_ping" },
-          { "prop": "billete", "etiqueta": "RECIBO ALTO", "dispararEn": { "palabra": "refrigerador", "ocurrencia": 1 }, "sfx": "moneda_cae" }
+          {
+            "prop": "nevera",
+            "etiqueta": "NEVERA",
+            "dispararEn": {
+              "seg": 0.5
+            },
+            "sfx": "click_ui"
+          },
+          {
+            "prop": "rayo_energia",
+            "etiqueta": "MAS GASTO",
+            "dispararEn": {
+              "palabra": "factura",
+              "ocurrencia": 1
+            },
+            "sfx": "alerta_ping"
+          },
+          {
+            "prop": "billete",
+            "etiqueta": "RECIBO ALTO",
+            "dispararEn": {
+              "palabra": "refrigerador",
+              "ocurrencia": 1
+            },
+            "sfx": "moneda_cae"
+          }
         ]
       }
     },
@@ -108,12 +178,21 @@
       "id": "beat_05",
       "plantilla": "documento_sello",
       "fondo": "papel_editorial",
-      "transicion": { "entra": "X4", "sale": "X6" },
-      "titular": { "texto": "EL TRUCO DEL BILLETE", "palabraAcento": "BILLETE" },
+      "transicion": {
+        "entra": "X4",
+        "sale": "X6"
+      },
+      "titular": {
+        "texto": "EL TRUCO DEL BILLETE",
+        "palabraAcento": "BILLETE"
+      },
       "bomba": {
         "texto": "MOTOR ARRANCA",
         "tono": "acento",
-        "dispararEn": { "palabra": "motor", "ocurrencia": 1 },
+        "dispararEn": {
+          "palabra": "motor",
+          "ocurrencia": 1
+        },
         "sfx": "impacto_suave"
       },
       "datos": {
@@ -122,7 +201,10 @@
         "conFirmas": 1,
         "sello": {
           "texto": "HAZ LA PRUEBA",
-          "dispararEn": { "palabra": "prueba", "ocurrencia": 1 },
+          "dispararEn": {
+            "palabra": "prueba",
+            "ocurrencia": 1
+          },
           "sfx": "sello_goma"
         },
         "etiquetaPie": "MUERDE UN BILLETE EN LA GOMA"
@@ -132,12 +214,21 @@
       "id": "beat_06",
       "plantilla": "balanza_debate",
       "fondo": "estudio_limpio",
-      "transicion": { "entra": "X6", "sale": "X1" },
-      "titular": { "texto": "EL HABITO INVISIBLE", "palabraAcento": "INVISIBLE" },
+      "transicion": {
+        "entra": "X6",
+        "sale": "X1"
+      },
+      "titular": {
+        "texto": "EL HABITO INVISIBLE",
+        "palabraAcento": "INVISIBLE"
+      },
       "bomba": {
         "texto": "FRIO QUE ESCAPA",
         "tono": "alerta",
-        "dispararEn": { "palabra": "escapa", "ocurrencia": 1 },
+        "dispararEn": {
+          "palabra": "escapa",
+          "ocurrencia": 1
+        },
         "sfx": "aire_ventilacion"
       },
       "datos": {
@@ -147,17 +238,24 @@
           "titulo": "SELLO FIRME",
           "subtitulo": "AHORRA FRIO",
           "prop": "escudo",
-          "dispararEn": { "seg": 0.9 },
+          "dispararEn": {
+            "seg": 0.9
+          },
           "sfx": "banco_cc0/pop_01"
         },
         "ladoB": {
           "titulo": "SELLO FLOJO",
           "subtitulo": "FUGA 24 HORAS",
           "prop": "nevera",
-          "dispararEn": { "seg": 2.2 },
+          "dispararEn": {
+            "seg": 2.2
+          },
           "sfx": "banco_cc0/pop_entrada_01"
         },
-        "dispararEn": { "palabra": "sellado", "ocurrencia": 1 },
+        "dispararEn": {
+          "palabra": "sellado",
+          "ocurrencia": 1
+        },
         "sfxContraste": "alerta_ping"
       }
     },
@@ -165,12 +263,21 @@
       "id": "beat_07",
       "plantilla": "paso_candado",
       "fondo": "rejilla_tecnica",
-      "transicion": { "entra": "X1", "sale": "X2" },
-      "titular": { "texto": "DOS AJUSTES EN 1 MIN", "palabraAcento": "AJUSTES" },
+      "transicion": {
+        "entra": "X1",
+        "sale": "X2"
+      },
+      "titular": {
+        "texto": "DOS AJUSTES EN 1 MIN",
+        "palabraAcento": "AJUSTES"
+      },
       "bomba": {
         "texto": "5 CM DETRAS",
         "tono": "exito",
-        "dispararEn": { "palabra": "centimetros", "ocurrencia": 1 },
+        "dispararEn": {
+          "palabra": "centimetros",
+          "ocurrencia": 1
+        },
         "sfx": "banco_cc0/ui_confirmar_01"
       },
       "datos": {
@@ -179,7 +286,10 @@
         "prop": "nevera",
         "accion": {
           "tipo": "cerrar",
-          "dispararEn": { "palabra": "respire", "ocurrencia": 1 },
+          "dispararEn": {
+            "palabra": "respire",
+            "ocurrencia": 1
+          },
           "sfx": "llave_abrir"
         },
         "etiquetaAntes": "GOMA SUCIA Y PEGADA",
@@ -190,22 +300,52 @@
       "id": "beat_08",
       "plantilla": "cierre_resumen",
       "fondo": "estudio_limpio",
-      "transicion": { "entra": "X2", "sale": null },
-      "titular": { "texto": "COMPARTE ESTE AHORRO", "palabraAcento": "AHORRO" },
+      "transicion": {
+        "entra": "X2",
+        "sale": null
+      },
+      "titular": {
+        "texto": "COMPARTE ESTE AHORRO",
+        "palabraAcento": "AHORRO"
+      },
       "bomba": {
         "texto": "REVISA HOY",
-        "dispararEn": { "palabra": "familia", "ocurrencia": 1 },
+        "dispararEn": {
+          "palabra": "familia",
+          "ocurrencia": 1
+        },
         "sfx": "banco_cc0/remate_exito_01"
       },
       "datos": {
         "tituloTarjeta": "3 PASOS PARA TU RECIBO",
         "propRemate": "escudo",
         "remate": "ENVIALO A TU FAMILIA",
-        "dispararEn": { "palabra": "familia", "ocurrencia": 1 },
+        "dispararEn": {
+          "palabra": "familia",
+          "ocurrencia": 1
+        },
         "puntos": [
-          { "texto": "PRUEBA EL BILLETE", "dispararEn": { "seg": 0.9 }, "sfx": "banco_cc0/pop_01" },
-          { "texto": "LIMPIA LA GOMA", "dispararEn": { "seg": 2.3 }, "sfx": "banco_cc0/pop_01" },
-          { "texto": "DEJA 5 CM DETRAS", "dispararEn": { "seg": 3.7 }, "sfx": "banco_cc0/pop_01" }
+          {
+            "texto": "PRUEBA EL BILLETE",
+            "dispararEn": {
+              "seg": 0.9
+            },
+            "sfx": "banco_cc0/pop_01"
+          },
+          {
+            "texto": "LIMPIA LA GOMA",
+            "dispararEn": {
+              "seg": 2.3
+            },
+            "sfx": "banco_cc0/pop_01"
+          },
+          {
+            "texto": "DEJA 5 CM DETRAS",
+            "dispararEn": {
+              "seg": 3.7
+            },
+            "sfx": "banco_cc0/pop_01"
+          }
         ]
       }
     }

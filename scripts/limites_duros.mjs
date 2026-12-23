@@ -517,9 +517,41 @@ export function calcularHashUtileria(dirProyecto) {
 }
 
 /**
+ * `--forzar` es solo para el dueño. Los agentes (Claude, Codex, agentmesh…) ejecutan comandos sin
+ * terminal interactiva, así que se bloquean aquí; una persona en su terminal debe teclear el id del
+ * proyecto para confirmar. Lanza un error si no se confirma.
+ */
+const forzadosConfirmados = new Set();
+export function exigirHumanoParaForzar({ comando, proyecto }) {
+  if (forzadosConfirmados.has(proyecto)) return;
+  const bloqueo =
+    `[compuertas] "${comando} --forzar" en "${proyecto}" requiere al dueño en una terminal interactiva. ` +
+    'Los agentes NO pueden forzar compuertas: corrige el motivo del bloqueo o pide al dueño que lo fuerce él mismo.';
+  if (!process.stdin.isTTY || !process.stdout.isTTY) throw new Error(bloqueo);
+  process.stdout.write(`\n⚠ Vas a saltarte compuertas de "${comando}". Escribe el id del proyecto (${proyecto}) para confirmar: `);
+  let leido = '';
+  const buf = Buffer.alloc(256);
+  for (;;) {
+    let n = 0;
+    try {
+      n = fs.readSync(0, buf, 0, buf.length, null);
+    } catch (e) {
+      if (e.code === 'EAGAIN') continue;
+      throw new Error(bloqueo);
+    }
+    if (n <= 0) break;
+    leido += buf.subarray(0, n).toString('utf8');
+    if (leido.includes('\n')) break;
+  }
+  if (leido.trim() !== proyecto) throw new Error(`[compuertas] Confirmación incorrecta: no se fuerza "${comando}".`);
+  forzadosConfirmados.add(proyecto);
+}
+
+/**
  * Registra cada uso de `--forzar` en `salida/_agente/forzados.jsonl` para auditoría.
  */
 export function registrarUsoForzar({ comando, proyecto, motivos = [] }) {
+  exigirHumanoParaForzar({ comando, proyecto });
   const dir = path.join(RAIZ_REPO, 'salida', '_agente');
   fs.mkdirSync(dir, { recursive: true });
   const fecha = new Date().toISOString();

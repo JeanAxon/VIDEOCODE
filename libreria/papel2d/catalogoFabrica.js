@@ -25,8 +25,41 @@ export const PLANTILLAS_PAPEL2D = Object.freeze([
   'medidor_impacto',
   'ui_movil',
   'escena_editorial',
+  // Planos maestros (fase 2): composición a sangre resuelta por el motor (planosMaestros.js)
+  'situacion_cercana',
+  'objeto_heroe',
+  'dos_personas',
+  'comparacion',
+  'dato_grande',
+  'lugar',
   'custom',
 ]);
+
+/** Plantillas que son planos maestros (componerEscenaCine, 2 planos con corte, franja de subtítulo reservada). */
+export const PLANOS_MAESTROS_PAPEL2D = Object.freeze(['situacion_cercana', 'objeto_heroe', 'dos_personas', 'comparacion', 'dato_grande', 'lugar']);
+
+/** Plantillas clásicas que ya no se aceptan en proyectos nuevos (componen sobre fondo plano/pizarra). */
+export const PLANTILLAS_CLASICAS_PAPEL2D = Object.freeze([
+  'portada_gancho', 'documento_sello', 'cadena_pasos', 'mito_tachado', 'cierre_resumen',
+  'paso_candado', 'balanza_debate', 'mapa_pines', 'medidor_impacto', 'ui_movil', 'escena_editorial',
+]);
+
+export const ESCENARIOS_PLANO_MAESTRO = Object.freeze(['sala', 'oficina', 'calle', 'tienda', 'clinica', 'carretera']);
+
+export const ACCIONES_PLANO_MAESTRO = Object.freeze(['reaccionar', 'hablar', 'senalar', 'pensar', 'celebrar', 'frustrarse']);
+
+export const PROPS_PLANO_MAESTRO = Object.freeze([
+  'celular_pro', 'laptop_pro', 'auto_urbano', 'casa_moderna', 'contrato_legal', 'billetera_monedas',
+  'llave_casa', 'caja_paquete', 'bolsa_compras', 'reloj_pared', 'semaforo', 'pastilla_salud',
+]);
+
+/** Objetos que se pueden sostener con las manos (vista subjetiva de `objeto_heroe`). */
+export const PROPS_DE_MANO_PLANO = Object.freeze([
+  'celular_pro', 'billetera_monedas', 'llave_casa', 'contrato_legal', 'pastilla_salud', 'caja_paquete', 'bolsa_compras',
+]);
+
+/** Franja vertical (px) del subtítulo: copia de reglas/limites_duros.json → zonas.subtitulos (fuente única). */
+export const FRANJA_SUBTITULO_PLANO = Object.freeze({ yMin: 872, yMax: 960 });
 
 /** Todas las plantillas de Fase 2 ya fueron promovidas a `PLANTILLAS_PAPEL2D`. */
 export const PLANTILLAS_RESERVADAS_F2 = Object.freeze([]);

@@ -1,0 +1,53 @@
+{
+  "id": "_pruebas/laboratorio_2d",
+  "titulo": "Prueba Laboratorio 2D",
+  "descripcion": "Estilo editorial oscuro (referencia Stupy Doo 2D) con tiempos sintéticos. Datos de demostración, no publicar.",
+  "modo": "laboratorio2d",
+  "perfil": "corto_dinamico",
+  "tema": "editorial_crema",
+  "postproceso": "ninguno",
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "duracionSeg": 42.64,
+  "estado": "activo",
+  "beats": [
+    {
+      "id": "beat_01",
+      "duracionSeg": 5.68,
+      "titulo": "beat_01"
+    },
+    {
+      "id": "beat_02",
+      "duracionSeg": 6.24,
+      "titulo": "beat_02"
+    },
+    {
+      "id": "beat_03",
+      "duracionSeg": 6.39,
+      "titulo": "beat_03"
+    },
+    {
+      "id": "beat_04",
+      "duracionSeg": 7.43,
+      "titulo": "beat_04"
+    },
+    {
+      "id": "beat_05",
+      "duracionSeg": 5.55,
+      "titulo": "beat_05"
+    },
+    {
+      "id": "beat_06",
+      "duracionSeg": 6.85,
+      "titulo": "beat_06"
+    },
+    {
+      "id": "beat_07",
+      "duracionSeg": 4.5,
+      "titulo": "beat_07"
+    }
+  ]
+}

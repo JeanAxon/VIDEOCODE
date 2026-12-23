@@ -11,6 +11,7 @@ import { actualizarMapaSilencioso } from './actualizar_mapa.mjs';
 import { sincronizarEstadoPlanSilencioso } from './estado_plan.mjs';
 import { auditarAudio } from './auditar_audio.mjs';
 import { aplicaAuditoriaVisual, motivosVisual } from './auditoria_visual.mjs';
+import { motivosEstetica, cargarModelo as cargarModeloEstetico } from './medidor_estetico.mjs';
 import {
   cargarLimitesDuros,
   resolverPerfilProyecto,
@@ -970,6 +971,24 @@ export async function auditarProyecto(opciones = {}) {
       );
     }
 
+    // Estética calibrada con referencias (Stupy Doo + Referencias/ vs videos propios). Aquí solo avisa:
+    // el bloqueo duro está en `mezcla:pro --publicar` para no impedir re-renders mientras se corrige.
+    if (cargarModeloEstetico() && fs.existsSync(path.join(RAIZ, 'salida', idProyecto, `${idProyecto}.mp4`))) {
+      const motivosEst = motivosEstetica(idProyecto);
+      reglas.push(
+        crearRegla({
+          id_regla: 'estetica_calibrada',
+          nombre: 'Estética parecida a las referencias buenas',
+          es_puerta: false,
+          estado: motivosEst.length ? 'alerta' : 'aprobado',
+          valor_actual: motivosEst.length ? 'bajo umbral o sin medir' : 'sobre umbral',
+          objetivo: 'npm run auditar:estetica en verde (bloquea mezcla:pro --publicar)',
+          alcance: 'global',
+          mensaje: motivosEst.length ? motivosEst.join(' ') : 'Estética sobre el umbral calibrado.',
+        })
+      );
+    }
+
     evaluarPuertaNumerica({
       id_regla: 'brillo_visual',
       nombre: 'Brillo visual (0–1)',
@@ -1626,7 +1645,7 @@ export async function auditarProyecto(opciones = {}) {
   const esDeclarativoQa = detectarModoDeclarativo(rutas.carpetaProyecto);
   const escenasQa = esDeclarativoQa ? leerEscenasProyecto(rutas.carpetaProyecto) : null;
   const validacionEscenasQa = esDeclarativoQa && escenasQa
-    ? validarEscenasJson(escenasQa, { guionJson: guion })
+    ? validarEscenasJson(escenasQa, { guionJson: guion, dirProyecto: rutas.carpetaProyecto })
     : null;
 
   for (const idBeat of idsBeats) {

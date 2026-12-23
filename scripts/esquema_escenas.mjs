@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { pathToFileURL } from 'node:url';
+import { validarEscenasLaboratorio } from './esquema_laboratorio.mjs';
 import {
   VERSION_ESQUEMA_ESCENAS,
   VERSION_FABRICA_PAPEL2D,
@@ -39,6 +40,12 @@ import {
   ATMOSFERAS_EDITORIAL_FABRICA,
   BARRIDOS_FRENTE_FABRICA,
   PRESETS_CAMARA_FABRICA,
+  PLANOS_MAESTROS_PAPEL2D,
+  PLANTILLAS_CLASICAS_PAPEL2D,
+  ESCENARIOS_PLANO_MAESTRO,
+  ACCIONES_PLANO_MAESTRO,
+  PROPS_PLANO_MAESTRO,
+  PROPS_DE_MANO_PLANO,
 } from '../libreria/papel2d/catalogoFabrica.js';
 
 const REGEX_ID_BEAT = /^beat_\d{2,}$/;
@@ -398,7 +405,124 @@ export function calcularHashBeatDeclarativo(escenasJson, beatId) {
  * @param {object} [contexto={}] `{ guionJson?, anclas? }`.
  * @returns {{ ok: boolean, errores: Array<object>, avisos: Array<object>, resumen: object }}
  */
-export function validarEscenasJson(escenasJson, { guionJson = null, anclas = null } = {}) {
+/** Huella de la declaración de un beat: una aprobación de `custom` deja de valer si el beat cambia. */
+export function huellaBeatDeclarado(beat) {
+  return crypto.createHash('sha256').update(JSON.stringify(beat ?? null)).digest('hex').slice(0, 16);
+}
+
+/** Lee `aprobaciones_custom.json` del proyecto (lo escribe solo `npm run aprobar:custom`, con el dueño en terminal). */
+export function leerAprobacionesCustom(dirProyecto) {
+  if (!dirProyecto) return [];
+  const ruta = path.join(dirProyecto, 'aprobaciones_custom.json');
+  if (!fs.existsSync(ruta)) return [];
+  try {
+    const j = JSON.parse(fs.readFileSync(ruta, 'utf8'));
+    return Array.isArray(j.aprobaciones) ? j.aprobaciones : [];
+  } catch {
+    return [];
+  }
+}
+
+function validarPersonajePlano(decl, ruta, etiqueta, err) {
+  if (decl === undefined) return;
+  if (!decl || typeof decl !== 'object' || Array.isArray(decl)) {
+    err('plano_maestro_personaje', `${ruta} debe ser un objeto.`, etiqueta);
+    return;
+  }
+  if (decl.accion !== undefined && !ACCIONES_PLANO_MAESTRO.includes(decl.accion)) {
+    err('plano_maestro_accion', `${ruta}.accion "${decl.accion}" inválida (${ACCIONES_PLANO_MAESTRO.join(', ')}).`, etiqueta);
+  }
+}
+
+/** Validación de los planos maestros: solo datos, nada de coordenadas ni escalas (las pone el motor). */
+function validarPlanoMaestro(beat, etiqueta, err, warn, textoGuion) {
+  const d = beat.datos;
+  if (!d || typeof d !== 'object' || Array.isArray(d)) {
+    err('plano_maestro_datos', `"${beat.plantilla}" requiere un objeto "datos".`, etiqueta);
+    return;
+  }
+  const prohibidas = ['x', 'y', 'escala', 'zoom', 'yOjos', 'camara'];
+  const buscar = (o, ruta) => {
+    if (!o || typeof o !== 'object') return;
+    for (const [k, v] of Object.entries(o)) {
+      if (prohibidas.includes(k)) {
+        err('plano_maestro_coordenadas', `${ruta}.${k}: los planos maestros no aceptan coordenadas, escalas ni cámara; el encuadre lo resuelve el motor.`, etiqueta);
+      }
+      if (v && typeof v === 'object') buscar(v, `${ruta}.${k}`);
+    }
+  };
+  buscar(d, 'datos');
+  if (d.escenario !== undefined && !ESCENARIOS_PLANO_MAESTRO.includes(d.escenario)) {
+    err('plano_maestro_escenario', `datos.escenario "${d.escenario}" inválido (${ESCENARIOS_PLANO_MAESTRO.join(', ')}).`, etiqueta);
+  }
+  if (d.objeto !== undefined) {
+    if (!d.objeto || !PROPS_PLANO_MAESTRO.includes(d.objeto.prop)) {
+      err('plano_maestro_objeto', `datos.objeto.prop "${d.objeto?.prop}" inválido (${PROPS_PLANO_MAESTRO.join(', ')}).`, etiqueta);
+    }
+    for (const [k, max] of [['texto', 10], ['subtexto', 8]]) {
+      if (d.objeto?.[k] !== undefined && String(d.objeto[k]).length > max) {
+        err('plano_maestro_texto_largo', `datos.objeto.${k} tiene más de ${max} caracteres: no cabe legible en el objeto.`, etiqueta);
+      }
+    }
+  }
+  if (beat.plantilla === 'objeto_heroe' && !d.objeto) {
+    err('plano_maestro_objeto', '"objeto_heroe" requiere datos.objeto.', etiqueta);
+  }
+  if (beat.plantilla === 'objeto_heroe' && d.objeto?.prop && !PROPS_DE_MANO_PLANO.includes(d.objeto.prop)) {
+    err('plano_maestro_objeto_mano', `"objeto_heroe" muestra el objeto en las manos: usa uno de ${PROPS_DE_MANO_PLANO.join(', ')}.`, etiqueta);
+  }
+  if (beat.plantilla === 'situacion_cercana') {
+    validarPersonajePlano(d.personaje, 'datos.personaje', etiqueta, err);
+    if (d.lado !== undefined && !['izquierda', 'derecha'].includes(d.lado)) {
+      err('plano_maestro_lado', `datos.lado "${d.lado}" inválido (izquierda, derecha).`, etiqueta);
+    }
+  }
+  if (beat.plantilla === 'dos_personas') {
+    validarPersonajePlano(d.izquierda, 'datos.izquierda', etiqueta, err);
+    validarPersonajePlano(d.derecha, 'datos.derecha', etiqueta, err);
+    if (d.reacciona !== undefined && !['izquierda', 'derecha'].includes(d.reacciona)) {
+      err('plano_maestro_reacciona', `datos.reacciona "${d.reacciona}" inválido (izquierda, derecha).`, etiqueta);
+    }
+  }
+  if (beat.plantilla === 'comparacion') {
+    validarPersonajePlano(d.personaje, 'datos.personaje', etiqueta, err);
+    for (const lado of ['antes', 'despues']) {
+      const L = d[lado];
+      if (L === undefined) continue;
+      validarPersonajePlano(L, `datos.${lado}`, etiqueta, err);
+      if (L?.etiqueta !== undefined && String(L.etiqueta).length > 10) {
+        err('plano_maestro_texto_largo', `datos.${lado}.etiqueta tiene más de 10 caracteres.`, etiqueta);
+      }
+      if (L?.escenario !== undefined && !ESCENARIOS_PLANO_MAESTRO.includes(L.escenario)) {
+        err('plano_maestro_escenario', `datos.${lado}.escenario "${L.escenario}" inválido.`, etiqueta);
+      }
+      if (L?.objeto !== undefined && !PROPS_PLANO_MAESTRO.includes(L.objeto?.prop)) {
+        err('plano_maestro_objeto', `datos.${lado}.objeto.prop "${L.objeto?.prop}" inválido.`, etiqueta);
+      }
+    }
+  }
+  if (beat.plantilla === 'dato_grande') {
+    validarPersonajePlano(d.personaje, 'datos.personaje', etiqueta, err);
+    const v = d.dato?.valor;
+    if (v === undefined || String(v).length === 0 || String(v).length > 8) {
+      err('plano_maestro_dato', '"dato_grande" requiere datos.dato.valor de 1 a 8 caracteres (ej. "$1,250", "73%").', etiqueta);
+    }
+    if (d.dato?.unidad !== undefined && String(d.dato.unidad).length > 14) {
+      err('plano_maestro_texto_largo', 'datos.dato.unidad tiene más de 14 caracteres.', etiqueta);
+    }
+  }
+  if (beat.plantilla === 'lugar') {
+    validarPersonajePlano(d.personaje, 'datos.personaje', etiqueta, err);
+  }
+  if (d.golpe !== undefined) {
+    const norm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9ñ$%]/g, ' ');
+    if (textoGuion && !norm(textoGuion).split(/\s+/).includes(norm(d.golpe).trim())) {
+      warn('plano_maestro_golpe', `datos.golpe "${d.golpe}" no aparece en el texto del beat: el corte caerá al 45 %.`, etiqueta);
+    }
+  }
+}
+
+export function validarEscenasJson(escenasJson, { guionJson = null, anclas = null, dirProyecto = null } = {}) {
   const errores = [];
   const avisos = [];
 
@@ -410,11 +534,21 @@ export function validarEscenasJson(escenasJson, { guionJson = null, anclas = nul
     return { ok: false, errores, avisos, resumen: { totalBeats: 0, totalSfx: 0 } };
   }
 
+  // escenas/2 = director de plano secuencia del Laboratorio 2D (validación propia).
+  if (escenasJson.version === 'escenas/2' && escenasJson.motor === 'laboratorio2d') {
+    return validarEscenasLaboratorio(escenasJson, { guionJson, anclas });
+  }
   if (escenasJson.version !== VERSION_ESQUEMA_ESCENAS) {
     err(
       'version_esquema',
       `version debe ser "${VERSION_ESQUEMA_ESCENAS}" (recibido: ${JSON.stringify(escenasJson.version)}).`
     );
+  }
+
+  // Motor Laboratorio 2D (estilo editorial oscuro): validación propia, solo datos.
+  if (escenasJson.motor === 'laboratorio2d') {
+    const r = validarEscenasLaboratorio(escenasJson, { guionJson, anclas });
+    return { ...r, errores: [...errores, ...r.errores], ok: errores.length === 0 && r.ok };
   }
 
   if (!MOTORES_ACTIVOS.includes(escenasJson.motor)) {
@@ -464,6 +598,35 @@ export function validarEscenasJson(escenasJson, { guionJson = null, anclas = nul
         `Plantilla "${beat.plantilla}" no permitida${esF2 ? ' (reservada para Fase 2)' : ''}. Permitidas: ${PLANTILLAS_PAPEL2D.join(', ')}.`,
         etiqueta
       );
+    }
+
+    // Proyectos nuevos: solo planos maestros. Las plantillas clásicas (fondo plano/pizarra) quedan
+    // para proyectos marcados `"legado": true`, y `custom` exige aprobación del dueño por beat.
+    if (escenasJson.legado !== true) {
+      if (PLANTILLAS_CLASICAS_PAPEL2D.includes(beat.plantilla)) {
+        err(
+          'plantilla_clasica_retirada',
+          `"${beat.plantilla}" está retirada para proyectos nuevos (puntúa bajo en el juez estético). Usa un plano maestro: ${PLANOS_MAESTROS_PAPEL2D.join(', ')}.`,
+          etiqueta
+        );
+      }
+      if (beat.plantilla === 'custom') {
+        const aprob = leerAprobacionesCustom(dirProyecto);
+        const huella = huellaBeatDeclarado(beat);
+        if (!aprob.some((a) => a.beat === beat.id && a.huella === huella)) {
+          err(
+            'custom_sin_aprobacion',
+            `Beat "custom" sin aprobación del dueño (o cambió desde que se aprobó). Muestra el styleframe y pide al dueño: npm run aprobar:custom -- --proyecto=<id> --beat=${beat.id}`,
+            etiqueta
+          );
+        }
+      }
+    }
+    if (PLANOS_MAESTROS_PAPEL2D.includes(beat.plantilla)) {
+      const textoGuion = Array.isArray(guionJson?.beats)
+        ? guionJson.beats.find((b) => b.id === beat.id)?.texto || null
+        : null;
+      validarPlanoMaestro(beat, etiqueta, err, warn, textoGuion);
     }
 
     // Fondo por beat
@@ -803,7 +966,7 @@ if (esEjecucionDirecta) {
     ? JSON.parse(fs.readFileSync(rutaGuion, 'utf8').replace(/^\uFEFF/, ''))
     : null;
 
-  const res = validarEscenasJson(contenido, { guionJson });
+  const res = validarEscenasJson(contenido, { guionJson, dirProyecto: dir });
   if (flagJson) {
     console.log(JSON.stringify(res, null, 2));
   } else {

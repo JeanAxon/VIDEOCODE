@@ -853,7 +853,7 @@ export function revisarGuionProyecto(proyecto) {
         error: 'escenas.json no es un JSON válido.',
       });
     } else {
-      const resEsq = validarEscenasJson(escenas, { guionJson: guion });
+      const resEsq = validarEscenasJson(escenas, { guionJson: guion, dirProyecto });
       for (const e of resEsq.errores) {
         fallos.push({
           regla: e.regla,

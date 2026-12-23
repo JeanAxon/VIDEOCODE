@@ -14,11 +14,13 @@
  */
 import { motivosRitmo } from './auditoria_ritmo.mjs';
 import { motivosVisual } from './auditoria_visual.mjs';
+import { motivosJuezDireccion } from './juez_direccion.mjs';
+import { motivosEstetica } from './medidor_estetico.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { cargarLimitesDuros, registrarUsoForzar, calcularHashUtileria, resolverPerfilProyecto } from './limites_duros.mjs';
+import { cargarLimitesDuros, registrarUsoForzar, exigirHumanoParaForzar, calcularHashUtileria, resolverPerfilProyecto } from './limites_duros.mjs';
 import { asegurarSnapshotAntesDeReescribir } from './snapshots.mjs';
 import { detectarModoDeclarativo, leerEscenasProyecto } from './nucleo_proyectos.mjs';
 import { calcularHashBeatDeclarativo } from './esquema_escenas.mjs';
@@ -324,6 +326,7 @@ export function actualizarEstadoPlan({ proyecto, visto = null, reiniciarVisual =
   const dirSalida = path.join(RAIZ, 'salida', proyecto);
   const rutaPlan = resolverRutaPlan(dirProyecto, proyecto);
   const rutaEstado = path.join(dirProyecto, '.estado_plan.json');
+  if (forzar) exigirHumanoParaForzar({ comando: 'estado_plan --visto', proyecto });
 
   if (!rutaPlan) {
     throw new Error(`No existe PLAN_MAESTRO_${proyecto}.md ni PLAN_MAESTRO_VIRAL.md en ${dirProyecto}`);
@@ -598,9 +601,18 @@ export async function verificarCompuertasPublicacion({
   const dirSalida = path.join(RAIZ, 'salida', proyecto);
   const rutaPlan = resolverRutaPlan(dirProyecto, proyecto);
 
+  if (forzar) exigirHumanoParaForzar({ comando, proyecto });
+
   // Compuertas de ritmo y auditoría visual: aplican aunque el proyecto no tenga PLAN_MAESTRO.
-  const ritmo = [...motivosRitmo(proyecto), ...motivosVisual(proyecto)];
+  // La estética calibrada (medidor_estetico) necesita el MP4 ya renderizado: solo bloquea al publicar.
+  const ritmo = [
+    ...motivosRitmo(proyecto),
+    ...motivosVisual(proyecto),
+    ...(String(proyecto).startsWith('_pruebas') ? [] : motivosJuezDireccion(proyecto)),
+    ...(String(comando).includes('publicar') ? motivosEstetica(proyecto) : []),
+  ];
   if (ritmo.length && !forzar) throw new Error(`[compuertas] ${comando} bloqueado:\n- ${ritmo.join('\n- ')}`);
+  if (ritmo.length && forzar) registrarUsoForzar({ comando, proyecto, motivos: ritmo });
 
   // Proyectos legacy sin PLAN_MAESTRO no bloquean
   if (!rutaPlan) return { ok: true, omitido: true, motivos: [] };

@@ -316,7 +316,7 @@ export function auditarLintBeats({ proyecto, dirProyecto = null, silencioso = fa
         mensaje: 'escenas.json no pudo parsearse como JSON válido.',
       });
     } else {
-      const resEsq = validarEscenasJson(escenas, { guionJson });
+      const resEsq = validarEscenasJson(escenas, { guionJson, dirProyecto: carpetaProyecto });
       for (const e of resEsq.errores) {
         fallos.push({ regla: e.regla, archivo: relEscenas, beat: e.beat || undefined, mensaje: e.mensaje });
       }

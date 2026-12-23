@@ -1,0 +1,103 @@
+{
+  "version": "escenas/1",
+  "motor": "laboratorio2d",
+  "fondo": "noche",
+  "beats": [
+    {
+      "id": "beat_01",
+      "plantilla": "objeto",
+      "datos": {
+        "objeto": { "tipo": "tarjeta", "texto": "•••• 4821", "subtexto": "CRÉDITO", "acento": "azul" },
+        "titular": "El mínimo te atrapa",
+        "resaltar": "atrapa",
+        "corte": "Pero",
+        "golpe": "veintidós",
+        "llamadas": [{ "parte": "numero", "texto": "deuda 1.000 dólares" }],
+        "enfasis": ["veintidós"]
+      }
+    },
+    {
+      "id": "beat_02",
+      "plantilla": "dato",
+      "datos": {
+        "valor": 3,
+        "sufijo": "%",
+        "contexto": "pago mínimo",
+        "etiqueta": "interés 2,5 % al mes",
+        "visual": "matriz",
+        "total": 100,
+        "marcados": 3,
+        "acento": "naranja",
+        "corte": "En",
+        "enfasis": ["tres"]
+      }
+    },
+    {
+      "id": "beat_03",
+      "plantilla": "mecanismo",
+      "datos": {
+        "acento": "naranja",
+        "pasos": [
+          { "objeto": { "tipo": "billetes" }, "etiqueta": "tu pago" },
+          { "objeto": { "tipo": "banco", "acento": "naranja" }, "etiqueta": "intereses" },
+          { "objeto": { "tipo": "tarjeta", "acento": "azul" }, "etiqueta": "tu deuda" }
+        ],
+        "corte": "intereses",
+        "enfasis": ["intereses"]
+      }
+    },
+    {
+      "id": "beat_04",
+      "plantilla": "dato",
+      "datos": {
+        "valor": 263,
+        "sufijo": " meses",
+        "contexto": "para pagar mil",
+        "etiqueta": "casi 22 años",
+        "visual": "cronometro",
+        "acento": "naranja",
+        "corte": "Son",
+        "enfasis": ["veintidós"]
+      }
+    },
+    {
+      "id": "beat_05",
+      "plantilla": "comparacion",
+      "datos": {
+        "titular": "¿Mínimo o fijo?",
+        "resaltar": "Mínimo",
+        "corte": "cuatro",
+        "izquierda": { "etiqueta": "solo mínimo", "valor": 4288, "sufijo": "dólares", "acento": "naranja", "objeto": { "tipo": "tarjeta", "acento": "naranja" } },
+        "derecha": { "etiqueta": "100 al mes", "valor": 1165, "sufijo": "dólares", "acento": "verde", "objeto": { "tipo": "billetes" } },
+        "enfasis": ["año"]
+      }
+    },
+    {
+      "id": "beat_06",
+      "plantilla": "objeto",
+      "datos": {
+        "objeto": { "tipo": "candado", "acento": "verde" },
+        "titular": "Paga un poco más",
+        "resaltar": "más",
+        "corte": "Cada",
+        "golpe": "extra",
+        "llamadas": [{ "parte": "cuerpo", "texto": "cada dólar extra" }, { "parte": "arco", "texto": "deuda cerrada" }],
+        "enfasis": ["extra"]
+      }
+    },
+    {
+      "id": "beat_07",
+      "plantilla": "particulas",
+      "datos": {
+        "figura": "flecha_baja",
+        "acento": "verde",
+        "acento2": "ambar",
+        "titular": "Paga más que el mínimo",
+        "resaltar": "más",
+        "etiqueta": "compártelo en familia",
+        "corte": "Este",
+        "enfasis": ["miles"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+#!/bin/sh
+# Compuerta de regresión visual: un commit que toca libreria/ o motor/ necesita
+# `npm run regresion:visual` en verde (o el set dorado aprobado por el dueño) para esa versión.
+exec node scripts/regresion_visual.mjs --hook

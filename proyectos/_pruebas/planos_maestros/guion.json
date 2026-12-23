@@ -1,0 +1,46 @@
+{
+  "id": "_pruebas/planos_maestros",
+  "titulo": "Planos maestros",
+  "beats": [
+    {
+      "id": "beat_01",
+      "texto": "Así se ve hoy un beat con mesa y personaje pequeño.",
+      "duracionSeg": 3
+    },
+    {
+      "id": "beat_02",
+      "texto": "Tu cuñado se entera de que el banco congeló la cuenta.",
+      "duracionSeg": 3
+    },
+    {
+      "id": "beat_03",
+      "texto": "Abres la app y el saldo aparece en cero de golpe.",
+      "duracionSeg": 3
+    },
+    {
+      "id": "beat_04",
+      "texto": "Uno firmó como titular y el otro solo como autorizado.",
+      "duracionSeg": 3
+    },
+    {
+      "id": "beat_05",
+      "texto": "Tres personas distintas en la misma oficina.",
+      "duracionSeg": 3
+    },
+    {
+      "id": "beat_06",
+      "texto": "Seis poses para revisar el cuerpo completo.",
+      "duracionSeg": 3
+    },
+    {
+      "id": "beat_07",
+      "texto": "Sentado a la mesa con la silla debajo.",
+      "duracionSeg": 3
+    },
+    {
+      "id": "beat_08",
+      "texto": "Primer plano de la cabeza y sus gestos.",
+      "duracionSeg": 3
+    }
+  ]
+}

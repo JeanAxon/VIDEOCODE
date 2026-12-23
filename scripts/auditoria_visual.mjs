@@ -18,7 +18,12 @@ const NOMBRE_INFORME = 'auditoria_visual.json';
 /** Proyectos nuevos en modo cine (los de `ritmoVisual.proyectosExentos` quedan fuera). */
 export function aplicaAuditoriaVisual(id) {
   if (!aplicaRitmo(id)) return false;
-  const dir = path.join(resolverRutasProyecto(id, RAIZ).carpetaProyecto, 'beats');
+  const carpeta = resolverRutasProyecto(id, RAIZ).carpetaProyecto;
+  try {
+    const e = JSON.parse(fs.readFileSync(path.join(carpeta, 'escenas.json'), 'utf8'));
+    if (e.motor === 'laboratorio2d') return true; // el director 2D también se audita (no tiene beats/)
+  } catch { /* sin escenas.json */ }
+  const dir = path.join(carpeta, 'beats');
   return (
     fs.existsSync(dir) &&
     fs.readdirSync(dir).some((f) => f.endsWith('.js') && fs.readFileSync(path.join(dir, f), 'utf8').includes('componerEscenaCine'))
@@ -31,12 +36,13 @@ function hashVisual(r) {
     path.join(r.carpetaProyecto, 'beats'),
     path.join(r.carpetaProyecto, 'utileria'),
     path.join(RAIZ, 'libreria', 'papel2d'),
+    path.join(RAIZ, 'libreria', 'laboratorio2d'),
   ];
   for (const dir of dirs) {
     if (!fs.existsSync(dir)) continue;
     for (const f of fs.readdirSync(dir).filter((n) => n.endsWith('.js')).sort()) h.update(f).update(fs.readFileSync(path.join(dir, f)));
   }
-  for (const a of [path.join(r.carpetaSalida, 'audio_tiempos.json'), path.join(RAIZ, 'reglas', 'limites_duros.json')]) {
+  for (const a of [path.join(r.carpetaSalida, 'audio_tiempos.json'), path.join(RAIZ, 'reglas', 'limites_duros.json'), path.join(r.carpetaProyecto, 'escenas.json')]) {
     if (fs.existsSync(a)) h.update(fs.readFileSync(a));
   }
   return h.digest('hex');

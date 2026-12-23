@@ -32,6 +32,26 @@
 
 ## 3. Catálogo cerrado (`papel2d` v1.2.0)
 
+### Planos maestros (obligatorios en proyectos nuevos · fase 2)
+
+Desde el 2026-12-22, **los proyectos nuevos solo usan planos maestros**. Las 11 plantillas clásicas de abajo componen sobre fondo plano o pizarra y puntúan 20–25 en `auditar:estetica`; solo se aceptan en `escenas.json` con `"legado": true` (proyectos anteriores). `custom` exige aprobación del dueño por beat (`npm run aprobar:custom -- --proyecto=<id> --beat=beat_XX`, terminal interactiva; si el beat cambia, hay que volver a aprobar).
+
+El modelo **solo llena datos**: no hay `x`, `y`, `escala`, `zoom` ni `camara` (el esquema los rechaza). El motor (`libreria/papel2d/planosMaestros.js`) pone el encuadre por línea de ojos, decorado a sangre, un mueble en primer plano en los planos medios, dos planos con corte seco en la palabra `golpe` (en el primer beat, a más tardar a 1,5 s), movimiento hasta el final y los textos de los objetos fuera de la franja del subtítulo (y 872–960).
+
+| Plano maestro | Planos que compone | `datos` |
+|---|---|---|
+| `situacion_cercana` | PM del personaje hablando → PP con su reacción y el objeto que la provoca. | `escenario`, `personaje` (`cabello`, `camisa`, `rol`, `lentes`, `barba`, `expresionInicial`, `accion`, `expresion`), `objeto` (`prop`, `texto` ≤ 10, `subtexto` ≤ 8), `lado` (`izquierda`/`derecha`), `golpe`. |
+| `objeto_heroe` | El objeto sube en las manos (vista subjetiva) → detalle que llena el cuadro. | `escenario`, `objeto` (solo de mano: `celular_pro`, `billetera_monedas`, `llave_casa`, `contrato_legal`, `pastilla_salud`, `caja_paquete`, `bolsa_compras`), `manga`, `golpe`. |
+| `dos_personas` | PM de los dos (izquierda actúa) → PP de quien reacciona. | `escenario`, `izquierda`, `derecha` (mismos campos que `personaje`), `reacciona`, `golpe`. |
+| `comparacion` | PP del personaje ANTES → PP espejado AHORA (ficha de color arriba, lejos de la cara). | `escenario`, `personaje`, `antes` y `despues` (`etiqueta` ≤ 10, `expresion`, `accion`, `objeto`, `despues.escenario`), `golpe`. |
+| `dato_grande` | PM del personaje contándolo → la cifra cae en el tercio superior y él reacciona. | `escenario`, `personaje` (`expresion` de la reacción), `dato` (`valor` 1–8 caracteres, `unidad` ≤ 14, `color`), `golpe`. |
+| `lugar` | Entra caminando al sitio → PM cuando llega y actúa (por defecto `pensar`). | `escenario`, `personaje` (`accion`, `expresion`), `golpe`. |
+
+- `escenario`: `sala`, `oficina`, `calle`, `tienda`, `clinica`, `carretera`.
+- `accion`: `reaccionar`, `hablar`, `senalar`, `pensar`, `celebrar`, `frustrarse`.
+- Los planos medios llevan un mueble en primer plano (piedra en exteriores, escritorio en oficina y clínica, madera en casa y tienda) y los pisos de calle, oficina, tienda y clínica tienen detalle en perspectiva: el tercio inferior nunca queda liso.
+- Proyecto de referencia: `proyectos/_pruebas/fabrica_planos/` (6 planos maestros; juez estético 57–79 por cuadro).
+
 ### 10 plantillas + `custom`
 
 | Plantilla | Uso principal | Campos clave en `datos` |

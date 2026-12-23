@@ -1,0 +1,64 @@
+{
+  "perfil": "corto_dinamico",
+  "estilo": "papel2d",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "texto": "Un lunes cualquiera el banco congeló la cuenta de Ana sin avisarle.",
+      "duracionSeg": 6
+    },
+    {
+      "id": "beat_02",
+      "texto": "Cuando abrió la aplicación vio el saldo en cero y nada más.",
+      "duracionSeg": 6
+    },
+    {
+      "id": "beat_03",
+      "texto": "Su amigo le dijo que reclamara, pero nadie en el banco le respondía.",
+      "duracionSeg": 6
+    },
+    {
+      "id": "beat_04",
+      "texto": "Antes le alcanzaba para todo, pero ahora no le queda nada al final del mes.",
+      "duracionSeg": 6
+    },
+    {
+      "id": "beat_05",
+      "texto": "El banco le cobró mil doscientos cincuenta dólares en comisiones sin explicarle.",
+      "duracionSeg": 6
+    },
+    {
+      "id": "beat_06",
+      "texto": "Al día siguiente fue directo al banco para pedir una respuesta clara.",
+      "duracionSeg": 6
+    }
+  ]
+}

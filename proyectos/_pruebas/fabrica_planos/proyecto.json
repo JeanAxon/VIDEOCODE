@@ -1,0 +1,48 @@
+{
+  "id": "_pruebas/fabrica_planos",
+  "titulo": "Prueba de planos maestros",
+  "descripcion": "Planos maestros declarativos (fase 2) con tiempos sintéticos.",
+  "modo": "papel2d",
+  "perfil": "corto_dinamico",
+  "tema": "editorial_crema",
+  "postproceso": "ninguno",
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "duracionSeg": 36,
+  "estado": "activo",
+  "beats": [
+    {
+      "id": "beat_01",
+      "duracionSeg": 6,
+      "titulo": "beat_01"
+    },
+    {
+      "id": "beat_02",
+      "duracionSeg": 6,
+      "titulo": "beat_02"
+    },
+    {
+      "id": "beat_03",
+      "duracionSeg": 6,
+      "titulo": "beat_03"
+    },
+    {
+      "id": "beat_04",
+      "duracionSeg": 6,
+      "titulo": "beat_04"
+    },
+    {
+      "id": "beat_05",
+      "duracionSeg": 6,
+      "titulo": "beat_05"
+    },
+    {
+      "id": "beat_06",
+      "duracionSeg": 6,
+      "titulo": "beat_06"
+    }
+  ]
+}

@@ -59,7 +59,7 @@ export const beat03 = componerBeatPapel2D({
   - `evaluarArcoOrganico(p, desde, hasta, { alturaArco, inclinacionMax, squash })` → `{ x, y, sx, sy, rot, op }`.
   - `evaluarMicroActing(t, { semilla, hablando, intensidad })` → `{ respiracionY, inclinacionRot, parpadeo, pulsoHabla, miradaX, miradaY }`.
   - `aplicarActingObjeto(obj, t, { tipo: 'aterrizar'|'selloImpacto'|'sobresalto'|'asentir'|'negar'|'empujar'|'flotarVivo', ... })`.
-  - `crearPersonajeCine` (`@libreria/papel2d/personajeCine.js`, re-exportado en `cine.js` e `index.js`): rig articulado de 2 segmentos (codos y rodillas) con solver IK (`resolverIK2Huesos`), `obtenerSocketsMano()` (`{ manoDer, manoIzq, manoCercana, manoLejana }`), soporte de `socketAsiento`/`socketSuperficie`, expresiones (`neutral`, `feliz`, `alivio`, `cansado`, `pensativo`, `furioso`, `molesto`, `shock`, `sorpresa`, `incomodo`, `dolor`) y poses: `caminar`, `pelear`, `reaccionar`, `hablar`, `senalar`, `pensar`, `celebrar`, `frustrarse`, `sentado`, `descansar`, `comer`, `empujar`.
+  - `crearPersonajeCine` (`@libreria/papel2d/personajeCine.js`, re-exportado en `cine.js` e `index.js`): `acabado: 'detallado'` por defecto (cuello, oreja, pelo con mechones que deja ver las cejas, camisa con cuello y botones, puños, manos con pulgar y trazo constante a escala ≥ 2, listo para primer plano a escala 3–5); `acabado: 'clasico'` reproduce el dibujo anterior al píxel. Rasgos del acabado detallado: `cara` (`ovalada|redonda|cuadrada|alargada`), `nariz` (`gancho|boton|recta|ancha`), `cabello` (`corto|raya|rizado|largo|cola|mono|calvo|canoso`) y `barba` (`corta|bigote|completa`). Sin indicarlos, cara y nariz (y el peinado, si el rol es `casual` y no se pasa `cabello`) se eligen de forma determinista por `id`: usa ids distintos y los personajes no saldrán clonados. Catálogos exportados: `CARAS_PERSONAJE_CINE`, `NARICES_PERSONAJE_CINE`, `PEINADOS_PERSONAJE_CINE`, `BARBAS_PERSONAJE_CINE`. El acabado detallado usa un esqueleto en vista 3/4 coherente (`RIG_DETALLADO`: hombro cercano en el borde de la espalda y lejano en el del pecho, caderas separadas bajo una pieza de pantalón, cuello visible, cuello de camisa y botones en el plano frontal) y proporciones corregidas (torso 80, piernas 97, brazos 71; altura total ≈ igual). La IK lee el esqueleto de cada instancia, así que la IK, `obtenerSocketsMano()`, `socketAsiento` y `socketSuperficie` funcionan igual; La cara del acabado detallado también va en 3/4 (rasgos corridos hacia +X, ojo lejano escorzado), la cabeza gira sobre la base del cráneo (unión con el cuello, máx. ±16°) y la boca abierta (`shock`, `sorpresa`, `hablar`) queda siempre bajo la nariz; `celebrar` hace una V (cercano por detrás de la cabeza, lejano por delante) en lugar de cruzar la cara. rig articulado de 2 segmentos (codos y rodillas) con solver IK (`resolverIK2Huesos`), `obtenerSocketsMano()` (`{ manoDer, manoIzq, manoCercana, manoLejana }`), soporte de `socketAsiento`/`socketSuperficie`, expresiones (`neutral`, `feliz`, `alivio`, `cansado`, `pensativo`, `furioso`, `molesto`, `shock`, `sorpresa`, `incomodo`, `dolor`) y poses: `caminar`, `pelear`, `reaccionar`, `hablar`, `senalar`, `pensar`, `celebrar`, `frustrarse`, `sentado`, `descansar`, `comer`, `empujar`.
 - **Escenarios habitables 2.5D y Props cel-shaded (`escenariosCine.js` + `propsEstudio.js`):**
   - `crearEscenarioCine(capas, tipo, { hora: 'dia'|'tarde'|'noche', emocion, paleta, semilla, conMesa })` → `{ detrasMesa, sueloY, socketSuperficie, socketAsiento, mesa, actualizar(t, opts), paleta, tipo, nodos }`. Catálogo `ESCENARIOS_CINE`: `calle_ciudad`, `sala_casa`, `oficina_escritorio` (legado `conMesa: true`, soporta `conMesa: false`), `tienda_supermercado`, `hospital_clinica`, `carretera_auto` (todos los demás `conMesa: false` por defecto).
   - `crearPedestalCine(contenedor, { id, x, yTope, yBase, ancho, estilo: 'piedra'|'laboratorio'|'madera' })` → `{ el, socketSuperficie }`: soporte para que ningún objeto flote.
@@ -173,3 +173,46 @@ mundo.escena.actualizar(tMundo, { velocidadSuelo: mundo.chica.velocidadSueloBase
   - `crearEstelaLuminosa3D({ segmentos, anchoCinta, ventanaSeg })` → `.actualizar(t, muestrearPunto, intensidad)` (cinta aditiva).
   - `crearMaterialRevelacionHolografica(textura, opts)` (`uniforms.uProgreso`) + `calcularOndaChoqueRadial(distancia, t, tImpacto, velocidad)`.
 - **SFX Fintech en `libreria/audio/sfx/`:** `vidrio_toque`, `vidrio_notificacion`, `metal_abanico`, `vuelo_whoosh_fintech`, `holograma_impacto`.
+
+## Planos maestros (`@libreria/papel2d/planosMaestros.js`)
+
+- `crearPlanoMaestro(beat, { indice, anclas })` → beat de `componerEscenaCine` con 2 planos. Lo usa `construirBeatsDeclarativos` cuando `beat.plantilla` es un plano maestro (`situacion_cercana`, `objeto_heroe`, `dos_personas`, `comparacion`, `dato_grande`, `lugar`) (catálogo en `catalogoFabrica.js`: `PLANOS_MAESTROS_PAPEL2D`, `ESCENARIOS_PLANO_MAESTRO`, `ACCIONES_PLANO_MAESTRO`, `PROPS_PLANO_MAESTRO`, `PROPS_DE_MANO_PLANO`, `FRANJA_SUBTITULO_PLANO`).
+- `encuadrarPorOjos({ yOjos, escala })` → `y` de los pies del personaje detallado para poner sus ojos en `yOjos`; lanza error si la barbilla invade la franja del subtítulo.
+- `crearManosPOV(...).animar(t, { modo: 'sostener', xIzq, xDer, y })` sujeta un objeto por sus costados.
+- Datos y reglas del esquema: `reglas/GUIA_MODO_FABRICA.md` §3.
+
+
+## Laboratorio 2D (`@libreria/laboratorio2d/index.js`)
+
+Estilo editorial oscuro con objetos como héroe (calibrado con las referencias 2D de Stupy Doo). Los proyectos **no llaman estas funciones**: llenan `escenas.json` con `"motor": "laboratorio2d"` (ver skill `vc-laboratorio2d`) y `proyecto.js` usa `construirBeatsLaboratorio(escenas, ANCLAS)`.
+
+- `catalogo.js` (sin DOM, lo usan los scripts): `PLANTILLAS_LAB`, `PLANOS_POR_PLANTILLA_LAB`, `OBJETOS_LAB`, `FONDOS_LAB`, `ACENTOS_NOMBRES_LAB`, `FIGURAS_LAB`.
+- `estilo.js`: paleta `LAB`, `acento(nombre)`, tipografías, `ZONAS_LAB` (franja de subtítulo y=872–960).
+- `fondos.js`: `crearFondoLab(capa, { variante, semilla, suelo })` → noche/rejilla/profundo/papel, polvo que deriva y suelo de puntos en perspectiva (`data-vc-superficie`).
+- `objetos.js`: `crearObjetoLab(padre, tipo, op)` → `{ g, puntos, actualizar(p, t) }`; acabado común: relleno plano + media luna tramada + brillo + contorno + sombra de contacto (`data-vc-apoyo`).
+- `piezas.js`: `crearEtiquetaLab`, `crearLlamadaLab`, `crearFichaLab`, `crearNumeroLab`, `crearMatrizLab`, `crearTrazoLab`, `crearComparacionLab`, `crearNubeLab`, `crearTitularLab`.
+- `subtitulos.js`: `crearSubtitulosLab(capa, anclasBeat, { enfasis })`.
+- `planos.js`: `construirBeatsLaboratorio(escenas, anclas)`; cada plantilla compone corte seco A→B (+ reencuadre C si el beat es largo) y garantiza movimiento hasta el final.
+- Validación: `scripts/esquema_laboratorio.mjs` (la llama `validarEscenasJson`). Preparación: `npm run laboratorio:preparar -- --proyecto=<id>`.
+
+### Director de plano secuencia (`escenas/2`, `@libreria/laboratorio2d/director.js`)
+
+- `construirBeatsDirector(escenas, ANCLAS)` — lo llama `construirBeatsLaboratorio` cuando `escenas.version === "escenas/2"`. Un solo mundo SVG para todo el video; cada beat solo le pasa su tiempo global.
+- Catálogo (sin DOM) en `catalogo.js`: `ACTORES_DIRECTOR`, `VERBOS_DIRECTOR`, `RELACIONES_DIRECTOR`, `FORMAS_PUNTOS`, `TAMANOS_DIRECTOR`, `CAMARAS_DIRECTOR`, `SUBTITULOS_DIRECTOR`.
+- Cámara: encuadra el foco de cada acción en la zona útil (encima de los subtítulos), entra al detalle de los puntos que cambian, sigue viajes y la punta de las líneas de tiempo; si pasan 1,8 s sin moverse, empuja suave sola. Nunca corta.
+- Legibilidad automática: textos por debajo de 28 px reales o cortados por el borde se desvanecen.
+- Validación: `validarEscenasDirector` en `scripts/esquema_laboratorio.mjs`. Ritmo: `escenas/2` se mide con la vara de infografía (cambio cada ≤ 2 s).
+
+### Escenas concretas del director (`libreria/laboratorio2d/escena.js`)
+
+- `cajero` (`actorCajero`): cajero automático con pantalla de filas (≤ 260 px) y fila reservada `ranura`. `escenas.json` admite `portada` y `tamanoEstable` en la raíz; `tachar` con `fila`; `sobre` con `fila`; `pegado`.
+- Actores `pantalla` (celular con app) y `documento` (papel) armados con `filas` declarativas (`dato`, `texto`, `boton`, `mensaje`, `video`, `linea`; `oculta`).
+- Verbos de fila: `tocar`, `cambiar`, `subrayar`, `mostrar` (campo `fila`). La cámara se acerca a la fila.
+- `puntos.figura = "billete"`, `barra.figura = "billetes"`, `objeto persona {valor, hasta}` envejece.
+- Compuerta de ritmo de dirección: `npm run partitura -- --proyecto=<id>` (también dentro de `pre:vuelo`).
+
+### Jueces de dirección (escenas/2)
+- `npm run juez:direccion -- --proyecto=<id>`: compuerta del render (salida/<id>/juez_direccion.json). Mide en cada palabra: lectura de lo nombrado, cifras dichas en pantalla, velocidad de cámara y contrato con `storyboard.md` (columna Piezas). Usa los atributos `data-vc-actor`, `data-vc-fila`, `data-vc-camara` y `data-vc-subtitulos` del director.
+- `npm run juez:sin-audio -- --proyecto=<id>`: informe con un modelo de visión (GEMINI_API_KEY; modelo en VIDEOCODE_JUEZ_MODELO). Sin clave deja `sin_audio_hoja.jpg` y el prompt.
+- La cámara del director recorre una trayectoria integrada con topes duros (1.050 px/s, 1,05 log/s, aceleración limitada).
+- `npm run aprender:direccion`: registro de fallos por código (`reglas/aprendizajes_direccion.json`) y reglas aprendidas con evidencia y retiro (`reglas/reglas_aprendidas.json`). También corre dentro de `npm run aprendizajes`.

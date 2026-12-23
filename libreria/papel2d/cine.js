@@ -694,8 +694,13 @@ export function crearManosPOV(capa, { manga = '#2D6CDF', piel = '#F2C19B' } = {}
   svgEl('circle', { cx: 0, cy: -8, r: 44, fill: piel, stroke: C.tinta, 'stroke-width': 5 }, gDer);
 
   return {
-    animar(t, { modo = 'caminar', tGolpe = 0.4 } = {}) {
-      if (modo === 'caminar') {
+    animar(t, { modo = 'caminar', tGolpe = 0.4, xIzq = 150, xDer = 570, y = 1040 } = {}) {
+      if (modo === 'sostener') {
+        // Vista subjetiva sujetando un objeto por sus costados (planos maestros: objeto_heroe)
+        const r = Math.sin(t * 2.1) * 5;
+        posicionarGrupo(gIzq, { x: xIzq, y: y + r, rot: 14 });
+        posicionarGrupo(gDer, { x: xDer, y: y + r, rot: -14 });
+      } else if (modo === 'caminar') {
         const s = Math.sin(t * 7.5);
         posicionarGrupo(gIzq, { x: 115, y: 1095 + s * 22, rot: 18 + s * 5 });
         posicionarGrupo(gDer, { x: 605, y: 1095 - s * 22, rot: -18 - s * 5 });

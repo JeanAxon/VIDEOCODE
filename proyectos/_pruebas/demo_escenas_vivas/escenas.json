@@ -1,8 +1,12 @@
 {
   "version": "escenas/1",
   "motor": "papel2d",
+  "legado": true,
   "tema": "fintech_vidrio",
-  "postproceso": { "preset": "cine16mm", "intensidad": 0.22 },
+  "postproceso": {
+    "preset": "cine16mm",
+    "intensidad": 0.22
+  },
   "paleta": "tema",
   "fondo": "estudio_limpio",
   "semilla": 511,
@@ -11,71 +15,227 @@
       "id": "beat_01",
       "plantilla": "custom",
       "tema": "fintech_vidrio",
-      "postproceso": { "preset": "cine16mm", "intensidad": 0.22 },
+      "postproceso": {
+        "preset": "cine16mm",
+        "intensidad": 0.22
+      },
       "fondo": "alerta_nocturna",
-      "transicion": { "entra": null, "sale": "X1" },
+      "transicion": {
+        "entra": null,
+        "sale": "X1"
+      },
       "eventos": [
-        { "elemento": "transicion_entra", "dispararEn": { "seg": 0.08 }, "sfx": "vuelo_whoosh_fintech" },
-        { "elemento": "candado_abrir", "dispararEn": { "seg": 1.56 }, "sfx": "llave_abrir" },
-        { "elemento": "sello_expuestas", "dispararEn": { "seg": 2.34 }, "sfx": "holograma_impacto" },
-        { "elemento": "bomba", "dispararEn": { "seg": 2.78 }, "sfx": "sello_goma" }
+        {
+          "elemento": "transicion_entra",
+          "dispararEn": {
+            "seg": 0.08
+          },
+          "sfx": "vuelo_whoosh_fintech"
+        },
+        {
+          "elemento": "candado_abrir",
+          "dispararEn": {
+            "seg": 1.56
+          },
+          "sfx": "llave_abrir"
+        },
+        {
+          "elemento": "sello_expuestas",
+          "dispararEn": {
+            "seg": 2.34
+          },
+          "sfx": "holograma_impacto"
+        },
+        {
+          "elemento": "bomba",
+          "dispararEn": {
+            "seg": 2.78
+          },
+          "sfx": "sello_goma"
+        }
       ]
     },
     {
       "id": "beat_02",
       "plantilla": "custom",
       "tema": "editorial_crema",
-      "postproceso": { "preset": "cine16mm", "intensidad": 0.24 },
+      "postproceso": {
+        "preset": "cine16mm",
+        "intensidad": 0.24
+      },
       "fondo": "papel_editorial",
-      "transicion": { "entra": "X1", "sale": "X2" },
+      "transicion": {
+        "entra": "X1",
+        "sale": "X2"
+      },
       "eventos": [
-        { "elemento": "transicion_entra", "dispararEn": { "seg": 0.08 }, "sfx": "banco_cc0/whoosh_corto_01" },
-        { "elemento": "interruptor_off", "dispararEn": { "seg": 1.68 }, "sfx": "banco_cc0/interruptor_01" },
-        { "elemento": "cruz_escudo", "dispararEn": { "seg": 2.44 }, "sfx": "tachon_marcador" },
-        { "elemento": "bomba", "dispararEn": { "seg": 2.94 }, "sfx": "vidrio_notificacion" }
+        {
+          "elemento": "transicion_entra",
+          "dispararEn": {
+            "seg": 0.08
+          },
+          "sfx": "banco_cc0/whoosh_corto_01"
+        },
+        {
+          "elemento": "interruptor_off",
+          "dispararEn": {
+            "seg": 1.68
+          },
+          "sfx": "banco_cc0/interruptor_01"
+        },
+        {
+          "elemento": "cruz_escudo",
+          "dispararEn": {
+            "seg": 2.44
+          },
+          "sfx": "tachon_marcador"
+        },
+        {
+          "elemento": "bomba",
+          "dispararEn": {
+            "seg": 2.94
+          },
+          "sfx": "vidrio_notificacion"
+        }
       ]
     },
     {
       "id": "beat_03",
       "plantilla": "custom",
       "tema": "fintech_vidrio",
-      "postproceso": { "preset": "cine16mm", "intensidad": 0.22 },
+      "postproceso": {
+        "preset": "cine16mm",
+        "intensidad": 0.22
+      },
       "fondo": "alerta_nocturna",
-      "transicion": { "entra": "X2", "sale": "X6" },
+      "transicion": {
+        "entra": "X2",
+        "sale": "X6"
+      },
       "eventos": [
-        { "elemento": "transicion_entra", "dispararEn": { "seg": 0.08 }, "sfx": "vuelo_whoosh_fintech" },
-        { "elemento": "saldo_rodar", "dispararEn": { "seg": 1.84 }, "sfx": "odometro_rodar" },
-        { "elemento": "bomba", "dispararEn": { "seg": 2.34 }, "sfx": "holograma_impacto" },
-        { "elemento": "bloqueo_vaciada", "dispararEn": { "seg": 2.92 }, "sfx": "puerta_boveda" }
+        {
+          "elemento": "transicion_entra",
+          "dispararEn": {
+            "seg": 0.08
+          },
+          "sfx": "vuelo_whoosh_fintech"
+        },
+        {
+          "elemento": "saldo_rodar",
+          "dispararEn": {
+            "seg": 1.84
+          },
+          "sfx": "odometro_rodar"
+        },
+        {
+          "elemento": "bomba",
+          "dispararEn": {
+            "seg": 2.34
+          },
+          "sfx": "holograma_impacto"
+        },
+        {
+          "elemento": "bloqueo_vaciada",
+          "dispararEn": {
+            "seg": 2.92
+          },
+          "sfx": "puerta_boveda"
+        }
       ]
     },
     {
       "id": "beat_04",
       "plantilla": "custom",
       "tema": "noir_documental",
-      "postproceso": { "preset": "cine16mm", "intensidad": 0.26 },
+      "postproceso": {
+        "preset": "cine16mm",
+        "intensidad": 0.26
+      },
       "fondo": "alerta_nocturna",
-      "transicion": { "entra": "X6", "sale": "X4" },
+      "transicion": {
+        "entra": "X6",
+        "sale": "X4"
+      },
       "eventos": [
-        { "elemento": "transicion_entra", "dispararEn": { "seg": 0.08 }, "sfx": "banco_cc0/whoosh_aire_02" },
-        { "elemento": "reclamo_sube", "dispararEn": { "seg": 1.00 }, "sfx": "barrido_papel" },
-        { "elemento": "sello_rechazado", "dispararEn": { "seg": 2.56 }, "sfx": "sello_goma" },
-        { "elemento": "bomba", "dispararEn": { "seg": 3.10 }, "sfx": "impacto_suave" }
+        {
+          "elemento": "transicion_entra",
+          "dispararEn": {
+            "seg": 0.08
+          },
+          "sfx": "banco_cc0/whoosh_aire_02"
+        },
+        {
+          "elemento": "reclamo_sube",
+          "dispararEn": {
+            "seg": 1
+          },
+          "sfx": "barrido_papel"
+        },
+        {
+          "elemento": "sello_rechazado",
+          "dispararEn": {
+            "seg": 2.56
+          },
+          "sfx": "sello_goma"
+        },
+        {
+          "elemento": "bomba",
+          "dispararEn": {
+            "seg": 3.1
+          },
+          "sfx": "impacto_suave"
+        }
       ]
     },
     {
       "id": "beat_05",
       "plantilla": "custom",
       "tema": "ciencia_vibrante",
-      "postproceso": { "preset": "cine16mm", "intensidad": 0.20 },
+      "postproceso": {
+        "preset": "cine16mm",
+        "intensidad": 0.2
+      },
       "fondo": "rejilla_tecnica",
-      "transicion": { "entra": "X4", "sale": null },
+      "transicion": {
+        "entra": "X4",
+        "sale": null
+      },
       "eventos": [
-        { "elemento": "transicion_entra", "dispararEn": { "seg": 0.08 }, "sfx": "banco_cc0/pagina_pasar_01" },
-        { "elemento": "paso_01", "dispararEn": { "seg": 0.56 }, "sfx": "vidrio_toque" },
-        { "elemento": "paso_02", "dispararEn": { "seg": 2.08 }, "sfx": "banco_cc0/ui_confirmar_01" },
-        { "elemento": "paso_03", "dispararEn": { "seg": 3.48 }, "sfx": "banco_cc0/brillo_cristal_01" },
-        { "elemento": "bomba", "dispararEn": { "seg": 3.90 }, "sfx": "banco_cc0/remate_exito_01" }
+        {
+          "elemento": "transicion_entra",
+          "dispararEn": {
+            "seg": 0.08
+          },
+          "sfx": "banco_cc0/pagina_pasar_01"
+        },
+        {
+          "elemento": "paso_01",
+          "dispararEn": {
+            "seg": 0.56
+          },
+          "sfx": "vidrio_toque"
+        },
+        {
+          "elemento": "paso_02",
+          "dispararEn": {
+            "seg": 2.08
+          },
+          "sfx": "banco_cc0/ui_confirmar_01"
+        },
+        {
+          "elemento": "paso_03",
+          "dispararEn": {
+            "seg": 3.48
+          },
+          "sfx": "banco_cc0/brillo_cristal_01"
+        },
+        {
+          "elemento": "bomba",
+          "dispararEn": {
+            "seg": 3.9
+          },
+          "sfx": "banco_cc0/remate_exito_01"
+        }
       ]
     }
   ]

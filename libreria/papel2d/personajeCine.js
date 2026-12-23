@@ -28,6 +28,32 @@ const RIG = Object.freeze({
   pivoteCuerpoY: -90,
 });
 
+// Esqueleto del acabado detallado, construido en vista 3/4 coherente (el personaje mira a +X):
+// el hombro cercano cae en el borde de la espalda (el brazo cuelga por el costado, no sobre los botones),
+// el lejano asoma por el borde del pecho; caderas separadas en perspectiva bajo una pieza de pantalón;
+// cabeza 12 px más alta para que se vea el cuello. Largos de hueso idénticos al clásico.
+const RIG_CLASICO = RIG;
+// Proporciones: torso 80 (antes 92) y piernas 97 (antes 84), brazos 71 (antes 66) para que la mano
+// caiga a media cadera; la altura total casi no cambia (≈ 260), así que encuadres y mesas se mantienen.
+const RIG_DETALLADO = Object.freeze({
+  ...RIG,
+  caderaTrasX: 10,
+  caderaTrasY: -105,
+  caderaDelX: -6,
+  caderaDelY: -103,
+  largoMuslo: 50,
+  largoPantorrilla: 47,
+  hombroTrasX: 20,
+  hombroTrasY: -166,
+  hombroDelX: -8,
+  hombroDelY: -164,
+  largoBrazo: 36,
+  largoAntebrazo: 35,
+  torsoY: -176,
+  cabezaY: -224,
+  pivoteCuerpoY: -103,
+});
+
 const _advertenciasPersonaje = new Set();
 
 function advertirContratoPersonaje(clave, mensaje) {
@@ -167,13 +193,134 @@ export function resolverIK2Huesos(
 /**
  * Construye una pierna articulada de 2 segmentos (muslo + pantorrilla + rodilla continua + zapatilla).
  */
-function construirPiernaArticulada(padre, { x, y, color, esDelantera, calzado = null }) {
-  const anchoMuslo = 22;
-  const anchoPanto = 19;
+// ---------------------------------------------------------------------------
+// Rasgos faciales del acabado detallado (vista 3/4 mirando a +X, cabeza centrada en (0, 0)).
+// Reglas de diseño: la barbilla nunca sube de y = 34 (las bocas de las expresiones llegan a y ≈ 28)
+// y ningún flequillo baja de y = -20 entre x = -20 y x = 24 (ahí viven las cejas, y = -18…-8).
+// ---------------------------------------------------------------------------
+export const CARAS_PERSONAJE_CINE = Object.freeze(['ovalada', 'redonda', 'cuadrada', 'alargada']);
+export const NARICES_PERSONAJE_CINE = Object.freeze(['gancho', 'boton', 'recta', 'ancha']);
+export const PEINADOS_PERSONAJE_CINE = Object.freeze(['corto', 'raya', 'rizado', 'largo', 'cola', 'mono', 'calvo', 'canoso']);
+export const BARBAS_PERSONAJE_CINE = Object.freeze(['corta', 'bigote', 'completa']);
+
+const FORMAS_CRANEO = {
+  ovalada: 'M -33 -2 C -34 -24 -18 -36 2 -36 C 22 -36 35 -24 34 -2 C 34 18 26 33 8 36 C -10 38 -26 30 -31 14 C -33 8 -33 3 -33 -2 Z',
+  redonda: 'M -34 0 C -34 -24 -18 -37 1 -37 C 21 -37 35 -24 35 0 C 35 22 22 37 1 37 C -20 37 -34 22 -34 0 Z',
+  cuadrada: 'M -33 -4 C -33 -26 -18 -36 2 -36 C 22 -36 35 -26 35 -4 L 34 18 C 33 30 24 36 10 37 L -8 37 C -22 36 -32 28 -33 16 Z',
+  alargada: 'M -31 -6 C -32 -29 -16 -39 2 -39 C 20 -39 33 -29 33 -6 C 33 20 24 39 6 41 C -12 42 -27 32 -30 14 Z',
+};
+
+function hashTexto(txt) {
+  let h = 2166136261;
+  for (const ch of String(txt)) {
+    h ^= ch.codePointAt(0);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+function resolverRasgosCara({ id, rol, cabello, tipoCabello, cara, nariz, barba }) {
+  const h = hashTexto(id);
+  const elegir = (lista, salto) => lista[(h >>> salto) % lista.length];
+  let peinado = tipoCabello;
+  // Solo el rol por defecto varía el peinado solo; un rol o un `cabello` explícitos se respetan.
+  if (!cabello && (!rol || rol === 'casual')) peinado = elegir(['corto', 'raya', 'corto', 'raya', 'rizado'], 11);
+  return {
+    cara: CARAS_PERSONAJE_CINE.includes(cara) ? cara : elegir(CARAS_PERSONAJE_CINE, 0),
+    nariz: NARICES_PERSONAJE_CINE.includes(nariz) ? nariz : elegir(NARICES_PERSONAJE_CINE, 5),
+    peinado: PEINADOS_PERSONAJE_CINE.includes(peinado) ? peinado : 'corto',
+    barba: BARBAS_PERSONAJE_CINE.includes(barba) ? barba : null,
+  };
+}
+
+function dibujarCraneoDetallado(cabeza, { cara, peinado, colPiel, colPelo }) {
+  // Pelo largo: melena detrás de la cabeza y hasta los hombros, con mechones
+  if (peinado === 'largo') {
+    svgEl('path', { d: 'M -30 -26 C -46 -6 -46 30 -38 58 C -32 66 -14 66 -6 58 C -14 40 -18 18 -16 -4 C -16 -18 -22 -26 -30 -26 Z', fill: colPelo, stroke: C.tinta, 'stroke-width': 3.5, 'stroke-linejoin': 'round' }, cabeza);
+    svgEl('path', { d: 'M -34 10 C -36 30 -32 46 -26 56 M -24 4 C -26 24 -22 42 -16 54', fill: 'none', stroke: '#14121F', 'stroke-width': 2.2, 'stroke-linecap': 'round', opacity: 0.25 }, cabeza);
+  }
+  if (peinado === 'cola') {
+    svgEl('path', { d: 'M -32 -20 C -52 -22 -58 0 -50 22 C -46 32 -38 30 -40 20 C -44 6 -40 -6 -30 -10 Z', fill: colPelo, stroke: C.tinta, 'stroke-width': 3.5, 'stroke-linejoin': 'round' }, cabeza);
+    svgEl('rect', { x: -38, y: -20, width: 9, height: 12, rx: 3, fill: '#D64545', stroke: C.tinta, 'stroke-width': 2.4, transform: 'rotate(-20 -34 -14)' }, cabeza);
+  }
+  if (peinado === 'mono') {
+    svgEl('circle', { cx: -18, cy: -42, r: 13, fill: colPelo, stroke: C.tinta, 'stroke-width': 3.5 }, cabeza);
+    svgEl('path', { d: 'M -26 -44 Q -18 -50 -10 -44', fill: 'none', stroke: '#FFFFFF', 'stroke-width': 2.2, 'stroke-linecap': 'round', opacity: 0.3 }, cabeza);
+  }
+  // Oreja trasera (vista 3/4)
+  svgEl('ellipse', { cx: -31, cy: 4, rx: 7.5, ry: 10, fill: colPiel, stroke: C.tinta, 'stroke-width': 3 }, cabeza);
+  svgEl('path', { d: 'M -31 -1 Q -35 4 -31 9', fill: 'none', stroke: '#3A1E1A', 'stroke-width': 2, 'stroke-linecap': 'round', opacity: 0.35 }, cabeza);
+  svgEl('path', { d: FORMAS_CRANEO[cara] || FORMAS_CRANEO.ovalada, fill: colPiel, stroke: C.tinta, 'stroke-width': 4, 'stroke-linejoin': 'round' }, cabeza);
+  svgEl('path', { d: 'M -30 -12 C -34 6 -28 24 -12 33 C -20 22 -24 8 -22 -12 Z', fill: '#3A1E1A', opacity: 0.13 }, cabeza);
+}
+
+function dibujarPeloDetallado(cabeza, { peinado, colPelo }) {
+  const trazo = { stroke: C.tinta, 'stroke-width': 3.5, 'stroke-linejoin': 'round' };
+  const brillo = (d) => svgEl('path', { d, fill: 'none', stroke: '#FFFFFF', 'stroke-width': 2.6, 'stroke-linecap': 'round', opacity: 0.28 }, cabeza);
+  const sombraNuca = () => svgEl('path', { d: 'M -34 -8 C -36 -20 -29 -32 -16 -38 C -24 -28 -26 -18 -26 -7 Z', fill: '#14121F', opacity: 0.22 }, cabeza);
+  if (peinado === 'rizado') {
+    // Rizos en racimo que coronan la cabeza sin tapar la frente
+    [[-28, -14, 10], [-24, -28, 13], [-8, -36, 14], [10, -36, 13], [25, -28, 12], [32, -16, 8]].forEach(([cx, cy, r]) =>
+      svgEl('circle', { cx, cy, r, fill: colPelo, ...trazo }, cabeza)
+    );
+    svgEl('path', { d: 'M -22 -2 C -24 -10 -22 -18 -14 -24 L -20 -8 Z', fill: colPelo }, cabeza);
+    brillo('M -12 -42 Q -4 -46 4 -42');
+    return;
+  }
+  if (peinado === 'calvo' || peinado === 'canoso') {
+    // Corona sin pelo con brillo; pelo solo en laterales y nuca
+    svgEl('path', { d: 'M -35 -6 C -37 -16 -33 -24 -25 -28 C -23 -18 -21 -10 -20 -2 L -23 -1 L -24 -8 C -28 -10 -32 -9 -35 -6 Z', fill: colPelo, ...trazo }, cabeza);
+    svgEl('path', { d: 'M -4 -32 Q 8 -35 18 -28', fill: 'none', stroke: '#FFFFFF', 'stroke-width': 3, 'stroke-linecap': 'round', opacity: 0.45 }, cabeza);
+    if (peinado === 'canoso') {
+      svgEl('path', { d: 'M -28 -24 C -18 -36 6 -40 22 -32 C 14 -32 2 -30 -8 -26 C -16 -24 -22 -20 -24 -14 Z', fill: colPelo, ...trazo }, cabeza);
+    }
+    return;
+  }
+  if (peinado === 'raya' || peinado === 'largo' || peinado === 'mono' || peinado === 'cola') {
+    // Raya al lado (también frente de melena y moño): el pelo cae en una ola suave hacia la cara, con la frente despejada
+    svgEl('path', { d: 'M -36 -5 C -42 -30 -20 -49 6 -47 C 30 -45 41 -31 36 -13 C 30 -24 18 -28 4 -25 C -8 -23 -16 -18 -20 -10 L -20 -1 L -23 -1 L -24 -8 C -28 -10 -32 -9 -36 -5 Z', fill: colPelo, ...trazo }, cabeza);
+    svgEl('path', { d: 'M -14 -44 C -8 -36 -4 -30 2 -25', fill: 'none', stroke: '#14121F', 'stroke-width': 2.2, 'stroke-linecap': 'round', opacity: 0.35 }, cabeza);
+    sombraNuca();
+    brillo('M 2 -42 Q 18 -42 28 -32');
+    return;
+  }
+  // corto (también base de largo, cola y moño): volumen con flequillo en mechones sobre las cejas
+  svgEl('path', { d: 'M -36 -5 C -41 -28 -24 -46 2 -45 C 26 -45 40 -32 36 -12 L 31 -21 L 24 -20 L 18 -28 L 11 -21 L 4 -29 L -4 -21 L -11 -28 C -16 -24 -19 -18 -20 -10 L -20 -1 L -23 -1 L -24 -8 C -28 -10 -32 -9 -36 -5 Z', fill: colPelo, ...trazo }, cabeza);
+  sombraNuca();
+  brillo('M -6 -38 Q 8 -42 22 -32 M -18 -32 Q -10 -38 -2 -38');
+}
+
+function dibujarNarizDetallada(cabeza, { tipo, colPiel }) {
+  const linea = { fill: 'none', stroke: C.tinta, 'stroke-width': 2.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: 0.7 };
+  if (tipo === 'boton') {
+    svgEl('ellipse', { cx: 6, cy: 4, rx: 4.6, ry: 3.6, fill: oscurecerHex(colPiel, 0.86), stroke: C.tinta, 'stroke-width': 1.8, opacity: 0.9 }, cabeza);
+    svgEl('circle', { cx: 7.2, cy: 2.6, r: 1.2, fill: '#FFFFFF', opacity: 0.6 }, cabeza);
+  } else if (tipo === 'recta') {
+    svgEl('path', { d: 'M 4 -1 L 9 5 Q 7 8 2 7', ...linea }, cabeza);
+  } else if (tipo === 'ancha') {
+    svgEl('path', { d: 'M 1 2 Q 9 -1 11 5 Q 9 9 1 7', ...linea }, cabeza);
+  } else {
+    svgEl('path', { d: 'M 4 1 Q 7 5 3 7', ...linea, opacity: 0.65 }, cabeza);
+  }
+}
+
+function dibujarBarbaDetallada(cabeza, { tipo, colPelo }) {
+  if (tipo === 'bigote' || tipo === 'completa') {
+    svgEl('path', { d: 'M -6 11 Q 4 6 15 11 Q 10 13 4 11 Q -1 13 -6 11 Z', fill: colPelo, stroke: C.tinta, 'stroke-width': 1.8, 'stroke-linejoin': 'round' }, cabeza);
+  }
+  if (tipo === 'corta' || tipo === 'completa') {
+    // Barba que abraza la mandíbula y deja libre la zona de la boca (y < 30 en el centro)
+    svgEl('path', { d: 'M -27 12 C -24 30 -8 39 8 38 C 24 36 32 24 34 8 C 30 20 24 28 12 31 C 2 33 -12 30 -20 22 Z', fill: colPelo, stroke: C.tinta, 'stroke-width': 2.6, 'stroke-linejoin': 'round', opacity: tipo === 'completa' ? 1 : 0.92 }, cabeza);
+  }
+}
+
+function construirPiernaArticulada(padre, { x, y, color, esDelantera, calzado = null, detallado = false, largos = RIG }) {
+  const anchoMuslo = detallado ? 26 : 22;
+  const anchoPanto = detallado ? 21 : 19;
   const rMuslo = anchoMuslo / 2;
   const rPanto = anchoPanto / 2;
-  const L1 = RIG.largoMuslo;
-  const L2 = RIG.largoPantorrilla;
+  const L1 = largos.largoMuslo;
+  const L2 = largos.largoPantorrilla;
 
   const gMuslo = svgEl('g', { transform: `translate(${x} ${y})` }, padre);
   // Muslo con sombreado 2 tonos
@@ -245,13 +392,13 @@ function construirPiernaArticulada(padre, { x, y, color, esDelantera, calzado = 
 /**
  * Construye un brazo articulado de 2 segmentos (brazoSup + antebrazo + codo continuo + mano).
  */
-function construirBrazoArticulado(padre, { x, y, colorManga, colorPiel, esDelantero }) {
+function construirBrazoArticulado(padre, { x, y, colorManga, colorPiel, esDelantero, detallado = false, largos = RIG }) {
   const anchoSup = 17;
   const anchoInf = 15.5;
   const rSup = anchoSup / 2;
   const rInf = anchoInf / 2;
-  const L1 = RIG.largoBrazo;
-  const L2 = RIG.largoAntebrazo;
+  const L1 = largos.largoBrazo;
+  const L2 = largos.largoAntebrazo;
 
   const gBrazoSup = svgEl('g', { transform: `translate(${x} ${y})` }, padre);
   svgEl(
@@ -303,13 +450,25 @@ function construirBrazoArticulado(padre, { x, y, colorManga, colorPiel, esDelant
   // Parche de continuidad en el codo
   svgEl('circle', { cx: 0, cy: 0, r: rInf - 1.6, fill: colorManga }, gAntebrazo);
 
+  if (detallado) {
+    // Puño de la manga: corta el tubo y da escala de ropa real
+    svgEl('rect', { x: -rInf - 0.8, y: L2 - 7, width: anchoInf + 1.6, height: 7, rx: 3, fill: oscurecerHex(colorManga, 0.8), stroke: C.tinta, 'stroke-width': 2.6 }, gAntebrazo);
+  }
+
   // Mano en la muñeca (0, L2)
   const gMano = svgEl('g', { transform: `translate(0 ${L2})` }, gAntebrazo);
-  svgEl(
-    'circle',
-    { cx: 0, cy: 0, r: 9.5, fill: colorPiel, stroke: C.tinta, 'stroke-width': 3 },
-    gMano
-  );
+  if (detallado) {
+    // Mano tipo mitón con pulgar hacia adelante (+X): se lee como mano también en primer plano
+    svgEl('path', { d: 'M -8 -1 C -10 6 -9 15 -3 18 C 3 20 9 16 9 9 C 10 3 8 -1 5 -2 Z', fill: colorPiel, stroke: C.tinta, 'stroke-width': 2.8, 'stroke-linejoin': 'round' }, gMano);
+    svgEl('path', { d: 'M 6 2 C 13 1 15 6 12 9 C 10 11 7 10 6 8', fill: colorPiel, stroke: C.tinta, 'stroke-width': 2.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, gMano);
+    svgEl('path', { d: 'M -6 8 C -5 13 -2 15 1 15', fill: 'none', stroke: '#14121F', 'stroke-width': 2, 'stroke-linecap': 'round', opacity: 0.18 }, gMano);
+  } else {
+    svgEl(
+      'circle',
+      { cx: 0, cy: 0, r: 9.5, fill: colorPiel, stroke: C.tinta, 'stroke-width': 3 },
+      gMano
+    );
+  }
 
   return { gBrazoSup, gAntebrazo, gMano, xBase: x, yBase: y };
 }
@@ -340,8 +499,19 @@ export function crearPersonajeCine(
     calzado = null,
     silla = true, // dibuja una silla cuando se sienta a una mesa (socketAsiento + socketSuperficie)
     expresionInicial = 'neutral',
+    // 'detallado' (cuello, orejas, pelo con mechones, camisa con cuello, manos con pulgar y trazo
+    // constante en primer plano) | 'clasico' (dibujo anterior, para reproducir proyectos viejos al píxel)
+    acabado = 'detallado',
+    // Rasgos (solo acabado detallado). Si no se indican, se eligen de forma determinista por `id`
+    // para que dos personajes de la misma escena no salgan clonados.
+    cara = null, // 'ovalada' | 'redonda' | 'cuadrada' | 'alargada'
+    nariz = null, // 'gancho' | 'boton' | 'recta' | 'ancha'
+    barba = null, // null | 'corta' | 'bigote' | 'completa'
   } = {}
 ) {
+  const detallado = acabado !== 'clasico';
+  // eslint-disable-next-line no-shadow -- a propósito: todo el rig de esta instancia usa su esqueleto
+  const RIG = detallado ? RIG_DETALLADO : RIG_CLASICO;
   const baseRol = (rol && ROLES_PERSONAJE_CINE[rol]) || ROLES_PERSONAJE_CINE.casual;
   const colCamisa = camisa ?? baseRol.camisa;
   const colCamisaTras = oscurecerHex(colCamisa, 0.86);
@@ -381,6 +551,8 @@ export function crearPersonajeCine(
     color: colPantalonTras,
     esDelantera: false,
     calzado,
+    detallado,
+    largos: RIG,
   });
 
   // 2. Brazo trasero (2 segmentos)
@@ -390,6 +562,8 @@ export function crearPersonajeCine(
     colorManga: colCamisaTras,
     colorPiel: colPielTras,
     esDelantero: false,
+    detallado,
+    largos: RIG,
   });
 
   // 3. Pierna delantera (2 segmentos)
@@ -399,42 +573,87 @@ export function crearPersonajeCine(
     color: colPantalon,
     esDelantera: true,
     calzado,
+    detallado,
+    largos: RIG,
   });
+
+  // 3b. Cadera (solo detallado): pieza de pantalón que une el torso con ambas piernas y tapa
+  // el arranque de los muslos (antes asomaba una ranura bajo la camisa).
+  if (detallado && !esTunica) {
+    const gCadera = svgEl('g', {}, cuerpo);
+    svgEl('path', { d: 'M -27 -112 L 29 -112 L 29 -98 C 29 -92 24 -87 17 -87 L -15 -87 C -22 -87 -27 -92 -27 -98 Z', fill: colPantalon, stroke: C.tinta, 'stroke-width': 3.5, 'stroke-linejoin': 'round' }, gCadera);
+    svgEl('path', { d: 'M -27 -104 C -22 -99 -18 -93 -15 -87 C -22 -87 -27 -92 -27 -98 Z', fill: '#14121F', opacity: 0.2 }, gCadera);
+    svgEl('path', { d: 'M 8 -95 L 8 -88', stroke: '#14121F', 'stroke-width': 2, 'stroke-linecap': 'round', opacity: 0.3 }, gCadera);
+  }
 
   // 4. Torso con sombreado 2 tonos, solapa/cuello y rim light
   const torso = svgEl('g', { transform: `translate(0 ${RIG.torsoY})` }, cuerpo);
-  svgEl('rect', { x: -28, y: 0, width: 56, height: 92, rx: 16, fill: colCamisa, stroke: C.tinta, 'stroke-width': 4 }, torso);
-  svgEl('path', { d: 'M -28 16 Q -12 20 -12 92 L -14 92 Q -28 92 -28 76 Z', fill: '#14121F', opacity: 0.16 }, torso);
-  svgEl('path', { d: 'M 20 8 Q 25 28 24 74', fill: 'none', stroke: '#FFF8E0', 'stroke-width': 3, 'stroke-linecap': 'round', opacity: 0.55 }, torso);
-  svgEl('path', { d: 'M -12 2 L 0 15 L 12 2', fill: 'none', stroke: '#FFF8EC', 'stroke-width': 3.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: 0.72 }, torso);
+  if (detallado) {
+    // Cuello (piel) detrás del torso: une cabeza y cuerpo, con sombra bajo la barbilla
+    // Cuello (piel) adelantado en 3/4; se ve entre la barbilla y la camisa
+    svgEl('path', { d: 'M -10 -24 L 10 -24 L 11 8 L -10 8 Z', fill: colPiel, stroke: C.tinta, 'stroke-width': 3, 'stroke-linejoin': 'round' }, torso);
+    svgEl('path', { d: 'M -10 -16 Q 0 -8 10 -16 L 11 -5 Q 0 1 -10 -5 Z', fill: '#3A1E1A', opacity: 0.22 }, torso);
+    // Camisa en 3/4: pecho al frente (+X), espalda recta, costado en sombra y cintura más estrecha
+    svgEl('path', { d: 'M -29 16 C -30 5 -22 0 -10 -1 L 14 -1 C 26 0 32 6 32 17 C 33 35 31 54 29 69 C 28 76 24 80 18 80 L -20 80 C -26 80 -28 76 -28 69 C -29 52 -29 34 -29 16 Z', fill: colCamisa, stroke: C.tinta, 'stroke-width': 4, 'stroke-linejoin': 'round' }, torso);
+    svgEl('path', { d: 'M -29 16 C -29 34 -29 52 -28 69 C -28 76 -26 80 -20 80 L -12 80 C -14 61 -14 35 -10 4 C -20 3 -27 7 -29 16 Z', fill: '#14121F', opacity: 0.16 }, torso);
+    svgEl('path', { d: 'M 27 11 Q 32 28 29 64', fill: 'none', stroke: '#FFF8E0', 'stroke-width': 3, 'stroke-linecap': 'round', opacity: 0.5 }, torso);
+    // Cuello de camisa y tapeta centrados en el plano frontal (x = +8), no en el eje del cuerpo
+    const colCuelloCamisa = oscurecerHex(colCamisa, 1.18);
+    svgEl('path', { d: 'M -5 -1 L 8 12 L 4 18 L -9 5 Z', fill: colCuelloCamisa, stroke: C.tinta, 'stroke-width': 2.6, 'stroke-linejoin': 'round' }, torso);
+    svgEl('path', { d: 'M 21 -1 L 8 12 L 12 18 L 25 5 Z', fill: colCuelloCamisa, stroke: C.tinta, 'stroke-width': 2.6, 'stroke-linejoin': 'round' }, torso);
+    if (!colCorbata) {
+      svgEl('line', { x1: 8, y1: 14, x2: 9, y2: 77, stroke: '#14121F', 'stroke-width': 2, opacity: 0.22 }, torso);
+      [28, 45, 62].forEach((by) => svgEl('circle', { cx: 8.5, cy: by, r: 2.2, fill: '#FFF8EC', stroke: C.tinta, 'stroke-width': 1.2 }, torso));
+    }
+    // Arrugas sutiles de tela en la cintura
+    svgEl('path', { d: 'M -10 70 Q -3 65 3 71 M 14 70 Q 20 65 25 69', fill: 'none', stroke: '#14121F', 'stroke-width': 2, 'stroke-linecap': 'round', opacity: 0.18 }, torso);
+  } else {
+    svgEl('rect', { x: -28, y: 0, width: 56, height: 92, rx: 16, fill: colCamisa, stroke: C.tinta, 'stroke-width': 4 }, torso);
+    svgEl('path', { d: 'M -28 16 Q -12 20 -12 92 L -14 92 Q -28 92 -28 76 Z', fill: '#14121F', opacity: 0.16 }, torso);
+    svgEl('path', { d: 'M 20 8 Q 25 28 24 74', fill: 'none', stroke: '#FFF8E0', 'stroke-width': 3, 'stroke-linecap': 'round', opacity: 0.55 }, torso);
+    svgEl('path', { d: 'M -12 2 L 0 15 L 12 2', fill: 'none', stroke: '#FFF8EC', 'stroke-width': 3.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: 0.72 }, torso);
+  }
   if (esTunica) {
     svgEl('path', { d: 'M -27 74 L -35 132 Q 0 142 35 132 L 27 74 Z', fill: colCamisa, stroke: C.tinta, 'stroke-width': 4, 'stroke-linejoin': 'round' }, torso);
     svgEl('path', { d: 'M -13 88 L -17 130 M 3 88 L 4 134 M 17 88 L 22 130', fill: 'none', stroke: '#14121F', 'stroke-width': 2.5, 'stroke-linecap': 'round', opacity: 0.28 }, torso);
     svgEl('rect', { x: -29, y: 70, width: 58, height: 12, rx: 4, fill: pantalon ?? '#8A5A34', stroke: C.tinta, 'stroke-width': 3 }, torso);
   }
   if (colCorbata) {
-    svgEl('polygon', { points: '-5,12 5,12 8,58 0,68 -8,58', fill: colCorbata, stroke: C.tinta, 'stroke-width': 2 }, torso);
+    svgEl('polygon', { points: detallado ? '-5,12 5,12 8,52 0,61 -8,52' : '-5,12 5,12 8,58 0,68 -8,58', fill: colCorbata, stroke: C.tinta, 'stroke-width': 2, ...(detallado ? { transform: 'translate(8 0)' } : {}) }, torso);
   }
 
   // 5. Cabeza expresiva con rim light, rubor, párpados, ojeras y ojos con brillo especular
   const cabeza = svgEl('g', { transform: `translate(0 ${RIG.cabezaY})`, 'data-vc-rostro': id }, cuerpo);
-  if (tipoCabello === 'largo') {
-    svgEl('rect', { x: -36, y: -10, width: 26, height: 54, rx: 12, fill: colPelo, stroke: C.tinta, 'stroke-width': 3.5 }, cabeza);
+  const rasgosCara = detallado ? resolverRasgosCara({ id, rol, cabello, tipoCabello, cara, nariz, barba }) : null;
+  if (detallado) {
+    dibujarCraneoDetallado(cabeza, { ...rasgosCara, colPiel, colPelo });
+  } else {
+    if (tipoCabello === 'largo') {
+      svgEl('rect', { x: -36, y: -10, width: 26, height: 54, rx: 12, fill: colPelo, stroke: C.tinta, 'stroke-width': 3.5 }, cabeza);
+    }
+    svgEl('circle', { cx: 0, cy: 0, r: 34, fill: colPiel, stroke: C.tinta, 'stroke-width': 4 }, cabeza);
+    svgEl('path', { d: 'M -30 -14 A 34 34 0 0 0 -10 32 A 28 30 0 0 1 -22 -14 Z', fill: '#3A1E1A', opacity: 0.14 }, cabeza);
   }
-  svgEl('circle', { cx: 0, cy: 0, r: 34, fill: colPiel, stroke: C.tinta, 'stroke-width': 4 }, cabeza);
-  svgEl('path', { d: 'M -30 -14 A 34 34 0 0 0 -10 32 A 28 30 0 0 1 -22 -14 Z', fill: '#3A1E1A', opacity: 0.14 }, cabeza);
   svgEl('path', { d: 'M 24 -20 A 30 30 0 0 1 26 16', fill: 'none', stroke: '#FFF5D6', 'stroke-width': 3, 'stroke-linecap': 'round', opacity: 0.65 }, cabeza);
-  svgEl('ellipse', { cx: -16, cy: 9, rx: 6.5, ry: 3.5, fill: '#E8736A', opacity: 0.34 }, cabeza);
-  svgEl('ellipse', { cx: 19, cy: 9, rx: 6.5, ry: 3.5, fill: '#E8736A', opacity: 0.34 }, cabeza);
+  // Rasgos de la cara. En el acabado detallado van en un plano girado 3/4 hacia +X (igual que el torso):
+  // la línea media de la cara se corre a la derecha y el ojo lejano se escorza (más estrecho).
+  const rostro = detallado ? svgEl('g', { transform: 'translate(6 0)' }, cabeza) : cabeza;
+  const ladoLejano = detallado ? svgEl('g', { transform: 'translate(15 -2) scale(0.74 1) translate(-15 2)' }, rostro) : cabeza;
+  svgEl('ellipse', { cx: -16, cy: 9, rx: 6.5, ry: 3.5, fill: '#E8736A', opacity: 0.34 }, rostro);
+  svgEl('ellipse', { cx: 19, cy: 9, rx: 6.5, ry: 3.5, fill: '#E8736A', opacity: 0.34 }, ladoLejano);
 
   // Cabello según estilo + brillo
-  if (tipoCabello === 'rizado') {
-    svgEl('circle', { cx: -20, cy: -24, r: 14, fill: colPelo, stroke: C.tinta, 'stroke-width': 3 }, cabeza);
-    svgEl('circle', { cx: 0, cy: -30, r: 16, fill: colPelo, stroke: C.tinta, 'stroke-width': 3 }, cabeza);
-    svgEl('circle', { cx: 20, cy: -24, r: 14, fill: colPelo, stroke: C.tinta, 'stroke-width': 3 }, cabeza);
+  if (detallado) {
+    dibujarPeloDetallado(cabeza, { ...rasgosCara, colPelo });
   } else {
-    svgEl('path', { d: 'M-34 -6 C-34 -36 34 -36 34 -6 C22 -18 -18 -18 -34 -6 Z', fill: colPelo, stroke: C.tinta, 'stroke-width': 3.5 }, cabeza);
-    svgEl('path', { d: 'M -14 -24 Q 4 -30 20 -20', fill: 'none', stroke: '#FFFFFF', 'stroke-width': 3, 'stroke-linecap': 'round', opacity: 0.25 }, cabeza);
+    if (tipoCabello === 'rizado') {
+      svgEl('circle', { cx: -20, cy: -24, r: 14, fill: colPelo, stroke: C.tinta, 'stroke-width': 3 }, cabeza);
+      svgEl('circle', { cx: 0, cy: -30, r: 16, fill: colPelo, stroke: C.tinta, 'stroke-width': 3 }, cabeza);
+      svgEl('circle', { cx: 20, cy: -24, r: 14, fill: colPelo, stroke: C.tinta, 'stroke-width': 3 }, cabeza);
+    } else {
+      svgEl('path', { d: 'M-34 -6 C-34 -36 34 -36 34 -6 C22 -18 -18 -18 -34 -6 Z', fill: colPelo, stroke: C.tinta, 'stroke-width': 3.5 }, cabeza);
+      svgEl('path', { d: 'M -14 -24 Q 4 -30 20 -20', fill: 'none', stroke: '#FFFFFF', 'stroke-width': 3, 'stroke-linecap': 'round', opacity: 0.25 }, cabeza);
+    }
   }
   if (usaGorra) {
     svgEl('path', { d: 'M -34 -12 C -34 -38 34 -38 34 -12 Z', fill: colCamisa, stroke: C.tinta, 'stroke-width': 3.5 }, cabeza);
@@ -442,40 +661,42 @@ export function crearPersonajeCine(
   }
 
   // Ojos con esclerótica + pupila + brillo blanco vivo
-  const escleraIzq = svgEl('ellipse', { cx: -10, cy: -2, rx: 6.8, ry: 7.4, fill: '#FFFFFF', stroke: C.tinta, 'stroke-width': 2 }, cabeza);
-  const escleraDer = svgEl('ellipse', { cx: 14, cy: -2, rx: 6.8, ry: 7.4, fill: '#FFFFFF', stroke: C.tinta, 'stroke-width': 2 }, cabeza);
-  const ojoIzq = svgEl('circle', { cx: -8.8, cy: -2, r: 4.0, fill: C.tinta }, cabeza);
-  const ojoDer = svgEl('circle', { cx: 15.2, cy: -2, r: 4.0, fill: C.tinta }, cabeza);
-  const brilloIzq = svgEl('circle', { cx: -7.2, cy: -4.2, r: 1.7, fill: '#FFFFFF' }, cabeza);
-  const brilloDer = svgEl('circle', { cx: 16.8, cy: -4.2, r: 1.7, fill: '#FFFFFF' }, cabeza);
+  const escleraIzq = svgEl('ellipse', { cx: -10, cy: -2, rx: 6.8, ry: 7.4, fill: '#FFFFFF', stroke: C.tinta, 'stroke-width': 2 }, rostro);
+  const escleraDer = svgEl('ellipse', { cx: 14, cy: -2, rx: 6.8, ry: 7.4, fill: '#FFFFFF', stroke: C.tinta, 'stroke-width': 2 }, ladoLejano);
+  const ojoIzq = svgEl('circle', { cx: -8.8, cy: -2, r: 4.0, fill: C.tinta }, rostro);
+  const ojoDer = svgEl('circle', { cx: 15.2, cy: -2, r: 4.0, fill: C.tinta }, ladoLejano);
+  const brilloIzq = svgEl('circle', { cx: -7.2, cy: -4.2, r: 1.7, fill: '#FFFFFF' }, rostro);
+  const brilloDer = svgEl('circle', { cx: 16.8, cy: -4.2, r: 1.7, fill: '#FFFFFF' }, ladoLejano);
 
   // Párpados y ojeras para expresiones avanzadas (alivio, cansado, pensativo)
-  const parpadoIzq = svgEl('path', { d: '', fill: colPiel, stroke: C.tinta, 'stroke-width': 2.4, 'stroke-linecap': 'round', opacity: 0 }, cabeza);
-  const parpadoDer = svgEl('path', { d: '', fill: colPiel, stroke: C.tinta, 'stroke-width': 2.4, 'stroke-linecap': 'round', opacity: 0 }, cabeza);
-  const ojeraIzq = svgEl('path', { d: 'M -15 6 Q -10 9.5 -4.5 6', fill: 'none', stroke: '#6E4A5C', 'stroke-width': 2.2, 'stroke-linecap': 'round', opacity: 0 }, cabeza);
-  const ojeraDer = svgEl('path', { d: 'M 8.5 6 Q 14 9.5 19.5 6', fill: 'none', stroke: '#6E4A5C', 'stroke-width': 2.2, 'stroke-linecap': 'round', opacity: 0 }, cabeza);
+  const parpadoIzq = svgEl('path', { d: '', fill: colPiel, stroke: C.tinta, 'stroke-width': 2.4, 'stroke-linecap': 'round', opacity: 0 }, rostro);
+  const parpadoDer = svgEl('path', { d: '', fill: colPiel, stroke: C.tinta, 'stroke-width': 2.4, 'stroke-linecap': 'round', opacity: 0 }, ladoLejano);
+  const ojeraIzq = svgEl('path', { d: 'M -15 6 Q -10 9.5 -4.5 6', fill: 'none', stroke: '#6E4A5C', 'stroke-width': 2.2, 'stroke-linecap': 'round', opacity: 0 }, rostro);
+  const ojeraDer = svgEl('path', { d: 'M 8.5 6 Q 14 9.5 19.5 6', fill: 'none', stroke: '#6E4A5C', 'stroke-width': 2.2, 'stroke-linecap': 'round', opacity: 0 }, ladoLejano);
 
   // Nariz sutil
-  svgEl('path', { d: 'M 4 1 Q 7 5 3 7', fill: 'none', stroke: C.tinta, 'stroke-width': 2.2, 'stroke-linecap': 'round', opacity: 0.65 }, cabeza);
-  const cejaIzq = svgEl('line', { x1: -18, y1: -13, x2: -3, y2: -13, stroke: C.tinta, 'stroke-width': 3.5, 'stroke-linecap': 'round' }, cabeza);
-  const cejaDer = svgEl('line', { x1: 7, y1: -13, x2: 22, y2: -13, stroke: C.tinta, 'stroke-width': 3.5, 'stroke-linecap': 'round' }, cabeza);
-  const boca = svgEl('path', { d: 'M-6 15 Q4 20 14 15', fill: 'none', stroke: C.tinta, 'stroke-width': 3.5, 'stroke-linecap': 'round' }, cabeza);
+  if (detallado) dibujarNarizDetallada(rostro, { tipo: rasgosCara.nariz, colPiel });
+  else svgEl('path', { d: 'M 4 1 Q 7 5 3 7', fill: 'none', stroke: C.tinta, 'stroke-width': 2.2, 'stroke-linecap': 'round', opacity: 0.65 }, cabeza);
+  const cejaIzq = svgEl('line', { x1: -18, y1: -13, x2: -3, y2: -13, stroke: C.tinta, 'stroke-width': 3.5, 'stroke-linecap': 'round' }, rostro);
+  const cejaDer = svgEl('line', { x1: 7, y1: -13, x2: 22, y2: -13, stroke: C.tinta, 'stroke-width': 3.5, 'stroke-linecap': 'round' }, ladoLejano);
+  const boca = svgEl('path', { d: 'M-6 15 Q4 20 14 15', fill: 'none', stroke: C.tinta, 'stroke-width': 3.5, 'stroke-linecap': 'round' }, rostro);
   // Interior de la boca al hablar: lengua visible para que la apertura no se lea como un bigote
-  const lengua = svgEl('ellipse', { cx: 4, cy: 24, rx: 5.5, ry: 3, fill: '#E27A78', opacity: 0 }, cabeza);
+  const lengua = svgEl('ellipse', { cx: 4, cy: 24, rx: 5.5, ry: 3, fill: '#E27A78', opacity: 0 }, rostro);
   /** Boca abierta de verdad (óvalo con lengua) según apertura 0..1. */
   function abrirBoca(q = 1) {
-    const alto = 5 + clamp(q, 0, 1) * 11;
-    const yA = 12;
+    const alto = detallado ? 4 + clamp(q, 0, 1) * 9 : 5 + clamp(q, 0, 1) * 11;
+    const yA = detallado ? 13 : 12;
     boca.setAttribute('d', `M -5 ${yA} Q 4 ${yA - 2.5} 13 ${yA} Q 15 ${(yA + alto * 0.75).toFixed(1)} 4 ${(yA + alto).toFixed(1)} Q -7 ${(yA + alto * 0.75).toFixed(1)} -5 ${yA} Z`);
     boca.setAttribute('fill', '#7C2530');
     boca.setAttribute('stroke-width', '2.6');
     lengua.setAttribute('cy', (yA + alto - 3.6).toFixed(1));
     lengua.setAttribute('opacity', q > 0.3 ? '1' : '0');
   }
+  if (detallado && rasgosCara.barba) dibujarBarbaDetallada(cabeza, { tipo: rasgosCara.barba, colPelo });
   if (usaLentes) {
-    svgEl('rect', { x: -18, y: -9, width: 15, height: 12, rx: 4, fill: 'rgba(255,255,255,0.22)', stroke: C.tinta, 'stroke-width': 2.2 }, cabeza);
-    svgEl('rect', { x: 6, y: -9, width: 15, height: 12, rx: 4, fill: 'rgba(255,255,255,0.22)', stroke: C.tinta, 'stroke-width': 2.2 }, cabeza);
-    svgEl('line', { x1: -3, y1: -3, x2: 6, y2: -3, stroke: C.tinta, 'stroke-width': 2.2 }, cabeza);
+    svgEl('rect', { x: -18, y: -9, width: 15, height: 12, rx: 4, fill: 'rgba(255,255,255,0.22)', stroke: C.tinta, 'stroke-width': 2.2 }, rostro);
+    svgEl('rect', { x: 6, y: -9, width: 15, height: 12, rx: 4, fill: 'rgba(255,255,255,0.22)', stroke: C.tinta, 'stroke-width': 2.2 }, ladoLejano);
+    svgEl('line', { x1: -3, y1: -3, x2: 6, y2: -3, stroke: C.tinta, 'stroke-width': 2.2 }, rostro);
   }
 
   // 6. Brazo delantero (2 segmentos)
@@ -485,6 +706,8 @@ export function crearPersonajeCine(
     colorManga: colCamisa,
     colorPiel: colPiel,
     esDelantero: true,
+    detallado,
+    largos: RIG,
   });
 
   // Estado cinemático determinista del rig (permite obtenerSocketsMano() exactos)
@@ -510,7 +733,21 @@ export function crearPersonajeCine(
     cabezaRot: 0,
   };
 
+  // Trazo constante en primer plano: a escala ≥ 2 el contorno ya no engorda con el personaje
+  // (a 5× pasaba de 4 px a 20 px y se veía tosco); queda en su grosor nominal en pantalla.
+  let trazoFijo = false;
+  if (detallado && !svg.querySelector('style[data-vc-trazo-fijo]')) {
+    const estilo = document.createElementNS('http://www.w3.org/2000/svg', 'style');
+    estilo.setAttribute('data-vc-trazo-fijo', '1');
+    estilo.textContent = '.vc-trazo-fijo * { vector-effect: non-scaling-stroke; }';
+    svg.insertBefore(estilo, svg.firstChild);
+  }
   function aplicarRaiz() {
+    const grande = detallado && Math.abs(estado.escala) >= 2;
+    if (grande !== trazoFijo) {
+      trazoFijo = grande;
+      raiz.classList.toggle('vc-trazo-fijo', grande);
+    }
     posicionarGrupo(raiz, {
       x: estado.x,
       y: estado.y,
@@ -624,8 +861,9 @@ export function crearPersonajeCine(
     piernaTras.gPie.setAttribute('transform', `translate(0 ${RIG.largoPantorrilla}) rotate(${pieTrasDeg.toFixed(2)})`);
 
     // Brazo delantero (codo flexiona hacia +X con signo negativo)
-    const bDel = clamp(brazoDelDeg, -165, 65);
-    const cDel = clamp(codoDelDeg, 0, 145);
+    // En 3/4 (detallado) el brazo cercano puede abrirse hacia el costado: en pantalla es «arriba y atrás».
+    const bDel = clamp(brazoDelDeg, -165, detallado ? 170 : 65);
+    const cDel = clamp(codoDelDeg, detallado ? -60 : 0, 145);
     brazoDel.gBrazoSup.setAttribute('transform', `translate(${RIG.hombroDelX} ${RIG.hombroDelY}) rotate(${bDel.toFixed(2)})`);
     brazoDel.gAntebrazo.setAttribute('transform', `translate(0 ${RIG.largoBrazo}) rotate(${(-cDel).toFixed(2)})`);
 
@@ -636,7 +874,14 @@ export function crearPersonajeCine(
     brazoTras.gAntebrazo.setAttribute('transform', `translate(0 ${RIG.largoBrazo}) rotate(${(-cTras).toFixed(2)})`);
 
     // Cabeza
-    cabeza.setAttribute('transform', `translate(${cabezaX.toFixed(2)} ${cabezaY.toFixed(2)}) rotate(${cabezaRot.toFixed(2)})`);
+    // Detallado: la cabeza gira sobre la base del cráneo (unión con el cuello, y local +24),
+    // así la barbilla nunca se despega del cuello; el giro se limita a ±16°.
+    if (detallado) {
+      const giro = clamp(cabezaRot, -16, 16);
+      cabeza.setAttribute('transform', `translate(${cabezaX.toFixed(2)} ${cabezaY.toFixed(2)}) rotate(${giro.toFixed(2)} 0 24)`);
+    } else {
+      cabeza.setAttribute('transform', `translate(${cabezaX.toFixed(2)} ${cabezaY.toFixed(2)}) rotate(${cabezaRot.toFixed(2)})`);
+    }
   }
 
   function reiniciarPoseBase() {
@@ -645,10 +890,11 @@ export function crearPersonajeCine(
     poseActual.cuerpoRot = 0;
     poseActual.cuerpoSx = 1;
     poseActual.cuerpoSy = 1;
-    poseActual.brazoDelDeg = -4;
-    poseActual.codoDelDeg = 12;
-    poseActual.brazoTrasDeg = 5;
-    poseActual.codoTrasDeg = 14;
+    // Detallado: brazos más largos; el cercano cuelga junto al muslo (no delante de la entrepierna)
+    poseActual.brazoDelDeg = detallado ? 7 : -4;
+    poseActual.codoDelDeg = detallado ? 8 : 12;
+    poseActual.brazoTrasDeg = detallado ? -2 : 5;
+    poseActual.codoTrasDeg = detallado ? 10 : 14;
     poseActual.musloDelDeg = -2;
     poseActual.rodillaDelDeg = 4;
     poseActual.musloTrasDeg = 3;
@@ -728,7 +974,7 @@ export function crearPersonajeCine(
       poseActual.pieTrasDeg = -(ikPTras.angSupDeg + ikPTras.flexDeg);
     } else {
       // Sentado sin socketAsiento externo: baja la cadera manteniendo los pies apoyados en (0, 0)
-      poseActual.cuerpoY = 38 + respiracion * 1.2;
+      poseActual.cuerpoY = (detallado ? -RIG.caderaDelY - RIG.largoPantorrilla - 10 : 38) + respiracion * 1.2;
       poseActual.musloDelDeg = -82;
       poseActual.rodillaDelDeg = 82;
       poseActual.pieDelDeg = 0;
@@ -870,7 +1116,8 @@ export function crearPersonajeCine(
       cejaIzq.setAttribute('y2', '-18');
       cejaDer.setAttribute('y1', '-18');
       cejaDer.setAttribute('y2', '-18');
-      boca.setAttribute('d', 'M-5 14 A9 11 0 1 0 13 14 A9 11 0 1 0 -5 14 Z');
+      // Detallado: óvalo más pequeño y bajo, siempre por debajo de la nariz (y ≥ 10)
+      boca.setAttribute('d', detallado ? 'M -1 18 A 6 7.5 0 1 0 11 18 A 6 7.5 0 1 0 -1 18 Z' : 'M-5 14 A9 11 0 1 0 13 14 A9 11 0 1 0 -5 14 Z');
       boca.setAttribute('fill', '#2B1B1B');
     } else if (tipo === 'incomodo') {
       cejaIzq.setAttribute('y1', '-10');
@@ -1168,10 +1415,19 @@ export function crearPersonajeCine(
       poseActual.cuerpoY = -salto;
       poseActual.cuerpoSx = sx;
       poseActual.cuerpoSy = sy;
-      poseActual.brazoDelDeg = -124 + ondaBrazos;
-      poseActual.codoDelDeg = 22 + Math.abs(Math.sin(t * 10)) * 12;
-      poseActual.brazoTrasDeg = 60 - ondaBrazos * 0.5;
-      poseActual.codoTrasDeg = 26;
+      if (detallado) {
+        // En 3/4 los brazos (66 de largo) no pasan sobre la cabeza: V de celebración, el cercano
+        // sube por detrás de la cabeza y el lejano por delante, con el puño fuera de la cara.
+        poseActual.brazoDelDeg = 160 - ondaBrazos * 0.6;
+        poseActual.codoDelDeg = 14 + Math.abs(Math.sin(t * 10)) * 8; // dobla hacia atrás, lejos de la cara
+        poseActual.brazoTrasDeg = -132 + ondaBrazos * 0.6;
+        poseActual.codoTrasDeg = 18;
+      } else {
+        poseActual.brazoDelDeg = -124 + ondaBrazos;
+        poseActual.codoDelDeg = 22 + Math.abs(Math.sin(t * 10)) * 12;
+        poseActual.brazoTrasDeg = 60 - ondaBrazos * 0.5;
+        poseActual.codoTrasDeg = 26;
+      }
       poseActual.musloDelDeg = -14 * Math.sin(p * Math.PI);
       poseActual.rodillaDelDeg = 28 * Math.sin(p * Math.PI);
       poseActual.musloTrasDeg = 10 * Math.sin(p * Math.PI);

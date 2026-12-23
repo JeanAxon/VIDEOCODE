@@ -353,12 +353,53 @@ function acoplarMesaOpcional(
 }
 
 /** 1. Calle urbana en perspectiva con skyline, nubes, farolas y vereda. */
+/**
+ * Detalle de piso en perspectiva (baldosas, tablas o asfalto): líneas de fuga hacia el centro, juntas
+ * que se separan al acercarse a cámara y sombra hacia el borde inferior. Evita el tercio inferior plano.
+ */
+function texturaPiso(padre, { y0, borde, tipo = 'baldosas', uid = 'piso' }) {
+  const g = svgEl('g', { 'data-vc-piso': tipo }, padre);
+  const vpY = y0 - 520;
+  const k = (1280 - vpY) / (y0 - vpY);
+  const sep = tipo === 'tablas' ? 54 : tipo === 'asfalto' ? 150 : 82;
+  const opF = tipo === 'asfalto' ? 0.1 : 0.17;
+  for (let i = -10; i <= 10; i += 1) {
+    const x0 = 360 + i * sep;
+    svgEl('line', { x1: x0, y1: y0, x2: 360 + (x0 - 360) * k, y2: 1280, stroke: borde, 'stroke-width': 2, opacity: opF }, g);
+  }
+  if (tipo !== 'asfalto') {
+    let y = y0 + 10;
+    let paso = 16;
+    while (y < 1280) {
+      svgEl('line', { x1: 0, y1: y, x2: 720, y2: y, stroke: borde, 'stroke-width': 2, opacity: 0.15 }, g);
+      paso *= 1.38;
+      y += paso;
+    }
+  } else {
+    // Asfalto: grietas y parches sueltos, deterministas
+    for (let i = 0; i < 7; i += 1) {
+      const x = 40 + hash01(i * 13 + 5) * 640;
+      const y = y0 + 40 + hash01(i * 29 + 3) * (1260 - y0 - 60);
+      const l = 30 + hash01(i * 7 + 1) * 50;
+      svgEl('path', { d: `M ${x} ${y} l ${l * 0.5} ${l * 0.12} l ${l * 0.3} -${l * 0.1} l ${l * 0.4} ${l * 0.16}`, fill: 'none', stroke: borde, 'stroke-width': 2, 'stroke-linecap': 'round', opacity: 0.18 }, g);
+    }
+  }
+  // Oclusión: el piso se oscurece hacia cámara (da profundidad y peso al tercio inferior)
+  const defs = padre.ownerSVGElement?.querySelector('defs') || svgEl('defs', {}, padre.ownerSVGElement || padre);
+  const idGrad = `${uid}-oclusion`;
+  const grad = svgEl('linearGradient', { id: idGrad, x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+  svgEl('stop', { offset: '0', 'stop-color': '#14121F', 'stop-opacity': 0 }, grad);
+  svgEl('stop', { offset: '1', 'stop-color': '#14121F', 'stop-opacity': 0.24 }, grad);
+  svgEl('rect', { x: 0, y: y0, width: 720, height: 1280 - y0, fill: `url(#${idGrad})` }, g);
+  return g;
+}
+
 export function crearEscenarioCalleCiudad(
   capas,
-  { paleta = null, emocion = null, hora = 'dia', semilla = 1, rotulo = '', conMesa = false, mesaOpciones = {} } = {}
+  { paleta = null, emocion = null, hora = 'dia', semilla = 1, sufijoId = '', rotulo = '', conMesa = false, mesaOpciones = {} } = {}
 ) {
   const pal = resolverPaletaEscenario(paleta, emocion, hora);
-  const uid = `esc-calle-${Math.abs(Math.round(semilla * 31))}`;
+  const uid = `esc-calle-${Math.abs(Math.round(semilla * 31))}${sufijoId ? `-${sufijoId}` : ''}`;
   const svgF = asegurarSVG(capas?.fondo, `${uid}-f`);
   const svgM = asegurarSVG(capas?.medio, `${uid}-m`);
   registrarAcabadosSVG(svgF, { prefijo: `${uid}-ac`, paleta: pal });
@@ -437,6 +478,12 @@ export function crearEscenarioCalleCiudad(
   const colAsfalto = generarTonosCel(pal.sombraTinte, { tinteSombra: '#0C101C', fuerzaSombra: 0.25 }).base;
   svgEl('rect', { x: 0, y: 748, width: 720, height: 130, fill: pal.superficieSombra, stroke: pal.borde, 'stroke-width': 4 }, gMedio);
   svgEl('rect', { x: 0, y: 866, width: 720, height: 420, fill: colAsfalto }, gMedio);
+  texturaPiso(gMedio, { y0: 866, borde: pal.borde, tipo: 'asfalto', uid });
+  // Baldosas de la vereda y bordillo con luz
+  for (let x = 0; x <= 720; x += 72) {
+    svgEl('line', { x1: x, y1: 752, x2: x - 18, y2: 862, stroke: pal.borde, 'stroke-width': 2, opacity: 0.22 }, gMedio);
+  }
+  svgEl('rect', { x: 0, y: 852, width: 720, height: 14, fill: pal.superficieLuz ?? pal.luzClave, stroke: pal.borde, 'stroke-width': 3, opacity: 0.9 }, gMedio);
   for (let i = 0; i < 4; i += 1) {
     svgEl('rect', { x: 75 + i * 165, y: 955, width: 96, height: 16, rx: 4, fill: pal.luzClave, opacity: 0.72 }, gMedio);
   }
@@ -476,10 +523,10 @@ export function crearEscenarioCalleCiudad(
 /** 2. Sala de casa cálida con ventana luminosa, sofá cel-shaded, cuadro y lámpara. */
 export function crearEscenarioSalaCasa(
   capas,
-  { paleta = null, emocion = 'cotidiano_calido', hora = 'dia', semilla = 2, conMesa = false, mesaOpciones = {} } = {}
+  { paleta = null, emocion = 'cotidiano_calido', hora = 'dia', semilla = 2, sufijoId = '', conMesa = false, mesaOpciones = {} } = {}
 ) {
   const pal = resolverPaletaEscenario(paleta, emocion, hora);
-  const uid = `esc-sala-${Math.abs(Math.round(semilla * 37))}`;
+  const uid = `esc-sala-${Math.abs(Math.round(semilla * 37))}${sufijoId ? `-${sufijoId}` : ''}`;
   const svgF = asegurarSVG(capas?.fondo, `${uid}-f`);
   const svgM = asegurarSVG(capas?.medio, `${uid}-m`);
 
@@ -563,10 +610,10 @@ export function crearEscenarioSalaCasa(
  */
 export function crearEscenarioOficinaEscritorio(
   capas,
-  { paleta = null, emocion = 'tecnico_preciso', hora = 'dia', semilla = 3, conMesa = true, mesaOpciones = {} } = {}
+  { paleta = null, emocion = 'tecnico_preciso', hora = 'dia', semilla = 3, sufijoId = '', conMesa = true, mesaOpciones = {} } = {}
 ) {
   const pal = resolverPaletaEscenario(paleta, emocion, hora);
-  const uid = `esc-ofi-${Math.abs(Math.round(semilla * 41))}`;
+  const uid = `esc-ofi-${Math.abs(Math.round(semilla * 41))}${sufijoId ? `-${sufijoId}` : ''}`;
   const svgF = asegurarSVG(capas?.fondo, `${uid}-f`);
   const svgM = asegurarSVG(capas?.medio, `${uid}-m`);
 
@@ -575,6 +622,7 @@ export function crearEscenarioOficinaEscritorio(
   // Zócalo y piso limpio de oficina (visible cuando conMesa === false)
   svgEl('rect', { x: 0, y: 824, width: 720, height: 18, fill: pal.superficieSombra, stroke: pal.borde, 'stroke-width': 2.5 }, gFondo);
   svgEl('rect', { x: 0, y: 842, width: 720, height: 438, fill: pal.superficieSombra }, gFondo);
+  texturaPiso(gFondo, { y0: 842, borde: pal.borde, tipo: 'baldosas', uid });
 
   // Ventanal con persianas
   svgEl('rect', { x: 64, y: 210, width: 592, height: 340, rx: 14, fill: pal.fondoAlto, stroke: pal.borde, 'stroke-width': 5 }, gFondo);
@@ -616,16 +664,17 @@ export function crearEscenarioOficinaEscritorio(
 /** 4. Pasillo de supermercado / tienda con estanterías llenas. */
 export function crearEscenarioTiendaSupermercado(
   capas,
-  { paleta = null, emocion = 'cotidiano_calido', semilla = 4, pasillo = 'PASILLO 04', conMesa = false, mesaOpciones = {} } = {}
+  { paleta = null, emocion = 'cotidiano_calido', semilla = 4, sufijoId = '', pasillo = 'PASILLO 04', conMesa = false, mesaOpciones = {} } = {}
 ) {
   const pal = resolverPaletaEscenario(paleta, emocion, 'dia');
-  const uid = `esc-tienda-${Math.abs(Math.round(semilla * 43))}`;
+  const uid = `esc-tienda-${Math.abs(Math.round(semilla * 43))}${sufijoId ? `-${sufijoId}` : ''}`;
   const svgF = asegurarSVG(capas?.fondo, `${uid}-f`);
   const svgM = asegurarSVG(capas?.medio, `${uid}-m`);
 
   const gFondo = crearGrupoPapel(svgF, `${uid}-base`, { x: 0, y: 0 });
   svgEl('rect', { x: 0, y: 0, width: 720, height: 800, fill: pal.fondo }, gFondo);
   svgEl('rect', { x: 0, y: 800, width: 720, height: 480, fill: pal.superficieSombra }, gFondo);
+  texturaPiso(gFondo, { y0: 800, borde: pal.borde, tipo: 'baldosas', uid });
 
   // Letrero colgante diegético
   svgEl('line', { x1: 270, y1: 0, x2: 270, y2: 210, stroke: pal.borde, 'stroke-width': 4 }, gFondo);
@@ -676,10 +725,10 @@ export function crearEscenarioTiendaSupermercado(
 /** 5. Hospital / clínica con señalética y monitor ECG animado. */
 export function crearEscenarioHospitalClinica(
   capas,
-  { paleta = null, emocion = 'tecnico_preciso', semilla = 5, sala = 'SALA 02', conMesa = false, mesaOpciones = {} } = {}
+  { paleta = null, emocion = 'tecnico_preciso', semilla = 5, sufijoId = '', sala = 'SALA 02', conMesa = false, mesaOpciones = {} } = {}
 ) {
   const pal = resolverPaletaEscenario(paleta, emocion, 'dia');
-  const uid = `esc-hosp-${Math.abs(Math.round(semilla * 47))}`;
+  const uid = `esc-hosp-${Math.abs(Math.round(semilla * 47))}${sufijoId ? `-${sufijoId}` : ''}`;
   const svgF = asegurarSVG(capas?.fondo, `${uid}-f`);
   const svgM = asegurarSVG(capas?.medio, `${uid}-m`);
 
@@ -687,6 +736,7 @@ export function crearEscenarioHospitalClinica(
   svgEl('rect', { x: 0, y: 0, width: 720, height: 790, fill: pal.fondo }, gFondo);
   svgEl('rect', { x: 0, y: 600, width: 720, height: 24, fill: pal.acentoSecundario, opacity: 0.45 }, gFondo);
   svgEl('rect', { x: 0, y: 790, width: 720, height: 490, fill: pal.superficieSombra }, gFondo);
+  texturaPiso(gFondo, { y0: 790, borde: pal.borde, tipo: 'baldosas', uid });
 
   const opArq = pal.esOscuro ? 0.42 : 0.72;
   svgEl('rect', { x: 84, y: 290, width: 250, height: 500, rx: 10, fill: pal.superficie, stroke: pal.borde, 'stroke-width': 3.5, 'stroke-opacity': opArq }, gFondo);
@@ -745,10 +795,10 @@ export function crearEscenarioHospitalClinica(
 /** 6. Carretera con colinas en 2 planos de parallax y líneas de movimiento. */
 export function crearEscenarioCarreteraAuto(
   capas,
-  { paleta = null, emocion = null, hora = 'tarde', velocidad = 1.0, semilla = 6, conMesa = false, mesaOpciones = {} } = {}
+  { paleta = null, emocion = null, hora = 'tarde', velocidad = 1.0, semilla = 6, sufijoId = '', conMesa = false, mesaOpciones = {} } = {}
 ) {
   const pal = resolverPaletaEscenario(paleta, emocion, hora);
-  const uid = `esc-carr-${Math.abs(Math.round(semilla * 53))}`;
+  const uid = `esc-carr-${Math.abs(Math.round(semilla * 53))}${sufijoId ? `-${sufijoId}` : ''}`;
   const svgF = asegurarSVG(capas?.fondo, `${uid}-f`);
   const svgM = asegurarSVG(capas?.medio, `${uid}-m`);
 
