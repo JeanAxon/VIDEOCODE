@@ -1,13 +1,33 @@
 # VIDEOCODE
 
-Estudio determinista para producir shorts verticales (9:16) de principio a fin:
+**Crea videos verticales (9:16) de nivel estudio directamente desde código — sin editores pesados, sin cortes secos y con control total de cada palabra.**
 
-**investigación → dirección creativa (`storyboard.md`) → guion → voz clonada (Qwen3-TTS) + música/SFX → plano secuencia 2D (`laboratorio2d`) o 3D → jueces automáticos → render (Google Colab T4 o GPU local) → MP4.**
-
-Motor, librería y scripts corren con **0 tokens** y son 100 % deterministas. Puedes ejecutar voz y render en la nube con **Google Colab (GPU Tesla T4)** o directamente en tu **gráfica local detectada automáticamente**.
+VIDEOCODE convierte una idea y un guion en un short listo para publicar: clona tu voz narradora, sincroniza animaciones palabra por palabra en plano secuencia, verifica calidad con jueces automáticos y renderiza el MP4 final en **Google Colab (GPU Tesla T4)** o en tu **gráfica local detectada automáticamente**.
 
 ![Ejemplo de plano secuencia generado con VIDEOCODE Laboratorio 2D](docs/img/ejemplo_laboratorio2d.jpg)
 *Frames reales de `proyectos/_pruebas/demo_pago_minimo/` (Laboratorio 2D `escenas/2` · `auditar:estetica`: **90.9/100** · `juez:direccion`: **APROBADO, 15/15**).*
+
+---
+
+## Flujo de trabajo
+
+```mermaid
+flowchart LR
+    A["1. Idea y guion<br/>investigacion.md + guion.json"] --> B["2. Voz y tiempos<br/>Qwen3-TTS + anclas por palabra"]
+    B --> C["3. Dirección creativa<br/>storyboard.md + escenas.json"]
+    C --> D["4. Motor visual<br/>Laboratorio 2D o 3D determinista"]
+    D --> E["5. Jueces automáticos<br/>ritmo · visual · dirección · estética"]
+    E --> F["6. Render MP4<br/>Google Colab T4 o GPU local"]
+```
+
+## ¿Qué puede hacer VIDEOCODE?
+
+- **Plano secuencia 2D sin cortes (`Laboratorio 2D`):** describe actores y verbos atados a palabras del narrador; el motor resuelve encuadre, cámara anticipatoria, suelo en perspectiva y subtítulos con **0 tokens** en ejecución.
+- **Escenas reales que la gente reconoce:** apps bancarias con botones y dedo animado, estados de cuenta que se subrayan, chats familiares, billetes que viajan, calendarios, gráficas y soporte 3D procedural (`Three.js` / `estudio3d`).
+- **Voz clonada + mezcla automática:** síntesis incremental con **Qwen3-TTS**, detección exacta de tiempos por palabra (`faster-whisper`), música de fondo con *ducking* y masterización de volumen (LUFS).
+- **Control de calidad con jueces automáticos:** antes de publicar valida ritmo (`ritmo`), legibilidad ≥ 28 px (`auditar:visual`), cumplimiento del storyboard y velocidad de cámara (`juez:direccion`), claridad sin subtítulos (`juez:sin-audio`) y puntaje estético calibrado (`auditar:estetica`).
+- **GPU flexible (nube o local):** corre voz y render en la **GPU Tesla T4 de Google Colab** (`0 %` uso de tu PC) o deja que VIDEOCODE detecte y use tu **gráfica local automáticamente**.
+- **Pensado para trabajar con agentes IA:** flujo modular por estaciones (`AGENTS.md`, `.agents/skills/`), respaldos con `snapshots` y regresión visual en `pre-commit`.
 
 ---
 
