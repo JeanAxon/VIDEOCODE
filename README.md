@@ -6,6 +6,53 @@ Estudio determinista para producir shorts verticales (9:16) de principio a fin:
 
 Motor, librería y scripts corren con **0 tokens** y son 100 % deterministas. Puedes ejecutar voz y render en la nube con **Google Colab (GPU Tesla T4)** o directamente en tu **gráfica local detectada automáticamente**.
 
+![Ejemplo de plano secuencia generado con VIDEOCODE Laboratorio 2D](docs/img/ejemplo_laboratorio2d.jpg)
+*Frames reales de `proyectos/_pruebas/demo_pago_minimo/` (Laboratorio 2D `escenas/2` · `auditar:estetica`: **90.9/100** · `juez:direccion`: **APROBADO, 15/15**).*
+
+---
+
+## Qué hace el motor (ejemplos reales)
+
+En vez de escribir coordenadas o editar timelines a mano, describes **actores** y **acciones atadas a las palabras que dice el narrador** en `escenas.json` (`escenas/2`). El director resuelve encuadre, cámara anticipatoria sin cortes, ritmo, suelo en perspectiva y subtítulos:
+
+```json
+{
+  "version": "escenas/2",
+  "motor": "laboratorio2d",
+  "fondo": "rejilla",
+  "actores": {
+    "app":    { "tipo": "pantalla", "app": "Mi tarjeta", "acento": "azul", "filas": [ ... ] },
+    "estado": { "tipo": "documento", "titulo": "Estado de cuenta", "filas": [ ... ] },
+    "banco":  { "tipo": "objeto", "objeto": "banco", "acento": "naranja" }
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "acciones": [
+        { "en": "Pagar",  "hacer": "aparecer", "actor": "app" },
+        { "en": "siente", "hacer": "tocar",    "actor": "app", "fila": "minimo" },
+        { "en": "durar",  "hacer": "cambiar",  "actor": "app", "fila": "fecha", "valor": 2048 }
+      ]
+    }
+  ]
+}
+```
+
+### Verificación visual automática (sin subtítulos y styleframes)
+
+Antes de publicar, los jueces capturan y evalúan el video completo para confirmar que **se entiende incluso sin audio** (`npm run juez:sin-audio`), que los rótulos se leen (`≥ 28 px`), que la cámara acompaña cada palabra (`npm run juez:direccion`) y que la estética supera el umbral calibrado (`npm run auditar:estetica`):
+
+![Hoja ciega sin subtítulos de demo_pago_minimo](docs/img/ejemplo_juez_sin_audio.jpg)
+*Salida real de `npm run juez:sin-audio`: 15 frases capturadas sin subtítulos para validar claridad visual.*
+
+<details>
+<summary>Ver también: galería de personajes y planos maestros 2D</summary>
+
+![Planos maestros y personajes 2D](docs/img/ejemplo_personajes_2d.jpg)
+*Styleframes de `proyectos/_pruebas/fabrica_planos/` (personajes y planos maestros 2D).*
+
+</details>
+
 ---
 
 ## 1. Requisitos
