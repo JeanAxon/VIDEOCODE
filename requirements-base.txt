@@ -1,0 +1,9 @@
+# === VIDEOCODE - dependencias Python ligeras (modo Google Colab) ===
+# No incluye PyTorch ni modelos locales de voz (Qwen3-TTS / faster-whisper / Demucs).
+# Para sintesis de voz local, instala requirements.txt.
+
+soundfile==0.14.0
+numpy==2.4.4
+scipy==1.17.1
+Pillow==12.3.0
+yt-dlp==2026.12.12

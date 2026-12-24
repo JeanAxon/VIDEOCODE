@@ -106,7 +106,7 @@ bash scripts/lanzadores/instalar_dependencias.sh
 bash scripts/lanzadores/iniciar_videocode.sh          # abre http://127.0.0.1:3456/panel
 ```
 
-Instala `node_modules`, Chromium de Playwright con dependencias del sistema y `.venv_qwen3` (detecta `nvidia-smi` automáticamente para instalar PyTorch con CUDA; si no hay NVIDIA, instala CPU).
+Instala `node_modules`, Chromium de Playwright con dependencias del sistema y `.venv_qwen3`. Al iniciar **pregunta si quieres instalar/descargar el motor local de voz** (PyTorch + Qwen3-TTS + faster-whisper) o hacer la **instalación ligera para Google Colab** (recomendada por defecto, ahorra ~5–10 GB). También acepta flags no interactivos: `--solo-colab`, `--con-voz-local` y `--descargar-modelo-voz`.
 
 ### macOS
 
@@ -115,8 +115,10 @@ Instala `node_modules`, Chromium de Playwright con dependencias del sistema y `.
 npm install
 npx playwright-core install chromium
 python3.11 -m venv .venv_qwen3
-.venv_qwen3/bin/pip install torch==2.6.0 torchaudio==2.6.0
-.venv_qwen3/bin/pip install -r requirements.txt
+# Opción ligera (Google Colab, recomendada):
+.venv_qwen3/bin/pip install -r requirements-base.txt
+# Opción 100 % local (con PyTorch + Qwen3-TTS en este equipo):
+# .venv_qwen3/bin/pip install torch==2.6.0 torchaudio==2.6.0 && .venv_qwen3/bin/pip install -r requirements.txt
 npm run interfaz                                      # abre http://127.0.0.1:3456/panel
 ```
 
@@ -130,7 +132,7 @@ scripts\lanzadores\instalar_dependencias.bat
 iniciar_videocode.bat
 ```
 
-Detecta automáticamente tu GPU NVIDIA para CUDA 12.4 (o cae a CPU si no hay NVIDIA).
+Pregunta si prefieres la instalación ligera para Google Colab o instalar el motor/modelo local de voz (detecta NVIDIA para CUDA 12.4 o cae a CPU). También acepta `--solo-colab`, `--con-voz-local` y `--descargar-modelo-voz`.
 
 ---
 
