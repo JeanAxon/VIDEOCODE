@@ -392,6 +392,7 @@ function recogerTextos({ normalMin, grandeMin } = {}) {
       fontWeight: fw || null,
       textoGrande: grande,
       minimo,
+      ambiente: Boolean(el.closest('[data-vc-ambiente]')),
     });
   }
   return { elementos, avisos };
@@ -566,6 +567,8 @@ async function main() {
   const avisos = [];
   let muestrasAnalizadas = 0;
   let halosAprobadosMuestras = 0;
+  let decoradoMuestras = 0;
+  const decoradoIgnorado = new Set();
   let minimoRelacion = null;
   try {
     const pagina = await navegador.newPage({ viewport: { width: ANCHO, height: ALTO }, deviceScaleFactor: 1 });
@@ -602,6 +605,13 @@ async function main() {
         if (!png || !rec.elementos.length) continue;
         const raw = decodificarPng(png);
         for (const el of rec.elementos) {
+          // Letreros de decorado: mismo criterio que auditoria_visual.mjs. Se ocultan igual que el resto
+          // para que el fondo medido no cambie, pero no se evalúan.
+          if (el.ambiente) {
+            decoradoMuestras += 1;
+            decoradoIgnorado.add(`${id}|${el.elemento}|${el.contexto || el.texto}|${el.texto}`);
+            continue;
+          }
           const fondos = muestrearFondo(raw, el.rect);
           const ev = evaluarElemento(el, fondos);
           if (!ev) continue;
@@ -684,6 +694,8 @@ async function main() {
       avisosRevisionVisual: avisosUnicos.length,
       contrasteMinimo: minimoRelacion ? minimoRelacion.relacion : null,
       textosConHaloAprobadoMuestras: halosAprobadosMuestras,
+      textosDecoradoIgnorados: decoradoIgnorado.size,
+      textosDecoradoIgnoradosMuestras: decoradoMuestras,
       erroresPagina: erroresPagina.length,
     },
     motivos,
@@ -703,6 +715,10 @@ async function main() {
     console.log(
       `[contraste] ${args.proyecto}: ${r.aprobado ? 'OK' : 'FALLO'} · ${r.violacionesUnicas} violación(es) única(s) · ` +
         `${r.avisosRevisionVisual} aviso(s) de revisión visual · contraste mínimo ${r.contrasteMinimo ?? 'n/d'}:1`
+    );
+    console.log(
+      `[contraste] Decorado (data-vc-ambiente): ${r.textosDecoradoIgnorados} texto(s) ignorado(s) ` +
+        `en ${r.textosDecoradoIgnoradosMuestras} medición(es)`
     );
     if (informe.archivoInforme) console.log(`[contraste] Informe: ${informe.archivoInforme}`);
     for (const m of motivos.slice(0, 12)) console.log(`  - ${m}`);

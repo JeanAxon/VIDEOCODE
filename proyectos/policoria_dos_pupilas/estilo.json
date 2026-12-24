@@ -1,0 +1,32 @@
+{
+  "recomendada": "macro",
+  "propuestas": [
+    {
+      "id": "macro",
+      "nombre": "Ojo gigante",
+      "estilo": "3d_procedural",
+      "combinacion": "3d_con_rotulos_2d",
+      "por_que": "Todo se cuenta desde el ojo, que llena la pantalla: aprieta de dolor, se abre, aparecen las dos pupilas y la luz las cierra",
+      "costo": "alto: cada escena se programa, aunque el mismo ojo sirve para casi todo el video",
+      "riesgo": "un ojo tan real puede incomodar a alguien, y el papá y el niño casi no se ven"
+    },
+    {
+      "id": "nino",
+      "nombre": "El niño en 3D",
+      "estilo": "estudio_3d",
+      "combinacion": "3d_con_rotulos_2d",
+      "por_que": "Tú eres quien lo lleva: lo ves en la camilla con dolor, entra la linterna del médico y te acercas hasta su ojo",
+      "costo": "el más alto: niño, papá, médico y lugares, con actuación",
+      "riesgo": "caras y manos; el ojo de dibujo muestra menos detalle del músculo"
+    },
+    {
+      "id": "maqueta",
+      "nombre": "Maqueta de museo",
+      "estilo": "3d_procedural",
+      "combinacion": "3d_con_rotulos_2d",
+      "por_que": "El riñón y el ojo son piezas de maqueta que se abren: se ve cada agujero con su propio anillo y cómo la luz cierra los dos",
+      "costo": "medio-alto: pocas piezas, pero cada una se programa",
+      "riesgo": "es la que mejor explica y la que menos emociona: no hay una persona"
+    }
+  ]
+}

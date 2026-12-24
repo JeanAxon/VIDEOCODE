@@ -1,0 +1,36 @@
+{
+ "version": "prueba_sin_voz",
+ "proyecto": "_pruebas/demo_personajes2d",
+ "fps": 30,
+ "duracionTotalSeg": 21.4,
+ "framesTotales": 642,
+ "beats": [
+  {
+   "id": "beat_01",
+   "texto": "El cajero te descontó cien dólares y la ranura no soltó un solo billete. Respira y no te muevas.",
+   "inicioSeg": 0,
+   "duracionSeg": 7.8333,
+   "finSeg": 7.8333,
+   "inicioFrame": 0,
+   "frames": 235
+  },
+  {
+   "id": "beat_02",
+   "texto": "Anota la hora exacta y llama al banco desde ahí mismo.",
+   "inicioSeg": 7.8333,
+   "duracionSeg": 4.6,
+   "finSeg": 12.4333,
+   "inicioFrame": 235,
+   "frames": 138
+  },
+  {
+   "id": "beat_03",
+   "texto": "Un ladrón puede estar mirando. Espera que te marches. Quédate con tu mamá, cuenta los billetes y guarda la foto.",
+   "inicioSeg": 12.4333,
+   "duracionSeg": 8.9667,
+   "finSeg": 21.4,
+   "inicioFrame": 373,
+   "frames": 269
+  }
+ ]
+}

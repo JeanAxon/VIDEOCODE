@@ -1,0 +1,134 @@
+{
+  "version": "reparto/1",
+  "agentes": {
+    "afa933a25c16c9cb9": {
+      "estaciones": [
+        "guion"
+      ]
+    },
+    "a7102b2ceb075feab": {
+      "estaciones": [
+        "audio"
+      ]
+    },
+    "a86ab3e18012699d6": {
+      "estaciones": [
+        "estilo"
+      ]
+    },
+    "ab71a065e7559a740": {
+      "estaciones": [
+        "direccion"
+      ]
+    },
+    "ad93d480e91903a7c": {
+      "estaciones": [
+        "guion",
+        "audio",
+        "escenas"
+      ]
+    },
+    "ad7f7bce1e6d2009a": {
+      "estaciones": [
+        "audio"
+      ]
+    },
+    "a48ab6427c1192653": {
+      "estaciones": [
+        "escenas"
+      ]
+    },
+    "a028145a50c9c4f4c": {
+      "estaciones": [
+        "direccion",
+        "escenas"
+      ]
+    },
+    "a03fa6db7c50dbc93": {
+      "estaciones": [
+        "escenas"
+      ]
+    },
+    "a07749c0d508659a0": {
+      "estaciones": [
+        "publicacion"
+      ]
+    }
+  },
+  "archivos": {
+    "borrador_guion.md": {
+      "autor": "afa933a25c16c9cb9",
+      "limpio": true,
+      "fecha": "2026-12-23T05:22:37.633Z",
+      "huella": "1d6e23f2605dd15edef56aa8"
+    },
+    "guion.json": {
+      "autor": "ad7f7bce1e6d2009a",
+      "limpio": true,
+      "fecha": "2026-12-23T11:51:22.021Z",
+      "huella": "47d9106451024503e27448d5"
+    },
+    "investigacion.md": {
+      "autor": "afa933a25c16c9cb9",
+      "limpio": true,
+      "fecha": "2026-12-23T05:22:37.632Z",
+      "huella": "bace7e2c7cef9096ba4be716"
+    },
+    "estilo.json": {
+      "autor": "a86ab3e18012699d6",
+      "limpio": true,
+      "fecha": "2026-12-23T05:32:30.623Z",
+      "huella": "5d75799f22505d7988c6ef0d"
+    },
+    "storyboard.md": {
+      "autor": "ab71a065e7559a740",
+      "limpio": true,
+      "fecha": "2026-12-23T09:47:09.057Z",
+      "huella": "10f7aba172f458a2dad129a8"
+    },
+    "direccion.md": {
+      "autor": "a028145a50c9c4f4c",
+      "limpio": true,
+      "fecha": "2026-12-23T18:46:01.495Z",
+      "huella": "3bc3de2f08d7d61087d6e022"
+    },
+    "publicacion.md": {
+      "autor": "a07749c0d508659a0",
+      "limpio": true,
+      "fecha": "2026-12-23T19:37:54.193Z",
+      "huella": "133547bfdbcb3140d499ae1c"
+    },
+    "escenas.json": {
+      "autor": "coordinador",
+      "limpio": false,
+      "fecha": "2026-12-23T20:18:26.892Z",
+      "huella": null
+    }
+  },
+  "acciones": {
+    "audio": {
+      "autor": "coordinador",
+      "limpio": false,
+      "fecha": "2026-12-24T12:14:26.715Z"
+    },
+    "estilo": {
+      "autor": "a86ab3e18012699d6",
+      "limpio": true,
+      "fecha": "2026-12-23T05:33:01.616Z"
+    },
+    "escenas": {
+      "autor": "a03fa6db7c50dbc93",
+      "limpio": true,
+      "fecha": "2026-12-23T18:23:00.681Z"
+    }
+  },
+  "permisos": [],
+  "estilo": {
+    "propuesta": "nino",
+    "nombre": "El niño en 3D",
+    "estilo": "estudio_3d",
+    "combinacion": "3d_con_rotulos_2d",
+    "via": "pregunta",
+    "fecha": "2026-12-23T05:34:49.643Z"
+  }
+}

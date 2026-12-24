@@ -1,0 +1,73 @@
+{
+  "nota": "Fuente única de estilos y combinaciones. reglas/CATALOGO_ESTILOS.md se genera de aquí con npm run mapa.",
+  "estilos": {
+    "laboratorio_2d": {
+      "nombre": "Laboratorio 2D",
+      "skill": "vc-laboratorio2d",
+      "arranque": "laboratorio2d",
+      "para": "dinero, trámites, datos, apps y papeles; explicar paso a paso en un plano continuo",
+      "evitar": "historias que dependen de la actuación de personas",
+      "costo": "bajo: se describe en escenas.json",
+      "riesgo": "bajo: es el flujo con más revisiones automáticas"
+    },
+    "estudio_3d": {
+      "nombre": "Estudio 3D",
+      "skill": "vc-estudio3d",
+      "arranque": "estudio3d",
+      "para": "historias con personas, emociones, lugares y vehículos, con acabado de animación",
+      "evitar": "videos hechos sobre todo de cifras, tablas o pantallas",
+      "costo": "alto: se programa cada escena",
+      "riesgo": "medio: hay que vigilar caras, apoyos y cámara"
+    },
+    "3d_procedural": {
+      "nombre": "3D procedural",
+      "skill": "video-3d-procedural-remotion",
+      "arranque": "procedural3d",
+      "para": "mecánica, reparaciones, cómo funciona un objeto por dentro, acciones físicas",
+      "evitar": "ideas abstractas o trámites",
+      "costo": "alto: se programa cada escena y casi cada objeto",
+      "riesgo": "alto: anatomía, manos y contacto con objetos"
+    }
+  },
+  "retirados": {
+    "Papel 2D": "usa Laboratorio 2D",
+    "Editorial 2D": "usa Laboratorio 2D"
+  },
+  "sin_estacion": {
+    "3D toon": "reglas/ESTILO.md",
+    "Fintech Vidrio Líquido": "motor/temas.js + libreria/estudioFintech.js",
+    "Pixel 3D": "libreria/pixel3d/"
+  },
+  "combinaciones": {
+    "3d_con_rotulos_2d": {
+      "nombre": "Escena 3D con textos y gráficos 2D encima",
+      "bases": ["estudio_3d", "3d_procedural"],
+      "estado": "permitida",
+      "como": "crearCapa2D (@libreria/capas2d.js) y el HUD sobre la escena; el 3D lleva el objeto o la persona, el 2D lleva los datos"
+    },
+    "acabado_prestado": {
+      "nombre": "Un estilo con la paleta, letra, ritmo o encuadres de otro",
+      "bases": ["laboratorio_2d", "estudio_3d", "3d_procedural"],
+      "estado": "permitida",
+      "como": "se toma el acabado, no las piezas ni las reglas del otro estilo"
+    },
+    "estudio_con_mecanica": {
+      "nombre": "Estudio 3D con un objeto mecánico detallado de 3D procedural",
+      "bases": ["estudio_3d"],
+      "estado": "por_probar",
+      "como": "comparten Three.js, pero no materiales ni luces: hay que igualarlos en la muestra"
+    },
+    "laboratorio_con_escenas_3d": {
+      "nombre": "Unas escenas en Laboratorio 2D y otras en 3D",
+      "bases": ["laboratorio_2d", "estudio_3d", "3d_procedural"],
+      "estado": "no_disponible",
+      "como": "Laboratorio 2D es un solo plano continuo declarado en escenas.json; falta construir la unión en el motor"
+    },
+    "laboratorio_con_personajes": {
+      "nombre": "Laboratorio 2D con los personajes articulados de vc-personajes",
+      "bases": ["laboratorio_2d"],
+      "estado": "permitida",
+      "como": "construirBeatsPersonajes (@libreria/personajes2d/escenas.js) con las tomas en utileria/planos.js; los personajes no se declaran en escenas.json. Leer libreria/personajes2d/GUIA.md"
+    }
+  }
+}

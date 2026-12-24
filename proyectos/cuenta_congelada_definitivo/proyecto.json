@@ -1,0 +1,44 @@
+{
+  "id": "cuenta_congelada_definitivo",
+  "titulo": "Tu hijo tiene tu tarjeta y tu clave, pero el banco no le entrega tu dinero: qué revisar hoy",
+  "descripcion": "Reel vertical para el titular de una cuenta: qué nombre revisar hoy, quién le avisa al banco y qué hacer si ponen trabas.",
+  "perfil": "stupy_doo",
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "estado": "en_guion",
+  "arquetipo": "documento",
+  "ideaCentral": "Revisa hoy si tu cuenta tiene escrito quién cobra si tú faltas: ese nombre puede ahorrarles meses de trámites a tus hijos o a tu pareja.",
+  "operacionMental": [
+    "separar cuándo se bloquea la cuenta de quién puede cobrarla",
+    "comparar al vecino que escribió un nombre con el que lo dejó vacío"
+  ],
+  "lecturaEnFrio": "Tu hijo va al cajero con tu tarjeta y tu clave cuando tú ya no estás. No recibe nada. Quizá nunca escribiste quién cobra si faltas y tu familia pasa meses en trámites.",
+  "lecturaEnFrioRevision": {
+    "revisor": "dueño del canal",
+    "metodo": "humano",
+    "aprobado": true,
+    "fecha": "2026-12-23"
+  },
+  "rubricaEngagement": {
+    "nivel": 2,
+    "disparadorComentarios": "Dilema de dos bandos en el beat 08: unos escriben a su pareja y otros a sus hijos por si la pareja se vuelve a casar.",
+    "razonCompartir": "Que tus hijos o tu pareja revisen contigo ese renglón y se ahorren meses de trámites.",
+    "revisor": "Agente vc-guion (autoevaluación, sin revisión humana)",
+    "fecha": "2026-12-23"
+  },
+  "descripcionPublicacion": {
+    "promesa": "Qué renglón de tu cuenta revisar hoy para que tus hijos o tu pareja no pasen meses en trámites, y qué hacer si el banco pone trabas.",
+    "avisoLegal": "Información general. Los requisitos, plazos y montos cambian según el país, el estado, el banco y el contrato; confirma con tu entidad o con el regulador de tu país.",
+    "detallesPorPais": [
+      "México: la ley pide designar beneficiarios y puedes cambiarlos cuando quieras. Quejas: la Unidad Especializada del banco, que responde por escrito en máximo 30 días hábiles, o la CONDUSEF. Tras seis años sin movimientos, los saldos pequeños pueden pasar a la beneficencia pública.",
+      "Estados Unidos: pide agregar un beneficiario POD (pagadero al fallecer). Quejas: CFPB. Los plazos por falta de actividad cambian por estado.",
+      "Perú: los herederos presentan testamento o declaratoria de herederos. La SBS informa en qué entidades había depósitos.",
+      "Colombia: el banco puede entregar ahorros a los herederos sin juicio hasta un tope que cambia cada año.",
+      "España: si había un solo titular, se necesita la autorización de todos los herederos."
+    ]
+  },
+  "comentarioFijado": "¿A quién pondrías tú, a tu pareja o a tus hijos? ¿Por qué?"
+}

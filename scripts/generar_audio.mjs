@@ -19,6 +19,7 @@ import {
   resolverRutasProyecto,
   rutaRelativaRepo as rutaRelativa,
 } from './nucleo_proyectos.mjs';
+import { normalizarEfecto, resolverEfecto } from './efectos_sonido.mjs';
 import { cargarLimitesDuros } from './limites_duros.mjs';
 import { resolverMotorVoz } from './proveedores_voz/registro.mjs';
 import {
@@ -945,11 +946,12 @@ function construirSfxTiempo(guion, beatsTiempo, duracionTotalSeg, carpetaProyect
   let indiceWhoosh = 0; // índice rotativo entre los 4 whoosh CC0
 
   const registrar = (sfx, beat) => {
-    const nombre = sfx?.nombre || sfx?.archivo;
-    if (!nombre) return;
+    const efecto = normalizarEfecto(sfx, { duracionSeg: beat ? beat.duracionSeg : duracionTotalSeg });
+    const nombre = efecto.nombre;
+    if (!nombre) { faltantes.push(JSON.stringify(sfx)); return; }
 
     let nombreFinal = String(nombre);
-    let ruta = resolverSfx(nombreFinal, carpetaProyecto, modoSfx);
+    let ruta = resolverSfx(nombreFinal, carpetaProyecto, modoSfx) || resolverEfecto(nombreFinal, carpetaProyecto);
 
     // Rotación de whoosh CC0: nunca el mismo dos veces seguidas
     if (modoSfx === 'cc0' && esWhoosh(nombreFinal)) {
@@ -967,23 +969,14 @@ function construirSfxTiempo(guion, beatsTiempo, duracionTotalSeg, carpetaProyect
       salida.warn(`[audio] SFX no encontrado: ${nombre}`);
       return;
     }
-    let enSeg;
-    if (sfx.enSeg !== undefined && sfx.enSeg !== null) {
-      enSeg = numero(sfx.enSeg, 0) + (beat ? beat.inicioSeg : 0);
-    } else if (sfx.enProgreso !== undefined && sfx.enProgreso !== null) {
-      const base = beat ? beat.inicioSeg : 0;
-      const lapso = beat ? beat.duracionSeg : duracionTotalSeg;
-      enSeg = base + numero(sfx.enProgreso, 0) * lapso;
-    } else {
-      enSeg = beat ? beat.inicioSeg : 0;
-    }
+    const enSeg = efecto.enSeg + (beat ? beat.inicioSeg : 0);
     resultado.push({
       nombre: nombreFinal,
       beatId: beat ? beat.id : null,
       ruta: rutaRelativa(ruta),
       rutaAbsoluta: ruta,
       enSeg: Math.min(duracionTotalSeg, Math.max(0, enSeg)),
-      volumenDb: numero(sfx.volumenDb, 0),
+      volumenDb: numero(efecto.volumenDb, 0),
     });
   };
 

@@ -1,0 +1,23 @@
+{
+  "recomendada": "partido",
+  "propuestas": [
+    {
+      "id": "partido",
+      "nombre": "Cuadro partido 2D",
+      "estilo": "laboratorio_2d",
+      "combinacion": "laboratorio_con_personajes",
+      "por_que": "Él en naranja, ella en verde azulado, y una línea que los separa y se mueve hacia quien va perdiendo. Sin sonido ya se entiende quién tomó, quién no y quién tiene las llaves",
+      "costo": "medio: personajes con ficha, cada toma se arma con piezas hechas",
+      "riesgo": "si la línea se usa en todas las tomas cansa: hay que alternarla con escenas completas"
+    },
+    {
+      "id": "estacionamiento",
+      "nombre": "Pareja en 3D de noche",
+      "estilo": "estudio_3d",
+      "combinacion": "3d_con_rotulos_2d",
+      "por_que": "Una sola noche junto al carro apagado, filmada como una escena de cine: la cámara pasa de la cara de él a las llaves y a la reacción de ella",
+      "costo": "alto: se programa cada escena, con dos adultos nuevos",
+      "riesgo": "manos con llaves y caras de adultos: exigen más vueltas de corrección"
+    }
+  ]
+}

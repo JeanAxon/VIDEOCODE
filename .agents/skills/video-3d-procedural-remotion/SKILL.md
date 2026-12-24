@@ -46,6 +46,17 @@ Flujo de trabajo profesional para producir videos 3D 100% procedurales en **form
 
 ## Flujo de trabajo obligatorio (con compuerta de validación de 4 ángulos)
 
+0. **Piezas antes que escenas (compuerta `npm run piezas`).** Declara en `proyectos/<id>/piezas.json` las 4 a 8 cosas que más tiempo están en pantalla (formato en la cabecera de `scripts/piezas.mjs`) y llévalas a buen nivel **antes** de animar:
+   - Lee antes la skill `vc-piezas3d`: es corta y trae pares de imágenes mal/bien de fallas reales.
+   - Mírala cerca, a tamaño completo y sin rótulos. Pregunta: *¿qué diría que es alguien que no conoce el guion?* Si duda, está mal.
+   - **Antes de modelar, reutiliza.** Busca la pieza en `reglas/API_LIBRERIA.md` y en los videos 3D aprobados. `proyectos/policoria_dos_pupilas/utileria/` tiene persona con ropa y gestos (`persona.js`), manos con agarres (`mano.js`), ojos (`ojo.js`), lugares y luces (`lugares.js`), objetos (`objetos_policoria.js`) y materiales y tubos (`malla.js`). Copia el archivo a la `utileria/` de tu proyecto con los que importa. Modela de cero solo lo que no exista.
+   - **Una pieza por vez:** `npm run piezas -- --proyecto=<id> --pieza=<pieza>`. Abre solo su par (o su imagen, sin referencia), nombra en una línea la diferencia **más grande** y corrige solo esa.
+   - **Máximo 3 vueltas por pieza.** Si no sale, no insistas ni añadas detalle: simplifica la forma, cambia el plano para que esa pieza no sea la protagonista, o detente y dile al dueño qué pieza falta.
+   - Cambia la **forma** antes que la textura. Añadir detalles (líneas, poros, grumos) sobre una forma mala la empeora.
+   - Trampas ya vistas: líneas paralelas repetidas = madera; óvalos sueltos = semillas; un cilindro encima = varilla, no cicatriz; esfera + cápsula = maniquí con juntas; mano sin dedos.
+   - Lo que toca se une: el hilo entra en la piel, la herida se hunde, el objeto da sombra donde apoya.
+   - Repite la compuerta si cambia el enfoque, la cámara o la escala: una pieza buena de lejos puede fallar de cerca.
+
 1. **Leer las 5 referencias según lo que construyas:**
    - `references/personaje-procedural.md`
    - `references/vehiculo-y-llanta.md`

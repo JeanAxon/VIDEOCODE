@@ -1,0 +1,122 @@
+{
+  "version": "escenas/2",
+  "motor": "laboratorio2d",
+  "fondo": "noche",
+  "subtitulos": "completos",
+  "portada": true,
+  "actores": {
+    "cajero": {
+      "tipo": "cajero",
+      "app": "CAJERO",
+      "acento": "azul",
+      "filas": [
+        {
+          "id": "retiro",
+          "tipo": "dato",
+          "etiqueta": "Tu retiro",
+          "valor": 100,
+          "prefijo": "$"
+        }
+      ]
+    },
+    "billete": {
+      "tipo": "puntos",
+      "figura": "billete",
+      "cantidad": 1,
+      "maximo": 1,
+      "forma": "fila",
+      "acento": "naranja",
+      "tamano": "gigante"
+    },
+    "sello": {
+      "tipo": "etiqueta",
+      "texto": "FALSO",
+      "acento": "naranja",
+      "tamano": "grande"
+    },
+    "banco": {
+      "tipo": "objeto",
+      "objeto": "banco",
+      "texto": "BANCO",
+      "acento": "azul",
+      "tamano": "grande"
+    },
+    "dinero": {
+      "tipo": "cifra",
+      "valor": 100,
+      "desde": 100,
+      "prefijo": "$",
+      "etiqueta": "tu dinero",
+      "acento": "ambar",
+      "tamano": "grande"
+    }
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "enfasis": [
+        "falso",
+        "reclamar",
+        "perder",
+        "dinero"
+      ],
+      "acciones": [
+        {
+          "en": "inicio",
+          "hacer": "aparecer",
+          "actor": "cajero"
+        },
+        {
+          "en": "acaba",
+          "hacer": "aparecer",
+          "actor": "billete",
+          "debajo_de": "cajero",
+          "pegado": true
+        },
+        {
+          "en": "billete",
+          "hacer": "aparecer",
+          "actor": "sello",
+          "debajo_de": "billete"
+        },
+        {
+          "en": "falso",
+          "hacer": "marcar",
+          "actor": "billete",
+          "cantidad": 1
+        },
+        {
+          "en": "Si",
+          "hacer": "aparecer",
+          "actor": "banco",
+          "debajo_de": "sello"
+        },
+        {
+          "en": "lo",
+          "hacer": "salir",
+          "actor": "sello"
+        },
+        {
+          "en": "entregas",
+          "hacer": "viajar",
+          "actor": "billete",
+          "cantidad": 1,
+          "a": "banco",
+          "dur": 1.7
+        },
+        {
+          "en": "puedes",
+          "hacer": "aparecer",
+          "actor": "dinero",
+          "debajo_de": "banco"
+        },
+        {
+          "en": "perder",
+          "hacer": "contar",
+          "actor": "dinero",
+          "valor": 0
+        }
+      ]
+    }
+  ]
+}

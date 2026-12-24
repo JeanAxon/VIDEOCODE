@@ -15,10 +15,22 @@ Construye escenas 3D estilizadas y cinematográficas usando `@libreria/estudio3d
 
 ## Flujo paso a paso
 
+0. **Piezas antes que escenas (compuerta `npm run piezas`).** Declara en `proyectos/<id>/piezas.json` las 4 a 8 cosas que más tiempo están en pantalla (formato en la cabecera de `scripts/piezas.mjs`) y llévalas a buen nivel **antes** de animar:
+   - Lee antes la skill `vc-piezas3d`: es corta y trae pares de imágenes mal/bien de fallas reales.
+   - Mírala cerca, a tamaño completo y sin rótulos. Pregunta: *¿qué diría que es alguien que no conoce el guion?* Si duda, está mal.
+   - **Antes de modelar, reutiliza.** Busca la pieza en `reglas/API_LIBRERIA.md` y en los videos 3D aprobados. `proyectos/policoria_dos_pupilas/utileria/` tiene persona con ropa y gestos (`persona.js`), manos con agarres (`mano.js`), ojos (`ojo.js`), lugares y luces (`lugares.js`), objetos (`objetos_policoria.js`) y materiales y tubos (`malla.js`). Copia el archivo a la `utileria/` de tu proyecto con los que importa. Modela de cero solo lo que no exista.
+   - **Una pieza por vez:** `npm run piezas -- --proyecto=<id> --pieza=<pieza>`. Abre solo su par (o su imagen, sin referencia), nombra en una línea la diferencia **más grande** y corrige solo esa.
+   - **Máximo 3 vueltas por pieza.** Si no sale, no insistas ni añadas detalle: simplifica la forma, cambia el plano para que esa pieza no sea la protagonista, o detente y dile al dueño qué pieza falta.
+   - Cambia la **forma** antes que la textura. Añadir detalles (líneas, poros, grumos) sobre una forma mala la empeora.
+   - Trampas ya vistas: líneas paralelas repetidas = madera; óvalos sueltos = semillas; un cilindro encima = varilla, no cicatriz; esfera + cápsula = maniquí con juntas; mano sin dedos.
+   - Lo que toca se une: el hilo entra en la piel, la herida se hunde, el objeto da sombra donde apoya.
+   - Repite la compuerta si cambia el enfoque, la cámara o la escala: una pieza buena de lejos puede fallar de cerca.
+
 1. **Guion visual previo:** planifica en `proyectos/<id>/guion_visual.md` los planos 3D por beat (`PG / PM / PP / OTS / Contrapicado / Holandés / Órbita`) y la continuidad entre beats.
 2. **Compuerta de Styleframes (obligatoria con el usuario):** muestra primero los frames iniciales de la tanda (`npm run ver:beats -- --proyecto=<id> --beats=A..B`) para validar iluminación, proporciones y composición antes de animar toda la secuencia.
-3. **Construir en tandas de ≤ 6 beats** usando `componerEscena3D` y `node scripts/contexto_beat.mjs <id> <beat>` para ediciones puntuales.
-4. **Validar visualmente y renderizar** pasando a `vc-render-qa`.
+3. **Marca las bocas y las letras de la escena** para que `npm run auditar:visual` detecte subtítulos encima: desde la cámara 3D, coloca un `<div data-vc-boca="<nombre>">` del tamaño real de los labios dentro del `data-vc-personaje`, y `data-vc-letras="<qué dice>"` sobre letras u optotipos. Revisa tu tanda con `npm run auditar:visual -- --proyecto=<id> --beats=A..B` (unos 5 s por segundo de video; máximo 2 beats por orden).
+4. **Construir en tandas de ≤ 5 beats** usando `componerEscena3D` y `node scripts/contexto_beat.mjs <id> <beat>` para ediciones puntuales.
+5. **Validar visualmente y renderizar** pasando a `vc-render-qa`.
 
 ## Reglas duras de calidad visual 3D
 

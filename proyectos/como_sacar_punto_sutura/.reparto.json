@@ -1,0 +1,82 @@
+{
+  "version": "reparto/1",
+  "agentes": {
+    "a9bb5f9bc3520324a": {
+      "estaciones": [
+        "escenas"
+      ]
+    },
+    "ae3c5c1582a5764eb": {
+      "estaciones": [
+        "estilo"
+      ]
+    }
+  },
+  "archivos": {
+    "guion.json": {
+      "autor": "a9bb5f9bc3520324a",
+      "limpio": true,
+      "fecha": "2026-12-23T10:43:03.886Z",
+      "huella": "ba91c5b386a22ce2bfb9552c"
+    },
+    "direccion.md": {
+      "autor": "a9bb5f9bc3520324a",
+      "limpio": true,
+      "fecha": "2026-12-23T10:43:03.887Z",
+      "huella": "f92999bf500067f8e0f98e4a"
+    },
+    "storyboard.md": {
+      "autor": "coordinador",
+      "limpio": false,
+      "fecha": "2026-12-23T20:08:28.420Z",
+      "huella": "0a1e9ec0f369262a3b1342ae"
+    },
+    "escenas.json": {
+      "autor": "coordinador",
+      "limpio": false,
+      "fecha": "2026-12-23T20:18:26.874Z",
+      "huella": null
+    },
+    "estilo.json": {
+      "autor": "ae3c5c1582a5764eb",
+      "limpio": true,
+      "fecha": "2026-12-24T04:56:28.187Z",
+      "huella": "2965d0f78eb4eefbb83e2590"
+    }
+  },
+  "acciones": {},
+  "permisos": [
+    {
+      "estacion": "guion",
+      "motivo": "Ejecutado en subagente independiente A en Antigravity (sin hook de Claude Code)",
+      "via": "terminal",
+      "fecha": "2026-12-23T11:33:13.887Z"
+    },
+    {
+      "estacion": "estilo",
+      "motivo": "Ejecutado en subagente independiente B0 en Antigravity (sin hook de Claude Code)",
+      "via": "terminal",
+      "fecha": "2026-12-23T11:33:16.226Z"
+    },
+    {
+      "estacion": "direccion",
+      "motivo": "Ejecutado en subagente independiente B en Antigravity (sin hook de Claude Code)",
+      "via": "terminal",
+      "fecha": "2026-12-23T11:33:18.002Z"
+    },
+    {
+      "estacion": "audio",
+      "motivo": "Ejecutado en subagente independiente C en Antigravity (sin hook de Claude Code)",
+      "via": "terminal",
+      "fecha": "2026-12-23T11:33:19.732Z"
+    }
+  ],
+  "estilo": {
+    "propuesta": "anatomico_3d",
+    "nombre": "3D anatómico con rótulos",
+    "estilo": "3d_procedural",
+    "combinacion": "3d_con_rotulos_2d",
+    "via": "terminal",
+    "fecha": "2026-12-23T11:33:06.477Z"
+  }
+}

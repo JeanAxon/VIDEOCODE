@@ -1,0 +1,10 @@
+{
+  "version": "escenas/2", "motor": "laboratorio2d", "fondo": "noche", "subtitulos": "completos",
+  "actores": { "suegra": { "tipo": "objeto", "objeto": "persona" }, "novio": { "tipo": "objeto", "objeto": "persona" }, "nietos": { "tipo": "objeto", "objeto": "persona" } },
+  "beats": [ { "id": "beat_01", "enfasis": ["bajito", "nietos", "iguales", "suegra", "novio"],
+    "acciones": [
+      { "en": "inicio", "hacer": "aparecer", "actor": "suegra" },
+      { "en": "nietos", "hacer": "aparecer", "actor": "nietos", "en_lugar_de": "suegra" },
+      { "en": "suegra", "hacer": "aparecer", "actor": "suegra", "en_lugar_de": "nietos" },
+      { "en": "novio", "hacer": "aparecer", "actor": "novio", "en_lugar_de": "suegra" } ] } ]
+}

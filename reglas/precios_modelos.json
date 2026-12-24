@@ -1,0 +1,9 @@
+{
+  "nota": "USD por millón de tokens, precio público de la API. Solo sirve para comparar videos entre sí: no es lo que cobra una suscripción. Actualízalo si cambia la tabla.",
+  "fuente": "https://platform.claude.com/docs/en/about-claude/pricing",
+  "consultado": "2026-12-23",
+  "modelos": {
+    "claude-opus-5-6": { "entrada": 4, "escritura5m": 5, "escritura1h": 8, "lectura": 0.2, "salida": 20 },
+    "claude-sonnet-5-6": { "entrada": 2, "escritura5m": 2.5, "escritura1h": 4, "lectura": 0.1, "salida": 10 }
+  }
+}

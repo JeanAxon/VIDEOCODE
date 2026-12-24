@@ -1,0 +1,14 @@
+{
+  "proyecto": "_pruebas/piloto_cine_banco",
+  "fps": 30,
+  "duracionTotalSeg": 4.4,
+  "beats": [
+    {
+      "id": "beat_01",
+      "inicioSeg": 0,
+      "finSeg": 4.4,
+      "duracionSeg": 4.4,
+      "texto": "Debes ir al banco a reclamar tu depósito, pelearte con la persona que no lo hizo."
+    }
+  ]
+}

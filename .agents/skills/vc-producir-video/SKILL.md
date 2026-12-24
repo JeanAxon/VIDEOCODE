@@ -13,28 +13,92 @@ VIDEOCODE es una fábrica determinista (`motor/`, `libreria/`, `scripts/`) opera
 |---|---|---|---|---|
 | 0 | **Investigación** *(recomendada si hay leyes, finanzas, ciencia o cifras)* | `vc-investigar` | Tema o premisa | `proyectos/<id>/investigacion.md` (hechos verificados + alcance + URLs) |
 | 1 | **Guion** | `vc-guion` (+ `voz-canal`) | Tema + `investigacion.md` (si existe) | `proyectos/<id>/guion.json` con `pre:vuelo` en verde |
+| 1b | **Estilo** | `vc-estilo` | `guion.json` | El dueño elige entre muestras de su propio gancho |
 | 2 | **Audio** | `vc-audio` | `guion.json` | `salida/<id>/audio_tiempos.json` + `qa_guion_audio.json` en verde (`estado_general === "aprobado"`) |
-| 3 | **Visual** *(primero `vc-direccion`, luego elige 1 sola)* | `vc-laboratorio2d` (2D editorial oscuro, por defecto) · `vc-estudio3d` (Estudio 3D) · `video-3d-procedural-remotion` (3D PBR+IK) | `guion.json` + `audio_tiempos.json` | **Styleframes aprobados por el usuario** → escenas/beats terminados |
+| 3 | **Visual** *(primero `vc-direccion`, luego la del estilo elegido)* | `vc-laboratorio2d` · `vc-estudio3d` · `video-3d-procedural-remotion`: solo la que eligió el dueño, nunca una por defecto | `guion.json` + `audio_tiempos.json` | **Styleframes aprobados por el usuario** → escenas/beats terminados |
 | 4 | **Render y QA** | `vc-render-qa` | Proyecto visual completo | `qa_resultados.json` sin fallos (alertas permitidas, siempre indicadas) + `mezcla_pro.wav` (escucha humana) + `salida/<id>/<id>.mp4` |
 | 5 | **Publicación** | `distribucion-multired` + `ffmpeg-postrender` | `<id>.mp4` + `proyecto.json` | `proyectos/<id>/publicacion.md` + `salida/<id>/exportes/` |
 | 6 | **Aprendizaje** *(cierre de bucle, no bloquea la siguiente producción)* | `vc-aprender` | CSV de rendimiento + `proyecto.json` | `proyectos/<id>/postmortem.md` (Día 2 / Día 7) → realimenta la Estación 1 |
 
-## Delegación con subagentes por estación (por defecto)
+## Una sesión limpia por estación (obligatorio en un video completo)
 
-Para evitar que el historial del chat crezca y desperdicie tokens entre fases, el agente principal actúa solo como **coordinador liviano** y delega cada estación a un subagente limpio (`invoke_subagent` con `TypeName: "self"`):
+Cada paso de un chat vuelve a leer todo lo anterior. En `cajero_no_entrego_dinero` una sola conversación llegó a unos 300.000 tokens de contexto, y más de la mitad de la relectura ocurrió **después** de aprobar los styleframes. Por eso el agente principal solo **coordina** y cada estación la hace un subagente nuevo.
 
-1. **Un subagente limpio por estación:** pasa en el `Prompt` únicamente el `id` del proyecto, la **única skill** a leer y las rutas exactas de los archivos de entrada (ej. `guion.json` o `audio_tiempos.json`). Pide de vuelta solo un resumen breve + rutas generadas + estado de compuertas.
-2. **Compuertas humanas en el coordinador:** los subagentes nunca hablan directo con el usuario. El coordinador presenta al usuario (a) el guion compilado al cerrar Estación 1 y (b) los **Styleframes de Tanda 1** al iniciar Estación 3, y solo tras su aprobación lanza la siguiente estación.
-3. **Paralelismo en Estación 3 (tandas restantes):** una vez aprobados los Styleframes de Tanda 1 (Beats 1–5) y definida `guion_visual.md` + `utileria/`, lanza **en paralelo** un subagente por cada tanda restante (ej. `Tanda 2: Beats 6–10` y `Tanda 3: Beats 11–15`). Cuando ambos terminen, el coordinador (o un subagente de integración/Estación 4) actualiza `proyecto.js`, inyecta los SFX y ejecuta `ver:beats`, `qa` y `render`.
-4. **Excepción:** si el usuario pide un ajuste puntual pequeño (1 beat, 1 línea de guion o 1 comando), resuélvelo directo sin abrir subagente.
+**Es una obligación, no un consejo.** `scripts/guardian_reparto.mjs` bloquea al coordinador si escribe el archivo de una estación y a un agente si hace dos estaciones; `npm run cerrar` no renderiza sin el reparto cumplido ni sin estilo elegido.
+
+**Si no se puede repartir**, no busques otra vía: detente y pide permiso al dueño **antes** de hacer el trabajo, por estación. En Claude Code, con `AskUserQuestion`, opciones `Permitir` y `No, repártelo`, y la pregunta con esta forma:
+
+> Reparto · mi_video · guion: qué lo impide, qué intentaste y qué costaría en tokens o calidad
+
+- Estaciones: `guion`, `estilo`, `direccion`, `audio`, `escenas`, `publicacion`. Una pregunta por estación.
+- Vale: la herramienta de agentes no existe o falló dos veces (di el error), o la estación depende de algo que solo está en esta conversación.
+- No vale: "es más rápido", "es poca cosa" o "ya tengo el contexto".
+- Si dice que no, reparte. Si dice que sí, el permiso vale solo para esa estación.
+- En otro programa, explícale lo mismo y pídele que ejecute en **su** terminal: `npm run reparto:permitir -- --proyecto=<id> --estacion=<estación> --motivo="..."`.
+
+Estado del reparto: `npm run reparto -- --proyecto=<id>`.
+
+**Con qué herramienta** (usa la que exista en tu programa; el dueño ya autorizó estos subagentes):
+
+| Programa | Herramienta |
+|---|---|
+| Claude Code | `Agent` con `subagent_type: "general-purpose"` (nunca `"fork"`: copia toda la conversación) |
+| Antigravity | `invoke_subagent` con `TypeName: "self"` |
+| Otro, o sin subagentes | Termina la estación, dile al dueño que abra un chat nuevo y dale el encargo ya escrito |
+
+**Reparto:**
+
+| Subagente | Skill | Lee | Entrega | Después |
+|---|---|---|---|---|
+| A. Investigación y guion | `vc-investigar`, `vc-guion`, `voz-canal` | tema | `investigacion.md`, `guion.json` | el dueño aprueba el guion |
+| B0. Estilo | `vc-estilo` | `guion.json`, `reglas/CATALOGO_ESTILOS.md` | `estilo.json`, `salida/<id>/muestras/comparacion.png` | el dueño elige: enseña la imagen y pregunta como indica `vc-estilo` |
+| B. Dirección | `vc-direccion` | `guion.json`, `investigacion.md`, el estilo elegido | `direccion.md`, `storyboard.md` | el dueño aprueba el storyboard |
+| C. Audio *(puede ir a la vez que B0 o B)* | `vc-audio` | `guion.json` | `audio_tiempos.json`, `qa_guion_audio.json` | — |
+| D. Escenas, efectos y crítica *(por tandas)* | la del estilo elegido y la parte de efectos de `vc-audio` | `storyboard.md`, `direccion.md`, `audio_tiempos.json` | `escenas.json`, efectos por palabra, `sonidos.json` (con `efectos:cubrir`), `ver_beats.png` | el dueño aprueba los styleframes |
+| — Cierre | ninguna | — | `npm run cerrar` | lo lanza el coordinador, sin subagente |
+| E. Publicación | `distribucion-multired` | `guion.json`, `cierre.json` | `publicacion.md` | — |
+
+**Encargo de cada subagente** (corto; todo lo demás está en disco):
+
+> Proyecto `<id>`. Haz solo la estación `<nombre>` con la skill `<skill>`. Lee únicamente: `<rutas>`. Entrega: `<rutas>`. Decisiones del dueño: `<las que apliquen, con sus palabras>`. Devuelve máximo 10 líneas: qué decidiste y por qué, rutas creadas, compuertas y dudas. No esperes controles largos: di cuáles faltan. No pegues archivos ni logs.
+
+**Si hay una referencia** (el dueño mandó un enlace o dijo «como este»), el encargo de B0, B y D incluye siempre su ruta en "Lee únicamente" y esta línea: *"Abre tú mismo de 6 a 10 fotogramas de `Referencias/<nombre>/video.mp4` a tamaño completo antes de empezar; no te fíes de mi descripción"*. Describirla con palabras no vale.
+
+**Juez de piezas** (videos 3D o con referencia, antes de enseñar cada tanda): un agente **nuevo**, distinto de D, con este encargo y nada más: *"Haz lo que dice `salida/<id>/piezas/encargo_juez.md`"*. No le cuentes de qué trata el video. Lo que rechace lo corrige D.
+
+**Reglas del coordinador:**
+
+1. No lee scripts, logs, skills de estación ni `escenas.json`. Si necesita un dato, lo pide en el informe del subagente.
+2. Solo él habla con el dueño. Las decisiones del dueño se escriben en `proyectos/<id>/AVANCE.md`, para que la estación siguiente las tenga.
+3. **Las escenas (D) van en tandas de 4 a 5 beats, un subagente nuevo por tanda.** Un agente que hace todo el video relee su propio historial cientos de veces. La primera tanda crea la utilería común; cada una termina actualizando `proyectos/<id>/FICHA_ESCENAS.md` (máximo 60 líneas: utilería disponible y cómo se llama, reglas de luz y cámara, continuidad, qué probó y no funcionó). La siguiente lee la ficha, sus filas del storyboard y la dirección, y **mira la última imagen `ver_beats`** para conservar el estilo; no lee los beats ajenos salvo el inmediato anterior. La última tanda revisa la continuidad del conjunto.
+4. **Ningún subagente espera controles largos** (`ritmo`, `cerrar`, render): entrega y termina. Tú corres `npm run cerrar -- --proyecto=<id> --solo-previo` en segundo plano y, si algo falla, abres un agente nuevo solo con la lista de fallos y las rutas afectadas.
+5. **No se relee lo que no cambió.** El guardián de lecturas avisa una vez; si el agente perdió ese contexto o lo necesita, repite la orden y pasa. Nunca se trabaja de memoria por ahorrar: ante la duda, se lee.
+6. Si el dueño pide cambios creativos, continúa el mismo subagente de esa estación si sigue disponible; si no, abre uno nuevo con el cambio y las rutas.
+7. Lo creativo (B y D) usa el modelo más capaz disponible, con razonamiento **medio o bajo**: la calidad sale de reutilizar piezas y de mirar los pares, no de pensar más. No pidas subirlo; si algo no sale, encarga una pieza más pequeña. El ahorro sale de no releer, **no** de pensar menos el storyboard.
+8. **Al enseñar un avance** pon primero el peor defecto que ves, y con referencia enseña los pares `salida/<id>/piezas/par_*.png`. "Riqueza 100" o "todo en verde" no describe cómo se ve.
+9. **Si el dueño pide cambiar de enfoque a mitad** (plano secuencia, otro estilo, otra cámara), antes de aceptar dile qué se pierde y qué hay que rehacer. Después, 3 fotogramas de prueba con el enfoque nuevo; solo si los aprueba se rehace el resto. Nunca respondas "100 % compatible" sin haberlos dibujado.
+10. **Ajustes:** mientras el video está en producción los hace el agente de su estación. Con el video ya cerrado (`cierre.json` en `terminado`), un ajuste pequeño se resuelve directo.
+
+## Cierre mecánico: `npm run cerrar`
+
+```bash
+npm run cerrar -- --proyecto=<id> --solo-previo   # antes de mostrar styleframes
+npm run cerrar -- --proyecto=<id>                 # con los styleframes aprobados: render, revisión y mezcla
+```
+
+- Al terminar muestra el **gasto real por estación** (`salida/<id>/gasto_real.json`, o `npm run gasto -- --proyecto=<id>`). Es solo un informe: no hay tope y no se recorta calidad por él.
+- Lánzalo **en segundo plano** y no consultes cómo va: avisa al terminar. Consultar cuesta releer toda la conversación.
+- Imprime una línea por paso. Si se detiene, lee solo lo que imprimió; el log de `salida/<id>/cierre/` se abre únicamente si no basta.
+- No decide nada creativo: no toca escenas, efectos, guion ni umbrales. Si falla algo visual, lo corrige el subagente D.
+- Al repetirlo salta lo que no cambió. Reintenta solo los cortes de red y la falta de GPU.
 
 ## Reglas de compuerta entre estaciones
 
 1. **Compuerta 1 (antes de animar, 0 tokens visuales):** no abras la Estación 3 hasta que la Estación 2 tenga `salida/<id>/qa_guion_audio.json` con `resumen.estado_general === "aprobado"`.
 2. **Compuerta de Styleframes (obligatoria con el usuario):** al iniciar la Estación 3, genera y muestra primero los **frames iniciales** de las escenas para aprobación estética/anatómica antes de animar fases o renderizar.
-3. **Un solo estilo visual por proyecto:** al entrar en la Estación 3, carga únicamente la skill visual elegida (no mezcles reglas de Papel 2D y 3D).
-4. **Trabajo por tandas:** en Estación 3/4, valida y aprueba en tandas de máximo 6 beats (`ver:beats`), nunca reescribas el proyecto entero.
-5. **Cierre con datos:** al terminar la Estación 4, corre `npm run tokens:runs` y `npm run aprendizajes`. Tras publicar, la Estación 6 (`vc-aprender`, Día 2 y Día 7) convierte el rendimiento real en el Paso 0 del siguiente `vc-guion`; sin ella cada vídeo vuelve a adivinar el gancho.
+3. **Un estilo base por proyecto, elegido por el dueño** (`npm run reparto` lo muestra): en la Estación 3 carga únicamente su skill. Las combinaciones posibles están en `reglas/CATALOGO_ESTILOS.md`.
+4. **Trabajo por tandas:** en Estación 3/4, valida y aprueba en tandas de máximo 5 beats (`ver:beats`), nunca reescribas el proyecto entero.
+5. **Cierre con datos:** `npm run cerrar` ya ejecuta `tokens:runs` y `aprendizajes`. Tras publicar, la Estación 6 (`vc-aprender`, Día 2 y Día 7) convierte el rendimiento real en el Paso 0 del siguiente `vc-guion`; sin ella cada vídeo vuelve a adivinar el gancho.
 6. **5 estaciones producen, la 6ª aprende:** no abras un proyecto nuevo sin leer el `postmortem.md` del último publicado si existe, y no cambies `limites_duros.json` por un solo resultado (patrón con n ≥ 3 y decisión registrada en `APRENDIZAJES.md`).
 
 ## Atajos según lo que pida el usuario

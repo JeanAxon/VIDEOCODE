@@ -1,0 +1,165 @@
+{
+  "version": "regresion_visual/1",
+  "fecha": "2026-12-23T20:34:03.668Z",
+  "huellaLibreria": "84895d8544af5700",
+  "aprobado": {
+    "via": "pregunta",
+    "fecha": "2026-12-23T20:33:58.694Z"
+  },
+  "casos": [
+    {
+      "proyecto": "_pruebas/fabrica_planos",
+      "beat": "beat_01",
+      "p": 0.25,
+      "archivo": "_pruebas__fabrica_planos__beat_01_p25.png",
+      "puntaje": 63.4
+    },
+    {
+      "proyecto": "_pruebas/fabrica_planos",
+      "beat": "beat_01",
+      "p": 0.75,
+      "archivo": "_pruebas__fabrica_planos__beat_01_p75.png",
+      "puntaje": 72.5
+    },
+    {
+      "proyecto": "_pruebas/fabrica_planos",
+      "beat": "beat_02",
+      "p": 0.25,
+      "archivo": "_pruebas__fabrica_planos__beat_02_p25.png",
+      "puntaje": 78.5
+    },
+    {
+      "proyecto": "_pruebas/fabrica_planos",
+      "beat": "beat_02",
+      "p": 0.75,
+      "archivo": "_pruebas__fabrica_planos__beat_02_p75.png",
+      "puntaje": 76.9
+    },
+    {
+      "proyecto": "_pruebas/fabrica_planos",
+      "beat": "beat_03",
+      "p": 0.25,
+      "archivo": "_pruebas__fabrica_planos__beat_03_p25.png",
+      "puntaje": 71.8
+    },
+    {
+      "proyecto": "_pruebas/fabrica_planos",
+      "beat": "beat_03",
+      "p": 0.75,
+      "archivo": "_pruebas__fabrica_planos__beat_03_p75.png",
+      "puntaje": 63.6
+    },
+    {
+      "proyecto": "_pruebas/fabrica_planos",
+      "beat": "beat_04",
+      "p": 0.25,
+      "archivo": "_pruebas__fabrica_planos__beat_04_p25.png",
+      "puntaje": 57.3
+    },
+    {
+      "proyecto": "_pruebas/fabrica_planos",
+      "beat": "beat_04",
+      "p": 0.75,
+      "archivo": "_pruebas__fabrica_planos__beat_04_p75.png",
+      "puntaje": 68.6
+    },
+    {
+      "proyecto": "_pruebas/fabrica_planos",
+      "beat": "beat_05",
+      "p": 0.25,
+      "archivo": "_pruebas__fabrica_planos__beat_05_p25.png",
+      "puntaje": 66.3
+    },
+    {
+      "proyecto": "_pruebas/fabrica_planos",
+      "beat": "beat_05",
+      "p": 0.75,
+      "archivo": "_pruebas__fabrica_planos__beat_05_p75.png",
+      "puntaje": 61.2
+    },
+    {
+      "proyecto": "_pruebas/fabrica_planos",
+      "beat": "beat_06",
+      "p": 0.25,
+      "archivo": "_pruebas__fabrica_planos__beat_06_p25.png",
+      "puntaje": 60.8
+    },
+    {
+      "proyecto": "_pruebas/fabrica_planos",
+      "beat": "beat_06",
+      "p": 0.75,
+      "archivo": "_pruebas__fabrica_planos__beat_06_p75.png",
+      "puntaje": 64.1
+    },
+    {
+      "proyecto": "_pruebas/planos_maestros",
+      "beat": "beat_02",
+      "p": 0.5,
+      "archivo": "_pruebas__planos_maestros__beat_02_p50.png",
+      "puntaje": 73.4
+    },
+    {
+      "proyecto": "_pruebas/planos_maestros",
+      "beat": "beat_06",
+      "p": 0.5,
+      "archivo": "_pruebas__planos_maestros__beat_06_p50.png",
+      "puntaje": 71.1
+    },
+    {
+      "proyecto": "_pruebas/planos_maestros",
+      "beat": "beat_07",
+      "p": 0.5,
+      "archivo": "_pruebas__planos_maestros__beat_07_p50.png",
+      "puntaje": 54.8
+    },
+    {
+      "proyecto": "_pruebas/planos_maestros",
+      "beat": "beat_08",
+      "p": 0.5,
+      "archivo": "_pruebas__planos_maestros__beat_08_p50.png",
+      "puntaje": 65.5
+    },
+    {
+      "proyecto": "_pruebas/piloto_cine_banco",
+      "beat": "beat_01",
+      "p": 0.3,
+      "archivo": "_pruebas__piloto_cine_banco__beat_01_p30.png",
+      "puntaje": 63.6
+    },
+    {
+      "proyecto": "_pruebas/piloto_cine_banco",
+      "beat": "beat_01",
+      "p": 0.7,
+      "archivo": "_pruebas__piloto_cine_banco__beat_01_p70.png",
+      "puntaje": 18.1
+    },
+    {
+      "proyecto": "_pruebas/demo_guion_2fases",
+      "beat": "beat_01",
+      "p": 0.5,
+      "archivo": "_pruebas__demo_guion_2fases__beat_01_p50.png",
+      "puntaje": 24.7
+    },
+    {
+      "proyecto": "_pruebas/demo_guion_2fases",
+      "beat": "beat_04",
+      "p": 0.5,
+      "archivo": "_pruebas__demo_guion_2fases__beat_04_p50.png",
+      "puntaje": 11.9
+    },
+    {
+      "proyecto": "tres_comidas_al_dia",
+      "beat": "beat_04",
+      "p": 0.5,
+      "archivo": "tres_comidas_al_dia__beat_04_p50.png",
+      "puntaje": 66.4
+    },
+    {
+      "proyecto": "tres_comidas_al_dia",
+      "beat": "beat_12",
+      "p": 0.5,
+      "archivo": "tres_comidas_al_dia__beat_12_p50.png",
+      "puntaje": 28
+    }
+  ]
+}

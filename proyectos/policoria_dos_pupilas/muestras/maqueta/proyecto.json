@@ -1,0 +1,13 @@
+{
+  "id": "policoria_dos_pupilas/muestras/maqueta",
+  "titulo": "Muestra: Maqueta de museo",
+  "fps": 30,
+  "ancho": 720,
+  "alto": 1280,
+  "beats": [
+    {
+      "id": "beat_01",
+      "duracion": 7.55
+    }
+  ]
+}

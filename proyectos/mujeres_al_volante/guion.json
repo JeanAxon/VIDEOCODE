@@ -1,0 +1,161 @@
+{
+  "perfil": "stupy_doo",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "«MANEJO MEJOR QUE TÚ»",
+      "texto": "Hasta con dos cervezas manejo mejor que tú. Se lo dijo a su novia con las llaves en la mano.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "ELLA NO TOMÓ NADA",
+      "texto": "Ella no tomó nada en toda la fiesta. Pero ahora la que tiene que demostrar que sabe manejar es ella.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "DIEZ MINUTOS PARA ESTACIONARSE",
+      "texto": "Él le recuerda la noche que tardó diez minutos en estacionarse. Y en una prueba los hombres sí estacionaron mejor y más rápido.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "MÁS DEL DOBLE",
+      "texto": "Ella le contesta con los choques mortales de los veinteañeros. Con la misma distancia ellos participan en más del doble que ellas.",
+      "pausaPreSeg": 0.6,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "NO LO INVENTÓ",
+      "texto": "Pero él contesta que ellas chocan más y no lo inventó. Por kilómetro un estudio viejo les contó más choques en total.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "NUNCA LA DEJAS MANEJAR",
+      "texto": "Ella le pregunta cuándo le ha prestado el carro sin quejarse. Seguro en tu casa también pasa. Primero no la dejas manejar y luego le reclamas la práctica.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.28,
+      "sfx": []
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "VEN PEOR",
+      "texto": "Entonces él saca que las mujeres ven peor y algo pega. En laboratorio tardaron un poco más en captar hacia dónde iba algo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "AUNQUE SEA POCO",
+      "texto": "Pero fueron fracciones de segundo y no probó que choquen más. El alcohol sí sube ese riesgo aunque sea poco.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "MIRA QUIÉN LO DICE",
+      "texto": "Y todavía le dice que las mujeres deciden peor. Se lo dice el que tomó y quiere manejar.",
+      "pausaPreSeg": 0.8,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "TOMADOS Y CON PRISA",
+      "texto": "En choques mortales los hombres iban tomados más seguido que las mujeres. También iban más veces a exceso de velocidad.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "VIBRA EL CELULAR",
+      "texto": "Él se calla y por fin le da las llaves. Ella arranca feliz y en la primera cuadra le vibra el celular.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "SOLO UN SEGUNDO",
+      "texto": "Lo agarra solo un segundo para escribir que ya van. En un conteo de calle ellas lo usaban tanto como ellos.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "ÉL GANA ESTE ASALTO",
+      "texto": "Y el teléfono al manejar multiplica por cuatro el riesgo de chocar. Así que el de las cervezas acaba de ganar este asalto.",
+      "pausaPreSeg": 0.6,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "EL QUE TOMÓ NO OPINA",
+      "texto": "Para mí esto no se decide por ser hombre o mujer. El que tomó no maneja y tampoco opina de cómo manejas.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "GUARDA EL TELÉFONO",
+      "texto": "Pero quien maneja guarda el teléfono aunque le escriba su mamá. Y si no lo suelta entonces maneja otra persona sobria.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "¿A QUIÉN LE TOCA?",
+      "texto": "Mándaselo a tu pareja y decidan hoy quién no toma en la próxima. Y que no le toque siempre a la misma persona.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    }
+  ]
+}

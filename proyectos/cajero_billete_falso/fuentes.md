@@ -1,0 +1,28 @@
+# Fuentes — cajero_billete_falso
+
+Consultadas el 2026-12-23. «Completa» = leí la página o el artículo legal entero, no solo el extracto del buscador.
+
+| # | Hecho | Alcance | Lectura | URL |
+|---|---|---|---|---|
+| 1 | Derecho a reclamar el importe al banco dueño del cajero o ventanilla, hasta 5 días hábiles bancarios; piden pieza (o recibo de retención de otro banco), identificación y relato con fecha y hora; el recibo del cajero ayuda pero no es obligatorio; el recibo lleva la leyenda «Reclamo». Sin reclamo, la pieza falsa no se paga. Pagar con ella: hasta 12 años | México | Completa | https://www.banxico.org.mx/servicios/billetes-monedas-presuntament.html |
+| 2 | Art. 48 Bis 1 LIC: el banco verifica en 5 días hábiles y **debe pagar** si se presume que salió de su cajero; tope de 2 piezas por operación y 2 operaciones al año; la negativa va por escrito y se puede acudir a la CONDUSEF | México | Artículo completo en una copia privada (mLey); el PDF oficial no abrió | https://mley.mx/LIC/articulo/48-bis%201/ |
+| 3 | Circular 3/2025, arts. 96-108: mismo trámite; si el banco no resuelve en 5 días hábiles, debe pagar | México | Arts. 96-108 completos | https://www.banxico.org.mx/marco-normativo/normativa-emitida-por-el-banco-de-mexico/circular-3-2025/%7B094EEA83-2535-88A2-4A38-09B287F7B2C0%7D.pdf |
+| 4 | Reclamo en la oficina de su banco con sitio, denominación, **serie** y comprobante; el banco coteja la serie con la carga del cajero y, «si es el caso», abona. Los cajeros deben grabar video. Plazo aproximado de 3 días | Colombia (2008; procedimiento de Asobancaria) | Completa | https://www.superfinanciera.gov.co/publicaciones/15978/normativanormativa-generalboletin-juridico-superintendencia-financieraboletin-juridico-no-cajero-automatico-requisitos-para-su-funcionamiento-billetes-falsos-dispensados-por-cajero-reclamacion-15978/ |
+| 4b | Decálogo: mismo trámite; dice que ante la entidad, la Superintendencia o el Defensor se reclama «en cualquier momento» | Colombia | Completa | https://www.superfinanciera.gov.co/publicaciones/11214/x-11214/ |
+| 5 | El billete falso «no es canjeable y el propietario pierde su valor»; el banco o el Banco de España dan recibo; si es legítimo, se recupera | España | Completa | https://www.bde.es/wbe/es/punto-informacion/contenidos/gestiones/billetes-monedas/comprobar-billete-moneda-sospechoso-falsedad/ |
+| 6 | El banco debe retirar el billete sospechoso; consejo: compararlo con uno auténtico y «toque, mire, gire» | España | Completa | https://clientebancario.bde.es/pcb/es/blog/puede-un-cajero-automatico-retener-un-billete-sospechoso-de-falsedad-.html |
+| 7 | Si el banco te dio un billete falso y no paga, es una «disputa de hechos»: puede decir que lo obtuviste en otra parte | EE. UU. (OCC) | Completa | https://www.helpwithmybank.gov/help-topics/branch-services/currency-bills-coins/counterfeit-bill.html |
+| 8 | Las entidades deben retener el billete, no lo devuelven y levantan un acta con sus características; si es legítimo, se reintegra | Argentina (BCRA, CIRMO 3, sección 4) | Punto 4.1 completo | https://www.bcra.gob.ar/archivos/Pdfs/texord/t-cirmo3.pdf |
+| 9 | Un billete falso no se cambia y se pierde el dinero; pasarlo a sabiendas es ilegal; guardarlo aparte; los marcadores detectores pueden fallar | EE. UU. (Reserva Federal) | Completa | https://www.federalreserve.gov/faqs/currency_12597.htm |
+| 10 | Anotar dónde, cuándo y cómo; fotos o videos ayudan; usarlo es delito; denunciar y entregarlo a la autoridad | Perú (OCN) | Completa | https://www.gob.pe/institucion/ocn/campa%C3%B1as/109053-que-hacer-si-recibes-billetes-o-monedas-presuntamente-falsificados |
+| 10b | SBS e Indecopi: copia del billete, reclamo al banco, comprobante; el banco puede revisar videos y arqueo | Perú (prensa que cita al regulador) | Completa | https://gestion.pe/tu-dinero/cajero-automatico-me-da-dinero-billetes-falsos-61651-noticia/ |
+| 11 | Art. 386.3 CP: recibido de buena fe y gastado a sabiendas, prisión de 3 a 6 meses o multa; hasta 400 euros, solo multa | España | Apartado completo | https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444 |
+| 12 | Art. 284 CP: recibido de buena fe y gastado con conocimiento, multa | Argentina | Artículo completo | http://servicios.infoleg.gob.ar/infolegInternet/anexos/15000-19999/16546/texact.htm |
+| 13 | Art. 274 CP: hacer circular moneda falsa, 48 a 144 meses de prisión | Colombia | Artículo completo | http://www.secretariasenado.gov.co/senado/basedoc/ley_0599_2000_pr011.html |
+| 14 | Art. 254 CP: «a sabiendas»; bajo una remuneración mínima, días-multa | Perú | Artículo completo en copia privada | https://jurispol.pe/articulo-254-del-codigo-penal-trafico-de-moneda-falsa/ |
+| 15 | 18 U.S.C. § 472: con intención de defraudar, multa o hasta 20 años | EE. UU. | Artículo completo | https://www.law.cornell.edu/uscode/text/18/472 |
+| 16 | Mirar, tocar el alto relieve, levantar a contraluz, girar | Colombia (prensa que cita al Banco de la República) | Completa | https://newsroom.rcnradio.com/colombia/como-verificar-si-un-billete-es-falso-en-colombia-banco-de-la-republica-explica-cinco-claves |
+| 17 | Marcadores, mojar, frotar o raspar no son métodos confiables | Colombia (Banco de la República) | Completa | https://www.banrep.gov.co/es/print/pdf/node/63224 |
+| 18 | Toque, mire a contraluz la marca de agua, gire | Perú (diario oficial que cita al BCRP) | Completa | https://elperuano.pe/noticia/244089-toque-mire-y-gire-el-bcr-te-recuerda-un-metodo-sencillo-para-detectar-billetes-falsos |
+
+Solo en extracto, sin usar como única base: relieve al tacto y marca de agua en billetes de Argentina y México (varias notas y PDF de los bancos centrales).

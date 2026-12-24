@@ -3,7 +3,10 @@
 //   1) Rótulos ilegibles   — tamaño real en pantalla (con cámara y escala) por debajo del mínimo, o desenfocados.
 //   2) Rostros tapados     — gráficas, etiquetas o subtítulos encima de la cara (`data-vc-rostro`).
 //   3) Objetos flotando    — props con sombra de contacto (`data-vc-apoyo`) sin superficie debajo (`data-vc-superficie`).
-// Uso: node scripts/auditoria_visual.mjs --proyecto=<id>
+//   4) Subtítulos encima   — el subtítulo pisa una boca (`data-vc-boca`) o letras de la escena (`data-vc-letras`).
+//      Sin `data-vc-boca`, la boca se estima dentro del rostro y solo da un aviso.
+// Uso: node scripts/auditoria_visual.mjs --proyecto=<id> [--beats=1..5]
+//   Con --beats solo mide esa tanda y no escribe el informe: sirve para revisar mientras se construye.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -12,8 +15,15 @@ import { cargarLimitesDuros } from './limites_duros.mjs';
 import { RAIZ_REPO as RAIZ, resolverRutasProyecto } from './nucleo_proyectos.mjs';
 import { aplicaRitmo } from './auditoria_ritmo.mjs';
 
-const DEFECTO = { rotuloMinPx: 28, rotuloPrincipalMinPx: 44, desenfoqueMaxPx: 1, rostroTapadoMax: 0.25, sinApoyoMax: 0.5, pasoSeg: 0.5 };
+const DEFECTO = { rotuloMinPx: 28, rotuloPrincipalMinPx: 44, desenfoqueMaxPx: 1, rostroTapadoMax: 0.25, sinApoyoMax: 0.5, pisadoMax: 0.2, pasoSeg: 0.5 };
 const NOMBRE_INFORME = 'auditoria_visual.json';
+
+/** ¿El video dibuja con Three.js? Mira proyecto.js y los módulos propios, no las muestras de estilo. */
+export function esEscena3D(carpeta) {
+  const js = (dir) => { try { return fs.readdirSync(dir).filter((f) => f.endsWith('.js') && f !== 'anclasPalabras.js').map((f) => path.join(dir, f)); } catch { return []; } };
+  return ['', 'beats', 'escenas', 'utileria'].flatMap((d) => js(path.join(carpeta, d)))
+    .some((f) => /from ['"]three['"]|@libreria\/estudio3d/.test(fs.readFileSync(f, 'utf8')));
+}
 
 /** Proyectos nuevos en modo cine (los de `ritmoVisual.proyectosExentos` quedan fuera). */
 export function aplicaAuditoriaVisual(id) {
@@ -23,11 +33,14 @@ export function aplicaAuditoriaVisual(id) {
     const e = JSON.parse(fs.readFileSync(path.join(carpeta, 'escenas.json'), 'utf8'));
     if (e.motor === 'laboratorio2d') return true; // el director 2D también se audita (no tiene beats/)
   } catch { /* sin escenas.json */ }
-  const dir = path.join(carpeta, 'beats');
-  return (
-    fs.existsSync(dir) &&
-    fs.readdirSync(dir).some((f) => f.endsWith('.js') && fs.readFileSync(path.join(dir, f), 'utf8').includes('componerEscenaCine'))
-  );
+  // Las escenas 3D programadas también se auditan: antes se omitían y nadie se enteraba.
+  if (esEscena3D(carpeta)) return true;
+  const contiene = (sub, texto) => {
+    const dir = path.join(carpeta, sub);
+    return fs.existsSync(dir) && fs.readdirSync(dir).some((f) => f.endsWith('.js') && fs.readFileSync(path.join(dir, f), 'utf8').includes(texto));
+  };
+  // Las escenas 3D no usan componerEscenaCine: se auditan si marcan sus rostros.
+  return contiene('beats', 'componerEscenaCine') || contiene('utileria', 'data-vc-rostro');
 }
 
 function hashVisual(r) {
@@ -35,6 +48,7 @@ function hashVisual(r) {
   const dirs = [
     path.join(r.carpetaProyecto, 'beats'),
     path.join(r.carpetaProyecto, 'utileria'),
+    path.join(r.carpetaProyecto, 'escenas'),
     path.join(RAIZ, 'libreria', 'papel2d'),
     path.join(RAIZ, 'libreria', 'laboratorio2d'),
   ];
@@ -96,6 +110,34 @@ export function medirCuadro() {
     });
   }
 
+  // Subtítulo contra boca y letras: se cruza el texto línea a línea, no la caja completa del bloque.
+  const lineas = [];
+  for (const s of app.querySelectorAll('.subtitulo, [data-vc-subtitulo]')) {
+    if (!s.textContent.trim() || estadoDe(s).opacidad < 0.6) continue;
+    const rango = document.createRange();
+    rango.selectNodeContents(s);
+    lineas.push(...rango.getClientRects());
+  }
+  const zonas = [];
+  const zona = (el, tipo, id, r, seguro) => zonas.push({ plano: planoDe(el), tipo, id, r, seguro });
+  if (lineas.length) {
+    for (const [atributo, tipo] of [['data-vc-boca', 'la boca'], ['data-vc-letras', 'las letras']]) {
+      for (const el of app.querySelectorAll(`[${atributo}]`)) if (estadoDe(el).opacidad >= 0.6) zona(el, tipo, el.getAttribute(atributo), el.getBoundingClientRect(), true);
+    }
+    for (const cara of app.querySelectorAll('[data-vc-rostro]')) {
+      if (cara.closest('[data-vc-personaje]')?.querySelector('[data-vc-boca]') || estadoDe(cara).opacidad < 0.6) continue;
+      const b = cara.getBoundingClientRect();
+      zona(cara, 'la boca', cara.dataset.vcRostro, { left: b.left + b.width * 0.32, right: b.left + b.width * 0.68, top: b.top + b.height * 0.66, bottom: b.top + b.height * 0.82 }, false);
+    }
+  }
+  const pisados = [];
+  for (const { plano, tipo, id, r, seguro } of zonas) {
+    const area = (r.right - r.left) * (r.bottom - r.top);
+    if (area <= 0 || !dentro((r.left + r.right) / 2, (r.top + r.bottom) / 2)) continue;
+    const parte = lineas.reduce((m, l) => Math.max(m, (Math.max(0, Math.min(l.right, r.right) - Math.max(l.left, r.left)) * Math.max(0, Math.min(l.bottom, r.bottom) - Math.max(l.top, r.top))) / area), 0);
+    if (parte > 0) pisados.push({ plano, tipo, id, parte, seguro });
+  }
+
   // El DOM usa pointer-events:none; se activa solo durante la consulta de capas.
   const estilo = document.createElement('style');
   estilo.textContent = '#app *{pointer-events:auto!important}';
@@ -144,7 +186,7 @@ export function medirCuadro() {
   } finally {
     estilo.remove();
   }
-  return { rotulos, rostros, apoyos };
+  return { rotulos, rostros, apoyos, pisados };
 }
 
 /** Convierte las mediciones por cuadro en fallos y avisos. */
@@ -153,7 +195,15 @@ export function resumirMediciones(muestras, limites = {}) {
   const rot = new Map();
   const caras = new Map();
   const apo = new Map();
-  for (const { beat, t, rotulos, rostros, apoyos } of muestras) {
+  const pis = new Map();
+  for (const { beat, t, rotulos, rostros, apoyos, pisados = [] } of muestras) {
+    for (const r of pisados) {
+      if (r.parte <= cfg.pisadoMax) continue;
+      const k = `${beat}|${r.plano}|${r.tipo}|${r.id}`;
+      const a = pis.get(k) || { ...r, beat, t, n: 0 };
+      a.n += 1;
+      pis.set(k, a);
+    }
     for (const r of rotulos) {
       const k = `${beat}|${r.plano}|${r.texto}`;
       const a = rot.get(k) || { beat, plano: r.plano, texto: r.texto, px: 0, blur: Infinity, cortes: 0, n: 0, ambiente: r.ambiente };
@@ -179,6 +229,10 @@ export function resumirMediciones(muestras, limites = {}) {
   }
   const fallos = [];
   const avisos = [];
+  // Sin nada que medir no hay aprobado: las escenas no llevan las marcas que esta revisión busca.
+  if (muestras.length && !rot.size && !caras.size && !apo.size) {
+    fallos.push('no se midió nada (0 rótulos, 0 rostros, 0 apoyos): marca las escenas con data-vc-plano, data-vc-rostro, data-vc-apoyo y data-vc-superficie');
+  }
   const mayorPorPlano = new Map();
   for (const a of rot.values()) {
     if (a.ambiente) continue; // letreros de decorado (p. ej. el friso "ROMA")
@@ -198,10 +252,16 @@ export function resumirMediciones(muestras, limites = {}) {
   for (const a of apo.values()) {
     if (a.sin / a.n > cfg.sinApoyoMax) fallos.push(`${a.beat}/${a.plano}: «${a.id}» flota sin superficie debajo`);
   }
+  for (const a of pis.values()) {
+    const texto = `${a.beat}/${a.plano}: el subtítulo pisa ${a.tipo} de «${a.id}» desde ${a.t.toFixed(1)} s`;
+    if (!a.seguro) avisos.push(`${texto} (boca estimada: míralo)`);
+    else if (a.n > 1) fallos.push(texto); // un solo cuadro es un cruce de paso
+    else avisos.push(`${texto}, solo un instante`);
+  }
   return { fallos, avisos, conteo: { rotulos: rot.size, rostros: caras.size, apoyos: apo.size, cuadros: muestras.length } };
 }
 
-export async function auditarVisual(id) {
+export async function auditarVisual(id, { tanda = null } = {}) {
   const { createServer } = await import('vite');
   const { chromium } = await import('playwright-core');
   const cfg = { ...DEFECTO, ...(cargarLimitesDuros()?.legibilidadVisual || {}) };
@@ -218,7 +278,7 @@ export async function auditarVisual(id) {
     await pagina.addInitScript((d) => { window.__VIDEOCODE_AUDIO_TIEMPOS__ = d; }, tiempos);
     await pagina.goto(`http://127.0.0.1:${servidor.httpServer.address().port}/proyectos/${r.id}/index.html`, { waitUntil: 'networkidle' });
     await pagina.waitForFunction(() => window.__VIDEOCODE_LISTO__ === true, null, { timeout: 30000 });
-    for (const b of tiempos.beats) {
+    for (const b of tanda ? tiempos.beats.slice(tanda[0] - 1, tanda[1]) : tiempos.beats) {
       for (let t = cfg.pasoSeg / 2; t < b.duracionSeg; t += cfg.pasoSeg) {
         await pagina.evaluate(([f, v]) => window.irAFrame(f, v), [Math.round((b.inicioSeg + t) * fps), fps]);
         muestras.push({ beat: b.id, t, ...(await pagina.evaluate(medirCuadro)) });
@@ -229,6 +289,7 @@ export async function auditarVisual(id) {
     await servidor.close();
   }
   const { fallos, avisos, conteo } = resumirMediciones(muestras, cfg);
+  if (tanda) return { version: 'auditoria_visual/1', proyecto: r.id, parcial: `beats ${tanda.join(' a ')}`, ok: fallos.length === 0, conteo, fallos, avisos };
   const rep = { version: 'auditoria_visual/1', proyecto: r.id, hash: hashVisual(r), ok: fallos.length === 0, conteo, fallos, avisos };
   fs.writeFileSync(path.join(r.carpetaSalida, NOMBRE_INFORME), `${JSON.stringify(rep, null, 2)}\n`);
   return rep;
@@ -237,7 +298,10 @@ export async function auditarVisual(id) {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const id = process.argv.find((a) => a.startsWith('--proyecto='))?.slice(11);
   if (!id) { console.error('Uso: node scripts/auditoria_visual.mjs --proyecto=<id>'); process.exit(1); }
-  const rep = await auditarVisual(id);
+  const pedido = process.argv.find((a) => a.startsWith('--beats='))?.slice(8);
+  const m = pedido && /^(\d+)(?:\.\.(\d+))?$/.exec(pedido);
+  if (pedido && !m) { console.error('Usa --beats=N o --beats=A..B'); process.exit(1); }
+  const rep = await auditarVisual(id, { tanda: m ? [Number(m[1]), Number(m[2] || m[1])] : null });
   console.log(JSON.stringify(rep, null, 2));
   if (!rep.ok) process.exit(1);
 }

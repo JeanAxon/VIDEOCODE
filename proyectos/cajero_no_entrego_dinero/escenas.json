@@ -123,8 +123,7 @@
           "id": "entregados",
           "tipo": "linea",
           "etiqueta": "Entregados",
-          "valor": "NO",
-          "acento": "naranja"
+          "valor": "NO"
         },
         {
           "id": "recogidos",
@@ -222,7 +221,7 @@
       "valor": 1,
       "hasta": 90,
       "subtexto": "México",
-      "acento": "verde"
+      "acento": "naranja"
     },
     "plazo_us": {
       "tipo": "objeto",
@@ -235,7 +234,7 @@
     "nota_mx": {
       "tipo": "etiqueta",
       "texto": "días",
-      "acento": "verde"
+      "acento": "naranja"
     },
     "nota_us": {
       "tipo": "etiqueta",
@@ -287,7 +286,7 @@
       "tipo": "objeto",
       "objeto": "persona",
       "texto": "MAMÁ",
-      "acento": "lila",
+      "acento": "azul",
       "tamano": "grande",
       "mayor": true
     }
@@ -1257,7 +1256,7 @@
           "hacer": "aparecer",
           "actor": "foto",
           "sobre": "reclamo",
-          "fila": "conteo",
+          "fila": "hora",
           "camara": "fija"
         },
         {

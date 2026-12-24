@@ -1,0 +1,27 @@
+{
+  "version": "escenas/2",
+  "motor": "laboratorio2d",
+  "fondo": "noche",
+  "subtitulos": "completos",
+  "actores": {
+    "cajero": { "tipo": "cajero", "app": "CAJERO", "filas": [{ "id": "retiro", "tipo": "dato", "etiqueta": "Tu retiro", "valor": 100 }] },
+    "billete": { "tipo": "objeto", "objeto": "billetes" },
+    "senor": { "tipo": "objeto", "objeto": "persona" },
+    "cajera": { "tipo": "objeto", "objeto": "persona" }
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "enfasis": ["falso", "reclamar", "perder", "dinero"],
+      "acciones": [
+        { "en": "inicio", "hacer": "aparecer", "actor": "cajero" },
+        { "en": "acaba", "hacer": "aparecer", "actor": "senor", "en_lugar_de": "cajero" },
+        { "en": "un", "hacer": "aparecer", "actor": "billete", "en_lugar_de": "senor" },
+        { "en": "falso", "hacer": "sacudir", "actor": "billete" },
+        { "en": "Si", "hacer": "aparecer", "actor": "cajera", "en_lugar_de": "billete" },
+        { "en": "entregas", "hacer": "resaltar", "actor": "cajera" },
+        { "en": "puedes", "hacer": "aparecer", "actor": "senor", "en_lugar_de": "cajera" }
+      ]
+    }
+  ]
+}

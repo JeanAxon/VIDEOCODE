@@ -1,0 +1,382 @@
+{
+  "perfil": "stupy_doo",
+  "estilo": "estudio3d",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "DOS PUPILAS",
+      "texto": "Llevas a tu hijo al hospital por un cólico de riñón. Los médicos le encuentran dos pupilas en el mismo ojo.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/brillo_cristal_01",
+          "enSeg": 0.05,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enSeg": 1.7,
+          "volumenDb": -9,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 4.52,
+          "volumenDb": -9,
+          "clase": "titulo"
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "PASÓ DE VERDAD",
+      "texto": "Eso le pasó de verdad a un niño de nueve años. Su papá ya había notado ese ojo distinto desde que nació.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_aire_01",
+          "enSeg": 0.05,
+          "volumenDb": -12,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "banco_cc0/papel_01",
+          "enSeg": 1.5,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "banco_cc0/click_suave_01",
+          "enSeg": 4.74,
+          "volumenDb": -10,
+          "clase": "ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "NUNCA SE QUEJÓ",
+      "texto": "Él pensaba que ese ojo era de otro color y nada más. El niño no se quejaba y entonces nunca lo llevó al oculista.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "vuelo_whoosh_fintech",
+          "enSeg": 0.12,
+          "volumenDb": -12,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "latido_grave",
+          "enSeg": 6.58,
+          "volumenDb": -9,
+          "clase": "impacto"
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "ES UN AGUJERO",
+      "texto": "Mírate al espejo y busca el punto negro de tu ojo. Casi nadie sabe que es un agujero por donde entra la luz.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "vidrio_toque",
+          "enSeg": 0.64,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "banco_cc0/pop_01",
+          "enSeg": 1.62,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "banco_cc0/whoosh_rapido_01",
+          "enSeg": 5.5,
+          "volumenDb": -12,
+          "clase": "movimiento"
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "EL ANILLO",
+      "texto": "Alrededor de ese agujero tienes un músculo con forma de anillo. Con mucha luz se aprieta y el agujero se hace chiquito.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_corto_01",
+          "enSeg": 0.05,
+          "volumenDb": -12,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "apriete_tuerca",
+          "enSeg": 4.96,
+          "volumenDb": -9,
+          "clase": "impacto"
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "HAZ LA PRUEBA",
+      "texto": "Haz la prueba frente al espejo y tápate un ojo unos segundos. Destápalo con buena luz y la otra pupila se encogerá un poco.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "tictac_reloj",
+          "enSeg": 3.04,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 4.46,
+          "volumenDb": -12,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "succion_vacio",
+          "enSeg": 7.24,
+          "volumenDb": -12,
+          "clase": "movimiento"
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "LA LUZ DECIDE",
+      "texto": "Los médicos alumbraron el ojo del niño con esa misma idea. Las dos pupilas respondieron y eso es una rareza llamada policoria verdadera.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.75,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_aire_02",
+          "enSeg": 0.05,
+          "volumenDb": -12,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "banco_cc0/interruptor_01",
+          "enSeg": 0.76,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 7.14,
+          "volumenDb": -9,
+          "clase": "titulo"
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "VAN JUNTAS",
+      "texto": "Por internet dicen que cada pupila se mueve por su cuenta. Pero en los casos descritos las dos se abren y cierran juntas.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "telefono_vibra",
+          "enSeg": 0.05,
+          "volumenDb": -15,
+          "clase": "ui"
+        },
+        {
+          "nombre": "encaje_pvc",
+          "enSeg": 6.3,
+          "volumenDb": -9,
+          "clase": "impacto"
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "LA PUPILA FALSA",
+      "texto": "Pero también hay pupilas falsas que a simple vista engañan a cualquiera. Son agujeros en la parte de color sin un anillo que los cierre.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "whoosh_entrada",
+          "enSeg": 0.12,
+          "volumenDb": -12,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "banco_cc0/pop_entrada_01",
+          "enSeg": 4.37,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "tachon_marcador",
+          "enSeg": 6.05,
+          "volumenDb": -11,
+          "clase": "ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "PUEDE APARECER",
+      "texto": "Algunas personas ya nacen con esos agujeros falsos en el ojo. A otras les aparecen por una enfermedad o un golpe o una cirugía.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "rasgado_ticket",
+          "enSeg": 5.18,
+          "volumenDb": -11,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enSeg": 6.08,
+          "volumenDb": -9,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "metal_abanico",
+          "enSeg": 6.88,
+          "volumenDb": -10,
+          "clase": "ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "NO VEÍA DOBLE",
+      "texto": "Uno juraría que con dos pupilas se ve doble. Pero al niño no le pasaba. Los agujeros falsos sí pueden causar deslumbramiento o imagen doble.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "vuelo_whoosh_fintech",
+          "enSeg": 0.1,
+          "volumenDb": -12,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "banco_cc0/brillo_cristal_01",
+          "enSeg": 6.94,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "banco_cc0/pop_01",
+          "enSeg": 8.34,
+          "volumenDb": -10,
+          "clase": "ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "EL DATO QUE FALTABA",
+      "texto": "Al niño sí le encontraron menos vista en ese ojo. Pero él nunca se había quejado y por eso nadie lo llevó a revisar.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_corto_01",
+          "enSeg": 0.05,
+          "volumenDb": -12,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "banco_cc0/burbuja_02",
+          "enSeg": 1.6,
+          "volumenDb": -12,
+          "clase": "ui"
+        },
+        {
+          "nombre": "latido_grave",
+          "enSeg": 5.38,
+          "volumenDb": -9,
+          "clase": "impacto"
+        }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "MÍRALE LOS OJOS",
+      "texto": "Mira hoy las pupilas de tus hijos con buena luz. Llévalos al oculista si una se ve distinta aunque no se quejen.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_aire_01",
+          "enSeg": 0.05,
+          "volumenDb": -12,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "banco_cc0/ui_confirmar_01",
+          "enSeg": 3.43,
+          "volumenDb": -10,
+          "clase": "ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "MÁNDASELO",
+      "texto": "Mándale esto a quien tenga un niño pequeño en casa. A veces un ojo raro no duele y por eso nadie lo revisa.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 0.62,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "cierre_feliz",
+          "enSeg": 6.26,
+          "volumenDb": -12,
+          "clase": "ui"
+        }
+      ]
+    }
+  ]
+}

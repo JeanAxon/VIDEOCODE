@@ -220,7 +220,7 @@ npm run auditar:estetica -- --proyecto=<id>                  # puntúa el MP4 0�
 npm run juez:sin-audio -- --proyecto=<id>                    # hoja ciega sin subtítulos (y nota IA si hay GEMINI_API_KEY)
 ```
 
-> **Regresión visual (`libreria/` y `motor/`):** activa el hook con `npm run hooks:instalar`. Todo commit que toque `libreria/` o `motor/` exige `npm run regresion:visual` en verde (el dueño aprueba cambios intencionales con `npm run regresion:aprobar`).
+> **Regresión visual (`libreria/` y `motor/`):** activa el hook con `npm run hooks:instalar`. Todo commit que toque `libreria/` o `motor/` exige `npm run regresion:visual` en verde (el dueño aprueba cambios intencionales con un botón en el chat, o con `npm run regresion:aprobar` en su terminal).
 
 ---
 
@@ -260,7 +260,7 @@ npm run juez:sin-audio -- --proyecto=<id>                    # hoja ciega sin su
 | `render` o `mezcla:pro --publicar` bloqueados | Falta Compuerta 1 verde o algún juez (`ritmo`, `auditar:visual`, `juez:direccion`, `auditar:estetica`) en fallo |
 | `Python Qwen3-TTS terminó con código 1` | Revisa `stderr` (CUDA/VRAM, venv `.venv_qwen3` o referencia de voz). Los beats ya generados quedan en caché |
 | No se encontró Chromium | `npx playwright-core install chromium` (Linux: añadir `--with-deps`) |
-| Hook `pre-commit` bloquea cambios en `libreria/` | Corre `npm run regresion:visual`; si el cambio es intencional, el dueño corre `npm run regresion:aprobar` |
+| Hook `pre-commit` bloquea cambios en `libreria/` | Corre `npm run regresion:visual`; si el cambio es intencional, el dueño lo aprueba con el botón del chat o corre `npm run regresion:aprobar` |
 
 ---
 

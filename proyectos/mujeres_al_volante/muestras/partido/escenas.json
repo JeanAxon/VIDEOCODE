@@ -1,0 +1,23 @@
+{
+  "version": "escenas/2",
+  "motor": "laboratorio2d",
+  "fondo": "noche",
+  "subtitulos": "completos",
+  "actores": {
+    "el": { "tipo": "objeto", "objeto": "persona" },
+    "ella": { "tipo": "objeto", "objeto": "persona" },
+    "llaves": { "tipo": "objeto", "objeto": "persona" }
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "enfasis": ["dos", "cervezas", "mejor", "novia", "llaves"],
+      "acciones": [
+        { "en": "inicio", "hacer": "aparecer", "actor": "el" },
+        { "en": "mejor", "hacer": "resaltar", "actor": "el" },
+        { "en": "novia", "hacer": "aparecer", "actor": "ella", "en_lugar_de": "el" },
+        { "en": "llaves", "hacer": "aparecer", "actor": "llaves", "en_lugar_de": "ella" }
+      ]
+    }
+  ]
+}

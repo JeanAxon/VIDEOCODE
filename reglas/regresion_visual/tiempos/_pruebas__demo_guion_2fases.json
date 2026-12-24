@@ -1,0 +1,319 @@
+{
+  "version": "generar_audio/2",
+  "proyecto": "_pruebas/demo_guion_2fases",
+  "fps": 30,
+  "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+  "idioma": "Spanish",
+  "python": ".venv_qwen3/bin/python",
+  "velocidadVoz": 1,
+  "sfxModo": null,
+  "duracionTotalSeg": 65,
+  "framesTotales": 1950,
+  "duracionMezclaSeg": 64.985,
+  "medicion": {
+    "lufsIntegradas": -15.2,
+    "umbralLufs": -25.3,
+    "rangoDinamicoLu": 1.9,
+    "picoVerdaderoDbfs": -2.2
+  },
+  "mezcla": "salida/_pruebas/demo_guion_2fases/mezcla.wav",
+  "carpetaCache": "salida/_pruebas/demo_guion_2fases/cache_audio",
+  "manifiestoHashes": "salida/_pruebas/demo_guion_2fases/cache_audio/hashes_audio.json",
+  "cache": {
+    "generados": 0,
+    "reutilizados": 8,
+    "sinVoz": 0,
+    "sfxFaltantes": []
+  },
+  "musica": {
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "texto": "Desconectas el cargador cada noche para ahorrar luz, pero casi no mueve tu recibo. El verdadero culpable está en tu cocina.",
+      "hash": "ee7f50ae04c2fd028ff64dc44d1c55bd197241ada9fad7437a3edc8d782858c7",
+      "archivoVoz": "salida/_pruebas/demo_guion_2fases/cache_audio/beat_01.wav",
+      "desdeCache": true,
+      "duracionVozSeg": 7.385,
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.22,
+      "duracionMinSeg": 0,
+      "inicioFrame": 0,
+      "frames": 229,
+      "inicioSeg": 0,
+      "duracionSeg": 7.633333,
+      "finSeg": 7.633333
+    },
+    {
+      "id": "beat_02",
+      "texto": "Un cargador enchufado sin celular consume menos de medio vatio. Al final del año completo eso suma apenas unos cuantos centavos.",
+      "hash": "5112a23ac378bc89be0cd83995f32bcbfa8c56ab72d1271864e1dd6665a6db0f",
+      "archivoVoz": "salida/_pruebas/demo_guion_2fases/cache_audio/beat_02.wav",
+      "desdeCache": true,
+      "duracionVozSeg": 7.785,
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "duracionMinSeg": 0,
+      "inicioFrame": 229,
+      "frames": 244,
+      "inicioSeg": 7.633333,
+      "duracionSeg": 8.133333,
+      "finSeg": 15.766667
+    },
+    {
+      "id": "beat_03",
+      "texto": "¿Y apagar el router antes de dormir? Suena súper disciplinado, pero un módem normal gasta tan poco que apenas lo notas al mes.",
+      "hash": "991dd078542f52e3d16bd2ff7f4508ccd94f8f89faf0bba8bf942f8d66cbe5ac",
+      "archivoVoz": "salida/_pruebas/demo_guion_2fases/cache_audio/beat_03.wav",
+      "desdeCache": true,
+      "duracionVozSeg": 7.62,
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "duracionMinSeg": 0,
+      "inicioFrame": 473,
+      "frames": 239,
+      "inicioSeg": 15.766667,
+      "duracionSeg": 7.966667,
+      "finSeg": 23.733333
+    },
+    {
+      "id": "beat_04",
+      "texto": "Entonces, ¿qué aparato sí te infla la factura sin hacer ruido? Tu refrigerador cuando la goma de la puerta ya no sella bien.",
+      "hash": "78791484a9c550439c0fbd10c86acc0695375b409e6714399d52eeb463f029f5",
+      "archivoVoz": "salida/_pruebas/demo_guion_2fases/cache_audio/beat_04.wav",
+      "desdeCache": true,
+      "duracionVozSeg": 7.455042,
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "duracionMinSeg": 0,
+      "inicioFrame": 712,
+      "frames": 234,
+      "inicioSeg": 23.733333,
+      "duracionSeg": 7.8,
+      "finSeg": 31.533333
+    },
+    {
+      "id": "beat_05",
+      "texto": "Cada vez que entra aire tibio por esa rendija, el motor arranca otra vez. Haz la prueba: cierra la puerta mordiendo un billete.",
+      "hash": "f04f7b96a2d66f72e93118c0422ab08e49d641f0df62ba7093b1523e5f0ece72",
+      "archivoVoz": "salida/_pruebas/demo_guion_2fases/cache_audio/beat_05.wav",
+      "desdeCache": true,
+      "duracionVozSeg": 7.87,
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "duracionMinSeg": 0,
+      "inicioFrame": 946,
+      "frames": 246,
+      "inicioSeg": 31.533333,
+      "duracionSeg": 8.2,
+      "finSeg": 39.733333
+    },
+    {
+      "id": "beat_06",
+      "texto": "Si el billete sale fácil estás pagando frío que se escapa todo el día. Casi nadie sabe que una nevera de más de diez años pierde sellado aunque enfríe igual.",
+      "hash": "d10856f81893ebeab1e715dfd601affe822ddd93fdfeaa5666de1600ca54e7e1",
+      "archivoVoz": "salida/_pruebas/demo_guion_2fases/cache_audio/beat_06.wav",
+      "desdeCache": true,
+      "duracionVozSeg": 9.17,
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.28,
+      "duracionMinSeg": 0,
+      "inicioFrame": 1192,
+      "frames": 288,
+      "inicioSeg": 39.733333,
+      "duracionSeg": 9.6,
+      "finSeg": 49.333333
+    },
+    {
+      "id": "beat_07",
+      "texto": "Limpia esa goma con agua tibia y deja cinco centímetros detrás del refrigerador para que respire. Solo eso baja el esfuerzo del motor.",
+      "hash": "90533bc55c0e4412a6e97634386cb47a48537add0918046f2f77ac21e6233b42",
+      "archivoVoz": "salida/_pruebas/demo_guion_2fases/cache_audio/beat_07.wav",
+      "desdeCache": true,
+      "duracionVozSeg": 8.1,
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "duracionMinSeg": 0,
+      "inicioFrame": 1480,
+      "frames": 253,
+      "inicioSeg": 49.333333,
+      "duracionSeg": 8.433333,
+      "finSeg": 57.766667
+    },
+    {
+      "id": "beat_08",
+      "texto": "Deja de pelearte con el cargador cada noche y revisa esa puerta hoy. Mándale esto a tu familia antes del próximo recibo.",
+      "hash": "c5c39a7627e6d0dff659ca14e2c4cc7f1239ef59d3ba7addd43ca3316f8ae316",
+      "archivoVoz": "salida/_pruebas/demo_guion_2fases/cache_audio/beat_08.wav",
+      "desdeCache": true,
+      "duracionVozSeg": 6.880042,
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "duracionMinSeg": 0,
+      "inicioFrame": 1733,
+      "frames": 217,
+      "inicioSeg": 57.766667,
+      "duracionSeg": 7.233333,
+      "finSeg": 65
+    }
+  ],
+  "sfx": [
+    {
+      "nombre": "bomba_riser_hit",
+      "beatId": "beat_01",
+      "ruta": "libreria/audio/sfx/bomba_riser_hit.wav",
+      "enSeg": 4.44,
+      "volumenDb": -7
+    },
+    {
+      "nombre": "sello_goma",
+      "beatId": "beat_01",
+      "ruta": "libreria/audio/sfx/sello_goma.wav",
+      "enSeg": 6.96,
+      "volumenDb": -7
+    },
+    {
+      "nombre": "tachon_marcador",
+      "beatId": "beat_02",
+      "ruta": "libreria/audio/sfx/tachon_marcador.wav",
+      "enSeg": 9.973333,
+      "volumenDb": -7
+    },
+    {
+      "nombre": "pop_titulo",
+      "beatId": "beat_02",
+      "ruta": "libreria/audio/sfx/pop_titulo.wav",
+      "enSeg": 10.773333,
+      "volumenDb": -7
+    },
+    {
+      "nombre": "alerta_ping",
+      "beatId": "beat_03",
+      "ruta": "libreria/audio/sfx/alerta_ping.wav",
+      "enSeg": 22.126667,
+      "volumenDb": -7
+    },
+    {
+      "nombre": "click_ui",
+      "beatId": "beat_03",
+      "ruta": "libreria/audio/sfx/click_ui.wav",
+      "enSeg": 23.146667,
+      "volumenDb": -7
+    },
+    {
+      "nombre": "click_ui",
+      "beatId": "beat_04",
+      "ruta": "libreria/audio/sfx/click_ui.wav",
+      "enSeg": 24.233333,
+      "volumenDb": -7
+    },
+    {
+      "nombre": "alerta_ping",
+      "beatId": "beat_04",
+      "ruta": "libreria/audio/sfx/alerta_ping.wav",
+      "enSeg": 25.923333,
+      "volumenDb": -7
+    },
+    {
+      "nombre": "moneda_cae",
+      "beatId": "beat_04",
+      "ruta": "libreria/audio/sfx/moneda_cae.wav",
+      "enSeg": 28.193333,
+      "volumenDb": -7
+    },
+    {
+      "nombre": "bomba_riser_hit",
+      "beatId": "beat_04",
+      "ruta": "libreria/audio/sfx/bomba_riser_hit.wav",
+      "enSeg": 30.593333,
+      "volumenDb": -7
+    },
+    {
+      "nombre": "impacto_suave",
+      "beatId": "beat_05",
+      "ruta": "libreria/audio/sfx/impacto_suave.wav",
+      "enSeg": 34.533333,
+      "volumenDb": -7
+    },
+    {
+      "nombre": "sello_goma",
+      "beatId": "beat_05",
+      "ruta": "libreria/audio/sfx/sello_goma.wav",
+      "enSeg": 36.693333,
+      "volumenDb": -7
+    },
+    {
+      "nombre": "banco_cc0/pop_01",
+      "beatId": "beat_06",
+      "ruta": "libreria/audio/sfx/banco_cc0/pop_01.wav",
+      "enSeg": 40.633333,
+      "volumenDb": -7
+    },
+    {
+      "nombre": "banco_cc0/pop_entrada_01",
+      "beatId": "beat_06",
+      "ruta": "libreria/audio/sfx/banco_cc0/pop_entrada_01.wav",
+      "enSeg": 41.933333,
+      "volumenDb": -7
+    },
+    {
+      "nombre": "aire_ventilacion",
+      "beatId": "beat_06",
+      "ruta": "libreria/audio/sfx/aire_ventilacion.wav",
+      "enSeg": 42.593333,
+      "volumenDb": -7
+    },
+    {
+      "nombre": "alerta_ping",
+      "beatId": "beat_06",
+      "ruta": "libreria/audio/sfx/alerta_ping.wav",
+      "enSeg": 47.393333,
+      "volumenDb": -7
+    },
+    {
+      "nombre": "banco_cc0/ui_confirmar_01",
+      "beatId": "beat_07",
+      "ruta": "libreria/audio/sfx/banco_cc0/ui_confirmar_01.wav",
+      "enSeg": 52.233333,
+      "volumenDb": -7
+    },
+    {
+      "nombre": "llave_abrir",
+      "beatId": "beat_07",
+      "ruta": "libreria/audio/sfx/llave_abrir.wav",
+      "enSeg": 54.413333,
+      "volumenDb": -7
+    },
+    {
+      "nombre": "banco_cc0/pop_01",
+      "beatId": "beat_08",
+      "ruta": "libreria/audio/sfx/banco_cc0/pop_01.wav",
+      "enSeg": 58.666667,
+      "volumenDb": -7
+    },
+    {
+      "nombre": "banco_cc0/pop_01",
+      "beatId": "beat_08",
+      "ruta": "libreria/audio/sfx/banco_cc0/pop_01.wav",
+      "enSeg": 60.066667,
+      "volumenDb": -7
+    },
+    {
+      "nombre": "banco_cc0/pop_01",
+      "beatId": "beat_08",
+      "ruta": "libreria/audio/sfx/banco_cc0/pop_01.wav",
+      "enSeg": 61.466667,
+      "volumenDb": -7
+    },
+    {
+      "nombre": "banco_cc0/remate_exito_01",
+      "beatId": "beat_08",
+      "ruta": "libreria/audio/sfx/banco_cc0/remate_exito_01.wav",
+      "enSeg": 62.806667,
+      "volumenDb": -7
+    }
+  ]
+}

@@ -14,16 +14,25 @@ Verifica lo que realmente sale en pantalla, pasa las compuertas de calidad y gen
 - **Un fallo se diagnostica antes de reintentar.** Lee `stderr` y el JSON del informe; nunca repitas el mismo comando en bucle.
 - **Corrige solo lo afectado.** Usa `contexto_beat.mjs` en lugar de reescribir la escena completa.
 
+## Camino normal: una sola orden
+
+```bash
+npm run cerrar -- --proyecto=<id> --solo-previo   # todas las revisiones previas; junta los fallos
+npm run cerrar -- --proyecto=<id>                 # lo anterior + render + revisión final + mezcla definitiva
+```
+
+Ejecútala en segundo plano, con los styleframes ya aprobados por el dueño. Los flujos 2 a 5 de abajo son **para diagnosticar** un paso concreto que haya fallado: no los corras a mano si `cerrar` está en verde. Lo que sí es trabajo tuyo es **mirar** las hojas de fotogramas (flujo 1) y corregir lo flojo.
+
 ## Mapa de compuertas
 
 | Compuerta | Cuándo | Comando central | Evidencia |
 |---|---|---|---|
 | 1. Guion + audio | La cierra `vc-audio` | `auditoria_qa.mjs --solo-guion-audio` | `qa_guion_audio.json` aprobado |
-| 2. Styleframes / tandas | Antes de animar y por tandas de ≤ 6 beats | `ver:beats` | `ver_beats.png` + `ver_beats_meta.json` + `ver_beats_congelamiento.json` |
+| 2. Styleframes / tandas | Antes de animar y por tandas de ≤ 5 beats | `ver:beats` | `ver_beats.png` + `ver_beats_meta.json` + `ver_beats_congelamiento.json` |
 | 3. QA completo | Antes del render final | `qa` | `qa_resultados.json` |
 | 4. Post-render | Con el MP4 ya generado | `auditar:video` | `auditoria_video.json` |
 
-## Flujo 1: revisión visual por tandas (≤ 6 beats)
+## Flujo 1: revisión visual por tandas (≤ 5 beats)
 
 ```bash
 # Renderiza la hoja de comprobación de la tanda (incluye detector de congelamiento en 50/75/92 % del área héroe)
@@ -38,8 +47,13 @@ npm run preview -- --proyecto=<id>
 
 Salidas en `salida/<id>/`: `ver_beats.png`, `_ver_beats_tmp/*.png`, `ver_beats_meta.json`, `ver_beats_congelamiento.json` y `ver_beats_revisor3d.json`.
 
-**Checklist al mirar la hoja (con visión, beat por beat):**
+**La hoja es un índice, no una revisión.** Cada cuadro mide unos 216 px. Abre a tamaño completo un fotograma por beat en `_ver_beats_tmp/`; "riqueza" cuenta píxeles y da 100 aunque la piel parezca madera.
 
+**Piezas reconocibles** (obligatorio en 3D y con referencia; `cerrar` se detiene sin esto): `npm run piezas -- --proyecto=<id>`, y un agente nuevo juzga con `salida/<id>/piezas/encargo_juez.md`. Quien dibujó no juzga ni edita `juicio.json`.
+
+**Checklist al mirar los fotogramas (con visión, beat por beat):**
+
+0. Cada objeto y material se reconoce sin leer el rótulo, y las partes que se tocan están unidas.
 1. Texto legible: sin clipping, sin desbordes, sin superposición con props.
 2. Sin beats congelados: el detector solo marca sospechosos; confirma a ojo que hay movimiento real en la fase C.
 3. Sin errores de runtime ni frames en blanco o negros inesperados.
@@ -195,7 +209,7 @@ Si se tocaron módulos o scripts, actualiza el mapa: `npm run mapa`.
 - [ ] `mezcla_pro.wav` publicado y escuchado por una persona.
 - [ ] `salida/<id>/<id>.mp4` generado.
 - [ ] `npm run auditar:estetica -- --proyecto=<id>` sobre el umbral calibrado (bloquea `mezcla:pro --publicar`). Si falla, abre `salida/<id>/estetica_peores.png`, corrige los beats peor puntuados según sus motivos, re-renderiza y vuelve a medir.
-- [ ] Si tocaste `libreria/` o `motor/`: `npm run regresion:visual` en verde, o el dueño aprobó el cambio con `npm run regresion:aprobar` tras ver `salida/_agente/regresion_visual_diferencias.png`.
+- [ ] Si tocaste `libreria/` o `motor/`: `npm run regresion:visual` en verde, o el dueño aprobó el cambio con el botón de «Dibujos · librería: ...» (ver `AGENTS.md`) tras ver la imagen que indica la revisión.
 - [ ] `auditoria_video.json` con `ok: true` en todas las auditorías ejecutadas.
 - [ ] `tokens:runs` y `aprendizajes` ejecutados.
 - [ ] Si se tocó código del motor: `npm run mapa` actualizado.

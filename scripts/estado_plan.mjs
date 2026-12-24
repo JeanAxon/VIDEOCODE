@@ -14,6 +14,7 @@
  */
 import { motivosRitmo } from './auditoria_ritmo.mjs';
 import { motivosVisual } from './auditoria_visual.mjs';
+import { motivosPiezas } from './piezas.mjs';
 import { motivosJuezDireccion } from './juez_direccion.mjs';
 import { motivosEstetica } from './medidor_estetico.mjs';
 import fs from 'node:fs';
@@ -608,6 +609,7 @@ export async function verificarCompuertasPublicacion({
   const ritmo = [
     ...motivosRitmo(proyecto),
     ...motivosVisual(proyecto),
+    ...motivosPiezas(proyecto),
     ...(String(proyecto).startsWith('_pruebas') ? [] : motivosJuezDireccion(proyecto)),
     ...(String(comando).includes('publicar') ? motivosEstetica(proyecto) : []),
   ];

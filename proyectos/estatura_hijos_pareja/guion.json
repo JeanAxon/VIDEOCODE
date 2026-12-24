@@ -1,0 +1,193 @@
+{
+  "perfil": "stupy_doo",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "«CON ESE BAJITO NO»",
+      "texto": "No te cases con ese bajito porque mis nietos van a salir iguales. Lo dijo la suegra con el novio sentado a la mesa.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "LA SERVILLETA",
+      "texto": "El novio se puso rojo y la hija soltó el tenedor. Entonces él pidió una pluma y sacó la cuenta en una servilleta.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "LA CUENTA EXISTE",
+      "texto": "La suegra tenía razón en algo porque esa cuenta sí existe. La usan los pediatras para calcular cuánto puede medir un hijo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "SUMA A LOS DOS",
+      "texto": "Suma los centímetros que mide el papá y los que mide la mamá. Para un niño agrégale trece y parte todo a la mitad.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "HAZLA CON TU FAMILIA",
+      "texto": "Si es niña le restas trece en lugar de sumarlos. Hazla con tus papás y mira por cuánto falló contigo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "MÁS ALTO QUE SU PAPÁ",
+      "texto": "El novio mide uno sesenta y tres y ella mide uno sesenta. El hijo les salió de uno sesenta y ocho en la servilleta.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "¿Y CON UNO DE 1.80?",
+      "texto": "La suegra contestó que con un novio de uno ochenta saldrían más altos. Es cierto pero diecisiete centímetros más de novio solo suben ocho y medio.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.28,
+      "sfx": []
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "DIEZ ARRIBA O DIEZ ABAJO",
+      "texto": "Y la cuenta trae un margen de unos diez centímetros para cada lado. Ese niño puede medir entre uno cincuenta y ocho y uno setenta y ocho.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.28,
+      "sfx": []
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "NI TAN ALTOS NI TAN BAJOS",
+      "texto": "Dos papás altísimos suelen tener hijos altos pero no tanto como ellos. Con dos papás muy bajitos los hijos suelen subir un poco.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "EL HERMANO PRESTADO",
+      "texto": "Entonces la hija señaló a su hermano que mide uno setenta y nueve. Ahí nadie más pasa de uno setenta y en las fotos parece prestado.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.28,
+      "sfx": []
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "LA MEZCLA QUE TE TOCÓ",
+      "texto": "Cada hijo recibe una mezcla distinta de miles de piezas genéticas. A uno le tocan más de las que suman y a otro menos.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "A OTROS LES PASA ALGO MÁS",
+      "texto": "Una pubertad muy temprana o una hormona que falta también cambian la estatura. Y hay quien solo da el estirón más tarde que sus compañeros.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "CUÁNDO REVISARLO",
+      "texto": "Un niño que dejó de crecer necesita que lo revise su pediatra. Llévalo también si va quedando muy lejos de la estatura de su familia.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "LA TRAMPA DE LA FÓRMULA",
+      "texto": "La hija miró otra vez la servilleta y encontró algo raro. Con esa cuenta sola el promedio no subiría de una generación a otra.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "ONCE CENTÍMETROS",
+      "texto": "Pero en cien años los hombres de Latinoamérica ganaron unos once centímetros. Ese estirón no salió de escoger novios más altos.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "LO QUE HABÍA EN EL PLATO",
+      "texto": "Los niños comieron mejor y se enfermaron menos mientras crecían. Pero en varios países de la región el estirón ya casi se frenó.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_17",
+      "titularSugerido": "LO QUE CALLABA LA SUEGRA",
+      "texto": "La suegra bajó la mirada porque de niña comió muy poco. En la escuela se burlaban de su estatura y temía eso para un nieto.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_18",
+      "titularSugerido": "EMPEZÓ EN ESTA MESA",
+      "texto": "Entre casi mil alumnos estudiados los bajitos tenían tantos amigos como los altos. Lo que sí lastima es la burla y esa empezó en su mesa.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.28,
+      "sfx": []
+    },
+    {
+      "id": "beat_19",
+      "titularSugerido": "LA PAREJA NO DECIDE SOLA",
+      "texto": "Tu pareja sí influye en la estatura de tus hijos pero no la decide. A ti te toca que coman bien y que nadie los apode.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.28,
+      "sfx": []
+    },
+    {
+      "id": "beat_20",
+      "titularSugerido": "MÍDETE PRIMERO",
+      "texto": "Mándaselo a quien ya le puso estatura mínima a su yerno. Y que primero haga la cuenta con su propia familia.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    }
+  ]
+}

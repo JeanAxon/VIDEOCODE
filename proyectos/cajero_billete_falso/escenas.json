@@ -1,0 +1,782 @@
+{
+ "version": "escenas/2",
+ "motor": "laboratorio2d",
+ "fondo": "noche",
+ "subtitulos": "completos",
+ "portada": true,
+ "tamanoEstable": true,
+ "actores": {
+  "cajero": {
+   "tipo": "cajero",
+   "app": "CAJERO",
+   "acento": "azul",
+   "filas": [
+    {
+     "id": "retiro",
+     "tipo": "dato",
+     "etiqueta": "Tu retiro",
+     "valor": 100
+    }
+   ]
+  },
+  "billete": {
+   "tipo": "objeto",
+   "objeto": "billetes"
+  },
+  "banco": {
+   "tipo": "objeto",
+   "objeto": "banco"
+  },
+  "celular": {
+   "tipo": "objeto",
+   "objeto": "celular"
+  },
+  "senor": {
+   "tipo": "objeto",
+   "objeto": "persona"
+  },
+  "cajera": {
+   "tipo": "objeto",
+   "objeto": "persona"
+  },
+  "gerente": {
+   "tipo": "objeto",
+   "objeto": "persona"
+  },
+  "vendedor": {
+   "tipo": "objeto",
+   "objeto": "persona"
+  },
+  "tecnica": {
+   "tipo": "objeto",
+   "objeto": "persona"
+  },
+  "tendero": {
+   "tipo": "objeto",
+   "objeto": "persona"
+  },
+  "encargada": {
+   "tipo": "objeto",
+   "objeto": "persona"
+  },
+  "amigo": {
+   "tipo": "objeto",
+   "objeto": "persona"
+  },
+  "revision": {
+   "tipo": "objeto",
+   "objeto": "contrato",
+   "texto": "REVISIÓN"
+  },
+  "lista": {
+   "tipo": "objeto",
+   "objeto": "contrato",
+   "texto": "CARGA"
+  },
+  "comprobante": {
+   "tipo": "objeto",
+   "objeto": "contrato",
+   "texto": "21:07"
+  },
+  "multa": {
+   "tipo": "objeto",
+   "objeto": "contrato",
+   "texto": "MULTA"
+  },
+  "recibo": {
+   "tipo": "objeto",
+   "objeto": "contrato",
+   "texto": "RECIBO"
+  },
+  "negativa": {
+   "tipo": "objeto",
+   "objeto": "contrato",
+   "texto": "NO"
+  }
+ },
+ "beats": [
+  {
+   "id": "beat_01",
+   "enfasis": [
+    "falso",
+    "reclamar",
+    "perder",
+    "dinero"
+   ],
+   "acciones": [
+    {
+     "en": "inicio",
+     "hacer": "aparecer",
+     "actor": "cajero"
+    },
+    {
+     "en": "inicio",
+     "hacer": "aparecer",
+     "actor": "billete",
+     "junto_a": "cajero",
+     "camara": "fija"
+    },
+    {
+     "en": "acaba",
+     "hacer": "aparecer",
+     "actor": "senor",
+     "en_lugar_de": "cajero"
+    },
+    {
+     "en": "un",
+     "hacer": "aparecer",
+     "actor": "billete",
+     "en_lugar_de": "senor"
+    },
+    {
+     "en": "falso",
+     "hacer": "resaltar",
+     "actor": "billete"
+    },
+    {
+     "en": "falso",
+     "hacer": "resaltar",
+     "actor": "senor"
+    },
+    {
+     "en": "Si",
+     "hacer": "aparecer",
+     "actor": "cajera",
+     "en_lugar_de": "billete"
+    },
+    {
+     "en": "entregas",
+     "hacer": "resaltar",
+     "actor": "senor"
+    },
+    {
+     "en": "sin",
+     "hacer": "aparecer",
+     "actor": "billete",
+     "en_lugar_de": "cajera"
+    },
+    {
+     "en": "puedes",
+     "hacer": "aparecer",
+     "actor": "senor",
+     "en_lugar_de": "billete"
+    },
+    {
+     "en": "dinero",
+     "hacer": "resaltar",
+     "actor": "senor"
+    }
+   ]
+  },
+  {
+   "id": "beat_02",
+   "enfasis": [
+    "banco",
+    "quedarse",
+    "bueno"
+   ],
+   "acciones": [
+    {
+     "en": "inicio",
+     "hacer": "aparecer",
+     "actor": "banco",
+     "en_lugar_de": "senor"
+    },
+    {
+     "en": "banco",
+     "hacer": "resaltar",
+     "actor": "senor"
+    },
+    {
+     "en": "quedarse",
+     "hacer": "aparecer",
+     "actor": "billete",
+     "en_lugar_de": "banco"
+    },
+    {
+     "en": "billete",
+     "hacer": "resaltar",
+     "actor": "billete"
+    },
+    {
+     "en": "no",
+     "hacer": "aparecer",
+     "actor": "cajera",
+     "en_lugar_de": "billete"
+    },
+    {
+     "en": "bueno",
+     "hacer": "aparecer",
+     "actor": "senor",
+     "en_lugar_de": "cajera"
+    }
+   ]
+  },
+  {
+   "id": "beat_03",
+   "enfasis": [
+    "revisarlo",
+    "cajero",
+    "reclamar"
+   ],
+   "acciones": [
+    {
+     "en": "inicio",
+     "hacer": "aparecer",
+     "actor": "cajera",
+     "en_lugar_de": "senor"
+    },
+    {
+     "en": "solo",
+     "hacer": "aparecer",
+     "actor": "revision",
+     "en_lugar_de": "cajera"
+    },
+    {
+     "en": "revisarlo",
+     "hacer": "resaltar",
+     "actor": "revision"
+    },
+    {
+     "en": "Entonces",
+     "hacer": "aparecer",
+     "actor": "senor",
+     "en_lugar_de": "revision"
+    },
+    {
+     "en": "su",
+     "hacer": "aparecer",
+     "actor": "cajero",
+     "en_lugar_de": "senor"
+    },
+    {
+     "en": "cajero",
+     "hacer": "resaltar",
+     "actor": "senor"
+    },
+    {
+     "en": "reclamar",
+     "hacer": "aparecer",
+     "actor": "revision",
+     "en_lugar_de": "cajero"
+    }
+   ]
+  },
+  {
+   "id": "beat_04",
+   "enfasis": [
+    "banco",
+    "otra",
+    "parte"
+   ],
+   "acciones": [
+    {
+     "en": "inicio",
+     "hacer": "aparecer",
+     "actor": "gerente",
+     "en_lugar_de": "revision"
+    },
+    {
+     "en": "te",
+     "hacer": "aparecer",
+     "actor": "vendedor",
+     "en_lugar_de": "gerente"
+    },
+    {
+     "en": "dieron",
+     "hacer": "aparecer",
+     "actor": "billete",
+     "en_lugar_de": "vendedor",
+     "camara": "fija"
+    },
+    {
+     "en": "otra",
+     "hacer": "aparecer",
+     "actor": "senor",
+     "en_lugar_de": "billete"
+    }
+   ]
+  },
+  {
+   "id": "beat_05",
+   "enfasis": [
+    "número",
+    "delatar",
+    "comparan",
+    "cajero"
+   ],
+   "acciones": [
+    {
+     "en": "inicio",
+     "hacer": "aparecer",
+     "actor": "billete",
+     "en_lugar_de": "senor"
+    },
+    {
+     "en": "impreso",
+     "hacer": "resaltar",
+     "actor": "billete"
+    },
+    {
+     "en": "puede",
+     "hacer": "resaltar",
+     "actor": "billete"
+    },
+    {
+     "en": "dónde",
+     "hacer": "aparecer",
+     "actor": "cajero",
+     "en_lugar_de": "billete"
+    },
+    {
+     "en": "Algunos",
+     "hacer": "aparecer",
+     "actor": "tecnica",
+     "en_lugar_de": "cajero"
+    },
+    {
+     "en": "comparan",
+     "hacer": "aparecer",
+     "actor": "lista",
+     "en_lugar_de": "tecnica"
+    },
+    {
+     "en": "cargaron",
+     "hacer": "resaltar",
+     "actor": "lista"
+    },
+    {
+     "en": "cajero",
+     "hacer": "aparecer",
+     "actor": "billete",
+     "en_lugar_de": "lista"
+    }
+   ]
+  },
+  {
+   "id": "beat_06",
+   "enfasis": [
+    "foto",
+    "dos",
+    "hora",
+    "video"
+   ],
+   "acciones": [
+    {
+     "en": "inicio",
+     "hacer": "resaltar",
+     "actor": "billete"
+    },
+    {
+     "en": "foto",
+     "hacer": "aparecer",
+     "actor": "celular",
+     "en_lugar_de": "billete"
+    },
+    {
+     "en": "por",
+     "hacer": "resaltar",
+     "actor": "billete"
+    },
+    {
+     "en": "dos",
+     "hacer": "resaltar",
+     "actor": "celular"
+    },
+    {
+     "en": "Anota",
+     "hacer": "aparecer",
+     "actor": "comprobante",
+     "en_lugar_de": "celular"
+    },
+    {
+     "en": "hora",
+     "hacer": "resaltar",
+     "actor": "comprobante"
+    },
+    {
+     "en": "pide",
+     "hacer": "aparecer",
+     "actor": "senor",
+     "en_lugar_de": "comprobante"
+    },
+    {
+     "en": "video",
+     "hacer": "resaltar",
+     "actor": "senor"
+    },
+    {
+     "en": "cajero",
+     "hacer": "resaltar",
+     "actor": "cajero"
+    }
+   ]
+  },
+  {
+   "id": "beat_07",
+   "enfasis": [
+    "entregan",
+    "nunca",
+    "pasan",
+    "tendero"
+   ],
+   "acciones": [
+    {
+     "en": "inicio",
+     "hacer": "resaltar",
+     "actor": "senor"
+    },
+    {
+     "en": "aunque",
+     "hacer": "aparecer",
+     "actor": "banco",
+     "en_lugar_de": "senor"
+    },
+    {
+     "en": "nunca",
+     "hacer": "aparecer",
+     "actor": "senor",
+     "en_lugar_de": "banco"
+    },
+    {
+     "en": "Otros",
+     "hacer": "aparecer",
+     "actor": "billete",
+     "en_lugar_de": "senor"
+    },
+    {
+     "en": "pasan",
+     "hacer": "resaltar",
+     "actor": "senor"
+    },
+    {
+     "en": "para",
+     "hacer": "aparecer",
+     "actor": "tendero",
+     "en_lugar_de": "billete"
+    },
+    {
+     "en": "tendero",
+     "hacer": "resaltar",
+     "actor": "tendero"
+    }
+   ]
+  },
+  {
+   "id": "beat_08",
+   "enfasis": [
+    "falso",
+    "delito",
+    "multa",
+    "cárcel"
+   ],
+   "acciones": [
+    {
+     "en": "inicio",
+     "hacer": "aparecer",
+     "actor": "billete",
+     "en_lugar_de": "tendero"
+    },
+    {
+     "en": "sabes",
+     "hacer": "aparecer",
+     "actor": "senor",
+     "en_lugar_de": "billete"
+    },
+    {
+     "en": "delito",
+     "hacer": "resaltar",
+     "actor": "senor"
+    },
+    {
+     "en": "Puedes",
+     "hacer": "aparecer",
+     "actor": "multa",
+     "en_lugar_de": "senor"
+    },
+    {
+     "en": "cárcel",
+     "hacer": "resaltar",
+     "actor": "multa"
+    },
+    {
+     "en": "aunque",
+     "hacer": "aparecer",
+     "actor": "senor",
+     "en_lugar_de": "multa"
+    },
+    {
+     "en": "engañaran",
+     "hacer": "aparecer",
+     "actor": "cajero",
+     "en_lugar_de": "senor"
+    }
+   ]
+  },
+  {
+   "id": "beat_09",
+   "enfasis": [
+    "bueno",
+    "raro",
+    "relieve",
+    "contraluz"
+   ],
+   "acciones": [
+    {
+     "en": "inicio",
+     "hacer": "aparecer",
+     "actor": "senor",
+     "en_lugar_de": "cajero"
+    },
+    {
+     "en": "bueno",
+     "hacer": "aparecer",
+     "actor": "billete",
+     "en_lugar_de": "senor"
+    },
+    {
+     "en": "parezca",
+     "hacer": "aparecer",
+     "actor": "senor",
+     "en_lugar_de": "billete"
+    },
+    {
+     "en": "Toca",
+     "hacer": "aparecer",
+     "actor": "billete",
+     "en_lugar_de": "senor"
+    },
+    {
+     "en": "relieve",
+     "hacer": "resaltar",
+     "actor": "billete"
+    },
+    {
+     "en": "contraluz",
+     "hacer": "resaltar",
+     "actor": "billete"
+    }
+   ]
+  },
+  {
+   "id": "beat_10",
+   "enfasis": [
+    "días",
+    "cajón",
+    "hoy",
+    "banco"
+   ],
+   "acciones": [
+    {
+     "en": "inicio",
+     "hacer": "aparecer",
+     "actor": "senor",
+     "en_lugar_de": "billete"
+    },
+    {
+     "en": "días",
+     "hacer": "resaltar",
+     "actor": "senor"
+    },
+    {
+     "en": "Pero",
+     "hacer": "aparecer",
+     "actor": "billete",
+     "en_lugar_de": "senor"
+    },
+    {
+     "en": "cajón",
+     "hacer": "aparecer",
+     "actor": "senor",
+     "en_lugar_de": "billete"
+    },
+    {
+     "en": "hoy",
+     "hacer": "resaltar",
+     "actor": "senor"
+    },
+    {
+     "en": "banco",
+     "hacer": "aparecer",
+     "actor": "banco",
+     "en_lugar_de": "senor"
+    },
+    {
+     "en": "cajero",
+     "hacer": "aparecer",
+     "actor": "cajero",
+     "en_lugar_de": "banco"
+    }
+   ]
+  },
+  {
+   "id": "beat_11",
+   "enfasis": [
+    "llaman",
+    "levantes",
+    "recibo",
+    "número"
+   ],
+   "acciones": [
+    {
+     "en": "inicio",
+     "hacer": "aparecer",
+     "actor": "gerente",
+     "en_lugar_de": "cajero"
+    },
+    {
+     "en": "no",
+     "hacer": "aparecer",
+     "actor": "senor",
+     "en_lugar_de": "gerente"
+    },
+    {
+     "en": "levantes",
+     "hacer": "resaltar",
+     "actor": "gerente"
+    },
+    {
+     "en": "Pide",
+     "hacer": "aparecer",
+     "actor": "recibo",
+     "en_lugar_de": "senor"
+    },
+    {
+     "en": "reclamo",
+     "hacer": "aparecer",
+     "actor": "celular",
+     "en_lugar_de": "recibo"
+    },
+    {
+     "en": "número",
+     "hacer": "resaltar",
+     "actor": "recibo"
+    },
+    {
+     "en": "del#2",
+     "hacer": "resaltar",
+     "actor": "recibo"
+    },
+    {
+     "en": "billete",
+     "hacer": "aparecer",
+     "actor": "billete",
+     "en_lugar_de": "celular"
+    }
+   ]
+  },
+  {
+   "id": "beat_12",
+   "enfasis": [
+    "cabeza",
+    "no",
+    "escrito",
+    "quejas"
+   ],
+   "acciones": [
+    {
+     "en": "inicio",
+     "hacer": "aparecer",
+     "actor": "gerente",
+     "en_lugar_de": "billete"
+    },
+    {
+     "en": "cabeza",
+     "hacer": "resaltar",
+     "actor": "gerente"
+    },
+    {
+     "en": "Entonces",
+     "hacer": "aparecer",
+     "actor": "senor",
+     "en_lugar_de": "gerente"
+    },
+    {
+     "en": "ese",
+     "hacer": "resaltar",
+     "actor": "gerente"
+    },
+    {
+     "en": "por",
+     "hacer": "aparecer",
+     "actor": "negativa",
+     "en_lugar_de": "senor"
+    },
+    {
+     "en": "escrito",
+     "hacer": "resaltar",
+     "actor": "negativa"
+    },
+    {
+     "en": "llévalo",
+     "hacer": "aparecer",
+     "actor": "encargada",
+     "en_lugar_de": "negativa"
+    },
+    {
+     "en": "quejas",
+     "hacer": "aparecer",
+     "actor": "negativa",
+     "en_lugar_de": "encargada"
+    },
+    {
+     "en": "bancarias",
+     "hacer": "resaltar",
+     "actor": "senor"
+    }
+   ]
+  },
+  {
+   "id": "beat_13",
+   "enfasis": [
+    "pareja",
+    "efectivo",
+    "foto",
+    "recuperar"
+   ],
+   "acciones": [
+    {
+     "en": "inicio",
+     "hacer": "aparecer",
+     "actor": "celular",
+     "en_lugar_de": "negativa"
+    },
+    {
+     "en": "o",
+     "hacer": "aparecer",
+     "actor": "amigo",
+     "en_lugar_de": "celular"
+    },
+    {
+     "en": "efectivo",
+     "hacer": "resaltar",
+     "actor": "amigo"
+    },
+    {
+     "en": "Una",
+     "hacer": "aparecer",
+     "actor": "cajero",
+     "en_lugar_de": "amigo"
+    },
+    {
+     "en": "foto",
+     "hacer": "aparecer",
+     "actor": "amigo",
+     "en_lugar_de": "cajero"
+    },
+    {
+     "en": "ayudarle",
+     "hacer": "aparecer",
+     "actor": "senor",
+     "en_lugar_de": "amigo"
+    },
+    {
+     "en": "dinero",
+     "hacer": "aparecer",
+     "actor": "billete",
+     "en_lugar_de": "senor"
+    }
+   ]
+  }
+ ]
+}

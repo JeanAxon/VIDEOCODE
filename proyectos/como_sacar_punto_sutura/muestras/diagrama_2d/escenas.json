@@ -1,0 +1,56 @@
+{
+  "version": "escenas/2",
+  "motor": "laboratorio2d",
+  "fondo": "rejilla",
+  "portada": true,
+  "subtitulos": "completos",
+  "actores": {
+    "ficha_punto": {
+      "tipo": "documento",
+      "titulo": "PUNTO EN RODILLA",
+      "subtitulo": "RETIRO DE SUTURA",
+      "acento": "azul",
+      "filas": [
+        { "id": "zona", "tipo": "linea", "etiqueta": "ZONA", "valor": "Rodilla · 14 días" },
+        { "id": "corte", "tipo": "linea", "etiqueta": "CORTE", "valor": "Arriba del nudo" },
+        { "id": "efecto", "tipo": "texto", "texto": "Arrastra suciedad adentro", "oculta": true }
+      ]
+    },
+    "alerta_corte": {
+      "tipo": "etiqueta",
+      "texto": "CORTE EQUIVOCADO",
+      "acento": "naranja",
+      "tamano": "grande"
+    },
+    "bacterias": {
+      "tipo": "puntos",
+      "cantidad": 18,
+      "maximo": 18,
+      "forma": "disperso",
+      "acento": "lima",
+      "tamano": "normal"
+    },
+    "piel": {
+      "tipo": "objeto",
+      "objeto": "lupa",
+      "texto": "BAJO TU PIEL",
+      "acento": "naranja"
+    }
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "enfasis": ["Cortar", "no", "bacterias", "piel"],
+      "acciones": [
+        { "en": "inicio", "hacer": "aparecer", "actor": "ficha_punto" },
+        { "en": "rodilla", "hacer": "subrayar", "actor": "ficha_punto", "fila": "zona" },
+        { "en": "no", "hacer": "tachar", "actor": "ficha_punto", "fila": "corte" },
+        { "en": "toca", "hacer": "aparecer", "actor": "alerta_corte", "encima_de": "ficha_punto" },
+        { "en": "arrastra", "hacer": "aparecer", "actor": "bacterias", "debajo_de": "ficha_punto" },
+        { "en": "bacterias", "hacer": "aparecer", "actor": "piel", "junto_a": "bacterias" },
+        { "en": "bajo", "hacer": "viajar", "actor": "bacterias", "cantidad": 15, "a": "piel" },
+        { "en": "piel", "hacer": "sacudir", "actor": "piel" }
+      ]
+    }
+  ]
+}

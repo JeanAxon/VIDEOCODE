@@ -1,0 +1,16 @@
+{
+  "id": "_pruebas/demo_personajes2d",
+  "titulo": "Prueba de unión: personajes 2D",
+  "descripcion": "Ejemplo mínimo de @libreria/personajes2d con el motor. Sin voz; no se publica.",
+  "modo": "laboratorio2d",
+  "perfil": "corto_dinamico",
+  "postproceso": "ninguno",
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "duracionSeg": 0,
+  "estado": "prueba",
+  "beats": []
+}

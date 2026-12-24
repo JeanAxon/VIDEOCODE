@@ -18,10 +18,10 @@ Los videos 2D de Stupy Doo **no tienen ni un corte**. Hay **un solo mundo** y la
 ## Flujo
 
 1. `npm run laboratorio:preparar -- --proyecto=<id>` y reemplaza el esqueleto por `escenas/2` (ver ejemplo).
-2. **Antes, usa la skill `vc-direccion`**: metáfora maestra, storyboard por palabra (`direccion.md`) y diccionario de representaciones. Luego tradúcelo a actores + acciones.
+2. **Antes, usa la skill `vc-direccion`**: enfoque propio, alternativas (`direccion.md`) y `storyboard.md` aprobado por el dueño. Luego tradúcelo a actores + acciones.
 3. `npm run partitura -- --proyecto=<id>` (sin huecos de más de 2,6 s) y `npm run pre:vuelo -- --proyecto=<id>` en verde (valida palabras, relaciones, ritmo y que nadie se use antes de aparecer).
-4. **Compuerta de Styleframes:** `npm run ver:beats -- --proyecto=<id> --beats=1..N` y muestra `salida/<id>/ver_beats.png` al usuario. No sigas sin su aprobación.
-5. `npm run ritmo -- --proyecto=<id>`, `npm run auditar:visual -- --proyecto=<id>` y `npm run juez:direccion -- --proyecto=<id>` en verde (el render se bloquea sin ellos); `npm run juez:sin-audio -- --proyecto=<id>` como informe; luego `vc-render-qa`.
+4. **Crítica y compuerta de Styleframes:** `npm run ver:beats -- --proyecto=<id> --beats=1..N`, haz la "Crítica visual" de `vc-direccion` y corrige lo flojo. Después muestra `salida/<id>/ver_beats.png` al usuario. No sigas sin su aprobación.
+5. `npm run cerrar -- --proyecto=<id> --solo-previo` en verde (ritmo, auditoría visual, juez de dirección, contraste, mezcla y QA de una vez); `npm run juez:sin-audio -- --proyecto=<id>` como informe. Con los styleframes aprobados, `npm run cerrar -- --proyecto=<id>`.
 
 ## Formato
 
@@ -39,6 +39,10 @@ Los videos 2D de Stupy Doo **no tienen ni un corte**. Hay **un solo mundo** y la
 **Objetos:** celular, tarjeta, billetes, moneda, contrato, caja_fuerte, candado, casa, banco, cronometro, calendario {valor, hasta, subtexto}, reloj_arena, balanza {texto, subtexto, acento2}, alcancia, persona {texto, mayor?: true = persona mayor}, cadena {texto}, lupa {texto}, cajero_corte {texto?, subtexto?: aviso de falla}, tapa (accionar = la arrancan), ladron, tarjeta_reverso {texto: teléfono} (accionar = gira), bandeja {texto} (accionar = se llena), foto {texto, subtexto}. Todos tienen una acción propia con `accionar`. **Acentos:** naranja (alerta, pérdida) · azul (institución) · ambar (dinero) · verde (solución) · lila · lima.
 
 **Escenas concretas:** `cajero` {app, acento, filas} = cajero automático (filas ≤ 260 px: 1 dato + 1 boton; la fila `ranura` ya existe y admite `subrayar`) · `pantalla` {app, acento, filas} = celular con una app; `documento` {titulo, subtitulo, filas} = papel. Cada fila: `{id, tipo, ...}` con tipo `dato` {etiqueta, valor, prefijo, sufijo, formato:"año"} · `texto` · `boton` {texto, confirmacion, estilo:"secundario"} · `mensaje` {texto, lado:"otro"|"yo"} · `video` · `linea` {etiqueta, valor}. `oculta: true` la guarda para `mostrar`. Verbos de fila (llevan `fila`): `tocar` (un dedo pulsa el botón) · `cambiar` (`valor`, cuenta si es número) · `subrayar` · `mostrar`. La cámara entra a leer la fila. `puntos` admite `figura: "billete"` y `barra` admite `figura: "billetes"`; `persona` con `valor`/`hasta` envejece con `accionar`.
+
+**Personajes que actúan:** el objeto `persona` de aquí es un busto simple. Los personajes articulados de `vc-personajes` no se declaran en `escenas.json`: sus tomas van en `utileria/planos.js` y se conectan con `construirBeatsPersonajes` (`libreria/personajes2d/GUIA.md`); no los imites con objetos. El juez no ve los cambios de `planos.js`: repítelo tras editarlo.
+
+**Escenarios con perspectiva:** los lugares de `vc-escenarios` tampoco se declaran en `escenas.json`; se dibujan dentro de esas mismas tomas (`libreria/escenarios2d/GUIA.md`).
 
 **Verbos** (`hacer`): `aparecer` (con una relación) · `salir` · `mover` (a otra relación) · `transformar` (`a`: el actor que lo reemplaza en su lugar) · `contar` (cifra/barra a `valor`) · `valor` (deslizador) · `marcar` / `sumar` / `restar` (`cantidad` de puntos; la cámara entra al detalle) · `reorganizar` (`forma`: rejilla · fila · columna · barra · circulo · disperso) · `viajar` (`cantidad` de puntos vuelan hasta `a`) · `resaltar` · `tachar` · `accionar` (acción propia del objeto) · `dibujar` (línea de tiempo; la cámara sigue la punta) · `conectar` (flecha con flujo hasta `a`, `texto` ≤ 18) · `crecer` / `encoger` (`factor`) · `sacudir`.
 
@@ -59,7 +63,7 @@ Los videos 2D de Stupy Doo **no tienen ni un corte**. Hay **un solo mundo** y la
 5. **Sin ruido:** haz `salir` las etiquetas que ya cumplieron.
 6. No pongas dos acciones que muevan la cámara en la misma palabra (la segunda tapa a la primera).
 7. Cifras reales y verificadas en `investigacion.md`.
-8. Si algo no se puede contar con estos actores y verbos, **no improvises código**: anótalo en `proyectos/<id>/AVANCE.md` como petición para la librería.
+8. Si algo no se puede contar con estos actores y verbos, **no lo fuerces ni improvises código en el proyecto**: pídelo como pieza nueva en `direccion.md` (la aprueba el dueño y la construye un modelo fuerte en `libreria/`).
 
 ## Ejemplo
 

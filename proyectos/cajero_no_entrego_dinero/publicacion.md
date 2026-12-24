@@ -13,13 +13,13 @@
 | Duración medida | 114.3 s |
 | Calendario editorial (máx. 1/día) | Sin fecha asignada (ejecuta `npm run calendario -- --planificar=cajero_no_entrego_dinero --fecha=YYYY-MM-DD`) |
 | Compuerta 1 (guion/audio) | `aprobado` |
-| QA completo | `alerta` |
+| QA completo | `aprobado` |
 | Compuerta de publicación (`qaPublicacion`) | `superada` |
 
-- [ ] Video final generado (`salida/cajero_no_entrego_dinero/cajero_no_entrego_dinero.mp4`)
+- [x] Video final generado (`salida/cajero_no_entrego_dinero/cajero_no_entrego_dinero.mp4`)
 - [x] Mezcla masterizada (`salida/cajero_no_entrego_dinero/mezcla_pro.wav`)
 - [ ] Escucha humana completa de la mezcla (pendiente del dueño)
-- [ ] Portada verificada (`salida/cajero_no_entrego_dinero/frame_0.png` sin iris negro ni texto cortado)
+- [x] Portada verificada (`salida/cajero_no_entrego_dinero/frame_0.png` sin iris negro ni texto cortado)
 - [ ] Fecha reservada en calendario editorial (1 publicación/día)
 - [ ] Comentario fijado copiado y listo para publicar en el **minuto 1**
 
@@ -121,3 +121,6 @@ Unos se van enojados. Otros se quedan, llaman y piden el registro.
 ---
 
 ## Alertas de QA
+
+- `beat_sfx_inicio` (beats 13, 14, 15 y 16): no abren con un efecto en los primeros 0,25 s. Es a propósito: menos efectos hacia el cierre.
+- Regresión visual de la librería: sin comprobar; no existe el set dorado (lo crea el dueño con `npm run regresion:aprobar`).

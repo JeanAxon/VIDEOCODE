@@ -1,0 +1,95 @@
+{
+  "id": "policoria_dos_pupilas",
+  "titulo": "Le encontraron dos pupilas en el mismo ojo",
+  "descripcion": "Reel vertical 3D sobre la policoria verdadera y las pupilas falsas, contado desde el caso real de un niño de nueve años.",
+  "modo": "estudio3d",
+  "perfil": "stupy_doo",
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "estado": "en_guion",
+  "arquetipo": "riesgo_evitable",
+  "ideaCentral": "Una segunda pupila verdadera tiene su propio músculo y reacciona a la luz junto con la otra; si una pupila se ve distinta conviene revisarla aunque no haya quejas.",
+  "operacionMental": [
+    "entender que la pupila es un agujero que un músculo abre y cierra",
+    "distinguir una pupila verdadera de un agujero falso por su reacción a la luz"
+  ],
+  "lecturaEnFrio": "Un niño llega al hospital por un cólico y descubren que tiene dos pupilas en un ojo. Su papá lo notó distinto, pero no lo revisó porque no se quejaba. Ese ojo veía menos.",
+  "lecturaEnFrioRevision": {
+    "revisor": "Jean (usuario)",
+    "metodo": "humano",
+    "aprobado": true,
+    "fecha": "2026-12-23"
+  },
+  "rubricaEngagement": {
+    "nivel": 2,
+    "disparadorComentarios": "Prueba del espejo en cinco segundos (beat 06) y corrección del mito de las pupilas que se mueven por separado (beat 08).",
+    "razonCompartir": "Avisar a quien tiene niños pequeños de que un ojo distinto puede ver menos sin que el niño se queje.",
+    "revisor": "Agente VIDEOCODE (estación guion)",
+    "fecha": "2026-12-23"
+  },
+  "descripcionPublicacion": {
+    "promesa": "Qué es tener dos pupilas en un mismo ojo, cómo se distingue la verdadera de la falsa y por qué un ojo distinto merece revisión.",
+    "avisoLegal": "Información general basada en casos médicos publicados; no sustituye una consulta. Los síntomas y el tratamiento cambian en cada persona: ante una pupila distinta o cambios en la visión, consulta a un oftalmólogo."
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titulo": "DOS PUPILAS"
+    },
+    {
+      "id": "beat_02",
+      "titulo": "PASÓ DE VERDAD"
+    },
+    {
+      "id": "beat_03",
+      "titulo": "NUNCA SE QUEJÓ"
+    },
+    {
+      "id": "beat_04",
+      "titulo": "ES UN AGUJERO"
+    },
+    {
+      "id": "beat_05",
+      "titulo": "EL ANILLO"
+    },
+    {
+      "id": "beat_06",
+      "titulo": "HAZ LA PRUEBA"
+    },
+    {
+      "id": "beat_07",
+      "titulo": "LA LUZ DECIDE"
+    },
+    {
+      "id": "beat_08",
+      "titulo": "VAN JUNTAS"
+    },
+    {
+      "id": "beat_09",
+      "titulo": "LA PUPILA FALSA"
+    },
+    {
+      "id": "beat_10",
+      "titulo": "PUEDE APARECER"
+    },
+    {
+      "id": "beat_11",
+      "titulo": "NO VEÍA DOBLE"
+    },
+    {
+      "id": "beat_12",
+      "titulo": "EL DATO QUE FALTABA"
+    },
+    {
+      "id": "beat_13",
+      "titulo": "MÍRALE LOS OJOS"
+    },
+    {
+      "id": "beat_14",
+      "titulo": "MÁNDASELO"
+    }
+  ]
+}

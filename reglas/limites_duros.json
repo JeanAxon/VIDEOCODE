@@ -172,6 +172,9 @@
     "lufsMax": -12.5,
     "truePeakMaxDbfs": -1,
     "relacionVozMusicaMinDb": 6,
+    "efectoAudibleMinDb": 0,
+    "efectoExcesoMaxDb": 6,
+    "efectosTapadosMaxPct": 10,
     "solapamientoSubtitulosMaxSeg": 0.015,
     "anchoCajaSubtitulosPx": 620,
     "gapMinSubtitulosPx": 18

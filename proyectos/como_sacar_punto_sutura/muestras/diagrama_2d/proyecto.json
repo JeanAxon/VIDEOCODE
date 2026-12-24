@@ -1,0 +1,13 @@
+{
+  "id": "como_sacar_punto_sutura/muestras/diagrama_2d",
+  "titulo": "Muestra: Laboratorio 2D clínico",
+  "fps": 30,
+  "ancho": 720,
+  "alto": 1280,
+  "beats": [
+    {
+      "id": "beat_01",
+      "duracion": 5.36
+    }
+  ]
+}

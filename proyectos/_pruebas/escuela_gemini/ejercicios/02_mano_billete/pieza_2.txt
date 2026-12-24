@@ -1,0 +1,74 @@
+import * as THREE from 'three';
+import { mate, paño, tubo, malla, lienzo, V3 } from '../../material/malla.js';
+import { crearMano } from '../../material/mano.js';
+
+const POSE = {
+  d: [
+    [0.22, 0.04, 0.0, 0.04],
+    [0.24, 0.05, 0.0, 0.0],
+    [0.25, 0.05, 0.0, -0.04],
+    [0.22, 0.06, 0.02, -0.08],
+  ],
+  p: [[0.22, -0.70, 0.68], [-0.18, -0.04, 0.98]],
+};
+
+function texturaBillete() {
+  return lienzo(512, 256, (g, w, h) => {
+    g.fillStyle = '#eff1e4'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#89ad82'; g.fillRect(18, 18, w - 36, h - 36);
+    g.strokeStyle = '#3b6143'; g.lineWidth = 5; g.strokeRect(26, 26, w - 52, h - 52);
+    g.strokeStyle = '#e7ecda'; g.lineWidth = 2; g.strokeRect(34, 34, w - 68, h - 68);
+    g.strokeStyle = 'rgba(59,97,67,0.32)'; g.lineWidth = 2;
+    for (let i = 0; i < 6; i += 1) {
+      const y = 68 + i * 24;
+      g.beginPath(); g.moveTo(46, y); g.lineTo(156, y); g.moveTo(w - 156, y); g.lineTo(w - 46, y); g.stroke();
+    }
+    for (const [cx, cy] of [[60, 60], [w - 60, 60], [60, h - 60], [w - 60, h - 60]]) {
+      g.fillStyle = '#eff1e4'; g.beginPath(); g.arc(cx, cy, 20, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = '#3b6143'; g.lineWidth = 3; g.stroke();
+      g.beginPath(); g.arc(cx, cy, 10, 0, Math.PI * 2); g.stroke();
+    }
+    g.fillStyle = '#e8ecd8'; g.beginPath(); g.ellipse(w / 2, h / 2, 74, 86, 0, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = '#3b6143'; g.lineWidth = 4; g.stroke();
+    g.beginPath(); g.ellipse(w / 2, h / 2, 62, 74, 0, 0, Math.PI * 2); g.lineWidth = 2; g.stroke();
+    g.fillStyle = '#6c9166';
+    g.beginPath(); g.arc(w / 2, h / 2 - 22, 20, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.ellipse(w / 2, h / 2 + 26, 32, 24, 0, Math.PI, 0); g.fill();
+  });
+}
+
+function crearBillete() {
+  const ancho = 0.28; const alto = 0.145; const gr = 0.0022;
+  const geo = new THREE.BoxGeometry(ancho, gr, alto, 36, 1, 18);
+  const p = geo.attributes.position;
+  for (let i = 0; i < p.count; i += 1) {
+    const x = p.getX(i) - 0.07;
+    const z = p.getZ(i) + 0.1475;
+    const v = Math.max(0, (z - 0.075) / alto);
+    const k = Math.max(0, (-0.05 - x) / 0.16);
+    const dy = -0.022 - 0.018 * (v ** 1.6) - 0.014 * Math.sin(k * Math.PI * 0.85) + 0.006 * k * k;
+    p.setXYZ(i, x, p.getY(i) + dy, z - 0.005 * k * k);
+  }
+  geo.computeVertexNormals();
+  return malla(geo, mate('#ffffff', { map: texturaBillete(), roughness: 0.78 }));
+}
+
+export function crear() {
+  const g = new THREE.Group();
+  const piel = mate('#e8a982', { roughness: 0.58 });
+  const manga = paño('#466885', { rx: 8, ry: 8 });
+  const xM = 0.06;
+
+  g.add(tubo([V3(xM + 0.015, 0.048, -0.018), V3(xM + 0.008, 0.11, -0.010), V3(xM, 0.175, -0.004)], [0.048, 0.047, 0.045], manga, 24, 24));
+  const muñeca = tubo([V3(xM, 0.145, 0), V3(xM, 0.195, 0), V3(xM, 0.224, 0)], [0.034, 0.033, 0.027], piel, 18, 22);
+  muñeca.scale.z = 0.78;
+  g.add(muñeca);
+
+  const mano = crearMano(piel, { lado: 1, escala: 1 });
+  mano.poner(POSE).orientar(V3(0, 1, 0), V3(0, 0, 1));
+  mano.position.set(xM, 0.22, 0);
+  mano.interior.add(crearBillete());
+  g.add(mano);
+
+  return g;
+}

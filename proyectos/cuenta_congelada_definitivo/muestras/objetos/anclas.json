@@ -1,0 +1,148 @@
+{
+  "beat_01": {
+    "duracion": 7.18,
+    "vozIni": 0,
+    "vozFin": 6.88,
+    "titular": "A TU HIJO NO LE DA NADA",
+    "palabras": [
+      {
+        "txt": "Tu",
+        "t0": 0,
+        "t1": 0.19,
+        "clave": null
+      },
+      {
+        "txt": "hijo",
+        "t0": 0.19,
+        "t1": 0.5,
+        "clave": null
+      },
+      {
+        "txt": "está",
+        "t0": 0.5,
+        "t1": 0.81,
+        "clave": null
+      },
+      {
+        "txt": "en",
+        "t0": 0.81,
+        "t1": 1,
+        "clave": null
+      },
+      {
+        "txt": "el",
+        "t0": 1,
+        "t1": 1.19,
+        "clave": null
+      },
+      {
+        "txt": "cajero",
+        "t0": 1.19,
+        "t1": 1.63,
+        "clave": null
+      },
+      {
+        "txt": "con",
+        "t0": 1.63,
+        "t1": 1.88,
+        "clave": null
+      },
+      {
+        "txt": "tu",
+        "t0": 1.88,
+        "t1": 2.06,
+        "clave": null
+      },
+      {
+        "txt": "tarjeta",
+        "t0": 2.06,
+        "t1": 2.56,
+        "clave": null
+      },
+      {
+        "txt": "y",
+        "t0": 2.56,
+        "t1": 2.69,
+        "clave": null
+      },
+      {
+        "txt": "tu",
+        "t0": 2.69,
+        "t1": 2.88,
+        "clave": null
+      },
+      {
+        "txt": "clave.",
+        "t0": 2.88,
+        "t1": 3.56,
+        "clave": null
+      },
+      {
+        "txt": "Tú",
+        "t0": 3.56,
+        "t1": 3.75,
+        "clave": null
+      },
+      {
+        "txt": "ya",
+        "t0": 3.75,
+        "t1": 3.94,
+        "clave": null
+      },
+      {
+        "txt": "no",
+        "t0": 3.94,
+        "t1": 4.13,
+        "clave": null
+      },
+      {
+        "txt": "estás",
+        "t0": 4.13,
+        "t1": 4.5,
+        "clave": null
+      },
+      {
+        "txt": "y",
+        "t0": 4.5,
+        "t1": 4.63,
+        "clave": null
+      },
+      {
+        "txt": "la",
+        "t0": 4.63,
+        "t1": 4.81,
+        "clave": null
+      },
+      {
+        "txt": "pantalla",
+        "t0": 4.81,
+        "t1": 5.38,
+        "clave": null
+      },
+      {
+        "txt": "no",
+        "t0": 5.38,
+        "t1": 5.56,
+        "clave": null
+      },
+      {
+        "txt": "le",
+        "t0": 5.56,
+        "t1": 5.75,
+        "clave": null
+      },
+      {
+        "txt": "entrega",
+        "t0": 5.75,
+        "t1": 6.25,
+        "clave": null
+      },
+      {
+        "txt": "nada.",
+        "t0": 6.25,
+        "t1": 6.88,
+        "clave": null
+      }
+    ]
+  }
+}

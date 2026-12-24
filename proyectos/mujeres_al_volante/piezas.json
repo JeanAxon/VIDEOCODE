@@ -1,0 +1,137 @@
+{
+  "referencia": null,
+  "piezas": [
+    {
+      "id": "el",
+      "acepta": [
+        "hombre"
+      ],
+      "beat": "beat_01",
+      "seg": 1.7
+    },
+    {
+      "id": "ella",
+      "acepta": [
+        "mujer"
+      ],
+      "beat": "beat_04",
+      "seg": 1.4
+    },
+    {
+      "id": "pareja",
+      "acepta": [
+        "pareja",
+        "hombre y",
+        "mujer y",
+        "a una mujer",
+        "con una mujer"
+      ],
+      "beat": "beat_01",
+      "seg": 0
+    },
+    {
+      "id": "llaves",
+      "acepta": [
+        "llave"
+      ],
+      "beat": "beat_11",
+      "seg": 2.5
+    },
+    {
+      "id": "botella",
+      "acepta": [
+        "botella"
+      ],
+      "beat": "beat_02",
+      "seg": 1.5
+    },
+    {
+      "id": "celular",
+      "acepta": [
+        "celular",
+        "telefono",
+        "movil"
+      ],
+      "beat": "beat_12",
+      "seg": 0.5
+    },
+    {
+      "id": "carro",
+      "acepta": [
+        "carro",
+        "auto",
+        "coche",
+        "sedan"
+      ],
+      "beat": "beat_03",
+      "seg": 2.6
+    },
+    {
+      "id": "tablero",
+      "acepta": [
+        "llave"
+      ],
+      "beat": "beat_10",
+      "seg": 0.5
+    },
+    {
+      "id": "tapas",
+      "acepta": [
+        "tapa",
+        "corcholata",
+        "chapa",
+        "ficha"
+      ],
+      "beat": "beat_04",
+      "seg": 3.0
+    },
+    {
+      "id": "cabina",
+      "acepta": [
+        "carro",
+        "auto",
+        "coche",
+        "cabina"
+      ],
+      "beat": "beat_11",
+      "seg": 0.5
+    },
+    {
+      "id": "volante",
+      "acepta": [
+        "volante",
+        "manejando",
+        "conduciendo",
+        "al timon",
+        "maneja",
+        "conduce"
+      ],
+      "beat": "beat_11",
+      "seg": 1.5
+    },
+    {
+      "id": "guantera",
+      "acepta": [
+        "guantera"
+      ],
+      "beat": "beat_15",
+      "seg": 0.5
+    },
+    {
+      "id": "triunfo_el",
+      "acepta": [
+        "hombre"
+      ],
+      "beat": "beat_07",
+      "seg": 1.15
+    },
+    {
+      "id": "susto_ella",
+      "acepta": [
+        "mujer"
+      ],
+      "beat": "beat_13",
+      "seg": 0.5
+    }
+  ]
+}

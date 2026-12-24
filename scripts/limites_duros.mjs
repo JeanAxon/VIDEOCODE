@@ -308,6 +308,8 @@ export function cargarCatalogoSfx({ recargar = false } = {}) {
         const base = normalizarNombreSfx(path.basename(ent.name));
         archivosDisco.add(claveRel);
         if (!aliasDisco.has(base)) aliasDisco.set(base, claveRel);
+        const sinNumero = claveRel.startsWith('banco_ampliado/') && base.replace(/_01$/, ''); // «paso_madera» = su primera toma
+        if (sinNumero && !aliasDisco.has(sinNumero)) aliasDisco.set(sinNumero, claveRel);
       }
     }
   };
@@ -332,6 +334,8 @@ export function cargarCatalogoSfx({ recargar = false } = {}) {
     }
     const base = normalizarNombreSfx(path.basename(claveNorm));
     if (!indiceCatalogo.has(base)) indiceCatalogo.set(base, { clave: claveNorm, ...meta });
+    const sinNumero = claveNorm.startsWith('banco_ampliado/') && base.replace(/_01$/, '');
+    if (sinNumero && !indiceCatalogo.has(sinNumero)) indiceCatalogo.set(sinNumero, { clave: claveNorm, ...meta });
   }
 
   cacheCatalogoSfx = { catalogo, archivosDisco, aliasDisco, indiceCatalogo };
@@ -536,7 +540,10 @@ export function exigirHumanoParaForzar({ comando, proyecto }) {
     try {
       n = fs.readSync(0, buf, 0, buf.length, null);
     } catch (e) {
-      if (e.code === 'EAGAIN') continue;
+      if (e.code === 'EAGAIN') {
+        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 200); // espera sin ocupar el procesador
+        continue;
+      }
       throw new Error(bloqueo);
     }
     if (n <= 0) break;

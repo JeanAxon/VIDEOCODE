@@ -1,0 +1,396 @@
+{
+ "beat_01": [
+  {
+   "nombre": "pop_titulo",
+   "enSeg": 0.05,
+   "volumenDb": -9,
+   "clase": "titulo"
+  },
+  {
+   "nombre": "odometro_rodar",
+   "enSeg": 0.7,
+   "volumenDb": -9,
+   "clase": "ui"
+  },
+  {
+   "nombre": "latido_grave",
+   "enSeg": 4.62,
+   "volumenDb": -9,
+   "clase": "impacto"
+  }
+ ],
+ "beat_02": [
+  {
+   "nombre": "whoosh_corto",
+   "enSeg": 0.05,
+   "volumenDb": -12,
+   "clase": "movimiento"
+  },
+  {
+   "nombre": "banco_cc0/tick_cuenta_01",
+   "enSeg": 2.18,
+   "volumenDb": -9,
+   "clase": "ui"
+  },
+  {
+   "nombre": "moneda_cae",
+   "enSeg": 6.96,
+   "volumenDb": -9,
+   "clase": "ui"
+  }
+ ],
+ "beat_03": [
+  {
+   "nombre": "banco_cc0/whoosh_aire_01",
+   "enSeg": 0.05,
+   "volumenDb": -12,
+   "clase": "movimiento"
+  },
+  {
+   "nombre": "glitch_error",
+   "enSeg": 1.7,
+   "volumenDb": -9,
+   "clase": "ui"
+  },
+  {
+   "nombre": "latido_grave",
+   "enSeg": 5.76,
+   "volumenDb": -9,
+   "clase": "impacto"
+  }
+ ],
+ "beat_04": [
+  {
+   "nombre": "banco_cc0/whoosh_aire_02",
+   "enSeg": 0.05,
+   "volumenDb": -12,
+   "clase": "movimiento",
+   "sinRotar": true
+  },
+  {
+   "nombre": "encaje_pvc",
+   "enSeg": 1.73,
+   "volumenDb": -10,
+   "clase": "impacto",
+   "sinRotar": true
+  },
+  {
+   "nombre": "impacto_suave",
+   "enSeg": 4.98,
+   "volumenDb": -10,
+   "clase": "impacto",
+   "sinRotar": true
+  }
+ ],
+ "beat_05": [
+  {
+   "nombre": "whoosh_corto",
+   "enSeg": 0.053,
+   "volumenDb": -12,
+   "clase": "movimiento",
+   "sinRotar": true
+  },
+  {
+   "nombre": "latido_grave",
+   "enSeg": 2.953,
+   "volumenDb": -12,
+   "clase": "impacto",
+   "sinRotar": true
+  },
+  {
+   "nombre": "rasgado_ticket",
+   "enSeg": 4.753,
+   "volumenDb": -10,
+   "clase": "ui",
+   "sinRotar": true
+  },
+  {
+   "nombre": "babilonia_monedas_bolsa",
+   "enSeg": 5.343,
+   "volumenDb": -10,
+   "clase": "ui",
+   "sinRotar": true
+  }
+ ],
+ "beat_06": [
+  {
+   "nombre": "banco_cc0/whoosh_aire_01",
+   "enSeg": 0.047,
+   "volumenDb": -12,
+   "clase": "movimiento",
+   "sinRotar": true
+  },
+  {
+   "nombre": "tachon_marcador",
+   "enSeg": 3.767,
+   "volumenDb": -10,
+   "clase": "ui",
+   "sinRotar": true
+  },
+  {
+   "nombre": "barrido_papel",
+   "enSeg": 4.917,
+   "volumenDb": -12,
+   "clase": "movimiento",
+   "sinRotar": true
+  }
+ ],
+ "beat_07": [
+  {
+   "nombre": "banco_cc0/whoosh_rapido_01",
+   "enSeg": 0.05,
+   "volumenDb": -12,
+   "clase": "movimiento",
+   "sinRotar": true
+  },
+  {
+   "nombre": "vidrio_toque",
+   "enSeg": 3.22,
+   "volumenDb": -10,
+   "clase": "ui",
+   "sinRotar": true
+  },
+  {
+   "nombre": "whoosh_corto",
+   "enSeg": 4.55,
+   "volumenDb": -12,
+   "clase": "movimiento",
+   "sinRotar": true
+  },
+  {
+   "nombre": "latido_grave",
+   "enSeg": 6.2,
+   "volumenDb": -12,
+   "clase": "impacto",
+   "sinRotar": true
+  }
+ ],
+ "beat_08": [
+  {
+   "nombre": "whoosh_corto",
+   "enSeg": 0.05,
+   "volumenDb": -12,
+   "clase": "movimiento",
+   "sinRotar": true
+  },
+  {
+   "nombre": "banco_cc0/pagina_pasar_01",
+   "enSeg": 1.78,
+   "volumenDb": -12,
+   "clase": "movimiento",
+   "sinRotar": true
+  },
+  {
+   "nombre": "telefono_vibra",
+   "enSeg": 3.4,
+   "volumenDb": -10,
+   "clase": "ui",
+   "sinRotar": true
+  },
+  {
+   "nombre": "pluma_firma",
+   "enSeg": 5.5,
+   "volumenDb": -10,
+   "clase": "ui",
+   "sinRotar": true
+  }
+ ],
+ "beat_09": [
+  {
+   "nombre": "banco_cc0/pop_entrada_01",
+   "enSeg": 0.047,
+   "volumenDb": -10,
+   "clase": "ui",
+   "sinRotar": true
+  },
+  {
+   "nombre": "clank_metal",
+   "enSeg": 2.897,
+   "volumenDb": -10,
+   "clase": "impacto",
+   "sinRotar": true
+  },
+  {
+   "nombre": "barrido_papel",
+   "enSeg": 5.497,
+   "volumenDb": -12,
+   "clase": "movimiento",
+   "sinRotar": true
+  }
+ ],
+ "beat_10": [
+  {
+   "nombre": "tecla_maquina",
+   "enSeg": 0.267,
+   "volumenDb": -10,
+   "clase": "ui",
+   "sinRotar": true
+  },
+  {
+   "nombre": "pagina_voltea",
+   "enSeg": 4.317,
+   "volumenDb": -12,
+   "clase": "movimiento",
+   "sinRotar": true
+  },
+  {
+   "nombre": "tachon_marcador",
+   "enSeg": 7.087,
+   "volumenDb": -10,
+   "clase": "ui",
+   "sinRotar": true
+  }
+ ],
+ "beat_11": [
+  {
+   "nombre": "banco_cc0/whoosh_aire_02",
+   "enSeg": 0.047,
+   "volumenDb": -12,
+   "clase": "movimiento",
+   "sinRotar": true
+  },
+  {
+   "nombre": "odometro_rodar",
+   "enSeg": 3.917,
+   "volumenDb": -10,
+   "clase": "ui",
+   "sinRotar": true
+  },
+  {
+   "nombre": "sello_llenado",
+   "enSeg": 6.387,
+   "volumenDb": -10,
+   "clase": "impacto",
+   "sinRotar": true
+  }
+ ],
+ "beat_12": [
+  {
+   "nombre": "banco_cc0/pop_entrada_01",
+   "enSeg": 0.053,
+   "volumenDb": -10,
+   "clase": "ui",
+   "sinRotar": true
+  },
+  {
+   "nombre": "moneda_cae",
+   "enSeg": 2.383,
+   "volumenDb": -10,
+   "clase": "ui",
+   "sinRotar": true
+  },
+  {
+   "nombre": "banco_cc0/pagina_pasar_01",
+   "enSeg": 3.583,
+   "volumenDb": -12,
+   "clase": "movimiento",
+   "sinRotar": true
+  }
+ ],
+ "beat_13": [
+  {
+   "nombre": "solari_flip",
+   "enSeg": 0.983,
+   "volumenDb": -10,
+   "clase": "ui",
+   "sinRotar": true
+  },
+  {
+   "nombre": "solari_flip",
+   "enSeg": 4.683,
+   "volumenDb": -10,
+   "clase": "ui",
+   "sinRotar": true
+  }
+ ],
+ "beat_14": [
+  {
+   "nombre": "pluma_firma",
+   "enSeg": 0.567,
+   "volumenDb": -10,
+   "clase": "ui",
+   "sinRotar": true
+  },
+  {
+   "nombre": "tachon_marcador",
+   "enSeg": 2.637,
+   "volumenDb": -10,
+   "clase": "ui",
+   "sinRotar": true
+  },
+  {
+   "nombre": "banco_cc0/click_suave_01",
+   "enSeg": 5.187,
+   "volumenDb": -10,
+   "clase": "ui",
+   "sinRotar": true
+  },
+  {
+   "nombre": "banco_cc0/click_suave_01",
+   "enSeg": 6.887,
+   "volumenDb": -10,
+   "clase": "ui",
+   "sinRotar": true
+  }
+ ],
+ "beat_15": [
+  {
+   "nombre": "tecla_maquina",
+   "enSeg": 0.15,
+   "volumenDb": -10,
+   "clase": "ui",
+   "sinRotar": true
+  },
+  {
+   "nombre": "whoosh_corto",
+   "enSeg": 1.9,
+   "volumenDb": -12,
+   "clase": "movimiento",
+   "sinRotar": true
+  },
+  {
+   "nombre": "whoosh_corto",
+   "enSeg": 2.48,
+   "volumenDb": -12,
+   "clase": "movimiento",
+   "sinRotar": true
+  },
+  {
+   "nombre": "banco_cc0/obturador_01",
+   "enSeg": 4.64,
+   "volumenDb": -10,
+   "clase": "ui",
+   "sinRotar": true
+  },
+  {
+   "nombre": "sello_goma",
+   "enSeg": 6.12,
+   "volumenDb": -10,
+   "clase": "impacto",
+   "sinRotar": true
+  }
+ ],
+ "beat_16": [
+  {
+   "nombre": "vidrio_notificacion",
+   "enSeg": 1.0,
+   "volumenDb": -10,
+   "clase": "ui",
+   "sinRotar": true
+  },
+  {
+   "nombre": "banco_cc0/pop_gota_01",
+   "enSeg": 2.7,
+   "volumenDb": -10,
+   "clase": "ui",
+   "sinRotar": true
+  },
+  {
+   "nombre": "babilonia_monedas_bolsa",
+   "enSeg": 4.9,
+   "volumenDb": -10,
+   "clase": "ui",
+   "sinRotar": true
+  }
+ ]
+}

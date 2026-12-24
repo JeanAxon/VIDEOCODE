@@ -1,0 +1,84 @@
+{
+  "version": "reparto/1",
+  "agentes": {
+    "a077b5fb7d5a4e5dc": {
+      "estaciones": [
+        "guion"
+      ]
+    },
+    "af247e090a86f358f": {
+      "estaciones": [
+        "audio"
+      ]
+    },
+    "a7fcde4a9e2c475e7": {
+      "estaciones": [
+        "estilo"
+      ]
+    },
+    "ae3c5c1582a5764eb": {
+      "estaciones": [
+        "direccion"
+      ]
+    }
+  },
+  "archivos": {
+    "investigacion.md": {
+      "autor": "a077b5fb7d5a4e5dc",
+      "limpio": true,
+      "fecha": "2026-12-24T04:46:15.283Z",
+      "huella": "33c1c84a1b1dbc0102c2a1c8"
+    },
+    "borrador_guion.md": {
+      "autor": "a077b5fb7d5a4e5dc",
+      "limpio": true,
+      "fecha": "2026-12-24T05:00:45.638Z",
+      "huella": "46e366aa8178a92b9643d58e"
+    },
+    "guion.json": {
+      "autor": "a077b5fb7d5a4e5dc",
+      "limpio": true,
+      "fecha": "2026-12-24T05:00:45.640Z",
+      "huella": "0946175047d4d1b72d7001cb"
+    },
+    "estilo.json": {
+      "autor": "a7fcde4a9e2c475e7",
+      "limpio": true,
+      "fecha": "2026-12-24T04:47:04.142Z",
+      "huella": "c192b9e9efbe6290936dc43e"
+    },
+    "storyboard.md": {
+      "autor": "ae3c5c1582a5764eb",
+      "limpio": true,
+      "fecha": "2026-12-24T05:03:26.289Z",
+      "huella": "6c9bf7dd5bf03fa94291f0c5"
+    },
+    "direccion.md": {
+      "autor": "ae3c5c1582a5764eb",
+      "limpio": true,
+      "fecha": "2026-12-24T05:03:30.085Z",
+      "huella": "cc3d931c931b90011404dedb"
+    }
+  },
+  "acciones": {
+    "audio": {
+      "autor": "af247e090a86f358f",
+      "limpio": true,
+      "fecha": "2026-12-24T05:05:23.851Z"
+    },
+    "estilo": {
+      "autor": "a7fcde4a9e2c475e7",
+      "limpio": true,
+      "fecha": "2026-12-24T04:54:49.225Z"
+    }
+  },
+  "permisos": [],
+  "estilo": {
+    "propuesta": "estacionamiento",
+    "nombre": "Pareja en 3D de noche",
+    "estilo": "estudio_3d",
+    "combinacion": "3d_con_rotulos_2d",
+    "via": "pregunta",
+    "fecha": "2026-12-24T04:55:49.211Z"
+  }
+}

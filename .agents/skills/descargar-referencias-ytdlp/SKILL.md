@@ -25,4 +25,6 @@ npm run descargar:referencia -- --url="https://..." --nombre="canal_tema"
 5. Actualiza `salida/_agente/referencias_indice.json` (`npm run referencias:indice`).
 
 ## Regla de tokens
-No envíes videos crudos ni frames sueltos al contexto de otros agentes; consulta primero `salida/_agente/referencias_indice.json` y extrae solo las muestras necesarias.
+Para **buscar** entre referencias consulta primero `salida/_agente/referencias_indice.json`; no abras videos al azar.
+
+Para **replicar o seguir** una referencia la regla es la contraria: hay que verla. Quien dirige y quien dibuja abre él mismo de 6 a 10 fotogramas a tamaño completo (`ffmpeg -ss <seg> -i Referencias/<nombre>/video.mp4 -frames:v 1 salida/<id>/ref_<seg>.png`). Un resumen escrito no los sustituye: en `como_sacar_punto_sutura` la referencia pasó de agente a agente como texto y la piel acabó pareciendo madera.

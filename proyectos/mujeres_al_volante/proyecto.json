@@ -1,0 +1,36 @@
+{
+  "id": "mujeres_al_volante",
+  "titulo": "«Hasta con dos cervezas manejo mejor que tú»",
+  "descripcion": "Reel vertical: una pareja discute al salir de una fiesta quién maneja de regreso y la razón cambia de lado varias veces.",
+  "perfil": "stupy_doo",
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "estado": "en_guion",
+  "arquetipo": "dos_personas",
+  "ideaCentral": "No importa si es hombre o mujer: quien tomó no maneja y quien maneja no toca el teléfono.",
+  "operacionMental": [
+    "comparar choques con la misma distancia recorrida",
+    "separar el dicho sobre las mujeres del riesgo real de esa noche"
+  ],
+  "lecturaEnFrio": "Al salir de una fiesta, él tomó y ella no, pero él no suelta las llaves porque cree que maneja mejor. Decidir por ese dicho puede costarles el regreso a casa.",
+  "lecturaEnFrioRevision": {
+    "revisor": "Jean (usuario)",
+    "metodo": "humano",
+    "aprobado": true,
+    "fecha": "2026-12-23"
+  },
+  "rubricaEngagement": {
+    "nivel": 2,
+    "disparadorComentarios": "Quién presta el carro sin quejarse (beat 06), el golpe del celular contra ella (beat 12) y si quien tomó puede opinar (beat 14).",
+    "razonCompartir": "Que la pareja decida hoy quién no toma en la próxima fiesta.",
+    "revisor": "Agente VIDEOCODE (estación guion)",
+    "fecha": "2026-12-23"
+  },
+  "descripcionPublicacion": {
+    "promesa": "Una pareja, unas llaves y lo que dicen los datos sobre estacionarse, la vista, el alcohol y el celular al volante.",
+    "avisoLegal": "Información general basada en promedios de estudios de distintos países y años; no describe a una persona. Si tomaste, aunque sea poco, no manejes: busca a alguien sobrio u otro transporte."
+  }
+}

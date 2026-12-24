@@ -1,0 +1,182 @@
+{
+  "perfil": "stupy_doo",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "EL CAJERO TE DIO UNO FALSO",
+      "texto": "El cajero te acaba de dar un billete falso. Si lo entregas sin reclamar puedes perder ese dinero.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {"nombre": "metal_abanico", "enSeg": 0.04, "volumenDb": -4, "clase": "movimiento"},
+        {"nombre": "sello_goma", "enSeg": 2.0, "volumenDb": -7, "clase": "impacto"},
+        {"nombre": "barrido_papel", "enSeg": 3.52, "volumenDb": -3, "clase": "movimiento"}
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "EL BANCO SE LO QUEDA",
+      "texto": "Cualquier banco puede quedarse con el billete y no cambiártelo por uno bueno.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.18,
+      "sfx": [
+        {"nombre": "banco_cc0/whoosh_aire_02", "enSeg": 0.04, "volumenDb": -3, "clase": "movimiento"},
+        {"nombre": "impacto_suave", "enSeg": 1.75, "volumenDb": -10, "clase": "impacto"},
+        {"nombre": "puerta_boveda", "enSeg": 2.32, "volumenDb": -13, "clase": "impacto"}
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "PIDE UN RECLAMO",
+      "texto": "Puede que en la ventanilla solo te ofrezcan revisarlo. Entonces contesta que salió de su cajero y que vienes a reclamar tu dinero.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {"nombre": "pagina_voltea", "enSeg": 1.08, "volumenDb": -3, "clase": "movimiento"},
+        {"nombre": "vidrio_toque", "enSeg": 4.53, "volumenDb": -7, "clase": "ui"},
+        {"nombre": "tachon_marcador", "enSeg": 5.6, "volumenDb": -3, "clase": "ui"}
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "TIENES QUE DEMOSTRARLO",
+      "texto": "Pero el banco puede contestar que te lo dieron en otra parte.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.18,
+      "sfx": [
+        {"nombre": "latido_grave", "enSeg": 0.18, "volumenDb": -8, "clase": "impacto"},
+        {"nombre": "whoosh_corto", "enSeg": 2.22, "volumenDb": -4, "clase": "movimiento"}
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "EL NÚMERO LO DELATA",
+      "texto": "El número impreso en el billete puede delatar de dónde salió. Algunos bancos lo comparan con los que cargaron en ese cajero.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 1.0,
+      "sfx": [
+        {"nombre": "odometro_rodar", "enSeg": 0.35, "volumenDb": -6, "clase": "ui"},
+        {"nombre": "encaje_pvc", "enSeg": 3.12, "volumenDb": -9, "clase": "impacto"},
+        {"nombre": "banco_cc0/brillo_cristal_01", "enSeg": 7.48, "volumenDb": 0, "clase": "ui"}
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "FOTO ANTES DE SOLTARLO",
+      "texto": "Tómale una foto por los dos lados antes de entregarlo. Anota la hora y pide que guarden el video del cajero.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {"nombre": "succion_vacio", "enSeg": 0.02, "volumenDb": -12, "clase": "movimiento"},
+        {"nombre": "banco_cc0/obturador_01", "enSeg": 0.85, "volumenDb": 0, "clase": "ui"},
+        {"nombre": "banco_cc0/obturador_01", "enSeg": 1.92, "volumenDb": 0, "clase": "ui"}
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "DOS FORMAS DE ACTUAR",
+      "texto": "Unos lo entregan aunque quizá nunca recuperen ese dinero. Otros lo pasan en la tienda para que pierda el tendero.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {"nombre": "banco_cc0/pagina_pasar_01", "enSeg": 0.02, "volumenDb": 0, "clase": "movimiento"},
+        {"nombre": "barrido_papel", "enSeg": 4.1, "volumenDb": -5, "clase": "movimiento"}
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "GASTARLO ES DELITO",
+      "texto": "Pero gastarlo cuando ya sabes que es falso es delito. Puedes terminar con una multa o en la cárcel aunque te engañaran primero.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {"nombre": "banco_cc0/papel_01", "enSeg": 0.02, "volumenDb": 3, "clase": "movimiento"},
+        {"nombre": "clank_metal", "enSeg": 4.95, "volumenDb": -9, "clase": "impacto"}
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "TAL VEZ SEA BUENO",
+      "texto": "Tal vez el billete sea bueno y solo parezca raro. Toca el relieve y compáralo a contraluz con otro igual.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {"nombre": "rasgado_ticket", "enSeg": 0.66, "volumenDb": -7, "clase": "movimiento"},
+        {"nombre": "vidrio_toque", "enSeg": 5.24, "volumenDb": -9, "clase": "ui"}
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "VE HOY MISMO",
+      "texto": "A veces solo tienes unos días para reclamar. Pero el billete sigue en tu cajón. Ve hoy mismo al banco dueño del cajero.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {"nombre": "banco_cc0/interruptor_01", "enSeg": 0.05, "volumenDb": 0, "clase": "ui"},
+        {"nombre": "banco_cc0/impacto_madera_01", "enSeg": 3.88, "volumenDb": -2, "clase": "impacto"},
+        {"nombre": "vidrio_toque", "enSeg": 7.27, "volumenDb": -8, "clase": "ui"}
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "SAL CON TU RECIBO",
+      "texto": "Si te dicen que ellos te llaman no te levantes todavía. Pide un recibo del reclamo con el número del billete.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {"nombre": "sello_goma", "enSeg": 3.55, "volumenDb": -9, "clase": "impacto"},
+        {"nombre": "barrido_papel", "enSeg": 4.88, "volumenDb": -5, "clase": "movimiento"}
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "SI TE DICEN QUE NO",
+      "texto": "Quizá el empleado solo niegue con la cabeza. Entonces pide ese no por escrito y llévalo a quien atiende quejas bancarias.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {"nombre": "pluma_firma", "enSeg": 4.56, "volumenDb": -3, "clase": "ui"}
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "MÁNDASELO",
+      "texto": "Mándaselo a tu pareja o al amigo que siempre paga en efectivo. Una foto a tiempo puede ayudarle a recuperar su dinero.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {"nombre": "banco_cc0/ui_abrir_01", "enSeg": 0.18, "volumenDb": -3, "clase": "ui"},
+        {"nombre": "vidrio_notificacion", "enSeg": 0.92, "volumenDb": -13, "clase": "ui"},
+        {"nombre": "banco_cc0/obturador_01", "enSeg": 4.4, "volumenDb": 0, "clase": "ui"}
+      ]
+    }
+  ]
+}

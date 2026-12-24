@@ -211,6 +211,12 @@ Estilo editorial oscuro con objetos como héroe (calibrado con las referencias 2
 - `puntos.figura = "billete"`, `barra.figura = "billetes"`, `objeto persona {valor, hasta}` envejece.
 - Compuerta de ritmo de dirección: `npm run partitura -- --proyecto=<id>` (también dentro de `pre:vuelo`).
 
+### Personajes y escenarios 2D (`@libreria/personajes2d`, `@libreria/escenarios2d`)
+- Uso y catálogo completo: `libreria/personajes2d/GUIA.md` y `libreria/escenarios2d/GUIA.md`. Ejemplo: `proyectos/_pruebas/demo_personajes2d/`.
+- `construirBeatsPersonajes(escenas, ANCLAS, PLANOS)` (`personajes2d/escenas.js`): envuelve a `construirBeatsLaboratorio` sin modificarlo. En los beats de `PLANOS` dibuja planos con corte por palabra entre el mundo del director y sus subtítulos; los demás beats quedan iguales.
+- `personajes2d/index.js` no usa DOM: `crear(ficha)`, poses, tomas, objetos y curvas devuelven texto SVG y se prueban en Node (`npm run probar:personajes`, `npm run probar:escenarios`).
+- Marcas para las compuertas: `actor()` pone `data-vc-actor`; las personas llevan `data-vc-personaje` y `data-vc-rostro`; las sombras, `data-vc-apoyo`.
+
 ### Jueces de dirección (escenas/2)
 - `npm run juez:direccion -- --proyecto=<id>`: compuerta del render (salida/<id>/juez_direccion.json). Mide en cada palabra: lectura de lo nombrado, cifras dichas en pantalla, velocidad de cámara y contrato con `storyboard.md` (columna Piezas). Usa los atributos `data-vc-actor`, `data-vc-fila`, `data-vc-camara` y `data-vc-subtitulos` del director.
 - `npm run juez:sin-audio -- --proyecto=<id>`: informe con un modelo de visión (GEMINI_API_KEY; modelo en VIDEOCODE_JUEZ_MODELO). Sin clave deja `sin_audio_hoja.jpg` y el prompt.

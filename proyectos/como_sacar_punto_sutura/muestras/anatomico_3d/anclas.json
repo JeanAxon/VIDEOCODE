@@ -1,0 +1,94 @@
+{
+  "beat_01": {
+    "duracion": 5.36,
+    "vozIni": 0,
+    "vozFin": 5.06,
+    "titular": "El corte que infecta",
+    "palabras": [
+      {
+        "txt": "Cortar",
+        "t0": 0,
+        "t1": 0.44,
+        "clave": null
+      },
+      {
+        "txt": "un",
+        "t0": 0.44,
+        "t1": 0.63,
+        "clave": null
+      },
+      {
+        "txt": "punto",
+        "t0": 0.63,
+        "t1": 1,
+        "clave": null
+      },
+      {
+        "txt": "de",
+        "t0": 1,
+        "t1": 1.19,
+        "clave": null
+      },
+      {
+        "txt": "tu",
+        "t0": 1.19,
+        "t1": 1.38,
+        "clave": null
+      },
+      {
+        "txt": "rodilla",
+        "t0": 1.38,
+        "t1": 1.88,
+        "clave": null
+      },
+      {
+        "txt": "donde",
+        "t0": 1.88,
+        "t1": 2.25,
+        "clave": null
+      },
+      {
+        "txt": "no",
+        "t0": 2.25,
+        "t1": 2.44,
+        "clave": null
+      },
+      {
+        "txt": "toca",
+        "t0": 2.44,
+        "t1": 2.75,
+        "clave": null
+      },
+      {
+        "txt": "arrastra",
+        "t0": 2.75,
+        "t1": 3.31,
+        "clave": null
+      },
+      {
+        "txt": "bacterias",
+        "t0": 3.31,
+        "t1": 3.94,
+        "clave": null
+      },
+      {
+        "txt": "bajo",
+        "t0": 3.94,
+        "t1": 4.25,
+        "clave": null
+      },
+      {
+        "txt": "tu",
+        "t0": 4.25,
+        "t1": 4.44,
+        "clave": null
+      },
+      {
+        "txt": "piel.",
+        "t0": 4.44,
+        "t1": 5.06,
+        "clave": null
+      }
+    ]
+  }
+}

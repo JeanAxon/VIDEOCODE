@@ -1,0 +1,578 @@
+{
+  "version": "generar_audio/2",
+  "proyecto": "tres_comidas_al_dia",
+  "fps": 30,
+  "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+  "idioma": "Spanish",
+  "python": ".venv_qwen3/bin/python",
+  "velocidadVoz": 1.12,
+  "sfxModo": null,
+  "duracionTotalSeg": 112.6,
+  "framesTotales": 3378,
+  "duracionMezclaSeg": 112.530417,
+  "medicion": {
+    "lufsIntegradas": -14.3,
+    "umbralLufs": -24.4,
+    "rangoDinamicoLu": 3.2,
+    "picoVerdaderoDbfs": 1.2
+  },
+  "mezcla": "salida/tres_comidas_al_dia/mezcla.wav",
+  "carpetaCache": "salida/tres_comidas_al_dia/cache_audio",
+  "manifiestoHashes": "salida/tres_comidas_al_dia/cache_audio/hashes_audio.json",
+  "cache": {
+    "generados": 0,
+    "reutilizados": 15,
+    "sinVoz": 0,
+    "sfxFaltantes": []
+  },
+  "musica": {
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "texto": "Crees que tu estómago necesita tres comidas al día. La industria inventó esa regla y te hace comer aunque no tengas hambre.",
+      "hash": "80f603e9ad96cec389440b0660a2058f066faaa3f9a8b7c15c1cc677c0353b35",
+      "archivoVoz": "salida/tres_comidas_al_dia/cache_audio/beat_01__v1.120.wav",
+      "desdeCache": true,
+      "duracionVozSeg": 6.730417,
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.15,
+      "duracionMinSeg": 0,
+      "inicioFrame": 0,
+      "frames": 207,
+      "inicioSeg": 0,
+      "duracionSeg": 6.9,
+      "finSeg": 6.9
+    },
+    {
+      "id": "beat_02",
+      "texto": "Antes nadie comía tres veces al día. Los romanos hacían una sola comida fuerte al día porque comer seguido parecía gula.",
+      "hash": "23f107784a9e0c7297836d3400414cb254c9bbfd200dfdef15fd1c271ad0726c",
+      "archivoVoz": "salida/tres_comidas_al_dia/cache_audio/beat_02__v1.120.wav",
+      "desdeCache": true,
+      "duracionVozSeg": 7.165083,
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "duracionMinSeg": 0,
+      "inicioFrame": 207,
+      "frames": 225,
+      "inicioSeg": 6.9,
+      "duracionSeg": 7.5,
+      "finSeg": 14.4
+    },
+    {
+      "id": "beat_03",
+      "texto": "En la Edad Media casi todos comían dos veces al día. El desayuno era solo para enfermos y ancianos o viajeros muy cansados.",
+      "hash": "7183ae7d4908ae3d514f605d7bf7661d90eb9a3c013d57bce6f0f3e4cb24ab37",
+      "archivoVoz": "salida/tres_comidas_al_dia/cache_audio/beat_03__v1.120.wav",
+      "desdeCache": true,
+      "duracionVozSeg": 7.528292,
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "duracionMinSeg": 0,
+      "inicioFrame": 432,
+      "frames": 236,
+      "inicioSeg": 14.4,
+      "duracionSeg": 7.866667,
+      "finSeg": 22.266667
+    },
+    {
+      "id": "beat_04",
+      "texto": "Pero las fábricas cambiaron el horario de toda la gente. El turno largo fijó desayuno temprano y almuerzo corto y cena nocturna.",
+      "hash": "b5c699b0f0f2035460cc913b5c4329efa616f53d1155ab94280c7ab9528f78c1",
+      "archivoVoz": "salida/tres_comidas_al_dia/cache_audio/beat_04__v1.120.wav",
+      "desdeCache": true,
+      "duracionVozSeg": 6.740333,
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.22,
+      "duracionMinSeg": 0,
+      "inicioFrame": 668,
+      "frames": 214,
+      "inicioSeg": 22.266667,
+      "duracionSeg": 7.133333,
+      "finSeg": 29.4
+    },
+    {
+      "id": "beat_05",
+      "texto": "Incluso la ciencia probó si ese horario sirve para quemar grasa. Quince ensayos compararon comer dos. O tres. O seis veces. Sin hallar ventaja.",
+      "hash": "ad0d239d69ead2ea895a57ebc1cc9c81df4976aabda95fcbd5c2f2573d56defc",
+      "archivoVoz": "salida/tres_comidas_al_dia/cache_audio/beat_05__v1.120.wav",
+      "desdeCache": true,
+      "duracionVozSeg": 8.5785,
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "duracionMinSeg": 0,
+      "inicioFrame": 882,
+      "frames": 267,
+      "inicioSeg": 29.4,
+      "duracionSeg": 8.9,
+      "finSeg": 38.3
+    },
+    {
+      "id": "beat_06",
+      "texto": "Muchos creen que comer seis veces acelera el metabolismo todo el día. Pero en las pruebas científicas. El cuerpo quemó lo mismo que con tres comidas.",
+      "hash": "ed1ad14284dce052bf3ba8781496bdb975096099984e76eadf194718abe5fb09",
+      "archivoVoz": "salida/tres_comidas_al_dia/cache_audio/beat_06__v1.120.wav",
+      "desdeCache": true,
+      "duracionVozSeg": 7.384,
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.28,
+      "duracionMinSeg": 0,
+      "inicioFrame": 1149,
+      "frames": 233,
+      "inicioSeg": 38.3,
+      "duracionSeg": 7.766667,
+      "finSeg": 46.066667
+    },
+    {
+      "id": "beat_07",
+      "texto": "Ese mismo estudio detectó que comer seis veces te deja con más hambre. En tu casa unos despiertan con apetito y otros desayunan por costumbre.",
+      "hash": "3d01ffcae008337778641a8f5b2cc7934198847326050359aebecab9cfc0c3f5",
+      "archivoVoz": "salida/tres_comidas_al_dia/cache_audio/beat_07__v1.120.wav",
+      "desdeCache": true,
+      "duracionVozSeg": 7.209208,
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "duracionMinSeg": 0,
+      "inicioFrame": 1382,
+      "frames": 226,
+      "inicioSeg": 46.066667,
+      "duracionSeg": 7.533333,
+      "finSeg": 53.6
+    },
+    {
+      "id": "beat_08",
+      "texto": "La verdad es que no existe un horario fijo para todos. Solo importa el total que comes y que no sea de noche.",
+      "hash": "849004bded47533544fd791df939ba618e50c97ab9cd19a5c7f9f49719fa8903",
+      "archivoVoz": "salida/tres_comidas_al_dia/cache_audio/beat_08__v1.120.wav",
+      "desdeCache": true,
+      "duracionVozSeg": 5.222875,
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.22,
+      "duracionMinSeg": 0,
+      "inicioFrame": 1608,
+      "frames": 168,
+      "inicioSeg": 53.6,
+      "duracionSeg": 5.6,
+      "finSeg": 59.2
+    },
+    {
+      "id": "beat_09",
+      "texto": "Porque tu cuerpo procesa mejor el azúcar de día. Pero peor de noche. Casi nadie nota ese detalle cuando se sienta a cenar.",
+      "hash": "b4357f78a39dc0f8d14bf7822560e57dc268d806d88ab9717f1a7fc8c9dedd67",
+      "archivoVoz": "salida/tres_comidas_al_dia/cache_audio/beat_09__v1.120.wav",
+      "desdeCache": true,
+      "duracionVozSeg": 6.637042,
+      "pausaPreSeg": 0.25,
+      "pausaPostSeg": 0.65,
+      "duracionMinSeg": 0,
+      "inicioFrame": 1776,
+      "frames": 227,
+      "inicioSeg": 59.2,
+      "duracionSeg": 7.566667,
+      "finSeg": 66.766667
+    },
+    {
+      "id": "beat_10",
+      "texto": "El mismo plato del almuerzo. A las diez de la noche golpea más fuerte. Tu páncreas libera menos insulina porque tu cuerpo ya entró en reposo.",
+      "hash": "1eb6992a915edd7a8ee96190a99261babddfef271cda55e08763dd332d29807e",
+      "archivoVoz": "salida/tres_comidas_al_dia/cache_audio/beat_10__v1.120.wav",
+      "desdeCache": true,
+      "duracionVozSeg": 7.536,
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.28,
+      "duracionMinSeg": 0,
+      "inicioFrame": 2003,
+      "frames": 238,
+      "inicioSeg": 66.766667,
+      "duracionSeg": 7.933333,
+      "finSeg": 74.7
+    },
+    {
+      "id": "beat_11",
+      "texto": "Por eso come mientras hay luz del día. Cortar comidas nocturnas mejora tu insulina y te ayuda a bajar peso. Descansa tu estómago.",
+      "hash": "dacd5952accb6054e07507d6c57347d33a73b2fb36f70a182302c9032ff3c8d5",
+      "archivoVoz": "salida/tres_comidas_al_dia/cache_audio/beat_11__v1.120.wav",
+      "desdeCache": true,
+      "duracionVozSeg": 7.689833,
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "duracionMinSeg": 0,
+      "inicioFrame": 2241,
+      "frames": 241,
+      "inicioSeg": 74.7,
+      "duracionSeg": 8.033333,
+      "finSeg": 82.733333
+    },
+    {
+      "id": "beat_12",
+      "texto": "Pero comer menos veces no es una regla segura para cualquier persona. Quien usa insulina en diabetes puede sufrir una baja peligrosa de azúcar.",
+      "hash": "afffd0d54e41241fc2b2dfde75a5e8f604642f7be5771f4ac32317f2aabc228a",
+      "archivoVoz": "salida/tres_comidas_al_dia/cache_audio/beat_12__v1.120.wav",
+      "desdeCache": true,
+      "duracionVozSeg": 7.278167,
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.22,
+      "duracionMinSeg": 0,
+      "inicioFrame": 2482,
+      "frames": 230,
+      "inicioSeg": 82.733333,
+      "duracionSeg": 7.666667,
+      "finSeg": 90.4
+    },
+    {
+      "id": "beat_13",
+      "texto": "Tampoco conviene saltarse platos en el embarazo ni en plena niñez. Los atletas de alto desgaste también necesitan repartir energía para rendir y recuperarse.",
+      "hash": "8d55baafda632366354c5054744855436734d06c23453b771b198d82086d643b",
+      "archivoVoz": "salida/tres_comidas_al_dia/cache_audio/beat_13__v1.120.wav",
+      "desdeCache": true,
+      "duracionVozSeg": 7.815,
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "duracionMinSeg": 0,
+      "inicioFrame": 2712,
+      "frames": 245,
+      "inicioSeg": 90.4,
+      "duracionSeg": 8.166667,
+      "finSeg": 98.566667
+    },
+    {
+      "id": "beat_14",
+      "texto": "Entonces si estás sano. No necesitas comer tres veces al día. Eso da igual. Siempre que respetes la luz.",
+      "hash": "377636123aa7cadf0693e801a1a4ebdf8eec31a3c8a89ee49440806fade3c246",
+      "archivoVoz": "salida/tres_comidas_al_dia/cache_audio/beat_14__v1.120.wav",
+      "desdeCache": true,
+      "duracionVozSeg": 5.970042,
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "duracionMinSeg": 0,
+      "inicioFrame": 2957,
+      "frames": 189,
+      "inicioSeg": 98.566667,
+      "duracionSeg": 6.3,
+      "finSeg": 104.866667
+    },
+    {
+      "id": "beat_15",
+      "texto": "Haz la prueba esta semana comiendo solo de día y con hambre real. Mándaselo a ese familiar que cena casi dormido. Seguro notarás la diferencia.",
+      "hash": "558613a0e3f55de3f344e5db5b13efb70ce8e965629e05df07c48410c5629e1b",
+      "archivoVoz": "salida/tres_comidas_al_dia/cache_audio/beat_15__v1.120.wav",
+      "desdeCache": true,
+      "duracionVozSeg": 7.385583,
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "duracionMinSeg": 0,
+      "inicioFrame": 3146,
+      "frames": 232,
+      "inicioSeg": 104.866667,
+      "duracionSeg": 7.733333,
+      "finSeg": 112.6
+    }
+  ],
+  "sfx": [
+    {
+      "nombre": "tictac_reloj.wav",
+      "beatId": "beat_01",
+      "ruta": "libreria/audio/sfx/tictac_reloj.wav",
+      "enSeg": 0.08,
+      "volumenDb": 0
+    },
+    {
+      "nombre": "sello_goma.wav",
+      "beatId": "beat_01",
+      "ruta": "libreria/audio/sfx/sello_goma.wav",
+      "enSeg": 2.95,
+      "volumenDb": 0
+    },
+    {
+      "nombre": "tachon_marcador.wav",
+      "beatId": "beat_01",
+      "ruta": "libreria/audio/sfx/tachon_marcador.wav",
+      "enSeg": 5.55,
+      "volumenDb": 0
+    },
+    {
+      "nombre": "babilonia_viento_arena.wav",
+      "beatId": "beat_02",
+      "ruta": "libreria/audio/sfx/babilonia_viento_arena.wav",
+      "enSeg": 7.02,
+      "volumenDb": 0
+    },
+    {
+      "nombre": "babilonia_gong_oro.wav",
+      "beatId": "beat_02",
+      "ruta": "libreria/audio/sfx/babilonia_gong_oro.wav",
+      "enSeg": 9.65,
+      "volumenDb": 0
+    },
+    {
+      "nombre": "tachon_marcador.wav",
+      "beatId": "beat_02",
+      "ruta": "libreria/audio/sfx/tachon_marcador.wav",
+      "enSeg": 12.35,
+      "volumenDb": 0
+    },
+    {
+      "nombre": "barrido_papel.wav",
+      "beatId": "beat_03",
+      "ruta": "libreria/audio/sfx/barrido_papel.wav",
+      "enSeg": 14.5,
+      "volumenDb": 0
+    },
+    {
+      "nombre": "pagina_voltea.wav",
+      "beatId": "beat_03",
+      "ruta": "libreria/audio/sfx/pagina_voltea.wav",
+      "enSeg": 17.35,
+      "volumenDb": 0
+    },
+    {
+      "nombre": "pop_titulo.wav",
+      "beatId": "beat_03",
+      "ruta": "libreria/audio/sfx/pop_titulo.wav",
+      "enSeg": 20.2,
+      "volumenDb": 0
+    },
+    {
+      "nombre": "vapor_silbido.wav",
+      "beatId": "beat_04",
+      "ruta": "libreria/audio/sfx/vapor_silbido.wav",
+      "enSeg": 22.366667,
+      "volumenDb": 0
+    },
+    {
+      "nombre": "clank_metal.wav",
+      "beatId": "beat_04",
+      "ruta": "libreria/audio/sfx/clank_metal.wav",
+      "enSeg": 25.116667,
+      "volumenDb": 0
+    },
+    {
+      "nombre": "sello_goma.wav",
+      "beatId": "beat_04",
+      "ruta": "libreria/audio/sfx/sello_goma.wav",
+      "enSeg": 27.366667,
+      "volumenDb": 0
+    },
+    {
+      "nombre": "whoosh_entrada.wav",
+      "beatId": "beat_05",
+      "ruta": "libreria/audio/sfx/whoosh_entrada.wav",
+      "enSeg": 29.48,
+      "volumenDb": 0
+    },
+    {
+      "nombre": "click_ui.wav",
+      "beatId": "beat_05",
+      "ruta": "libreria/audio/sfx/click_ui.wav",
+      "enSeg": 32.75,
+      "volumenDb": 0
+    },
+    {
+      "nombre": "impacto_suave.wav",
+      "beatId": "beat_05",
+      "ruta": "libreria/audio/sfx/impacto_suave.wav",
+      "enSeg": 35.85,
+      "volumenDb": 0
+    },
+    {
+      "nombre": "whoosh_corto.wav",
+      "beatId": "beat_06",
+      "ruta": "libreria/audio/sfx/whoosh_corto.wav",
+      "enSeg": 38.38,
+      "volumenDb": 0
+    },
+    {
+      "nombre": "apriete_tuerca.wav",
+      "beatId": "beat_06",
+      "ruta": "libreria/audio/sfx/apriete_tuerca.wav",
+      "enSeg": 41.4,
+      "volumenDb": 0
+    },
+    {
+      "nombre": "anillo_tintineo.wav",
+      "beatId": "beat_06",
+      "ruta": "libreria/audio/sfx/anillo_tintineo.wav",
+      "enSeg": 44.15,
+      "volumenDb": 0
+    },
+    {
+      "nombre": "vidrio_toque.wav",
+      "beatId": "beat_07",
+      "ruta": "libreria/audio/sfx/vidrio_toque.wav",
+      "enSeg": 46.166667,
+      "volumenDb": 0
+    },
+    {
+      "nombre": "disco_drop.wav",
+      "beatId": "beat_07",
+      "ruta": "libreria/audio/sfx/disco_drop.wav",
+      "enSeg": 49.516667,
+      "volumenDb": 0
+    },
+    {
+      "nombre": "pop_titulo.wav",
+      "beatId": "beat_07",
+      "ruta": "libreria/audio/sfx/pop_titulo.wav",
+      "enSeg": 51.716667,
+      "volumenDb": 0
+    },
+    {
+      "nombre": "tachon_marcador.wav",
+      "beatId": "beat_08",
+      "ruta": "libreria/audio/sfx/tachon_marcador.wav",
+      "enSeg": 53.7,
+      "volumenDb": 0
+    },
+    {
+      "nombre": "whoosh_entrada.wav",
+      "beatId": "beat_08",
+      "ruta": "libreria/audio/sfx/whoosh_entrada.wav",
+      "enSeg": 55.75,
+      "volumenDb": 0
+    },
+    {
+      "nombre": "latido_grave.wav",
+      "beatId": "beat_08",
+      "ruta": "libreria/audio/sfx/latido_grave.wav",
+      "enSeg": 57.7,
+      "volumenDb": 0
+    },
+    {
+      "nombre": "vidrio_notificacion.wav",
+      "beatId": "beat_09",
+      "ruta": "libreria/audio/sfx/vidrio_notificacion.wav",
+      "enSeg": 59.3,
+      "volumenDb": 0
+    },
+    {
+      "nombre": "bomba_riser_hit.wav",
+      "beatId": "beat_09",
+      "ruta": "libreria/audio/sfx/bomba_riser_hit.wav",
+      "enSeg": 62.35,
+      "volumenDb": 0
+    },
+    {
+      "nombre": "solari_flip.wav",
+      "beatId": "beat_09",
+      "ruta": "libreria/audio/sfx/solari_flip.wav",
+      "enSeg": 64.65,
+      "volumenDb": 0
+    },
+    {
+      "nombre": "vuelo_whoosh_fintech.wav",
+      "beatId": "beat_10",
+      "ruta": "libreria/audio/sfx/vuelo_whoosh_fintech.wav",
+      "enSeg": 66.846667,
+      "volumenDb": 0
+    },
+    {
+      "nombre": "holograma_impacto.wav",
+      "beatId": "beat_10",
+      "ruta": "libreria/audio/sfx/holograma_impacto.wav",
+      "enSeg": 69.866667,
+      "volumenDb": 0
+    },
+    {
+      "nombre": "tictac_reloj.wav",
+      "beatId": "beat_10",
+      "ruta": "libreria/audio/sfx/tictac_reloj.wav",
+      "enSeg": 72.416667,
+      "volumenDb": 0
+    },
+    {
+      "nombre": "whoosh_corto.wav",
+      "beatId": "beat_11",
+      "ruta": "libreria/audio/sfx/whoosh_corto.wav",
+      "enSeg": 74.8,
+      "volumenDb": 0
+    },
+    {
+      "nombre": "anillo_tintineo.wav",
+      "beatId": "beat_11",
+      "ruta": "libreria/audio/sfx/anillo_tintineo.wav",
+      "enSeg": 78.05,
+      "volumenDb": 0
+    },
+    {
+      "nombre": "impacto_suave.wav",
+      "beatId": "beat_11",
+      "ruta": "libreria/audio/sfx/impacto_suave.wav",
+      "enSeg": 80.8,
+      "volumenDb": 0
+    },
+    {
+      "nombre": "alerta_ping.wav",
+      "beatId": "beat_12",
+      "ruta": "libreria/audio/sfx/alerta_ping.wav",
+      "enSeg": 82.813333,
+      "volumenDb": 0
+    },
+    {
+      "nombre": "sello_llenado.wav",
+      "beatId": "beat_12",
+      "ruta": "libreria/audio/sfx/sello_llenado.wav",
+      "enSeg": 85.683333,
+      "volumenDb": 0
+    },
+    {
+      "nombre": "click_ui.wav",
+      "beatId": "beat_12",
+      "ruta": "libreria/audio/sfx/click_ui.wav",
+      "enSeg": 88.283333,
+      "volumenDb": 0
+    },
+    {
+      "nombre": "pagina_voltea.wav",
+      "beatId": "beat_13",
+      "ruta": "libreria/audio/sfx/pagina_voltea.wav",
+      "enSeg": 90.5,
+      "volumenDb": 0
+    },
+    {
+      "nombre": "vidrio_toque.wav",
+      "beatId": "beat_13",
+      "ruta": "libreria/audio/sfx/vidrio_toque.wav",
+      "enSeg": 93.45,
+      "volumenDb": 0
+    },
+    {
+      "nombre": "whoosh_entrada.wav",
+      "beatId": "beat_13",
+      "ruta": "libreria/audio/sfx/whoosh_entrada.wav",
+      "enSeg": 96.05,
+      "volumenDb": 0
+    },
+    {
+      "nombre": "escoba_barrido.wav",
+      "beatId": "beat_14",
+      "ruta": "libreria/audio/sfx/escoba_barrido.wav",
+      "enSeg": 98.666667,
+      "volumenDb": 0
+    },
+    {
+      "nombre": "pop_titulo.wav",
+      "beatId": "beat_14",
+      "ruta": "libreria/audio/sfx/pop_titulo.wav",
+      "enSeg": 101.216667,
+      "volumenDb": 0
+    },
+    {
+      "nombre": "confeti_pop.wav",
+      "beatId": "beat_15",
+      "ruta": "libreria/audio/sfx/confeti_pop.wav",
+      "enSeg": 104.966667,
+      "volumenDb": 0
+    },
+    {
+      "nombre": "cierre_feliz.wav",
+      "beatId": "beat_15",
+      "ruta": "libreria/audio/sfx/cierre_feliz.wav",
+      "enSeg": 110.416667,
+      "volumenDb": 0
+    }
+  ]
+}

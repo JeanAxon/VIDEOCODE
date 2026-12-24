@@ -5,7 +5,8 @@
 //
 // Uso:
 //   npm run regresion:visual              → captura, compara con el set dorado y escribe el informe
-//   npm run regresion:aprobar             → (solo el dueño, terminal interactiva) acepta las capturas como nuevo dorado
+//   npm run regresion:aprobar             → acepta las capturas como nuevo dorado. Lo decide el dueño: con el botón de la
+//                                           pregunta «Dibujos · librería: ...» (permiso_regresion.mjs) o en su terminal
 //   node scripts/regresion_visual.mjs --hook   → lo llama el pre-commit: exige informe verde de la librería actual
 //
 // Criterios por fotograma (reglas/limites_duros.json → regresionVisual):
@@ -13,12 +14,12 @@
 //   - el juez estético no puede bajar más de maxCaidaEstetica puntos
 import fs from 'node:fs';
 import path from 'node:path';
-import crypto from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { cargarLimitesDuros, exigirHumanoParaForzar } from './limites_duros.mjs';
 import { RAIZ_REPO as RAIZ, resolverRutasProyecto } from './nucleo_proyectos.mjs';
 import { puntuarImagenes, cargarModelo } from './medidor_estetico.mjs';
+import { gastarPermiso, huellaCapturas, huellaLibreria } from './permiso_regresion.mjs';
 
 const DIR_DORADO = path.join(RAIZ, 'reglas', 'regresion_visual');
 const RUTA_MANIFIESTO = path.join(DIR_DORADO, 'manifiesto.json');
@@ -45,25 +46,7 @@ function criterios() {
   };
 }
 
-/** Huella de todo lo que dibuja: libreria/ y motor/ (código, estilos y fuentes). */
-export function huellaLibreria() {
-  const h = crypto.createHash('sha256');
-  const recorrer = (dir) => {
-    for (const e of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
-      const ruta = path.join(dir, e.name);
-      if (e.isDirectory()) recorrer(ruta);
-      else if (/\.(m?js|css|json|woff2?|ttf|otf|svg)$/i.test(e.name)) {
-        h.update(path.relative(RAIZ, ruta));
-        h.update(fs.readFileSync(ruta));
-      }
-    }
-  };
-  for (const d of ['libreria', 'motor']) {
-    const abs = path.join(RAIZ, d);
-    if (fs.existsSync(abs)) recorrer(abs);
-  }
-  return h.digest('hex').slice(0, 16);
-}
+export { huellaLibreria };
 
 /** Tiempos del set: la copia congelada junto al dorado (salida/ no se versiona) o, si no existe, la de salida/. */
 const rutaTiemposDorado = (proyecto) => path.join(DIR_DORADO, 'tiempos', `${proyecto.replace(/[\\/]/g, '__')}.json`);
@@ -158,12 +141,23 @@ function hojaDiferencias(fallos, rutaPng) {
   return r.status === 0 ? rutaPng : null;
 }
 
+/** Sin set dorado: una hoja con todos los fotogramas, para que el dueño vea qué quedaría como referencia. */
+function hojaReferencia(casos, rutaPng) {
+  const columnas = 8;
+  const filas = Math.ceil(casos.length / columnas);
+  const entradas = casos.flatMap((c) => ['-i', path.join(DIR_TRABAJO, c.archivo)]);
+  const filtros = casos.map((_, i) => `[${i}]scale=216:384[c${i}]`);
+  const posiciones = casos.map((_, i) => `${(i % columnas) * 222}_${Math.floor(i / columnas) * 390}`).join('|');
+  filtros.push(`${casos.map((_, i) => `[c${i}]`).join('')}xstack=inputs=${casos.length}:layout=${posiciones}:fill=black`);
+  const r = spawnSync('ffmpeg', ['-v', 'error', '-y', ...entradas, '-filter_complex', filtros.join(';'), '-frames:v', '1', rutaPng]);
+  if (r.status !== 0) throw new Error(`[regresion] no se pudo armar la hoja (${filas} filas): ${r.stderr}`);
+  return rutaPng;
+}
+
 async function comparar() {
   const crit = criterios();
-  if (!fs.existsSync(RUTA_MANIFIESTO)) {
-    throw new Error('[regresion] No hay set dorado. El dueño debe crearlo con: npm run regresion:aprobar');
-  }
-  const manifiesto = JSON.parse(fs.readFileSync(RUTA_MANIFIESTO, 'utf8'));
+  const sinReferencia = !fs.existsSync(RUTA_MANIFIESTO);
+  const manifiesto = sinReferencia ? { huellaLibreria: null, casos: [] } : JSON.parse(fs.readFileSync(RUTA_MANIFIESTO, 'utf8'));
   fs.rmSync(DIR_TRABAJO, { recursive: true, force: true });
   const casos = await capturar(DIR_TRABAJO);
   const puntajes = cargarModelo() ? puntuarImagenes(casos.map((c) => path.join(DIR_TRABAJO, c.archivo))) : [];
@@ -183,11 +177,16 @@ async function comparar() {
     return { ...c, estado: motivos.length ? 'distinto' : 'igual', distinto: +distinto.toFixed(5), puntajeDorado: dorado.puntaje, puntaje, caida, motivo: motivos.join('; ') };
   });
   const fallos = resultados.filter((r) => r.estado !== 'igual');
-  const hoja = hojaDiferencias(fallos.filter((f) => f.estado === 'distinto'), path.join(RAIZ, 'salida', '_agente', 'regresion_visual_diferencias.png'));
+  // Los fotogramas sin referencia no caben en la hoja de diferencias: se enseñan enteros.
+  const hoja = fallos.some((f) => f.estado === 'nuevo')
+    ? hojaReferencia(casos, path.join(RAIZ, 'salida', '_agente', 'regresion_visual_referencia.png'))
+    : hojaDiferencias(fallos, path.join(RAIZ, 'salida', '_agente', 'regresion_visual_diferencias.png'));
   const informe = {
     version: 'regresion_visual/1',
     fecha: new Date().toISOString(),
     huellaLibreria: huellaLibreria(),
+    huellaCapturas: huellaCapturas(),
+    sinReferencia,
     huellaDorado: manifiesto.huellaLibreria,
     ok: fallos.length === 0,
     criterios: crit,
@@ -200,7 +199,9 @@ async function comparar() {
 }
 
 async function aprobar() {
-  exigirHumanoParaForzar({ comando: 'regresion:aprobar', proyecto: 'regresion' });
+  // Permiso del dueño por botón, de un solo uso y solo para estos fotogramas; sin él, su terminal.
+  const permiso = gastarPermiso();
+  if (!permiso) exigirHumanoParaForzar({ comando: 'regresion:aprobar', proyecto: 'regresion' });
   // Se aprueba exactamente lo que el dueño vio en la última comparación, si es de esta misma librería.
   const informe = fs.existsSync(RUTA_INFORME) ? JSON.parse(fs.readFileSync(RUTA_INFORME, 'utf8')) : null;
   const vigente = informe?.huellaLibreria === huellaLibreria() && fs.existsSync(DIR_TRABAJO);
@@ -217,6 +218,7 @@ async function aprobar() {
     version: 'regresion_visual/1',
     fecha: new Date().toISOString(),
     huellaLibreria: huellaLibreria(),
+    aprobado: permiso ? { via: 'pregunta', fecha: permiso.fecha } : { via: 'terminal' },
     casos: lista.map((c, i) => {
       fs.copyFileSync(path.join(DIR_TRABAJO, c.archivo), path.join(DIR_DORADO, c.archivo));
       return { proyecto: c.proyecto, beat: c.beat, p: c.p, archivo: c.archivo, puntaje: puntajes[i]?.puntaje ?? null };
@@ -241,9 +243,9 @@ function verificarHook() {
     `\n[regresion] Este commit cambia ${tocados.length} archivo(s) de libreria/ o motor/ y no hay regresión visual en verde para esta versión.\n` +
       (informe && informe.huellaLibreria === huella && !informe.ok
         ? `  Último resultado: ${informe.totales.distintos} fotograma(s) distintos → ${informe.hojaDiferencias}\n` +
-          '  Si el cambio es intencional, el DUEÑO lo aprueba en su terminal: npm run regresion:aprobar\n'
+          '  Si el cambio es intencional, el DUEÑO lo aprueba con la pregunta «Dibujos · librería: ...» (o en su terminal: npm run regresion:aprobar)\n'
         : '  Corre: npm run regresion:visual\n') +
-      '  Los agentes no pueden aprobar ni saltarse esta compuerta (nunca uses git commit --no-verify).\n'
+      '  Los agentes no pueden aprobar por su cuenta ni saltarse esta compuerta (nunca uses git commit --no-verify).\n'
   );
   return 1;
 }
@@ -272,9 +274,10 @@ async function principal() {
   for (const r of informe.resultados.filter((x) => x.estado !== 'igual')) {
     console.log(`  ✗ ${r.proyecto} ${r.beat} p${Math.round(r.p * 100)}: ${r.motivo}`);
   }
-  if (informe.hojaDiferencias) console.log(`  Hoja dorado | actual | diferencia: ${informe.hojaDiferencias}`);
+  if (informe.sinReferencia) console.log('  Aún no hay set dorado: estos fotogramas serían la primera referencia.');
+  if (informe.hojaDiferencias) console.log(`  Imagen para el dueño: ${informe.hojaDiferencias}`);
   if (!informe.ok) {
-    console.log('  Si el cambio es intencional y mejora el resultado, el dueño lo aprueba con: npm run regresion:aprobar');
+    console.log('  Si el cambio es intencional, enseña la imagen al dueño y pregúntale con AskUserQuestion: "Dibujos · librería: ..." (opciones "Aprobar" y "No aprobar").');
     process.exit(2);
   }
 }

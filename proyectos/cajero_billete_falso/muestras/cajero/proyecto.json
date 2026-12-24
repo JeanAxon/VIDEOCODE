@@ -1,0 +1,13 @@
+{
+  "id": "cajero_billete_falso/muestras/cajero",
+  "titulo": "Muestra: Dibujo 2D del cajero",
+  "fps": 30,
+  "ancho": 720,
+  "alto": 1280,
+  "beats": [
+    {
+      "id": "beat_01",
+      "duracion": 6.93
+    }
+  ]
+}

@@ -1981,7 +1981,7 @@ export async function auditarProyecto(opciones = {}) {
     // `audio_lufs_pico` y `audio_ducking_voz_musica` requieren `mezcla_pro.wav`
     // (`npm run mezcla:pro` + `npm run auditar:audio`), que corren DESPUÉS de Compuerta 1.
     // Exigirlos aquí crearía una dependencia circular (C1 → mezcla:pro → C1).
-    const PUERTAS_AUDIO_FINAL = new Set(['audio_lufs_pico', 'audio_ducking_voz_musica', 'audio_rango_dinamico_lra']);
+    const PUERTAS_AUDIO_FINAL = new Set(['audio_lufs_pico', 'audio_ducking_voz_musica', 'audio_rango_dinamico_lra', 'audio_efectos_audibles']);
     const puertasAudio = (informeAudioObjetivo.puertas || []).filter(
       (p) => !(soloGuionAudio && PUERTAS_AUDIO_FINAL.has(p.id))
     );

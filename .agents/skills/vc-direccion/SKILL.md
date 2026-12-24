@@ -5,19 +5,51 @@ description: Dirección creativa de VIDEOCODE antes de animar. Convierte cada fr
 
 # Dirección creativa (antes de tocar escenas.json)
 
+**Antes:** el dueño ya eligió el estilo (`vc-estilo`); dirige para ese, sin cambiarlo. Si la historia pide otro, dilo y que se le pregunte de nuevo.
+
 El motor ya resuelve cámara, colocación y continuidad. Lo que **nadie más hace** es decidir **qué imagen cuenta cada frase**. Esa es tu tarea. Una buena dirección consigue que el video se entienda **sin audio**, y que con audio cada palabra importante tenga su imagen.
 
-Entregable: `proyectos/<id>/direccion.md` (storyboard) y después `escenas.json` con `vc-laboratorio2d`.
+Entregables: `proyectos/<id>/direccion.md` (enfoque, alternativas y crítica), `proyectos/<id>/storyboard.md` (lo que aprueba el dueño) y después `escenas.json` con `vc-laboratorio2d`.
 
 ## Regla 0: lo concreto antes que el estilo
 
 La imagen sale de **lo que la frase dice, en la escena real que el espectador ya conoce**: su app del banco, su estado de cuenta, sus billetes, su cara envejeciendo. Una referencia (Stupy Doo u otra) sirve para el **acabado** (paleta, continuidad, ritmo), **nunca como vocabulario**. Si una idea termina en puntos abstractos, una lupa decorativa o tres símbolos a la vez, la elección está mal.
+
+**Excepción: el dueño pide replicar un video.** Entonces la referencia sí manda en planos, materiales y luz. Abre de 6 a 10 de sus fotogramas a tamaño completo, y en `direccion.md` escribe `## Qué hace bien la referencia`: por cada plano, el segundo, el ángulo, el fondo, cómo son los materiales y cómo se tocan los objetos. En el storyboard, cada fila dice qué segundo de la referencia sigue o por qué se aparta. Si el video dura mucho más que la referencia, propón planos nuevos con su mismo nivel; no repitas los mismos tres.
 
 **Compuerta:** antes de escribir `escenas.json`, el dueño aprueba `proyectos/<id>/storyboard.md`, una tabla `| Beat | Frase | Qué se ve | Por qué explica | Piezas |`. La frase va entre comillas y con las palabras tal como se dicen (números en letra). **Piezas** lista entre comillas invertidas los nombres de `escenas.json` que deben actuar y leerse en esa frase (`app.minimo`, `billetes`, `banco`). Sin aprobación no se construye.
 
 **Jueces de dirección** (miden lo que ve el espectador, no el estilo):
 - `npm run juez:direccion -- --proyecto=<id>` (compuerta, 0 tokens): lo que la voz nombra está en cuadro y se lee (≥ 28 px, sin apagar; lo que viaja se mide pieza por pieza: cada pieza en vuelo ≥ 60 px); el dinero y los porcentajes dichos aparecen en pantalla; la cámara no pasa 1.300 px/s ni 1,3 de zoom por segundo; y cada fila del storyboard ocurre en su frase con sus piezas legibles. Apagar o achicar un texto para "pasar" otra compuerta hace fallar este juez.
 - `npm run juez:sin-audio -- --proyecto=<id>` (informe, gasta tokens): un modelo de visión distinto mira los fotogramas sin audio ni subtítulos, dice qué entiende y se compara con el guion frase por frase. Muestra al dueño las frases con 0 o 1.
+
+## Aquí se gasta el esfuerzo
+
+Lo mecánico ya lo hace `npm run cerrar`. Lo que ahorra se invierte en tres trabajos que quedan escritos en `direccion.md`. `npm run cerrar` se detiene si faltan: comprueba que se hicieron, pero solo el dueño juzga si son buenos.
+
+**1. `## Enfoque propio`** (antes del storyboard). Lee el `storyboard.md` o la hoja de fotogramas de los 2 o 3 últimos videos y escribe:
+- El id de al menos uno y **en qué se diferencia este**: punto de vista, tipo de plano, qué lleva la historia (una cara, una mano, un objeto, un lugar). Cambiar colores o textos no cuenta.
+- **Qué se siente** en el gancho, el giro y el cierre, y **qué plano lo cuenta**: primer plano de la cara, detalle de las manos, toma lejana con el cuerpo entero, algo que acecha al fondo.
+- **Piezas nuevas:** al menos una propia de este video. Decide primero la imagen y después mira si la librería la tiene; nunca al revés. Si no existe, descríbela para que el dueño la apruebe junto al storyboard. La construye un modelo fuerte en `libreria/`, con `npm run regresion:visual`.
+
+- **Personajes:** personas de cualquier edad, perros, gatos y pájaros ya existen como fichas (`vc-personajes`). Elige quién protagoniza este video y qué siente; no propongas dibujarlos desde cero.
+- **Escenarios:** calles, barrios, parques, playa, interiores, cielos y clima ya existen como fichas (`vc-escenarios`). Elige lugar, hora y clima según la emoción de cada plano y no repitas los del video anterior.
+
+**2. `## Alternativas`** para las 3 a 5 frases clave (siempre gancho, giro y cierre). Son ideas **distintas de verdad**, no la misma con otro objeto. Descarta la primera que se te ocurra salvo que gane con un motivo concreto.
+
+```markdown
+| Frase | Idea A | Idea B | Idea C | Elegida y por qué |
+|---|---|---|---|---|
+| "te descontó el dinero" | el saldo baja en la pantalla | su cara pasa de calma a pánico | los billetes vistos desde dentro | B: se siente antes de entenderse |
+```
+
+**3. `## Crítica visual`** con las escenas hechas y **antes** de enseñar los styleframes. Abre al menos un fotograma por beat **a tamaño completo** (`salida/<id>/_ver_beats_tmp/`), no solo la hoja `ver_beats.png`: en ella cada cuadro mide unos 216 px y los defectos no se ven. Mira como espectador, no como auditor: lo primero es si cada cosa **se reconoce sin leer el rótulo**; márgenes y solapes van después. Busca zonas vacías, planos iguales seguidos, emoción que no se ve e imágenes que solo repiten el texto. Corrige y anota mínimo 3. Un puntaje alto no cuenta como argumento: hubo escenas con más de 90 y un tercio del cuadro vacío.
+
+```markdown
+| Fotograma | Qué está flojo | Qué cambié |
+|---|---|---|
+| beat 3, 50 % | la persona es diminuta y no se le ve el enojo | la cámara entra a la cara en «enojados» |
+```
 
 ## Método (en orden)
 
@@ -58,7 +90,7 @@ La imagen sale de **lo que la frase dice, en la escena real que el espectador ya
 | solución, acción a tomar | `deslizador` con `valor` · acento verde · `tachar` el problema |
 | cierre o resumen | `alejar` la cámara: se ve el mundo entero que se construyó |
 
-Si una idea **no cabe** en el diccionario, anótala en `proyectos/<id>/AVANCE.md` como petición de pieza nueva. No la fuerces con texto.
+El diccionario es un **punto de partida, no un menú**: si todas tus imágenes salen de aquí, el video será igual a los demás. Si una idea **no cabe**, descríbela en "Piezas nuevas" de `direccion.md`. No la fuerces con texto.
 
 ## Ritmo (lo que más se nota)
 

@@ -1,0 +1,50 @@
+{
+  "id": "como_sacar_punto_sutura",
+  "titulo": "Por qué un corte mal puesto al sacar un punto puede infectar tu rodilla",
+  "perfil": "stupy_doo",
+  "fps": 30,
+  "ancho": 720,
+  "alto": 1280,
+  "beats": [
+    { "id": "beat_01", "duracion": 4.433333 },
+    { "id": "beat_02", "duracion": 6.566667 },
+    { "id": "beat_03", "duracion": 7.666667 },
+    { "id": "beat_04", "duracion": 7.6 },
+    { "id": "beat_05", "duracion": 7.3 },
+    { "id": "beat_06", "duracion": 7.6 },
+    { "id": "beat_07", "duracion": 8.766667 },
+    { "id": "beat_08", "duracion": 8.766667 },
+    { "id": "beat_09", "duracion": 8.166667 },
+    { "id": "beat_10", "duracion": 8.566667 },
+    { "id": "beat_11", "duracion": 7.766667 },
+    { "id": "beat_12", "duracion": 8.3 },
+    { "id": "beat_13", "duracion": 8.2 }
+  ],
+  "arquetipo": "error_comun",
+  "ideaCentral": "Retirar un punto de sutura sin infectar, reabrir ni marcar la piel exige ablandar costras, hacer un solo corte bajo el nudo en hilo limpio, jalar hacia la cicatriz, retirar alternados y respetar los días de cada zona.",
+  "operacionMental": "Seguir el recorrido de un punto como un lazo con mitad sucia y mitad limpia, y cómo el corte único, el ángulo de tirón y la fuerza real de la herida protegen tu piel.",
+  "lecturaEnFrio": "Un punto tiene mitad sucia afuera y mitad limpia adentro. Cortar arriba mete bacterias y cortar dos lados entierra hilo. Enfermería corta una vez bajo el nudo, jala hacia la cicatriz, retira alternados y espera catorce días.",
+  "lecturaEnFrioRevision": {
+    "revisor": "agente_vc_guion",
+    "metodo": "segundo_modelo",
+    "aprobado": true,
+    "fecha": "2026-12-23"
+  },
+  "rubricaEngagement": {
+    "nivel": 3,
+    "disparadorComentarios": "Fricción de hábito en Beats 03 y 07 (cortar arriba / jalar hacia afuera), dato sorprendente del 20 % de fuerza a las dos semanas en Beat 09 y experiencia personal con la espera de puntos en Beat 12.",
+    "razonCompartir": "Guía visual de minuto y medio con todo lo que realmente hace enfermería al retirar puntos (limpieza, corte único, dirección, alternado, plazos y señales de alerta) ideal para enviar a quien tiene puntos.",
+    "revisor": "agente_vc_guion",
+    "fecha": "2026-12-23"
+  },
+  "descripcionPublicacion": {
+    "promesa": "Todo lo que hace enfermería al retirar puntos en tu rodilla para evitar infecciones, cicatrices de vía de tren o que la herida se vuelva a abrir.",
+    "avisoLegal": "Contenido educativo sobre técnica clínica; no sustituye evaluación médica y nunca retires puntos por tu cuenta sin indicación de un profesional de la salud."
+  },
+  "referencia": {
+    "carpeta": "Referencias/fb_reel_1711005394004661",
+    "fuente": "https://www.facebook.com/reel/1711005394004661",
+    "tituloOriginal": "How One Tiny Snip Slides a Stitch Out of Your Knee",
+    "duracionOriginalSeg": 29.76
+  }
+}

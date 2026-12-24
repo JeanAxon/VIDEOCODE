@@ -1,0 +1,23 @@
+{
+  "pedido_por_dueno": "Replicar el reel de DeepLook (explicación 3D anatómica/médica sobre cómo cortar y sacar un punto de sutura de la rodilla sin arrastrar bacterias bajo la piel), extendido a 13 beats.",
+  "recomendada": "anatomico_3d",
+  "propuestas": [
+    {
+      "id": "anatomico_3d",
+      "nombre": "3D anatómico con rótulos",
+      "estilo": "3d_procedural",
+      "combinacion": "3d_con_rotulos_2d",
+      "por_que": "Muestra en 3D el corte transversal de piel, el lazo azul de sutura, la tijera y las bacterias arrastradas bajo la piel como en DeepLook, con rótulos 2D claros",
+      "costo": "alto: cada escena y objeto médico se programa",
+      "riesgo": "alto: anatomía de piel y contacto preciso entre tijera, nudo e hilo"
+    },
+    {
+      "id": "diagrama_2d",
+      "nombre": "Laboratorio 2D clínico",
+      "estilo": "laboratorio_2d",
+      "por_que": "Cuenta el gancho como un tablero clínico oscuro en plano continuo con fichas médicas, diagrama de riesgo y lectura inmediata en pantalla chica",
+      "costo": "bajo: se describe en escenas.json con revisiones automáticas",
+      "riesgo": "bajo: pierde el impacto físico 3D del corte de piel de la referencia"
+    }
+  ]
+}

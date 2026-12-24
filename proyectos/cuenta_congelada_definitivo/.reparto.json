@@ -1,0 +1,102 @@
+{
+  "version": "reparto/1",
+  "agentes": {
+    "ac2fda98b03879363": {
+      "estaciones": [
+        "guion"
+      ]
+    },
+    "a37fa8e30421f8b9e": {
+      "estaciones": [
+        "audio"
+      ]
+    },
+    "a784b069261f4538e": {
+      "estaciones": [
+        "estilo"
+      ]
+    },
+    "a9bb5f9bc3520324a": {
+      "estaciones": [
+        "direccion"
+      ]
+    },
+    "aeabb20e79bfc700d": {
+      "estaciones": [
+        "escenas"
+      ]
+    },
+    "a9dc5009a7a2c917b": {
+      "estaciones": [
+        "guion",
+        "audio",
+        "escenas"
+      ]
+    }
+  },
+  "archivos": {
+    "guion.json": {
+      "autor": "a9dc5009a7a2c917b",
+      "limpio": true,
+      "fecha": "2026-12-24T06:25:29.592Z",
+      "huella": "79e8e96b6a07e1b4a2718e7c"
+    },
+    "borrador_guion.md": {
+      "autor": "ac2fda98b03879363",
+      "limpio": true,
+      "fecha": "2026-12-23T10:26:15.738Z",
+      "huella": "f5c2bb3026b79c5c8d0dbeb4"
+    },
+    "investigacion.md": {
+      "autor": "ac2fda98b03879363",
+      "limpio": true,
+      "fecha": "2026-12-23T10:26:15.966Z",
+      "huella": "a71d25ad3f4e6e390bf36908"
+    },
+    "estilo.json": {
+      "autor": "a784b069261f4538e",
+      "limpio": true,
+      "fecha": "2026-12-23T10:38:28.084Z",
+      "huella": "be015ba47ecfb7a3faabeda2"
+    },
+    "escenas.json": {
+      "autor": "a784b069261f4538e",
+      "limpio": false,
+      "fecha": "2026-12-23T10:28:04.352Z",
+      "huella": null
+    },
+    "storyboard.md": {
+      "autor": "a9bb5f9bc3520324a",
+      "limpio": true,
+      "fecha": "2026-12-23T10:46:37.755Z",
+      "huella": "00667a4c021a13bca995481c"
+    },
+    "direccion.md": {
+      "autor": "aeabb20e79bfc700d",
+      "limpio": true,
+      "fecha": "2026-12-23T20:05:20.796Z",
+      "huella": "1de66080eb398a4aa9ec08e4"
+    }
+  },
+  "acciones": {
+    "audio": {
+      "autor": "a37fa8e30421f8b9e",
+      "limpio": true,
+      "fecha": "2026-12-23T10:46:54.808Z"
+    },
+    "estilo": {
+      "autor": "a784b069261f4538e",
+      "limpio": true,
+      "fecha": "2026-12-23T10:39:32.174Z"
+    }
+  },
+  "permisos": [],
+  "estilo": {
+    "propuesta": "hijo",
+    "nombre": "El hijo en 3D",
+    "estilo": "estudio_3d",
+    "combinacion": "3d_con_rotulos_2d",
+    "via": "pregunta",
+    "fecha": "2026-12-23T10:40:02.767Z"
+  }
+}

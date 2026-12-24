@@ -1,0 +1,64 @@
+{
+  "proyecto": "_pruebas/planos_maestros",
+  "fps": 30,
+  "duracionTotalSeg": 24,
+  "sintetico": true,
+  "beats": [
+    {
+      "id": "beat_01",
+      "inicioSeg": 0,
+      "finSeg": 3,
+      "duracionSeg": 3,
+      "texto": "Así se ve hoy un beat con mesa y personaje pequeño."
+    },
+    {
+      "id": "beat_02",
+      "inicioSeg": 3,
+      "finSeg": 6,
+      "duracionSeg": 3,
+      "texto": "Tu cuñado se entera de que el banco congeló la cuenta."
+    },
+    {
+      "id": "beat_03",
+      "inicioSeg": 6,
+      "finSeg": 9,
+      "duracionSeg": 3,
+      "texto": "Abres la app y el saldo aparece en cero de golpe."
+    },
+    {
+      "id": "beat_04",
+      "inicioSeg": 9,
+      "finSeg": 12,
+      "duracionSeg": 3,
+      "texto": "Uno firmó como titular y el otro solo como autorizado."
+    },
+    {
+      "id": "beat_05",
+      "inicioSeg": 12,
+      "finSeg": 15,
+      "duracionSeg": 3,
+      "texto": "Tres personas distintas en la misma oficina."
+    },
+    {
+      "id": "beat_06",
+      "inicioSeg": 15,
+      "finSeg": 18,
+      "duracionSeg": 3,
+      "texto": "Seis poses para revisar el cuerpo completo."
+    },
+    {
+      "id": "beat_07",
+      "inicioSeg": 18,
+      "finSeg": 21,
+      "duracionSeg": 3,
+      "texto": "Sentado a la mesa con la silla debajo."
+    },
+    {
+      "id": "beat_08",
+      "inicioSeg": 21,
+      "finSeg": 24,
+      "duracionSeg": 3,
+      "texto": "Primer plano de la cabeza y sus gestos."
+    }
+  ]
+}

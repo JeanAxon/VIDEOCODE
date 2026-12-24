@@ -43,9 +43,38 @@ npm run mezcla:pro -- --proyecto=<id> --publicar
 - **Caché incremental SHA-256 (`salida/<id>/cache_audio/hashes_audio.json`):** reutiliza segmentos y beats ya sintetizados. El hash incluye `texto` + parámetros efectivos de voz/preset: cambiar cualquiera de ellos sí invalida. No incluye `velocidadVoz` global ni SFX.
 - **Ajustar WPM sin re-sintetizar:** modifica `velocidadVoz` (rango vigente en `reglas/limites_duros.json`, aplica `atempo` sobre el WAV base y **no invalida la caché TTS**). No recortes palabras a ciegas solo para cuadrar WPM.
 - **SFX:** cambiar SFX tampoco invalida la caché TTS.
+- **Forma única de un efecto:** `{ "nombre", "enSeg", "volumenDb" }`, con `enSeg` relativo al beat. `mezcla:pro` iguala el volumen de origen, sube lo que quedaría tapado y baja lo que pisaría la voz: usa `volumenDb` entre −16 y −2 solo para dar más o menos importancia, no para compensar grabaciones flojas.
+- **Repetidos:** solo alternan con sonidos que significan lo mismo (`EQUIVALENTES` en `scripts/efectos_sonido.mjs`); `"sinRotar": true` lo evita.
+- **Copia de escucha:** `npm run mezcla:pro -- --proyecto=<id> --salida=<ruta.wav>` no toca la mezcla del proyecto.
 - **Pausas:** el QA mide `pausaPreSeg + pausaPostSeg` por beat (tope y media en `reglas/limites_duros.json`).
 - **Música:** usa únicamente pista oficial permitida; prohibido crear scripts generadores de música local.
 - **Nunca leas `utileria/anclasPalabras.js` completo** (55–60 KB generados): consúltalo filtrado por beat si hace falta.
+
+## Diseño de sonido (videos nuevos, obligatorio antes de `cerrar`)
+
+Con las escenas decididas, escribe `proyectos/<id>/sonidos.json` pensando en tres capas:
+
+1. **Lugar:** un ambiente continuo por sitio donde ocurre la historia. Cambia de ambiente al cambiar de lugar; en un fondo abstracto, ninguno.
+2. **Lo que se ve:** pasos, ropa, puertas, billetes, teclas. Suena lo que se mueve en pantalla, en el instante en que se mueve.
+3. **Acentos:** golpe, tensión o silencio en la palabra clave. Un silencio antes del giro vale más que otro efecto.
+
+```json
+{
+  "necesidades": [
+    { "nombre": "recibo_cajero", "buscar": "receipt printer", "categoria": "papel_oficina", "descripcion": "Recibo que sale del cajero", "variantes": 2 }
+  ],
+  "ambientes": [{ "nombre": "ambiente_calle", "desde": "beat_01", "hasta": "beat_04", "volumenDb": 0 }]
+}
+```
+
+- Mira primero lo que hay: `grep -i "billete\|moneda" libreria/audio/sfx/catalogo_sfx.json`. En `necesidades` va **solo lo que falta**; si no falta nada, `[]`.
+- `npm run efectos:cubrir -- --proyecto=<id>` busca (Freesound si hay `FREESOUND_API_KEY` en `.env.local`, Openverse con 10 búsquedas al día, Wikimedia Commons y YouTube con licencia Creative Commons), descarga, recorta y añade al banco. `buscar` va en inglés y con 1 o 2 palabras. `"ambiente": true` para fondos de 6 s o más.
+- Para elegir a mano: `npm run efectos:buscar -- --texto="..."` y `npm run efectos:traer -- --id=... --nombre=... --categoria=... --descripcion="..." --desde=3 --hasta=5`.
+- Usa el nombre sin número (`paso_madera`): la mezcla alterna sus tomas sola.
+- Un agente no oye: da al dueño `salida/_efectos/escuchar.html` si descargaste algo y retira lo que rechace con `npm run efectos:quitar -- --nombre=...`.
+- Si YouTube pide «confirmar que no eres un bot», el buscador deja de usarlo. No lo rodees con cookies ni otras vías: espera unas horas o usa otra fuente. Volver a correr `efectos:cubrir` solo busca lo que falta.
+- YouTube con licencia estándar se rechaza siempre: no lo rodees con `descargar:referencia`. Si la mezcla deja `salida/<id>/creditos_sonido.txt`, ese texto va en la descripción.
+- Los videos de `reglas/mezcla_anterior.json` conservan su sonido: no les apliques esto.
 
 ## Verificación objetiva antes de publicar (no sustituye el oído)
 
@@ -55,7 +84,7 @@ npm run auditar:audio -- --proyecto=<id> --json
 ffprobe -v error -show_entries format=duration:stream=codec_name,sample_rate,channels -of json salida/<id>/mezcla_pro.wav
 ```
 
-`auditar:audio` escribe `salida/<id>/auditoria_audio.json` y mide pico real, LUFS, relación voz/música con ducking, solapamiento de subtítulos karaoke y WPM + `velocidadVoz` dentro de rango. Si un número falla, corrige la causa y repite; no ajustes el umbral.
+`auditar:audio` escribe `salida/<id>/auditoria_audio.json` y mide pico real, LUFS, relación voz/música con ducking, solapamiento de subtítulos karaoke, efectos perdidos o tapados y WPM + `velocidadVoz` dentro de rango. Si un número falla, corrige la causa y repite; no ajustes el umbral.
 
 ## Diagnóstico rápido
 
@@ -67,6 +96,8 @@ ffprobe -v error -show_entries format=duration:stream=codec_name,sample_rate,cha
 | Compuerta 1 falla en `pausa_media` / `pausa_maxima` | Pausas por beat fuera del perfil | Ajustar `pausaPreSeg` / `pausaPostSeg` del beat |
 | `mezcla:pro --publicar` bloquea | Compuertas de publicación sin verde | Resolver QA/lint/calendario; `--forzar` solo con motivo (se registra) |
 | `auditar:audio` marca true peak o LUFS | Niveles de mezcla o masterización | Ajustar ganancia o masterización y confirmar a oído |
+| `mezcla:pro` se detiene por un efecto sin archivo | Nombre mal escrito o fuera del catálogo | Corregir el nombre con `catalogo_sfx.json`; nunca borrar el efecto para pasar |
+| `audio_efectos_audibles` en rojo | Efecto tapado, más fuerte que la voz o mezcla anticuada | Moverlo a una pausa o elegir otro más agudo (los subgraves no suenan en un teléfono); si está anticuada, repetir `mezcla:pro` |
 | Subtítulos solapados | Anclas de palabras desalineadas | Revisar `anclasPalabras.js` filtrado por beat y regenerar anclas |
 
 ## Protocolo anti-bucle si falla `npm run audio`

@@ -1,0 +1,19 @@
+// Fotogramas fijos para aprobar (imágenes sueltas a 720×1280). No renderiza video.
+// Uso, desde la raíz: node proyectos/policoria_dos_pupilas/utileria/capturar_styleframes.mjs [--solo=01a,06b] [--salida=carpeta] [--hojas]
+import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { createServer } from 'vite'; import { chromium } from 'playwright-core';
+const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..'); const ID = 'policoria_dos_pupilas'; const op = Object.fromEntries(process.argv.slice(2).map((x) => { const [k, v] = x.replace(/^--/, '').split('='); return [k, v ?? true]; }));
+const salida = path.resolve(RAIZ, op.salida || `salida/${ID}/styleframes`); fs.mkdirSync(salida, { recursive: true }); const { default: config } = await import(path.join(RAIZ, 'vite.config.mjs'));
+const s = await createServer({ ...config, configFile: false, plugins: [], logLevel: 'error', server: { host: '127.0.0.1', port: 0 } }); await s.listen(); const n = await chromium.launch({ headless: true, args: ['--use-gl=angle', '--enable-webgl', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader', '--no-sandbox'] });
+try {
+  const p = await n.newPage({ viewport: { width: 720, height: 1280 } }); const fallos = []; p.on('pageerror', (e) => fallos.push(e.stack)); p.on('console', (m) => { if (m.type() === 'error') fallos.push(m.text().slice(0, 900)); });
+  await p.addInitScript((d) => { window.__VIDEOCODE_AUDIO_TIEMPOS__ = d; }, JSON.parse(fs.readFileSync(path.join(RAIZ, 'salida', ID, 'audio_tiempos.json'), 'utf8')));
+  await p.goto(`http://127.0.0.1:${s.httpServer.address().port}/proyectos/${ID}/index.html`, { waitUntil: 'networkidle' }); await p.waitForFunction(() => window.__VIDEOCODE_LISTO__ === true, null, { timeout: 60000 }).catch((e) => { console.log(fallos.join('\n')); throw e; });
+  const info = await p.evaluate(() => ({ s: window.__STYLEFRAMES__, b: window.__TIMELINE_INFO__.beats })); const hechos = [];
+  for (const f of info.s) { const nombre = `${f.cuadro}_${f.nombre.normalize('NFD').replace(/[^\w ]/g, '').trim().replace(/ +/g, '_').toLowerCase()}.png`; f.archivo = path.join(salida, nombre); if (op.solo && !op.solo.split(',').includes(f.cuadro)) continue; const b = info.b.find((x) => x.id === f.beat); const cuadro = Math.round((b.tInicio + f.t) * 30); await p.evaluate((c) => { window.irAFrame(c, 30); window.irAFrame(c, 30); }, cuadro); await p.screenshot({ path: f.archivo }); hechos.push(f.cuadro); }
+  console.log('fotogramas:', hechos.join(' ')); if (fallos.length) { console.log('FALLOS:\n' + [...new Set(fallos)].join('\n')); process.exitCode = 1; }
+  if (op.hojas) {
+    const G = JSON.parse(fs.readFileSync(path.join(RAIZ, 'proyectos', ID, 'guion.json'), 'utf8')).beats; const h = await n.newPage({ viewport: { width: 2000, height: 900 } });
+    for (const [a, z] of [[1, 7], [8, 14]]) { const beats = G.slice(a - 1, z); await h.setContent(`<style>body{margin:0;padding:36px;width:1928px;background:#f4f3ef;color:#17171c;font:26px/1.25 system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:34px 30px}section{background:#fff;border-radius:16px;padding:18px}h2{margin:0 0 4px;font-size:32px}.f{display:flex;gap:14px}figure{margin:0;width:352px}img{width:352px;border-radius:8px;display:block}figcaption{padding-top:8px;font-size:24px;color:#444}</style>${beats.map((b, i) => `<section><h2>${a + i} · ${b.titularSugerido}</h2><div class="f">${info.s.filter((f) => f.beat === b.id).map((f) => `<figure><img src="data:image/png;base64,${fs.readFileSync(f.archivo).toString('base64')}"><figcaption>${f.cuadro} · ${f.nombre}</figcaption></figure>`).join('')}</div></section>`).join('')}`); await h.screenshot({ path: path.join(salida, `${String(a).padStart(2, '0')}_a_${String(z).padStart(2, '0')}.png`), fullPage: true }); }
+    console.log('hojas listas en', salida);
+  }
+} finally { await n.close(); await s.close(); }

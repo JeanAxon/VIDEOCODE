@@ -1,0 +1,13 @@
+{
+  "id": "cuenta_congelada_definitivo/muestras/hijo",
+  "titulo": "Muestra: El hijo en 3D",
+  "fps": 30,
+  "ancho": 720,
+  "alto": 1280,
+  "beats": [
+    {
+      "id": "beat_01",
+      "duracion": 7.18
+    }
+  ]
+}

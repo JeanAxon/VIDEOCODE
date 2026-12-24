@@ -1,0 +1,79 @@
+{
+  "version": "reparto/1",
+  "agentes": {
+    "a24504a06485d287c": {
+      "estaciones": [
+        "guion"
+      ]
+    },
+    "a4278cbb248d5cc8f": {
+      "estaciones": [
+        "estilo"
+      ]
+    },
+    "a5dff281f9a037161": {
+      "estaciones": [
+        "audio"
+      ]
+    },
+    "aa251008f2710f12d": {
+      "estaciones": [
+        "direccion",
+        "escenas"
+      ]
+    }
+  },
+  "archivos": {
+    "investigacion.md": {
+      "autor": "a24504a06485d287c",
+      "limpio": true,
+      "fecha": "2026-12-24T14:10:32.085Z",
+      "huella": "c840131b1b046c08f0fa323a"
+    },
+    "borrador_guion.md": {
+      "autor": "a24504a06485d287c",
+      "limpio": true,
+      "fecha": "2026-12-24T14:36:45.528Z",
+      "huella": "feb17e417ba8c28c8d4b4b1e"
+    },
+    "guion.json": {
+      "autor": "a24504a06485d287c",
+      "limpio": true,
+      "fecha": "2026-12-24T14:36:50.740Z",
+      "huella": "9e930d9a4651f6ae1c52061c"
+    },
+    "estilo.json": {
+      "autor": "a4278cbb248d5cc8f",
+      "limpio": true,
+      "fecha": "2026-12-24T14:35:45.924Z",
+      "huella": "98bc5116fcfaf0f34e0035cf"
+    },
+    "direccion.md": {
+      "autor": "aa251008f2710f12d",
+      "limpio": true,
+      "fecha": "2026-12-24T14:48:48.478Z",
+      "huella": null
+    }
+  },
+  "acciones": {
+    "estilo": {
+      "autor": "a4278cbb248d5cc8f",
+      "limpio": true,
+      "fecha": "2026-12-24T14:43:41.041Z"
+    },
+    "audio": {
+      "autor": "a5dff281f9a037161",
+      "limpio": true,
+      "fecha": "2026-12-24T14:37:21.816Z"
+    }
+  },
+  "permisos": [],
+  "estilo": {
+    "propuesta": "cena",
+    "nombre": "La cena en 3D",
+    "estilo": "estudio_3d",
+    "combinacion": "3d_con_rotulos_2d",
+    "via": "pregunta",
+    "fecha": "2026-12-24T14:48:15.776Z"
+  }
+}

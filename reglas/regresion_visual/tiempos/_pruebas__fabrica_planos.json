@@ -1,0 +1,49 @@
+{
+  "fps": 30,
+  "sintetico": true,
+  "beats": [
+    {
+      "id": "beat_01",
+      "inicioSeg": 0,
+      "finSeg": 6,
+      "duracionSeg": 6,
+      "texto": "Un lunes cualquiera el banco congeló la cuenta de Ana sin avisarle."
+    },
+    {
+      "id": "beat_02",
+      "inicioSeg": 6,
+      "finSeg": 12,
+      "duracionSeg": 6,
+      "texto": "Cuando abrió la aplicación vio el saldo en cero y nada más."
+    },
+    {
+      "id": "beat_03",
+      "inicioSeg": 12,
+      "finSeg": 18,
+      "duracionSeg": 6,
+      "texto": "Su amigo le dijo que reclamara, pero nadie en el banco le respondía."
+    },
+    {
+      "id": "beat_04",
+      "inicioSeg": 18,
+      "finSeg": 24,
+      "duracionSeg": 6,
+      "texto": "Antes le alcanzaba para todo, pero ahora no le queda nada al final del mes."
+    },
+    {
+      "id": "beat_05",
+      "inicioSeg": 24,
+      "finSeg": 30,
+      "duracionSeg": 6,
+      "texto": "El banco le cobró mil doscientos cincuenta dólares en comisiones sin explicarle."
+    },
+    {
+      "id": "beat_06",
+      "inicioSeg": 30,
+      "finSeg": 36,
+      "duracionSeg": 6,
+      "texto": "Al día siguiente fue directo al banco para pedir una respuesta clara."
+    }
+  ],
+  "duracionTotalSeg": 36
+}

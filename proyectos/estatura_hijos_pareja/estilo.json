@@ -1,0 +1,23 @@
+{
+  "recomendada": "cena",
+  "propuestas": [
+    {
+      "id": "cena",
+      "nombre": "La cena en 3D",
+      "estilo": "estudio_3d",
+      "combinacion": "3d_con_rotulos_2d",
+      "por_que": "Estás sentado a esa mesa: la suegra lo señala, él se pone rojo y todos se callan. La cámara va de cara en cara y la estatura se ve junto al hermano alto",
+      "costo": "alto: cada escena se programa, aunque la familia y el comedor sirven para casi todo el video",
+      "riesgo": "caras y manos de cuatro adultos; la fórmula necesita rótulos grandes encima"
+    },
+    {
+      "id": "servilleta",
+      "nombre": "Dibujado en la servilleta",
+      "estilo": "laboratorio_2d",
+      "combinacion": "laboratorio_con_personajes",
+      "por_que": "Todo pasa sobre la servilleta del novio: la familia va a color y la pluma dibuja encima la regla, los nietos que imagina la suegra y la cuenta",
+      "costo": "medio: personajes con ficha, cada toma se arma con piezas hechas",
+      "riesgo": "actúa menos que el 3D, y el control automático de estética ya ha frenado este tipo de dibujo"
+    }
+  ]
+}

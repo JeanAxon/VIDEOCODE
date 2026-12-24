@@ -533,6 +533,24 @@ async function abrirPaginaLista(
   return pagina;
 }
 
+let capturaSegura = false;
+const MAX_FOTOS_POR_FOTOGRAMA = 8;
+
+/** Foto del fotograma actual. En captura segura exige dos seguidas idénticas: a medio pintar no coinciden. */
+async function fotografiar(pagina, opcionesCaptura, fotograma) {
+  let previa = await pagina.screenshot(opcionesCaptura);
+  if (!capturaSegura) return previa;
+  for (let n = 2; n <= MAX_FOTOS_POR_FOTOGRAMA; n++) {
+    const actual = await pagina.screenshot(opcionesCaptura);
+    if (actual.equals(previa)) {
+      if (n > 2) console.log(`[video] Fotograma ${fotograma}: a medio pintar, estable en la foto ${n}`);
+      return actual;
+    }
+    previa = actual;
+  }
+  throw new Error(`El fotograma ${fotograma} no se estabiliza tras ${MAX_FOTOS_POR_FOTOGRAMA} fotos.`);
+}
+
 async function codificarBloque({
   pagina,
   bloque,
@@ -605,7 +623,7 @@ async function codificarBloque({
         ({ frame, fps }) => window.irAFrame(frame, fps),
         { frame: f, fps: FPS }
       );
-      const buffer = await pagina.screenshot(opcionesCaptura);
+      const buffer = await fotografiar(pagina, opcionesCaptura, f);
       if (errorFfmpegTemprano) throw errorFfmpegTemprano;
 
       if (!ffmpeg.stdin.write(buffer)) {
@@ -977,6 +995,14 @@ export async function renderizarVideo(opciones = {}) {
         ];
   if (gpuResuelta === 'nvidia') {
     argumentosChromium.unshift('--force_high_performance_gpu');
+  }
+  // `capturaSegura: true` en proyecto.json: con muchas capas 2D, Chrome puede entregar la foto antes de acabar
+  // de pintar y dejar bloques vacíos. Pinta el 2D por CPU y repite cada foto hasta que dos seguidas coinciden.
+  const rutaFicha = path.join(RAIZ, 'proyectos', proyecto, 'proyecto.json');
+  capturaSegura = fs.existsSync(rutaFicha) && JSON.parse(fs.readFileSync(rutaFicha, 'utf8')).capturaSegura === true;
+  if (capturaSegura) {
+    argumentosChromium.push('--disable-gpu-rasterization');
+    salida.log('[video] Captura segura: cada fotograma se comprueba dos veces.');
   }
 
   const servidor = await createServer({

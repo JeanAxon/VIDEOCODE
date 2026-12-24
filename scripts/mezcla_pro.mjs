@@ -1,7 +1,8 @@
 // Mezclador profesional genérico Float32 48 kHz estéreo para cualquier proyecto de VIDEOCODE.
 // Cadena de voz (EQ + de-esser + compresor + loudnorm lineal -16 LUFS) + música con ducking calculado +
 // buses SFX con variación determinista, paneo, cola Schroeder y masterización -14 LUFS / <= -1.5 dBTP.
-// Uso: node scripts/mezcla_pro.mjs --proyecto=<id> [--publicar] [--movimiento-reducido]
+// Uso: node scripts/mezcla_pro.mjs --proyecto=<id> [--publicar] [--movimiento-reducido] [--salida=<ruta.wav>]
+//   --salida: copia de escucha en otra ruta; no toca la mezcla del proyecto ni su estado.
 //   --movimiento-reducido: variante accesible -> mezcla_pro_movimiento_reducido.wav con SFX a -6 dB (50 %).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -9,13 +10,16 @@ import crypto from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { resolverRutasProyecto, RAIZ_REPO } from './nucleo_proyectos.mjs';
+import { mezclarPro as mezclarAnterior } from './mezcla_pro_anterior.mjs';
+import {
+  usaMezclaAnterior, creditosDe, compararConFondo, gananciaNivelado, huellaEfectos, medirBandas, nombreInforme, resolverEfecto, reunirEfectos, variantesDe,
+} from './efectos_sonido.mjs';
 import {
   verificarCompuertasPublicacion,
   sincronizarEstadoPlanSilencioso,
 } from './estado_plan.mjs';
 
 const SR = 48000;
-const DIR_SFX_LIB = path.join(RAIZ_REPO, 'libreria', 'audio', 'sfx');
 
 function hash01(n) { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }
 function dbAGanancia(db) { return Math.pow(10, db / 20); }
@@ -112,7 +116,12 @@ function escribirWav(ruta, L, R) {
   fs.writeFileSync(ruta, buf);
 }
 
-export async function mezclarPro({ proyecto, publicar = false, forzar = false, movimientoReducido = false }) {
+export async function mezclarPro({ proyecto, publicar = false, forzar = false, movimientoReducido = false, salida = null }) {
+  if (usaMezclaAnterior(proyecto)) {
+    if (salida) throw new Error('--salida solo existe en la mezcla nueva y este video conserva la anterior (reglas/mezcla_anterior.json).');
+    return mezclarAnterior({ proyecto, publicar, forzar, movimientoReducido });
+  }
+  if (publicar && salida) throw new Error('--salida es una copia de escucha: no se combina con --publicar.');
   if (!proyecto) throw new Error('Indica --proyecto=<id>');
   if (publicar) {
     await verificarCompuertasPublicacion({
@@ -134,8 +143,10 @@ export async function mezclarPro({ proyecto, publicar = false, forzar = false, m
   const proyectoReducido = proyectoJson?.movimientoReducido === true;
   const aplicarReduccion = Boolean(movimientoReducido) || proyectoReducido;
   const factorSfxReducido = aplicarReduccion ? 0.5 : 1;
-  const mapaGuion = new Map((guion.beats || []).map((b) => [b.id, b]));
-  const dirSfxLocal = path.join(rutas.carpetaProyecto, 'audio', 'sfx');
+  const reunidos = reunirEfectos({ guion, tiempos, dirProyecto: rutas.carpetaProyecto });
+  if (reunidos.faltantes.length) {
+    throw new Error(`[mezcla_pro] Falta el archivo de ${reunidos.faltantes.length} efecto(s) y no se mezcla sin ellos:\n- ${reunidos.faltantes.join('\n- ')}`);
+  }
 
   const durTotal = Number(tiempos.duracionTotalSeg);
   const totalMuestras = Math.ceil(durTotal * SR);
@@ -208,17 +219,7 @@ export async function mezclarPro({ proyecto, publicar = false, forzar = false, m
     }
   }
 
-  // Ingeniería SFX de estudio:
-  // 1) Familias de rotación anti-repetición para SFX genéricos que suelen repetirse en muchos beats.
-  const FAMILIAS_SFX = {
-    pop_titulo: ['pop_titulo', 'click_ui', 'solari_flip', 'pluma_firma', 'anillo_tintineo'],
-    bomba_riser_hit: ['bomba_riser_hit', 'impacto_suave', 'sello_goma', 'disco_drop', 'puerta_boveda'],
-    barrido_papel: ['barrido_papel', 'pagina_voltea', 'whoosh_corto', 'rasgado_ticket', 'escoba_barrido'],
-    whoosh_entrada: ['whoosh_entrada', 'whoosh_corto', 'barrido_papel', 'pagina_voltea'],
-    whoosh_corto: ['whoosh_corto', 'whoosh_entrada', 'barrido_papel'],
-    moneda_cae: ['moneda_cae', 'babilonia_monedas_bolsa', 'anillo_tintineo'],
-  };
-
+  // Ingeniería SFX: cada efecto se nivela, varía solo entre equivalentes y se ajusta a lo que suena a la vez.
   const inferirClaseSfx = (nombre, claseExplicita) => {
     if (claseExplicita) return claseExplicita;
     const n = String(nombre || '').toLowerCase();
@@ -241,76 +242,96 @@ export async function mezclarPro({ proyecto, publicar = false, forzar = false, m
     return { L, R, n: aud.n };
   };
 
-  // SFX por buses con rotación anti-repetición, paneo estéreo inteligente y micro-Haas
+  // SFX por buses con variación equivalente, paneo estéreo y micro-Haas
   const cache = new Map(), contNombre = new Map();
   const tonosUi = [0, 1.4, -1.2, 2.2, -2.0, 0.8, -0.7];
   const tonosImp = [0, -0.8, 0.7, -1.4, 1.1, -0.4];
-  const cargarSfx = (n) => {
-    if (cache.has(n)) return cache.get(n);
-    const p1 = path.join(dirSfxLocal, `${n}.wav`), p2 = path.join(DIR_SFX_LIB, `${n}.wav`);
-    const r = fs.existsSync(p1) ? p1 : fs.existsSync(p2) ? p2 : null;
-    const a = r ? leerAudioFloat32(r) : null;
-    cache.set(n, a); return a;
+  const cargarSfx = (ruta) => {
+    if (!cache.has(ruta)) {
+      const a = leerAudioFloat32(ruta);
+      cache.set(ruta, { ...a, nivelDb: gananciaNivelado(a.L, a.R, SR) });
+    }
+    return cache.get(ruta);
   };
 
-  const factorGananciaSfx = factorSfxReducido;
+  // Ambiente continuo del lugar: unos 20 dB bajo la voz, un poco más presente en las pausas y con entradas suaves.
+  const busAmbL = new Float32Array(totalMuestras), busAmbR = new Float32Array(totalMuestras);
+  for (const a of reunidos.ambientes) {
+    const son = leerAudioFloat32(a.ruta);
+    let e = 0;
+    for (let i = 0; i < son.n; i += 1) e += son.L[i] ** 2 + son.R[i] ** 2;
+    const base = dbAGanancia(-36 + lim(a.volumenDb, -6, 6) - 10 * Math.log10(e / (2 * son.n) + 1e-12)) * factorSfxReducido;
+    const i0 = Math.max(0, Math.round((a.iniSeg - 0.3) * SR)), i1 = Math.min(totalMuestras, Math.round((a.finSeg + 0.3) * SR));
+    const fundido = 0.8 * SR;
+    let pausa = 1, meta = 1;
+    for (let i = i0; i < i1; i += 1) {
+      if ((i - i0) % 480 === 0) { const t = i / SR; meta = intervalosVoz.some((iv) => t >= iv.ini - 0.1 && t <= iv.fin + 0.1) ? 1 : 1.5; }
+      pausa += (meta - pausa) * 0.0001;
+      const g = base * pausa * Math.min(1, (i - i0) / fundido, (i1 - i) / fundido), k = (i - i0) % son.n;
+      busAmbL[i] += son.L[k] * g; busAmbR[i] += son.R[k] * g;
+    }
+  }
+
+  const fondoL = new Float32Array(totalMuestras), fondoR = new Float32Array(totalMuestras);
+  for (let i = 0; i < totalMuestras; i += 1) { fondoL[i] = busVozL[i] + busMusL[i] + busAmbL[i]; fondoR[i] = busVozR[i] + busMusR[i] + busAmbR[i]; }
+  const fondo = medirBandas(fondoL, fondoR, SR);
+
   let idxGlobalSfx = 0;
-  for (const b of tiempos.beats || []) {
-    const gb = mapaGuion.get(b.id);
-    for (const s of gb?.sfx || []) {
-      const k = contNombre.get(s.nombre) || 0; contNombre.set(s.nombre, k + 1);
-      idxGlobalSfx += 1;
+  const colocados = [];
+  for (const s of reunidos.efectos) {
+    const k = contNombre.get(s.nombre) || 0; contNombre.set(s.nombre, k + 1);
+    idxGlobalSfx += 1;
 
-      // Rotación anti-repetición: el primer uso respeta el archivo literal; repeticiones rotan dentro de su familia
-      let nombreEfectivo = s.nombre;
-      const familia = FAMILIAS_SFX[s.nombre];
-      if (familia && k > 0 && !s.sinRotar) {
-        const disponibles = familia.filter((cand) => cargarSfx(cand) !== null);
-        if (disponibles.length > 1) {
-          nombreEfectivo = disponibles[k % disponibles.length];
-        }
-      }
+    // El primer uso respeta el archivo elegido; las repeticiones alternan con sonidos que significan lo mismo.
+    const variantes = s.sinRotar ? [s.nombre] : variantesDe(s.nombre);
+    const nombreEfectivo = variantes[k % variantes.length];
+    const raw = cargarSfx(nombreEfectivo === s.nombre ? s.ruta : resolverEfecto(nombreEfectivo, rutas.carpetaProyecto) || s.ruta);
 
-      const raw = cargarSfx(nombreEfectivo) || cargarSfx(s.nombre);
-      if (!raw) continue;
+    const clase = inferirClaseSfx(nombreEfectivo, s.clase);
+    const esImp = ['impacto', 'metal', 'sello', 'bomba'].includes(clase);
+    const esMov = ['movimiento', 'trans'].includes(clase);
+    const tablaTono = esImp ? tonosImp : tonosUi;
+    const st = typeof s.tonoSt === 'number' ? s.tonoSt : tablaTono[(k + idxGlobalSfx) % tablaTono.length];
+    let aud = variarTono(raw, st);
 
-      const clase = inferirClaseSfx(nombreEfectivo, s.clase);
-      const esImp = ['impacto', 'metal', 'sello', 'bomba'].includes(clase);
-      const esMov = ['movimiento', 'trans'].includes(clase);
-      const tablaTono = esImp ? tonosImp : tonosUi;
-      const st = typeof s.tonoSt === 'number' ? s.tonoSt : tablaTono[(k + idxGlobalSfx) % tablaTono.length];
-      let aud = variarTono(raw, st);
+    // Variación sutil de brillo espectral (0.64..1.0) para que ningún golpe suene clonado
+    const alphaColor = 0.64 + hash01(idxGlobalSfx * 41 + k * 17) * 0.36;
+    aud = aplicarColorTonal(aud, alphaColor);
 
-      // Variación sutil de brillo espectral (0.62..1.0) para que ningún golpe suene clonado
-      const alphaColor = 0.64 + hash01(idxGlobalSfx * 41 + k * 17) * 0.36;
-      aud = aplicarColorTonal(aud, alphaColor);
+    const tAbs = s.tAbs;
+    const enVoz = intervalosVoz.some((iv) => tAbs >= iv.ini && tAbs <= iv.fin);
+    const duckDb = (clase === 'ui' || clase === 'letra' || clase === 'movimiento') && enVoz ? -4.5 : esImp && enVoz ? -1.5 : 0;
+    const pedidoDb = lim((s.volumenDb ?? -8) + (s.gananciaDb ?? 0), -16, -2);
+    let gananciaDb = raw.nivelDb + pedidoDb + (hash01(idxGlobalSfx * 13 + 7) - 0.5) * 2.2 + duckDb - 4.2;
+    // Ajuste a su momento: se sube si quedaría tapado y se baja si pisaría la voz (esto último manda).
+    const r = compararConFondo(medirBandas(aud.L, aud.R, SR), fondo, tAbs, aud.n / SR, true);
+    const ajusteDb = lim(3 - (r.audible + gananciaDb), 0, 15);
+    let pico = 1e-6;
+    for (let i = 0; i < aud.n; i += 1) pico = Math.max(pico, Math.abs(aud.L[i]), Math.abs(aud.R[i]));
+    gananciaDb = Math.min(gananciaDb + ajusteDb, (esImp ? 4 : 0) - r.exceso, -20 * Math.log10(pico));
+    const gain = dbAGanancia(gananciaDb) * factorSfxReducido;
+    const i0 = Math.max(0, Math.round((tAbs + ((hash01(idxGlobalSfx * 29 + 3) - 0.5) * 14) / 1000) * SR));
+    const [dL, dR] = esImp ? [busImpL, busImpR] : esMov ? [busMovL, busMovR] : [busUiL, busUiR];
+    colocados.push({ beatId: s.beatId, nombre: s.nombre, usado: nombreEfectivo, tAbs, duracionSeg: aud.n / SR });
 
-      const tAbs = b.inicioSeg + (typeof s.enSeg === 'number' ? s.enSeg : (s.enProgreso ?? 0) * b.duracionSeg);
-      const enVoz = intervalosVoz.some((iv) => tAbs >= iv.ini && tAbs <= iv.fin);
-      const duckDb = (clase === 'ui' || clase === 'letra' || clase === 'movimiento') && enVoz ? -4.5 : esImp && enVoz ? -1.5 : 0;
-      const gain = dbAGanancia((s.volumenDb ?? -8) + (s.gananciaDb ?? 0) + (hash01(idxGlobalSfx * 13 + 7) - 0.5) * 2.2 + duckDb - 4.2) * factorGananciaSfx;
-      const i0 = Math.max(0, Math.round((tAbs + ((hash01(idxGlobalSfx * 29 + 3) - 0.5) * 14) / 1000) * SR));
-      const [dL, dR] = esImp ? [busImpL, busImpR] : esMov ? [busMovL, busMovR] : [busUiL, busUiR];
+    // Paneo estéreo orgánico (alterna L/R dejando el centro limpio para la voz; impactos más centrados)
+    const panAuto = esImp
+      ? (hash01(idxGlobalSfx * 19 + 5) - 0.5) * 0.34
+      : (idxGlobalSfx % 2 === 0 ? 1 : -1) * (0.18 + hash01(idxGlobalSfx * 23 + 11) * 0.32);
+    const pan = lim(typeof s.pan === 'number' ? s.pan : panAuto, -1, 1);
+    const ang = ((pan + 1) * Math.PI) / 4;
+    const gL = Math.cos(ang) * 1.414 * gain;
+    const gR = Math.sin(ang) * 1.414 * gain;
 
-      // Paneo estéreo orgánico (alterna L/R dejando el centro limpio para la voz; impactos más centrados)
-      const panAuto = esImp
-        ? (hash01(idxGlobalSfx * 19 + 5) - 0.5) * 0.34
-        : (idxGlobalSfx % 2 === 0 ? 1 : -1) * (0.18 + hash01(idxGlobalSfx * 23 + 11) * 0.32);
-      const pan = lim(typeof s.pan === 'number' ? s.pan : panAuto, -1, 1);
-      const ang = ((pan + 1) * Math.PI) / 4;
-      const gL = Math.cos(ang) * 1.414 * gain;
-      const gR = Math.sin(ang) * 1.414 * gain;
-
-      // Micro-desfase Haas estéreo (0..55 muestras ≈ 0..1.1 ms) en UI y movimiento para amplitud espacial
-      const haas = esImp ? 0 : Math.round((hash01(idxGlobalSfx * 37 + 1) - 0.5) * 90);
-      const offL = haas > 0 ? haas : 0;
-      const offR = haas < 0 ? -haas : 0;
-      for (let i = 0; i < aud.n; i += 1) {
-        const idxL = i0 + i + offL;
-        const idxR = i0 + i + offR;
-        if (idxL >= 0 && idxL < totalMuestras) dL[idxL] += aud.L[i] * gL;
-        if (idxR >= 0 && idxR < totalMuestras) dR[idxR] += aud.R[i] * gR;
-      }
+    // Micro-desfase Haas estéreo (0..55 muestras ≈ 0..1.1 ms) en UI y movimiento para amplitud espacial
+    const haas = esImp ? 0 : Math.round((hash01(idxGlobalSfx * 37 + 1) - 0.5) * 90);
+    const offL = haas > 0 ? haas : 0;
+    const offR = haas < 0 ? -haas : 0;
+    for (let i = 0; i < aud.n; i += 1) {
+      const idxL = i0 + i + offL;
+      const idxR = i0 + i + offR;
+      if (idxL >= 0 && idxL < totalMuestras) dL[idxL] += aud.L[i] * gL;
+      if (idxR >= 0 && idxR < totalMuestras) dR[idxR] += aud.R[i] * gR;
     }
   }
 
@@ -320,15 +341,16 @@ export async function mezclarPro({ proyecto, publicar = false, forzar = false, m
   aplicarReverbSchroeder(busMovL, busMovR, -24);
   const mastL = new Float32Array(totalMuestras), mastR = new Float32Array(totalMuestras);
   for (let i = 0; i < totalMuestras; i += 1) {
-    mastL[i] = busVozL[i] + busMusL[i] + busImpL[i] + busUiL[i] + busMovL[i];
-    mastR[i] = busVozR[i] + busMusR[i] + busImpR[i] + busUiR[i] + busMovR[i];
+    mastL[i] = fondoL[i] + busImpL[i] + busUiL[i] + busMovL[i];
+    mastR[i] = fondoR[i] + busImpR[i] + busUiR[i] + busMovR[i];
   }
 
-  const rutaCruda = path.join(rutas.carpetaSalida, '_mezcla_cruda_tmp.wav');
-  const rutaPro = path.join(
+  const rutaPro = salida ? path.resolve(salida) : path.join(
     rutas.carpetaSalida,
     aplicarReduccion ? 'mezcla_pro_movimiento_reducido.wav' : 'mezcla_pro.wav'
   );
+  fs.mkdirSync(path.dirname(rutaPro), { recursive: true });
+  const rutaCruda = path.join(path.dirname(rutaPro), `_${path.basename(rutaPro, '.wav')}_cruda_tmp.wav`);
   escribirWav(rutaCruda, mastL, mastR);
   const errM1 = ejecutarFfmpeg(['-i', rutaCruda, '-af', 'loudnorm=I=-14.2:TP=-1.8:LRA=7:print_format=json', '-f', 'null', '-']);
   const mm = errM1.match(/\{[\s\S]*"input_i"[\s\S]*?\}/);
@@ -349,30 +371,48 @@ export async function mezclarPro({ proyecto, publicar = false, forzar = false, m
   };
   const sha256 = crypto.createHash('sha256').update(fs.readFileSync(rutaPro)).digest('hex');
 
+  // Medición sobre los buses ya mezclados (con reverb y solapes), no sobre lo que se pretendía.
+  for (let i = 0; i < totalMuestras; i += 1) { mastL[i] -= fondoL[i]; mastR[i] -= fondoR[i]; }
+  const soloEfectos = medirBandas(mastL, mastR, SR);
+  const efectos = colocados.map((e) => {
+    const { audible, exceso } = compararConFondo(soloEfectos, fondo, e.tAbs, e.duracionSeg);
+    return { ...e, tAbs: Number(e.tAbs.toFixed(3)), duracionSeg: Number(e.duracionSeg.toFixed(3)), audible: Number(audible.toFixed(1)), exceso: Number(exceso.toFixed(1)) };
+  });
+  const rutaInforme = salida ? rutaPro.replace(/\.wav$/i, '') + '_efectos.json' : path.join(rutas.carpetaSalida, nombreInforme(aplicarReduccion));
+  fs.writeFileSync(rutaInforme, `${JSON.stringify({ version: 'efectos_mezcla/1', proyecto, mezclaSha256: sha256, huella: huellaEfectos(reunidos), ambientes: reunidos.ambientes.map((a) => a.nombre), efectos }, null, 2)}\n`);
+
+  if (!salida) {
+    const creditos = creditosDe([...colocados.map((c) => c.usado), ...reunidos.ambientes.map((a) => a.nombre)]);
+    const rutaCreditos = path.join(rutas.carpetaSalida, 'creditos_sonido.txt');
+    if (creditos.length) fs.writeFileSync(rutaCreditos, `Sonidos:\n${creditos.join('\n')}\n`);
+    else fs.rmSync(rutaCreditos, { force: true });
+  }
+
   if (publicar) {
     const dest = path.join(rutas.carpetaSalida, aplicarReduccion ? 'mezcla_movimiento_reducido.wav' : 'mezcla.wav');
     const resp = path.join(rutas.carpetaSalida, aplicarReduccion ? 'mezcla_base_movimiento_reducido.wav' : 'mezcla_base.wav');
     if (fs.existsSync(dest) && !fs.existsSync(resp)) fs.copyFileSync(dest, resp);
     fs.copyFileSync(rutaPro, dest);
   }
-  sincronizarEstadoPlanSilencioso(proyecto);
+  if (!salida) sincronizarEstadoPlanSilencioso(proyecto);
   console.log(
     `[mezcla_pro] Listo (${proyecto}${aplicarReduccion ? ' · movimiento reducido' : ''}):`,
-    JSON.stringify({ ...med, publicado: publicar, sfxFactor: factorSfxReducido, sha256: sha256.slice(0, 16) })
+    JSON.stringify({ ...med, publicado: publicar, efectos: efectos.length, ambientes: reunidos.ambientes.length, sfxFactor: factorSfxReducido, sha256: sha256.slice(0, 16) })
   );
   return { rutaPro, med, sha256, movimientoReducido: aplicarReduccion, sfxFactor: factorSfxReducido };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) {
-  let proyecto = null, publicar = false, forzar = false, movimientoReducido = false;
+  let proyecto = null, publicar = false, forzar = false, movimientoReducido = false, salida = null;
   for (const a of process.argv.slice(2)) {
     if (a.startsWith('--proyecto=')) proyecto = a.slice('--proyecto='.length).trim();
+    if (a.startsWith('--salida=')) salida = a.slice('--salida='.length).trim();
     if (a === '--publicar') publicar = true;
     if (a === '--forzar') forzar = true;
     if (a === '--movimiento-reducido') movimientoReducido = true;
   }
   try {
-    await mezclarPro({ proyecto, publicar, forzar, movimientoReducido });
+    await mezclarPro({ proyecto, publicar, forzar, movimientoReducido, salida });
   } catch (err) {
     console.error(err.message);
     process.exit(1);

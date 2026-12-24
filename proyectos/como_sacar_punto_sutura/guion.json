@@ -1,0 +1,331 @@
+{
+  "perfil": "stupy_doo",
+  "estilo": "laboratorio2d",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "El corte que infecta",
+      "texto": "Cortar un punto de tu rodilla donde no toca arrastra bacterias bajo tu piel.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.18,
+      "sfx": [
+        {
+          "archivo": "whoosh_entrada",
+          "enSeg": 0.08,
+          "volumenDb": -15
+        },
+        {
+          "archivo": "clank_metal",
+          "enSeg": 1.98,
+          "volumenDb": -10
+        },
+        {
+          "archivo": "succion_vacio",
+          "enSeg": 2.84,
+          "volumenDb": -13
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "Un solo lazo",
+      "texto": "Cada punto forma un lazo con la mitad afuera juntando suciedad. Pero la mitad de abajo queda limpia bajo tu piel.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "archivo": "banco_cc0/whoosh_aire_01",
+          "enSeg": 0.08,
+          "volumenDb": -15
+        },
+        {
+          "archivo": "alerta_ping",
+          "enSeg": 2.38,
+          "volumenDb": -14
+        },
+        {
+          "archivo": "vidrio_toque",
+          "enSeg": 5.02,
+          "volumenDb": -12
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "El error común",
+      "texto": "Casi nadie sabe el riesgo de cortar arriba y jalar del nudo. Entonces la mitad sucia cruza por dentro de tu herida cerrada.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "archivo": "banco_cc0/whoosh_corto_01",
+          "enSeg": 0.08,
+          "volumenDb": -15
+        },
+        {
+          "archivo": "clank_metal",
+          "enSeg": 1.85,
+          "volumenDb": -10
+        },
+        {
+          "archivo": "latido_grave",
+          "enSeg": 5.26,
+          "volumenDb": -11
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "Ablandar las costras primero",
+      "texto": "Antes de cortar la enfermera ablanda las costras con suero estéril. Jalar un nudo pegado a sangre seca desgarra tu piel nueva.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "archivo": "banco_cc0/pop_entrada_01",
+          "enSeg": 0.08,
+          "volumenDb": -15
+        },
+        {
+          "archivo": "banco_cc0/pop_gota_01",
+          "enSeg": 2.16,
+          "volumenDb": -11
+        },
+        {
+          "archivo": "rasgado_ticket",
+          "enSeg": 6.06,
+          "volumenDb": -12
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "El corte bajo el nudo",
+      "texto": "Luego levanta el nudo hasta asomar un poco de hilo limpio. Justo debajo del nudo hace un solo corte pegado a tu piel.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "archivo": "whoosh_corto",
+          "enSeg": 0.08,
+          "volumenDb": -15
+        },
+        {
+          "archivo": "vidrio_notificacion",
+          "enSeg": 2.58,
+          "volumenDb": -12
+        },
+        {
+          "archivo": "click_ui",
+          "enSeg": 5.72,
+          "volumenDb": -9
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "Nunca cortes dos veces",
+      "texto": "Casi nadie sabe el daño de cortar ambos lados del nudo. Un trozo queda atrapado adentro y tu cuerpo lo ataca como invasor.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "archivo": "banco_cc0/whoosh_rapido_01",
+          "enSeg": 0.08,
+          "volumenDb": -15
+        },
+        {
+          "archivo": "clank_metal",
+          "enSeg": 1.68,
+          "volumenDb": -10
+        },
+        {
+          "archivo": "latido_grave",
+          "enSeg": 6.28,
+          "volumenDb": -10
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "Hacia dónde se jala",
+      "texto": "La mayoría jura que jalan hacia afuera pero cruzan hacia la cicatriz. Así la parte sucia queda afuera y los bordes nunca se abren.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.72,
+      "sfx": [
+        {
+          "archivo": "vuelo_whoosh_fintech",
+          "enSeg": 0.08,
+          "volumenDb": -15
+        },
+        {
+          "archivo": "glitch_error",
+          "enSeg": 1.54,
+          "volumenDb": -12
+        },
+        {
+          "archivo": "vidrio_notificacion",
+          "enSeg": 5.82,
+          "volumenDb": -11
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "Por qué el hilo es azul",
+      "texto": "En tu rodilla usan hilo azul o negro que tu cuerpo no disuelve. Resiste mucha tensión y se distingue claro frente a los puntos internos.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "archivo": "banco_cc0/whoosh_aire_02",
+          "enSeg": 0.08,
+          "volumenDb": -15
+        },
+        {
+          "archivo": "impacto_suave",
+          "enSeg": 5.36,
+          "volumenDb": -12
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "Solo veinte por ciento de fuerza",
+      "texto": "A las dos semanas tu herida apenas tiene veinte por ciento de fuerza. Casi nadie conoce por qué sacan un punto sí y otro no.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "archivo": "barrido_papel",
+          "enSeg": 0.08,
+          "volumenDb": -15
+        },
+        {
+          "archivo": "alerta_ping",
+          "enSeg": 2.36,
+          "volumenDb": -12
+        },
+        {
+          "archivo": "click_ui",
+          "enSeg": 5.92,
+          "volumenDb": -11
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "La prueba de los bordes",
+      "texto": "Así comprueban que tu piel aguanta firme antes de quitar el resto. Entonces pegan tiras adhesivas que debes dejar caer solas sin arrancarlas.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "archivo": "vidrio_toque",
+          "enSeg": 0.08,
+          "volumenDb": -14
+        },
+        {
+          "archivo": "sello_goma",
+          "enSeg": 4.98,
+          "volumenDb": -12
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "Días según la zona",
+      "texto": "En tu cara salen en cinco días y en tus brazos en diez. Pero en tu rodilla esperan hasta catorce días porque se dobla diario.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "archivo": "pop_titulo",
+          "enSeg": 0.08,
+          "volumenDb": -14
+        },
+        {
+          "archivo": "impacto_suave",
+          "enSeg": 4.16,
+          "volumenDb": -11
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "Ni antes ni después",
+      "texto": "Sacarlos antes abre la herida y dejarlos de más marca vías de tren. Si alguna vez tuviste puntos seguro recuerdas esa espera tan incómoda.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "archivo": "pagina_voltea",
+          "enSeg": 0.08,
+          "volumenDb": -15
+        },
+        {
+          "archivo": "rasgado_ticket",
+          "enSeg": 0.92,
+          "volumenDb": -12
+        },
+        {
+          "archivo": "holograma_impacto",
+          "enSeg": 3.08,
+          "volumenDb": -12
+        }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "Señales de alerta y cierre",
+      "texto": "Consulta rápido si notas calor creciente pus o bordes que se abren. Mándaselo a quien tenga puntos para que vea cómo cuidan su rodilla.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "archivo": "banco_cc0/click_suave_01",
+          "enSeg": 0.08,
+          "volumenDb": -15
+        },
+        {
+          "archivo": "latido_grave",
+          "enSeg": 1.52,
+          "volumenDb": -11
+        },
+        {
+          "archivo": "cierre_feliz",
+          "enSeg": 5.52,
+          "volumenDb": -12
+        }
+      ]
+    }
+  ]
+}

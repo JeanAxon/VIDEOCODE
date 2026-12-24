@@ -1,0 +1,28 @@
+{
+  "id": "estatura_hijos_pareja",
+  "titulo": "«No te cases con ese bajito»",
+  "descripcion": "Reel vertical: una suegra rechaza al novio por su estatura y una cuenta en la servilleta pone a prueba a toda la familia.",
+  "perfil": "stupy_doo",
+  "resolucion": { "ancho": 720, "alto": 1280 },
+  "fps": 30,
+  "estado": "en_guion",
+  "arquetipo": "dos_personas",
+  "ideaCentral": "La pareja influye en la estatura de los hijos, pero la fórmula falla unos diez centímetros y no explica por qué crecieron las generaciones.",
+  "operacionMental": [
+    "sumar a los padres, ajustar trece y partir a la mitad",
+    "separar lo que se hereda de lo que cambió entre generaciones"
+  ],
+  "lecturaEnFrio": "Una suegra rechaza al novio de su hija por bajito, delante de él. Cree que la estatura de los nietos ya está decidida y puede lastimar a su familia por una cuenta que falla.",
+  "lecturaEnFrioRevision": { "revisor": "Claude Opus 5.6 (agente lector sin participación en el guion)", "metodo": "segundo_modelo", "aprobado": true, "fecha": "2026-12-24" },
+  "rubricaEngagement": {
+    "nivel": 2,
+    "disparadorComentarios": "Hacer la cuenta con los propios papás y ver por cuánto falló (beat 05); el hermano que no se parece a nadie (beat 10).",
+    "razonCompartir": "Enviárselo a quien juzga a la pareja de un hijo por su estatura.",
+    "revisor": "Agente VIDEOCODE (estación guion)",
+    "fecha": "2026-12-24"
+  },
+  "descripcionPublicacion": {
+    "promesa": "La cuenta que estima cuánto medirán tus hijos, cuánto puede fallar y por qué los nietos salieron más altos que los abuelos.",
+    "avisoLegal": "Información general. La fórmula es una estimación y no un diagnóstico; si te preocupa el crecimiento de un niño, consulta a su pediatra. La familia del video es ficción."
+  }
+}

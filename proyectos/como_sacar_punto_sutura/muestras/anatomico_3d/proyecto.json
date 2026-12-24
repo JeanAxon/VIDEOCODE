@@ -1,0 +1,13 @@
+{
+  "id": "como_sacar_punto_sutura/muestras/anatomico_3d",
+  "titulo": "Muestra: 3D anatómico con rótulos",
+  "fps": 30,
+  "ancho": 720,
+  "alto": 1280,
+  "beats": [
+    {
+      "id": "beat_01",
+      "duracion": 5.36
+    }
+  ]
+}

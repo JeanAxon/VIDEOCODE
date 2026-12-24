@@ -62,3 +62,7 @@ Desde el mismo `guion.json` (sin inventar datos nuevos), incluye en `proyectos/<
 2. **Compuertas:** no publiques si falta `qa_guion_audio.json`, `qa_resultados.json` o la escucha humana final de `mezcla_pro.wav`, ni si hay fallos. Con alertas sí se publica, pero **siempre se indican**: enuméralas (regla y motivo) en tu respuesta al usuario y en una sección `## Alertas de QA` al final de `publicacion.md`, fuera de los copys.
 3. **Ubicación estricta:** el paquete se guarda siempre dentro del proyecto en `proyectos/<id>/publicacion.md` (nunca suelto en la raíz ni en carpetas externas).
 4. **Cero promesas falsas:** cada dato del copy debe existir textualmente en `guion.json` o `proyecto.json`.
+
+## Créditos de sonido
+
+Si existe `salida/<id>/creditos_sonido.txt`, copia su contenido al final de la descripción de cada red: son sonidos con licencia CC BY y nombrar al autor es obligatorio.

@@ -1,0 +1,11 @@
+{
+  "referencia": "Referencias/fb_reel_1711005394004661/video.mp4",
+  "piezas": [
+    { "id": "rodilla", "acepta": ["rodilla", "pierna"], "beat": "beat_09", "seg": 3.5, "referencia": { "seg": 0.6 } },
+    { "id": "piel", "acepta": ["piel"], "beat": "beat_10", "seg": 5.0, "recorte": [0, 0.62, 0.5, 0.3], "referencia": { "seg": 8, "recorte": [0, 0.7, 0.45, 0.28] } },
+    { "id": "grasa", "acepta": ["grasa", "adipos"], "beat": "beat_01", "seg": 3.8, "recorte": [0, 0.7, 1, 0.3], "referencia": { "seg": 3, "recorte": [0, 0.72, 1, 0.28] } },
+    { "id": "puntos", "acepta": ["sutura", "puntos", "herida"], "beat": "beat_09", "seg": 5.5, "recorte": [0.2, 0.15, 0.7, 0.45], "referencia": { "seg": 8 } },
+    { "id": "corte", "acepta": ["piel", "tejido"], "beat": "beat_01", "seg": 3.8, "referencia": { "seg": 3 } },
+    { "id": "cara", "acepta": ["cara", "rostro", "cabeza"], "beat": "beat_11", "seg": 1.2 }
+  ]
+}

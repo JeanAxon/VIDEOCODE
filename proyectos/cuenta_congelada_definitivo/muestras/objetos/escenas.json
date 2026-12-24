@@ -1,0 +1,35 @@
+{
+  "version": "escenas/2",
+  "motor": "laboratorio2d",
+  "portada": true,
+  "tamanoEstable": true,
+  "fondo": "noche",
+  "subtitulos": "completos",
+  "actores": {
+    "cajero": {
+      "tipo": "cajero", "app": "CAJERO", "acento": "naranja",
+      "filas": [
+        { "id": "ahorro", "tipo": "dato", "etiqueta": "Tus ahorros", "valor": "$52,000" },
+        { "id": "clave", "tipo": "linea", "etiqueta": "Tu clave", "valor": "" }
+      ]
+    },
+    "hijo": { "tipo": "objeto", "objeto": "persona", "texto": "TU HIJO", "acento": "verde", "tamano": "grande" },
+    "tarjeta": { "tipo": "objeto", "objeto": "tarjeta", "subtexto": "TU TARJETA", "acento": "lila", "tamano": "grande" },
+    "tu": { "tipo": "objeto", "objeto": "persona", "texto": "TÚ", "mayor": true, "acento": "lila", "tamano": "grande" }
+  },
+  "beats": [
+    { "id": "beat_01", "enfasis": ["nada"], "acciones": [
+      { "en": "inicio", "hacer": "aparecer", "actor": "cajero", "camara": "fija" },
+      { "en": "inicio", "hacer": "aparecer", "actor": "hijo", "junto_a": "cajero", "camara": "alejar" },
+      { "en": "cajero", "hacer": "resaltar", "actor": "cajero" },
+      { "en": "tarjeta", "hacer": "aparecer", "actor": "tarjeta", "en_lugar_de": "hijo" },
+      { "en": "clave", "hacer": "cambiar", "actor": "cajero", "fila": "clave", "valor": "••••", "camara": "fija" },
+      { "en": "tu#4", "hacer": "aparecer", "actor": "tu", "en_lugar_de": "tarjeta" },
+      { "en": "y#2", "hacer": "salir", "actor": "tu", "dur": 0.9, "camara": "fija" },
+      { "en": "pantalla", "hacer": "cambiar", "actor": "cajero", "fila": "ahorro", "valor": "No disponible" },
+      { "en": "entrega", "hacer": "subrayar", "actor": "cajero", "fila": "ranura" },
+      { "en": "entrega", "hacer": "aparecer", "actor": "hijo", "junto_a": "cajero", "camara": "fija" },
+      { "en": "nada", "hacer": "accionar", "actor": "hijo", "dur": 0.4, "camara": "alejar" }
+    ] }
+  ]
+}

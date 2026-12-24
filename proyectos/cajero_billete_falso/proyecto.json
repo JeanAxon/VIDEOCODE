@@ -1,0 +1,102 @@
+{
+  "id": "cajero_billete_falso",
+  "titulo": "El cajero te dio un billete falso: qué hacer antes de entregarlo",
+  "descripcion": "Reel vertical sobre qué hacer si un cajero entrega un billete falso: reclamarlo en vez de solo entregarlo, qué pruebas guardar y por qué no gastarlo.",
+  "perfil": "stupy_doo",
+  "modoCine": true,
+  "capturaSegura": true,
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "estado": "en_guion",
+  "arquetipo": "error_comun",
+  "ideaCentral": "Si un cajero te da un billete falso, no lo entregues sin más: guárdale foto y número, y presenta un reclamo en el banco dueño del cajero.",
+  "operacionMental": [
+    "separar entregar un billete a revisión de reclamar que lo repongan",
+    "seguir el número del billete hasta el cajero que lo entregó"
+  ],
+  "lecturaEnFrio": "Un cajero te da un billete falso. Lo entregas en el banco sin reclamar ni guardar pruebas. El banco se lo queda y tú puedes perder ese dinero.",
+  "lecturaEnFrioRevision": {
+    "revisor": "dueño del canal",
+    "metodo": "humano",
+    "aprobado": true,
+    "fecha": "2026-12-23"
+  },
+  "rubricaEngagement": {
+    "nivel": 2,
+    "disparadorComentarios": "Dilema de dos bandos en el beat 07: entregarlo aunque quizá pierdas el dinero o pasarlo en la tienda; el beat 08 aclara que gastarlo a sabiendas es delito.",
+    "razonCompartir": "Que tu pareja o el amigo que paga en efectivo le tome foto al billete antes de entregarlo y pueda reclamarlo.",
+    "revisor": "Agente vc-guion (autoevaluación, sin revisión humana)",
+    "fecha": "2026-12-23"
+  },
+  "descripcionPublicacion": {
+    "promesa": "Qué hacer si un cajero te da un billete falso, qué pruebas guardar antes de entregarlo y cómo pedir que te lo repongan.",
+    "avisoLegal": "Información general. Que te repongan el billete, el plazo y los papeles dependen del país, del banco y de que se compruebe que salió de ese cajero; confirma con tu entidad o con el regulador de tu país.",
+    "detallesPorPais": [
+      "México: reclama en el banco dueño del cajero en un máximo de 5 días hábiles bancarios, con el billete, tu identificación y un relato escrito. Si se comprueba que salió de ahí, debe pagarte. Si se niega, por escrito y a la CONDUSEF.",
+      "Colombia: reclama en tu banco con el comprobante, el lugar, la denominación y la serie. El plazo lo fija cada entidad y puede ser de unos tres días. También puedes acudir a la Superintendencia Financiera.",
+      "Perú: saca copia del billete, reclama al banco con el comprobante y, si no responde bien, acude a Indecopi.",
+      "Estados Unidos: no hay reposición asegurada; el banco puede discutir de dónde salió el billete. Avisa a la policía local.",
+      "España: el banco lo retiene y te da un justificante. Si el Banco de España confirma que es falso, no se canjea. Presenta aparte tu reclamación a la entidad.",
+      "Argentina: el banco lo retiene y levanta un acta. Si es legítimo te reintegran el dinero; reclama a la entidad si salió de su cajero."
+    ],
+    "consejoExtra": "El marcador detector puede equivocarse. Compara el billete con otro igual, toca el relieve y míralo a contraluz."
+  },
+  "comentarioFijado": "¿Tú lo reclamarías aunque te hagan dar vueltas o lo darías por perdido? Dime tu país: en México, por ejemplo, tienes solo 5 días hábiles para reclamar.",
+  "beats": [
+    {
+      "id": "beat_01",
+      "titulo": "EL CAJERO TE DIO UNO FALSO"
+    },
+    {
+      "id": "beat_02",
+      "titulo": "EL BANCO SE LO QUEDA"
+    },
+    {
+      "id": "beat_03",
+      "titulo": "PIDE UN RECLAMO"
+    },
+    {
+      "id": "beat_04",
+      "titulo": "TIENES QUE DEMOSTRARLO"
+    },
+    {
+      "id": "beat_05",
+      "titulo": "EL NÚMERO LO DELATA"
+    },
+    {
+      "id": "beat_06",
+      "titulo": "FOTO ANTES DE SOLTARLO"
+    },
+    {
+      "id": "beat_07",
+      "titulo": "DOS FORMAS DE ACTUAR"
+    },
+    {
+      "id": "beat_08",
+      "titulo": "GASTARLO ES DELITO"
+    },
+    {
+      "id": "beat_09",
+      "titulo": "TAL VEZ SEA BUENO"
+    },
+    {
+      "id": "beat_10",
+      "titulo": "VE HOY MISMO"
+    },
+    {
+      "id": "beat_11",
+      "titulo": "SAL CON TU RECIBO"
+    },
+    {
+      "id": "beat_12",
+      "titulo": "SI TE DICEN QUE NO"
+    },
+    {
+      "id": "beat_13",
+      "titulo": "MÁNDASELO"
+    }
+  ]
+}

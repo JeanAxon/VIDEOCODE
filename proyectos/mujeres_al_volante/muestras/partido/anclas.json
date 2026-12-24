@@ -1,0 +1,130 @@
+{
+  "beat_01": {
+    "duracion": 6.61,
+    "vozIni": 0,
+    "vozFin": 6.31,
+    "titular": "«MANEJO MEJOR QUE TÚ»",
+    "palabras": [
+      {
+        "txt": "Hasta",
+        "t0": 0,
+        "t1": 0.38,
+        "clave": null
+      },
+      {
+        "txt": "con",
+        "t0": 0.38,
+        "t1": 0.63,
+        "clave": null
+      },
+      {
+        "txt": "dos",
+        "t0": 0.63,
+        "t1": 0.88,
+        "clave": null
+      },
+      {
+        "txt": "cervezas",
+        "t0": 0.88,
+        "t1": 1.44,
+        "clave": null
+      },
+      {
+        "txt": "manejo",
+        "t0": 1.44,
+        "t1": 1.88,
+        "clave": null
+      },
+      {
+        "txt": "mejor",
+        "t0": 1.88,
+        "t1": 2.25,
+        "clave": null
+      },
+      {
+        "txt": "que",
+        "t0": 2.25,
+        "t1": 2.5,
+        "clave": null
+      },
+      {
+        "txt": "tú.",
+        "t0": 2.5,
+        "t1": 3,
+        "clave": null
+      },
+      {
+        "txt": "Se",
+        "t0": 3,
+        "t1": 3.19,
+        "clave": null
+      },
+      {
+        "txt": "lo",
+        "t0": 3.19,
+        "t1": 3.38,
+        "clave": null
+      },
+      {
+        "txt": "dijo",
+        "t0": 3.38,
+        "t1": 3.69,
+        "clave": null
+      },
+      {
+        "txt": "a",
+        "t0": 3.69,
+        "t1": 3.81,
+        "clave": null
+      },
+      {
+        "txt": "su",
+        "t0": 3.81,
+        "t1": 4,
+        "clave": null
+      },
+      {
+        "txt": "novia",
+        "t0": 4,
+        "t1": 4.38,
+        "clave": null
+      },
+      {
+        "txt": "con",
+        "t0": 4.38,
+        "t1": 4.63,
+        "clave": null
+      },
+      {
+        "txt": "las",
+        "t0": 4.63,
+        "t1": 4.88,
+        "clave": null
+      },
+      {
+        "txt": "llaves",
+        "t0": 4.88,
+        "t1": 5.31,
+        "clave": null
+      },
+      {
+        "txt": "en",
+        "t0": 5.31,
+        "t1": 5.5,
+        "clave": null
+      },
+      {
+        "txt": "la",
+        "t0": 5.5,
+        "t1": 5.69,
+        "clave": null
+      },
+      {
+        "txt": "mano.",
+        "t0": 5.69,
+        "t1": 6.31,
+        "clave": null
+      }
+    ]
+  }
+}

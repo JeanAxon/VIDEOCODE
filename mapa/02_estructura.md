@@ -8,7 +8,7 @@
 | `proyectos/<id>/` | Escenas por proyecto (`index.html`, `proyecto.js`, `proyecto.json`, `guion.json`, `beats/`, `utileria/`, `.snapshots/`). |
 | `salida/<id>/` | Artefactos generados: `cache_audio/`, `audio_tiempos.json`, `mezcla.wav`, `preview.png`, `qa_resultados.json`, `<id>.mp4`, métricas. |
 | `interfaz/` | Espacio de la interfaz web local (20 archivo(s): `interfaz/agentes.json`, `interfaz/ejecutor_agentes.mjs`, `interfaz/ejecutor_tareas.mjs`, `interfaz/gestor_proyectos.mjs`, `interfaz/panel.html`, `interfaz/publico/app.js`, `interfaz/publico/estilos.css`, `interfaz/publico/index.html`, `interfaz/publico/modulos/consola_tareas.js`, `interfaz/publico/modulos/director_guion.js`, `interfaz/publico/modulos/editor_beat.js`, `interfaz/publico/modulos/inspector_vivo.js`, `interfaz/publico/modulos/linea_tiempo.js`, `interfaz/publico/modulos/modal_nuevo_proyecto.js`, `interfaz/publico/modulos/panel_ia.js`, `interfaz/publico/modulos/panel_qa.js`, `interfaz/publico/modulos/puente_iframe.js`, `interfaz/publico/modulos/visor_entregables.js`, `interfaz/README.md`, `interfaz/servidor.mjs`). |
-| `reglas/` | Contratos y biblia visual (`reglas/API_LIBRERIA.md`, `reglas/API_MOTOR.md`, `reglas/aprendizajes_direccion.json`, `reglas/CATALOGO_ESTILOS.md`, `reglas/catalogo_video_skills.json`, `reglas/DIRECCION_2D_EDITORIAL.md`, `reglas/DIRECCION_CINEMATOGRAFICA.md`, `reglas/ESTILO_CARTOON_3D_2D.md`, `reglas/ESTILO_COLCHA_DE_PARCHES.md`, `reglas/ESTILO.md`, `reglas/ESTUDIO_3D.md`, `reglas/ESTUDIO_EDITORIAL2D.md`, `reglas/ESTUDIO_PAPEL2D.md`, `reglas/GUIA_BORRADOR_GUION.md`, `reglas/GUIA_MODO_FABRICA.md`, `reglas/limites_duros.json`, `reglas/modelo_estetico.json`, `reglas/PLANTILLA_PLAN_MAESTRO.md`, `reglas/reglas_aprendidas.json`, `reglas/T10_PERSONAJES_STICKMAN.md`). |
+| `reglas/` | Contratos y biblia visual (`reglas/API_LIBRERIA.md`, `reglas/API_MOTOR.md`, `reglas/aprendizajes_direccion.json`, `reglas/CATALOGO_ESTILOS.md`, `reglas/catalogo_video_skills.json`, `reglas/DIRECCION_2D_EDITORIAL.md`, `reglas/DIRECCION_CINEMATOGRAFICA.md`, `reglas/ESTILO_CARTOON_3D_2D.md`, `reglas/ESTILO_COLCHA_DE_PARCHES.md`, `reglas/ESTILO.md`, `reglas/estilos.json`, `reglas/ESTUDIO_3D.md`, `reglas/ESTUDIO_EDITORIAL2D.md`, `reglas/ESTUDIO_PAPEL2D.md`, `reglas/GUIA_BORRADOR_GUION.md`, `reglas/GUIA_MODO_FABRICA.md`, `reglas/limites_duros.json`, `reglas/mezcla_anterior.json`, `reglas/modelo_estetico.json`, `reglas/PLANTILLA_PLAN_MAESTRO.md`, `reglas/precios_modelos.json`, `reglas/reglas_aprendidas.json`, `reglas/regresion_visual/_pruebas__demo_guion_2fases__beat_01_p50.png`, `reglas/regresion_visual/_pruebas__demo_guion_2fases__beat_04_p50.png`, `reglas/regresion_visual/_pruebas__fabrica_planos__beat_01_p25.png`, `reglas/regresion_visual/_pruebas__fabrica_planos__beat_01_p75.png`, `reglas/regresion_visual/_pruebas__fabrica_planos__beat_02_p25.png`, `reglas/regresion_visual/_pruebas__fabrica_planos__beat_02_p75.png`, `reglas/regresion_visual/_pruebas__fabrica_planos__beat_03_p25.png`, `reglas/regresion_visual/_pruebas__fabrica_planos__beat_03_p75.png`, `reglas/regresion_visual/_pruebas__fabrica_planos__beat_04_p25.png`, `reglas/regresion_visual/_pruebas__fabrica_planos__beat_04_p75.png`, `reglas/regresion_visual/_pruebas__fabrica_planos__beat_05_p25.png`, `reglas/regresion_visual/_pruebas__fabrica_planos__beat_05_p75.png`, `reglas/regresion_visual/_pruebas__fabrica_planos__beat_06_p25.png`, `reglas/regresion_visual/_pruebas__fabrica_planos__beat_06_p75.png`, `reglas/regresion_visual/_pruebas__piloto_cine_banco__beat_01_p30.png`, `reglas/regresion_visual/_pruebas__piloto_cine_banco__beat_01_p70.png`, `reglas/regresion_visual/_pruebas__planos_maestros__beat_02_p50.png`, `reglas/regresion_visual/_pruebas__planos_maestros__beat_06_p50.png`, `reglas/regresion_visual/_pruebas__planos_maestros__beat_07_p50.png`, `reglas/regresion_visual/_pruebas__planos_maestros__beat_08_p50.png`, `reglas/regresion_visual/manifiesto.json`, `reglas/regresion_visual/tiempos/_pruebas__demo_guion_2fases.json`, `reglas/regresion_visual/tiempos/_pruebas__fabrica_planos.json`, `reglas/regresion_visual/tiempos/_pruebas__piloto_cine_banco.json`, `reglas/regresion_visual/tiempos/_pruebas__planos_maestros.json`, `reglas/regresion_visual/tiempos/tres_comidas_al_dia.json`, `reglas/regresion_visual/tres_comidas_al_dia__beat_04_p50.png`, `reglas/regresion_visual/tres_comidas_al_dia__beat_12_p50.png`, `reglas/reparto.json`, `reglas/T10_PERSONAJES_STICKMAN.md`). |
 | `mapa/` | Vista dividida de este mapa por área (`INDICE.md` + `01_reglas.md` … `07_contratos.md`) para lectura selectiva. |
 | `archivo/` | Proyectos duplicados retirados con su código y salidas intactos (`archivo/CONSOLIDACION.md`). |
 
@@ -20,6 +20,21 @@
 |---|---|
 | `npm run preview` | `node scripts/render_preview.mjs` |
 | `npm run render` | `node scripts/render_video.mjs` |
+| `npm run estilo:preparar` | `node scripts/muestras_estilo.mjs preparar` |
+| `npm run estilo:muestras` | `node scripts/muestras_estilo.mjs dibujar` |
+| `npm run estilo:elegir` | `node scripts/muestras_estilo.mjs elegir` |
+| `npm run reparto` | `node scripts/guardian_reparto.mjs` |
+| `npm run reparto:permitir` | `node scripts/guardian_reparto.mjs permitir` |
+| `npm run probar:reparto` | `node --test scripts/probar_reparto.mjs` |
+| `npm run probar:estilo` | `node --test scripts/probar_estilo.mjs` |
+| `npm run efectos:buscar` | `node scripts/buscar_efectos.mjs buscar` |
+| `npm run efectos:traer` | `node scripts/buscar_efectos.mjs traer` |
+| `npm run efectos:cubrir` | `node scripts/buscar_efectos.mjs cubrir` |
+| `npm run efectos:escuchar` | `node scripts/buscar_efectos.mjs escuchar` |
+| `npm run efectos:quitar` | `node scripts/buscar_efectos.mjs quitar` |
+| `npm run probar:efectos` | `node --test scripts/probar_efectos.mjs` |
+| `npm run probar:cierre` | `node --test scripts/probar_cierre.mjs scripts/probar_piezas.mjs scripts/probar_reparto.mjs scripts/probar_estilo.mjs scripts/probar_lecturas.mjs scripts/probar_subtitulos.mjs scripts/probar_efectos.mjs` |
+| `npm run cerrar` | `node scripts/cerrar_video.mjs` |
 | `npm run render:rapido` | `node scripts/render_video.mjs --incremental` |
 | `npm run render:colab` | `node scripts/render_colab.mjs` |
 | `npm run colab:estado` | `colab status -s videocode \|\| colab sessions` |
@@ -42,6 +57,8 @@
 | `npm run congelar:rasgos` | `node scripts/congelar_rasgos.mjs` |
 | `npm run arquetipo` | `node scripts/asignar_arquetipo.mjs` |
 | `npm run verificar:sistema` | `node scripts/verificar_sistema.mjs` |
+| `npm run probar:personajes` | `node scripts/probar_elenco2d.mjs` |
+| `npm run probar:escenarios` | `node scripts/probar_escenarios2d.mjs` |
 | `npm run auditar:diseno2d` | `node scripts/auditoria_diseno_2d.mjs` |
 | `npm run plan:mejoras` | `node scripts/plan_mejoras_estado.mjs` |
 | `npm run render:pixel3d` | `node scripts/render_pixel3d.mjs` |
@@ -56,6 +73,10 @@
 | `npm run ver:beats` | `node scripts/ver_beats.mjs` |
 | `npm run qa` | `node scripts/auditoria_qa.mjs` |
 | `npm run ritmo` | `node scripts/auditoria_ritmo.mjs` |
+| `npm run piezas` | `node scripts/piezas.mjs` |
+| `npm run escuela` | `node scripts/escuela.mjs` |
+| `npm run probar:escuela` | `node --test scripts/probar_escuela.mjs` |
+| `npm run probar:piezas` | `node --test scripts/probar_piezas.mjs` |
 | `npm run auditar:visual` | `node scripts/auditoria_visual.mjs` |
 | `npm run auditar:estetica` | `node scripts/medidor_estetico.mjs` |
 | `npm run calibrar:estetica` | `node scripts/medidor_estetico.mjs --calibrar` |
@@ -92,5 +113,6 @@
 | `npm run juez:direccion` | `node scripts/juez_direccion.mjs` |
 | `npm run juez:sin-audio` | `node scripts/juez_sin_audio.mjs` |
 | `npm run aprender:direccion` | `node scripts/aprender_direccion.mjs` |
+| `npm run gasto` | `node scripts/informe_gasto.mjs` |
 
 **Dependencias:** `three@^0.187.0`, `three-bvh-csg@^0.0.19` · **Dev:** `playwright-core@^1.65.1`, `vite@^8.4.0`

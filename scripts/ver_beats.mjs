@@ -4,6 +4,7 @@
 // Uso:
 //   node scripts/ver_beats.mjs --proyecto=<id> [--beats=1,2,3 | --beats=1..5]
 //   node scripts/ver_beats.mjs --proyecto=<id> --solo-analizar [--beats=1..22]
+import { motivosPiezas } from './piezas.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -1376,6 +1377,12 @@ hoja.save(sys.argv[2])
     ...(resumenRevisor3d ? { revisor3d: resumenRevisor3d } : {}),
   };
   console.log(JSON.stringify(salidaObj, null, 2));
+
+  console.warn(
+    '[ver_beats] La hoja es una MINIATURA y "riqueza" cuenta píxeles: ninguna dice si algo se reconoce. ' +
+      `Abre a tamaño completo al menos un fotograma por beat en salida/${proyecto}/_ver_beats_tmp/ antes de opinar.`
+  );
+  for (const m of motivosPiezas(proyecto)) console.warn(`[ver_beats] PIEZAS: ${m}`);
 
   for (const av of avisos) {
     console.warn(`[ver_beats] AVISO: ${av}`);

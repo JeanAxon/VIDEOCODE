@@ -1,0 +1,15 @@
+{
+  "pedido_por_dueno": "Para este video quiero el mismo estilo de animacion que el video del cajero. La verdad el otro estilo 2d no me gusto.",
+  "recomendada": "cajero",
+  "propuestas": [
+    {
+      "id": "cajero",
+      "nombre": "Dibujo 2D del cajero",
+      "estilo": "laboratorio_2d",
+      "combinacion": "laboratorio_con_personajes",
+      "por_que": "Es el dibujo del video del cajero: el mismo hombre de lentes y chaqueta amarilla, contorno negro, noche y caras que actúan.",
+      "costo": "medio: cada toma se dibuja con piezas ya hechas",
+      "riesgo": "manos que agarran y objetos sujetos"
+    }
+  ]
+}

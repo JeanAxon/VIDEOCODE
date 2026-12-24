@@ -1,0 +1,158 @@
+{
+ "version": "escenas/2",
+ "motor": "laboratorio2d",
+ "fondo": "noche",
+ "subtitulos": "completos",
+ "actores": {
+  "cajero": {
+   "tipo": "cajero",
+   "app": "CAJERO",
+   "filas": [
+    {
+     "id": "pantalla",
+     "tipo": "dato",
+     "etiqueta": "Tu saldo",
+     "valor": 380,
+     "prefijo": "$"
+    }
+   ]
+  },
+  "senor": {
+   "tipo": "objeto",
+   "objeto": "persona"
+  },
+  "ladron": {
+   "tipo": "objeto",
+   "objeto": "ladron"
+  },
+  "mama": {
+   "tipo": "objeto",
+   "objeto": "persona"
+  },
+  "descuento": {
+   "tipo": "cifra",
+   "valor": 100,
+   "prefijo": "-$"
+  },
+  "billetes": {
+   "tipo": "objeto",
+   "objeto": "billetes"
+  },
+  "hora": {
+   "tipo": "objeto",
+   "objeto": "cronometro"
+  },
+  "banco": {
+   "tipo": "objeto",
+   "objeto": "banco"
+  },
+  "celular": {
+   "tipo": "objeto",
+   "objeto": "celular"
+  }
+ },
+ "beats": [
+  {
+   "id": "beat_01",
+   "enfasis": [
+    "descontó",
+    "billete"
+   ],
+   "acciones": [
+    {
+     "en": "cajero",
+     "hacer": "aparecer",
+     "actor": "cajero"
+    },
+    {
+     "en": "cien",
+     "hacer": "aparecer",
+     "actor": "descuento",
+     "en_lugar_de": "cajero"
+    },
+    {
+     "en": "ranura",
+     "hacer": "aparecer",
+     "actor": "cajero",
+     "en_lugar_de": "descuento"
+    },
+    {
+     "en": "Respira",
+     "hacer": "aparecer",
+     "actor": "senor",
+     "en_lugar_de": "cajero"
+    }
+   ]
+  },
+  {
+   "id": "beat_02",
+   "enfasis": [
+    "hora",
+    "banco"
+   ],
+   "acciones": [
+    {
+     "en": "Anota",
+     "hacer": "aparecer",
+     "actor": "hora",
+     "en_lugar_de": "senor"
+    },
+    {
+     "en": "llama",
+     "hacer": "aparecer",
+     "actor": "banco",
+     "en_lugar_de": "hora"
+    },
+    {
+     "en": "mismo",
+     "hacer": "resaltar",
+     "actor": "banco"
+    }
+   ]
+  },
+  {
+   "id": "beat_03",
+   "enfasis": [
+    "ladrón",
+    "mamá",
+    "foto"
+   ],
+   "acciones": [
+    {
+     "en": "ladrón",
+     "hacer": "aparecer",
+     "actor": "ladron",
+     "en_lugar_de": "banco"
+    },
+    {
+     "en": "mirando",
+     "hacer": "resaltar",
+     "actor": "ladron"
+    },
+    {
+     "en": "marches",
+     "hacer": "resaltar",
+     "actor": "ladron"
+    },
+    {
+     "en": "mamá",
+     "hacer": "aparecer",
+     "actor": "mama",
+     "en_lugar_de": "ladron"
+    },
+    {
+     "en": "billetes",
+     "hacer": "aparecer",
+     "actor": "billetes",
+     "en_lugar_de": "mama"
+    },
+    {
+     "en": "foto",
+     "hacer": "aparecer",
+     "actor": "celular",
+     "en_lugar_de": "billetes"
+    }
+   ]
+  }
+ ]
+}

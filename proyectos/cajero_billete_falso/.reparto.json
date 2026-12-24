@@ -1,0 +1,144 @@
+{
+  "version": "reparto/1",
+  "agentes": {
+    "a1036928911d7cc36": {
+      "estaciones": [
+        "guion"
+      ]
+    },
+    "a0585cade7627664f": {
+      "estaciones": [
+        "estilo"
+      ]
+    },
+    "a71357467e86f8e95": {
+      "estaciones": [
+        "direccion"
+      ]
+    },
+    "ad1ef09368fd05f4b": {
+      "estaciones": [
+        "audio"
+      ]
+    },
+    "aecf4c08786704191": {
+      "estaciones": [
+        "escenas"
+      ]
+    },
+    "a0d8ba6cd3bfaf7f3": {
+      "estaciones": [
+        "audio"
+      ]
+    },
+    "a5d90fc4f96baf7ba": {
+      "estaciones": [
+        "guion",
+        "audio",
+        "escenas"
+      ]
+    },
+    "aa1ce0bff8fb93786": {
+      "estaciones": [
+        "escenas"
+      ]
+    },
+    "a3bd2d6ff97493482": {
+      "estaciones": [
+        "direccion",
+        "escenas"
+      ]
+    },
+    "a244158555a768ead": {
+      "estaciones": [
+        "escenas"
+      ]
+    },
+    "a8bdcddbe65298023": {
+      "estaciones": [
+        "publicacion"
+      ]
+    },
+    "a56dfa6cba5c6b0c8": {
+      "estaciones": [
+        "publicacion"
+      ]
+    },
+    "ae74af68a6f783b0b": {
+      "estaciones": [
+        "publicacion"
+      ]
+    }
+  },
+  "archivos": {
+    "borrador_guion.md": {
+      "autor": "a1036928911d7cc36",
+      "limpio": true,
+      "fecha": "2026-12-23T19:53:41.105Z",
+      "huella": "e9050e429f7445d9e5565ea8"
+    },
+    "investigacion.md": {
+      "autor": "a1036928911d7cc36",
+      "limpio": true,
+      "fecha": "2026-12-23T19:44:10.103Z",
+      "huella": "4db6d3a4716d672deed468f3"
+    },
+    "guion.json": {
+      "autor": "a244158555a768ead",
+      "limpio": true,
+      "fecha": "2026-12-24T07:01:23.770Z",
+      "huella": "ed267356ce129cb2c16d36c7"
+    },
+    "estilo.json": {
+      "autor": "a0585cade7627664f",
+      "limpio": true,
+      "fecha": "2026-12-24T03:39:50.861Z",
+      "huella": "502d4e51feb6b20280f7bf98"
+    },
+    "direccion.md": {
+      "autor": "a3bd2d6ff97493482",
+      "limpio": true,
+      "fecha": "2026-12-24T07:18:54.991Z",
+      "huella": "8fb61ae3c63a763850047143"
+    },
+    "storyboard.md": {
+      "autor": "a71357467e86f8e95",
+      "limpio": true,
+      "fecha": "2026-12-24T03:49:59.649Z",
+      "huella": "b2ab072026da8cdc931bec16"
+    },
+    "escenas.json": {
+      "autor": "a244158555a768ead",
+      "limpio": true,
+      "fecha": "2026-12-24T07:00:32.885Z",
+      "huella": "e367c77d9d0f1dcab435ba33"
+    },
+    "publicacion.md": {
+      "autor": "ae74af68a6f783b0b",
+      "limpio": true,
+      "fecha": "2026-12-24T14:07:22.928Z",
+      "huella": "70f6960cbe8969df432bfc21"
+    }
+  },
+  "acciones": {
+    "estilo": {
+      "autor": "a0585cade7627664f",
+      "limpio": true,
+      "fecha": "2026-12-24T03:42:27.521Z"
+    },
+    "audio": {
+      "autor": "a0d8ba6cd3bfaf7f3",
+      "limpio": true,
+      "fecha": "2026-12-24T05:43:37.165Z"
+    }
+  },
+  "permisos": [],
+  "estilo": {
+    "propuesta": "cajero",
+    "nombre": "Dibujo 2D del cajero",
+    "estilo": "laboratorio_2d",
+    "combinacion": "laboratorio_con_personajes",
+    "via": "pregunta",
+    "fecha": "2026-12-24T03:44:46.841Z"
+  }
+}

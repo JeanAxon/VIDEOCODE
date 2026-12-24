@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { cargarEnvLocal } from './proveedores_voz/registro.mjs';
 import { motivosRitmo } from './auditoria_ritmo.mjs';
 import { motivosVisual } from './auditoria_visual.mjs';
+import { motivosPiezas } from './piezas.mjs';
 import { motivosJuezDireccion } from './juez_direccion.mjs';
 import { registrarActividadColab } from './colab_vigilante.mjs';
 import { RAIZ_REPO as RAIZ, resolverRutasProyecto, rutaRelativaRepo as rutaRelativa } from './nucleo_proyectos.mjs';
@@ -66,10 +67,10 @@ function resolverColabBin() {
   throw new Error('No se encontró `colab`. Instálalo con: uv tool install google-colab-cli');
 }
 
-function ejecutarColabSync(colabBin, args, { permitirFallo = false, input = undefined } = {}) {
-  const res = spawnSync(colabBin, args, { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024, input });
+function ejecutarColabSync(colabBin, args, { permitirFallo = false, input = undefined, limiteSeg = 0 } = {}) {
+  const res = spawnSync(colabBin, args, { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024, input, timeout: limiteSeg * 1000 });
   if (!permitirFallo && (res.error || res.status !== 0)) {
-    throw new Error(`Error en \`colab ${args.join(' ')}\`: ${(res.stderr || res.stdout || res.error?.message || '').trim()}`);
+    throw new Error(`Error en \`colab ${args.join(' ')}\`: ${(res.error?.code === 'ETIMEDOUT' ? `ETIMEDOUT: sin respuesta en ${limiteSeg} s` : res.stderr || res.stdout || res.error?.message || '').trim()}`);
   }
   return res;
 }
@@ -151,7 +152,7 @@ export async function ejecutarRenderColab(opciones) {
   }
 
   const rutas = resolverRutasProyecto(opciones.proyecto, RAIZ);
-  const bloqueoRitmo = opciones.beat ? [] : [...motivosRitmo(rutas.id), ...motivosVisual(rutas.id), ...(rutas.id.startsWith('_pruebas') ? [] : motivosJuezDireccion(rutas.id))];
+  const bloqueoRitmo = opciones.beat ? [] : [...motivosRitmo(rutas.id), ...motivosVisual(rutas.id), ...motivosPiezas(rutas.id), ...(rutas.id.startsWith('_pruebas') ? [] : motivosJuezDireccion(rutas.id))];
   if (bloqueoRitmo.length) throw new Error(`[compuertas] render:colab bloqueado:\n- ${bloqueoRitmo.join("\n- ")}`);
   if (!fs.existsSync(rutas.carpetaProyecto)) {
     throw new Error(`No existe el proyecto: proyectos/${rutas.id}`);
@@ -183,6 +184,7 @@ export async function ejecutarRenderColab(opciones) {
       ['exec', '-s', sesion],
       {
         input: "import os\np='/content/videocode_render/.nucleo_hash'\nprint(open(p).read().strip() if os.path.isfile(p) else '')\n",
+        limiteSeg: 120, // una sesión recién creada puede no responder nunca: así `cerrar` reintenta en 2 min y no en 15
       }
     );
     const hashRemoto = (checkNucleo.stdout || '').trim();
@@ -236,7 +238,8 @@ print("Núcleo VIDEOCODE listo en Colab.", flush=True)
 
     // 2. Empaquetar y subir proyecto + audios
     const rutasProyectoTar = [`proyectos/${rutas.id}`];
-    for (const nombreAudio of ['audio_tiempos.json', 'mezcla_pro.wav', 'mezcla.wav', 'ritmo_visual.json']) {
+    // Los informes de compuertas viajan con el proyecto: render_video.mjs los vuelve a validar (hash) en Colab.
+    for (const nombreAudio of ['audio_tiempos.json', 'mezcla_pro.wav', 'mezcla.wav', 'ritmo_visual.json', 'auditoria_visual.json', 'juez_direccion.json', 'piezas/capturas.json', 'piezas/juicio.json']) {
       const rel = `salida/${rutas.id}/${nombreAudio}`;
       if (fs.existsSync(path.join(RAIZ, rel))) rutasProyectoTar.push(rel);
     }

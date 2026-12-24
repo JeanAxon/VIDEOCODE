@@ -1,0 +1,2521 @@
+<!DOCTYPE html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Elenco en movimiento</title><style>body{margin:0;background:#2A3156;color:#fff;font:600 16px system-ui;display:flex;flex-direction:column;height:100vh}form{display:flex;flex-wrap:wrap;gap:12px 22px;padding:14px 18px;background:#171C3A;align-items:center}label{display:flex;gap:8px;align-items:center}select{font:inherit;padding:5px}svg{flex:1;min-height:0;width:100%}</style><form onsubmit="return false"><label>Personaje <select id="quien"></select></label><label>Movimiento <select id="modo"><option value="caminar">Moverse</option><option value="enojo">Rápido o con enojo</option><option value="panico">Gesto (susto / sentado)</option><option value="girar">Girar en el sitio</option></select></label><label>Ángulo <input id="giro" type="range" min="-180" max="180" value="60"></label><label>Girar cabeza <input id="cg" type="range" min="-70" max="70" value="0"></label><label>Subir / bajar cabeza <input id="cc" type="range" min="-35" max="35" value="0"></label><label>Velocidad <input id="vel" type="range" min="0.2" max="1.5" step="0.1" value="1"></label><label><input id="hue" type="checkbox"> Ver esqueleto</label></form><svg id="v" viewBox="-300 -810 600 850"></svg><script>(function() {
+	// proyectos/_pruebas/personajes_base/paleta.js
+	var TINTA_COLOR = "#0B0D18";
+	// proyectos/_pruebas/personajes_base/esqueleto.js
+	var HUESOS = Object.freeze({
+		hombroX: 62,
+		hombroY: -218,
+		cadera: 25,
+		brazo: 98,
+		antebrazo: 88,
+		muslo: 150,
+		pierna: 142,
+		pie: 46,
+		cuelloY: -250,
+		cabezaY: -350
+	});
+	var LIMITES = Object.freeze({
+		codo: [4, 145],
+		rodilla: [2, 140],
+		hombroFlex: [-50, 175],
+		hombroAbd: [-12, 170],
+		caderaFlex: [-30, 115]
+	});
+	var FOCO = 1500;
+	var G$2 = Math.PI / 180;
+	var acota = (v, [a, b]) => Math.max(a, Math.min(b, v));
+	var suma = (a, b, k = 1) => [
+		a[0] + b[0] * k,
+		a[1] + b[1] * k,
+		a[2] + b[2] * k
+	];
+	var resta = (a, b) => suma(a, b, -1);
+	var punto = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+	var largo = (a) => Math.hypot(...a);
+	var unit = (a) => {
+		const l = largo(a) || 1;
+		return a.map((v) => v / l);
+	};
+	var cruz = (a, b) => [
+		a[1] * b[2] - a[2] * b[1],
+		a[2] * b[0] - a[0] * b[2],
+		a[0] * b[1] - a[1] * b[0]
+	];
+	/** Componente de v perpendicular al eje, normalizada. */
+	var perp = (v, eje) => unit(suma(v, eje, -punto(v, eje)));
+	var rx = (a) => ([x, y, z]) => [
+		x,
+		y * Math.cos(a) + z * Math.sin(a),
+		-y * Math.sin(a) + z * Math.cos(a)
+	];
+	var ry = (a) => ([x, y, z]) => [
+		x * Math.cos(a) + z * Math.sin(a),
+		y,
+		-x * Math.sin(a) + z * Math.cos(a)
+	];
+	var rz = (a) => ([x, y, z]) => [
+		x * Math.cos(a) - y * Math.sin(a),
+		x * Math.sin(a) + y * Math.cos(a),
+		z
+	];
+	var proyecta = ([x, y, z]) => {
+		const s = FOCO / (FOCO - z);
+		return [
+			x * s,
+			y * s,
+			s
+		];
+	};
+	/** Dos huesos por IK: el codo cae siempre del lado del polo y nunca se pasa de sus límites. */
+	function ik(a, meta, l1, l2, polo, lim) {
+		const dist = (flex) => Math.sqrt(l1 * l1 + l2 * l2 + 2 * l1 * l2 * Math.cos(flex * G$2));
+		const v = resta(meta, a), eje = unit(v), tope = dist(lim[0]), suave = 16, d0 = largo(v);
+		const d = Math.max(dist(lim[1]), d0 > tope - suave ? tope - suave * Math.exp(-(d0 - tope + suave) / suave) : d0);
+		const x = (l1 * l1 + d * d - l2 * l2) / (2 * d), h = Math.sqrt(Math.max(0, l1 * l1 - x * x));
+		return [suma(suma(a, eje, x), perp(polo, eje), h), suma(a, eje, d)];
+	}
+	/** Dos huesos por ángulos (cinemática directa). `signo` +1 dobla hacia delante (codo), −1 hacia atrás (rodilla). */
+	function fk(a, { flex = 0, abd = 0, giro = 0, dobla = 0 }, l1, l2, lado, signo) {
+		const f = flex * G$2, b = abd * G$2, r = giro * G$2, c = dobla * G$2;
+		const d = [
+			lado * Math.sin(b),
+			Math.cos(b) * Math.cos(f),
+			Math.cos(b) * Math.sin(f)
+		];
+		const frente = perp([
+			-lado * Math.sin(r),
+			-Math.sin(f) * Math.cos(r),
+			Math.cos(f) * Math.cos(r)
+		], d);
+		const m = suma(a, d, l1);
+		return [m, suma(m, suma(d.map((v) => v * Math.cos(c)), frente, signo * Math.sin(c)), l2)];
+	}
+	/**
+	* Resuelve una pose. brazos/piernas son [lado −1, lado +1].
+	* Brazo: { flex, abd, giro, dobla } o { meta:[x,y,z], polo } en ejes del pecho (`mundo: true` = ejes de la escena); mano: { cierre 0..1, abre 0..1, dir, pulgar, tuerce }.
+	*/
+	function resolver({ guinada = 0, incl = 0, ladeo = 0, torsion = 0, brazos = [{}, {}], piernas = [{}, {}], cabeza = {} } = {}, H = HUESOS) {
+		const Y = ry(guinada * G$2), T = (v) => Y(rz(ladeo * G$2)(rx(incl * G$2)(ry(torsion * G$2)(v)))), inv = (v) => [
+			[
+				1,
+				0,
+				0
+			],
+			[
+				0,
+				1,
+				0
+			],
+			[
+				0,
+				0,
+				1
+			]
+		].map((e) => punto(v, T(e))), art = {
+			T,
+			Y,
+			guinada,
+			torsion,
+			brazos: [],
+			piernas: []
+		};
+		[-1, 1].forEach((lado, i) => {
+			const q = brazos[i] || {}, hombro = [
+				lado * H.hombroX,
+				H.hombroY,
+				0
+			];
+			let codo, muneca;
+			if (q.meta) [codo, muneca] = ik(hombro, q.mundo ? inv(q.meta) : q.meta, H.brazo, H.antebrazo, q.polo || [
+				lado * .7,
+				.5,
+				-.8
+			], LIMITES.codo);
+			else [codo, muneca] = fk(hombro, {
+				flex: acota(q.flex ?? 4, LIMITES.hombroFlex),
+				abd: acota(q.abd ?? 9, LIMITES.hombroAbd),
+				giro: q.giro ?? 12,
+				dobla: acota(q.dobla ?? 16, LIMITES.codo)
+			}, H.brazo, H.antebrazo, lado, 1);
+			const m = q.mano || {}, dir = unit(m.dir || resta(muneca, codo)), pulgar = perp(m.pulgar || [
+				-lado * .25,
+				-.2,
+				1
+			], dir), palma = cruz(dir, pulgar).map((v) => -lado * v);
+			art.brazos.push({
+				lado,
+				hombro: T(hombro),
+				codo: T(codo),
+				muneca: T(muneca),
+				dir: T(dir),
+				pulgar: T(pulgar),
+				palma: T(palma),
+				cierre: m.cierre ?? .35,
+				abre: m.abre ?? .25
+			});
+		});
+		[-1, 1].forEach((lado, i) => {
+			const q = piernas[i] || {}, a = [
+				lado * H.cadera,
+				0,
+				0
+			];
+			const [rod, tob] = fk(a, {
+				flex: acota(q.flex ?? 2, LIMITES.caderaFlex),
+				abd: q.abd ?? 3,
+				dobla: acota(q.dobla ?? 4, LIMITES.rodilla)
+			}, H.muslo, H.pierna, lado, -1);
+			const pt = (q.pie ?? 0) * G$2, dp = [
+				lado * .16,
+				-Math.sin(pt),
+				Math.cos(pt)
+			];
+			art.piernas.push({
+				lado,
+				cadera: Y(a),
+				rodilla: Y(rod),
+				tobillo: Y(tob),
+				punta: Y(suma(tob, unit(dp), H.pie)),
+				planta: Y([
+					0,
+					Math.cos(pt),
+					Math.sin(pt)
+				])
+			});
+		});
+		art.manos = art.brazos.map((b) => proyecta(suma(b.muneca, b.dir, 34))[1]);
+		art.cuello = T([
+			0,
+			H.cuelloY,
+			0
+		]);
+		const er = cabeza.erguida || 0, c0 = T([
+			0,
+			H.cabezaY,
+			6 + Math.min(20, Math.abs(incl)) * .4
+		]), c1 = suma(art.cuello, Y([
+			0,
+			(H.cabezaY - H.cuelloY) * .72,
+			(H.cuelloY - H.cabezaY) * .42
+		]));
+		art.cabeza = c0.map((v, i) => v + (c1[i] - v) * er);
+		art.cabGuinada = guinada + torsion + (cabeza.gira || 0);
+		art.suelo = Math.max(...art.manos, ...art.piernas.map((p) => proyecta(p.rodilla)[1] + 22 * (H.grosor || 1)), ...art.piernas.flatMap((p) => [p.tobillo, p.punta].map((v) => {
+			return proyecta(suma(v, p.planta, 26 * (H.grosor || 1)))[1];
+		})));
+		return art;
+	}
+	/** Ciclo de caminata: brazos y piernas en contrafase. fase 0..1; enojo 0..1 endurece codos y cierra puños. */
+	function caminar(fase, { enojo = 0, guinada = 90 } = {}) {
+		const w = fase * 2 * Math.PI, mez = (a, b) => a + (b - a) * enojo;
+		const pierna = (s) => {
+			const f = Math.sin(w) * s, sube = Math.max(0, Math.cos(w) * s);
+			return {
+				flex: 4 + 25 * f,
+				dobla: 7 + 52 * sube ** 1.4 + (f < 0 ? -f * 9 : 0),
+				pie: f > 0 ? 14 * f * (1 - sube) : -Math.abs(f) * 26 - sube * 14,
+				abd: 1
+			};
+		};
+		const brazo = (s) => {
+			const f = Math.sin(w) * s;
+			return {
+				flex: mez(2, -4) + mez(24, 32) * f,
+				abd: mez(8, 13),
+				giro: mez(12, 8),
+				dobla: mez(22, 48) + 14 * f,
+				mano: {
+					cierre: mez(.45, 1),
+					abre: .1
+				}
+			};
+		};
+		return {
+			guinada,
+			incl: mez(3, 8),
+			torsion: -Math.sin(w) * 7,
+			piernas: [pierna(1), pierna(-1)],
+			brazos: [brazo(-1), brazo(1)]
+		};
+	}
+	/** Interpola dos poses (mismas claves): se mueven ángulos y metas, nunca el largo de los huesos. */
+	function mezclar(a, b, p) {
+		if (typeof a === "number" && typeof b === "number") return a + (b - a) * p;
+		if (Array.isArray(a) && Array.isArray(b)) return a.map((v, i) => mezclar(v, b[i], p));
+		if (a && b && typeof a === "object" && typeof b === "object") return Object.fromEntries([.../* @__PURE__ */ new Set([...Object.keys(a), ...Object.keys(b)])].map((k) => [k, k in a && k in b ? mezclar(a[k], b[k], p) : k in b ? b[k] : a[k]]));
+		return p < .5 ? a : b;
+	}
+	/** Gateo (bebés): tronco horizontal, brazo y rodilla contrarios avanzan juntos. */
+	function gatear(fase, { guinada = 90 } = {}) {
+		const f = Math.sin(fase * 2 * Math.PI), c = Math.cos(fase * 2 * Math.PI);
+		const br = (s) => ({
+			flex: 84 + 16 * f * s,
+			abd: 4,
+			giro: 0,
+			dobla: 6 + 16 * Math.max(0, c * s),
+			mano: {
+				cierre: .15,
+				abre: .6,
+				dir: [
+					0,
+					.35,
+					1
+				],
+				pulgar: [
+					-s * .2,
+					1,
+					0
+				]
+			}
+		}), pi = (s) => ({
+			flex: 4 + 16 * f * s,
+			abd: 7,
+			dobla: 92 + 8 * f * s,
+			pie: -70
+		});
+		return {
+			guinada,
+			incl: 78,
+			cabeza: { erguida: 1 },
+			brazos: [br(1), br(-1)],
+			piernas: [pi(-1), pi(1)]
+		};
+	}
+	// proyectos/_pruebas/personajes_base/persona.js
+	var n = (v) => Number(v).toFixed(1);
+	var G$1 = Math.PI / 180;
+	var mz = (a, b, p) => a + (b - a) * p;
+	var m3 = (a, b, p) => a.map((v, i) => mz(v, b[i], p));
+	var P = (d, f, e = "") => `<path d="${d}" fill="${f}" ${e}/>`;
+	var trazo = (c, w) => `stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`;
+	/** Unión de círculos y sus tangentes: silueta limpia aunque el miembro apunte a cámara. c = [[x,y,r]…] */
+	function union(c) {
+		let d = "";
+		c.forEach(([x, y, r], i) => {
+			const R = Math.round(r * 100) / 100, D = Math.round(R * 200) / 100;
+			d += `M ${(x - R).toFixed(2)} ${y.toFixed(2)} a ${R} ${R} 0 1 1 ${D} 0 a ${R} ${R} 0 1 1 ${-D} 0 Z `;
+			if (!i) return;
+			const [u, v, s] = c[i - 1], L = Math.hypot(x - u, y - v);
+			if (L <= Math.abs(r - s) + .01) return;
+			const an = Math.atan2(y - v, x - u), q = Math.acos((s - r) / L), t = (cx, cy, cr, z) => `${(cx + Math.cos(an + z * q) * cr).toFixed(2)} ${(cy + Math.sin(an + z * q) * cr).toFixed(2)}`;
+			d += `M ${t(u, v, s, -1)} L ${t(x, y, r, -1)} L ${t(x, y, r, 1)} L ${t(u, v, s, 1)} Z `;
+		});
+		return d;
+	}
+	var circ = (pts, rad) => pts.map((p, i) => {
+		const [x, y, s] = proyecta(p);
+		return [
+			x,
+			y,
+			rad(i / (pts.length - 1)) * s
+		];
+	});
+	/** Tubo con contorno abierto en la raíz (`desde`), sombra propia y color. */
+	function tubo(pts, rad, color, { sombra, desde = 0, tinta = 5 } = {}) {
+		const c = circ(pts, rad), k = Math.floor(desde * (c.length - 1));
+		const luz = c.map(([x, y, r]) => [
+			x + r * .17,
+			y - r * .1,
+			r * .8
+		]);
+		return P(union(c.slice(k)), TINTA_COLOR, trazo(TINTA_COLOR, tinta * 2)) + P(union(c), sombra || color) + (sombra ? P(union(luz), color) : "");
+	}
+	/** Eje suave de dos huesos: el codo/rodilla se redondea en 3D. */
+	function eje(a, b, c, redondo = .24) {
+		const u = m3(b, a, redondo), v = m3(b, c, redondo), r = [];
+		for (let i = 0; i < 6; i += 1) r.push(m3(a, u, i / 6));
+		for (let i = 0; i < 6; i += 1) r.push(m3(m3(u, b, i / 6), m3(b, v, i / 6), i / 6));
+		for (let i = 0; i <= 6; i += 1) r.push(m3(v, c, i / 6));
+		return r;
+	}
+	var curva = (v) => {
+		let d = `M ${n(v[0][0])} ${n(v[0][1])}`;
+		for (let i = 0; i < v.length - 1; i += 1) {
+			const a = v[Math.max(0, i - 1)], b = v[i], c = v[i + 1], e = v[Math.min(v.length - 1, i + 2)];
+			d += ` C ${n(b[0] + (c[0] - a[0]) / 6)} ${n(b[1] + (c[1] - a[1]) / 6)} ${n(c[0] - (e[0] - b[0]) / 6)} ${n(c[1] - (e[1] - b[1]) / 6)} ${n(c[0])} ${n(c[1])}`;
+		}
+		return d;
+	};
+	/** Puño: cilindro corto de bordes rectos; de frente se ve como un aro. */
+	function banda(a, b, r, color) {
+		const [x, y, s] = proyecta(a), [u, v, w] = proyecta(b), an = Math.atan2(v - y, u - x) / G$1, L = Math.max(11, Math.hypot(u - x, v - y) + 7), R = r * (s + w) / 2;
+		return `<g transform="translate(${n((x + u) / 2)} ${n((y + v) / 2)}) rotate(${n(an)})"><rect x="${n(-L / 2)}" y="${n(-R)}" width="${n(L)}" height="${n(2 * R)}" rx="5" fill="${color}" stroke="${TINTA_COLOR}" stroke-width="5"/></g>`;
+	}
+	var serie = 0;
+	var BASE = {
+		cabeza: .84,
+		tronco: 1,
+		piernas: 1,
+		brazos: 1,
+		hombros: 1,
+		cintura: 1,
+		barriga: 0,
+		grosor: 1,
+		mano: 1,
+		ojos: 1,
+		nariz: 1,
+		encorva: 0,
+		redondez: 0,
+		peinado: "corto",
+		lentes: false,
+		prenda: "chaqueta"
+	};
+	var COLOR = {
+		piel: "#E7AC82",
+		pielOsc: "#B9764F",
+		pielMed: "#DFA279",
+		pielLuz: "#F0BC96",
+		pelo: "#2A1B18",
+		peloLuz: "#5A3B30",
+		ropa: "#F5BE45",
+		ropaOsc: "#C98A1E",
+		puno: "#DB9A24",
+		pantalon: "#3A4890",
+		pantalonOsc: "#27305F",
+		zapato: "#F7F5EF",
+		zapatoOsc: "#C9CDE0",
+		suela: "#F2552C"
+	};
+	/** Crea un personaje a partir de su ficha. Devuelve { dibuja(pose, opciones), cabeza(gesto), huesos, ficha }. */
+	/** Formas de boca para pasar de una a otra: w medio ancho, y comisuras, up/lo labios, dientes y lengua 0..1. */
+	var BOCAS = {
+		calma: {
+			w: 26,
+			y: 59,
+			up: 77,
+			lo: 77,
+			dien: 0,
+			leng: 0
+		},
+		seria: {
+			w: 26,
+			y: 71,
+			up: 57,
+			lo: 57,
+			dien: 0,
+			leng: 0
+		},
+		abierta: {
+			w: 24,
+			y: 68,
+			up: 34,
+			lo: 132,
+			dien: 0,
+			leng: 1
+		},
+		dientes: {
+			w: 31,
+			y: 64,
+			up: 44,
+			lo: 100,
+			dien: 1,
+			leng: 0
+		},
+		sonrisa: {
+			w: 38,
+			y: 48,
+			up: 66,
+			lo: 100,
+			dien: 1,
+			leng: 0
+		},
+		media: {
+			w: 32,
+			y: 57,
+			up: 76,
+			lo: 77,
+			dien: 0,
+			leng: 0
+		}
+	};
+	function crearPersona(datos = {}) {
+		const F = {
+			...BASE,
+			...datos
+		}, C = {
+			...COLOR,
+			...datos.colores || {}
+		}, W = F.grosor;
+		const H = {
+			...HUESOS,
+			grosor: W,
+			hombroX: HUESOS.hombroX * F.hombros,
+			hombroY: HUESOS.hombroY * F.tronco,
+			cadera: HUESOS.cadera * F.cintura,
+			brazo: HUESOS.brazo * F.brazos,
+			antebrazo: HUESOS.antebrazo * F.brazos,
+			muslo: HUESOS.muslo * F.piernas,
+			pierna: HUESOS.pierna * F.piernas,
+			pie: HUESOS.pie * F.mano,
+			cuelloY: HUESOS.cuelloY * F.tronco
+		};
+		H.cabezaY = H.cuelloY - 100 * (1 - .15 * F.redondez) * F.cabeza / .84;
+		/** Mano 3D: palma y cinco dedos articulados. El pulgar queda del lado correcto en cualquier vista. */
+		function mano({ muneca, dir, pulgar, palma, cierre, abre, dedos = 1 }) {
+			const M = F.mano;
+			const piezas = [], nud = [
+				1,
+				.35,
+				-.35,
+				-1
+			].map((k) => suma(suma(muneca, dir, (27 - Math.abs(k) * 2) * M), pulgar, k * 12.5 * M));
+			const larg = [
+				25,
+				29,
+				27,
+				21
+			].map((v) => v * M * dedos);
+			nud.forEach((q, i) => {
+				const k = [
+					1,
+					.35,
+					-.35,
+					-1
+				][i], eleva = (a) => unit(suma(suma(dir.map((v) => v * Math.cos(a)), palma, Math.sin(a)), pulgar, k * abre * .55 * Math.cos(a)));
+				const a1 = cierre * 1.45, a2 = a1 + cierre * 1.6, m = suma(q, eleva(a1), larg[i] * .52), f = suma(m, eleva(a2), larg[i] * .48);
+				piezas.push({
+					z: (m[2] + f[2]) / 2,
+					s: tubo([
+						q,
+						m3(q, m, .5),
+						m,
+						f
+					], (t) => mz(7.2, 6.2, t) * M, i % 2 ? C.pielMed : C.piel, {
+						desde: .34,
+						tinta: 3.4
+					})
+				});
+			});
+			const b = suma(suma(muneca, dir, 8 * M), pulgar, 9 * M), pm = suma(b, unit(suma(suma(dir, pulgar, mz(.55, 1.15, abre)), palma, .35 + cierre * .5)), 15 * M), pf = suma(pm, unit(suma(suma(dir, palma, cierre * 1.3), pulgar, mz(.25, .6, abre) - cierre)), 14 * M);
+			piezas.push({
+				z: (pm[2] + pf[2]) / 2,
+				s: tubo([
+					b,
+					pm,
+					pf
+				], (t) => mz(8.4, 6.8, t) * M, C.pielLuz, {
+					desde: .5,
+					tinta: 3.4
+				})
+			});
+			const cz = suma(muneca, dir, 16 * M), d = nud.map((q) => circ([
+				muneca,
+				m3(muneca, q, .5),
+				q
+			], (t) => mz(12, 8.5, t) * M)).map(union).join("");
+			const todo = P(d, TINTA_COLOR, trazo(TINTA_COLOR, 7)) + P(d, C.piel);
+			piezas.sort((x, y) => x.z - y.z);
+			return piezas.filter((q) => q.z < cz[2]).map((q) => q.s).join("") + todo + piezas.filter((q) => q.z >= cz[2]).map((q) => q.s).join("");
+		}
+		const radManga = (t) => (t < .5 ? mz(28, 21.5, t * 2) : mz(21.5, 17, t * 2 - 1)) * W, rampa = (t, a, b) => {
+			const x = acota((t - a) / (b - a), [0, 1]);
+			return x * x * (3 - 2 * x);
+		};
+		/** Volúmenes de la prenda que unen manga y torso: trapecio (cuello→hombro) y tela de la axila (brazo→costado). */
+		function union3(art, q) {
+			const cuello = art.T([
+				q.lado * 14 * F.hombros,
+				H.hombroY - 22 * F.tronco,
+				0
+			]), costado = art.T([
+				q.lado * 44 * F.hombros,
+				H.hombroY + 74 * F.tronco,
+				0
+			]), alto = m3(q.hombro, q.codo, .42);
+			return [circ([
+				cuello,
+				m3(cuello, q.hombro, .5),
+				q.hombro
+			], (t) => mz(17, 28, t) * W), circ([
+				alto,
+				m3(m3(alto, costado, .5), q.hombro, .22),
+				costado
+			], (t) => mz(20, 24, t) * W)];
+		}
+		/** La manga acaba dentro del puño: así la mano sale de él y no asoma tela por debajo. */
+		const finManga = (q) => suma(q.codo, resta(q.muneca, q.codo), .76);
+		/** Manga: el pliegue y la sombra nacen en la axila y se desvanecen en el hombro; `aparte` = brazo que pasa por detrás. */
+		function brazo(q, aparte = false) {
+			const c = circ(eje(q.hombro, q.codo, finManga(q)), radManga), N = c.length - 1;
+			const pliegue = c.map(([x, y, R], k) => [
+				x,
+				y,
+				aparte ? R + 5 : R - 3 + 8 * rampa(k / N, .12, .44)
+			]), luz = c.map(([x, y, R], k) => {
+				const v = rampa(k / N, .1, .46);
+				return [
+					x + R * .17 * v,
+					y - R * .1 * v,
+					R * (1 - .2 * v)
+				];
+			});
+			const manga = P(union(pliegue), TINTA_COLOR) + P(union(c.map(([x, y, R], k) => [
+				x,
+				y,
+				R - 3 * (1 - rampa(k / N, .1, .3))
+			])), C.ropaOsc) + P(union(luz), C.ropa);
+			const puno = banda(suma(q.codo, resta(q.muneca, q.codo), .84), suma(q.codo, resta(q.muneca, q.codo), .99), 18.5 * W, C.puno), m = mano(q);
+			return q.muneca[2] > q.codo[2] + 20 ? manga + puno + m : m + manga + puno;
+		}
+		function pierna(q) {
+			const pts = eje(q.cadera, q.rodilla, suma(q.tobillo, unit(resta(q.rodilla, q.tobillo)), 16 * W)), talon = suma(q.tobillo, resta(q.punta, q.tobillo), -.3), baja = (p, k) => suma(p, q.planta, k);
+			const zap = tubo([baja(talon, 17 * W), baja(q.punta, 18 * W)], () => 8 * W, C.suela) + tubo([
+				baja(talon, 4 * W),
+				baja(m3(q.tobillo, q.punta, .45), 3 * W),
+				baja(q.punta, 7 * W)
+			], (t) => mz(19, 15, t) * W, C.zapato, { sombra: C.zapatoOsc });
+			const pan = tubo(pts, (t) => (t < .5 ? mz(33, 25, t * 2) : mz(25, 19, t * 2 - 1)) * W * (F.prenda === "vestido" ? .74 : 1), C.pantalon, { sombra: C.pantalonOsc });
+			return q.punta[2] > q.tobillo[2] + 14 ? pan + zap : zap + pan;
+		}
+		/** Torso: secciones elípticas (ancho × fondo). La cremallera y los bolsillos van pegados a la superficie. */
+		const SECC = [
+			[
+				14,
+				53,
+				34,
+				.5
+			],
+			[
+				-40,
+				54,
+				35,
+				1
+			],
+			[
+				-110,
+				62,
+				38,
+				.7
+			],
+			[
+				-175,
+				70,
+				40,
+				0
+			],
+			[
+				-214,
+				68,
+				36,
+				0
+			],
+			[
+				-238,
+				46,
+				29,
+				0
+			],
+			[
+				-254,
+				25,
+				22,
+				0
+			]
+		].map(([y, a, b, v], i) => {
+			const an = i < 2 ? F.cintura : i === 2 ? (F.cintura + F.hombros) / 2 : F.hombros;
+			return [
+				y * (i ? F.tronco : 1),
+				a * an * mz(1, W, .4) + v * F.barriga * 14,
+				b * mz(1, W, .6) * mz(1, an, .5) + v * F.barriga * 26
+			];
+		});
+		function torso(art, delante) {
+			const g = (art.guinada + art.torsion) * G$1, o = art.T([
+				0,
+				0,
+				0
+			]), ex = resta(art.T([
+				1,
+				0,
+				0
+			]), o), ez = resta(art.T([
+				0,
+				0,
+				1
+			]), o), [ax, ay] = proyecta(o), [bx, by] = proyecta(art.T([
+				0,
+				H.cuelloY,
+				0
+			])), lc = Math.hypot(bx - ax, by - ay) || 1, nx = -(by - ay) / lc, ny = (bx - ax) / lc;
+			const Z = SECC.map(([y, a, b]) => {
+				const [x, v, s] = proyecta(art.T([
+					0,
+					y,
+					0
+				]));
+				return [
+					x,
+					v,
+					Math.hypot(a * (ex[0] * nx + ex[1] * ny), b * (ez[0] * nx + ez[1] * ny)) * s
+				];
+			});
+			const cont = (k, dx) => curva([...Z.map(([x, y, w]) => [x + nx * w * (dx - k), y + ny * w * (dx - k)]), ...[...Z].reverse().map(([x, y, w]) => [x + nx * w * (dx + k), y + ny * w * (dx + k)])]) + " Z";
+			const sup = (y, az) => {
+				const i = Math.max(0, SECC.findIndex(([v]) => v <= y)), a = SECC[Math.max(0, i - 1)], b = SECC[i], t = a === b ? 0 : (a[0] - y) / (a[0] - b[0]);
+				return proyecta(art.T([
+					mz(a[1], b[1], t) * Math.sin(az * G$1),
+					y,
+					mz(a[2], b[2], t) * Math.cos(az * G$1)
+				]));
+			};
+			const visible = (az) => Math.cos(az * G$1 + g) > .12, linea = (pts) => "M " + pts.map(([y, az]) => {
+				const [a, b] = sup(y, az);
+				return `${n(a)} ${n(b)}`;
+			}).join(" L ");
+			let det = "";
+			if (visible(0) && F.prenda === "chaqueta") det += P(linea([
+				-246,
+				-210,
+				-175,
+				-110,
+				-40
+			].map((y) => [y * F.tronco, 0]).concat([[10, 0]])), "none", trazo(TINTA_COLOR, 4.5));
+			[-1, 1].forEach((s) => {
+				if (visible(s * 48) && F.prenda === "chaqueta") det += P(linea([[-46 * F.tronco, s * 26], [-62 * F.tronco, s * 48]]), "none", trazo(C.ropaOsc, 6));
+			});
+			if (visible(180)) det += P(linea([
+				[-205, 128],
+				[-196, 155],
+				[-194, 180],
+				[-196, 205],
+				[-205, 232]
+			].map(([y, z]) => [y * F.tronco, z])), "none", trazo(C.ropaOsc, 5));
+			if (F.prenda !== "vestido") {
+				const [hx, hy, hw] = Z[0], q = (k, e) => [hx + nx * hw * k + ny * e, hy + ny * hw * k - nx * e];
+				det += P(curva([
+					q(-.98, 13),
+					q(0, 8),
+					q(.98, 13)
+				]), "none", trazo(C.ropaOsc, 5));
+			}
+			const lados = art.brazos.map((q) => ({
+				q,
+				piezas: union3(art, q),
+				del: delante(q)
+			})), junta = lados.flatMap((l) => l.del ? l.piezas : [l.piezas[0]]).map(union).join("");
+			const mangas = lados.filter((l) => l.del).map((l) => union(circ(eje(l.q.hombro, l.q.codo, finManga(l.q)), radManga))).join("");
+			const raiz = lados.filter((l) => !l.del).map((l) => union(circ([l.q.hombro, m3(l.q.hombro, l.q.codo, .16)], () => 27 * W))).join("");
+			const borde = trazo(TINTA_COLOR, 10);
+			return {
+				fondo: P(cont(1, 0), TINTA_COLOR, borde) + P(junta, TINTA_COLOR, borde) + P(mangas, TINTA_COLOR, borde),
+				cuerpo: P(cont(1, 0), C.ropaOsc) + P(junta, C.ropa) + P(raiz, C.ropa) + P(cont(.86, .13), C.ropa) + det
+			};
+		}
+		/**
+		* Cabeza como volumen: anillos [altura, medio ancho, fondo delantero, fondo trasero]. Todo rasgo se define SOBRE esa
+		* superficie (o como pieza con relieve: nariz, orejas, lentes, pelo) y se proyecta punto a punto; nada se aplasta a mano.
+		*/
+		const ANILLOS = [
+			[
+				-146,
+				0,
+				0,
+				0
+			],
+			[
+				-143,
+				27,
+				27,
+				29
+			],
+			[
+				-136,
+				44,
+				44,
+				48
+			],
+			[
+				-124,
+				61,
+				61,
+				68
+			],
+			[
+				-100,
+				79,
+				78,
+				88
+			],
+			[
+				-62,
+				89,
+				86,
+				100
+			],
+			[
+				-22,
+				90,
+				86,
+				100
+			],
+			[
+				16,
+				87,
+				85,
+				90
+			],
+			[
+				48,
+				79,
+				83,
+				64
+			],
+			[
+				78,
+				64,
+				78,
+				26
+			],
+			[
+				96,
+				50,
+				70,
+				6
+			],
+			[
+				107,
+				34,
+				58,
+				-8
+			],
+			[
+				113,
+				18,
+				46,
+				-16
+			],
+			[
+				115,
+				0,
+				32,
+				-22
+			]
+		];
+		const FOCOC = 1100;
+		function craneo(gira, cabecea) {
+			const cg = Math.cos(gira * G$1), sg = Math.sin(gira * G$1), cp = Math.cos(cabecea * G$1), sp = Math.sin(cabecea * G$1);
+			const rota = ([x, y, z]) => {
+				const v = y * cp + z * sp, w = -y * sp + z * cp;
+				return [
+					x * cg + w * sg,
+					v,
+					-x * sg + w * cg
+				];
+			};
+			const pinta = (p) => {
+				const [x, y, z] = rota(p), k = FOCOC / (FOCOC - z);
+				return [
+					x * k,
+					y * k,
+					k,
+					z
+				];
+			};
+			const perfil = (y) => {
+				const i = Math.max(1, ANILLOS.findIndex((a) => a[0] >= y)), k = y >= 115 ? ANILLOS.length - 1 : i, a = ANILLOS[k - 1], b = ANILLOS[k], t = acota((y - a[0]) / (b[0] - a[0]), [0, 1]), q = (n0) => {
+					const e = ANILLOS[Math.max(0, k - 2)][n0], h = ANILLOS[Math.min(ANILLOS.length - 1, k + 1)][n0], m1 = (b[n0] - e) / 2, m2 = (h - a[n0]) / 2;
+					return (2 * t ** 3 - 3 * t * t + 1) * a[n0] + (t ** 3 - 2 * t * t + t) * m1 + (-2 * t ** 3 + 3 * t * t) * b[n0] + (t ** 3 - t * t) * m2;
+				};
+				return [
+					q(1),
+					q(2),
+					q(3)
+				];
+			};
+			/** Punto de la superficie: acimut en grados, altura y relieve (1 = piel). */
+			const sup = (az, y, k = 1) => {
+				const [w, f, t] = perfil(y), c = Math.cos(az * G$1);
+				return [
+					Math.sin(az * G$1) * w * k,
+					y < -62 ? -62 + (y + 62) * k : y,
+					c * (c > 0 ? f : t) * k
+				];
+			};
+			const normal = (az, y) => {
+				const a = sup(az - 3, y), b = sup(az + 3, y), c = sup(az, Math.max(-145, y - 4)), d = sup(az, Math.min(114, y + 4)), u = resta(b, a), v = resta(d, c);
+				return rota(unit([
+					u[1] * v[2] - u[2] * v[1],
+					u[2] * v[0] - u[0] * v[2],
+					u[0] * v[1] - u[1] * v[0]
+				]))[2];
+			};
+			return {
+				rota,
+				pinta,
+				sup,
+				normal
+			};
+		}
+		/** Envolvente convexa: silueta exacta del cráneo desde cualquier ángulo. */
+		function envolvente(p) {
+			const v = [...p].sort((a, b) => a[0] - b[0] || a[1] - b[1]), z = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), lado = (l) => {
+				const r = [];
+				l.forEach((q) => {
+					while (r.length > 1 && z(r.at(-2), r.at(-1), q) <= 0) r.pop();
+					r.push(q);
+				});
+				r.pop();
+				return r;
+			};
+			return [...lado(v), ...lado([...v].reverse())];
+		}
+		/** Redondea un contorno cerrado cortando esquinas. */
+		const suaviza = (v, veces = 2) => veces ? suaviza(v.flatMap((p, i) => {
+			const q = v[(i + 1) % v.length];
+			return [m3(p.slice(0, 2), q, .25), m3(p.slice(0, 2), q, .75)];
+		}), veces - 1) : v;
+		const poli = (v) => `M ${v.map((p) => `${n(p[0])} ${n(p[1])}`).join(" L ")}`;
+		function cabeza3({ gira = 0, cabecea = 0, mx = 0, my = 0, ojo = 1, ceja = 0, boca = "calma", sudor = 0, reflejo = "", luz = .55, lentes = F.lentes, parpado = 0, pelo3 = null } = {}) {
+			const { rota, pinta, sup, normal } = craneo(gira, cabecea), id = `c${serie = (serie + 1) % 1e6}`, atras = [], out = [], pelado = F.peinado === "calvo" || F.peinado === "pelusa" || F.peinado === "capucha";
+			const uv = (az0) => ([u, v]) => [az0 + u / 86 / G$1, v], ver = (q, k = 1.005) => q.filter(([a, y]) => normal(a, y) > .015).map(([a, y]) => pinta(sup(a, y, k)));
+			const muestrea = (pts, paso = 8) => pts.slice(1).flatMap((b, i) => Array.from({ length: paso }, (_, k) => [mz(pts[i][0], b[0], k / paso), mz(pts[i][1], b[1], k / paso)])).concat([pts.at(-1)]);
+			const quad = (a, b, c) => Array.from({ length: 13 }, (_, i) => {
+				const t = i / 12;
+				return [0, 1].map((k) => (1 - t) ** 2 * a[k] + 2 * t * (1 - t) * b[k] + t * t * c[k]);
+			});
+			const raya = (az, pts, w, color, k = 1.01) => {
+				const v = ver(pts.map(uv(az)), k);
+				return v.length > 1 ? P(poli(v), "none", trazo(color, w)) : "";
+			};
+			const forma = (az, pts, f, st = "", k = 1.005) => {
+				const v = ver(pts.map(uv(az)), k);
+				return v.length > 2 ? P(`${poli(v)} Z`, f, st) : "";
+			};
+			const ovalo = (cx, cy, rx, ry) => Array.from({ length: 28 }, (_, i) => [cx + Math.cos(i / 14 * Math.PI) * rx, cy + Math.sin(i / 14 * Math.PI) * ry]);
+			const esc = F.ojos;
+			const nube = [];
+			for (let y = -146; y <= 115; y += y < -120 || y > 88 ? 3 : 9) for (let a = 0; a < 360; a += 10) nube.push(pinta(sup(a, y)));
+			const sil = suaviza(envolvente(nube)), S = `${poli(sil)} Z`;
+			out.push(`<clipPath id="${id}"><path d="${S}"/></clipPath>` + P(S, C.pielOsc, trazo(TINTA_COLOR, 5.5)) + `<g clip-path="url(#${id})">` + P(`${poli(sil.map(([x, y]) => [x * .93 + 13, y * .98 - 6]))} Z`, C.piel) + P(S, "url(#gCara)", `opacity="${luz}"`));
+			if (F.mejillas) out.push([-1, 1].map((l) => forma(l * 40, ovalo(0, 40, 15, 10), F.mejillas, "opacity=\".6\"")).join(""));
+			if (F.arrugas) out.push([-1, 1].map((l) => raya(l * 25, quad([-l * 10, 26], [l * 6, 34], [l * 17, 24]), 3.5, C.pielOsc) + raya(l * 22, quad([-l * 2, 38], [l * 12, 50], [l * 5, 70]), 3.5, C.pielOsc)).join("") + raya(0, quad([-26, -84], [0, -92], [26, -84]), 3.5, C.pielOsc) + raya(0, quad([-20, -70], [0, -76], [20, -70]), 3.5, C.pielOsc));
+			const orden = Math.sin(gira * G$1) < 0 ? [-1, 1] : [1, -1];
+			orden.forEach((s) => {
+				const az = s * 25, ry = 21 * ojo * esc, rx = 20 * esc, bl = ver(ovalo(0, -8, rx, ry).map(uv(az)));
+				if (bl.length < 6) return;
+				const px = mx * 8, py = -8 + my * 9 * Math.min(1, ojo), r1 = (ojo > 1.15 ? 8.5 : 11) * esc, r2 = (ojo > 1.15 ? 5 : 6.5) * esc, c = `${id}o${s + 1}`;
+				if (F.pestanas) out.push([[
+					.72,
+					13,
+					-9
+				], [
+					.3,
+					14,
+					-4
+				]].map(([k, u, v]) => raya(az, [[s * rx * Math.sqrt(1 - k * k), -8 - ry * k], [s * (rx * Math.sqrt(1 - k * k) + u), -8 - ry * k + v]], 4.5, TINTA_COLOR, 1.03)).join(""));
+				if (ojo < .16) {
+					out.push(raya(az, quad([-rx, -8], [0, 1], [rx, -8]), 5, TINTA_COLOR));
+					return;
+				}
+				out.push(`<clipPath id="${c}"><path d="${poli(bl)} Z"/></clipPath>` + P(`${poli(bl)} Z`, C.ojo || "#FFFDF6") + `<g clip-path="url(#${c})">` + forma(az, ovalo(px, py, r1, r1), C.iris || "#4A2A1C") + forma(az, ovalo(px, py, r2, r2), TINTA_COLOR) + forma(az, ovalo(px + 3.5, py - 4.5, 3.2 * esc, 3.2 * esc), "#fff") + (parpado > .02 ? forma(az, [
+					[-30, -50],
+					[30, -50],
+					[30, -8 + ry * mz(-1.05, s > 0 ? -.25 : .55, parpado)],
+					[-30, -8 + ry * mz(-1.05, s > 0 ? .55 : -.25, parpado)]
+				], C.piel, trazo(TINTA_COLOR, 4)) : "") + "</g>" + P(`${poli(bl)} Z`, "none", trazo(TINTA_COLOR, 3.5)) + raya(az, ovalo(0, -8, rx, ry).slice(16, 27), 5.5, TINTA_COLOR));
+			});
+			const up = -43 - (esc - 1) * 22 - Math.max(0, ojo - 1) * 34, kc = ceja * 13;
+			orden.forEach((s) => {
+				const v = ver(quad([-s * 24, up - kc], [0, up - 10 - Math.abs(kc) * .2], [s * 25, up + kc]).map(uv(s * 26)), 1.035);
+				if (v.length > 2) out.push(P(union(v.map(([x, y, k], i) => {
+					const t = i / Math.max(1, v.length - 1), u = s > 0 ? t : 1 - t;
+					return [
+						x,
+						y,
+						(F.pestanas ? 3.8 : 5.8) * k * (1.05 - .5 * u)
+					];
+				})), C.ceja || C.pelo));
+			});
+			const lab = C.labio || "#6B2F22", dien = "#FFFDF6";
+			const mezcla = (o) => {
+				const [a, b, p] = o.map((v) => typeof v === "string" ? BOCAS[v] : v);
+				return Object.fromEntries(Object.keys(a).map((k) => [k, mz(a[k], b[k], p)]));
+			};
+			if (Array.isArray(boca)) {
+				const { w, y, up, lo, dien: di, leng } = mezcla(boca), hueco = lo - up, arco = (c, q = 1, y0 = y) => Array.from({ length: 19 }, (_, i) => {
+					const t = (i / 18 - .5) * Math.PI;
+					return [w * q * Math.sin(t), y0 + (c - y0) / 2 * Math.cos(t) ** .85];
+				}), vuelta = (v) => [...v].reverse();
+				if (hueco < 7) out.push(raya(0, quad([-w, y], [0, up], [w, y]), 6, lab));
+				else {
+					const ar = arco(up), ab = vuelta(arco(lo)), y2 = mz(y, (y + lo) / 2, .92);
+					out.push(forma(0, [...ar, ...ab], "#4A1418") + (leng > .2 ? forma(0, [...arco(y2 - 30, .55, y2 - 9), ...vuelta(arco(y2 + 9, .55, y2 - 9))], "#D9606A", `opacity="${n(leng)}"`) : "") + forma(0, [...ar, ...vuelta(arco(mz(up, lo, .2 + .8 * di)))], dien) + (di > .6 ? [
+						-.6,
+						-.3,
+						0,
+						.3,
+						.6
+					].map((k) => {
+						const h = Math.sqrt(1 - k * k) / 2;
+						return raya(0, [[w * k, y + (up - y) * h + 2], [w * k, y + (lo - y) * h - 2]], 2.5, "#9AA0B5");
+					}).join("") : "") + forma(0, [...ar, ...ab], "none", trazo(TINTA_COLOR, 4)));
+				}
+			} else if (boca === "abierta") {
+				const c = [
+					...quad([-24, 64], [0, 40], [24, 64]),
+					...quad([24, 64], [28, 100], [0, 100]),
+					...quad([0, 100], [-28, 100], [-24, 64])
+				];
+				out.push(forma(0, c, "#4A1418", trazo(TINTA_COLOR, 4)) + forma(0, [...quad([-14, 92], [0, 78], [14, 92]), ...quad([14, 92], [0, 101], [-14, 92])], "#D9606A") + forma(0, [...quad([-17, 58], [0, 47], [17, 58]), ...quad([14, 63], [0, 55], [-14, 63])], dien));
+			} else if (boca === "dientes") {
+				const ar = quad([-31, 60], [0, 48], [31, 60]), ab = quad([31, 60], [27, 86], [0, 86]).concat(quad([0, 86], [-27, 86], [-31, 60]));
+				out.push(forma(0, [...ar, ...ab], dien, trazo(TINTA_COLOR, 4)) + raya(0, muestrea([[-29, 70], [29, 70]], 14), 2.5, "#9AA0B5") + [
+					-20,
+					-10,
+					0,
+					10,
+					20
+				].map((u) => raya(0, [[u, 55 + Math.abs(u) * .1], [u, 84 - Math.abs(u) * .22]], 2.5, "#9AA0B5")).join(""));
+			} else out.push((boca === "seria" ? raya(0, quad([-26, 71], [0, 57], [26, 71]), 6, lab) : raya(0, quad([-26, 60], [0, 77], [27, 58]), 6, lab)) + raya(0, quad([-8, 82], [0, 85], [8, 82]), 3.5, C.pielOsc));
+			if (ceja > .5) out.push(raya(0, quad([-12, -52], [0, -58], [12, -52]), 4, C.pielOsc));
+			if (ceja < -.5) out.push(raya(0, [[-6, -46], [-4, -30]], 4, C.pielOsc) + raya(0, [[7, -46], [5, -30]], 4, C.pielOsc));
+			out.push("</g>");
+			const N = F.nariz, zN = 85, B0 = [
+				0,
+				-8,
+				zN
+			], T0 = [
+				0,
+				24,
+				zN + 21 * N
+			], U0 = [
+				0,
+				34,
+				89
+			], fr = rota([
+				0,
+				0,
+				1
+			])[2];
+			if (fr > -.25) {
+				const [b, t, u] = [
+					B0,
+					T0,
+					U0
+				].map(pinta), al = [-1, 1].map((l) => pinta([
+					l * 13 * mz(.7, 1, N),
+					30,
+					zN + 2 * N
+				])), cerca = al[0][3] > al[1][3] ? al[0] : al[1], lejos = cerca === al[0] ? al[1] : al[0], vuela = acota((Math.abs(t[0] - b[0]) - 5) / 9, [0, 1]), fuera = fr < .45, col = fuera ? TINTA_COLOR : C.pielOsc, w = fuera ? 4.6 : 5.2;
+				out.push(P(union([
+					[
+						b[0],
+						b[1],
+						5
+					],
+					[
+						mz(b[0], t[0], .6),
+						mz(b[1], t[1], .6),
+						8 * mz(.6, 1, N)
+					],
+					[
+						t[0] - (t[0] - b[0]) * .22,
+						t[1] - 1,
+						10 * mz(.6, 1, N)
+					],
+					[
+						u[0],
+						u[1] - 7,
+						8 * mz(.6, 1, N)
+					]
+				]), C.piel) + (vuela > 0 ? P(`M ${n(b[0])} ${n(b[1])} Q ${n(mz(b[0], t[0], .45))} ${n(mz(b[1], t[1], .55))} ${n(t[0])} ${n(t[1])}`, "none", `${trazo(col, w * mz(.4, 1, vuela))} opacity="${n(vuela * 10) / 10}"`) : "") + P(`M ${n(mz(lejos[0], t[0], vuela))} ${n(mz(lejos[1], t[1], vuela))} Q ${n(mz(u[0], t[0] + (t[0] - b[0]) * .12, vuela))} ${n(u[1] + 5)} ${n(mz(u[0], u[0], vuela))} ${n(u[1] + 2)} Q ${n(mz(u[0], cerca[0], .6))} ${n(u[1] + 3)} ${n(cerca[0])} ${n(cerca[1])}`, "none", trazo(col, w)));
+			}
+			if (F.bigote) {
+				const m = (l) => [...quad([0, 44], [l * 22, 34], [l * 42, 60]), ...quad([l * 42, 60], [l * 16, 62], [0, 53])];
+				[-1, 1].forEach((l) => out.push(forma(0, m(l), C.pelo, trazo(TINTA_COLOR, 4), 1.07)));
+			}
+			const oreja = (l) => {
+				const v = ovalo(0, 6, 15, 25).map(([a, y]) => [
+					l * (88 + Math.max(0, -a) * .55 + 3),
+					y,
+					a * .95 - 4
+				]).map(pinta), cen = rota([
+					l,
+					0,
+					0
+				])[2];
+				return [rota([
+					l * 88,
+					0,
+					0
+				])[2], P(union(v.map(([x, y]) => [
+					x,
+					y,
+					3.2
+				])) + ` ${poli(v)} Z`, TINTA_COLOR, trazo(TINTA_COLOR, 5)) + P(`${poli(v)} Z`, C.pielMed, trazo(C.pielMed, 6)) + (cen > .15 ? P(poli([
+					[5, -8],
+					[-3, -12],
+					[-7, 0],
+					[-1, 9],
+					[-5, 17]
+				].map(([a, y]) => pinta([
+					l * 95,
+					6 + y,
+					a - 4
+				]))), "none", trazo(C.pielOsc, 4)) : "")];
+			};
+			const linea = (az) => {
+				const a = Math.abs((az + 540) % 360 - 180);
+				if (a < 66) return -60 - 15 * Math.cos((az - 14) * G$1 * 2);
+				if (a < 84) return mz(-54, -4, (a - 66) / 18);
+				if (a < 98) return mz(-4, -26, (a - 84) / 14);
+				return mz(-26, 66, acota((a - 98) / 34, [0, 1]));
+			};
+			let pelo = "";
+			if (!pelado) {
+				let d = "";
+				const NA = 72, NY = 18, rej = Array.from({ length: 73 }, (_, i) => {
+					const az = i * 360 / NA, l = linea(az);
+					return Array.from({ length: 19 }, (_, j) => pinta(sup(az, mz(-146, l, (j / NY) ** 1.7), mz(1.05, 1.085, Math.sin(Math.PI * Math.min(1, j / NY * .8))))));
+				});
+				for (let i = 0; i < NA; i += 1) for (let j = 0; j < NY; j += 1) {
+					const q = [
+						rej[i][j],
+						rej[i + 1][j],
+						rej[i + 1][j + 1],
+						rej[i][j + 1]
+					];
+					if (q.reduce((s, p, k) => {
+						const m = q[(k + 1) % 4];
+						return s + p[0] * m[1] - m[0] * p[1];
+					}, 0) > .2) d += `${poli(q)} Z `;
+				}
+				pelo = P(d, TINTA_COLOR, trazo(TINTA_COLOR, 10)) + P(d, C.pelo, trazo(C.pelo, 1.4));
+				const mechon = (az, y0, y1, w) => {
+					const v = ver(muestrea([[az, y0], [az + 6, y1]], 10), 1.1);
+					return v.length > 2 ? P(poli(v), "none", `${trazo(C.peloLuz, w)} opacity=".8"`) : "";
+				};
+				const brillo = ver(quad([-36, -108], [-8, -128], [24, -114]), 1.09);
+				pelo += (brillo.length > 3 ? P(poli(brillo), "none", trazo(C.peloLuz, 7)) : "") + mechon(150, -108, -10, 6) + mechon(196, -112, 14, 6) + mechon(108, -112, -62, 5) + mechon(-112, -112, -62, 5);
+			}
+			const lados = [-1, 1].map(oreja);
+			if (F.peinado === "calvo") out.push([-1, 1].map((l) => {
+				const c = [
+					[
+						-32,
+						104,
+						15
+					],
+					[
+						-8,
+						118,
+						20
+					],
+					[
+						18,
+						112,
+						16
+					],
+					[
+						40,
+						122,
+						11
+					]
+				].map(([y, a, r]) => {
+					const p = pinta(sup(l * a, y, 1.04));
+					return [
+						p[0],
+						p[1],
+						r * p[2],
+						p[3]
+					];
+				}), s = P(union(c), TINTA_COLOR, trazo(TINTA_COLOR, 9)) + P(union(c), C.pelo);
+				if (c[1][3] > -8) return s;
+				atras.push(s);
+				return "";
+			}).join(""));
+			const orejas = F.peinado === "capucha" ? [] : lados;
+			orejas.filter(([z]) => z <= -14).forEach(([, s]) => atras.push(s));
+			out.push(pelo + (F.peinado === "pelusa" ? (() => {
+				const [x, y] = pinta([
+					0,
+					-146,
+					10
+				]);
+				return P(`M ${n(x)} ${n(y + 2)} c -4 -28 30 -32 26 -14 c -2 10 -16 6 -12 -6`, "none", trazo(C.pelo, 7));
+			})() : ""));
+			if (F.peinado === "capucha") {
+				const { fondo, tela } = capucha(pinta, gira);
+				atras.push(fondo);
+				out.push(tela);
+			}
+			if (lentes) {
+				const zL = 97, rect = (l) => {
+					const v = [];
+					[
+						[
+							1,
+							-1,
+							-90
+						],
+						[
+							1,
+							1,
+							0
+						],
+						[
+							-1,
+							1,
+							90
+						],
+						[
+							-1,
+							-1,
+							180
+						]
+					].forEach(([a, b, g0]) => {
+						for (let i = 0; i <= 5; i += 1) {
+							const t = (g0 + i * 18) * G$1;
+							v.push([l * 37 + a * 13 + Math.cos(t) * 18, -7 + b * 9 + Math.sin(t) * 18]);
+						}
+					});
+					return v.map(([x, y]) => [
+						x,
+						y,
+						zL - (Math.abs(x) / 68) ** 2 * 26
+					]);
+				};
+				const grupo = (l) => {
+					const v = rect(l).map(pinta), [e, f, h] = [
+						[
+							l * 37,
+							-7,
+							89
+						],
+						[
+							l * 37 + 10,
+							-7,
+							89 - l * 3
+						],
+						[
+							l * 37,
+							3,
+							89
+						]
+					].map(pinta), mat = `matrix(${((f[0] - e[0]) / 10).toFixed(3)} ${((f[1] - e[1]) / 10).toFixed(3)} ${((h[0] - e[0]) / 10).toFixed(3)} ${((h[1] - e[1]) / 10).toFixed(3)} ${n(e[0])} ${n(e[1])})`;
+					return P(`${poli(v)} Z`, reflejo ? "#16206A" : "#8FD3FF", `fill-opacity="${reflejo ? .9 : .12}" ${trazo(TINTA_COLOR, 5.6)}`) + (reflejo ? `<text transform="${mat}" y="8" font-size="21" fill="#FF7A55" font-family="'Bricolage Grotesque','Archivo',sans-serif" font-weight="800" text-anchor="middle">${reflejo}</text>` : `<g transform="${mat}">${P("M -20 3 L -5 -17", "none", `${trazo("#fff", 4)} opacity=".5"`)}</g>`);
+				};
+				const pata = (l) => P(poli([
+					[
+						l * 67,
+						-14,
+						71
+					],
+					[
+						l * 84,
+						-12,
+						50
+					],
+					[
+						l * 94,
+						-8,
+						4
+					]
+				].map(pinta)), "none", trazo(TINTA_COLOR, 5.4)), puente = P(poli([
+					[
+						-7,
+						-10,
+						zL
+					],
+					[
+						-3,
+						-16,
+						99
+					],
+					[
+						3,
+						-16,
+						99
+					],
+					[
+						7,
+						-10,
+						zL
+					]
+				].map(pinta)), "none", trazo(TINTA_COLOR, 5.6)), visto = fr > -.12;
+				const cer = orden.at(-1), lej = -cer, piezas = [
+					rota([
+						lej,
+						0,
+						0
+					])[2] > -.35 ? pata(lej) : "",
+					grupo(lej),
+					puente,
+					grupo(cer),
+					rota([
+						cer,
+						0,
+						0
+					])[2] > -.35 ? pata(cer) : ""
+				].join("");
+				if (visto) out.push(piezas);
+				else {
+					atras.push(piezas);
+					out.push(rota([
+						cer,
+						0,
+						0
+					])[2] > .1 ? P(poli([[
+						cer * 88,
+						-11,
+						34
+					], [
+						cer * 94,
+						-8,
+						4
+					]].map(pinta)), "none", trazo(TINTA_COLOR, 5.4)) : "");
+				}
+			}
+			orejas.filter(([z]) => z > -14).forEach(([, s]) => out.push(s));
+			if (sudor > 0) [
+				[
+					-50,
+					mz(-60, -20, sudor),
+					.9
+				],
+				[
+					48,
+					mz(-40, 30, sudor),
+					1.1
+				],
+				[
+					-42,
+					mz(30, 66, sudor),
+					.7
+				]
+			].forEach(([az, y, s]) => {
+				if (normal(az, y) < .1) return;
+				const [x, v] = pinta(sup(az, y, 1.07));
+				out.push(`<g transform="translate(${n(x)} ${n(v)}) scale(${s})">${P("M 0 -14 C 8 -2 9 4 9 8 A 9 9 0 0 1 -9 8 C -9 4 -8 -2 0 -14 Z", "#BFE8FF", "stroke=\"#1E2A9C\" stroke-width=\"2\"")}</g>`);
+			});
+			return atras.join("") + out.join("");
+		}
+		/** Capucha: campana de tela con abertura ovalada; el interior oscuro queda detrás de la cara. */
+		function capucha(pinta, gira) {
+			const pt = (az, y) => {
+				const k = y < -30 ? Math.sqrt(Math.max(0, 1 - ((-30 - y) / 150) ** 2)) : 1 - .3 * ((y + 30) / 160) ** 2, c = Math.cos(az * G$1);
+				return pinta([
+					Math.sin(az * G$1) * 122 * k,
+					y,
+					c * (c > 0 ? 116 : 136) * k - (y > 60 ? (y - 60) * .1 : 0)
+				]);
+			};
+			const A = 54, NA = 60, NY = 16;
+			let todo = "";
+			const cara = [], sombra = [], filo = [];
+			for (let i = 0; i < NA; i += 1) for (const tr of [0, 1]) for (let j = 0; j < NY; j += 1) {
+				const col = (az0) => {
+					const az = (az0 + 540) % 360 - 180, h = Math.abs(az) < A ? 98 * Math.sqrt(1 - (az / A) ** 2) : 0, [y0, y1] = tr ? [-10 + h * .98, 132] : [-180, -10 - h];
+					return [j, j + 1].map((q) => pt(az, tr ? mz(y0, y1 + 26 * Math.abs(Math.cos(az * G$1)) ** 2, q / NY) : mz(y0, y1, (q / NY) ** 1.6)));
+				};
+				const az = (k) => k <= 20 ? -54 * Math.cos(k * Math.PI / 20) : A + (k - 20) * 252 / 40, [a, d] = col(az(i)), [b, c] = col(az(i + 1) - (i === 59 ? 1e-6 : 0)), q = [
+					a,
+					b,
+					c,
+					d
+				];
+				const ar = q.reduce((s, p, k) => {
+					const m = q[(k + 1) % 4];
+					return s + p[0] * m[1] - m[0] * p[1];
+				}, 0), t = `${poli(q)} Z `;
+				todo += t;
+				if (ar <= .2) continue;
+				cara.push(t);
+				const m = (((az(i) + az(i + 1)) / 2 + gira + 540) % 360 + 360) % 360 - 180, giro = m < -90 ? m + 180 : m > 90 ? m - 180 : m;
+				if (giro < -38) sombra.push(t);
+				if (giro > 58 && (tr ? j < 9 : j > 2)) filo.push(t);
+			}
+			const f = cara.join("");
+			return {
+				fondo: P(todo, TINTA_COLOR, trazo(TINTA_COLOR, 10)) + P(todo, "#0A0B16", trazo("#0A0B16", 1.5)),
+				tela: P(f, TINTA_COLOR, trazo(TINTA_COLOR, 8.5)) + P(f, C.ropa, trazo(C.ropa, 1.4)) + P(sombra.join(""), C.ropaOsc, trazo(C.ropaOsc, 1.4)) + (F.contraluz ? P(filo.join(""), F.contraluz, `${trazo(F.contraluz, 1)} opacity=".55"`) : "")
+			};
+		}
+		/** Pelo con volumen propio (melena, moño, coletas): puntos 3D del cráneo, detrás o delante según su profundidad. */
+		function melena(gira, cabecea = 0) {
+			const { pinta } = craneo(gira, cabecea * (F.peinado === "largo" || F.peinado === "coletas" ? .2 : 1)), pt = (az, R, y, r) => {
+				const [x, v, k, z] = pinta([
+					Math.sin(az * G$1) * R,
+					y,
+					Math.cos(az * G$1) * R
+				]);
+				return [
+					x,
+					v,
+					r * k,
+					Math.cos((az + gira) * G$1) * R
+				];
+			}, at = [], de = [];
+			const pon = (c, corte = 0) => (c.reduce((s, q) => s + q[3], 0) / c.length > corte ? de : at).push(P(union(c), TINTA_COLOR, trazo(TINTA_COLOR, 10)) + P(union(c), C.pelo) + P(union(c.map(([x, y, r]) => [
+				x + r * .2,
+				y - r * .15,
+				r * .62
+			])), C.peloLuz, "opacity=\".3\""));
+			const k = Math.abs(Math.cos(gira * G$1));
+			if (F.peinado === "largo") pon([
+				pt(180, 22, -40, mz(82, 95, k)),
+				pt(180, 40, 40, mz(60, 94, k)),
+				pt(180, 46, 120, mz(46, 82, k)),
+				pt(180, 42, 168, mz(32, 60, k))
+			]);
+			if (F.peinado === "mono" || F.peinado === "rizado") pon([pt(180, 66, -128, 40)]);
+			if (F.peinado === "rizado") {
+				const c = [];
+				for (let fi = 0; fi < 3; fi += 1) for (let a = 0; a < 360; a += 30) {
+					if (fi === 2 && Math.abs((a + 540) % 360 - 180) < 70) continue;
+					c.push(pt(a + fi * 15, [
+						62,
+						88,
+						98
+					][fi], [
+						-126,
+						-92,
+						-44
+					][fi], 27));
+				}
+				const b = c.filter((q) => q[3] < 25);
+				at.push(P(union(b.flatMap((q) => [q])), TINTA_COLOR, "opacity=\"0\"") + b.map((q) => P(union([q]), TINTA_COLOR, trazo(TINTA_COLOR, 10))).join("") + b.map((q) => P(union([q]), C.pelo)).join(""));
+			}
+			if (F.peinado === "coletas") [-1, 1].forEach((l) => pon([
+				pt(l * 112, 96, -52, 20),
+				pt(l * 112, 124, -10, 30),
+				pt(l * 112, 124, 46, 23),
+				pt(l * 112, 114, 78, 9)
+			], 10));
+			return {
+				atras: at.join(""),
+				delante: de.join("")
+			};
+		}
+		/** Falda: cono que sigue a las rodillas, así se mueve al caminar. */
+		function falda(a) {
+			const g = a.guinada * G$1, w = (x, y) => Math.hypot(x * Math.cos(g), y * Math.sin(g)), rod = a.piernas.map((p) => proyecta(p.rodilla)), y1 = Math.max(rod[0][1], rod[1][1]) * .92, izq = Math.min(-w(74, 58) * F.cintura, Math.min(rod[0][0], rod[1][0]) - 32 * W), der = Math.max(w(74, 58) * F.cintura, Math.max(rod[0][0], rod[1][0]) + 32 * W), a0 = w(54, 38) * F.cintura;
+			const d = (k) => `M ${n(-a0 + k * a0 * .5)} -6 C ${n(-a0 * 1.1 + k * a0 * .5)} 30 ${n(izq * .9 + k * 30)} ${n(y1 * .6)} ${n(izq + k * 34)} ${n(y1)} Q ${n((izq + der) / 2)} ${n(y1 + 18)} ${n(der)} ${n(y1)} C ${n(der * .9)} ${n(y1 * .6)} ${n(a0 * 1.1)} 30 ${n(a0)} -6 Z`;
+			return P(d(0), C.ropaOsc, trazo(TINTA_COLOR, 10)) + P(d(0), C.ropaOsc) + P(d(1), C.ropa) + P(`M ${n(izq * .3)} ${n(y1 * .45)} L ${n(izq * .42)} ${n(y1 * .96)} M ${n(der * .4)} ${n(y1 * .5)} L ${n(der * .52)} ${n(y1 * .95)}`, "none", trazo(C.ropaOsc, 5));
+		}
+		/** Dibuja la pose con los pies en (0,0): nunca flota. `huesos` superpone el esqueleto. */
+		function dibuja(orden = {}, { huesos = false, soloHuesos = false } = {}) {
+			const pose = {
+				...orden,
+				incl: (orden.incl || 0) + F.encorva
+			}, a = resolver(pose, H), c = pose.cabeza || {}, centro = a.T([
+				0,
+				H.hombroY,
+				0
+			])[2];
+			const delante = (q) => (q.hombro[2] - centro) * .7 + (q.muneca[2] + q.codo[2] - 2 * centro) * .12 > -32, t = torso(a, delante);
+			const porZ = [...a.brazos].sort((x, y) => x.muneca[2] + x.hombro[2] - y.muneca[2] - y.hombro[2]), pies = [...a.piernas].sort((x, y) => x.rodilla[2] + x.tobillo[2] - y.rodilla[2] - y.tobillo[2]);
+			const [cx, cy, cs] = proyecta(a.cabeza), pelvis = circ(a.piernas.map((p) => suma(p.cadera, [
+				0,
+				-8,
+				0
+			])), () => 31 * W * mz(1, F.cintura, .5));
+			const cuello = tubo([suma(a.cuello, [
+				0,
+				14,
+				0
+			]), m3(a.cuello, a.cabeza, .55)], () => 24 * mz(1, W, .7), C.pielOsc);
+			const cab = `<g transform="translate(${n(cx)} ${n(cy)}) rotate(${n((pose.ladeo || 0) + (c.ladea || 0))}) scale(${(cs * F.cabeza * (1 + .1 * F.redondez)).toFixed(3)} ${(cs * F.cabeza * (1 - .15 * F.redondez)).toFixed(3)})">`, mel = melena(a.cabGuinada, c.cabecea), cara = `${cab}${cabeza3({
+				...c,
+				gira: a.cabGuinada
+			})}${mel.delante}</g>`;
+			const pelo = mel.atras ? `${cab}${mel.atras}</g>` : "", enBaston = F.accesorio === "baston" ? a.brazos[1] : null, b0 = enBaston && proyecta(suma(enBaston.muneca, enBaston.dir, 20)), finBaston = b0 ? Math.min(a.suelo - 4, b0[1] + a.suelo + 75) : 0, baston = b0 ? P(`M ${n(b0[0] - 16)} ${n(b0[1] - 10)} Q ${n(b0[0] - 2)} ${n(b0[1] - 26)} ${n(b0[0] + 2)} ${n(b0[1])} L ${n(b0[0] + 6)} ${n(finBaston)}`, "none", trazo(TINTA_COLOR, 18)) + P(`M ${n(b0[0] - 16)} ${n(b0[1] - 10)} Q ${n(b0[0] - 2)} ${n(b0[1] - 26)} ${n(b0[0] + 2)} ${n(b0[1])} L ${n(b0[0] + 6)} ${n(finBaston)}`, "none", trazo("#8A5A34", 9)) : "";
+			const espalda = Math.cos(a.guinada * G$1) < -.1, brazos = porZ.filter(delante).map((q) => brazo(q)).join(""), cuelloAtras = tubo([suma(a.cuello, [
+				0,
+				4,
+				0
+			]), m3(a.cuello, a.cabeza, .55)], () => 23 * mz(1, W, .7), C.pielOsc);
+			let s = "";
+			if (!soloHuesos) s = pelo + porZ.filter((q) => !delante(q)).map((q) => brazo(q, true)).join("") + P(union(pelvis), TINTA_COLOR, trazo(TINTA_COLOR, 10)) + pies.map(pierna).join("") + P(union(pelvis), C.pantalonOsc) + (F.prenda === "vestido" ? falda(a) : "") + cuello + t.fondo + t.cuerpo + (espalda ? brazos + cuelloAtras + cara + baston : cara + baston + brazos);
+			if (huesos || soloHuesos) {
+				const q = (...v) => "M " + v.map((p) => proyecta(p).slice(0, 2).map(n).join(" ")).join(" L "), T0 = [
+					0,
+					0,
+					0
+				], col = {
+					"-1": "#FF5CA8",
+					1: "#38E1FF"
+				};
+				s = (s ? `<g opacity=".38">${s}</g>` : "") + P(q(T0, a.cuello, a.cabeza) + q(a.brazos[0].hombro, a.cuello, a.brazos[1].hombro) + q(a.piernas[0].cadera, T0, a.piernas[1].cadera), "none", trazo("#fff", 6)) + [...a.brazos.map((b) => [b.lado, [
+					b.hombro,
+					b.codo,
+					b.muneca,
+					suma(b.muneca, b.dir, 45)
+				]]), ...a.piernas.map((b) => [b.lado, [
+					b.cadera,
+					b.rodilla,
+					b.tobillo,
+					b.punta
+				]])].map(([l, v]) => P(q(...v), "none", trazo(col[l], 7)) + v.map((p) => {
+					const [x, y] = proyecta(p);
+					return `<circle cx="${n(x)}" cy="${n(y)}" r="7" fill="#0B0D18" stroke="${col[l]}" stroke-width="4"/>`;
+				}).join("")).join("");
+			}
+			return `<g transform="translate(0 ${n(-a.suelo)})">${s}</g>`;
+		}
+		/** Antebrazo y mano para un plano detalle: { lado, codo, muneca, dir, pulgar, cierre, abre } en 3D. */
+		function antebrazo(q) {
+			const dir = unit(q.dir || resta(q.muneca, q.codo)), pulgar = perp(q.pulgar, dir), palma = [
+				dir[1] * pulgar[2] - dir[2] * pulgar[1],
+				dir[2] * pulgar[0] - dir[0] * pulgar[2],
+				dir[0] * pulgar[1] - dir[1] * pulgar[0]
+			].map((v) => -q.lado * v);
+			const h = suma(q.codo, resta(q.codo, q.muneca), 1.2);
+			return brazo({
+				...q,
+				hombro: h,
+				dir,
+				pulgar,
+				palma
+			}, true);
+		}
+		return {
+			dibuja,
+			antebrazo,
+			cabeza: cabeza3,
+			huesos: H,
+			ficha: F
+		};
+	}
+	// proyectos/_pruebas/personajes_base/animal.js
+	var G = Math.PI / 180;
+	var giraY = (a) => ([x, y, z]) => [
+		x * Math.cos(a) + z * Math.sin(a),
+		y,
+		-x * Math.sin(a) + z * Math.cos(a)
+	];
+	var giraX = (a) => ([x, y, z]) => [
+		x,
+		y * Math.cos(a) + z * Math.sin(a),
+		-y * Math.sin(a) + z * Math.cos(a)
+	];
+	var dir = (a) => [
+		0,
+		Math.cos(a * G),
+		Math.sin(a * G)
+	];
+	var rampa = (t, a, b) => {
+		const x = Math.max(0, Math.min(1, (t - a) / (b - a)));
+		return x * x * (3 - 2 * x);
+	};
+	/** Miembro que nace del cuerpo sin costura: contorno y sombra crecen desde la raíz. */
+	function miembro(pts, rad, color, sombra, aparte) {
+		const c = circ(pts, rad), N = c.length - 1, v = (k, a, b) => aparte ? 1 : rampa(k / N, a, b);
+		return P(union(c.map(([x, y, r], k) => [
+			x,
+			y,
+			r - 3 + 8 * v(k, .12, .42)
+		])), TINTA_COLOR) + P(union(c.map(([x, y, r], k) => [
+			x,
+			y,
+			r - 3 * (1 - v(k, .1, .3))
+		])), sombra) + P(union(c.map(([x, y, r], k) => {
+			const q = v(k, .1, .45);
+			return [
+				x + r * .17 * q,
+				y - r * .1 * q,
+				r * (1 - .2 * q)
+			];
+		})), color);
+	}
+	var clara$1 = (c, q = .16, k = .82) => c.map(([x, y, r]) => [
+		x + r * q * .5,
+		y - r * q,
+		r * k
+	]);
+	/** Cabeza común: cráneo, hocico o pico, ojos sobre la superficie y orejas; se ordena por profundidad. */
+	function cabezaAnimal(F, C, centro, Rt, gesto = {}) {
+		const { ojo = 1, boca = 0, mira = 0 } = gesto, R = F.craneo, L = (p) => suma(centro, Rt(p)), z0 = centro[2], capas = [], pon = (z, s) => capas.push([z, s]);
+		const ave = F.tipo === "ave", h = F.hocico;
+		if (F.orejas === "caidas") [-1, 1].forEach((l) => {
+			const a = [
+				L([
+					l * R * .66,
+					-R * .66,
+					-4
+				]),
+				L([
+					l * R * 1.12,
+					-R * .3,
+					2
+				]),
+				L([
+					l * R * 1.16,
+					R * .5,
+					6
+				])
+			];
+			pon((a[1][2] + a[2][2]) / 2 - 4, tubo(eje(...a, .4), (t) => mz(9, 15, t), C.oreja, { sombra: C.peloOsc }));
+		});
+		if (F.orejas === "punta") [-1, 1].forEach((l) => {
+			const b = [
+				L([
+					l * R * .9,
+					-R * .36,
+					-R * .34
+				]),
+				L([
+					l * R * .74,
+					-R * 1.6,
+					0
+				]),
+				L([
+					l * R * .2,
+					-R * .86,
+					R * .3
+				])
+			].map((p) => proyecta(p).slice(0, 2)), c = b.reduce((s, p) => [s[0] + p[0] / 3, s[1] + p[1] / 3], [0, 0]), d = (k) => `M ${b.map((p) => `${n(c[0] + (p[0] - c[0]) * k)} ${n(c[1] + (p[1] - c[1]) * k)}`).join(" L ")} Z`;
+			pon(z0 - 60, P(d(1), C.pelo, trazo(TINTA_COLOR, 10)) + P(d(1), C.pelo, trazo(C.pelo, 1)) + (Rt([
+				0,
+				0,
+				1
+			])[2] > -.1 ? P(d(.55), C.oreja, trazo(C.oreja, 3)) : ""));
+		});
+		const cran = circ([L([
+			0,
+			0,
+			0
+		]), L([
+			0,
+			R * .12,
+			R * .12
+		])], () => R);
+		pon(z0, P(union(cran), C.peloOsc, trazo(TINTA_COLOR, 10)) + P(union(cran), C.peloOsc) + P(union(clara$1(cran, .12, .88)), C.pelo));
+		if (ave) {
+			const a = L([
+				0,
+				4,
+				R * .8
+			]), b = L([
+				0,
+				10,
+				R * 1.75
+			]), ab = L([
+				0,
+				12 + boca * 14,
+				R * 1.5
+			]);
+			pon(b[2], (boca > .05 ? tubo([L([
+				0,
+				12,
+				R * .8
+			]), ab], (t) => mz(7, 2.5, t), "#C97A1E") : "") + tubo([a, b], (t) => mz(11, 2, t), C.pico, { sombra: "#C97A1E" }));
+		} else {
+			const a = L([
+				0,
+				R * .36,
+				R * .55
+			]), b = L([
+				0,
+				R * .42,
+				R * (.82 + h * .62)
+			]), hz = [a, b], r = (t) => h < .6 ? R * .4 : mz(R * .55, R * .42, t), [nx, ny, ns] = proyecta(L([
+				0,
+				R * (.2 - h * .02),
+				R * (1.12 + h * .86)
+			])), frente = Rt([
+				0,
+				0,
+				1
+			])[2];
+			const [mx, my] = proyecta(L([
+				0,
+				R * .62,
+				R * (1.1 + h * .7)
+			])), lengua = boca > .05 && frente > -.4 ? tubo([L([
+				0,
+				R * .7,
+				R * (.95 + h * .6)
+			]), L([
+				0,
+				R * (.75 + boca * .5),
+				R * (1.05 + h * .6)
+			])], () => 8, "#F27C8A", { tinta: 3.5 }) : "";
+			pon(b[2] + 2, lengua + tubo(hz, r, C.claro, {
+				desde: .1,
+				sombra: C.sombraClara || "#DCC49E"
+			}) + (frente > -.2 ? P(`M ${n(nx)} ${n(ny)} L ${n(mx)} ${n(my - 4)} M ${n(mx - 13 * frente)} ${n(my - 1)} Q ${n(mx - 5)} ${n(my + 7)} ${n(mx)} ${n(my - 4)} Q ${n(mx + 5)} ${n(my + 7)} ${n(mx + 13 * frente)} ${n(my - 1)}`, "none", trazo(TINTA_COLOR, 4)) : "") + `<ellipse cx="${n(nx)}" cy="${n(ny)}" rx="${n(mz(6, 10, Math.abs(frente)) * ns * (h > .6 ? 1.1 : .8))}" ry="${n(7 * ns * (h > .6 ? 1.1 : .8))}" fill="${C.nariz || "#1B1420"}" stroke="${TINTA_COLOR}" stroke-width="3"/>`);
+			if (F.bigotes) [-1, 1].forEach((l) => {
+				const o = L([
+					l * R * .42,
+					R * .42,
+					R * .95
+				]);
+				if (o[2] > z0) pon(b[2] + 30, [
+					-6,
+					4,
+					14
+				].map((k) => {
+					const [x, y] = proyecta(o), [u, v] = proyecta(L([
+						l * R * 1.45,
+						R * .3 + k * 1.3,
+						R * .8
+					]));
+					return P(`M ${n(x)} ${n(y + k * .4)} L ${n(u)} ${n(v)}`, "none", trazo("#F7F5EF", 2.6));
+				}).join(""));
+			});
+		}
+		[-1, 1].forEach((l) => {
+			const az = (ave ? 52 : 36) * G * l, el = ave ? .16 : .3, nor = Rt([
+				Math.sin(az) * Math.cos(el),
+				-Math.sin(el),
+				Math.cos(az) * Math.cos(el)
+			]);
+			if (nor[2] < .12) return;
+			const ut = unit([
+				nor[2],
+				0,
+				-nor[0]
+			]), vt = [
+				nor[1] * ut[2],
+				nor[2] * ut[0] - nor[0] * ut[2],
+				-nor[1] * ut[0]
+			], disco = (r1, r2, du = 0, dv = 0) => {
+				return `M ${Array.from({ length: 24 }, (_, i) => {
+					const a = i / 12 * Math.PI;
+					return proyecta(suma(centro, unit(suma(suma(nor, ut, (du + Math.cos(a) * r1) / R), vt, (dv + Math.sin(a) * r2) / R)), R * 1.01));
+				}).map((p) => `${n(p[0])} ${n(p[1])}`).join(" L ")} Z`;
+			};
+			const e = F.ojos, ry = 11.5 * e * ojo;
+			pon(z0 + 1 + nor[2], ojo < .15 ? P(disco(10 * e, 1.5), TINTA_COLOR, trazo(TINTA_COLOR, 4)) : P(disco(11 * e, ry), C.iris || "#FFFDF6", trazo(TINTA_COLOR, 4)) + P(disco((F.bigotes ? 4 : 7) * e, ry * .7, mira * 3), TINTA_COLOR) + P(disco(2.7 * e, 2.7 * e, 2.5 * e + mira * 3, -3.6 * e), "#fff"));
+		});
+		return capas.sort((a, b) => a[0] - b[0]).map((c) => c[1]).join("");
+	}
+	function crearAnimal(datos) {
+		return datos.tipo === "ave" ? ave(datos) : cuadrupedo(datos);
+	}
+	function cuadrupedo(datos) {
+		const F = {
+			cuerpo: 1,
+			patas: 1,
+			grosor: 1,
+			cuello: 1,
+			hocico: 1,
+			cola: 1,
+			craneo: 42,
+			ojos: 1,
+			escala: 1,
+			orejas: "caidas",
+			...datos
+		}, C = {
+			sombraClara: null,
+			...datos.colores
+		}, W = F.grosor, L = 74 * F.cuerpo, A = 21 * W;
+		/** pose: { guinada, patas:[delIzq, delDer, trasIzq, trasDer] de {balanceo, dobla}, sentado 0..1, cola, cabeza:{gira,cabecea,ojo,boca,mira} } */
+		function dibuja(q = {}, { huesos = false } = {}) {
+			const Y = giraY((q.guinada || 0) * G), sen = q.sentado || 0, inc = giraX(-sen * 42 * G), tron = (p) => sen ? suma(inc(suma(p, [
+				0,
+				0,
+				L
+			])), [
+				0,
+				0,
+				-L
+			]) : p, hun = [
+				0,
+				sen * 62 * F.patas,
+				0
+			], c = q.cabeza || {};
+			const Q = (p) => Y(suma(tron(p), hun)), pelvis = Q([
+				0,
+				0,
+				-L
+			]), pecho = Q([
+				0,
+				0,
+				L
+			]), medio = Q([
+				0,
+				3,
+				0
+			]);
+			const patas = [
+				[-1, 1],
+				[1, 1],
+				[-1, -1],
+				[1, -1]
+			].map(([l, f], i) => {
+				const m = (q.patas || [])[i] || {}, b = m.balanceo || 0, d = m.dobla || 0, a0 = suma(tron([
+					l * A,
+					8,
+					f * L
+				]), hun);
+				const an = f > 0 ? [mz(-16, -4, sen) + b * .6, mz(10, 2, sen) + b - d * .9] : [
+					mz(22, 78, sen) + b * .8,
+					mz(-34, -52, sen) + b * .9 - d * .7,
+					mz(8, 62, sen) + b - d * .35
+				], lg = (f > 0 ? [62, 66] : [
+					52,
+					50,
+					34
+				]).map((v) => v * F.patas), pts = [a0];
+				an.forEach((g, k) => pts.push(suma(pts[k], dir(g), lg[k])));
+				return {
+					l,
+					f,
+					pts: pts.map(Y),
+					pata: Y(suma(pts.at(-1), [
+						0,
+						3,
+						15 * W
+					])),
+					z: Y([
+						l * A,
+						0,
+						0
+					])[2],
+					a: Y([
+						0,
+						0,
+						f * L
+					])[2]
+				};
+			});
+			const suelo = Math.max(...patas.flatMap((p) => [proyecta(p.pts.at(-1))[1], proyecta(p.pata)[1]])) + 13 * W;
+			const nuca = Q([
+				0,
+				-12,
+				L + 6
+			]), cab = suma(nuca, Y([
+				0,
+				-66 * F.cuello,
+				mz(34, 22, sen) * F.cuello
+			])), Rt = (p) => Y(giraY((c.gira || 0) * G)(giraX(-(c.cabecea || 0) * G)(p)));
+			const cola0 = Q([
+				0,
+				-20,
+				-L - 20
+			]), men = (q.cola || 0) * 26, cl = F.cola * 34, cola = [cola0];
+			[
+				[-28, .5],
+				[6, .9],
+				[34, 1]
+			].forEach(([g, k], i) => cola.push(suma(cola[i], Y([
+				Math.sin(men * k * G) * cl,
+				-Math.cos(g * G) * cl * (F.cola > 1.3 ? .9 : 1),
+				-Math.sin((g + 62) * G) * cl * .55
+			]))));
+			const dc = tubo(eje(cola[0], m3(cola[1], cola[2], .5), cola[3], .5), (t) => mz(11, F.cola > 1.3 ? 8 : 6, t) * W, C.pelo, { sombra: C.peloOsc });
+			const lejos = (p) => p.z < -A * .3 || p.a < -48, radP = (f) => f > 0 ? (t) => mz(22, 11.5, Math.min(1, t * 1.25)) * W : (t) => mz(30, 11, Math.min(1, t * 1.5)) * W;
+			const linea = (p) => p.pts.length === 3 ? eje(...p.pts) : [...eje(p.pts[0], p.pts[1], m3(p.pts[1], p.pts[2], .6)), ...eje(m3(p.pts[1], p.pts[2], .6), p.pts[2], p.pts[3]).slice(1)];
+			const zarpa = (p) => tubo([p.pts.at(-1), p.pata], () => 13 * W, C.claro, { sombra: C.sombraClara || "#DCC49E" });
+			const pinta = (p, ap) => {
+				const lej = p.z < -A * .3;
+				const m = miembro(linea(p), radP(p.f), lej ? C.peloOsc : C.pelo, C.peloOsc, ap);
+				return p.pata[2] > p.pts.at(-1)[2] ? m + zarpa(p) : zarpa(p) + m;
+			};
+			const tr = circ([
+				pelvis,
+				m3(pelvis, medio, .5),
+				medio,
+				m3(medio, pecho, .5),
+				pecho
+			], (t) => (t < .5 ? mz(37, 35, t * 2) : mz(35, 43, t * 2 - 1)) * W), cu = circ([
+				suma(pecho, [
+					0,
+					-6,
+					0
+				]),
+				nuca,
+				m3(nuca, cab, cab[2] < pecho[2] - 20 ? .3 : .6)
+			], (t) => mz(36, 25, t) * W), cerca = patas.filter((p) => !lejos(p)).sort((x, y) => x.pts[0][2] - y.pts[0][2]);
+			const formas = union(tr) + union(cu), raices = cerca.map((p) => union(circ(linea(p), radP(p.f)))).join("");
+			let det = "";
+			if (F.rayas) det = [
+				-.6,
+				-.2,
+				.2,
+				.6
+			].map((k) => {
+				const v = [
+					-50,
+					0,
+					50
+				].map((az) => Q([
+					Math.sin(az * G) * 35 * W,
+					2 - Math.cos(az * G) * 36 * W,
+					k * L
+				])).map((p) => proyecta(p).slice(0, 2).map(n).join(" "));
+				return P(`M ${v[0]} Q ${v[1]} ${v[2]}`, "none", `${trazo(C.peloOsc, 7)}`);
+			}).join("");
+			const pz = Y([
+				0,
+				0,
+				1
+			])[2], pech = pz > .15 ? P(union(circ([suma(pecho, Y([
+				0,
+				12,
+				22
+			])), suma(nuca, Y([
+				0,
+				10,
+				14
+			]))], () => 20 * pz * W)), C.claro) : "";
+			const co = m3(nuca, cab, .2), collar = C.collar ? banda(suma(co, unit(resta(cab, nuca)), -5), suma(co, unit(resta(cab, nuca)), 5), 31 * W, C.collar) : "";
+			const cb = cabezaAnimal(F, C, cab, Rt, c), atrasC = cab[2] < pecho[2] - 20, colaAtras = cola[1][2] < pelvis[2];
+			let s = (colaAtras ? dc : "") + (atrasC ? collar + cb : "") + patas.filter(lejos).sort((x, y) => x.pts[0][2] - y.pts[0][2]).map((p) => pinta(p, true)).join("") + P(formas, TINTA_COLOR, trazo(TINTA_COLOR, 10)) + P(raices, TINTA_COLOR, trazo(TINTA_COLOR, 10)) + P(formas, C.peloOsc) + P(union(clara$1(tr)) + union(clara$1(cu, .1, .9)), C.pelo) + det + pech + cerca.map((p) => pinta(p, false)).join("") + (atrasC ? "" : collar + cb) + (colaAtras ? "" : dc);
+			if (huesos) s = `<g opacity=".38">${s}</g>` + [
+				[
+					pelvis,
+					medio,
+					pecho,
+					nuca,
+					cab
+				],
+				cola,
+				...patas.map((p) => [...p.pts, p.pata])
+			].map((v, i) => P("M " + v.map((p) => proyecta(p).slice(0, 2).map(n).join(" ")).join(" L "), "none", trazo(i < 2 ? "#fff" : i % 2 ? "#38E1FF" : "#FF5CA8", 7))).join("");
+			return `<g transform="scale(${F.escala}) translate(0 ${n(-suelo)})">${s}</g>`;
+		}
+		return {
+			dibuja,
+			ficha: F
+		};
+	}
+	/** Trote: patas en diagonal; correr = más amplitud. */
+	function trotar(fase, { guinada = 90, brio = 1 } = {}) {
+		const w = fase * 2 * Math.PI, p = (d) => ({
+			balanceo: 22 * brio * Math.sin(w + d),
+			dobla: 46 * brio * Math.max(0, Math.cos(w + d))
+		});
+		return {
+			guinada,
+			patas: [
+				p(0),
+				p(Math.PI),
+				p(Math.PI),
+				p(0)
+			],
+			cola: Math.sin(w * 2) * .6,
+			cabeza: { cabecea: 4 * Math.sin(w * 2) }
+		};
+	}
+	function ave(datos) {
+		const F = {
+			craneo: 27,
+			ojos: .8,
+			hocico: 1,
+			grosor: 1,
+			escala: 1,
+			patas: 1,
+			...datos
+		}, C = datos.colores;
+		/** pose: { guinada, vuelo 0..1, aleteo −1..1, picotea 0..1, cabeza } */
+		function dibuja(q = {}) {
+			const v = q.vuelo || 0, Y = giraY((q.guinada || 0) * G), I = giraX((mz(-6, 34, v) + (q.picotea || 0) * 48) * G), Q = (p) => Y(I(p)), c = q.cabeza || {};
+			const cuerpo = circ([
+				Q([
+					0,
+					6,
+					-34
+				]),
+				Q([
+					0,
+					6,
+					-8
+				]),
+				Q([
+					0,
+					-12,
+					14
+				])
+			], (t) => t < .5 ? mz(20, 38, t * 2) : mz(38, 33, t * 2 - 1)), cab = Q([
+				0,
+				-48,
+				26
+			]), Rt = (p) => Y(giraY((c.gira || 0) * G)(giraX(((c.cabecea || 0) + (q.picotea || 0) * 50) * G)(p)));
+			const cola = [
+				-1,
+				0,
+				1
+			].map((k) => tubo([Q([
+				k * 5,
+				8,
+				-46
+			]), Q([
+				k * 16,
+				14,
+				-104
+			])], (t) => mz(9, 8, t), k ? C.ala : C.peloOsc, { tinta: 4 })).join("");
+			const pies = [-1, 1].map((l) => {
+				const a = Q([
+					l * 13,
+					34,
+					2
+				]), r = suma(a, Y([
+					0,
+					mz(20, 6, v),
+					mz(-7, -20, v)
+				])), p = suma(r, Y([
+					0,
+					mz(24, 4, v),
+					mz(9, -24, v)
+				])), ln = (u, w2, g, col) => {
+					const [x, y] = proyecta(u), [m, o] = proyecta(w2);
+					return P(`M ${n(x)} ${n(y)} L ${n(m)} ${n(o)}`, "none", trazo(col, g));
+				}, ps = [
+					[a, r],
+					[r, p],
+					...[
+						-12,
+						0,
+						12
+					].map((k) => [p, suma(p, Y([
+						k,
+						2,
+						17
+					]))]),
+					[p, suma(p, Y([
+						0,
+						2,
+						-11
+					]))]
+				];
+				return {
+					y: proyecta(p)[1] + 5,
+					s: ps.map((x) => ln(...x, 12, TINTA_COLOR)).join("") + ps.map((x) => ln(...x, 5.5, C.pico)).join("")
+				};
+			});
+			const ala = (l) => {
+				const h = Q([
+					l * 31,
+					-14,
+					10
+				]);
+				if (v < .5) return {
+					z: h[2],
+					s: tubo([
+						h,
+						Q([
+							l * 39,
+							4,
+							-16
+						]),
+						Q([
+							l * 30,
+							14,
+							-58
+						])
+					], (t) => mz(20, 6, t * t), C.ala, { sombra: C.peloOsc }) + [.35, .6].map((k) => {
+						const [x, y] = proyecta(m3(h, Q([
+							l * 36,
+							16,
+							-56
+						]), k));
+						return P(`M ${n(x - 6)} ${n(y + 2)} q 6 8 13 1`, "none", trazo(C.peloOsc, 4));
+					}).join("")
+				};
+				const f = (q.aleteo || 0) * 52, g2 = f - Math.cos(Math.asin(Math.max(-1, Math.min(1, q.aleteo || 0)))) * 18, e = suma(h, Q([
+					l * Math.cos(f * G) * 50,
+					-Math.sin(f * G) * 50,
+					-6
+				])), p = suma(e, Q([
+					l * Math.cos(g2 * G) * 58,
+					-Math.sin(g2 * G) * 58,
+					-20
+				])), pl = [];
+				for (let k = 0; k < 7; k += 1) {
+					const t = k / 6, b = t < .5 ? m3(h, e, t * 2) : m3(e, p, t * 2 - 1);
+					pl.push(tubo([b, suma(b, Q([
+						l * (6 + 26 * t),
+						10 + 6 * (1 - t),
+						-mz(46, 40, t)
+					]))], () => mz(11, 8, t), k % 2 ? C.ala : C.peloOsc, { tinta: 4 }));
+				}
+				return {
+					z: (h[2] + p[2]) / 2,
+					s: pl.join("") + tubo(eje(h, e, p, .3), (t) => mz(15, 7, t), C.ala, { sombra: C.peloOsc })
+				};
+			};
+			const alas = [-1, 1].map(ala).sort((a, b) => a.z - b.z), fz = Y([
+				0,
+				0,
+				1
+			])[2], panza = P(union(circ([Q([
+				0,
+				14,
+				6
+			]), Q([
+				0,
+				-14,
+				22
+			])], () => 27).map(([x, y, r]) => [
+				x,
+				y,
+				r * Math.max(.45, Math.abs(fz))
+			])), fz > -.1 ? C.claro : "none");
+			const cu = union(cuerpo) + union(circ([Q([
+				0,
+				-14,
+				16
+			]), cab], (t) => mz(29, 24, t))), cb = cabezaAnimal(F, C, cab, Rt, c), atras = alas.filter((a) => a.z < -4 || v > .5 && fz > .5), del = alas.filter((a) => !atras.includes(a));
+			const s = (fz > -.3 ? cola : "") + atras.map((a) => a.s).join("") + pies.map((p) => p.s).join("") + (fz < -.3 ? cb : "") + P(cu, TINTA_COLOR, trazo(TINTA_COLOR, 10)) + P(cu, C.peloOsc) + P(union(clara$1(cuerpo)), C.pelo) + panza + (fz < -.3 ? cola : cb) + del.map((a) => a.s).join("");
+			return `<g transform="scale(${F.escala}) translate(0 ${n(v > .5 ? 0 : -Math.max(pies[0].y, pies[1].y))})">${s}</g>`;
+		}
+		return {
+			dibuja,
+			ficha: F
+		};
+	}
+	/** Vuelo: aleteo con el cuerpo subiendo al bajar las alas. */
+	var volar = (fase, { guinada = 60 } = {}) => ({
+		guinada,
+		vuelo: 1,
+		aleteo: Math.sin(fase * 2 * Math.PI),
+		sube: -Math.cos(fase * 2 * Math.PI) * 9
+	});
+	// proyectos/_pruebas/personajes_base/fichas.js
+	var canas = {
+		pelo: "#D9DCE6",
+		peloLuz: "#FFFFFF",
+		ceja: "#A9AEC0"
+	};
+	var morena = {
+		piel: "#C98A5E",
+		pielOsc: "#97603C",
+		pielMed: "#BD7E53",
+		pielLuz: "#D99C70"
+	};
+	var clara = {
+		piel: "#F3C3A2",
+		pielOsc: "#CC8F6C",
+		pielMed: "#E9B593",
+		pielLuz: "#FAD5BC"
+	};
+	var FICHAS = {
+		hombre: {
+			tipo: "persona",
+			lentes: true
+		},
+		mujer: {
+			tipo: "persona",
+			hombros: .82,
+			cintura: .94,
+			grosor: .86,
+			mano: .9,
+			piernas: 1.02,
+			peinado: "largo",
+			pestanas: true,
+			prenda: "chaqueta",
+			nariz: .7,
+			colores: {
+				...morena,
+				pelo: "#3A1F1A",
+				peloLuz: "#7A4636",
+				ropa: "#F2607D",
+				ropaOsc: "#B83A58",
+				puno: "#D94C6A",
+				pantalon: "#2F3440",
+				pantalonOsc: "#1D2029"
+			}
+		},
+		encapuchado: {
+			tipo: "persona",
+			hombros: 1.06,
+			grosor: 1.06,
+			encorva: 6,
+			peinado: "capucha",
+			prenda: "camiseta",
+			contraluz: "#8FD3FF",
+			colores: {
+				piel: "#34375A",
+				pielOsc: "#1C1E36",
+				pielMed: "#303353",
+				pielLuz: "#3F4369",
+				ojo: "#FFD564",
+				iris: "#14142A",
+				ceja: "#0A0B16",
+				labio: "#12132A",
+				ropa: "#3B4060",
+				ropaOsc: "#23273F",
+				puno: "#2E3352",
+				pantalon: "#20243A",
+				pantalonOsc: "#14172A",
+				zapato: "#4B5170",
+				zapatoOsc: "#2E3352",
+				suela: "#14172A"
+			}
+		},
+		nino: {
+			tipo: "persona",
+			redondez: .7,
+			cabeza: .8,
+			tronco: .66,
+			piernas: .56,
+			brazos: .62,
+			hombros: .7,
+			cintura: .78,
+			grosor: .72,
+			mano: .72,
+			ojos: 1.16,
+			nariz: .45,
+			mejillas: "#FF8F7A",
+			prenda: "camiseta",
+			colores: {
+				...clara,
+				pelo: "#8A4B22",
+				peloLuz: "#C07A44",
+				ropa: "#3FD08A",
+				ropaOsc: "#1F9A60",
+				puno: "#2FB576",
+				pantalon: "#5566C8",
+				pantalonOsc: "#3A4796"
+			}
+		},
+		nina: {
+			tipo: "persona",
+			redondez: .7,
+			cabeza: .8,
+			tronco: .64,
+			piernas: .56,
+			brazos: .62,
+			hombros: .64,
+			cintura: .74,
+			grosor: .68,
+			mano: .7,
+			ojos: 1.18,
+			nariz: .4,
+			mejillas: "#FF8F7A",
+			pestanas: true,
+			peinado: "coletas",
+			prenda: "vestido",
+			colores: {
+				...morena,
+				pelo: "#1F1512",
+				peloLuz: "#5A3B30",
+				ropa: "#A99BF5",
+				ropaOsc: "#6F5FD0",
+				puno: "#8C7CE6",
+				pantalon: "#C98A5E",
+				pantalonOsc: "#97603C"
+			}
+		},
+		bebe: {
+			tipo: "persona",
+			redondez: 1,
+			cabeza: .74,
+			tronco: .46,
+			piernas: .27,
+			brazos: .36,
+			hombros: .6,
+			cintura: .82,
+			barriga: .5,
+			grosor: .66,
+			mano: .54,
+			ojos: 1.22,
+			nariz: .25,
+			mejillas: "#FF9C8C",
+			peinado: "pelusa",
+			prenda: "enterizo",
+			colores: {
+				...clara,
+				pelo: "#B9783E",
+				ceja: "#C98F5C",
+				ropa: "#8FD3FF",
+				ropaOsc: "#4F9BD0",
+				puno: "#6BB9EC",
+				pantalon: "#8FD3FF",
+				pantalonOsc: "#4F9BD0",
+				zapato: "#8FD3FF",
+				zapatoOsc: "#4F9BD0",
+				suela: "#6BB9EC"
+			}
+		},
+		abuelo: {
+			tipo: "persona",
+			tronco: .92,
+			piernas: .84,
+			brazos: .94,
+			hombros: .92,
+			cintura: 1.04,
+			barriga: .7,
+			grosor: .94,
+			nariz: 1.35,
+			encorva: 13,
+			lentes: true,
+			peinado: "calvo",
+			bigote: true,
+			arrugas: true,
+			accesorio: "baston",
+			colores: {
+				...clara,
+				...canas,
+				ropa: "#5E8C6A",
+				ropaOsc: "#3D6148",
+				puno: "#4C7657",
+				pantalon: "#7A6A58",
+				pantalonOsc: "#54483B",
+				zapato: "#5A3A28",
+				zapatoOsc: "#3B2519",
+				suela: "#2A1A12"
+			}
+		},
+		abuela: {
+			tipo: "persona",
+			tronco: .86,
+			piernas: .76,
+			brazos: .86,
+			hombros: .8,
+			cintura: 1,
+			barriga: .5,
+			grosor: .86,
+			mano: .88,
+			nariz: 1,
+			encorva: 9,
+			lentes: true,
+			peinado: "rizado",
+			arrugas: true,
+			pestanas: true,
+			prenda: "vestido",
+			mejillas: "#F29A8A",
+			colores: {
+				...morena,
+				...canas,
+				ropa: "#3446E8",
+				ropaOsc: "#1E2A9C",
+				puno: "#2A39C4",
+				pantalon: "#C98A5E",
+				pantalonOsc: "#97603C",
+				zapato: "#7A2F3C",
+				zapatoOsc: "#521D27",
+				suela: "#3A141B"
+			}
+		},
+		perro: {
+			tipo: "cuadrupedo",
+			orejas: "caidas",
+			hocico: 1,
+			cola: 1,
+			colores: {
+				pelo: "#D9954E",
+				peloOsc: "#A5662B",
+				claro: "#FBE6C6",
+				oreja: "#8A4F22",
+				collar: "#F2552C"
+			}
+		},
+		gato: {
+			tipo: "cuadrupedo",
+			escala: .72,
+			cuerpo: .8,
+			cuello: .62,
+			orejas: "punta",
+			hocico: .3,
+			cola: 1.7,
+			bigotes: true,
+			rayas: true,
+			colores: {
+				pelo: "#8C93A8",
+				peloOsc: "#5D6479",
+				claro: "#F1F2F8",
+				oreja: "#F0A6A6",
+				nariz: "#E8838A",
+				collar: "#3FD08A",
+				iris: "#D8F23A"
+			}
+		},
+		pajaro: {
+			tipo: "ave",
+			escala: .62,
+			colores: {
+				pelo: "#3F8CF0",
+				peloOsc: "#2660B4",
+				claro: "#FFE2A8",
+				ala: "#2B6FD0",
+				pico: "#F5A93B"
+			}
+		}
+	};
+	// proyectos/_pruebas/personajes_base/indice.js
+	function crear(ficha) {
+		const pide = typeof ficha === "string" ? { base: ficha } : ficha, base = FICHAS[pide.base];
+		if (!base) throw new Error(`Ficha base desconocida: ${pide.base}. Disponibles: ${Object.keys(FICHAS).join(", ")}`);
+		const f = {
+			...base,
+			...pide,
+			colores: {
+				...base.colores || {},
+				...pide.colores || {}
+			}
+		};
+		return f.tipo === "persona" ? crearPersona(f) : crearAnimal(f);
+	}
+	// ../../../../tmp/claude-1000/s/095588568875/scratchpad/mov.js
+	var q = (i) => document.getElementById(i);
+	var s = (x) => x * x * (3 - 2 * x);
+	var on = (t, a, b) => s(Math.max(0, Math.min(1, (t - a) / (b - a))));
+	var cab = [-1, 1].map((l) => ({
+		meta: [
+			l * 92,
+			-362,
+			-6
+		],
+		polo: [
+			l,
+			.15,
+			.35
+		],
+		mano: {
+			dir: [
+				-l * .5,
+				-.8,
+				.3
+			],
+			pulgar: [
+				0,
+				-.2,
+				-1
+			],
+			cierre: .3,
+			abre: .8
+		}
+	}));
+	var baja = [-1, 1].map((l) => ({
+		meta: [
+			l * 82,
+			-36,
+			22
+		],
+		polo: [
+			l * .7,
+			.5,
+			-.8
+		],
+		mano: {
+			dir: [
+				l * .05,
+				1,
+				.1
+			],
+			pulgar: [
+				-l * .25,
+				-.2,
+				1
+			],
+			cierre: .4,
+			abre: .2
+		}
+	}));
+	var pecho = [-1, 1].map((l) => ({
+		meta: [
+			l * 112,
+			-190,
+			84
+		],
+		polo: [
+			l * .9,
+			.5,
+			-.1
+		],
+		mano: {
+			dir: [
+				l * .1,
+				-.6,
+				.7
+			],
+			pulgar: [
+				-l * .6,
+				-.4,
+				-.5
+			],
+			cierre: .15,
+			abre: 1
+		}
+	}));
+	var mano = (p) => [0, 1].map((i) => p < .5 ? mezclar(baja[i], pecho[i], s(p * 2)) : mezclar(pecho[i], cab[i], s(p * 2 - 1)));
+	var t0 = null;
+	var fijo = null;
+	var elenco = {};
+	Object.keys(FICHAS).forEach((k) => {
+		elenco[k] = crear(k);
+		q("quien").add(new Option({
+			nino: "niño",
+			nina: "niña",
+			bebe: "bebé",
+			pajaro: "pájaro"
+		}[k] || k, k));
+	});
+	function pinta(t) {
+		const quien = q("quien").value, tipo = FICHAS[quien].tipo;
+		const m = q("modo").value, g = +q("giro").value;
+		let pose;
+		if (m === "caminar") pose = caminar(t / 1.1 % 1, { guinada: g });
+		else if (m === "enojo") pose = {
+			...caminar(t / .95 % 1, {
+				guinada: g,
+				enojo: 1
+			}),
+			cabeza: {
+				ceja: -1,
+				ojo: .62,
+				boca: "dientes"
+			}
+		};
+		else if (m === "panico") {
+			const u = t % 4, p = on(u, .5, 1.4) * (1 - on(u, 3.1, 3.8));
+			pose = {
+				guinada: g,
+				incl: 6 * p,
+				brazos: mano(p),
+				piernas: [{
+					flex: 2 + 18 * p,
+					dobla: 4 + 30 * p,
+					abd: 4 + 4 * p
+				}, {
+					flex: 2 + 6 * p,
+					dobla: 4 + 20 * p,
+					abd: 4 + 5 * p
+				}],
+				cabeza: {
+					ojo: 1 + .3 * p,
+					ceja: p,
+					boca: p > .5 ? "dientes" : "seria",
+					sudor: p > .6 ? .4 : 0
+				}
+			};
+		} else pose = { guinada: t * 60 % 360 };
+		if (tipo !== "persona") pose = m === "girar" ? {
+			guinada: t * 60 % 360,
+			cola: Math.sin(t * 6) * .6
+		} : m === "panico" ? {
+			guinada: g,
+			sentado: 1,
+			cola: Math.sin(t * 7),
+			picotea: Math.max(0, Math.sin(t * 5)),
+			cabeza: { boca: .8 }
+		} : tipo === "ave" ? volar(t * 2.2 % 1, { guinada: g }) : trotar(t / (m === "enojo" ? .5 : .8) % 1, {
+			guinada: g,
+			brio: m === "enojo" ? 1.3 : 1
+		});
+		else if (quien === "bebe" && (m === "caminar" || m === "enojo")) pose = gatear(t / 1.2 % 1, { guinada: g });
+		if (m === "panico" && tipo === "persona") {
+			const h = elenco[quien].huesos;
+			pose.brazos = pose.brazos.map((b, i) => ({
+				...b,
+				meta: [
+					b.meta[0] * h.hombroX / 62 + (i ? 1 : -1) * 6 * (1 - h.hombroX / 62),
+					b.meta[1] < -218 ? h.hombroY + (b.meta[1] + 218) * h.brazo / 98 : b.meta[1] * h.hombroY / -218,
+					b.meta[2] * h.brazo / 98
+				]
+			}));
+		}
+		pose.cabeza = {
+			...pose.cabeza || {},
+			gira: +q("cg").value,
+			cabecea: +q("cc").value + ((pose.cabeza || {}).cabecea || 0)
+		};
+		const persona = elenco[quien].dibuja;
+		q("v").innerHTML = `<defs><linearGradient id="gCara" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#4FA8F5" stop-opacity=".42"/><stop offset=".55" stop-color="#4FA8F5" stop-opacity="0"/></linearGradient></defs><ellipse cx="0" cy="-2" rx="110" ry="13" fill="#161B38"/><g transform="translate(0 ${pose.vuelo ? -190 - pose.sube : 0})">${persona(pose, { huesos: q("hue").checked })}</g>`;
+	}
+	window.pintaEn = (t) => {
+		fijo = t;
+		pinta(t);
+	};
+	var bucle = (ms) => {
+		t0 ??= ms;
+		if (fijo === null) pinta((ms - t0) / 1e3 * +q("vel").value);
+		requestAnimationFrame(bucle);
+	};
+	requestAnimationFrame(bucle);
+})();
+</script></html>

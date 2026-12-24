@@ -1,0 +1,22 @@
+{
+  "recomendada": "hijo",
+  "propuestas": [
+    {
+      "id": "hijo",
+      "nombre": "El hijo en 3D",
+      "estilo": "estudio_3d",
+      "combinacion": "3d_con_rotulos_2d",
+      "por_que": "Lo cuenta la cara de tu hijo: llega confiado con tu tarjeta, tú te borras de la foto de la cartera y se queda con la mano vacía",
+      "costo": "alto: cada escena se programa, aunque el hijo, la cartera y el cajero se reutilizan",
+      "riesgo": "caras y manos; los trámites y papeles necesitan rótulos grandes encima"
+    },
+    {
+      "id": "objetos",
+      "nombre": "La cuenta en 2D",
+      "estilo": "laboratorio_2d",
+      "por_que": "Lo cuenta el cajero: tus ahorros están en la pantalla, pasan tu tarjeta y tú, y al final dice «No disponible»",
+      "costo": "bajo: se describe por palabras, sin programar, y pasa más revisiones automáticas",
+      "riesgo": "las personas son bustos que casi no actúan, y se parece a tu video reciente del cajero"
+    }
+  ]
+}

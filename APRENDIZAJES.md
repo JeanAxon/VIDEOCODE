@@ -11,7 +11,7 @@
 - Cadencia: hubo hasta 4 publicaciones el mismo día (9 día(s) con lote). Límite operativo: 1 Reel/día; espacia las publicaciones para medir retención y comentarios sin canibalizarse.
 - 3 proyecto(s) acumulan más de 2 rondas de corrección (el mayor: `trampa_cuenta_conjunta`, 9 rondas, 1,326,371 tokens). Define "hecho" y valida con QA antes de la primera ronda.
 - 100% del gasto registrado es estimado. Importa el uso real con `npm run tokens:runs` antes de optimizar.
-- QA: la regla `palabras_por_frase` (Palabras por frase) falla o alerta en 17 proyecto(s). Revisa `salida/<id>/qa_resultados.json` antes del render.
+- QA: la regla `palabras_por_frase` (Palabras por frase) falla o alerta en 22 proyecto(s). Revisa `salida/<id>/qa_resultados.json` antes del render.
 - 8 proyecto(s) se rehicieron sin rondas de corrección (el mayor: `celular_robado_banco`, 344,119 tokens). Usa `npm run contexto` + `npm run render:rapido` en lugar de reescribir.
 
 ## Datos reales acumulados
@@ -24,17 +24,17 @@
 | Tokens leídos de caché (no sumados) | 0 |
 | Gasto por proyecto (17 con registro) | 5,918,371 |
 | Medición exacta vs estimada | 0 exactos · 5,918,371 estimados |
-| Proyectos con informe QA | 17 |
+| Proyectos con informe QA | 22 |
 
 **Reglas QA que más fallan:**
 
-- `palabras_por_frase` — Palabras por frase · calificada en 17 proyecto(s)
-- `conectores_giro` — Conectores de giro (%) · calificada en 17 proyecto(s)
-- `formula_modo_visual` — Fórmula: Modo visual (pastel/verde vs oscuro) · calificada en 17 proyecto(s)
-- `formula_curva_sfx_crescendo` — Fórmula: Curva de SFX decreciente · calificada en 17 proyecto(s)
-- `formula_cantidad_frases` — Fórmula: Cantidad de frases · calificada en 17 proyecto(s)
+- `palabras_por_frase` — Palabras por frase · calificada en 22 proyecto(s)
+- `conectores_giro` — Conectores de giro (%) · calificada en 22 proyecto(s)
+- `formula_modo_visual` — Fórmula: Modo visual (pastel/verde vs oscuro) · calificada en 22 proyecto(s)
+- `formula_curva_sfx_crescendo` — Fórmula: Curva de SFX decreciente · calificada en 22 proyecto(s)
+- `formula_cantidad_frases` — Fórmula: Cantidad de frases · calificada en 22 proyecto(s)
 
-**Rendimiento real (Facebook):** 38 video(s), retención media 18.3 % · 34 mapeado(s) a proyecto (4 sin mapa).
+**Rendimiento real (Facebook):** 38 video(s), retención media 18.3 % · 35 mapeado(s) a proyecto (3 sin mapa).
 
 | Video | Proyecto | Vistas | Retención |
 |---|---|---:|---:|
@@ -49,6 +49,10 @@
 ## Bitácora automática (últimas sesiones)
 
 <!-- bitacora:inicio -->
+- 2026-12-24 · ⚠ FORZADO `mezcla:pro --publicar` en `cajero_billete_falso` saltó 1 compuerta(s): Estética 24.6/100 por debajo del umbral 43.1 (calibrado con referencias buenas vs videos propios). Peores beats: beat_11
+- 2026-12-24 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (22)<!-- firma:aeb4a4b99840 -->
+- 2026-12-23 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (20)<!-- firma:404ab0ed9219 -->
+- 2026-12-23 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (18)<!-- firma:9675fb53a476 -->
 - 2026-12-21 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (17)<!-- firma:8c4d92f41b2c -->
 - 2026-12-21 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (16)<!-- firma:8aae8a73f890 -->
 - 2026-12-21 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (16)<!-- firma:9bfe424f2e07 -->
@@ -66,9 +70,6 @@
 - 2026-12-20 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (10)<!-- firma:4d335215d0d0 -->
 - 2026-12-20 · ⚠ FORZADO `render:rapido` en `celular_cuando_falleces` saltó 3 compuerta(s): QA completo NO está en verde (estado_general="fallo", fallos=2, alertas=0). Corrige y vuelve a correr: npm run qa -- --p | QA completo: la regla crítica "saturacion_visual" está en fallo (Saturación visual (0–1) fuera de rango (0.1492; objetiv | QA completo: la regla crítica "contraste_visual" está en fallo (Contraste visual (0–1) fuera de rango (0.3173; objetivo 
 - 2026-12-20 · ⚠ FORZADO `mezcla:pro --publicar` en `celular_cuando_falleces` saltó 3 compuerta(s): QA completo NO está en verde (estado_general="fallo", fallos=2, alertas=0). Corrige y vuelve a correr: npm run qa -- --p | QA completo: la regla crítica "saturacion_visual" está en fallo (Saturación visual (0–1) fuera de rango (0.1492; objetiv | QA completo: la regla crítica "contraste_visual" está en fallo (Contraste visual (0–1) fuera de rango (0.3173; objetivo 
-- 2026-12-20 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (9)<!-- firma:551b4ab13c64 -->
-- 2026-12-20 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (9)<!-- firma:f4b71a426237 -->
-- 2026-12-20 · ⚠ FORZADO `render:rapido` en `celular_cuando_falleces` saltó 3 compuerta(s): QA completo NO está en verde (estado_general="fallo", fallos=2, alertas=0). Corrige y vuelve a correr: npm run qa -- --p | QA completo: la regla crítica "saturacion_visual" está en fallo (Saturación visual (0–1) fuera de rango (0.1491; objetiv | QA completo: la regla crítica "contraste_visual" está en fallo (Contraste visual (0–1) fuera de rango (0.3145; objetivo
 <!-- bitacora:fin -->
 
 <!-- manual:inicio -->

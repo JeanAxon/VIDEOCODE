@@ -1,0 +1,12 @@
+{
+  "referencia": null,
+  "piezas": [
+    { "id": "cajero", "acepta": ["cajero", "cajero automático"], "beat": "beat_01", "seg": 0.9, "recorte": [0.35, 0.15, 0.65, 0.6] },
+    { "id": "papa", "acepta": ["hombre mayor", "anciano", "señor", "abuelo"], "beat": "beat_06", "seg": 5.2, "recorte": [0, 0.05, 1, 0.65] },
+    { "id": "gaveta", "acepta": ["cajón", "gaveta", "archivador", "archivero"], "beat": "beat_04", "seg": 3.1, "recorte": [0, 0.1, 1, 0.65] },
+    { "id": "timbre", "acepta": ["timbre", "campanilla", "campana"], "beat": "beat_02", "seg": 6.6, "recorte": [0.55, 0.15, 0.45, 0.35] },
+    { "id": "pluma", "acepta": ["pluma", "bolígrafo", "lapicero", "mano que escribe", "mano escribiendo"], "beat": "beat_16", "seg": 1.3, "recorte": [0, 0.12, 1, 0.65] },
+    { "id": "lata", "acepta": ["lata", "bote", "lata de galletas"], "beat": "beat_14", "seg": 7.2, "recorte": [0, 0.1, 1, 0.65] },
+    { "id": "copiadora", "acepta": ["copiadora", "fotocopiadora", "escáner", "impresora"], "beat": "beat_13", "seg": 4.9, "recorte": [0, 0.05, 1, 0.75] }
+  ]
+}

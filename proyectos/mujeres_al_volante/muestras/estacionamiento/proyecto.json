@@ -1,0 +1,13 @@
+{
+  "id": "mujeres_al_volante/muestras/estacionamiento",
+  "titulo": "Muestra: Pareja en 3D de noche",
+  "fps": 30,
+  "ancho": 720,
+  "alto": 1280,
+  "beats": [
+    {
+      "id": "beat_01",
+      "duracion": 6.61
+    }
+  ]
+}

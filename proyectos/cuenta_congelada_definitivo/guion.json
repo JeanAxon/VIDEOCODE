@@ -1,0 +1,494 @@
+{
+  "perfil": "stupy_doo",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "A TU HIJO NO LE DA NADA",
+      "texto": "Tu hijo está en el cajero con tu tarjeta y tu clave. Tú ya no estás y la pantalla no le entrega nada.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.4,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/papel_01",
+          "enSeg": 0.15,
+          "volumenDb": -12,
+          "clase": "ui"
+        },
+        {
+          "nombre": "tecla_maquina",
+          "enSeg": 2.72,
+          "volumenDb": -11,
+          "clase": "ui"
+        },
+        {
+          "nombre": "rasgado_ticket",
+          "enSeg": 3.45,
+          "volumenDb": -15,
+          "clase": "ui"
+        },
+        {
+          "nombre": "alerta_ping",
+          "enSeg": 4.45,
+          "volumenDb": -11,
+          "clase": "ui"
+        }
+      ],
+      "semilla": 2027
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "QUIÉN LE AVISA AL BANCO",
+      "texto": "Casi nadie sabe quién le da la noticia al banco. Suele ser tu familia con el acta y a veces un aviso oficial.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.45,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_aire_02",
+          "enSeg": 0.12,
+          "volumenDb": -11,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "banco_cc0/papel_01",
+          "enSeg": 4.5,
+          "volumenDb": -11,
+          "clase": "ui"
+        },
+        {
+          "nombre": "banco_cc0/brillo_cristal_01",
+          "enSeg": 4.95,
+          "volumenDb": -10,
+          "clase": "ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "CUÁNDO SE BLOQUEA",
+      "texto": "Por eso el bloqueo no siempre llega el mismo día. Pero cuando el banco se entera ya no sirven tu tarjeta ni tu clave.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.45,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/pagina_pasar_01",
+          "enSeg": 1.05,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "banco_cc0/interruptor_01",
+          "enSeg": 5.6,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "banco_cc0/ui_cerrar_01",
+          "enSeg": 6.45,
+          "volumenDb": -11,
+          "clase": "ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "SIGUE SIENDO TUYO",
+      "texto": "El banco no se queda con ese dinero. Lo guarda hasta saber a quién se lo tiene que entregar.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.45,
+      "sfx": [
+        {
+          "nombre": "barrido_papel",
+          "enSeg": 0.58,
+          "volumenDb": -13,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enSeg": 2.95,
+          "volumenDb": -10,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "puerta_metal_abrir",
+          "enSeg": 3.25,
+          "volumenDb": -13,
+          "clase": "ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "SE LLAMA BENEFICIARIO",
+      "texto": "Para eso existe un renglón que quizá dejaste vacío. Se llama beneficiario y es la persona que cobra si tú faltas.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.45,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_aire_01",
+          "enSeg": 0.05,
+          "volumenDb": -13,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "banco_cc0/brillo_cristal_01",
+          "enSeg": 3.45,
+          "volumenDb": -13,
+          "clase": "ui"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enSeg": 4.86,
+          "volumenDb": -11,
+          "clase": "movimiento"
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "BÚSCALO HOY",
+      "texto": "Abre hoy la app de tu banco y busca la palabra beneficiario. A veces no aparece ahí. Entonces pregunta en la ventanilla y pide verla.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.45,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_corto_01",
+          "enSeg": 0.05,
+          "volumenDb": -12,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "banco_cc0/click_suave_01",
+          "enSeg": 2.2,
+          "volumenDb": -11,
+          "clase": "ui"
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enSeg": 6.92,
+          "volumenDb": -11,
+          "clase": "ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "SI TU BANCO NO LO OFRECE",
+      "texto": "Quizá tu banco no ofrezca esa casilla porque no es igual en todas partes. Entonces pregunta qué papeles le pedirían a tu familia y déjalos juntos.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.55,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/papel_01",
+          "enSeg": 1.75,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "pagina_voltea",
+          "enSeg": 5.08,
+          "volumenDb": -11,
+          "clase": "ui"
+        },
+        {
+          "nombre": "banco_cc0/impacto_madera_01",
+          "enSeg": 7.12,
+          "volumenDb": -12,
+          "clase": "impacto"
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "PAREJA O HIJOS",
+      "texto": "Unos escriben a su pareja porque estuvo toda la vida a su lado. Otros escriben a sus hijos por si la pareja se vuelve a casar.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.85,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/interruptor_01",
+          "enSeg": 0.03,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enSeg": 1.72,
+          "volumenDb": -13,
+          "clase": "ui"
+        },
+        {
+          "nombre": "anillo_tintineo",
+          "enSeg": 6,
+          "volumenDb": -11,
+          "clase": "ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "UNO SÍ LO LLENÓ",
+      "texto": "Dos vecinos tenían lo mismo ahorrado en el mismo banco. La hija de uno llevó el acta y su identificación y cobró.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.45,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_aire_01",
+          "enSeg": 0.03,
+          "volumenDb": -11,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enSeg": 2.9,
+          "volumenDb": -10,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enSeg": 7.1,
+          "volumenDb": -12,
+          "clase": "movimiento"
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "EL OTRO NO",
+      "texto": "Mira qué pasa si queda vacío como le ocurrió al otro vecino. Sus hijos tienen que demostrar quién hereda antes de tocar un billete.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.55,
+      "sfx": [
+        {
+          "nombre": "puerta_metal_abrir",
+          "enSeg": 1,
+          "volumenDb": -14,
+          "clase": "ui"
+        },
+        {
+          "nombre": "impacto_suave",
+          "enSeg": 4.75,
+          "volumenDb": -9,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "vidrio_toque",
+          "enSeg": 6.65,
+          "volumenDb": -10,
+          "clase": "ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "UN NOMBRE VIEJO",
+      "texto": "Quizá ahí sigue escrita tu expareja o alguien que ya murió. Pide el cambio para que cobre la persona que tú quieres.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.45,
+      "sfx": [
+        {
+          "nombre": "pagina_voltea",
+          "enSeg": 0.1,
+          "volumenDb": -11,
+          "clase": "ui"
+        },
+        {
+          "nombre": "tachon_marcador",
+          "enSeg": 4.66,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "pluma_firma",
+          "enSeg": 5.1,
+          "volumenDb": -11,
+          "clase": "ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "SI PONEN TRABAS",
+      "texto": "A veces el nombre está bien escrito y aun así ponen trabas. Diles a tus hijos que no discutan y pidan la respuesta por escrito.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.45,
+      "sfx": [
+        {
+          "nombre": "clank_metal",
+          "enSeg": 2.2,
+          "volumenDb": -11,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "barrido_papel",
+          "enSeg": 6.3,
+          "volumenDb": -11,
+          "clase": "movimiento"
+        }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "A DÓNDE LLEVARLA",
+      "texto": "Con esa hoja pueden acudir a la autoridad que atiende quejas contra los bancos. Y que guarden copia de cada papel que entreguen.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.45,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_aire_02",
+          "enSeg": 0.05,
+          "volumenDb": -13,
+          "clase": "movimiento"
+        },
+        {
+          "nombre": "sello_goma",
+          "enSeg": 3.4,
+          "volumenDb": -8,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "banco_cc0/obturador_01",
+          "enSeg": 4.45,
+          "volumenDb": -12,
+          "clase": "ui"
+        }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "MEJOR LO SACO TODO",
+      "texto": "Tal vez estás pensando que mejor lo sacas todo y lo guardas. Pero en tu casa un robo o un incendio se lo puede llevar completo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.55,
+      "sfx": [
+        {
+          "nombre": "impacto_suave",
+          "enSeg": 3.25,
+          "volumenDb": -14,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "banco_cc0/boom_profundo_01",
+          "enSeg": 4.3,
+          "volumenDb": -10,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "vapor_silbido",
+          "enSeg": 5.4,
+          "volumenDb": -15,
+          "clase": "ui"
+        }
+      ],
+      "semilla": 2027
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "SI NADIE LO RECLAMA",
+      "texto": "Falta ver qué pasa si nadie sabe que esa cuenta existe. El dinero puede quedar olvidado por años y terminar en manos del estado.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.45,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/interruptor_01",
+          "enSeg": 0.45,
+          "volumenDb": -11,
+          "clase": "ui"
+        },
+        {
+          "nombre": "banco_cc0/pagina_pasar_01",
+          "enSeg": 4.3,
+          "volumenDb": -11,
+          "clase": "ui"
+        },
+        {
+          "nombre": "clank_metal",
+          "enSeg": 6.2,
+          "volumenDb": -13,
+          "clase": "impacto"
+        }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "UNA HOJA",
+      "texto": "Haz una hoja con el nombre de cada banco donde tienes dinero. No escribas tus claves pero dile a alguien dónde la guardas.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.45,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/papel_01",
+          "enSeg": 0.12,
+          "volumenDb": -11,
+          "clase": "ui"
+        },
+        {
+          "nombre": "pluma_firma",
+          "enSeg": 1.1,
+          "volumenDb": -10,
+          "clase": "ui"
+        },
+        {
+          "nombre": "banco_cc0/impacto_madera_01",
+          "enSeg": 6.4,
+          "volumenDb": -11,
+          "clase": "impacto"
+        }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "titularSugerido": "REVÍSENLO JUNTOS",
+      "texto": "Mándaselo a tus hijos o a tu pareja y revisen juntos ese renglón. Un nombre escrito hoy les puede ahorrar meses de trámites.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.45,
+      "sfx": [
+        {
+          "nombre": "telefono_vibra",
+          "enSeg": 0.92,
+          "volumenDb": -11,
+          "clase": "ui"
+        },
+        {
+          "nombre": "pluma_firma",
+          "enSeg": 4.95,
+          "volumenDb": -11,
+          "clase": "ui"
+        },
+        {
+          "nombre": "banco_cc0/whoosh_aire_01",
+          "enSeg": 6,
+          "volumenDb": -10,
+          "clase": "movimiento"
+        }
+      ]
+    }
+  ]
+}

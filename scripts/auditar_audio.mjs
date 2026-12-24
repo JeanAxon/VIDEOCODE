@@ -6,6 +6,7 @@
  *   2. Relación real voz vs música con ducking durante los tramos de voz + validación de ducking.
  *   3. Solapamiento temporal, duración nula y riesgo de colisión visual en subtítulos karaoke (`anclasPalabras.js`).
  *   4. WPM real + velocidadVoz aplicada dentro de [velocidadMin..velocidadMax] (reglas/limites_duros.json).
+ *   5. Efectos de sonido: ninguno perdido, tapado por la voz o la música, ni más fuerte que la voz.
  *
  * IMPORTANTE: Esta auditoría objetiva NO sustituye una escucha humana antes de publicar.
  *
@@ -23,6 +24,7 @@ import {
   resolverRutasProyecto,
   rutaRelativaRepo as rutaRelativa,
 } from './nucleo_proyectos.mjs';
+import { revisarEfectos } from './efectos_sonido.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 
@@ -296,7 +298,20 @@ export async function auditarAudio({ proyecto, silencioso = false, json = false 
   const karaoke = await auditarSubtitulosKaraoke(rutas.carpetaProyecto, limites);
   const okKaraoke = karaoke.errores.length === 0;
 
+  // 5) Efectos de sonido, medidos dentro de la mezcla final
+  const efectos = revisarEfectos({
+    proyecto, guion, tiempos, dirProyecto: rutas.carpetaProyecto, dirSalida: rutas.carpetaSalida, limites: limAud,
+    reducido: proyectoJson?.movimientoReducido === true,
+  });
+
   const puertas = [
+    {
+      id: 'audio_efectos_audibles',
+      ok: efectos.ok,
+      valor: { total: efectos.total, tapados: efectos.tapados.length, excesivos: efectos.excesivos.length },
+      objetivo: 'Todos los efectos con archivo, audibles y sin pisar la voz',
+      mensaje: [...efectos.errores, ...efectos.avisos].join(' | ') || `Efectos correctos (${efectos.total}).`,
+    },
     {
       id: 'audio_wpm_sin_aceleracion',
       ok: okWpmSinAceleracion,
@@ -360,6 +375,7 @@ export async function auditarAudio({ proyecto, silencioso = false, json = false 
     avisoEscuchaHumana:
       'OBLIGATORIO ANTES DE PUBLICAR: esta auditoría objetiva NO sustituye una escucha humana completa de mezcla_pro.wav (verificar pronunciación TTS, naturalidad y cortes musicales).',
     puertas,
+    efectos,
     karaoke,
   };
 

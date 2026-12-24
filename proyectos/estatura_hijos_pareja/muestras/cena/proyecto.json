@@ -1,0 +1,13 @@
+{
+  "id": "estatura_hijos_pareja/muestras/cena",
+  "titulo": "Muestra: La cena en 3D",
+  "fps": 30,
+  "ancho": 720,
+  "alto": 1280,
+  "beats": [
+    {
+      "id": "beat_01",
+      "duracion": 8.05
+    }
+  ]
+}

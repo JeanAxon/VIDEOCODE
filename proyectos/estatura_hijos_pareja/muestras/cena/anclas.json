@@ -1,0 +1,154 @@
+{
+  "beat_01": {
+    "duracion": 8.05,
+    "vozIni": 0,
+    "vozFin": 7.75,
+    "titular": "«CON ESE BAJITO NO»",
+    "palabras": [
+      {
+        "txt": "No",
+        "t0": 0,
+        "t1": 0.19,
+        "clave": null
+      },
+      {
+        "txt": "te",
+        "t0": 0.19,
+        "t1": 0.38,
+        "clave": null
+      },
+      {
+        "txt": "cases",
+        "t0": 0.38,
+        "t1": 0.75,
+        "clave": null
+      },
+      {
+        "txt": "con",
+        "t0": 0.75,
+        "t1": 1,
+        "clave": null
+      },
+      {
+        "txt": "ese",
+        "t0": 1,
+        "t1": 1.25,
+        "clave": null
+      },
+      {
+        "txt": "bajito",
+        "t0": 1.25,
+        "t1": 1.69,
+        "clave": null
+      },
+      {
+        "txt": "porque",
+        "t0": 1.69,
+        "t1": 2.13,
+        "clave": null
+      },
+      {
+        "txt": "mis",
+        "t0": 2.13,
+        "t1": 2.38,
+        "clave": null
+      },
+      {
+        "txt": "nietos",
+        "t0": 2.38,
+        "t1": 2.81,
+        "clave": null
+      },
+      {
+        "txt": "van",
+        "t0": 2.81,
+        "t1": 3.06,
+        "clave": null
+      },
+      {
+        "txt": "a",
+        "t0": 3.06,
+        "t1": 3.19,
+        "clave": null
+      },
+      {
+        "txt": "salir",
+        "t0": 3.19,
+        "t1": 3.56,
+        "clave": null
+      },
+      {
+        "txt": "iguales.",
+        "t0": 3.56,
+        "t1": 4.38,
+        "clave": null
+      },
+      {
+        "txt": "Lo",
+        "t0": 4.38,
+        "t1": 4.56,
+        "clave": null
+      },
+      {
+        "txt": "dijo",
+        "t0": 4.56,
+        "t1": 4.88,
+        "clave": null
+      },
+      {
+        "txt": "la",
+        "t0": 4.88,
+        "t1": 5.06,
+        "clave": null
+      },
+      {
+        "txt": "suegra",
+        "t0": 5.06,
+        "t1": 5.5,
+        "clave": null
+      },
+      {
+        "txt": "con",
+        "t0": 5.5,
+        "t1": 5.75,
+        "clave": null
+      },
+      {
+        "txt": "el",
+        "t0": 5.75,
+        "t1": 5.94,
+        "clave": null
+      },
+      {
+        "txt": "novio",
+        "t0": 5.94,
+        "t1": 6.31,
+        "clave": null
+      },
+      {
+        "txt": "sentado",
+        "t0": 6.31,
+        "t1": 6.81,
+        "clave": null
+      },
+      {
+        "txt": "a",
+        "t0": 6.81,
+        "t1": 6.94,
+        "clave": null
+      },
+      {
+        "txt": "la",
+        "t0": 6.94,
+        "t1": 7.13,
+        "clave": null
+      },
+      {
+        "txt": "mesa.",
+        "t0": 7.13,
+        "t1": 7.75,
+        "clave": null
+      }
+    ]
+  }
+}
