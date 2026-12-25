@@ -16,7 +16,9 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { RAIZ_REPO as RAIZ, resolverRutasProyecto } from './nucleo_proyectos.mjs';
 import { leerStoryboard } from './juez_direccion.mjs';
+import { abrirNavegador, enColab, pcProtegida } from './equipo_local.mjs';
 
+const dibujaAqui = () => enColab() || !pcProtegida();
 const MODELO = process.env.VIDEOCODE_JUEZ_MODELO || 'gemini-2.5-flash';
 
 function claveGemini() {
@@ -66,11 +68,11 @@ async function capturar(r, tiempos, momentos, dirSalida) {
   const archivos = [];
   try {
     await servidor.listen();
-    navegador = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+    navegador = await abrirNavegador(chromium, { carpeta: r.carpetaProyecto });
     const pagina = await navegador.newPage({ viewport: { width: 720, height: 1280 } });
     await pagina.addInitScript((d) => { window.__VIDEOCODE_AUDIO_TIEMPOS__ = d; }, tiempos);
     await pagina.goto(`http://127.0.0.1:${servidor.httpServer.address().port}/proyectos/${r.id}/index.html`, { waitUntil: 'networkidle' });
-    await pagina.waitForFunction(() => window.__VIDEOCODE_LISTO__ === true, null, { timeout: 30000 });
+    await pagina.waitForFunction(() => window.__VIDEOCODE_LISTO__ === true, null, { timeout: 90000 });
     // Prueba ciega: nada de subtítulos.
     await pagina.addStyleTag({ content: '[data-vc-subtitulos]{display:none !important}' });
     for (const [i, t] of momentos.entries()) {
@@ -106,14 +108,20 @@ export async function pruebaSinAudio(id) {
   const rutaSb = path.join(r.carpetaProyecto, 'storyboard.md');
   const frases = frasesDelVideo(ANCLAS, fs.existsSync(rutaSb) ? fs.readFileSync(rutaSb, 'utf8') : null);
   const dir = path.join(r.carpetaSalida, 'sin_audio');
-  fs.rmSync(dir, { recursive: true, force: true });
-  fs.mkdirSync(dir, { recursive: true });
+  if (!dibujaAqui()) {
+    const { ejecutarEnColab } = await import('./en_colab.mjs');
+    const { codigo } = await ejecutarEnColab({ ids: [r.id], sinAudio: true, comando: ['node', 'scripts/juez_sin_audio.mjs', `--proyecto=${r.id}`] });
+    if (codigo !== 0) throw new Error('No se pudieron capturar los fotogramas en Colab.');
+  } else {
+    fs.rmSync(dir, { recursive: true, force: true });
+    fs.mkdirSync(dir, { recursive: true });
+  }
   // Dos momentos por frase: a media frase y al terminar (lo que el espectador ve al oírla).
   const momentos = frases.flatMap((f) => [f.t0 + (f.t1 - f.t0) * 0.45, f.t1]);
-  const imgs = await capturar(r, tiempos, momentos, dir);
+  const imgs = dibujaAqui() ? await capturar(r, tiempos, momentos, dir) : momentos.map((_, i) => path.join(dir, `f${String(i + 1).padStart(2, '0')}.jpg`));
   // Hoja de contacto para revisar a mano (2 columnas por frase).
   const hoja = path.join(r.carpetaSalida, 'sin_audio_hoja.jpg');
-  try {
+  if (dibujaAqui()) try {
     execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', path.join(dir, 'f%02d.jpg'), '-vf', `scale=240:-1,tile=8x${Math.ceil(imgs.length / 8)}`, hoja]);
   } catch { /* la hoja es ayuda, no requisito */ }
 

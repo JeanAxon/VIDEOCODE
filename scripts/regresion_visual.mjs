@@ -20,6 +20,7 @@ import { cargarLimitesDuros, exigirHumanoParaForzar } from './limites_duros.mjs'
 import { RAIZ_REPO as RAIZ, resolverRutasProyecto } from './nucleo_proyectos.mjs';
 import { puntuarImagenes, cargarModelo } from './medidor_estetico.mjs';
 import { gastarPermiso, huellaCapturas, huellaLibreria } from './permiso_regresion.mjs';
+import { abrirNavegador } from './equipo_local.mjs';
 
 const DIR_DORADO = path.join(RAIZ, 'reglas', 'regresion_visual');
 const RUTA_MANIFIESTO = path.join(DIR_DORADO, 'manifiesto.json');
@@ -69,7 +70,7 @@ async function capturar(dirSalida) {
   try {
     await servidor.listen();
     const puerto = servidor.httpServer.address().port;
-    navegador = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+    navegador = await abrirNavegador(chromium);
     for (const grupo of SET_DORADO) {
       const r = resolverRutasProyecto(grupo.proyecto, RAIZ);
       const tiempos = leerTiempos(grupo.proyecto, r.carpetaSalida);
@@ -80,7 +81,7 @@ async function capturar(dirSalida) {
       pagina.on('pageerror', (e) => errores.push(String(e.message || e)));
       await pagina.addInitScript((d) => { window.__VIDEOCODE_AUDIO_TIEMPOS__ = d; }, tiempos);
       await pagina.goto(`http://127.0.0.1:${puerto}/proyectos/${r.id}/index.html`, { waitUntil: 'networkidle' });
-      await pagina.waitForFunction(() => window.__VIDEOCODE_LISTO__ === true, null, { timeout: 30000 });
+      await pagina.waitForFunction(() => window.__VIDEOCODE_LISTO__ === true, null, { timeout: 90000 });
       for (const beat of grupo.beats) {
         const b = tiempos.beats.find((x) => x.id === beat);
         if (!b) throw new Error(`[regresion] ${grupo.proyecto}: no existe ${beat} en audio_tiempos.json`);
@@ -269,6 +270,11 @@ async function principal() {
     }
     return;
   }
+  await (await import('./en_colab.mjs')).pasarAColab(import.meta.url, {
+    ids: SET_DORADO.map((g) => g.proyecto),
+    sinAudio: true,
+    devolver: ['regresion_visual', 'regresion_visual.json', 'regresion_visual_diferencias.png', 'regresion_visual_referencia.png'].map((n) => `salida/_agente/${n}`),
+  });
   const informe = await comparar();
   console.log(`[regresion] ${informe.ok ? '✓ verde' : '✗ rojo'} · ${informe.totales.iguales}/${informe.totales.casos} iguales · huella ${informe.huellaLibreria}`);
   for (const r of informe.resultados.filter((x) => x.estado !== 'igual')) {

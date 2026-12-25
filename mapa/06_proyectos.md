@@ -52,7 +52,7 @@
 | `celulas_ajenas` | 24 | 159.00 s (proyecto.json) | Sí | `anatomiaKurzgesagt.js`, `anclasPalabras.js`, `capaEditorial.js`, `cineKurzgesagt.js`, `escenaCelulas.js`, `motorCgi25d.js`, `motorKurzgesagt.js` | — |
 | `cinturon_inercia` | 24 | 146.40 s (proyecto.json) | Sí | `anclasPalabras.js`, `entornoAuto.js`, `estadoEscena.js`, `mundoVivo.js`, `paletaCinturon.js`, `retractor3D.js`, `rutaCamara.js`, `subtitulosDinamicos.js`, `texturasCinturon.js` | — |
 | `comer_rapido_saciedad` | 16 | 120.70 s (audio_tiempos.json) | Sí | `anclas.js`, `anclasPalabras.js`, `mesa.js`, `piezas.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio`, `preview.png`, `qa(19/19)`, `comer_rapido_saciedad.mp4` |
-| `como_sacar_punto_sutura` | 13 | 99.70 s (audio_tiempos.json) | Sí | `anclasPalabras.js`, `pacienteConsultorio3D.js`, `piezasAnatomicas.js`, `piezasTanda2.js`, `rotulos2D.js`, `texturasPBR.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio`, `preview.png`, `qa(35/35)`, `como_sacar_punto_sutura.mp4` |
+| `como_sacar_punto_sutura` | 13 | 99.70 s (audio_tiempos.json) | Sí | `anclasPalabras.js`, `pacienteConsultorio3D.js`, `piezasAnatomicas.js`, `piezasTanda2.js`, `rotulos2D.js`, `texturasPBR.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio`, `preview.png`, `qa(37/37)`, `como_sacar_punto_sutura.mp4` |
 | `construir_terreno_suegros` | 17 | 167.67 s (proyecto.json) | Sí | `anclasPalabras.js`, `escenaBeat.js`, `fuentes.js`, `ladrillos_base.js`, `ladrillos_props.js` | — |
 | `cosas_de_antes` | 20 | 140.00 s (proyecto.json) | Sí | — | — |
 | `cpccs_verdad_oculta_2026` | 24 | 165.00 s (proyecto.json) | Sí | `animacionesAvanzadas.js`, `escenaCPCCS.js`, `estadoEscena.js`, `fxVisual.js`, `personajeMartha.js`, `tarjetas2d.js` | — |
@@ -72,16 +72,18 @@
 | `dinero_banco_quiebra_v2` | 18 | 152.00 s (proyecto.json) | Sí | `anclasPalabras.js`, `componentesUsa.js`, `fuentes.js`, `quiebraV2.js` | — |
 | `dormir_lado_izquierdo_vs_derecho` | 16 | 106.90 s (audio_tiempos.json) | Sí | `anatomiaEstomago.js`, `anclasPalabras.js`, `iconosSalud.js`, `rayosXEstudio.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio`, `qa(31/38)` |
 | `elecciones_catamayo_2026` | 28 | 150.00 s (proyecto.json) | Sí | `estadoEscena.js`, `graficosElectorales.js`, `mapaParroquias.js`, `parqueCatamayo.js`, `personajeCandidato.js`, `urnaYBarras.js` | — |
-| `estatura_hijos_pareja` | 20 | 154.80 s (audio_tiempos.json) | Sí | — | `mezcla.wav`, `audio_tiempos.json`, `cache_audio` |
+| `estatura_hijos_pareja` | 5 | 155.67 s (audio_tiempos.json) | Sí | `agarres.js`, `anclasPalabras.js`, `animar.js`, `comedor.js`, `comida.js`, `cuenta.js`, `familia.js`, `gestos.js`, `malla.js`, `mano.js`, `marcas.js`, `marco_nietos.js`, `montaje.js`, `movimiento.js`, `mundo.js`, `ojo.js`, `papel.js`, `persona.js`, `planos_cuenta.js`, `ropa.js`, `rotulos.js`, `trazos.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio` |
 | `firma_de_aval` | 22 | — | Sí | `anclasPalabras.js`, `contrato.js` | — |
 | `ford_modelo_t` | 20 | 95.77 s (proyecto.json) | Sí | `ensamblajeChica.js`, `fabricaFord.js`, `fordModeloT.js` | — |
 | `glock18_pixel3d` | 0 | 28.80 s (proyecto.json) | No | — | `mezcla.wav`, `glock18_pixel3d.mp4` |
 | `isla_de_calor_urbana` | 16 | 101.10 s (audio_tiempos.json) | Sí | `anclasPalabras.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio` |
 | `jarro_de_aire_boiler` | 22 | — | Sí | `anclasPalabras.js`, `camaraContinua.js`, `casaHidraulica.js`, `detallesPorBeat.js` | — |
 | `la_puerta_de_los_19m` | 20 | 152.00 s (proyecto.json) | Sí | `anclasPalabras.js`, `fuentes.js`, `puerta.js` | — |
+| `llamada_voz_clonada` | 22 | 160.47 s (audio_tiempos.json) | Sí | `anclasPalabras.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio` |
 | `minutos_regalados` | 17 | — | Sí | `anclasPalabras.js`, `propsMinutos.js`, `propsPiloto.js` | — |
-| `mujeres_al_volante` | 8 | 114.70 s (audio_tiempos.json) | Sí | `accion.js`, `agarres.js`, `anclasPalabras.js`, `animar.js`, `banco.js`, `banco_beats.js`, `cabeza.js`, `cabina.js`, `carro.js`, `cinturon.js`, `escena.js`, `gestos.js`, `laboratorio.js`, `lugar.js`, `malla.js`, `mano.js`, `marcas.js`, `montaje.js`, `objetos.js`, `ojo.js`, `oreja.js`, `pelo.js`, `persona.js`, `rotulos.js`, `zapato.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio` |
+| `mujeres_al_volante` | 16 | 114.70 s (audio_tiempos.json) | Sí | `accion.js`, `agarres.js`, `anclasPalabras.js`, `animar.js`, `banco.js`, `banco_beats.js`, `cabeza.js`, `cabina.js`, `carro.js`, `cinturon.js`, `escena.js`, `espejo.js`, `gestos.js`, `laboratorio.js`, `lugar.js`, `malla.js`, `mano.js`, `mano_fina.js`, `marcas.js`, `marcha.js`, `montaje.js`, `objetos.js`, `ojo.js`, `oreja.js`, `parada.js`, `pelo.js`, `persona.js`, `rotulos.js`, `zapato.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio`, `preview.png`, `qa(34/36)` |
 | `olla_express_por_dentro` | 20 | — | Sí | `anclasPalabras.js`, `camaraContinua.js`, `ollaExpress.js` | — |
+| `orejas_crecen_edad` | 20 | 153.67 s (audio_tiempos.json) | Sí | `anatomia_cabeza.js`, `anatomia_mano.js`, `anatomia_oreja.js`, `anatomia_ropa.js`, `anclasPalabras.js`, `boca.js`, `escultor.js`, `gestos.js`, `julian.js`, `lugar.js`, `materiales.js`, `pelo.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio`, `qa(20/34)` |
 | `pago_minimo_tarjeta` | 22 | 141.70 s (proyecto.json) | Sí | `anclasPalabras.js`, `cinta.js` | — |
 | `papel_higienico_no_limpia` | 16 | 91.20 s (audio_tiempos.json) | Sí | `anclasPalabras.js`, `propsBano.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio`, `preview.png`, `qa(36/38)`, `papel_higienico_no_limpia.mp4` |
 | `papeleta_cpccs_2026` | 24 | 148.00 s (proyecto.json) | Sí | `escenaElectoral.js`, `estadoEscena.js`, `visorMemes.js` | — |

@@ -18,6 +18,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { RAIZ_REPO as RAIZ, resolverRutasProyecto } from './nucleo_proyectos.mjs';
 import { partituraDirector } from './esquema_laboratorio.mjs';
+import { abrirNavegador } from './equipo_local.mjs';
 
 const NOMBRE_INFORME = 'juez_direccion.json';
 const CFG = {
@@ -442,11 +443,11 @@ export async function juzgarDireccion(id) {
   let navegador;
   try {
     await servidor.listen();
-    navegador = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+    navegador = await abrirNavegador(chromium, { carpeta: r.carpetaProyecto });
     const pagina = await navegador.newPage({ viewport: { width: 720, height: 1280 } });
     await pagina.addInitScript((d) => { window.__VIDEOCODE_AUDIO_TIEMPOS__ = d; }, tiempos);
     await pagina.goto(`http://127.0.0.1:${servidor.httpServer.address().port}/proyectos/${r.id}/index.html`, { waitUntil: 'networkidle' });
-    await pagina.waitForFunction(() => window.__VIDEOCODE_LISTO__ === true, null, { timeout: 30000 });
+    await pagina.waitForFunction(() => window.__VIDEOCODE_LISTO__ === true, null, { timeout: 90000 });
     for (let t = 0.05; t < total; t += CFG.paso) {
       await pagina.evaluate(([f, v]) => window.irAFrame(f, v), [Math.round(t * fps), fps]);
       muestras.push({ t, ...(await pagina.evaluate(medirDireccion)) });
@@ -465,6 +466,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const id = process.argv.find((a) => a.startsWith('--proyecto='))?.slice(11);
   if (!id) { console.error('Uso: npm run juez:direccion -- --proyecto=<id>'); process.exit(1); }
   if (!aplicaJuezDireccion(id)) { console.error('[juez] Solo aplica a escenas/2 (laboratorio2d).'); process.exit(1); }
+  await (await import('./en_colab.mjs')).pasarAColab(import.meta.url, { sinAudio: true });
   const rep = await juzgarDireccion(id);
   console.log(`[juez] ${rep.proyecto}: ${rep.ok ? 'APROBADO' : 'FALLO'} · ${rep.acciones} acciones · storyboard ${rep.storyboard.verificadas}/${rep.storyboard.filas} filas verificadas · ${rep.fallos.length} fallo(s) · ${rep.avisos.length} aviso(s)`);
   for (const f of rep.fallos) console.log(`  ✗ ${f}`);

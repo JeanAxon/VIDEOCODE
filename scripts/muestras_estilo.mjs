@@ -172,6 +172,7 @@ import * as THREE from 'three';
 ${CABECERA}import { crearEntornoCieloIBL } from '@proyectos/_pruebas/demo_skill_3d_procedural/utileria/texturasPBR.js';
 import { crearCalleProcedural, crearAutoProcedural } from '@proyectos/_pruebas/demo_skill_3d_procedural/utileria/entornoYObjetos.js';
 import manifiesto from './proyecto.json';
+import { abrirNavegador, esEscena3D } from './equipo_local.mjs';
 import anclas from './anclas.json'; // anclas[id].palabras: { txt, t0, t1 }
 
 const contenedor = document.getElementById('app');
@@ -259,7 +260,7 @@ export async function dibujar(id, raiz = RAIZ) {
   try {
     await servidor.listen();
     const { port } = servidor.httpServer.address();
-    navegador = await chromium.launch({ headless: true, args: ['--use-gl=angle', '--enable-webgl', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader', '--no-sandbox'] });
+    navegador = await abrirNavegador(chromium, { gpu: propuestas.some((p) => esEscena3D(path.join(dirMuestras(id, raiz), p.id))) });
     const errores = [];
     const cuadros = {};
     await Promise.all(propuestas.map(async (p) => {
@@ -271,7 +272,7 @@ export async function dibujar(id, raiz = RAIZ) {
       pagina.on('response', (x) => { if (x.status() >= 400 && !x.url().endsWith('/audio_tiempos.json')) propios.push(`${x.status()} en ${new URL(x.url()).pathname}`); });
       try {
         await pagina.goto(`http://127.0.0.1:${port}/proyectos/${id}/muestras/${p.id}/index.html`, { waitUntil: 'networkidle', timeout: 60000 });
-        await pagina.waitForFunction(() => window.__VIDEOCODE_LISTO__ === true, null, { timeout: 30000 });
+        await pagina.waitForFunction(() => window.__VIDEOCODE_LISTO__ === true, null, { timeout: 90000 });
         const total = await pagina.evaluate(() => window.__TIMELINE_INFO__.duracionTotal);
         cuadros[p.id] = [];
         for (const f of FRACCIONES) {
@@ -308,7 +309,10 @@ async function principal() {
   const op = Object.fromEntries(resto.filter((x) => x.startsWith('--')).map((x) => { const [k, ...v] = x.slice(2).split('='); return [k, v.join('=')]; }));
   if (!/^(?:_pruebas\/)?[\w-]+$/.test(op.proyecto || '') || !fs.existsSync(path.join(RAIZ, 'proyectos', op.proyecto))) throw new Error('Indica un proyecto que exista: --proyecto=<id>');
   if (accion === 'preparar') return preparar(op.proyecto);
-  if (accion === 'dibujar') return dibujar(op.proyecto);
+  if (accion === 'dibujar') {
+    await (await import('./en_colab.mjs')).pasarAColab(import.meta.url, { sinAudio: true });
+    return dibujar(op.proyecto);
+  }
   if (accion !== 'elegir') throw new Error('Acciones: preparar, dibujar, elegir.');
   if (!process.stdin.isTTY || !process.stdout.isTTY) throw new Error('Solo el dueño, en una terminal interactiva.');
   const faltas = motivosMuestras(op.proyecto);

@@ -6,6 +6,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
 import { chromium } from 'playwright-core';
+import { abrirNavegador } from './equipo_local.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.resolve(__dirname, '..');
@@ -20,6 +21,7 @@ function parseArgs(argv) {
 }
 
 async function main() {
+  await (await import('./en_colab.mjs')).pasarAColab(import.meta.url);
   const { proyecto, soloPreview } = parseArgs(process.argv.slice(2));
   const dirProyecto = path.join(RAIZ, 'proyectos', proyecto);
   const dirSalida = path.join(RAIZ, 'salida', proyecto);
@@ -46,16 +48,7 @@ async function main() {
   const puerto = servidor.httpServer.address().port;
   const url = `http://127.0.0.1:${puerto}/proyectos/${proyecto}/index.html?captura=1`;
 
-  const navegador = await chromium.launch({
-    headless: true,
-    args: [
-      '--use-gl=angle',
-      '--use-angle=swiftshader',
-      '--enable-unsafe-swiftshader',
-      '--ignore-gpu-blocklist',
-      '--no-sandbox',
-    ],
-  });
+  const navegador = await abrirNavegador(chromium, { gpu: true });
 
   const contexto = await navegador.newContext({ viewport: { width: ancho, height: alto }, deviceScaleFactor: 1 });
   const pagina = await contexto.newPage();

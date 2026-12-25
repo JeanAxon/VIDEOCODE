@@ -1,20 +1,7 @@
 // Pruebas rápidas del cierre mecánico (sin render ni navegador): npm run probar:cierre
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { clasificarFalloRender, leerSaldo, parsearArgs, resumirFallo, revisarDireccion } from './cerrar_video.mjs';
-
-test('solo se reintentan cortes de red y falta de GPU', () => {
-  assert.equal(clasificarFalloRender('[colab] Backend returned HTTP 503 while allocating T4.'), 'sin_gpu');
-  assert.equal(clasificarFalloRender("Upload failed: ('Connection aborted.', TimeoutError('The write operation timed out'))"), 'red');
-  assert.equal(clasificarFalloRender('[compuertas] render:colab bloqueado: timed out'), 'compuerta');
-  assert.equal(clasificarFalloRender('RuntimeError: render_video.mjs terminó con código 1'), 'otro');
-});
-
-test('lee el saldo de Colab', () => {
-  assert.equal(leerSaldo('Current balance: 200.00 compute units Usage rate: 0.00/hr'), 200);
-  assert.equal(leerSaldo('Current balance: 0.00 compute units'), 0);
-  assert.equal(leerSaldo('sin datos'), null);
-});
+import { parsearArgs, resumirFallo, revisarDireccion } from './cerrar_video.mjs';
 
 test('el resumen de fallos es corto y no confunde "0 fallos" con un fallo', () => {
   const r = resumirFallo(`${'relleno\n'.repeat(500)}QA: 0 fallos\n✗ beat_02 vacío\n${'- motivo\n'.repeat(3)}`);

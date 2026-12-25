@@ -181,8 +181,9 @@ No requiere Google AI Pro, cuenta de Colab ni claves de API.
 | Variable | Uso | Defecto |
 |---|---|---|
 | `VIDEOCODE_TTS_MOTOR` | `qwen3tts_colab` (Colab T4) o `qwen3tts` (local) | `qwen3tts` |
-| `VIDEOCODE_RENDER_COLAB` | `1` para render en Colab T4, `0` para local | `0` |
+| `VIDEOCODE_RENDER_COLAB` | `1`: render, capturas, auditorías, mezcla y QA van a Colab T4, y la PC queda bloqueada para ese trabajo salvo permiso del dueño. `0`: todo local | `0` |
 | `VIDEOCODE_COLAB_GPU` | GPU de Colab (`T4`, `L4`, etc.) | `T4` |
+| `VIDEOCODE_COLAB_AMPLIADA` | `1`: máquina de 8 núcleos (2,17 unidades/h; exige plan Pro). `0`: la normal de 2 núcleos (1,32 unidades/h). Si no hay ampliada libre se usa la normal | `1` |
 | `VIDEOCODE_TTS_DEVICE` | `cuda:0` o `cpu` (solo modo local) | auto (`nvidia-smi` / CUDA) |
 | `GEMINI_API_KEY` | Opcional: puntuación automática de visión en `juez:sin-audio` | — |
 | `PORT` | Puerto del panel local | `3456` |
@@ -247,6 +248,7 @@ npm run juez:sin-audio -- --proyecto=<id>                    # hoja ciega sin su
 | `npm run juez:direccion -- --proyecto=<id>` | Juez de lectura, cifras, cámara y storyboard |
 | `npm run auditar:estetica -- --proyecto=<id>` | Juez estético 0–100 (`calibrar:estetica` re-entrena el modelo) |
 | `npm run render:colab` / `render` / `render:rapido` | Render MP4 en Colab T4 o en GPU/CPU local |
+| `npm run colab:correr -- --proyecto=<id> -- node <script>` | Ejecuta en Colab un script propio y trae los archivos que cambió |
 | `npm run stupy:actualizar` / `stupy:video -- <id>` | Dataset y descargas de referencia (`@Stupy_Doo`) |
 | `npm run snapshots -- crear --proyecto=<id> --etiqueta=<x>` | Respaldo/restauración en `.snapshots/` |
 | `npm run mapa` · `npm run verificar:sistema` | Regenera `mapa/` y valida consistencia entre skills y `package.json` |

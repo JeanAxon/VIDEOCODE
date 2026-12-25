@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { atenderLecturas, lecturasBash } from './guardian_lecturas.mjs';
-import { clasificarFalloRender, esTiempoAgotado } from './cerrar_video.mjs';
+import { esTiempoAgotado } from './cerrar_video.mjs';
 import { costo, leerConsumo } from './informe_gasto.mjs';
 
 function taller() {
@@ -101,5 +101,4 @@ test('el informe de gasto cuenta cada mensaje una vez y mide lo recargado', () =
 test('un tiempo agotado se distingue de un fallo del video', () => {
   assert.ok(esTiempoAgotado('page.waitForFunction: Timeout 30000ms exceeded.'));
   assert.ok(!esTiempoAgotado('✗ beat_02 vacío'));
-  assert.equal(clasificarFalloRender('RuntimeError: Connection was lost.'), 'red');
 });

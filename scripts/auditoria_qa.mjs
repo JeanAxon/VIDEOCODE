@@ -2273,5 +2273,7 @@ async function ejecutarCLI() {
 }
 
 if (esInvocacionDirecta()) {
+  // La Compuerta 1 solo lee texto y tiempos; el QA completo mide imagen y audio.
+  if (!process.argv.includes('--solo-guion-audio')) await (await import('./en_colab.mjs')).pasarAColab(import.meta.url);
   ejecutarCLI();
 }

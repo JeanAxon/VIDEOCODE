@@ -403,6 +403,7 @@ export async function mezclarPro({ proyecto, publicar = false, forzar = false, m
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) {
+  if (!process.argv.includes('--forzar')) await (await import('./en_colab.mjs')).pasarAColab(import.meta.url); // --forzar pide la terminal del dueño
   let proyecto = null, publicar = false, forzar = false, movimientoReducido = false, salida = null;
   for (const a of process.argv.slice(2)) {
     if (a.startsWith('--proyecto=')) proyecto = a.slice('--proyecto='.length).trim();

@@ -9,6 +9,8 @@ import { chromium } from 'playwright-core';
 import { MonitorTelemetria, detectarWebGL } from './telemetria.mjs';
 import { crearEmisorProgreso } from './progreso.mjs';
 import { actualizarMapaSilencioso } from './actualizar_mapa.mjs';
+import { abrirNavegador } from './equipo_local.mjs';
+import { abrirProyecto, repartir } from './paginas_paralelas.mjs';
 import {
   RAIZ_REPO as RAIZ,
   cargarTiemposProyecto,
@@ -192,16 +194,9 @@ export async function renderizarPreview(opciones = {}) {
     const url = `http://127.0.0.1:${direccion.port}/proyectos/${proyecto}/index.html`;
     salida.log(`[preview] Vite listo en ${url}`);
 
-    navegador = await chromium.launch({
+    navegador = await abrirNavegador(chromium, {
       executablePath: ejecutable,
-      headless: true,
-      args: [
-        '--use-gl=angle',
-        '--use-angle=d3d11',
-        '--enable-webgl',
-        '--ignore-gpu-blocklist',
-        '--no-sandbox',
-      ],
+      carpeta: path.join(RAIZ, 'proyectos', proyecto),
     });
 
     let tiemposClave = [];
@@ -209,26 +204,17 @@ export async function renderizarPreview(opciones = {}) {
     let filas = 2;
 
     try {
-      const pagina = await navegador.newPage({
-        viewport: { width: ANCHO, height: ALTO },
-        deviceScaleFactor: 1,
+      const abrir = () => abrirProyecto(navegador, {
+        url, viewport: { width: ANCHO, height: ALTO },
+        tiempos: tiemposDisco?.fuente === 'audio_tiempos.json' ? tiemposDisco.crudo : null,
+        preparar: (p) => {
+          p.on('pageerror', (err) => console.error('[preview][pageerror]', err));
+          p.on('console', (msg) => {
+            if (msg.type() === 'error') console.error('[preview][console.error]', msg.text());
+          });
+        },
       });
-
-      if (tiemposDisco?.fuente === 'audio_tiempos.json') {
-        await pagina.addInitScript((datosAudio) => {
-          window.__VIDEOCODE_AUDIO_TIEMPOS__ = datosAudio;
-        }, tiemposDisco.crudo);
-      }
-
-      pagina.on('pageerror', (err) => console.error('[preview][pageerror]', err));
-      pagina.on('console', (msg) => {
-        if (msg.type() === 'error') console.error('[preview][console.error]', msg.text());
-      });
-
-      await pagina.goto(url, { waitUntil: 'networkidle' });
-      await pagina.waitForFunction(() => window.__VIDEOCODE_LISTO__ === true, null, {
-        timeout: 15000,
-      });
+      const pagina = await abrir();
 
       const timelineNavegador = await pagina.evaluate(() => window.__TIMELINE_INFO__ || null);
       const timelineInfo = reconciliarTimeline(timelineNavegador, tiemposDisco);
@@ -275,29 +261,37 @@ export async function renderizarPreview(opciones = {}) {
       progreso('preparacion', 1, 1, `Escena lista (${tiemposClave.length} cuadros a capturar)`);
       monitor.marcarInicioCaptura();
 
-      for (let i = 0; i < tiemposClave.length; i++) {
-        const segundos = tiemposClave[i];
-        const frame = Math.round(segundos * fpsEfectivo);
-        await pagina.evaluate(
-          ({ f, fps }) => window.irAFrame(f, fps),
-          { f: frame, fps: fpsEfectivo }
-        );
-        const rutaFrame = path.join(carpetaTemp, `frame_${i}.png`);
-        await pagina.screenshot({ path: rutaFrame, type: 'png' });
-        salida.log(`[preview] Capturado #${i + 1} t=${segundos.toFixed(2)}s (frame ${frame})`);
-        salida.json({
-          tipo: 'progreso',
-          frame: i + 1,
-          total: tiemposClave.length,
-          porcentaje: Math.round(((i + 1) / tiemposClave.length) * 100),
-        });
-        progreso(
-          'captura',
-          i + 1,
-          tiemposClave.length,
-          `Cuadro ${i + 1}/${tiemposClave.length} (t=${segundos.toFixed(2)}s)`
-        );
-      }
+      // De tres en tres (un beat): cambiar de beat obliga a construir otra escena.
+      const grupos = Array.from({ length: Math.ceil(tiemposClave.length / 3) }, (_, g) => [0, 1, 2].map((k) => g * 3 + k).filter((i) => i < tiemposClave.length));
+      let hechas = 0;
+      let primera = pagina;
+      const tomar = () => { const p = primera; primera = null; return p || abrir(); };
+      await repartir(grupos, tomar, async (hoja, indices) => {
+        for (const i of indices) {
+          const segundos = tiemposClave[i];
+          const frame = Math.round(segundos * fpsEfectivo);
+          await hoja.evaluate(
+            ({ f, fps }) => window.irAFrame(f, fps),
+            { f: frame, fps: fpsEfectivo }
+          );
+          const rutaFrame = path.join(carpetaTemp, `frame_${i}.png`);
+          await hoja.screenshot({ path: rutaFrame, type: 'png' });
+          hechas += 1;
+          salida.log(`[preview] Capturado #${i + 1} t=${segundos.toFixed(2)}s (frame ${frame})`);
+          salida.json({
+            tipo: 'progreso',
+            frame: hechas,
+            total: tiemposClave.length,
+            porcentaje: Math.round((hechas / tiemposClave.length) * 100),
+          });
+          progreso(
+            'captura',
+            hechas,
+            tiemposClave.length,
+            `Cuadro ${hechas}/${tiemposClave.length} (t=${segundos.toFixed(2)}s)`
+          );
+        }
+      });
       monitor.registrarFrames(tiemposClave.length);
     } finally {
       await cerrarRecursos();
@@ -379,6 +373,7 @@ export async function renderizarPreview(opciones = {}) {
 }
 
 async function ejecutarCLI() {
+  await (await import('./en_colab.mjs')).pasarAColab(import.meta.url, { sinAudio: true });
   const args = parsearArgs(process.argv.slice(2));
   try {
     await renderizarPreview(args);

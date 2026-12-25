@@ -289,4 +289,5 @@ function main() {
   console.log(`Exportación finalizada en: salida/${idProyecto}/exportes/`);
 }
 
+if (!process.argv.includes('--seco')) await (await import('./en_colab.mjs')).pasarAColab(import.meta.url);
 main();

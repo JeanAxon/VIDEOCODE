@@ -381,7 +381,8 @@ export function calcularHashBeatDeclarativo(escenasJson, beatId) {
   if (!escenasJson || !Array.isArray(escenasJson.beats)) {
     throw new Error('escenasJson inválido para calcular hash de beat.');
   }
-  const nodoBeat = escenasJson.beats.find((b) => b && b.id === beatId);
+  const idxBeat = escenasJson.beats.findIndex((b) => b && b.id === beatId);
+  const nodoBeat = idxBeat >= 0 ? escenasJson.beats[idxBeat] : null;
   if (!nodoBeat) {
     throw new Error(`No existe el beat "${beatId}" en escenas.json.`);
   }
@@ -393,8 +394,17 @@ export function calcularHashBeatDeclarativo(escenasJson, beatId) {
     paleta: escenasJson.paleta ?? null,
     fondo: escenasJson.fondo ?? null,
     semilla: escenasJson.semilla ?? null,
+    subtitulos: escenasJson.subtitulos ?? null,
+    portada: escenasJson.portada ?? null,
+    tamanoEstable: escenasJson.tamanoEstable ?? null,
+    actores: escenasJson.actores ?? null,
   };
-  const carga = `${VERSION_FABRICA_PAPEL2D}|${serializarCanonico(configGlobal)}|${serializarCanonico(nodoBeat)}`;
+  // En escenas/2 (plano secuencia) los actores persisten entre beats: un cambio afecta desde ese beat en adelante,
+  // mientras que los beats anteriores conservan su segmento en cache_render intacto.
+  const alcanceBeat = escenasJson.version === 'escenas/2'
+    ? escenasJson.beats.slice(0, idxBeat + 1)
+    : nodoBeat;
+  const carga = `${VERSION_FABRICA_PAPEL2D}|${serializarCanonico(configGlobal)}|${serializarCanonico(alcanceBeat)}`;
   return crypto.createHash('sha256').update(carga).digest('hex');
 }
 

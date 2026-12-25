@@ -8,7 +8,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { abrirNavegador, enColab, pcProtegida } from './equipo_local.mjs';
 
+const dibujaAqui = () => enColab() || !pcProtegida();
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const ESCUELA = path.join(RAIZ, 'proyectos/_pruebas/escuela_gemini');
 const LECCIONES = path.join(RAIZ, '.agents/skills/vc-piezas3d');
@@ -26,6 +28,13 @@ export const esFalloDelServidor = (t) => /Outdated Optimize Dep|\b504\b|Executio
 
 /** Dibuja la pieza: vista_N.png (grande, tres cuartos) y giro_N.png (frente, lado y espalda). */
 export async function capturar(id) {
+  if (!dibujaAqui()) {
+    const { ejecutarEnColab } = await import('./en_colab.mjs');
+    const { codigo, texto } = await ejecutarEnColab({ ids: ['_pruebas/escuela_gemini'], sinAudio: true, comando: ['node', 'scripts/escuela.mjs', `--ejercicio=${id}`, '--capturar'], silencioso: true });
+    const foto = /^@@FOTO@@(.*)$/m.exec(texto);
+    if (codigo !== 0 || !foto) throw new Error(texto.trim().split('\n').at(-1)?.replace(/^\[escuela\] /, '') || 'La captura falló en Colab.');
+    return JSON.parse(foto[1]);
+  }
   for (let i = 1; ; i += 1) { try { return await capturarUnaVez(id); } catch (e) { if (i >= 3 || !esFalloDelServidor(e.message)) throw e; } }
 }
 
@@ -38,14 +47,14 @@ async function capturarUnaVez(id) {
   let navegador;
   try {
     await servidor.listen();
-    navegador = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+    navegador = await abrirNavegador(chromium, { gpu: true });
     const pagina = await navegador.newPage({ viewport: { width: 1620, height: 1080 } });
     const errores = [];
     pagina.on('pageerror', (e) => errores.push(e.message));
     pagina.on('console', (m) => { if (m.type() === 'error') errores.push(m.text()); });
     await pagina.goto(`http://127.0.0.1:${servidor.httpServer.address().port}/proyectos/_pruebas/escuela_gemini/visor.html?ejercicio=${id}`);
     const rota = new Promise((_, mal) => { pagina.once('pageerror', mal); });
-    try { await Promise.race([pagina.waitForFunction(() => window.listo === true, null, { timeout: 30000 }), rota]); } catch { throw new Error(`La pieza no se dibuja: ${errores.join(' | ') || 'tardó más de 30 s'}`); }
+    try { await Promise.race([pagina.waitForFunction(() => window.listo === true, null, { timeout: 90000 }), rota]); } catch { throw new Error(`La pieza no se dibuja: ${errores.join(' | ') || 'tardó más de 90 s'}`); }
     const { cerca, giro, foco, lugar, poses, vuelve, medidas } = await pagina.evaluate(async () => {
       if (window.esLugar) {
         const vista = window.verToma(0, 810, 1440, false); const l = document.createElement('canvas'); l.width = 1620; l.height = 960; const h = l.getContext('2d');
@@ -139,7 +148,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     if (!ESFUERZOS.includes(esfuerzo)) throw new Error(`Esfuerzo permitido: ${ESFUERZOS.join(' o ')}. La calidad se busca mirando, no pensando más.`);
     if (!(vueltas >= 1 && vueltas <= 3)) throw new Error('Entre 1 y 3 vueltas.');
     const op = { esfuerzo, modelo: val('modelo'), vueltas };
-    if (hay('capturar')) { const f = await capturar(id); console.log(`[escuela] ejercicios/${id}/vista_${f.n}.png y giro_${f.n}.png`); for (const a of f.avisos) console.log(`- ${a}`); }
+    if (hay('capturar')) { const f = await capturar(id); if (enColab()) console.log(`@@FOTO@@${JSON.stringify(f)}`); console.log(`[escuela] ejercicios/${id}/vista_${f.n}.png y giro_${f.n}.png`); for (const a of f.avisos) console.log(`- ${a}`); }
     else if (hay('encargar')) { if (fs.existsSync(path.join(dir, 'pieza.js'))) throw new Error('Ya hay una pieza. Usa --devolver="…" para corregirla.'); const desde = val('desde'); if (desde) fs.copyFileSync(path.join(carpeta(desde), 'pieza.js'), path.join(dir, 'pieza.js')); await ronda(id, { ...op, desde }); }
     else if (val('devolver')) { const e = path.join(dir, 'conversacion.json'); if (!fs.existsSync(e)) throw new Error('Este ejercicio todavía no tiene conversación.'); fs.appendFileSync(path.join(dir, 'revision.md'), `- ${val('devolver')}\n`); await ronda(id, { ...op, vueltas: Number(val('vueltas') || 1), conversacion: JSON.parse(fs.readFileSync(e, 'utf8')).conversacion, correccion: val('devolver') }); }
     else throw new Error('Elige --encargar, --devolver="…" o --capturar.');

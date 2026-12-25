@@ -15,7 +15,11 @@ import { fileURLToPath } from 'node:url';
 
 const TODO = Number.MAX_SAFE_INTEGER;
 const GRANDE = 24_000; // bytes
+const AVANCE_LARGO = 6_000; // bytes (~120 líneas de diario histórico)
+const QA_GRANDE = 12_000; // bytes (decenas de reglas ya aprobadas)
 const BEATS_POR_TANDA = 5;
+const PASOS_ALERTA_SUBAGENTE = 42;
+const PASOS_TOPE_SUBAGENTE = 60;
 const ESPERA_MAX_SEG = 240;
 const LARGOS = /(?:^|[;&|(\n])\s*(?:\w+=\S*\s+)*(?:timeout\s+\S+\s+)?(?:npm run (?:-s |--silent )*(?:cerrar|ritmo|render[\w:]*)(?![\w:-])|node\s+[^\s;&|]*(?:cerrar_video|auditoria_ritmo|render_video|render_colab)\.mjs)([^\n;&|]*)/;
 
@@ -83,6 +87,17 @@ const yaVisto = (m, l) => {
 };
 
 function viaCorta(archivo, bytes) {
+  if (/\/(?:\.snapshots|_ver_beats_tmp|piezas_previas|cache_render|cache_audio)\//.test(archivo)) {
+    return 'es un respaldo o temporal antiguo (basura de contexto): lee `proyectos/<id>/PIZARRON.md` y solo los artefactos vigentes';
+  }
+  const mAvance = /\/proyectos\/([\w-]+)\/AVANCE\.md$/.exec(archivo);
+  if (mAvance && bytes >= AVANCE_LARGO) {
+    return `arrastra historial viejo: lee \`proyectos/${mAvance[1]}/PIZARRON.md\` (~45 líneas con estado y últimas decisiones) o solo el final con \`tail -n 35 proyectos/${mAvance[1]}/AVANCE.md\``;
+  }
+  const mQa = /\/salida\/([\w-]+)\/(qa_resultados|qa_guion_audio)\.json$/.exec(archivo);
+  if (mQa && bytes >= QA_GRANDE) {
+    return `contiene decenas de reglas aprobadas: lee \`proyectos/${mQa[1]}/PIZARRON.md\` o filtra solo los fallos con \`grep -n -C 3 '"fallo"' salida/${mQa[1]}/${mQa[2]}.json\``;
+  }
   if (bytes < GRANDE) return null;
   if (/\/utileria\/anclasPalabras\.js$/.test(archivo)) return 'usa `node scripts/contexto_beat.mjs <id> <beat>`, que da solo las anclas de ese beat';
   if (/\/libreria\/.+\.js$/.test(archivo)) return 'busca la función en `reglas/API_LIBRERIA.md` y lee solo su tramo con `grep -n` y `sed -n`';
@@ -123,21 +138,30 @@ export function atenderLecturas(ev, dir = path.join(os.tmpdir(), 'videocode_lect
 
   if (ev.hook_event_name !== 'PostToolUse') return null;
   const m = leerMemoria(ruta);
+  let avisoPasos = null;
+  const conAviso = () => (avisoPasos ? { hookSpecificOutput: { hookEventName: 'PostToolUse', additionalContext: avisoPasos } } : null);
+  if (ev.agent_id) {
+    m.pasos = (m.pasos || 0) + 1;
+    if (m.pasos === PASOS_ALERTA_SUBAGENTE || m.pasos === PASOS_TOPE_SUBAGENTE) {
+      avisoPasos = `[lecturas] Llevas ${m.pasos} llamadas en este subagente: cada paso vuelve a pagar todo tu historial acumulado. Termina el ajuste actual, actualiza FICHA_ESCENAS.md y entrega al coordinador para continuar en un subagente limpio.`;
+    }
+    guardarMemoria(ruta, m);
+  }
   if (/^(Write|Edit)$/.test(ev.tool_name) && ev.agent_id) {
     const b = /proyectos\/[\w-]+\/beats\/([^/]+)\.js$/.exec(String(entrada.file_path || '').replace(/\\/g, '/'))?.[1];
-    if (!b || m.beats.includes(b)) return null;
+    if (!b || m.beats.includes(b)) return conAviso();
     m.beats.push(b);
     guardarMemoria(ruta, m);
-    if (m.beats.length !== BEATS_POR_TANDA + 1) return null;
+    if (m.beats.length !== BEATS_POR_TANDA + 1) return conAviso();
     return { hookSpecificOutput: { hookEventName: 'PostToolUse', additionalContext: `[lecturas] Ya vas por ${m.beats.length} escenas. Si estás construyendo, termina esta, actualiza FICHA_ESCENAS.md y entrega: otro agente sigue con contexto limpio. Si son arreglos sueltos, continúa.` } };
   }
   const lecturas = lecturasDe(ev);
-  if (!lecturas) return null;
+  if (!lecturas) return conAviso();
   const resp = ev.tool_response;
   const texto = typeof resp === 'string' ? resp : JSON.stringify(resp || {});
   // Una salida recortada no se vio entera: no cuenta como leída.
-  if (/persisted-output|persistedOutputPath":"|Output too large|\btruncated\b/.test(texto.slice(0, 1500) + texto.slice(-1500))) return null;
-  if (ev.tool_name === 'Bash' && (resp?.interrupted || texto.length > 30_000)) return null;
+  if (/persisted-output|persistedOutputPath":"|Output too large|\btruncated\b/.test(texto.slice(0, 1500) + texto.slice(-1500))) return conAviso();
+  if (ev.tool_name === 'Bash' && (resp?.interrupted || texto.length > 30_000)) return conAviso();
   for (const l of lecturas) {
     const v = version(l.archivo)?.v;
     if (!v) continue;
@@ -148,7 +172,7 @@ export function atenderLecturas(ev, dir = path.join(os.tmpdir(), 'videocode_lect
     m.vistos[l.archivo] = { v, tramos: [...(antes?.v === v ? antes.tramos : []), tramo] };
   }
   guardarMemoria(ruta, m);
-  return null;
+  return conAviso();
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

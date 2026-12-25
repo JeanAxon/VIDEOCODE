@@ -3,12 +3,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright-core';
 import { medirCuadro, resumirMediciones } from './auditoria_visual.mjs';
+import { abrirNavegador, enColab } from './equipo_local.mjs';
 
 const caja = (atributos, x, y, w, h, dentro = '') => `<div ${atributos} style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px">${dentro}</div>`;
 const subtitulo = (y, texto = 'raro no duele y') => `<div class="subtitulo" style="position:absolute;left:40px;top:${y}px;width:640px;text-align:center;font:700 44px sans-serif">${texto}</div>`;
 
-test('detecta el subtítulo sobre una boca o unas letras, y solo entonces', async () => {
-  const navegador = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+test('detecta el subtítulo sobre una boca o unas letras, y solo entonces', { skip: !enColab() && 'abre un navegador: npm run colab:correr -- --proyecto=<id> -- node --test scripts/probar_subtitulos.mjs' }, async () => {
+  const navegador = await abrirNavegador(chromium);
   try {
     const pagina = await navegador.newPage({ viewport: { width: 720, height: 1280 } });
     const medir = async (html, veces = 2) => {

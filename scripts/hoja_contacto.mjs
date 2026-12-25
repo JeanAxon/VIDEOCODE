@@ -268,6 +268,7 @@ async function main() {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) {
+  await (await import('./en_colab.mjs')).pasarAColab(import.meta.url);
   main().catch((err) => {
     console.error('[hoja_contacto] Error:', err.message);
     process.exit(1);

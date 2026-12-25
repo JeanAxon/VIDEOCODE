@@ -22,6 +22,7 @@ import {
 import { normalizarEfecto, resolverEfecto } from './efectos_sonido.mjs';
 import { cargarLimitesDuros } from './limites_duros.mjs';
 import { resolverMotorVoz } from './proveedores_voz/registro.mjs';
+import { exigirPermisoLocal } from './equipo_local.mjs';
 import {
   cargarActuaciones,
   normalizarSegmentos,
@@ -1289,6 +1290,7 @@ export async function generarAudio(opciones = {}) {
   }
 
   if (tareasPendientes.length > 0) {
+    if (proveedorVoz.id !== 'qwen3tts_colab') exigirPermisoLocal(`síntesis de voz con ${proveedorVoz.nombre}`);
     if (proveedorVoz.requiereReferencia && (!rutaReferencia || !fs.existsSync(rutaReferencia))) {
       throw new Error(`No se puede generar voz sin la referencia: ${rutaReferencia || '(sin ruta)'}`);
     }

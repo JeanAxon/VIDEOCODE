@@ -53,6 +53,15 @@ Construye escenas 3D estilizadas y cinematográficas usando `@libreria/estudio3d
    - **Choques y fractura física:** usa `simularChoque3D` para impactos con fricción y `crearObjetoRompible3D({ forma: 'vidrio'|'caja'|'pared'|'placa', ... })` para romper objetos en pedazos con gravedad, rebote real y escombros persistentes en el suelo.
 8. **VFX y ritmo:** combina `crearSistemaChispas3D`, `crearNubeHumo3D`, `crearExplosionHongo3D`, `crearConfeti3D`, `crearEstelaLuminosa3D` y `sacudidaImpacto` sincronizados a `tBomba` / SFX.
 
+## Rendimiento 3D (lo que hace lento un video es la CPU)
+
+- La T4 dibuja un fotograma en 30 ms. Mover vértices en JavaScript cuesta 10 veces más y decide cuánto tarda todo.
+- **Se esculpe una vez, al construir.** Por fotograma solo se mueven grupos, huesos y uniformes. Fundir pieles, alisar uniones o llamar a `computeVertexNormals()` en cada fotograma es el gasto principal: guarda el resultado y repítelo solo si cambió la pose.
+- Un personaje que está quieto no se vuelve a posar: compara la pose con la anterior y sal.
+- Una mano `fina: true` se vuelve a esculpir en cada fotograma y cuesta varios segundos en cada uno: solo en planos muy cortos, y mejor con la mano quieta respecto a la muñeca.
+- Apoyar una prenda con `THREE.Raycaster` sale barato (`motor/rayosRapidos.js` lo acelera solo). No escribas otro.
+- Sin contornos negros, `grosorContorno: 0`: el motor se ahorra dibujar la escena dos veces.
+
 ## Principios de movimiento y dirección de arte (aplicar siempre)
 
 - **Un solo lenguaje de movimiento por proyecto:** fija 1 familia de easing (`ease-out` entradas `300–500 ms`, `ease-in` salidas `200–300 ms`, `ease-in-out` cámara/reposición; `linear` **solo** en loops continuos) y escala duraciones al tamaño/distancia del objeto (objetos grandes/pesados +30–50 % más lentos y menos overshoot).

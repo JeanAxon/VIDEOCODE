@@ -11,6 +11,8 @@ import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
 import { chromium } from 'playwright-core';
+import { enColab, exigirPermisoLocal, pcProtegida } from './equipo_local.mjs';
+import { procesosDeRender } from './paginas_paralelas.mjs';
 import { MonitorTelemetria, detectarWebGL } from './telemetria.mjs';
 import { crearEmisorProgreso } from './progreso.mjs';
 import { actualizarMapaSilencioso } from './actualizar_mapa.mjs';
@@ -48,9 +50,11 @@ const ESCALA_CAPTURA_DEFECTO = 1.5;
 const FPS = 30;
 const DURACION_LEGACY = 5.0;
 const UMBRAL_FRAMES_PARALELO = 40;
+const FRAMES_POR_BLOQUE = 40;
 const CALIDAD_JPEG = 95;
 const MAX_WORKERS = 12;
-const MAX_WORKERS_NVENC = 3;
+// Las tarjetas de escritorio limitan los codificadores a la vez; las de Colab (T4, L4, A100) no.
+const MAX_WORKERS_NVENC = enColab() ? 12 : 3;
 const MODOS = ['normal', 'max'];
 const GPUS = ['auto', 'nvidia', 'intel'];
 const ENCODERS = ['auto', 'nvenc', 'x264'];
@@ -115,7 +119,7 @@ function parsearArgs(argv) {
     throw new Error(`Encoder inválido para --encoder: "${encoder}". Usa "auto", "nvenc" o "x264".`);
   }
 
-  const workers = Number.parseInt(valores['--workers'] ?? (esMax ? '8' : '4'), 10);
+  const workers = Number.parseInt(valores['--workers'] ?? (enColab() ? procesosDeRender() : esMax ? '8' : '4'), 10);
   if (!Number.isInteger(workers) || workers < 1 || workers > MAX_WORKERS) {
     throw new Error(
       `Valor inválido para --workers: "${valores['--workers']}". Debe ser un entero entre 1 y ${MAX_WORKERS}.`
@@ -233,7 +237,7 @@ function detectarGpuAutomatica() {
       ['--query-gpu=name', '--format=csv,noheader'],
       4000
     );
-    if (salida && /nvidia|geforce|rtx|quadro/i.test(salida)) return 'nvidia';
+    if (salida && /nvidia|geforce|rtx|quadro|tesla|\bl4\b|\ba100\b|\bv100\b/i.test(salida)) return 'nvidia';
   }
   return 'intel';
 }
@@ -444,14 +448,19 @@ function resolverBeat(timelineInfo, filtroBeat) {
   );
 }
 
+/**
+ * Tramos de poco más de 1 s que los procesos van tomando de una cola. Con un tramo fijo por proceso, quien recibía la escena
+ * más pesada seguía trabajando solo mientras los demás ya habían terminado.
+ */
 function dividirEnBloques(frameInicio, frameFin, numWorkers) {
   const totalFrames = frameFin - frameInicio;
-  const base = Math.floor(totalFrames / numWorkers);
-  const resto = totalFrames % numWorkers;
+  const cuantos = numWorkers === 1 ? 1 : Math.max(numWorkers, Math.ceil(totalFrames / FRAMES_POR_BLOQUE));
+  const base = Math.floor(totalFrames / cuantos);
+  const resto = totalFrames % cuantos;
   const bloques = [];
   let cursor = frameInicio;
 
-  for (let i = 0; i < numWorkers; i++) {
+  for (let i = 0; i < cuantos; i++) {
     const cantidad = base + (i < resto ? 1 : 0);
     bloques.push({
       indice: i,
@@ -527,7 +536,7 @@ async function abrirPaginaLista(
 
   await pagina.goto(url, { waitUntil: 'networkidle' });
   await pagina.waitForFunction(() => window.__VIDEOCODE_LISTO__ === true, null, {
-    timeout: 20000,
+    timeout: 90000,
   });
 
   return pagina;
@@ -706,11 +715,12 @@ function calcularHashComunProyecto(rutas, formato, encoderResuelto, fpsEfectivo,
   hashArchivoOpcional(hash, path.join(rutas.carpetaProyecto, 'index.html'));
   hashArchivoOpcional(hash, path.join(rutas.carpetaProyecto, 'proyecto.js'));
   hashArchivoOpcional(hash, rutas.archivoProyectoJson);
-  const dirUtileria = path.join(rutas.carpetaProyecto, 'utileria');
-  if (fs.existsSync(dirUtileria) && fs.statSync(dirUtileria).isDirectory()) {
-    const archivos = fs.readdirSync(dirUtileria).sort();
-    for (const f of archivos) {
-      hashArchivoOpcional(hash, path.join(dirUtileria, f));
+  for (const sub of ['utileria', 'escenas']) {
+    const dirExtra = path.join(rutas.carpetaProyecto, sub);
+    if (fs.existsSync(dirExtra) && fs.statSync(dirExtra).isDirectory()) {
+      for (const archivo of listarJs(dirExtra)) {
+        hashArchivoOpcional(hash, archivo);
+      }
     }
   }
   return hash.digest('hex');
@@ -1015,6 +1025,7 @@ export async function renderizarVideo(opciones = {}) {
   const url = `http://127.0.0.1:${direccion.port}/proyectos/${proyecto}/index.html`;
   salida.log(`[video] Vite listo en ${url}`);
 
+  exigirPermisoLocal('render de video');
   const navegador = await chromium.launch({
     executablePath: ejecutable,
     headless: true,
@@ -1257,20 +1268,28 @@ export async function renderizarVideo(opciones = {}) {
 
       monitor.marcarInicioCaptura();
 
-      codificadoresUsados = await Promise.all(
-        bloques.map((bloque, idx) =>
-          renderizarBloque({
-            pagina: paginas[idx],
-            bloque,
-            formato,
-            rutaSegmento: rutasSegmentos[idx],
-            codificador: codificadoresIniciales[idx],
-            procesosActivos,
-            onProgreso,
-            salida,
-          })
-        )
+      let siguiente = 0;
+      const codificadoresPorBloque = await Promise.all(
+        paginas.map(async (pagina, idx) => {
+          const usados = [];
+          while (siguiente < bloques.length) {
+            const bloque = bloques[siguiente];
+            siguiente += 1;
+            usados.push(await renderizarBloque({
+              pagina,
+              bloque,
+              formato,
+              rutaSegmento: rutasSegmentos[bloque.indice],
+              codificador: codificadoresIniciales[idx],
+              procesosActivos,
+              onProgreso,
+              salida,
+            }));
+          }
+          return usados;
+        })
       );
+      codificadoresUsados = codificadoresPorBloque.flat();
     }
 
     const encoderPorWorker = codificadoresUsados.map((c) =>
@@ -1356,44 +1375,14 @@ async function ejecutarCLI() {
     manejarErrorCLI(error, argv.includes('--json') && !argv.includes('--json-progreso'));
     return;
   }
-  const pidLocal = argv.includes('--local');
-  if (
-    pidLocal &&
-    process.env.VIDEOCODE_RENDER_COLAB === '1' &&
-    !argv.includes('--confirmar-local') &&
-    !process.env.COLAB_RELEASE_TAG &&
-    !process.env.VIDEOCODE_EN_COLAB
-  ) {
-    manejarErrorCLI(
-      new Error(
-        'Render local bloqueado por política del usuario (VIDEOCODE_RENDER_COLAB=1). Pregunta al usuario antes de pasar --local --confirmar-local.'
-      ),
-      args.json === true && !args.jsonProgreso
-    );
-    return;
-  }
-  const usarColab =
-    process.env.VIDEOCODE_RENDER_COLAB === '1' &&
-    !pidLocal &&
-    !process.env.COLAB_RELEASE_TAG &&
-    !process.env.VIDEOCODE_EN_COLAB;
   try {
-    if (usarColab) {
-      const { ejecutarRenderColab } = await import('./render_colab.mjs');
-      await ejecutarRenderColab({
-        proyecto: args.proyecto,
-        beat: args.beat || '',
-        modo: args.modo,
-        incremental: Boolean(args.incremental),
-        motionBlur: Boolean(args.motionBlur),
-        mudo: Boolean(args.mudo),
-        workers: argv.some((a) => a.startsWith('--workers=')) ? String(args.workers) : '2',
-        encoder: args.encoder,
-        gpu: args.gpu,
-        formato: args.formato,
-        incluirModelos3d: argv.includes('--incluir-modelos-3d'),
-      });
-      return;
+    if (!enColab() && pcProtegida()) {
+      if (!argv.includes('--local')) {
+        const { ejecutarRenderColab } = await import('./render_colab.mjs');
+        process.exitCode = await ejecutarRenderColab(argv);
+        return;
+      }
+      exigirPermisoLocal('render de video');
     }
     await renderizarVideo(args);
   } catch (error) {

@@ -8,7 +8,7 @@ import { spawnSync } from 'node:child_process';
 import { ESCUELA, buscar, esFalloDelServidor } from './escuela.mjs';
 
 const id = '99_prueba_automatica'; const dir = path.join(ESCUELA, 'ejercicios', id);
-const correr = (args, bin = '') => spawnSync('node', [path.join(ESCUELA, '../../../scripts/escuela.mjs'), ...args], { encoding: 'utf8', env: { ...process.env, PATH: `${bin}:${process.env.PATH}` }, timeout: 120000 });
+const correr = (args, bin = '') => spawnSync('node', [path.join(ESCUELA, '../../../scripts/escuela.mjs'), ...args], { encoding: 'utf8', env: { ...process.env, PATH: `${bin}:${process.env.PATH}` }, timeout: 900_000 });
 
 test('encuentra la conversación en cualquier nivel', () => { assert.equal(buscar({ a: { conversation_id: 'x1' } }, /^(conversation|session)_?id$/i), 'x1'); assert.equal(buscar({}, /x/), undefined); });
 test('rechaza esfuerzo alto y ejercicios que no existen', () => { assert.match(correr(['--ejercicio=01_alcancia', '--capturar', '--esfuerzo=high']).stderr, /Esfuerzo permitido/); assert.match(correr(['--ejercicio=../x', '--capturar']).stderr, /No existe el ejercicio/); });

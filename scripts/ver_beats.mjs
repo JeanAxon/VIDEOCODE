@@ -18,6 +18,8 @@ import { cargarLimitesDuros, calcularHashUtileria } from './limites_duros.mjs';
 import { detectarModoDeclarativo, leerEscenasProyecto } from './nucleo_proyectos.mjs';
 import { calcularHashBeatDeclarativo } from './esquema_escenas.mjs';
 import { resolverPythonTts } from './util_python.mjs';
+import { abrirNavegador } from './equipo_local.mjs';
+import { abrirProyecto, repartir } from './paginas_paralelas.mjs';
 
 const LIMITE_TITULAR_ANCHO = 620;
 const LIMITE_TITULAR_IZQ = 40;
@@ -1095,43 +1097,49 @@ export async function verBeats({ proyecto, beatsSpec = null, soloAnalizar = fals
     const { port } = servidor.httpServer.address();
     const url = `http://127.0.0.1:${port}/proyectos/${proyecto}/index.html`;
 
-    const navegador = await chromium.launch({
+    const navegador = await abrirNavegador(chromium, {
       executablePath: encontrarChromium(),
-      headless: true,
-      args: ['--use-gl=angle', '--use-angle=d3d11', '--enable-webgl', '--ignore-gpu-blocklist', '--no-sandbox'],
+      carpeta: rutas.carpetaProyecto,
     });
-    const pagina = await navegador.newPage({ viewport: { width: 720, height: 1280 }, deviceScaleFactor: 1 });
-    pagina.on('pageerror', (e) => errores.push(String(e)));
-    pagina.on('console', (m) => { if (m.type() === 'error') errores.push(m.text()); });
-
-    await pagina.addInitScript((d) => { window.__VIDEOCODE_AUDIO_TIEMPOS__ = d; }, tiempos);
-    await pagina.goto(url, { waitUntil: 'networkidle' });
-    await pagina.waitForFunction(() => window.__VIDEOCODE_LISTO__ === true, null, { timeout: 15000 });
-
-    // Si es 3D o híbrido, preparar revisor espacial no destructivo (`motor/revisor.js`).
-    if (esModo3dOHibrido) {
-      await pagina.evaluate(async () => {
-        try {
-          const base = window.__VIDEOCODE_BASE__;
-          if (base && base.escena && base.camara && base.renderizador) {
-            const mod = await import('/motor/revisor.js');
-            if (typeof mod.crearRevisor === 'function') {
-              window.__VIDEOCODE_REVISOR_3D__ = mod.crearRevisor(base.escena, base.camara, base.renderizador);
-            }
-          }
-        } catch {
-          window.__VIDEOCODE_REVISOR_3D__ = null;
-        }
+    let paginaBucle = null;
+    const abrir = async () => {
+      const pagina = await abrirProyecto(navegador, {
+        url, tiempos,
+        preparar: (p) => {
+          p.on('pageerror', (e) => errores.push(String(e)));
+          p.on('console', (m) => { if (m.type() === 'error') errores.push(m.text()); });
+        },
       });
-    }
+      paginaBucle ||= pagina;
+      // Si es 3D o híbrido, preparar revisor espacial no destructivo (`motor/revisor.js`).
+      if (esModo3dOHibrido) {
+        await pagina.evaluate(async () => {
+          try {
+            const base = window.__VIDEOCODE_BASE__;
+            if (base && base.escena && base.camara && base.renderizador) {
+              const mod = await import('/motor/revisor.js');
+              if (typeof mod.crearRevisor === 'function') {
+                window.__VIDEOCODE_REVISOR_3D__ = mod.crearRevisor(base.escena, base.camara, base.renderizador);
+              }
+            }
+          } catch {
+            window.__VIDEOCODE_REVISOR_3D__ = null;
+          }
+        });
+      }
+      return pagina;
+    };
 
     const limites = cargarLimitesDuros();
     const ps = limites?.congelamiento?.framesClave || [0.08, 0.25, 0.50, 0.75, 0.92];
-    const items = [];
-    for (const num of beatNums) {
+    // Cada beat anota lo suyo aparte y se junta en orden: el informe no depende de qué página acabó antes.
+    const porBeat = await repartir(beatNums, abrir, async (pagina, num) => {
+      const items = [];
+      const errores = [];
+      const incidenciasRevisor3d = [];
       const id = `beat_${String(num).padStart(2, '0')}`;
       const b = tiempos.beats.find((x) => x.id === id);
-      if (!b) continue;
+      if (!b) return null;
       let domMedio = null;
       for (const p of ps) {
         const f = Math.round((b.inicioSeg + b.duracionSeg * p) * fps);
@@ -1229,7 +1237,7 @@ export async function verBeats({ proyecto, beatsSpec = null, soloAnalizar = fals
         }
       }
 
-      auditoriaDomNuevos[id] = {
+      const dom = {
         id,
         titular: titularRes,
         velos: velosRes,
@@ -1240,9 +1248,18 @@ export async function verBeats({ proyecto, beatsSpec = null, soloAnalizar = fals
           ...bombaRes,
         },
       };
+      return { items, errores, incidenciasRevisor3d, dom };
+    });
+    const items = [];
+    for (const x of porBeat.filter(Boolean)) {
+      items.push(...x.items);
+      errores.push(...x.errores);
+      incidenciasRevisor3d.push(...x.incidenciasRevisor3d);
+      auditoriaDomNuevos[x.dom.id] = x.dom;
     }
 
     if (evaluarLoopAhora) {
+      const pagina = paginaBucle;
       const totalFrames = Math.max(2, Math.round(Number(tiempos.duracionTotalSeg || 0) * fps));
       await pagina.evaluate((rFps) => window.irAFrame(0, rFps), fps);
       await pagina.waitForTimeout(35);
@@ -1434,6 +1451,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToP
     if (a.startsWith('--beats=')) beatsSpec = a.slice('--beats='.length).trim();
     if (a === '--solo-analizar') soloAnalizar = true;
   }
+  await (await import('./en_colab.mjs')).pasarAColab(import.meta.url, { sinAudio: true });
   const res = await verBeats({ proyecto, beatsSpec, soloAnalizar });
   if (!res.ok) process.exit(1);
 }

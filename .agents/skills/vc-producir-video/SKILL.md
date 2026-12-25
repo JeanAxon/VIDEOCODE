@@ -46,17 +46,25 @@ Estado del reparto: `npm run reparto -- --proyecto=<id>`.
 | Antigravity | `invoke_subagent` con `TypeName: "self"` |
 | Otro, o sin subagentes | Termina la estación, dile al dueño que abra un chat nuevo y dale el encargo ya escrito |
 
-**Reparto:**
+**Reparto y modelo por estación:**
 
-| Subagente | Skill | Lee | Entrega | Después |
-|---|---|---|---|---|
-| A. Investigación y guion | `vc-investigar`, `vc-guion`, `voz-canal` | tema | `investigacion.md`, `guion.json` | el dueño aprueba el guion |
-| B0. Estilo | `vc-estilo` | `guion.json`, `reglas/CATALOGO_ESTILOS.md` | `estilo.json`, `salida/<id>/muestras/comparacion.png` | el dueño elige: enseña la imagen y pregunta como indica `vc-estilo` |
-| B. Dirección | `vc-direccion` | `guion.json`, `investigacion.md`, el estilo elegido | `direccion.md`, `storyboard.md` | el dueño aprueba el storyboard |
-| C. Audio *(puede ir a la vez que B0 o B)* | `vc-audio` | `guion.json` | `audio_tiempos.json`, `qa_guion_audio.json` | — |
-| D. Escenas, efectos y crítica *(por tandas)* | la del estilo elegido y la parte de efectos de `vc-audio` | `storyboard.md`, `direccion.md`, `audio_tiempos.json` | `escenas.json`, efectos por palabra, `sonidos.json` (con `efectos:cubrir`), `ver_beats.png` | el dueño aprueba los styleframes |
-| — Cierre | ninguna | — | `npm run cerrar` | lo lanza el coordinador, sin subagente |
-| E. Publicación | `distribucion-multired` | `guion.json`, `cierre.json` | `publicacion.md` | — |
+| Subagente | Modelo sugerido | Skill | Lee SOLO | Entrega | Después |
+|---|---|---|---|---|---|
+| A. Investigación y guion | **Opus / Pro** *(creativo)* | `vc-investigar`, `vc-guion`, `voz-canal` | `PIZARRON.md`, `APRENDIZAJES.md`, tema | `investigacion.md`, `guion.json` | el dueño aprueba el guion |
+| B0. Estilo | **Opus / Pro** *(visual)* | `vc-estilo` | `PIZARRON.md`, `guion.json` (beat 1), `reglas/CATALOGO_ESTILOS.md` | `estilo.json`, `salida/<id>/muestras/comparacion.png` | el dueño elige mirando las muestras |
+| B. Dirección | **Opus / Pro** *(creativo)* | `vc-direccion` | `PIZARRON.md`, `guion.json`, `investigacion.md`, estilo elegido | `direccion.md`, `storyboard.md` | el dueño aprueba el storyboard |
+| C. Audio *(en paralelo a B0/B)* | **Sonnet / Flash** *(mecánico)* | `vc-audio` | `PIZARRON.md`, `guion.json` | `audio_tiempos.json`, `qa_guion_audio.json` | — |
+| D. Escenas y crítica *(tandas ≤ 4–5 beats)* | **Opus / Pro** *(visual)* | solo la del estilo elegido | `PIZARRON.md`, `FICHA_ESCENAS.md`, tramo de `storyboard.md` y `direccion.md`, último `ver_beats.png` | `escenas.json` o `beats/` de su tanda, `FICHA_ESCENAS.md`, `ver_beats.png` | el dueño aprueba styleframes |
+| D-sfx. Conexión de efectos | **Sonnet / Flash** *(mecánico)* | sección SFX de `vc-audio` | `PIZARRON.md`, `sonidos.json`, `guion.json` | `sonidos.json` + `sfx` en `guion.json` (`efectos:cubrir`) | — |
+| — Cierre | **Coordinador** *(0 subagentes)* | ninguna | `PIZARRON.md` | `npm run cerrar` (render incremental en Colab) | en segundo plano |
+| E. Publicación | **Sonnet / Flash** *(mecánico)* | `distribucion-multired` + `ffmpeg-postrender` | `PIZARRON.md`, `guion.json`, `proyecto.json` | `publicacion.md` + `salida/<id>/exportes/` | — |
+
+## Pizarrón automático para continuar proyectos inconclusos (0 tokens)
+
+Todo proyecto activo mantiene `proyectos/<id>/PIZARRON.md` actualizado automáticamente por los guardianes y `npm run cerrar` (o manualmente con `npm run pizarron -- --proyecto=<id>` y `npm run pizarron -- --inconclusos`).
+
+- **Al abrir o retomar un proyecto en cualquier modelo**, lee **únicamente `proyectos/<id>/PIZARRON.md`** (~45 líneas): muestra qué estaciones están en verde, los fallos exactos pendientes, las últimas 3 decisiones del dueño y la receta **`Lee SOLO`** del siguiente paso.
+- **Cero archivos basura:** ningún agente ni subagente lee `AVANCE.md` entero, `qa_resultados.json` entero, respaldos (`.snapshots/`, `piezas_previas/`, `_ver_beats_tmp/`), ni beats ya aprobados que no va a editar.
 
 **Encargo de cada subagente** (corto; todo lo demás está en disco):
 
@@ -74,7 +82,7 @@ Estado del reparto: `npm run reparto -- --proyecto=<id>`.
 4. **Ningún subagente espera controles largos** (`ritmo`, `cerrar`, render): entrega y termina. Tú corres `npm run cerrar -- --proyecto=<id> --solo-previo` en segundo plano y, si algo falla, abres un agente nuevo solo con la lista de fallos y las rutas afectadas.
 5. **No se relee lo que no cambió.** El guardián de lecturas avisa una vez; si el agente perdió ese contexto o lo necesita, repite la orden y pasa. Nunca se trabaja de memoria por ahorrar: ante la duda, se lee.
 6. Si el dueño pide cambios creativos, continúa el mismo subagente de esa estación si sigue disponible; si no, abre uno nuevo con el cambio y las rutas.
-7. Lo creativo (B y D) usa el modelo más capaz disponible, con razonamiento **medio o bajo**: la calidad sale de reutilizar piezas y de mirar los pares, no de pensar más. No pidas subirlo; si algo no sale, encarga una pieza más pequeña. El ahorro sale de no releer, **no** de pensar menos el storyboard.
+7. Lo creativo/visual (A, B0, B, D y Juez de piezas) usa el modelo más capaz (`Opus / Pro`) con razonamiento **medio o bajo**: la calidad sale de reutilizar piezas y de mirar los pares, no de pensar más. Las tareas mecánicas (C Audio/TTS, conexión de efectos `efectos:cubrir` y E Publicación) usan un modelo ágil (`Sonnet / Flash`, `model: "sonnet"` en Claude Code). El ahorro sale de **leer solo lo justo (`PIZARRON.md` → `Lee SOLO`), cortar subagentes antes de ~45 llamadas** y no releer, **no** de pensar menos el storyboard.
 8. **Al enseñar un avance** pon primero el peor defecto que ves, y con referencia enseña los pares `salida/<id>/piezas/par_*.png`. "Riqueza 100" o "todo en verde" no describe cómo se ve.
 9. **Si el dueño pide cambiar de enfoque a mitad** (plano secuencia, otro estilo, otra cámara), antes de aceptar dile qué se pierde y qué hay que rehacer. Después, 3 fotogramas de prueba con el enfoque nuevo; solo si los aprueba se rehace el resto. Nunca respondas "100 % compatible" sin haberlos dibujado.
 10. **Ajustes:** mientras el video está en producción los hace el agente de su estación. Con el video ya cerrado (`cierre.json` en `terminado`), un ajuste pequeño se resuelve directo.

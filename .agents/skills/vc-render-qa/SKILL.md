@@ -21,7 +21,7 @@ npm run cerrar -- --proyecto=<id> --solo-previo   # todas las revisiones previas
 npm run cerrar -- --proyecto=<id>                 # lo anterior + render + revisión final + mezcla definitiva
 ```
 
-Ejecútala en segundo plano, con los styleframes ya aprobados por el dueño. Los flujos 2 a 5 de abajo son **para diagnosticar** un paso concreto que haya fallado: no los corras a mano si `cerrar` está en verde. Lo que sí es trabajo tuyo es **mirar** las hojas de fotogramas (flujo 1) y corregir lo flojo.
+Ejecútala en segundo plano, con los styleframes ya aprobados por el dueño. Corre entera en Colab: la primera vez de cada sesión tarda alrededor de 1 minuto más en subir el proyecto y preparar la máquina. Los flujos 2 a 5 de abajo son **para diagnosticar** un paso concreto que haya fallado: no los corras a mano si `cerrar` está en verde. Lo que sí es trabajo tuyo es **mirar** las hojas de fotogramas (flujo 1) y corregir lo flojo.
 
 ## Mapa de compuertas
 

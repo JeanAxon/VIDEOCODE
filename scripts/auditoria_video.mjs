@@ -176,6 +176,7 @@ async function main() {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.join(__dirname, 'auditoria_video.mjs')) {
+  await (await import('./en_colab.mjs')).pasarAColab(import.meta.url);
   main().catch((err) => {
     console.error('[auditoria_video] Error:', err.message);
     process.exit(1);

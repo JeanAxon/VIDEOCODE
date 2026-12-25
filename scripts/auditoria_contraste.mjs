@@ -30,6 +30,8 @@ import {
   rutaRelativaRepo as rutaRelativa,
 } from './nucleo_proyectos.mjs';
 import { cargarLimitesDuros } from './limites_duros.mjs';
+import { abrirNavegador } from './equipo_local.mjs';
+import { abrirProyecto, repartir } from './paginas_paralelas.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ANCHO = 720;
@@ -534,6 +536,7 @@ async function main() {
     return;
   }
   if (!args.proyecto) throw new Error('Indica --proyecto=<id>.');
+  await (await import('./en_colab.mjs')).pasarAColab(import.meta.url, { sinAudio: true });
   const limites = cargarLimitesDuros();
   const normalMin = Number(limites?.accesibilidad?.contrasteTextoNormalMin ?? 4.5);
   const grandeMin = Number(limites?.accesibilidad?.contrasteTextoGrandeMin ?? 3.0);
@@ -556,10 +559,9 @@ async function main() {
   await servidor.listen();
   const { port } = servidor.httpServer.address();
   const url = `http://127.0.0.1:${port}/proyectos/${args.proyecto}/index.html`;
-  const navegador = await chromium.launch({
+  const navegador = await abrirNavegador(chromium, {
     executablePath: encontrarChromium(),
-    headless: true,
-    args: ['--use-gl=angle', '--use-angle=d3d11', '--enable-webgl', '--ignore-gpu-blocklist', '--no-sandbox'],
+    carpeta: rutas.carpetaProyecto,
   });
 
   const erroresPagina = [];
@@ -571,18 +573,14 @@ async function main() {
   const decoradoIgnorado = new Set();
   let minimoRelacion = null;
   try {
-    const pagina = await navegador.newPage({ viewport: { width: ANCHO, height: ALTO }, deviceScaleFactor: 1 });
-    pagina.on('pageerror', (e) => erroresPagina.push(String(e)));
-    await pagina.addInitScript((d) => {
-      window.__VIDEOCODE_AUDIO_TIEMPOS__ = d;
-    }, tiempos);
-    await pagina.goto(url, { waitUntil: 'networkidle' });
-    await pagina.waitForFunction(() => window.__VIDEOCODE_LISTO__ === true, null, { timeout: 20000 });
-
-    for (const id of idsSeleccionados) {
+    const abrir = () => abrirProyecto(navegador, {
+      url, tiempos, viewport: { width: ANCHO, height: ALTO },
+      preparar: (pagina) => pagina.on('pageerror', (e) => erroresPagina.push(String(e))),
+    });
+    const capturas = await repartir(idsSeleccionados, abrir, async (pagina, id) => {
       const b = tiempos.beats.find((x) => String(x.id) === id);
-      if (!b) continue;
-      for (const p of muestras) {
+      const tomas = [];
+      for (const p of b ? muestras : []) {
         const tSeg = Number(b.inicioSeg ?? 0) + Number(b.duracionSeg ?? 0) * p;
         const frame = Math.round(tSeg * fps);
         await pagina.evaluate(([fr, rFps]) => window.irAFrame(fr, rFps), [frame, fps]);
@@ -600,6 +598,13 @@ async function main() {
             }
           });
         }
+        tomas.push({ id, p, tSeg, rec, png });
+      }
+      return tomas;
+    });
+
+    for (const tomas of capturas) {
+      for (const { id, p, tSeg, rec, png } of tomas) {
         muestrasAnalizadas += 1;
         for (const a of rec.avisos) avisos.push({ beat: id, p, tSeg: Number(tSeg.toFixed(2)), ...a });
         if (!png || !rec.elementos.length) continue;

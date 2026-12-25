@@ -632,6 +632,8 @@ function principal() {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  if (process.argv.includes('--calibrar')) (await import('./equipo_local.mjs')).exigirPermisoLocal('calibrar la estética con todas las referencias');
+  else await (await import('./en_colab.mjs')).pasarAColab(import.meta.url);
   try {
     principal();
   } catch (e) {

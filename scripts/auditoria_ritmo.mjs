@@ -11,6 +11,9 @@ import { cargarLimitesDuros } from './limites_duros.mjs';
 import { PLANOS_MAESTROS_PAPEL2D } from '../libreria/papel2d/catalogoFabrica.js';
 import { PLANOS_POR_PLANTILLA_LAB } from '../libreria/laboratorio2d/catalogo.js';
 import { RAIZ_REPO as RAIZ, resolverRutasProyecto } from './nucleo_proyectos.mjs';
+import { abrirNavegador } from './equipo_local.mjs';
+import { abrirProyecto, paginasPorRevision, repartir } from './paginas_paralelas.mjs';
+import { informarVisual, limitesVisual, medirCuadro } from './auditoria_visual.mjs';
 
 export const aplicaRitmo = (id) => {
   const c = cargarLimitesDuros()?.ritmoVisual;
@@ -42,10 +45,15 @@ export function motivosRitmo(id) {
   return rep.ok ? [] : [`Ritmo visual en fallo (${rep.fallos.length}): ${rep.fallos.slice(0, 5).join(' | ')}. Ejecuta: ${cmd}`];
 }
 
-export async function auditarRitmo(id) {
+/**
+ * Con `conVisual`, mide de paso la legibilidad y los apoyos (auditoria_visual.mjs): usa fotogramas que aquí ya se dibujan,
+ * y dibujarlos es casi todo lo que cuestan las dos revisiones.
+ */
+export async function auditarRitmo(id, { conVisual = false } = {}) {
   const { createServer } = await import('vite');
   const { chromium } = await import('playwright-core');
   const cfg = cargarLimitesDuros().ritmoVisual;
+  const cfgVisual = limitesVisual();
   const r = resolverRutasProyecto(id, RAIZ);
   const tiempos = JSON.parse(fs.readFileSync(path.join(r.carpetaSalida, 'audio_tiempos.json'), 'utf8'));
   const fps = 30;
@@ -77,19 +85,25 @@ export async function auditarRitmo(id) {
   const muestras = [];
   try {
     await servidor.listen();
-    navegador = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
-    const pagina = await navegador.newPage({ viewport: { width: 720, height: 1280 } });
-    await pagina.addInitScript((d) => { window.__VIDEOCODE_AUDIO_TIEMPOS__ = d; }, tiempos);
-    await pagina.goto(`http://127.0.0.1:${servidor.httpServer.address().port}/proyectos/${r.id}/index.html`, { waitUntil: 'networkidle' });
-    await pagina.waitForFunction(() => window.__VIDEOCODE_LISTO__ === true, null, { timeout: 30000 });
-    for (const b of info) {
-      for (let t = 0; t < b.duracionSeg; t += 0.25) {
+    navegador = await abrirNavegador(chromium, { carpeta: r.carpetaProyecto });
+    const url = `http://127.0.0.1:${servidor.httpServer.address().port}/proyectos/${r.id}/index.html`;
+    const porBeat = await repartir(info, () => abrirProyecto(navegador, { url, tiempos }), async (pagina, b) => {
+      const tomas = [];
+      const medidas = [];
+      const deRitmo = new Set();
+      const deVisual = new Set();
+      for (let t = 0; t < b.duracionSeg; t += 0.25) deRitmo.add(t);
+      if (conVisual) for (let t = cfgVisual.pasoSeg / 2; t < b.duracionSeg; t += cfgVisual.pasoSeg) deVisual.add(t);
+      for (const t of [...new Set([...deRitmo, ...deVisual])].sort((x, y) => x - y)) {
         const tAbs = b.inicioSeg + t;
         await pagina.evaluate(([f, v]) => window.irAFrame(f, v), [Math.round(tAbs * fps), fps]);
-        capturas.push(await pagina.screenshot({ type: 'jpeg', quality: 70, clip: { x: 0, y: 0, width: 720, height: 860 } }));
-        muestras.push({ t: tAbs, b });
+        if (deVisual.has(t)) medidas.push({ beat: b.id, t, ...(await pagina.evaluate(medirCuadro)) });
+        if (deRitmo.has(t)) tomas.push({ t: tAbs, b, foto: await pagina.screenshot({ type: 'jpeg', quality: 70, clip: { x: 0, y: 0, width: 720, height: 860 } }) });
       }
-    }
+      return { tomas, medidas };
+    }, paginasPorRevision() + (conVisual ? 1 : 0));
+    for (const { foto, ...muestra } of porBeat.flatMap((x) => x.tomas)) { capturas.push(foto); muestras.push(muestra); }
+    if (conVisual) informarVisual(r, porBeat.flatMap((x) => x.medidas), cfgVisual);
   } finally {
     await navegador?.close();
     await servidor.close();
@@ -128,7 +142,8 @@ export async function auditarRitmo(id) {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const id = process.argv.find((a) => a.startsWith('--proyecto='))?.slice(11);
   if (!id) { console.error('Uso: node scripts/auditoria_ritmo.mjs --proyecto=<id>'); process.exit(1); }
-  const rep = await auditarRitmo(id);
+  await (await import('./en_colab.mjs')).pasarAColab(import.meta.url, { sinAudio: true });
+  const rep = await auditarRitmo(id, { conVisual: process.argv.includes('--con-visual') });
   console.log(JSON.stringify(rep, null, 2));
   if (!rep.ok) process.exit(1);
 }

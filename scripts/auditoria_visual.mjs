@@ -14,16 +14,13 @@ import { fileURLToPath } from 'node:url';
 import { cargarLimitesDuros } from './limites_duros.mjs';
 import { RAIZ_REPO as RAIZ, resolverRutasProyecto } from './nucleo_proyectos.mjs';
 import { aplicaRitmo } from './auditoria_ritmo.mjs';
+import { abrirNavegador, esEscena3D } from './equipo_local.mjs';
+import { abrirProyecto, repartir } from './paginas_paralelas.mjs';
 
 const DEFECTO = { rotuloMinPx: 28, rotuloPrincipalMinPx: 44, desenfoqueMaxPx: 1, rostroTapadoMax: 0.25, sinApoyoMax: 0.5, pisadoMax: 0.2, pasoSeg: 0.5 };
 const NOMBRE_INFORME = 'auditoria_visual.json';
 
-/** ¿El video dibuja con Three.js? Mira proyecto.js y los módulos propios, no las muestras de estilo. */
-export function esEscena3D(carpeta) {
-  const js = (dir) => { try { return fs.readdirSync(dir).filter((f) => f.endsWith('.js') && f !== 'anclasPalabras.js').map((f) => path.join(dir, f)); } catch { return []; } };
-  return ['', 'beats', 'escenas', 'utileria'].flatMap((d) => js(path.join(carpeta, d)))
-    .some((f) => /from ['"]three['"]|@libreria\/estudio3d/.test(fs.readFileSync(f, 'utf8')));
-}
+export { esEscena3D };
 
 /** Proyectos nuevos en modo cine (los de `ritmoVisual.proyectosExentos` quedan fuera). */
 export function aplicaAuditoriaVisual(id) {
@@ -261,10 +258,20 @@ export function resumirMediciones(muestras, limites = {}) {
   return { fallos, avisos, conteo: { rotulos: rot.size, rostros: caras.size, apoyos: apo.size, cuadros: muestras.length } };
 }
 
+export const limitesVisual = () => ({ ...DEFECTO, ...(cargarLimitesDuros()?.legibilidadVisual || {}) });
+
+/** Escribe el informe del video entero a partir de lo medido en cada fotograma. */
+export function informarVisual(r, muestras, cfg = limitesVisual()) {
+  const { fallos, avisos, conteo } = resumirMediciones(muestras, cfg);
+  const rep = { version: 'auditoria_visual/1', proyecto: r.id, hash: hashVisual(r), ok: fallos.length === 0, conteo, fallos, avisos };
+  fs.writeFileSync(path.join(r.carpetaSalida, NOMBRE_INFORME), `${JSON.stringify(rep, null, 2)}\n`);
+  return rep;
+}
+
 export async function auditarVisual(id, { tanda = null } = {}) {
   const { createServer } = await import('vite');
   const { chromium } = await import('playwright-core');
-  const cfg = { ...DEFECTO, ...(cargarLimitesDuros()?.legibilidadVisual || {}) };
+  const cfg = limitesVisual();
   const r = resolverRutasProyecto(id, RAIZ);
   const tiempos = JSON.parse(fs.readFileSync(path.join(r.carpetaSalida, 'audio_tiempos.json'), 'utf8'));
   const fps = tiempos.fps || 30;
@@ -273,26 +280,25 @@ export async function auditarVisual(id, { tanda = null } = {}) {
   let navegador;
   try {
     await servidor.listen();
-    navegador = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
-    const pagina = await navegador.newPage({ viewport: { width: 720, height: 1280 } });
-    await pagina.addInitScript((d) => { window.__VIDEOCODE_AUDIO_TIEMPOS__ = d; }, tiempos);
-    await pagina.goto(`http://127.0.0.1:${servidor.httpServer.address().port}/proyectos/${r.id}/index.html`, { waitUntil: 'networkidle' });
-    await pagina.waitForFunction(() => window.__VIDEOCODE_LISTO__ === true, null, { timeout: 30000 });
-    for (const b of tanda ? tiempos.beats.slice(tanda[0] - 1, tanda[1]) : tiempos.beats) {
+    navegador = await abrirNavegador(chromium, { carpeta: r.carpetaProyecto });
+    const url = `http://127.0.0.1:${servidor.httpServer.address().port}/proyectos/${r.id}/index.html`;
+    const beats = tanda ? tiempos.beats.slice(tanda[0] - 1, tanda[1]) : tiempos.beats;
+    const porBeat = await repartir(beats, () => abrirProyecto(navegador, { url, tiempos }), async (pagina, b) => {
+      const medidas = [];
       for (let t = cfg.pasoSeg / 2; t < b.duracionSeg; t += cfg.pasoSeg) {
         await pagina.evaluate(([f, v]) => window.irAFrame(f, v), [Math.round((b.inicioSeg + t) * fps), fps]);
-        muestras.push({ beat: b.id, t, ...(await pagina.evaluate(medirCuadro)) });
+        medidas.push({ beat: b.id, t, ...(await pagina.evaluate(medirCuadro)) });
       }
-    }
+      return medidas;
+    });
+    muestras.push(...porBeat.flat());
   } finally {
     await navegador?.close();
     await servidor.close();
   }
+  if (!tanda) return informarVisual(r, muestras, cfg);
   const { fallos, avisos, conteo } = resumirMediciones(muestras, cfg);
-  if (tanda) return { version: 'auditoria_visual/1', proyecto: r.id, parcial: `beats ${tanda.join(' a ')}`, ok: fallos.length === 0, conteo, fallos, avisos };
-  const rep = { version: 'auditoria_visual/1', proyecto: r.id, hash: hashVisual(r), ok: fallos.length === 0, conteo, fallos, avisos };
-  fs.writeFileSync(path.join(r.carpetaSalida, NOMBRE_INFORME), `${JSON.stringify(rep, null, 2)}\n`);
-  return rep;
+  return { version: 'auditoria_visual/1', proyecto: r.id, parcial: `beats ${tanda.join(' a ')}`, ok: fallos.length === 0, conteo, fallos, avisos };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -301,6 +307,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const pedido = process.argv.find((a) => a.startsWith('--beats='))?.slice(8);
   const m = pedido && /^(\d+)(?:\.\.(\d+))?$/.exec(pedido);
   if (pedido && !m) { console.error('Usa --beats=N o --beats=A..B'); process.exit(1); }
+  await (await import('./en_colab.mjs')).pasarAColab(import.meta.url, { sinAudio: true });
   const rep = await auditarVisual(id, { tanda: m ? [Number(m[1]), Number(m[2] || m[1])] : null });
   console.log(JSON.stringify(rep, null, 2));
   if (!rep.ok) process.exit(1);

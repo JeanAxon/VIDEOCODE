@@ -22,7 +22,9 @@ import crypto from 'node:crypto';
 import readline from 'node:readline/promises';
 import { fileURLToPath } from 'node:url';
 import { leerPropuestas, motivosMuestras } from './muestras_estilo.mjs';
+import { ARCHIVO_PERMISO_LOCAL, anotarPermisoLocal, leerPreguntaLocal, ordenProhibida } from './equipo_local.mjs';
 import { ARCHIVO_PERMISO, OPCION_APROBAR, anotarRespuesta, permisoVigente, prepararPregunta } from './permiso_regresion.mjs';
+import { actualizarPizarron } from './pizarron.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const ESTACIONES = ['guion', 'estilo', 'direccion', 'audio', 'escenas', 'publicacion'];
@@ -183,6 +185,7 @@ function preguntaEstilo(ev, raiz, negar, contar) {
   const p = propuestas.find((x) => x.nombre === dicho);
   if (!p) return contar(`[estilo] El dueño no eligió ninguna muestra de «${id}»${dicho ? `; dijo: "${dicho}"` : ''}. Haz muestras nuevas con lo que pidió y vuelve a preguntar.`);
   anotarEstilo(id, p, 'pregunta', raiz);
+  try { actualizarPizarron(id, { raiz, silencioso: true }); } catch { /* informativo */ }
   return contar(`[estilo] El dueño eligió «${p.nombre}» para «${id}». Ya se puede hacer el storyboard; escenas usa solo la skill de ese estilo.`);
 }
 
@@ -206,6 +209,25 @@ function preguntaDibujos(ev, raiz, negar, contar) {
   return contar(anotarRespuesta(resp?.answers?.[q.question], raiz)
     ? '[dibujos] El dueño aprobó estos fotogramas. Corre una vez npm run regresion:aprobar; el permiso no sirve para otros.'
     : '[dibujos] Sin aprobación: la referencia no cambia. Corrige lo que pidió el dueño, o repite la revisión si la librería cambió mientras respondía.');
+}
+
+/* ------------------------------------------------------------------ permiso para usar la PC del dueño */
+
+function preguntaLocal(ev, raiz, negar, contar) {
+  const lista = (ev.tool_input.questions || []).map((q) => ({ q, p: leerPreguntaLocal(q.question) })).filter((x) => x.p);
+  if (!lista.length) return null;
+  const [{ q, p }] = lista;
+  if (ev.hook_event_name === 'PreToolUse') {
+    if (ev.tool_input.answers) return negar('[equipo-local] La respuesta la da el dueño: no la rellenes tú.');
+    if (p.error) return negar(`[equipo-local] Pregunta incompleta: ${p.error}.`);
+    if (ev.tool_input.questions.length > 1 || q.multiSelect || !['Permitir', 'No permitir'].every((n) => q.options?.some((o) => o.label === n))) return negar('[equipo-local] Pregúntalo solo, con las opciones exactas "Permitir" y "No permitir" y sin selección múltiple.');
+    return null;
+  }
+  let resp = ev.tool_response;
+  if (typeof resp === 'string') { try { resp = JSON.parse(resp); } catch { resp = null; } }
+  if (resp?.answers?.[q.question] !== 'Permitir') return contar('[equipo-local] Sin permiso: no uses la PC del dueño. Hazlo en Colab.');
+  anotarPermisoLocal(p, raiz);
+  return contar(`[equipo-local] El dueño permitió «${p.que}» en su PC. Repite la orden una sola vez con --local, antes de 30 minutos.`);
 }
 
 /* ------------------------------------------------------------------ decisión */
@@ -302,6 +324,8 @@ export function atenderHook(ev, raiz = RAIZ) {
   if (herramienta === 'AskUserQuestion') {
     const dibujos = preguntaDibujos(ev, raiz, negar, contar);
     if (dibujos) return dibujos;
+    const local = preguntaLocal(ev, raiz, negar, contar);
+    if (local) return local;
     const estilo = preguntaEstilo(ev, raiz, negar, contar);
     if (estilo) return estilo;
     const lista = (entrada.questions || []).map((q) => ({ q, p: leerPregunta(q.question) })).filter((x) => x.p);
@@ -318,6 +342,7 @@ export function atenderHook(ev, raiz = RAIZ) {
     return contar(lista.map(({ q, p }) => {
       if (resp?.answers?.[q.question] !== 'Permitir') return `[reparto] Sin permiso para «${p.estacion}» de «${p.id}»: repártelo como pide vc-producir-video.`;
       anotarPermiso(p, 'pregunta', raiz);
+      try { actualizarPizarron(p.id, { raiz, silencioso: true }); } catch { /* informativo */ }
       return `[reparto] El dueño permitió hacer «${p.estacion}» de «${p.id}» sin repartir. Vale solo para esa estación.`;
     }).join('\n'));
   }
@@ -328,8 +353,12 @@ export function atenderHook(ev, raiz = RAIZ) {
     const registro = `/${path.basename(rutaRegistro('x', raiz))}`;
     const destinos = [entrada.file_path, entrada.path, entrada.destination].map((x) => String(x || ''));
     if ((destinos.some((x) => x.endsWith(registro)) && !/read|get_/.test(herramienta)) || escribeEnBash(orden, registro)) return negar('[reparto] El registro del reparto no se edita a mano: lo escribe el guardián.');
+    if ((destinos.some((x) => /(?:^|\/)proyectos\/[\w-]+\/PIZARRON\.md$/.test(x.replace(/\\/g, '/'))) && !/read|get_/.test(herramienta)) || escribeEnBash(orden, 'PIZARRON.md')) return negar('[pizarrón] PIZARRON.md se genera solo (0 tokens) y no se edita a mano. Usa `npm run pizarron -- --proyecto=<id>` si necesitas refrescarlo.');
     if (/(?:^|[;&|(\n])\s*(?:npm run [^`\n]*reparto:permitir|node [^`\n]*guardian_reparto\.mjs["']?\s+permitir)/.test(orden)) return negar('[reparto] Ese comando es del dueño, en su terminal. Tú pide permiso con AskUserQuestion.');
     if (/(?:^|[;&|(\n])\s*(?:npm run [^`\n]*estilo:elegir|node [^`\n]*muestras_estilo\.mjs["']?\s+elegir)/.test(orden)) return negar('[estilo] Elegir es del dueño. Tú pregúntale con AskUserQuestion.');
+    const enLaPc = ordenProhibida(orden, ev.cwd || raiz, raiz);
+    if (enLaPc) return negar(enLaPc);
+    if (destinos.some((d) => d.endsWith(ARCHIVO_PERMISO_LOCAL)) || escribeEnBash(orden, ARCHIVO_PERMISO_LOCAL)) return negar('[equipo-local] El permiso no se escribe a mano: lo da el dueño con su botón.');
     const protegidos = [ARCHIVO_PERMISO, 'reglas/regresion_visual/'];
     const lee = /read|get_|list|search|tree/.test(String(herramienta).split('__').pop());
     if (protegidos.some((x) => (!lee && destinos.some((d) => d.replace(/\\/g, '/').includes(x))) || escribeEnBash(orden, x)) || COPIA_A_REFERENCIA.test(orden)) return negar('[dibujos] La referencia y su permiso no se editan a mano: pregunta al dueño con "Dibujos · librería: ...".');
@@ -338,7 +367,16 @@ export function atenderHook(ev, raiz = RAIZ) {
     return motivo ? negar(motivo) : null;
   }
   if (evento === 'PostToolUse') {
-    const avisos = registrar({ trabajo: trabajoDe(herramienta, entrada, { soloMencion: true }), agente, tipo, raiz });
+    const mencionado = trabajoDe(herramienta, entrada, { soloMencion: true });
+    const avisos = registrar({ trabajo: mencionado, agente, tipo, raiz });
+    const idsTocados = new Set(mencionado.map((t) => t.id));
+    for (const d of [entrada.file_path, entrada.path, entrada.destination]) {
+      const m = /(?:^|\/)proyectos\/([\w-]+)\//.exec(String(d || '').replace(/\\/g, '/'));
+      if (m && !m[1].startsWith('_')) idsTocados.add(m[1]);
+    }
+    for (const idProy of idsTocados) {
+      try { actualizarPizarron(idProy, { raiz, silencioso: true }); } catch { /* informativo */ }
+    }
     if (avisos.length) return contar(`[reparto] Se cambió ${avisos.join(', ')} sin respetar el reparto. npm run cerrar no renderizará hasta que lo haga el agente de esa estación o el dueño dé permiso.`);
   }
   return null;

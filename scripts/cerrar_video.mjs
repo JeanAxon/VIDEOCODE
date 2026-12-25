@@ -5,12 +5,15 @@
 // no relaja umbrales y nunca usa --forzar.
 //
 //   npm run cerrar -- --proyecto=<id> --solo-previo   revisa todo antes del render y junta los fallos
-//   npm run cerrar -- --proyecto=<id>                 previo + render en Colab + revisión final + mezcla
+//   npm run cerrar -- --proyecto=<id>                 previo + render + revisión final + mezcla
 //   npm run cerrar -- --proyecto=<id> --simular       muestra los pasos sin ejecutar nada
 //   Opciones: --desde-cero (ignora lo ya aprobado) · --mantener-colab (no apaga la GPU al terminar)
 //
 // Imprime una línea por paso. El detalle queda en salida/<id>/cierre/*.txt (el limpiador borra los .log) y el resumen en
 // salida/<id>/cierre.json. Si se repite, salta lo que ya está aprobado y no cambió.
+//
+// TODO corre en Colab: la PC comprueba los registros (estilo, dirección, reparto), envía el proyecto, muestra el avance y
+// recibe los archivos. Este mismo script se ejecuta en los dos lados; enColab() dice en cuál está.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -18,6 +21,8 @@ import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { RAIZ_REPO as RAIZ, leerJsonOpcional, listarProyectos, resolverRutasProyecto, rutaRelativaRepo as rel } from './nucleo_proyectos.mjs';
 import { cargarEnvLocal } from './proveedores_voz/registro.mjs';
+import { enColab, pcProtegida } from './equipo_local.mjs';
+import { procesosDeRender, revisionesALaVez } from './paginas_paralelas.mjs';
 import { aplicaRitmo, motivosRitmo } from './auditoria_ritmo.mjs';
 import { aplicaAuditoriaVisual, motivosVisual } from './auditoria_visual.mjs';
 import { aplicaPiezas, motivosPiezas } from './piezas.mjs';
@@ -28,9 +33,10 @@ import { revisarEfectos } from './efectos_sonido.mjs';
 import { cargarLimitesDuros, resolverPerfilProyecto } from './limites_duros.mjs';
 import { informeGasto, lineasInforme } from './informe_gasto.mjs';
 import { verificarCompuertasPublicacion } from './estado_plan.mjs';
+import { actualizarPizarron } from './pizarron.mjs';
 
 const MAX_LINEAS_FALLO = 12;
-const INTENTOS_RENDER = 3;
+const INTENTOS_GPU = 3; // si Colab no tiene GPU libre, espera 5 min entre intentos
 const TANDA = 6;
 const EXT_FUENTE = /\.(js|mjs|json|html|css)$/i;
 
@@ -153,24 +159,9 @@ export function resumirFallo(texto) {
   return [...new Set(claves.length ? claves : lineas.slice(-6))].slice(0, MAX_LINEAS_FALLO).map((l) => (l.length > 240 ? `${l.slice(0, 239)}…` : l));
 }
 
-/** Decide si un render fallido merece otro intento. Solo se repiten cortes de red y falta de GPU. */
-export function clasificarFalloRender(texto) {
-  if (/\[compuertas\]/i.test(texto)) return 'compuerta';
-  if (/HTTP 503|HTTP 429|while allocating/i.test(texto)) return 'sin_gpu';
-  if (/Connection aborted|Connection was lost|Connection reset|Connection refused|timed out|TimeoutError|ECONNRESET|ETIMEDOUT|EAI_AGAIN|Max retries exceeded/i.test(texto)) return 'red';
-  return 'otro';
-}
-
-/** El navegador no llegó a cargar a tiempo: suele ser la PC cargada por las demás comprobaciones, no el video. */
+/** El navegador no llegó a cargar a tiempo: suele ser la máquina cargada por las demás comprobaciones, no el video. */
 export const esTiempoAgotado = (texto) => /TimeoutError|Timeout \d+ms exceeded/.test(texto);
 
-/** Saldo de Colab leído de `colab usage`; null si no se pudo leer. */
-export function leerSaldo(texto) {
-  const m = /balance:\s*([\d.,]+)/i.exec(texto || '');
-  return m ? Number(m[1].replace(/,/g, '')) : null;
-}
-
-const esperar = (ms) => new Promise((s) => setTimeout(s, ms));
 const probar = (cmd, args) => spawnSync(cmd, args, { cwd: RAIZ, encoding: 'utf8', timeout: 60000 });
 const nodo = (script, ...args) => [process.execPath, [path.join('scripts', script), ...args]];
 
@@ -184,7 +175,67 @@ function datosMp4(ruta) {
 
 const md5Video = (ruta) => probar('ffmpeg', ['-v', 'error', '-i', ruta, '-map', '0:v', '-c', 'copy', '-f', 'md5', '-']).stdout?.trim();
 
+/** Lo que solo se puede comprobar en la PC: registros de quién hizo qué y qué eligió el dueño. */
+function faltasDeRegistro(id) {
+  return [['estilo', motivosEstilo(id)], ['direccion', motivosDireccion(id)], ['reparto', motivosReparto(id)]]
+    .filter(([, motivos]) => motivos.length).map(([paso, motivos]) => ({ paso, motivos }));
+}
+
+/** Desde la PC: envía el cierre completo a Colab (o lo hace aquí si la instalación es local) y después hace los registros. */
+async function cerrarDesdeLaPc(args, r) {
+  const id = r.id;
+  const remoto = pcProtegida();
+  const dirLog = path.join(r.carpetaSalida, 'cierre');
+  fs.mkdirSync(dirLog, { recursive: true });
+  fs.writeFileSync(path.join(dirLog, 'registros.json'), `${JSON.stringify(faltasDeRegistro(id), null, 2)}\n`);
+  let ok;
+  let sesionOcupadaFn = () => false;
+  if (remoto) {
+    const modColab = await import('./en_colab.mjs');
+    sesionOcupadaFn = modColab.sesionOcupadaLocal;
+    const opciones = [args.soloPrevio && '--solo-previo', args.desdeCero && '--desde-cero'].filter(Boolean);
+    const { codigo } = await modColab.ejecutarEnColab({ ids: [id], comando: ['node', 'scripts/cerrar_video.mjs', `--proyecto=${id}`, ...opciones], intentosGpu: INTENTOS_GPU });
+    ok = codigo === 0;
+  } else ({ ok } = await cerrarAqui(args));
+  try { actualizarPizarron(id, { raiz: RAIZ, silencioso: true }); } catch { /* informativo */ }
+  if (!ok || args.soloPrevio) return { ok };
+
+  // Registros: útiles, pero un fallo aquí no invalida el video.
+  for (const [nombre, cmd] of [['tokens', nodo('registrar_tokens.mjs', '--importar-runs')], ['aprendizajes', nodo('aprendizajes.mjs')]]) {
+    const s = await correr(...cmd, path.join(dirLog, `${nombre}.txt`));
+    if (s.codigo !== 0) console.log(`  ⚠ ${nombre} · no se actualizó; ver ${rel(path.join(dirLog, `${nombre}.txt`))}`);
+  }
+  // Gasto real: solo informa, para comparar videos. Sin topes, por decisión del dueño.
+  try {
+    const gasto = informeGasto(id);
+    if (gasto) {
+      fs.writeFileSync(path.join(r.carpetaSalida, 'gasto_real.json'), `${JSON.stringify(gasto, null, 2)}\n`);
+      console.log(`  Gasto: ${lineasInforme(gasto).join('\n  ')}`);
+    }
+  } catch (e) { console.log(`  ⚠ gasto · sin informe: ${e.message}`); }
+  try { actualizarPizarron(id, { raiz: RAIZ, silencioso: true }); } catch { /* informativo */ }
+  if (remoto && !args.mantenerColab) {
+    const sesion = (process.env.VIDEOCODE_COLAB_SESSION || 'videocode').trim();
+    if (sesionOcupadaFn(sesion)) {
+      console.log('  ⚠ colab · otro proceso local tomó turno en la sesión; no se apaga');
+    } else {
+      const s = probar('colab', ['status', '-s', sesion]);
+      if (/Status:\s*BUSY/i.test(`${s.stdout || ''}${s.stderr || ''}`)) console.log('  ⚠ colab · sigue ocupado con otro trabajo; no se apaga');
+      else console.log(probar('colab', ['stop', '-s', sesion]).status === 0 ? '  ✓ colab apagado' : '  ⚠ colab · no se pudo apagar; ejecuta npm run colab:apagar');
+    }
+  }
+  return { ok: true };
+}
+
 export async function cerrarVideo(args) {
+  if (enColab() || args.simular) return cerrarAqui(args);
+  const r = resolverRutasProyecto(args.proyecto, RAIZ);
+  if (!fs.existsSync(r.carpetaProyecto)) throw new Error(`No existe proyectos/${r.id}`);
+  if (!fs.existsSync(path.join(r.carpetaSalida, 'audio_tiempos.json'))) throw new Error(`Falta salida/${r.id}/audio_tiempos.json: cierra antes la estación de audio (vc-audio).`);
+  return cerrarDesdeLaPc(args, r);
+}
+
+async function cerrarAqui(args) {
   cargarEnvLocal();
   const r = resolverRutasProyecto(args.proyecto, RAIZ);
   const id = r.id;
@@ -240,7 +291,7 @@ export async function cerrarVideo(args) {
     const previos = [...medicionesPrevias.filter((x) => x.aplica !== false), ...pasosEnOrden].map((x) => x.id);
     console.log(`[cerrar] ${id} (simulación, no se ejecuta nada)`);
     console.log(`  Previo: estilo → direccion → reparto → ${previos.join(' → ')} → compuertas`);
-    if (!args.soloPrevio) console.log('  Render y final: render (Colab) → comprobar MP4 → estética → auditar video → mezcla definitiva en el MP4 → audio → registro → apagar Colab');
+    if (!args.soloPrevio) console.log('  Render y final: render → comprobar MP4 → estética → auditar video → mezcla definitiva en el MP4 → audio → registro → apagar Colab');
     return { ok: true, simulado: true };
   }
 
@@ -281,6 +332,7 @@ export async function cerrarVideo(args) {
   const terminar = (ok, mensaje) => {
     estado.ok = ok;
     guardar();
+    if (!enColab()) { try { actualizarPizarron(id, { raiz: RAIZ, silencioso: true }); } catch { /* informativo */ } }
     console.log(`[cerrar] ${mensaje} · ${Math.round((Date.now() - inicio) / 1000)} s · ${rel(rutaEstado)}`);
     return { ok, estado };
   };
@@ -290,39 +342,38 @@ export async function cerrarVideo(args) {
     if (paso.aplica === false) return true;
     if (estado.aprobados[paso.id] && !(paso.motivos?.() || []).length) { linea('=', paso.id, 'sin cambios'); return true; }
     const t = Date.now();
-    const { codigo, texto } = await correr(...paso.cmd, path.join(dirLog, `${paso.id}.txt`));
+    // Sin orden propia: su informe ya lo dejó otro paso y aquí solo se juzga.
+    const { codigo, texto } = paso.cmd ? await correr(...paso.cmd, path.join(dirLog, `${paso.id}.txt`)) : { codigo: 0, texto: '' };
     const motivos = paso.motivos?.() || [];
     if (codigo !== 0 || motivos.length) {
       // «Falta el informe» solo es un síntoma: si el script se rompió, la causa está en su salida.
       const utiles = motivos.filter((m) => !/^Falta\b/.test(m));
       if (!ultima && estado.fase === 'previo' && codigo !== 0 && !utiles.length && esTiempoAgotado(texto)) {
         porRepetir.push(paso);
-        linea('…', paso.id, 'tiempo agotado; se repite al final, con la PC libre');
+        linea('…', paso.id, 'tiempo agotado; se repite al final, con la máquina libre');
         return false;
       }
       return fallar(paso.id, utiles.length || codigo === 0 ? motivos : resumirFallo(texto));
     }
     estado.aprobados[paso.id] = true;
     guardar();
-    linea('✓', paso.id, `${Math.round((Date.now() - t) / 1000)} s`);
+    linea('✓', paso.id, paso.cmd ? `${Math.round((Date.now() - t) / 1000)} s` : 'en la misma pasada');
     return true;
   };
 
   try {
     console.log(`[cerrar] ${id} · revisión previa`);
-    const estilo = motivosEstilo(id);
-    if (estilo.length) fallar('estilo', estilo);
-    const direccion = motivosDireccion(id);
-    if (direccion.length) fallar('direccion', direccion);
-    const reparto = motivosReparto(id);
-    if (reparto.length) fallar('reparto', reparto);
+    for (const f of leerJsonOpcional(path.join(dirLog, 'registros.json')) || []) fallar(f.paso, f.motivos);
 
-    // Las mediciones no dependen entre sí: van de tres en tres y se juntan todos los fallos,
+    // Las mediciones no dependen entre sí: van varias a la vez y se juntan todos los fallos,
     // para corregirlos en una sola ronda.
-    // La cadena capturas → mezcla → QA va en orden, y ocupa uno de los tres turnos.
-    const cadena = async () => {
-      let rehecho = false; // si un eslabón se repite, los siguientes también: leen lo que él dejó
-      for (const paso of pasosEnOrden) {
+    // Las tandas de capturas sí van en orden: cada una completa el informe de la anterior.
+    // El QA espera a todo lo que lee (capturas, mezcla y vista previa) y se repite si algo de eso se repitió.
+    const [mezcla, preview, pasoQa] = pasosEnOrden.slice(tandas.length);
+    const rehacerQa = [...tandas, mezcla, preview].some((x) => !estado.aprobados[x.id]);
+    const capturas = async () => {
+      let rehecho = false;
+      for (const paso of tandas) {
         if (rehecho) delete estado.aprobados[paso.id];
         rehecho ||= !estado.aprobados[paso.id];
         await ejecutar(paso);
@@ -330,8 +381,20 @@ export async function cerrarVideo(args) {
     };
     const [preVuelo, ...resto] = medicionesPrevias;
     await ejecutar(preVuelo);
-    const cola = [cadena, ...resto.map((paso) => () => ejecutar(paso))];
-    await Promise.all([0, 1, 2].map(async () => { while (cola.length) await cola.shift()(); }));
+    // Ritmo y legibilidad miran los mismos fotogramas: si faltan las dos, se dibujan una sola vez.
+    const [ritmo, visual] = ['ritmo', 'visual'].map((x) => resto.find((paso) => paso.id === x));
+    const juntas = [ritmo, visual].every((x) => x.aplica !== false && !estado.aprobados[x.id]);
+    const ritmoYVisual = async () => {
+      const informe = enSalida('auditoria_visual.json');
+      fs.rmSync(informe, { force: true });
+      await ejecutar({ ...ritmo, cmd: nodo('auditoria_ritmo.mjs', p, '--con-visual') });
+      await ejecutar(fs.existsSync(informe) ? { ...visual, cmd: null } : visual);
+    };
+    const sueltas = resto.filter((x) => !juntas || (x !== ritmo && x !== visual));
+    const cola = [...(juntas ? [ritmoYVisual] : []), capturas, ...sueltas.map((paso) => () => ejecutar(paso)), () => ejecutar(preview), () => ejecutar(mezcla)];
+    await Promise.all(Array.from({ length: revisionesALaVez() }, async () => { while (cola.length) await cola.shift()(); }));
+    if (rehacerQa) delete estado.aprobados.qa;
+    await ejecutar(pasoQa);
     const repetidos = porRepetir.splice(0);
     for (const paso of repetidos) await ejecutar(paso, { ultima: true });
     // El QA lee lo que dejan las capturas y la vista previa: si alguna se repitió, él también.
@@ -358,32 +421,19 @@ export async function cerrarVideo(args) {
     console.log(`[cerrar] ${id} · render y final`);
     if (estado.render?.huella === huella && fs.existsSync(mp4)) linea('=', 'render', 'el MP4 ya corresponde a estas escenas');
     else {
-      let listo = false;
-      for (let n = 1; n <= INTENTOS_RENDER && !listo; n += 1) {
-        const t = Date.now();
-        const { codigo, texto } = await correr(...nodo('render_video.mjs', p), path.join(dirLog, `render_${n}.txt`));
-        if (codigo === 0 && fs.existsSync(mp4) && fs.statSync(mp4).mtimeMs >= t - 1000) {
-          listo = true;
-          for (const x of ['estetica', 'auditar_video', 'audio']) delete estado.aprobados[x]; // eran del MP4 anterior
-          estado.render = { huella, fecha: new Date().toISOString(), intentos: n };
-          guardar();
-          linea('✓', 'render', `${Math.round((Date.now() - t) / 1000)} s, intento ${n}`);
-          break;
-        }
-        const clase = clasificarFalloRender(texto);
-        const saldo = clase === 'sin_gpu' ? leerSaldo(probar('colab', ['usage']).stdout) : null;
-        if (saldo !== null && saldo <= 0) {
-          fallar('render', ['La cuenta de Colab no tiene unidades. Reintentar no sirve: el dueño debe recargar o cambiar de cuenta.']);
-          return terminar(false, 'DETENIDO en el render');
-        }
-        if (n === INTENTOS_RENDER || !['sin_gpu', 'red'].includes(clase)) {
-          fallar('render', resumirFallo(texto));
-          return terminar(false, `DETENIDO en el render (intento ${n})`);
-        }
-        const pausa = clase === 'sin_gpu' ? 300 : 30;
-        linea('…', 'render', `${clase === 'red' ? 'corte de red' : 'Colab sin GPU libre'}; nuevo intento en ${pausa} s`);
-        await esperar(pausa * 1000);
+      const t = Date.now();
+      const argsRender = args.desdeCero
+        ? [p, `--workers=${procesosDeRender()}`]
+        : [p, '--incremental', `--workers=${procesosDeRender()}`];
+      const { codigo, texto } = await correr(...nodo('render_video.mjs', ...argsRender), path.join(dirLog, 'render.txt'));
+      if (codigo !== 0 || !fs.existsSync(mp4) || fs.statSync(mp4).mtimeMs < t - 1000) {
+        fallar('render', resumirFallo(texto));
+        return terminar(false, 'DETENIDO en el render');
       }
+      for (const x of ['estetica', 'auditar_video', 'audio']) delete estado.aprobados[x]; // eran del MP4 anterior
+      estado.render = { huella, fecha: new Date().toISOString() };
+      guardar();
+      linea('✓', 'render', `${Math.round((Date.now() - t) / 1000)} s`);
     }
 
     // --- Revisión del MP4 y mezcla definitiva.
@@ -419,29 +469,6 @@ export async function cerrarVideo(args) {
     linea('✓', 'mezcla_final', 'dentro del MP4, imagen intacta');
     await ejecutar({ id: 'audio', cmd: nodo('auditar_audio.mjs', p) });
 
-    // Registros: útiles, pero un fallo aquí no invalida el video.
-    for (const [nombre, cmd] of [['tokens', nodo('registrar_tokens.mjs', '--importar-runs')], ['aprendizajes', nodo('aprendizajes.mjs')]]) {
-      const s = await correr(...cmd, path.join(dirLog, `${nombre}.txt`));
-      if (s.codigo !== 0) linea('⚠', nombre, `no se actualizó; ver ${rel(path.join(dirLog, `${nombre}.txt`))}`);
-    }
-    // Gasto real: solo informa, para comparar videos. Sin topes, por decisión del dueño.
-    try {
-      const gasto = informeGasto(id);
-      if (gasto) {
-        fs.writeFileSync(enSalida('gasto_real.json'), `${JSON.stringify(gasto, null, 2)}\n`);
-        console.log(`  Gasto: ${lineasInforme(gasto).join('\n  ')}`);
-      }
-    } catch (e) { linea('⚠', 'gasto', `sin informe: ${e.message}`); }
-    if (!args.mantenerColab) {
-      const sesion = (process.env.VIDEOCODE_COLAB_SESSION || 'videocode').trim();
-      const s = probar('colab', ['status', '-s', sesion]);
-      const salida = `${s.stdout || ''}${s.stderr || ''}`;
-      if (s.status === 0 && !/not found/i.test(salida)) {
-        if (/Status:\s*BUSY/i.test(salida)) linea('⚠', 'colab', 'sigue ocupado con otro trabajo; no se apaga');
-        else if (probar('colab', ['stop', '-s', sesion]).status === 0) linea('✓', 'colab apagado');
-        else linea('⚠', 'colab', 'no se pudo apagar; ejecuta npm run colab:apagar');
-      }
-    }
     if (estado.fallos.length) return terminar(false, 'MP4 generado, pero la auditoría de audio falló');
     estado.fase = 'terminado';
     console.log(`  Video: ${rel(mp4)}\n  Mira: ${rel(enSalida('hoja_contacto.png'))} y ${rel(enSalida('estetica_peores.png'))}`);

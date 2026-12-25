@@ -424,6 +424,7 @@ const esInvocacionDirecta =
 
 if (esInvocacionDirecta) {
   try {
+    (await import('./equipo_local.mjs')).exigirPermisoLocal('análisis de referencias con la tarjeta gráfica'); // transcripción y Demucs
     if (opciones.video !== null) {
       const id = extraerId(opciones.video);
       if (!id) throw new Error('Uso: node scripts/actualizar_stupy_doo.mjs --video=<id|url de YouTube>');

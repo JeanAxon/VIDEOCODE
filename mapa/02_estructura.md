@@ -33,10 +33,15 @@
 | `npm run efectos:escuchar` | `node scripts/buscar_efectos.mjs escuchar` |
 | `npm run efectos:quitar` | `node scripts/buscar_efectos.mjs quitar` |
 | `npm run probar:efectos` | `node --test scripts/probar_efectos.mjs` |
-| `npm run probar:cierre` | `node --test scripts/probar_cierre.mjs scripts/probar_piezas.mjs scripts/probar_reparto.mjs scripts/probar_estilo.mjs scripts/probar_lecturas.mjs scripts/probar_subtitulos.mjs scripts/probar_efectos.mjs` |
+| `npm run probar:pizarron` | `node --test scripts/probar_pizarron.mjs` |
+| `npm run probar:cierre` | `node --test scripts/probar_cierre.mjs scripts/probar_piezas.mjs scripts/probar_reparto.mjs scripts/probar_estilo.mjs scripts/probar_lecturas.mjs scripts/probar_subtitulos.mjs scripts/probar_efectos.mjs scripts/probar_pizarron.mjs` |
+| `npm run pizarron` | `node scripts/pizarron.mjs` |
 | `npm run cerrar` | `node scripts/cerrar_video.mjs` |
 | `npm run render:rapido` | `node scripts/render_video.mjs --incremental` |
 | `npm run render:colab` | `node scripts/render_colab.mjs` |
+| `npm run colab:correr` | `node scripts/en_colab.mjs` |
+| `npm run probar:equipo` | `node --test scripts/probar_equipo_local.mjs` |
+| `npm run probar:rayos` | `node --test scripts/probar_rayos.mjs` |
 | `npm run colab:estado` | `colab status -s videocode \|\| colab sessions` |
 | `npm run colab:cuota` | `colab usage` |
 | `npm run colab:apagar` | `colab stop -s videocode` |

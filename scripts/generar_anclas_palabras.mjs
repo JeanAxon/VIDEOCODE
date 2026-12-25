@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { resolverRutasProyecto, RAIZ_REPO } from './nucleo_proyectos.mjs';
 import { sincronizarEstadoPlanSilencioso } from './estado_plan.mjs';
 import { resolverPythonTts } from './util_python.mjs';
+import { enColab } from './equipo_local.mjs';
 
 const PYTHON = resolverPythonTts();
 
@@ -290,6 +291,8 @@ print(json.dumps(out, ensure_ascii=False))
     const lineas = res.stdout.trim().split(/\r?\n/);
     try { whisperData = JSON.parse(lineas[lineas.length - 1]); } catch (_) {}
   } else {
+    // En Colab Whisper siempre se instala: si falla es un error, no un motivo para aproximar los tiempos en silencio.
+    if (enColab()) throw new Error(`[anclas_palabras] Whisper falló en Colab: ${(res.stderr || res.error?.message || '').trim().slice(-1500)}`);
     console.warn('[anclas_palabras] faster_whisper no disponible, usando Plan B por sílabas.');
   }
 
@@ -386,6 +389,8 @@ print(json.dumps(out, ensure_ascii=False))
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) {
+  // Whisper transcribe toda la voz con la CPU. Misma versión que usaba la PC, para obtener los mismos tiempos.
+  await (await import('./en_colab.mjs')).pasarAColab(import.meta.url, { paquetes: ['faster-whisper==1.2.1', 'av==18.1.0', 'ctranslate2==4.8.5'] });
   const { proyecto } = parsearArgs(process.argv.slice(2));
   generarAnclasPalabras({ proyecto });
 }

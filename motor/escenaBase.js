@@ -4,6 +4,9 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { PALETA } from './materiales.js';
+import { instalarRayosRapidos } from './rayosRapidos.js';
+
+instalarRayosRapidos();
 
 export const ANCHO_BASE = 720;
 export const ALTO_BASE = 1280;
@@ -720,6 +723,12 @@ export function crearEscenaBase(opciones = {}) {
     renderizador.getClearColor(colorLimpiezaPrev);
     const alphaLimpiezaPrev = renderizador.getClearAlpha();
 
+    // Los pases de normales no usan sombras: se calculan una sola vez, en el pase de color.
+    const sombras = renderizador.shadowMap;
+    const sombrasPrev = [sombras.autoUpdate, sombras.needsUpdate];
+    sombras.autoUpdate = false;
+    sombras.needsUpdate = false;
+
     // 1. Pase de profundidad completa si el desenfoque óptico (DoF) está activo
     if (paseDesenfoque.uniforms.uActivo.value > 0.5) {
       if (dofAutoFoco) {
@@ -734,25 +743,31 @@ export function crearEscenaBase(opciones = {}) {
       renderizador.render(escena, camara);
     }
 
-    // 2. Pase de normales/profundidad excluyendo objetos `sinContorno` para los contornos negros
+    // 2. Pase de normales/profundidad excluyendo objetos `sinContorno` para los contornos negros.
+    // Con grosor 0 no se vería nada: se ahorra dibujar toda la escena otra vez.
     const ocultados = [];
-    escena.traverse((obj) => {
-      if (obj.userData && obj.userData.sinContorno && obj.visible) {
-        obj.visible = false;
-        ocultados.push(obj);
-      }
-    });
+    const contornosPedidos = paseContornos.enabled;
+    paseContornos.enabled = contornosPedidos && paseContornos.uniforms.uGrosor.value > 0;
+    if (paseContornos.enabled) {
+      escena.traverse((obj) => {
+        if (obj.userData && obj.userData.sinContorno && obj.visible) {
+          obj.visible = false;
+          ocultados.push(obj);
+        }
+      });
 
-    escena.background = null;
-    escena.fog = null;
-    escena.overrideMaterial = materialNormal;
+      escena.background = null;
+      escena.fog = null;
+      escena.overrideMaterial = materialNormal;
 
-    renderizador.setRenderTarget(targetContornos);
-    renderizador.setClearColor(0x000000, 0);
-    renderizador.clear(true, true, false);
-    renderizador.render(escena, camara);
+      renderizador.setRenderTarget(targetContornos);
+      renderizador.setClearColor(0x000000, 0);
+      renderizador.clear(true, true, false);
+      renderizador.render(escena, camara);
+    }
 
     // Restaurar estado para el pase de color
+    [sombras.autoUpdate, sombras.needsUpdate] = sombrasPrev;
     renderizador.setRenderTarget(null);
     renderizador.setClearColor(colorLimpiezaPrev, alphaLimpiezaPrev);
     escena.overrideMaterial = null;
@@ -763,6 +778,7 @@ export function crearEscenaBase(opciones = {}) {
     }
 
     compositor.render();
+    paseContornos.enabled = contornosPedidos;
   }
 
   let callbackActualizar = null;

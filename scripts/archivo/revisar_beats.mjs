@@ -242,7 +242,7 @@ async function main() {
   const todosAvisos = [];
   const fotogramas = [];
 
-  const browser = await chromium.launch({ headless: true });
+  const browser = await (await import('../equipo_local.mjs')).abrirNavegador(chromium);
   const context = await browser.newContext({
     viewport: { width: 720, height: 1280 },
   });

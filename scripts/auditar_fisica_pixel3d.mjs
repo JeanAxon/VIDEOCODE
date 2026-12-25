@@ -5,11 +5,13 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
 import { chromium } from 'playwright-core';
+import { abrirNavegador } from './equipo_local.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.resolve(__dirname, '..');
 
 async function main() {
+  await (await import('./en_colab.mjs')).pasarAColab(import.meta.url, { sinAudio: true });
   const argProy = process.argv.find((a) => a.startsWith('--proyecto='));
   const proyecto = argProy ? argProy.split('=')[1].trim() : 'glock18_pixel3d';
   const metaPath = path.join(RAIZ, 'proyectos', proyecto, 'proyecto.json');
@@ -25,10 +27,7 @@ async function main() {
   await servidor.listen();
   const puerto = servidor.httpServer.address().port;
 
-  const navegador = await chromium.launch({
-    headless: true,
-    args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox'],
-  });
+  const navegador = await abrirNavegador(chromium, { gpu: true });
   const pagina = await navegador.newPage({ viewport: { width: 540, height: 960 } });
   await pagina.goto(`http://127.0.0.1:${puerto}/proyectos/${proyecto}/index.html?captura=1`, { waitUntil: 'networkidle' });
   await pagina.waitForFunction(() => window.VIDEOCODE_LISTO === true, null, { timeout: 15000 });

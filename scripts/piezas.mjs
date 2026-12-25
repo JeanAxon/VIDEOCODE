@@ -25,6 +25,7 @@ import { fileURLToPath } from 'node:url';
 import { RAIZ_REPO as RAIZ, leerJsonOpcional, resolverRutasProyecto } from './nucleo_proyectos.mjs';
 import { aplicaRitmo } from './auditoria_ritmo.mjs';
 import { esEscena3D } from './auditoria_visual.mjs';
+import { abrirNavegador } from './equipo_local.mjs';
 
 export const MIN_PIEZAS = 4;
 // Aprobado por el dueño antes de que existiera la regla (2026-12-23). No añadas videos nuevos.
@@ -33,6 +34,9 @@ const ESTILOS_3D = ['estudio_3d', '3d_procedural'];
 // Personajes de acabado liso a propósito: que su piel o su pelo parezcan de vinilo es un aviso, no un fallo
 // (lo aprobó el dueño el 2026-12-23). No vale para objetos, ni con referencia, ni para el 3D realista.
 const ESTILOS_MUNECO = ['estudio_3d'];
+// Excepción que autorizó el dueño el 2026-12-24, solo para ese video y esas seis piezas: que «recuerden a otra cosa»
+// es un aviso. Lo que no se reconoce o tiene un defecto grave sigue bloqueando. No añadas otras sin su permiso.
+const PARECIDOS_COMO_AVISO = { mujeres_al_volante: ['botella', 'llaves', 'tapas', 'celular', 'susto_ella', 'guantera'] };
 
 const normal = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const leerTexto = (ruta) => { try { return fs.readFileSync(ruta, 'utf8'); } catch { return ''; } };
@@ -92,7 +96,7 @@ export function revisarConfig(cfg, citadas = []) {
 }
 
 /** Compara lo que vio el juez con lo que debía verse. `capturas`: [{ id, imagen, conReferencia }]. */
-export function revisarJuicio(piezas, capturas, juicio, { muneco = false } = {}) {
+export function revisarJuicio(piezas, capturas, juicio, { muneco = false, parecidos = [] } = {}) {
   const faltas = [];
   const sinJuzgar = [];
   for (const p of piezas) {
@@ -101,7 +105,7 @@ export function revisarJuicio(piezas, capturas, juicio, { muneco = false } = {})
     const j = juicio?.[c.imagen];
     if (!j?.que_es) { sinJuzgar.push(c.imagen); continue; }
     if (!p.acepta.some((a) => normal(a).trim() && normal(j.que_es).includes(normal(a).trim()))) faltas.push(`«${p.id}» no se reconoce: el juez vio «${j.que_es}».`);
-    else if (j.parece_otra_cosa) faltas.push(`«${p.id}» parece otra cosa: «${j.parece_otra_cosa}».`);
+    else if (j.parece_otra_cosa && !parecidos.includes(p.id)) faltas.push(`«${p.id}» parece otra cosa: «${j.parece_otra_cosa}».`);
     if (j.acabado_muneco && !muneco) faltas.push(`«${p.id}» tiene acabado de muñeco y este video no lo admite: «${j.acabado_muneco}».`);
     const dif = Array.isArray(j.diferencias) ? j.diferencias.filter((d) => String(d).trim().length > 10) : [];
     if (c.conReferencia && dif.length < 2) faltas.push(`«${p.id}»: el juez debe anotar 2 diferencias concretas con la referencia.`);
@@ -121,15 +125,19 @@ export function motivosPiezas(id) {
   if (errores.length) return errores;
   const informe = leerJsonOpcional(path.join(r.dir, 'capturas.json'));
   if (!informe || informe.config !== huellaConfig(cfg)) return [`Falta capturar las piezas. Ejecuta: npm run piezas -- --proyecto=${r.id}`];
-  return revisarJuicio(cfg.piezas, informe.capturas, leerJsonOpcional(path.join(r.dir, 'juicio.json')), { muneco: conMuneco(r, cfg) });
+  return revisarJuicio(cfg.piezas, informe.capturas, leerJsonOpcional(path.join(r.dir, 'juicio.json')), { muneco: conMuneco(r, cfg), parecidos: PARECIDOS_COMO_AVISO[r.id] });
 }
 
-/** Acabados de muñeco que anotó el juez: se cuentan, pero no bloquean. */
+/** Acabados de muñeco y parecidos perdonados por el dueño: se cuentan, pero no bloquean. */
 export function avisosPiezas(id) {
   const r = rutas(id);
   const juicio = leerJsonOpcional(path.join(r.dir, 'juicio.json'));
-  return (leerJsonOpcional(path.join(r.dir, 'capturas.json'))?.capturas || [])
-    .filter((c) => juicio?.[c.imagen]?.acabado_muneco).map((c) => `«${c.id}», acabado de muñeco: «${juicio[c.imagen].acabado_muneco}».`);
+  const capturas = leerJsonOpcional(path.join(r.dir, 'capturas.json'))?.capturas || [];
+  return [
+    ...capturas.filter((c) => PARECIDOS_COMO_AVISO[r.id]?.includes(c.id) && juicio?.[c.imagen]?.parece_otra_cosa)
+      .map((c) => `«${c.id}», parecido aceptado por el dueño: «${juicio[c.imagen].parece_otra_cosa}».`),
+    ...capturas.filter((c) => juicio?.[c.imagen]?.acabado_muneco).map((c) => `«${c.id}», acabado de muñeco: «${juicio[c.imagen].acabado_muneco}».`),
+  ];
 }
 
 const huellaConfig = (cfg) => crypto.createHash('sha256').update(JSON.stringify(cfg)).digest('hex').slice(0, 16);
@@ -138,6 +146,28 @@ function ffmpeg(...args) {
   const x = spawnSync('ffmpeg', ['-v', 'error', '-y', ...args], { encoding: 'utf8' });
   if (x.error || x.status !== 0) throw new Error(`ffmpeg: ${x.error?.message || x.stderr.trim()}`);
 }
+/**
+ * ¿Son la misma imagen para cualquier ojo? La tarjeta gráfica redondea distinto unos pocos píxeles cada vez que se abre
+ * Chrome (hasta 100 de 921.600, 7 niveles de 255). Sin esto, repetir la captura sin tocar nada anularía el juicio y
+ * gastaría otro agente. El margen es mínimo a propósito: cualquier cambio de verdad lo supera.
+ */
+export function igualALaVista(a, b) {
+  const leer = (f) => {
+    const x = spawnSync('ffmpeg', ['-v', 'error', '-i', f, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], { maxBuffer: 256 * 1024 * 1024 });
+    const m = spawnSync('ffprobe', ['-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', f], { encoding: 'utf8' });
+    return x.status === 0 && m.status === 0 ? { px: x.stdout, tam: m.stdout.trim() } : null;
+  };
+  const [x, y] = [leer(a), leer(b)];
+  if (!x?.px.length || !y || x.tam !== y.tam || x.px.length !== y.px.length) return false;
+  let distintos = 0;
+  for (let i = 0; i < x.px.length; i += 3) {
+    const d = Math.max(Math.abs(x.px[i] - y.px[i]), Math.abs(x.px[i + 1] - y.px[i + 1]), Math.abs(x.px[i + 2] - y.px[i + 2]));
+    if (d > 12) return false;
+    if (d) distintos += 1;
+  }
+  return distintos <= x.px.length / 3 / 1000;
+}
+
 const filtroRecorte = (rec) => (rec ? `crop=iw*${rec[2]}:ih*${rec[3]}:iw*${rec[0]}:ih*${rec[1]}` : 'null');
 
 export const encargo = (id, capturas, muneco = false) => `# Encargo para el juez de piezas (agente nuevo)
@@ -188,18 +218,16 @@ export async function capturarPiezas(id, solo = null) {
   const previo = leerJsonOpcional(path.join(r.dir, 'capturas.json'));
   const capturas = solo && previo?.config === huellaConfig(cfg) ? previo.capturas.filter((c) => !solo.includes(c.id)) : [];
   const pedidas = capturas.length ? cfg.piezas.filter((p) => solo.includes(p.id)) : cfg.piezas;
-  const vigentes = new Set(capturas.flatMap((c) => [c.imagen, c.par]));
-  for (const f of fs.readdirSync(r.dir)) if (/^(ciega_|par_).*\.png$/.test(f) && !vigentes.has(f)) fs.rmSync(path.join(r.dir, f));
 
   const servidor = await createServer({ configFile: path.join(RAIZ, 'vite.config.mjs'), server: { host: '127.0.0.1', port: 0 }, logLevel: 'silent' });
   let navegador;
   try {
     await servidor.listen();
-    navegador = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+    navegador = await abrirNavegador(chromium, { carpeta: r.carpetaProyecto });
     const pagina = await navegador.newPage({ viewport: { width: 720, height: 1280 } });
     await pagina.addInitScript((d) => { window.__VIDEOCODE_AUDIO_TIEMPOS__ = d; }, tiempos);
     await pagina.goto(`http://127.0.0.1:${servidor.httpServer.address().port}/proyectos/${r.id}/index.html`, { waitUntil: 'networkidle' });
-    await pagina.waitForFunction(() => window.__VIDEOCODE_LISTO__ === true, null, { timeout: 60000 });
+    await pagina.waitForFunction(() => window.__VIDEOCODE_LISTO__ === true, null, { timeout: 90000 });
     // En 3D los rótulos son HTML encima del lienzo: se ocultan para que no delaten la respuesta.
     if (await pagina.evaluate(() => Boolean(document.querySelector('canvas')))) {
       await pagina.addStyleTag({ content: 'body *:not(canvas):not(:has(canvas)){visibility:hidden!important}' });
@@ -213,8 +241,10 @@ export async function capturarPiezas(id, solo = null) {
       await pagina.screenshot({ path: cruda });
       ffmpeg('-i', cruda, '-vf', filtroRecorte(p.recorte), '-frames:v', '1', recortada);
       // El nombre sale del contenido: si la pieza cambia, el juicio anterior deja de valer. No revela qué es.
-      const imagen = `ciega_${crypto.createHash('sha256').update(p.id).update(fs.readFileSync(recortada)).digest('hex').slice(0, 10)}.png`;
-      fs.renameSync(recortada, path.join(r.dir, imagen));
+      const anterior = previo?.capturas?.find((c) => c.id === p.id)?.imagen;
+      const sigueIgual = anterior && fs.existsSync(path.join(r.dir, anterior)) && igualALaVista(path.join(r.dir, anterior), recortada);
+      const imagen = sigueIgual ? anterior : `ciega_${crypto.createHash('sha256').update(p.id).update(fs.readFileSync(recortada)).digest('hex').slice(0, 10)}.png`;
+      if (sigueIgual) fs.rmSync(recortada); else fs.renameSync(recortada, path.join(r.dir, imagen));
       fs.rmSync(cruda);
       const conReferencia = Boolean(video && Number.isFinite(p.referencia?.seg));
       const par = conReferencia ? `par_${imagen.slice(6)}` : null;
@@ -229,6 +259,9 @@ export async function capturarPiezas(id, solo = null) {
     await navegador?.close();
     await servidor.close();
   }
+  // Al final y no al principio: si la captura se corta, siguen las de antes con su juicio.
+  const vigentes = new Set(capturas.flatMap((c) => [c.imagen, c.par]));
+  for (const f of fs.readdirSync(r.dir)) if (/^(ciega_|par_).*\.png$/.test(f) && !vigentes.has(f)) fs.rmSync(path.join(r.dir, f));
   const mezcladas = [...capturas].sort((a, b) => (a.imagen < b.imagen ? -1 : 1));
   fs.writeFileSync(path.join(r.dir, 'capturas.json'), `${JSON.stringify({ version: 'piezas/1', proyecto: r.id, config: huellaConfig(cfg), capturas }, null, 2)}\n`);
   fs.writeFileSync(path.join(r.dir, 'encargo_juez.md'), encargo(r.id, mezcladas, conMuneco(r, cfg)));
@@ -240,6 +273,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   if (!id) { console.error('Uso: npm run piezas -- --proyecto=<id> [--pieza=<a,b>] [--estado]'); process.exit(1); }
   try {
     if (!process.argv.includes('--estado')) {
+    await (await import('./en_colab.mjs')).pasarAColab(import.meta.url, { sinAudio: true });
       const solo = process.argv.find((a) => a.startsWith('--pieza='))?.slice(8).split(',').filter(Boolean);
       const c = await capturarPiezas(id, solo?.length ? solo : null);
       for (const x of c.filter((y) => solo?.includes(y.id))) console.log(`[piezas] «${x.id}» → salida/${id}/piezas/${x.par || x.imagen}`);
