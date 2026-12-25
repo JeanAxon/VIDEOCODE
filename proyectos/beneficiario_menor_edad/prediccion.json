@@ -1,0 +1,10 @@
+{
+  "version": "prediccion/1",
+  "proyecto": "beneficiario_menor_edad",
+  "lote": 1,
+  "tipo": "formula",
+  "retencionPct": 25,
+  "causa": "gancho",
+  "cambio": "Repite la fórmula de cuenta_congelada: dinero que la familia no puede cobrar",
+  "registradaEn": "2026-12-25T16:23:57.268Z"
+}

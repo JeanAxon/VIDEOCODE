@@ -35,8 +35,8 @@ const ELLA1 = [
 /* 2 · ruedan de canto en curva, pierden fuerza y se acuestan. [desde, control, hasta, sale, dura, cae] */
 const R = 0.0245 * 1.35;
 const RUEDAN = [
-  [[-0.95, -0.10], [-0.45, 0.42], [-0.02, 0.36], 0.86, 0.90, true], [[-0.90, 0.30], [-0.35, 0.36], [0.02, 0.14], 1.10, 0.62, true], [[-0.95, 0.92], [-0.25, 1.05], [0.26, 0.80], 1.02, 1.00, true], [[-1.05, 1.05], [-0.45, 1.05], [0.02, 0.82], 1.28, 0.85, true], [[-0.70, -0.40], [0.10, 0.36], [0.33, 0.34], 1.30, 0.95, true],
-  [[-0.95, 0.05], [-0.50, 0.12], [-0.20, 0.10], 1.20, 0.90, true], [[-0.60, -0.45], [0.05, -0.05], [0.32, 0.02], 0.84, 1.10, true], [[-1.05, 0.95], [-0.10, 1.30], [0.62, 0.90], 1.50, 1.30, false], [[-1.00, 0.88], [-0.55, 0.92], [-0.18, 0.76], 0.90, 0.90, true], [[-0.75, -0.30], [-0.45, -0.18], [-0.30, -0.12], 0.80, 0.70, true],
+  [[-0.95, -0.10], [-0.45, 0.42], [-0.02, 0.36], 0.86, 0.90, true], [[-0.90, 0.30], [-0.35, 0.36], [0.02, 0.14], 1.10, 0.62, true], [[-0.95, 1.02], [-0.25, 1.12], [0.26, 0.91], 1.02, 1.00, true], [[-1.05, 1.10], [-0.45, 1.12], [0.04, 0.95], 1.28, 0.85, true], [[-0.70, -0.40], [0.10, 0.36], [0.33, 0.34], 1.30, 0.95, true],
+  [[-0.95, 0.05], [-0.50, 0.12], [-0.20, 0.10], 1.20, 0.90, true], [[-0.60, -0.45], [0.05, -0.05], [0.32, 0.02], 0.84, 1.10, true], [[-1.05, 0.95], [-0.10, 1.30], [0.62, 0.98], 1.50, 1.30, false], [[-1.00, 0.98], [-0.55, 1.02], [-0.18, 0.88], 0.90, 0.90, true], [[-0.75, -0.30], [-0.45, -0.18], [-0.30, -0.12], 0.80, 0.70, true],
 ];
 const vq = new THREE.Quaternion(); const EJE = new THREE.Vector3(); const UP = new THREE.Vector3(0, 1, 0);
 function ruedan(e, t) {
@@ -52,7 +52,7 @@ const EL3 = [
   { t: 2.62, d: 0.20, cara: gesto('neutra', { cabeza: [0.02, -0.07, -0.02], ceja: 0.3, pena: 0.3, abre: 0.92, abreBoca: 0.020, dientes: 0.6, mira: [0.40, 0.02] }) },
   { t: 2.64, d: 0.36, q: 0.6, giro: 0.30, inclina: 0.05, punto: [0.29, 2.02, -1.25], manoD: { en: [-0.27, 1.82, -1.26], dedos: [0.12, 0.42, 0.90], palma: [0.25, 0.95, -0.2], pose: ['relajada', 'ofrecer', 1] } },
   { t: 2.80, d: 0.22, cara: gesto('neutra', { cabeza: [0.0, 0.05, -0.05], ceja: 0.35, pena: 0.35, abre: 0.95, boca: 0.0, abreBoca: 0.030, dientes: 0.6, mira: [0.32, 0.02] }) },
-  { t: 3.22, d: 0.30, q: 0.4, inclina: 0.0, cara: gesto('neutra', { cabeza: [-0.04, 0.02, -0.14], ceja: 0.75, pena: 0.45, abre: 1.0, boca: -0.25, abreBoca: 0.0, aprieta: 0.3, mira: [0.32, 0.0] }), manoD: { en: [-0.27, 1.88, -1.24], dedos: [0.02, 0.50, 0.86], palma: [0.25, 0.90, -0.3] } },
+  { t: 3.22, d: 0.30, q: 0.4, inclina: 0.0, cara: gesto('neutra', { cabeza: [-0.04, 0.02, -0.14], ceja: 0.75, pena: 0.45, abre: 1.0, boca: -0.25, abreBoca: 0.0, aprieta: 0.3, mira: [0.32, 0.0] }), manoD: { en: [-0.23, 1.88, -1.24], dedos: [0.02, 0.50, 0.86], palma: [0.25, 0.90, -0.3] } },
 ];
 /* 4 · caen las carpetas, una y una; empatan a seis y la séptima es de ellas */
 const YA = 3; const CAEN = { a: [3.90, 4.36, 4.82], b: [4.13, 4.59, 5.05, w('más', 2) + 0.06] }; const BAJA = 0.24;
@@ -94,7 +94,7 @@ export const beat05 = armarBeat({
     { tipo: 'PD', en: 'ellas', cuadros: [['b05_p2', 'a sus zapatos', 1.95]], montar(e, camara, t) { // a ras del piso: ruedan hasta sus zapatos y ella da dos pasos atrás
       const { el, ella } = e; entrar(e, 'piso', [el, ella, ...e.tapas, ...e.tapas.map((q) => q.sombra)]); ruedan(e, t);
       const k = sube(t, 1.36, 0.62); ella.posar({ pos: [0.32 + 0.02 * k, ella.alto - 0.012 - 0.012 * Math.sin(Math.PI * k), 0.16 - 0.14 * k], giro: -0.35, pies: [paso(t, 1.64, 0.32, [0.17, 0.28, -0.32], [0.19, 0.18, -0.45]), paso(t, 1.34, 0.32, [0.44, 0.22, 0.04], [0.44, 0.0, 0.04])], ...gesto('hartazgo') });
-      el.posar({ pos: [-0.42, el.alto, -0.85], giro: 0.7, ...gesto('neutra') }); camara([0.10, 0.44, 1.75], [0.19, 0.13, 0.1], 38);
+      el.posar({ pos: [-0.42, el.alto, -0.85], giro: 0.7, ...gesto('neutra') }); camara([0.10, 0.44, 1.75], [0.19, 0.07, 0.1], 38);
     } },
     { tipo: 'PP', en: 'no', cuadros: [['b05_p3', 'lo dice en serio', 2.95]], montar(e, camara, t) { // niega apenas y abre la mano: esta vez no se burla
       const { el, ll } = e; entrar(e, 'noche', [el, ll]); posarEl(el, { ...viva(poses(t, EL3), t, { ojos: [3.20] }), pos: [-0.10, el.alto, -1.75], dedos: [0.50, -0.25, 0.75], palma: [0.2, -0.95, -0.2], llaves: ll, encara: -0.3 });
@@ -102,7 +102,7 @@ export const beat05 = armarBeat({
     } },
     { tipo: 'PM', en: 'Por', cuadros: [['b05_p4', 'todos los choques', 6.95]], montar(e, camara, t) { // otra cuenta, en otro lugar: dos pilas casi iguales; ella toca la suya y reconoce que es verdad
       const { ella, a, b } = e; entrar(e, 'cuarto', [ella]); const g = e.sets.cuarto; const luz = 0.35 + 0.65 * sube(t, 3.80, 0.22); g.foco.intensity = 11 * luz; g.luces.clave.intensity = 1.6 * luz; g.motas.position.set(0.02 * Math.sin(t * 0.9), -0.02 * (t - 5.5), 0);
-      for (const [q, cl] of [[a, 'a'], [b, 'b']]) q.children.forEach((c, i) => { const T = CAEN[cl][i - YA]; if (T === undefined) return; const s = t - T; c.visible = s > -BAJA; const h = s < 0 ? 1.25 * (1 - ((s + BAJA) / BAJA) ** 2) : 0.012 * Math.exp(-s * 14) * Math.abs(Math.sin(s * 30)); c.position.y = c.userData.y + h; c.rotation.z = (i % 2 ? 0.16 : -0.16) * Math.min(1, h * 1.6); });
+      for (const [q, cl] of [[a, 'a'], [b, 'b']]) q.children.forEach((c, i) => { const T = CAEN[cl][i - YA]; if (T === undefined) return; const s = t - T; c.visible = s > -BAJA; const f = s < 0 ? 1 - Math.max(0, (s + BAJA) / BAJA) ** 2 : 0; const h = s < 0 ? 0.34 * Math.sqrt(f) : 0.012 * Math.exp(-s * 14) * Math.abs(Math.sin(s * 30)); c.position.y = c.userData.y + h; c.userData.x ??= c.position.x; c.position.x = c.userData.x + (cl === 'a' ? -1 : 1) * 0.95 * f; /* entran por el costado: desde arriba cruzaban el rótulo */ c.rotation.z = (i % 2 ? 0.16 : -0.16) * Math.min(1, h * 1.6); });
       const yaA = t >= CAEN.a[2]; const yaB = t >= CAEN.b[3]; e.pa.visible = yaA; e.pl.visible = e.pb.visible = yaB; const lim = sube(t, 6.66, 0.34); e.pl.material.opacity = 1 - lim; e.pb.material.opacity = lim;
       e.nubes.forEach((n) => { n.visible = false; }); polvareda.forEach(([lado, T], j) => { const s = t - T; if (s < 0 || s > 0.75) return; const n0 = (j % 4) * 6; const grande = j === 6 ? 1.5 : 1; const pil = lado ? b : a; const idx = YA + (lado ? CAEN.b : CAEN.a).indexOf(T); const y = MESA + 0.86 * pil.children[idx].userData.y; for (let i = 0; i < 6; i += 1) { const n = e.nubes[n0 + i]; const r = (i - 2.5) / 2.5; const v = 1 - Math.exp(-s * 6); n.visible = true; n.position.set(pil.position.x + r * (0.15 + 0.13 * v), y + 0.02 + 0.10 * s * hoja(i, j), 0.29 + 0.05 * v); n.scale.setScalar(grande * (0.05 + 0.15 * v)); n.material.opacity = 0.50 * (1 - s / 0.75) ** 1.4; } });
       const y = MESA + e.altoB; const Y = ella.alto - 0.17; const H = [

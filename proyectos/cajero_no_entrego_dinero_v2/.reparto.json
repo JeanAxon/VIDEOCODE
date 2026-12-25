@@ -1,0 +1,14 @@
+{
+  "version": "reparto/1",
+  "agentes": {},
+  "archivos": {
+    "guion.json": {
+      "autor": "coordinador",
+      "limpio": false,
+      "fecha": "2026-12-25T17:39:17.232Z",
+      "huella": "a4ef1534fc98c44b2cc21884"
+    }
+  },
+  "acciones": {},
+  "permisos": []
+}

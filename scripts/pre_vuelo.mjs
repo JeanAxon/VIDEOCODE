@@ -28,6 +28,8 @@ import { detectarModoDeclarativo, leerEscenasProyecto } from './nucleo_proyectos
 import { validarEscenasJson } from './esquema_escenas.mjs';
 import { TEMAS } from '../motor/temas.js';
 import { POSTPROCESO_PRESETS } from '../motor/postProceso.js';
+import { motivoPrediccion } from './lazo.mjs';
+import { REGLAS_PREVUELO_DE_TEXTO, revisaDueno } from './pasos.mjs';
 import { PROVEEDORES_VOZ } from './proveedores_voz/registro.mjs';
 
 const ejecutarProceso = promisify(execFile);
@@ -60,6 +62,7 @@ const DOCS_BASE = new Set([
   'ARQUITECTURA_ACTUAL.md',
   'README.md',
   'APRENDIZAJES.md',
+  'RENDIMIENTO.md',
 ]);
 
 function esInvocacionDirecta() {
@@ -537,12 +540,20 @@ function coincidePatronArchivo(nombre, patron) {
  * Valida `guion.json` y archivos prohibidos de un proyecto contra `reglas/limites_duros.json`.
  */
 export function revisarGuionProyecto(proyecto) {
+  const fallos = revisarGuion(proyecto);
+  return revisaDueno(proyecto, 'guion') ? fallos.filter((f) => !REGLAS_PREVUELO_DE_TEXTO.has(f.regla)) : fallos;
+}
+
+function revisarGuion(proyecto) {
   const fallos = [];
   if (!proyecto) return fallos;
   const dirProyecto = path.join(RAIZ, 'proyectos', proyecto);
   const rutaGuion = path.join(dirProyecto, 'guion.json');
   const guion = leerJsonOpcional(rutaGuion);
   if (!guion) return fallos;
+
+  const faltaPrediccion = motivoPrediccion(proyecto);
+  if (faltaPrediccion) fallos.push({ regla: 'lazo_sin_prediccion', archivo: `proyectos/${proyecto}/prediccion.json`, error: faltaPrediccion });
 
   const limitesBase = cargarLimitesDuros();
   const rutaProyectoJson = path.join(dirProyecto, 'proyecto.json');

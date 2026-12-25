@@ -7,20 +7,30 @@
 //   3) Esperas largas dentro de un subagente: su caché dura 5 min, así que esperar un control de 10 min
 //      obliga a pagar otra vez todo su contexto. Esos controles los lanza el coordinador.
 //   4) Tandas: al sexto beat editado recuerda cerrar la ficha. Solo es un aviso.
+//   5) Salidas: lo que el agente ya tiene delante y los registros largos llegan acortados (recortar_salidas.mjs).
+//   6) Fotos: antes de abrirlas una a una, la hoja que las reúne. Las piezas no pasan por aquí: se ven siempre completas.
+//   7) Acceso: un agente de estación solo abre lo de su tarea (acceso_lecturas.mjs). Es lo único que no pasa al repetir la orden.
 // No hay ningún límite de tokens. Un error aquí nunca detiene el trabajo.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { recortar } from './recortar_salidas.mjs';
+import { revisarAcceso } from './acceso_lecturas.mjs';
 
+const RAIZ_REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const REGISTROS = path.join(RAIZ_REPO, 'salida', '_agente', 'registros');
 const TODO = Number.MAX_SAFE_INTEGER;
 const GRANDE = 24_000; // bytes
 const AVANCE_LARGO = 6_000; // bytes (~120 líneas de diario histórico)
 const QA_GRANDE = 12_000; // bytes (decenas de reglas ya aprobadas)
 const BEATS_POR_TANDA = 5;
+const FOTOS_CON_HOJA = 4; // con menos, abrirlas cuesta lo mismo que la hoja
 const PASOS_ALERTA_SUBAGENTE = 42;
 const PASOS_TOPE_SUBAGENTE = 60;
-const ESPERA_MAX_SEG = 240;
+const ESPERA_MAX_SEG = 45;
+// Un bucle con pausa («hasta que aparezca el archivo») no tiene fin conocido: en tres_cocos esperó archivos que nunca iban a salir.
+const BUCLE_DE_ESPERA = /\b(?:while|until|for)\b[\s\S]*?\bdo\b[\s\S]*?\bsleep\b|\btail\b[^\n;&|]*\s(?:-[a-zA-Z]*[fF]\b|--follow|--pid)/;
 const LARGOS = /(?:^|[;&|(\n])\s*(?:\w+=\S*\s+)*(?:timeout\s+\S+\s+)?(?:npm run (?:-s |--silent )*(?:cerrar|ritmo|render[\w:]*)(?![\w:-])|node\s+[^\s;&|]*(?:cerrar_video|auditoria_ritmo|render_video|render_colab)\.mjs)([^\n;&|]*)/;
 
 /* ------------------------------------------------------------------ memoria de cada agente */
@@ -104,30 +114,54 @@ function viaCorta(archivo, bytes) {
   return null;
 }
 
+/* ------------------------------------------------------------------ hoja de fotos */
+
+/** De una foto de `npm run fotos`: { dir, hojas, version } si hay una hoja que ver antes. null en piezas («comparar») y tandas cortas. */
+function hojaDe(archivo) {
+  const dir = path.dirname(archivo);
+  if (!/\/salida\/.+\/fotos\/[\w-]+$/.test(dir) || !/\.(?:jpg|png)$/.test(archivo)) return null;
+  let todas = [];
+  try { todas = fs.readdirSync(dir).filter((f) => /\.(?:jpg|png)$/.test(f)); } catch { return null; }
+  const hojas = todas.filter((f) => /^hoja(?:_\d+)?\.jpg$/.test(f));
+  if (!hojas.length || todas.length - hojas.length < FOTOS_CON_HOJA) return null;
+  return { dir, hojas, esHoja: hojas.includes(path.basename(archivo)), version: version(path.join(dir, hojas[0]))?.v };
+}
+
 /* ------------------------------------------------------------------ decisión */
 
-export function atenderLecturas(ev, dir = path.join(os.tmpdir(), 'videocode_lecturas')) {
+export function atenderLecturas(ev, dir = path.join(os.tmpdir(), 'videocode_lecturas'), registros = REGISTROS, raiz = RAIZ_REPO) {
   const negar = (motivo) => ({ hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: motivo } });
   const ruta = rutaMemoria(ev, dir);
   const entrada = ev.tool_input || {};
 
+  // Al compactar, el agente pierde lo leído: se olvida todo menos cuántos pasos lleva.
+  if (ev.hook_event_name === 'PreCompact') { const { pasos, beats, creados } = leerMemoria(ruta); guardarMemoria(ruta, { vistos: {}, avisados: {}, beats, pasos, creados }); return null; }
+
   if (ev.hook_event_name === 'PreToolUse') {
+    const ajeno = revisarAcceso(ev, raiz, { creados: new Set(leerMemoria(ruta).creados || []) });
+    if (ajeno) return negar(ajeno);
     if (ev.agent_id && ev.tool_name === 'Bash') {
       const orden = String(entrada.command || '');
       const largo = LARGOS.exec(orden);
       if (largo && !/--simular\b/.test(largo[1])) return negar('[lecturas] Ese control tarda más de 5 minutos y, mientras esperas, tu contexto caduca y se paga entero otra vez. No lo lances tú: termina con los controles cortos (ver:beats por tanda, pre:vuelo), entrega tu informe y di qué falta comprobar. El coordinador lo ejecuta con `npm run cerrar -- --proyecto=<id> --solo-previo` y, si algo falla, encarga solo esos fallos.');
       const espera = [...orden.matchAll(/(?:^|[;&|(\n]|\bdo\b)\s*sleep\s+(\d+)(m?)/g)].reduce((s, x) => s + Number(x[1]) * (x[2] ? 60 : 1), 0);
-      if (espera >= ESPERA_MAX_SEG) return negar('[lecturas] No esperes tanto dentro de un subagente: su contexto caduca a los 5 minutos y se paga entero otra vez. Entrega lo hecho y di qué queda por comprobar.');
+      if (espera >= ESPERA_MAX_SEG || BUCLE_DE_ESPERA.test(orden)) return negar('[lecturas] Nada de esperas a ciegas. Lanza la orden en primer plano, con `timeout` hasta 600000: vuelve sola al terminar. Si ya corre en segundo plano, te avisará sola. Si ya terminó y falta un archivo, no va a aparecer: lee su salida, corrige la orden y repítela una vez. Si no se arregla, entrega lo hecho y di qué falta.');
     }
     const lecturas = lecturasDe(ev);
     if (!lecturas) return null;
     const m = leerMemoria(ruta);
+    const h = ev.tool_name === 'Read' ? hojaDe(lecturas[0].archivo.replace(/\\/g, '/')) : null;
+    if (h && m.hojas?.[h.dir] !== h.version) {
+      m.hojas = { ...m.hojas, [h.dir]: h.version }; // un solo aviso: si la foto hace falta ya, la misma orden pasa
+      guardarMemoria(ruta, m);
+      if (!h.esHoja) return negar(`[lecturas] Mira primero ${h.hojas.map((x) => path.join(h.dir, x)).join(' y ')}: reúne todas las fotos. Después abre completas solo las que haya que juzgar. Si ya sabes que esta es una de ellas, repite la misma orden y pasará.`);
+    }
     const clave = JSON.stringify(lecturas);
     const repetida = lecturas.every((l) => yaVisto(m, l));
     const enorme = lecturas.map((l) => ({ l, via: l.desde === 1 && l.hasta === TODO ? viaCorta(l.archivo.replace(/\\/g, '/'), version(l.archivo)?.bytes || 0) : null })).find((x) => x.via);
     if (!repetida && !enorme) return null;
     const estado = lecturas.map((l) => version(l.archivo)?.v).join();
-    if (m.avisados[clave] === estado) { delete m.avisados[clave]; guardarMemoria(ruta, m); return null; } // la segunda vez pasa
+    if (m.avisados[clave] === estado) { delete m.avisados[clave]; m.entera = String(entrada.command || ''); guardarMemoria(ruta, m); return null; } // la segunda vez pasa
     m.avisados[clave] = estado;
     guardarMemoria(ruta, m);
     const nombres = [...new Set(lecturas.map((l) => path.basename(l.archivo)))].join(', ');
@@ -139,7 +173,16 @@ export function atenderLecturas(ev, dir = path.join(os.tmpdir(), 'videocode_lect
   if (ev.hook_event_name !== 'PostToolUse') return null;
   const m = leerMemoria(ruta);
   let avisoPasos = null;
-  const conAviso = () => (avisoPasos ? { hookSpecificOutput: { hookEventName: 'PostToolUse', additionalContext: avisoPasos } } : null);
+  let salidaCorta = null;
+  const conAviso = () => (avisoPasos || salidaCorta ? { hookSpecificOutput: { hookEventName: 'PostToolUse', ...(avisoPasos && { additionalContext: avisoPasos }), ...(salidaCorta && { updatedToolOutput: salidaCorta }) } } : null);
+  const r = ev.tool_response;
+  if (ev.tool_name === 'Bash' && typeof r?.stdout === 'string' && !r.isImage && !r.interrupted && !r.persistedOutputPath && !/persisted-output|Output too large/.test(r.stdout.slice(0, 300))) {
+    const orden = String(entrada.command || '');
+    const corto = recortar(orden, r.stdout, m, { carpeta: registros, entera: m.entera === orden });
+    if (corto !== null) salidaCorta = { ...r, stdout: corto };
+    delete m.entera;
+    guardarMemoria(ruta, m);
+  }
   if (ev.agent_id) {
     m.pasos = (m.pasos || 0) + 1;
     if (m.pasos === PASOS_ALERTA_SUBAGENTE || m.pasos === PASOS_TOPE_SUBAGENTE) {
@@ -148,6 +191,8 @@ export function atenderLecturas(ev, dir = path.join(os.tmpdir(), 'videocode_lect
     guardarMemoria(ruta, m);
   }
   if (/^(Write|Edit)$/.test(ev.tool_name) && ev.agent_id) {
+    m.creados = [...new Set([...(m.creados || []), path.resolve(ev.cwd || '.', String(entrada.file_path || '')).replace(/\\/g, '/')])]; // lo suyo lo puede volver a abrir
+    guardarMemoria(ruta, m);
     const b = /proyectos\/[\w-]+\/beats\/([^/]+)\.js$/.exec(String(entrada.file_path || '').replace(/\\/g, '/'))?.[1];
     if (!b || m.beats.includes(b)) return conAviso();
     m.beats.push(b);

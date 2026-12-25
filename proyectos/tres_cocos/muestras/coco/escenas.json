@@ -1,0 +1,22 @@
+{
+  "version": "escenas/2",
+  "motor": "laboratorio2d",
+  "fondo": "noche",
+  "subtitulos": "completos",
+  "actores": {
+    "aceite": { "tipo": "etiqueta", "texto": "Aceite", "acento": "ambar" },
+    "leche": { "tipo": "etiqueta", "texto": "Leche", "acento": "lila" },
+    "galletas": { "tipo": "etiqueta", "texto": "Galletas", "acento": "naranja" }
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "enfasis": ["aceite", "leche", "galletas"],
+      "acciones": [
+        { "en": "aceite", "hacer": "aparecer", "actor": "aceite" },
+        { "en": "leche", "hacer": "aparecer", "actor": "leche", "junto_a": "aceite" },
+        { "en": "galletas", "hacer": "aparecer", "actor": "galletas", "debajo_de": "aceite" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "version": "publicaciones/1",
+  "nota": "Correcciones a mano del emparejamiento automático: idPublicacion de Facebook -> proyecto.",
+  "publicaciones": {
+    "29540137299013403": "cuenta_olvidada_v2"
+  }
+}

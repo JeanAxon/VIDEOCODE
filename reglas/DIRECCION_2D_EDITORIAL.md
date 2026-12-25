@@ -82,7 +82,7 @@ Los scripts individuales de flashes, similitud y hoja de contacto aceptan `--mov
 
 ## 5. API de la utilería (`window.UtilEditorial`, `PERSONAJES`, `ESCENAS`, `ANCLAS`)
 
-Base de referencia: copiar la carpeta `utileria/` de `proyectos/culpa_del_presidente_ec/` a un proyecto 2D nuevo y adaptar paleta/íconos.
+Este estilo está retirado: los videos 2D nuevos se hacen con `vc-laboratorio2d`.
 
 - `UtilEditorial.empujeCamara(tl, sel, t0, t1, desde=1, hasta=1.05, origen)` — zoom lento de escena.
 - `UtilEditorial.golpe(tl, sel, t, intensidad=8)` — sacudida anclada a un SFX.

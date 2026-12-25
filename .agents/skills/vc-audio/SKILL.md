@@ -105,7 +105,7 @@ ffprobe -v error -show_entries format=duration:stream=codec_name,sample_rate,cha
 Si Qwen3-TTS termina con código 1, **los beats ya generados quedan en caché**. Nunca reintentes en bucle ni reescribas `guion.json` entero:
 1. Lee `stderr` y diagnostica la causa real:
    - Falta paquete Python (`qwen_tts`, `torch`, `soundfile`, `numpy`) o `VIDEOCODE_PYTHON_TTS`/`--python` mal apuntado.
-   - Sin CUDA o sin VRAM → **detente y avisa al usuario**. La voz se genera en la GPU de Google Colab (`AGENTS.md`, regla 7). **Prohibido** generar en la PC (CPU o GPU): el script lo bloquea hasta que el dueño pulse `Permitir` en la pregunta «Equipo local · …».
+   - Sin CUDA o sin VRAM → **detente y avisa al usuario**. La voz se genera en la GPU de Google Colab (`AGENTS.md`, regla 7). **Prohibido** generar en la PC (CPU o GPU): el script lo bloquea salvo permiso del dueño en su ventana (`npm run permiso:local`).
    - Modelo `Qwen/Qwen3-TTS-12Hz-0.6B-Base` sin caché local o sin red → define `VIDEOCODE_TTS_MODEL=<ruta>`.
    - Voz de referencia `libreria/audio/voces/narrador_principal.wav`+`.json` ausente/inválida o `texto` vacío.
    - Si falla `faster_whisper`, `anclas:palabras` cae automáticamente a Plan B por sílabas (no es fatal).

@@ -31,11 +31,13 @@ Redacta y compila un guion hablado listo para TTS y retención, **sin cargar ni 
 
 ```bash
 npm run ideas -- --tema="sustantivo_singular"   # opcional; 10 ángulos puntuados
-npm run aprender:panel                         # panel de rendimiento real (hipótesis, no reglas)
+npm run lazo                                   # refresca RENDIMIENTO.md y muestra la orden del lote
 ```
 
 1. Confirma el perfil en `limites_duros.json` (`perfiles.<perfil>`): duración, palabras, gancho, pausas. Si el id está en `proyectosLegados` y no trae `usarReglasNuevas: true`, conserva su perfil histórico y **no** lo reevalúes con las reglas nuevas.
-2. Lee las primeras ~40 líneas de `APRENDIZAJES.md` (reglas activas) y `salida/_aprendizaje/panel.md` (n, bandas de retención, mejores/peores, correlaciones candidatas): qué gancho/estructura rindió, qué QA falla más (`palabras_por_frase`), cadencia 1 Reel/día. El panel son hipótesis con n pequeño, no reglas. No repitas un arquetipo ya muerto sin decir qué cambia.
+2. Lee `RENDIMIENTO.md` (orden del lote, causa a corregir y video cuya estructura se copia) y las primeras ~40 líneas de `APRENDIZAJES.md`. Cumple esa orden y registra la predicción **antes de escribir**; sin ella `pre:vuelo` falla:
+   `npm run lazo -- --predecir --proyecto=<id> --tipo=formula|cambio|exploratorio --retencion=<pct> --causa=<tema|gancho|mitad|cierre|ninguna> --cambio="<el único cambio que se prueba>"`
+   Las causas con «?» son hipótesis. No repitas un arquetipo ya muerto sin decir qué cambia.
 3. Completa `proyecto.json` **ahora**, no al final (son puertas de QA que hacen perder rondas si se descubren tarde):
    - `ideaCentral`: la única idea que debe quedar clara (una frase).
    - `operacionMental`: 1 operación por cada 45 s como máximo (en 90–130 s: 1–3).

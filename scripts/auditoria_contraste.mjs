@@ -529,40 +529,35 @@ function evaluarElemento(el, fondos) {
   };
 }
 
-async function main() {
-  const args = parsearArgs(process.argv.slice(2));
-  if (args.ayuda) {
-    ayuda();
-    return;
-  }
-  if (!args.proyecto) throw new Error('Indica --proyecto=<id>.');
-  await (await import('./en_colab.mjs')).pasarAColab(import.meta.url, { sinAudio: true });
+export async function auditarContraste(args = {}, { entornoCompartido = null } = {}) {
+  const opciones = {
+    proyecto: null,
+    beats: null,
+    muestras: null,
+    json: false,
+    sinGuardar: false,
+    silencioso: false,
+    ...args,
+  };
+  if (!opciones.proyecto) throw new Error('Indica --proyecto=<id>.');
   const limites = cargarLimitesDuros();
   const normalMin = Number(limites?.accesibilidad?.contrasteTextoNormalMin ?? 4.5);
   const grandeMin = Number(limites?.accesibilidad?.contrasteTextoGrandeMin ?? 3.0);
-  const rutas = resolverRutasProyecto(args.proyecto);
+  const rutas = resolverRutasProyecto(opciones.proyecto);
   const tiempos = leerJsonOpcional(rutas.archivoAudioTiempos);
   if (!tiempos || !Array.isArray(tiempos.beats) || !tiempos.beats.length) {
-    throw new Error(`Falta salida/${args.proyecto}/audio_tiempos.json; genera el audio primero.`);
+    throw new Error(`Falta salida/${opciones.proyecto}/audio_tiempos.json; genera el audio primero.`);
   }
   const fps = Number(tiempos.fps) || 30;
   const idsTodos = tiempos.beats.map((b) => String(b.id));
-  const idsSeleccionados = parsearBeats(args.beats, idsTodos);
+  const idsSeleccionados = parsearBeats(opciones.beats, idsTodos);
   if (!idsSeleccionados.length) throw new Error('Los beats indicados no existen en audio_tiempos.json.');
-  const muestras = parsearMuestras(args.muestras);
+  const muestras = parsearMuestras(opciones.muestras);
 
-  const servidor = await createServer({
-    configFile: path.join(RAIZ_REPO, 'vite.config.mjs'),
-    server: { host: '127.0.0.1', port: 0, strictPort: false },
-    logLevel: 'silent',
-  });
-  await servidor.listen();
-  const { port } = servidor.httpServer.address();
-  const url = `http://127.0.0.1:${port}/proyectos/${args.proyecto}/index.html`;
-  const navegador = await abrirNavegador(chromium, {
-    executablePath: encontrarChromium(),
-    carpeta: rutas.carpetaProyecto,
-  });
+  const esCompartido = Boolean(entornoCompartido?.url && entornoCompartido?.navegador);
+  let servidor = null;
+  let navegador = entornoCompartido?.navegador || null;
+  let url = entornoCompartido?.url || null;
 
   const erroresPagina = [];
   const violaciones = [];
@@ -573,8 +568,22 @@ async function main() {
   const decoradoIgnorado = new Set();
   let minimoRelacion = null;
   try {
+    if (!esCompartido) {
+      servidor = await createServer({
+        configFile: path.join(RAIZ_REPO, 'vite.config.mjs'),
+        server: { host: '127.0.0.1', port: 0, strictPort: false },
+        logLevel: 'silent',
+      });
+      await servidor.listen();
+      const { port } = servidor.httpServer.address();
+      url = `http://127.0.0.1:${port}/proyectos/${opciones.proyecto}/index.html`;
+      navegador = await abrirNavegador(chromium, {
+        executablePath: encontrarChromium(),
+        carpeta: rutas.carpetaProyecto,
+      });
+    }
     const abrir = () => abrirProyecto(navegador, {
-      url, tiempos, viewport: { width: ANCHO, height: ALTO },
+      url, tiempos, omitirFrameInicial: true, viewport: { width: ANCHO, height: ALTO },
       preparar: (pagina) => pagina.on('pageerror', (e) => erroresPagina.push(String(e))),
     });
     const capturas = await repartir(idsSeleccionados, abrir, async (pagina, id) => {
@@ -601,7 +610,7 @@ async function main() {
         tomas.push({ id, p, tSeg, rec, png });
       }
       return tomas;
-    });
+    }, undefined, { cerrarPaginas: esCompartido });
 
     for (const tomas of capturas) {
       for (const { id, p, tSeg, rec, png } of tomas) {
@@ -647,19 +656,21 @@ async function main() {
       }
     }
   } finally {
-    try {
-      await navegador.close();
-    } catch {
-      /* best-effort */
-    }
-    try {
-      await servidor.close();
-    } catch {
-      /* best-effort */
+    if (!esCompartido) {
+      try {
+        await navegador?.close();
+      } catch {
+        /* best-effort */
+      }
+      try {
+        await servidor?.close();
+      } catch {
+        /* best-effort */
+      }
     }
   }
 
-  // Deduplicar violations (especialmente textos partidos en un span por letra).
+  // Deduplicar violaciones (especialmente textos partidos en un span por letra).
   const porFirma = new Map();
   for (const v of violaciones) {
     const etiquetaTexto = v.contexto || v.texto;
@@ -688,7 +699,7 @@ async function main() {
   const informe = {
     version: 'auditoria_contraste/2',
     metodo: 'captura de fondo limpio sin textos + muestreo de píxeles detrás de cada caja de texto (representante: mediana) + halo/contorno; solo texto DOM/SVG',
-    proyecto: args.proyecto,
+    proyecto: opciones.proyecto,
     generadoEn: new Date().toISOString(),
     umbrales: { textoNormal: normalMin, textoGrande: grandeMin },
     muestreo: { beats: idsSeleccionados, muestras, totalMuestras: muestrasAnalizadas },
@@ -707,29 +718,43 @@ async function main() {
     violaciones: violacionesUnicas.slice(0, 200),
     avisos: avisosUnicos.slice(0, 100),
   };
-  if (!args.sinGuardar) {
+  if (!opciones.sinGuardar) {
     const rutaInforme = path.join(rutas.carpetaSalida, 'auditoria_contraste.json');
     fs.mkdirSync(rutas.carpetaSalida, { recursive: true });
     fs.writeFileSync(rutaInforme, `${JSON.stringify(informe, null, 2)}\n`, 'utf8');
     informe.archivoInforme = rutaRelativa(rutaInforme);
   }
-  if (args.json) {
-    console.log(JSON.stringify(informe, null, 2));
-  } else {
-    const r = informe.resumen;
-    console.log(
-      `[contraste] ${args.proyecto}: ${r.aprobado ? 'OK' : 'FALLO'} · ${r.violacionesUnicas} violación(es) única(s) · ` +
-        `${r.avisosRevisionVisual} aviso(s) de revisión visual · contraste mínimo ${r.contrasteMinimo ?? 'n/d'}:1`
-    );
-    console.log(
-      `[contraste] Decorado (data-vc-ambiente): ${r.textosDecoradoIgnorados} texto(s) ignorado(s) ` +
-        `en ${r.textosDecoradoIgnoradosMuestras} medición(es)`
-    );
-    if (informe.archivoInforme) console.log(`[contraste] Informe: ${informe.archivoInforme}`);
-    for (const m of motivos.slice(0, 12)) console.log(`  - ${m}`);
-    if (violacionesUnicas.length > 12) console.log(`  … y ${violacionesUnicas.length - 12} más (ver informe).`);
+  if (!opciones.silencioso) {
+    if (opciones.json) {
+      console.log(JSON.stringify(informe, null, 2));
+    } else {
+      const r = informe.resumen;
+      console.log(
+        `[contraste] ${opciones.proyecto}: ${r.aprobado ? 'OK' : 'FALLO'} · ${r.violacionesUnicas} violación(es) única(s) · ` +
+          `${r.avisosRevisionVisual} aviso(s) de revisión visual · contraste mínimo ${r.contrasteMinimo ?? 'n/d'}:1`
+      );
+      console.log(
+        `[contraste] Decorado (data-vc-ambiente): ${r.textosDecoradoIgnorados} texto(s) ignorado(s) ` +
+          `en ${r.textosDecoradoIgnoradosMuestras} medición(es)`
+      );
+      if (informe.archivoInforme) console.log(`[contraste] Informe: ${informe.archivoInforme}`);
+      for (const m of motivos.slice(0, 12)) console.log(`  - ${m}`);
+      if (violacionesUnicas.length > 12) console.log(`  … y ${violacionesUnicas.length - 12} más (ver informe).`);
+    }
   }
-  if (!informe.resumen.aprobado) process.exitCode = 1;
+  return { ok: informe.resumen.aprobado, informe };
+}
+
+async function main() {
+  const args = parsearArgs(process.argv.slice(2));
+  if (args.ayuda) {
+    ayuda();
+    return;
+  }
+  if (!args.proyecto) throw new Error('Indica --proyecto=<id>.');
+  await (await import('./en_colab.mjs')).pasarAColab(import.meta.url, { sinAudio: true });
+  const { ok } = await auditarContraste(args);
+  if (!ok) process.exitCode = 1;
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) {

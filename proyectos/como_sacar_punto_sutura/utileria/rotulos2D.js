@@ -13,6 +13,13 @@ const PALETAS_INSIGNIA = {
 };
 
 export function crearCapaRotulos2D(contenedor) {
+  const NS_SVG = 'http://www.w3.org/2000/svg';
+  const crearSvgEl = (tag, attrs = {}) => {
+    const el = document.createElementNS(NS_SVG, tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+    return el;
+  };
+
   // 0) Vignette superior cinematográfico sutil (mejora contraste de titular sin parecer parche)
   const vignetteSup = document.createElement('div');
   Object.assign(vignetteSup.style, {
@@ -27,55 +34,97 @@ export function crearCapaRotulos2D(contenedor) {
   });
   contenedor.appendChild(vignetteSup);
 
-  // 1) Insignia clínica superior (y = 224 px)
-  const insigniaSup = document.createElement('div');
-  Object.assign(insigniaSup.style, {
-    position: 'absolute',
-    left: '50%',
-    top: '224px',
-    transform: 'translateX(-50%)',
-    padding: '10px 24px',
-    borderRadius: '14px',
-    background: PALETAS_INSIGNIA.neutro.fondo,
-    border: '2.5px solid #94a3b8',
-    color: '#f8fafc',
-    fontFamily: '"Montserrat", "Segoe UI", system-ui, sans-serif',
-    fontWeight: '800',
-    fontSize: '28px',
-    lineHeight: '1.15',
-    letterSpacing: '0.03em',
-    whiteSpace: 'nowrap',
-    boxShadow: '0 8px 24px rgba(0, 0, 0, 0.45)',
-    zIndex: '5400',
-    opacity: '0',
-    pointerEvents: 'none',
+  // 1) Capa SVG de insignias clínicas (compatible con auditoría visual: svg text + data-vc-plano)
+  const capaSvg = crearSvgEl('svg', {
+    width: 720,
+    height: 1280,
+    viewBox: '0 0 720 1280',
   });
-  contenedor.appendChild(insigniaSup);
+  capaSvg.dataset.vcPlano = 'plano_secuencia';
+  Object.assign(capaSvg.style, {
+    position: 'absolute',
+    top: '0',
+    left: '0',
+    width: '720px',
+    height: '1280px',
+    zIndex: '5400',
+    pointerEvents: 'none',
+    overflow: 'visible',
+  });
 
-  // 2) Etiqueta clínica inferior (y = 812 px)
-  const insigniaInf = document.createElement('div');
-  Object.assign(insigniaInf.style, {
-    position: 'absolute',
-    left: '50%',
-    top: '812px',
-    transform: 'translateX(-50%)',
-    padding: '9px 22px',
-    borderRadius: '12px',
-    background: PALETAS_INSIGNIA.neutro.fondo,
-    border: '2px solid #38bdf8',
-    color: '#f8fafc',
-    fontFamily: '"Montserrat", "Segoe UI", system-ui, sans-serif',
-    fontWeight: '800',
-    fontSize: '28px',
-    lineHeight: '1.15',
-    letterSpacing: '0.02em',
-    whiteSpace: 'nowrap',
-    boxShadow: '0 6px 20px rgba(0, 0, 0, 0.42)',
-    zIndex: '5400',
-    opacity: '0',
-    pointerEvents: 'none',
+  const crearPildoraSvg = ({ yTop, alto, radio, grosorBorde, sombra }) => {
+    const g = crearSvgEl('g', { opacity: 0 });
+    g.style.opacity = '0';
+    g.style.filter = sombra;
+    const rect = crearSvgEl('rect', {
+      x: 160,
+      y: yTop,
+      width: 400,
+      height: alto,
+      rx: radio,
+      ry: radio,
+      fill: PALETAS_INSIGNIA.neutro.fondo,
+      stroke: '#94a3b8',
+      'stroke-width': grosorBorde,
+    });
+    const txt = crearSvgEl('text', {
+      x: 360,
+      y: yTop + alto / 2 + 1,
+      'text-anchor': 'middle',
+      'dominant-baseline': 'central',
+      fill: '#f8fafc',
+      'font-family': '"Montserrat", "Segoe UI", system-ui, sans-serif',
+      'font-weight': '800',
+      'font-size': '28',
+      'letter-spacing': '0.03em',
+    });
+    g.appendChild(rect);
+    g.appendChild(txt);
+    capaSvg.appendChild(g);
+    return { g, rect, txt, yTop, alto };
+  };
+
+  // Insignia clínica superior (y = 224 px) e inferior (y = 812 px)
+  const pildoraSup = crearPildoraSvg({
+    yTop: 224,
+    alto: 54,
+    radio: 14,
+    grosorBorde: 2.5,
+    sombra: 'drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45))',
   });
-  contenedor.appendChild(insigniaInf);
+  const pildoraInf = crearPildoraSvg({
+    yTop: 812,
+    alto: 52,
+    radio: 12,
+    grosorBorde: 2,
+    sombra: 'drop-shadow(0 6px 16px rgba(0, 0, 0, 0.42))',
+  });
+  contenedor.appendChild(capaSvg);
+
+  const actualizarPildoraSvg = (pildora, texto, tipo, opacidad, padX = 24) => {
+    if (!texto || opacidad <= 0.01) {
+      pildora.g.style.opacity = '0';
+      pildora.g.setAttribute('opacity', '0');
+      pildora.txt.textContent = '';
+      return;
+    }
+    const pal = PALETAS_INSIGNIA[tipo] || PALETAS_INSIGNIA.neutro;
+    pildora.rect.setAttribute('fill', pal.fondo);
+    pildora.rect.setAttribute('stroke', pal.borde);
+    pildora.txt.setAttribute('fill', pal.texto);
+    pildora.txt.textContent = texto;
+    const op = Math.max(0, Math.min(1, opacidad));
+    pildora.g.style.opacity = String(op);
+    pildora.g.setAttribute('opacity', String(op));
+    let anchoTexto = texto.length * 17.2;
+    try {
+      const m = pildora.txt.getComputedTextLength();
+      if (m > 0) anchoTexto = m;
+    } catch { /* fallback por longitud */ }
+    const ancho = Math.min(664, Math.max(200, Math.ceil(anchoTexto + padX * 2)));
+    pildora.rect.setAttribute('width', String(ancho));
+    pildora.rect.setAttribute('x', String(Math.round((720 - ancho) / 2)));
+  };
 
   // 2B) Medidor de fuerza clínica (Beat 09: barra 20% a las 2 semanas, zona libre bajo los puntos y encima del subtítulo)
   const barraWrap = document.createElement('div');
@@ -137,6 +186,7 @@ export function crearCapaRotulos2D(contenedor) {
     pointerEvents: 'none',
   });
   const subEl = document.createElement('div');
+  subEl.dataset.vcSubtitulo = '1';
   Object.assign(subEl.style, {
     padding: '12px 24px',
     borderRadius: '16px',
@@ -155,8 +205,8 @@ export function crearCapaRotulos2D(contenedor) {
   contenedor.appendChild(subWrap);
 
   function ocultarInsignias() {
-    insigniaSup.style.opacity = '0';
-    insigniaInf.style.opacity = '0';
+    actualizarPildoraSvg(pildoraSup, '', 'neutro', 0);
+    actualizarPildoraSvg(pildoraInf, '', 'cian', 0);
     barraWrap.style.opacity = '0';
   }
 
@@ -172,32 +222,15 @@ export function crearCapaRotulos2D(contenedor) {
   }
 
   function fijarInsigniaSuperior(texto, tipo = 'neutro', opacidad = 1) {
-    if (!texto || opacidad <= 0.01) {
-      insigniaSup.style.opacity = '0';
-      return;
-    }
-    const pal = PALETAS_INSIGNIA[tipo] || PALETAS_INSIGNIA.neutro;
-    insigniaSup.style.background = pal.fondo;
-    insigniaSup.style.borderColor = pal.borde;
-    insigniaSup.style.color = pal.texto;
-    insigniaSup.textContent = texto;
-    insigniaSup.style.opacity = String(Math.max(0, Math.min(1, opacidad)));
+    actualizarPildoraSvg(pildoraSup, texto, tipo, opacidad, 24);
   }
 
   function fijarInsigniaInferior(texto, tipo = 'cian', opacidad = 1) {
-    if (!texto || opacidad <= 0.01) {
-      insigniaInf.style.opacity = '0';
-      return;
-    }
-    const pal = PALETAS_INSIGNIA[tipo] || PALETAS_INSIGNIA.neutro;
-    insigniaInf.style.background = pal.fondo;
-    insigniaInf.style.borderColor = pal.borde;
-    insigniaInf.style.color = pal.texto;
-    insigniaInf.textContent = texto;
-    insigniaInf.style.opacity = String(Math.max(0, Math.min(1, opacidad)));
+    actualizarPildoraSvg(pildoraInf, texto, tipo, opacidad, 22);
   }
 
   function actualizarSubtitulo(beatId, t) {
+    capaSvg.dataset.vcPlano = beatId || 'plano_secuencia';
     const info = ANCLAS[beatId];
     const palabras = info?.palabras || [];
     if (!palabras.length) {

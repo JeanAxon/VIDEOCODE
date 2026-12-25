@@ -1,0 +1,87 @@
+{
+  "version": "rasgos/1",
+  "proyecto": "olla_express_por_dentro",
+  "creadoEn": "2026-12-25T12:23:04.883Z",
+  "actualizadoEn": "2026-12-25T16:02:54.800Z",
+  "nota": "rasgos/prediccion/calidad se congelan una vez (usa --forzar para recalcular). lecturas[] acumula el rendimiento: ventana prematura = Día 0-1, no concluye; dia2 filtra; dia7 es estable. Las etiquetas son heurísticas del canal (APRENDIZAJES.md), no puertas de limites_duros.json.",
+  "publicacion": {
+    "idPublicacion": "29426942493666218",
+    "fecha": "12/10/2026 20:21",
+    "enlace": "https://www.facebook.com/reel/1500704812182972/",
+    "titulo": "Asi funciona una olla express",
+    "duracionPublicadaSeg": 152,
+    "publicacionesEnRendimiento": 1
+  },
+  "rasgos": {
+    "duracionSeg": 152,
+    "fuenteDuracion": "duracion publicada (rendimiento.json)",
+    "beats": 20,
+    "palabras": 491,
+    "wpm": 193.8,
+    "sfx": 110,
+    "sfxPorMin": 43.4,
+    "hookTexto": "Si pones agua y frijoles en una cacerola con tapa sobre el fuego, ya tienes una olla.",
+    "hookPalabras": 17,
+    "hookNumeros": 0,
+    "hookSegundaPersona": 0,
+    "hookPregunta": 0,
+    "arquetipo": null
+  },
+  "prediccion": {
+    "ideaCentral": null,
+    "rubricaEngagement": null
+  },
+  "calidad": {
+    "calificacionGlobal": 92.8,
+    "qaCompleto": null,
+    "qaGuionAudio": "aprobado"
+  },
+  "fuentes": {
+    "guion": true,
+    "audio_tiempos": false,
+    "proyecto_json": true,
+    "calificaciones": true,
+    "qa_resultados": false,
+    "qa_guion_audio": true
+  },
+  "lecturas": [
+    {
+      "leidoEn": "2026-12-25T12:23:04.883Z",
+      "datosGeneradosEn": "2026-12-24T15:36:27.817Z",
+      "diasAlGenerar": 13.8,
+      "ventana": "dia7",
+      "vistas": 5674,
+      "retencionPct": 27.9,
+      "segundosMedios": 42.371,
+      "compartidos": 3,
+      "comentarios": 0,
+      "guardados": 10,
+      "reacciones": 89,
+      "compartidosPor1k": 0.529,
+      "comentariosPor1k": 0,
+      "guardadosPor1k": 1.76,
+      "etiquetas": [
+        "riesgo_mitad_dia2(ret sin engagement)"
+      ]
+    },
+    {
+      "leidoEn": "2026-12-25T16:02:54.800Z",
+      "datosGeneradosEn": "2026-12-25T15:58:04.297Z",
+      "diasAlGenerar": 14.8,
+      "ventana": "dia7",
+      "vistas": 5677,
+      "retencionPct": 27.9,
+      "segundosMedios": 42.348,
+      "compartidos": 3,
+      "comentarios": 0,
+      "guardados": 10,
+      "reacciones": 89,
+      "compartidosPor1k": 0.528,
+      "comentariosPor1k": 0,
+      "guardadosPor1k": 1.76,
+      "etiquetas": [
+        "riesgo_mitad_dia2(ret sin engagement)"
+      ]
+    }
+  ]
+}

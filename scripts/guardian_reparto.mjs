@@ -5,26 +5,34 @@
 // Solo el dueño puede levantar el bloqueo:
 //   - En Claude Code: respondiendo «Permitir» a una pregunta del agente (AskUserQuestion) con el texto
 //       Reparto · <id> · <estación>: <razones>
-//   - En cualquier programa, desde su terminal:
+//   - En cualquier programa, en la ventana que le abre esta orden (la puede lanzar el agente):
 //       npm run reparto:permitir -- --proyecto=<id> --estacion=<estación> --motivo="..."
 // También guarda el estilo visual: storyboard y escenas esperan a que el dueño elija uno mirando las
-// muestras, con la pregunta «Estilo · <id>: ...» (skill vc-estilo) o npm run estilo:elegir.
+// muestras, con la pregunta «Estilo · <id>: ...» (skill vc-estilo) o la ventana de npm run estilo:elegir.
+// Y quién hace cada paso (pasos.mjs): «Paso · <id> · <paso>: ...» con Manual o Automático. Lo manual no lo toca ningún agente.
+// Y lo que aprueba en el chat lo que revisa él: «Aprobar · <id> · guion|voz|fotogramas|video|publicacion: ...».
 // Ver el estado: npm run reparto -- --proyecto=<id>
 //
 // Y guarda la referencia de la regresión visual: solo se acepta con la respuesta «Aprobar» del dueño a la
-// pregunta «Dibujos · librería: ...» (permiso_regresion.mjs) o en su terminal.
+// pregunta «Dibujos · librería: ...» (permiso_regresion.mjs) o en la ventana de npm run regresion:aprobar.
+//
+// Gemini, Antigravity y OpenCode usan este mismo guardián a través de guardian_universal.mjs.
 //
 // Si el guardián no llega a ejecutarse (otro programa, un error), `npm run cerrar` no renderiza:
 // exige que cada estación tenga autor registrado o permiso.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import readline from 'node:readline/promises';
 import { fileURLToPath } from 'node:url';
 import { leerPropuestas, motivosMuestras } from './muestras_estilo.mjs';
-import { ARCHIVO_PERMISO_LOCAL, anotarPermisoLocal, leerPreguntaLocal, ordenProhibida } from './equipo_local.mjs';
-import { ARCHIVO_PERMISO, OPCION_APROBAR, anotarRespuesta, permisoVigente, prepararPregunta } from './permiso_regresion.mjs';
+import { ORIGINAL, poner as ponerCandado } from './candado_navegador.mjs';
+import { ordenProhibida, pcProtegida } from './equipo_local.mjs';
+import { CARPETA_PERMISOS, NO_INSISTAS, elegir, preguntar } from './permiso_dueno.mjs';
+import { ARCHIVO_PERMISO, OPCION_APROBAR, anotarRespuesta, prepararPregunta } from './permiso_regresion.mjs';
 import { actualizarPizarron } from './pizarron.mjs';
+import { MODOS, esChat, esRapido, estilosDisponibles } from './modo_rapido.mjs';
+import { anotarRespuestaVisual, pendienteDe } from './revision_dueno.mjs';
+import { OPCIONES, OPCIONES_APROBAR, PASOS, REVISIONES, huellaRevision, leerPreguntaAprobar, esManual, esperaRevision, estacionManual, faltaPreguntar, faltaPreguntarRevision, leerPreguntaPaso, motivosPasos, ordenRevisar, pasoDe, revisaDueno, textoPregunta, textoRevision } from './pasos.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const ESTACIONES = ['guion', 'estilo', 'direccion', 'audio', 'escenas', 'publicacion'];
@@ -52,6 +60,9 @@ const COMANDOS = [
   [/\bpaquete[:_]publicacion\b/, 'publicacion.md', ['publicacion']],
 ];
 const MOTIVO_MIN = 40;
+// En modo rápido un agente cuenta la historia entera y otro hace lo mecánico: menos agentes que vuelven a leer lo mismo.
+const EQUIPOS_RAPIDO = [['guion', 'direccion', 'escenas'], ['audio', 'publicacion']];
+const repartir = (trabajo, raiz) => trabajo.map((t) => (esRapido(t.id, raiz) ? { ...t, estaciones: [...new Set(t.estaciones.flatMap((e) => EQUIPOS_RAPIDO.find((g) => g.includes(e)) || [e]))] } : t));
 
 /* ------------------------------------------------------------------ registro por proyecto */
 
@@ -155,11 +166,145 @@ export const anotarEstilo = (id, p, via, raiz = RAIZ) => actualizar(id, raiz, (r
   r.estilo = { propuesta: p.id, nombre: p.nombre, estilo: p.estilo, combinacion: p.combinacion || null, via, fecha: new Date().toISOString() };
 });
 
+export const anotarModo = (id, modo, via, raiz = RAIZ) => actualizar(id, raiz, (r) => { r.modo = { modo, via, fecha: new Date().toISOString() }; });
+
+/* ------------------------------------------------------------------ manual o automático, paso a paso */
+
+export const anotarPaso = (id, paso, quien, via, raiz = RAIZ) => actualizar(id, raiz, (r) => { r.pasos = { ...r.pasos, [paso]: { quien, via, fecha: new Date().toISOString() } }; });
+
+export const anotarRevisa = (id, paso, quien, via, raiz = RAIZ) => actualizar(id, raiz, (r) => { r.revisiones = { ...r.revisiones, [paso]: { quien, via, fecha: new Date().toISOString() } }; });
+
+/** Lo que el dueño hizo y aprobó él mismo en un paso manual (hacer_manual.mjs y cerrar_video.mjs). */
+export const anotarAprobado = (id, paso, datos, raiz = RAIZ) => actualizar(id, raiz, (r) => { r.aprobado = { ...r.aprobado, [paso]: { ...datos, fecha: new Date().toISOString() } }; });
+
+const siguienteDePaso = (id, paso, quien) => {
+  if (quien === 'manual') return `Lo hace él. No lances ningún agente para esto: corre npm run manual -- --proyecto=${id} --paso=${paso}, que le abre lo que necesita.`;
+  return paso === 'imagenes' ? 'Ahora pregunta «Modo · ...» y «Estilo · ...» en una sola ventana (skill vc-rapido).' : 'Sigue el recorrido normal de esa estación.';
+};
+
+const siguienteDeRevision = (id, paso, quien) => {
+  if (quien !== 'manual') return 'Pasa los controles normales de esa estación.';
+  return paso === 'imagenes' ? 'La revisa él: npm run cerrar le enseña los fotogramas y el video, sin controles de calidad.' : `Lo revisa él: en cuanto esté hecho, ${ordenRevisar(id, paso)}. Sin rondas de calidad antes.`;
+};
+
+/** «Aprobar · id · qué»: su visto bueno en el chat vale para lo que había al preguntar, no para lo que cambie después. */
+function preguntaAprobar(ev, raiz, negar, contar) {
+  const preguntas = ev.tool_input.questions || [];
+  const p = preguntas.map((q) => leerPreguntaAprobar(q.question)).find(Boolean);
+  if (!p) return null;
+  const q = preguntas[0];
+  const visual = ['fotogramas', 'video'].includes(p.que);
+  if (ev.hook_event_name === 'PreToolUse') {
+    if (ev.tool_input.answers) return negar('[aprobar] La respuesta la da el dueño: no la rellenes tú.');
+    if (ev.agent_id) return negar('[aprobar] Esta pregunta la hace el coordinador.');
+    if (p.error) return negar(`[aprobar] ${p.error}.`);
+    if (preguntas.length > 1 || q.multiSelect || q.options?.length !== 2 || OPCIONES_APROBAR.some((n) => !q.options.some((o) => o.label === n))) return negar(`[aprobar] Una sola pregunta, con las opciones exactas "${OPCIONES_APROBAR.join('" y "')}".`);
+    if (!fs.existsSync(carpeta(p.id, raiz)) || !(visual ? pendienteDe(p.id, raiz)?.que === p.que : esperaRevision(p.id, p.que, raiz))) return negar(`[aprobar] «${p.que}» de «${p.id}» no espera ninguna aprobación ahora.${visual ? ` Primero: npm run cerrar -- --proyecto=${p.id}` : ''}`);
+    if (!visual) actualizar(p.id, raiz, (r) => { r.porAprobar = { que: p.que, huella: huellaRevision(p.id, p.que, raiz) }; });
+    return null;
+  }
+  if (p.error) return null;
+  let resp = ev.tool_response;
+  if (typeof resp === 'string') { try { resp = JSON.parse(resp); } catch { resp = null; } }
+  const dicho = resp?.answers?.[q.question];
+  const si = dicho === 'Aprobar';
+  const cambio = dicho && !OPCIONES_APROBAR.includes(dicho) ? dicho : '';
+  if (visual) { if (dicho) anotarRespuestaVisual(p.id, si, cambio, raiz); }
+  else if (si) {
+    const visto = leerRegistro(p.id, raiz).porAprobar;
+    if (visto?.que !== p.que) return contar('[aprobar] No consta qué se le enseñó: vuelve a preguntar.');
+    anotarAprobado(p.id, p.que, { huella: visto.huella, via: 'chat' }, raiz);
+  }
+  try { actualizarPizarron(p.id, { raiz, silencioso: true }); } catch { /* informativo */ }
+  if (si) return contar(`[aprobar] El dueño aprobó «${p.que}» de «${p.id}».${p.que === 'fotogramas' ? ' Repite npm run cerrar para hacer el video.' : p.que === 'video' ? ' Repite npm run cerrar para anotar el gasto; no vuelve a hacer el video.' : ''}`);
+  return contar(`[aprobar] «${p.que}» de «${p.id}» sin aprobar. ${cambio ? `Pidió: "${cambio}". Corrige solo eso y vuelve a enseñárselo.` : 'Pregúntale en el chat qué quiere cambiar.'}`);
+}
+
+function preguntaPaso(ev, raiz, negar, contar) {
+  const lista = (ev.tool_input.questions || []).map((q) => ({ q, p: leerPreguntaPaso(q.question) }));
+  if (!lista.some((x) => x.p)) return null;
+  if (ev.hook_event_name === 'PreToolUse') {
+    if (ev.tool_input.answers) return negar('[paso] La respuesta la da el dueño: no la rellenes tú.');
+    if (ev.agent_id) return negar('[paso] Esta pregunta la hace el coordinador.');
+    if (lista.some((x) => !x.p)) return negar('[paso] No mezcles esta pregunta con otras: solo pueden ir juntas varias de «Paso · ...» y «Revisión · ...».');
+    const malo = lista.find((x) => x.p.error);
+    if (malo) return negar(`[paso] ${malo.p.error}.`);
+    if (lista.some(({ q, p }) => q.multiSelect || !fs.existsSync(carpeta(p.id, raiz)) || q.options?.length !== 2 || Object.keys(OPCIONES).some((n) => !q.options.some((o) => o.label === n)))) return negar(`[paso] Pregunta sobre un proyecto que exista, con las opciones exactas "${Object.keys(OPCIONES).join('" y "')}" y sin selección múltiple.`);
+    return null;
+  }
+  let resp = ev.tool_response;
+  if (typeof resp === 'string') { try { resp = JSON.parse(resp); } catch { resp = null; } }
+  return contar(lista.filter((x) => x.p && !x.p.error).map(({ q, p }) => {
+    const dicho = resp?.answers?.[q.question];
+    const quien = OPCIONES[dicho];
+    if (!quien) return `[paso] El dueño no eligió quién ${p.revisa ? 'revisa' : 'hace'} «${p.paso}» de «${p.id}»${dicho ? `; dijo: "${dicho}"` : ''}. Acláralo con él antes de seguir.`;
+    (p.revisa ? anotarRevisa : anotarPaso)(p.id, p.paso, quien, 'pregunta', raiz);
+    try { actualizarPizarron(p.id, { raiz, silencioso: true }); } catch { /* informativo */ }
+    return p.revisa ? `[revisión] «${p.paso}» de «${p.id}»: ${dicho}. ${siguienteDeRevision(p.id, p.paso, quien)}` : `[paso] «${p.paso}» de «${p.id}»: ${dicho}. ${siguienteDePaso(p.id, p.paso, quien)}`;
+  }).join('\n'));
+}
+
+/** Motivo para no dejar trabajar en un paso que hace el dueño, o que aún no se le ha preguntado. */
+function motivoPaso(t, agente, raiz) {
+  const est = DUENA[t.archivo] || t.estaciones[0];
+  const paso = pasoDe(est);
+  if (!paso) return null;
+  const alCoordinador = agente ? ' Detente y devuélveselo al coordinador.' : '';
+  if (estacionManual(t.id, est, raiz)) {
+    // El guion escrito por el dueño lo completan después otras estaciones (efectos y pausas), sin cambiar el texto.
+    const loCompletan = t.archivo && huella(t.id, t.archivo, raiz) && t.estaciones.some((e) => !estacionManual(t.id, e, raiz));
+    return loCompletan ? null : `[paso] «${paso}» de «${t.id}» lo hace el dueño, no un agente: npm run manual -- --proyecto=${t.id} --paso=${paso}. Si cambió de idea, pregúntaselo con "${textoPregunta(t.id, paso)}".${alCoordinador}`;
+  }
+  // Un paso no empieza sobre algo que el dueño todavía no ha aprobado.
+  const antes = { voz: ['guion'], imagenes: ['guion', 'voz'] }[paso] || [];
+  const espera = ['estilo', 'direccion'].includes(est) ? null : antes.find((p) => esperaRevision(t.id, p, raiz)); // planear sí se puede
+  if (espera) return `[revisión] «${espera}» de «${t.id}» espera el visto bueno del dueño: ${ordenRevisar(t.id, espera)}.${alCoordinador}`;
+  const hace = faltaPreguntar(t.id, paso, raiz);
+  if (!hace && !faltaPreguntarRevision(t.id, paso, raiz)) return null;
+  const preguntas = [hace && textoPregunta(t.id, paso), textoRevision(t.id, paso)].filter(Boolean).map((x) => `"${x}"`).join(' y ');
+  return `[paso] Antes de «${paso}» de «${t.id}», pregunta al dueño quién lo hace y quién lo revisa. Con AskUserQuestion, en una sola ventana: ${preguntas}, opciones "Manual" y "Automático". En otro programa: npm run paso:elegir -- --proyecto=${t.id} --paso=${paso}.${alCoordinador}`;
+}
+
+/**
+ * «Modo · <id>: ...» con las opciones Rápido y Pesado. En la misma ventana puede ir «Estilo · <id>: ...» con los nombres de los
+ * estilos: si elige Rápido, vale sin muestras, porque las piezas ya se han visto en otros videos.
+ */
+function preguntaModo(ev, raiz, negar, contar) {
+  const preguntas = ev.tool_input.questions || [];
+  const de = (tema) => preguntas.map((q) => ({ q, id: new RegExp(`^\\s*${tema}\\s*[·:|-]\\s*([\\w-]+)\\s*:`, 'i').exec(q.question || '')?.[1] })).find((x) => x.id);
+  const modo = de('modo');
+  if (!modo) return ev.hook_event_name === 'PreToolUse' ? negar('[modo] Usa el formato "Modo · <id>: ¿cómo lo producimos?".') : null;
+  const { id } = modo;
+  const estilo = de('estilo');
+  const estilos = estilosDisponibles(raiz);
+  if (ev.hook_event_name === 'PreToolUse') {
+    if (ev.tool_input.answers) return negar('[modo] La respuesta la da el dueño: no la rellenes tú.');
+    if (ev.agent_id) return negar('[modo] Esta pregunta la hace el coordinador.');
+    if (!fs.existsSync(carpeta(id, raiz)) || modo.q.multiSelect || Object.keys(MODOS).some((n) => !modo.q.options?.some((o) => o.label === n))) return negar(`[modo] Pregunta sobre un proyecto que exista, con las opciones exactas "${Object.keys(MODOS).join('" y "')}" y sin selección múltiple.`);
+    if (estilo && (estilo.id !== id || estilo.q.multiSelect || !estilo.q.options?.every((o) => estilos.some((e) => e.nombre === o.label)))) return negar(`[modo] La pregunta de estilo es del mismo proyecto y ofrece solo: ${estilos.map((e) => `"${e.nombre}"`).join(', ')}.`);
+    if (preguntas.length > (estilo ? 2 : 1)) return negar('[modo] Pregunta el modo solo, o junto al estilo.');
+    return null;
+  }
+  let resp = ev.tool_response;
+  if (typeof resp === 'string') { try { resp = JSON.parse(resp); } catch { resp = null; } }
+  const elegido = MODOS[resp?.answers?.[modo.q.question]];
+  if (!elegido) return contar(`[modo] El dueño no eligió modo para «${id}»: sin elección, el video es pesado.`);
+  anotarModo(id, elegido, 'pregunta', raiz);
+  let nota = elegido === 'rapido' ? 'Sigue la skill vc-rapido: solo piezas que ya existen.' : 'Sigue vc-producir-video; el estilo se elige con muestras (vc-estilo).';
+  if (elegido === 'rapido' && estilo) {
+    const e = estilos.find((x) => x.nombre === resp.answers[estilo.q.question]);
+    if (e) anotarEstilo(id, e, 'pregunta', raiz);
+    nota += e ? ` Estilo: «${e.nombre}».` : ' No eligió estilo: pregúntalo de nuevo.';
+  }
+  try { actualizarPizarron(id, { raiz, silencioso: true }); } catch { /* informativo */ }
+  return contar(`[modo] El dueño eligió ${elegido} para «${id}». ${nota}`);
+}
+
 /** Motivos para no cerrar por el estilo: sin elegir, o el video se hizo en otro. */
 export function motivosEstilo(id, raiz = RAIZ) {
-  if (!aplicaReparto(id, raiz) || terminado(id, raiz)) return [];
+  if (!aplicaReparto(id, raiz) || terminado(id, raiz) || estacionManual(id, 'estilo', raiz)) return [];
   const { estilo } = leerRegistro(id, raiz);
-  if (!estilo) return ['El dueño no ha elegido el estilo: muestras con la skill vc-estilo.'];
+  if (!estilo) return [esRapido(id, raiz) ? 'El dueño no ha elegido el estilo: pregúntaselo como dice la skill vc-rapido.' : 'El dueño no ha elegido el estilo: muestras con la skill vc-estilo.'];
   const esLab = leer(path.join(carpeta(id, raiz), 'escenas.json'), {}).motor === 'laboratorio2d';
   if (esLab !== (estilo.estilo === 'laboratorio_2d')) return [`El dueño eligió «${estilo.nombre}» y el video está hecho ${esLab ? 'en Laboratorio 2D' : 'con otro motor'}.`];
   return [];
@@ -170,9 +315,11 @@ function preguntaEstilo(ev, raiz, negar, contar) {
   if (!q) return null;
   const id = /^\s*estilo\s*[·:|-]\s*([\w-]+)\s*:/i.exec(q.question)?.[1];
   if (!id || !fs.existsSync(carpeta(id, raiz))) return negar('[estilo] Usa el formato "Estilo · <id>: ¿cuál prefieres?" con un proyecto que exista.');
-  const { propuestas } = leerPropuestas(id, raiz);
+  const rapido = esRapido(id, raiz);
+  const propuestas = rapido ? estilosDisponibles(raiz) : leerPropuestas(id, raiz).propuestas;
   if (ev.hook_event_name === 'PreToolUse') {
     if (ev.tool_input.answers) return negar('[estilo] La respuesta la da el dueño: no la rellenes tú.');
+    if (rapido) return !q.multiSelect && q.options?.every((o) => propuestas.some((p) => p.nombre === o.label)) ? null : negar(`[estilo] En modo rápido ofrece solo: ${propuestas.map((p) => `"${p.nombre}"`).join(', ')}.`);
     const faltas = motivosMuestras(id, raiz);
     if (faltas.length) return negar(`[estilo] Aún no se puede preguntar: ${faltas.join(' ')}`);
     const sobran = propuestas.filter((p) => !q.options?.some((o) => o.label === p.nombre));
@@ -213,40 +360,47 @@ function preguntaDibujos(ev, raiz, negar, contar) {
 
 /* ------------------------------------------------------------------ permiso para usar la PC del dueño */
 
-function preguntaLocal(ev, raiz, negar, contar) {
-  const lista = (ev.tool_input.questions || []).map((q) => ({ q, p: leerPreguntaLocal(q.question) })).filter((x) => x.p);
-  if (!lista.length) return null;
-  const [{ q, p }] = lista;
-  if (ev.hook_event_name === 'PreToolUse') {
-    if (ev.tool_input.answers) return negar('[equipo-local] La respuesta la da el dueño: no la rellenes tú.');
-    if (p.error) return negar(`[equipo-local] Pregunta incompleta: ${p.error}.`);
-    if (ev.tool_input.questions.length > 1 || q.multiSelect || !['Permitir', 'No permitir'].every((n) => q.options?.some((o) => o.label === n))) return negar('[equipo-local] Pregúntalo solo, con las opciones exactas "Permitir" y "No permitir" y sin selección múltiple.');
-    return null;
-  }
-  let resp = ev.tool_response;
-  if (typeof resp === 'string') { try { resp = JSON.parse(resp); } catch { resp = null; } }
-  if (resp?.answers?.[q.question] !== 'Permitir') return contar('[equipo-local] Sin permiso: no uses la PC del dueño. Hazlo en Colab.');
-  anotarPermisoLocal(p, raiz);
-  return contar(`[equipo-local] El dueño permitió «${p.que}» en su PC. Repite la orden una sola vez con --local, antes de 30 minutos.`);
+function preguntaLocal(ev, negar) {
+  if (ev.hook_event_name !== 'PreToolUse' || !(ev.tool_input.questions || []).some((q) => /^\s*equipo local\b/i.test(q.question || ''))) return null;
+  return negar('[equipo-local] Este permiso se da en una ventana, igual en todos los programas: lanza `npm run permiso:local -- --motivo="<por qué no sirve Colab y cuánto cargará la PC>" -- <orden>`.');
+}
+
+/** Lo que sostiene el candado no se toca a mano: los permisos dados, el navegador original y el ajuste que protege la PC. */
+function tocaCandado(orden, destinos, entrada, raiz) {
+  // Código escrito en la orden que cargue estos módulos podría responder por el dueño.
+  if (/\b(?:import|from|require)\b[^\n;]*(?:permiso_dueno|candado_navegador|permiso_regresion|guardian_reparto)\.mjs/.test(orden)) return true;
+  if (!pcProtegida(raiz)) return false;
+  const soloMira = /^\s*(?:cd \S+\s*(?:&&|;)\s*)?(?:ls|cat|head|grep|rg|git (?:status|diff|log|add|commit))\b[^;&|>\n]*$/.test(orden);
+  if (!soloMira && [CARPETA_PERMISOS, ORIGINAL].some((x) => orden.includes(x))) return true;
+  if (destinos.some((d) => d.includes(`/${CARPETA_PERMISOS}/`) || d.includes('/ms-playwright/'))) return true;
+  const texto = [entrada.content, entrada.new_string, entrada.old_string].join('\n');
+  return escribeEnBash(orden, '.env.local') || (destinos.some((d) => d.endsWith('.env.local')) && (entrada.content !== undefined || /VIDEOCODE_RENDER_COLAB/.test(texto)));
 }
 
 /* ------------------------------------------------------------------ decisión */
 
-/** null si se permite; si no, el motivo que lee el agente. */
-export function decidir({ trabajo, agente, tipo, raiz = RAIZ }) {
+/** null si se permite; si no, el motivo que lee el agente. Con `reparto: false` solo se vigila la elección de estilo. */
+export function decidir({ trabajo, agente, tipo, raiz = RAIZ, reparto = true }) {
   let propias = null;
   for (const t of trabajo) {
+    if (!aplicaReparto(t.id, raiz) || esChat(t.id, raiz) || (t.comando && !fs.existsSync(carpeta(t.id, raiz)))) continue;
+    const motivo = motivoPaso(t, agente, raiz);
+    if (motivo) return motivo;
+  }
+  for (const t of repartir(trabajo, raiz)) {
     if (!aplicaReparto(t.id, raiz)) continue;
     // Un comando sobre un proyecto que no existe no produce nada: es un ejemplo citado en un texto.
     if (t.comando && !fs.existsSync(carpeta(t.id, raiz))) continue;
     const r = leerRegistro(t.id, raiz);
-    if (esperaEstilo(t) && !r.estilo && !terminado(t.id, raiz)) return `[estilo] «${t.id}» aún no tiene estilo elegido por el dueño. Antes del storyboard y las escenas: muestras con la skill vc-estilo (estación «estilo») y la pregunta "Estilo · ${t.id}: ...". ${agente ? 'Detente y devuélveselo al coordinador.' : ''}`;
+    if (esperaEstilo(t) && !r.estilo && !terminado(t.id, raiz)) return `[estilo] «${t.id}» aún no tiene estilo elegido por el dueño. Antes del storyboard y las escenas: ${esRapido(t.id, raiz) ? 'la pregunta de estilo de la skill vc-rapido' : `muestras con la skill vc-estilo (estación «estilo») y la pregunta "Estilo · ${t.id}: ..."`}. ${agente ? 'Detente y devuélveselo al coordinador.' : ''}`;
+    if (!reparto) continue; // el programa no dice qué agente actúa: lo comprobará `npm run cerrar`
     if (t.estaciones.some((e) => permitido(r, e))) continue;
     // Con el video terminado los ajustes son directos; la publicación aún debe hacerla su agente.
     if (terminado(t.id, raiz) && (!t.estaciones.includes('publicacion') || r.archivos['publicacion.md'])) continue;
     const nombre = t.archivo || `la estación ${t.estaciones[0]}`;
+    if (esChat(t.id, raiz)) return `[chat] «${t.id}» se hace con pocos mensajes y sin agentes: ${nombre} sale de la respuesta que pega el dueño (npm run chat:recibir) y de npm run chat:producir. No lo hagas tú. Si algo no se puede resolver así, explícaselo al dueño y pregúntale si pasa a otro modo.`;
     const est = DUENA[t.archivo] || t.estaciones[0];
-    const pedir = agente ? 'Si de verdad no se puede repartir, no busques otra vía: detente y devuelve las razones al coordinador, que pedirá permiso al dueño.' : `Si de verdad no puedes repartirlo, NO busques otra vía: pide permiso al dueño con AskUserQuestion. Pregunta exacta: "Reparto · ${t.id} · ${est}: <por qué no se puede repartir y qué costaría>"; opciones "Permitir" y "No, repártelo".`;
+    const pedir = agente ? 'Si de verdad no se puede repartir, no busques otra vía: detente y devuelve las razones al coordinador, que pedirá permiso al dueño.' : `Si de verdad no puedes repartirlo, NO busques otra vía: pide permiso al dueño. En Claude Code, con AskUserQuestion: "Reparto · ${t.id} · ${est}: <por qué no se puede repartir y qué costaría>", opciones "Permitir" y "No, repártelo". En otro programa, \`npm run reparto:permitir -- --proyecto=${t.id} --estacion=${est} --motivo="<razones>"\` le abre una ventana.`;
     if (!agente) return `[reparto] El coordinador no puede escribir ${nombre} de «${t.id}»: es trabajo de la estación «${est}». Lánzala con Agent (subagent_type "general-purpose", skill ${SKILLS[est]}) usando el encargo de vc-producir-video. ${pedir}`;
     if (tipo === 'fork') return `[reparto] Un agente "fork" copia toda la conversación, así que no es una sesión limpia. Usa subagent_type "general-purpose" para «${est}» de «${t.id}». ${pedir}`;
     const antes = r.agentes[agente]?.estaciones || ESTACIONES;
@@ -259,7 +413,7 @@ export function decidir({ trabajo, agente, tipo, raiz = RAIZ }) {
 /** Anota quién hizo el trabajo. Devuelve avisos si algo se hizo saltándose el reparto. */
 export function registrar({ trabajo, agente, tipo, raiz = RAIZ }) {
   const avisos = [];
-  for (const t of trabajo) {
+  for (const t of repartir(trabajo, raiz)) {
     if (!aplicaReparto(t.id, raiz)) continue;
     actualizar(t.id, raiz, (r) => {
       const h = t.archivo ? huella(t.id, t.archivo, raiz) : null;
@@ -274,7 +428,7 @@ export function registrar({ trabajo, agente, tipo, raiz = RAIZ }) {
       }
       if (t.archivo) r.archivos[t.archivo] = { ...autor, huella: h };
       else r.acciones[t.estaciones[0]] = autor;
-      if (!autor.limpio && !t.estaciones.some((e) => permitido(r, e))) avisos.push(`${t.archivo || t.estaciones[0]} de «${t.id}»`);
+      if (!autor.limpio && !t.estaciones.some((e) => permitido(r, e) || estacionManual(t.id, e, raiz))) avisos.push(`${t.archivo || t.estaciones[0]} de «${t.id}»`);
     });
   }
   return avisos;
@@ -283,10 +437,12 @@ export function registrar({ trabajo, agente, tipo, raiz = RAIZ }) {
 /** Motivos para no cerrar un video (vacío = reparto cumplido o permitido). */
 export function motivosReparto(id, raiz = RAIZ) {
   if (!aplicaReparto(id, raiz) || terminado(id, raiz)) return [];
+  if (esChat(id, raiz)) return []; // no trabajan agentes: lo escribe modo_chat.mjs con la respuesta que pegó el dueño
   const r = leerRegistro(id, raiz);
-  const faltas = [];
+  const libre = (e) => permitido(r, e) || estacionManual(id, e, raiz); // lo hizo el dueño, o dio permiso
+  const faltas = motivosPasos(id, raiz);
   for (const [archivo, estaciones] of Object.entries(ARCHIVOS)) {
-    if (archivo === 'publicacion.md' || estaciones.some((e) => permitido(r, e))) continue;
+    if (archivo === 'publicacion.md' || estaciones.some(libre)) continue;
     const h = huella(id, archivo, raiz);
     if (!h) continue;
     const a = r.archivos[archivo];
@@ -295,7 +451,7 @@ export function motivosReparto(id, raiz = RAIZ) {
     else if (!a.limpio) faltas.push(`${archivo}: lo hizo el coordinador o un agente de otra estación, sin permiso (estación «${est}»).`);
     else if (a.huella !== h) faltas.push(`${archivo}: cambió después sin que conste el autor (estación «${est}»).`);
   }
-  if (!permitido(r, 'audio') && !r.acciones.audio?.limpio) faltas.push('audio: no consta un agente propio para la voz.');
+  if (!libre('audio') && !r.acciones.audio?.limpio) faltas.push('audio: no consta un agente propio para la voz.');
   if (faltas.length) faltas.push('Rehazlo con el agente de su estación, o explica las razones al dueño y pídele permiso (ver vc-producir-video).');
   return faltas;
 }
@@ -324,8 +480,14 @@ export function atenderHook(ev, raiz = RAIZ) {
   if (herramienta === 'AskUserQuestion') {
     const dibujos = preguntaDibujos(ev, raiz, negar, contar);
     if (dibujos) return dibujos;
-    const local = preguntaLocal(ev, raiz, negar, contar);
+    const local = preguntaLocal(ev, negar);
     if (local) return local;
+    const aprobar = preguntaAprobar(ev, raiz, negar, contar);
+    if (aprobar) return aprobar;
+    const paso = preguntaPaso(ev, raiz, negar, contar);
+    if (paso) return paso;
+    // Si pregunta el modo, el estilo que va en la misma ventana ya queda atendido.
+    if ((entrada.questions || []).some((q) => /^\s*modo\s*[·:|-]/i.test(q.question || ''))) return preguntaModo(ev, raiz, negar, contar);
     const estilo = preguntaEstilo(ev, raiz, negar, contar);
     if (estilo) return estilo;
     const lista = (entrada.questions || []).map((q) => ({ q, p: leerPregunta(q.question) })).filter((x) => x.p);
@@ -349,26 +511,23 @@ export function atenderHook(ev, raiz = RAIZ) {
 
   if (evento === 'PreToolUse') {
     // Se mira dónde se escribe, no si el texto lo nombra (la documentación también lo cita).
+    const lee = /read|get_|list|search|tree/.test(String(herramienta).split('__').pop());
     const orden = String(entrada.command || (/^mcp__/.test(herramienta) && entrada.input) || '');
     const registro = `/${path.basename(rutaRegistro('x', raiz))}`;
     const destinos = [entrada.file_path, entrada.path, entrada.destination].map((x) => String(x || ''));
     if ((destinos.some((x) => x.endsWith(registro)) && !/read|get_/.test(herramienta)) || escribeEnBash(orden, registro)) return negar('[reparto] El registro del reparto no se edita a mano: lo escribe el guardián.');
     if ((destinos.some((x) => /(?:^|\/)proyectos\/[\w-]+\/PIZARRON\.md$/.test(x.replace(/\\/g, '/'))) && !/read|get_/.test(herramienta)) || escribeEnBash(orden, 'PIZARRON.md')) return negar('[pizarrón] PIZARRON.md se genera solo (0 tokens) y no se edita a mano. Usa `npm run pizarron -- --proyecto=<id>` si necesitas refrescarlo.');
-    if (/(?:^|[;&|(\n])\s*(?:npm run [^`\n]*reparto:permitir|node [^`\n]*guardian_reparto\.mjs["']?\s+permitir)/.test(orden)) return negar('[reparto] Ese comando es del dueño, en su terminal. Tú pide permiso con AskUserQuestion.');
-    if (/(?:^|[;&|(\n])\s*(?:npm run [^`\n]*estilo:elegir|node [^`\n]*muestras_estilo\.mjs["']?\s+elegir)/.test(orden)) return negar('[estilo] Elegir es del dueño. Tú pregúntale con AskUserQuestion.');
     const enLaPc = ordenProhibida(orden, ev.cwd || raiz, raiz);
     if (enLaPc) return negar(enLaPc);
-    if (destinos.some((d) => d.endsWith(ARCHIVO_PERMISO_LOCAL)) || escribeEnBash(orden, ARCHIVO_PERMISO_LOCAL)) return negar('[equipo-local] El permiso no se escribe a mano: lo da el dueño con su botón.');
+    if (!lee && tocaCandado(orden, destinos, entrada, raiz)) return negar('[candado] Los permisos, el navegador cerrado y .env.local no se cambian a mano: eso saltaría el permiso del dueño. Si hace falta usar su PC: npm run permiso:local.');
     const protegidos = [ARCHIVO_PERMISO, 'reglas/regresion_visual/'];
-    const lee = /read|get_|list|search|tree/.test(String(herramienta).split('__').pop());
     if (protegidos.some((x) => (!lee && destinos.some((d) => d.replace(/\\/g, '/').includes(x))) || escribeEnBash(orden, x)) || COPIA_A_REFERENCIA.test(orden)) return negar('[dibujos] La referencia y su permiso no se editan a mano: pregunta al dueño con "Dibujos · librería: ...".');
-    if (/(?:^|[;&|(\n])\s*(?:npm run [^`\n]*regresion:aprobar|node [^`\n]*regresion_visual\.mjs["']?\s+[^`\n]*--aprobar)/.test(orden) && !permisoVigente(raiz)) return negar('[dibujos] Aprobar es del dueño. Enséñale la imagen de regresion:visual y pregúntale con AskUserQuestion: "Dibujos · librería: ...", opciones "Aprobar" y "No aprobar".');
-    const motivo = decidir({ trabajo: trabajoDe(herramienta, entrada), agente, tipo, raiz });
+    const motivo = decidir({ trabajo: trabajoDe(herramienta, entrada), agente, tipo, raiz, reparto: !ev.sin_autor });
     return motivo ? negar(motivo) : null;
   }
   if (evento === 'PostToolUse') {
     const mencionado = trabajoDe(herramienta, entrada, { soloMencion: true });
-    const avisos = registrar({ trabajo: mencionado, agente, tipo, raiz });
+    const avisos = ev.sin_autor ? [] : registrar({ trabajo: mencionado, agente, tipo, raiz });
     const idsTocados = new Set(mencionado.map((t) => t.id));
     for (const d of [entrada.file_path, entrada.path, entrada.destination]) {
       const m = /(?:^|\/)proyectos\/([\w-]+)\//.exec(String(d || '').replace(/\\/g, '/'));
@@ -388,6 +547,7 @@ async function principal() {
   const [accion, ...resto] = process.argv.slice(2);
   if (accion === 'hook') {
     try {
+      ponerCandado(); // si Playwright actualizó su Chromium, vuelve a cerrarlo
       const r = atenderHook(JSON.parse(fs.readFileSync(0, 'utf8')));
       if (r) process.stdout.write(JSON.stringify(r));
     } catch (e) { console.error(`[reparto] ${e.message}`); } // un error aquí no debe parar el trabajo: `cerrar` lo comprobará
@@ -396,20 +556,33 @@ async function principal() {
   const op = Object.fromEntries([accion, ...resto].filter((x) => x?.startsWith('--')).map((x) => { const [k, ...v] = x.slice(2).split('='); return [k, v.join('=')]; }));
   if (!op.proyecto || !fs.existsSync(carpeta(op.proyecto, RAIZ))) throw new Error('Indica un proyecto que exista: --proyecto=<id>');
   if (accion === 'permitir') {
-    if (!process.stdin.isTTY || !process.stdout.isTTY) throw new Error('Solo el dueño, en una terminal interactiva.');
     const p = leerPregunta(`Reparto · ${op.proyecto} · ${op.estacion}: ${op.motivo || ''}`);
     if (p.error) throw new Error(p.error);
-    const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
-    const r = await rl.question(`Permitir «${p.estacion}» sin repartir en ${p.id}.\nMotivo: ${p.motivo}\nEscribe el id del proyecto para confirmar: `);
-    rl.close();
-    if (r.trim() !== p.id) throw new Error('No coincide; no se dio permiso.');
-    anotarPermiso(p, 'terminal', RAIZ);
+    if (!preguntar({ titulo: 'no repartir una estación', texto: `Un agente pide hacer «${p.estacion}» de «${p.id}» sin repartirlo a un agente limpio.\n\nMotivo: ${p.motivo.slice(0, 600)}\n\nCostará más tokens. Vale solo para esa estación.` })) throw new Error(NO_INSISTAS);
+    anotarPermiso(p, 'ventana', RAIZ);
     console.log('[reparto] Permiso anotado.');
+    return;
+  }
+  if (accion === 'paso') {
+    if (!PASOS[op.paso]) throw new Error(`Indica --paso= con uno de: ${Object.keys(PASOS).join(', ')}`);
+    const dicho = elegir({ titulo: 'manual o automático', texto: `«${op.proyecto}» · ${op.paso}\n${PASOS[op.paso].pregunta}\n\nManual: ${PASOS[op.paso].manual}.\nAutomático: lo hacen los agentes y los programas; tarda y gasta más.`, opciones: Object.keys(OPCIONES) });
+    if (!dicho) throw new Error('El dueño no eligió. No insistas.');
+    anotarPaso(op.proyecto, op.paso, OPCIONES[dicho], 'ventana');
+    if (OPCIONES[dicho] === 'auto') {
+      const revisa = elegir({ titulo: 'quién lo revisa', texto: `«${op.proyecto}» · ${op.paso}\n${REVISIONES[op.paso].pregunta}\n\nManual: ${REVISIONES[op.paso].manual}.\nAutomático: pasa los controles de calidad; tarda y gasta más.`, opciones: Object.keys(OPCIONES) });
+      if (!revisa) throw new Error('El dueño no eligió quién lo revisa. No insistas.');
+      anotarRevisa(op.proyecto, op.paso, OPCIONES[revisa], 'ventana');
+      console.log(`[revisión] ${op.paso}: ${revisa}. ${siguienteDeRevision(op.proyecto, op.paso, OPCIONES[revisa])}`);
+    }
+    try { actualizarPizarron(op.proyecto, { silencioso: true }); } catch { /* informativo */ }
+    console.log(`[paso] ${op.paso}: ${dicho}. ${siguienteDePaso(op.proyecto, op.paso, OPCIONES[dicho])}`);
     return;
   }
   const r = leerRegistro(op.proyecto);
   const m = [...motivosEstilo(op.proyecto), ...motivosReparto(op.proyecto)];
   console.log(`[reparto] ${op.proyecto}: ${!aplicaReparto(op.proyecto) ? 'exento' : m.length ? 'INCOMPLETO' : 'CUMPLIDO'} · ${Object.keys(r.agentes).length} agente(s) · ${r.permisos.length} permiso(s)`);
+  console.log(`  modo: ${r.modo?.modo || 'pesado (sin elegir)'}`);
+  if (r.pasos) console.log(`  pasos: ${Object.keys(PASOS).filter((p) => r.pasos[p]).map((p) => `${p} (hace: ${esManual(op.proyecto, p) ? 'el dueño' : 'automático'}, revisa: ${revisaDueno(op.proyecto, p) ? 'el dueño' : 'automático'})`).join(' · ')}`);
   if (r.estilo) console.log(`  estilo elegido (${r.estilo.via}): ${r.estilo.nombre} · ${r.estilo.estilo}${r.estilo.combinacion ? ` + ${r.estilo.combinacion}` : ''}`);
   for (const x of m) console.log(`  ✗ ${x}`);
   for (const p of r.permisos) console.log(`  permiso «${p.estacion}» (${p.via}): ${p.motivo}`);

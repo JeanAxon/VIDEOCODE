@@ -14,6 +14,7 @@ const resta = (a, b, k) => -une(-a, b, k);
 export const CARAS = {
   el: { craneo: [0.312, 0.350, 0.372], cara: [0.264, 0.320, 0.264], mandibula: [0.230, 0.145, 0.232], angulo: [0.196, -0.200, -0.040], hacia: [0.090, -0.365, 0.165], rAng: [0.056, 0.058], menton: [0.092, 0.062, 0.082], yMen: -0.375, zMen: 0.206, pomulo: 0.070, ceja: 0.040, puente: [0.028, 0.038], punta: 0.045, ala: 0.028, largo: -0.138, salto: 0.394, labio: 0.86, pestana: 0.0030, cejaG: 0.020, barba: 0.62 },
   ella: { craneo: [0.300, 0.343, 0.362], cara: [0.250, 0.310, 0.260], mandibula: [0.192, 0.135, 0.222], angulo: [0.158, -0.190, -0.030], hacia: [0.056, -0.350, 0.165], rAng: [0.046, 0.048], menton: [0.062, 0.052, 0.070], yMen: -0.362, zMen: 0.224, pomulo: 0.072, ceja: 0.028, puente: [0.021, 0.027], punta: 0.035, ala: 0.021, largo: -0.124, salto: 0.368, labio: 1.12, pestana: 0.0062, cejaG: 0.0135, barba: 0 },
+  vecino: { craneo: [0.318, 0.335, 0.366], cara: [0.292, 0.318, 0.268], mandibula: [0.268, 0.155, 0.236], angulo: [0.226, -0.205, -0.030], hacia: [0.110, -0.350, 0.160], rAng: [0.066, 0.068], menton: [0.112, 0.066, 0.086], yMen: -0.362, zMen: 0.204, pomulo: 0.082, ceja: 0.044, puente: [0.034, 0.046], punta: 0.056, ala: 0.034, largo: -0.146, salto: 0.402, labio: 0.80, pestana: 0.0030, cejaG: 0.026, barba: 0.9 },
 };
 export const OJO = { x: 0.136, y: 0.004, r: 0.108, w: 0.081, arriba: 0.040, abajo: 0.031 };
 export const BOCA_Y = -0.250;

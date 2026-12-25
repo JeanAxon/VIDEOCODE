@@ -1,0 +1,633 @@
+{
+  "version": "escenas/2",
+  "motor": "laboratorio2d",
+  "fondo": "noche",
+  "subtitulos": "completos",
+  "portada": true,
+  "tamanoEstable": true,
+  "actores": {
+    "dibujo_coco": {
+      "tipo": "etiqueta",
+      "texto": "Coco",
+      "acento": "naranja"
+    },
+    "dibujo_mitades": {
+      "tipo": "etiqueta",
+      "texto": "Mitades"
+    },
+    "dibujo_aceite": {
+      "tipo": "etiqueta",
+      "texto": "Aceite",
+      "acento": "ambar"
+    },
+    "dibujo_leche": {
+      "tipo": "etiqueta",
+      "texto": "Leche",
+      "acento": "lila"
+    },
+    "dibujo_galletas": {
+      "tipo": "etiqueta",
+      "texto": "Galletas",
+      "acento": "naranja"
+    },
+    "dibujo_manos": {
+      "tipo": "etiqueta",
+      "texto": "Manos"
+    },
+    "dibujo_tres_cocos": {
+      "tipo": "etiqueta",
+      "texto": "Tres cocos",
+      "acento": "naranja"
+    },
+    "rotulo_agua": {
+      "tipo": "etiqueta",
+      "texto": "QUE SUENEN A AGUA",
+      "acento": "azul"
+    },
+    "dibujo_ojitos": {
+      "tipo": "etiqueta",
+      "texto": "Ojitos"
+    },
+    "rotulo_clavo": {
+      "tipo": "etiqueta",
+      "texto": "CLAVO LIMPIO EN LOS OJITOS"
+    },
+    "dibujo_trapo": {
+      "tipo": "etiqueta",
+      "texto": "Trapo"
+    },
+    "dibujo_olla": {
+      "tipo": "etiqueta",
+      "texto": "Olla"
+    },
+    "rotulo_minutos": {
+      "tipo": "etiqueta",
+      "texto": "5 MINUTOS",
+      "acento": "naranja"
+    },
+    "dibujo_carne": {
+      "tipo": "etiqueta",
+      "texto": "Carne de coco"
+    },
+    "dibujo_cuchara": {
+      "tipo": "etiqueta",
+      "texto": "Cuchara"
+    },
+    "dibujo_licuadora": {
+      "tipo": "etiqueta",
+      "texto": "Licuadora"
+    },
+    "rotulo_tazas": {
+      "tipo": "etiqueta",
+      "texto": "4 TAZAS DE AGUA",
+      "acento": "azul"
+    },
+    "dibujo_frasco": {
+      "tipo": "etiqueta",
+      "texto": "Frasco"
+    },
+    "dibujo_refrigerador": {
+      "tipo": "etiqueta",
+      "texto": "Refrigerador",
+      "acento": "azul"
+    },
+    "dibujo_pulpa": {
+      "tipo": "etiqueta",
+      "texto": "Pulpa",
+      "acento": "ambar"
+    },
+    "dibujo_bol": {
+      "tipo": "etiqueta",
+      "texto": "Bol"
+    },
+    "rotulo_pulpa": {
+      "tipo": "etiqueta",
+      "texto": "2 TAZAS DE PULPA",
+      "acento": "ambar"
+    },
+    "rotulo_huevo": {
+      "tipo": "etiqueta",
+      "texto": "2 HUEVOS"
+    },
+    "rotulo_azucar": {
+      "tipo": "etiqueta",
+      "texto": "½ TAZA DE AZÚCAR"
+    },
+    "rotulo_maicena": {
+      "tipo": "etiqueta",
+      "texto": "½ TAZA DE MAICENA"
+    },
+    "rotulo_mantequilla": {
+      "tipo": "etiqueta",
+      "texto": "2 CUCHARADAS DE MANTEQUILLA",
+      "acento": "ambar"
+    },
+    "dibujo_masa": {
+      "tipo": "etiqueta",
+      "texto": "Bolitas",
+      "acento": "ambar"
+    },
+    "dibujo_horno": {
+      "tipo": "etiqueta",
+      "texto": "Horno",
+      "acento": "naranja"
+    },
+    "rotulo_horno": {
+      "tipo": "etiqueta",
+      "texto": "180 °C · DESDE LOS 15 MIN",
+      "acento": "naranja"
+    },
+    "dibujo_crema": {
+      "tipo": "etiqueta",
+      "texto": "Crema"
+    },
+    "dibujo_burbujas": {
+      "tipo": "etiqueta",
+      "texto": "Burbujas"
+    },
+    "rotulo_tercio": {
+      "tipo": "etiqueta",
+      "texto": "MÁS O MENOS ⅓ DE TAZA",
+      "acento": "ambar"
+    },
+    "rotulo_dias": {
+      "tipo": "etiqueta",
+      "texto": "EN FRÍO, 2 O 3 DÍAS",
+      "acento": "azul"
+    },
+    "dibujo_mesa_final": {
+      "tipo": "etiqueta",
+      "texto": "Tres recetas"
+    },
+    "rotulo_pais": {
+      "tipo": "etiqueta",
+      "texto": "¿DESDE QUÉ PAÍS ME VES?",
+      "acento": "lima"
+    },
+    "dibujo_coco_final": {
+      "tipo": "etiqueta",
+      "texto": "Coco entero",
+      "acento": "naranja"
+    }
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "enfasis": [
+        "aceite",
+        "leche",
+        "galletas"
+      ],
+      "acciones": [
+        {
+          "en": "inicio",
+          "hacer": "aparecer",
+          "actor": "dibujo_coco"
+        },
+        {
+          "en": "coco",
+          "hacer": "transformar",
+          "actor": "dibujo_coco",
+          "a": "dibujo_mitades"
+        },
+        {
+          "en": "aceite",
+          "hacer": "aparecer",
+          "actor": "dibujo_aceite",
+          "debajo_de": "dibujo_mitades"
+        },
+        {
+          "en": "leche",
+          "hacer": "aparecer",
+          "actor": "dibujo_leche",
+          "junto_a": "dibujo_aceite"
+        },
+        {
+          "en": "también",
+          "hacer": "aparecer",
+          "actor": "dibujo_galletas",
+          "debajo_de": "dibujo_aceite"
+        },
+        {
+          "en": "ricas",
+          "hacer": "aparecer",
+          "actor": "dibujo_manos",
+          "junto_a": "dibujo_galletas"
+        },
+        {
+          "en": "galletas",
+          "hacer": "sacudir",
+          "actor": "dibujo_galletas"
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "enfasis": [
+        "tres",
+        "maduros",
+        "agua",
+        "martillo"
+      ],
+      "acciones": [
+        {
+          "en": "tres",
+          "hacer": "aparecer",
+          "actor": "dibujo_tres_cocos",
+          "debajo_de": "dibujo_galletas"
+        },
+        {
+          "en": "maduros",
+          "hacer": "aparecer",
+          "actor": "rotulo_agua",
+          "debajo_de": "dibujo_tres_cocos"
+        },
+        {
+          "en": "rinda",
+          "hacer": "aparecer",
+          "actor": "dibujo_ojitos",
+          "debajo_de": "rotulo_agua"
+        },
+        {
+          "en": "Sácales",
+          "hacer": "aparecer",
+          "actor": "rotulo_clavo",
+          "debajo_de": "dibujo_ojitos"
+        },
+        {
+          "en": "agua",
+          "hacer": "sacudir",
+          "actor": "dibujo_ojitos"
+        },
+        {
+          "en": "pártelos",
+          "hacer": "aparecer",
+          "actor": "dibujo_trapo",
+          "debajo_de": "rotulo_clavo"
+        },
+        {
+          "en": "martillo",
+          "hacer": "sacudir",
+          "actor": "dibujo_trapo"
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "enfasis": [
+        "vapor",
+        "cuchara"
+      ],
+      "acciones": [
+        {
+          "en": "Cinco",
+          "hacer": "aparecer",
+          "actor": "dibujo_olla",
+          "debajo_de": "dibujo_trapo"
+        },
+        {
+          "en": "minutos",
+          "hacer": "aparecer",
+          "actor": "rotulo_minutos",
+          "debajo_de": "dibujo_olla"
+        },
+        {
+          "en": "coco",
+          "hacer": "aparecer",
+          "actor": "dibujo_carne",
+          "debajo_de": "rotulo_minutos"
+        },
+        {
+          "en": "despega",
+          "hacer": "aparecer",
+          "actor": "dibujo_cuchara",
+          "junto_a": "dibujo_carne"
+        },
+        {
+          "en": "cuchara",
+          "hacer": "sacudir",
+          "actor": "dibujo_carne"
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "enfasis": [
+        "cuatro",
+        "cuela"
+      ],
+      "acciones": [
+        {
+          "en": "Licúalo",
+          "hacer": "aparecer",
+          "actor": "dibujo_licuadora",
+          "debajo_de": "dibujo_carne"
+        },
+        {
+          "en": "cuatro",
+          "hacer": "aparecer",
+          "actor": "rotulo_tazas",
+          "debajo_de": "dibujo_licuadora"
+        },
+        {
+          "en": "agua",
+          "hacer": "sacudir",
+          "actor": "dibujo_licuadora"
+        },
+        {
+          "en": "cuela",
+          "hacer": "aparecer",
+          "actor": "dibujo_frasco",
+          "debajo_de": "rotulo_tazas"
+        },
+        {
+          "en": "trapo",
+          "hacer": "resaltar",
+          "actor": "dibujo_frasco"
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "enfasis": [
+        "dos",
+        "refrigerador",
+        "galletas"
+      ],
+      "acciones": [
+        {
+          "en": "Ahora",
+          "hacer": "sacudir",
+          "actor": "dibujo_frasco"
+        },
+        {
+          "en": "dos",
+          "hacer": "aparecer",
+          "actor": "dibujo_pulpa",
+          "debajo_de": "dibujo_frasco"
+        },
+        {
+          "en": "líquido",
+          "hacer": "aparecer",
+          "actor": "dibujo_refrigerador",
+          "junto_a": "dibujo_frasco"
+        },
+        {
+          "en": "refrigerador",
+          "hacer": "resaltar",
+          "actor": "dibujo_refrigerador"
+        },
+        {
+          "en": "pulpa",
+          "hacer": "crecer",
+          "actor": "dibujo_pulpa"
+        },
+        {
+          "en": "galletas",
+          "hacer": "sacudir",
+          "actor": "dibujo_pulpa"
+        },
+        {
+          "en": "noche",
+          "hacer": "resaltar",
+          "actor": "dibujo_pulpa"
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "enfasis": [
+        "huevo",
+        "azúcar",
+        "maicena",
+        "mantequilla"
+      ],
+      "acciones": [
+        {
+          "en": "Mézclala",
+          "hacer": "aparecer",
+          "actor": "dibujo_bol",
+          "debajo_de": "dibujo_pulpa"
+        },
+        {
+          "en": "con",
+          "hacer": "aparecer",
+          "actor": "rotulo_pulpa",
+          "debajo_de": "dibujo_bol",
+          "camara": "fija"
+        },
+        {
+          "en": "huevo",
+          "hacer": "aparecer",
+          "actor": "rotulo_huevo",
+          "debajo_de": "rotulo_pulpa"
+        },
+        {
+          "en": "azúcar",
+          "hacer": "aparecer",
+          "actor": "rotulo_azucar",
+          "debajo_de": "rotulo_huevo"
+        },
+        {
+          "en": "maicena",
+          "hacer": "aparecer",
+          "actor": "rotulo_maicena",
+          "debajo_de": "rotulo_azucar"
+        },
+        {
+          "en": "mantequilla",
+          "hacer": "aparecer",
+          "actor": "rotulo_mantequilla",
+          "debajo_de": "rotulo_maicena"
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "enfasis": [
+        "bolitas",
+        "bordes"
+      ],
+      "acciones": [
+        {
+          "en": "bolitas",
+          "hacer": "aparecer",
+          "actor": "dibujo_masa",
+          "debajo_de": "rotulo_mantequilla"
+        },
+        {
+          "en": "aplástalas",
+          "hacer": "sacudir",
+          "actor": "dibujo_masa"
+        },
+        {
+          "en": "horno",
+          "hacer": "aparecer",
+          "actor": "dibujo_horno",
+          "debajo_de": "dibujo_masa"
+        },
+        {
+          "en": "doren",
+          "hacer": "aparecer",
+          "actor": "rotulo_horno",
+          "debajo_de": "dibujo_horno"
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "enfasis": [
+        "crema",
+        "firme"
+      ],
+      "acciones": [
+        {
+          "en": "mañana",
+          "hacer": "sacudir",
+          "actor": "dibujo_refrigerador"
+        },
+        {
+          "en": "frasco",
+          "hacer": "resaltar",
+          "actor": "dibujo_frasco"
+        },
+        {
+          "en": "subió",
+          "hacer": "aparecer",
+          "actor": "dibujo_crema",
+          "debajo_de": "rotulo_horno"
+        },
+        {
+          "en": "firme",
+          "hacer": "sacudir",
+          "actor": "dibujo_crema"
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "enfasis": [
+        "bajito",
+        "burbujea",
+        "aceite"
+      ],
+      "acciones": [
+        {
+          "en": "Ponla",
+          "hacer": "sacudir",
+          "actor": "dibujo_crema"
+        },
+        {
+          "en": "bajito",
+          "hacer": "resaltar",
+          "actor": "dibujo_crema"
+        },
+        {
+          "en": "revolver",
+          "hacer": "sacudir",
+          "actor": "dibujo_crema"
+        },
+        {
+          "en": "burbujea",
+          "hacer": "aparecer",
+          "actor": "dibujo_burbujas",
+          "debajo_de": "dibujo_crema"
+        },
+        {
+          "en": "Entonces",
+          "hacer": "salir",
+          "actor": "dibujo_burbujas"
+        },
+        {
+          "en": "suelta",
+          "hacer": "resaltar",
+          "actor": "dibujo_crema"
+        },
+        {
+          "en": "aceite",
+          "hacer": "aparecer",
+          "actor": "rotulo_tercio",
+          "debajo_de": "dibujo_crema"
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "enfasis": [
+        "leche",
+        "tres"
+      ],
+      "acciones": [
+        {
+          "en": "abajo",
+          "hacer": "resaltar",
+          "actor": "dibujo_frasco"
+        },
+        {
+          "en": "leche",
+          "hacer": "sacudir",
+          "actor": "dibujo_leche"
+        },
+        {
+          "en": "Bébela",
+          "hacer": "aparecer",
+          "actor": "rotulo_dias",
+          "debajo_de": "rotulo_tercio"
+        },
+        {
+          "en": "tres",
+          "hacer": "resaltar",
+          "actor": "rotulo_dias"
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "enfasis": [
+        "recetas",
+        "país",
+        "casa"
+      ],
+      "acciones": [
+        {
+          "en": "Tres",
+          "hacer": "aparecer",
+          "actor": "dibujo_mesa_final",
+          "debajo_de": "rotulo_dias"
+        },
+        {
+          "en": "recetas",
+          "hacer": "sacudir",
+          "actor": "dibujo_mesa_final"
+        },
+        {
+          "en": "Dime",
+          "hacer": "aparecer",
+          "actor": "rotulo_pais",
+          "debajo_de": "dibujo_mesa_final"
+        },
+        {
+          "en": "país",
+          "hacer": "resaltar",
+          "actor": "rotulo_pais"
+        },
+        {
+          "en": "el",
+          "hacer": "salir",
+          "actor": "rotulo_pais"
+        },
+        {
+          "en": "coco",
+          "hacer": "aparecer",
+          "actor": "dibujo_coco_final",
+          "debajo_de": "dibujo_mesa_final"
+        },
+        {
+          "en": "casa",
+          "hacer": "resaltar",
+          "actor": "dibujo_coco_final"
+        }
+      ]
+    }
+  ]
+}

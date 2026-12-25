@@ -1,0 +1,38 @@
+{
+  "version": "rendimiento_capturas/1",
+  "proyecto": "seguro_casa_infonavit",
+  "publicado": "2026-12-04",
+  "duracionSeg": 158,
+  "capturasLeidas": [
+    {
+      "archivo": "captura_2026-12-25_41f63210fbcce065.png",
+      "huella": "41f63210fbcce065"
+    },
+    {
+      "archivo": "captura_2026-12-25_57fd9cb8c4c6c0b9.png",
+      "huella": "57fd9cb8c4c6c0b9"
+    },
+    {
+      "archivo": "captura_2026-12-25_913852a07b96f0f2.png",
+      "huella": "913852a07b96f0f2"
+    },
+    {
+      "archivo": "captura_2026-12-25_9c72330d6d6b1ad8.png",
+      "huella": "9c72330d6d6b1ad8"
+    }
+  ],
+  "lecturas": [
+    {
+      "fecha": "2026-12-25",
+      "vistas": 322,
+      "compartidos": 0,
+      "comentarios": 0,
+      "reacciones": 1,
+      "retencionPct": 8,
+      "ret3sPct": 31.4,
+      "ret20sPct": 10,
+      "segundosMedios": 12,
+      "mayorCaidaSeg": 8
+    }
+  ]
+}

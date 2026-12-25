@@ -267,7 +267,7 @@ function procesar(id) {
 
   const ahoraIso = new Date().toISOString();
   const lecturas = Array.isArray(anterior?.lecturas) ? [...anterior.lecturas] : [];
-  const lectura = construirLectura(principal, rendimiento.generadoEn, ahoraIso);
+  const lectura = construirLectura(principal, principal.datosHasta || rendimiento.generadoEn, ahoraIso);
   const ultima = lecturas[lecturas.length - 1];
   const lecturaNueva = !ultima || CLAVES_COMPARAR.some((k) => ultima[k] !== lectura[k]);
   if (lecturaNueva) lecturas.push(lectura);

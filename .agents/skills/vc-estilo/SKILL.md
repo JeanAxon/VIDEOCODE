@@ -28,7 +28,7 @@ El dueño no tiene por qué saber qué estilo conviene: tú recomiendas, él mir
    - Si el dueño ya pidió un estilo, copia sus palabras en `"pedido_por_dueno"`: basta una propuesta. Si crees que no conviene, añade la tuya y dilo.
 2. **Prepara:** `npm run estilo:preparar -- --proyecto=<id>`. Crea una muestra por propuesta, con los tiempos de las palabras ya estimados (no hace falta voz).
 3. **Construye el gancho real** en cada muestra: `escenas.json` en Laboratorio 2D, `proyecto.js` en 3D. Carga la skill del estilo solo para su muestra. Trabaja las dos con el mismo cuidado: una alternativa pobre no deja elegir.
-4. **Dibuja:** `npm run estilo:muestras -- --proyecto=<id>` y mira `salida/<id>/muestras/comparacion.png`. Corrige lo que se vea roto, vacío o repetido.
+4. **Dibuja:** `npm run estilo:muestras -- --proyecto=<id>` y mira `salida/<id>/muestras/comparacion.png`. Para corregir una sola: `npm run fotos -- --proyecto=<id> --pagina=muestras/<muestra> --fotos="s:0..5x6"`. Corrige lo que se vea roto, vacío o repetido.
 5. **Devuelve** al coordinador, en 10 líneas o menos: la ruta de la comparación, tu recomendación y qué perdería el dueño con cada opción.
 
 ## Cómo pregunta el coordinador
@@ -40,7 +40,7 @@ Primero enseña `comparacion.png`. Después, con `AskUserQuestion`, una opción 
 - La respuesta queda anotada sola. Hasta entonces nadie puede escribir el storyboard ni las escenas.
 - Si responde otra cosa ("como la 2 pero más oscura"), se rehacen las muestras con eso y se vuelve a preguntar.
 - Para cambiar de estilo más tarde se repite la pregunta.
-- En otro programa: el dueño ejecuta en su terminal `npm run estilo:elegir -- --proyecto=<id> --propuesta=<propuesta>`.
+- En otro programa: `npm run estilo:elegir -- --proyecto=<id>` le abre la comparación y una ventana con los estilos para que elija.
 
 ## Estilo nuevo o combinado
 

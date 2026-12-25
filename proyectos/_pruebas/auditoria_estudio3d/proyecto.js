@@ -1,5 +1,5 @@
-// Auditoría integral WebGL + 2D↔3D: 16 expresiones 3D, paridad 3d_completo/hibrido_2d3d,
-// contacto al suelo y = 0, mezcla determinista de animaciones y transición dolly-zoom 2D ↔ 3D.
+// Auditoría WebGL: 16 expresiones 3D, paridad 3d_completo/hibrido_2d3d, contacto al suelo y = 0
+// y mezcla determinista de animaciones.
 import * as THREE from 'three';
 import { crearEscenaBase } from '@motor/escenaBase.js';
 import { crearHUD } from '@motor/hud.js';
@@ -11,14 +11,7 @@ import {
   componerEscena3D,
   animarReboteCaida,
   lim,
-  curvas,
 } from '@libreria/estudio3d/index.js';
-import {
-  obtenerEscenaTinta,
-  pintarFondo,
-  crearCamaraTinta,
-  crearPersonajeTinta,
-} from '../../babilonia_hombre_rico/utileria/tinta2d.js';
 
 const contenedor = document.getElementById('app');
 
@@ -118,7 +111,6 @@ const beat1 = componerEscena3D({
     return { personajes };
   },
   alActivar(ctx) {
-    if (ctx?.objetos?.escenaTinta) ctx.objetos.escenaTinta.mostrar(false);
     ocultarTodasEtiquetas();
   },
   planosCamara: [
@@ -214,7 +206,6 @@ const beat2 = componerEscena3D({
     return { pj3d, pjHib, esfera };
   },
   alActivar(ctx) {
-    if (ctx?.objetos?.escenaTinta) ctx.objetos.escenaTinta.mostrar(false);
     ocultarTodasEtiquetas();
   },
   planosCamara: [
@@ -288,120 +279,4 @@ const beat2 = componerEscena3D({
   },
 });
 
-// ============================================================================
-// BEAT 3: Transición dolly-zoom real de Tinta 2D → 3D WebGL + tracking sin lag
-// ============================================================================
-
-const etiquetaTrack = crearEtiqueta('TRACKING 3D→2D (0 LAG)', '#b4552f');
-
-const beat3 = componerEscena3D({
-  id: 'audit_camara_2d_3d',
-  duracion: 3.0,
-  atmosfera: 'atardecer_dorado',
-  escenario: { preset: 'parque_dia' },
-  construir(ctx, estado) {
-    const grupo = new THREE.Group();
-    const pj = crearPersonajeEstudio3D({
-      altura: 2.05,
-      ropa: '#fbf6e8',
-      pantalon: '#2a2118',
-      colorAcento: '#b4552f',
-      vestuario: 'camisa',
-      semilla: 777,
-    });
-    pj.grupo.position.set(0, 0, 0);
-    grupo.add(pj.grupo);
-    estado.grupo.add(grupo);
-
-    // Prepara escena de tinta 2D acoplable para demostrar la transición 2D ↔ 3D
-    const escenaTinta = obtenerEscenaTinta(ctx);
-    return { pj, escenaTinta };
-  },
-  alActivar(ctx, estado) {
-    ocultarTodasEtiquetas();
-    const escenaTinta = estado.elementos.escenaTinta;
-    escenaTinta.reiniciar();
-    escenaTinta.beatActivo = 'audit_camara_2d_3d';
-    pintarFondo(escenaTinta, { modo: 'atardecer', horizonte: 560 });
-    estado.camaraTinta = crearCamaraTinta(escenaTinta);
-    estado.pjTinta = crearPersonajeTinta(escenaTinta, 'arkad_audit', {
-      escala: 1.5,
-      pelo: 'corto',
-      vestuario: 'tunica',
-      accesorios: ['sello'],
-      orientacion: 'frente',
-      expresion: 'orgulloso',
-    });
-    estado.pjTinta.colocarPies(360, 845);
-  },
-  actualizar(ctx, tLocal, progreso, estado) {
-    ocultarTodasEtiquetas();
-    const { pj, escenaTinta } = estado.elementos;
-
-    // 0..0.22 = Tinta 2D pura; 0.22..0.72 = Dolly-zoom 2D → 3D; 0.72..1.0 = 3D puro orbitando
-    const pTrans = lim((progreso - 0.22) / 0.5, 0, 1);
-
-    if (estado.pjTinta) {
-      estado.pjTinta.actualizar({
-        accion: progreso < 0.35 ? 'erguido' : 'hablar',
-        t: tLocal,
-        expresion: 'orgulloso',
-        habla: 0.45 * Math.abs(Math.sin(tLocal * 8)),
-      });
-      estado.pjTinta.colocarPies(360, 845);
-    }
-    if (estado.camaraTinta) {
-      estado.camaraTinta.aplicar({ x: 360, y: 640, zoom: 1.0 + progreso * 0.08 });
-    }
-
-    // Desplaza el personaje 3D ligeramente para comprobar 0-lag en el tracking proyectado
-    const x3d = Math.sin(tLocal * 2.2) * 0.45 * curvas.smootherstep(pTrans);
-    pj.grupo.position.set(x3d, 0, 0);
-    pj.actualizar({
-      animacion: pTrans < 0.5 ? 'respirar' : 'hablar',
-      animacionAnterior: 'respirar',
-      mezclaAnimacion: pTrans,
-      expresion: pTrans < 0.5 ? 'orgulloso' : 'feliz',
-      t: tLocal,
-      habla: 0.55 * Math.abs(Math.sin(tLocal * 8)),
-    });
-
-    if (progreso <= 0.72) {
-      escenaTinta.acoplarTransicion3D(pTrans, {
-        direccion: '2d_a_3d',
-        camaraCine: estado.camaraCine,
-        estado2D: { x: 360, y: 640, zoom: 1.0 },
-        centro3D: [0, 1.15, 0],
-        pos3D: [1.8, 1.85, 5.2],
-        objetivo3D: [x3d, 1.12, 0],
-        fov2D: 18,
-        fov3D: 44,
-        altoMundo: 4.8,
-      });
-    } else {
-      escenaTinta.mostrar(false);
-      const pOrb = lim((progreso - 0.72) / 0.28, 0, 1);
-      estado.camaraCine.orbita({
-        centro: [x3d, 1.12, 0],
-        radio: 5.5,
-        altura: 0.73,
-        anguloInicio: 0.34,
-        anguloFin: 0.92,
-        progreso: pOrb,
-        fov: 44,
-      });
-    }
-
-    // Proyección 3D -> 2D sobre la cabeza del personaje 3D (visible cuando el 3D toma protagonismo)
-    if (pTrans > 0.45) {
-      const proy = estado.camaraCine.proyectar2D([x3d, 2.28, 0]);
-      if (proy.visible) {
-        etiquetaTrack.style.display = 'block';
-        etiquetaTrack.style.left = `${proy.x.toFixed(1)}px`;
-        etiquetaTrack.style.top = `${proy.y.toFixed(1)}px`;
-      }
-    }
-  },
-});
-
-crearTimeline(base, hud, [beat1, beat2, beat3], { fpsPorDefecto: 30 });
+crearTimeline(base, hud, [beat1, beat2], { fpsPorDefecto: 30 });

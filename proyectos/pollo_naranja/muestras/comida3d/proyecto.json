@@ -1,0 +1,13 @@
+{
+  "id": "pollo_naranja/muestras/comida3d",
+  "titulo": "Muestra: 3D procedural",
+  "fps": 30,
+  "ancho": 720,
+  "alto": 1280,
+  "beats": [
+    {
+      "id": "beat_01",
+      "duracion": 6.8
+    }
+  ]
+}

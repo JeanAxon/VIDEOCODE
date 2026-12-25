@@ -1,0 +1,38 @@
+{
+  "version": "rendimiento_capturas/1",
+  "proyecto": "ruedas_tren_v3",
+  "publicado": "2026-12-13",
+  "duracionSeg": 169,
+  "capturasLeidas": [
+    {
+      "archivo": "captura_2026-12-25_1b8cf980615e8a47.png",
+      "huella": "1b8cf980615e8a47"
+    },
+    {
+      "archivo": "captura_2026-12-25_708f8690e3a3ab3b.png",
+      "huella": "708f8690e3a3ab3b"
+    },
+    {
+      "archivo": "captura_2026-12-25_bb57fa057ef39ce2.png",
+      "huella": "bb57fa057ef39ce2"
+    },
+    {
+      "archivo": "captura_2026-12-25_c34288cc106a6d4c.png",
+      "huella": "c34288cc106a6d4c"
+    }
+  ],
+  "lecturas": [
+    {
+      "fecha": "2026-12-25",
+      "vistas": 3581,
+      "compartidos": 0,
+      "comentarios": 0,
+      "reacciones": 35,
+      "retencionPct": 22,
+      "ret3sPct": 68.9,
+      "ret20sPct": 36.5,
+      "segundosMedios": 37,
+      "mayorCaidaSeg": 8
+    }
+  ]
+}

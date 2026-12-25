@@ -1,0 +1,10 @@
+{
+  "version": "prediccion/1",
+  "proyecto": "tres_cocos",
+  "lote": 2,
+  "tipo": "exploratorio",
+  "retencionPct": 32,
+  "causa": "gancho",
+  "cambio": "Meta del dueño: 40 %. Primera receta del canal y versión corta de unos 54 s en vez de 98: los tres productos terminados se ven antes de los 3 s y cada paso acaba en un cambio visible",
+  "registradaEn": "2026-12-25T18:42:36.081Z"
+}

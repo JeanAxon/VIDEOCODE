@@ -159,8 +159,8 @@ function parsearFechaPublicacionMs(texto) {
   return Number.isFinite(ms) ? ms : null;
 }
 
-function duracionProyectoSeg(idProyecto, manifiesto) {
-  const audio = leerJson(path.join(RAIZ, 'salida', idProyecto, 'audio_tiempos.json'));
+function duracionProyectoSeg(idProyecto, manifiesto, raiz = RAIZ) {
+  const audio = leerJson(path.join(raiz, 'salida', idProyecto, 'audio_tiempos.json'));
   const durAudio = Number(audio?.duracionTotalSeg ?? audio?.duracion_total_seg);
   if (Number.isFinite(durAudio) && durAudio > 0) return durAudio;
   if (Array.isArray(audio?.beats) && audio.beats.length > 0) {
@@ -189,8 +189,8 @@ function fechaCreacionProyectoMs(dirProyecto) {
   return menor;
 }
 
-function listarTitulosProyectos() {
-  const carpeta = path.join(RAIZ, 'proyectos');
+function listarTitulosProyectos(raiz = RAIZ) {
+  const carpeta = path.join(raiz, 'proyectos');
   if (!fs.existsSync(carpeta)) return [];
   const lista = [];
   for (const entrada of fs.readdirSync(carpeta, { withFileTypes: true })) {
@@ -209,7 +209,7 @@ function listarTitulosProyectos() {
     lista.push({
       proyecto: entrada.name,
       titulo,
-      duracionSeg: duracionProyectoSeg(entrada.name, manifiesto),
+      duracionSeg: duracionProyectoSeg(entrada.name, manifiesto, raiz),
       fechaCreacionMs: fechaCreacionProyectoMs(dirProyecto),
       tokensTitulo: tokensTitulo(`${titulo} ${nombreLimpio}`),
       tokensGancho: tokensTitulo(textoGancho),
@@ -219,12 +219,18 @@ function listarTitulosProyectos() {
   return lista;
 }
 
-/** Lee los CSV de resumen de `Reportes de rendimiento` y empareja cada video con su proyecto. */
-function listarRendimiento() {
-  const dir = path.join(RAIZ, 'Reportes de rendimiento');
+/**
+ * Lee los CSV de resumen de `Reportes de rendimiento` y empareja cada video con su proyecto.
+ * La interfaz lo usa con `enlazados: false` y aplica ella los enlaces a mano, que cambian a cada clic.
+ */
+export function listarRendimiento(raiz = RAIZ, { enlazados = true } = {}) {
+  const dir = path.join(raiz, 'Reportes de rendimiento');
   if (!fs.existsSync(dir)) return { filas: [], mapeadas: 0, sinMapa: 0 };
   const crudas = leerFilasResumenReportes(dir);
-  const proyectos = listarTitulosProyectos();
+  const proyectos = listarTitulosProyectos(raiz);
+  const corregidas = leerJson(path.join(raiz, 'reglas', 'publicaciones_proyecto.json'))?.publicaciones || {};
+  // Lo que el dueño enlaza a mano en la interfaz manda sobre cualquier otra asignación.
+  if (enlazados) Object.assign(corregidas, leerJson(path.join(raiz, 'salida', '_rendimientos_enlaces.json'))?.publicaciones);
   const filas = [];
   for (const fila of crudas) {
     const titulo = fila.titulo || '';
@@ -278,7 +284,9 @@ function listarRendimiento() {
       duracionSeg,
       segundosMedios,
       retencion: duracionSeg > 0 ? segundosMedios / duracionSeg : 0,
-      proyecto: mejor && mejorPuntaje >= 0.32 ? mejor.proyecto : null,
+      archivo: fila._archivo || null,
+      // En null: el dueño dijo que no es de ningún proyecto.
+      proyecto: fila.identificador_de_la_publicacion in corregidas ? corregidas[fila.identificador_de_la_publicacion] : mejor && mejorPuntaje >= 0.32 ? mejor.proyecto : null,
       coincidencia: Number(Math.max(0, mejorPuntaje).toFixed(2)),
       ingresosUsd: Number(fila.ingresos_aproximados_usd) || 0,
       compartidos: Number(fila.veces_que_se_compartio) || 0,
@@ -736,6 +744,25 @@ function construirContenido(metricas, anterior) {
   return lineas.join('\n');
 }
 
+/** Momento en que se exportó el CSV: marca la edad real de los datos aunque se procesen días después. */
+function exportadoEn(archivo) {
+  try { return archivo ? fs.statSync(path.join(RAIZ, 'Reportes de rendimiento', archivo)).mtime.toISOString() : null; } catch { return null; }
+}
+
+/** Una publicación pertenece a un solo proyecto: aparta los rendimiento.json viejos que la repiten. */
+function apartarDuplicados(porProyecto) {
+  const duenos = new Map();
+  for (const [proyecto, pubs] of porProyecto) for (const p of pubs) if (p.idPublicacion) duenos.set(p.idPublicacion, proyecto);
+  const dirSalida = path.join(RAIZ, 'salida');
+  if (!fs.existsSync(dirSalida)) return;
+  for (const id of fs.readdirSync(dirSalida)) {
+    if (porProyecto.has(id)) continue;
+    const ruta = path.join(dirSalida, id, 'rendimiento.json');
+    const pubs = leerJson(ruta)?.publicaciones || [];
+    if (pubs.length && pubs.every((p) => duenos.has(p.idPublicacion))) fs.renameSync(ruta, path.join(dirSalida, id, 'rendimiento_obsoleto.json'));
+  }
+}
+
 /** Escribe salida/<proyecto>/rendimiento.json emparejando cada publicación real con su proyecto. */
 function escribirRendimientoPorProyecto(metricas) {
   const filas = Array.isArray(metricas?.rendimiento?.filas) ? metricas.rendimiento.filas : [];
@@ -763,7 +790,15 @@ function escribirRendimientoPorProyecto(metricas) {
       distribucion: f.distribucion,
       enlace: f.enlace,
       coincidenciaMapa: f.coincidencia,
+      datosHasta: exportadoEn(f.archivo),
     });
+  }
+  apartarDuplicados(porProyecto);
+  // El CSV solo cubre unas semanas: las publicaciones que ya no trae se conservan con su última lectura.
+  const enCsv = new Set(filas.map((f) => f.idPublicacion));
+  for (const [proyecto, pubs] of porProyecto) {
+    const previo = leerJson(path.join(RAIZ, 'salida', proyecto, 'rendimiento.json'));
+    for (const p of previo?.publicaciones || []) if (p.idPublicacion && !enCsv.has(p.idPublicacion)) pubs.push({ ...p, datosHasta: p.datosHasta || previo.datosHasta || previo.generadoEn });
   }
   const rutas = [];
   for (const [proyecto, publicaciones] of porProyecto.entries()) {

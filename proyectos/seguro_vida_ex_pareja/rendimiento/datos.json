@@ -1,0 +1,38 @@
+{
+  "version": "rendimiento_capturas/1",
+  "proyecto": "seguro_vida_ex_pareja",
+  "publicado": "2026-12-20",
+  "duracionSeg": 160,
+  "capturasLeidas": [
+    {
+      "archivo": "captura_2026-12-25_0344359fa3bbbfc2.png",
+      "huella": "0344359fa3bbbfc2"
+    },
+    {
+      "archivo": "captura_2026-12-25_3439e4c8a36af567.png",
+      "huella": "3439e4c8a36af567"
+    },
+    {
+      "archivo": "captura_2026-12-25_6cef4b290a522ba7.png",
+      "huella": "6cef4b290a522ba7"
+    },
+    {
+      "archivo": "captura_2026-12-25_cc29a75c1e7eea96.png",
+      "huella": "cc29a75c1e7eea96"
+    }
+  ],
+  "lecturas": [
+    {
+      "fecha": "2026-12-25",
+      "vistas": 5907,
+      "compartidos": 7,
+      "comentarios": 1,
+      "reacciones": 50,
+      "retencionPct": 15,
+      "ret3sPct": 54.4,
+      "ret20sPct": 25.9,
+      "segundosMedios": 24,
+      "mayorCaidaSeg": 8
+    }
+  ]
+}

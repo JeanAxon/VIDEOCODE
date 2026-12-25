@@ -3,7 +3,7 @@
 //      [--incremental] [--exigir-qa] [--gpu=auto|nvidia|intel] [--encoder=auto|nvenc|x264]
 //      [--workers=N] [--formato=jpeg|png] [--json] [--json-progreso] [--mudo] [--audio=<ruta>]
 //      [--movimiento-reducido]  (genera <id>_movimiento_reducido.mp4 sin flashes/animaciones CSS y con SFX -6 dB)
-//      [--motion-blur] [--submuestras=1..16] [--obturador=0.05..1.0] [--aislar-red]
+//      [--motion-blur] [--submuestras=1..16] [--obturador=0.05..1.0] [--aislar-red] [--sin-cdp]
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -88,6 +88,7 @@ function parsearArgs(argv) {
       arg === '--movimiento-reducido' ||
       arg === '--motion-blur' ||
       arg === '--aislar-red' ||
+      arg === '--sin-cdp' ||
       arg === '--incremental' ||
       arg === '--exigir-qa' ||
       arg === '--forzar'
@@ -163,6 +164,7 @@ function parsearArgs(argv) {
     submuestras,
     obturador,
     aislarRed: valores['--aislar-red'] === '1',
+    sinCdp: valores['--sin-cdp'] === '1',
     incremental: valores['--incremental'] === '1',
     exigirQa: valores['--exigir-qa'] === '1',
     forzar: valores['--forzar'] === '1',
@@ -373,21 +375,27 @@ function informarWebGL(info, salida) {
  * Escala el lienzo 720×1280 al tamaño de entrega y fija el color en BT.709 de rango limitado.
  * La captura (JPEG/PNG) llega en rango completo y matriz BT.601 (JPEG), así que se convierte
  * explícitamente para que el archivo etiquetado como BT.709 se vea como debe en las redes.
+ * Cuando la captura ya llega a 1080×1920 (`escalaCaptura = 1.5`), usa `flags=neighbor` para
+ * convertir color/rango 1:1 sin remuestreo espacial Lanczos innecesario.
  */
-function filtroEntrega() {
+export function filtroEntrega(escalaCaptura = ESCALA_CAPTURA_DEFECTO) {
+  const esTamanoEntrega =
+    Math.round(ANCHO * escalaCaptura) === ANCHO_SALIDA &&
+    Math.round(ALTO * escalaCaptura) === ALTO_SALIDA;
+  const algoritmoEscala = esTamanoEntrega ? 'neighbor' : 'lanczos';
   return [
-    `scale=${ANCHO_SALIDA}:${ALTO_SALIDA}:flags=lanczos:in_range=full:out_range=limited:in_color_matrix=bt601:out_color_matrix=bt709`,
+    `scale=${ANCHO_SALIDA}:${ALTO_SALIDA}:flags=${algoritmoEscala}:in_range=full:out_range=limited:in_color_matrix=bt601:out_color_matrix=bt709`,
     'setsar=1',
     'format=yuv420p',
   ].join(',');
 }
 
-function argsCodificador(codificador, rutaSegmento) {
+function argsCodificador(codificador, rutaSegmento, escalaCaptura = ESCALA_CAPTURA_DEFECTO) {
   // Parámetros comunes de entrega: mismo perfil y color para todos los codificadores,
   // porque los segmentos se concatenan con `-c copy` y deben ser compatibles.
   const entrega = [
     '-vf',
-    filtroEntrega(),
+    filtroEntrega(escalaCaptura),
     '-profile:v',
     'high',
     '-colorspace',
@@ -482,7 +490,12 @@ async function abrirPaginaLista(
   movimientoReducido = false,
   opcionesExtra = {}
 ) {
-  const { motionBlur = null, aislarRed = false, escalaCaptura = ESCALA_CAPTURA_DEFECTO } = opcionesExtra || {};
+  const {
+    motionBlur = null,
+    aislarRed = false,
+    escalaCaptura = ESCALA_CAPTURA_DEFECTO,
+    omitirFrameInicial = false,
+  } = opcionesExtra || {};
   const pagina = await navegador.newPage({
     viewport: { width: ANCHO, height: ALTO },
     deviceScaleFactor: escalaCaptura,
@@ -498,10 +511,16 @@ async function abrirPaginaLista(
     });
   }
 
-  if (tiemposAudioCrudo || movimientoReducido || (motionBlur && motionBlur.submuestras > 1)) {
+  if (
+    tiemposAudioCrudo ||
+    movimientoReducido ||
+    omitirFrameInicial ||
+    (motionBlur && motionBlur.submuestras > 1)
+  ) {
     await pagina.addInitScript(
-      ({ datosAudio, reducido, blurCfg }) => {
+      ({ datosAudio, reducido, blurCfg, omitirInicial }) => {
         if (datosAudio) window.__VIDEOCODE_AUDIO_TIEMPOS__ = datosAudio;
+        if (omitirInicial) window.__VIDEOCODE_OMITIR_FRAME_INICIAL__ = true;
         if (blurCfg && blurCfg.submuestras > 1) {
           window.__VIDEOCODE_MOTION_BLUR__ = {
             submuestras: blurCfg.submuestras,
@@ -528,13 +547,18 @@ async function abrirPaginaLista(
           aplicar();
         }
       },
-      { datosAudio: tiemposAudioCrudo, reducido: Boolean(movimientoReducido), blurCfg: motionBlur }
+      {
+        datosAudio: tiemposAudioCrudo,
+        reducido: Boolean(movimientoReducido),
+        blurCfg: motionBlur,
+        omitirInicial: Boolean(omitirFrameInicial),
+      }
     );
   }
 
   pagina.on('pageerror', (err) => console.error(`[video][${etiqueta}][pageerror]`, err));
 
-  await pagina.goto(url, { waitUntil: 'networkidle' });
+  await pagina.goto(url, { waitUntil: 'domcontentloaded' });
   await pagina.waitForFunction(() => window.__VIDEOCODE_LISTO__ === true, null, {
     timeout: 90000,
   });
@@ -545,12 +569,92 @@ async function abrirPaginaLista(
 let capturaSegura = false;
 const MAX_FOTOS_POR_FOTOGRAMA = 8;
 
-/** Foto del fotograma actual. En captura segura exige dos seguidas idénticas: a medio pintar no coinciden. */
-async function fotografiar(pagina, opcionesCaptura, fotograma) {
-  let previa = await pagina.screenshot(opcionesCaptura);
-  if (!capturaSegura) return previa;
+/**
+ * Crea un capturador reutilizable por página usando CDP directo (`Page.captureScreenshot`)
+ * para eliminar la sobrecarga de comprobaciones de `pagina.screenshot()` por fotograma.
+ * Si la sesión CDP no está disponible o falla al abrirse, devuelve `null` para caer a `pagina.screenshot()`.
+ */
+export async function crearCapturadorCdp(pagina) {
+  try {
+    const contexto = typeof pagina?.context === 'function' ? pagina.context() : null;
+    if (!contexto || typeof contexto.newCDPSession !== 'function') return null;
+    const cdp = await contexto.newCDPSession(pagina);
+    if (!cdp || typeof cdp.send !== 'function') return null;
+
+    let abierto = true;
+    return {
+      async capturar(opcionesCaptura = {}) {
+        if (!abierto) {
+          throw new Error('La sesión CDP de captura ya fue cerrada.');
+        }
+        const formatoCdp = opcionesCaptura?.type === 'png' ? 'png' : 'jpeg';
+        const calidadCdp = Number.isFinite(Number(opcionesCaptura?.quality))
+          ? Number(opcionesCaptura.quality)
+          : CALIDAD_JPEG;
+        const parametros = {
+          format: formatoCdp,
+          ...(formatoCdp === 'jpeg' ? { quality: calidadCdp } : {}),
+          fromSurface: true,
+        };
+        const res = await cdp.send('Page.captureScreenshot', parametros);
+        if (!res || typeof res.data !== 'string') {
+          throw new Error('Page.captureScreenshot devolvió una respuesta inválida sin datos base64.');
+        }
+        return Buffer.from(res.data, 'base64');
+      },
+      async cerrar() {
+        if (!abierto) return;
+        abierto = false;
+        try {
+          if (typeof cdp.detach === 'function') {
+            await cdp.detach();
+          }
+        } catch {
+          // Ignorar errores al desprender la sesión CDP si la página ya cerró.
+        }
+      },
+    };
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Foto del fotograma actual vía CDP directo (si está disponible) con degradación automática
+ * a `pagina.screenshot()` ante cualquier fallo. En captura segura exige dos seguidas idénticas.
+ */
+export async function fotografiar(
+  pagina,
+  opcionesCaptura,
+  fotograma,
+  capturador = null,
+  { segura = capturaSegura } = {}
+) {
+  let usarCapturador = Boolean(
+    capturador && typeof capturador.capturar === 'function' && !capturador._degradado
+  );
+
+  const tomarFoto = async () => {
+    if (usarCapturador) {
+      try {
+        return await capturador.capturar(opcionesCaptura);
+      } catch {
+        // Degradar limpiamente a pagina.screenshot() sin abortar el render.
+        usarCapturador = false;
+        try {
+          capturador._degradado = true;
+        } catch {
+          // Ignorar si el capturador es inmutable.
+        }
+      }
+    }
+    return pagina.screenshot(opcionesCaptura);
+  };
+
+  let previa = await tomarFoto();
+  if (!segura) return previa;
   for (let n = 2; n <= MAX_FOTOS_POR_FOTOGRAMA; n++) {
-    const actual = await pagina.screenshot(opcionesCaptura);
+    const actual = await tomarFoto();
     if (actual.equals(previa)) {
       if (n > 2) console.log(`[video] Fotograma ${fotograma}: a medio pintar, estable en la foto ${n}`);
       return actual;
@@ -562,8 +666,10 @@ async function fotografiar(pagina, opcionesCaptura, fotograma) {
 
 async function codificarBloque({
   pagina,
+  capturador = null,
   bloque,
   formato,
+  escalaCaptura = ESCALA_CAPTURA_DEFECTO,
   rutaSegmento,
   codificador,
   procesosActivos,
@@ -588,7 +694,7 @@ async function codificarBloque({
       String(FPS),
       '-i',
       '-',
-      ...argsCodificador(codificador, rutaSegmento),
+      ...argsCodificador(codificador, rutaSegmento, escalaCaptura),
     ],
     { stdio: ['pipe', 'ignore', 'pipe'] }
   );
@@ -632,7 +738,7 @@ async function codificarBloque({
         ({ frame, fps }) => window.irAFrame(frame, fps),
         { frame: f, fps: FPS }
       );
-      const buffer = await fotografiar(pagina, opcionesCaptura, f);
+      const buffer = await fotografiar(pagina, opcionesCaptura, f, capturador);
       if (errorFfmpegTemprano) throw errorFfmpegTemprano;
 
       if (!ffmpeg.stdin.write(buffer)) {
@@ -703,47 +809,740 @@ function listarJs(dir) {
     .flatMap((e) => (e.isDirectory() ? listarJs(path.join(dir, e.name)) : e.name.endsWith('.js') ? [path.join(dir, e.name)] : []));
 }
 
-function calcularHashComunProyecto(rutas, formato, encoderResuelto, fpsEfectivo, escalaCaptura = ESCALA_CAPTURA_DEFECTO) {
+const PALABRAS_ANTES_DE_REGEX = new Set([
+  'return', 'throw', 'case', 'typeof', 'void', 'delete',
+  'in', 'of', 'instanceof', 'await', 'yield', 'new', 'else', 'do',
+]);
+
+const PUNTUACION_NO_REGEX = new Set([')', ']']);
+
+function puedeIniciarRegex(tokenPrevio) {
+  if (!tokenPrevio) return true;
+  if (tokenPrevio.tipo === 'puntuacion') return !PUNTUACION_NO_REGEX.has(tokenPrevio.valor);
+  if (tokenPrevio.tipo === 'id') return PALABRAS_ANTES_DE_REGEX.has(tokenPrevio.valor);
+  return false;
+}
+
+function leerCadenaLiteral(codigo, inicio, comilla) {
+  let texto = '';
+  let i = inicio + 1;
+  while (i < codigo.length) {
+    const ch = codigo[i];
+    if (ch === '\\') {
+      const sig = codigo[i + 1] ?? '';
+      texto += sig === 'n' ? '\n' : sig === 'r' ? '\r' : sig === 't' ? '\t' : sig;
+      i += 2;
+      continue;
+    }
+    if (ch === comilla) return { valor: texto, fin: i + 1 };
+    texto += ch;
+    i += 1;
+  }
+  return { valor: texto, fin: codigo.length };
+}
+
+function saltarLiteralRegex(codigo, inicio) {
+  let i = inicio + 1;
+  let enClase = false;
+  while (i < codigo.length) {
+    const ch = codigo[i];
+    if (ch === '\\') {
+      i += 2;
+      continue;
+    }
+    if (ch === '\n' || ch === '\r') return i + 1;
+    if (ch === '[') enClase = true;
+    else if (ch === ']') enClase = false;
+    else if (ch === '/' && !enClase) {
+      i += 1;
+      while (i < codigo.length && /[A-Za-z]/.test(codigo[i])) i += 1;
+      return i;
+    }
+    i += 1;
+  }
+  return codigo.length;
+}
+
+function tokenizarRangoJs(codigo, inicio = 0, cerrarEnLlave = false) {
+  const tokens = [];
+  let i = inicio;
+  let llavesInternas = 0;
+
+  while (i < codigo.length) {
+    const ch = codigo[i];
+    if (/\s/.test(ch) || ch === '\uFEFF') {
+      i += 1;
+      continue;
+    }
+    if (ch === '/' && codigo[i + 1] === '/') {
+      const nl = codigo.indexOf('\n', i + 2);
+      i = nl === -1 ? codigo.length : nl + 1;
+      continue;
+    }
+    if (ch === '/' && codigo[i + 1] === '*') {
+      const fin = codigo.indexOf('*/', i + 2);
+      i = fin === -1 ? codigo.length : fin + 2;
+      continue;
+    }
+    if (ch === '\'' || ch === '"') {
+      const cad = leerCadenaLiteral(codigo, i, ch);
+      tokens.push({ tipo: 'cadena', valor: cad.valor });
+      i = cad.fin;
+      continue;
+    }
+    if (ch === '`') {
+      let j = i + 1;
+      let texto = '';
+      let esDinamica = false;
+      const tokensInterpolados = [];
+      while (j < codigo.length) {
+        const c = codigo[j];
+        if (c === '\\') {
+          texto += codigo[j + 1] ?? '';
+          j += 2;
+          continue;
+        }
+        if (c === '`') {
+          j += 1;
+          break;
+        }
+        if (c === '$' && codigo[j + 1] === '{') {
+          esDinamica = true;
+          const sub = tokenizarRangoJs(codigo, j + 2, true);
+          tokensInterpolados.push(...sub.tokens);
+          j = sub.fin;
+          continue;
+        }
+        texto += c;
+        j += 1;
+      }
+      if (!esDinamica) {
+        tokens.push({ tipo: 'cadena', valor: texto });
+      } else {
+        tokens.push({ tipo: 'plantilla_dinamica', valor: '' });
+        if (tokensInterpolados.length > 0) {
+          tokens.push({ tipo: 'puntuacion', valor: '(' }, ...tokensInterpolados, { tipo: 'puntuacion', valor: ')' });
+        }
+      }
+      i = j;
+      continue;
+    }
+    if (ch === '/' && codigo[i + 1] !== '/' && codigo[i + 1] !== '*' && puedeIniciarRegex(tokens[tokens.length - 1])) {
+      i = saltarLiteralRegex(codigo, i);
+      tokens.push({ tipo: 'regex', valor: '' });
+      continue;
+    }
+    if (/[A-Za-z_$]/.test(ch)) {
+      let j = i + 1;
+      while (j < codigo.length && /[A-Za-z0-9_$]/.test(codigo[j])) j += 1;
+      tokens.push({ tipo: 'id', valor: codigo.slice(i, j) });
+      i = j;
+      continue;
+    }
+    if (/[0-9]/.test(ch) || (ch === '.' && /[0-9]/.test(codigo[i + 1] || ''))) {
+      let j = i + 1;
+      while (j < codigo.length && /[0-9A-Za-z_.]/.test(codigo[j])) j += 1;
+      tokens.push({ tipo: 'numero', valor: codigo.slice(i, j) });
+      i = j;
+      continue;
+    }
+    if (cerrarEnLlave) {
+      if (ch === '{') llavesInternas += 1;
+      else if (ch === '}') {
+        if (llavesInternas === 0) return { tokens, fin: i + 1 };
+        llavesInternas -= 1;
+      }
+    }
+    if (ch === '?' && codigo[i + 1] === '.' && !/[0-9]/.test(codigo[i + 2] || '')) {
+      tokens.push({ tipo: 'puntuacion', valor: '?.' });
+      i += 2;
+      continue;
+    }
+    if (ch === '.' && codigo[i + 1] === '.' && codigo[i + 2] === '.') {
+      tokens.push({ tipo: 'puntuacion', valor: '...' });
+      i += 3;
+      continue;
+    }
+    tokens.push({ tipo: 'puntuacion', valor: ch });
+    i += 1;
+  }
+
+  return { tokens, fin: codigo.length };
+}
+
+function extraerBindingsClausulaImport(tokens, inicio, finExclusivo) {
+  const bindings = [];
+  let i = inicio;
+  while (i < finExclusivo) {
+    const tok = tokens[i];
+    if (tok.tipo === 'puntuacion' && tok.valor === ',') {
+      i += 1;
+      continue;
+    }
+    if (tok.tipo === 'id' && tok.valor === 'type' && tokens[i + 1] && tokens[i + 1].valor !== 'from' && tokens[i + 1].valor !== ',') {
+      i += 1;
+      continue;
+    }
+    if (tok.tipo === 'puntuacion' && tok.valor === '*') {
+      if (tokens[i + 1]?.valor === 'as' && tokens[i + 2]?.tipo === 'id') {
+        bindings.push({ tipo: 'namespace', importado: '*', local: tokens[i + 2].valor });
+        i += 3;
+        continue;
+      }
+      i += 1;
+      continue;
+    }
+    if (tok.tipo === 'puntuacion' && tok.valor === '{') {
+      i += 1;
+      while (i < finExclusivo && !(tokens[i].tipo === 'puntuacion' && tokens[i].valor === '}')) {
+        if (tokens[i].tipo === 'puntuacion' && tokens[i].valor === ',') {
+          i += 1;
+          continue;
+        }
+        if (tokens[i].tipo === 'id' && tokens[i].valor === 'type' && tokens[i + 1]?.tipo === 'id' && tokens[i + 1].valor !== 'as') {
+          i += 1;
+        }
+        const imp = tokens[i];
+        if (imp && (imp.tipo === 'id' || imp.tipo === 'cadena')) {
+          if (tokens[i + 1]?.tipo === 'id' && tokens[i + 1].valor === 'as' && tokens[i + 2]?.tipo === 'id') {
+            bindings.push({ tipo: 'nombrado', importado: imp.valor, local: tokens[i + 2].valor });
+            i += 3;
+            continue;
+          }
+          bindings.push({ tipo: 'nombrado', importado: imp.valor, local: imp.valor });
+        }
+        i += 1;
+      }
+      i += 1;
+      continue;
+    }
+    if (tok.tipo === 'id') {
+      bindings.push({ tipo: 'default', importado: 'default', local: tok.valor });
+    }
+    i += 1;
+  }
+  return bindings;
+}
+
+function analizarModuloJs(codigo) {
+  const { tokens } = tokenizarRangoJs(codigo, 0, false);
+  const importaciones = [];
+  let importDinamico = false;
+
+  for (let i = 0; i < tokens.length; i++) {
+    const tok = tokens[i];
+    const prev = tokens[i - 1];
+    if (prev?.tipo === 'puntuacion' && (prev.valor === '.' || prev.valor === '?.')) continue;
+
+    if (tok.tipo === 'id' && tok.valor === 'import') {
+      const sig = tokens[i + 1];
+      if (!sig || (sig.tipo === 'puntuacion' && sig.valor === '.')) continue;
+
+      if (sig.tipo === 'puntuacion' && sig.valor === '(') {
+        const arg = tokens[i + 2];
+        const cierre = tokens[i + 3];
+        if (arg?.tipo === 'cadena' && cierre?.tipo === 'puntuacion' && (cierre.valor === ')' || cierre.valor === ',')) {
+          importaciones.push({
+            especificador: arg.valor,
+            modo: 'dinamico_literal',
+            bindings: [],
+            rangoTokens: [i, i + 3],
+          });
+        } else {
+          importDinamico = true;
+        }
+        continue;
+      }
+
+      if (sig.tipo === 'cadena') {
+        importaciones.push({
+          especificador: sig.valor,
+          modo: 'efecto',
+          bindings: [],
+          rangoTokens: [i, i + 1],
+        });
+        i += 1;
+        continue;
+      }
+
+      let llaves = 0;
+      let j = i + 1;
+      while (j < tokens.length) {
+        const actual = tokens[j];
+        if (actual.tipo === 'puntuacion' && actual.valor === '{') llaves += 1;
+        else if (actual.tipo === 'puntuacion' && actual.valor === '}') llaves = Math.max(0, llaves - 1);
+        else if (llaves === 0) {
+          if (actual.tipo === 'puntuacion' && actual.valor === ';') break;
+          if (actual.tipo === 'id' && actual.valor === 'from' && tokens[j + 1]?.tipo === 'cadena') {
+            importaciones.push({
+              especificador: tokens[j + 1].valor,
+              modo: 'estatico',
+              bindings: extraerBindingsClausulaImport(tokens, i + 1, j),
+              rangoTokens: [i, j + 1],
+            });
+            i = j + 1;
+            break;
+          }
+        }
+        j += 1;
+      }
+      continue;
+    }
+
+    if (tok.tipo === 'id' && tok.valor === 'export') {
+      let cursor = i + 1;
+      if (tokens[cursor]?.tipo === 'id' && tokens[cursor].valor === 'type') cursor += 1;
+      const inicioExport = tokens[cursor];
+      if (!inicioExport || inicioExport.tipo !== 'puntuacion') continue;
+
+      if (inicioExport.valor === '*') {
+        let j = cursor + 1;
+        if (tokens[j]?.tipo === 'id' && tokens[j].valor === 'as' && tokens[j + 1]?.tipo === 'id') j += 2;
+        if (tokens[j]?.tipo === 'id' && tokens[j].valor === 'from' && tokens[j + 1]?.tipo === 'cadena') {
+          importaciones.push({
+            especificador: tokens[j + 1].valor,
+            modo: 'reexport',
+            bindings: [],
+            rangoTokens: [i, j + 1],
+          });
+          i = j + 1;
+        }
+        continue;
+      }
+
+      if (inicioExport.valor === '{') {
+        let llaves = 1;
+        let j = cursor + 1;
+        while (j < tokens.length && llaves > 0) {
+          if (tokens[j].tipo === 'puntuacion' && tokens[j].valor === '{') llaves += 1;
+          else if (tokens[j].tipo === 'puntuacion' && tokens[j].valor === '}') llaves -= 1;
+          j += 1;
+        }
+        if (llaves === 0 && tokens[j]?.tipo === 'id' && tokens[j].valor === 'from' && tokens[j + 1]?.tipo === 'cadena') {
+          importaciones.push({
+            especificador: tokens[j + 1].valor,
+            modo: 'reexport',
+            bindings: [],
+            rangoTokens: [i, j + 1],
+          });
+          i = j + 1;
+        }
+      }
+    }
+  }
+
+  return { tokens, importaciones, importDinamico };
+}
+
+function resolverRutaModulo(especificador, archivoOrigen, raiz) {
+  if (typeof especificador !== 'string' || !especificador) return null;
+  const limpio = especificador.split(/[?#]/)[0];
+  if (!limpio) return null;
+
+  let base = null;
+  if (limpio.startsWith('./') || limpio.startsWith('../')) {
+    base = path.resolve(path.dirname(archivoOrigen), limpio);
+  } else if (limpio.startsWith('@libreria/')) {
+    base = path.resolve(raiz, 'libreria', limpio.slice('@libreria/'.length));
+  } else if (limpio.startsWith('@motor/')) {
+    base = path.resolve(raiz, 'motor', limpio.slice('@motor/'.length));
+  } else if (limpio.startsWith('@proyectos/')) {
+    base = path.resolve(raiz, 'proyectos', limpio.slice('@proyectos/'.length));
+  } else if (limpio.startsWith('/libreria/') || limpio.startsWith('/motor/') || limpio.startsWith('/proyectos/')) {
+    base = path.resolve(raiz, limpio.slice(1));
+  } else {
+    return null;
+  }
+
+  const candidatos = [
+    base,
+    `${base}.js`,
+    `${base}.mjs`,
+    `${base}.json`,
+    path.join(base, 'index.js'),
+    path.join(base, 'index.mjs'),
+  ];
+  for (const cand of candidatos) {
+    try {
+      if (fs.existsSync(cand) && fs.statSync(cand).isFile()) return path.resolve(cand);
+    } catch {
+      // Continuar con el siguiente candidato.
+    }
+  }
+  return null;
+}
+
+function verificarUsoAnclasSoloBeat(tokens, infoImport, idBeat) {
+  if (!infoImport || infoImport.modo !== 'estatico' || infoImport.bindings.length === 0) return false;
+  const locales = new Set();
+  for (const b of infoImport.bindings) {
+    if (b.tipo !== 'nombrado' || b.importado !== 'ANCLAS') return false;
+    locales.add(b.local);
+  }
+  const [iniRango, finRango] = infoImport.rangoTokens;
+
+  for (let k = 0; k < tokens.length; k++) {
+    if (k >= iniRango && k <= finRango) continue;
+    const tok = tokens[k];
+    if (tok.tipo !== 'id' || !locales.has(tok.valor)) continue;
+    const prev = tokens[k - 1];
+    if (prev?.tipo === 'puntuacion' && (prev.valor === '.' || prev.valor === '?.')) continue;
+
+    // 1) ANCLAS.beat_XX o ANCLAS?.beat_XX
+    const sig = tokens[k + 1];
+    if (sig?.tipo === 'puntuacion' && (sig.valor === '.' || sig.valor === '?.') && tokens[k + 2]?.tipo === 'id') {
+      if (tokens[k + 2].valor === idBeat) continue;
+      return false;
+    }
+
+    // 2) ANCLAS['beat_XX'] o ANCLAS?.['beat_XX']
+    if (sig?.tipo === 'puntuacion' && sig.valor === '[' && tokens[k + 2]?.tipo === 'cadena' && tokens[k + 3]?.valor === ']') {
+      if (tokens[k + 2].valor === idBeat) continue;
+      return false;
+    }
+    if (
+      sig?.tipo === 'puntuacion' &&
+      sig.valor === '?.' &&
+      tokens[k + 2]?.valor === '[' &&
+      tokens[k + 3]?.tipo === 'cadena' &&
+      tokens[k + 4]?.valor === ']'
+    ) {
+      if (tokens[k + 3].valor === idBeat) continue;
+      return false;
+    }
+
+    // 3) Helpers oficiales de @libreria/papel2d: sfxEn(ANCLAS, n) y tiempoPalabra(ANCLAS, n, ...)
+    const fn = tokens[k - 2];
+    if (
+      fn?.tipo === 'id' &&
+      (fn.valor === 'sfxEn' || fn.valor === 'tiempoPalabra') &&
+      prev?.valor === '(' &&
+      sig?.valor === ','
+    ) {
+      const argBeat = tokens[k + 2];
+      const sep = tokens[k + 3];
+      if (sep?.tipo === 'puntuacion' && (sep.valor === ',' || sep.valor === ')')) {
+        if (argBeat?.tipo === 'cadena' && argBeat.valor === idBeat) continue;
+        if (argBeat?.tipo === 'numero') {
+          const num = Number(argBeat.valor);
+          if (Number.isInteger(num) && `beat_${String(num).padStart(2, '0')}` === idBeat) continue;
+        }
+      }
+      return false;
+    }
+
+    return false;
+  }
+
+  return true;
+}
+
+const FUNCIONES_CONSTRUCTOR_DECLARATIVO = new Set([
+  'construirBeatsDeclarativos',
+  'construirBeatsLaboratorio',
+  'construirBeatsPersonajes',
+]);
+
+function verificarUsoAnclasSoloDeclarativo(tokens, infoImport) {
+  if (!infoImport || infoImport.modo !== 'estatico' || infoImport.bindings.length === 0) return false;
+  const locales = new Set();
+  for (const b of infoImport.bindings) {
+    if (b.tipo !== 'nombrado' || b.importado !== 'ANCLAS') return false;
+    locales.add(b.local);
+  }
+  const [iniRango, finRango] = infoImport.rangoTokens;
+  for (let k = 0; k < tokens.length; k++) {
+    if (k >= iniRango && k <= finRango) continue;
+    const tok = tokens[k];
+    if (tok.tipo !== 'id' || !locales.has(tok.valor)) continue;
+    const prev = tokens[k - 1];
+    if (prev?.tipo === 'puntuacion' && (prev.valor === '.' || prev.valor === '?.')) continue;
+    // construirBeats*(escenas, ANCLAS, ...)
+    const fn = tokens[k - 4];
+    const par = tokens[k - 3];
+    const comaPrev = tokens[k - 1];
+    const sepSig = tokens[k + 1];
+    if (
+      fn?.tipo === 'id' &&
+      FUNCIONES_CONSTRUCTOR_DECLARATIVO.has(fn.valor) &&
+      par?.valor === '(' &&
+      comaPrev?.valor === ',' &&
+      (sepSig?.valor === ')' || sepSig?.valor === ',')
+    ) {
+      continue;
+    }
+    return false;
+  }
+  return true;
+}
+
+function extraerMapaAnclas(rutaAnclas) {
+  try {
+    if (!fs.existsSync(rutaAnclas) || !fs.statSync(rutaAnclas).isFile()) return null;
+    const crudo = fs.readFileSync(rutaAnclas, 'utf8').replace(/^\uFEFF/, '');
+    let i = 0;
+    while (i < crudo.length) {
+      if (/\s/.test(crudo[i])) {
+        i += 1;
+        continue;
+      }
+      if (crudo.startsWith('//', i)) {
+        const nl = crudo.indexOf('\n', i + 2);
+        i = nl === -1 ? crudo.length : nl + 1;
+        continue;
+      }
+      if (crudo.startsWith('/*', i)) {
+        const fin = crudo.indexOf('*/', i + 2);
+        if (fin === -1) return null;
+        i = fin + 2;
+        continue;
+      }
+      break;
+    }
+    const resto = crudo.slice(i);
+    const cabecera = /^export\s+const\s+ANCLAS\s*=\s*/.exec(resto);
+    if (!cabecera) return null;
+    let cuerpoJson = resto.slice(cabecera[0].length).trim();
+    if (cuerpoJson.endsWith(';')) cuerpoJson = cuerpoJson.slice(0, -1).trim();
+    if (!cuerpoJson.startsWith('{') || !cuerpoJson.endsWith('}')) return null;
+    const objeto = JSON.parse(cuerpoJson);
+    return objeto && typeof objeto === 'object' && !Array.isArray(objeto) ? objeto : null;
+  } catch {
+    return null;
+  }
+}
+
+function recorrerGrafoImports({
+  entradas,
+  raiz = RAIZ,
+  carpetaProyecto,
+  ignorarArchivo = null,
+  idBeatAnclas = null,
+}) {
+  const raizAbs = path.resolve(raiz);
+  const dirProyectoAbs = path.resolve(raizAbs, carpetaProyecto);
+  const prefijoProyecto = dirProyectoAbs.endsWith(path.sep) ? dirProyectoAbs : dirProyectoAbs + path.sep;
+  const dirUtileriaAbs = path.join(dirProyectoAbs, 'utileria');
+  const prefijoUtileria = dirUtileriaAbs.endsWith(path.sep) ? dirUtileriaAbs : dirUtileriaAbs + path.sep;
+  const rutaAnclasAbs = path.join(dirUtileriaAbs, 'anclasPalabras.js');
+
+  const cola = entradas.map((e) => path.resolve(e));
+  const visitados = new Set();
+  let importDinamico = false;
+  let usaAnclas = false;
+  let anclasSoloBeatActual = true;
+  let anclasSoloPasadoADeclarativo = true;
+
+  while (cola.length > 0) {
+    const actual = cola.shift();
+    if (visitados.has(actual)) continue;
+    if (ignorarArchivo && ignorarArchivo(actual)) continue;
+    if (!fs.existsSync(actual) || !fs.statSync(actual).isFile()) continue;
+
+    visitados.add(actual);
+    if (!actual.endsWith('.js') && !actual.endsWith('.mjs')) continue;
+    // Evitar tokenizar archivos gigantes autogenerados que no tienen imports (ej. anclasPalabras.js).
+    if (actual === rutaAnclasAbs) continue;
+
+    const analisis = analizarModuloJs(fs.readFileSync(actual, 'utf8'));
+    if (analisis.importDinamico) importDinamico = true;
+
+    for (const imp of analisis.importaciones) {
+      const destino = resolverRutaModulo(imp.especificador, actual, raizAbs);
+      if (!destino) continue;
+      if (ignorarArchivo && ignorarArchivo(destino)) continue;
+      if (destino === rutaAnclasAbs) {
+        usaAnclas = true;
+        if (idBeatAnclas && !verificarUsoAnclasSoloBeat(analisis.tokens, imp, idBeatAnclas)) {
+          anclasSoloBeatActual = false;
+        }
+        if (!verificarUsoAnclasSoloDeclarativo(analisis.tokens, imp)) {
+          anclasSoloPasadoADeclarativo = false;
+        }
+      }
+      if (!visitados.has(destino)) cola.push(destino);
+    }
+  }
+
+  const archivos = [...visitados].sort();
+  return {
+    archivos,
+    archivosProyecto: archivos.filter((a) => a.startsWith(prefijoProyecto)),
+    archivosUtileria: archivos.filter((a) => a.startsWith(prefijoUtileria)),
+    importDinamico,
+    usaAnclas,
+    anclasSoloBeatActual: usaAnclas && anclasSoloBeatActual && !importDinamico,
+    anclasSoloPasadoADeclarativo: usaAnclas && anclasSoloPasadoADeclarativo && !importDinamico,
+  };
+}
+
+/**
+ * Analiza estáticamente el grafo de `import` / `export ... from` / `import('...')` literales
+ * partiendo de `beats/${idBeat}.js` sobre archivos locales (`./`, `../`, `@libreria/`, `@motor/`).
+ */
+export function resolverDependenciasBeat({ raiz = RAIZ, carpetaProyecto, idBeat }) {
+  const raizAbs = path.resolve(raiz);
+  const dirProyectoAbs = path.resolve(raizAbs, carpetaProyecto);
+  const entrada = path.join(dirProyectoAbs, 'beats', `${idBeat}.js`);
+  const existeEntrada = fs.existsSync(entrada) && fs.statSync(entrada).isFile();
+  const grafo = recorrerGrafoImports({
+    entradas: existeEntrada ? [entrada] : [],
+    raiz: raizAbs,
+    carpetaProyecto: dirProyectoAbs,
+    idBeatAnclas: idBeat,
+  });
+  return {
+    entrada,
+    existeEntrada,
+    ...grafo,
+  };
+}
+
+export function calcularHashComunProyecto(rutas, formato, encoderResuelto, fpsEfectivo, escalaCaptura = ESCALA_CAPTURA_DEFECTO) {
+  const raizEfectiva = path.resolve(rutas.raiz || RAIZ);
+  const carpetaProyectoAbs = path.resolve(rutas.carpetaProyecto);
   const hash = crypto.createHash('sha256');
   hash.update(
     `v3|captura=${escalaCaptura}|entrada=${ANCHO}x${ALTO}|salida=${ANCHO_SALIDA}x${ALTO_SALIDA}|${fpsEfectivo}|${formato}|${encoderResuelto}`
   );
   // Un cambio en la librería o el motor también invalida los segmentos cacheados del render incremental.
   for (const dir of ['motor', 'libreria']) {
-    for (const archivo of listarJs(path.join(RAIZ, dir))) hashArchivoOpcional(hash, archivo);
+    for (const archivo of listarJs(path.join(raizEfectiva, dir))) hashArchivoOpcional(hash, archivo);
   }
-  hashArchivoOpcional(hash, path.join(rutas.carpetaProyecto, 'index.html'));
-  hashArchivoOpcional(hash, path.join(rutas.carpetaProyecto, 'proyecto.js'));
-  hashArchivoOpcional(hash, rutas.archivoProyectoJson);
-  for (const sub of ['utileria', 'escenas']) {
-    const dirExtra = path.join(rutas.carpetaProyecto, sub);
-    if (fs.existsSync(dirExtra) && fs.statSync(dirExtra).isDirectory()) {
-      for (const archivo of listarJs(dirExtra)) {
+  const rutaIndexHtml = path.join(carpetaProyectoAbs, 'index.html');
+  const rutaProyectoJs = path.join(carpetaProyectoAbs, 'proyecto.js');
+  const rutaProyectoJson = path.resolve(rutas.archivoProyectoJson);
+  hashArchivoOpcional(hash, rutaIndexHtml);
+  hashArchivoOpcional(hash, rutaProyectoJs);
+  hashArchivoOpcional(hash, rutaProyectoJson);
+
+  const dirBeats = path.join(carpetaProyectoAbs, 'beats');
+  const prefijoBeats = dirBeats.endsWith(path.sep) ? dirBeats : dirBeats + path.sep;
+  const dirEscenas = path.join(carpetaProyectoAbs, 'escenas');
+  const prefijoEscenas = dirEscenas.endsWith(path.sep) ? dirEscenas : dirEscenas + path.sep;
+  const dirUtileria = path.join(carpetaProyectoAbs, 'utileria');
+  const rutaAnclas = path.join(dirUtileria, 'anclasPalabras.js');
+
+  const grafoComun = recorrerGrafoImports({
+    entradas: [rutaProyectoJs],
+    raiz: raizEfectiva,
+    carpetaProyecto: carpetaProyectoAbs,
+    ignorarArchivo: (ruta) => ruta.startsWith(prefijoBeats),
+  });
+
+  if (grafoComun.importDinamico) {
+    // Fallback conservador ante `import(...)` dinámico no literal: hashear toda `utileria/`.
+    if (fs.existsSync(dirUtileria) && fs.statSync(dirUtileria).isDirectory()) {
+      for (const archivo of listarJs(dirUtileria)) {
         hashArchivoOpcional(hash, archivo);
       }
+    }
+  } else {
+    const yaHasheados = new Set([rutaIndexHtml, rutaProyectoJs, rutaProyectoJson]);
+    const esDeclarativo = detectarModoDeclarativo(carpetaProyectoAbs);
+    for (const archivo of grafoComun.archivosProyecto) {
+      if (yaHasheados.has(archivo) || archivo.startsWith(prefijoEscenas)) continue;
+      if (
+        esDeclarativo &&
+        archivo === rutaAnclas &&
+        grafoComun.anclasSoloPasadoADeclarativo &&
+        extraerMapaAnclas(rutaAnclas) !== null
+      ) {
+        continue;
+      }
+      const rel = path.relative(carpetaProyectoAbs, archivo).split(path.sep).join('/');
+      hash.update(rel);
+      hash.update(fs.readFileSync(archivo));
+    }
+  }
+
+  if (fs.existsSync(dirEscenas) && fs.statSync(dirEscenas).isDirectory()) {
+    for (const archivo of listarJs(dirEscenas)) {
+      hashArchivoOpcional(hash, archivo);
     }
   }
   return hash.digest('hex');
 }
 
-function calcularHashBeatRender({ rutas, idBeat, hashComun, frameInicio, frameFin }) {
+function hashearDependenciasCodigoBeat({ hash, rutas, raiz, idBeat }) {
+  const carpetaProyectoAbs = path.resolve(rutas.carpetaProyecto);
+  const deps = resolverDependenciasBeat({
+    raiz,
+    carpetaProyecto: carpetaProyectoAbs,
+    idBeat,
+  });
+
+  if (!deps.existeEntrada) {
+    hashArchivoOpcional(hash, rutas.rutaCodigoBeat(idBeat));
+    return;
+  }
+
+  const dirUtileria = path.join(carpetaProyectoAbs, 'utileria');
+  if (deps.importDinamico) {
+    // Fallback conservador cuando el beat o sus dependencias usan `import(variable)`.
+    const respaldo = new Set(deps.archivosProyecto);
+    if (fs.existsSync(dirUtileria) && fs.statSync(dirUtileria).isDirectory()) {
+      for (const archivo of listarJs(dirUtileria)) respaldo.add(path.resolve(archivo));
+    }
+    for (const archivo of [...respaldo].sort()) {
+      const rel = path.relative(carpetaProyectoAbs, archivo).split(path.sep).join('/');
+      hash.update(rel);
+      hash.update(fs.readFileSync(archivo));
+    }
+    return;
+  }
+
+  const rutaAnclas = path.join(dirUtileria, 'anclasPalabras.js');
+  for (const archivo of deps.archivosProyecto) {
+    if (archivo === rutaAnclas && deps.anclasSoloBeatActual) {
+      const mapaAnclas = extraerMapaAnclas(rutaAnclas);
+      if (mapaAnclas !== null) {
+        hash.update(`utileria/anclasPalabras.js#${idBeat}`);
+        hash.update(JSON.stringify(mapaAnclas[idBeat] ?? null));
+        continue;
+      }
+    }
+    const rel = path.relative(carpetaProyectoAbs, archivo).split(path.sep).join('/');
+    hash.update(rel);
+    hash.update(fs.readFileSync(archivo));
+  }
+}
+
+export function calcularHashBeatRender({ rutas, idBeat, hashComun, frameInicio, frameFin }) {
+  const raizEfectiva = path.resolve(rutas.raiz || RAIZ);
+  const carpetaProyectoAbs = path.resolve(rutas.carpetaProyecto);
   const hash = crypto.createHash('sha256');
   hash.update(`${hashComun}|${idBeat}|${frameInicio}..${frameFin}`);
-  if (detectarModoDeclarativo(rutas.carpetaProyecto)) {
-    const escenas = leerEscenasProyecto(rutas.carpetaProyecto);
-    const nodoBeat =
+  if (detectarModoDeclarativo(carpetaProyectoAbs)) {
+    const escenas = leerEscenasProyecto(carpetaProyectoAbs);
+    const idxBeat =
       escenas && Array.isArray(escenas.beats)
-        ? escenas.beats.find((b) => b && b.id === idBeat)
-        : null;
+        ? escenas.beats.findIndex((b) => b && b.id === idBeat)
+        : -1;
+    const nodoBeat = idxBeat >= 0 ? escenas.beats[idxBeat] : null;
     if (nodoBeat) {
       hash.update(calcularHashBeatDeclarativo(escenas, idBeat));
+      const rutaAnclas = path.join(carpetaProyectoAbs, 'utileria', 'anclasPalabras.js');
+      if (fs.existsSync(rutaAnclas)) {
+        const mapaAnclas = extraerMapaAnclas(rutaAnclas);
+        if (mapaAnclas !== null) {
+          const alcanceAnclas =
+            escenas.version === 'escenas/2'
+              ? escenas.beats.slice(0, idxBeat + 1).map((b) => [b.id, mapaAnclas[b.id] ?? null])
+              : (mapaAnclas[idBeat] ?? null);
+          hash.update(`utileria/anclasPalabras.js#${idBeat}`);
+          hash.update(JSON.stringify(alcanceAnclas));
+        } else {
+          hashArchivoOpcional(hash, rutaAnclas);
+        }
+      }
       if (nodoBeat.plantilla === 'custom') {
-        hashArchivoOpcional(hash, rutas.rutaCodigoBeat(idBeat));
+        hashearDependenciasCodigoBeat({ hash, rutas, raiz: raizEfectiva, idBeat });
       }
       return hash.digest('hex');
     }
   }
-  hashArchivoOpcional(hash, rutas.rutaCodigoBeat(idBeat));
+  hashearDependenciasCodigoBeat({ hash, rutas, raiz: raizEfectiva, idBeat });
   return hash.digest('hex');
 }
 
@@ -850,6 +1649,7 @@ export async function renderizarVideo(opciones = {}) {
     submuestras: submuestrasCli = 1,
     obturador: obturadorCli = 0.54,
     aislarRed = false,
+    sinCdp = false,
     incremental,
     exigirQa,
     forzar,
@@ -884,10 +1684,15 @@ export async function renderizarVideo(opciones = {}) {
     submuestrasCli > 1
       ? obturadorCli
       : Math.max(0.05, Math.min(1.0, Number(proyectoJsonRender?.motionBlur?.obturador) || 0.54));
+  const usarCdp = !sinCdp;
   const opcionesPagina = {
     motionBlur: submuestrasEfectivas > 1 ? { submuestras: submuestrasEfectivas, obturador: obturadorEfectivo } : null,
     aislarRed: Boolean(aislarRed),
     escalaCaptura,
+  };
+  const opcionesPaginaWorker = {
+    ...opcionesPagina,
+    omitirFrameInicial: true,
   };
 
   if (!filtroBeat) {
@@ -1034,6 +1839,13 @@ export async function renderizarVideo(opciones = {}) {
 
   const temporales = [];
   const procesosActivos = new Set();
+  const capturadoresCdp = new Set();
+  const crearCapturadorPagina = async (pagina) => {
+    if (!usarCdp) return null;
+    const capturador = await crearCapturadorCdp(pagina);
+    if (capturador) capturadoresCdp.add(capturador);
+    return capturador;
+  };
 
   try {
     const paginaInicial = await abrirPaginaLista(
@@ -1153,11 +1965,19 @@ export async function renderizarVideo(opciones = {}) {
           workersInc > 1
             ? await Promise.all(
                 Array.from({ length: workersInc - 1 }, (_, idx) =>
-                  abrirPaginaLista(navegador, url, `w${idx + 1}`, tiemposAudioInyectar, modoReducido, opcionesPagina)
+                  abrirPaginaLista(
+                    navegador,
+                    url,
+                    `w${idx + 1}`,
+                    tiemposAudioInyectar,
+                    modoReducido,
+                    opcionesPaginaWorker
+                  )
                 )
               )
             : [];
         const paginas = [paginaInicial, ...paginasExtra];
+        const capturadores = await Promise.all(paginas.map((p) => crearCapturadorPagina(p)));
 
         let completados = 0;
         const pasoProgreso = framesARenderizar > 150 ? 10 : 1;
@@ -1180,8 +2000,10 @@ export async function renderizarVideo(opciones = {}) {
             cursor += 1;
             const usado = await renderizarBloque({
               pagina: paginas[idxWorker],
+              capturador: capturadores[idxWorker],
               bloque: { ...tarea.bloque, indice: idxWorker },
               formato,
+              escalaCaptura,
               rutaSegmento: tarea.rutaSegmento,
               codificador: cod,
               procesosActivos,
@@ -1231,11 +2053,19 @@ export async function renderizarVideo(opciones = {}) {
         numWorkers > 1
           ? await Promise.all(
               Array.from({ length: numWorkers - 1 }, (_, idx) =>
-                abrirPaginaLista(navegador, url, `w${idx + 1}`, tiemposAudioInyectar, modoReducido, opcionesPagina)
+                abrirPaginaLista(
+                  navegador,
+                  url,
+                  `w${idx + 1}`,
+                  tiemposAudioInyectar,
+                  modoReducido,
+                  opcionesPaginaWorker
+                )
               )
             )
           : [];
       const paginas = [paginaInicial, ...paginasExtra];
+      const capturadores = await Promise.all(paginas.map((p) => crearCapturadorPagina(p)));
 
       rutasSegmentos = bloques.map((b) => {
         const ruta = path.join(
@@ -1277,8 +2107,10 @@ export async function renderizarVideo(opciones = {}) {
             siguiente += 1;
             usados.push(await renderizarBloque({
               pagina,
+              capturador: capturadores[idx],
               bloque,
               formato,
+              escalaCaptura,
               rutaSegmento: rutasSegmentos[bloque.indice],
               codificador: codificadoresIniciales[idx],
               procesosActivos,
@@ -1327,6 +2159,13 @@ export async function renderizarVideo(opciones = {}) {
         fs.rmSync(archivoTemp, { force: true });
       } catch {
         // Ignorar errores de limpieza si no llegó a crearse.
+      }
+    }
+    for (const capturador of capturadoresCdp) {
+      try {
+        await capturador.cerrar();
+      } catch {
+        // Ignorar errores al cerrar sesiones CDP en limpieza.
       }
     }
     await navegador.close();

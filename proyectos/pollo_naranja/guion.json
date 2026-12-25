@@ -1,0 +1,201 @@
+{
+  "perfil": "stupy_doo",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "¿Por qué el tuyo no cruje así?",
+      "texto": "Así cruje un pollo a la naranja de restaurante. El tuyo queda blando y no es solo por la salsa.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "Le faltan 10 minutos",
+      "texto": "Al tuyo le faltan diez minutos de descanso fuera del aceite. Pero antes hay que preparar bien la carne.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "1 libra de muslos",
+      "texto": "Corta una libra de muslos sin hueso en trozos de una pulgada. Sécalos con papel porque el agua hace saltar el aceite.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "Aparta 2 cucharadas",
+      "texto": "Bate una clara con dos cucharadas de salsa de soya y dos de agua. Aparta dos cucharadas de esa mezcla y no las tires.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "15 minutos",
+      "texto": "Al resto ponle tres cucharadas de maicena y mete el pollo. Déjalo quince minutos mientras preparas la capa que truena.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "La capa que truena",
+      "texto": "Mezcla media taza de maicena con media taza de harina. Añade media cucharadita de polvo de hornear y media de sal.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "Los grumos feos",
+      "texto": "Echa ahí las dos cucharadas que apartaste y revuelve con un tenedor. Salen unos grumos feos y esos son los picos que crujen.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "Aprieta y sacude",
+      "texto": "Aprieta cada trozo contra la harina hasta que quede bien cubierto. Sacúdelo porque la harina suelta se quema en el aceite.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "Primera fritura: 325 °F",
+      "texto": "Calienta el aceite a trescientos veinticinco grados. Fríe pocos trozos a la vez para que el aceite no se enfríe.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "165 °F por dentro",
+      "texto": "A los cuatro minutos sigue pálido pero es hora de sacarlo. Antes revisa que marque ciento sesenta y cinco grados por dentro.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "Parece listo",
+      "texto": "Se ve listo pero la carne todavía está soltando vapor. Por eso no le pongas la salsa todavía o la capa se ablanda.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "El descanso",
+      "texto": "Déjalo diez minutos en una rejilla y no lo tapes. La humedad de adentro sale hacia la capa y la ablanda otra vez.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "Mientras tanto, la salsa",
+      "texto": "Parece mala idea pero deja que descanse y empieza la salsa. Ralla una naranja antes de exprimirla y aparta esa ralladura.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "Siempre en frío",
+      "texto": "Disuelve una cucharada y media de maicena en una taza de jugo frío. En el jugo caliente se hace bolas y arruina la salsa.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "Dulce y ácida",
+      "texto": "Ponle un tercio de taza de azúcar y dos cucharadas de soya. Dos cucharadas de vinagre de arroz le quitan lo empalagoso.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "¿Picante o dulce?",
+      "texto": "Dora ajo y jengibre treinta segundos en una sartén con poco aceite. Échale chile seco si en tu casa mandan los del picante.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_17",
+      "titularSugerido": "Como miel",
+      "texto": "Vierte la mezcla y revuelve hasta que caiga brillante como miel. Apaga el fuego y entonces agrega la ralladura para que huela a naranja.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_18",
+      "titularSugerido": "Segunda fritura: 375 °F",
+      "texto": "Ahora sube el aceite a trescientos setenta y cinco grados. El pollo vuelve uno o dos minutos y esa humedad se escapa hirviendo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_19",
+      "titularSugerido": "Por eso no crujía",
+      "texto": "Por eso el tuyo no crujía aunque la receta fuera buena. La primera fritura cocina la carne pero la segunda seca la capa.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_20",
+      "titularSugerido": "Báñalo y sírvelo",
+      "texto": "Pásalo por la salsa solo hasta que brille y sírvelo enseguida. Si lo dejas esperando en el plato se vuelve a ablandar.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_21",
+      "titularSugerido": "Todos a la mesa",
+      "texto": "Ten listo el arroz y sienta a todos antes de bañarlo. Mándaselo a quien siempre pide este pollo por teléfono.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    }
+  ]
+}

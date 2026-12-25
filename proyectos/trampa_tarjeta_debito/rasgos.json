@@ -1,0 +1,87 @@
+{
+  "version": "rasgos/1",
+  "proyecto": "trampa_tarjeta_debito",
+  "creadoEn": "2026-12-25T12:23:04.897Z",
+  "actualizadoEn": "2026-12-25T16:02:54.804Z",
+  "nota": "rasgos/prediccion/calidad se congelan una vez (usa --forzar para recalcular). lecturas[] acumula el rendimiento: ventana prematura = Día 0-1, no concluye; dia2 filtra; dia7 es estable. Las etiquetas son heurísticas del canal (APRENDIZAJES.md), no puertas de limites_duros.json.",
+  "publicacion": {
+    "idPublicacion": "29335846666109135",
+    "fecha": "12/03/2026 05:44",
+    "enlace": "https://www.facebook.com/reel/1189332007084594/",
+    "titulo": "¿Sabes cuál es el error más caro que comete la mayoría al usar su tarjeta de débito? 💳 El 90% cree que es la opción más",
+    "duracionPublicadaSeg": 146,
+    "publicacionesEnRendimiento": 1
+  },
+  "rasgos": {
+    "duracionSeg": 146,
+    "fuenteDuracion": "duracion publicada (rendimiento.json)",
+    "beats": 18,
+    "palabras": 402,
+    "wpm": 165.2,
+    "sfx": 94,
+    "sfxPorMin": 38.6,
+    "hookTexto": "Si pagas todo con tu tarjeta de débito por miedo a endeudarte, podrías estar cometiendo el error más caro de tu vida.",
+    "hookPalabras": 22,
+    "hookNumeros": 0,
+    "hookSegundaPersona": 1,
+    "hookPregunta": 0,
+    "arquetipo": null
+  },
+  "prediccion": {
+    "ideaCentral": null,
+    "rubricaEngagement": null
+  },
+  "calidad": {
+    "calificacionGlobal": null,
+    "qaCompleto": null,
+    "qaGuionAudio": null
+  },
+  "fuentes": {
+    "guion": true,
+    "audio_tiempos": false,
+    "proyecto_json": true,
+    "calificaciones": false,
+    "qa_resultados": false,
+    "qa_guion_audio": false
+  },
+  "lecturas": [
+    {
+      "leidoEn": "2026-12-25T12:23:04.897Z",
+      "datosGeneradosEn": "2026-12-24T15:36:27.817Z",
+      "diasAlGenerar": 21.4,
+      "ventana": "dia7",
+      "vistas": 6181,
+      "retencionPct": 16.4,
+      "segundosMedios": 23.931,
+      "compartidos": 9,
+      "comentarios": 2,
+      "guardados": 21,
+      "reacciones": 65,
+      "compartidosPor1k": 1.456,
+      "comentariosPor1k": 0.324,
+      "guardadosPor1k": 3.4,
+      "etiquetas": [
+        "sospecha_gancho(ret<21%)"
+      ]
+    },
+    {
+      "leidoEn": "2026-12-25T16:02:54.804Z",
+      "datosGeneradosEn": "2026-12-25T15:58:04.297Z",
+      "diasAlGenerar": 22.4,
+      "ventana": "dia7",
+      "vistas": 6183,
+      "retencionPct": 16.4,
+      "segundosMedios": 23.927,
+      "compartidos": 9,
+      "comentarios": 2,
+      "guardados": 21,
+      "reacciones": 65,
+      "compartidosPor1k": 1.456,
+      "comentariosPor1k": 0.323,
+      "guardadosPor1k": 3.4,
+      "etiquetas": [
+        "sospecha_gancho(ret<21%)"
+      ]
+    }
+  ]
+}

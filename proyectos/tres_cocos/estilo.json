@@ -1,0 +1,9 @@
+{
+  "pedido_por_dueno": "Laboratorio 2D (versión propia de la referencia, «usando nuestro estilo»; modo pesado)",
+  "recomendada": "coco",
+  "propuestas": [
+    { "id": "coco", "nombre": "Laboratorio 2D", "estilo": "laboratorio_2d",
+      "por_que": "Un solo coco gigante se parte en el primer instante y de él salen el aceite, la leche y las galletas, cada uno en su palabra",
+      "costo": "medio: la comida se dibuja como piezas nuevas", "riesgo": "que la comida dibujada no abra el apetito" }
+  ]
+}

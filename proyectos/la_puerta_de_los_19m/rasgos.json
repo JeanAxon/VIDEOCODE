@@ -1,0 +1,68 @@
+{
+  "version": "rasgos/1",
+  "proyecto": "la_puerta_de_los_19m",
+  "creadoEn": "2026-12-25T16:02:54.798Z",
+  "actualizadoEn": "2026-12-25T16:02:54.798Z",
+  "nota": "rasgos/prediccion/calidad se congelan una vez (usa --forzar para recalcular). lecturas[] acumula el rendimiento: ventana prematura = Día 0-1, no concluye; dia2 filtra; dia7 es estable. Las etiquetas son heurísticas del canal (APRENDIZAJES.md), no puertas de limites_duros.json.",
+  "publicacion": {
+    "idPublicacion": "29387135537646914",
+    "fecha": "12/07/2026 13:35",
+    "enlace": "https://www.facebook.com/reel/1183770811255925/",
+    "titulo": "Si usas whatsapp todos los dias, aqui te cuento la historia de su creador",
+    "duracionPublicadaSeg": 165,
+    "publicacionesEnRendimiento": 1
+  },
+  "rasgos": {
+    "duracionSeg": 165,
+    "fuenteDuracion": "duracion publicada (rendimiento.json)",
+    "beats": 20,
+    "palabras": 477,
+    "wpm": 173.5,
+    "sfx": 105,
+    "sfxPorMin": 38.2,
+    "hookTexto": "Firmó una compra por diecinueve mil millones de dólares, pero hace solo unos años no tenía ni para comer en casa.",
+    "hookPalabras": 21,
+    "hookNumeros": 0,
+    "hookSegundaPersona": 0,
+    "hookPregunta": 0,
+    "arquetipo": null
+  },
+  "prediccion": {
+    "ideaCentral": null,
+    "rubricaEngagement": null
+  },
+  "calidad": {
+    "calificacionGlobal": null,
+    "qaCompleto": null,
+    "qaGuionAudio": null
+  },
+  "fuentes": {
+    "guion": true,
+    "audio_tiempos": false,
+    "proyecto_json": true,
+    "calificaciones": false,
+    "qa_resultados": false,
+    "qa_guion_audio": false
+  },
+  "lecturas": [
+    {
+      "leidoEn": "2026-12-25T16:02:54.798Z",
+      "datosGeneradosEn": "2026-12-25T15:58:04.297Z",
+      "diasAlGenerar": 18.1,
+      "ventana": "dia7",
+      "vistas": 2020,
+      "retencionPct": 23.7,
+      "segundosMedios": 39.107,
+      "compartidos": 2,
+      "comentarios": 0,
+      "guardados": 3,
+      "reacciones": 33,
+      "compartidosPor1k": 0.99,
+      "comentariosPor1k": 0,
+      "guardadosPor1k": 1.49,
+      "etiquetas": [
+        "riesgo_mitad_dia2(ret sin engagement)"
+      ]
+    }
+  ]
+}

@@ -6,7 +6,7 @@
 //   node scripts/plan_mejoras_estado.mjs --tarea=B07 --estado=hecha --nota="Beat 7 rediseñado"
 //
 // Opciones:
-//   --proyecto=<id>   (por defecto: culpa_del_presidente_ec)
+//   --proyecto=<id>   (obligatorio)
 //   --tarea=<ID>      id de la tarea (ej. G0.1, B07, Q1)
 //   --estado=pendiente|en_progreso|hecha|bloqueada
 //   --nota="texto"    se agrega a la bitácora (más reciente arriba)
@@ -31,7 +31,7 @@ const MARCA_ESTADO_FIN = '<!-- ESTADO:FIN -->';
 const MARCA_BIT_INI = '<!-- BITACORA:INICIO -->';
 
 function parsearArgs(argv) {
-  const args = { proyecto: 'culpa_del_presidente_ec', siguiente: false };
+  const args = { proyecto: '', siguiente: false };
   for (const a of argv) {
     if (a === '--siguiente') {
       args.siguiente = true;
@@ -44,6 +44,7 @@ function parsearArgs(argv) {
     const valor = a.slice(pos + 1).replace(/^"(.*)"$/, '$1');
     args[clave] = valor;
   }
+  if (!args.proyecto) fallar('Falta --proyecto=<id>');
   return args;
 }
 

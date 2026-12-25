@@ -1,0 +1,193 @@
+{
+  "perfil": "stupy_doo",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "TU OREJA CAMBIÓ",
+      "texto": "Tócate la oreja porque seguramente ya no mide lo mismo que a tus veinte.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.18,
+      "sfx": []
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "EL ESPEJO NO TE AVISÓ",
+      "texto": "Lo más probable es que se haya alargado y el espejo nunca te avisó.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.18,
+      "sfx": []
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "SACA UNA FOTO VIEJA",
+      "texto": "Busca una foto tuya de joven donde se te vea bien una oreja. Ponte igual frente al espejo y compara la parte de abajo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "UNA FOTO NO ES PRUEBA",
+      "texto": "Esa foto te da una pista pero todavía no es una prueba. Con la cámara más cerca o de lado tu cara sale distinta.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "206 OREJAS Y UNA REGLA",
+      "texto": "Unos médicos se hicieron la misma pregunta y sacaron una regla transparente. Midieron la oreja izquierda de doscientos seis pacientes de treinta a noventa y tres años.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.28,
+      "sfx": []
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "DOS HOJAS DE PAPEL",
+      "texto": "Por cada año más de edad la oreja medía veintidós centésimas de milímetro más. Eso es más o menos lo que miden dos hojas de papel.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.28,
+      "sfx": []
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "CASI UN LÁPIZ",
+      "texto": "Parece nada pero en treinta años suma más de seis milímetros. Es casi lo que mide de grueso un lápiz.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "PERSONAS DISTINTAS",
+      "texto": "Esa cifra corre por internet pero los médicos no siguieron a nadie por años. Compararon a gente joven con gente mayor en un solo momento.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "DE 4 A MÁS DE 6 mm",
+      "texto": "Otros equipos midieron a cientos de personas y les salió un aumento menor. Según el estudio el promedio en treinta años va de cuatro a más de seis milímetros.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.28,
+      "sfx": []
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "MIDE LA TUYA",
+      "texto": "Haz la prueba y mide tu oreja con una regla desde arriba hasta la punta del lóbulo. Apunta los milímetros y haz lo mismo con alguien de tu familia.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.28,
+      "sfx": []
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "HOMBRES 78 · MUJERES 72 mm · OTRO ESTUDIO",
+      "texto": "En otro estudio pasados los setenta la oreja medía en promedio setenta y ocho milímetros en hombres. En mujeres medía setenta y dos.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "EL CULPABLE ESTÁ ABAJO",
+      "texto": "Ahora agárrate el lóbulo que es la parte blandita de abajo. Ahí no hay cartílago y ahí está más de la mitad del aumento.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "EL MITO DEL CARTÍLAGO",
+      "texto": "Te habrán dicho que el cartílago nunca deja de crecer. Eso no está demostrado y en orejas mayores encontraron menos células.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "LA LIGA DEL CALCETÍN",
+      "texto": "También van perdiendo las fibras que funcionan como la liga de un calcetín. Se sospecha que entonces la oreja cede y la gravedad la estira.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "TU NARIZ TAMBIÉN",
+      "texto": "Con la nariz sí revisaron a las mismas personas doce años después. Se les había alargado cerca de milímetro y medio.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "¿Y LOS ARETES?",
+      "texto": "El agujerito de los aretes no parece ser el culpable de un lóbulo largo. Pero los que pesan mucho sí lo estiran y hasta pueden rasgarlo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.28,
+      "sfx": []
+    },
+    {
+      "id": "beat_17",
+      "titularSugerido": "MÁS OREJA NO ES MÁS OÍDO",
+      "texto": "Una oreja más larga tampoco compensa el oído que pierdes con la edad. Revísate si te cuesta seguir la televisión aunque tengas orejas enormes.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_18",
+      "titularSugerido": "¿OREJAS DE VIDA LARGA?",
+      "texto": "Quizá tu abuela decía que las orejas grandes anuncian una vida larga. Pero unos investigadores compararon cincuenta y siete fotos y no encontraron esa relación.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_19",
+      "titularSugerido": "ES AL REVÉS",
+      "texto": "Parece que la cosa funciona justo al revés de como ella la contaba. La oreja no te alarga la vida. La vida te alarga la oreja.",
+      "pausaPreSeg": 0.7,
+      "pausaPostSeg": 0.28,
+      "sfx": []
+    },
+    {
+      "id": "beat_20",
+      "titularSugerido": "MÁNDASELO A TU FAMILIA",
+      "texto": "Mándaselo a tu familia y saquen la foto de una boda vieja. Busquen una regla y midan juntos cuánto han vivido esas orejas.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    }
+  ]
+}

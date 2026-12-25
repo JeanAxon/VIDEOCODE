@@ -192,6 +192,22 @@ function extraerBeatDeModulo(modulo, idBeat) {
   return valores.find((v) => v && typeof v === 'object' && typeof v.actualizar === 'function') || null;
 }
 
+/**
+ * Determina si un beat debe construirse y prepararse de forma perezosa (al entrar por primera vez).
+ * @param {object|null|undefined} beat
+ * @param {boolean} [preparacionPerezosaGlobal=false]
+ * @returns {boolean}
+ */
+export function esBeatPerezoso(beat, preparacionPerezosaGlobal = false) {
+  if (!beat || typeof beat !== 'object') return false;
+  return Boolean(
+    beat.perezoso === true ||
+      beat.prepararPerezoso === true ||
+      typeof beat.crear === 'function' ||
+      preparacionPerezosaGlobal === true
+  );
+}
+
 export function crearTimeline(base, hud, beats, opciones = {}) {
   const {
     fpsPorDefecto = 30,
@@ -202,7 +218,14 @@ export function crearTimeline(base, hud, beats, opciones = {}) {
     manifiesto = null,
     tema: temaOpcion = null,
     postproceso: postProcesoOpcion = null,
+    preparacionPerezosa: preparacionPerezosaOpcion = false,
   } = opciones;
+
+  const preparacionPerezosaGlobal = Boolean(
+    preparacionPerezosaOpcion === true ||
+      manifiesto?.preparacionPerezosa === true ||
+      (typeof window !== 'undefined' && window.__VIDEOCODE_PREPARACION_PEREZOSA__ === true)
+  );
 
   if (!Array.isArray(beats) || beats.length === 0) {
     throw new Error('crearTimeline requiere un arreglo no vacío de beats.');
@@ -443,8 +466,19 @@ export function crearTimeline(base, hud, beats, opciones = {}) {
 
   function aplicarTiemposAudio(datosAudio) {
     if (!datosAudio || !Array.isArray(datosAudio.beats) || datosAudio.beats.length === 0) return false;
+    const estadoPrevio = segmentos.map((s) => ({
+      _preparado: Boolean(s._preparado),
+      _esPerezoso: Boolean(s._esPerezoso),
+    }));
     listaBeatsActual = sincronizarBeatsConTiempos(listaBeatsActual, datosAudio);
     const recalculado = construirSegmentos(listaBeatsActual);
+    for (let i = 0; i < recalculado.segmentos.length; i += 1) {
+      const previo = estadoPrevio[i];
+      recalculado.segmentos[i]._preparado = previo ? previo._preparado : false;
+      recalculado.segmentos[i]._esPerezoso = previo
+        ? previo._esPerezoso
+        : esBeatPerezoso(recalculado.segmentos[i].beat, preparacionPerezosaGlobal);
+    }
     segmentos.splice(0, segmentos.length, ...recalculado.segmentos);
     duracionTotal = recalculado.duracionTotal;
     ctx.duracionTotal = duracionTotal;
@@ -456,15 +490,67 @@ export function crearTimeline(base, hud, beats, opciones = {}) {
     return true;
   }
 
-  // Fase de preparación (se ejecuta una sola vez en orden)
-  for (const seg of segmentos) {
-    if (typeof seg.beat.preparar === 'function') {
+  /**
+   * Construye (si define fábrica `crear(ctx)`) y prepara un beat una sola vez.
+   * Preserva la duración sincronizada y el escalado de `tLocal` al fusionar propiedades.
+   */
+  function asegurarBeatPreparado(seg) {
+    if (!seg || seg._preparado) return;
+
+    if (typeof seg.beat?.crear === 'function') {
+      let creado;
+      try {
+        creado = seg.beat.crear(ctx);
+      } catch (error) {
+        emitirError('beat', error, { fase: 'crear', idBeat: seg.id });
+        throw error;
+      }
+
+      const duracionBaseOriginal = Number(
+        seg.beat._duracionOriginal ?? creado?.duracion ?? seg.beat.duracion
+      );
+      const fusionado = {
+        ...seg.beat,
+        ...(creado && typeof creado === 'object' ? creado : {}),
+        id: seg.beat.id || creado?.id || seg.id,
+        duracion: duracionBaseOriginal,
+        _duracionOriginal: duracionBaseOriginal,
+        _actualizarOriginal:
+          typeof creado?.actualizar === 'function'
+            ? creado.actualizar
+            : (seg.beat._actualizarOriginal || seg.beat.actualizar),
+        _escalarTiempo:
+          creado?.escalarTiempo !== undefined
+            ? creado.escalarTiempo
+            : (seg.beat._escalarTiempo !== undefined ? seg.beat._escalarTiempo : seg.beat.escalarTiempo),
+        _archivo: seg.beat._archivo || seg.archivo,
+      };
+      delete fusionado.crear;
+
+      const beatEnvuelto = envolverBeatConDuracion(fusionado, seg.duracion, seg.archivo);
+      seg.beat = beatEnvuelto;
+      listaBeatsActual[seg.indice] = beatEnvuelto;
+    }
+
+    if (typeof seg.beat?.preparar === 'function') {
       try {
         seg.beat.preparar(ctx);
       } catch (error) {
         emitirError('beat', error, { fase: 'preparar', idBeat: seg.id });
         throw error;
       }
+    }
+
+    seg._preparado = true;
+  }
+
+  // Fase de preparación: los beats no perezosos se preparan en orden al iniciar;
+  // los perezosos se construyen/preparan bajo demanda al entrar por primera vez.
+  for (const seg of segmentos) {
+    seg._preparado = false;
+    seg._esPerezoso = esBeatPerezoso(seg.beat, preparacionPerezosaGlobal);
+    if (!seg._esPerezoso) {
+      asegurarBeatPreparado(seg);
     }
   }
 
@@ -578,13 +664,16 @@ export function crearTimeline(base, hud, beats, opciones = {}) {
     ctx.duracionTotal = duracionTotal;
     ctx.beatActual = seg.id;
 
+    // Construcción y preparación perezosa antes de resolver estilos o actualizar el beat
+    asegurarBeatPreparado(seg);
+
     // Aplicar tema y post-procesado efectivo (override manual > beat > manifiesto > base proyecto)
     const { temaSeg, postSeg } = resolverEstilosParaSegmento(seg);
     aplicarTemaEfectivo(temaSeg);
     aplicarPostProcesoEfectivo(postSeg);
 
     // Limpiar etiquetas 3D del frame anterior antes de evaluar el beat actual
-    hud.limpiarEtiquetas3D();
+    hud?.limpiarEtiquetas3D?.();
 
     if (typeof seg.beat.actualizar === 'function') {
       try {
@@ -1244,20 +1333,28 @@ export function crearTimeline(base, hud, beats, opciones = {}) {
     !tiemposSincronos && debeCargarTiempos && Boolean(idProyecto) && typeof fetch === 'function';
 
   // Registrar el bucle determinista (frame a frame para Playwright)
-  base.registrarBucle(
-    (t, frame, fps) => {
-      if (reproduciendo) detenerBucleInteractivo();
-      actualizarEnTiempo(t, { emitirCambioBeat: false, frame, fps });
-    },
-    { diferirListo: requiereCargaRemota }
-  );
+  if (typeof base?.registrarBucle === 'function') {
+    base.registrarBucle(
+      (t, frame, fps) => {
+        if (reproduciendo) detenerBucleInteractivo();
+        actualizarEnTiempo(t, { emitirCambioBeat: false, frame, fps });
+      },
+      { diferirListo: requiereCargaRemota }
+    );
+  }
 
   const finalizarInicializacion = () => {
     const tInicial = restaurarEstadoSiPendiente();
     const frameInicial = Math.round(tInicial * fpsActivo);
-    window.irAFrame(frameInicial, fpsActivo);
+    const omitirFrameInicial =
+      typeof window !== 'undefined' && window.__VIDEOCODE_OMITIR_FRAME_INICIAL__ === true;
+    if (!omitirFrameInicial && typeof window !== 'undefined' && typeof window.irAFrame === 'function') {
+      window.irAFrame(frameInicial, fpsActivo);
+    }
     listo = true;
-    window.__VIDEOCODE_LISTO__ = true;
+    if (typeof window !== 'undefined') {
+      window.__VIDEOCODE_LISTO__ = true;
+    }
     emitirMensaje({ tipo: 'listo', estado: obtenerEstado() });
   };
 
@@ -1276,7 +1373,9 @@ export function crearTimeline(base, hud, beats, opciones = {}) {
       });
   } else {
     const tInicial = restaurarEstadoSiPendiente();
-    if (tInicial > 0) {
+    const omitirFrameInicial =
+      typeof window !== 'undefined' && window.__VIDEOCODE_OMITIR_FRAME_INICIAL__ === true;
+    if (tInicial > 0 && !omitirFrameInicial && typeof window !== 'undefined' && typeof window.irAFrame === 'function') {
       window.irAFrame(Math.round(tInicial * fpsActivo), fpsActivo);
     }
     listo = true;

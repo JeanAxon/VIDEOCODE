@@ -1,0 +1,38 @@
+{
+  "version": "rendimiento_capturas/1",
+  "proyecto": "minutos_regalados",
+  "publicado": "2026-12-08",
+  "duracionSeg": 127,
+  "capturasLeidas": [
+    {
+      "archivo": "captura_2026-12-25_4d002e043a7a54b3.png",
+      "huella": "4d002e043a7a54b3"
+    },
+    {
+      "archivo": "captura_2026-12-25_4e3546cc12997eb7.png",
+      "huella": "4e3546cc12997eb7"
+    },
+    {
+      "archivo": "captura_2026-12-25_e362e86199d0fc19.png",
+      "huella": "e362e86199d0fc19"
+    },
+    {
+      "archivo": "captura_2026-12-25_e46187d3734fa6c1.png",
+      "huella": "e46187d3734fa6c1"
+    }
+  ],
+  "lecturas": [
+    {
+      "fecha": "2026-12-25",
+      "vistas": 1172,
+      "compartidos": 1,
+      "comentarios": 0,
+      "reacciones": 7,
+      "retencionPct": 11,
+      "ret3sPct": 42.9,
+      "ret20sPct": 13.5,
+      "segundosMedios": 14,
+      "mayorCaidaSeg": 6
+    }
+  ]
+}

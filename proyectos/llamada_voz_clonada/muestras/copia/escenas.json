@@ -1,0 +1,15 @@
+{
+  "version": "escenas/2", "motor": "laboratorio2d", "fondo": "noche", "subtitulos": "completos",
+  "actores": { "madre": { "tipo": "objeto", "objeto": "persona" }, "hijo": { "tipo": "objeto", "objeto": "persona" }, "copia": { "tipo": "objeto", "objeto": "persona" } },
+  "beats": [
+    { "id": "beat_01", "enfasis": ["llorando", "dinero", "puerta", "pan"],
+      "acciones": [
+        { "en": "inicio", "hacer": "aparecer", "actor": "madre" },
+        { "en": "porque", "hacer": "aparecer", "actor": "copia", "en_lugar_de": "madre" },
+        { "en": "Pero", "hacer": "aparecer", "actor": "hijo", "en_lugar_de": "copia" } ] },
+    { "id": "beat_02", "enfasis": ["voz", "igual", "nadie"],
+      "acciones": [
+        { "en": "inicio", "hacer": "aparecer", "actor": "copia" },
+        { "en": "pero", "hacer": "aparecer", "actor": "madre", "en_lugar_de": "copia" } ] }
+  ]
+}

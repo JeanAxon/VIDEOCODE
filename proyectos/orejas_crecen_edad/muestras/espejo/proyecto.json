@@ -1,0 +1,17 @@
+{
+  "id": "orejas_crecen_edad/muestras/espejo",
+  "titulo": "Muestra: Frente al espejo en 2D",
+  "fps": 30,
+  "ancho": 720,
+  "alto": 1280,
+  "beats": [
+    {
+      "id": "beat_01",
+      "duracion": 5.11
+    },
+    {
+      "id": "beat_02",
+      "duracion": 4.8
+    }
+  ]
+}

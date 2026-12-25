@@ -84,7 +84,7 @@ export function distCadena(eje, radios, x, y, z, g) {
   let mejor = 1e9;
   for (let i = 0; i < eje.length - 1; i += 1) {
     const a = eje[i]; const b = eje[i + 1]; const bx = b.x - a.x; const by = b.y - a.y; const bz = b.z - a.z; const h = lim(((x - a.x) * bx + (y - a.y) * by + (z - a.z) * bz) / (bx * bx + by * by + bz * bz + 1e-12));
-    const dx = x - a.x - bx * h; const dy = y - a.y - by * h; const dz = z - a.z - bz * h; const l = Math.hypot(dx, dy, dz) + 1e-9; const d = l - mez(radios[i], radios[i + 1], h); if (d < mejor) { mejor = d; g[0] = dx / l; g[1] = dy / l; g[2] = dz / l; }
+    const dx = x - a.x - bx * h; const dy = y - a.y - by * h; const dz = z - a.z - bz * h; const r = mez(radios[i], radios[i + 1], h); const tope = mejor + r + 1e-7; if (tope > 0 && dx * dx + dy * dy + dz * dz > tope * tope) continue; /* ya hay otro tramo más cerca: sin raíz */ const l = Math.hypot(dx, dy, dz) + 1e-9; const d = l - r; if (d < mejor) { mejor = d; g[0] = dx / l; g[1] = dy / l; g[2] = dz / l; }
   }
   return mejor;
 }

@@ -76,6 +76,12 @@
       "limpio": true,
       "fecha": "2026-12-23T20:05:20.796Z",
       "huella": "1de66080eb398a4aa9ec08e4"
+    },
+    "publicacion.md": {
+      "autor": "coordinador",
+      "limpio": false,
+      "fecha": "2026-12-25T12:19:28.407Z",
+      "huella": "e5190a95ea4cd202bb199738"
     }
   },
   "acciones": {

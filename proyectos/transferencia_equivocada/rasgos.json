@@ -1,0 +1,68 @@
+{
+  "version": "rasgos/1",
+  "proyecto": "transferencia_equivocada",
+  "creadoEn": "2026-12-25T16:02:54.805Z",
+  "actualizadoEn": "2026-12-25T16:02:54.805Z",
+  "nota": "rasgos/prediccion/calidad se congelan una vez (usa --forzar para recalcular). lecturas[] acumula el rendimiento: ventana prematura = Día 0-1, no concluye; dia2 filtra; dia7 es estable. Las etiquetas son heurísticas del canal (APRENDIZAJES.md), no puertas de limites_duros.json.",
+  "publicacion": {
+    "idPublicacion": "29372479195779215",
+    "fecha": "12/06/2026 07:32",
+    "enlace": "https://www.facebook.com/reel/1037786805485166/",
+    "titulo": "Los bancos SÍ pueden devolverte una transferencia equivocada (si activas esto en 24 horas).",
+    "duracionPublicadaSeg": 166,
+    "publicacionesEnRendimiento": 1
+  },
+  "rasgos": {
+    "duracionSeg": 166,
+    "fuenteDuracion": "duracion publicada (rendimiento.json)",
+    "beats": 21,
+    "palabras": 487,
+    "wpm": 176,
+    "sfx": 109,
+    "sfxPorMin": 39.4,
+    "hookTexto": "Si envías una transferencia a la cuenta equivocada, tu dinero desaparece en segundos, pero el banco no puede devolvértelo.",
+    "hookPalabras": 19,
+    "hookNumeros": 0,
+    "hookSegundaPersona": 1,
+    "hookPregunta": 0,
+    "arquetipo": null
+  },
+  "prediccion": {
+    "ideaCentral": null,
+    "rubricaEngagement": null
+  },
+  "calidad": {
+    "calificacionGlobal": 94.81,
+    "qaCompleto": null,
+    "qaGuionAudio": "aprobado"
+  },
+  "fuentes": {
+    "guion": true,
+    "audio_tiempos": false,
+    "proyecto_json": true,
+    "calificaciones": true,
+    "qa_resultados": false,
+    "qa_guion_audio": true
+  },
+  "lecturas": [
+    {
+      "leidoEn": "2026-12-25T16:02:54.805Z",
+      "datosGeneradosEn": "2026-12-25T15:58:04.297Z",
+      "diasAlGenerar": 19.4,
+      "ventana": "dia7",
+      "vistas": 12456,
+      "retencionPct": 22.9,
+      "segundosMedios": 37.934,
+      "compartidos": 22,
+      "comentarios": 4,
+      "guardados": 88,
+      "reacciones": 160,
+      "compartidosPor1k": 1.766,
+      "comentariosPor1k": 0.321,
+      "guardadosPor1k": 7.06,
+      "etiquetas": [
+        "sin_patron_claro"
+      ]
+    }
+  ]
+}

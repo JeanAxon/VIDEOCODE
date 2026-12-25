@@ -1,0 +1,38 @@
+{
+  "version": "rendimiento_capturas/1",
+  "proyecto": "buffett_como_respirar_v2",
+  "publicado": "2026-12-02",
+  "duracionSeg": 156,
+  "capturasLeidas": [
+    {
+      "archivo": "captura_2026-12-25_27dc7d3907b3ac79.png",
+      "huella": "27dc7d3907b3ac79"
+    },
+    {
+      "archivo": "captura_2026-12-25_2ac602ca785d9b2f.png",
+      "huella": "2ac602ca785d9b2f"
+    },
+    {
+      "archivo": "captura_2026-12-25_7cf5fb750d7ce2c9.png",
+      "huella": "7cf5fb750d7ce2c9"
+    },
+    {
+      "archivo": "captura_2026-12-25_bfea74448943cefd.png",
+      "huella": "bfea74448943cefd"
+    }
+  ],
+  "lecturas": [
+    {
+      "fecha": "2026-12-25",
+      "vistas": 5183,
+      "compartidos": 5,
+      "comentarios": 0,
+      "reacciones": 117,
+      "retencionPct": 25,
+      "ret3sPct": 47.9,
+      "ret20sPct": 31.6,
+      "segundosMedios": 38,
+      "mayorCaidaSeg": 8
+    }
+  ]
+}

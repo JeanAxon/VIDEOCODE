@@ -1,24 +1,17 @@
 // La PC del dueño no dibuja, no renderiza y no sintetiza voz sin su permiso. Todo eso va a Colab.
 //
 //   - Los scripts pesados se envían solos a Colab (en_colab.mjs) y abren el navegador únicamente con abrirNavegador().
-//   - Para usar la PC, el agente pregunta con AskUserQuestion «Equipo local · <qué>: <motivo>», opciones "Permitir" y
-//     "No permitir". El guardián (guardian_reparto.mjs) anota aquí la respuesta: vale para UNA orden y 30 minutos.
-//     Con el permiso dado, se repite la orden añadiendo --local.
+//   - Para usar la PC, la orden se lanza con `npm run permiso:local` (permiso_dueno.mjs), que le abre una ventana al dueño. Vale para
+//     UNA orden. Es igual en todos los programas de agentes. Además, candado_navegador.mjs cierra el Chromium de VIDEOCODE.
 //   - La protección está activa si .env.local dice VIDEOCODE_RENDER_COLAB=1. Se lee del archivo, no de la variable, para que
 //     una orden no pueda apagarla. Sin esa línea (instalación 100 % local) todo corre en la PC, como siempre.
 // Solo usa módulos de Node: lo carga el guardián en cada acción.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { tienePermiso } from './permiso_dueno.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const ARCHIVO_PERMISO_LOCAL = 'permiso_local.json';
-export const VARIABLE_PERMITIDO = 'VIDEOCODE_LOCAL_PERMITIDO';
-const VIGENCIA_MS = 30 * 60 * 1000;
-const MOTIVO_MIN = 20;
-
-const rutaPermiso = (raiz) => path.join(raiz, 'salida', '_agente', ARCHIVO_PERMISO_LOCAL);
-
 export const enColab = () => process.env.VIDEOCODE_EN_COLAB === '1' || Boolean(process.env.COLAB_RELEASE_TAG);
 
 /** ¿El dueño pidió que su PC no haga el trabajo pesado? */
@@ -28,35 +21,12 @@ export function pcProtegida(raiz = RAIZ) {
 
 /* ------------------------------------------------------------------ permiso del dueño */
 
-/** Lee «Equipo local · qué: motivo». null si la pregunta no trata de esto. */
-export function leerPreguntaLocal(texto) {
-  if (!/^\s*equipo local\b/i.test(texto || '')) return null;
-  const m = /^\s*equipo local\s*[·|-]\s*([^:]+?)\s*:\s*([\s\S]+)$/i.exec(texto);
-  if (!m || m[2].trim().length < MOTIVO_MIN) return { error: 'usa "Equipo local · <qué se ejecutaría>: <por qué no sirve Colab y cuánto cargará la PC>"' };
-  return { que: m[1], motivo: m[2].trim() };
-}
-
-export function anotarPermisoLocal({ que, motivo }, raiz = RAIZ) {
-  fs.mkdirSync(path.dirname(rutaPermiso(raiz)), { recursive: true });
-  fs.writeFileSync(rutaPermiso(raiz), `${JSON.stringify({ que, motivo, fecha: Date.now() }, null, 2)}\n`);
-}
-
-/** Usa el permiso si existe y no caducó. Después hay que volver a preguntar. */
-export function gastarPermisoLocal(raiz = RAIZ, ahora = Date.now()) {
-  let p = null;
-  try { p = JSON.parse(fs.readFileSync(rutaPermiso(raiz), 'utf8')); } catch { return false; }
-  fs.rmSync(rutaPermiso(raiz), { force: true });
-  return Number.isFinite(p?.fecha) && ahora - p.fecha >= 0 && ahora - p.fecha < VIGENCIA_MS;
-}
+const PIDE_PERMISO = 'Si Colab no sirve para esto, pídele permiso con `npm run permiso:local -- --motivo="<por qué no sirve Colab y cuánto cargará la PC>" -- <orden>`: le abre una ventana. Hazlo también si te lo pidió él mismo.';
 
 /** Detiene el proceso si va a cargar la PC sin permiso. En Colab no hace nada. */
 export function exigirPermisoLocal(que, raiz = RAIZ) {
-  if (enColab() || !pcProtegida(raiz) || process.env[VARIABLE_PERMITIDO] === '1') return;
-  if (gastarPermisoLocal(raiz)) { process.env[VARIABLE_PERMITIDO] = '1'; return; } // lo heredan los procesos hijos de esta orden
-  throw new Error(
-    `[equipo-local] «${que}» no puede ejecutarse en la PC del dueño: va siempre a Colab. ` +
-    'Si Colab no sirve para esto, pregúntale antes con AskUserQuestion: "Equipo local · <qué>: <motivo>" (opciones "Permitir" y "No permitir").'
-  );
+  if (enColab() || !pcProtegida(raiz) || tienePermiso(raiz)) return;
+  throw new Error(`[equipo-local] «${que}» no puede ejecutarse en la PC del dueño: va siempre a Colab. ${PIDE_PERMISO}`);
 }
 
 /* ------------------------------------------------------------------ navegador */
@@ -98,15 +68,38 @@ export async function abrirNavegador(chromium, { carpeta = null, gpu = Boolean(c
 
 // Que lo importe o lo abra, no que lo nombre (contar procesos o buscar texto es inocuo).
 const DIBUJA = /chromium\s*\.\s*launch|\b(?:from|import|require)\s*\(?\s*["'`]?(?:playwright|puppeteer|@remotion\/renderer)/;
+// Saca fotos con un script propio: para eso está `npm run fotos`. Medir o depurar con el navegador, sin fotos, sigue permitido en Colab.
+const FOTOGRAFIA = /\.\s*screenshot\s*\(/;
+const USA_FOTOS = 'Las fotos del video se sacan solo con `npm run fotos -- --proyecto=<id> --fotos="04:3.1,04:palabra,13:2..4x6"` (en Colab, varias a la vez; opciones --limpio, --recorte, --escala, --pagina y --codigo al inicio de scripts/fotos.mjs).';
 const RENDER_EXTERNO = /(?:^|[;&|(\n])\s*(?:\w+=\S*\s+)*(?:npx\s+(?:-y\s+|--yes\s+)?)?(?:remotion|hyperframes)(?:@\S+)?\s+(?:render|still|snapshot)\b/;
+// El Chrome del dueño no lleva candado: aquí se frena solo si se le pide dibujar sin ventana, que es como lo usan los agentes.
+const NAVEGADOR_OCULTO = /(?:^|[;&|(\n])\s*(?:\w+=\S*\s+)*(?:(?:timeout|nice|nohup|time|exec|xvfb-run)\s+(?:-\S+\s+)*(?:\d\S*\s+)?)*["']?(?:\S*\/)?(?:google-chrome(?:-\w+)?|chromium(?:-browser)?|chrome|chrome-headless-shell|headless_shell|firefox|brave(?:-browser)?)(?:\.original-videocode)?["']?\s[^\n;&|]*--?(?:headless|screenshot|print-to-pdf)/;
+const CON_PERMISO = /((?:^|[;&|(\n])\s*)(?:npm run (?:-s |--silent )*permiso:local|node \S*scripts\/permiso_dueno\.mjs)\s(?:"[^"]*"|'[^']*'|[^\n;&|])*/g;
 const EJECUTA = /(?:^|[;&|(\n])\s*(?:\w+=\S*\s+)*(?:(?:timeout|nice|nohup|time)\s+(?:-\S+\s+)*(?:\d\S*\s+)?)*(?:\S*\/)?(node|bun|tsx|python3?)\s+([^\n;&|]*)/g;
+
+/** ¿La orden manda a Colab un script propio, en archivo o escrito en la misma orden, que saca fotos? */
+function fotografiaPorSuCuenta(orden, cwd, raiz) {
+  if (FOTOGRAFIA.test(orden)) return true;
+  const variables = Object.fromEntries([...orden.matchAll(/(?:^|[;&|\n]|\s)(\w+)=["']?([^\s;&|"']+)/g)].map((m) => [m[1], m[2]]));
+  const cd = /(?:^|[;&|\n])\s*cd\s+["']?([^"'\s;&|]+)/.exec(orden);
+  const base = cd ? path.resolve(cwd, cd[1]) : cwd;
+  for (const [archivo] of orden.replace(/\$\{?(\w+)\}?/g, (t, n) => variables[n] ?? t).matchAll(/[^\s"'()=;&|<>]+\.(?:m?js|cjs|ts|py)\b/g)) {
+    for (const ruta of [path.resolve(base, archivo), path.resolve(raiz, archivo)]) {
+      if (path.dirname(ruta) === path.join(raiz, 'scripts')) continue;
+      try { if (FOTOGRAFIA.test(fs.readFileSync(ruta, 'utf8'))) return true; } catch { /* no existe en esta PC */ }
+    }
+  }
+  return false;
+}
 
 /** Motivo para no dejar pasar una orden de Bash que dibujaría en la PC o se saltaría el permiso; null si es inocua. */
 export function ordenProhibida(orden, cwd = RAIZ, raiz = RAIZ) {
   if (!pcProtegida(raiz)) return null;
-  const pide = 'Va a Colab: `npm run colab:correr -- --proyecto=<id> -- node <script> <opciones>`. Para usar la PC, pregunta antes con "Equipo local · <qué>: <motivo>".';
-  if (new RegExp(`(?:^|[\\s;&|(])(?:export\\s+)?(?:${VARIABLE_PERMITIDO}|VIDEOCODE_EN_COLAB|COLAB_RELEASE_TAG|VIDEOCODE_RENDER_COLAB)=`).test(orden)) return '[equipo-local] Esa variable no se escribe a mano: saltaría el permiso del dueño.';
-  if (/\bcolab:correr\b|en_colab\.mjs/.test(orden)) return null;
+  const pide = `${USA_FOTOS} Otro trabajo con navegador va a Colab: \`npm run colab:correr -- --proyecto=<id> -- node <script> <opciones>\`. ${PIDE_PERMISO}`;
+  if (new RegExp(`(?:^|[\\s;&|(])(?:export\\s+)?(?:VIDEOCODE_EN_COLAB|COLAB_RELEASE_TAG|VIDEOCODE_RENDER_COLAB)=`).test(orden)) return '[equipo-local] Esa variable no se escribe a mano: saltaría el permiso del dueño.';
+  orden = orden.replace(CON_PERMISO, '$1'); // esa parte la decide el dueño en su ventana
+  if (NAVEGADOR_OCULTO.test(orden)) return `[equipo-local] Eso dibuja con un navegador en la PC del dueño. ${pide}`;
+  if (/\bcolab:correr\b|en_colab\.mjs/.test(orden)) return fotografiaPorSuCuenta(orden, cwd, raiz) ? `[fotos] Ese script saca sus propias fotos. ${USA_FOTOS}` : null;
   if (RENDER_EXTERNO.test(orden)) return `[equipo-local] Eso renderiza en la PC del dueño. ${pide}`;
   let base = cwd;
   const cd = /^\s*cd\s+["']?([^"'\s;&|]+)["']?\s*(?:&&|;|\n)/.exec(orden);

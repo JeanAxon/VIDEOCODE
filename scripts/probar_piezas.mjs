@@ -6,6 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { admiteAcabadoMuneco, aplicaPiezas, encargo, referenciasCitadas, revisarConfig, revisarJuicio } from './piezas.mjs';
 import { resumirMediciones } from './auditoria_visual.mjs';
+import { RAIZ_REPO } from './nucleo_proyectos.mjs';
 
 const pieza = (id, acepta, extra = {}) => ({ id, acepta, beat: 'beat_01', seg: 1, ...extra });
 const cuatro = [pieza('piel', ['piel']), pieza('grasa', ['grasa']), pieza('hilo', ['hilo', 'sutura']), pieza('mano', ['mano'])];
@@ -73,7 +74,15 @@ test('no aplica a pruebas ni a videos anteriores', () => {
   assert.equal(aplicaPiezas('_pruebas/algo'), false);
   assert.equal(aplicaPiezas('policoria_dos_pupilas'), false);
   assert.equal(aplicaPiezas('cuenta_congelada'), false);
-  assert.equal(aplicaPiezas('como_sacar_punto_sutura'), true);
+  // Proyecto inventado: la prueba no depende de ningún video del canal.
+  const id = `test_piezas_${process.pid}`;
+  const dir = path.join(RAIZ_REPO, 'proyectos', id);
+  fs.mkdirSync(dir);
+  try {
+    assert.equal(aplicaPiezas(id), false);
+    fs.writeFileSync(path.join(dir, 'piezas.json'), '{}');
+    assert.equal(aplicaPiezas(id), true);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
 
 test('la auditoría visual no aprueba si no midió nada', () => {

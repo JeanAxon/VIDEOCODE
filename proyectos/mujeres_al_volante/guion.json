@@ -35,7 +35,37 @@
       "texto": "Hasta con dos cervezas manejo mejor que tú. Se lo dijo a su novia con las llaves en la mano.",
       "pausaPreSeg": 0,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "fiesta_lejana",
+          "enSeg": 0,
+          "volumenDb": -8,
+          "sinRotar": true,
+          "pan": 0,
+          "tonoSt": 0
+        },
+        {
+          "nombre": "llaves_corta_1",
+          "enSeg": 0.206,
+          "volumenDb": 3,
+          "sinRotar": true,
+          "tonoSt": 0
+        },
+        {
+          "nombre": "llaves_corta_2",
+          "enSeg": 2.306,
+          "volumenDb": -9.5,
+          "sinRotar": true,
+          "tonoSt": 0
+        },
+        {
+          "nombre": "llaves_corta_4",
+          "enSeg": 4.456,
+          "volumenDb": 6.9,
+          "sinRotar": true,
+          "tonoSt": 0
+        }
+      ]
     },
     {
       "id": "beat_02",
@@ -43,7 +73,22 @@
       "texto": "Ella no tomó nada en toda la fiesta. Pero ahora la que tiene que demostrar que sabe manejar es ella.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "brindis_fiesta",
+          "enSeg": 1.37,
+          "volumenDb": -3.9,
+          "sinRotar": true,
+          "pan": 0,
+          "tonoSt": 0
+        },
+        {
+          "nombre": "banco_ampliado/trago_01",
+          "enSeg": 1.931,
+          "volumenDb": -11.5,
+          "sinRotar": true
+        }
+      ]
     },
     {
       "id": "beat_03",
@@ -51,7 +96,15 @@
       "texto": "Él le recuerda la noche que tardó diez minutos en estacionarse. Y en una prueba los hombres sí estacionaron mejor y más rápido.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "motor_maniobra",
+          "enSeg": 0,
+          "volumenDb": -20.1,
+          "sinRotar": true,
+          "tonoSt": 0
+        }
+      ]
     },
     {
       "id": "beat_04",
@@ -59,7 +112,42 @@
       "texto": "Ella le contesta con los choques mortales de los veinteañeros. Con la misma distancia ellos participan en más del doble que ellas.",
       "pausaPreSeg": 0.6,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/trago_01",
+          "enSeg": 0.231,
+          "volumenDb": -4.1,
+          "sinRotar": true
+        },
+        {
+          "nombre": "tapa_clava",
+          "enSeg": 1.93,
+          "volumenDb": 3.2,
+          "sinRotar": true,
+          "tonoSt": 0,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "rocio_dedo",
+          "enSeg": 4.05,
+          "volumenDb": -16.1,
+          "sinRotar": true
+        },
+        {
+          "nombre": "tapas_siete",
+          "enSeg": 5.4,
+          "volumenDb": -16.4,
+          "sinRotar": true,
+          "tonoSt": 0
+        },
+        {
+          "nombre": "tapas_tres",
+          "enSeg": 6.36,
+          "volumenDb": 1.1,
+          "sinRotar": true,
+          "tonoSt": 0
+        }
+      ]
     },
     {
       "id": "beat_05",
@@ -67,7 +155,28 @@
       "texto": "Pero él contesta que ellas chocan más y no lo inventó. Por kilómetro un estudio viejo les contó más choques en total.",
       "pausaPreSeg": 0.15,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "tapas_barrido",
+          "enSeg": 0.38,
+          "volumenDb": -6.7,
+          "sinRotar": true,
+          "tonoSt": 0
+        },
+        {
+          "nombre": "tapas_ruedan",
+          "enSeg": 1.12,
+          "volumenDb": -8.8,
+          "sinRotar": true,
+          "tonoSt": 0
+        },
+        {
+          "nombre": "carpetas_siete",
+          "enSeg": 3.9,
+          "volumenDb": -0.7,
+          "sinRotar": true
+        }
+      ]
     },
     {
       "id": "beat_06",
@@ -75,7 +184,21 @@
       "texto": "Ella le pregunta cuándo le ha prestado el carro sin quejarse. Seguro en tu casa también pasa. Primero no la dejas manejar y luego le reclamas la práctica.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.28,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "llaves_corta_3",
+          "enSeg": 1.491,
+          "volumenDb": 5.6,
+          "sinRotar": true,
+          "tonoSt": 0
+        },
+        {
+          "nombre": "asiento_riel",
+          "enSeg": 6.94,
+          "volumenDb": -0.9,
+          "sinRotar": true
+        }
+      ]
     },
     {
       "id": "beat_07",
@@ -83,7 +206,21 @@
       "texto": "Entonces él saca que las mujeres ven peor y algo pega. En laboratorio tardaron un poco más en captar hacia dónde iba algo.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "llaves_corta_1",
+          "enSeg": 0.216,
+          "volumenDb": 6.6,
+          "sinRotar": true,
+          "tonoSt": 0
+        },
+        {
+          "nombre": "luz_enciende",
+          "enSeg": 4.03,
+          "volumenDb": -8.8,
+          "sinRotar": true
+        }
+      ]
     },
     {
       "id": "beat_08",
@@ -91,7 +228,15 @@
       "texto": "Pero fueron fracciones de segundo y no probó que choquen más. El alcohol sí sube ese riesgo aunque sea poco.",
       "pausaPreSeg": 0.15,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "botella_cofre",
+          "enSeg": 3.91,
+          "volumenDb": 2.5,
+          "sinRotar": true,
+          "clase": "impacto"
+        }
+      ]
     },
     {
       "id": "beat_09",
@@ -99,7 +244,15 @@
       "texto": "Y todavía le dice que las mujeres deciden peor. Se lo dice el que tomó y quiere manejar.",
       "pausaPreSeg": 0.8,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "llaves_corta_4",
+          "enSeg": 4.986,
+          "volumenDb": -7.3,
+          "sinRotar": true,
+          "tonoSt": 0
+        }
+      ]
     },
     {
       "id": "beat_10",
@@ -107,7 +260,42 @@
       "texto": "En choques mortales los hombres iban tomados más seguido que las mujeres. También iban más veces a exceso de velocidad.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "pasos_tres",
+          "enSeg": 0.14,
+          "volumenDb": -2.2,
+          "sinRotar": true
+        },
+        {
+          "nombre": "tapas_cuelgan_tres",
+          "enSeg": 2.72,
+          "volumenDb": -3.2,
+          "sinRotar": true,
+          "tonoSt": 0
+        },
+        {
+          "nombre": "tapas_cuelgan_dos",
+          "enSeg": 4,
+          "volumenDb": -6.9,
+          "sinRotar": true,
+          "tonoSt": 0
+        },
+        {
+          "nombre": "viento_llaves",
+          "enSeg": 5,
+          "volumenDb": -17.5,
+          "sinRotar": true,
+          "tonoSt": 0
+        },
+        {
+          "nombre": "llaves_corta_2",
+          "enSeg": 5.286,
+          "volumenDb": 7,
+          "sinRotar": true,
+          "tonoSt": 0
+        }
+      ]
     },
     {
       "id": "beat_11",
@@ -115,7 +303,43 @@
       "texto": "Él se calla y por fin le da las llaves. Ella arranca feliz y en la primera cuadra le vibra el celular.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "llaves_corta_1",
+          "enSeg": 2.336,
+          "volumenDb": -4,
+          "sinRotar": true,
+          "tonoSt": 0
+        },
+        {
+          "nombre": "motor_arranca",
+          "enSeg": 3.167,
+          "volumenDb": -6.9,
+          "sinRotar": true,
+          "tonoSt": 0
+        },
+        {
+          "nombre": "vibra_pulso",
+          "enSeg": 5.378,
+          "volumenDb": -3.5,
+          "sinRotar": true,
+          "tonoSt": 0
+        },
+        {
+          "nombre": "vibra_pulso",
+          "enSeg": 5.998,
+          "volumenDb": -11,
+          "sinRotar": true,
+          "tonoSt": 0
+        },
+        {
+          "nombre": "motor_viaje",
+          "enSeg": 0,
+          "volumenDb": -23.1,
+          "sinRotar": true,
+          "tonoSt": 0
+        }
+      ]
     },
     {
       "id": "beat_12",
@@ -123,7 +347,33 @@
       "texto": "Lo agarra solo un segundo para escribir que ya van. En un conteo de calle ellas lo usaban tanto como ellos.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "teclas_mensaje",
+          "enSeg": 1.34,
+          "volumenDb": -4,
+          "sinRotar": true
+        },
+        {
+          "nombre": "linea_carril",
+          "enSeg": 2.86,
+          "volumenDb": -4.8,
+          "sinRotar": true,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "vidrio_toque",
+          "enSeg": 4.399,
+          "volumenDb": -7.2,
+          "sinRotar": true
+        },
+        {
+          "nombre": "vidrio_toque",
+          "enSeg": 5.259,
+          "volumenDb": -12,
+          "sinRotar": true
+        }
+      ]
     },
     {
       "id": "beat_13",
@@ -131,7 +381,29 @@
       "texto": "Y el teléfono al manejar multiplica por cuatro el riesgo de chocar. Así que el de las cervezas acaba de ganar este asalto.",
       "pausaPreSeg": 0.6,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "frenazo_llantas",
+          "enSeg": 3.86,
+          "volumenDb": -11.8,
+          "sinRotar": true,
+          "tonoSt": 0,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "llaves_corta_4",
+          "enSeg": 4.006,
+          "volumenDb": -14.1,
+          "sinRotar": true,
+          "tonoSt": 0
+        },
+        {
+          "nombre": "celular_apoya",
+          "enSeg": 6.62,
+          "volumenDb": 6.6,
+          "sinRotar": true
+        }
+      ]
     },
     {
       "id": "beat_14",
@@ -139,7 +411,22 @@
       "texto": "Para mí esto no se decide por ser hombre o mujer. El que tomó no maneja y tampoco opina de cómo manejas.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "llaves_corta_3",
+          "enSeg": 3.911,
+          "volumenDb": 6.3,
+          "sinRotar": true,
+          "tonoSt": 0
+        },
+        {
+          "nombre": "llaves_corta_1",
+          "enSeg": 4.606,
+          "volumenDb": -2.6,
+          "sinRotar": true,
+          "tonoSt": 0
+        }
+      ]
     },
     {
       "id": "beat_15",
@@ -147,7 +434,36 @@
       "texto": "Pero quien maneja guarda el teléfono aunque le escriba su mamá. Y si no lo suelta entonces maneja otra persona sobria.",
       "pausaPreSeg": 0.15,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "guantera_abre",
+          "enSeg": 0.14,
+          "volumenDb": -8.1,
+          "sinRotar": true
+        },
+        {
+          "nombre": "vibra_pulso",
+          "enSeg": 2.058,
+          "volumenDb": -8.9,
+          "sinRotar": true,
+          "tonoSt": 0
+        },
+        {
+          "nombre": "guantera_cierra",
+          "enSeg": 2.84,
+          "volumenDb": -10.8,
+          "sinRotar": true,
+          "tonoSt": 0,
+          "clase": "impacto"
+        },
+        {
+          "nombre": "llaves_corta_2",
+          "enSeg": 3.956,
+          "volumenDb": 6.9,
+          "sinRotar": true,
+          "tonoSt": 0
+        }
+      ]
     },
     {
       "id": "beat_16",
@@ -155,7 +471,34 @@
       "texto": "Mándaselo a tu pareja y decidan hoy quién no toma en la próxima. Y que no le toque siempre a la misma persona.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "celular_desliza",
+          "enSeg": 0.04,
+          "volumenDb": -23.8,
+          "sinRotar": true
+        },
+        {
+          "nombre": "toque_enviar",
+          "enSeg": 1.02,
+          "volumenDb": 5,
+          "sinRotar": true
+        },
+        {
+          "nombre": "llaves_mesa",
+          "enSeg": 1.6,
+          "volumenDb": 5.7,
+          "sinRotar": true,
+          "tonoSt": 0
+        },
+        {
+          "nombre": "brindis_vidrio",
+          "enSeg": 5.12,
+          "volumenDb": -4,
+          "sinRotar": true,
+          "tonoSt": 0
+        }
+      ]
     }
   ]
 }

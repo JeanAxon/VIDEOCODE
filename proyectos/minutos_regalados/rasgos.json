@@ -1,0 +1,87 @@
+{
+  "version": "rasgos/1",
+  "proyecto": "minutos_regalados",
+  "creadoEn": "2026-12-25T12:23:04.881Z",
+  "actualizadoEn": "2026-12-25T16:02:54.799Z",
+  "nota": "rasgos/prediccion/calidad se congelan una vez (usa --forzar para recalcular). lecturas[] acumula el rendimiento: ventana prematura = Día 0-1, no concluye; dia2 filtra; dia7 es estable. Las etiquetas son heurísticas del canal (APRENDIZAJES.md), no puertas de limites_duros.json.",
+  "publicacion": {
+    "idPublicacion": "29400007249693076",
+    "fecha": "12/08/2026 13:50",
+    "enlace": "https://www.facebook.com/reel/1507610404565252/",
+    "titulo": "Si trabajas 8 horas al dia, pero sientes que tu sueldo no rinde...",
+    "duracionPublicadaSeg": 127,
+    "publicacionesEnRendimiento": 1
+  },
+  "rasgos": {
+    "duracionSeg": 127,
+    "fuenteDuracion": "duracion publicada (rendimiento.json)",
+    "beats": 17,
+    "palabras": 372,
+    "wpm": 175.7,
+    "sfx": 80,
+    "sfxPorMin": 37.8,
+    "hookTexto": "Si trabajas ocho horas al día pero sientes que tu sueldo no rinde, mira tu reloj: estás regalando casi dos horas diarias.",
+    "hookPalabras": 22,
+    "hookNumeros": 0,
+    "hookSegundaPersona": 1,
+    "hookPregunta": 0,
+    "arquetipo": null
+  },
+  "prediccion": {
+    "ideaCentral": null,
+    "rubricaEngagement": null
+  },
+  "calidad": {
+    "calificacionGlobal": null,
+    "qaCompleto": null,
+    "qaGuionAudio": null
+  },
+  "fuentes": {
+    "guion": true,
+    "audio_tiempos": false,
+    "proyecto_json": true,
+    "calificaciones": false,
+    "qa_resultados": false,
+    "qa_guion_audio": false
+  },
+  "lecturas": [
+    {
+      "leidoEn": "2026-12-25T12:23:04.881Z",
+      "datosGeneradosEn": "2026-12-24T15:36:27.817Z",
+      "diasAlGenerar": 16.1,
+      "ventana": "dia7",
+      "vistas": 1172,
+      "retencionPct": 10.8,
+      "segundosMedios": 13.751,
+      "compartidos": 1,
+      "comentarios": 0,
+      "guardados": 2,
+      "reacciones": 7,
+      "compartidosPor1k": 0.853,
+      "comentariosPor1k": 0,
+      "guardadosPor1k": 1.71,
+      "etiquetas": [
+        "sospecha_gancho(ret<21%)"
+      ]
+    },
+    {
+      "leidoEn": "2026-12-25T16:02:54.799Z",
+      "datosGeneradosEn": "2026-12-25T15:58:04.297Z",
+      "diasAlGenerar": 17.1,
+      "ventana": "dia7",
+      "vistas": 1174,
+      "retencionPct": 10.8,
+      "segundosMedios": 13.728,
+      "compartidos": 1,
+      "comentarios": 0,
+      "guardados": 2,
+      "reacciones": 7,
+      "compartidosPor1k": 0.852,
+      "comentariosPor1k": 0,
+      "guardadosPor1k": 1.7,
+      "etiquetas": [
+        "sospecha_gancho(ret<21%)"
+      ]
+    }
+  ]
+}

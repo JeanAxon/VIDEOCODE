@@ -7,6 +7,9 @@
 //   npm run cerrar -- --proyecto=<id> --solo-previo   revisa todo antes del render y junta los fallos
 //   npm run cerrar -- --proyecto=<id>                 previo + render + revisión final + mezcla
 //   npm run cerrar -- --proyecto=<id> --simular       muestra los pasos sin ejecutar nada
+// Si el dueño eligió revisar él mismo la imagen (pasos.mjs), no se corre ningún control de calidad: se le enseñan
+// los fotogramas antes del render y el video al final, y aprueba en una ventana. Solo se comprueba que nada esté roto.
+//
 //   Opciones: --desde-cero (ignora lo ya aprobado) · --mantener-colab (no apaga la GPU al terminar)
 //
 // Imprime una línea por paso. El detalle queda en salida/<id>/cierre/*.txt (el limpiador borra los .log) y el resumen en
@@ -27,17 +30,21 @@ import { aplicaRitmo, motivosRitmo } from './auditoria_ritmo.mjs';
 import { aplicaAuditoriaVisual, motivosVisual } from './auditoria_visual.mjs';
 import { aplicaPiezas, motivosPiezas } from './piezas.mjs';
 import { aplicaJuezDireccion, motivosJuezDireccion } from './juez_direccion.mjs';
-import { motivosEstetica } from './medidor_estetico.mjs';
+import { motivosEstetica, puntuarStyleframesProyecto } from './medidor_estetico.mjs';
 import { motivosEstilo, motivosReparto } from './guardian_reparto.mjs';
+import { esRapido, motivosModo } from './modo_rapido.mjs';
 import { revisarEfectos } from './efectos_sonido.mjs';
 import { cargarLimitesDuros, resolverPerfilProyecto } from './limites_duros.mjs';
 import { informeGasto, lineasInforme } from './informe_gasto.mjs';
 import { verificarCompuertasPublicacion } from './estado_plan.mjs';
 import { actualizarPizarron } from './pizarron.mjs';
+import { ejecutarInspeccionPrevia } from './inspector_previo.mjs';
+import { esManual, revisaDueno } from './pasos.mjs';
+import { aprobarFotogramas, aprobarVideo, videoAprobado } from './revision_dueno.mjs';
 
 const MAX_LINEAS_FALLO = 12;
 const INTENTOS_GPU = 3; // si Colab no tiene GPU libre, espera 5 min entre intentos
-const TANDA = 6;
+const MAX_NAVEGADORES = 3; // tope de tareas con Chromium en paralelo para evitar TimeoutError por saturación de CPU
 const EXT_FUENTE = /\.(js|mjs|json|html|css)$/i;
 
 export function parsearArgs(argv) {
@@ -95,7 +102,18 @@ export function revisarDireccion(md, idsProyectos = [], idActual = '') {
   return faltas;
 }
 
+/** En modo rápido basta el storyboard: qué se ve en cada frase y con qué pieza que ya existe. */
+export function revisarStoryboardRapido(md) {
+  const filas = (md || '').split(/\r?\n/).filter((l) => /^\s*\|.*\|\s*$/.test(l)).slice(2);
+  return filas.length >= 3 ? [] : [`storyboard.md: ${filas.length} fila(s); en modo rápido hace falta una por frase importante (skill vc-rapido).`];
+}
+
 function motivosDireccion(id) {
+  if (revisaDueno(id, 'imagenes')) return []; // lo juzga el dueño mirando los fotogramas
+  if (esRapido(id)) {
+    const sb = path.join(resolverRutasProyecto(id, RAIZ).carpetaProyecto, 'storyboard.md');
+    return revisarStoryboardRapido(fs.existsSync(sb) ? fs.readFileSync(sb, 'utf8') : '');
+  }
   if (id.startsWith('_pruebas') || !aplicaJuezDireccion(id)) return [];
   const ruta = path.join(resolverRutasProyecto(id, RAIZ).carpetaProyecto, 'direccion.md');
   const ids = listarProyectos({ raiz: RAIZ }).map((p) => (typeof p === 'string' ? p : p.id)).filter(Boolean);
@@ -132,6 +150,21 @@ function huellaFuentes(r) {
 /* ------------------------------------------------------------------ ejecución */
 
 const hijos = new Set();
+
+function crearSemaforo(maximo) {
+  let activos = 0;
+  const espera = [];
+  return async (tarea) => {
+    if (activos >= maximo) await new Promise((r) => espera.push(r));
+    activos += 1;
+    try {
+      return await tarea();
+    } finally {
+      activos -= 1;
+      espera.shift()?.();
+    }
+  };
+}
 
 /** Ejecuta un script del repo, guarda toda su salida en un log y devuelve código + texto. */
 function correr(comando, args, rutaLog) {
@@ -177,7 +210,7 @@ const md5Video = (ruta) => probar('ffmpeg', ['-v', 'error', '-i', ruta, '-map', 
 
 /** Lo que solo se puede comprobar en la PC: registros de quién hizo qué y qué eligió el dueño. */
 function faltasDeRegistro(id) {
-  return [['estilo', motivosEstilo(id)], ['direccion', motivosDireccion(id)], ['reparto', motivosReparto(id)]]
+  return [['estilo', motivosEstilo(id)], ['direccion', motivosDireccion(id)], ['reparto', motivosReparto(id)], ['modo', motivosModo(id)]]
     .filter(([, motivos]) => motivos.length).map(([paso, motivos]) => ({ paso, motivos }));
 }
 
@@ -188,17 +221,25 @@ async function cerrarDesdeLaPc(args, r) {
   const dirLog = path.join(r.carpetaSalida, 'cierre');
   fs.mkdirSync(dirLog, { recursive: true });
   fs.writeFileSync(path.join(dirLog, 'registros.json'), `${JSON.stringify(faltasDeRegistro(id), null, 2)}\n`);
-  let ok;
   let sesionOcupadaFn = () => false;
-  if (remoto) {
-    const modColab = await import('./en_colab.mjs');
-    sesionOcupadaFn = modColab.sesionOcupadaLocal;
-    const opciones = [args.soloPrevio && '--solo-previo', args.desdeCero && '--desde-cero'].filter(Boolean);
-    const { codigo } = await modColab.ejecutarEnColab({ ids: [id], comando: ['node', 'scripts/cerrar_video.mjs', `--proyecto=${id}`, ...opciones], intentosGpu: INTENTOS_GPU });
-    ok = codigo === 0;
-  } else ({ ok } = await cerrarAqui(args));
-  try { actualizarPizarron(id, { raiz: RAIZ, silencioso: true }); } catch { /* informativo */ }
+  const lanzar = async (a) => {
+    let bien;
+    if (remoto) {
+      const modColab = await import('./en_colab.mjs');
+      sesionOcupadaFn = modColab.sesionOcupadaLocal;
+      const opciones = [a.soloPrevio && '--solo-previo', a.desdeCero && '--desde-cero'].filter(Boolean);
+      const { codigo } = await modColab.ejecutarEnColab({ ids: [id], comando: ['node', 'scripts/cerrar_video.mjs', `--proyecto=${id}`, ...opciones], intentosGpu: INTENTOS_GPU });
+      bien = codigo === 0;
+    } else bien = (await cerrarAqui(a)).ok;
+    try { actualizarPizarron(id, { raiz: RAIZ, silencioso: true }); } catch { /* informativo */ }
+    return bien;
+  };
+  const revisaElDueno = revisaDueno(id, 'imagenes');
+  if (revisaElDueno && !args.soloPrevio && !(await aprobarFotogramas(id, () => huellaFuentes(r), () => lanzar({ ...args, soloPrevio: true })))) return { ok: false };
+  const yaAprobado = revisaElDueno && !args.soloPrevio && !args.desdeCero && videoAprobado(id, huellaFuentes(r));
+  const ok = yaAprobado || await lanzar(args);
   if (!ok || args.soloPrevio) return { ok };
+  if (revisaElDueno && !yaAprobado && !aprobarVideo(id, huellaFuentes(r))) return { ok: false };
 
   // Registros: útiles, pero un fallo aquí no invalida el video.
   for (const [nombre, cmd] of [['tokens', nodo('registrar_tokens.mjs', '--importar-runs')], ['aprendizajes', nodo('aprendizajes.mjs')]]) {
@@ -231,6 +272,7 @@ export async function cerrarVideo(args) {
   if (enColab() || args.simular) return cerrarAqui(args);
   const r = resolverRutasProyecto(args.proyecto, RAIZ);
   if (!fs.existsSync(r.carpetaProyecto)) throw new Error(`No existe proyectos/${r.id}`);
+  if (esManual(r.id, 'imagenes')) throw new Error(`Las imágenes de «${r.id}» las pone el dueño: el video se hace con npm run manual -- --proyecto=${r.id} --paso=imagenes`);
   if (!fs.existsSync(path.join(r.carpetaSalida, 'audio_tiempos.json'))) throw new Error(`Falta salida/${r.id}/audio_tiempos.json: cierra antes la estación de audio (vc-audio).`);
   return cerrarDesdeLaPc(args, r);
 }
@@ -251,6 +293,7 @@ async function cerrarAqui(args) {
   const guion = leerJsonOpcional(path.join(r.carpetaProyecto, 'guion.json'));
   const manifiesto = leerJsonOpcional(path.join(r.carpetaProyecto, 'proyecto.json'));
   const reducido = manifiesto?.movimientoReducido === true;
+  const juzgaElDueno = revisaDueno(id, 'imagenes'); // solo se comprueba que nada esté roto
   const mezclaFinal = enSalida(reducido ? 'mezcla_pro_movimiento_reducido.wav' : 'mezcla_pro.wav');
 
   const motivosQa = () => {
@@ -267,31 +310,33 @@ async function cerrarAqui(args) {
 
   // `motivos` lee el informe que deja el script: el código de salida solo no basta (qa sale con 0 aunque falle).
   const medicionesPrevias = [
-    { id: 'pre_vuelo', cmd: nodo('pre_vuelo.mjs', p) },
-    { id: 'ritmo', cmd: nodo('auditoria_ritmo.mjs', p), motivos: () => motivosRitmo(id), aplica: aplicaRitmo(id) },
-    { id: 'visual', cmd: nodo('auditoria_visual.mjs', p), motivos: () => motivosVisual(id), aplica: aplicaAuditoriaVisual(id) },
-    { id: 'piezas', cmd: nodo('piezas.mjs', p), motivos: () => motivosPiezas(id), aplica: aplicaPiezas(id) },
-    { id: 'juez_direccion', cmd: nodo('juez_direccion.mjs', p), motivos: () => motivosJuezDireccion(id), aplica: aplicaJuezDireccion(id) },
+    { id: 'pre_vuelo', cmd: nodo('pre_vuelo.mjs', p), navegador: false },
+    { id: 'ritmo', cmd: nodo('auditoria_ritmo.mjs', p), motivos: () => motivosRitmo(id), aplica: aplicaRitmo(id), navegador: true },
+    { id: 'visual', cmd: nodo('auditoria_visual.mjs', p), motivos: () => motivosVisual(id), aplica: aplicaAuditoriaVisual(id), navegador: true },
+    { id: 'piezas', cmd: nodo('piezas.mjs', p), motivos: () => motivosPiezas(id), aplica: aplicaPiezas(id), navegador: true },
+    { id: 'juez_direccion', cmd: nodo('juez_direccion.mjs', p), motivos: () => motivosJuezDireccion(id), aplica: aplicaJuezDireccion(id), navegador: true },
     // Antes del render: un contraste fallido descubierto después obliga a renderizar dos veces.
-    { id: 'contraste', cmd: nodo('auditoria_contraste.mjs', p) },
+    { id: 'contraste', cmd: nodo('auditoria_contraste.mjs', p), navegador: true },
   ];
-  const tandas = [];
-  for (let a = 1; a <= tiempos.beats.length; a += TANDA) {
-    const b = Math.min(a + TANDA - 1, tiempos.beats.length);
-    tandas.push({ id: `ver_beats_${a}_${b}`, cmd: nodo('ver_beats.mjs', p, `--beats=${a}..${b}`) });
-  }
+  if (juzgaElDueno) for (const x of medicionesPrevias) if (x.id !== 'pre_vuelo') x.aplica = false;
+  const pasoVerBeats = {
+    id: 'ver_beats',
+    cmd: nodo('ver_beats.mjs', p, `--beats=1..${tiempos.beats.length}`),
+    navegador: true,
+  };
   const pasosEnOrden = [
-    ...tandas,
-    { id: 'mezcla', cmd: nodo('mezcla_pro.mjs', p), motivos: motivosEfectos },
-    { id: 'preview', cmd: nodo('render_preview.mjs', p) }, // el QA mide color y contraste sobre preview.png
-    { id: 'qa', cmd: nodo('auditoria_qa.mjs', p), motivos: motivosQa },
+    pasoVerBeats,
+    { id: 'mezcla', cmd: nodo('mezcla_pro.mjs', p), motivos: juzgaElDueno ? undefined : motivosEfectos, navegador: false },
+    { id: 'preview', cmd: nodo('render_preview.mjs', p), aplica: !juzgaElDueno, navegador: true }, // el QA mide color y contraste sobre preview.png
+    { id: 'qa', cmd: nodo('auditoria_qa.mjs', p), motivos: motivosQa, aplica: !juzgaElDueno, navegador: false },
   ];
 
   if (args.simular) {
-    const previos = [...medicionesPrevias.filter((x) => x.aplica !== false), ...pasosEnOrden].map((x) => x.id);
+    const previos = [...medicionesPrevias, ...pasosEnOrden].filter((x) => x.aplica !== false).map((x) => x.id);
     console.log(`[cerrar] ${id} (simulación, no se ejecuta nada)`);
     console.log(`  Previo: estilo → direccion → reparto → ${previos.join(' → ')} → compuertas`);
-    if (!args.soloPrevio) console.log('  Render y final: render → comprobar MP4 → estética → auditar video → mezcla definitiva en el MP4 → audio → registro → apagar Colab');
+    if (juzgaElDueno && !args.soloPrevio) console.log('  Revisión del dueño: aprueba los fotogramas → render → comprobar MP4 → mezcla definitiva → aprueba el video');
+    else if (!args.soloPrevio) console.log('  Render y final: render → comprobar MP4 → (estética ∥ auditar video) → mezcla definitiva en el MP4 → audio → registro → apagar Colab');
     return { ok: true, simulado: true };
   }
 
@@ -315,9 +360,20 @@ async function cerrarAqui(args) {
   const inicio = Date.now();
   const huella = huellaFuentes(r);
   const previo = args.desdeCero ? {} : leerJsonOpcional(rutaEstado) || {};
+  const aprobadosPrevios = previo.huella === huella ? { ...(previo.aprobados || {}) } : {};
+  if (!aprobadosPrevios.ver_beats && previo.huella === huella && previo.aprobados) {
+    let tandasPreviasOk = tiempos.beats.length > 0;
+    for (let a = 1; a <= tiempos.beats.length; a += 6) {
+      const b = Math.min(a + 5, tiempos.beats.length);
+      if (!previo.aprobados[`ver_beats_${a}_${b}`]) { tandasPreviasOk = false; break; }
+    }
+    const congPrevio = leerJsonOpcional(enSalida('ver_beats_congelamiento.json'));
+    const faltaLoopUnificado = tiempos.beats.length > 6 && congPrevio?.declaraBucle === true && congPrevio?.loop_diff_hero == null;
+    if (tandasPreviasOk && !faltaLoopUnificado) aprobadosPrevios.ver_beats = true;
+  }
   const estado = {
     version: 'cierre/1', proyecto: id, ok: false, fase: 'previo', huella,
-    aprobados: previo.huella === huella ? previo.aprobados || {} : {},
+    aprobados: aprobadosPrevios,
     render: previo.render || null, fallos: [],
   };
   const guardar = () => fs.writeFileSync(rutaEstado, `${JSON.stringify({ ...estado, actualizado: new Date().toISOString() }, null, 2)}\n`);
@@ -337,13 +393,22 @@ async function cerrarAqui(args) {
     return { ok, estado };
   };
 
+  const maxTrabajos = revisionesALaVez();
+  const conCupoTotal = crearSemaforo(maxTrabajos);
+  const conCupoNavegador = crearSemaforo(Math.min(MAX_NAVEGADORES, maxTrabajos));
   const porRepetir = []; // tiempos agotados: se repiten solos al final, sin gastar otra ronda del agente
   const ejecutar = async (paso, { ultima = false } = {}) => {
     if (paso.aplica === false) return true;
     if (estado.aprobados[paso.id] && !(paso.motivos?.() || []).length) { linea('=', paso.id, 'sin cambios'); return true; }
-    const t = Date.now();
+    let t = Date.now();
+    const lanzar = () => {
+      t = Date.now();
+      return correr(...paso.cmd, path.join(dirLog, `${paso.id}.txt`));
+    };
     // Sin orden propia: su informe ya lo dejó otro paso y aquí solo se juzga.
-    const { codigo, texto } = paso.cmd ? await correr(...paso.cmd, path.join(dirLog, `${paso.id}.txt`)) : { codigo: 0, texto: '' };
+    const { codigo, texto } = paso.cmd
+      ? await (paso.navegador ? conCupoNavegador(() => conCupoTotal(lanzar)) : conCupoTotal(lanzar))
+      : { codigo: 0, texto: '' };
     const motivos = paso.motivos?.() || [];
     if (codigo !== 0 || motivos.length) {
       // «Falta el informe» solo es un síntoma: si el script se rompió, la causa está en su salida.
@@ -365,38 +430,101 @@ async function cerrarAqui(args) {
     console.log(`[cerrar] ${id} · revisión previa`);
     for (const f of leerJsonOpcional(path.join(dirLog, 'registros.json')) || []) fallar(f.paso, f.motivos);
 
-    // Las mediciones no dependen entre sí: van varias a la vez y se juntan todos los fallos,
-    // para corregirlos en una sola ronda.
-    // Las tandas de capturas sí van en orden: cada una completa el informe de la anterior.
+    // Las mediciones previas con navegador comparten 1 solo Vite + 1 solo Chromium vía inspector_previo.mjs,
+    // mientras `mezcla` (sin navegador) corre en paralelo con ellas.
     // El QA espera a todo lo que lee (capturas, mezcla y vista previa) y se repite si algo de eso se repitió.
-    const [mezcla, preview, pasoQa] = pasosEnOrden.slice(tandas.length);
-    const rehacerQa = [...tandas, mezcla, preview].some((x) => !estado.aprobados[x.id]);
-    const capturas = async () => {
-      let rehecho = false;
-      for (const paso of tandas) {
-        if (rehecho) delete estado.aprobados[paso.id];
-        rehecho ||= !estado.aprobados[paso.id];
-        await ejecutar(paso);
+    const [mezcla, preview, pasoQa] = pasosEnOrden.slice(1);
+    const rehacerQa = [pasoVerBeats, mezcla, preview].some((x) => !estado.aprobados[x.id]);
+    const alertasTempranas = [];
+    let esteticaPreviaEvaluada = false;
+    const evaluarEsteticaPrevia = () => {
+      if (juzgaElDueno || esteticaPreviaEvaluada || !estado.aprobados.ver_beats) return;
+      esteticaPreviaEvaluada = true;
+      try {
+        const infPrevia = puntuarStyleframesProyecto({ proyecto: id });
+        if (infPrevia && infPrevia.puntaje < infPrevia.umbral) {
+          const peores = (infPrevia.beats || [])
+            .filter((b) => b.puntaje != null)
+            .sort((a, b) => a.puntaje - b.puntaje)
+            .slice(0, 3)
+            .map((b) => `${b.beat} (${b.puntaje}: ${(b.motivos || []).join('; ') || 'sin motivo dominante'})`)
+            .join(' · ');
+          const detalle = `${infPrevia.puntaje}/100 < umbral ${infPrevia.umbral}${peores ? ` · peores: ${peores}` : ''}`;
+          alertasTempranas.push(`estetica_previa: ${detalle}`);
+          linea('⚠', 'estetica_previa', detalle);
+        }
+      } catch {
+        // Si no existe reglas/modelo_estetico.json o faltan capturas, no interrumpe el cierre previo.
       }
     };
     const [preVuelo, ...resto] = medicionesPrevias;
     await ejecutar(preVuelo);
+
+    const pasosNavegadorPrevios = [...resto, pasoVerBeats, preview];
+    const mapaPasosNav = new Map(pasosNavegadorPrevios.map((paso) => [paso.id, paso]));
+    const pasosPendientesNavegador = [];
+    for (const paso of pasosNavegadorPrevios) {
+      if (paso.aplica === false) continue;
+      if (estado.aprobados[paso.id] && !(paso.motivos?.() || []).length) {
+        linea('=', paso.id, 'sin cambios');
+        continue;
+      }
+      pasosPendientesNavegador.push(paso);
+    }
+
     // Ritmo y legibilidad miran los mismos fotogramas: si faltan las dos, se dibujan una sola vez.
-    const [ritmo, visual] = ['ritmo', 'visual'].map((x) => resto.find((paso) => paso.id === x));
-    const juntas = [ritmo, visual].every((x) => x.aplica !== false && !estado.aprobados[x.id]);
-    const ritmoYVisual = async () => {
-      const informe = enSalida('auditoria_visual.json');
-      fs.rmSync(informe, { force: true });
-      await ejecutar({ ...ritmo, cmd: nodo('auditoria_ritmo.mjs', p, '--con-visual') });
-      await ejecutar(fs.existsSync(informe) ? { ...visual, cmd: null } : visual);
+    const [ritmo, visual] = ['ritmo', 'visual'].map((x) => pasosPendientesNavegador.find((paso) => paso.id === x));
+    const juntas = Boolean(ritmo && visual);
+
+    const procesarResultadoInspector = (res, { ultima = false } = {}) => {
+      if (res.ok) {
+        estado.aprobados[res.id] = true;
+        guardar();
+        linea('✓', res.id, res.enMismaPasada ? 'en la misma pasada' : `${res.duracionSeg} s`);
+        if (res.id === 'ver_beats') evaluarEsteticaPrevia();
+        return true;
+      }
+      if (!ultima && estado.fase === 'previo' && res.tiempoAgotado) {
+        const pasoOriginal = mapaPasosNav.get(res.id);
+        if (pasoOriginal) porRepetir.push(pasoOriginal);
+        linea('…', res.id, 'tiempo agotado; se repite al final, con la máquina libre');
+        return false;
+      }
+      const motivos = res.motivos?.length ? res.motivos : resumirFallo(res.texto || '');
+      return fallar(res.id, motivos);
     };
-    const sueltas = resto.filter((x) => !juntas || (x !== ritmo && x !== visual));
-    const cola = [...(juntas ? [ritmoYVisual] : []), capturas, ...sueltas.map((paso) => () => ejecutar(paso)), () => ejecutar(preview), () => ejecutar(mezcla)];
-    await Promise.all(Array.from({ length: revisionesALaVez() }, async () => { while (cola.length) await cola.shift()(); }));
+
+    await Promise.all([
+      ejecutar(mezcla),
+      ejecutarInspeccionPrevia({
+        proyecto: id,
+        pasosPendientes: pasosPendientesNavegador,
+        dirLog,
+        totalBeats: tiempos.beats.length,
+        juntasRitmoVisual: juntas,
+        onPasoTerminado: (res) => procesarResultadoInspector(res, { ultima: false }),
+      }),
+    ]);
+    evaluarEsteticaPrevia();
     if (rehacerQa) delete estado.aprobados.qa;
     await ejecutar(pasoQa);
     const repetidos = porRepetir.splice(0);
-    for (const paso of repetidos) await ejecutar(paso, { ultima: true });
+    const repetidosNav = repetidos.filter((x) => x.navegador);
+    const repetidosOtros = repetidos.filter((x) => !x.navegador);
+    if (repetidosNav.length) {
+      const juntasRep = ['ritmo', 'visual'].every((x) => repetidosNav.some((paso) => paso.id === x));
+      await ejecutarInspeccionPrevia({
+        proyecto: id,
+        pasosPendientes: repetidosNav,
+        dirLog,
+        totalBeats: tiempos.beats.length,
+        juntasRitmoVisual: juntasRep,
+        concurrencia: 1,
+        onPasoTerminado: (res) => procesarResultadoInspector(res, { ultima: true }),
+      });
+    }
+    for (const paso of repetidosOtros) await ejecutar(paso, { ultima: true });
+    evaluarEsteticaPrevia();
     // El QA lee lo que dejan las capturas y la vista previa: si alguna se repitió, él también.
     const qa = pasosEnOrden.at(-1);
     if (repetidos.some((x) => x !== qa && pasosEnOrden.includes(x))) {
@@ -409,9 +537,12 @@ async function cerrarAqui(args) {
       try { await verificarCompuertasPublicacion({ proyecto: id, comando: 'cerrar' }); }
       catch (e) { fallar('compuertas', e.message.split('\n').slice(1).map((l) => l.trim())); }
     }
-    const alertas = (leerJsonOpcional(enSalida('qa_resultados.json'))?.reglas || []).filter((x) => x.estado === 'alerta');
-    estado.alertas = alertas.map((x) => `${x.id_regla}${x.alcance ? ` (${x.alcance})` : ''}: ${x.mensaje || ''}`);
-    if (alertas.length) linea('⚠', `${alertas.length} alerta(s) de QA`, alertas.slice(0, 6).map((x) => x.id_regla).join(', '));
+    const alertasQa = juzgaElDueno ? [] : (leerJsonOpcional(enSalida('qa_resultados.json'))?.reglas || []).filter((x) => x.estado === 'alerta');
+    estado.alertas = [
+      ...alertasTempranas,
+      ...alertasQa.map((x) => `${x.id_regla}${x.alcance ? ` (${x.alcance})` : ''}: ${x.mensaje || ''}`),
+    ];
+    if (alertasQa.length) linea('⚠', `${alertasQa.length} alerta(s) de QA`, alertasQa.slice(0, 6).map((x) => x.id_regla).join(', '));
 
     if (estado.fallos.length) return terminar(false, `DETENIDO antes del render: ${estado.fallos.length} paso(s) por corregir`);
     if (args.soloPrevio) return terminar(true, 'Revisión previa en verde. Falta el render');
@@ -447,8 +578,11 @@ async function cerrarAqui(args) {
     }
     linea('✓', 'mp4', `${datos.duracion.toFixed(1)} s, ${datos.ancho}×${datos.alto}`);
 
-    const okEstetica = await ejecutar({ id: 'estetica', cmd: nodo('medidor_estetico.mjs', p, `--video=${rel(mp4)}`), motivos: () => motivosEstetica(id) });
-    const okVideo = await ejecutar({ id: 'auditar_video', cmd: nodo('auditoria_video.mjs', p) });
+    const argsAuditarVideo = estado.aprobados.contraste ? [p, '--reusar-contraste'] : [p];
+    const [okEstetica, okVideo] = await Promise.all([
+      ejecutar({ id: 'estetica', cmd: nodo('medidor_estetico.mjs', p, `--video=${rel(mp4)}`), motivos: () => motivosEstetica(id), aplica: !juzgaElDueno, navegador: false }),
+      ejecutar({ id: 'auditar_video', cmd: nodo('auditoria_video.mjs', ...argsAuditarVideo), aplica: !juzgaElDueno, navegador: !estado.aprobados.contraste }),
+    ]);
     if (!okEstetica || !okVideo) return terminar(false, 'DETENIDO: el video no pasó la revisión final');
 
     // El render usa la mezcla previa; aquí se pone la definitiva sin volver a codificar la imagen.
@@ -467,9 +601,13 @@ async function cerrarAqui(args) {
     fs.utimesSync(temporal, atime, mtime);
     fs.renameSync(temporal, mp4);
     linea('✓', 'mezcla_final', 'dentro del MP4, imagen intacta');
-    await ejecutar({ id: 'audio', cmd: nodo('auditar_audio.mjs', p) });
+    await ejecutar({ id: 'audio', cmd: nodo('auditar_audio.mjs', p), aplica: !juzgaElDueno });
 
     if (estado.fallos.length) return terminar(false, 'MP4 generado, pero la auditoría de audio falló');
+    if (juzgaElDueno) { // «terminado» lo pone su visto bueno, en su PC (revision_dueno.mjs)
+      console.log(`  Video: ${rel(mp4)}`);
+      return terminar(true, `${guion?.titulo || id}: video hecho. Falta que el dueño lo apruebe`);
+    }
     estado.fase = 'terminado';
     console.log(`  Video: ${rel(mp4)}\n  Mira: ${rel(enSalida('hoja_contacto.png'))} y ${rel(enSalida('estetica_peores.png'))}`);
     return terminar(true, `${guion?.titulo || id}: LISTO. Falta que el dueño lo vea y escuche`);

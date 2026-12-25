@@ -1,0 +1,58 @@
+{
+  "version": "escenas/2",
+  "motor": "laboratorio2d",
+  "fondo": "rejilla",
+  "subtitulos": "completos",
+  "actores": {
+    "tu": {
+      "tipo": "objeto",
+      "objeto": "persona",
+      "valor": 60,
+      "acento": "naranja"
+    },
+    "hombre": {
+      "tipo": "objeto",
+      "objeto": "persona",
+      "valor": 45,
+      "acento": "azul"
+    },
+    "comerciante": {
+      "tipo": "objeto",
+      "objeto": "persona",
+      "valor": 40,
+      "acento": "verde"
+    }
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "acciones": [
+        {
+          "en": "Te",
+          "hacer": "aparecer",
+          "actor": "tu"
+        },
+        {
+          "en": "dinero",
+          "hacer": "aparecer",
+          "actor": "hombre"
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "acciones": [
+        {
+          "en": "comerciante",
+          "hacer": "aparecer",
+          "actor": "comerciante"
+        },
+        {
+          "en": "llamada",
+          "hacer": "aparecer",
+          "actor": "hombre"
+        }
+      ]
+    }
+  ]
+}

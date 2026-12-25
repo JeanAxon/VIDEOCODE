@@ -1,0 +1,103 @@
+{
+  "id": "cajero_no_entrego_dinero_v2",
+  "titulo": "El cajero te descontó el dinero pero no te dio los billetes (con personajes)",
+  "descripcion": "Versión con personajes que actúan, publicada en Facebook. Misma voz y guion que cajero_no_entrego_dinero. Copiada de proyectos/_pruebas/cajero_actuado; la animación está en animacion/.",
+  "modo": "personajes2d",
+  "perfil": "stupy_doo",
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "estado": "publicado",
+  "arquetipo": "riesgo_evitable",
+  "ideaCentral": "Si el cajero descuenta y no entrega, quédate ahí y pide el registro y el conteo de la máquina.",
+  "operacionMental": [
+    "distinguir una ranura tapada por un ladrón de una falla de la máquina",
+    "seguir el rastro de los billetes que no salieron"
+  ],
+  "lecturaEnFrio": "El cajero te descuenta un retiro sin darte los billetes. Crees que se dañó y te vas. Un ladrón que tapó la ranura puede llevarse tu dinero.",
+  "lecturaEnFrioRevision": {
+    "revisor": "Jean (usuario)",
+    "metodo": "humano",
+    "aprobado": true,
+    "fecha": "2026-12-22"
+  },
+  "rubricaEngagement": {
+    "nivel": 2,
+    "disparadorComentarios": "Brecha de plazos por país en el beat 13: noventa días en México y sesenta en Estados Unidos.",
+    "razonCompartir": "Proteger a la mamá o al familiar que cobra su pensión en cajero.",
+    "revisor": "Agente VIDEOCODE (Compuerta 1)",
+    "fecha": "2026-12-22"
+  },
+  "descripcionPublicacion": {
+    "promesa": "Qué hacer en el momento si el cajero te descuenta el dinero y no te da los billetes, y qué pedirle al banco para reclamarlo.",
+    "avisoLegal": "Información general. Los plazos y pasos cambian según el país, el banco y el dueño del cajero; confirma con tu entidad o con el regulador de tu país."
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titulo": "TE LO DESCONTÓ"
+    },
+    {
+      "id": "beat_02",
+      "titulo": "LA MÁQUINA CONTÓ"
+    },
+    {
+      "id": "beat_03",
+      "titulo": "EL ERROR"
+    },
+    {
+      "id": "beat_04",
+      "titulo": "LA TAPA"
+    },
+    {
+      "id": "beat_05",
+      "titulo": "EL LADRÓN VUELVE"
+    },
+    {
+      "id": "beat_06",
+      "titulo": "NO TE MUEVAS"
+    },
+    {
+      "id": "beat_07",
+      "titulo": "MIRA LA RANURA"
+    },
+    {
+      "id": "beat_08",
+      "titulo": "LLAMA DESDE AHÍ"
+    },
+    {
+      "id": "beat_09",
+      "titulo": "SIN LADRÓN"
+    },
+    {
+      "id": "beat_10",
+      "titulo": "EL CAJERO ANOTA"
+    },
+    {
+      "id": "beat_11",
+      "titulo": "SOBRAN CIEN"
+    },
+    {
+      "id": "beat_12",
+      "titulo": "A VECES VUELVE SOLO"
+    },
+    {
+      "id": "beat_13",
+      "titulo": "TU PLAZO"
+    },
+    {
+      "id": "beat_14",
+      "titulo": "LA FRASE QUE SIRVE"
+    },
+    {
+      "id": "beat_15",
+      "titulo": "TUS PRUEBAS"
+    },
+    {
+      "id": "beat_16",
+      "titulo": "MÁNDASELO"
+    }
+  ]
+}

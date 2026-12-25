@@ -18,8 +18,12 @@
     },
     "aa251008f2710f12d": {
       "estaciones": [
-        "direccion",
-        "escenas"
+        "direccion"
+      ]
+    },
+    "a795e317e8200b28a": {
+      "estaciones": [
+        "audio"
       ]
     }
   },
@@ -37,10 +41,10 @@
       "huella": "feb17e417ba8c28c8d4b4b1e"
     },
     "guion.json": {
-      "autor": "a24504a06485d287c",
+      "autor": "a795e317e8200b28a",
       "limpio": true,
-      "fecha": "2026-12-24T14:36:50.740Z",
-      "huella": "9e930d9a4651f6ae1c52061c"
+      "fecha": "2026-12-24T18:53:23.564Z",
+      "huella": "0ee978fd800fc8b91f06533a"
     },
     "estilo.json": {
       "autor": "a4278cbb248d5cc8f",
@@ -51,8 +55,14 @@
     "direccion.md": {
       "autor": "aa251008f2710f12d",
       "limpio": true,
-      "fecha": "2026-12-24T14:48:48.478Z",
-      "huella": null
+      "fecha": "2026-12-24T14:54:30.229Z",
+      "huella": "5d73437539a4934de30b664a"
+    },
+    "storyboard.md": {
+      "autor": "aa251008f2710f12d",
+      "limpio": true,
+      "fecha": "2026-12-24T14:54:25.568Z",
+      "huella": "b5293e722734e0fe0cd3569c"
     }
   },
   "acciones": {
@@ -62,9 +72,9 @@
       "fecha": "2026-12-24T14:43:41.041Z"
     },
     "audio": {
-      "autor": "a5dff281f9a037161",
+      "autor": "a795e317e8200b28a",
       "limpio": true,
-      "fecha": "2026-12-24T14:37:21.816Z"
+      "fecha": "2026-12-24T18:43:07.852Z"
     }
   },
   "permisos": [],

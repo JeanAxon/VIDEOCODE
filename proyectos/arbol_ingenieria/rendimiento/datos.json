@@ -1,0 +1,38 @@
+{
+  "version": "rendimiento_capturas/1",
+  "proyecto": "arbol_ingenieria",
+  "publicado": "2026-12-09",
+  "duracionSeg": 169,
+  "capturasLeidas": [
+    {
+      "archivo": "captura_2026-12-25_32f435947273b16c.png",
+      "huella": "32f435947273b16c"
+    },
+    {
+      "archivo": "captura_2026-12-25_49a95c99784ba79d.png",
+      "huella": "49a95c99784ba79d"
+    },
+    {
+      "archivo": "captura_2026-12-25_ba207ed3b68c51cf.png",
+      "huella": "ba207ed3b68c51cf"
+    },
+    {
+      "archivo": "captura_2026-12-25_ee2da80282fb4800.png",
+      "huella": "ee2da80282fb4800"
+    }
+  ],
+  "lecturas": [
+    {
+      "fecha": "2026-12-25",
+      "vistas": 911,
+      "compartidos": 1,
+      "comentarios": 0,
+      "reacciones": 13,
+      "retencionPct": 6,
+      "ret3sPct": 32.4,
+      "ret20sPct": 7.6,
+      "segundosMedios": 10,
+      "mayorCaidaSeg": 8
+    }
+  ]
+}

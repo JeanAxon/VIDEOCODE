@@ -1,0 +1,37 @@
+{
+  "version": "rendimiento_capturas/1",
+  "proyecto": "pizza_18_vs_12",
+  "publicado": "2026-12-18",
+  "duracionSeg": 49,
+  "capturasLeidas": [
+    {
+      "archivo": "captura_2026-12-25_7306199adf249e0e.png",
+      "huella": "7306199adf249e0e"
+    },
+    {
+      "archivo": "captura_2026-12-25_a17a83b6e09b1e9b.png",
+      "huella": "a17a83b6e09b1e9b"
+    },
+    {
+      "archivo": "captura_2026-12-25_c7572649c7dbe6e8.png",
+      "huella": "c7572649c7dbe6e8"
+    },
+    {
+      "archivo": "captura_2026-12-25_dd370528182ef4e6.png",
+      "huella": "dd370528182ef4e6"
+    }
+  ],
+  "lecturas": [
+    {
+      "fecha": "2026-12-25",
+      "vistas": 2766,
+      "compartidos": 0,
+      "comentarios": 0,
+      "reacciones": 18,
+      "retencionPct": 41,
+      "ret3sPct": 62.1,
+      "segundosMedios": 20,
+      "mayorCaidaSeg": 44
+    }
+  ]
+}

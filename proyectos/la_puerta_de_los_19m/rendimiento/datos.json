@@ -1,0 +1,38 @@
+{
+  "version": "rendimiento_capturas/1",
+  "proyecto": "la_puerta_de_los_19m",
+  "publicado": "2026-12-07",
+  "duracionSeg": 165,
+  "capturasLeidas": [
+    {
+      "archivo": "captura_2026-12-25_4a645c0d5a740f37.png",
+      "huella": "4a645c0d5a740f37"
+    },
+    {
+      "archivo": "captura_2026-12-25_85f6335b402debd7.png",
+      "huella": "85f6335b402debd7"
+    },
+    {
+      "archivo": "captura_2026-12-25_be3b65dda1271aee.png",
+      "huella": "be3b65dda1271aee"
+    },
+    {
+      "archivo": "captura_2026-12-25_e8bf68f0c1509d33.png",
+      "huella": "e8bf68f0c1509d33"
+    }
+  ],
+  "lecturas": [
+    {
+      "fecha": "2026-12-25",
+      "vistas": 2019,
+      "compartidos": 2,
+      "comentarios": 0,
+      "reacciones": 31,
+      "retencionPct": 24,
+      "ret3sPct": 52.6,
+      "ret20sPct": 25.3,
+      "segundosMedios": 39,
+      "mayorCaidaSeg": 8
+    }
+  ]
+}

@@ -23,6 +23,7 @@ import { normalizarEfecto, resolverEfecto } from './efectos_sonido.mjs';
 import { cargarLimitesDuros } from './limites_duros.mjs';
 import { resolverMotorVoz } from './proveedores_voz/registro.mjs';
 import { exigirPermisoLocal } from './equipo_local.mjs';
+import { esManual, esperaRevision, ordenRevisar } from './pasos.mjs';
 import {
   cargarActuaciones,
   normalizarSegmentos,
@@ -1018,6 +1019,9 @@ export async function generarAudio(opciones = {}) {
   if (!fs.existsSync(carpetaProyecto) || !fs.statSync(carpetaProyecto).isDirectory()) {
     throw new Error(`No existe el proyecto: proyectos/${proyecto}`);
   }
+
+  if (esperaRevision(proyecto, 'guion')) throw new Error(`El dueño aún no ha aprobado el texto de «${proyecto}»: ${ordenRevisar(proyecto, 'guion')}`);
+  if (esManual(proyecto, 'voz')) throw new Error(`La voz de «${proyecto}» la pone el dueño y no se genera: npm run manual -- --proyecto=${proyecto} --paso=voz`);
 
   const carpetaSalida = rutas.carpetaSalida;
   const carpetaCache = rutas.carpetaCacheAudio;

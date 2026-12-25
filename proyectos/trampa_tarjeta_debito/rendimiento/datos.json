@@ -1,0 +1,38 @@
+{
+  "version": "rendimiento_capturas/1",
+  "proyecto": "trampa_tarjeta_debito",
+  "publicado": "2026-12-03",
+  "duracionSeg": 146,
+  "capturasLeidas": [
+    {
+      "archivo": "captura_2026-12-25_38a9bca34cf79e0b.png",
+      "huella": "38a9bca34cf79e0b"
+    },
+    {
+      "archivo": "captura_2026-12-25_5c1ce4ec70947911.png",
+      "huella": "5c1ce4ec70947911"
+    },
+    {
+      "archivo": "captura_2026-12-25_e1d0be786e126a32.png",
+      "huella": "e1d0be786e126a32"
+    },
+    {
+      "archivo": "captura_2026-12-25_ea56cb6751fd4005.png",
+      "huella": "ea56cb6751fd4005"
+    }
+  ],
+  "lecturas": [
+    {
+      "fecha": "2026-12-25",
+      "vistas": 6182,
+      "compartidos": 9,
+      "comentarios": 2,
+      "reacciones": 63,
+      "retencionPct": 16,
+      "ret3sPct": 44.4,
+      "ret20sPct": 21.6,
+      "segundosMedios": 24,
+      "mayorCaidaSeg": 7
+    }
+  ]
+}

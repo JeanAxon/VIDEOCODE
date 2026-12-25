@@ -1,0 +1,38 @@
+{
+  "version": "rendimiento_capturas/1",
+  "proyecto": "cinturon_inercia",
+  "publicado": "2026-12-03",
+  "duracionSeg": 167,
+  "capturasLeidas": [
+    {
+      "archivo": "captura_2026-12-25_41eb2b4e2fc8b13c.png",
+      "huella": "41eb2b4e2fc8b13c"
+    },
+    {
+      "archivo": "captura_2026-12-25_89734df64f7eb7e2.png",
+      "huella": "89734df64f7eb7e2"
+    },
+    {
+      "archivo": "captura_2026-12-25_aad78407af37bc6b.png",
+      "huella": "aad78407af37bc6b"
+    },
+    {
+      "archivo": "captura_2026-12-25_c7057e4d70ecd22b.png",
+      "huella": "c7057e4d70ecd22b"
+    }
+  ],
+  "lecturas": [
+    {
+      "fecha": "2026-12-25",
+      "vistas": 1246,
+      "compartidos": 0,
+      "comentarios": 0,
+      "reacciones": 10,
+      "retencionPct": 15,
+      "ret3sPct": 64,
+      "ret20sPct": 23.1,
+      "segundosMedios": 25,
+      "mayorCaidaSeg": 8
+    }
+  ]
+}

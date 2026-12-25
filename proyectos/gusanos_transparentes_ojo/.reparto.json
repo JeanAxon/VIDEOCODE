@@ -1,0 +1,84 @@
+{
+  "version": "reparto/1",
+  "agentes": {
+    "01244367-c1fe-4802-9d1e-4d1349a55314": {
+      "estaciones": [
+        "guion"
+      ]
+    },
+    "385d90d2-cf50-4a29-b3da-d0410ce8d90d": {
+      "estaciones": [
+        "audio"
+      ]
+    },
+    "2ef67372-6659-4c03-b177-2482509999ac": {
+      "estaciones": [
+        "estilo"
+      ]
+    },
+    "5833effd-3402-40e8-b613-57fe62b75402": {
+      "estaciones": [
+        "direccion"
+      ]
+    }
+  },
+  "archivos": {
+    "investigacion.md": {
+      "autor": "01244367-c1fe-4802-9d1e-4d1349a55314",
+      "limpio": true,
+      "fecha": "2026-12-25T17:06:06.991Z",
+      "huella": "90138415d9863f804d78ee06"
+    },
+    "borrador_guion.md": {
+      "autor": "01244367-c1fe-4802-9d1e-4d1349a55314",
+      "limpio": true,
+      "fecha": "2026-12-25T17:21:51.634Z",
+      "huella": "67b8afbe5d5d14b47c90386f"
+    },
+    "guion.json": {
+      "autor": "385d90d2-cf50-4a29-b3da-d0410ce8d90d",
+      "limpio": true,
+      "fecha": "2026-12-25T17:29:58.101Z",
+      "huella": "85d394a0f7e1c33a5b824936"
+    },
+    "estilo.json": {
+      "autor": "2ef67372-6659-4c03-b177-2482509999ac",
+      "limpio": true,
+      "fecha": "2026-12-25T17:27:48.256Z",
+      "huella": "e1668924179463bdd2849f35"
+    },
+    "direccion.md": {
+      "autor": "5833effd-3402-40e8-b613-57fe62b75402",
+      "limpio": true,
+      "fecha": "2026-12-25T17:48:12.188Z",
+      "huella": "a846503dacd92f9d6a3ee83d"
+    },
+    "storyboard.md": {
+      "autor": "5833effd-3402-40e8-b613-57fe62b75402",
+      "limpio": true,
+      "fecha": "2026-12-25T17:48:12.407Z",
+      "huella": "3a246c0c1986c6344392b932"
+    }
+  },
+  "acciones": {
+    "audio": {
+      "autor": "385d90d2-cf50-4a29-b3da-d0410ce8d90d",
+      "limpio": true,
+      "fecha": "2026-12-25T17:30:36.098Z"
+    },
+    "estilo": {
+      "autor": "2ef67372-6659-4c03-b177-2482509999ac",
+      "limpio": true,
+      "fecha": "2026-12-25T17:40:30.610Z"
+    }
+  },
+  "permisos": [],
+  "estilo": {
+    "propuesta": "estudio_humano",
+    "nombre": "Estudio 3D humano",
+    "estilo": "estudio_3d",
+    "combinacion": "3d_con_rotulos_2d",
+    "via": "ventana",
+    "fecha": "2026-12-25T17:43:46.175Z"
+  }
+}

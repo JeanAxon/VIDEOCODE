@@ -1,0 +1,46 @@
+{
+  "version": "escenas/2",
+  "motor": "laboratorio2d",
+  "fondo": "noche",
+  "subtitulos": "completos",
+  "portada": true,
+  "actores": {
+    "persona": {
+      "tipo": "objeto",
+      "objeto": "persona",
+      "texto": "Tú mirando al cielo",
+      "acento": "azul"
+    },
+    "gusanos": {
+      "tipo": "puntos",
+      "cantidad": 4,
+      "maximo": 24,
+      "forma": "disperso",
+      "acento": "azul"
+    },
+    "ojo": {
+      "tipo": "objeto",
+      "objeto": "lupa",
+      "texto": "Interior del ojo",
+      "acento": "ambar"
+    },
+    "alerta": {
+      "tipo": "etiqueta",
+      "texto": "Sin ningún dolor",
+      "acento": "naranja"
+    }
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "enfasis": ["gusanos", "dentro", "multiplican", "vista", "dolor"],
+      "acciones": [
+        { "en": "inicio", "hacer": "aparecer", "actor": "persona" },
+        { "en": "gusanos", "hacer": "aparecer", "actor": "gusanos", "encima_de": "persona" },
+        { "en": "dentro", "hacer": "aparecer", "actor": "ojo", "junto_a": "persona" },
+        { "en": "multiplican", "hacer": "sumar", "actor": "gusanos", "cantidad": 20 },
+        { "en": "vista", "hacer": "aparecer", "actor": "alerta", "encima_de": "ojo" }
+      ]
+    }
+  ]
+}

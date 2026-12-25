@@ -38,6 +38,9 @@ Ejecútala en segundo plano, con los styleframes ya aprobados por el dueño. Cor
 # Renderiza la hoja de comprobación de la tanda (incluye detector de congelamiento en 50/75/92 % del área héroe)
 npm run ver:beats -- --proyecto=<id> --beats=1..6
 
+# Momentos sueltos mientras corriges: segundo, palabra o rango. No cuenta como tanda vista: eso lo da ver:beats
+npm run fotos -- --proyecto=<id> --fotos="04:3.1,04:palabra,13:2..4x6"
+
 # Reanaliza capturas ya existentes sin volver a renderizarlas
 npm run ver:beats -- --proyecto=<id> --beats=1..6 --solo-analizar
 

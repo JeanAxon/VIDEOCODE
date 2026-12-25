@@ -1,0 +1,38 @@
+{
+  "version": "rendimiento_capturas/1",
+  "proyecto": "titulo_de_adorno",
+  "publicado": "2026-12-06",
+  "duracionSeg": 155,
+  "capturasLeidas": [
+    {
+      "archivo": "captura_2026-12-25_5b43bbfcc192bf80.png",
+      "huella": "5b43bbfcc192bf80"
+    },
+    {
+      "archivo": "captura_2026-12-25_9214f10ce3b28d06.png",
+      "huella": "9214f10ce3b28d06"
+    },
+    {
+      "archivo": "captura_2026-12-25_be16dbcddfd7f297.png",
+      "huella": "be16dbcddfd7f297"
+    },
+    {
+      "archivo": "captura_2026-12-25_f4e49b702b2fc290.png",
+      "huella": "f4e49b702b2fc290"
+    }
+  ],
+  "lecturas": [
+    {
+      "fecha": "2026-12-25",
+      "vistas": 2189,
+      "compartidos": 7,
+      "comentarios": 0,
+      "reacciones": 21,
+      "retencionPct": 14,
+      "ret3sPct": 52.2,
+      "ret20sPct": 21,
+      "segundosMedios": 22,
+      "mayorCaidaSeg": 8
+    }
+  ]
+}

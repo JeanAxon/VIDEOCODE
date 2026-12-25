@@ -51,12 +51,12 @@ const EL2 = [
 ];
 /* 3 · los pies: estira, no llega, lo intenta otra vez, corre el asiento y pisa */
 const CORRE = 6.94; const PISA = CORRE + 0.24; // z del pie que pisa, por tramos
-const pieEn = (t) => { const K = [[0.60, 0.115, 0.05], [0.71, 0.16, 0.30], [0.63, 0.125, 0.10], [0.735, 0.165, 0.42], [0.72, 0.16, 0.20], [0.905, 0.185, -0.55], [0.925, 0.165, -0.42]]; const T = [[5.98, 0.34], [6.38, 0.18], [6.56, 0.24], [6.86, 0.12], [CORRE + 0.02, 0.24], [PISA + 0.04, 0.12]]; let r = K[0]; T.forEach(([a, d], i) => { const k = curva((t - a) / d); r = r.map((v, j) => v + (K[i + 1][j] - v) * k); }); const tiembla = 0.006 * Math.sin(t * 44) * Math.max(sube(t, 6.24, 0.08) - sube(t, 6.36, 0.06), sube(t, 6.72, 0.06) - sube(t, 6.86, 0.06), 0); return [r[0] + tiembla, r[1], r[2]]; };
+const pieEn = (t) => { const K = [[0.60, 0.115, 0.05], [0.71, 0.155, 0.12], [0.63, 0.125, 0.06], [0.74, 0.165, 0.14], [0.72, 0.155, 0.08], [0.805, 0.185, -0.45], [0.838, 0.160, -0.34]]; const T = [[5.98, 0.34], [6.38, 0.18], [6.56, 0.24], [6.86, 0.12], [CORRE + 0.02, 0.24], [PISA + 0.04, 0.12]]; let r = K[0]; T.forEach(([a, d], i) => { const k = curva((t - a) / d); r = r.map((v, j) => v + (K[i + 1][j] - v) * k); }); const tiembla = 0.006 * Math.sin(t * 44) * Math.max(sube(t, 6.24, 0.08) - sube(t, 6.36, 0.06), sube(t, 6.72, 0.06) - sube(t, 6.86, 0.06), 0); return [r[0] + tiembla, r[1], r[2]]; };
 const corre = (t) => LEJOS * (1 - sube(t, CORRE, 0.22)) + 0.012 * Math.exp(-Math.max(0, t - PISA) * 16) * Math.sin(Math.max(0, t - PISA) * 40);
 /* 4 · ya alcanzó; se lo reclama a él, que está fuera de cuadro */
 const ELLA4 = [
   { inclina: -0.06, cara: gesto('neutra', { cabeza: [0.20, -0.06, 0.0], abre: 0.80, ceja: 0.2, pena: 0.3, boca: 0.1, mira: [0.0, -0.28] }) },
-  { t: 7.72, d: 0.18, inclina: -0.08, cara: gesto('neutra', { cabeza: [0.0, -0.05, 0.0], abre: 0.92, ceja: 0.15, boca: -0.1, aprieta: 0.3, mira: [-0.10, 0.02] }) },
+  { t: 7.72, d: 0.18, inclina: -0.08, cara: gesto('neutra', { cabeza: [0.10, -0.26, 0.0], abre: 0.86, ceja: 0.15, boca: -0.1, aprieta: 0.3, mira: [-0.30, -0.12] }) },
   { t: 7.88, d: 0.32, q: 0.5, inclina: -0.10, cara: gesto('hartazgo', { cabeza: [0.02, -0.72, 0.08], enojo: 0.35, pena: 0.55, ceja: 0.05, cejaI: 0.35, abre: 0.88, boca: -0.55, mira: [-0.24, 0.02] }) },
   { t: 8.54, d: 0.22, q: 0.5, cara: gesto('hartazgo', { cabeza: [-0.05, -0.70, 0.17], enojo: 0.15, pena: 0.55, ceja: 0.15, cejaI: 0.95, abre: 0.84, boca: -0.65, aprieta: 0.8, mira: [-0.26, 0.0] }) },
 ];
@@ -81,9 +81,9 @@ export const beat06 = armarBeat({
       posarEl(el, { ...viva(poses(t, EL2), t, { ojos: [4.02, 5.10], fase: 0.3 }), pos: [-0.50, el.alto, -0.85], llaves: ll, encara: -0.5 }); mecerLlaves(ll, t, 3.26, (s) => { const p = poses(s, EL2); return [p.punto[0] + 0.12 * p.punto[1], 0, p.punto[2]]; }, { x0: [0.02, 0], tope: 0.4, topeZ: 0.3 }); camara(cam, [0.05, 2.06, 0.3], 36);
     } },
     { tipo: 'PG', en: 'Primero', ambiente: 0.30, cuadros: [['b06_p3', 'no llega a los pedales', 6.72]], montar(e, camara, t) { // una tarde, carro apagado: estira la punta y no llega; la cámara baja de su cara a los pies
-      const { ella, c } = e; entrar(e, 'tarde', [ella]); const z = corre(t); c.mover({ corre: z }); const s = sentado(ella, 'conductora', { dz: z }); const [pz, py, pp] = pieEn(t); const v = (z - LEJOS) / -LEJOS; s.pies = [[0.385, py, pz, 0, pp], [0.60, 0.115, 0.54 + 0.20 * v, 0.10, 0.05]]; s.rodillas = [[-0.22, 1, 0.35], [0.22, 1, 0.35]]; s.ceñida = true;
+      const { ella, c } = e; entrar(e, 'tarde', [ella]); const z = corre(t); c.mover({ corre: z }); const s = sentado(ella, 'conductora', { dz: z }); const [pz, py, pp] = pieEn(t); const v = (z - LEJOS) / -LEJOS; s.pies = [[0.385 + 0.085 * v, py, pz, 0, pp], [0.60, 0.115, 0.54 + 0.20 * v, 0.10, 0.05]]; s.rodillas = [[-0.22, 1, 0.35], [0.22, 1, 0.35]]; s.ceñida = true;
       const est = sube(t, 5.98, 0.3); const p = abrir(viva(poses(t, [{ inclina: s.inclina, cara: gesto('hartazgo', { cabeza: [0.02, 0.05, 0], abre: 0.9, mira: [0, 0] }) }, { t: 5.52, d: 0.30, cara: gesto('verguenza', { cabeza: [0.30, 0.05, 0] }) }]), t)); ella.posar({ ...s, ...p, inclina: s.inclina - 0.05 * est * (1 - v), manoI: manoVolante(ella, 'I'), manoD: manoVolante(ella, 'D') }); e.cinto.visible = false; mecerPelo(ella, t, 5.38, (u) => [0, 0, 0.10 * sube(u, CORRE, 0.22)]);
-      const k = curva((t - 5.60) / 0.62); camara(camina([3.30, 1.40, 1.24], [2.35, 0.86, 1.02], k), camina([0.46, 0.93, 0.43], [0.46, 0.25, 0.76], k), 57.5 - 21 * k);
+      const k = curva((t - 5.60) / 0.62); camara(camina([3.30, 1.36, 1.24], [2.25, 0.80, 0.42], k), camina([0.46, 0.50, 0.43], [0.46, 0.19, 0.855], k), 57.5 - 16.5 * k);
     } },
     { tipo: 'PP', en: 'reclamas', antes: -0.12, ambiente: 0.30, cuadros: [['b06_p4', 'le reclama', 8.3]], montar(e, camara, t) { // ya alcanzó; lo mira a él, que está fuera de cuadro
       const { ella, c } = e; entrar(e, 'tarde', [ella]); c.mover({ corre: 0 }); ella.posar({ ...sentado(ella, 'conductora'), ...abrir(viva(poses(t, ELLA4), t, { ojos: [7.92] })), manoI: manoVolante(ella, 'I'), manoD: manoVolante(ella, 'D') }); e.cinto.visible = false;

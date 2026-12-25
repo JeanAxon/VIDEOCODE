@@ -1,0 +1,39 @@
+{
+  "version": "rendimiento_capturas/1",
+  "proyecto": "cuenta_olvidada_v2",
+  "publicado": "2026-12-20",
+  "duracionSeg": 127,
+  "capturasLeidas": [
+    {
+      "archivo": "captura_2026-12-25_49ba25779814f4c4.png",
+      "huella": "49ba25779814f4c4"
+    },
+    {
+      "archivo": "captura_2026-12-25_63b97cd77c6bed79.png",
+      "huella": "63b97cd77c6bed79"
+    },
+    {
+      "archivo": "captura_2026-12-25_b22dcad9f314b3c5.png",
+      "huella": "b22dcad9f314b3c5"
+    },
+    {
+      "archivo": "captura_2026-12-25_cc573ca658e310bc.png",
+      "huella": "cc573ca658e310bc"
+    }
+  ],
+  "lecturas": [
+    {
+      "fecha": "2026-12-25",
+      "vistas": 477,
+      "compartidos": 0,
+      "comentarios": 0,
+      "reacciones": 2,
+      "retencionPct": 8,
+      "ret3sPct": 35.8,
+      "ret20sPct": 12.4,
+      "segundosMedios": 10,
+      "mayorCaidaSeg": 6,
+      "nota": "Capturas de la segunda publicación (20 de diciembre), no de la del 17."
+    }
+  ]
+}

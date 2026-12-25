@@ -1,0 +1,26 @@
+{
+  "titulo": "Tu ducha mezcla agua y electricidad… ¿por qué no te electrocutas?",
+  "resumen": "Construye una ducha eléctrica pieza por pieza y muestra qué te protege en cada paso: el plástico que aísla, el cable a tierra y el interruptor que corta la corriente. Acaba con tres señales para llamar a un electricista.",
+  "texto": [
+    "Si tu ducha mezcla electricidad y agua a medio metro de tu cabeza, ¿por qué no te electrocutas? Spoiler: no es suerte.",
+    "Tu ducha, o regadera, es en realidad un simple tubo con agua fría. Para calentarla, metes dentro un alambre muy delgado y lo conectas a la corriente de tu casa.",
+    "Cuando la electricidad se aprieta por ese alambre fino, choca con sus átomos y los hace vibrar. Esa vibración es calor. Eso se llama resistencia.",
+    "Ahora el agua pasa pegada al alambre caliente y sale tibia en segundos, sin tanque ni espera. Hasta aquí, todo perfecto.",
+    "Pero si alguien cierra la llave con el alambre prendido, no hay agua que se lleve el calor. En segundos, el alambre se pone rojo y se funde.",
+    "Pausa rápida: ¿tu ducha tiene cable a tierra? Comenta sí, no, o no sé. Y en un minuto te explico por qué ese cable puede salvarte la vida.",
+    "Entonces pones una membrana de goma en el camino del agua. Si el agua empuja, la membrana cierra el circuito. Si no hay agua, se corta.",
+    "Pero el agua de tu casa lleva sales disueltas, y eso la vuelve conductora. Si la corriente se escapa del alambre, el chorro se la lleva hasta ti.",
+    "Entonces envuelves todo en plástico grueso que aísla la corriente y separas los contactos del chorro. Con eso basta… pero solo el primer día.",
+    "Con los años, el sarro se endurece, el plástico se agrieta y se filtra un hilito de corriente hacia el agua. Pequeño, silencioso, sin ninguna señal.",
+    "Entonces conectas un cable verde a un perno metálico dentro del chorro. Si hay fuga, casi toda la corriente se va por ahí hacia la tierra, y no por tu cuerpo.",
+    "Pero si ese cable está cortado, o nunca lo conectaron, la protección desaparece y tu ducha se ve idéntica. Nada avisa.",
+    "Entonces agregas un guardián en el tablero que compara la corriente que sale con la que vuelve. Si falta un poquito, corta todo en milésimas de segundo.",
+    "Por eso tiene un botón de prueba: lo presionas, finges una fuga y el guardián debe saltar. Si no salta, está muerto. Pruébalo una vez al mes.",
+    "Y queda un último detalle: la ducha jala muchísima corriente. Con un cable delgado, el cable se calienta igual que el alambre y se derrite dentro de la pared.",
+    "Entonces usas cable grueso y un breaker exclusivo, sin compartir con nada más. Más grueso, menos resistencia, menos calor.",
+    "Cinta aislante en los empalmes, cables pelados dentro de la regadera, un puente para saltarte el interruptor… cada truco apaga a mano un guardián que acabas de construir.",
+    "Si tu ducha da toquecitos, chispea o el agua sale con cosquilleo, baja el breaker y llama a un electricista. No esperes a la próxima vez.",
+    "Y si conoces a alguien que se baña con ducha eléctrica sin saber si tiene tierra, mándale este video. Es el favor más barato que le puedes hacer. Y sígueme: la próxima abrimos otro aparato de tu casa.",
+    "Ya sabes por qué calienta y por qué no te electrocuta. Felicidades, construiste una ducha eléctrica. Ya puedes revisar la tuya hoy."
+  ]
+}

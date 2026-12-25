@@ -85,7 +85,7 @@ while (pila.length) {
 }
 const contenidos = new Map(todosMjs.map((p) => [p, readFileSync(p, 'utf8')]));
 // La detección de imports cubre todo el código fuente (no solo scripts/):
-// p. ej. interfaz/servidor.mjs importa scripts/flujo_proyecto.mjs.
+// p. ej. interfaz/servidor.mjs importa scripts/snapshots.mjs.
 const dirsCodigo = ['motor', 'libreria', 'interfaz'];
 const textosCodigo = [];
 for (const dir of dirsCodigo) {

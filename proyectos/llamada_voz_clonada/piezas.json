@@ -1,0 +1,25 @@
+{
+  "referencia": null,
+  "piezas": [
+    { "id": "madre", "acepta": ["mujer", "señora", "madre", "abuela"], "beat": "beat_01", "seg": 1.1 },
+    { "id": "hijo_con_pan", "acepta": ["hombre", "joven", "muchacho", "hijo"], "beat": "beat_01", "seg": 6.2, "recorte": [0.45, 0.15, 0.55, 0.65] },
+    { "id": "desconocido", "acepta": ["encapuchado", "hombre con capucha", "persona con capucha", "sudadera"], "beat": "beat_03", "seg": 2.7, "recorte": [0, 0.12, 0.6, 0.62] },
+    { "id": "sueter_que_se_teje", "acepta": ["suéter", "sueter", "tejido", "lana", "jersey"], "beat": "beat_03", "seg": 2.9, "recorte": [0, 0.35, 0.6, 0.35] },
+    { "id": "tenis", "acepta": ["tenis", "zapatos", "zapatillas", "pies"], "beat": "beat_03", "seg": 6.9 },
+    { "id": "celular_en_mano", "acepta": ["celular", "teléfono", "telefono", "llamada"], "beat": "beat_02", "seg": 2.3 },
+    { "id": "gente_con_audifonos", "acepta": ["gente", "personas", "multitud", "audífonos"], "beat": "beat_05", "seg": 3.4 },
+    { "id": "pares_de_sueteres", "acepta": ["suéteres", "sueteres", "ropa", "prendas", "jersey"], "beat": "beat_04", "seg": 4.85 },
+    { "id": "celular_gigante", "acepta": ["celular", "teléfono", "pantalla"], "beat": "beat_06", "seg": 3.45 },
+    { "id": "gafete", "acepta": ["gafete", "etiqueta", "credencial", "letrero", "nombre"], "beat": "beat_07", "seg": 6.6, "recorte": [0.2, 0.4, 0.6, 0.35] },
+    { "id": "bolsa_de_mano", "acepta": ["bolsa", "bolso", "cartera"], "beat": "beat_08", "seg": 0.25, "recorte": [0.5, 0.6, 0.5, 0.4] },
+    { "id": "tarjeta_en_mano", "acepta": ["tarjeta", "mano"], "beat": "beat_08", "seg": 6.95, "recorte": [0.5, 0.55, 0.5, 0.35] },
+    { "id": "falso_abogado", "acepta": ["disfraz", "saco", "traje", "corbata", "abogado"], "beat": "beat_10", "seg": 2.6 },
+    { "id": "falso_policia", "acepta": ["disfraz", "gorra", "policía", "gorro"], "beat": "beat_10", "seg": 3.4 },
+    { "id": "marca_en_el_fijo", "acepta": ["teléfono", "telefono", "teléfono fijo", "mujer", "marcando"], "beat": "beat_14", "seg": 4.32 },
+    { "id": "etiqueta_cosida", "acepta": ["etiqueta", "cuello", "suéter", "sueter"], "beat": "beat_16", "seg": 1.98, "recorte": [0, 0.25, 1, 0.42] },
+    { "id": "fajo_con_hilo", "acepta": ["dinero", "billetes", "fajo"], "beat": "beat_18", "seg": 6.4, "recorte": [0.15, 0.1, 0.85, 0.65] },
+    { "id": "carpeta_con_pruebas", "acepta": ["carpeta", "documentos", "papeles", "folder"], "beat": "beat_19", "seg": 6.2 },
+    { "id": "maletin", "acepta": ["maletín", "maletin", "maleta", "dinero"], "beat": "beat_20", "seg": 3.3 },
+    { "id": "familia_en_mesa", "acepta": ["familia", "mesa", "comida", "personas"], "beat": "beat_22", "seg": 4.8 }
+  ]
+}

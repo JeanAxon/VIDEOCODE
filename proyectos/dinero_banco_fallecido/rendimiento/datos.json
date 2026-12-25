@@ -1,0 +1,38 @@
+{
+  "version": "rendimiento_capturas/1",
+  "proyecto": "dinero_banco_fallecido",
+  "publicado": "2026-12-01",
+  "duracionSeg": 194,
+  "capturasLeidas": [
+    {
+      "archivo": "captura_2026-12-25_0f6b4a1e3287d67c.png",
+      "huella": "0f6b4a1e3287d67c"
+    },
+    {
+      "archivo": "captura_2026-12-25_460226bc5dd2a44d.png",
+      "huella": "460226bc5dd2a44d"
+    },
+    {
+      "archivo": "captura_2026-12-25_88e05b805dd4e874.png",
+      "huella": "88e05b805dd4e874"
+    },
+    {
+      "archivo": "captura_2026-12-25_a787d4621a34e625.png",
+      "huella": "a787d4621a34e625"
+    }
+  ],
+  "lecturas": [
+    {
+      "fecha": "2026-12-25",
+      "vistas": 3665,
+      "compartidos": 8,
+      "comentarios": 0,
+      "reacciones": 43,
+      "retencionPct": 19,
+      "ret3sPct": 43.6,
+      "ret20sPct": 24.5,
+      "segundosMedios": 36,
+      "mayorCaidaSeg": 5
+    }
+  ]
+}

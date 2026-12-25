@@ -1,0 +1,29 @@
+{
+  "id": "pollo_naranja",
+  "titulo": "Pollo a la naranja crujiente como el de restaurante chino",
+  "perfil": "stupy_doo",
+  "ideaCentral": "El pollo a la naranja cruje si descansa diez minutos entre dos frituras y se baña en salsa justo al servir.",
+  "operacionMental": [
+    "Seguir los pasos en orden",
+    "Entender que la humedad de la carne ablanda la capa y la segunda fritura la seca"
+  ],
+  "lecturaEnFrio": "Quieres hacer en casa el pollo a la naranja de restaurante. Lo fríes una sola vez y le pones la salsa enseguida. La capa se ablanda y pierdes el crujido.",
+  "lecturaEnFrioRevision": {
+    "revisor": "dueño (aprobó el texto en el chat)",
+    "metodo": "humano",
+    "aprobado": true,
+    "fecha": "2026-12-25"
+  },
+  "rubricaEngagement": {
+    "nivel": 2,
+    "disparadorComentarios": "Beat 16: chile seco si en tu casa mandan los del picante; dos bandos, picante o dulce.",
+    "razonCompartir": "Mandárselo a quien siempre pide este pollo por teléfono para que lo haga en casa.",
+    "revisor": "agente de guion (autoevaluación, falta el dueño)",
+    "fecha": "2026-12-25"
+  },
+  "descripcionPublicacion": {
+    "promesa": "Pollo a la naranja crujiente en casa, con cantidades exactas y las dos frituras explicadas.",
+    "avisoLegal": "Receta casera orientativa. Los tiempos cambian según el tamaño del trozo, la olla y la estufa: el pollo debe llegar a 165 °F (74 °C) por dentro. Contiene huevo, soya y trigo. No dejes solo el aceite caliente ni le acerques agua."
+  },
+  "arquetipo": "error_comun"
+}

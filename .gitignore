@@ -40,3 +40,11 @@ Thumbs.db
 
 # === Reportes con ingresos (no publicar: el repositorio es público) ===
 Reportes de rendimiento/*.csv
+
+# === Capturas de rendimiento del dueño (muestran ingresos; solo se versiona datos.json) ===
+proyectos/*/rendimiento/*
+!proyectos/*/rendimiento/datos.json
+
+# === Copias retiradas y salidas sueltas de otros programas ===
+_retirado/
+/result.json

@@ -11,6 +11,7 @@
 //   node scripts/medidor_estetico.mjs --calibrar                 (re-entrena reglas/modelo_estetico.json)
 //   node scripts/medidor_estetico.mjs --proyecto=<id>            (puntúa salida/<id>/<id>.mp4)
 //   node scripts/medidor_estetico.mjs --proyecto=<id> --video=<ruta.mp4>
+//   node scripts/medidor_estetico.mjs --proyecto=<id> --styleframes  (alerta estética temprana sobre _ver_beats_tmp)
 //   node scripts/medidor_estetico.mjs --imagenes=<carpeta|a.png,b.png>   (styleframes)
 //   Flags: [--json] [--sin-guardar] [--sin-hoja]
 //
@@ -18,6 +19,7 @@
 //   reglas/modelo_estetico.json               modelo (pesos, normalización, percentiles de referencia, umbral)
 //   salida/_agente/calibracion_estetica.json  puntaje por video de calibración y validación cruzada
 //   salida/<id>/auditoria_estetica.json       puntaje, peores beats y motivos
+//   salida/<id>/auditoria_estetica_previa.json evaluación estética temprana sobre styleframes
 //   salida/<id>/estetica_peores.png           hoja con los 6 peores segundos
 import fs from 'node:fs';
 import path from 'node:path';
@@ -59,10 +61,21 @@ export const RASGOS = [
   { id: 'cambio_1s', bajo: 'casi nada cambia respecto al segundo anterior', alto: 'cambios bruscos en cada segundo' },
 ];
 
-function parsearArgs(argv) {
-  const r = { calibrar: false, proyecto: null, video: null, imagenes: null, json: false, sinGuardar: false, sinHoja: false, ayuda: false };
+export function parsearArgs(argv) {
+  const r = {
+    calibrar: false,
+    proyecto: null,
+    video: null,
+    imagenes: null,
+    styleframes: false,
+    json: false,
+    sinGuardar: false,
+    sinHoja: false,
+    ayuda: false,
+  };
   for (const a of argv) {
     if (a === '--calibrar') r.calibrar = true;
+    else if (a === '--styleframes') r.styleframes = true;
     else if (a === '--json') r.json = true;
     else if (a === '--sin-guardar') r.sinGuardar = true;
     else if (a === '--sin-hoja') r.sinHoja = true;
@@ -575,15 +588,68 @@ export function motivosEstetica(proyecto) {
 }
 
 /**
+ * Decodifica múltiples imágenes estáticas en lotes con un solo proceso ffmpeg por lote (ANCHO×ALTO RGB24),
+ * con respaldo individual automático si algún archivo del lote falla.
+ */
+function extraerFramesImagenesLote(rutas, tamanoLote = 24) {
+  if (!Array.isArray(rutas) || rutas.length === 0) return [];
+  if (rutas.length === 1) {
+    const [rgb] = extraerFrames(rutas[0]);
+    return [rgb || null];
+  }
+  const tam = ANCHO * ALTO * 3;
+  const salida = [];
+  for (let inicio = 0; inicio < rutas.length; inicio += tamanoLote) {
+    const lote = rutas.slice(inicio, inicio + tamanoLote);
+    if (lote.length === 1) {
+      const [rgb] = extraerFrames(lote[0]);
+      salida.push(rgb || null);
+      continue;
+    }
+    let decodificadoEnLote = false;
+    if (lote.every((ruta) => fs.existsSync(ruta))) {
+      const entradas = lote.flatMap((ruta) => ['-i', ruta]);
+      const ramas = lote
+        .map(
+          (_, i) =>
+            `[${i}:v]scale=${ANCHO}:${ALTO}:force_original_aspect_ratio=increase,crop=${ANCHO}:${ALTO},format=rgb24,setsar=1[v${i}]`
+        )
+        .join(';');
+      const union = `${lote.map((_, i) => `[v${i}]`).join('')}concat=n=${lote.length}:v=1:a=0`;
+      const r = spawnSync(
+        'ffmpeg',
+        ['-v', 'error', ...entradas, '-filter_complex', `${ramas};${union}`, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'],
+        { maxBuffer: 256 * 1024 * 1024 }
+      );
+      if (r.status === 0 && r.stdout && r.stdout.length === lote.length * tam) {
+        for (let i = 0; i < lote.length; i += 1) {
+          salida.push(r.stdout.subarray(i * tam, (i + 1) * tam));
+        }
+        decodificadoEnLote = true;
+      }
+    }
+    if (!decodificadoEnLote) {
+      for (const ruta of lote) {
+        const [rgb] = extraerFrames(ruta);
+        salida.push(rgb || null);
+      }
+    }
+  }
+  return salida;
+}
+
+/**
  * Puntúa imágenes sueltas (styleframes). Sin segundo anterior, `cambio_1s` se fija en la media del
  * modelo (aporte neutro): el puntaje juzga solo composición y color, nunca el movimiento.
  */
 export function puntuarImagenes(rutas) {
   const modelo = cargarModelo();
   if (!modelo) throw new Error('No existe reglas/modelo_estetico.json. Ejecuta: node scripts/medidor_estetico.mjs --calibrar');
+  if (!Array.isArray(rutas) || rutas.length === 0) return [];
   const kCambio = modelo.rasgos.indexOf('cambio_1s');
-  return rutas.map((ruta) => {
-    const [rgb] = extraerFrames(ruta);
+  const fotogramas = extraerFramesImagenesLote(rutas);
+  return rutas.map((ruta, idx) => {
+    const rgb = fotogramas[idx];
     if (!rgb) return { imagen: path.relative(RAIZ, ruta), puntaje: null, motivos: [] };
     const { rasgos } = rasgosFrame(rgb, null);
     rasgos.cambio_1s = modelo.media[kCambio];
@@ -591,6 +657,58 @@ export function puntuarImagenes(rutas) {
     const p = probabilidad({ w: modelo.pesos, b: modelo.sesgo }, z);
     return { imagen: path.relative(RAIZ, ruta), puntaje: +(100 * p).toFixed(1), motivos: motivosDe(modelo, z, rasgos).map((m) => m.explicacion) };
   });
+}
+
+/**
+ * Evaluación estética temprana sobre los styleframes de mitad de beat (`salida/<id>/_ver_beats_tmp/beat_*_50.png`)
+ * antes de renderizar el MP4 completo. Informa qué beats están sucios o pobres sin bloquear por `cambio_1s`.
+ */
+export function puntuarStyleframesProyecto({ proyecto, guardar = true } = {}) {
+  if (!proyecto) throw new Error('Indica --proyecto=<id>');
+  const modelo = cargarModelo();
+  if (!modelo) throw new Error('No existe reglas/modelo_estetico.json. Ejecuta: node scripts/medidor_estetico.mjs --calibrar');
+  const dirProyectoSalida = path.join(RAIZ, 'salida', proyecto);
+  const dirTmp = path.join(dirProyectoSalida, '_ver_beats_tmp');
+  if (!fs.existsSync(dirTmp)) {
+    throw new Error(`No existe ${path.relative(RAIZ, dirTmp)}. Ejecuta primero: npm run ver:beats -- --proyecto=${proyecto}`);
+  }
+  const archivos = fs
+    .readdirSync(dirTmp)
+    .filter((f) => /^beat_\d+_50\.png$/i.test(f))
+    .sort((a, b) => {
+      const na = Number(a.match(/^beat_(\d+)_50\.png$/i)?.[1] ?? 0);
+      const nb = Number(b.match(/^beat_(\d+)_50\.png$/i)?.[1] ?? 0);
+      return na - nb || a.localeCompare(b);
+    });
+  if (archivos.length === 0) {
+    throw new Error(`No hay capturas beat_*_50.png en ${path.relative(RAIZ, dirTmp)}. Ejecuta primero: npm run ver:beats -- --proyecto=${proyecto}`);
+  }
+  const rutas = archivos.map((f) => path.join(dirTmp, f));
+  const evaluados = puntuarImagenes(rutas);
+  const beats = archivos.map((archivo, idx) => ({
+    beat: archivo.replace(/_50\.png$/i, ''),
+    imagen: evaluados[idx].imagen,
+    puntaje: evaluados[idx].puntaje,
+    motivos: evaluados[idx].motivos,
+  }));
+  const conPuntaje = beats.filter((b) => b.puntaje != null);
+  const puntaje = conPuntaje.length
+    ? +(conPuntaje.reduce((acum, b) => acum + b.puntaje, 0) / conPuntaje.length).toFixed(1)
+    : 0;
+  const informe = {
+    version: 'auditoria_estetica_previa/1',
+    proyecto,
+    generado: new Date().toISOString(),
+    puntaje,
+    umbral: modelo.umbral,
+    aprobado: puntaje >= modelo.umbral,
+    beats,
+  };
+  if (guardar) {
+    fs.mkdirSync(dirProyectoSalida, { recursive: true });
+    fs.writeFileSync(path.join(dirProyectoSalida, 'auditoria_estetica_previa.json'), `${JSON.stringify(informe, null, 2)}\n`, 'utf8');
+  }
+  return informe;
 }
 
 // ---------------------------------------------------------------------------
@@ -604,11 +722,23 @@ function principal() {
 
   node scripts/medidor_estetico.mjs --calibrar
   node scripts/medidor_estetico.mjs --proyecto=<id> [--video=ruta.mp4] [--json] [--sin-guardar] [--sin-hoja]
+  node scripts/medidor_estetico.mjs --proyecto=<id> --styleframes [--json] [--sin-guardar]
   node scripts/medidor_estetico.mjs --imagenes=<carpeta|a.png,b.png> [--json]   (styleframes; no juzga movimiento)`);
     return;
   }
   if (a.calibrar) {
     calibrar();
+    return;
+  }
+  if (a.styleframes) {
+    if (!a.proyecto) throw new Error('Indica --proyecto=<id> junto con --styleframes.');
+    const inf = puntuarStyleframesProyecto({ proyecto: a.proyecto, guardar: !a.sinGuardar });
+    if (a.json) {
+      console.log(JSON.stringify(inf, null, 2));
+    } else {
+      console.log(`[estetica:styleframes] ${a.proyecto}: ${inf.puntaje}/100 (umbral ${inf.umbral}) → ${inf.aprobado ? 'APROBADO' : 'AVISO TEMPRANO'}`);
+      for (const b of inf.beats) console.log(`  ${b.beat}  ${String(b.puntaje ?? '—').padStart(5)}  ${b.motivos.join('; ')}`);
+    }
     return;
   }
   if (a.imagenes) {

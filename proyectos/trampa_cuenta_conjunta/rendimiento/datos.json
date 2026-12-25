@@ -1,0 +1,38 @@
+{
+  "version": "rendimiento_capturas/1",
+  "proyecto": "trampa_cuenta_conjunta",
+  "publicado": "2026-12-19",
+  "duracionSeg": 153,
+  "capturasLeidas": [
+    {
+      "archivo": "captura_2026-12-25_8b1dca504b7ab217.png",
+      "huella": "8b1dca504b7ab217"
+    },
+    {
+      "archivo": "captura_2026-12-25_aab83c29cdcf7922.png",
+      "huella": "aab83c29cdcf7922"
+    },
+    {
+      "archivo": "captura_2026-12-25_bcc4019978fd673e.png",
+      "huella": "bcc4019978fd673e"
+    },
+    {
+      "archivo": "captura_2026-12-25_ee4fd66195225a10.png",
+      "huella": "ee4fd66195225a10"
+    }
+  ],
+  "lecturas": [
+    {
+      "fecha": "2026-12-25",
+      "vistas": 4051,
+      "compartidos": 3,
+      "comentarios": 0,
+      "reacciones": 37,
+      "retencionPct": 23,
+      "ret3sPct": 66,
+      "ret20sPct": 39.9,
+      "segundosMedios": 35,
+      "mayorCaidaSeg": 8
+    }
+  ]
+}

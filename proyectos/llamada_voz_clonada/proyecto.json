@@ -1,0 +1,29 @@
+{
+  "id": "llamada_voz_clonada",
+  "titulo": "Tu hijo llora al teléfono, pero acaba de entrar por la puerta",
+  "descripcion": "Reel vertical: una madre recibe la llamada de su hijo pidiendo dinero mientras el hijo verdadero entra en casa.",
+  "perfil": "stupy_doo",
+  "modoCine": true,
+  "resolucion": { "ancho": 720, "alto": 1280 },
+  "fps": 30,
+  "estado": "en_guion",
+  "arquetipo": "emergencia_familiar",
+  "ideaCentral": "La voz de un familiar ya no prueba quién llama: cuelga, marca tú y acuerden antes una palabra clave.",
+  "operacionMental": [
+    "separar reconocer la voz de comprobar quién llama",
+    "colgar y verificar por una vía propia antes de pagar"
+  ],
+  "lecturaEnFrio": "Una madre oye a su hijo llorar por teléfono y pedir dinero, pero el hijo está en casa. Si confía en la voz y no lo comprueba, pierde sus ahorros.",
+  "lecturaEnFrioRevision": { "revisor": "Agente lector nuevo, sin contexto ni participación en el guion (modelo, no persona); aprobado con cinco cambios ya aplicados. Leyó el texto anterior a los cambios de los beats 08, 18 y 22, que aprobó después el dueño y que no pasaron por esta lectura", "metodo": "segundo_modelo", "aprobado": true, "fecha": "2026-12-24" },
+  "rubricaEngagement": {
+    "nivel": 2,
+    "disparadorComentarios": "Los papás que cuelgan y marcan al hijo frente a quién, en tu casa, ya buscaría la tarjeta sin preguntar (beat 08). No invita a revelar la palabra clave.",
+    "razonCompartir": "La palabra clave se elige entre todos: el video se manda a la familia para escogerla en la próxima comida.",
+    "revisor": "Agente VIDEOCODE (estación guion)",
+    "fecha": "2026-12-24"
+  },
+  "descripcionPublicacion": {
+    "promesa": "Qué hacer cuando la voz de tu hijo te pide dinero llorando, y qué hacer si ya lo mandaste.",
+    "avisoLegal": "Información general. La escena es una dramatización. Los teléfonos de denuncia y la posibilidad de recuperar el dinero dependen del país, del banco y del medio de pago; ante un peligro real, llama a emergencias."
+  }
+}

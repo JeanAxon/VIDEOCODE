@@ -1,0 +1,173 @@
+{
+ "referencia": null,
+ "piezas": [
+  {
+   "id": "estaturas_de_pie",
+   "acepta": [
+    "familia",
+    "cuatro personas",
+    "personas de pie",
+    "de pie en una sala"
+   ],
+   "beat": "beat_10",
+   "seg": 2.26
+  },
+  {
+   "id": "dedo_a_camara",
+   "acepta": [
+    "señal",
+    "apunta",
+    "dedo"
+   ],
+   "beat": "beat_01",
+   "seg": 0.1
+  },
+  {
+   "id": "dedo_sobre_hombro",
+   "acepta": [
+    "señal",
+    "apunta",
+    "dedo"
+   ],
+   "beat": "beat_01",
+   "seg": 1.22
+  },
+  {
+   "id": "mesa_congelada",
+   "acepta": [
+    "familia",
+    "mesa",
+    "comida",
+    "comedor"
+   ],
+   "beat": "beat_01",
+   "seg": 3.96
+  },
+  {
+   "id": "nietos_con_bigote",
+   "acepta": [
+    "bigote"
+   ],
+   "beat": "beat_01",
+   "seg": 2.18
+  },
+  {
+   "id": "suegra_enojo",
+   "acepta": [
+    "enoj",
+    "enfad",
+    "molest",
+    "indign",
+    "regañ"
+   ],
+   "beat": "beat_17",
+   "seg": 0.2
+  },
+  {
+   "id": "suegra_triunfo",
+   "acepta": [
+    "triunf",
+    "satisf",
+    "orgull",
+    "presum",
+    "pícar",
+    "confiad",
+    "engreíd",
+    "superior",
+    "burl"
+   ],
+   "beat": "beat_03",
+   "seg": 0.2
+  },
+  {
+   "id": "suegra_duda",
+   "acepta": [
+    "dud",
+    "descon",
+    "pensa",
+    "escép",
+    "incrédul"
+   ],
+   "beat": "beat_08",
+   "seg": 3.14
+  },
+  {
+   "id": "suegra_ternura",
+   "acepta": [
+    "tern",
+    "cariñ",
+    "dulce",
+    "afect",
+    "amable", "tierna"],
+   "beat": "beat_13",
+   "seg": 1.62
+  },
+  {
+   "id": "suegra_culpa",
+   "acepta": [
+    "culp",
+    "trist",
+    "arrepent",
+    "apen",
+    "avergonz"
+   ],
+   "beat": "beat_18",
+   "seg": 6.44
+  },
+  {
+   "id": "suegra_risa",
+   "acepta": [
+    "ríe",
+    "rie",
+    "risa",
+    "carcaj",
+    "riendo"
+   ],
+   "beat": "beat_20",
+   "seg": 1.62
+  },
+  {
+   "id": "mano_abierta",
+   "acepta": [
+    "mano"
+   ],
+   "beat": "beat_19",
+   "seg": 6.26
+  },
+  {
+   "id": "apreton",
+   "acepta": [
+    "manos",
+    "apretón",
+    "mano sobre", "apoyada sobre otra", "apoyada sobre la palma", "posada sobre otra"],
+   "beat": "beat_19",
+   "seg": 7.5
+  },
+  {
+   "id": "suegra_nina",
+   "acepta": [
+    "niña"
+   ],
+   "beat": "beat_17",
+   "seg": 1.86
+  },
+  {
+   "id": "munecos_a_escala",
+   "acepta": [
+    "papel",
+    "recort"
+   ],
+   "beat": "beat_06",
+   "seg": 0.2
+  },
+  {
+   "id": "hijo_se_desdobla",
+   "acepta": [
+    "papel",
+    "recort"
+   ],
+   "beat": "beat_06",
+   "seg": 5.08
+  }
+ ]
+}

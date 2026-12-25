@@ -1,0 +1,87 @@
+{
+  "version": "rasgos/1",
+  "proyecto": "papeleta_cpccs_2026",
+  "creadoEn": "2026-12-25T12:23:04.887Z",
+  "actualizadoEn": "2026-12-25T16:02:54.801Z",
+  "nota": "rasgos/prediccion/calidad se congelan una vez (usa --forzar para recalcular). lecturas[] acumula el rendimiento: ventana prematura = Día 0-1, no concluye; dia2 filtra; dia7 es estable. Las etiquetas son heurísticas del canal (APRENDIZAJES.md), no puertas de limites_duros.json.",
+  "publicacion": {
+    "idPublicacion": "29294925870201215",
+    "fecha": "11/29/2026 17:12",
+    "enlace": "https://www.facebook.com/reel/1848336119639557/",
+    "titulo": "Porque solo había una candidata en tu papeleta",
+    "duracionPublicadaSeg": 142,
+    "publicacionesEnRendimiento": 1
+  },
+  "rasgos": {
+    "duracionSeg": 142,
+    "fuenteDuracion": "duracion publicada (rendimiento.json)",
+    "beats": 24,
+    "palabras": 439,
+    "wpm": 185.5,
+    "sfx": 112,
+    "sfxPorMin": 47.3,
+    "hookTexto": "Si hoy abriste la papeleta naranja, viste una sola foto, pero no fue error de imprenta.",
+    "hookPalabras": 16,
+    "hookNumeros": 0,
+    "hookSegundaPersona": 0,
+    "hookPregunta": 0,
+    "arquetipo": null
+  },
+  "prediccion": {
+    "ideaCentral": null,
+    "rubricaEngagement": null
+  },
+  "calidad": {
+    "calificacionGlobal": null,
+    "qaCompleto": null,
+    "qaGuionAudio": null
+  },
+  "fuentes": {
+    "guion": true,
+    "audio_tiempos": false,
+    "proyecto_json": true,
+    "calificaciones": false,
+    "qa_resultados": false,
+    "qa_guion_audio": false
+  },
+  "lecturas": [
+    {
+      "leidoEn": "2026-12-25T12:23:04.887Z",
+      "datosGeneradosEn": "2026-12-24T15:36:27.817Z",
+      "diasAlGenerar": 24.9,
+      "ventana": "dia7",
+      "vistas": 14031,
+      "retencionPct": 25.8,
+      "segundosMedios": 36.632,
+      "compartidos": 35,
+      "comentarios": 25,
+      "guardados": 25,
+      "reacciones": 180,
+      "compartidosPor1k": 2.494,
+      "comentariosPor1k": 1.782,
+      "guardadosPor1k": 1.78,
+      "etiquetas": [
+        "sin_patron_claro"
+      ]
+    },
+    {
+      "leidoEn": "2026-12-25T16:02:54.801Z",
+      "datosGeneradosEn": "2026-12-25T15:58:04.297Z",
+      "diasAlGenerar": 25.9,
+      "ventana": "dia7",
+      "vistas": 14032,
+      "retencionPct": 25.8,
+      "segundosMedios": 36.632,
+      "compartidos": 35,
+      "comentarios": 25,
+      "guardados": 25,
+      "reacciones": 180,
+      "compartidosPor1k": 2.494,
+      "comentariosPor1k": 1.782,
+      "guardadosPor1k": 1.78,
+      "etiquetas": [
+        "sin_patron_claro"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "version": "rendimiento_capturas/1",
+  "proyecto": "cuenta_embargada",
+  "publicado": "2026-12-13",
+  "duracionSeg": 109,
+  "capturasLeidas": [
+    {
+      "archivo": "captura_2026-12-25_1b2c5a8b9d3e359e.png",
+      "huella": "1b2c5a8b9d3e359e"
+    },
+    {
+      "archivo": "captura_2026-12-25_504b70c465941004.png",
+      "huella": "504b70c465941004"
+    },
+    {
+      "archivo": "captura_2026-12-25_f2ed342b208fd2f1.png",
+      "huella": "f2ed342b208fd2f1"
+    },
+    {
+      "archivo": "captura_2026-12-25_f9b17ac79f99e821.png",
+      "huella": "f9b17ac79f99e821"
+    }
+  ],
+  "lecturas": [
+    {
+      "fecha": "2026-12-25",
+      "vistas": 795,
+      "compartidos": 0,
+      "comentarios": 0,
+      "reacciones": 2,
+      "retencionPct": 12,
+      "ret3sPct": 37,
+      "ret20sPct": 15,
+      "segundosMedios": 13,
+      "mayorCaidaSeg": 5
+    }
+  ]
+}

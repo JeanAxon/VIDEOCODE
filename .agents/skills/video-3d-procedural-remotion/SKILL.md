@@ -77,3 +77,5 @@ Flujo de trabajo profesional para producir videos 3D 100% procedurales en **form
    - **Remotion:** `npx remotion render <CompositionId> out/video.mp4 --codec=h264 --crf=18 --gl=angle`
    - **VIDEOCODE (sin audio):** `npm run render -- --proyecto=<id> --mudo --forzar`
    - **VIDEOCODE (con audio):** `npm run audio` + `npm run render -- --proyecto=<id>`.
+
+> **Rendimiento multi-worker y caché incremental en VIDEOCODE:** activa `preparacionPerezosa: true` en `proyecto.json` (o declara `perezoso: true` / `crear(ctx)` por beat en `motor/timeline.js`, y `solo2d: true` en beats puramente 2D) para que cada worker construya solo los beats asignados al arrancar. Mantén la utilería exclusiva de cada beat en módulos privados (`utileria/prop_bXX.js`) para que `scripts/render_video.mjs` conserve el caché incremental de los beats intactos al corregir uno.

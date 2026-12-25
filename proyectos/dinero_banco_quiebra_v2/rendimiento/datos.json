@@ -1,0 +1,37 @@
+{
+  "version": "rendimiento_capturas/1",
+  "proyecto": "dinero_banco_quiebra_v2",
+  "publicado": "2026-12-12",
+  "duracionSeg": 165,
+  "capturasLeidas": [
+    {
+      "archivo": "captura_2026-12-25_3ebb66ea12762ad4.png",
+      "huella": "3ebb66ea12762ad4"
+    },
+    {
+      "archivo": "captura_2026-12-25_796fc02d85527d59.png",
+      "huella": "796fc02d85527d59"
+    },
+    {
+      "archivo": "captura_2026-12-25_8703684967a74a31.png",
+      "huella": "8703684967a74a31"
+    },
+    {
+      "archivo": "captura_2026-12-25_f80701c9c77e7b56.png",
+      "huella": "f80701c9c77e7b56"
+    }
+  ],
+  "lecturas": [
+    {
+      "fecha": "2026-12-25",
+      "vistas": 845,
+      "compartidos": 1,
+      "comentarios": 0,
+      "reacciones": 3,
+      "retencionPct": 10,
+      "ret3sPct": 36.2,
+      "segundosMedios": 17,
+      "mayorCaidaSeg": 8
+    }
+  ]
+}

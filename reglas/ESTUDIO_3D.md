@@ -68,4 +68,4 @@ export const beat01 = componerEscena3D({
 ## 4. Proyectos de verificación
 
 - Demo funcional en WebGL: `proyectos/_pruebas/demo_estudio3d/` (`npm run preview -- --proyecto=_pruebas/demo_estudio3d`).
-- Auditoría 2D↔3D, paridad híbrida y 16 expresiones: `proyectos/_pruebas/auditoria_estudio3d/` (`npm run preview -- --proyecto=_pruebas/auditoria_estudio3d`).
+- Auditoría de paridad híbrida y 16 expresiones: `proyectos/_pruebas/auditoria_estudio3d/` (`npm run preview -- --proyecto=_pruebas/auditoria_estudio3d`).

@@ -1,0 +1,38 @@
+{
+  "version": "rendimiento_capturas/1",
+  "proyecto": "deudas_fallecido",
+  "publicado": "2026-12-03",
+  "duracionSeg": 170,
+  "capturasLeidas": [
+    {
+      "archivo": "captura_2026-12-25_139c4ac3c3e26c08.png",
+      "huella": "139c4ac3c3e26c08"
+    },
+    {
+      "archivo": "captura_2026-12-25_317cd1e84cd53dd3.png",
+      "huella": "317cd1e84cd53dd3"
+    },
+    {
+      "archivo": "captura_2026-12-25_92f311d6891fa600.png",
+      "huella": "92f311d6891fa600"
+    },
+    {
+      "archivo": "captura_2026-12-25_f387d783dad18d4b.png",
+      "huella": "f387d783dad18d4b"
+    }
+  ],
+  "lecturas": [
+    {
+      "fecha": "2026-12-25",
+      "vistas": 2353,
+      "compartidos": 1,
+      "comentarios": 0,
+      "reacciones": 21,
+      "retencionPct": 18,
+      "ret3sPct": 45.6,
+      "ret20sPct": 27.5,
+      "segundosMedios": 31,
+      "mayorCaidaSeg": 8
+    }
+  ]
+}

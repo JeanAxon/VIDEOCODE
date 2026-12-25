@@ -1,0 +1,23 @@
+{
+  "recomendada": "puerta",
+  "propuestas": [
+    {
+      "id": "puerta",
+      "nombre": "La puerta en 3D",
+      "estilo": "estudio_3d",
+      "combinacion": "3d_con_rotulos_2d",
+      "por_que": "De día, en la entrada de la casa: cerca de la cámara está la llamada y al fondo se abre la puerta. En un mismo cuadro se ve la foto del hijo en la pantalla y al hijo de verdad con el pan",
+      "costo": "alto: cada escena se programa, aunque la madre, el hijo y la entrada sirven para casi todo el video",
+      "riesgo": "manos con teléfono y caras de cerca: piden más vueltas de corrección"
+    },
+    {
+      "id": "copia",
+      "nombre": "La voz dibujada en 2D",
+      "estilo": "laboratorio_2d",
+      "combinacion": "laboratorio_con_personajes",
+      "por_que": "La voz sale del teléfono y dibuja a un hijo hecho de líneas, igual al que entra con el pan. La copia se puede ver: llora, pide silencio y se deshace cuando ella cuelga",
+      "costo": "medio: personajes con ficha, cada toma se arma con piezas hechas",
+      "riesgo": "los personajes 2D ya han fallado al capturarse en Colab y han suspendido el control de estética: puede haber que rehacer escenas antes de publicar"
+    }
+  ]
+}

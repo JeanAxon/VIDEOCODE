@@ -8,10 +8,14 @@
 import * as THREE from 'three';
 import {
   hashDet,
+  voronoi2D,
   crearTexturaPiel,
   crearBumpPiel,
+  crearTexturaOrificioSutura,
+  crearTexturaHaloSuave,
   crearTexturaDermis,
   crearTexturaGrasa,
+  crearBumpGrasa,
   crearTexturaHiloSucio,
   crearTexturaCostra,
   crearTexturaAcero,
@@ -63,64 +67,28 @@ function crearNudoTrenzado(matHilo, escala = 1, matSuciedad = null) {
   cabo2.castShadow = true;
   g.add(cabo1, cabo2);
 
-  // Micro-grumos orgánicos de suciedad/costra marrón-ocre pegados al nudo (como DeepLook)
-  if (matSuciedad) {
-    const geoGrumo = new THREE.DodecahedronGeometry(0.028 * escala, 0);
-    for (let i = 0; i < 9; i++) {
-      const a = (i / 9) * Math.PI * 2;
-      const m = new THREE.Mesh(geoGrumo, matSuciedad);
-      m.position.set(
-        Math.cos(a) * 0.068 * escala,
-        (hashDet(i * 7 + 1) - 0.3) * 0.06 * escala,
-        Math.sin(a) * 0.065 * escala
-      );
-      m.scale.set(
-        0.7 + hashDet(i * 11) * 0.85,
-        0.55 + hashDet(i * 13) * 0.7,
-        0.7 + hashDet(i * 17) * 0.85
-      );
-      m.rotation.set(hashDet(i * 3) * 3, hashDet(i * 5) * 3, 0);
-      g.add(m);
-    }
-  }
-
+  // Sin migajas poligonales sueltas: la suciedad orgánica va integrada en la textura PBR del hilo
   return g;
 }
 
 /**
- * Orificio hundido en la piel con centro oscuro sombreado y halo rosado suave
+ * Orificio hundido orgánico en la piel: hoyuelo sombreado al centro y rubor radial suave difuminado
  */
+let _texOrificioCache = null;
 function crearOrificioSutura(x, y, z, escala = 1) {
-  const g = new THREE.Group();
-  const halo = new THREE.Mesh(
-    new THREE.RingGeometry(0.048 * escala, 0.145 * escala, 20),
-    new THREE.MeshStandardMaterial({
-      color: 0xc95b58,
-      roughness: 0.7,
-      transparent: true,
-      opacity: 0.45,
-      side: THREE.DoubleSide,
-    })
-  );
-  halo.rotation.x = -Math.PI / 2;
-  halo.position.y = 0.004;
-
-  const borde = new THREE.Mesh(
-    new THREE.TorusGeometry(0.062 * escala, 0.022 * escala, 10, 20),
-    new THREE.MeshStandardMaterial({ color: 0x8e3533, roughness: 0.75 })
-  );
-  borde.rotation.x = Math.PI / 2;
-
-  const centro = new THREE.Mesh(
-    new THREE.CircleGeometry(0.052 * escala, 16),
-    new THREE.MeshBasicMaterial({ color: 0x2d0b0d })
-  );
-  centro.rotation.x = -Math.PI / 2;
-  centro.position.y = 0.002;
-
-  g.add(halo, borde, centro);
-  g.position.set(x, y, z);
-  return g;
+  if (!_texOrificioCache) _texOrificioCache = crearTexturaOrificioSutura();
+  const mat = new THREE.MeshBasicMaterial({
+    map: _texOrificioCache,
+    transparent: true,
+    opacity: 0.92,
+    depthWrite: false,
+    polygonOffset: true,
+    polygonOffsetFactor: -1,
+  });
+  const decal = new THREE.Mesh(new THREE.PlaneGeometry(0.36 * escala, 0.36 * escala), mat);
+  decal.rotation.x = -Math.PI / 2;
+  decal.position.set(x, y + 0.003, z);
+  return decal;
 }
 
 /**
@@ -308,11 +276,11 @@ export function construirLazoAislado() {
 }
 
 /**
- * 3) Bloque anatómico 3D profundo con:
- * - Epidermis con bumpMap de poros + capa basal
- * - Dermis fibrosa con capilares rojos
- * - 220 lóbulos de grasa amarilla 3D empaquetados (InstancedMesh) cubriendo toda la franja inferior
- * - Fila real de 5 puntos traseros en Z con nudos trenzados + micro-grumos de suciedad 3D
+ * 3) Bloque anatómico 3D orgánico estilo DeepLook:
+ * - Epidermis superior mate-satinada limpia con ligera depresión en la fisura y borde dermoepidérmico ondulado
+ * - Dermis rosada orgánica con estrías tisulares suaves y borde inferior ondulado
+ * - Hipodermis / grasa subcutánea como masa orgánica CONTINUA con relieve lobulado Voronoi (cero semillas sueltas)
+ * - Fila real de 5 puntos traseros en Z con nudos 3D volumétricos y hoyuelos con rubor radial
  */
 export function construirPielCorte() {
   const grupo = new THREE.Group();
@@ -321,156 +289,231 @@ export function construirPielCorte() {
   const zFrente = 1.2;
   const zCentro = zFrente - largoZ * 0.5;
 
-  // 1) Base de hipodermis (intersticio sombreado detrás de los lóbulos 3D)
-  const matGrasa = new THREE.MeshStandardMaterial({
-    map: crearTexturaGrasa(),
-    roughness: 0.6,
-    metalness: 0.02,
-  });
-  const grasa = new THREE.Mesh(new THREE.BoxGeometry(ancho, 1.38, largoZ), matGrasa);
-  grasa.position.set(0, -1.24, zCentro);
-  grasa.receiveShadow = true;
-  grupo.add(grasa);
+  // Curvas orgánicas suaves entre capas (sin zigzag rígido en la frontera dermis-grasa)
+  const yOndaGrasa = (x) =>
+    -0.58 + Math.sin(x * 1.15 + 0.4) * 0.095 + Math.sin(x * 2.7 - 0.8) * 0.042 + Math.cos(x * 0.55) * 0.04;
+  const yOndaEpi = (x) =>
+    0.53 + Math.sin(x * 3.1 + 0.6) * 0.016 + Math.sin(x * 6.8) * 0.007;
 
-  // 220 lóbulos de grasa amarilla 3D empaquetados en toda la cara frontal del corte (InstancedMesh)
-  const totalLobulos = 220;
-  const geoLobulo = new THREE.IcosahedronGeometry(0.135, 1);
+  // 1) HIPODERMIS / GRASA SUBCUTÁNEA: RACIMO COMPACTO 3D DE LÓBULOS ADIPOSOS GLOBOSOS REALES
+  // Fondo continuo de tejido conectivo rosado-crema justo detrás de los lóbulos (CERO huecos claros)
+  const grasaBase = new THREE.Mesh(
+    new THREE.BoxGeometry(ancho, 1.38, largoZ - 0.06),
+    new THREE.MeshStandardMaterial({ color: 0xc9967a, roughness: 0.72, metalness: 0.0 })
+  );
+  grasaBase.position.set(0, -1.26, zCentro - 0.03);
+  grasaBase.receiveShadow = true;
+  grupo.add(grasaBase);
+
+  // Racimo 3D de lóbulos adiposos esféricos/elipsoidales globosos empaquetados en panal compacto
+  const lobulosSpecs = [];
+  const pasoX = 0.215;
+  const pasoY = 0.168;
+  const filas = 10;
+  const cols = 38;
+  for (let f = 0; f < filas; f++) {
+    for (let c = 0; c < cols; c++) {
+      const idx = f * cols + c;
+      const offsetFila = (f % 2) * (pasoX * 0.5);
+      const gx = -ancho * 0.5 + 0.12 + c * pasoX + offsetFila + (hashDet(idx * 13 + 1) - 0.5) * 0.075;
+      if (gx < -ancho * 0.5 - 0.05 || gx > ancho * 0.5 + 0.05) continue;
+      const yLim = yOndaGrasa(gx);
+      const gy = yLim - 0.05 - f * pasoY + (hashDet(idx * 13 + 2) - 0.5) * 0.065;
+      if (gy < -1.96) continue;
+      lobulosSpecs.push({
+        x: gx,
+        y: gy,
+        z: zFrente - 0.015 + (hashDet(idx * 17 + 3) - 0.5) * 0.045,
+        sx: 0.88 + hashDet(idx * 19 + 4) * 0.42,
+        sy: 0.8 + hashDet(idx * 23 + 5) * 0.36,
+        sz: 0.46 + hashDet(idx * 29 + 6) * 0.2,
+        rx: (hashDet(idx * 3 + 1) - 0.5) * 0.6,
+        ry: (hashDet(idx * 5 + 2) - 0.5) * 0.6,
+        rz: hashDet(idx * 7 + 3) * Math.PI,
+        colorIdx: idx,
+      });
+    }
+  }
+
+  const geoLobulo = new THREE.SphereGeometry(0.158, 20, 16);
   const matLobulo = new THREE.MeshStandardMaterial({
     color: 0xffffff,
     roughness: 0.44,
-    metalness: 0.02,
+    metalness: 0.0,
   });
-  const instLobulos = new THREE.InstancedMesh(geoLobulo, matLobulo, totalLobulos);
+  const instLobulos = new THREE.InstancedMesh(geoLobulo, matLobulo, lobulosSpecs.length);
+  instLobulos.castShadow = true;
   instLobulos.receiveShadow = true;
   const dummy = new THREE.Object3D();
   const colorTemp = new THREE.Color();
-  const paletaGrasa = [0xf7e69e, 0xeed47a, 0xe3c260, 0xd8b14e, 0xf2df8d];
-  const cols = 22;
-  const filas = 10;
-  let idx = 0;
-  for (let f = 0; f < filas; f++) {
-    for (let c = 0; c < cols; c++) {
-      if (idx >= totalLobulos) break;
-      const gx = -3.55 + (c / (cols - 1)) * 7.1 + (hashDet(idx * 13 + 1) - 0.5) * 0.16;
-      const gy = -0.62 - (f / (filas - 1)) * 1.24 + (hashDet(idx * 13 + 2) - 0.5) * 0.08;
-      dummy.position.set(gx, gy, zFrente - 0.015 + (hashDet(idx * 17) - 0.5) * 0.03);
-      dummy.rotation.set(hashDet(idx * 3) * 3, hashDet(idx * 5) * 3, hashDet(idx * 7) * 3);
-      dummy.scale.set(
-        1.15 + hashDet(idx * 19) * 0.55,
-        0.72 + hashDet(idx * 23) * 0.38,
-        0.38 + hashDet(idx * 29) * 0.16
-      );
-      dummy.updateMatrix();
-      instLobulos.setMatrixAt(idx, dummy.matrix);
-      colorTemp.setHex(paletaGrasa[idx % paletaGrasa.length]);
-      instLobulos.setColorAt(idx, colorTemp);
-      idx += 1;
-    }
+  const paletaGrasa = [0xebd68c, 0xe4ca76, 0xdec066, 0xe9d282, 0xd9b95c];
+  for (let i = 0; i < lobulosSpecs.length; i++) {
+    const sp = lobulosSpecs[i];
+    dummy.position.set(sp.x, sp.y, sp.z);
+    dummy.rotation.set(sp.rx, sp.ry, sp.rz);
+    dummy.scale.set(sp.sx, sp.sy, sp.sz);
+    dummy.updateMatrix();
+    instLobulos.setMatrixAt(i, dummy.matrix);
+    colorTemp.setHex(paletaGrasa[sp.colorIdx % paletaGrasa.length]);
+    instLobulos.setColorAt(i, colorTemp);
   }
   instLobulos.instanceMatrix.needsUpdate = true;
   if (instLobulos.instanceColor) instLobulos.instanceColor.needsUpdate = true;
   grupo.add(instLobulos);
 
-  // 2) Dermis rosada fibrosa con capilares rojos
+  // 2) DERMIS ROSADA ORGÁNICA (borde inferior suave bajando ligeramente detrás de la fila superior de lóbulos -> 0 huecos)
+  const texDermis = crearTexturaDermis();
   const matDermis = new THREE.MeshStandardMaterial({
-    map: crearTexturaDermis(),
-    roughness: 0.44,
-    metalness: 0.03,
+    map: texDermis,
+    roughness: 0.56,
+    metalness: 0.0,
   });
-  const dermis = new THREE.Mesh(new THREE.BoxGeometry(ancho, 1.12, largoZ), matDermis);
-  dermis.position.set(0, 0.0, zCentro);
-  dermis.receiveShadow = true;
-  grupo.add(dermis);
 
-  // 3) Epidermis superior en 2 mitades separables con bumpMap de poros
-  const matPiel = new THREE.MeshStandardMaterial({
-    map: crearTexturaPiel(),
-    bumpMap: crearBumpPiel(),
-    bumpScale: 0.014,
-    roughness: 0.62,
-    metalness: 0.02,
+  const dermisBase = new THREE.Mesh(
+    new THREE.BoxGeometry(ancho, 1.06, largoZ - 0.14),
+    new THREE.MeshStandardMaterial({ color: 0xde8f8c, roughness: 0.62, metalness: 0.0 })
+  );
+  dermisBase.position.set(0, -0.02, zCentro - 0.07);
+  dermisBase.receiveShadow = true;
+  grupo.add(dermisBase);
+
+  const segDX = 140;
+  const segDY = 32;
+  const geoDermisFrente = new THREE.PlaneGeometry(ancho, 1.15, segDX, segDY);
+  const posD = geoDermisFrente.attributes.position;
+  const uvD = geoDermisFrente.attributes.uv;
+  for (let i = 0; i < posD.count; i++) {
+    const u = uvD.getX(i);
+    const v = uvD.getY(i);
+    const x = (u - 0.5) * ancho;
+    const yInf = yOndaGrasa(x) - 0.08;
+    const ySup = yOndaEpi(x);
+    const y = lerp(yInf, ySup, v);
+    const fadeInf = smoothstep(0.0, 0.14, v);
+    const relieve = (Math.sin(x * 2.1 + y * 5.2) * 0.011 + Math.cos(x * 4.3 - y * 3.1) * 0.005) * fadeInf;
+    const depHerida = -0.024 * Math.exp(-((x / 0.14) ** 2)) * smoothstep(0.65, 1.0, v);
+    posD.setXYZ(i, x, y, zFrente - 0.012 + relieve + depHerida);
+  }
+  geoDermisFrente.computeVertexNormals();
+  const dermisFrente = new THREE.Mesh(geoDermisFrente, matDermis);
+  dermisFrente.receiveShadow = true;
+  grupo.add(dermisFrente);
+
+  // 3) EPIDERMIS SUPERIOR MATE-SATINADA LIMPIA (sin vetas de madera) en 2 mitades separables
+  const matPiel = new THREE.MeshPhysicalMaterial({
+    color: 0xd09574,
+    roughness: 0.68,
+    metalness: 0.0,
+    sheen: 0.14,
+    sheenRoughness: 0.88,
+    sheenColor: new THREE.Color(0xf6c9ae),
   });
-  const geoEpi = new THREE.BoxGeometry(ancho * 0.5 - 0.02, 0.2, largoZ + 0.02);
-  const epiIzq = new THREE.Mesh(geoEpi, matPiel);
-  epiIzq.position.set(-ancho * 0.25 - 0.01, 0.64, zCentro);
-  epiIzq.receiveShadow = true;
-  grupo.add(epiIzq);
 
-  const epiDer = new THREE.Mesh(geoEpi, matPiel);
-  epiDer.position.set(ancho * 0.25 + 0.01, 0.64, zCentro);
-  epiDer.receiveShadow = true;
-  grupo.add(epiDer);
+  // Cada mitad de la epidermis tiene una ligera depresión redondeada hacia la fisura central (x = 0)
+  const construirMitadEpidermis = (lado) => {
+    const mitadAncho = ancho * 0.5;
+    const geo = new THREE.BoxGeometry(mitadAncho, 0.22, largoZ + 0.02, 28, 6, 16);
+    const pos = geo.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const lx = pos.getX(i);
+      const ly = pos.getY(i);
+      const lz = pos.getZ(i);
+      const xMundo = lx + lado * mitadAncho * 0.5;
+      // Distancia al borde de la incisión (xMundo = 0)
+      const distCentro = Math.abs(xMundo);
+      // Hundimiento suave en la cara superior justo en la línea de la herida (fisura natural)
+      const esArriba = ly > 0;
+      let ny = ly;
+      if (esArriba) {
+        const hund = 0.042 * Math.exp(-((distCentro / 0.11) ** 2));
+        ny -= hund;
+      } else {
+        // Borde inferior ondulado (unión dermoepidérmica)
+        ny += (yOndaEpi(xMundo) - 0.53);
+      }
+      pos.setXYZ(i, lx, ny, lz);
+    }
+    geo.computeVertexNormals();
+    const mesh = new THREE.Mesh(geo, matPiel);
+    mesh.position.set(lado * mitadAncho * 0.5, 0.64, zCentro);
+    mesh.receiveShadow = true;
+    mesh.castShadow = true;
+    return mesh;
+  };
 
-  // Línea de cicatriz fina y orgánica
+  const epiIzq = construirMitadEpidermis(-1);
+  const epiDer = construirMitadEpidermis(1);
+  grupo.add(epiIzq, epiDer);
+
+  // (Sin banda blanca artificial entre epidermis y dermis: el borde inferior ondulado de la epidermis empalma directo con la dermis)
+
+  // Línea de cicatriz muy fina y orgánica hundida en la fisura central (NO una barra roja gruesa)
   const matHerida = new THREE.MeshStandardMaterial({
-    color: 0xa84b47,
+    color: 0xa45e52,
     emissive: 0x000000,
     emissiveIntensity: 0,
-    roughness: 0.48,
+    roughness: 0.62,
   });
-  const cicatriz = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.215, largoZ + 0.04), matHerida);
-  cicatriz.position.set(0, 0.64, zCentro);
+  const ptsCic = [];
+  for (let i = 0; i <= 24; i++) {
+    const z = zFrente + 0.005 - (i / 24) * (largoZ + 0.01);
+    const xSinuoso = Math.sin(i * 1.15) * 0.014;
+    ptsCic.push(new THREE.Vector3(xSinuoso, 0.706, z));
+  }
+  const cicatriz = new THREE.Mesh(
+    new THREE.TubeGeometry(new THREE.CatmullRomCurve3(ptsCic), 40, 0.014, 6, false),
+    matHerida
+  );
   cicatriz.receiveShadow = true;
   grupo.add(cicatriz);
 
   const matFisura = new THREE.MeshStandardMaterial({
-    color: 0xe11d48,
+    color: 0xd94854,
     emissive: 0x9f1239,
-    emissiveIntensity: 0.45,
-    roughness: 0.35,
+    emissiveIntensity: 0.35,
+    roughness: 0.4,
   });
-  const fisura = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.22, largoZ * 0.6), matFisura);
-  fisura.position.set(0, 0.62, zFrente - largoZ * 0.3);
+  const fisura = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.2, largoZ * 0.6), matFisura);
+  fisura.position.set(0, 0.61, zFrente - largoZ * 0.3);
   fisura.visible = false;
   grupo.add(fisura);
 
-  // Orificios hundidos detallados para el punto delantero
-  grupo.add(crearOrificioSutura(-0.95, 0.744, zFrente - 0.04, 1.05));
-  grupo.add(crearOrificioSutura(0.95, 0.744, zFrente - 0.04, 1.05));
+  // Orificios hundidos con hoyuelo y rubor radial suave para el punto delantero
+  grupo.add(crearOrificioSutura(-0.74, 0.748, zFrente - 0.03, 0.95));
+  grupo.add(crearOrificioSutura(0.74, 0.748, zFrente - 0.03, 0.95));
 
-  // FILA DE 5 PUNTOS TRASEROS EN Z (hilo fino + nudo trenzado + grumos de suciedad 3D + sombras reales)
+  // FILA DE 5 PUNTOS TRASEROS EN Z (hilo azul trenzado + nudo 3D sin migajas sueltas)
   const grupoFilaTrasera = new THREE.Group();
   const matHiloTrasero = new THREE.MeshStandardMaterial({
-    map: crearTexturaHiloSucio(),
-    color: 0x3b82f6,
-    roughness: 0.5,
-    metalness: 0.06,
-  });
-  const matGrumoSucio = new THREE.MeshStandardMaterial({
-    color: 0x7c5321,
-    roughness: 0.9,
+    map: crearTexturaHiloSucio({ intensidadSuciedad: 0.55 }),
+    color: 0x3b72f0,
+    roughness: 0.44,
+    metalness: 0.05,
   });
   const zPuntosTraseros = [-0.25, -1.45, -2.65, -3.85, -5.05];
   for (let i = 0; i < zPuntosTraseros.length; i++) {
     const zP = zPuntosTraseros[i];
     const pG = new THREE.Group();
 
-    pG.add(crearOrificioSutura(-0.92, 0.742, zP, 0.92));
-    pG.add(crearOrificioSutura(0.92, 0.742, zP, 0.92));
+    pG.add(crearOrificioSutura(-0.74, 0.748, zP, 0.85));
+    pG.add(crearOrificioSutura(0.74, 0.748, zP, 0.85));
 
     const curva = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-0.92, 0.72, zP),
-      new THREE.Vector3(-0.54, 1.03, zP + 0.04),
-      new THREE.Vector3(0.0, 1.11, zP),
-      new THREE.Vector3(0.54, 1.02, zP - 0.03),
-      new THREE.Vector3(0.92, 0.72, zP),
+      new THREE.Vector3(-0.74, 0.67, zP),
+      new THREE.Vector3(-0.71, 0.77, zP + 0.01),
+      new THREE.Vector3(-0.36, 0.93, zP + 0.025),
+      new THREE.Vector3(0.04, 0.96, zP),
+      new THREE.Vector3(0.42, 0.91, zP - 0.02),
+      new THREE.Vector3(0.71, 0.76, zP),
+      new THREE.Vector3(0.74, 0.67, zP),
     ]);
-    const arco = new THREE.Mesh(new THREE.TubeGeometry(curva, 24, 0.043, 10, false), matHiloTrasero);
+    const arco = new THREE.Mesh(new THREE.TubeGeometry(curva, 26, 0.035, 10, false), matHiloTrasero);
     arco.castShadow = true;
     pG.add(arco);
 
-    // Micro-grumos de suciedad pegados a lo largo del arco trasero
-    for (let k = 0; k < 6; k++) {
-      const pt = curva.getPoint(0.22 + (k / 5) * 0.56);
-      const gr = new THREE.Mesh(new THREE.DodecahedronGeometry(0.026, 0), matGrumoSucio);
-      gr.position.set(pt.x, pt.y + 0.022, pt.z + (hashDet(i * 19 + k) - 0.5) * 0.03);
-      gr.scale.set(1.2, 0.75, 0.9);
-      pG.add(gr);
-    }
-
-    const nudo = crearNudoTrenzado(matHiloTrasero, 0.9, matGrumoSucio);
-    nudo.position.set(-0.56, 1.02, zP + 0.04);
-    nudo.rotation.set(0.15, (hashDet(i * 11) - 0.5) * 0.5, 0.12);
+    const nudo = crearNudoTrenzado(matHiloTrasero, 0.78);
+    nudo.position.set(-0.42, 0.92, zP + 0.025);
+    nudo.rotation.set(0.15, (hashDet(i * 11) - 0.5) * 0.45, 0.1);
     pG.add(nudo);
 
     grupoFilaTrasera.add(pG);
@@ -519,42 +562,38 @@ export function construirPielCorte() {
   grupoCostras.add(charcoSuero);
   grupo.add(grupoCostras);
 
-  // Halo inflamatorio subcutáneo
-  const matInflamacion = new THREE.MeshStandardMaterial({
-    color: 0xff3b30,
-    emissive: 0xe11d48,
-    emissiveIntensity: 0.95,
+  // Halo inflamatorio subcutáneo muy difuminado (gradiente radial suave, nunca óvalo sólido)
+  const matInflamacion = new THREE.MeshBasicMaterial({
+    map: crearTexturaHaloSuave(212, 48, 56),
     transparent: true,
     opacity: 0,
     depthWrite: false,
   });
-  const haloInflamacion = new THREE.Mesh(new THREE.SphereGeometry(0.76, 24, 18), matInflamacion);
-  haloInflamacion.scale.set(1.75, 0.68, 0.3);
-  haloInflamacion.position.set(0.0, -0.05, zFrente - 0.02);
+  const haloInflamacion = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.05), matInflamacion);
+  haloInflamacion.position.set(0.0, -0.08, zFrente + 0.025);
   grupo.add(haloInflamacion);
 
   // Destello de microdesgarro en borde izquierdo (Beat 04)
   const matDesgarro = new THREE.MeshBasicMaterial({
-    color: 0xff2d55,
+    map: crearTexturaHaloSuave(235, 45, 72),
     transparent: true,
     opacity: 0,
     depthWrite: false,
   });
-  const haloDesgarro = new THREE.Mesh(new THREE.SphereGeometry(0.35, 18, 14), matDesgarro);
-  haloDesgarro.scale.set(1.25, 0.65, 0.8);
-  haloDesgarro.position.set(-0.85, 0.76, zFrente - 0.05);
+  const haloDesgarro = new THREE.Mesh(new THREE.PlaneGeometry(0.85, 0.55), matDesgarro);
+  haloDesgarro.position.set(-0.85, 0.76, zFrente + 0.02);
   grupo.add(haloDesgarro);
 
   function resetear() {
     grupo.visible = true;
     grupoFilaTrasera.visible = true;
-    epiIzq.position.set(-ancho * 0.25 - 0.01, 0.64, zCentro);
-    epiDer.position.set(ancho * 0.25 + 0.01, 0.64, zCentro);
+    epiIzq.position.set(-ancho * 0.25, 0.64, zCentro);
+    epiDer.position.set(ancho * 0.25, 0.64, zCentro);
     matHerida.emissive.setHex(0x000000);
     matHerida.emissiveIntensity = 0;
     fisura.visible = false;
     matInflamacion.opacity = 0;
-    haloInflamacion.position.set(0.0, -0.05, zFrente - 0.02);
+    haloInflamacion.position.set(0.0, -0.08, zFrente + 0.025);
     matCostra.opacity = 0;
     matCostra.roughness = 0.9;
     matHumedad.opacity = 0;
@@ -566,12 +605,12 @@ export function construirPielCorte() {
   }
 
   function fijarSeparacion(apertura = 0, alerta = 0) {
-    epiIzq.position.x = -ancho * 0.25 - 0.01 - apertura * 0.14;
-    epiDer.position.x = ancho * 0.25 + 0.01 + apertura * 0.14;
+    epiIzq.position.x = -ancho * 0.25 - apertura * 0.14;
+    epiDer.position.x = ancho * 0.25 + apertura * 0.14;
     fisura.visible = apertura > 0.02;
     fisura.scale.x = 1 + apertura * 3.5;
     matHerida.emissive.setHex(0xef4444);
-    matHerida.emissiveIntensity = alerta * 0.85;
+    matHerida.emissiveIntensity = alerta * 0.7;
   }
 
   function actualizarCostras({ opacidad = 0, disolucion = 0, humedad = 0, tiron = 0, desgarro = 0 } = {}) {
@@ -606,22 +645,22 @@ export function construirPielCorte() {
  */
 export function construirLazoAzul() {
   const grupo = new THREE.Group();
-  const zHilo = 1.22;
+  const zHilo = 1.208;
 
+  // Bucle proporcionado y ceñido a la epidermis/dermis (sin cortes en el borde ni aro gigante)
   const curvaLazo = new THREE.CatmullRomCurve3(
     [
-      new THREE.Vector3(-0.95, 0.74, zHilo),
-      new THREE.Vector3(-0.58, 1.11, zHilo),
-      new THREE.Vector3(0.0, 1.21, zHilo),
-      new THREE.Vector3(0.58, 1.11, zHilo),
-      new THREE.Vector3(0.95, 0.74, zHilo),
-      new THREE.Vector3(0.78, -0.05, zHilo + 0.01),
-      new THREE.Vector3(0.0, -0.36, zHilo + 0.02),
-      new THREE.Vector3(-0.78, -0.05, zHilo + 0.01),
+      new THREE.Vector3(-0.74, 0.72, zHilo - 0.006),
+      new THREE.Vector3(-0.46, 0.91, zHilo - 0.006),
+      new THREE.Vector3(0.0, 0.96, zHilo - 0.006),
+      new THREE.Vector3(0.46, 0.91, zHilo - 0.006),
+      new THREE.Vector3(0.74, 0.72, zHilo - 0.006),
+      new THREE.Vector3(0.62, 0.02, zHilo + 0.008),
+      new THREE.Vector3(0.0, -0.26, zHilo + 0.014),
+      new THREE.Vector3(-0.62, 0.02, zHilo + 0.008),
     ],
     true,
-    'catmullrom',
-    0.5
+    'centripetal'
   );
 
   const puntosSup = [];
@@ -631,70 +670,56 @@ export function construirLazoAzul() {
     puntosInf.push(curvaLazo.getPoint(0.5 + (i / 36) * 0.5));
   }
 
-  // Túnel subcutáneo sombreado con leve brillo húmedo
+  // Túnel subcutáneo sutil y sombreado (nunca un borde rojo grueso)
   const matTunel = new THREE.MeshStandardMaterial({
-    color: 0x6f2124,
-    roughness: 0.28,
-    metalness: 0.06,
+    color: 0x9c4b4d,
+    roughness: 0.6,
+    metalness: 0.02,
   });
   const mallaTunel = new THREE.Mesh(
-    new THREE.TubeGeometry(new THREE.CatmullRomCurve3(puntosInf), 42, 0.088, 12, false),
+    new THREE.TubeGeometry(new THREE.CatmullRomCurve3(puntosInf), 42, 0.048, 12, false),
     matTunel
   );
-  mallaTunel.position.z = -0.05;
+  mallaTunel.position.z = -0.022;
   grupo.add(mallaTunel);
 
   const matHiloSucio = new THREE.MeshStandardMaterial({
-    map: crearTexturaHiloSucio(),
-    color: 0x3b82f6,
+    map: crearTexturaHiloSucio({ intensidadSuciedad: 0.55 }),
+    color: 0x3b72f0,
     emissive: 0x000000,
     emissiveIntensity: 0,
-    roughness: 0.5,
-    metalness: 0.06,
+    roughness: 0.44,
+    metalness: 0.05,
   });
-  const matGrumo = new THREE.MeshStandardMaterial({ color: 0x784e1d, roughness: 0.92 });
   const matHiloLimpio = new THREE.MeshStandardMaterial({
-    color: 0x38bdf8,
-    emissive: 0x0284c7,
-    emissiveIntensity: 0.52,
-    roughness: 0.2,
-    metalness: 0.14,
+    map: crearTexturaHiloSucio({ intensidadSuciedad: 0.0 }),
+    color: 0x2563eb,
+    emissive: 0x10318a,
+    emissiveIntensity: 0.16,
+    roughness: 0.28,
+    metalness: 0.08,
   });
 
-  // Grupo del arco superior (hilo fino + micro-grumos de suciedad adheridos)
+  // Arco superior proporcionado (sin migajas poligonales sueltas)
   const mallaSup = new THREE.Group();
   const tuboSup = new THREE.Mesh(
-    new THREE.TubeGeometry(new THREE.CatmullRomCurve3(puntosSup), 44, 0.044, 12, false),
+    new THREE.TubeGeometry(new THREE.CatmullRomCurve3(puntosSup), 44, 0.036, 12, false),
     matHiloSucio
   );
   tuboSup.castShadow = true;
   mallaSup.add(tuboSup);
 
-  const geoGrumo = new THREE.DodecahedronGeometry(0.025, 0);
-  for (let i = 0; i < 14; i++) {
-    const u = 0.08 + (i / 13) * 0.36;
-    const pt = curvaLazo.getPoint(u);
-    const gr = new THREE.Mesh(geoGrumo, matGrumo);
-    gr.position.set(
-      pt.x + (hashDet(i * 7) - 0.5) * 0.03,
-      pt.y + 0.024 + (hashDet(i * 11) - 0.5) * 0.02,
-      pt.z + (hashDet(i * 13) - 0.5) * 0.03
-    );
-    gr.scale.set(1.2, 0.72, 0.9);
-    mallaSup.add(gr);
-  }
-
   const mallaInf = new THREE.Mesh(
-    new THREE.TubeGeometry(new THREE.CatmullRomCurve3(puntosInf), 44, 0.042, 12, false),
+    new THREE.TubeGeometry(new THREE.CatmullRomCurve3(puntosInf), 44, 0.036, 12, false),
     matHiloLimpio
   );
 
   // Cuello de hilo azul eléctrico LIMPIO que emerge del orificio al levantar el nudo
   const cuelloLimpio = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.043, 0.043, 0.44, 14),
+    new THREE.CylinderGeometry(0.036, 0.036, 0.42, 14),
     matHiloLimpio
   );
-  cuelloLimpio.position.set(-0.92, 0.9, zHilo);
+  cuelloLimpio.position.set(-0.72, 0.88, zHilo - 0.01);
   cuelloLimpio.rotation.z = -0.2;
   cuelloLimpio.castShadow = true;
   cuelloLimpio.visible = false;
@@ -705,13 +730,30 @@ export function construirLazoAzul() {
     puntosAtrapado.push(curvaLazo.getPoint(0.54 + (i / 28) * 0.42));
   }
   const mallaAtrapado = new THREE.Mesh(
-    new THREE.TubeGeometry(new THREE.CatmullRomCurve3(puntosAtrapado), 32, 0.045, 12, false),
+    new THREE.TubeGeometry(new THREE.CatmullRomCurve3(puntosAtrapado), 32, 0.037, 12, false),
     matHiloLimpio
   );
   mallaAtrapado.visible = false;
 
-  // Nudo trenzado realista del punto delantero
-  const grupoNudo = crearNudoTrenzado(matHiloSucio, 0.98, matGrumo);
+  // Nudo trenzado realista del punto delantero + curva tangente continua hacia el orificio izquierdo (jamás en T)
+  const grupoNudo = crearNudoTrenzado(matHiloSucio, 0.82);
+  const curvaTramoNudo = new THREE.CatmullRomCurve3(
+    [
+      new THREE.Vector3(0.0, 0.0, 0.0),
+      new THREE.Vector3(-0.04, -0.22, -0.004),
+      new THREE.Vector3(-0.14, -0.48, -0.006),
+      new THREE.Vector3(-0.22, -0.76, -0.006),
+    ],
+    false,
+    'centripetal'
+  );
+  const tramoConectado = new THREE.Mesh(
+    new THREE.TubeGeometry(curvaTramoNudo, 16, 0.035, 10, false),
+    matHiloSucio
+  );
+  tramoConectado.castShadow = true;
+  tramoConectado.visible = false;
+  grupoNudo.add(tramoConectado);
   const posNudoBase = curvaLazo.getPoint(0.11);
   grupoNudo.position.copy(posNudoBase);
 
@@ -770,12 +812,13 @@ export function construirLazoAzul() {
     grupoNudo.visible = true;
     grupoNudo.position.copy(posNudoBase);
     grupoNudo.rotation.set(0, 0, 0);
-    matHiloSucio.color.setHex(0x3b82f6);
+    tramoConectado.visible = false;
+    matHiloSucio.color.setHex(0x3b72f0);
     matHiloSucio.emissive.setHex(0x000000);
     matHiloSucio.emissiveIntensity = 0;
-    matHiloLimpio.color.setHex(0x38bdf8);
-    matHiloLimpio.emissive.setHex(0x0284c7);
-    matHiloLimpio.emissiveIntensity = 0.52;
+    matHiloLimpio.color.setHex(0x2563eb);
+    matHiloLimpio.emissive.setHex(0x10318a);
+    matHiloLimpio.emissiveIntensity = 0.16;
     matAlerta1.opacity = 0;
     matAlerta2.opacity = 0;
     matAcierto.opacity = 0;
@@ -789,6 +832,7 @@ export function construirLazoAzul() {
     cuelloLimpio,
     mallaAtrapado,
     grupoNudo,
+    tramoConectado,
     posNudoBase,
     posCorteMal,
     posCorteIzq,
@@ -872,30 +916,30 @@ export function construirInstrumental() {
   const ranura = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.014, 0.118), matAceroOscuro);
   tijeraGrupo.add(hojaSup, hojaInf, pivote, ranura);
 
-  // 2) Pinza Adson detallada (brazos perfilados + estrías de agarre + dedos con guante de nitrilo morado)
+  // 2) Pinza Adson detallada: dos ramas finas que abrazan/muerden el nudo por fuera (sin atravesarlo)
   const pinzaGrupo = new THREE.Group();
   const crearBrazoPinza = (signo) => {
     const b = new THREE.Group();
     const forma = new THREE.Shape();
-    forma.moveTo(0, 0);
-    forma.lineTo(signo * 0.02, 0);
-    forma.lineTo(signo * 0.075, 1.65);
-    forma.lineTo(signo * 0.088, 2.35);
-    forma.lineTo(signo * 0.025, 2.35);
-    forma.lineTo(signo * 0.015, 1.5);
-    forma.lineTo(0, 0);
+    forma.moveTo(signo * 0.048, -0.02);
+    forma.lineTo(signo * 0.072, -0.02);
+    forma.lineTo(signo * 0.115, 1.55);
+    forma.lineTo(signo * 0.11, 2.35);
+    forma.lineTo(signo * 0.045, 2.35);
+    forma.lineTo(signo * 0.068, 1.48);
+    forma.lineTo(signo * 0.048, -0.02);
     const mesh = new THREE.Mesh(
-      new THREE.ExtrudeGeometry(forma, { depth: 0.095, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.008, bevelSegments: 2 }),
+      new THREE.ExtrudeGeometry(forma, { depth: 0.068, bevelEnabled: true, bevelThickness: 0.007, bevelSize: 0.007, bevelSegments: 2 }),
       matAcero
     );
-    mesh.position.z = -0.048;
+    mesh.position.z = -0.034;
     mesh.castShadow = true;
     b.add(mesh);
 
     // Estrías transversales de agarre en la zona donde presionan los dedos
     for (let k = 0; k < 7; k++) {
-      const estria = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.028, 0.116), matAceroOscuro);
-      estria.position.set(signo * 0.068, 1.15 + k * 0.065, 0);
+      const estria = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.028, 0.092), matAceroOscuro);
+      estria.position.set(signo * 0.105, 1.15 + k * 0.065, 0);
       b.add(estria);
     }
     return b;
@@ -1006,20 +1050,20 @@ export function construirBiologiaFX() {
 
   const bacterias = [];
   const matsBac = [
-    new THREE.MeshStandardMaterial({ color: 0x84cc16, emissive: 0x4d7c0f, emissiveIntensity: 0.85, roughness: 0.32 }),
-    new THREE.MeshStandardMaterial({ color: 0xa3e635, emissive: 0x65a30d, emissiveIntensity: 0.8, roughness: 0.28 }),
-    new THREE.MeshStandardMaterial({ color: 0xd9f99d, emissive: 0x65a30d, emissiveIntensity: 0.72, roughness: 0.35 }),
+    new THREE.MeshStandardMaterial({ color: 0x5c5328, emissive: 0x241f0c, emissiveIntensity: 0.06, roughness: 0.72 }),
+    new THREE.MeshStandardMaterial({ color: 0x6b582c, emissive: 0x2a210e, emissiveIntensity: 0.05, roughness: 0.78 }),
+    new THREE.MeshStandardMaterial({ color: 0x4d5924, emissive: 0x1d240b, emissiveIntensity: 0.06, roughness: 0.7 }),
   ];
-  const geoBacilo = new THREE.CapsuleGeometry(0.026, 0.068, 6, 10);
-  const geoCoco = new THREE.DodecahedronGeometry(0.032, 1);
+  const geoBacilo = new THREE.CapsuleGeometry(0.0085, 0.017, 5, 8);
+  const geoCoco = new THREE.DodecahedronGeometry(0.01, 1);
 
   for (let i = 0; i < 34; i++) {
     const uBase = 0.1 + (i / 33) * 0.38;
     const esBacilo = i % 3 !== 0;
     const m = new THREE.Mesh(esBacilo ? geoBacilo : geoCoco, matsBac[i % matsBac.length]);
     const ang = hashDet(i * 13 + 7) * Math.PI * 2;
-    const radio = 0.052 + hashDet(i * 13 + 9) * 0.055;
-    const escalaBase = 0.72 + hashDet(i * 19) * 0.55;
+    const radio = 0.036 + hashDet(i * 13 + 9) * 0.016;
+    const escalaBase = 0.72 + hashDet(i * 19) * 0.42;
     m.rotation.set(hashDet(i * 3) * 3, hashDet(i * 5) * 3, hashDet(i * 7) * 3);
     grupo.add(m);
     bacterias.push({ mesh: m, uBase, ang, radio, escalaBase });
@@ -1098,11 +1142,11 @@ export function construirBiologiaFX() {
       b.mesh.visible = visible;
       if (!visible) continue;
       const pt = curva.getPoint(uActual);
-      const vib = Math.sin(t * 7 + i) * 0.012;
+      const vib = Math.sin(t * 7 + i) * 0.005;
       b.mesh.position.set(
-        pt.x + Math.cos(b.ang) * b.radio * 0.55,
-        pt.y + Math.sin(b.ang) * b.radio * 0.55 + vib,
-        pt.z + 0.06
+        pt.x + Math.cos(b.ang) * b.radio * 0.75,
+        pt.y + Math.sin(b.ang) * b.radio * 0.75 + vib,
+        pt.z + 0.026
       );
       b.mesh.scale.setScalar(b.escalaBase * escala);
     }

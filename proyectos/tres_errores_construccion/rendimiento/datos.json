@@ -1,0 +1,37 @@
+{
+  "version": "rendimiento_capturas/1",
+  "proyecto": "tres_errores_construccion",
+  "publicado": "2026-12-13",
+  "duracionSeg": 104,
+  "capturasLeidas": [
+    {
+      "archivo": "captura_2026-12-25_a90004b58dc0abf3.png",
+      "huella": "a90004b58dc0abf3"
+    },
+    {
+      "archivo": "captura_2026-12-25_d00d9431a893f336.png",
+      "huella": "d00d9431a893f336"
+    },
+    {
+      "archivo": "captura_2026-12-25_d5e35334559657b7.png",
+      "huella": "d5e35334559657b7"
+    },
+    {
+      "archivo": "captura_2026-12-25_e57ada2d6b5f1eaa.png",
+      "huella": "e57ada2d6b5f1eaa"
+    }
+  ],
+  "lecturas": [
+    {
+      "fecha": "2026-12-25",
+      "vistas": 2915,
+      "compartidos": 2,
+      "comentarios": 0,
+      "reacciones": 38,
+      "retencionPct": 27,
+      "ret3sPct": 55.4,
+      "segundosMedios": 28,
+      "mayorCaidaSeg": 5
+    }
+  ]
+}

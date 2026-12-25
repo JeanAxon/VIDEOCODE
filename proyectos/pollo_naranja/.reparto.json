@@ -1,0 +1,139 @@
+{
+  "version": "reparto/1",
+  "agentes": {
+    "a48fca0be2aa2850e": {
+      "estaciones": [
+        "guion"
+      ]
+    },
+    "a073703a56c26ee29": {
+      "estaciones": [
+        "estilo"
+      ]
+    },
+    "a7ad0aa314f013ff5": {
+      "estaciones": [
+        "audio"
+      ]
+    },
+    "af2f8bd6792ae9515": {
+      "estaciones": [
+        "direccion"
+      ]
+    }
+  },
+  "archivos": {
+    "investigacion.md": {
+      "autor": "a48fca0be2aa2850e",
+      "limpio": true,
+      "fecha": "2026-12-25T20:32:06.532Z",
+      "huella": "a26c01ef14b2cca30debf47a"
+    },
+    "borrador_guion.md": {
+      "autor": "a48fca0be2aa2850e",
+      "limpio": true,
+      "fecha": "2026-12-25T20:32:45.309Z",
+      "huella": "c357981ea28270fb5423feda"
+    },
+    "guion.json": {
+      "autor": "a48fca0be2aa2850e",
+      "limpio": true,
+      "fecha": "2026-12-25T20:32:50.421Z",
+      "huella": "bfb0aa53bf9ddf93c97308da"
+    },
+    "estilo.json": {
+      "autor": "a073703a56c26ee29",
+      "limpio": true,
+      "fecha": "2026-12-25T20:35:26.285Z",
+      "huella": "9643723ff7f4b7778ebbecf9"
+    },
+    "storyboard.md": {
+      "autor": "af2f8bd6792ae9515",
+      "limpio": true,
+      "fecha": "2026-12-25T21:13:38.404Z",
+      "huella": "c902e6a23619763c45803a1f"
+    },
+    "direccion.md": {
+      "autor": "af2f8bd6792ae9515",
+      "limpio": true,
+      "fecha": "2026-12-25T21:13:48.026Z",
+      "huella": "a508797aef91851b056f7fb8"
+    }
+  },
+  "acciones": {
+    "estilo": {
+      "autor": "a073703a56c26ee29",
+      "limpio": true,
+      "fecha": "2026-12-25T20:49:21.953Z"
+    },
+    "audio": {
+      "autor": "a7ad0aa314f013ff5",
+      "limpio": true,
+      "fecha": "2026-12-25T20:37:58.863Z"
+    }
+  },
+  "permisos": [],
+  "pasos": {
+    "guion": {
+      "quien": "auto",
+      "via": "pregunta",
+      "fecha": "2026-12-25T20:28:33.297Z"
+    },
+    "imagenes": {
+      "quien": "auto",
+      "via": "pregunta",
+      "fecha": "2026-12-25T20:28:33.312Z"
+    },
+    "voz": {
+      "quien": "auto",
+      "via": "pregunta",
+      "fecha": "2026-12-25T20:34:37.950Z"
+    }
+  },
+  "revisiones": {
+    "guion": {
+      "quien": "manual",
+      "via": "pregunta",
+      "fecha": "2026-12-25T20:28:33.309Z"
+    },
+    "imagenes": {
+      "quien": "manual",
+      "via": "pregunta",
+      "fecha": "2026-12-25T20:28:33.324Z"
+    },
+    "voz": {
+      "quien": "manual",
+      "via": "pregunta",
+      "fecha": "2026-12-25T20:34:37.960Z"
+    }
+  },
+  "modo": {
+    "modo": "pesado",
+    "via": "pregunta",
+    "fecha": "2026-12-25T20:28:45.323Z"
+  },
+  "porAprobar": {
+    "que": "voz",
+    "huella": "e876cd20c83ca0ac63fe9e5f"
+  },
+  "aprobado": {
+    "guion": {
+      "huella": "14d82795208fe3815fb965f0",
+      "via": "chat",
+      "fecha": "2026-12-25T20:34:16.111Z"
+    },
+    "voz": {
+      "huella": "e876cd20c83ca0ac63fe9e5f",
+      "via": "chat",
+      "fecha": "2026-12-25T20:43:22.484Z"
+    }
+  },
+  "estilo": {
+    "propuesta": "comida3d",
+    "nombre": "3D procedural",
+    "estilo": "3d_procedural",
+    "combinacion": "3d_con_rotulos_2d",
+    "via": "pregunta",
+    "fecha": "2026-12-25T21:11:02.990Z"
+  }
+}

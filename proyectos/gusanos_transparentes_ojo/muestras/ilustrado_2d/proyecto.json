@@ -1,0 +1,13 @@
+{
+  "id": "gusanos_transparentes_ojo/muestras/ilustrado_2d",
+  "titulo": "Muestra: 2D con personaje",
+  "fps": 30,
+  "ancho": 720,
+  "alto": 1280,
+  "beats": [
+    {
+      "id": "beat_01",
+      "duracion": 9.68
+    }
+  ]
+}

@@ -6,13 +6,14 @@
 ## Reglas activas (leer solo esto)
 
 - Antes de invocar a cualquier agente corre `npm run pre:vuelo`: sintaxis, imports y JSON cuestan 0 tokens.
-- El video con más vistas fue «Qué pasa con tu dinero en el banco cuando falleces y cómo evitar que s» (`cuenta_congelada`): 97,690 vistas y 32.1 % de retención. Copia su gancho y estructura, no solo el tema.
-- Mejor retención: «En la pizza el tamaño si importa...» (`pizza_18_vs_12`) con 40.8 % (19.989 s vistos). La retención mide el video, las vistas miden el tema.
-- Cadencia: hubo hasta 4 publicaciones el mismo día (9 día(s) con lote). Límite operativo: 1 Reel/día; espacia las publicaciones para medir retención y comentarios sin canibalizarse.
+- El video con más vistas fue «Qué pasa con tu dinero en el banco cuando falleces y cómo evitar que s» (`cuenta_congelada`): 97,736 vistas y 32.1 % de retención. Copia su gancho y estructura, no solo el tema.
+- Mejor retención: «En la pizza el tamaño si importa...» (`pizza_18_vs_12`) con 40.7 % (19.966 s vistos). La retención mide el video, las vistas miden el tema.
+- Cadencia: hubo hasta 4 publicaciones el mismo día (11 día(s) con lote). Límite operativo: 1 Reel/día; espacia las publicaciones para medir retención y comentarios sin canibalizarse.
 - 3 proyecto(s) acumulan más de 2 rondas de corrección (el mayor: `trampa_cuenta_conjunta`, 9 rondas, 1,326,371 tokens). Define "hecho" y valida con QA antes de la primera ronda.
 - 100% del gasto registrado es estimado. Importa el uso real con `npm run tokens:runs` antes de optimizar.
-- QA: la regla `palabras_por_frase` (Palabras por frase) falla o alerta en 22 proyecto(s). Revisa `salida/<id>/qa_resultados.json` antes del render.
-- 8 proyecto(s) se rehicieron sin rondas de corrección (el mayor: `celular_robado_banco`, 344,119 tokens). Usa `npm run contexto` + `npm run render:rapido` en lugar de reescribir.
+- QA: la regla `palabras_por_frase` (Palabras por frase) falla o alerta en 24 proyecto(s). Revisa `salida/<id>/qa_resultados.json` antes del render.
+- 7 proyecto(s) se rehicieron sin rondas de corrección (el mayor: `celular_robado_banco`, 344,119 tokens). Usa `npm run contexto` + `npm run render:rapido` en lugar de reescribir.
+- Dirección: `ritmo_sin_novedad` (más de lo permitido sin nada nuevo en pantalla) falló en 3 proyectos. Resolverlo en validador: la partitura debe rechazar el hueco antes del render. Luego `npm run aprender:direccion -- --promover=ritmo_sin_novedad`.
 
 ## Datos reales acumulados
 
@@ -22,33 +23,37 @@
 | Tokens de agente | 0 |
 | Tokens perdidos en fallos/timeouts | 0 (0%) |
 | Tokens leídos de caché (no sumados) | 0 |
-| Gasto por proyecto (17 con registro) | 5,918,371 |
-| Medición exacta vs estimada | 0 exactos · 5,918,371 estimados |
-| Proyectos con informe QA | 22 |
+| Gasto por proyecto (19 con registro) | 7,458,894 |
+| Medición exacta vs estimada | 0 exactos · 7,458,894 estimados |
+| Proyectos con informe QA | 24 |
 
 **Reglas QA que más fallan:**
 
-- `palabras_por_frase` — Palabras por frase · calificada en 22 proyecto(s)
-- `conectores_giro` — Conectores de giro (%) · calificada en 22 proyecto(s)
-- `formula_modo_visual` — Fórmula: Modo visual (pastel/verde vs oscuro) · calificada en 22 proyecto(s)
-- `formula_curva_sfx_crescendo` — Fórmula: Curva de SFX decreciente · calificada en 22 proyecto(s)
-- `formula_cantidad_frases` — Fórmula: Cantidad de frases · calificada en 22 proyecto(s)
+- `palabras_por_frase` — Palabras por frase · calificada en 24 proyecto(s)
+- `conectores_giro` — Conectores de giro (%) · calificada en 24 proyecto(s)
+- `formula_modo_visual` — Fórmula: Modo visual (pastel/verde vs oscuro) · calificada en 24 proyecto(s)
+- `formula_curva_sfx_crescendo` — Fórmula: Curva de SFX decreciente · calificada en 24 proyecto(s)
+- `formula_cantidad_frases` — Fórmula: Cantidad de frases · calificada en 24 proyecto(s)
 
-**Rendimiento real (Facebook):** 38 video(s), retención media 18.3 % · 35 mapeado(s) a proyecto (3 sin mapa).
+**Rendimiento real (Facebook):** 44 video(s), retención media 19.6 % · 44 mapeado(s) a proyecto (0 sin mapa).
 
 | Video | Proyecto | Vistas | Retención |
 |---|---|---:|---:|
-| Qué pasa con tu dinero en el banco cuando fallec | `cuenta_congelada` | 97,690 | 32.1 % |
-| Porque solo había una candidata en tu papeleta | `papeleta_cpccs_2026` | 14,029 | 25.8 % |
-| Los bancos SÍ pueden devolverte una transferenci | `transferencia_equivocada_v2` | 12,293 | 22.8 % |
-| Analizamos quien podria ganar en las elecciones  | — | 9,196 | 14.9 % |
-| Que es el consejo de participación ciudadana? Y  | `cpccs_verdad_oculta_2026` | 9,132 | 26.4 % |
+| Qué pasa con tu dinero en el banco cuando fallec | `cuenta_congelada` | 97,736 | 32.1 % |
+| La policoria: Dos pupilas en un mismo ojo | `policoria_dos_pupilas` | 57,044 | 37.0 % |
+| El cajero se llevo tu dinero, pero puedes hacer  | `cajero_no_entrego_dinero_v2` | 46,159 | 28.5 % |
+| Porque solo había una candidata en tu papeleta | `papeleta_cpccs_2026` | 14,032 | 25.8 % |
+| Los bancos SÍ pueden devolverte una transferenci | `transferencia_equivocada_v2` | 12,456 | 22.9 % |
 
 > Emparejamiento video → proyecto por duración, título/gancho y fecha (excluye desgloses diarios y fotos).
 
 ## Bitácora automática (últimas sesiones)
 
 <!-- bitacora:inicio -->
+- 2026-12-25 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (24)<!-- firma:9f686475f3ed -->
+- 2026-12-25 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (24)<!-- firma:83fdab206fec -->
+- 2026-12-25 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (25)<!-- firma:3dca39e94505 -->
+- 2026-12-25 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (24)<!-- firma:500ce43e76e3 -->
 - 2026-12-24 · ⚠ FORZADO `mezcla:pro --publicar` en `cajero_billete_falso` saltó 1 compuerta(s): Estética 24.6/100 por debajo del umbral 43.1 (calibrado con referencias buenas vs videos propios). Peores beats: beat_11
 - 2026-12-24 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (22)<!-- firma:aeb4a4b99840 -->
 - 2026-12-23 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (20)<!-- firma:404ab0ed9219 -->
@@ -65,11 +70,6 @@
 - 2026-12-20 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (13)<!-- firma:fd0be51112e0 -->
 - 2026-12-20 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (13)<!-- firma:ffddbdd69969 -->
 - 2026-12-20 · ⚠ FORZADO `render:rapido` en `celular_cuando_falleces` saltó 3 compuerta(s): QA completo NO está en verde (estado_general="fallo", fallos=2, alertas=0). Corrige y vuelve a correr: npm run qa -- --p | QA completo: la regla crítica "saturacion_visual" está en fallo (Saturación visual (0–1) fuera de rango (0.1492; objetiv | QA completo: la regla crítica "contraste_visual" está en fallo (Contraste visual (0–1) fuera de rango (0.3173; objetivo 
-- 2026-12-20 · ⚠ FORZADO `mezcla:pro --publicar` en `celular_cuando_falleces` saltó 3 compuerta(s): QA completo NO está en verde (estado_general="fallo", fallos=2, alertas=0). Corrige y vuelve a correr: npm run qa -- --p | QA completo: la regla crítica "saturacion_visual" está en fallo (Saturación visual (0–1) fuera de rango (0.1492; objetiv | QA completo: la regla crítica "contraste_visual" está en fallo (Contraste visual (0–1) fuera de rango (0.3173; objetivo 
-- 2026-12-20 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (13)<!-- firma:b0aae9204563 -->
-- 2026-12-20 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (10)<!-- firma:4d335215d0d0 -->
-- 2026-12-20 · ⚠ FORZADO `render:rapido` en `celular_cuando_falleces` saltó 3 compuerta(s): QA completo NO está en verde (estado_general="fallo", fallos=2, alertas=0). Corrige y vuelve a correr: npm run qa -- --p | QA completo: la regla crítica "saturacion_visual" está en fallo (Saturación visual (0–1) fuera de rango (0.1492; objetiv | QA completo: la regla crítica "contraste_visual" está en fallo (Contraste visual (0–1) fuera de rango (0.3173; objetivo 
-- 2026-12-20 · ⚠ FORZADO `mezcla:pro --publicar` en `celular_cuando_falleces` saltó 3 compuerta(s): QA completo NO está en verde (estado_general="fallo", fallos=2, alertas=0). Corrige y vuelve a correr: npm run qa -- --p | QA completo: la regla crítica "saturacion_visual" está en fallo (Saturación visual (0–1) fuera de rango (0.1492; objetiv | QA completo: la regla crítica "contraste_visual" está en fallo (Contraste visual (0–1) fuera de rango (0.3173; objetivo 
 <!-- bitacora:fin -->
 
 <!-- manual:inicio -->

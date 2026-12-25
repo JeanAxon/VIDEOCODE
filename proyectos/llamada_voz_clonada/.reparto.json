@@ -1,0 +1,137 @@
+{
+  "version": "reparto/1",
+  "agentes": {
+    "aeaf4009bb70b8488": {
+      "estaciones": [
+        "guion"
+      ]
+    },
+    "a501341f6a5091417": {
+      "estaciones": [
+        "guion",
+        "audio",
+        "escenas"
+      ]
+    },
+    "a6d24c57b54453714": {
+      "estaciones": [
+        "estilo"
+      ]
+    },
+    "a0acd62ce8fe41610": {
+      "estaciones": [
+        "audio"
+      ]
+    },
+    "a5be8ebd1b244817c": {
+      "estaciones": [
+        "direccion"
+      ]
+    },
+    "a351e021d223f749a": {
+      "estaciones": [
+        "audio"
+      ]
+    },
+    "a20cd2e4e0df26966": {
+      "estaciones": [
+        "escenas"
+      ]
+    },
+    "aaa2269e68aec1f52": {
+      "estaciones": [
+        "guion",
+        "audio",
+        "escenas"
+      ]
+    },
+    "a9450e75c095811d0": {
+      "estaciones": [
+        "direccion",
+        "escenas"
+      ]
+    },
+    "ad9d47353be58af99": {
+      "estaciones": [
+        "publicacion"
+      ]
+    }
+  },
+  "archivos": {
+    "investigacion.md": {
+      "autor": "aeaf4009bb70b8488",
+      "limpio": true,
+      "fecha": "2026-12-25T02:35:33.633Z",
+      "huella": "029cedc88b6e1d740d1814fc"
+    },
+    "borrador_guion.md": {
+      "autor": "aeaf4009bb70b8488",
+      "limpio": true,
+      "fecha": "2026-12-25T03:56:35.564Z",
+      "huella": "6f0aa879d0d7d77718c3fa97"
+    },
+    "guion.json": {
+      "autor": "coordinador",
+      "limpio": false,
+      "fecha": "2026-12-25T16:21:21.878Z",
+      "huella": "64dcb526abf18dc59e033cee"
+    },
+    "estilo.json": {
+      "autor": "a6d24c57b54453714",
+      "limpio": true,
+      "fecha": "2026-12-25T02:40:13.984Z",
+      "huella": "11a977d7b1f6a872248f60b7"
+    },
+    "storyboard.md": {
+      "autor": "a5be8ebd1b244817c",
+      "limpio": true,
+      "fecha": "2026-12-25T13:38:59.714Z",
+      "huella": "6bf21c43986e6d3b812a8031"
+    },
+    "direccion.md": {
+      "autor": "a9450e75c095811d0",
+      "limpio": true,
+      "fecha": "2026-12-25T15:30:57.512Z",
+      "huella": "f9b6675ddba5d8c48d6e1ba1"
+    },
+    "publicacion.md": {
+      "autor": "ad9d47353be58af99",
+      "limpio": true,
+      "fecha": "2026-12-25T16:33:45.973Z",
+      "huella": "d820a24e66bfd78edaee13c4"
+    }
+  },
+  "acciones": {
+    "estilo": {
+      "autor": "a6d24c57b54453714",
+      "limpio": true,
+      "fecha": "2026-12-25T02:51:59.074Z"
+    },
+    "audio": {
+      "autor": "a351e021d223f749a",
+      "limpio": true,
+      "fecha": "2026-12-25T13:13:37.632Z"
+    },
+    "escenas": {
+      "autor": "a20cd2e4e0df26966",
+      "limpio": true,
+      "fecha": "2026-12-25T13:43:35.995Z"
+    }
+  },
+  "permisos": [
+    {
+      "estacion": "guion",
+      "motivo": "el agente de audio conectó los 60 efectos dentro de guion.json con un script, y el guardián no registró su autoría; después quedó anotado a mi nombre cuando leí el archivo. El texto hablado de los 22 beats sigue idéntico al que se grabó: solo cambiaron los efectos. Sin tu permiso no se puede renderizar. ¿Aceptas guion.json como está? Repetirlo gastaría más tokens para llegar al mismo resultado.",
+      "via": "pregunta",
+      "fecha": "2026-12-25T16:27:26.190Z"
+    }
+  ],
+  "estilo": {
+    "propuesta": "puerta",
+    "nombre": "La puerta en 3D",
+    "estilo": "estudio_3d",
+    "combinacion": "3d_con_rotulos_2d",
+    "via": "pregunta",
+    "fecha": "2026-12-25T03:12:00.998Z"
+  }
+}

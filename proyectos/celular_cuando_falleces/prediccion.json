@@ -1,0 +1,10 @@
+{
+  "version": "prediccion/1",
+  "proyecto": "celular_cuando_falleces",
+  "lote": 1,
+  "tipo": "formula",
+  "retencionPct": 25,
+  "causa": "gancho",
+  "cambio": "Repite la fórmula de cuenta_congelada: lo que queda bloqueado cuando alguien muere",
+  "registradaEn": "2026-12-25T16:27:38.003Z"
+}

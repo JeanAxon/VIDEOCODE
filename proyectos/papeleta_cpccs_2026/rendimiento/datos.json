@@ -1,0 +1,38 @@
+{
+  "version": "rendimiento_capturas/1",
+  "proyecto": "papeleta_cpccs_2026",
+  "publicado": "2026-11-29",
+  "duracionSeg": 142,
+  "capturasLeidas": [
+    {
+      "archivo": "captura_2026-12-25_51ccdc7b9c26f991.png",
+      "huella": "51ccdc7b9c26f991"
+    },
+    {
+      "archivo": "captura_2026-12-25_ae57c73095c91d3a.png",
+      "huella": "ae57c73095c91d3a"
+    },
+    {
+      "archivo": "captura_2026-12-25_cb1619d31a393bfd.png",
+      "huella": "cb1619d31a393bfd"
+    },
+    {
+      "archivo": "captura_2026-12-25_f973bd7f6b5e255c.png",
+      "huella": "f973bd7f6b5e255c"
+    }
+  ],
+  "lecturas": [
+    {
+      "fecha": "2026-12-25",
+      "vistas": 14031,
+      "compartidos": 35,
+      "comentarios": 25,
+      "reacciones": 165,
+      "retencionPct": 26,
+      "ret3sPct": 44.1,
+      "ret20sPct": 31.9,
+      "segundosMedios": 37,
+      "mayorCaidaSeg": 7
+    }
+  ]
+}

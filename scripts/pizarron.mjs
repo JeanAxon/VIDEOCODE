@@ -11,7 +11,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { RAIZ_REPO as RAIZ, leerJsonOpcional, resolverRutasProyecto } from './nucleo_proyectos.mjs';
+import { motivoPrediccion } from './lazo.mjs';
 import { aplicaReparto, leerRegistro, motivosEstilo, motivosReparto } from './guardian_reparto.mjs';
+import { esChat, esRapido } from './modo_rapido.mjs';
+import { PASOS, REVISIONES, esManual, esperaRevision, faltaPreguntar, faltaPreguntarRevision, huellaTexto, ordenRevisar, pasoDe, revisaDueno, textoPregunta, textoRevision } from './pasos.mjs';
 
 const MAX_DECISIONES = 3;
 const MAX_FALLOS = 8;
@@ -179,13 +182,19 @@ export function construirPizarron(id, { raiz = RAIZ } = {}) {
 
   // 1. Estados por estación
   const okGuion = Boolean(guion && idsGuion.length > 0);
-  const faltasEstilo = conReparto ? motivosEstilo(r.id, raiz) : [];
-  const okEstilo = conReparto ? Boolean(reparto?.estilo) && faltasEstilo.length === 0 : Boolean(reparto?.estilo || estiloJson || infoEscenas.hechos.length);
-  const okDireccionPrevia = tieneStoryboard && dirInfo.existe && dirInfo.enfoque && dirInfo.alternativas >= 3;
-  const okCriticaVisual = !dirInfo.existe || dirInfo.criticas >= 3;
+  // Con el estilo elegido y sin escenas todavía, no hay motor que comparar. Al cerrar, el guardián lo comprueba igual.
+  const faltasEstilo = reparto?.estilo && !infoEscenas.hechos.length ? [] : conReparto ? motivosEstilo(r.id, raiz) : [];
+  const manual = (p) => esManual(r.id, p, raiz);
+  const revisa = (p) => revisaDueno(r.id, p, raiz);
+  const okEstilo = manual('imagenes') || (conReparto ? Boolean(reparto?.estilo) && faltasEstilo.length === 0 : Boolean(reparto?.estilo || estiloJson || infoEscenas.hechos.length));
+  const rapido = esRapido(r.id, raiz);
+  const deChat = esChat(r.id, raiz);
+  const okDireccionPrevia = rapido || revisa('imagenes') ? tieneStoryboard : tieneStoryboard && dirInfo.existe && dirInfo.enfoque && dirInfo.alternativas >= 3;
+  const okCriticaVisual = rapido || revisa('imagenes') || !dirInfo.existe || dirInfo.criticas >= 3;
   const estadoQaAudio = qaAudio?.resumen?.estado_general;
-  const okAudio = Boolean(tiempos?.beats?.length) && (!qaAudio || estadoQaAudio === 'aprobado' || !qaAudio?.resumen?.reglas_fallo);
-  const escenasCompletas = totalBeats > 0 && infoEscenas.hechos.length >= totalBeats && infoEscenas.faltan.length === 0;
+  // La grabación del dueño vale mientras diga el texto actual.
+  const okAudio = Boolean(tiempos?.beats?.length) && (manual('voz') ? huellaTexto(tiempos) === huellaTexto(guion) : !qaAudio || estadoQaAudio === 'aprobado' || !qaAudio?.resumen?.reglas_fallo);
+  const escenasCompletas = manual('imagenes') ? cierre?.fase === 'terminado' : totalBeats > 0 && infoEscenas.hechos.length >= totalBeats && infoEscenas.faltan.length === 0;
   const okEscenas = escenasCompletas && ( !conReparto || !dirInfo.existe || okCriticaVisual );
   const okCierre = cierre?.fase === 'terminado' && cierre?.ok === true && tieneMp4;
   const okPublicacion = tienePublicacion;
@@ -209,7 +218,7 @@ export function construirPizarron(id, { raiz = RAIZ } = {}) {
       bloqueos.push(`[qa] \`${reg.id_regla}\`: ${reg.mensaje || 'fallo de QA'}`);
     }
   }
-  if (dirInfo.existe && escenasCompletas && dirInfo.criticas < 3 && !okCierre) {
+  if (!okCriticaVisual && dirInfo.existe && escenasCompletas && !okCierre) {
     bloqueos.push(`[direccion] Falta completar "## Crítica visual" en \`direccion.md\` (${dirInfo.criticas}/3 observaciones mirando fotogramas).`);
   }
   const faltasRep = conReparto && escenasCompletas && !okCierre ? motivosReparto(r.id, raiz).filter((x) => !x.startsWith('Rehazlo')) : [];
@@ -224,8 +233,8 @@ export function construirPizarron(id, { raiz = RAIZ } = {}) {
       estacion: 'guion',
       modelo: 'Opus / Pro (creativo)',
       skill: tieneInv ? 'vc-guion (+ voz-canal)' : 'vc-investigar → vc-guion (+ voz-canal)',
-      accion: tieneInv ? 'Redactar y compilar `guion.json` con `pre:vuelo` en verde' : 'Investigar fuentes verificadas (`investigacion.md`) y compilar `guion.json`',
-      leer: [pizarronRel, 'APRENDIZAJES.md', ...(tieneInv ? [`proyectos/${r.id}/investigacion.md`] : []), ...(existe(path.join(pDir, 'borrador_guion.md')) ? [`proyectos/${r.id}/borrador_guion.md`] : [])],
+      accion: motivoPrediccion(r.id, raiz) ? 'Leer `RENDIMIENTO.md` y registrar la predicción con `npm run lazo -- --predecir …`; después, investigar y escribir el guion' : tieneInv ? 'Redactar y compilar `guion.json` con `pre:vuelo` en verde' : 'Investigar fuentes verificadas (`investigacion.md`) y compilar `guion.json`',
+      leer: [pizarronRel, 'RENDIMIENTO.md', 'APRENDIZAJES.md', ...(tieneInv ? [`proyectos/${r.id}/investigacion.md`] : []), ...(existe(path.join(pDir, 'borrador_guion.md')) ? [`proyectos/${r.id}/borrador_guion.md`] : [])],
     };
   } else if (!okEstilo) {
     paso = {
@@ -362,10 +371,36 @@ export function construirPizarron(id, { raiz = RAIZ } = {}) {
       estacion: 'terminado (aprendizaje post-publicación)',
       modelo: 'Sonnet / Flash',
       skill: 'vc-aprender',
-      accion: 'Video cerrado y con paquete de publicación. Correr `vc-aprender` a Día 2 y Día 7 con el CSV de rendimiento',
-      leer: [pizarronRel, `proyectos/${r.id}/proyecto.json`],
+      accion: 'Video cerrado. El dueño deja sus capturas de Día 2 y Día 7 en `rendimiento/`; luego una sola pasada para todos los videos: `npm run rendimiento`',
+      leer: [pizarronRel, 'RENDIMIENTO.md'],
     };
   }
+
+  if (deChat && !(okCierre && okPublicacion)) {
+    const pendiente = existe(path.join(pDir, 'chat', '2_corregir.txt')) ? `pegar \`proyectos/${r.id}/chat/2_corregir.txt\` en la misma conversación y usar \`npm run chat:recibir -- --proyecto=${r.id}\`` : existe(path.join(pDir, 'chat', '3_leer_antes_de_aprobar.txt')) ? `leer \`proyectos/${r.id}/chat/3_leer_antes_de_aprobar.txt\` y usar \`npm run chat:producir -- --proyecto=${r.id}\`` : `pegar \`proyectos/${r.id}/chat/1_pegar.txt\` en un chat y usar \`npm run chat:recibir -- --proyecto=${r.id}\``;
+    paso = { estacion: 'dueño (pocos mensajes)', modelo: 'ninguno: no se lanzan agentes', skill: 'vc-chat', accion: `El dueño debe ${pendiente}`, leer: [pizarronRel] };
+  } else if (rapido && !okCierre) {
+    paso.skill = `vc-rapido (+ ${paso.estacion === 'escenas' ? visual.skill : paso.skill})`;
+    if (paso.estacion === 'guion') paso.accion += '. En la misma tanda, `storyboard.md` solo con piezas que ya existen';
+    if (paso.estacion === 'estilo') Object.assign(paso, { skill: 'vc-rapido', accion: 'Preguntar el estilo al dueño, sin muestras', leer: [pizarronRel] });
+    if (paso.estacion === 'escenas' && !escenasCompletas) paso.accion = 'Traer las piezas con `npm run piezas:reutilizar`, construir todas las escenas que faltan y capturar los fotogramas';
+    if (paso.estacion === 'direccion') paso.accion = 'Completar `storyboard.md` solo con piezas que ya existen (`npm run piezas:inventario`)';
+  }
+
+  // Quién hace el paso que toca: si falta preguntarlo, eso es lo primero; si es del dueño, no se lanza ningún agente.
+  const pasoActual = pasoDe(paso.estacion) || (/^coordinador \(cierre\)/.test(paso.estacion) ? 'imagenes' : null);
+  const porRevisar = ['guion', 'voz', 'publicacion'].find((p) => esperaRevision(r.id, p, raiz));
+  if (pasoActual && !deChat) {
+    if (porRevisar && !(porRevisar === 'publicacion' && !okCierre)) {
+      paso = { estacion: 'dueño (revisión)', modelo: 'ninguno: no se lanzan agentes', skill: 'ninguna', accion: `El dueño revisa «${porRevisar}» (${REVISIONES[porRevisar].manual}): \`${ordenRevisar(r.id, porRevisar)}\``, leer: [pizarronRel] };
+    } else if (faltaPreguntar(r.id, pasoActual, raiz) || faltaPreguntarRevision(r.id, pasoActual, raiz)) {
+      paso = { estacion: paso.estacion, modelo: 'ninguno: es una pregunta al dueño', skill: 'ninguna', accion: `Preguntar al dueño con \`AskUserQuestion\`, en una sola ventana, quién lo hace y quién lo revisa: ${[faltaPreguntar(r.id, pasoActual, raiz) && `«${textoPregunta(r.id, pasoActual)}» (Manual: ${PASOS[pasoActual].manual})`, `«${textoRevision(r.id, pasoActual)}» (Manual: ${REVISIONES[pasoActual].manual})`].filter(Boolean).join(' y ')}. Opciones exactas \`Manual\` y \`Automático\``, leer: [pizarronRel] };
+    } else if (manual(pasoActual)) {
+      paso = { estacion: paso.estacion, modelo: 'ninguno: no se lanzan agentes', skill: 'ninguna', accion: pasoActual === 'publicacion' && okPublicacion ? `Hacer las copias para cada red: \`npm run exportar:redes -- --proyecto=${r.id}\`` : `Lo hace el dueño: \`npm run manual -- --proyecto=${r.id} --paso=${pasoActual}\``, leer: [pizarronRel] };
+    }
+  }
+
+  if (/^coordinador \(cierre\)/.test(paso.estacion) && revisa('imagenes')) paso.accion = `Lanzar \`npm run cerrar -- --proyecto=${r.id}\` en segundo plano: sin controles de calidad, el dueño aprueba los fotogramas y el video en su pantalla`;
 
   const estadoGlobal = okCierre && okPublicacion
     ? 'TERMINADO'
@@ -399,6 +434,8 @@ export function construirPizarron(id, { raiz = RAIZ } = {}) {
     '> **Estado vivo automático (0 tokens).** Punto único de entrada para retomar el proyecto con cualquier modelo. No edites este archivo a mano (`npm run pizarron -- --proyecto=' + r.id + '`).',
     '',
     `- **Título:** ${titulo}`,
+    ...(reparto?.modo ? [`- **Modo:** ${deChat ? 'pocos mensajes (sin agentes)' : rapido ? 'rápido (solo piezas que ya existen)' : 'pesado'}`] : []),
+    ...(reparto?.pasos ? [`- **Quién hace y quién revisa:** ${Object.keys(PASOS).filter((p) => reparto.pasos[p]).map((p) => `${p}: lo hace ${manual(p) ? 'el dueño' : 'un agente'}, lo revisa ${revisa(p) ? 'el dueño' : 'un control automático'}`).join(' · ')}`] : []),
     `- **Estado:** **${estadoGlobal}** · ${totalBeats} beats${duracionSeg ? ` (${duracionSeg.toFixed(1)} s)` : ''} · **Estilo:** ${visual.nombre} · **Skill visual:** \`${visual.skill}\`${lineaGasto}`,
     '',
     '## Estaciones',
@@ -431,6 +468,8 @@ export function construirPizarron(id, { raiz = RAIZ } = {}) {
     accion: paso.accion,
     leerSolo: paso.leer,
     bloqueos,
+    // Para la interfaz web: las mismas filas de la tabla, sin tener que leer el Markdown.
+    estaciones: filasEstaciones.map(([nombre, marcaEstacion, detalle]) => ({ nombre, estado: { '✅': 'hecho', '⏳': 'curso' }[marcaEstacion] || 'pendiente', detalle })),
     markdown: lineas.join('\n'),
   };
 }

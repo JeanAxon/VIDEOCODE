@@ -1,0 +1,82 @@
+{
+  "id": "tres_cocos",
+  "titulo": "Tres cocos y tres recetas: aceite, leche y galletas",
+  "descripcion": "Reel vertical (720x1280, 30 fps) de 11 beats, versión corta. Una sola tanda de tres cocos: leche, aceite y galletas hechas con lo que queda en el colador.",
+  "capturaSegura": true,
+  "perfil": "stupy_doo",
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "estado": "en_guion",
+  "ideaCentral": "De tres cocos maduros salen aceite, leche y galletas porque lo que queda en el colador también se usa.",
+  "operacionMental": [
+    "Seguir los dos caminos que se separan en el colador: el líquido da aceite y leche, y la pulpa da galletas."
+  ],
+  "lecturaEnFrio": "Con cocos maduros se hacen en casa aceite, leche y galletas. El error es tirar la pulpa después de colar: quien la tira pierde una bandeja de galletas.",
+  "lecturaEnFrioRevision": {
+    "revisor": "Jean (usuario)",
+    "metodo": "humano",
+    "aprobado": true,
+    "fecha": "2026-12-25"
+  },
+  "rubricaEngagement": {
+    "nivel": 2,
+    "disparadorComentarios": "Beat 05: la pulpa que mucha gente tira se vuelve galletas esa misma noche, un hábito de cocina que cada quien compara con el suyo. El cierre pregunta el país y cómo preparan el coco en casa.",
+    "razonCompartir": "Pasarle la receta a quien en la familia prepara coco y tira la pulpa.",
+    "revisor": "Claude (autor del guion; rúbrica no puntuada por el dueño)",
+    "fecha": "2026-12-25"
+  },
+  "descripcionPublicacion": {
+    "promesa": "Cómo sacar aceite, leche y galletas de tres cocos maduros; la receta completa con cantidades va en la descripción.",
+    "avisoLegal": "Receta casera orientativa: las cantidades y los tiempos cambian según el coco y el horno. Contiene huevo, mantequilla y coco."
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titulo": "ACEITE, LECHE Y GALLETAS"
+    },
+    {
+      "id": "beat_02",
+      "titulo": "TRES COCOS MADUROS"
+    },
+    {
+      "id": "beat_03",
+      "titulo": "CINCO MINUTOS AL VAPOR"
+    },
+    {
+      "id": "beat_04",
+      "titulo": "LICÚA Y CUELA"
+    },
+    {
+      "id": "beat_05",
+      "titulo": "AHORA TIENES DOS COSAS"
+    },
+    {
+      "id": "beat_06",
+      "titulo": "LA MASA DE LAS GALLETAS"
+    },
+    {
+      "id": "beat_07",
+      "titulo": "HASTA QUE DOREN LOS BORDES"
+    },
+    {
+      "id": "beat_08",
+      "titulo": "LA CREMA SUBIÓ SOLA"
+    },
+    {
+      "id": "beat_09",
+      "titulo": "SUELTA EL ACEITE"
+    },
+    {
+      "id": "beat_10",
+      "titulo": "ABAJO ESTABA LA LECHE"
+    },
+    {
+      "id": "beat_11",
+      "titulo": "TRES COCOS Y TRES RECETAS"
+    }
+  ],
+  "arquetipo": "error_comun"
+}

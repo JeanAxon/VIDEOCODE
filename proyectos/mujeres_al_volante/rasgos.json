@@ -1,0 +1,75 @@
+{
+  "version": "rasgos/1",
+  "proyecto": "mujeres_al_volante",
+  "creadoEn": "2026-12-25T16:02:54.800Z",
+  "actualizadoEn": "2026-12-25T16:02:54.800Z",
+  "nota": "rasgos/prediccion/calidad se congelan una vez (usa --forzar para recalcular). lecturas[] acumula el rendimiento: ventana prematura = Día 0-1, no concluye; dia2 filtra; dia7 es estable. Las etiquetas son heurísticas del canal (APRENDIZAJES.md), no puertas de limites_duros.json.",
+  "publicacion": {
+    "idPublicacion": "29590941733932959",
+    "fecha": "12/25/2026 05:09",
+    "enlace": "https://www.facebook.com/reel/1737433734592407/",
+    "titulo": "Las mujeres manejan peor o no..",
+    "duracionPublicadaSeg": 115,
+    "publicacionesEnRendimiento": 1
+  },
+  "rasgos": {
+    "duracionSeg": 114.7,
+    "fuenteDuracion": "audio_tiempos.json",
+    "beats": 16,
+    "palabras": 348,
+    "wpm": 182,
+    "sfx": 48,
+    "sfxPorMin": 25.1,
+    "hookTexto": "Hasta con dos cervezas manejo mejor que tú. Se lo dijo a su novia con las llaves en la mano.",
+    "hookPalabras": 20,
+    "hookNumeros": 0,
+    "hookSegundaPersona": 0,
+    "hookPregunta": 0,
+    "arquetipo": "dos_personas"
+  },
+  "prediccion": {
+    "ideaCentral": "No importa si es hombre o mujer: quien tomó no maneja y quien maneja no toca el teléfono.",
+    "rubricaEngagement": {
+      "nivel": 2,
+      "disparadorComentarios": "Quién presta el carro sin quejarse (beat 06), el golpe del celular contra ella (beat 12) y si quien tomó puede opinar (beat 14).",
+      "razonCompartir": "Que la pareja decida hoy quién no toma en la próxima fiesta.",
+      "revisor": "Agente VIDEOCODE (estación guion)",
+      "fecha": "2026-12-23"
+    }
+  },
+  "calidad": {
+    "calificacionGlobal": 86.5,
+    "qaCompleto": "aprobado",
+    "qaGuionAudio": "aprobado"
+  },
+  "fuentes": {
+    "guion": true,
+    "audio_tiempos": true,
+    "proyecto_json": true,
+    "calificaciones": true,
+    "qa_resultados": true,
+    "qa_guion_audio": true
+  },
+  "lecturas": [
+    {
+      "leidoEn": "2026-12-25T16:02:54.800Z",
+      "datosGeneradosEn": "2026-12-25T15:58:04.297Z",
+      "diasAlGenerar": 0.5,
+      "ventana": "prematura",
+      "vistas": 836,
+      "retencionPct": 15.5,
+      "segundosMedios": 17.816,
+      "compartidos": 0,
+      "comentarios": 0,
+      "guardados": 2,
+      "reacciones": 6,
+      "compartidosPor1k": 0,
+      "comentariosPor1k": 0,
+      "guardadosPor1k": 2.39,
+      "etiquetas": [
+        "sospecha_gancho(ret<21%)",
+        "cierre_se_guarda_no_se_comparte"
+      ]
+    }
+  ]
+}

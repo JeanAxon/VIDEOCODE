@@ -1,0 +1,37 @@
+{
+  "version": "rendimiento_capturas/1",
+  "proyecto": "ryzen_3300x_error_ingenieria",
+  "publicado": "2026-12-02",
+  "duracionSeg": 147,
+  "capturasLeidas": [
+    {
+      "archivo": "captura_2026-12-25_8918a3cafd11a148.png",
+      "huella": "8918a3cafd11a148"
+    },
+    {
+      "archivo": "captura_2026-12-25_a82e520fb1c40382.png",
+      "huella": "a82e520fb1c40382"
+    },
+    {
+      "archivo": "captura_2026-12-25_afc5ca67c907c339.png",
+      "huella": "afc5ca67c907c339"
+    },
+    {
+      "archivo": "captura_2026-12-25_dc86a9b0f02ee99b.png",
+      "huella": "dc86a9b0f02ee99b"
+    }
+  ],
+  "lecturas": [
+    {
+      "fecha": "2026-12-25",
+      "vistas": 2469,
+      "compartidos": 2,
+      "comentarios": 4,
+      "reacciones": 51,
+      "retencionPct": 21,
+      "ret3sPct": 52.2,
+      "segundosMedios": 31,
+      "mayorCaidaSeg": 7
+    }
+  ]
+}

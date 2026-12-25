@@ -2,15 +2,15 @@
 //
 //   npm run estilo:preparar -- --proyecto=<id>   crea proyectos/<id>/muestras/<propuesta>/ desde estilo.json
 //   npm run estilo:muestras -- --proyecto=<id>   dibuja las muestras en salida/<id>/muestras/comparacion.png
-//   npm run estilo:elegir   -- --proyecto=<id> --propuesta=<id>   (solo el dueño, en su terminal)
+//   npm run estilo:elegir   -- --proyecto=<id>   → abre una ventana donde elige el dueño (en cualquier programa)
 //
 // No necesita voz: los tiempos de cada palabra se estiman por su largo. La elección en Claude Code
 // la anota scripts/guardian_reparto.mjs cuando el dueño responde la pregunta «Estilo · <id>: ...».
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import readline from 'node:readline/promises';
 import { fileURLToPath } from 'node:url';
+import { abrirNavegador, esEscena3D } from './equipo_local.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const LETRAS_POR_SEG = 16; // medido en la voz del canal
@@ -172,7 +172,6 @@ import * as THREE from 'three';
 ${CABECERA}import { crearEntornoCieloIBL } from '@proyectos/_pruebas/demo_skill_3d_procedural/utileria/texturasPBR.js';
 import { crearCalleProcedural, crearAutoProcedural } from '@proyectos/_pruebas/demo_skill_3d_procedural/utileria/entornoYObjetos.js';
 import manifiesto from './proyecto.json';
-import { abrirNavegador, esEscena3D } from './equipo_local.mjs';
 import anclas from './anclas.json'; // anclas[id].palabras: { txt, t0, t1 }
 
 const contenedor = document.getElementById('app');
@@ -314,18 +313,17 @@ async function principal() {
     return dibujar(op.proyecto);
   }
   if (accion !== 'elegir') throw new Error('Acciones: preparar, dibujar, elegir.');
-  if (!process.stdin.isTTY || !process.stdout.isTTY) throw new Error('Solo el dueño, en una terminal interactiva.');
   const faltas = motivosMuestras(op.proyecto);
   if (faltas.length) throw new Error(faltas.join('\n  '));
-  const p = leerPropuestas(op.proyecto).propuestas.find((x) => x.id === op.propuesta);
-  if (!p) throw new Error('Indica --propuesta=<id> con una de estilo.json.');
-  const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
-  const r = await rl.question(`Elegir «${p.nombre}» para ${op.proyecto}. Escribe el id del proyecto para confirmar: `);
-  rl.close();
-  if (r.trim() !== op.proyecto) throw new Error('No coincide; no se guardó la elección.');
+  const { propuestas } = leerPropuestas(op.proyecto);
+  const { elegir } = await import('./permiso_dueno.mjs');
+  const hoja = path.join(RAIZ, 'salida', op.proyecto, 'muestras', 'comparacion.png');
+  const dicho = elegir({ titulo: 'elegir estilo', texto: `¿Qué estilo prefieres para «${op.proyecto}»? La comparación se abre en otra ventana.`, opciones: propuestas.map((x) => x.nombre), imagen: fs.existsSync(hoja) ? hoja : null });
+  const p = propuestas.find((x) => x.nombre === dicho);
+  if (!p) throw new Error('El dueño no eligió ninguna muestra. Pregúntale en el chat qué cambiaría y haz muestras nuevas.');
   const { anotarEstilo } = await import('./guardian_reparto.mjs');
-  anotarEstilo(op.proyecto, p, 'terminal');
-  console.log('[estilo] Elección anotada.');
+  anotarEstilo(op.proyecto, p, 'ventana');
+  console.log(`[estilo] El dueño eligió «${p.nombre}».`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

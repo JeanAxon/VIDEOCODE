@@ -1,0 +1,111 @@
+{
+  "necesidades": [],
+  "ambientes": [],
+  "nota": "`efectos` es copia de `beats[].sfx` de guion.json, que es lo que lee la mezcla. Solo sonidos propios o CC0/dominio publico.",
+  "efectos": {
+    "beat_01": [
+      { "nombre": "telefono_vibra", "enSeg": 0.10, "volumenDb": -7 },
+      { "nombre": "puerta_entrada_abrir", "enSeg": 3.36, "volumenDb": -4 },
+      { "nombre": "pasos_entrar", "enSeg": 3.75, "volumenDb": -12 }
+    ],
+    "beat_02": [
+      { "nombre": "telefono_vibra", "enSeg": 1.80, "volumenDb": -13 },
+      { "nombre": "corazon_latir", "enSeg": 5.20, "volumenDb": -9 }
+    ],
+    "beat_03": [
+      { "nombre": "banco_cc0/whoosh_aire_02", "enSeg": 0.20, "volumenDb": -7 },
+      { "nombre": "interruptor_01", "enSeg": 1.92, "volumenDb": -5 },
+      { "nombre": "impacto_suave", "enSeg": 6.16, "volumenDb": -7 }
+    ],
+    "beat_04": [
+      { "nombre": "whoosh_entrada", "enSeg": 0.05, "volumenDb": -9 },
+      { "nombre": "pop_titulo", "enSeg": 0.42, "volumenDb": -10 },
+      { "nombre": "sello_goma", "enSeg": 6.10, "volumenDb": -8 }
+    ],
+    "beat_05": [
+      { "nombre": "pluma_firma", "enSeg": 0.10, "volumenDb": -8 },
+      { "nombre": "puerta_golpe_cara", "enSeg": 5.20, "volumenDb": -6 }
+    ],
+    "beat_06": [
+      { "nombre": "timbre_telefono_fijo", "enSeg": 0.00, "volumenDb": -8 },
+      { "nombre": "pop_titulo", "enSeg": 3.95, "volumenDb": -12 }
+    ],
+    "beat_07": [
+      { "nombre": "pluma_firma", "enSeg": 2.86, "volumenDb": -4 },
+      { "nombre": "sello_goma", "enSeg": 3.90, "volumenDb": -8 }
+    ],
+    "beat_08": [
+      { "nombre": "banco_cc0/ui_cerrar_01", "enSeg": 0.92, "volumenDb": -7 },
+      { "nombre": "corazon_latir", "enSeg": 3.34, "volumenDb": -8 },
+      { "nombre": "metal_abanico", "enSeg": 5.24, "volumenDb": -10 }
+    ],
+    "beat_09": [
+      { "nombre": "whoosh_corto", "enSeg": 0.10, "volumenDb": -10 },
+      { "nombre": "whoosh_corto", "enSeg": 5.64, "volumenDb": -9 },
+      { "nombre": "rasgado_ticket", "enSeg": 6.44, "volumenDb": -9 }
+    ],
+    "beat_10": [
+      { "nombre": "golpe_seco", "enSeg": 3.04, "volumenDb": -8, "sinRotar": true },
+      { "nombre": "banco_cc0/impacto_madera_01", "enSeg": 4.60, "volumenDb": -9 }
+    ],
+    "beat_14": [
+      { "nombre": "alerta_ping", "enSeg": 0.05, "volumenDb": -12 },
+      { "nombre": "banco_cc0/whoosh_aire_02", "enSeg": 1.40, "volumenDb": -10 },
+      { "nombre": "tecla_maquina", "enSeg": 4.00, "volumenDb": -8 }
+    ],
+    "beat_11": [
+      { "nombre": "corazon_latir", "enSeg": 0.10, "volumenDb": -9 },
+      { "nombre": "banco_cc0/ui_cerrar_01", "enSeg": 2.50, "volumenDb": -5 }
+    ],
+    "beat_12": [
+      { "nombre": "click_ui", "enSeg": 1.90, "volumenDb": -9 },
+      { "nombre": "telefono_vibra", "enSeg": 2.54, "volumenDb": -5 },
+      { "nombre": "banco_cc0/ui_cerrar_01", "enSeg": 6.68, "volumenDb": -6 }
+    ],
+    "beat_13": [
+      { "nombre": "whoosh_entrada", "enSeg": 0.10, "volumenDb": -10 },
+      { "nombre": "impacto_suave", "enSeg": 2.00, "volumenDb": -11 },
+      { "nombre": "click_ui", "enSeg": 4.42, "volumenDb": -8 }
+    ],
+    "beat_15": [
+      { "nombre": "golpe_seco", "enSeg": 3.26, "volumenDb": -7, "sinRotar": true },
+      { "nombre": "whoosh_corto", "enSeg": 5.28, "volumenDb": -9 },
+      { "nombre": "llaves_tintinear_03", "enSeg": 6.78, "volumenDb": -9, "sinRotar": true }
+    ],
+    "beat_16": [
+      { "nombre": "banco_cc0/whoosh_aire_02", "enSeg": 0.10, "volumenDb": -10 },
+      { "nombre": "pop_titulo", "enSeg": 1.44, "volumenDb": -11 },
+      { "nombre": "banco_cc0/ui_cerrar_01", "enSeg": 5.70, "volumenDb": -6 }
+    ],
+    "beat_17": [
+      { "nombre": "rasgado_ticket", "enSeg": 2.20, "volumenDb": -6 },
+      { "nombre": "whoosh_corto", "enSeg": 3.58, "volumenDb": -11 },
+      { "nombre": "pop_titulo", "enSeg": 3.92, "volumenDb": -12 }
+    ],
+    "beat_18": [
+      { "nombre": "puerta_entrada_abrir", "enSeg": 1.45, "volumenDb": -5 },
+      { "nombre": "pagina_voltea", "enSeg": 4.88, "volumenDb": -7 },
+      { "nombre": "golpe_seco", "enSeg": 5.98, "volumenDb": -3, "sinRotar": true }
+    ],
+    "beat_19": [
+      { "nombre": "pagina_voltea", "enSeg": 0.94, "volumenDb": -7 },
+      { "nombre": "tictac_reloj", "enSeg": 1.84, "volumenDb": -8 },
+      { "nombre": "sello_llenado", "enSeg": 6.86, "volumenDb": -6 }
+    ],
+    "beat_20": [
+      { "nombre": "alerta_ping", "enSeg": 0.05, "volumenDb": -8 },
+      { "nombre": "pagina_voltea", "enSeg": 2.80, "volumenDb": -8 },
+      { "nombre": "moneda_cae", "enSeg": 6.18, "volumenDb": -9 }
+    ],
+    "beat_21": [
+      { "nombre": "puerta_entrada_abrir", "enSeg": 1.02, "volumenDb": -5 },
+      { "nombre": "pasos_entrar", "enSeg": 1.28, "volumenDb": -13 },
+      { "nombre": "alerta_ping", "enSeg": 5.16, "volumenDb": -12 }
+    ],
+    "beat_22": [
+      { "nombre": "click_ui", "enSeg": 0.58, "volumenDb": -7 },
+      { "nombre": "telefono_vibra", "enSeg": 6.34, "volumenDb": -6 },
+      { "nombre": "cierre_feliz", "enSeg": 6.98, "volumenDb": -10 }
+    ]
+  }
+}

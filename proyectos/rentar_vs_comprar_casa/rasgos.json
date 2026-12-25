@@ -1,0 +1,87 @@
+{
+  "version": "rasgos/1",
+  "proyecto": "rentar_vs_comprar_casa",
+  "creadoEn": "2026-12-25T12:23:04.890Z",
+  "actualizadoEn": "2026-12-25T16:02:54.802Z",
+  "nota": "rasgos/prediccion/calidad se congelan una vez (usa --forzar para recalcular). lecturas[] acumula el rendimiento: ventana prematura = Día 0-1, no concluye; dia2 filtra; dia7 es estable. Las etiquetas son heurísticas del canal (APRENDIZAJES.md), no puertas de limites_duros.json.",
+  "publicacion": {
+    "idPublicacion": "29444642041896263",
+    "fecha": "12/12/2026 07:09",
+    "enlace": "https://www.facebook.com/reel/1686347056495806/",
+    "titulo": "Es mejor comprar o rentar una casa? Aquí te ayudo a decidir",
+    "duracionPublicadaSeg": 233,
+    "publicacionesEnRendimiento": 1
+  },
+  "rasgos": {
+    "duracionSeg": 233,
+    "fuenteDuracion": "duracion publicada (rendimiento.json)",
+    "beats": 24,
+    "palabras": 657,
+    "wpm": 169.2,
+    "sfx": 148,
+    "sfxPorMin": 38.1,
+    "hookTexto": "Una casa: ¿es más rentable comprarla o rentarla? Aquí te explico cuál conviene, pero el resultado final es lo que cambia todo.",
+    "hookPalabras": 22,
+    "hookNumeros": 0,
+    "hookSegundaPersona": 1,
+    "hookPregunta": 1,
+    "arquetipo": null
+  },
+  "prediccion": {
+    "ideaCentral": null,
+    "rubricaEngagement": null
+  },
+  "calidad": {
+    "calificacionGlobal": null,
+    "qaCompleto": null,
+    "qaGuionAudio": null
+  },
+  "fuentes": {
+    "guion": true,
+    "audio_tiempos": false,
+    "proyecto_json": true,
+    "calificaciones": false,
+    "qa_resultados": false,
+    "qa_guion_audio": false
+  },
+  "lecturas": [
+    {
+      "leidoEn": "2026-12-25T12:23:04.890Z",
+      "datosGeneradosEn": "2026-12-24T15:36:27.817Z",
+      "diasAlGenerar": 12.4,
+      "ventana": "dia7",
+      "vistas": 1116,
+      "retencionPct": 11.4,
+      "segundosMedios": 26.46,
+      "compartidos": 2,
+      "comentarios": 0,
+      "guardados": 2,
+      "reacciones": 15,
+      "compartidosPor1k": 1.792,
+      "comentariosPor1k": 0,
+      "guardadosPor1k": 1.79,
+      "etiquetas": [
+        "sospecha_gancho(ret<21%)"
+      ]
+    },
+    {
+      "leidoEn": "2026-12-25T16:02:54.802Z",
+      "datosGeneradosEn": "2026-12-25T15:58:04.297Z",
+      "diasAlGenerar": 13.4,
+      "ventana": "dia7",
+      "vistas": 1119,
+      "retencionPct": 11.4,
+      "segundosMedios": 26.474,
+      "compartidos": 2,
+      "comentarios": 0,
+      "guardados": 2,
+      "reacciones": 15,
+      "compartidosPor1k": 1.787,
+      "comentariosPor1k": 0,
+      "guardadosPor1k": 1.79,
+      "etiquetas": [
+        "sospecha_gancho(ret<21%)"
+      ]
+    }
+  ]
+}

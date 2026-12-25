@@ -1,5 +1,7 @@
 {
   "nota": "Videos anteriores a la regla del reparto (2026-12-22). No añadas videos nuevos: para saltar el reparto, el dueño da permiso por estación.",
+  "preguntarPasos": true,
+  "notaPasos": "Con true, cada paso de un video nuevo pregunta al dueño si lo hace él (manual) o los agentes (automático): scripts/pasos.mjs. Lo cambia solo el dueño.",
   "exentos": [
     "alcaldes_surrealistas_2026",
     "arbol_ingenieria",

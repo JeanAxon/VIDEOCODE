@@ -49,9 +49,7 @@ export function motivosRitmo(id) {
  * Con `conVisual`, mide de paso la legibilidad y los apoyos (auditoria_visual.mjs): usa fotogramas que aquí ya se dibujan,
  * y dibujarlos es casi todo lo que cuestan las dos revisiones.
  */
-export async function auditarRitmo(id, { conVisual = false } = {}) {
-  const { createServer } = await import('vite');
-  const { chromium } = await import('playwright-core');
+export async function auditarRitmo(id, { conVisual = false, entornoCompartido = null } = {}) {
   const cfg = cargarLimitesDuros().ritmoVisual;
   const cfgVisual = limitesVisual();
   const r = resolverRutasProyecto(id, RAIZ);
@@ -79,15 +77,22 @@ export async function auditarRitmo(id, { conVisual = false } = {}) {
     return { ...b, infografico };
   });
 
-  const servidor = await createServer({ configFile: path.join(RAIZ, 'vite.config.mjs'), server: { host: '127.0.0.1', port: 0 }, logLevel: 'silent' });
-  let navegador;
+  const esCompartido = Boolean(entornoCompartido?.url && entornoCompartido?.navegador);
+  let servidor = null;
+  let navegador = entornoCompartido?.navegador || null;
+  let url = entornoCompartido?.url || null;
   const capturas = [];
   const muestras = [];
   try {
-    await servidor.listen();
-    navegador = await abrirNavegador(chromium, { carpeta: r.carpetaProyecto });
-    const url = `http://127.0.0.1:${servidor.httpServer.address().port}/proyectos/${r.id}/index.html`;
-    const porBeat = await repartir(info, () => abrirProyecto(navegador, { url, tiempos }), async (pagina, b) => {
+    if (!esCompartido) {
+      const { createServer } = await import('vite');
+      const { chromium } = await import('playwright-core');
+      servidor = await createServer({ configFile: path.join(RAIZ, 'vite.config.mjs'), server: { host: '127.0.0.1', port: 0 }, logLevel: 'silent' });
+      await servidor.listen();
+      navegador = await abrirNavegador(chromium, { carpeta: r.carpetaProyecto });
+      url = `http://127.0.0.1:${servidor.httpServer.address().port}/proyectos/${r.id}/index.html`;
+    }
+    const porBeat = await repartir(info, () => abrirProyecto(navegador, { url, tiempos, omitirFrameInicial: true }), async (pagina, b) => {
       const tomas = [];
       const medidas = [];
       const deRitmo = new Set();
@@ -101,12 +106,14 @@ export async function auditarRitmo(id, { conVisual = false } = {}) {
         if (deRitmo.has(t)) tomas.push({ t: tAbs, b, foto: await pagina.screenshot({ type: 'jpeg', quality: 70, clip: { x: 0, y: 0, width: 720, height: 860 } }) });
       }
       return { tomas, medidas };
-    }, paginasPorRevision() + (conVisual ? 1 : 0));
+    }, paginasPorRevision() + (conVisual ? 1 : 0), { cerrarPaginas: esCompartido });
     for (const { foto, ...muestra } of porBeat.flatMap((x) => x.tomas)) { capturas.push(foto); muestras.push(muestra); }
     if (conVisual) informarVisual(r, porBeat.flatMap((x) => x.medidas), cfgVisual);
   } finally {
-    await navegador?.close();
-    await servidor.close();
+    if (!esCompartido) {
+      await navegador?.close();
+      await servidor?.close();
+    }
   }
 
   const W = 45, H = 54, N = W * H;

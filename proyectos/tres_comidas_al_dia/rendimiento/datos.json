@@ -1,0 +1,38 @@
+{
+  "version": "rendimiento_capturas/1",
+  "proyecto": "tres_comidas_al_dia",
+  "publicado": "2026-12-21",
+  "duracionSeg": 113,
+  "capturasLeidas": [
+    {
+      "archivo": "captura_2026-12-25_71e88b59e8e1d0fa.png",
+      "huella": "71e88b59e8e1d0fa"
+    },
+    {
+      "archivo": "captura_2026-12-25_90acf408f3b23713.png",
+      "huella": "90acf408f3b23713"
+    },
+    {
+      "archivo": "captura_2026-12-25_f083a562966de633.png",
+      "huella": "f083a562966de633"
+    },
+    {
+      "archivo": "captura_2026-12-25_fd8d84f12a5451d0.png",
+      "huella": "fd8d84f12a5451d0"
+    }
+  ],
+  "lecturas": [
+    {
+      "fecha": "2026-12-25",
+      "vistas": 514,
+      "compartidos": 1,
+      "comentarios": 0,
+      "reacciones": 1,
+      "retencionPct": 15,
+      "ret3sPct": 34.8,
+      "ret20sPct": 20.7,
+      "segundosMedios": 16,
+      "mayorCaidaSeg": 6
+    }
+  ]
+}

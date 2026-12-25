@@ -1,0 +1,69 @@
+{
+  "version": "rasgos/1",
+  "proyecto": "tres_errores_construccion",
+  "creadoEn": "2026-12-25T16:02:54.806Z",
+  "actualizadoEn": "2026-12-25T16:02:54.806Z",
+  "nota": "rasgos/prediccion/calidad se congelan una vez (usa --forzar para recalcular). lecturas[] acumula el rendimiento: ventana prematura = Día 0-1, no concluye; dia2 filtra; dia7 es estable. Las etiquetas son heurísticas del canal (APRENDIZAJES.md), no puertas de limites_duros.json.",
+  "publicacion": {
+    "idPublicacion": "29460929286934205",
+    "fecha": "12/13/2026 19:50",
+    "enlace": "https://www.facebook.com/reel/1167918129329129/",
+    "titulo": "Construir mal cuesta lo mismo que construir bien… pero reparar siempre cuesta el doble. ",
+    "duracionPublicadaSeg": 104,
+    "publicacionesEnRendimiento": 1
+  },
+  "rasgos": {
+    "duracionSeg": 104,
+    "fuenteDuracion": "duracion publicada (rendimiento.json)",
+    "beats": 14,
+    "palabras": 309,
+    "wpm": 178.3,
+    "sfx": 71,
+    "sfxPorMin": 41,
+    "hookTexto": "Si levantas cuatro paredes de ladrillo y les pones una losa de concreto encima, ya tienes una casa.",
+    "hookPalabras": 18,
+    "hookNumeros": 0,
+    "hookSegundaPersona": 0,
+    "hookPregunta": 0,
+    "arquetipo": null
+  },
+  "prediccion": {
+    "ideaCentral": null,
+    "rubricaEngagement": null
+  },
+  "calidad": {
+    "calificacionGlobal": null,
+    "qaCompleto": null,
+    "qaGuionAudio": null
+  },
+  "fuentes": {
+    "guion": true,
+    "audio_tiempos": false,
+    "proyecto_json": true,
+    "calificaciones": false,
+    "qa_resultados": false,
+    "qa_guion_audio": false
+  },
+  "lecturas": [
+    {
+      "leidoEn": "2026-12-25T16:02:54.806Z",
+      "datosGeneradosEn": "2026-12-25T15:58:04.297Z",
+      "diasAlGenerar": 11.8,
+      "ventana": "dia7",
+      "vistas": 2915,
+      "retencionPct": 27,
+      "segundosMedios": 28.072,
+      "compartidos": 2,
+      "comentarios": 0,
+      "guardados": 7,
+      "reacciones": 40,
+      "compartidosPor1k": 0.686,
+      "comentariosPor1k": 0,
+      "guardadosPor1k": 2.4,
+      "etiquetas": [
+        "riesgo_mitad_dia2(ret sin engagement)",
+        "cierre_se_guarda_no_se_comparte"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "version": "escenas/2", "motor": "laboratorio2d", "fondo": "noche", "subtitulos": "completos",
+  "actores": { "senor": { "tipo": "objeto", "objeto": "persona", "mayor": true }, "oreja": { "tipo": "objeto", "objeto": "persona" }, "foto": { "tipo": "objeto", "objeto": "foto" }, "espejo": { "tipo": "objeto", "objeto": "persona" } },
+  "beats": [
+    { "id": "beat_01", "enfasis": ["oreja", "mismo", "veinte"], "acciones": [
+      { "en": "inicio", "hacer": "aparecer", "actor": "senor" },
+      { "en": "mide", "hacer": "aparecer", "actor": "foto", "junto_a": "senor" },
+      { "en": "veinte", "hacer": "resaltar", "actor": "foto" } ] },
+    { "id": "beat_02", "enfasis": ["alargado", "espejo", "avisó"], "acciones": [
+      { "en": "inicio", "hacer": "aparecer", "actor": "oreja" },
+      { "en": "alargado", "hacer": "crecer", "actor": "oreja" },
+      { "en": "espejo", "hacer": "aparecer", "actor": "espejo", "en_lugar_de": "oreja" } ] }
+  ]
+}

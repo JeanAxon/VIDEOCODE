@@ -1,0 +1,10 @@
+{
+  "version": "prediccion/1",
+  "proyecto": "transferencia_desconocida_trampa",
+  "lote": 1,
+  "tipo": "cambio",
+  "retencionPct": 35,
+  "causa": "gancho",
+  "cambio": "Gancho con pérdida visible antes de 3 s y algo nuevo entre 4 y 11 s, en un guion de 60 a 75 s en vez de 123 s",
+  "registradaEn": "2026-12-25T16:34:55.502Z"
+}

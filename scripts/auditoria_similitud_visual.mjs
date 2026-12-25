@@ -12,16 +12,16 @@
 // beats consecutivos demasiado similares.
 import fs from 'node:fs';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { RAIZ_REPO, resolverRutasProyecto, leerJsonOpcional, rutaRelativaRepo as rutaRelativa } from './nucleo_proyectos.mjs';
 import { cargarLimitesDuros } from './limites_duros.mjs';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const LADO = 64;
 const BYTES_FOTOGRAMA = LADO * LADO;
+const CONCURRENCIA_FFMPEG = 6;
 
-function parsearArgs(argv) {
+export function parsearArgs(argv) {
   const r = {
     proyecto: null,
     video: null,
@@ -98,33 +98,58 @@ function tiemposDeBeats({ rutas, duracion }) {
   }));
 }
 
-function extraerFotograma(rutaVideo, tSeg) {
-  const r = spawnSync(
-    'ffmpeg',
-    [
-      '-v',
-      'error',
-      '-ss',
-      String(Math.max(0, tSeg)),
-      '-i',
-      rutaVideo,
-      '-frames:v',
-      '1',
-      '-vf',
-      `scale=${LADO}:${LADO}:flags=area,format=gray`,
-      '-f',
-      'rawvideo',
-      '-pix_fmt',
-      'gray',
-      'pipe:1',
-    ],
-    { maxBuffer: 2 * 1024 * 1024, encoding: 'buffer' }
+function extraerFotogramaAsync(rutaVideo, tSeg) {
+  return new Promise((resolver, rechazar) => {
+    const hijo = spawn(
+      'ffmpeg',
+      [
+        '-v',
+        'error',
+        '-ss',
+        String(Math.max(0, tSeg)),
+        '-i',
+        rutaVideo,
+        '-frames:v',
+        '1',
+        '-vf',
+        `scale=${LADO}:${LADO}:flags=area,format=gray`,
+        '-f',
+        'rawvideo',
+        '-pix_fmt',
+        'gray',
+        'pipe:1',
+      ],
+      { stdio: ['ignore', 'pipe', 'pipe'] }
+    );
+    const trozos = [];
+    let stderr = '';
+    hijo.stdout.on('data', (d) => trozos.push(d));
+    hijo.stderr.setEncoding('utf8').on('data', (d) => { stderr += d; });
+    hijo.on('error', (err) => rechazar(new Error(`ffmpeg no disponible: ${err.message}`)));
+    hijo.on('close', (codigo) => {
+      const stdout = Buffer.concat(trozos);
+      if (codigo !== 0 || stdout.length < BYTES_FOTOGRAMA) {
+        rechazar(new Error(`No se pudo extraer el fotograma en t=${tSeg.toFixed(2)}s: ${stderr.slice(0, 200)}`));
+        return;
+      }
+      resolver(Buffer.from(stdout.subarray(0, BYTES_FOTOGRAMA)));
+    });
+  });
+}
+
+async function mapearConLimite(elementos, limite, trabajar) {
+  const resultados = new Array(elementos.length);
+  let siguiente = 0;
+  await Promise.all(
+    Array.from({ length: Math.min(limite, elementos.length) }, async () => {
+      while (siguiente < elementos.length) {
+        const indice = siguiente;
+        siguiente += 1;
+        resultados[indice] = await trabajar(elementos[indice], indice);
+      }
+    })
   );
-  if (r.error) throw new Error(`ffmpeg no disponible: ${r.error.message}`);
-  if (r.status !== 0 || !r.stdout || r.stdout.length < BYTES_FOTOGRAMA) {
-    throw new Error(`No se pudo extraer el fotograma en t=${tSeg.toFixed(2)}s: ${String(r.stderr || '').slice(0, 200)}`);
-  }
-  return Buffer.from(r.stdout.subarray(0, BYTES_FOTOGRAMA));
+  return resultados;
 }
 
 // ---- pHash (DCT-II 2D 32×32, coeficientes 8×8 sin DC) ----
@@ -139,7 +164,7 @@ const tablaCos = (() => {
   return t;
 })();
 
-function pHashDesde64(buf) {
+export function pHashDesde64(buf) {
   // 64×64 → 32×32 promediando bloques 2×2.
   const m = new Float64Array(N_DCT * N_DCT);
   for (let y = 0; y < N_DCT; y += 1) {
@@ -200,7 +225,7 @@ function distanciaHamming(a, b) {
 }
 
 // ---- SSIM global en bloques 8×8 no solapados ----
-function ssimGlobal(bufA, bufB) {
+export function ssimGlobal(bufA, bufB) {
   const C1 = (0.01 * 255) ** 2;
   const C2 = (0.03 * 255) ** 2;
   const bloque = 8;
@@ -245,12 +270,12 @@ function ssimGlobal(bufA, bufB) {
   return nBloques ? suma / nBloques : 0;
 }
 
-function analizarSimilitud({ rutaVideo, rutas, umbralSsim, umbralPhash }) {
+async function analizarSimilitud({ rutaVideo, rutas, umbralSsim, umbralPhash }) {
   const duracion = duracionVideo(rutaVideo);
   if (!duracion) throw new Error('ffprobe no devolvió duración del video.');
   const beats = tiemposDeBeats({ rutas, duracion });
-  const analizados = beats.map((b) => {
-    const buf = extraerFotograma(rutaVideo, b.tMuestraSeg);
+  const analizados = await mapearConLimite(beats, CONCURRENCIA_FFMPEG, async (b) => {
+    const buf = await extraerFotogramaAsync(rutaVideo, b.tMuestraSeg);
     return {
       ...b,
       buf,
@@ -351,7 +376,7 @@ async function main() {
     );
   }
   const proyecto = args.proyecto || rutas?.id || path.basename(rutaVideo).replace(/\.[^.]+$/, '');
-  const informe = analizarSimilitud({ rutaVideo, rutas, umbralSsim, umbralPhash });
+  const informe = await analizarSimilitud({ rutaVideo, rutas, umbralSsim, umbralPhash });
   const salida = { ...informe, proyecto, generadoEn: new Date().toISOString() };
 
   if (!args.sinGuardar && rutas) {
@@ -378,7 +403,7 @@ async function main() {
   if (!salida.resumen.aprobado) process.exitCode = 1;
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) {
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   await (await import('./en_colab.mjs')).pasarAColab(import.meta.url);
   main().catch((err) => {
     console.error('[similitud] Error:', err.message);

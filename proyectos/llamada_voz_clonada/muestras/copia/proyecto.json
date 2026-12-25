@@ -1,0 +1,17 @@
+{
+  "id": "llamada_voz_clonada/muestras/copia",
+  "titulo": "Muestra: La voz dibujada en 2D",
+  "fps": 30,
+  "ancho": 720,
+  "alto": 1280,
+  "beats": [
+    {
+      "id": "beat_01",
+      "duracion": 8.05
+    },
+    {
+      "id": "beat_02",
+      "duracion": 7.74
+    }
+  ]
+}

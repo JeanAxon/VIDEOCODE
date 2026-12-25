@@ -1,0 +1,29 @@
+{
+  "id": "gusanos_transparentes_ojo",
+  "titulo": "Por qué ves gusanos transparentes al mirar el cielo",
+  "perfil": "stupy_doo",
+  "arquetipo": "riesgo_evitable",
+  "ideaCentral": "Los gusanos transparentes son sombras dentro del gel que llena tu ojo y casi siempre son normales, pero si ese mismo gel jala y rasga tu retina sin dolor, tres señales visuales te avisan a tiempo para sellarlo con láser.",
+  "operacionMental": [
+    "Entender que los gusanos son sombras de grumos dentro del gel que rellena tu ojo",
+    "Reconocer las tres señales sin dolor cuando ese mismo gel jala y rasga la retina"
+  ],
+  "lecturaEnFrio": "Los gusanos transparentes que ves no están afuera sino dentro del gel de tu ojo. Casi siempre son normales pero si se multiplican de golpe sin dolor pueden avisar un desgarro de retina que quita la vista.",
+  "lecturaEnFrioRevision": {
+    "revisor": "subagente_guion_vc",
+    "metodo": "segundo_modelo",
+    "aprobado": true,
+    "fecha": "2026-12-25"
+  },
+  "rubricaEngagement": {
+    "nivel": 3,
+    "disparadorComentarios": "Prueba verificable de cinco segundos en Beat 04 (36 % del arco): mirar una pared blanca e intentar seguir un hilo para comprobar en vivo cómo el gel del ojo empuja la sombra.",
+    "razonCompartir": "Motivo altruista concreto en Beat 11: enviarlo hoy a tus padres porque un desgarro de retina no duele nada y reconocer las tres señales el mismo día permite sellar la grieta con láser.",
+    "revisor": "subagente_guion_vc",
+    "fecha": "2026-12-25"
+  },
+  "descripcionPublicacion": {
+    "promesa": "Descubre por qué ves gusanos transparentes dentro del gel de tu ojo, por qué escapan si intentas mirarlos y las tres señales sin dolor que avisan un desgarro de retina.",
+    "avisoLegal": "Contenido informativo de divulgación científica basado en guías del National Eye Institute (NEI) y la American Academy of Ophthalmology (AAO). No sustituye una consulta oftalmológica presencial; ante un aumento repentino de manchas, destellos de luz o una sombra tipo cortina acude de inmediato a urgencias."
+  }
+}

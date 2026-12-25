@@ -1,0 +1,38 @@
+{
+  "version": "rendimiento_capturas/1",
+  "proyecto": "olla_express_por_dentro",
+  "publicado": "2026-12-10",
+  "duracionSeg": 152,
+  "capturasLeidas": [
+    {
+      "archivo": "captura_2026-12-25_03abce3cfe1d39c7.png",
+      "huella": "03abce3cfe1d39c7"
+    },
+    {
+      "archivo": "captura_2026-12-25_5ab59c72469317e5.png",
+      "huella": "5ab59c72469317e5"
+    },
+    {
+      "archivo": "captura_2026-12-25_60aea4aa65af7186.png",
+      "huella": "60aea4aa65af7186"
+    },
+    {
+      "archivo": "captura_2026-12-25_cb18348455c64792.png",
+      "huella": "cb18348455c64792"
+    }
+  ],
+  "lecturas": [
+    {
+      "fecha": "2026-12-25",
+      "vistas": 5677,
+      "compartidos": 3,
+      "comentarios": 0,
+      "reacciones": 84,
+      "retencionPct": 28,
+      "ret3sPct": 63.6,
+      "ret20sPct": 38,
+      "segundosMedios": 42,
+      "mayorCaidaSeg": 8
+    }
+  ]
+}

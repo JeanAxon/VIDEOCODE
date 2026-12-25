@@ -7,7 +7,10 @@
 
 | Tarea | Skill a activar | Qué entrega |
 |---|---|---|
-| Producir un video completo (fin a fin) | `vc-producir-video` | Orquesta las estaciones en orden |
+| Producir un video completo, modo pesado (piezas nuevas) | `vc-producir-video` | Orquesta las estaciones en orden |
+| Producir un video completo, modo rápido (cualquier estilo, solo piezas que ya existen) | `vc-rapido` | Video completo con menos agentes y aprobaciones |
+| Producir un video con pocos mensajes de un chat normal, sin agentes (solo Laboratorio 2D) | `vc-chat` | Video completo; el dueño pega el texto y las respuestas |
+| Pasos que hace el dueño: preguntar quién hace y quién revisa cada paso (`Manual` o `Automático`) y ayudarle con su texto, voz, fotos o revisión | `vc-manual` | Lo que él hizo y aprobó, sin agentes ni controles de calidad |
 | Investigar y verificar datos/fuentes | `vc-investigar` | `proyectos/<id>/investigacion.md` (hechos, alcance y URLs) |
 | Idear, escribir o compilar guion | `vc-guion` + `voz-canal` | `borrador_guion.md` → `guion.json` (`pre:vuelo` verde) |
 | Elegir el estilo visual con muestras, combinar estilos o traer uno nuevo | `vc-estilo` | `estilo.json` + `salida/<id>/muestras/comparacion.png` → elige el dueño |
@@ -22,7 +25,7 @@
 | Revisión visual, QA y render MP4 | `vc-render-qa` | Styleframes + `ver:beats` + `qa_resultados.json` + `<id>.mp4` |
 | Copys multired, portada y exportes FFmpeg | `distribucion-multired` + `ffmpeg-postrender` | `proyectos/<id>/publicacion.md` + `salida/<id>/exportes/` |
 | Referencias externas o buscar skills | `descargar-referencias-ytdlp` · `catalogo-video-skills` | `Referencias/<nombre>/` · `reglas/catalogo_video_skills.json` |
-| Analizar rendimiento tras publicar y aprender | `vc-aprender` | `proyectos/<id>/postmortem.md` + reglas en `APRENDIZAJES.md` (Día 2 / Día 7) |
+| Analizar rendimiento tras publicar y aprender | `vc-aprender` | `RENDIMIENTO.md`: una pasada (`npm run rendimiento`) por las capturas de `proyectos/<id>/rendimiento/`; todo video nuevo registra antes su predicción con `npm run lazo` |
 
 > **Papel 2D retirado (2026-12-22):** los videos 2D nuevos usan `vc-laboratorio2d`; `vc-papel2d`, `animated-infographic` y `chart-animation` están en `.agents/skills_retiradas/` solo para mantener proyectos existentes.
 >
@@ -43,7 +46,10 @@
 7. **La PC del dueño no se usa sin preguntarle antes (todo a Google Colab T4):**
    - Voz, render, capturas, auditorías con navegador, mezcla, QA y exportes van **siempre a Colab**. Los comandos `npm run` ya se envían solos (`scripts/en_colab.mjs`): suben lo que cambió, muestran el avance y traen el resultado. `npm run cerrar` corre entero allí.
    - Un script propio que abra un navegador o renderice: `npm run colab:correr -- --proyecto=<id> -- node <script> <opciones>`. En código nuevo, el navegador se abre solo con `abrirNavegador()` de `scripts/equipo_local.mjs`.
-   - ¿Colab no sirve o no hay GPU? **Detente y pregunta** con `AskUserQuestion`: «Equipo local · <qué>: <motivo y cuánto cargará la PC>», opciones `Permitir` y `No permitir`. Si pulsa `Permitir`, repite la orden una vez con `--local`. Un guardián bloquea lo demás; nunca lo rodees.
+   - **Fotos para mirar mientras dibujas: solo con `npm run fotos -- --proyecto=<id> --fotos="04:3.1,04:palabra,13:2..4x6"`.** Unos 20 s una foto y 30 s diez. Pide de una vez todos los momentos que vayas a mirar. **Mira primero la `hoja` y abre completas solo las fotos que haya que juzgar;** las piezas (banco, vistas y recortes) se abren siempre completas. `--limpio` quita los rótulos, `--recorte` y `--escala` acercan, `--pagina=banco` o `--pagina=muestras/<x>` abre otra página y `--codigo` mide o prueba un cambio. Ningún agente escribe su propio script de capturas: el guardián lo bloquea.
+   - ¿Colab no sirve o no hay GPU? Pide permiso con `npm run permiso:local -- --motivo="<por qué no sirve Colab y cuánto cargará la PC>" -- <orden>`: abre una **ventana en la pantalla del dueño**, igual en Claude Code, Antigravity y OpenCode. Hazlo también si te lo pidió él mismo; le basta un clic. Vale para esa orden y ninguna más. Sin respuesta en 2 minutos es un no: no insistas ni busques otra vía.
+   - El Chromium de VIDEOCODE lleva un **candado** (`npm run candado` muestra su estado) que no abre sin ese permiso, lo llame quien lo llame. No lo quites, no llames al navegador original y no uses en su lugar el Chrome del dueño.
+   - El mismo guardián vigila todos los programas: `.claude/settings.json`, `.gemini/settings.json`, `.agents/hooks.json` y `.opencode/plugins/`. Si frena algo, lee el motivo y sigue esa vía; no lo desconectes ni lo rodees. Tras cambiarlo, `npm run probar:candado`.
    - **La CPU es el cuello de botella, no la T4** (dibuja un fotograma 3D en 30 ms y espera 200-350 ms a la CPU). Por eso se pide la máquina ampliada (8 núcleos) y las revisiones reparten los beats entre páginas con `scripts/paginas_paralelas.mjs`: un script nuevo que recorra fotogramas usa `abrirProyecto()` y `repartir()`, nunca un bucle con una sola página.
    - Al terminar, `npm run colab:apagar`. No apagues sesiones de Colab con otro nombre: son de otros proyectos.
 
@@ -53,8 +59,22 @@
 - **El agente piensa:** ángulo, guion, storyboard, composición, efectos por palabra y crítica mirando los fotogramas.
 - **`npm run cerrar` ejecuta:** revisiones, render, reintentos de red y mezcla final. Lánzalo en segundo plano, sin consultar su avance.
 - **Una sesión limpia por estación** (reparto en `vc-producir-video`): el coordinador no lee logs, scripts ni escenas. **Es obligatorio** y un guardián lo bloquea. Si no se puede repartir, el agente se detiene, explica las razones y pide permiso al dueño; nunca lo rodea.
-- **Sin relecturas, sin arrastre de contexto ni esperas inútiles:** cada agente y subagente lee **únicamente** las rutas de `Lee SOLO` en `proyectos/<id>/PIZARRON.md`. No releas lo que no cambió, no pases de ~45 llamadas en un mismo subagente (cierra tanda en `FICHA_ESCENAS.md` y releva) ni esperes controles largos dentro de un subagente. Usa el modelo fuerte (`Opus / Pro`) donde hay criterio creativo/visual (Guion, Estilo, Dirección, Escenas, Juez) y un modelo ágil (`Sonnet / Flash`) en estaciones mecánicas (Audio/TTS, conexión de efectos y Publicación).
+- **Sin relecturas, sin arrastre de contexto ni esperas inútiles:** cada agente y subagente lee **únicamente** las rutas de `Lee SOLO` en `proyectos/<id>/PIZARRON.md`, su encargo, su skill y los archivos de su estación. En Claude Code un guardián bloquea lo demás: si algo te falta de verdad, pídeselo al coordinador con el motivo. No releas lo que no cambió (lo ya recibido llega como «líneas idénticas»; repite la misma orden solo si no lo tienes a la vista), no pases de ~45 llamadas en un mismo subagente (cierra tanda en `FICHA_ESCENAS.md` y releva) ni esperes controles largos dentro de un subagente. Usa el modelo fuerte (`Opus / Pro`) donde hay criterio creativo/visual (Guion, Estilo, Dirección, Escenas, Juez) y un modelo ágil (`Sonnet / Flash`) en estaciones mecánicas (Audio/TTS, conexión de efectos y Publicación).
 - **El estilo lo elige el dueño** mirando muestras de su gancho (`vc-estilo`); sin elección no hay storyboard ni escenas. Estilos y combinaciones: `reglas/CATALOGO_ESTILOS.md`.
+
+## Manual o automático (se pregunta en cada paso)
+
+- En un video nuevo, antes de `guion`, `imagenes`, `voz` y `publicacion`, el coordinador pregunta al dueño quién lo hace (`Paso · <id> · <paso>: ...`) y quién lo revisa (`Revisión · <id> · <paso>: ...`), opciones `Manual` y `Automático` (skill `vc-manual`). El guardián no deja empezar un paso sin esas respuestas.
+- Lo que hace un agente y revisa el dueño se hace una vez, sin rondas de calidad, y espera su visto bueno: `npm run revisar -- --proyecto=<id> --paso=<guion|voz|publicacion>`; la imagen, en `npm run cerrar`. En Claude Code lo ve y lo aprueba en el chat (`Aprobar · <id> · <qué>: ...`), sin abrirle ventanas ni programas. Sin él no empieza el paso siguiente.
+- Lo manual lo hace, lo ve y lo aprueba él (`npm run manual`). Ningún agente trabaja en ese paso y sus compuertas no frenan. Las compuertas de más abajo valen solo para lo automático.
+- La elección es del dueño. Un agente no la cambia, no la da por hecha ni recomienda siempre lo automático.
+
+## Modos de producción (solo si las imágenes son automáticas)
+
+- **Rápido** (`vc-rapido`): cualquier estilo, solo con personajes, escenarios y objetos que ya existen (`npm run piezas:inventario`, `npm run piezas:reutilizar`). Sin muestras de estilo, sin `direccion.md` y sin juez de piezas; las demás compuertas no cambian.
+- **Pesado** (`vc-producir-video`): se pueden crear piezas nuevas. Todo lo que dice este archivo se aplica entero.
+- **Pocos mensajes** (`vc-chat`): el más barato. El guion y las escenas salen de 3 o 4 mensajes en un chat normal (`npm run chat:preparar`, `chat:recibir`, `chat:producir`), sin agentes. Solo Laboratorio 2D. Las compuertas son las mismas y el dueño aprueba guion y fotogramas en una ventana. Ningún agente escribe ahí el contenido.
+- El modo lo elige el dueño al empezar, con la pregunta `Modo · <id>: ...` (junto a la de estilo) o `npm run modo:elegir`. Sin elección, el video es pesado. Un agente nunca cambia el modo por su cuenta.
 
 ## Ritmo visual (compuerta obligatoria antes del render)
 
@@ -71,7 +91,7 @@
 
 ## Piezas reconocibles (compuerta obligatoria en 3D y con referencia)
 
-- **Mirar es abrir la imagen a tamaño completo.** `ver_beats.png` es una miniatura, y ningún puntaje ("riqueza 100", "todo en verde") dice si la piel parece piel.
+- **Juzgar es abrir la imagen a tamaño completo.** La hoja solo sirve para elegir cuáles, y una pieza se abre siempre. `ver_beats.png` es una miniatura, y ningún puntaje ("riqueza 100", "todo en verde") dice si la piel parece piel.
 - Con referencia, quien dirige y quien dibuja abren sus fotogramas; nunca se pasa solo descrita con palabras.
 - `npm run piezas -- --proyecto=<id>` captura las piezas de `piezas.json` sin rótulos y junto a la referencia. Las juzga a ciegas un agente nuevo; quien dibuja no juzga ni edita el juicio. Sin aprobarse no hay render.
 - En Estudio 3D sin referencia, que la piel o el pelo de un personaje parezcan de vinilo o plastilina es un aviso (`acabado_muneco`), no un bloqueo. Objetos, formas mal hechas y defectos graves sí bloquean.
@@ -87,7 +107,7 @@
 ## Regresión visual (compuerta obligatoria para cambios de librería)
 
 - Todo commit que toque `libreria/` o `motor/` pasa por el hook `.githooks/pre-commit` (se instala con `npm run hooks:instalar`): exige `npm run regresion:visual` en verde para esa versión exacta de la librería.
-- `regresion:visual` vuelve a dibujar el set dorado (22 fotogramas: planos maestros, personaje, cine artesanal, fábrica clásica y un proyecto real) y lo compara al píxel con `reglas/regresion_visual/`. El render es determinista: cualquier diferencia es un cambio real. También falla si el juez estético baja más de 3 puntos.
-- Si el cambio es intencional, el coordinador enseña al dueño la imagen que indica `regresion:visual` (dorado | actual | diferencia, o todos los fotogramas si aún no hay referencia) y le pregunta con `AskUserQuestion`: «Dibujos · librería: ...», opciones `Aprobar` y `No aprobar`. Solo si **él** pulsa `Aprobar`, corre una vez `npm run regresion:aprobar`: el permiso vale para esos fotogramas y ninguno más. En otro programa, el dueño corre el comando en su terminal. Los agentes no aprueban el set dorado por su cuenta, no lo editan a mano y nunca usan `git commit --no-verify`.
+- `regresion:visual` vuelve a dibujar el set dorado (20 fotogramas de demos: planos maestros, personaje, cine artesanal y fábrica clásica; ningún video del canal) y lo compara al píxel con `reglas/regresion_visual/`. El render es determinista: cualquier diferencia es un cambio real. También falla si el juez estético baja más de 3 puntos.
+- Si el cambio es intencional, el coordinador enseña al dueño la imagen que indica `regresion:visual` (dorado | actual | diferencia, o todos los fotogramas si aún no hay referencia) y le pregunta con `AskUserQuestion`: «Dibujos · librería: ...», opciones `Aprobar` y `No aprobar`. Solo si **él** pulsa `Aprobar`, corre una vez `npm run regresion:aprobar`: el permiso vale para esos fotogramas y ninguno más. En otro programa, `npm run regresion:aprobar` le abre una ventana con la imagen. Los agentes no aprueban el set dorado por su cuenta, no lo editan a mano y nunca usan `git commit --no-verify`.
 - Reparto de trabajo: los modelos de producción solo llenan `escenas.json` con planos maestros (el esquema rechaza coordenadas, plantillas clásicas y `custom` sin aprobación). Los cambios a `libreria/` los hace un modelo fuerte y solo entran con la regresión en verde o aprobada por el dueño.
 

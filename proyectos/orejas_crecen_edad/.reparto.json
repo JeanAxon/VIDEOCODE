@@ -1,0 +1,114 @@
+{
+  "version": "reparto/1",
+  "agentes": {
+    "ad085199a093ace53": {
+      "estaciones": [
+        "guion"
+      ]
+    },
+    "a7803e98a7b6f713a": {
+      "estaciones": [
+        "estilo"
+      ]
+    },
+    "a1e8e8d1ff37b82d9": {
+      "estaciones": [
+        "audio"
+      ]
+    },
+    "aeff76ea5921ff658": {
+      "estaciones": [
+        "direccion"
+      ]
+    },
+    "aad600f79e1c81b62": {
+      "estaciones": [
+        "audio"
+      ]
+    },
+    "a28f7b909fe74a768": {
+      "estaciones": [
+        "guion"
+      ]
+    },
+    "aed30973bd3b69250": {
+      "estaciones": [
+        "audio"
+      ]
+    },
+    "a65e497f3d8d3f59c": {
+      "estaciones": [
+        "audio"
+      ]
+    },
+    "a9989a3c44bdd9470": {
+      "estaciones": [
+        "estilo"
+      ]
+    },
+    "a9699b9de02c916ad": {
+      "estaciones": [
+        "estilo"
+      ]
+    }
+  },
+  "archivos": {
+    "guion.json": {
+      "autor": "a28f7b909fe74a768",
+      "limpio": true,
+      "fecha": "2026-12-24T17:34:07.112Z",
+      "huella": "8d78a9672faffe69078400e1"
+    },
+    "investigacion.md": {
+      "autor": "ad085199a093ace53",
+      "limpio": true,
+      "fecha": "2026-12-24T15:42:42.672Z",
+      "huella": "dad0b4090862661310a62d68"
+    },
+    "borrador_guion.md": {
+      "autor": "a28f7b909fe74a768",
+      "limpio": true,
+      "fecha": "2026-12-24T17:34:07.111Z",
+      "huella": "8cafbbd4bb1bdd773c5acb61"
+    },
+    "estilo.json": {
+      "autor": "a9699b9de02c916ad",
+      "limpio": true,
+      "fecha": "2026-12-24T20:06:48.567Z",
+      "huella": "5d929249c8124c7434e8fa47"
+    },
+    "storyboard.md": {
+      "autor": "aeff76ea5921ff658",
+      "limpio": true,
+      "fecha": "2026-12-24T17:06:54.906Z",
+      "huella": "df1617199ee94bec33891702"
+    },
+    "direccion.md": {
+      "autor": "aeff76ea5921ff658",
+      "limpio": true,
+      "fecha": "2026-12-24T17:06:55.928Z",
+      "huella": "ecd1b1af38c39251f3ff32c4"
+    }
+  },
+  "acciones": {
+    "estilo": {
+      "autor": "a9699b9de02c916ad",
+      "limpio": true,
+      "fecha": "2026-12-24T20:06:48.568Z"
+    },
+    "audio": {
+      "autor": "a65e497f3d8d3f59c",
+      "limpio": true,
+      "fecha": "2026-12-24T17:56:11.604Z"
+    }
+  },
+  "permisos": [],
+  "estilo": {
+    "propuesta": "oreja_cerca",
+    "nombre": "La oreja de cerca en 3D",
+    "estilo": "3d_procedural",
+    "combinacion": "3d_con_rotulos_2d",
+    "via": "pregunta",
+    "fecha": "2026-12-24T16:45:59.036Z"
+  }
+}

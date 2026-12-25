@@ -1,0 +1,38 @@
+{
+  "version": "rendimiento_capturas/1",
+  "proyecto": "jarro_de_aire_boiler",
+  "publicado": "2026-12-14",
+  "duracionSeg": 146,
+  "capturasLeidas": [
+    {
+      "archivo": "captura_2026-12-25_2dfe11cc0764d2c7.png",
+      "huella": "2dfe11cc0764d2c7"
+    },
+    {
+      "archivo": "captura_2026-12-25_6f5d7757ba4d01f5.png",
+      "huella": "6f5d7757ba4d01f5"
+    },
+    {
+      "archivo": "captura_2026-12-25_9fc80703cd001a5b.png",
+      "huella": "9fc80703cd001a5b"
+    },
+    {
+      "archivo": "captura_2026-12-25_c5a07d1045efa2b8.png",
+      "huella": "c5a07d1045efa2b8"
+    }
+  ],
+  "lecturas": [
+    {
+      "fecha": "2026-12-25",
+      "vistas": 4062,
+      "compartidos": 1,
+      "comentarios": 0,
+      "reacciones": 89,
+      "retencionPct": 21,
+      "ret3sPct": 52.9,
+      "ret20sPct": 29,
+      "segundosMedios": 30,
+      "mayorCaidaSeg": 7
+    }
+  ]
+}

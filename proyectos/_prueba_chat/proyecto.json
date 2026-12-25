@@ -1,0 +1,105 @@
+{
+  "id": "_prueba_chat",
+  "titulo": "El cajero te descontó el dinero pero no te dio los billetes",
+  "descripcion": "Reel vertical 2D (laboratorio2d, plano secuencia) sobre qué hacer cuando un cajero descuenta el retiro y no entrega los billetes.",
+  "perfil": "stupy_doo",
+  "modoCine": true,
+  "capturaSegura": true,
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "estado": "en_guion",
+  "arquetipo": "riesgo_evitable",
+  "ideaCentral": "Si el cajero descuenta y no entrega, quédate ahí y pide el registro y el conteo de la máquina.",
+  "operacionMental": [
+    "distinguir una ranura tapada por un ladrón de una falla de la máquina",
+    "seguir el rastro de los billetes que no salieron"
+  ],
+  "lecturaEnFrio": "El cajero te descuenta un retiro sin darte los billetes. Crees que se dañó y te vas. Un ladrón que tapó la ranura puede llevarse tu dinero.",
+  "descripcionPublicacion": {
+    "promesa": "x",
+    "avisoLegal": "x"
+  },
+  "comentarioFijado": "x",
+  "beats": [
+    {
+      "id": "beat_01",
+      "titulo": "TE LO DESCONTÓ"
+    },
+    {
+      "id": "beat_02",
+      "titulo": "LA MÁQUINA CONTÓ"
+    },
+    {
+      "id": "beat_03",
+      "titulo": "EL ERROR"
+    },
+    {
+      "id": "beat_04",
+      "titulo": "LA TAPA"
+    },
+    {
+      "id": "beat_05",
+      "titulo": "EL LADRÓN VUELVE"
+    },
+    {
+      "id": "beat_06",
+      "titulo": "NO TE MUEVAS"
+    },
+    {
+      "id": "beat_07",
+      "titulo": "MIRA LA RANURA"
+    },
+    {
+      "id": "beat_08",
+      "titulo": "LLAMA DESDE AHÍ"
+    },
+    {
+      "id": "beat_09",
+      "titulo": "SIN LADRÓN"
+    },
+    {
+      "id": "beat_10",
+      "titulo": "EL CAJERO ANOTA"
+    },
+    {
+      "id": "beat_11",
+      "titulo": "SOBRAN CIEN"
+    },
+    {
+      "id": "beat_12",
+      "titulo": "A VECES VUELVE SOLO"
+    },
+    {
+      "id": "beat_13",
+      "titulo": "TU PLAZO"
+    },
+    {
+      "id": "beat_14",
+      "titulo": "LA FRASE QUE SIRVE"
+    },
+    {
+      "id": "beat_15",
+      "titulo": "TUS PRUEBAS"
+    },
+    {
+      "id": "beat_16",
+      "titulo": "MÁNDASELO"
+    }
+  ],
+  "lecturaEnFrioRevision": {
+    "revisor": "Ensayo técnico, no se publica",
+    "metodo": "segundo_modelo",
+    "aprobado": true,
+    "fecha": "2026-12-25"
+  },
+  "rubricaEngagement": {
+    "nivel": 2,
+    "disparadorComentarios": "Ensayo técnico, no se publica",
+    "razonCompartir": "Ensayo técnico, no se publica",
+    "revisor": "Ensayo técnico, no se publica",
+    "fecha": "2026-12-25"
+  }
+}

@@ -35,7 +35,23 @@
       "texto": "No te cases con ese bajito porque mis nietos van a salir iguales. Lo dijo la suegra con el novio sentado a la mesa.",
       "pausaPreSeg": 0,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_rapido_01",
+          "enSeg": 0.0,
+          "volumenDb": -4
+        },
+        {
+          "nombre": "banco_ampliado/zoom_aire_01",
+          "enSeg": 2.0,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "banco_ampliado/corazon_latir_01",
+          "enSeg": 5.06,
+          "volumenDb": -6
+        }
+      ]
     },
     {
       "id": "beat_02",
@@ -43,7 +59,28 @@
       "texto": "El novio se puso rojo y la hija soltó el tenedor. Entonces él pidió una pluma y sacó la cuenta en una servilleta.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/trago_01",
+          "enSeg": 0.94,
+          "volumenDb": -4
+        },
+        {
+          "nombre": "banco_ampliado/cubiertos_02",
+          "enSeg": 2.7,
+          "volumenDb": -2
+        },
+        {
+          "nombre": "banco_cc0/papel_01",
+          "enSeg": 5.52,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "pluma_firma",
+          "enSeg": 6.12,
+          "volumenDb": -6
+        }
+      ]
     },
     {
       "id": "beat_03",
@@ -51,7 +88,23 @@
       "texto": "La suegra tenía razón en algo porque esa cuenta sí existe. La usan los pediatras para calcular cuánto puede medir un hijo.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "barrido_papel",
+          "enSeg": 1.94,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "pagina_voltea",
+          "enSeg": 4.38,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "banco_cc0/tick_01",
+          "enSeg": 6.12,
+          "volumenDb": -6
+        }
+      ]
     },
     {
       "id": "beat_04",
@@ -59,7 +112,23 @@
       "texto": "Suma los centímetros que mide el papá y los que mide la mamá. Para un niño agrégale trece y parte todo a la mitad.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/lapiz_escribir_01",
+          "enSeg": 0.16,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "pluma_firma",
+          "enSeg": 4.7,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "banco_cc0/pagina_pasar_01",
+          "enSeg": 5.6,
+          "volumenDb": -4
+        }
+      ]
     },
     {
       "id": "beat_05",
@@ -67,7 +136,33 @@
       "texto": "Si es niña le restas trece en lugar de sumarlos. Hazla con tus papás y mira por cuánto falló contigo.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "tachon_marcador",
+          "enSeg": 0.86,
+          "volumenDb": -4
+        },
+        {
+          "nombre": "barrido_papel",
+          "enSeg": 2.96,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "banco_cc0/tick_cuenta_01",
+          "enSeg": 5.3,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "banco_cc0/tick_cuenta_01",
+          "enSeg": 5.6,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "banco_cc0/tick_cuenta_01",
+          "enSeg": 5.83,
+          "volumenDb": -6
+        }
+      ]
     },
     {
       "id": "beat_06",
@@ -138,7 +233,7 @@
       "titularSugerido": "LA TRAMPA DE LA FÓRMULA",
       "texto": "La hija miró otra vez la servilleta y encontró algo raro. Con esa cuenta sola el promedio no subiría de una generación a otra.",
       "pausaPreSeg": 0.1,
-      "pausaPostSeg": 0.22,
+      "pausaPostSeg": 0.75,
       "sfx": []
     },
     {

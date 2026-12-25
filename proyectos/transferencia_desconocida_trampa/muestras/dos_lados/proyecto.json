@@ -1,0 +1,17 @@
+{
+  "id": "transferencia_desconocida_trampa/muestras/dos_lados",
+  "titulo": "Muestra: Los dos lados de la llamada",
+  "fps": 30,
+  "ancho": 720,
+  "alto": 1280,
+  "beats": [
+    {
+      "id": "beat_01",
+      "duracion": 3.5
+    },
+    {
+      "id": "beat_02",
+      "duracion": 6.766667
+    }
+  ]
+}

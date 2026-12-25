@@ -23,6 +23,7 @@ import crypto from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { RAIZ_REPO as RAIZ, leerJsonOpcional, resolverRutasProyecto } from './nucleo_proyectos.mjs';
+import { esRapido } from './modo_rapido.mjs';
 import { aplicaRitmo } from './auditoria_ritmo.mjs';
 import { esEscena3D } from './auditoria_visual.mjs';
 import { abrirNavegador } from './equipo_local.mjs';
@@ -36,7 +37,11 @@ const ESTILOS_3D = ['estudio_3d', '3d_procedural'];
 const ESTILOS_MUNECO = ['estudio_3d'];
 // Excepción que autorizó el dueño el 2026-12-24, solo para ese video y esas seis piezas: que «recuerden a otra cosa»
 // es un aviso. Lo que no se reconoce o tiene un defecto grave sigue bloqueando. No añadas otras sin su permiso.
-const PARECIDOS_COMO_AVISO = { mujeres_al_volante: ['botella', 'llaves', 'tapas', 'celular', 'susto_ella', 'guantera'] };
+// El 2026-12-25 autorizó lo mismo para ocho piezas de llamada_voz_clonada.
+const PARECIDOS_COMO_AVISO = {
+  mujeres_al_volante: ['botella', 'llaves', 'tapas', 'celular', 'susto_ella', 'guantera'],
+  llamada_voz_clonada: ['desconocido', 'sueter_que_se_teje', 'tenis', 'bolsa_de_mano', 'falso_abogado', 'etiqueta_cosida', 'fajo_con_hilo', 'maletin'],
+};
 
 const normal = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const leerTexto = (ruta) => { try { return fs.readFileSync(ruta, 'utf8'); } catch { return ''; } };
@@ -64,6 +69,7 @@ const conMuneco = (r, cfg) => admiteAcabadoMuneco(leerJsonOpcional(path.join(r.c
 
 export function aplicaPiezas(id) {
   if (!aplicaRitmo(id) || EXENTOS.includes(id)) return false;
+  if (esRapido(id)) return false; // sus piezas ya existían; que no haya ninguna nueva lo comprueba motivosModo en el cierre
   const r = rutas(id);
   if (fs.existsSync(r.config)) return true;
   const estilo = leerJsonOpcional(path.join(r.carpetaProyecto, '.reparto.json'))?.estilo?.estilo;
@@ -200,9 +206,7 @@ No arregles nada ni suavices el juicio para que pase.
 `;
 
 /** Captura cada pieza en grande y sin rótulos; con referencia, arma el par izquierda/derecha. */
-export async function capturarPiezas(id, solo = null) {
-  const { createServer } = await import('vite');
-  const { chromium } = await import('playwright-core');
+export async function capturarPiezas(id, solo = null, { entornoCompartido = null } = {}) {
   const r = rutas(id);
   const cfg = leerJsonOpcional(r.config);
   const errores = revisarConfig(cfg, citadasPor(r));
@@ -219,14 +223,23 @@ export async function capturarPiezas(id, solo = null) {
   const capturas = solo && previo?.config === huellaConfig(cfg) ? previo.capturas.filter((c) => !solo.includes(c.id)) : [];
   const pedidas = capturas.length ? cfg.piezas.filter((p) => solo.includes(p.id)) : cfg.piezas;
 
-  const servidor = await createServer({ configFile: path.join(RAIZ, 'vite.config.mjs'), server: { host: '127.0.0.1', port: 0 }, logLevel: 'silent' });
-  let navegador;
+  const esCompartido = Boolean(entornoCompartido?.url && entornoCompartido?.navegador);
+  let servidor = null;
+  let navegador = entornoCompartido?.navegador || null;
+  let url = entornoCompartido?.url || null;
+  let pagina = null;
   try {
-    await servidor.listen();
-    navegador = await abrirNavegador(chromium, { carpeta: r.carpetaProyecto });
-    const pagina = await navegador.newPage({ viewport: { width: 720, height: 1280 } });
+    if (!esCompartido) {
+      const { createServer } = await import('vite');
+      const { chromium } = await import('playwright-core');
+      servidor = await createServer({ configFile: path.join(RAIZ, 'vite.config.mjs'), server: { host: '127.0.0.1', port: 0 }, logLevel: 'silent' });
+      await servidor.listen();
+      navegador = await abrirNavegador(chromium, { carpeta: r.carpetaProyecto });
+      url = `http://127.0.0.1:${servidor.httpServer.address().port}/proyectos/${r.id}/index.html`;
+    }
+    pagina = await navegador.newPage({ viewport: { width: 720, height: 1280 } });
     await pagina.addInitScript((d) => { window.__VIDEOCODE_AUDIO_TIEMPOS__ = d; }, tiempos);
-    await pagina.goto(`http://127.0.0.1:${servidor.httpServer.address().port}/proyectos/${r.id}/index.html`, { waitUntil: 'networkidle' });
+    await pagina.goto(url, { waitUntil: 'domcontentloaded' });
     await pagina.waitForFunction(() => window.__VIDEOCODE_LISTO__ === true, null, { timeout: 90000 });
     // En 3D los rótulos son HTML encima del lienzo: se ocultan para que no delaten la respuesta.
     if (await pagina.evaluate(() => Boolean(document.querySelector('canvas')))) {
@@ -256,8 +269,13 @@ export async function capturarPiezas(id, solo = null) {
       capturas.push({ id: p.id, imagen, par, conReferencia });
     }
   } finally {
-    await navegador?.close();
-    await servidor.close();
+    if (pagina) {
+      try { await pagina.close?.(); } catch { /* mejor esfuerzo */ }
+    }
+    if (!esCompartido) {
+      await navegador?.close();
+      await servidor?.close();
+    }
   }
   // Al final y no al principio: si la captura se corta, siguen las de antes con su juicio.
   const vigentes = new Set(capturas.flatMap((c) => [c.imagen, c.par]));

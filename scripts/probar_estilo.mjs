@@ -29,7 +29,7 @@ test('sin estilo elegido no hay storyboard ni escenas; el guion y la voz sí ava
   assert.match(escribir('muestras/lab/escenas.json'), /coordinador/);
   assert.match(motivosEstilo('nuevo', raiz).join(), /no ha elegido/);
   assert.deepEqual(motivosEstilo('viejo', raiz), []);
-  assert.match(intentar('Bash', { command: 'npm run estilo:elegir -- --proyecto=nuevo --propuesta=a' }), /dueño/);
+  assert.equal(intentar('Bash', { command: 'npm run estilo:elegir -- --proyecto=nuevo' }), null); // abre la ventana del dueño
   assert.match(intentar('Bash', { command: 'npm run estilo:muestras -- --proyecto=nuevo' }), /coordinador/);
   assert.equal(intentar('Bash', { command: 'npm run estilo:muestras -- --proyecto=no_existe' }), null);
 });

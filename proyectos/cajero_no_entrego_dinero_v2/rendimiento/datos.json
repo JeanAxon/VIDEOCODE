@@ -1,0 +1,38 @@
+{
+  "version": "rendimiento_capturas/1",
+  "proyecto": "cajero_no_entrego_dinero_v2",
+  "publicado": "2026-12-22",
+  "duracionSeg": 115,
+  "capturasLeidas": [
+    {
+      "archivo": "captura_2026-12-25_42aad3e246911a05.png",
+      "huella": "42aad3e246911a05"
+    },
+    {
+      "archivo": "captura_2026-12-25_44fbc43b04b93094.png",
+      "huella": "44fbc43b04b93094"
+    },
+    {
+      "archivo": "captura_2026-12-25_5ba57ab827f8f67b.png",
+      "huella": "5ba57ab827f8f67b"
+    },
+    {
+      "archivo": "captura_2026-12-25_f6c920f400ef139d.png",
+      "huella": "f6c920f400ef139d"
+    }
+  ],
+  "lecturas": [
+    {
+      "fecha": "2026-12-25",
+      "vistas": 46115,
+      "compartidos": 128,
+      "comentarios": 2,
+      "reacciones": 637,
+      "retencionPct": 29,
+      "ret3sPct": 62.6,
+      "ret20sPct": 38.2,
+      "segundosMedios": 33,
+      "mayorCaidaSeg": 6
+    }
+  ]
+}

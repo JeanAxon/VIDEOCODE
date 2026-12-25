@@ -1,0 +1,42 @@
+{
+  "version": "rendimiento_capturas/1",
+  "proyecto": "cpccs_verdad_oculta_2026",
+  "publicado": "2026-11-30",
+  "duracionSeg": 165,
+  "capturasLeidas": [
+    {
+      "archivo": "captura_2026-12-25_53757b9809cb9334.png",
+      "huella": "53757b9809cb9334"
+    },
+    {
+      "archivo": "captura_2026-12-25_603e6faea69ca0b0.png",
+      "huella": "603e6faea69ca0b0"
+    },
+    {
+      "archivo": "captura_2026-12-25_bdb38df9c0ae68de.png",
+      "huella": "bdb38df9c0ae68de"
+    },
+    {
+      "archivo": "captura_2026-12-25_ea1ceb448d74d47a.png",
+      "huella": "ea1ceb448d74d47a"
+    },
+    {
+      "archivo": "captura_2026-12-25_f613ed141d40c202.png",
+      "huella": "f613ed141d40c202"
+    }
+  ],
+  "lecturas": [
+    {
+      "fecha": "2026-12-25",
+      "vistas": 9140,
+      "compartidos": 87,
+      "comentarios": 22,
+      "reacciones": 159,
+      "retencionPct": 26,
+      "ret3sPct": 51.1,
+      "ret20sPct": 37.9,
+      "segundosMedios": 43,
+      "mayorCaidaSeg": 8
+    }
+  ]
+}

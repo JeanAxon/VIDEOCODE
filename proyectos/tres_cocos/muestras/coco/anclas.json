@@ -1,0 +1,88 @@
+{
+  "beat_01": {
+    "duracion": 5.3,
+    "vozIni": 0,
+    "vozFin": 5,
+    "titular": "Aceite, leche y galletas",
+    "palabras": [
+      {
+        "txt": "Con",
+        "t0": 0,
+        "t1": 0.25,
+        "clave": null
+      },
+      {
+        "txt": "un",
+        "t0": 0.25,
+        "t1": 0.44,
+        "clave": null
+      },
+      {
+        "txt": "coco",
+        "t0": 0.44,
+        "t1": 0.75,
+        "clave": null
+      },
+      {
+        "txt": "puedes",
+        "t0": 0.75,
+        "t1": 1.19,
+        "clave": null
+      },
+      {
+        "txt": "hacer",
+        "t0": 1.19,
+        "t1": 1.56,
+        "clave": null
+      },
+      {
+        "txt": "aceite",
+        "t0": 1.56,
+        "t1": 2,
+        "clave": null
+      },
+      {
+        "txt": "y",
+        "t0": 2,
+        "t1": 2.13,
+        "clave": null
+      },
+      {
+        "txt": "leche.",
+        "t0": 2.13,
+        "t1": 2.81,
+        "clave": null
+      },
+      {
+        "txt": "Y",
+        "t0": 2.81,
+        "t1": 2.94,
+        "clave": null
+      },
+      {
+        "txt": "también",
+        "t0": 2.94,
+        "t1": 3.44,
+        "clave": null
+      },
+      {
+        "txt": "unas",
+        "t0": 3.44,
+        "t1": 3.75,
+        "clave": null
+      },
+      {
+        "txt": "ricas",
+        "t0": 3.75,
+        "t1": 4.13,
+        "clave": null
+      },
+      {
+        "txt": "galletas.",
+        "t0": 4.13,
+        "t1": 5,
+        "clave": null
+      }
+    ]
+  }
+}

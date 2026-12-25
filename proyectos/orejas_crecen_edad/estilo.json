@@ -1,0 +1,32 @@
+{
+  "recomendada": "oreja_animada",
+  "propuestas": [
+    {
+      "id": "oreja_cerca",
+      "nombre": "La oreja de cerca en 3D",
+      "estilo": "3d_procedural",
+      "combinacion": "3d_con_rotulos_2d",
+      "por_que": "La cámara vive pegada a la oreja, como en un documental: los dedos toman el lóbulo, la foto de joven se pone al lado y se ve cuánto bajó",
+      "costo": "alto: hay que modelar cada escena, aunque la cabeza y la oreja sirven para casi todo el video",
+      "riesgo": "piel, dedos y cara tan de cerca; cualquier defecto se nota"
+    },
+    {
+      "id": "espejo",
+      "nombre": "Frente al espejo en 2D",
+      "estilo": "laboratorio_2d",
+      "combinacion": "laboratorio_con_personajes",
+      "por_que": "Es una pequeña comedia en el baño: se toca la oreja, saca su foto de joven, se compara y descubre el cambio en su propia cara",
+      "costo": "medio: personaje con ficha y tomas dibujadas con piezas hechas",
+      "riesgo": "es dibujo, no parece piel real, y el control automático de estética ya ha frenado este estilo"
+    },
+    {
+      "id": "oreja_animada",
+      "nombre": "Oreja de cerca, Julián animado",
+      "estilo": "estudio_3d",
+      "combinacion": "3d_con_rotulos_2d",
+      "por_que": "La cámara sigue pegada a la oreja, pero Julián es un personaje de película animada: su cara cuenta la sorpresa",
+      "costo": "alto: cada escena se programa, con oreja, manos y Julián ya hechos",
+      "riesgo": "se pierde el efecto de documental, y los dedos de cerca aún deben corregirse"
+    }
+  ]
+}

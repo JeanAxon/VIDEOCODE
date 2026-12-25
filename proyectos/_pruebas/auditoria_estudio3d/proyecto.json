@@ -1,12 +1,11 @@
 {
   "id": "_pruebas/auditoria_estudio3d",
-  "titulo": "Auditoría Visual 2D↔3D, Movimiento y 16 Expresiones",
+  "titulo": "Auditoría visual: movimiento y 16 expresiones",
   "fps": 30,
   "ancho": 720,
   "alto": 1280,
   "beats": [
     { "id": "audit_expresiones_3d", "duracion": 3.0 },
-    { "id": "audit_movimiento_hibrido", "duracion": 3.0 },
-    { "id": "audit_camara_2d_3d", "duracion": 3.0 }
+    { "id": "audit_movimiento_hibrido", "duracion": 3.0 }
   ]
 }

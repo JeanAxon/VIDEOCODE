@@ -1,0 +1,38 @@
+{
+  "version": "rendimiento_capturas/1",
+  "proyecto": "transferencia_equivocada_v2",
+  "publicado": "2026-12-06",
+  "duracionSeg": null,
+  "capturasLeidas": [
+    {
+      "archivo": "captura_2026-12-25_2235a0231f9c30b7.png",
+      "huella": "2235a0231f9c30b7"
+    },
+    {
+      "archivo": "captura_2026-12-25_ab0ad405885031af.png",
+      "huella": "ab0ad405885031af"
+    },
+    {
+      "archivo": "captura_2026-12-25_b60d5f4c5eb7efbe.png",
+      "huella": "b60d5f4c5eb7efbe"
+    },
+    {
+      "archivo": "captura_2026-12-25_c93fc84115541e1c.png",
+      "huella": "c93fc84115541e1c"
+    }
+  ],
+  "lecturas": [
+    {
+      "fecha": "2026-12-25",
+      "vistas": 12453,
+      "compartidos": 22,
+      "comentarios": 4,
+      "reacciones": 152,
+      "retencionPct": 23,
+      "ret3sPct": 52.1,
+      "ret20sPct": 32.8,
+      "segundosMedios": 38,
+      "mayorCaidaSeg": 8
+    }
+  ]
+}

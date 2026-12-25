@@ -1,0 +1,15 @@
+{
+  "version": "escenas/2", "motor": "laboratorio2d", "fondo": "noche", "subtitulos": "completos",
+  "actores": {
+    "crujiente": { "tipo": "etiqueta", "texto": "Crujiente" },
+    "plato": { "tipo": "etiqueta", "texto": "De restaurante" },
+    "tuyo": { "tipo": "etiqueta", "texto": "El tuyo" },
+    "salsa": { "tipo": "etiqueta", "texto": "¿La salsa?" }
+  },
+  "beats": [ { "id": "beat_01", "enfasis": ["cruje", "blando", "salsa"], "acciones": [
+    { "en": "inicio", "hacer": "aparecer", "actor": "crujiente" },
+    { "en": "naranja", "hacer": "aparecer", "actor": "plato", "debajo_de": "crujiente" },
+    { "en": "tuyo", "hacer": "aparecer", "actor": "tuyo", "debajo_de": "plato" },
+    { "en": "solo", "hacer": "aparecer", "actor": "salsa", "debajo_de": "tuyo" }
+  ] } ]
+}

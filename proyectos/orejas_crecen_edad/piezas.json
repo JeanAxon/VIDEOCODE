@@ -1,0 +1,73 @@
+{
+ "referencia": null,
+ "piezas": [
+  {
+   "id": "oreja_dedos",
+   "acepta": [
+    "oreja",
+    "lóbulo"
+   ],
+   "beat": "beat_01",
+   "seg": 0.1
+  },
+  {
+   "id": "oreja_oido",
+   "acepta": [
+    "oreja"
+   ],
+   "beat": "beat_01",
+   "seg": 0.6
+  },
+  {
+   "id": "cara_sorpresa",
+   "acepta": [
+    "sorpres",
+    "sorprend",
+    "asombr"
+   ],
+   "beat": "beat_01",
+   "seg": 1.1
+  },
+  {
+   "id": "cara_triunfo",
+   "acepta": [
+    "orgull",
+    "satisf",
+    "triunf",
+    "sonr"
+   ],
+   "beat": "beat_01",
+   "seg": 1.6
+  },
+  {
+   "id": "cara_susto",
+   "acepta": [
+    "asust",
+    "susto",
+    "miedo",
+    "preocup"
+   ],
+   "beat": "beat_01",
+   "seg": 2.1
+  },
+  {
+   "id": "cara_risa",
+   "acepta": [
+    "ríe",
+    "riendo",
+    "risa",
+    "carcajada"
+   ],
+   "beat": "beat_01",
+   "seg": 2.6
+  },
+  {
+   "id": "espejo_entero",
+   "acepta": [
+    "espejo"
+   ],
+   "beat": "beat_02",
+   "seg": 0.1
+  }
+ ]
+}

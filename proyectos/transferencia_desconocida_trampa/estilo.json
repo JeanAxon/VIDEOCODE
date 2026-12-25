@@ -1,0 +1,24 @@
+{
+  "pedido_por_dueno": "Personajes 2D",
+  "recomendada": "dos_lados",
+  "propuestas": [
+    {
+      "id": "dos_lados",
+      "nombre": "Los dos lados de la llamada",
+      "estilo": "laboratorio_2d",
+      "combinacion": "laboratorio_con_personajes",
+      "por_que": "La pantalla se parte y se ve a la vez a quien contesta y al hombre que llama: tú sabes que miente antes que la persona del video. La línea que los separa se mueve según quién manda en la llamada.",
+      "costo": "alto: dos personajes actuando a la vez en casi cada toma",
+      "riesgo": "cada persona ocupa media pantalla, los gestos tienen que ser grandes"
+    },
+    {
+      "id": "tus_ojos",
+      "nombre": "Visto con tus ojos",
+      "estilo": "laboratorio_2d",
+      "combinacion": "laboratorio_con_personajes",
+      "por_que": "La cámara eres tú: son tus manos, tu celular y te miran a ti. Al hombre solo lo conoces por la llamada.",
+      "costo": "medio: menos personas por toma y más celular",
+      "riesgo": "a ti nunca se te ve la cara, la emoción depende de quien te mira y puede cansar tanta pantalla de celular"
+    }
+  ]
+}

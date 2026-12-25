@@ -12,7 +12,7 @@
         ]
       },
       {
-        "matcher": "Read|Bash",
+        "matcher": "Read|Bash|mcp__filesystem__read_.*|mcp__desktop-commander__read_.*",
         "hooks": [
           {
             "type": "command",
@@ -35,6 +35,17 @@
       },
       {
         "matcher": "Read|Bash|Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/guardian_lecturas.mjs\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
         "hooks": [
           {
             "type": "command",

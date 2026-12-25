@@ -2,7 +2,7 @@
 // genera la hoja visual salida/<id>/ver_beats.png y ejecuta el detector de congelamiento por píxeles
 // en el área héroe entre 50 %, 75 % y 92 % (guardando salida/<id>/ver_beats_congelamiento.json).
 // Uso:
-//   node scripts/ver_beats.mjs --proyecto=<id> [--beats=1,2,3 | --beats=1..5]
+//   node scripts/ver_beats.mjs --proyecto=<id> [--beats=1,2,3 | --beats=1..5] [--forzar]
 //   node scripts/ver_beats.mjs --proyecto=<id> --solo-analizar [--beats=1..22]
 import { motivosPiezas } from './piezas.mjs';
 import fs from 'node:fs';
@@ -871,18 +871,10 @@ function hashArchivoTextoBeat(ruta) {
 }
 
 /**
- * Guarda o fusiona `salida/<id>/ver_beats_meta.json` con el rango exacto capturado,
- * timestamp y hashes SHA-1 actuales de los `beats/beat_XX.js` cubiertos.
+ * Calcula los hashes actuales por beat y de utilería con el mismo criterio exacto
+ * que consume `estado_plan.mjs` en `ver_beats_meta.json`.
  */
-function guardarManifiestoEvidencia({ proyecto, dirProyecto, dirSalida, beatNums, outPng, items }) {
-  if (!Array.isArray(beatNums) || beatNums.length === 0) return null;
-  const rutaMeta = path.join(dirSalida, 'ver_beats_meta.json');
-  const previo = leerJsonSeguro(rutaMeta);
-  const capturasPrevias = Array.isArray(previo?.capturas) ? previo.capturas : [];
-
-  const inicio = Math.min(...beatNums);
-  const fin = Math.max(...beatNums);
-  const clave = `${inicio}-${fin}`;
+export function calcularHashesBeatsProyecto({ dirProyecto, beatNums }) {
   const hGrupo = crypto.createHash('sha1');
   const hashesPorBeat = {};
   const esDeclarativo = detectarModoDeclarativo(dirProyecto);
@@ -920,16 +912,175 @@ function guardarManifiestoEvidencia({ proyecto, dirProyecto, dirSalida, beatNums
   }
 
   const utileriaInfo = calcularHashUtileria(dirProyecto);
+  return {
+    hashGrupo: hGrupo.digest('hex').slice(0, 12),
+    hashesPorBeat,
+    hashUtileria: utileriaInfo.hash,
+    archivosUtileria: utileriaInfo.archivos,
+  };
+}
+
+/** Reconstruye los mensajes de error DOM de un beat a partir de su objeto `auditoriaDom.porBeat[id]`. */
+export function extraerErroresDomBeat(dom) {
+  const errores = [];
+  if (!dom || typeof dom !== 'object') return errores;
+  if (dom.titular && dom.titular.ok === false && Array.isArray(dom.titular.alertas)) {
+    errores.push(...dom.titular.alertas);
+  }
+  if (dom.velos && dom.velos.ok === false && Array.isArray(dom.velos.errores)) {
+    errores.push(...dom.velos.errores.map((e) => e?.mensaje).filter(Boolean));
+  }
+  if (dom.bomba && dom.bomba.evaluada && dom.bomba.ok === false && Array.isArray(dom.bomba.errores)) {
+    errores.push(...dom.bomba.errores.map((e) => e?.mensaje).filter(Boolean));
+  }
+  return errores;
+}
+
+/** Extrae las incidencias del revisor 3D asociadas a `idBeat` desde un `ver_beats_revisor3d.json` previo. */
+function extraerIncidencias3dBeatPrevio(revisor3dPrevio, idBeat) {
+  if (!revisor3dPrevio || typeof revisor3dPrevio !== 'object') return [];
+  if (revisor3dPrevio.incidenciasPorBeat && Array.isArray(revisor3dPrevio.incidenciasPorBeat[idBeat])) {
+    return revisor3dPrevio.incidenciasPorBeat[idBeat];
+  }
+  const acumuladas = [
+    ...(Array.isArray(revisor3dPrevio.sujetosFueraORecortados) ? revisor3dPrevio.sujetosFueraORecortados : []),
+    ...(Array.isArray(revisor3dPrevio.framesVacios)
+      ? revisor3dPrevio.framesVacios.filter((x) => x && x.tipo === 'luz_negra')
+      : []),
+  ];
+  return acumuladas.filter((x) => x && x.beat === idBeat);
+}
+
+/**
+ * Clasifica qué beats ya tienen capturas PNG + métricas DOM (+ revisor 3D si aplica) vigentes en disco
+ * y cuáles necesitan abrir Vite + Chromium.
+ */
+export function seleccionarBeatsEnCache({
+  beatNums,
+  dirTemp,
+  ps,
+  hashesActuales,
+  tiemposPorBeatActuales = {},
+  metaPrevio,
+  congelamientoPrevio,
+  revisor3dPrevio = null,
+  esModo3dOHibrido = false,
+  forzar = false,
+}) {
+  const cacheadosPorNum = new Map();
+  if (forzar || !Array.isArray(beatNums) || beatNums.length === 0) {
+    return { beatsPendientes: Array.isArray(beatNums) ? [...beatNums] : [], cacheadosPorNum };
+  }
+
+  const capturasOrdenadas = Array.isArray(metaPrevio?.capturas)
+    ? [...metaPrevio.capturas]
+        .filter(Boolean)
+        .sort((a, b) => String(b.capturadoEn || '').localeCompare(String(a.capturadoEn || '')))
+    : [];
+  const domPorBeatPrevio = congelamientoPrevio?.auditoriaDom?.porBeat || {};
+  const beatsPendientes = [];
+
+  for (const num of beatNums) {
+    const id = `beat_${String(num).padStart(2, '0')}`;
+    const hashActual = hashesActuales?.hashesPorBeat?.[id];
+    if (!hashActual || hashActual === 'FALTA') {
+      beatsPendientes.push(num);
+      continue;
+    }
+
+    const capturaBeat = capturasOrdenadas.find(
+      (c) => c.hashesPorBeat && Object.prototype.hasOwnProperty.call(c.hashesPorBeat, id)
+    );
+    const tiempoVigente =
+      !capturaBeat?.tiemposPorBeat?.[id] ||
+      !tiemposPorBeatActuales?.[id] ||
+      capturaBeat.tiemposPorBeat[id] === tiemposPorBeatActuales[id];
+
+    if (
+      !capturaBeat ||
+      capturaBeat.hashUtileria !== hashesActuales.hashUtileria ||
+      capturaBeat.hashesPorBeat[id] !== hashActual ||
+      !tiempoVigente
+    ) {
+      beatsPendientes.push(num);
+      continue;
+    }
+
+    const domPrevio = domPorBeatPrevio[id];
+    if (!domPrevio || typeof domPrevio !== 'object') {
+      beatsPendientes.push(num);
+      continue;
+    }
+
+    if (esModo3dOHibrido && (!revisor3dPrevio || typeof revisor3dPrevio !== 'object')) {
+      beatsPendientes.push(num);
+      continue;
+    }
+
+    const itemsBeat = [];
+    let pngsCompletos = true;
+    for (const p of ps) {
+      const rutaPng = path.join(dirTemp, `${id}_${Math.round(p * 100)}.png`);
+      if (!fs.existsSync(rutaPng) || fs.statSync(rutaPng).size <= 0) {
+        pngsCompletos = false;
+        break;
+      }
+      itemsBeat.push({ id, p, ruta: rutaPng });
+    }
+    if (!pngsCompletos) {
+      beatsPendientes.push(num);
+      continue;
+    }
+
+    const etiquetadosBeat = esModo3dOHibrido
+      ? Number(revisor3dPrevio?.etiquetadosPorBeat?.[id] ?? revisor3dPrevio?.etiquetadosDetectados ?? 0)
+      : 0;
+    cacheadosPorNum.set(num, {
+      items: itemsBeat,
+      errores: extraerErroresDomBeat(domPrevio),
+      incidenciasRevisor3d: esModo3dOHibrido ? extraerIncidencias3dBeatPrevio(revisor3dPrevio, id) : [],
+      maxEtiquetados3d: etiquetadosBeat,
+      dom: domPrevio,
+    });
+  }
+
+  return { beatsPendientes, cacheadosPorNum };
+}
+
+/**
+ * Guarda o fusiona `salida/<id>/ver_beats_meta.json` con el rango exacto capturado,
+ * timestamp y hashes SHA-1 actuales de los `beats/beat_XX.js` cubiertos.
+ */
+function guardarManifiestoEvidencia({
+  proyecto,
+  dirProyecto,
+  dirSalida,
+  beatNums,
+  outPng,
+  items,
+  hashesCalculados = null,
+  tiemposPorBeat = null,
+}) {
+  if (!Array.isArray(beatNums) || beatNums.length === 0) return null;
+  const rutaMeta = path.join(dirSalida, 'ver_beats_meta.json');
+  const previo = leerJsonSeguro(rutaMeta);
+  const capturasPrevias = Array.isArray(previo?.capturas) ? previo.capturas : [];
+
+  const inicio = Math.min(...beatNums);
+  const fin = Math.max(...beatNums);
+  const clave = `${inicio}-${fin}`;
+  const infoHashes = hashesCalculados || calcularHashesBeatsProyecto({ dirProyecto, beatNums });
   const entrada = {
     clave,
     rango: `${inicio}..${fin}`,
     inicio,
     fin,
     beats: [...beatNums],
-    hashGrupo: hGrupo.digest('hex').slice(0, 12),
-    hashesPorBeat,
-    hashUtileria: utileriaInfo.hash,
-    archivosUtileria: utileriaInfo.archivos,
+    hashGrupo: infoHashes.hashGrupo,
+    hashesPorBeat: infoHashes.hashesPorBeat,
+    ...(tiemposPorBeat ? { tiemposPorBeat } : {}),
+    hashUtileria: infoHashes.hashUtileria,
+    archivosUtileria: infoHashes.archivosUtileria,
     capturadoEn: new Date().toISOString(),
     hojaPng: path.relative(RAIZ_REPO, outPng).split(path.sep).join('/'),
     archivosPng: items.map((it) => path.relative(RAIZ_REPO, it.ruta).split(path.sep).join('/')),
@@ -1032,7 +1183,7 @@ function resolverConfigBombaBeat({ rutaBeatJs, idBeat, anclaBeat, tiemposSfx, be
   };
 }
 
-export async function verBeats({ proyecto, beatsSpec = null, soloAnalizar = false }) {
+export async function verBeats({ proyecto, beatsSpec = null, soloAnalizar = false, forzar = false, entornoCompartido = null, silencioso = false }) {
   if (!proyecto) throw new Error('Indica --proyecto=<id>');
   const rutas = resolverRutasProyecto(proyecto, RAIZ_REPO);
   const rutaTiempos = path.join(rutas.carpetaSalida, 'audio_tiempos.json');
@@ -1075,7 +1226,13 @@ export async function verBeats({ proyecto, beatsSpec = null, soloAnalizar = fals
   const errores = [];
   const avisos = [];
   const incidenciasRevisor3d = [];
+  const incidencias3dPorBeat = {};
+  const etiquetados3dPorBeat = {};
   let maxEtiquetados3d = 0;
+  let infoCache = null;
+  const revisor3dPrevio = esModo3dOHibrido
+    ? leerJsonSeguro(path.join(rutas.carpetaSalida, 'ver_beats_revisor3d.json'))
+    : null;
   const auditoriaDomNuevos = {};
   const evaluarLoopAhora =
     declaraBucle &&
@@ -1088,188 +1245,264 @@ export async function verBeats({ proyecto, beatsSpec = null, soloAnalizar = fals
     const dirTemp = path.join(rutas.carpetaSalida, '_ver_beats_tmp');
     fs.mkdirSync(dirTemp, { recursive: true });
 
-    const servidor = await createServer({
-      configFile: path.join(RAIZ_REPO, 'vite.config.mjs'),
-      server: { host: '127.0.0.1', port: 0, strictPort: false },
-      logLevel: 'silent',
-    });
-    await servidor.listen();
-    const { port } = servidor.httpServer.address();
-    const url = `http://127.0.0.1:${port}/proyectos/${proyecto}/index.html`;
-
-    const navegador = await abrirNavegador(chromium, {
-      executablePath: encontrarChromium(),
-      carpeta: rutas.carpetaProyecto,
-    });
-    let paginaBucle = null;
-    const abrir = async () => {
-      const pagina = await abrirProyecto(navegador, {
-        url, tiempos,
-        preparar: (p) => {
-          p.on('pageerror', (e) => errores.push(String(e)));
-          p.on('console', (m) => { if (m.type() === 'error') errores.push(m.text()); });
-        },
-      });
-      paginaBucle ||= pagina;
-      // Si es 3D o híbrido, preparar revisor espacial no destructivo (`motor/revisor.js`).
-      if (esModo3dOHibrido) {
-        await pagina.evaluate(async () => {
-          try {
-            const base = window.__VIDEOCODE_BASE__;
-            if (base && base.escena && base.camara && base.renderizador) {
-              const mod = await import('/motor/revisor.js');
-              if (typeof mod.crearRevisor === 'function') {
-                window.__VIDEOCODE_REVISOR_3D__ = mod.crearRevisor(base.escena, base.camara, base.renderizador);
-              }
-            }
-          } catch {
-            window.__VIDEOCODE_REVISOR_3D__ = null;
-          }
-        });
-      }
-      return pagina;
-    };
-
     const limites = cargarLimitesDuros();
     const ps = limites?.congelamiento?.framesClave || [0.08, 0.25, 0.50, 0.75, 0.92];
-    // Cada beat anota lo suyo aparte y se junta en orden: el informe no depende de qué página acabó antes.
-    const porBeat = await repartir(beatNums, abrir, async (pagina, num) => {
-      const items = [];
-      const errores = [];
-      const incidenciasRevisor3d = [];
+    const hashesActuales = calcularHashesBeatsProyecto({ dirProyecto: rutas.carpetaProyecto, beatNums });
+    const tiemposPorBeatActuales = {};
+    for (const num of beatNums) {
       const id = `beat_${String(num).padStart(2, '0')}`;
       const b = tiempos.beats.find((x) => x.id === id);
-      if (!b) return null;
-      let domMedio = null;
-      for (const p of ps) {
-        const f = Math.round((b.inicioSeg + b.duracionSeg * p) * fps);
-        await pagina.evaluate(([fr, rFps]) => window.irAFrame(fr, rFps), [f, fps]);
-        await pagina.waitForTimeout(35);
-        const ruta = path.join(dirTemp, `${id}_${Math.round(p * 100)}.png`);
-        await pagina.screenshot({ path: ruta });
-        items.push({ id, p, ruta });
+      if (b) tiemposPorBeatActuales[id] = `${fps}:${b.inicioSeg}:${b.duracionSeg}`;
+    }
+    const metaPrevio = leerJsonSeguro(path.join(rutas.carpetaSalida, 'ver_beats_meta.json'));
+    const congelamientoPrevio = leerJsonSeguro(path.join(rutas.carpetaSalida, 'ver_beats_congelamiento.json'));
 
-        if (p === 0.5) {
-          domMedio = await pagina.evaluate(inspeccionarDomActivo);
-        }
-
-        if (esModo3dOHibrido && (p === 0.25 || p === 0.5 || p === 0.75)) {
-          const rep3d = await pagina.evaluate((tSeg) => {
-            try {
-              const rev = window.__VIDEOCODE_REVISOR_3D__;
-              if (!rev || typeof rev.revisarFotograma !== 'function') return null;
-              return rev.revisarFotograma(tSeg);
-            } catch {
-              return null;
-            }
-          }, b.inicioSeg + b.duracionSeg * p);
-          if (rep3d) {
-            if (Number(rep3d.etiquetadosDetectados) > maxEtiquetados3d) {
-              maxEtiquetados3d = Number(rep3d.etiquetadosDetectados);
-            }
-            for (const av of rep3d.avisos || []) {
-              incidenciasRevisor3d.push({
-                beat: id,
-                p: Math.round(p * 100),
-                tipo: av.tipo,
-                severidad: av.severidad,
-                sujeto: av.contexto?.sujeto || av.contexto?.nombre || null,
-                objeto: av.contexto?.objeto || null,
-                mensaje: av.mensaje,
-              });
-            }
-          }
-        }
-      }
-
-      // Medición DOM real (titular, z-order de velos, visibilidad de sello bomba)
-      if (!domMedio) {
-        const fMid = Math.round((b.inicioSeg + b.duracionSeg * 0.5) * fps);
-        await pagina.evaluate(([fr, rFps]) => window.irAFrame(fr, rFps), [fMid, fps]);
-        await pagina.waitForTimeout(35);
-        domMedio = await pagina.evaluate(inspeccionarDomActivo);
-      }
-
-      const titularRes = evaluarTitularRect(domMedio?.titular, id);
-      if (!titularRes.ok) {
-        errores.push(...titularRes.alertas);
-      }
-      const velosRes = evaluarVelosLista(domMedio?.velos || [], id);
-      if (!velosRes.ok) {
-        errores.push(...velosRes.errores.map((e) => e.mensaje));
-      }
-
-      const rutaBeatJs = path.join(rutas.carpetaProyecto, 'beats', `${id}.js`);
-      const anclaBeat = ANCLAS?.[id] || { duracion: b.duracionSeg };
-      const cfgBomba = resolverConfigBombaBeat({
-        rutaBeatJs,
-        idBeat: id,
-        anclaBeat,
-        tiemposSfx: tiempos.sfx,
-        beatDecl: escenasDecl?.beats?.find((x) => x && x.id === id) || null,
-      });
-      const bombaHabilitada =
-        !cfgBomba.deshabilitadaExplicita &&
-        (Boolean(domMedio?.bomba?.montada) || cfgBomba.declaradaExplicita);
-
-      let bombaRes = { evaluada: false, omitidaPorTarde: false, ok: true, errores: [] };
-      let tEvalBomba = null;
-      if (bombaHabilitada && Number.isFinite(cfgBomba.tBomba)) {
-        if (cfgBomba.tBomba <= 0.85 * b.duracionSeg) {
-          tEvalBomba = Number(Math.min(cfgBomba.tBomba + 0.35, b.duracionSeg - 0.1).toFixed(3));
-          const frameEval = Math.round((b.inicioSeg + tEvalBomba) * fps);
-          await pagina.evaluate(([fr, rFps]) => window.irAFrame(fr, rFps), [frameEval, fps]);
-          await pagina.waitForTimeout(35);
-          const domEnBomba = await pagina.evaluate(inspeccionarDomActivo);
-          bombaRes = evaluarBombaEstado({
-            habilitada: true,
-            duracion: b.duracionSeg,
-            tBomba: cfgBomba.tBomba,
-            bomba: domEnBomba?.bomba,
-            titular: domEnBomba?.titular || domMedio?.titular,
-            idBeat: id,
-          });
-          if (!bombaRes.ok) {
-            errores.push(...bombaRes.errores.map((e) => e.mensaje));
-          }
-        } else {
-          bombaRes = { evaluada: false, omitidaPorTarde: true, ok: true, errores: [] };
-        }
-      }
-
-      const dom = {
-        id,
-        titular: titularRes,
-        velos: velosRes,
-        bomba: {
-          habilitada: bombaHabilitada,
-          tBomba: cfgBomba.tBomba,
-          tEvaluacion: tEvalBomba,
-          ...bombaRes,
-        },
-      };
-      return { items, errores, incidenciasRevisor3d, dom };
+    const { beatsPendientes, cacheadosPorNum } = seleccionarBeatsEnCache({
+      beatNums,
+      dirTemp,
+      ps,
+      hashesActuales,
+      tiemposPorBeatActuales,
+      metaPrevio,
+      congelamientoPrevio,
+      revisor3dPrevio,
+      esModo3dOHibrido,
+      forzar,
     });
-    const items = [];
-    for (const x of porBeat.filter(Boolean)) {
-      items.push(...x.items);
-      errores.push(...x.errores);
-      incidenciasRevisor3d.push(...x.incidenciasRevisor3d);
-      auditoriaDomNuevos[x.dom.id] = x.dom;
+
+    const rutaLoopF0 = path.join(dirTemp, '_loop_f0.png');
+    const rutaLoopFN = path.join(dirTemp, '_loop_fN.png');
+    const tienePngsLoop =
+      fs.existsSync(rutaLoopF0) &&
+      fs.statSync(rutaLoopF0).size > 0 &&
+      fs.existsSync(rutaLoopFN) &&
+      fs.statSync(rutaLoopFN).size > 0;
+    const necesitaCapturarLoop =
+      evaluarLoopAhora &&
+      (forzar || !tienePngsLoop || !cacheadosPorNum.has(1) || !cacheadosPorNum.has(totalBeatsProyecto));
+
+    infoCache = {
+      reutilizados: beatNums.length - beatsPendientes.length,
+      capturados: beatsPendientes.length,
+      sinNavegador: beatsPendientes.length === 0 && !necesitaCapturarLoop,
+    };
+
+    const nuevosPorNum = new Map();
+    if (beatsPendientes.length > 0 || necesitaCapturarLoop) {
+      const esCompartido = Boolean(entornoCompartido?.url && entornoCompartido?.navegador);
+      let servidor = null;
+      let navegador = entornoCompartido?.navegador || null;
+      let url = entornoCompartido?.url || null;
+      try {
+        if (!esCompartido) {
+          servidor = await createServer({
+            configFile: path.join(RAIZ_REPO, 'vite.config.mjs'),
+            server: { host: '127.0.0.1', port: 0, strictPort: false },
+            logLevel: 'silent',
+          });
+          await servidor.listen();
+          const { port } = servidor.httpServer.address();
+          url = `http://127.0.0.1:${port}/proyectos/${proyecto}/index.html`;
+
+          navegador = await abrirNavegador(chromium, {
+            executablePath: encontrarChromium(),
+            carpeta: rutas.carpetaProyecto,
+          });
+        }
+        let paginaBucle = null;
+        const abrir = async () => {
+          const pagina = await abrirProyecto(navegador, {
+            url,
+            tiempos,
+            omitirFrameInicial: true,
+            preparar: (p) => {
+              p.on('pageerror', (e) => errores.push(String(e)));
+              p.on('console', (m) => { if (m.type() === 'error') errores.push(m.text()); });
+            },
+          });
+          if (!esCompartido) paginaBucle ||= pagina;
+          // Si es 3D o híbrido, preparar revisor espacial no destructivo (`motor/revisor.js`).
+          if (esModo3dOHibrido) {
+            await pagina.evaluate(async () => {
+              try {
+                const base = window.__VIDEOCODE_BASE__;
+                if (base && base.escena && base.camara && base.renderizador) {
+                  const mod = await import('/motor/revisor.js');
+                  if (typeof mod.crearRevisor === 'function') {
+                    window.__VIDEOCODE_REVISOR_3D__ = mod.crearRevisor(base.escena, base.camara, base.renderizador);
+                  }
+                }
+              } catch {
+                window.__VIDEOCODE_REVISOR_3D__ = null;
+              }
+            });
+          }
+          return pagina;
+        };
+
+        if (beatsPendientes.length > 0) {
+          // Cada beat anota lo suyo aparte y se junta en orden: el informe no depende de qué página acabó antes.
+          const porBeatPendiente = await repartir(beatsPendientes, abrir, async (pagina, num) => {
+            const itemsBeat = [];
+            const erroresBeat = [];
+            const incidenciasBeat3d = [];
+            let maxEtiquetadosBeat = 0;
+            const id = `beat_${String(num).padStart(2, '0')}`;
+            const b = tiempos.beats.find((x) => x.id === id);
+            if (!b) return null;
+            let domMedio = null;
+            for (const p of ps) {
+              const f = Math.round((b.inicioSeg + b.duracionSeg * p) * fps);
+              await pagina.evaluate(([fr, rFps]) => window.irAFrame(fr, rFps), [f, fps]);
+              await pagina.waitForTimeout(35);
+              const ruta = path.join(dirTemp, `${id}_${Math.round(p * 100)}.png`);
+              await pagina.screenshot({ path: ruta });
+              itemsBeat.push({ id, p, ruta });
+
+              if (p === 0.5) {
+                domMedio = await pagina.evaluate(inspeccionarDomActivo);
+              }
+
+              if (esModo3dOHibrido && (p === 0.25 || p === 0.5 || p === 0.75)) {
+                const rep3d = await pagina.evaluate((tSeg) => {
+                  try {
+                    const rev = window.__VIDEOCODE_REVISOR_3D__;
+                    if (!rev || typeof rev.revisarFotograma !== 'function') return null;
+                    return rev.revisarFotograma(tSeg);
+                  } catch {
+                    return null;
+                  }
+                }, b.inicioSeg + b.duracionSeg * p);
+                if (rep3d) {
+                  if (Number(rep3d.etiquetadosDetectados) > maxEtiquetadosBeat) {
+                    maxEtiquetadosBeat = Number(rep3d.etiquetadosDetectados);
+                  }
+                  for (const av of rep3d.avisos || []) {
+                    incidenciasBeat3d.push({
+                      beat: id,
+                      p: Math.round(p * 100),
+                      tipo: av.tipo,
+                      severidad: av.severidad,
+                      sujeto: av.contexto?.sujeto || av.contexto?.nombre || null,
+                      objeto: av.contexto?.objeto || null,
+                      mensaje: av.mensaje,
+                    });
+                  }
+                }
+              }
+            }
+
+            // Medición DOM real (titular, z-order de velos, visibilidad de sello bomba)
+            if (!domMedio) {
+              const fMid = Math.round((b.inicioSeg + b.duracionSeg * 0.5) * fps);
+              await pagina.evaluate(([fr, rFps]) => window.irAFrame(fr, rFps), [fMid, fps]);
+              await pagina.waitForTimeout(35);
+              domMedio = await pagina.evaluate(inspeccionarDomActivo);
+            }
+
+            const titularRes = evaluarTitularRect(domMedio?.titular, id);
+            const velosRes = evaluarVelosLista(domMedio?.velos || [], id);
+
+            const rutaBeatJs = path.join(rutas.carpetaProyecto, 'beats', `${id}.js`);
+            const anclaBeat = ANCLAS?.[id] || { duracion: b.duracionSeg };
+            const cfgBomba = resolverConfigBombaBeat({
+              rutaBeatJs,
+              idBeat: id,
+              anclaBeat,
+              tiemposSfx: tiempos.sfx,
+              beatDecl: escenasDecl?.beats?.find((x) => x && x.id === id) || null,
+            });
+            const bombaHabilitada =
+              !cfgBomba.deshabilitadaExplicita &&
+              (Boolean(domMedio?.bomba?.montada) || cfgBomba.declaradaExplicita);
+
+            let bombaRes = { evaluada: false, omitidaPorTarde: false, ok: true, errores: [] };
+            let tEvalBomba = null;
+            if (bombaHabilitada && Number.isFinite(cfgBomba.tBomba)) {
+              if (cfgBomba.tBomba <= 0.85 * b.duracionSeg) {
+                tEvalBomba = Number(Math.min(cfgBomba.tBomba + 0.35, b.duracionSeg - 0.1).toFixed(3));
+                const frameEval = Math.round((b.inicioSeg + tEvalBomba) * fps);
+                await pagina.evaluate(([fr, rFps]) => window.irAFrame(fr, rFps), [frameEval, fps]);
+                await pagina.waitForTimeout(35);
+                const domEnBomba = await pagina.evaluate(inspeccionarDomActivo);
+                bombaRes = evaluarBombaEstado({
+                  habilitada: true,
+                  duracion: b.duracionSeg,
+                  tBomba: cfgBomba.tBomba,
+                  bomba: domEnBomba?.bomba,
+                  titular: domEnBomba?.titular || domMedio?.titular,
+                  idBeat: id,
+                });
+              } else {
+                bombaRes = { evaluada: false, omitidaPorTarde: true, ok: true, errores: [] };
+              }
+            }
+
+            const dom = {
+              id,
+              titular: titularRes,
+              velos: velosRes,
+              bomba: {
+                habilitada: bombaHabilitada,
+                tBomba: cfgBomba.tBomba,
+                tEvaluacion: tEvalBomba,
+                ...bombaRes,
+              },
+            };
+            erroresBeat.push(...extraerErroresDomBeat(dom));
+            return {
+              items: itemsBeat,
+              errores: erroresBeat,
+              incidenciasRevisor3d: incidenciasBeat3d,
+              maxEtiquetados3d: maxEtiquetadosBeat,
+              dom,
+            };
+          }, undefined, { cerrarPaginas: esCompartido });
+          beatsPendientes.forEach((num, idx) => {
+            if (porBeatPendiente[idx]) nuevosPorNum.set(num, porBeatPendiente[idx]);
+          });
+        }
+
+        if (necesitaCapturarLoop) {
+          const pagina = paginaBucle || (await abrir());
+          try {
+            const totalFrames = Math.max(2, Math.round(Number(tiempos.duracionTotalSeg || 0) * fps));
+            await pagina.evaluate((rFps) => window.irAFrame(0, rFps), fps);
+            await pagina.waitForTimeout(35);
+            await pagina.screenshot({ path: rutaLoopF0 });
+            await pagina.evaluate(([fr, rFps]) => window.irAFrame(fr, rFps), [totalFrames - 1, fps]);
+            await pagina.waitForTimeout(35);
+            await pagina.screenshot({ path: rutaLoopFN });
+          } finally {
+            if (esCompartido) {
+              try { await pagina.close?.(); } catch { /* mejor esfuerzo */ }
+            }
+          }
+        }
+      } finally {
+        if (!esCompartido) {
+          if (navegador) await navegador.close();
+          if (servidor) await servidor.close();
+        }
+      }
     }
 
-    if (evaluarLoopAhora) {
-      const pagina = paginaBucle;
-      const totalFrames = Math.max(2, Math.round(Number(tiempos.duracionTotalSeg || 0) * fps));
-      await pagina.evaluate((rFps) => window.irAFrame(0, rFps), fps);
-      await pagina.waitForTimeout(35);
-      await pagina.screenshot({ path: path.join(dirTemp, '_loop_f0.png') });
-      await pagina.evaluate(([fr, rFps]) => window.irAFrame(fr, rFps), [totalFrames - 1, fps]);
-      await pagina.waitForTimeout(35);
-      await pagina.screenshot({ path: path.join(dirTemp, '_loop_fN.png') });
+    const items = [];
+    for (const num of beatNums) {
+      const reg = nuevosPorNum.get(num) || cacheadosPorNum.get(num);
+      if (!reg) continue;
+      items.push(...reg.items);
+      errores.push(...reg.errores);
+      incidenciasRevisor3d.push(...reg.incidenciasRevisor3d);
+      if (esModo3dOHibrido) {
+        incidencias3dPorBeat[reg.dom.id] = reg.incidenciasRevisor3d;
+        etiquetados3dPorBeat[reg.dom.id] = reg.maxEtiquetados3d || 0;
+        if ((reg.maxEtiquetados3d || 0) > maxEtiquetados3d) {
+          maxEtiquetados3d = reg.maxEtiquetados3d;
+        }
+      }
+      auditoriaDomNuevos[reg.dom.id] = reg.dom;
     }
-    await navegador.close();
-    await servidor.close();
 
     const py = resolverPython();
     const pyCode = `
@@ -1298,6 +1531,8 @@ hoja.save(sys.argv[2])
       beatNums,
       outPng,
       items,
+      hashesCalculados: hashesActuales,
+      tiemposPorBeat: tiemposPorBeatActuales,
     });
   }
 
@@ -1321,17 +1556,51 @@ hoja.save(sys.argv[2])
     );
   }
 
-  // Guardar reporte geométrico 3D / Híbrido (alertas no destructivas)
+  // Guardar reporte geométrico 3D / Híbrido (alertas no destructivas, fusionadas por beat)
   let resumenRevisor3d = null;
   if (esModo3dOHibrido) {
-    const sujetosFueraORecortados = incidenciasRevisor3d.filter((i) =>
+    const mapaIncidencias3d = new Map(Object.entries(revisor3dPrevio?.incidenciasPorBeat || {}));
+    if (mapaIncidencias3d.size === 0 && revisor3dPrevio) {
+      const previas = [
+        ...(Array.isArray(revisor3dPrevio.sujetosFueraORecortados) ? revisor3dPrevio.sujetosFueraORecortados : []),
+        ...(Array.isArray(revisor3dPrevio.framesVacios)
+          ? revisor3dPrevio.framesVacios.filter((x) => x && x.tipo === 'luz_negra')
+          : []),
+      ];
+      for (const inc of previas) {
+        if (!inc?.beat) continue;
+        const lista = mapaIncidencias3d.get(inc.beat) || [];
+        lista.push(inc);
+        mapaIncidencias3d.set(inc.beat, lista);
+      }
+    }
+    if (!soloAnalizar) {
+      for (const [idBeat, lista] of Object.entries(incidencias3dPorBeat)) {
+        mapaIncidencias3d.set(idBeat, lista);
+      }
+    }
+    const incidenciasPorBeatOrdenadas = Object.fromEntries(
+      [...mapaIncidencias3d.entries()].sort((a, b) => a[0].localeCompare(b[0]))
+    );
+    const todasIncidencias3d = Object.values(incidenciasPorBeatOrdenadas).flat();
+    const etiquetadosPorBeatFusionados = {
+      ...(revisor3dPrevio?.etiquetadosPorBeat || {}),
+      ...etiquetados3dPorBeat,
+    };
+    const etiquetadosMaximos = Math.max(
+      maxEtiquetados3d,
+      Number(revisor3dPrevio?.etiquetadosDetectados || 0),
+      ...Object.values(etiquetadosPorBeatFusionados).map((v) => Number(v) || 0)
+    );
+
+    const sujetosFueraORecortados = todasIncidencias3d.filter((i) =>
       i.tipo === 'sujeto_fuera_cuadro' ||
       i.tipo === 'sujeto_recortado' ||
       i.tipo === 'camara_dentro_solido' ||
       i.tipo === 'camara_detras_pared'
     );
     const framesVacios = [
-      ...incidenciasRevisor3d.filter((i) => i.tipo === 'luz_negra'),
+      ...todasIncidencias3d.filter((i) => i.tipo === 'luz_negra'),
       ...(informe.beats || [])
         .filter((b) => Number(b.entropiaColor) < 0.25)
         .map((b) => ({ beat: b.id, p: 50, tipo: 'frame_vacio', mensaje: `Entropía visual casi nula (${b.entropiaColor}).` })),
@@ -1341,7 +1610,9 @@ hoja.save(sys.argv[2])
       proyecto,
       modo: modoProyecto,
       actualizadoEn: new Date().toISOString(),
-      etiquetadosDetectados: maxEtiquetados3d,
+      etiquetadosDetectados: etiquetadosMaximos,
+      etiquetadosPorBeat: etiquetadosPorBeatFusionados,
+      incidenciasPorBeat: incidenciasPorBeatOrdenadas,
       sujetosFueraORecortados,
       framesVacios,
       paresSinVariacion: paresSimilares,
@@ -1391,67 +1662,71 @@ hoja.save(sys.argv[2])
       beatsRepetitivos,
       umbralSimilitud,
     },
+    ...(infoCache ? { cache: infoCache } : {}),
     ...(resumenRevisor3d ? { revisor3d: resumenRevisor3d } : {}),
   };
-  console.log(JSON.stringify(salidaObj, null, 2));
+  if (!silencioso) {
+    console.log(JSON.stringify(salidaObj, null, 2));
 
-  console.warn(
-    '[ver_beats] La hoja es una MINIATURA y "riqueza" cuenta píxeles: ninguna dice si algo se reconoce. ' +
-      `Abre a tamaño completo al menos un fotograma por beat en salida/${proyecto}/_ver_beats_tmp/ antes de opinar.`
-  );
-  for (const m of motivosPiezas(proyecto)) console.warn(`[ver_beats] PIEZAS: ${m}`);
-
-  for (const av of avisos) {
-    console.warn(`[ver_beats] AVISO: ${av}`);
-  }
-
-  if (beatsBasicos.length > 0) {
     console.warn(
-      `[ver_beats] RIQUEZA VISUAL baja en "${proyecto}": ${beatsBasicos.length} beat(s) planos -> ${beatsBasicos.join(', ')}.\n` +
-        `  Acción: añade profundidad (capas), movimiento continuo de Fase C y variedad de props/FX; evita repetir la misma composición entre beats.`
+      '[ver_beats] La hoja es una MINIATURA y "riqueza" cuenta píxeles: ninguna dice si algo se reconoce. ' +
+        `Abre a tamaño completo al menos un fotograma por beat en salida/${proyecto}/_ver_beats_tmp/ antes de opinar.`
     );
-  }
-  if (informe.riqueza?.variedadBaja) {
-    console.warn(
-      `[ver_beats] VARIEDAD ENTRE BEATS baja en "${proyecto}" (${variedadEntreBeats} < ${informe.riqueza.umbrales.variedadEntreBeatsMin}).\n` +
-        `  Acción: cambia el encuadre, la paleta o el tipo de metáfora visual cada 2–3 beats.`
-    );
-  }
-  if (paresSimilares.length > 0) {
-    const detalle = paresSimilares
-      .map((p) => `${p.beatA}↔${p.beatB} (sim=${p.similitud})`)
-      .join(', ');
-    console.error(
-      `[ver_beats] BEATS VISUALMENTE REPETITIVOS en "${proyecto}": ${paresSimilares.length} par(es) con similitud >= ${umbralSimilitud} -> ${detalle}.\n` +
-        `  Acción: cada grupo de beats debe usar una metáfora visual distinta (no el mismo reloj reposicionado).`
-    );
-  }
+    for (const m of motivosPiezas(proyecto)) console.warn(`[ver_beats] PIEZAS: ${m}`);
 
-  if (congeladosActuales.length > 0) {
-    const detalle = congeladosActuales
-      .map((c) => `${c.id} (dif=${c.difMedia50_75_92}, px=${(c.pctPixelesCambiados * 100).toFixed(2)}%)`)
-      .join(', ');
-    const soloTrasEntrada = congeladosActuales.filter((c) => Number(c.movimiento) >= 0.02).length;
-    console.error(
-      `[ver_beats] FALLO DE CONGELAMIENTO en "${proyecto}": ${congeladosActuales.length} beat(s) sin movimiento suficiente entre 50%/75%/92% -> ${detalle}.\n` +
-        (soloTrasEntrada > 0
-          ? `  ${soloTrasEntrada} beat(s) se mueven al inicio pero se congelan después: la animación termina tras la entrada y falta Fase C viva hasta duracion.\n`
-          : '') +
-        `  Acción: añade animación continua de Fase C (tBomba + 0.9 s -> duracion) en esos beats y vuelve a correr ver:beats.`
-    );
+    for (const av of avisos) {
+      console.warn(`[ver_beats] AVISO: ${av}`);
+    }
+
+    if (beatsBasicos.length > 0) {
+      console.warn(
+        `[ver_beats] RIQUEZA VISUAL baja en "${proyecto}": ${beatsBasicos.length} beat(s) planos -> ${beatsBasicos.join(', ')}.\n` +
+          `  Acción: añade profundidad (capas), movimiento continuo de Fase C y variedad de props/FX; evita repetir la misma composición entre beats.`
+      );
+    }
+    if (informe.riqueza?.variedadBaja) {
+      console.warn(
+        `[ver_beats] VARIEDAD ENTRE BEATS baja en "${proyecto}" (${variedadEntreBeats} < ${informe.riqueza.umbrales.variedadEntreBeatsMin}).\n` +
+          `  Acción: cambia el encuadre, la paleta o el tipo de metáfora visual cada 2–3 beats.`
+      );
+    }
+    if (paresSimilares.length > 0) {
+      const detalle = paresSimilares
+        .map((p) => `${p.beatA}↔${p.beatB} (sim=${p.similitud})`)
+        .join(', ');
+      console.error(
+        `[ver_beats] BEATS VISUALMENTE REPETITIVOS en "${proyecto}": ${paresSimilares.length} par(es) con similitud >= ${umbralSimilitud} -> ${detalle}.\n` +
+          `  Acción: cada grupo de beats debe usar una metáfora visual distinta (no el mismo reloj reposicionado).`
+      );
+    }
+
+    if (congeladosActuales.length > 0) {
+      const detalle = congeladosActuales
+        .map((c) => `${c.id} (dif=${c.difMedia50_75_92}, px=${(c.pctPixelesCambiados * 100).toFixed(2)}%)`)
+        .join(', ');
+      const soloTrasEntrada = congeladosActuales.filter((c) => Number(c.movimiento) >= 0.02).length;
+      console.error(
+        `[ver_beats] FALLO DE CONGELAMIENTO en "${proyecto}": ${congeladosActuales.length} beat(s) sin movimiento suficiente entre 50%/75%/92% -> ${detalle}.\n` +
+          (soloTrasEntrada > 0
+            ? `  ${soloTrasEntrada} beat(s) se mueven al inicio pero se congelan después: la animación termina tras la entrada y falta Fase C viva hasta duracion.\n`
+            : '') +
+          `  Acción: añade animación continua de Fase C (tBomba + 0.9 s -> duracion) en esos beats y vuelve a correr ver:beats.`
+      );
+    }
   }
 
   return salidaObj;
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) {
-  let proyecto = null, beatsSpec = null, soloAnalizar = false;
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  let proyecto = null, beatsSpec = null, soloAnalizar = false, forzar = false;
   for (const a of process.argv.slice(2)) {
     if (a.startsWith('--proyecto=')) proyecto = a.slice('--proyecto='.length).trim();
     if (a.startsWith('--beats=')) beatsSpec = a.slice('--beats='.length).trim();
     if (a === '--solo-analizar') soloAnalizar = true;
+    if (a === '--forzar') forzar = true;
   }
   await (await import('./en_colab.mjs')).pasarAColab(import.meta.url, { sinAudio: true });
-  const res = await verBeats({ proyecto, beatsSpec, soloAnalizar });
+  const res = await verBeats({ proyecto, beatsSpec, soloAnalizar, forzar });
   if (!res.ok) process.exit(1);
 }

@@ -1,0 +1,38 @@
+{
+  "version": "rendimiento_capturas/1",
+  "proyecto": "casa_sin_testamento",
+  "publicado": "2026-12-18",
+  "duracionSeg": 159,
+  "capturasLeidas": [
+    {
+      "archivo": "captura_2026-12-25_5cf6883ed8036feb.png",
+      "huella": "5cf6883ed8036feb"
+    },
+    {
+      "archivo": "captura_2026-12-25_7e5afe88c1f58851.png",
+      "huella": "7e5afe88c1f58851"
+    },
+    {
+      "archivo": "captura_2026-12-25_e0b50c07da91ad42.png",
+      "huella": "e0b50c07da91ad42"
+    },
+    {
+      "archivo": "captura_2026-12-25_f410b52ee5ad0301.png",
+      "huella": "f410b52ee5ad0301"
+    }
+  ],
+  "lecturas": [
+    {
+      "fecha": "2026-12-25",
+      "vistas": 2321,
+      "compartidos": 8,
+      "comentarios": 5,
+      "reacciones": 56,
+      "retencionPct": 24,
+      "ret3sPct": 38.3,
+      "ret20sPct": 27.4,
+      "segundosMedios": 38,
+      "mayorCaidaSeg": 8
+    }
+  ]
+}

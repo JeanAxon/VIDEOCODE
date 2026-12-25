@@ -1,0 +1,291 @@
+{
+  "perfil": "stupy_doo",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "TU HIJO LLORA AL TELÉFONO",
+      "texto": "Tu hijo te llama llorando porque chocó y necesita dinero ya. Pero tu hijo acaba de entrar por la puerta con el pan.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "telefono_vibra", "enSeg": 0.10, "volumenDb": -7 },
+        { "nombre": "puerta_entrada_abrir", "enSeg": 3.36, "volumenDb": -4 },
+        { "nombre": "pasos_entrar", "enSeg": 3.75, "volumenDb": -12 }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "«NO LE DIGAS A NADIE»",
+      "texto": "Miras el teléfono y la voz te sigue diciendo mamá. Suena igual que él pero te ruega que no le cuentes a nadie.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "telefono_vibra", "enSeg": 1.80, "volumenDb": -13 },
+        { "nombre": "corazon_latir", "enSeg": 5.20, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "UNA COPIA DE SU VOZ",
+      "texto": "Esa voz puede ser una copia hecha por computadora. Al programa le bastan unos segundos de un video que subió la familia.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "banco_cc0/whoosh_aire_02", "enSeg": 0.20, "volumenDb": -7 },
+        { "nombre": "interruptor_01", "enSeg": 1.92, "volumenDb": -5 },
+        { "nombre": "impacto_suave", "enSeg": 6.16, "volumenDb": -7 }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "8 DE CADA 10",
+      "texto": "Unas trescientas personas compararon voces reales con copias en un experimento. Ocho de cada diez veces creyeron que hablaba la misma persona.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "whoosh_entrada", "enSeg": 0.05, "volumenDb": -9 },
+        { "nombre": "pop_titulo", "enSeg": 0.42, "volumenDb": -10 },
+        { "nombre": "sello_goma", "enSeg": 6.10, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "TÚ LA OYES CON MIEDO",
+      "texto": "Esas personas solo hacían una prueba y estaban bien atentas. Pero a ti te agarran con miedo y pensando en tu hijo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "pluma_firma", "enSeg": 0.10, "volumenDb": -8 },
+        { "nombre": "puerta_golpe_cara", "enSeg": 5.20, "volumenDb": -6 }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "TAMBIÉN SIN COPIA",
+      "texto": "El truco también funciona sin copiar ninguna voz. Un desconocido dice hola abuela y te pregunta si sabes quién es.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "timbre_telefono_fijo", "enSeg": 0.00, "volumenDb": -8 },
+        { "nombre": "pop_titulo", "enSeg": 3.95, "volumenDb": -12 }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "EL NOMBRE SE LO DISTE TÚ",
+      "texto": "Entonces contestas con el susto y preguntas si es Carlitos. Desde ese momento el desconocido ya se llama Carlitos.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "pluma_firma", "enSeg": 2.86, "volumenDb": -4 },
+        { "nombre": "sello_goma", "enSeg": 3.90, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "DOS TIPOS DE PAPÁS",
+      "texto": "Hay papás que cuelgan y marcan al hijo de inmediato. Y en tu casa ya sabes quién estaría buscando la tarjeta sin preguntar.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "banco_cc0/ui_cerrar_01", "enSeg": 0.92, "volumenDb": -7 },
+        { "nombre": "corazon_latir", "enSeg": 3.34, "volumenDb": -8 },
+        { "nombre": "metal_abanico", "enSeg": 5.24, "volumenDb": -10 }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "EL SECRETO LO DELATA",
+      "texto": "Fíjate en lo que te pide esa voz además del dinero. Te pide guardar el secreto porque una sola llamada le arruina el cuento.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "whoosh_corto", "enSeg": 0.10, "volumenDb": -10 },
+        { "nombre": "whoosh_corto", "enSeg": 5.64, "volumenDb": -9 },
+        { "nombre": "rasgado_ticket", "enSeg": 6.44, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "EL FALSO ABOGADO",
+      "texto": "Entonces toma el teléfono un falso abogado o un falso policía. Habla muy serio para que pagues sin hacer más preguntas.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "golpe_seco", "enSeg": 3.04, "volumenDb": -8, "sinRotar": true },
+        { "nombre": "banco_cc0/impacto_madera_01", "enSeg": 4.60, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "CUELGA",
+      "texto": "Cuelga aunque te parta el alma dejarlo llorando. Tu hijo de verdad te va a perdonar que le devuelvas la llamada.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "corazon_latir", "enSeg": 0.10, "volumenDb": -9 },
+        { "nombre": "banco_cc0/ui_cerrar_01", "enSeg": 2.50, "volumenDb": -5 }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "MARCA TÚ",
+      "texto": "Llámalo tú al número que ya tienes guardado de siempre. Hazlo aunque la pantalla diga su nombre porque eso también se falsifica.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "click_ui", "enSeg": 1.90, "volumenDb": -9 },
+        { "nombre": "telefono_vibra", "enSeg": 2.54, "volumenDb": -5 },
+        { "nombre": "banco_cc0/ui_cerrar_01", "enSeg": 6.68, "volumenDb": -6 }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "SI NO CONTESTA",
+      "texto": "Si no contesta te dará más miedo pero no mandes dinero todavía. Llama a su pareja o a su hermano y pregunta dónde está.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "whoosh_entrada", "enSeg": 0.10, "volumenDb": -10 },
+        { "nombre": "impacto_suave", "enSeg": 2.00, "volumenDb": -11 },
+        { "nombre": "click_ui", "enSeg": 4.42, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "SI TE AMENAZAN",
+      "texto": "Hay llamadas más crueles donde te dicen que lo tienen secuestrado. Avisa a la policía y busca a tu hijo desde otro teléfono.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "alerta_ping", "enSeg": 0.05, "volumenDb": -12 },
+        { "nombre": "banco_cc0/whoosh_aire_02", "enSeg": 1.40, "volumenDb": -10 },
+        { "nombre": "tecla_maquina", "enSeg": 4.00, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "EL PERRO NO SIRVE",
+      "texto": "Si sigues en la llamada hazle una pregunta que solo él pueda contestar. Pero el nombre del perro no sirve porque sale en todas las fotos.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.75,
+      "sfx": [
+        { "nombre": "golpe_seco", "enSeg": 3.26, "volumenDb": -7, "sinRotar": true },
+        { "nombre": "whoosh_corto", "enSeg": 5.28, "volumenDb": -9 },
+        { "nombre": "llaves_tintinear_03", "enSeg": 6.78, "volumenDb": -9, "sinRotar": true }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "LA PALABRA CLAVE",
+      "texto": "Todo eso se acorta con una palabra clave acordada en familia. El que pida dinero la dice o cuelgas y lo llamas tú.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "banco_cc0/whoosh_aire_02", "enSeg": 0.10, "volumenDb": -10 },
+        { "nombre": "pop_titulo", "enSeg": 1.44, "volumenDb": -11 },
+        { "nombre": "banco_cc0/ui_cerrar_01", "enSeg": 5.70, "volumenDb": -6 }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "titularSugerido": "NO LA DIGAS TÚ PRIMERO",
+      "texto": "Elíjanla en persona y que no sea un cumpleaños ni una mascota. Y nunca la digas tú primero porque entonces se la regalas.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "rasgado_ticket", "enSeg": 2.20, "volumenDb": -6 },
+        { "nombre": "whoosh_corto", "enSeg": 3.58, "volumenDb": -11 },
+        { "nombre": "pop_titulo", "enSeg": 3.92, "volumenDb": -12 }
+      ]
+    },
+    {
+      "id": "beat_18",
+      "titularSugerido": "SI YA PAGASTE",
+      "texto": "Quizá ya mandaste el dinero y te acabas de dar cuenta. Llama a tu banco ahora mismo. Y pide que frenen ese envío.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "puerta_entrada_abrir", "enSeg": 1.45, "volumenDb": -5 },
+        { "nombre": "pagina_voltea", "enSeg": 4.88, "volumenDb": -7 },
+        { "nombre": "golpe_seco", "enSeg": 5.98, "volumenDb": -3, "sinRotar": true }
+      ]
+    },
+    {
+      "id": "beat_19",
+      "titularSugerido": "CADA MINUTO CUENTA",
+      "texto": "No siempre se recupera pero cada minuto que esperas juega en tu contra. Guarda los mensajes y el comprobante para denunciarlo ese mismo día.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "pagina_voltea", "enSeg": 0.94, "volumenDb": -7 },
+        { "nombre": "tictac_reloj", "enSeg": 1.84, "volumenDb": -8 },
+        { "nombre": "sello_llenado", "enSeg": 6.86, "volumenDb": -6 }
+      ]
+    },
+    {
+      "id": "beat_20",
+      "titularSugerido": "EL SEGUNDO GOLPE",
+      "texto": "Días después puede llamarte alguien que promete recuperar tu dinero. Te cobra una comisión por adelantado y te roba por segunda vez.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "alerta_ping", "enSeg": 0.05, "volumenDb": -8 },
+        { "nombre": "pagina_voltea", "enSeg": 2.80, "volumenDb": -8 },
+        { "nombre": "moneda_cae", "enSeg": 6.18, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_21",
+      "titularSugerido": "LA PRÓXIMA VEZ",
+      "texto": "Esta vez te salvó que tu hijo entrara por la puerta. La próxima vez va a estar lejos y te puede salvar la palabra clave.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "puerta_entrada_abrir", "enSeg": 1.02, "volumenDb": -5 },
+        { "nombre": "pasos_entrar", "enSeg": 1.28, "volumenDb": -13 },
+        { "nombre": "alerta_ping", "enSeg": 5.16, "volumenDb": -12 }
+      ]
+    },
+    {
+      "id": "beat_22",
+      "titularSugerido": "ACUÉRDENLA ENTRE TODOS",
+      "texto": "Manda este video a tu familia porque la palabra se elige entre todos. Escójanla en la próxima comida. Y no la dejen escrita en el chat.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        { "nombre": "click_ui", "enSeg": 0.58, "volumenDb": -7 },
+        { "nombre": "telefono_vibra", "enSeg": 6.34, "volumenDb": -6 },
+        { "nombre": "cierre_feliz", "enSeg": 6.98, "volumenDb": -10 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "version": "reparto/1",
+  "agentes": {},
+  "archivos": {},
+  "acciones": {},
+  "permisos": [],
+  "modo": {
+    "modo": "pesado",
+    "via": "pregunta",
+    "fecha": "2026-12-25T16:34:39.338Z"
+  },
+  "estilo": {
+    "propuesta": "dos_lados",
+    "nombre": "Los dos lados de la llamada",
+    "estilo": "laboratorio_2d",
+    "combinacion": "laboratorio_con_personajes",
+    "via": "pregunta",
+    "fecha": "2026-12-25T17:28:12.886Z"
+  }
+}

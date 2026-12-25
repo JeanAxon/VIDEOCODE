@@ -1,0 +1,186 @@
+{
+  "beat_01": {
+    "duracion": 5.11,
+    "vozIni": 0,
+    "vozFin": 4.81,
+    "titular": "TU OREJA CAMBIÓ",
+    "palabras": [
+      {
+        "txt": "Tócate",
+        "t0": 0,
+        "t1": 0.44,
+        "clave": null
+      },
+      {
+        "txt": "la",
+        "t0": 0.44,
+        "t1": 0.63,
+        "clave": null
+      },
+      {
+        "txt": "oreja",
+        "t0": 0.63,
+        "t1": 1,
+        "clave": null
+      },
+      {
+        "txt": "porque",
+        "t0": 1,
+        "t1": 1.44,
+        "clave": null
+      },
+      {
+        "txt": "seguramente",
+        "t0": 1.44,
+        "t1": 2.19,
+        "clave": null
+      },
+      {
+        "txt": "ya",
+        "t0": 2.19,
+        "t1": 2.38,
+        "clave": null
+      },
+      {
+        "txt": "no",
+        "t0": 2.38,
+        "t1": 2.56,
+        "clave": null
+      },
+      {
+        "txt": "mide",
+        "t0": 2.56,
+        "t1": 2.88,
+        "clave": null
+      },
+      {
+        "txt": "lo",
+        "t0": 2.88,
+        "t1": 3.06,
+        "clave": null
+      },
+      {
+        "txt": "mismo",
+        "t0": 3.06,
+        "t1": 3.44,
+        "clave": null
+      },
+      {
+        "txt": "que",
+        "t0": 3.44,
+        "t1": 3.69,
+        "clave": null
+      },
+      {
+        "txt": "a",
+        "t0": 3.69,
+        "t1": 3.81,
+        "clave": null
+      },
+      {
+        "txt": "tus",
+        "t0": 3.81,
+        "t1": 4.06,
+        "clave": null
+      },
+      {
+        "txt": "veinte.",
+        "t0": 4.06,
+        "t1": 4.81,
+        "clave": null
+      }
+    ]
+  },
+  "beat_02": {
+    "duracion": 4.8,
+    "vozIni": 0,
+    "vozFin": 4.5,
+    "titular": "EL ESPEJO NO TE AVISÓ",
+    "palabras": [
+      {
+        "txt": "Lo",
+        "t0": 0,
+        "t1": 0.19,
+        "clave": null
+      },
+      {
+        "txt": "más",
+        "t0": 0.19,
+        "t1": 0.44,
+        "clave": null
+      },
+      {
+        "txt": "probable",
+        "t0": 0.44,
+        "t1": 1,
+        "clave": null
+      },
+      {
+        "txt": "es",
+        "t0": 1,
+        "t1": 1.19,
+        "clave": null
+      },
+      {
+        "txt": "que",
+        "t0": 1.19,
+        "t1": 1.44,
+        "clave": null
+      },
+      {
+        "txt": "se",
+        "t0": 1.44,
+        "t1": 1.63,
+        "clave": null
+      },
+      {
+        "txt": "haya",
+        "t0": 1.63,
+        "t1": 1.94,
+        "clave": null
+      },
+      {
+        "txt": "alargado",
+        "t0": 1.94,
+        "t1": 2.5,
+        "clave": null
+      },
+      {
+        "txt": "y",
+        "t0": 2.5,
+        "t1": 2.63,
+        "clave": null
+      },
+      {
+        "txt": "el",
+        "t0": 2.63,
+        "t1": 2.81,
+        "clave": null
+      },
+      {
+        "txt": "espejo",
+        "t0": 2.81,
+        "t1": 3.25,
+        "clave": null
+      },
+      {
+        "txt": "nunca",
+        "t0": 3.25,
+        "t1": 3.63,
+        "clave": null
+      },
+      {
+        "txt": "te",
+        "t0": 3.63,
+        "t1": 3.81,
+        "clave": null
+      },
+      {
+        "txt": "avisó.",
+        "t0": 3.81,
+        "t1": 4.5,
+        "clave": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "perfil": "stupy_doo",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1.08,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false,
+    "referenciasEmocion": {
+      "gancho": "narrador_principal"
+    }
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "Gusanos dentro de tu ojo",
+      "texto": "Esos gusanos transparentes no flotan afuera sino dentro de tu ojo. Ignorarlos cuando se multiplican puede quitarte la vista sin ningún dolor.",
+      "segmentos": [
+        {
+          "texto": "Esos gusanos transparentes no flotan afuera sino dentro de tu ojo.",
+          "actuacion": "normal",
+          "pausaPostSeg": 0.02
+        },
+        {
+          "texto": "Ignorarlos cuando se multiplican puede quitarte la vista sin ningún dolor.",
+          "actuacion": "normal",
+          "pausaPostSeg": 0
+        }
+      ],
+      "emocion": "gancho",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.05,
+      "sfx": []
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "El gel detrás de tu vista",
+      "texto": "Por eso jamás salen aunque te talles o te eches gotas. Todo tu ojo está relleno por dentro de un gel transparente.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "Cómo nacen las miodesopsias",
+      "texto": "Con los años ese gel se encoge y forma pequeños grumos. Entonces frente al cielo esos grumos proyectan sombras llamadas miodesopsias en tu vista.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "Prueba de cinco segundos",
+      "texto": "Por eso mismo escapan siempre que intentas mirarlos en una pared blanca. Haz la prueba cinco segundos y verás cómo ese gel empuja la sombra.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "Dónde está pegado ese gel",
+      "texto": "Tener unas cuantas sombras viejas en ese gel es completamente normal. Pero casi nadie sabe que ese gel está pegado atrás de tu ojo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "El tirón que rasga la retina",
+      "texto": "Ese gel puede despegarse de golpe y jalar con fuerza tu retina. Uno de cada siete tirones repentinos logra rasgarla y casi nadie sabe notarlo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "La grieta que nunca duele",
+      "texto": "No lo notas porque tu retina no tiene dolor al romperse adentro. Entonces mucha gente espera varios días mientras el líquido entra por esa grieta.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "De la grieta a las tres señales",
+      "texto": "Ese líquido va despegando tu retina y puede dejarte ciego para siempre. Tu ojo jamás duele pero casi nadie conoce las tres señales de ese tirón.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.8,
+      "sfx": []
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "Primeras dos señales del tirón",
+      "texto": "La primera es una lluvia repentina de muchas manchas nuevas de golpe. La segunda son relámpagos de luz por un costado porque el gel jala.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "La cortina y el sello láser",
+      "texto": "La tercera es una sombra como cortina tapando parte de tu vista. Llegar el mismo día permite sellar esa grieta con láser sin cirugía mayor.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "Cuida la vista de los tuyos",
+      "texto": "Ver pocos hilos viejos es normal pero un cambio brusco nunca espera. Mándaselo hoy a tus padres porque reconocer esas tres señales salva la vista.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    }
+  ]
+}

@@ -101,15 +101,12 @@ function parsearArgs(argv) {
     }
   }
 
-  // Si no se especificó ninguna acción explícita, exportar los 3 perfiles principales + portada en 0.5 s.
-  if (
-    args.perfiles.length === 0 &&
-    args.teaserSeg === null &&
-    args.teaserBeats === null &&
-    args.portadaSeg === null
-  ) {
+  // Sin `--perfiles` ni teaser salen los 3 perfiles principales y la portada. Elegir solo el segundo de la
+  // portada no quita las versiones: para la portada sola, `--perfiles=ninguno`.
+  const eligioPerfiles = argv.some((a) => a.startsWith('--perfiles='));
+  if (!eligioPerfiles && args.teaserSeg === null && args.teaserBeats === null) {
     args.perfiles = ['facebook', 'tiktok', 'shorts'];
-    args.portadaSeg = 0.5;
+    args.portadaSeg ??= 0.5;
   }
 
   return args;

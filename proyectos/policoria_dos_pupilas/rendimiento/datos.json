@@ -1,0 +1,38 @@
+{
+  "version": "rendimiento_capturas/1",
+  "proyecto": "policoria_dos_pupilas",
+  "publicado": "2026-12-23",
+  "duracionSeg": 106,
+  "capturasLeidas": [
+    {
+      "archivo": "Imagen pegada (2).png",
+      "huella": "12d1f19e5f77fa2d"
+    },
+    {
+      "archivo": "Imagen pegada (3).png",
+      "huella": "0de13b74956f0abc"
+    },
+    {
+      "archivo": "Imagen pegada (4).png",
+      "huella": "884b7a48eb73b5c8"
+    },
+    {
+      "archivo": "Imagen pegada.png",
+      "huella": "68de489abd0918d2"
+    }
+  ],
+  "lecturas": [
+    {
+      "fecha": "2026-12-25",
+      "vistas": 56735,
+      "compartidos": 14,
+      "comentarios": 1,
+      "reacciones": 802,
+      "retencionPct": 37,
+      "ret3sPct": 72.5,
+      "ret20sPct": 45.1,
+      "segundosMedios": 39,
+      "mayorCaidaSeg": 11
+    }
+  ]
+}

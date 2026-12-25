@@ -20,12 +20,31 @@ flowchart LR
     E --> F["6. Render MP4<br/>Google Colab T4 o GPU local"]
 ```
 
+## Empezar en 3 pasos
+
+```bash
+git clone https://github.com/JeanAxon/VIDEOCODE.git && cd VIDEOCODE
+```
+
+```bash
+bash scripts/lanzadores/instalar_dependencias.sh
+```
+
+```bash
+bash iniciar_videocode.sh
+```
+
+En Windows usa `scripts\lanzadores\instalar_dependencias.bat` e `iniciar_videocode.bat`. Detalles en [Instalación](#2-instalación-linux-macos-y-windows).
+
 ## ¿Qué puede hacer VIDEOCODE?
 
 - **Plano secuencia 2D sin cortes (`Laboratorio 2D`):** describe actores y verbos atados a palabras del narrador; el motor resuelve encuadre, cámara anticipatoria, suelo en perspectiva y subtítulos con **0 tokens** en ejecución.
 - **Escenas reales que la gente reconoce:** apps bancarias con botones y dedo animado, estados de cuenta que se subrayan, chats familiares, billetes que viajan, calendarios, gráficas y soporte 3D procedural (`Three.js` / `estudio3d`).
 - **Voz clonada + mezcla automática:** síntesis incremental con **Qwen3-TTS**, detección exacta de tiempos por palabra (`faster-whisper`), música de fondo con *ducking* y masterización de volumen (LUFS).
 - **Control de calidad con jueces automáticos:** antes de publicar valida ritmo (`ritmo`), legibilidad ≥ 28 px (`auditar:visual`), cumplimiento del storyboard y velocidad de cámara (`juez:direccion`), claridad sin subtítulos (`juez:sin-audio`) y puntaje estético calibrado (`auditar:estetica`).
+- **Cuatro formas de producir:** desde pocos mensajes en un chat normal (sin agentes) hasta un video con piezas nuevas; y en cada paso tú decides si lo haces y lo revisas tú o los agentes.
+- **Panel para administrar:** ver, programar, publicar y medir tus videos sin tocar nada técnico.
+- **Aprende de lo publicado:** cada video registra una predicción y se compara con las cifras reales de sus capturas de rendimiento.
 - **GPU flexible (nube o local):** corre voz y render en la **GPU Tesla T4 de Google Colab** (`0 %` uso de tu PC) o deja que VIDEOCODE detecte y use tu **gráfica local automáticamente**.
 - **Pensado para trabajar con agentes IA:** flujo modular por estaciones (`AGENTS.md`, `.agents/skills/`), respaldos con `snapshots` y regresión visual en `pre-commit`.
 
@@ -75,6 +94,23 @@ Antes de publicar, los jueces capturan y evalúan el video completo para confirm
 
 ---
 
+## Modos de producción
+
+| Modo | Skill | Cuándo usarlo | Qué puede dibujar |
+|---|---|---|---|
+| **Pocos mensajes** | `vc-chat` | El más barato: 3 o 4 mensajes en un chat normal, sin agentes (`npm run chat:preparar`, `chat:recibir`, `chat:producir`) | Solo Laboratorio 2D |
+| **Rápido** | `vc-rapido` | Cualquier estilo, con menos agentes y aprobaciones | Personajes, escenarios y objetos que ya existen |
+| **Pesado** | `vc-producir-video` | Producción completa | Puede crear piezas nuevas |
+| **Manual** | `vc-manual` | Se combina con los anteriores: en guion, imágenes, voz y publicación eliges quién lo hace y quién lo revisa | Lo que tú aportes (texto, voz, fotos) |
+
+El modo se elige al empezar (`npm run modo:elegir`); sin elección, el video es pesado.
+
+## Panel local (administrar, no producir)
+
+`npm run interfaz` abre `http://127.0.0.1:3456` con tus videos en producción, por publicar, publicados y archivados. Desde cada video puedes verlo, pedirle algo a Claude, ponerle fecha, descargarlo, copiar los textos de cada red, marcarlo como publicado y subir las capturas de rendimiento. Más detalle en [interfaz/README.md](interfaz/README.md).
+
+---
+
 ## 1. Requisitos
 
 ### Requisitos del computador
@@ -103,7 +139,7 @@ Antes de publicar, los jueces capturan y evalúan el video completo para confirm
 
 ```bash
 bash scripts/lanzadores/instalar_dependencias.sh
-bash scripts/lanzadores/iniciar_videocode.sh          # abre http://127.0.0.1:3456/panel
+bash iniciar_videocode.sh                             # abre http://127.0.0.1:3456
 ```
 
 Instala `node_modules`, Chromium de Playwright con dependencias del sistema y `.venv_qwen3`. Al iniciar **pregunta si quieres instalar/descargar el motor local de voz** (PyTorch + Qwen3-TTS + faster-whisper) o hacer la **instalación ligera para Google Colab** (recomendada por defecto, ahorra ~5–10 GB). También acepta flags no interactivos: `--solo-colab`, `--con-voz-local` y `--descargar-modelo-voz`.
@@ -119,7 +155,7 @@ python3.11 -m venv .venv_qwen3
 .venv_qwen3/bin/pip install -r requirements-base.txt
 # Opción 100 % local (con PyTorch + Qwen3-TTS en este equipo):
 # .venv_qwen3/bin/pip install torch==2.6.0 torchaudio==2.6.0 && .venv_qwen3/bin/pip install -r requirements.txt
-npm run interfaz                                      # abre http://127.0.0.1:3456/panel
+npm run interfaz                                      # abre http://127.0.0.1:3456
 ```
 
 ### Windows
@@ -181,7 +217,7 @@ No requiere Google AI Pro, cuenta de Colab ni claves de API.
 | Variable | Uso | Defecto |
 |---|---|---|
 | `VIDEOCODE_TTS_MOTOR` | `qwen3tts_colab` (Colab T4) o `qwen3tts` (local) | `qwen3tts` |
-| `VIDEOCODE_RENDER_COLAB` | `1`: render, capturas, auditorías, mezcla y QA van a Colab T4, y la PC queda bloqueada para ese trabajo salvo permiso del dueño. `0`: todo local | `0` |
+| `VIDEOCODE_RENDER_COLAB` | `1`: render, capturas, auditorías, mezcla y QA van a Colab T4, y la PC queda bloqueada para ese trabajo salvo permiso del dueño en una ventana (`npm run permiso:local`, Linux con escritorio y `zenity`); un candado cierra el Chromium de Playwright (`npm run candado`). `0`: todo local | `0` |
 | `VIDEOCODE_COLAB_GPU` | GPU de Colab (`T4`, `L4`, etc.) | `T4` |
 | `VIDEOCODE_COLAB_AMPLIADA` | `1`: máquina de 8 núcleos (2,17 unidades/h; exige plan Pro). `0`: la normal de 2 núcleos (1,32 unidades/h). Si no hay ampliada libre se usa la normal | `1` |
 | `VIDEOCODE_TTS_DEVICE` | `cuda:0` o `cpu` (solo modo local) | auto (`nvidia-smi` / CUDA) |
@@ -225,6 +261,8 @@ npm run juez:sin-audio -- --proyecto=<id>                    # hoja ciega sin su
 
 > **Regresión visual (`libreria/` y `motor/`):** activa el hook con `npm run hooks:instalar`. Todo commit que toque `libreria/` o `motor/` exige `npm run regresion:visual` en verde (el dueño aprueba cambios intencionales con un botón en el chat, o con `npm run regresion:aprobar` en su terminal).
 
+**Antes del render:** en 3D o con imagen de referencia, `npm run piezas -- --proyecto=<id>` captura las piezas a tamaño completo y un agente distinto las juzga a ciegas. **Después de publicar:** `npm run lazo` y `npm run rendimiento` comparan la predicción con los resultados reales (`vc-aprender`).
+
 ---
 
 ## 5. Estructura y comandos clave
@@ -233,7 +271,8 @@ npm run juez:sin-audio -- --proyecto=<id>                    # hoja ciega sin su
 |---|---|
 | `motor/` | Núcleo determinista WebGL/Three.js, timeline y puente interactivo |
 | `libreria/laboratorio2d/` | Motor 2D activo (`director.js`, `escena.js`, `objetos.js`, `fondos.js`, `estilo.js`, `subtitulos.js`) |
-| `libreria/` | También incluye `estudio3d/`, `papel2d/` y `editorial2d/` (mantenimiento), audio/SFX, voces y fuentes |
+| `libreria/` | También `estudio3d/` (3D), `personajes2d/` y `escenarios2d/` (fichas de personajes y lugares), audio/SFX y fuentes; `papel2d/` y `editorial2d/` solo para proyectos antiguos |
+| `interfaz/` | Panel local para administrar videos |
 | `.agents/skills/` | Skills de estación (`vc-direccion`, `vc-laboratorio2d`, `vc-audio`, `vc-guion`, `vc-render-qa`, `vc-aprender`, etc.) |
 | `proyectos/<id>/` | Fuentes del video: `guion.json`, `escenas.json`, `storyboard.md`, `direccion.md`, `utileria/` |
 | `salida/<id>/` | Generado (no versionado): `mezcla.wav`, `audio_tiempos.json`, reportes de jueces, `ver_beats.png`, `<id>.mp4` |
@@ -243,6 +282,9 @@ npm run juez:sin-audio -- --proyecto=<id>                    # hoja ciega sin su
 
 | Comando | Para qué |
 |---|---|
+| `npm run pizarron -- --proyecto=<id>` | En qué va un video y qué toca (`--inconclusos` lista los que están a medias) |
+| `npm run fotos -- --proyecto=<id> --fotos="04:3.1"` | Fotogramas sueltos para revisar mientras se dibuja |
+| `npm run cerrar -- --proyecto=<id>` | Render, auditorías, mezcla y reportes de cierre |
 | `npm run pre:vuelo -- --proyecto=<id>` | Validación rápida de sintaxis, JSON, esquema y lint |
 | `npm run partitura -- --proyecto=<id>` | Partitura de acciones palabra por palabra |
 | `npm run juez:direccion -- --proyecto=<id>` | Juez de lectura, cifras, cámara y storyboard |
@@ -264,12 +306,13 @@ npm run juez:sin-audio -- --proyecto=<id>                    # hoja ciega sin su
 | `render` o `mezcla:pro --publicar` bloqueados | Falta Compuerta 1 verde o algún juez (`ritmo`, `auditar:visual`, `juez:direccion`, `auditar:estetica`) en fallo |
 | `Python Qwen3-TTS terminó con código 1` | Revisa `stderr` (CUDA/VRAM, venv `.venv_qwen3` o referencia de voz). Los beats ya generados quedan en caché |
 | No se encontró Chromium | `npx playwright-core install chromium` (Linux: añadir `--with-deps`) |
-| Hook `pre-commit` bloquea cambios en `libreria/` | Corre `npm run regresion:visual`; si el cambio es intencional, el dueño lo aprueba con el botón del chat o corre `npm run regresion:aprobar` |
+| Hook `pre-commit` bloquea cambios en `libreria/` | Corre `npm run regresion:visual`; si el cambio es intencional, el dueño lo aprueba con el botón del chat o en la ventana que abre `npm run regresion:aprobar` |
 
 ---
 
 ## 7. Para agentes IA y estado actual
 
+- **Varios programas:** el mismo guardián (lecturas, reparto entre agentes y candado del navegador) se aplica en Claude Code (`.claude/`), Gemini/Antigravity (`.gemini/`, `.agents/hooks.json`) y OpenCode (`.opencode/plugins/`).
 - **Reglas obligatorias:** lee `AGENTS.md` y `APRENDIZAJES.md` antes de editar; usa `reglas/API_LIBRERIA.md` y `mapa/INDICE.md` en vez de leer librerías enteras.
 - **Estado:** probado end-to-end en **Linux** y **Windows** (con soporte manual para **macOS**), con **Laboratorio 2D (`escenas/2`)** como motor 2D principal y **Google Colab T4** o **GPU local automática**.
 - **Referencia validada:** `proyectos/_pruebas/demo_pago_minimo/` — `auditar:estetica`: **`90.9/100`**, `juez:direccion`: **`APROBADO` (`0` fallos, `15/15` storyboard)**, `ritmo`: `tramoMáx 1.25 s`, `auditar:visual`: `152` rótulos (`0` fallos).

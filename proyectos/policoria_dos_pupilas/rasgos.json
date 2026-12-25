@@ -1,0 +1,93 @@
+{
+  "version": "rasgos/1",
+  "proyecto": "policoria_dos_pupilas",
+  "creadoEn": "2026-12-25T12:23:04.889Z",
+  "actualizadoEn": "2026-12-25T16:02:54.801Z",
+  "nota": "rasgos/prediccion/calidad se congelan una vez (usa --forzar para recalcular). lecturas[] acumula el rendimiento: ventana prematura = Día 0-1, no concluye; dia2 filtra; dia7 es estable. Las etiquetas son heurísticas del canal (APRENDIZAJES.md), no puertas de limites_duros.json.",
+  "publicacion": {
+    "idPublicacion": "29572962022397597",
+    "fecha": "12/23/2026 11:37",
+    "enlace": "https://www.facebook.com/reel/1186014014225160/",
+    "titulo": "La policoria: Dos pupilas en un mismo ojo",
+    "duracionPublicadaSeg": 106,
+    "publicacionesEnRendimiento": 1
+  },
+  "rasgos": {
+    "duracionSeg": 105.46666666666667,
+    "fuenteDuracion": "audio_tiempos.json",
+    "beats": 14,
+    "palabras": 325,
+    "wpm": 184.9,
+    "sfx": 37,
+    "sfxPorMin": 21,
+    "hookTexto": "Llevas a tu hijo al hospital por un cólico de riñón. Los médicos le encuentran dos pupilas en el mismo ojo.",
+    "hookPalabras": 21,
+    "hookNumeros": 0,
+    "hookSegundaPersona": 1,
+    "hookPregunta": 0,
+    "arquetipo": "riesgo_evitable"
+  },
+  "prediccion": {
+    "ideaCentral": "Una segunda pupila verdadera tiene su propio músculo y reacciona a la luz junto con la otra; si una pupila se ve distinta conviene revisarla aunque no haya quejas.",
+    "rubricaEngagement": {
+      "nivel": 2,
+      "disparadorComentarios": "Prueba del espejo en cinco segundos (beat 06) y corrección del mito de las pupilas que se mueven por separado (beat 08).",
+      "razonCompartir": "Avisar a quien tiene niños pequeños de que un ojo distinto puede ver menos sin que el niño se queje.",
+      "revisor": "Agente VIDEOCODE (estación guion)",
+      "fecha": "2026-12-23"
+    }
+  },
+  "calidad": {
+    "calificacionGlobal": 94.26,
+    "qaCompleto": "aprobado",
+    "qaGuionAudio": "aprobado"
+  },
+  "fuentes": {
+    "guion": true,
+    "audio_tiempos": true,
+    "proyecto_json": true,
+    "calificaciones": true,
+    "qa_resultados": true,
+    "qa_guion_audio": true
+  },
+  "lecturas": [
+    {
+      "leidoEn": "2026-12-25T12:23:04.889Z",
+      "datosGeneradosEn": "2026-12-24T15:36:27.817Z",
+      "diasAlGenerar": 1.2,
+      "ventana": "prematura",
+      "vistas": 51764,
+      "retencionPct": 37.4,
+      "segundosMedios": 39.6,
+      "compartidos": 12,
+      "comentarios": 7,
+      "guardados": 98,
+      "reacciones": 781,
+      "compartidosPor1k": 0.232,
+      "comentariosPor1k": 0.135,
+      "guardadosPor1k": 1.89,
+      "etiquetas": [
+        "sin_patron_claro"
+      ]
+    },
+    {
+      "leidoEn": "2026-12-25T16:02:54.801Z",
+      "datosGeneradosEn": "2026-12-25T15:58:04.297Z",
+      "diasAlGenerar": 2.2,
+      "ventana": "dia2",
+      "vistas": 57044,
+      "retencionPct": 37,
+      "segundosMedios": 39.233,
+      "compartidos": 14,
+      "comentarios": 7,
+      "guardados": 116,
+      "reacciones": 870,
+      "compartidosPor1k": 0.245,
+      "comentariosPor1k": 0.123,
+      "guardadosPor1k": 2.03,
+      "etiquetas": [
+        "cierre_se_guarda_no_se_comparte"
+      ]
+    }
+  ]
+}

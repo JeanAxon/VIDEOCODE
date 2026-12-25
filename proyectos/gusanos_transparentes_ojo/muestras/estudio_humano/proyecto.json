@@ -1,0 +1,13 @@
+{
+  "id": "gusanos_transparentes_ojo/muestras/estudio_humano",
+  "titulo": "Muestra: Estudio 3D humano",
+  "fps": 30,
+  "ancho": 720,
+  "alto": 1280,
+  "beats": [
+    {
+      "id": "beat_01",
+      "duracion": 9.68
+    }
+  ]
+}

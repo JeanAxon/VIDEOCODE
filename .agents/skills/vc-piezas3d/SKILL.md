@@ -10,7 +10,7 @@ Tu código no dice si la pieza está bien. **La imagen sí.** Trabaja con razona
 ## Método (máximo 3 vueltas)
 1. **Antes de escribir**, di en una línea qué 3 rasgos hacen que la pieza se reconozca solo por su silueta. Empieza por esos.
 2. Constrúyela con las formas de `malla.js` (`bola`, `caja`, `cilindro`, `tubo`, `mate`, `paño`, `madera`, `metal`). No vuelvas a escribirlas.
-3. Abre la captura a tamaño completo, nunca una hoja de miniaturas, y ponla junto a la referencia.
+3. Sácala con `npm run fotos` (`--limpio`, y `--recorte=x,y,ancho,alto --escala=2` para un detalle; `--pagina=banco --fotos="v:<vista>"` si el proyecto tiene banco de piezas). Abre la captura a tamaño completo, nunca una hoja de miniaturas, y ponla junto a la referencia.
 4. Escribe qué **ves**: qué parece, cada parte con «bien» o «mal» (también las que no has tocado), cuál es la falla mayor y qué forma cambias.
 5. Corrige solo esa falla. Primero la silueta, luego las uniones, luego el material y al final los detalles.
 

@@ -31,6 +31,7 @@ import {
 } from './nucleo_proyectos.mjs';
 import { validarEscenasJson } from './esquema_escenas.mjs';
 import { resolverPythonTts } from './util_python.mjs';
+import { reglasDelDueno } from './pasos.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PYTHON_DEFECTO = resolverPythonTts();
@@ -2110,6 +2111,13 @@ export async function auditarProyecto(opciones = {}) {
             : 'Sin frases truncadas ni pausas internas anómalas detectadas.',
       });
     }
+  }
+
+  // Texto o voz hechos por el dueño: lo que él aprobó no se juzga. Lo demás se mide igual.
+  const delDueno = reglasDelDueno(proyecto);
+  for (const r of reglas) {
+    if (!r || !delDueno.has(r.id_regla) || !['fallo', 'alerta'].includes(r.estado)) continue;
+    Object.assign(r, { estado_original: r.estado, estado: 'omitida', es_puerta: false, mensaje: `Lo hizo y aprobó el dueño. ${r.mensaje || ''}` });
   }
 
   // Motor calificador: reglas de estilo/viralidad/duración NO son puertas; son calificaciones,

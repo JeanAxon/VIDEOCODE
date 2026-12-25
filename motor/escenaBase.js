@@ -188,6 +188,46 @@ export function mezclar(a, b, f) {
 }
 
 /**
+ * Recorre el grafo de `escena.children` (podando subárboles con `visible === false`)
+ * y devuelve `true` en cuanto encuentra algún objeto renderizable visible
+ * (`Mesh`, `Line`, `Points` o `Sprite`). Permite detectar escenas 2D puras sin 3D.
+ * @param {THREE.Object3D|object|null|undefined} escena
+ * @returns {boolean}
+ */
+export function escenaTieneObjetosVisibles(escena) {
+  if (!escena || escena.visible === false || !Array.isArray(escena.children)) {
+    return false;
+  }
+  const pila = [];
+  for (let i = escena.children.length - 1; i >= 0; i -= 1) {
+    pila.push(escena.children[i]);
+  }
+  while (pila.length > 0) {
+    const obj = pila.pop();
+    if (!obj || obj.visible === false) continue;
+    if (obj.isMesh || obj.isLine || obj.isPoints || obj.isSprite) {
+      return true;
+    }
+    if (Array.isArray(obj.children) && obj.children.length > 0) {
+      for (let i = obj.children.length - 1; i >= 0; i -= 1) {
+        pila.push(obj.children[i]);
+      }
+    }
+  }
+  return false;
+}
+
+function obtenerClaveFondoVacio(fondo) {
+  if (fondo && fondo.isColor && typeof fondo.getHexString === 'function') {
+    return fondo.getHexString();
+  }
+  if (fondo === null || fondo === undefined) {
+    return 'null';
+  }
+  return null;
+}
+
+/**
  * Shader de contornos negros estilo tinta por profundidad + normales.
  * Opera después de OutputPass (en sRGB) para mantener el color #141414 exacto.
  */
@@ -428,7 +468,7 @@ const ShaderDesenfoqueOptico = {
  */
 export function crearEscenaBase(opciones = {}) {
   const {
-    contenedor = document.getElementById('app') || document.body,
+    contenedor = typeof document !== 'undefined' ? document.getElementById('app') || document.body : null,
     ancho = ANCHO_BASE,
     alto = ALTO_BASE,
     colorFondo = PALETA.cespedBase,
@@ -437,27 +477,8 @@ export function crearEscenaBase(opciones = {}) {
     tipoCamara = 'ortografica',
     fov = 34,
     desenfoqueOptico = null,
+    solo2d = false,
   } = opciones;
-
-  // Renderizador WebGL determinista
-  const renderizador = new THREE.WebGLRenderer({
-    antialias: true,
-    preserveDrawingBuffer: true,
-    powerPreference: 'high-performance',
-  });
-  renderizador.setPixelRatio(1);
-  renderizador.setSize(ancho, alto, false);
-  renderizador.outputColorSpace = THREE.SRGBColorSpace;
-  renderizador.toneMapping = THREE.NoToneMapping;
-  renderizador.localClippingEnabled = true;
-  renderizador.shadowMap.enabled = true;
-  renderizador.shadowMap.type = THREE.PCFShadowMap;
-
-  renderizador.domElement.id = 'lienzo-3d';
-  renderizador.domElement.style.display = 'block';
-  renderizador.domElement.style.width = `${ancho}px`;
-  renderizador.domElement.style.height = `${alto}px`;
-  contenedor.appendChild(renderizador.domElement);
 
   // Escena
   const escena = new THREE.Scene();
@@ -546,6 +567,200 @@ export function crearEscenaBase(opciones = {}) {
   luzSol.shadow.radius = 0.6; // Sombra muy nítida sobre vigas y césped
   escena.add(luzSol);
   escena.add(luzSol.target);
+
+  // Modo ultraligero solo 2D: sin contexto WebGLRenderer, EffectComposer ni WebGLRenderTarget.
+  if (solo2d) {
+    const colorInicialCss = `#${escena.background.getHexString()}`;
+    const domElement =
+      typeof document !== 'undefined'
+        ? document.createElement('div')
+        : { id: 'lienzo-3d', style: {} };
+    domElement.id = 'lienzo-3d';
+    domElement.style.display = 'block';
+    domElement.style.width = `${ancho}px`;
+    domElement.style.height = `${alto}px`;
+    domElement.style.background = colorInicialCss;
+    if (contenedor && typeof contenedor.appendChild === 'function') {
+      contenedor.appendChild(domElement);
+    }
+
+    let ultimoFondoCss = colorInicialCss;
+    function sincronizarFondoSolo2d() {
+      const colorCss =
+        escena.background?.isColor && typeof escena.background.getHexString === 'function'
+          ? `#${escena.background.getHexString()}`
+          : 'transparent';
+      if (colorCss !== ultimoFondoCss) {
+        ultimoFondoCss = colorCss;
+        if (domElement?.style) {
+          domElement.style.background = colorCss;
+        }
+      }
+    }
+
+    const renderizadorSolo2d = {
+      domElement,
+      solo2d: true,
+      setPixelRatio() {},
+      setSize(w, h) {
+        if (domElement?.style) {
+          if (Number.isFinite(Number(w))) domElement.style.width = `${w}px`;
+          if (Number.isFinite(Number(h))) domElement.style.height = `${h}px`;
+        }
+      },
+      render() {
+        sincronizarFondoSolo2d();
+      },
+      dispose() {},
+    };
+
+    const compositorSolo2d = {
+      renderToScreen: true,
+      setPixelRatio() {},
+      setSize() {},
+      render() {
+        sincronizarFondoSolo2d();
+      },
+    };
+
+    const paseContornosSolo2d = {
+      enabled: false,
+      uniforms: {
+        uResolucion: { value: new THREE.Vector2(ancho, alto) },
+        uGrosor: { value: 0 },
+      },
+    };
+
+    const paseDesenfoqueSolo2d = {
+      enabled: false,
+      uniforms: {
+        uResolucion: { value: new THREE.Vector2(ancho, alto) },
+        uActivo: { value: 0.0 },
+        uBloomIntensidad: { value: 0.0 },
+        uVinetaIntensidad: { value: 0.0 },
+        uGranoIntensidad: { value: 0.0 },
+        uTiempo: { value: 0.0 },
+      },
+    };
+
+    function renderizarSolo2d() {
+      sincronizarFondoSolo2d();
+    }
+
+    let callbackActualizarSolo2d = null;
+    function registrarBucleSolo2d(fnActualizar, opcionesBucle = {}) {
+      const { diferirListo = false } = opcionesBucle || {};
+      callbackActualizarSolo2d = fnActualizar;
+
+      if (typeof window !== 'undefined') {
+        window.irAFrame = (frame, fps = 30) => {
+          const t = frame / fps;
+          paseDesenfoqueSolo2d.uniforms.uTiempo.value = t;
+          if (callbackActualizarSolo2d) {
+            callbackActualizarSolo2d(t, frame, fps);
+          }
+          renderizarSolo2d();
+        };
+      }
+
+      if (diferirListo) {
+        if (typeof window !== 'undefined') {
+          window.__VIDEOCODE_LISTO__ = false;
+        }
+        return;
+      }
+
+      const omitirFrameInicial =
+        typeof window !== 'undefined' && window.__VIDEOCODE_OMITIR_FRAME_INICIAL__ === true;
+      if (!omitirFrameInicial && typeof window !== 'undefined' && typeof window.irAFrame === 'function') {
+        window.irAFrame(0, 30);
+      }
+      if (typeof window !== 'undefined') {
+        window.__VIDEOCODE_LISTO__ = true;
+      }
+    }
+
+    function configurarEntornoSolo2d(config = {}) {
+      const entrada = typeof config === 'string' ? { preset: config } : config || {};
+      const basePreset =
+        entrada.preset && PRESETS_ENTORNO[entrada.preset]
+          ? PRESETS_ENTORNO[entrada.preset]
+          : {};
+      const cfg = { ...basePreset, ...entrada };
+
+      if (cfg.fondoHex !== undefined) {
+        escena.background = new THREE.Color(cfg.fondoHex);
+        sincronizarFondoSolo2d();
+      }
+      if (cfg.luzSolIntensidad !== undefined) {
+        luzSol.intensity = cfg.luzSolIntensidad;
+      }
+      if (cfg.luzSolColor !== undefined) {
+        luzSol.color.set(cfg.luzSolColor);
+      }
+      if (cfg.luzHemiIntensidad !== undefined) {
+        luzHemisferica.intensity = cfg.luzHemiIntensidad;
+      }
+      if (cfg.mostrarCesped !== undefined) {
+        const cespedObj = escena.getObjectByName('grupo_cesped');
+        if (cespedObj) {
+          cespedObj.visible = Boolean(cfg.mostrarCesped);
+        }
+      }
+      if (cfg.niebla !== undefined) {
+        if (!cfg.niebla) {
+          escena.fog = null;
+        } else {
+          const colorNiebla = cfg.niebla.colorHex ?? cfg.fondoHex ?? PALETA.cielo;
+          escena.fog = new THREE.Fog(colorNiebla, cfg.niebla.cerca ?? 14, cfg.niebla.lejos ?? 42);
+        }
+      }
+    }
+
+    return {
+      escena,
+      camara,
+      rigCamara,
+      renderizador: renderizadorSolo2d,
+      compositor: compositorSolo2d,
+      luzSol,
+      luzHemisferica,
+      paseContornos: paseContornosSolo2d,
+      paseDesenfoque: paseDesenfoqueSolo2d,
+      ancho,
+      alto,
+      solo2d: true,
+      configurarEntorno: configurarEntornoSolo2d,
+      configurarEntornoPBR() {},
+      configurarDesenfoqueOptico() {},
+      configurarMotionBlur() {},
+      crearPlanoCorte,
+      renderizar: renderizarSolo2d,
+      registrarBucle: registrarBucleSolo2d,
+    };
+  }
+
+  // Renderizador WebGL determinista
+  const renderizador = new THREE.WebGLRenderer({
+    antialias: true,
+    preserveDrawingBuffer: true,
+    powerPreference: 'high-performance',
+  });
+  renderizador.setPixelRatio(1);
+  renderizador.setSize(ancho, alto, false);
+  renderizador.outputColorSpace = THREE.SRGBColorSpace;
+  renderizador.toneMapping = THREE.NoToneMapping;
+  renderizador.localClippingEnabled = true;
+  renderizador.shadowMap.enabled = true;
+  renderizador.shadowMap.type = THREE.PCFShadowMap;
+
+  renderizador.domElement.id = 'lienzo-3d';
+  renderizador.domElement.style.display = 'block';
+  renderizador.domElement.style.width = `${ancho}px`;
+  renderizador.domElement.style.height = `${alto}px`;
+  if (contenedor && typeof contenedor.appendChild === 'function') {
+    contenedor.appendChild(renderizador.domElement);
+  }
 
   // Render target auxiliar para normales + profundidad (para shader de contornos)
   const texturaProfundidad = new THREE.DepthTexture(ancho, alto);
@@ -706,12 +921,58 @@ export function crearEscenaBase(opciones = {}) {
     configurarDesenfoqueOptico(desenfoqueOptico);
   }
 
+  let ultimoFondoVacioPintado = null;
+
   /**
    * Renderiza el pase de normales/profundidad excluyendo objetos marcados con `sinContorno`
    * (como el césped o las líneas EdgesGeometry), opcionalmente captura profundidad completa
    * para el desenfoque óptico (DoF) y luego ejecuta el compositor principal.
+   * En escenas 2D puras (sin objetos 3D visibles ni post-proceso WebGL), omite los pases
+   * WebGL/MSAA redundantes conservando exactitud bit-a-bit del fondo sólido.
    */
   function renderizar() {
+    const tiene3D = escenaTieneObjetosVisibles(escena);
+    const tienePostWebGL =
+      paseDesenfoque.uniforms.uActivo.value > 0.5 ||
+      paseDesenfoque.uniforms.uBloomIntensidad.value > 0.0001 ||
+      paseDesenfoque.uniforms.uGranoIntensidad.value > 0.0001 ||
+      paseDesenfoque.uniforms.uVinetaIntensidad.value > 0.0001;
+
+    if (!tiene3D && !tienePostWebGL) {
+      const claveFondo = obtenerClaveFondoVacio(escena.background);
+      if (
+        compositor.renderToScreen &&
+        claveFondo !== null &&
+        claveFondo === ultimoFondoVacioPintado
+      ) {
+        return;
+      }
+
+      // Pintar una sola vez el color sólido exacto a través de OutputPass sin sombras ni contornos.
+      const sombrasVacio = renderizador.shadowMap;
+      const sombrasVacioPrev = [sombrasVacio.autoUpdate, sombrasVacio.needsUpdate];
+      const contornosVacioPrev = paseContornos.enabled;
+      const desenfoqueVacioPrev = paseDesenfoque.enabled;
+
+      sombrasVacio.autoUpdate = false;
+      sombrasVacio.needsUpdate = false;
+      paseContornos.enabled = false;
+      paseDesenfoque.enabled = false;
+
+      try {
+        compositor.render();
+      } finally {
+        [sombrasVacio.autoUpdate, sombrasVacio.needsUpdate] = sombrasVacioPrev;
+        paseContornos.enabled = contornosVacioPrev;
+        paseDesenfoque.enabled = desenfoqueVacioPrev;
+      }
+
+      ultimoFondoVacioPintado = compositor.renderToScreen ? claveFondo : null;
+      return;
+    }
+
+    ultimoFondoVacioPintado = null;
+
     // Seguir suavemente al objetivo de cámara con el frustum de sombras del sol en mundos amplios
     luzSol.position.set(rigCamara.objetivo.x + 10, 14, rigCamara.objetivo.z + 9);
     luzSol.target.position.set(rigCamara.objetivo.x, 0, rigCamara.objetivo.z);
@@ -854,13 +1115,21 @@ export function crearEscenaBase(opciones = {}) {
     };
 
     if (diferirListo) {
-      window.__VIDEOCODE_LISTO__ = false;
+      if (typeof window !== 'undefined') {
+        window.__VIDEOCODE_LISTO__ = false;
+      }
       return;
     }
 
-    // Estado inicial en t = 0
-    window.irAFrame(0, 30);
-    window.__VIDEOCODE_LISTO__ = true;
+    const omitirFrameInicial =
+      typeof window !== 'undefined' && window.__VIDEOCODE_OMITIR_FRAME_INICIAL__ === true;
+    if (!omitirFrameInicial && typeof window !== 'undefined' && typeof window.irAFrame === 'function') {
+      // Estado inicial en t = 0
+      window.irAFrame(0, 30);
+    }
+    if (typeof window !== 'undefined') {
+      window.__VIDEOCODE_LISTO__ = true;
+    }
   }
 
   let envMapPBRCache = null;

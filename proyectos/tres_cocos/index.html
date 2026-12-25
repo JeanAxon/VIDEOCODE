@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=720, height=1280, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>VIDEOCODE — tres_cocos</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { width: 720px; height: 1280px; overflow: hidden; background: #0C0C10; }
+      #app { position: relative; width: 720px; height: 1280px; overflow: hidden; }
+      /* La mesa llega iluminada hasta abajo: se quita solo el degradado negro del pie (los subtítulos conservan su sombra). */
+      [data-vc-personajes2d] > svg > rect:last-child { display: none; }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="./proyecto.js"></script>
+  </body>
+</html>

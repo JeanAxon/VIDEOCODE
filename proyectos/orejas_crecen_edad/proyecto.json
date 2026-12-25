@@ -1,0 +1,50 @@
+{
+  "id": "orejas_crecen_edad",
+  "titulo": "Tu oreja ya no mide lo mismo que a tus veinte",
+  "descripcion": "Reel vertical: por qué las orejas se ven más largas con los años, cuánto suman y cómo comprobarlo en casa con una regla y una foto vieja.",
+  "perfil": "stupy_doo",
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "estado": "en_guion",
+  "ideaCentral": "Las orejas suelen medir más con la edad, sobre todo por el lóbulo, y se parece más a un desgaste que a un crecimiento.",
+  "operacionMental": [
+    "sumar un aumento diminuto durante treinta años",
+    "distinguir entre seguir a una persona y comparar a personas de distinta edad"
+  ],
+  "lecturaEnFrio": "Tu oreja probablemente es más larga que cuando tenías veinte años y no lo notaste. Con una regla y una foto vieja puedes comprobarlo en tu familia y saber por qué pasa.",
+  "rubricaEngagement": {
+    "nivel": 2,
+    "disparadorComentarios": "Medir la oreja propia y la de alguien de la familia y compararlas con los promedios por edad (beats 10 y 11).",
+    "razonCompartir": "Mandárselo a la familia para sacar la foto de una boda vieja y medirse juntos.",
+    "revisor": "Agente VIDEOCODE (estación guion)",
+    "fecha": "2026-12-24"
+  },
+  "descripcionPublicacion": {
+    "promesa": "Cuánto se alargan las orejas con los años, por qué pasa y cómo comprobarlo en casa con una regla.",
+    "avisoLegal": "Información general basada en promedios de grupos; no predice tu caso. Si oyes peor o te preocupa un cambio en la oreja, consulta a un profesional de la salud. Personajes ficticios."
+  },
+  "arquetipo": "error_comun",
+  "lecturaEnFrioRevision": {
+    "revisor": "Sonnet (no escribió el guion)",
+    "metodo": "segundo_modelo",
+    "aprobado": true,
+    "fecha": "2026-12-24",
+    "resultado": "Lectura final, veredicto APROBADO. Leyó la versión con los beats 05, 09 y 11 corregidos y dio por buena la variante con «Pero» del beat 18.",
+    "lecturasAnteriores": [
+      {
+        "revisor": "Segundo agente que no escribió el guion",
+        "fecha": "2026-12-24",
+        "resultado": "Pidió corregir los beats 09 y 11. El coordinador sumó el 18 y el dueño aprobó los tres cambios. El lector no ha revisado la versión corregida."
+      },
+      {
+        "revisor": "Otro modelo",
+        "fecha": "2026-12-24",
+        "veredicto": "NO APROBADO",
+        "resultado": "El dueño aprobó cambios en los beats 05, 09 y 11 para atenderla."
+      }
+    ]
+  }
+}

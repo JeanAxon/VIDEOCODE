@@ -1,6 +1,7 @@
 // Genera proyectos/<id>/utileria/anclasPalabras.js con tiempos exactos por palabra (faster_whisper + alineación al guion)
 // y tiempos reales de SFX para cualquier proyecto de VIDEOCODE.
 // Uso: node scripts/generar_anclas_palabras.mjs --proyecto=<id>
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -11,6 +12,46 @@ import { resolverPythonTts } from './util_python.mjs';
 import { enColab } from './equipo_local.mjs';
 
 const PYTHON = resolverPythonTts();
+const VERSION_CACHE_WHISPER = 'whisper_small/1';
+
+/** Calcula el hash SHA-256 hexadecimal del archivo WAV indicado. */
+export function calcularHashWav(rutaWav) {
+  const contenido = fs.readFileSync(rutaWav);
+  return crypto.createHash('sha256').update(contenido).digest('hex');
+}
+
+/**
+ * Separa los beats cuya transcripción de faster_whisper sigue vigente en caché
+ * de los beats pendientes de transcribir, verificando versión, idioma y SHA-256 del WAV.
+ */
+export function planificarTranscripcionWhisper(items, cachePrevio, idioma) {
+  const listaItems = Array.isArray(items) ? items : [];
+  const cacheValido = Boolean(
+    cachePrevio &&
+      typeof cachePrevio === 'object' &&
+      cachePrevio.version === VERSION_CACHE_WHISPER &&
+      cachePrevio.idioma === idioma &&
+      cachePrevio.beats &&
+      typeof cachePrevio.beats === 'object'
+  );
+  const reutilizados = {};
+  const pendientes = [];
+  const hashesPorBeat = {};
+
+  for (const elemento of listaItems) {
+    if (!elemento || !elemento.id || !elemento.wav || !fs.existsSync(elemento.wav)) continue;
+    const hashWav = calcularHashWav(elemento.wav);
+    hashesPorBeat[elemento.id] = hashWav;
+    const entrada = cacheValido ? cachePrevio.beats[elemento.id] : null;
+    if (entrada && entrada.hashWav === hashWav && Array.isArray(entrada.words)) {
+      reutilizados[elemento.id] = entrada.words;
+    } else {
+      pendientes.push({ id: elemento.id, wav: elemento.wav, hashWav });
+    }
+  }
+
+  return { reutilizados, pendientes, hashesPorBeat };
+}
 
 function parsearArgs(argv) {
   let proyecto = null;
@@ -266,34 +307,156 @@ export function generarAnclasPalabras({ proyecto }) {
   const pyCode = `
 import sys, json
 from faster_whisper import WhisperModel
-items = json.load(open(sys.argv[1], encoding='utf-8'))
-lang = sys.argv[2] if len(sys.argv) > 2 else "es"
-model = WhisperModel("small", device="cpu", compute_type="int8")
-out = {}
-for it in items:
-    segs, _ = model.transcribe(it["wav"], language=lang, word_timestamps=True, vad_filter=False, beam_size=5)
-    words = []
-    for s in segs:
-        if s.words:
-            for w in s.words:
-                words.append({"word": w.word.strip(), "start": round(float(w.start), 4), "end": round(float(w.end), 4)})
-    out[it["id"]] = words
-print(json.dumps(out, ensure_ascii=False))
+
+elementos = json.load(open(sys.argv[1], encoding="utf-8"))
+idioma = sys.argv[2] if len(sys.argv) > 2 else "es"
+
+def cargar_cpu():
+    return WhisperModel("small", device="cpu", compute_type="int8")
+
+try:
+    import ctranslate2
+    hay_cuda = ctranslate2.get_cuda_device_count() > 0
+except Exception:
+    hay_cuda = False
+
+modelo = None
+en_cuda = False
+if hay_cuda:
+    try:
+        modelo = WhisperModel("small", device="cuda", compute_type="float16")
+        en_cuda = True
+        sys.stderr.write("[anclas_palabras] faster_whisper cargado en GPU CUDA (float16).\\n")
+    except Exception as err_cuda:
+        sys.stderr.write(f"[anclas_palabras] Respaldo a CPU (int8) tras fallo al iniciar CUDA: {err_cuda}\\n")
+        modelo = cargar_cpu()
+        en_cuda = False
+else:
+    sys.stderr.write("[anclas_palabras] Sin GPU CUDA disponible; faster_whisper en CPU (int8).\\n")
+    modelo = cargar_cpu()
+
+def transcribir_beat(ruta_wav):
+    global modelo, en_cuda
+    try:
+        segmentos, _ = modelo.transcribe(
+            ruta_wav,
+            language=idioma,
+            word_timestamps=True,
+            vad_filter=False,
+            beam_size=5,
+        )
+        return list(segmentos)
+    except Exception as err_tx:
+        if not en_cuda:
+            raise
+        sys.stderr.write(f"[anclas_palabras] Respaldo a CPU (int8) tras fallo CUDA al transcribir: {err_tx}\\n")
+        modelo = cargar_cpu()
+        en_cuda = False
+        segmentos, _ = modelo.transcribe(
+            ruta_wav,
+            language=idioma,
+            word_timestamps=True,
+            vad_filter=False,
+            beam_size=5,
+        )
+        return list(segmentos)
+
+salida = {}
+for elemento in elementos:
+    segmentos_beat = transcribir_beat(elemento["wav"])
+    palabras = []
+    for seg in segmentos_beat:
+        if seg.words:
+            for pal in seg.words:
+                palabras.append({
+                    "word": pal.word.strip(),
+                    "start": round(float(pal.start), 4),
+                    "end": round(float(pal.end), 4),
+                })
+    salida[elemento["id"]] = palabras
+print(json.dumps(salida, ensure_ascii=False))
 `;
-  const tmpLista = path.join(rutas.carpetaSalida, '_whisper_batch.json');
-  const items = (tiempos.beats || []).filter((b) => b.archivoVoz).map((b) => ({ id: b.id, wav: path.join(RAIZ_REPO, b.archivoVoz) }));
-  fs.writeFileSync(tmpLista, JSON.stringify(items), 'utf8');
-  console.log(`[anclas_palabras] Alineando ${items.length} beats de "${proyecto}" con faster_whisper (idioma=${idiomaWhisper})...`);
-  const res = spawnSync(PYTHON, ['-c', pyCode, tmpLista, idiomaWhisper], { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 });
-  try { fs.unlinkSync(tmpLista); } catch (_) {}
+  const carpetaCacheAudio = path.join(rutas.carpetaSalida, 'cache_audio');
+  const rutaCacheWhisper = path.join(carpetaCacheAudio, 'hashes_whisper.json');
+  let cacheWhisperPrevio = null;
+  if (fs.existsSync(rutaCacheWhisper)) {
+    try {
+      cacheWhisperPrevio = JSON.parse(fs.readFileSync(rutaCacheWhisper, 'utf8').replace(/^\uFEFF/, ''));
+    } catch {
+      cacheWhisperPrevio = null;
+    }
+  }
+
+  const items = (tiempos.beats || [])
+    .filter((b) => b.archivoVoz)
+    .map((b) => ({ id: b.id, wav: path.join(RAIZ_REPO, b.archivoVoz) }));
+  const { reutilizados, pendientes, hashesPorBeat } = planificarTranscripcionWhisper(
+    items,
+    cacheWhisperPrevio,
+    idiomaWhisper
+  );
+  const totalReutilizados = Object.keys(reutilizados).length;
+
   let whisperData = null;
-  if (res.status === 0) {
-    const lineas = res.stdout.trim().split(/\r?\n/);
-    try { whisperData = JSON.parse(lineas[lineas.length - 1]); } catch (_) {}
+  if (pendientes.length === 0) {
+    whisperData = reutilizados;
+    console.log(
+      `[anclas_palabras] Caché Whisper al 100 % para "${proyecto}": ${totalReutilizados}/${items.length} beats reutilizados de caché (0 subprocesos Python).`
+    );
   } else {
-    // En Colab Whisper siempre se instala: si falla es un error, no un motivo para aproximar los tiempos en silencio.
-    if (enColab()) throw new Error(`[anclas_palabras] Whisper falló en Colab: ${(res.stderr || res.error?.message || '').trim().slice(-1500)}`);
-    console.warn('[anclas_palabras] faster_whisper no disponible, usando Plan B por sílabas.');
+    const tmpLista = path.join(rutas.carpetaSalida, '_whisper_batch.json');
+    fs.writeFileSync(tmpLista, JSON.stringify(pendientes), 'utf8');
+    console.log(
+      `[anclas_palabras] Alineando ${pendientes.length} beat(s) pendiente(s) de "${proyecto}" con faster_whisper (reutilizados=${totalReutilizados}, idioma=${idiomaWhisper})...`
+    );
+    const res = spawnSync(PYTHON, ['-c', pyCode, tmpLista, idiomaWhisper], {
+      encoding: 'utf8',
+      maxBuffer: 32 * 1024 * 1024,
+    });
+    try { fs.unlinkSync(tmpLista); } catch (_) {}
+    if (res.stderr) {
+      for (const lineaErr of res.stderr.split(/\r?\n/)) {
+        if (lineaErr.includes('[anclas_palabras]')) console.error(lineaErr.trim());
+      }
+    }
+    let nuevos = null;
+    if (res.status === 0) {
+      const lineas = res.stdout.trim().split(/\r?\n/);
+      try { nuevos = JSON.parse(lineas[lineas.length - 1]); } catch (_) { nuevos = null; }
+    }
+    if (nuevos && typeof nuevos === 'object') {
+      whisperData = { ...reutilizados, ...nuevos };
+      const beatsCache = {};
+      for (const [idBeat, palabrasBeat] of Object.entries(reutilizados)) {
+        if (hashesPorBeat[idBeat] && Array.isArray(palabrasBeat)) {
+          beatsCache[idBeat] = { hashWav: hashesPorBeat[idBeat], words: palabrasBeat };
+        }
+      }
+      for (const [idBeat, palabrasBeat] of Object.entries(nuevos)) {
+        if (hashesPorBeat[idBeat] && Array.isArray(palabrasBeat)) {
+          beatsCache[idBeat] = { hashWav: hashesPorBeat[idBeat], words: palabrasBeat };
+        }
+      }
+      fs.mkdirSync(carpetaCacheAudio, { recursive: true });
+      const rutaCacheTmp = `${rutaCacheWhisper}.${process.pid}.tmp`;
+      fs.writeFileSync(
+        rutaCacheTmp,
+        `${JSON.stringify({ version: VERSION_CACHE_WHISPER, idioma: idiomaWhisper, beats: beatsCache }, null, 2)}\n`,
+        'utf8'
+      );
+      fs.renameSync(rutaCacheTmp, rutaCacheWhisper);
+    } else {
+      // En Colab Whisper siempre se instala: si falla es un error, no un motivo para aproximar los tiempos en silencio.
+      if (enColab()) {
+        throw new Error(
+          `[anclas_palabras] Whisper falló en Colab: ${(res.stderr || res.error?.message || '').trim().slice(-1500)}`
+        );
+      }
+      console.warn('[anclas_palabras] faster_whisper no disponible, usando Plan B por sílabas en beats pendientes.');
+      if (totalReutilizados > 0) {
+        whisperData = { ...reutilizados };
+      }
+    }
   }
 
   const anclas = {};
@@ -389,7 +552,7 @@ print(json.dumps(out, ensure_ascii=False))
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) {
-  // Whisper transcribe toda la voz con la CPU. Misma versión que usaba la PC, para obtener los mismos tiempos.
+  // Whisper transcribe en GPU CUDA si está disponible (Colab T4) con respaldo limpio a CPU.
   await (await import('./en_colab.mjs')).pasarAColab(import.meta.url, { paquetes: ['faster-whisper==1.2.1', 'av==18.1.0', 'ctranslate2==4.8.5'] });
   const { proyecto } = parsearArgs(process.argv.slice(2));
   generarAnclasPalabras({ proyecto });

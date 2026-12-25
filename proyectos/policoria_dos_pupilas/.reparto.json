@@ -53,6 +53,11 @@
       "estaciones": [
         "publicacion"
       ]
+    },
+    "2ef67372-6659-4c03-b177-2482509999ac": {
+      "estaciones": [
+        "estilo"
+      ]
     }
   },
   "archivos": {
@@ -112,9 +117,9 @@
       "fecha": "2026-12-24T12:14:26.715Z"
     },
     "estilo": {
-      "autor": "a86ab3e18012699d6",
+      "autor": "2ef67372-6659-4c03-b177-2482509999ac",
       "limpio": true,
-      "fecha": "2026-12-23T05:33:01.616Z"
+      "fecha": "2026-12-25T17:27:54.199Z"
     },
     "escenas": {
       "autor": "a03fa6db7c50dbc93",

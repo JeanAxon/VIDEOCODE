@@ -1,0 +1,38 @@
+{
+  "version": "rendimiento_capturas/1",
+  "proyecto": "papel_higienico_no_limpia",
+  "publicado": "2026-12-19",
+  "duracionSeg": 92,
+  "capturasLeidas": [
+    {
+      "archivo": "captura_2026-12-25_279afe469950df85.png",
+      "huella": "279afe469950df85"
+    },
+    {
+      "archivo": "captura_2026-12-25_3b7f21550d225052.png",
+      "huella": "3b7f21550d225052"
+    },
+    {
+      "archivo": "captura_2026-12-25_903994fad5361d3d.png",
+      "huella": "903994fad5361d3d"
+    },
+    {
+      "archivo": "captura_2026-12-25_9a395c995c4244f1.png",
+      "huella": "9a395c995c4244f1"
+    }
+  ],
+  "lecturas": [
+    {
+      "fecha": "2026-12-25",
+      "vistas": 1832,
+      "compartidos": 0,
+      "comentarios": 0,
+      "reacciones": 9,
+      "retencionPct": 24,
+      "ret3sPct": 51.9,
+      "ret20sPct": 28,
+      "segundosMedios": 23,
+      "mayorCaidaSeg": 5
+    }
+  ]
+}

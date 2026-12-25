@@ -1,0 +1,204 @@
+{
+ "beat_01": {
+  "duracion": 3.5,
+  "vozIni": 0,
+  "vozFin": 3.305,
+  "titular": "Investigado por ser honrado",
+  "palabras": [
+   {
+    "txt": "Te",
+    "t0": 0.0,
+    "t1": 0.13,
+    "clave": null
+   },
+   {
+    "txt": "pueden",
+    "t0": 0.13,
+    "t1": 0.43,
+    "clave": null
+   },
+   {
+    "txt": "investigar",
+    "t0": 0.43,
+    "t1": 0.89,
+    "clave": null
+   },
+   {
+    "txt": "por",
+    "t0": 0.89,
+    "t1": 1.06,
+    "clave": null
+   },
+   {
+    "txt": "querer",
+    "t0": 1.06,
+    "t1": 1.35,
+    "clave": null
+   },
+   {
+    "txt": "devolver",
+    "t0": 1.35,
+    "t1": 1.73,
+    "clave": null
+   },
+   {
+    "txt": "un",
+    "t0": 1.73,
+    "t1": 1.86,
+    "clave": null
+   },
+   {
+    "txt": "dinero",
+    "t0": 1.86,
+    "t1": 2.16,
+    "clave": null
+   },
+   {
+    "txt": "que",
+    "t0": 2.16,
+    "t1": 2.33,
+    "clave": null
+   },
+   {
+    "txt": "te",
+    "t0": 2.33,
+    "t1": 2.46,
+    "clave": null
+   },
+   {
+    "txt": "cayó",
+    "t0": 2.46,
+    "t1": 2.67,
+    "clave": null
+   },
+   {
+    "txt": "por",
+    "t0": 2.67,
+    "t1": 2.84,
+    "clave": null
+   },
+   {
+    "txt": "error.",
+    "t0": 2.84,
+    "t1": 3.31,
+    "clave": null
+   }
+  ]
+ },
+ "beat_02": {
+  "duracion": 6.766667,
+  "vozIni": 0.1,
+  "vozFin": 6.52,
+  "titular": "Le pasó a una comerciante",
+  "palabras": [
+   {
+    "txt": "Una",
+    "t0": 0.1,
+    "t1": 0.32,
+    "clave": null
+   },
+   {
+    "txt": "comerciante",
+    "t0": 0.32,
+    "t1": 0.99,
+    "clave": null
+   },
+   {
+    "txt": "aceptó",
+    "t0": 0.99,
+    "t1": 1.38,
+    "clave": null
+   },
+   {
+    "txt": "devolverlo",
+    "t0": 1.38,
+    "t1": 1.99,
+    "clave": null
+   },
+   {
+    "txt": "y",
+    "t0": 1.99,
+    "t1": 2.09,
+    "clave": null
+   },
+   {
+    "txt": "terminó",
+    "t0": 2.09,
+    "t1": 2.54,
+    "clave": null
+   },
+   {
+    "txt": "en",
+    "t0": 2.54,
+    "t1": 2.7,
+    "clave": null
+   },
+   {
+    "txt": "una",
+    "t0": 2.7,
+    "t1": 2.92,
+    "clave": null
+   },
+   {
+    "txt": "investigación.",
+    "t0": 2.92,
+    "t1": 3.97,
+    "clave": null
+   },
+   {
+    "txt": "A",
+    "t0": 3.97,
+    "t1": 4.08,
+    "clave": null
+   },
+   {
+    "txt": "ti",
+    "t0": 4.08,
+    "t1": 4.25,
+    "clave": null
+   },
+   {
+    "txt": "te",
+    "t0": 4.25,
+    "t1": 4.41,
+    "clave": null
+   },
+   {
+    "txt": "puede",
+    "t0": 4.41,
+    "t1": 4.75,
+    "clave": null
+   },
+   {
+    "txt": "pasar",
+    "t0": 4.75,
+    "t1": 5.08,
+    "clave": null
+   },
+   {
+    "txt": "con",
+    "t0": 5.08,
+    "t1": 5.3,
+    "clave": null
+   },
+   {
+    "txt": "una",
+    "t0": 5.3,
+    "t1": 5.52,
+    "clave": null
+   },
+   {
+    "txt": "sola",
+    "t0": 5.52,
+    "t1": 5.8,
+    "clave": null
+   },
+   {
+    "txt": "llamada.",
+    "t0": 5.8,
+    "t1": 6.52,
+    "clave": null
+   }
+  ]
+ }
+}

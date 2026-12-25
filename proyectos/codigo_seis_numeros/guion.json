@@ -1,0 +1,132 @@
+{
+  "perfil": "stupy_doo",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "No es tu hermana",
+      "texto": "Le mandas un código a tu hermana por WhatsApp. No es ella. Acabas de regalarle tu cuenta a un ladrón.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 0.8,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "glitch_error",
+          "enSeg": 2.72,
+          "volumenDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "A ella ya se la robaron",
+      "texto": "El mensaje viene de su número y con su foto. A ella ya le robaron la cuenta con este mismo truco.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "Seis números, una llave",
+      "texto": "Dice que el código te llegó por error. Pero el ladrón acaba de poner tu número en otro teléfono. Esos seis números son la llave.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "odometro_rodar",
+          "enSeg": 6.66,
+          "volumenDb": -9
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "Ahora él es tú",
+      "texto": "Se la diste y entonces tu WhatsApp se cerró. Ahora él le pide dinero a tu hijo. Y tu hijo paga porque cree que eres tú.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/ui_cerrar_01",
+          "enSeg": 1.98,
+          "volumenDb": -6
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "Todavía puedes sacarlo",
+      "texto": "Todavía puedes sacarlo. Entra otra vez a WhatsApp con tu número. Te llega un código nuevo y al escribirlo el ladrón queda fuera.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/candado_cerrar_01",
+          "enSeg": 6.84,
+          "volumenDb": -7
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "Si te pide una clave",
+      "texto": "A veces el ladrón ya le puso una clave a tu cuenta. Entonces espera siete días y vuelve a intentarlo. Mientras tanto avisa a todos por teléfono.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.28,
+      "sfx": []
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "Ponla tú primero",
+      "texto": "Ponle tú la clave antes que él. Abre ajustes y luego cuenta. Ahí activas la verificación en dos pasos.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/interruptor_01",
+          "enSeg": 4.62,
+          "volumenDb": -6
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "Llámala",
+      "texto": "Si tu hermana te pide un código llámala. No se lo des ni a ella. Mándale esto antes de que alguien le escriba con tu foto.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.28,
+      "sfx": []
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "version": "rasgos/1",
+  "proyecto": "dinero_banco_fallecido",
+  "creadoEn": "2026-12-25T12:23:04.877Z",
+  "actualizadoEn": "2026-12-25T16:02:54.795Z",
+  "nota": "rasgos/prediccion/calidad se congelan una vez (usa --forzar para recalcular). lecturas[] acumula el rendimiento: ventana prematura = Día 0-1, no concluye; dia2 filtra; dia7 es estable. Las etiquetas son heurísticas del canal (APRENDIZAJES.md), no puertas de limites_duros.json.",
+  "publicacion": {
+    "idPublicacion": "29318332534527215",
+    "fecha": "12/01/2026 19:01",
+    "enlace": "https://www.facebook.com/reel/4738413163083043/",
+    "titulo": "Qué pasa con tu dinero cuando mueres.",
+    "duracionPublicadaSeg": 194,
+    "publicacionesEnRendimiento": 1
+  },
+  "rasgos": {
+    "duracionSeg": 194,
+    "fuenteDuracion": "duracion publicada (rendimiento.json)",
+    "beats": 27,
+    "palabras": 494,
+    "wpm": 152.8,
+    "sfx": 204,
+    "sfxPorMin": 63.1,
+    "hookTexto": "¿Sabes quién cobra primero cuando mueres? Spoiler: no es tu familia.",
+    "hookPalabras": 11,
+    "hookNumeros": 0,
+    "hookSegundaPersona": 1,
+    "hookPregunta": 1,
+    "arquetipo": null
+  },
+  "prediccion": {
+    "ideaCentral": null,
+    "rubricaEngagement": null
+  },
+  "calidad": {
+    "calificacionGlobal": null,
+    "qaCompleto": null,
+    "qaGuionAudio": null
+  },
+  "fuentes": {
+    "guion": true,
+    "audio_tiempos": false,
+    "proyecto_json": true,
+    "calificaciones": false,
+    "qa_resultados": false,
+    "qa_guion_audio": false
+  },
+  "lecturas": [
+    {
+      "leidoEn": "2026-12-25T12:23:04.877Z",
+      "datosGeneradosEn": "2026-12-24T15:36:27.817Z",
+      "diasAlGenerar": 22.9,
+      "ventana": "dia7",
+      "vistas": 3665,
+      "retencionPct": 18.7,
+      "segundosMedios": 36.31,
+      "compartidos": 8,
+      "comentarios": 0,
+      "guardados": 22,
+      "reacciones": 44,
+      "compartidosPor1k": 2.183,
+      "comentariosPor1k": 0,
+      "guardadosPor1k": 6,
+      "etiquetas": [
+        "sospecha_gancho(ret<21%)"
+      ]
+    },
+    {
+      "leidoEn": "2026-12-25T16:02:54.795Z",
+      "datosGeneradosEn": "2026-12-25T15:58:04.297Z",
+      "diasAlGenerar": 23.9,
+      "ventana": "dia7",
+      "vistas": 3666,
+      "retencionPct": 18.7,
+      "segundosMedios": 36.31,
+      "compartidos": 8,
+      "comentarios": 0,
+      "guardados": 22,
+      "reacciones": 44,
+      "compartidosPor1k": 2.182,
+      "comentariosPor1k": 0,
+      "guardadosPor1k": 6,
+      "etiquetas": [
+        "sospecha_gancho(ret<21%)"
+      ]
+    }
+  ]
+}

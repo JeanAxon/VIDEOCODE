@@ -1,0 +1,38 @@
+{
+  "version": "rendimiento_capturas/1",
+  "proyecto": "buffett_rolls_royce",
+  "publicado": "2026-12-05",
+  "duracionSeg": 153,
+  "capturasLeidas": [
+    {
+      "archivo": "captura_2026-12-25_01189c4fc8100e4e.png",
+      "huella": "01189c4fc8100e4e"
+    },
+    {
+      "archivo": "captura_2026-12-25_c8397dd718eabbfb.png",
+      "huella": "c8397dd718eabbfb"
+    },
+    {
+      "archivo": "captura_2026-12-25_e92d4f8544ff4d90.png",
+      "huella": "e92d4f8544ff4d90"
+    },
+    {
+      "archivo": "captura_2026-12-25_f47a5741739b44f8.png",
+      "huella": "f47a5741739b44f8"
+    }
+  ],
+  "lecturas": [
+    {
+      "fecha": "2026-12-25",
+      "vistas": 5442,
+      "compartidos": 4,
+      "comentarios": 1,
+      "reacciones": 137,
+      "retencionPct": 21,
+      "ret3sPct": 54.3,
+      "ret20sPct": 27,
+      "segundosMedios": 32,
+      "mayorCaidaSeg": 8
+    }
+  ]
+}

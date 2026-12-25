@@ -40,11 +40,11 @@ export function mecerLlaves(ll, t, desde, fn, { x0 = [0, 0], z = 0.10, tope = 0.
   const [lx, lz] = retraso(t, desde, (s) => { const p = fn(s); return [p[0], p[2]]; }, { w: 9.6 / Math.sqrt(escala), z, x0 }); const an = (l, m) => m * Math.tanh(l / (LARGO * escala) / m); const ax = -an(lz, topeZ); const az = an(lx, tope);
   ll.quaternion.premultiply(Q.setFromEuler(E.set(ax, 0, az))); ll.tintinear(0.35 * retraso(t, desde, (s) => [fn(s)[0]], { w: 15, z: 0.12, x0: [x0[0]] })[0] / LARGO); ll.updateMatrixWorld(true); return ll;
 }
-/** Melena con inercia; va después de `posar`. fn(s) => [giro total de la cabeza, x, z del cuerpo]. */
-export function mecerPelo(p, t, desde, fn, { k = 1 } = {}) {
+/** Melena con inercia; va después de `posar`. fn(s) => [giro total de la cabeza, x, z del cuerpo]. delante: adelanta las puntas si un mechón se hunde en el hombro. */
+export function mecerPelo(p, t, desde, fn, { k = 1, delante = 0 } = {}) {
   const [g, x, z] = retraso(t, desde, fn, { w: 8.5, z: 0.32 }); const lim = (v, m) => m * Math.tanh((v * k) / m); const a = fn(t)[0]; const X = x * Math.cos(a) - z * Math.sin(a); const Z = x * Math.sin(a) + z * Math.cos(a);
   const cae = 0.85 * Math.sin(Math.max(0, p.cabeza.rotation.x - 0.05)); /* cabeza baja: la melena sigue colgando a plomo, no se mete en la blusa */
-  p.pelo.mecer(lim(g * 0.8, 0.30), [lim(X * 1.6, 0.10), 0, cae + Math.max(-0.02, lim(Z * 1.6, 0.10))]); return p;
+  p.pelo.mecer(lim(g * 0.8, 0.30), [lim(X * 1.6, 0.10), 0, cae + delante + Math.max(-0.02, lim(Z * 1.6, 0.10))]); return p;
 }
 /** Gira un vector alrededor de un eje. */
 const vg = new THREE.Vector3(); const ve = new THREE.Vector3();

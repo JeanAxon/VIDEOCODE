@@ -4,6 +4,7 @@ Cero navegador, cero ngrok, cero URLs manuales y cero uso de GPU local:
   - Reutiliza (o crea automáticamente) la sesión `videocode` con GPU T4 en Google Colab.
   - Mantiene el modelo Qwen3-TTS y los prompts de clonación cargados en la VRAM del kernel
     entre llamadas consecutivas de `npm run audio`.
+  - Crea los beats en grupos de hasta 6 (VIDEOCODE_TTS_GRUPO=1 vuelve al beat a beat).
   - Sube referencias y lote con `colab upload`, sintetiza con `colab exec`, y descarga
     los WAV atómicamente con `colab download`.
 """
@@ -187,16 +188,25 @@ with open("/content/vc_tts/lote_remoto.json", "r", encoding="utf-8") as f:
 modelo_id = lote["modelo"]
 
 # 2. Mantener modelo y prompts en memoria del kernel entre ejecuciones
-if globals().get("_VC_MODELO_ID") != modelo_id or globals().get("_VC_MODELO") is None:
+disp = "cuda:0" if torch.cuda.is_available() else "cpu"
+# La T4 solo emula bfloat16: con float16 la voz sale casi el doble de rápido.
+if disp == "cpu":
+    dtype = torch.float32
+else:
+    dtype = torch.bfloat16 if torch.cuda.is_bf16_supported(including_emulation=False) else torch.float16
+clave_modelo = f"{modelo_id}|{dtype}"
+if globals().get("_VC_MODELO_ID") != clave_modelo or globals().get("_VC_MODELO") is None:
     t0 = time.perf_counter()
-    disp = "cuda:0" if torch.cuda.is_available() else "cpu"
-    dtype = torch.bfloat16 if torch.cuda.is_available() else torch.float32
+    _VC_MODELO = None
+    _VC_PROMPTS = {}
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
     gpu_nom = torch.cuda.get_device_name(0) if torch.cuda.is_available() else "cpu"
     print(f"[colab-tts] Cargando {modelo_id} en {disp} ({gpu_nom})...", flush=True)
     _VC_MODELO = Qwen3TTSModel.from_pretrained(
         modelo_id, device_map=disp, dtype=dtype, attn_implementation="sdpa"
     )
-    _VC_MODELO_ID = modelo_id
+    _VC_MODELO_ID = clave_modelo
     _VC_PROMPTS = {}
     print(f"[colab-tts] Modelo listo en {time.perf_counter() - t0:.2f} s", flush=True)
 
@@ -285,60 +295,101 @@ def _obtener_prompt(ref_id, ref_ruta, ref_txt):
         )
     return _VC_PROMPTS[ref_id]
 
-resultados = []
-for tarea in lote["tareas"]:
-    tid = tarea["id"]
-    texto = (tarea.get("texto") or "").strip()
-    if not texto:
-        continue
-    out_remoto = tarea["outRemoto"]
-    ok = False
-    ultimo_err = ""
-    for intento in (1, 2):
-        try:
-            prompt = _obtener_prompt(tarea["refId"], tarea["refRemoto"], tarea.get("textoReferencia", ""))
-            sem = _semilla(tarea)
-            if sem is not None:
-                torch.manual_seed(sem)
-                if torch.cuda.is_available():
-                    torch.cuda.manual_seed_all(sem)
-            t_b = time.perf_counter()
-            wavs, sr = _VC_MODELO.generate_voice_clone(
-                text=texto,
-                language=tarea["idioma"],
-                voice_clone_prompt=prompt,
-                **_kwargs_extra(tarea),
+def _guardar(tarea, wav, sr):
+    wav = np.asarray(wav, dtype=np.float32).reshape(-1)
+    if wav.size == 0:
+        raise RuntimeError("Audio vacío devuelto por Qwen3-TTS")
+    rec = tarea.get("recortarSilencio")
+    if rec is None:
+        rec = lote.get("recortarSilencio")
+    if rec:
+        if isinstance(rec, dict):
+            wav = _recortar_silencio(
+                wav, int(sr),
+                umbral_db=float(rec.get("umbralDb", -55.0)),
+                margen_inicio_ms=float(rec.get("margenInicioMs", 60.0)),
+                margen_fin_ms=float(rec.get("margenFinMs", 110.0)),
             )
-            wav = np.asarray(wavs[0], dtype=np.float32).reshape(-1)
-            if wav.size == 0:
-                raise RuntimeError("Audio vacío devuelto por Qwen3-TTS")
-            rec = tarea.get("recortarSilencio")
-            if rec is None:
-                rec = lote.get("recortarSilencio")
-            if rec:
-                if isinstance(rec, dict):
-                    wav = _recortar_silencio(
-                        wav, int(sr),
-                        umbral_db=float(rec.get("umbralDb", -55.0)),
-                        margen_inicio_ms=float(rec.get("margenInicioMs", 60.0)),
-                        margen_fin_ms=float(rec.get("margenFinMs", 110.0)),
-                    )
-                else:
-                    wav = _recortar_silencio(wav, int(sr))
-            sf.write(out_remoto, wav, int(sr), subtype="PCM_16", format="WAV")
-            dur = round(wav.size / float(sr), 6)
-            print(f"[colab-tts] OK {tid}: {dur:.2f} s en {time.perf_counter() - t_b:.2f} s", flush=True)
-            resultados.append({"id": tid, "ok": True, "outRemoto": out_remoto, "duracionSeg": dur})
-            ok = True
-            break
-        except Exception as err:
-            ultimo_err = str(err)
-            if torch.cuda.is_available():
-                torch.cuda.empty_cache()
-    if not ok:
-        resultados.append({"id": tid, "ok": False, "mensaje": ultimo_err})
+        else:
+            wav = _recortar_silencio(wav, int(sr))
+    sf.write(tarea["outRemoto"], wav, int(sr), subtype="PCM_16", format="WAV")
+    return round(wav.size / float(sr), 6)
+
+def _sintetizar(grupo):
+    """Crea a la vez los beats del grupo. Si algo falla lanza el error y no se da por hecho ninguno."""
+    t0 = time.perf_counter()
+    prompts, extra, semillas = [], {}, []
+    for t in grupo:
+        prompts.extend(_obtener_prompt(t["refId"], t["refRemoto"], t.get("textoReferencia", "")))
+        for k, v in _kwargs_extra(t).items():
+            extra[k] = max(v, extra[k]) if k == "max_new_tokens" and k in extra else v
+        semillas.append(_semilla(t))
+    if semillas[0] is not None:
+        # Un beat solo conserva su semilla de siempre; un grupo usa una derivada de todas las suyas.
+        sem = semillas[0] if len(grupo) == 1 else int(hashlib.sha256(repr(semillas).encode()).hexdigest()[:8], 16) & 0x7FFFFFFF
+        torch.manual_seed(sem)
+        if torch.cuda.is_available():
+            torch.cuda.manual_seed_all(sem)
+    wavs, sr = _VC_MODELO.generate_voice_clone(
+        text=[t["texto"].strip() for t in grupo],
+        language=[t["idioma"] for t in grupo],
+        voice_clone_prompt=prompts,
+        **extra,
+    )
+    if len(wavs) != len(grupo):
+        raise RuntimeError(f"Se pidieron {len(grupo)} voces y llegaron {len(wavs)}")
+    hechos = [{"id": t["id"], "ok": True, "outRemoto": t["outRemoto"], "duracionSeg": _guardar(t, w, sr)} for t, w in zip(grupo, wavs)]
+    seg = time.perf_counter() - t0
+    print(f"[colab-tts] OK {', '.join(h['id'] for h in hechos)}: {sum(h['duracionSeg'] for h in hechos):.2f} s de voz en {seg:.2f} s", flush=True)
+    return hechos
+
+def _vaciar_gpu():
     if torch.cuda.is_available():
         torch.cuda.empty_cache()
+
+def _agrupar(tareas, maximo):
+    """Junta beats con los mismos ajustes y largo parecido. Los que fijan su semilla van solos: así se repiten igual."""
+    clases = {}
+    for t in tareas:
+        sem = t.get("semilla") if t.get("semilla") is not None else lote.get("semilla")
+        fija = sem not in (None, False, "") and str(sem).strip().lower() != "auto"
+        ajustes = {k: v for k, v in _kwargs_extra(t).items() if k != "max_new_tokens"}
+        clave = ("solo", t["id"]) if fija else ("grupo", t["refId"], json.dumps(ajustes, sort_keys=True))
+        clases.setdefault(clave, []).append(t)
+    grupos = []
+    for lista in clases.values():
+        lista.sort(key=lambda t: len(t["texto"]))
+        grupos += [lista[i:i + maximo] for i in range(0, len(lista), maximo)]
+    return grupos
+
+# Seis a la vez caben con holgura en la T4; con once se roza el límite de memoria.
+MAX_POR_GRUPO = max(1, int(lote.get("maxPorGrupo") or 6))
+tareas = [t for t in lote["tareas"] if (t.get("texto") or "").strip()]
+hechos = {}
+for grupo in _agrupar(tareas, MAX_POR_GRUPO):
+    if len(grupo) > 1:
+        fallo = ""
+        try:
+            for h in _sintetizar(grupo):
+                hechos[h["id"]] = h
+        except Exception as err:
+            fallo = str(err)[:200]
+        _vaciar_gpu()
+        if not fallo:
+            continue
+        print(f"[colab-tts] El grupo falló ({fallo}); sigo beat a beat.", flush=True)
+    for tarea in grupo:
+        for intento in (1, 2):
+            fallo = ""
+            try:
+                hechos[tarea["id"]] = _sintetizar([tarea])[0]
+            except Exception as err:
+                fallo = str(err)
+                hechos[tarea["id"]] = {"id": tarea["id"], "ok": False, "mensaje": fallo}
+            _vaciar_gpu()
+            if not fallo:
+                break
+resultados = [hechos[t["id"]] for t in tareas]
 
 with open("/content/vc_tts/resultados.json", "w", encoding="utf-8") as f:
     json.dump({"modelo": modelo_id, "resultados": resultados}, f, ensure_ascii=False)
@@ -440,6 +491,8 @@ def main() -> int:
     responder({"tipo": "inicio", "total": len(tareas_remotas), "modelo": modelo})
 
     lote_remoto = {"modelo": modelo, "tareas": tareas_remotas}
+    if os.environ.get("VIDEOCODE_TTS_GRUPO"):
+        lote_remoto["maxPorGrupo"] = int(os.environ["VIDEOCODE_TTS_GRUPO"])
     for k in ("semilla", "temperatura", "topP", "penalizacionRepeticion", "maxTokens", "recortarSilencio"):
         if lote.get(k) is not None:
             lote_remoto[k] = lote[k]

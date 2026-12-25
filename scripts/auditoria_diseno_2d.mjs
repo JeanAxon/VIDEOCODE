@@ -299,7 +299,7 @@ function hallazgosProyecto(carpeta, ctx, indexHtml) {
     h.push({
       codigo: 'P00',
       sev: 'alta',
-      msg: `Falta sistema compartido: ${faltan.join(', ')}. Copiar utileria/ de proyectos/culpa_del_presidente_ec/ y adaptarla`,
+      msg: `Falta sistema compartido: ${faltan.join(', ')}. Los videos 2D nuevos se hacen con la skill vc-laboratorio2d`,
     });
   }
   return h;

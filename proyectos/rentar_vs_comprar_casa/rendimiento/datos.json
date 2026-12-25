@@ -1,0 +1,38 @@
+{
+  "version": "rendimiento_capturas/1",
+  "proyecto": "rentar_vs_comprar_casa",
+  "publicado": "2026-12-12",
+  "duracionSeg": 233,
+  "capturasLeidas": [
+    {
+      "archivo": "captura_2026-12-25_4e2289784b5c049a.png",
+      "huella": "4e2289784b5c049a"
+    },
+    {
+      "archivo": "captura_2026-12-25_6b0d0ac7bbd66cf8.png",
+      "huella": "6b0d0ac7bbd66cf8"
+    },
+    {
+      "archivo": "captura_2026-12-25_8f9420506d91f1d0.png",
+      "huella": "8f9420506d91f1d0"
+    },
+    {
+      "archivo": "captura_2026-12-25_ef09bb7f25f78875.png",
+      "huella": "ef09bb7f25f78875"
+    }
+  ],
+  "lecturas": [
+    {
+      "fecha": "2026-12-25",
+      "vistas": 1118,
+      "compartidos": 2,
+      "comentarios": 0,
+      "reacciones": 15,
+      "retencionPct": 11,
+      "ret3sPct": 35.1,
+      "ret20sPct": 17.6,
+      "segundosMedios": 26,
+      "mayorCaidaSeg": 6
+    }
+  ]
+}

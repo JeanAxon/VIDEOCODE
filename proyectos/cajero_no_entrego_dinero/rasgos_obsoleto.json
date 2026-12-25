@@ -1,0 +1,74 @@
+{
+  "version": "rasgos/1",
+  "proyecto": "cajero_no_entrego_dinero",
+  "creadoEn": "2026-12-25T12:23:04.862Z",
+  "actualizadoEn": "2026-12-25T12:23:04.862Z",
+  "nota": "rasgos/prediccion/calidad se congelan una vez (usa --forzar para recalcular). lecturas[] acumula el rendimiento: ventana prematura = Día 0-1, no concluye; dia2 filtra; dia7 es estable. Las etiquetas son heurísticas del canal (APRENDIZAJES.md), no puertas de limites_duros.json.",
+  "publicacion": {
+    "idPublicacion": "29566359226391210",
+    "fecha": "12/22/2026 21:38",
+    "enlace": "https://www.facebook.com/reel/1724816275676140/",
+    "titulo": "El cajero se llevo tu dinero, pero puedes hacer algo.",
+    "duracionPublicadaSeg": 115,
+    "publicacionesEnRendimiento": 1
+  },
+  "rasgos": {
+    "duracionSeg": 114.3,
+    "fuenteDuracion": "audio_tiempos.json",
+    "beats": 16,
+    "palabras": 350,
+    "wpm": 183.7,
+    "sfx": 44,
+    "sfxPorMin": 23.1,
+    "hookTexto": "El cajero te descontó el dinero pero nunca te dio los billetes. Si te vas en ese momento otro puede llevárselos.",
+    "hookPalabras": 21,
+    "hookNumeros": 0,
+    "hookSegundaPersona": 1,
+    "hookPregunta": 0,
+    "arquetipo": "riesgo_evitable"
+  },
+  "prediccion": {
+    "ideaCentral": "Si el cajero descuenta y no entrega, quédate ahí y pide el registro y el conteo de la máquina.",
+    "rubricaEngagement": {
+      "nivel": 2,
+      "disparadorComentarios": "Brecha de plazos por país en el beat 13: noventa días en México y sesenta en Estados Unidos.",
+      "razonCompartir": "Proteger a la mamá o al familiar que cobra su pensión en cajero.",
+      "revisor": "Agente VIDEOCODE (Compuerta 1)",
+      "fecha": "2026-12-22"
+    }
+  },
+  "calidad": {
+    "calificacionGlobal": 94.38,
+    "qaCompleto": "aprobado",
+    "qaGuionAudio": "aprobado"
+  },
+  "fuentes": {
+    "guion": true,
+    "audio_tiempos": true,
+    "proyecto_json": true,
+    "calificaciones": true,
+    "qa_resultados": true,
+    "qa_guion_audio": true
+  },
+  "lecturas": [
+    {
+      "leidoEn": "2026-12-25T12:23:04.862Z",
+      "datosGeneradosEn": "2026-12-24T15:36:27.817Z",
+      "diasAlGenerar": 1.7,
+      "ventana": "prematura",
+      "vistas": 39729,
+      "retencionPct": 28.7,
+      "segundosMedios": 32.999,
+      "compartidos": 114,
+      "comentarios": 2,
+      "guardados": 114,
+      "reacciones": 614,
+      "compartidosPor1k": 2.869,
+      "comentariosPor1k": 0.05,
+      "guardadosPor1k": 2.87,
+      "etiquetas": [
+        "sin_patron_claro"
+      ]
+    }
+  ]
+}

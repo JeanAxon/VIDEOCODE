@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "BeforeTool": [
+      {
+        "matcher": "run_shell_command|write_file|replace|mcp_.*",
+        "hooks": [
+          {
+            "name": "guardian-videocode",
+            "type": "command",
+            "command": "for d in \"$GEMINI_PROJECT_DIR\" . ..; do [ -f \"$d/scripts/guardian.sh\" ] && exec sh \"$d/scripts/guardian.sh\" gemini; done; echo '{\"decision\":\"deny\",\"reason\":\"[guardian] No se encontro el control de VIDEOCODE, asi que la accion no se ejecuta. Avisa al dueno.\"}'",
+            "timeout": 20000
+          }
+        ]
+      }
+    ]
+  }
+}

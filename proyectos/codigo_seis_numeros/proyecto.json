@@ -1,0 +1,61 @@
+{
+  "id": "codigo_seis_numeros",
+  "titulo": "El código de seis números",
+  "perfil": "stupy_doo",
+  "modoCine": true,
+  "capturaSegura": true,
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "arquetipo": "trampa_buena_fe",
+  "ideaCentral": "El código de seis números que te llega es la llave de tu cuenta: no se le da a nadie, ni a tu hermana.",
+  "operacionMental": "Entender que quien escribe desde la cuenta de tu hermana puede no ser ella.",
+  "lecturaEnFrio": "Tu hermana te pide por WhatsApp un código. Se lo mandas, pero escribe un ladrón que ya le robó la cuenta. Pierdes la tuya y le pide dinero a tu familia.",
+  "rubricaEngagement": {
+    "nivel": 2,
+    "disparadorComentarios": "Beat 04: el hijo le paga al ladrón porque cree que es su mamá; cada familia sabe quién caería.",
+    "razonCompartir": "Mandárselo a la hermana antes de que alguien le escriba con tu foto.",
+    "revisor": "autoevaluación del agente de guion; falta la del dueño",
+    "fecha": "2026-12-25"
+  },
+  "descripcionPublicacion": {
+    "promesa": "Cómo te quitan el WhatsApp con seis números, cómo lo recuperas y cómo lo proteges hoy.",
+    "avisoLegal": "Contenido informativo, sin relación con WhatsApp. Los menús pueden cambiar según el teléfono y la versión. Si perdiste dinero, avisa a tu banco y denuncia ante la autoridad de tu país."
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titulo": "NO ES TU HERMANA"
+    },
+    {
+      "id": "beat_02",
+      "titulo": "A ELLA YA SE LA ROBARON"
+    },
+    {
+      "id": "beat_03",
+      "titulo": "SEIS NÚMEROS, UNA LLAVE"
+    },
+    {
+      "id": "beat_04",
+      "titulo": "AHORA ÉL ES TÚ"
+    },
+    {
+      "id": "beat_05",
+      "titulo": "TODAVÍA PUEDES SACARLO"
+    },
+    {
+      "id": "beat_06",
+      "titulo": "SI TE PIDE UNA CLAVE"
+    },
+    {
+      "id": "beat_07",
+      "titulo": "PONLA TÚ PRIMERO"
+    },
+    {
+      "id": "beat_08",
+      "titulo": "LLÁMALA"
+    }
+  ]
+}

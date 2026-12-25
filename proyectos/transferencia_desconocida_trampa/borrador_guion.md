@@ -1,72 +1,63 @@
 ---
 perfil: stupy_doo
-estilo: papel2d
+estilo: personajes_2d
 voz_perfil: reel_qwen3_natural
 voz_referencia: narrador_principal
 musica_pista: fondo_adictivo_v1
 musica_volumen_db: -10
 ---
 
-## Beat 01 | Te cae dinero de un desconocido
-> Nota: pantalla de celular sobre una mesa con notificación grande de abono recibido por quinientos dólares al cien por cien desde el frame cero. Sin iris inicial.
-Si te cae dinero de un desconocido y lo devuelves puedes perder tu propia plata.
+<!-- Texto aprobado por el dueño el 2026-12-25. No cambiar ninguna palabra sin su permiso. -->
+<!-- Pregunta grande: cómo se devuelve un dinero ajeno sin quedar en medio. Se abre en el beat 01 y se contesta en los beats 09 y 10. -->
+<!-- Disparador de comentarios: el hombre mete prisa y piensas qué harías. Beat 08. -->
+<!-- Motivo de compartir: el familiar que habría dicho que sí en esa llamada. Beat 11. -->
+<!-- Variantes de gancho. Rúbrica de 7 criterios de 0 a 2, máximo 14. Entre paréntesis el puntaje de máquina de npm run gancho, sobre 15.
+A elegida: 13 de 14 (14). Te pueden investigar por querer devolver un dinero que te cayó por error. Escena 1, error 2, consecuencia 2, segunda persona 2, sin jerga 2, curiosidad 2, funciona sin audio 2. La pérdida llega en las tres primeras palabras y contradice lo que se espera de la honradez.
+B: 11 de 14 (15). Te cae dinero de un desconocido y lo devuelves. Puedes acabar pagándolo dos veces. Escena 2, error 2, consecuencia 1, segunda persona 2, sin jerga 2, curiosidad 1, sin audio 1. La pérdida llega después del segundo 3 y pagarlo dos veces no es exacto.
+C: 9 de 14 (15). Novecientos dólares ajenos cayeron en tu cuenta. Unos se los gastan y otros los devuelven y los dos pueden perder. Escena 2, error 1, consecuencia 1, segunda persona 1, sin jerga 2, curiosidad 1, sin audio 1. La pérdida llega al final. -->
+<!-- Hilo: una sola llamada, del beat 03 al 10, sin vuelta atrás en el tiempo. Tú nunca mandas el dinero. El 05 muestra lo que hay detrás de la llamada y el 06 y el 07 lo que puede pasar. Personajes: tú, el hombre y la mujer amenazada, siempre con el mismo aspecto. -->
+<!-- Fidelidad: la llamada es una situación posible, no el caso real. La comerciante real solo está en el beat 02: aceptó devolver el dinero y la nota no confirma que lo enviara. No dibujarla enviando dinero ni poner su nombre, ciudad o país. -->
 
-## Beat 02 | El mensaje desesperado
-> Nota: mano sosteniendo el teléfono mientras entra un aviso urgente pidiendo devolución inmediata.
-Te cuento cómo empieza. Te cae un abono de quinientos dólares y al minuto te escriben rogando que lo devuelvas.
+## Beat 01 | Investigado por ser honrado
+> Nota: gancho. La consecuencia llega en las tres primeras palabras. Tú en casa con el celular en la mano y un documento de investigación que cae sobre la mesa. Pregunta abierta: qué tiene de malo querer devolverlo.
+Te pueden investigar por querer devolver un dinero que te cayó por error.
 
-## Beat 03 | La señal que delata la trampa
-> Nota: tarjeta bancaria tachada junto a una segunda cuenta desconocida señalada con flecha roja.
-Te piden mandar la plata a otra cuenta distinta porque supuestamente la suya falló. Pero esa prisa es parte del engaño.
+## Beat 02 | Le pasó a una comerciante
+> Nota: prueba. Enlace: devolverlo. La comerciante real en su tienda asiente ante el celular y después está frente a un documento de investigación. Nunca enviando dinero. No vuelve a salir. Al final suena tu teléfono.
+Una comerciante aceptó devolverlo y terminó en una investigación. A ti te puede pasar con una sola llamada.
 
-## Beat 04 | Cómo funciona el triángulo
-> Nota: diagrama de tres cuentas en triángulo. Cuenta comprometida hacia tu cuenta y de tu cuenta hacia el estafador.
-Detrás suele haber una cuenta robada. El estafador usa tu banco como puente para limpiar ese dinero y desaparecer sin rastro.
+## Beat 03 | Novecientos dólares y una llamada
+> Nota: empieza la llamada. Enlace: esa sola llamada. El depósito cae en tu celular y el hombre te ruega al otro lado de la línea.
+Te caen novecientos dólares y enseguida te llama un hombre. Dice que se equivocó y te ruega que se los devuelvas.
 
-## Beat 05 | El golpe doble en tu saldo
-> Nota: flecha de reversión desde el banco restando el abono original mientras tu transferencia ya salió.
-Cuando el dueño real reporta el robo su banco revierte ese abono. Entonces pierdes lo que mandaste algo que casi nadie sabe hasta perderlo.
+## Beat 04 | Pero a otra cuenta
+> Nota: giro. Enlace: te ruega que se los devuelvas. Miras el saldo y asientes. Él te muestra otra cuenta y tú te detienes con el dedo en el aire, sin enviar.
+Ves que ese dinero no es tuyo y le dices que sí. Pero te pide mandarlo a otra cuenta porque la suya está bloqueada.
 
-## Beat 06 | Gastarlo tampoco te salva
-> Nota: billetes saliendo de la cuenta y el medidor de saldo bajando a números negativos en rojo.
-Si te lo gastas caes en otra trampa. Ese saldo no es regalo y el banco puede descontarlo y dejarte en negativo.
+## Beat 05 | Ahí está la trampa
+> Nota: mecanismo. Enlace: la otra cuenta. La imagen se abre y se ve lo que hay detrás de la llamada. El hombre amenaza a la mujer, ella manda el dinero a tu cuenta y él tapa su propio nombre.
+Ahí está la trampa. Él amenazó a una mujer para que mandara ese dinero a tu cuenta. Así cobra sin que aparezca su nombre.
 
-## Beat 07 | El problema legal silencioso
-> Nota: documento bancario con sello de reclamo formal sobre la mesa.
-En casi cualquier país quedarte con dinero ajeno trae problemas legales. Si retiras esa plata cuando te la reclamen tendrás que pagarla.
+## Beat 06 | El nombre es el tuyo
+> Nota: consecuencia. Enlace: su nombre no aparece y el tuyo sí. La mujer del beat 05 denuncia y el camino de su dinero termina en tu nombre. Es lo que puede pasar, todavía no ocurre.
+El nombre que aparece es el tuyo. Cuando ella denuncie van a ver que su dinero llegó a ti.
 
-## Beat 08 | Los dos bandos del pánico
-> Nota: balanza dividida en dos columnas. Devolver al instante por buena fe contra dejar el saldo quieto y llamar al banco.
-Unos devuelven al instante por buena fe y otros no tocan nada. Pero en tu país devolver por tu cuenta es justo lo que buscan.
+## Beat 07 | Novecientos dólares tuyos
+> Nota: consecuencia de la misma cadena. Enlace: el dinero que llegó a ti. El depósito sale de tu cuenta y tu cartera queda vacía. Posibilidad, no ocurre siempre.
+Y si tu banco descubre el engaño puede quitarte ese depósito. Si ya lo mandaste pierdes novecientos dólares tuyos.
 
-## Beat 09 | Llamadas con urgencia falsa
-> Nota: teléfono vibrando con llamada entrante y reloj corriendo para meter presión psicológica.
-A veces llaman llorando por una urgencia o amenazando con demandarte. Buscan que transfieras antes de hablar con tu banco.
+## Beat 08 | Él te mete prisa
+> Nota: disparador de comentarios. Enlace: todavía no lo has mandado. De nuevo tú y el hombre en la misma llamada, el reloj corre y él espera tu respuesta.
+El hombre sigue en la línea y te mete prisa. Piensa qué harías.
 
-## Beat 10 | Y si fue un error real
-> Nota: dos edificios bancarios conectados por una línea oficial de reversión sin paso por terceros.
-Aunque sea un error honesto tampoco lo devuelvas directo. Quien se equivocó puede pedir el reclamo desde su banco un paso que casi nadie conoce.
+## Beat 09 | Que lo reclame en su banco
+> Nota: pago de la pregunta grande. Enlace: tu respuesta. Le contestas con calma y se ve la puerta de su propio banco abierta.
+Dile que lo reclame en su propio banco. Si de verdad se equivocó ese es el camino.
 
-## Beat 11 | Paso uno no toques el saldo
-> Nota: candado articulado cerrándose sobre el monto recibido en la cuenta.
-Si mañana te pasa hazme caso y deja ese dinero quieto. No lo gastes ni lo muevas a otra cuenta tuya.
+## Beat 10 | Cuélgale y llama tú
+> Nota: acción. Enlace: su reacción a tu respuesta. Él vuelve a señalar la otra cuenta, cuelgas, el dinero sigue quieto y marcas a tu banco.
+Pero si insiste con la otra cuenta cuélgale. No muevas ese dinero y llama tú a tu banco.
 
-## Beat 12 | Paso dos guarda las pruebas
-> Nota: celular tomando captura de pantalla y guardando recibo y número dentro de una carpeta segura.
-Guarda capturas de los mensajes del número y del comprobante. Si te llaman corta y jamás entregues ningún código ni dato.
-
-## Beat 13 | Paso tres repórtalo en tu banco
-> Nota: reverso de tarjeta bancaria destacando el teléfono oficial y sello de folio de reporte escrito.
-Llama al número detrás de tu tarjeta o escribe en tu app oficial. Reporta el abono desconocido y pide folio escrito.
-
-## Beat 14 | El banco devuelve al origen
-> Nota: flecha verde oficial regresando el depósito al remitente original con escudo de protección.
-Tu banco verifica el origen y gestiona la devolución hacia la cuenta real. Así quedas cubierto con registro oficial algo que casi nadie sabe pedir.
-
-## Beat 15 | El ajuste que revisas en cinco segundos
-> Nota: pantalla de ajustes del teléfono activando interruptor grande de alertas de movimientos bancarios.
-Revisa hoy en tu app que tengas alertas de cada movimiento. Ver un abono raro al instante evita que te agarren desprevenido.
-
-## Beat 16 | Guarda esta regla y compártela
-> Nota: tarjeta guardable con cuatro checks progresivos y escudo final sobre la mesa del beat uno.
-No gastes ese saldo. No transfieras a terceros. Guarda capturas y reporta con folio. Mándaselo hoy a tu mamá o a quien confía rápido en mensajes.
+## Beat 11 | Quién habría dicho que sí
+> Nota: motivo para compartir. Enlace: decir que sí en esa llamada, como en el beat 04. Le enseñas el video a un familiar mayor que tiene el celular en la mano.
+Mándale este video a quien en tu familia habría dicho que sí.

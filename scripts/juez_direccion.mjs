@@ -19,6 +19,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { RAIZ_REPO as RAIZ, resolverRutasProyecto } from './nucleo_proyectos.mjs';
 import { partituraDirector } from './esquema_laboratorio.mjs';
 import { abrirNavegador } from './equipo_local.mjs';
+import { abrirProyecto, repartir } from './paginas_paralelas.mjs';
 
 const NOMBRE_INFORME = 'juez_direccion.json';
 const CFG = {
@@ -427,9 +428,7 @@ export function analizar({ muestras, escenas, anclas, storyboardMd }) {
 
 /* ------------------------------------------------------------------ ejecución */
 
-export async function juzgarDireccion(id) {
-  const { createServer } = await import('vite');
-  const { chromium } = await import('playwright-core');
+export async function juzgarDireccion(id, { entornoCompartido = null } = {}) {
   const r = resolverRutasProyecto(id, RAIZ);
   const tiempos = JSON.parse(fs.readFileSync(path.join(r.carpetaSalida, 'audio_tiempos.json'), 'utf8'));
   const escenas = JSON.parse(fs.readFileSync(path.join(r.carpetaProyecto, 'escenas.json'), 'utf8'));
@@ -438,23 +437,55 @@ export async function juzgarDireccion(id) {
   const storyboardMd = fs.existsSync(rutaSb) ? fs.readFileSync(rutaSb, 'utf8') : null;
   const fps = tiempos.fps || 30;
   const total = tiempos.beats.reduce((m, b) => Math.max(m, b.inicioSeg + b.duracionSeg), 0);
-  const muestras = [];
-  const servidor = await createServer({ configFile: path.join(RAIZ, 'vite.config.mjs'), server: { host: '127.0.0.1', port: 0 }, logLevel: 'silent' });
-  let navegador;
-  try {
-    await servidor.listen();
-    navegador = await abrirNavegador(chromium, { carpeta: r.carpetaProyecto });
-    const pagina = await navegador.newPage({ viewport: { width: 720, height: 1280 } });
-    await pagina.addInitScript((d) => { window.__VIDEOCODE_AUDIO_TIEMPOS__ = d; }, tiempos);
-    await pagina.goto(`http://127.0.0.1:${servidor.httpServer.address().port}/proyectos/${r.id}/index.html`, { waitUntil: 'networkidle' });
-    await pagina.waitForFunction(() => window.__VIDEOCODE_LISTO__ === true, null, { timeout: 90000 });
-    for (let t = 0.05; t < total; t += CFG.paso) {
-      await pagina.evaluate(([f, v]) => window.irAFrame(f, v), [Math.round(t * fps), fps]);
-      muestras.push({ t, ...(await pagina.evaluate(medirDireccion)) });
+
+  // Agrupar instantes t = 0.05, 0.15, ... por beat en orden cronológico ascendente para repartir entre páginas.
+  const beatsOrdenados = [...tiempos.beats].sort((a, b) => a.inicioSeg - b.inicioSeg);
+  const grupos = [];
+  let idxBeat = 0;
+  for (let t = 0.05; t < total; t += CFG.paso) {
+    while (idxBeat + 1 < beatsOrdenados.length && t >= beatsOrdenados[idxBeat + 1].inicioSeg) {
+      idxBeat += 1;
     }
+    if (!grupos.length || grupos[grupos.length - 1].idxBeat !== idxBeat) {
+      grupos.push({ idxBeat, tiempos: [] });
+    }
+    grupos[grupos.length - 1].tiempos.push(t);
+  }
+
+  const muestras = [];
+  const esCompartido = Boolean(entornoCompartido?.url && entornoCompartido?.navegador);
+  let servidor = null;
+  let navegador = entornoCompartido?.navegador || null;
+  let url = entornoCompartido?.url || null;
+  try {
+    if (!esCompartido) {
+      const { createServer } = await import('vite');
+      const { chromium } = await import('playwright-core');
+      servidor = await createServer({ configFile: path.join(RAIZ, 'vite.config.mjs'), server: { host: '127.0.0.1', port: 0 }, logLevel: 'silent' });
+      await servidor.listen();
+      navegador = await abrirNavegador(chromium, { carpeta: r.carpetaProyecto });
+      url = `http://127.0.0.1:${servidor.httpServer.address().port}/proyectos/${r.id}/index.html`;
+    }
+    const porGrupo = await repartir(
+      grupos,
+      () => abrirProyecto(navegador, { url, tiempos, omitirFrameInicial: true }),
+      async (pagina, grupo) => {
+        const parcial = [];
+        for (const t of grupo.tiempos) {
+          await pagina.evaluate(([f, v]) => window.irAFrame(f, v), [Math.round(t * fps), fps]);
+          parcial.push({ t, ...(await pagina.evaluate(medirDireccion)) });
+        }
+        return parcial;
+      },
+      undefined,
+      { cerrarPaginas: esCompartido }
+    );
+    muestras.push(...porGrupo.flat());
   } finally {
-    await navegador?.close();
-    await servidor.close();
+    if (!esCompartido) {
+      await navegador?.close();
+      await servidor?.close();
+    }
   }
   const { fallos, avisos, registro, storyboard, acciones } = analizar({ muestras, escenas, anclas: ANCLAS, storyboardMd });
   const rep = { version: 'juez_direccion/1', proyecto: r.id, hash: hashJuez(r), ok: fallos.length === 0, acciones, storyboard, fallos, avisos, registro };

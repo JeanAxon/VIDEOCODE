@@ -1,0 +1,38 @@
+{
+  "version": "rendimiento_capturas/1",
+  "proyecto": "telefono_segunda_mano",
+  "publicado": "2026-12-04",
+  "duracionSeg": 150,
+  "capturasLeidas": [
+    {
+      "archivo": "captura_2026-12-25_737e05c6ffb6ef6d.png",
+      "huella": "737e05c6ffb6ef6d"
+    },
+    {
+      "archivo": "captura_2026-12-25_80e6ea7adcaa0bb9.png",
+      "huella": "80e6ea7adcaa0bb9"
+    },
+    {
+      "archivo": "captura_2026-12-25_91828f871b4c1e57.png",
+      "huella": "91828f871b4c1e57"
+    },
+    {
+      "archivo": "captura_2026-12-25_d6f79d2dbaf34767.png",
+      "huella": "d6f79d2dbaf34767"
+    }
+  ],
+  "lecturas": [
+    {
+      "fecha": "2026-12-25",
+      "vistas": 332,
+      "compartidos": 0,
+      "comentarios": 0,
+      "reacciones": 1,
+      "retencionPct": 8,
+      "ret3sPct": 44.9,
+      "ret20sPct": 11,
+      "segundosMedios": 12,
+      "mayorCaidaSeg": 7
+    }
+  ]
+}

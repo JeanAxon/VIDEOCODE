@@ -1,0 +1,294 @@
+{
+  "beat_01": {
+    "duracion": 8.05,
+    "vozIni": 0,
+    "vozFin": 7.75,
+    "titular": "TU HIJO LLORA AL TELÉFONO",
+    "palabras": [
+      {
+        "txt": "Tu",
+        "t0": 0,
+        "t1": 0.19,
+        "clave": null
+      },
+      {
+        "txt": "hijo",
+        "t0": 0.19,
+        "t1": 0.5,
+        "clave": null
+      },
+      {
+        "txt": "te",
+        "t0": 0.5,
+        "t1": 0.69,
+        "clave": null
+      },
+      {
+        "txt": "llama",
+        "t0": 0.69,
+        "t1": 1.06,
+        "clave": null
+      },
+      {
+        "txt": "llorando",
+        "t0": 1.06,
+        "t1": 1.63,
+        "clave": null
+      },
+      {
+        "txt": "porque",
+        "t0": 1.63,
+        "t1": 2.06,
+        "clave": null
+      },
+      {
+        "txt": "chocó",
+        "t0": 2.06,
+        "t1": 2.44,
+        "clave": null
+      },
+      {
+        "txt": "y",
+        "t0": 2.44,
+        "t1": 2.56,
+        "clave": null
+      },
+      {
+        "txt": "necesita",
+        "t0": 2.56,
+        "t1": 3.13,
+        "clave": null
+      },
+      {
+        "txt": "dinero",
+        "t0": 3.13,
+        "t1": 3.56,
+        "clave": null
+      },
+      {
+        "txt": "ya.",
+        "t0": 3.56,
+        "t1": 4.06,
+        "clave": null
+      },
+      {
+        "txt": "Pero",
+        "t0": 4.06,
+        "t1": 4.38,
+        "clave": null
+      },
+      {
+        "txt": "tu",
+        "t0": 4.38,
+        "t1": 4.56,
+        "clave": null
+      },
+      {
+        "txt": "hijo",
+        "t0": 4.56,
+        "t1": 4.88,
+        "clave": null
+      },
+      {
+        "txt": "acaba",
+        "t0": 4.88,
+        "t1": 5.25,
+        "clave": null
+      },
+      {
+        "txt": "de",
+        "t0": 5.25,
+        "t1": 5.44,
+        "clave": null
+      },
+      {
+        "txt": "entrar",
+        "t0": 5.44,
+        "t1": 5.88,
+        "clave": null
+      },
+      {
+        "txt": "por",
+        "t0": 5.88,
+        "t1": 6.13,
+        "clave": null
+      },
+      {
+        "txt": "la",
+        "t0": 6.13,
+        "t1": 6.31,
+        "clave": null
+      },
+      {
+        "txt": "puerta",
+        "t0": 6.31,
+        "t1": 6.75,
+        "clave": null
+      },
+      {
+        "txt": "con",
+        "t0": 6.75,
+        "t1": 7,
+        "clave": null
+      },
+      {
+        "txt": "el",
+        "t0": 7,
+        "t1": 7.19,
+        "clave": null
+      },
+      {
+        "txt": "pan.",
+        "t0": 7.19,
+        "t1": 7.75,
+        "clave": null
+      }
+    ]
+  },
+  "beat_02": {
+    "duracion": 7.74,
+    "vozIni": 0,
+    "vozFin": 7.44,
+    "titular": "«NO LE DIGAS A NADIE»",
+    "palabras": [
+      {
+        "txt": "Miras",
+        "t0": 0,
+        "t1": 0.38,
+        "clave": null
+      },
+      {
+        "txt": "el",
+        "t0": 0.38,
+        "t1": 0.56,
+        "clave": null
+      },
+      {
+        "txt": "teléfono",
+        "t0": 0.56,
+        "t1": 1.13,
+        "clave": null
+      },
+      {
+        "txt": "y",
+        "t0": 1.13,
+        "t1": 1.25,
+        "clave": null
+      },
+      {
+        "txt": "la",
+        "t0": 1.25,
+        "t1": 1.44,
+        "clave": null
+      },
+      {
+        "txt": "voz",
+        "t0": 1.44,
+        "t1": 1.69,
+        "clave": null
+      },
+      {
+        "txt": "te",
+        "t0": 1.69,
+        "t1": 1.88,
+        "clave": null
+      },
+      {
+        "txt": "sigue",
+        "t0": 1.88,
+        "t1": 2.25,
+        "clave": null
+      },
+      {
+        "txt": "diciendo",
+        "t0": 2.25,
+        "t1": 2.81,
+        "clave": null
+      },
+      {
+        "txt": "mamá.",
+        "t0": 2.81,
+        "t1": 3.44,
+        "clave": null
+      },
+      {
+        "txt": "Suena",
+        "t0": 3.44,
+        "t1": 3.81,
+        "clave": null
+      },
+      {
+        "txt": "igual",
+        "t0": 3.81,
+        "t1": 4.19,
+        "clave": null
+      },
+      {
+        "txt": "que",
+        "t0": 4.19,
+        "t1": 4.44,
+        "clave": null
+      },
+      {
+        "txt": "él",
+        "t0": 4.44,
+        "t1": 4.63,
+        "clave": null
+      },
+      {
+        "txt": "pero",
+        "t0": 4.63,
+        "t1": 4.94,
+        "clave": null
+      },
+      {
+        "txt": "te",
+        "t0": 4.94,
+        "t1": 5.13,
+        "clave": null
+      },
+      {
+        "txt": "ruega",
+        "t0": 5.13,
+        "t1": 5.5,
+        "clave": null
+      },
+      {
+        "txt": "que",
+        "t0": 5.5,
+        "t1": 5.75,
+        "clave": null
+      },
+      {
+        "txt": "no",
+        "t0": 5.75,
+        "t1": 5.94,
+        "clave": null
+      },
+      {
+        "txt": "le",
+        "t0": 5.94,
+        "t1": 6.13,
+        "clave": null
+      },
+      {
+        "txt": "cuentes",
+        "t0": 6.13,
+        "t1": 6.63,
+        "clave": null
+      },
+      {
+        "txt": "a",
+        "t0": 6.63,
+        "t1": 6.75,
+        "clave": null
+      },
+      {
+        "txt": "nadie.",
+        "t0": 6.75,
+        "t1": 7.44,
+        "clave": null
+      }
+    ]
+  }
+}

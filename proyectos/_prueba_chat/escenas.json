@@ -1,0 +1,1358 @@
+{
+  "version": "escenas/2",
+  "motor": "laboratorio2d",
+  "fondo": "rejilla",
+  "subtitulos": "completos",
+  "portada": true,
+  "tamanoEstable": true,
+  "actores": {
+    "cajero": {
+      "tipo": "cajero",
+      "app": "CAJERO",
+      "acento": "azul",
+      "filas": [
+        {
+          "id": "saldo",
+          "tipo": "dato",
+          "etiqueta": "Tu saldo",
+          "valor": 480,
+          "prefijo": "$"
+        },
+        {
+          "id": "otro_retiro",
+          "tipo": "boton",
+          "texto": "Otro retiro",
+          "oculta": true
+        }
+      ]
+    },
+    "tu": {
+      "tipo": "objeto",
+      "objeto": "persona",
+      "texto": "TÚ",
+      "acento": "azul",
+      "tamano": "grande"
+    },
+    "ladron": {
+      "tipo": "objeto",
+      "objeto": "ladron",
+      "tamano": "grande"
+    },
+    "corte": {
+      "tipo": "objeto",
+      "objeto": "cajero_corte"
+    },
+    "corte_falla": {
+      "tipo": "objeto",
+      "objeto": "cajero_corte",
+      "subtexto": "FALLA"
+    },
+    "billetes": {
+      "tipo": "puntos",
+      "figura": "billete",
+      "cantidad": 0,
+      "maximo": 5,
+      "forma": "fila",
+      "acento": "naranja"
+    },
+    "tapa": {
+      "tipo": "objeto",
+      "objeto": "tapa"
+    },
+    "app": {
+      "tipo": "pantalla",
+      "app": "Mi banco",
+      "acento": "azul",
+      "filas": [
+        {
+          "id": "saldo",
+          "tipo": "dato",
+          "etiqueta": "Saldo",
+          "valor": 380,
+          "prefijo": "$"
+        },
+        {
+          "id": "retiro",
+          "tipo": "linea",
+          "etiqueta": "Retiro",
+          "valor": "-$100",
+          "acento": "naranja",
+          "oculta": true
+        },
+        {
+          "id": "reporte",
+          "tipo": "dato",
+          "etiqueta": "Reporte",
+          "valor": "48213",
+          "acento": "verde",
+          "oculta": true
+        }
+      ]
+    },
+    "tarjeta": {
+      "tipo": "objeto",
+      "objeto": "tarjeta_reverso",
+      "texto": "800 555 0134",
+      "acento": "azul"
+    },
+    "bandeja": {
+      "tipo": "objeto",
+      "objeto": "bandeja",
+      "texto": "RECHAZO"
+    },
+    "registro": {
+      "tipo": "documento",
+      "titulo": "Registro del cajero",
+      "subtitulo": "Operación 7731",
+      "acento": "ambar",
+      "filas": [
+        {
+          "id": "hora",
+          "tipo": "linea",
+          "etiqueta": "Hora",
+          "valor": "18:42"
+        },
+        {
+          "id": "pedido",
+          "tipo": "linea",
+          "etiqueta": "Retiro",
+          "valor": 100,
+          "prefijo": "$"
+        },
+        {
+          "id": "entregados",
+          "tipo": "linea",
+          "etiqueta": "Entregados",
+          "valor": "NO"
+        },
+        {
+          "id": "recogidos",
+          "tipo": "linea",
+          "etiqueta": "Recogidos",
+          "valor": "5 billetes",
+          "acento": "verde"
+        }
+      ]
+    },
+    "esperado": {
+      "tipo": "barra",
+      "figura": "billetes",
+      "valor": 9900,
+      "maximo": 10000,
+      "prefijo": "$",
+      "etiqueta": "debe haber",
+      "acento": "azul"
+    },
+    "contado": {
+      "tipo": "barra",
+      "figura": "billetes",
+      "valor": 10000,
+      "maximo": 10000,
+      "prefijo": "$",
+      "etiqueta": "hay",
+      "acento": "verde"
+    },
+    "sobrante": {
+      "tipo": "cifra",
+      "valor": 100,
+      "prefijo": "+$",
+      "etiqueta": "sobran",
+      "acento": "naranja"
+    },
+    "calendario": {
+      "tipo": "objeto",
+      "objeto": "calendario",
+      "valor": 1,
+      "hasta": 3,
+      "subtexto": "día",
+      "acento": "verde"
+    },
+    "reclamo": {
+      "tipo": "documento",
+      "titulo": "Reclamo al banco",
+      "acento": "naranja",
+      "filas": [
+        {
+          "id": "queja",
+          "tipo": "texto",
+          "texto": "Se quedó mi dinero"
+        },
+        {
+          "id": "registro",
+          "tipo": "texto",
+          "texto": "Registro de operación",
+          "acento": "verde",
+          "oculta": true
+        },
+        {
+          "id": "conteo",
+          "tipo": "texto",
+          "texto": "Conteo de efectivo",
+          "acento": "verde",
+          "oculta": true
+        },
+        {
+          "id": "hora",
+          "tipo": "linea",
+          "etiqueta": "Hora",
+          "valor": "18:42",
+          "oculta": true
+        },
+        {
+          "id": "monto",
+          "tipo": "linea",
+          "etiqueta": "Monto",
+          "valor": 100,
+          "prefijo": "$",
+          "oculta": true
+        },
+        {
+          "id": "lugar",
+          "tipo": "linea",
+          "etiqueta": "Dirección",
+          "valor": "Av. Central 120",
+          "oculta": true
+        }
+      ]
+    },
+    "plazo_mx": {
+      "tipo": "objeto",
+      "objeto": "calendario",
+      "valor": 1,
+      "hasta": 90,
+      "subtexto": "México",
+      "acento": "naranja"
+    },
+    "plazo_us": {
+      "tipo": "objeto",
+      "objeto": "calendario",
+      "valor": 1,
+      "hasta": 60,
+      "subtexto": "EE. UU.",
+      "acento": "azul"
+    },
+    "nota_mx": {
+      "tipo": "etiqueta",
+      "texto": "días",
+      "acento": "naranja"
+    },
+    "nota_us": {
+      "tipo": "etiqueta",
+      "texto": "días",
+      "acento": "azul"
+    },
+    "foto": {
+      "tipo": "objeto",
+      "objeto": "foto",
+      "texto": "-$100",
+      "subtexto": "18:42",
+      "tamano": "chico"
+    },
+    "chat": {
+      "tipo": "pantalla",
+      "app": "Mamá",
+      "acento": "lila",
+      "filas": [
+        {
+          "id": "hola",
+          "tipo": "mensaje",
+          "lado": "otro",
+          "texto": "Voy al cajero"
+        },
+        {
+          "id": "video",
+          "tipo": "video",
+          "lado": "yo",
+          "texto": "Mira esto antes",
+          "oculta": true
+        }
+      ]
+    },
+    "cajero_mama": {
+      "tipo": "cajero",
+      "app": "CAJERO",
+      "acento": "azul",
+      "filas": [
+        {
+          "id": "saldo",
+          "tipo": "dato",
+          "etiqueta": "Su pensión",
+          "valor": 320,
+          "prefijo": "$"
+        }
+      ]
+    },
+    "mama": {
+      "tipo": "objeto",
+      "objeto": "persona",
+      "texto": "MAMÁ",
+      "acento": "azul",
+      "tamano": "grande",
+      "mayor": true
+    }
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "enfasis": [
+        "descontó"
+      ],
+      "acciones": [
+        {
+          "en": "inicio",
+          "hacer": "aparecer",
+          "actor": "cajero"
+        },
+        {
+          "en": "descontó",
+          "hacer": "cambiar",
+          "actor": "cajero",
+          "fila": "saldo",
+          "valor": 380,
+          "dur": 0.9
+        },
+        {
+          "en": "nunca",
+          "hacer": "subrayar",
+          "actor": "cajero",
+          "fila": "ranura"
+        },
+        {
+          "en": "vas",
+          "hacer": "aparecer",
+          "actor": "tu",
+          "junto_a": "cajero"
+        },
+        {
+          "en": "otro",
+          "hacer": "aparecer",
+          "actor": "ladron",
+          "a_la_izquierda_de": "cajero"
+        },
+        {
+          "en": "llevárselos",
+          "hacer": "accionar",
+          "actor": "ladron"
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "enfasis": [
+        "bajó"
+      ],
+      "acciones": [
+        {
+          "en": "inicio",
+          "hacer": "salir",
+          "actor": "tu",
+          "camara": "fija"
+        },
+        {
+          "en": "inicio",
+          "hacer": "salir",
+          "actor": "ladron",
+          "camara": "fija"
+        },
+        {
+          "en": "cómo",
+          "hacer": "aparecer",
+          "actor": "corte",
+          "en_lugar_de": "cajero"
+        },
+        {
+          "en": "contaba",
+          "hacer": "accionar",
+          "actor": "corte",
+          "dur": 2.4,
+          "camara": "fija"
+        },
+        {
+          "en": "billetes",
+          "hacer": "aparecer",
+          "actor": "billetes",
+          "sobre": "corte",
+          "camara": "fija"
+        },
+        {
+          "en": "billetes",
+          "hacer": "sumar",
+          "actor": "billetes",
+          "cantidad": 1,
+          "camara": "fija"
+        },
+        {
+          "en": "uno",
+          "hacer": "sumar",
+          "actor": "billetes",
+          "cantidad": 2,
+          "camara": "fija"
+        },
+        {
+          "en": "uno#2",
+          "hacer": "sumar",
+          "actor": "billetes",
+          "cantidad": 2,
+          "camara": "fija"
+        },
+        {
+          "en": "ranura",
+          "hacer": "salir",
+          "actor": "billetes",
+          "camara": "fija"
+        },
+        {
+          "en": "ranura",
+          "hacer": "aparecer",
+          "actor": "cajero",
+          "en_lugar_de": "corte"
+        },
+        {
+          "en": "soltó",
+          "hacer": "subrayar",
+          "actor": "cajero",
+          "fila": "ranura"
+        },
+        {
+          "en": "aun",
+          "hacer": "aparecer",
+          "actor": "app",
+          "junto_a": "cajero"
+        },
+        {
+          "en": "saldo",
+          "hacer": "mostrar",
+          "actor": "app",
+          "fila": "retiro"
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "enfasis": [
+        "ladrón"
+      ],
+      "acciones": [
+        {
+          "en": "inicio",
+          "hacer": "salir",
+          "actor": "app",
+          "camara": "fija"
+        },
+        {
+          "en": "todos",
+          "hacer": "aparecer",
+          "actor": "tu",
+          "junto_a": "cajero"
+        },
+        {
+          "en": "cajero",
+          "hacer": "sacudir",
+          "actor": "cajero",
+          "camara": "fija"
+        },
+        {
+          "en": "dañó",
+          "hacer": "accionar",
+          "actor": "tu"
+        },
+        {
+          "en": "marchan",
+          "hacer": "encoger",
+          "actor": "tu",
+          "factor": 0.7,
+          "camara": "fija"
+        },
+        {
+          "en": "enojados",
+          "hacer": "sacudir",
+          "actor": "tu",
+          "camara": "fija"
+        },
+        {
+          "en": "reacción",
+          "hacer": "aparecer",
+          "actor": "ladron",
+          "a_la_izquierda_de": "cajero"
+        },
+        {
+          "en": "espera",
+          "hacer": "accionar",
+          "actor": "ladron",
+          "camara": "fija"
+        },
+        {
+          "en": "ladrón",
+          "hacer": "resaltar",
+          "actor": "ladron"
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "enfasis": [
+        "tapa"
+      ],
+      "acciones": [
+        {
+          "en": "inicio",
+          "hacer": "salir",
+          "actor": "tu",
+          "camara": "fija"
+        },
+        {
+          "en": "alguien",
+          "hacer": "accionar",
+          "actor": "ladron",
+          "camara": "fija"
+        },
+        {
+          "en": "ranura",
+          "hacer": "aparecer",
+          "actor": "tapa",
+          "sobre": "cajero",
+          "fila": "ranura",
+          "camara": "fija"
+        },
+        {
+          "en": "plástico",
+          "hacer": "resaltar",
+          "actor": "tapa",
+          "camara": "fija"
+        },
+        {
+          "en": "Tus",
+          "hacer": "salir",
+          "actor": "ladron",
+          "camara": "fija"
+        },
+        {
+          "en": "Tus",
+          "hacer": "aparecer",
+          "actor": "corte",
+          "en_lugar_de": "cajero"
+        },
+        {
+          "en": "Tus",
+          "hacer": "mover",
+          "actor": "tapa",
+          "debajo_de": "corte",
+          "pegado": true,
+          "dur": 0.4,
+          "camara": "fija"
+        },
+        {
+          "en": "billetes",
+          "hacer": "aparecer",
+          "actor": "billetes",
+          "sobre": "corte",
+          "camara": "fija"
+        },
+        {
+          "en": "billetes",
+          "hacer": "sumar",
+          "actor": "billetes",
+          "cantidad": 5,
+          "camara": "fija"
+        },
+        {
+          "en": "sí",
+          "hacer": "accionar",
+          "actor": "corte",
+          "dur": 1,
+          "camara": "fija"
+        },
+        {
+          "en": "salieron",
+          "hacer": "mover",
+          "actor": "billetes",
+          "encima_de": "tapa",
+          "pegado": true,
+          "dur": 0.5,
+          "camara": "fija"
+        },
+        {
+          "en": "chocaron",
+          "hacer": "sacudir",
+          "actor": "billetes",
+          "camara": "fija"
+        },
+        {
+          "en": "esa",
+          "hacer": "resaltar",
+          "actor": "tapa",
+          "camara": "fija"
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "enfasis": [
+        "dinero"
+      ],
+      "acciones": [
+        {
+          "en": "Tú",
+          "hacer": "aparecer",
+          "actor": "tu",
+          "junto_a": "corte"
+        },
+        {
+          "en": "reclamar",
+          "hacer": "accionar",
+          "actor": "tu",
+          "camara": "fija"
+        },
+        {
+          "en": "lado",
+          "hacer": "salir",
+          "actor": "tu"
+        },
+        {
+          "en": "dejas",
+          "hacer": "resaltar",
+          "actor": "billetes",
+          "camara": "fija"
+        },
+        {
+          "en": "ladrón",
+          "hacer": "aparecer",
+          "actor": "ladron",
+          "debajo_de": "tapa"
+        },
+        {
+          "en": "vuelve",
+          "hacer": "accionar",
+          "actor": "ladron",
+          "camara": "fija"
+        },
+        {
+          "en": "arranca",
+          "hacer": "accionar",
+          "actor": "tapa",
+          "dur": 0.8,
+          "camara": "fija"
+        },
+        {
+          "en": "todo#2",
+          "hacer": "viajar",
+          "actor": "billetes",
+          "cantidad": 5,
+          "a": "ladron",
+          "dur": 0.9
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "enfasis": [
+        "quedarte"
+      ],
+      "acciones": [
+        {
+          "en": "inicio",
+          "hacer": "salir",
+          "actor": "ladron",
+          "camara": "fija"
+        },
+        {
+          "en": "inicio",
+          "hacer": "salir",
+          "actor": "tapa",
+          "camara": "fija"
+        },
+        {
+          "en": "eso",
+          "hacer": "aparecer",
+          "actor": "cajero",
+          "en_lugar_de": "corte"
+        },
+        {
+          "en": "quedarte",
+          "hacer": "aparecer",
+          "actor": "tu",
+          "junto_a": "cajero"
+        },
+        {
+          "en": "frente",
+          "hacer": "resaltar",
+          "actor": "tu",
+          "camara": "fija"
+        },
+        {
+          "en": "repitas",
+          "hacer": "mostrar",
+          "actor": "cajero",
+          "fila": "otro_retiro"
+        },
+        {
+          "en": "retiro",
+          "hacer": "tachar",
+          "actor": "cajero",
+          "fila": "otro_retiro"
+        },
+        {
+          "en": "atrapados",
+          "hacer": "aparecer",
+          "actor": "tapa",
+          "sobre": "cajero",
+          "fila": "ranura",
+          "camara": "fija"
+        },
+        {
+          "en": "más",
+          "hacer": "sacudir",
+          "actor": "tapa"
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "enfasis": [
+        "flojo"
+      ],
+      "acciones": [
+        {
+          "en": "inicio",
+          "hacer": "salir",
+          "actor": "tu",
+          "camara": "fija"
+        },
+        {
+          "en": "ranura",
+          "hacer": "subrayar",
+          "actor": "cajero",
+          "fila": "ranura"
+        },
+        {
+          "en": "algo",
+          "hacer": "resaltar",
+          "actor": "tapa",
+          "camara": "fija"
+        },
+        {
+          "en": "flojo",
+          "hacer": "sacudir",
+          "actor": "tapa",
+          "camara": "fija"
+        },
+        {
+          "en": "Rechaza",
+          "hacer": "aparecer",
+          "actor": "ladron",
+          "junto_a": "cajero"
+        },
+        {
+          "en": "desconocido",
+          "hacer": "accionar",
+          "actor": "ladron",
+          "camara": "fija"
+        },
+        {
+          "en": "aparece",
+          "hacer": "resaltar",
+          "actor": "ladron",
+          "camara": "fija"
+        },
+        {
+          "en": "tiempo",
+          "hacer": "tachar",
+          "actor": "ladron",
+          "camara": "fija"
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "enfasis": [
+        "detrás"
+      ],
+      "acciones": [
+        {
+          "en": "inicio",
+          "hacer": "salir",
+          "actor": "ladron",
+          "camara": "fija"
+        },
+        {
+          "en": "inicio",
+          "hacer": "salir",
+          "actor": "tapa",
+          "camara": "fija"
+        },
+        {
+          "en": "Llama",
+          "hacer": "aparecer",
+          "actor": "tarjeta",
+          "en_lugar_de": "cajero"
+        },
+        {
+          "en": "número",
+          "hacer": "resaltar",
+          "actor": "tarjeta",
+          "camara": "fija"
+        },
+        {
+          "en": "está",
+          "hacer": "accionar",
+          "actor": "tarjeta",
+          "dur": 0.8,
+          "camara": "fija"
+        },
+        {
+          "en": "tarjeta",
+          "hacer": "resaltar",
+          "actor": "tarjeta",
+          "camara": "fija"
+        },
+        {
+          "en": "Pide",
+          "hacer": "aparecer",
+          "actor": "app",
+          "en_lugar_de": "tarjeta"
+        },
+        {
+          "en": "número#2",
+          "hacer": "mostrar",
+          "actor": "app",
+          "fila": "reporte"
+        },
+        {
+          "en": "anótalo",
+          "hacer": "subrayar",
+          "actor": "app",
+          "fila": "reporte",
+          "camara": "fija"
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "enfasis": [
+        "rechazo"
+      ],
+      "acciones": [
+        {
+          "en": "Otras",
+          "hacer": "aparecer",
+          "actor": "cajero",
+          "en_lugar_de": "app"
+        },
+        {
+          "en": "ningún",
+          "hacer": "resaltar",
+          "actor": "cajero",
+          "camara": "fija"
+        },
+        {
+          "en": "máquina",
+          "hacer": "aparecer",
+          "actor": "corte_falla",
+          "en_lugar_de": "cajero"
+        },
+        {
+          "en": "simplemente",
+          "hacer": "aparecer",
+          "actor": "billetes",
+          "sobre": "corte_falla",
+          "camara": "fija"
+        },
+        {
+          "en": "simplemente",
+          "hacer": "sumar",
+          "actor": "billetes",
+          "cantidad": 5,
+          "camara": "fija"
+        },
+        {
+          "en": "falló",
+          "hacer": "accionar",
+          "actor": "corte_falla",
+          "dur": 1.2,
+          "camara": "fija"
+        },
+        {
+          "en": "Esos",
+          "hacer": "aparecer",
+          "actor": "bandeja",
+          "debajo_de": "corte_falla"
+        },
+        {
+          "en": "caer",
+          "hacer": "viajar",
+          "actor": "billetes",
+          "cantidad": 5,
+          "a": "bandeja",
+          "dur": 0.8
+        },
+        {
+          "en": "una",
+          "hacer": "accionar",
+          "actor": "bandeja",
+          "dur": 1.2,
+          "camara": "fija"
+        },
+        {
+          "en": "rechazo",
+          "hacer": "resaltar",
+          "actor": "bandeja"
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "enfasis": [
+        "recogió"
+      ],
+      "acciones": [
+        {
+          "en": "inicio",
+          "hacer": "salir",
+          "actor": "corte_falla",
+          "camara": "fija"
+        },
+        {
+          "en": "inicio",
+          "hacer": "salir",
+          "actor": "billetes",
+          "camara": "fija"
+        },
+        {
+          "en": "guarda",
+          "hacer": "aparecer",
+          "actor": "registro",
+          "en_lugar_de": "bandeja"
+        },
+        {
+          "en": "interno",
+          "hacer": "subrayar",
+          "actor": "registro",
+          "fila": "hora",
+          "camara": "fija"
+        },
+        {
+          "en": "nadie",
+          "hacer": "subrayar",
+          "actor": "registro",
+          "fila": "pedido",
+          "camara": "fija"
+        },
+        {
+          "en": "anotado",
+          "hacer": "resaltar",
+          "actor": "registro",
+          "camara": "fija"
+        },
+        {
+          "en": "entregó",
+          "hacer": "subrayar",
+          "actor": "registro",
+          "fila": "entregados"
+        },
+        {
+          "en": "recogió",
+          "hacer": "subrayar",
+          "actor": "registro",
+          "fila": "recogidos",
+          "camara": "fija"
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "enfasis": [
+        "sobrar"
+      ],
+      "acciones": [
+        {
+          "en": "alguien",
+          "hacer": "aparecer",
+          "actor": "esperado",
+          "en_lugar_de": "registro"
+        },
+        {
+          "en": "cuenta",
+          "hacer": "contar",
+          "actor": "esperado",
+          "valor": 9900,
+          "dur": 1,
+          "camara": "fija"
+        },
+        {
+          "en": "quedó",
+          "hacer": "aparecer",
+          "actor": "contado",
+          "junto_a": "esperado"
+        },
+        {
+          "en": "dentro",
+          "hacer": "contar",
+          "actor": "contado",
+          "valor": 9900,
+          "dur": 0.9,
+          "camara": "fija"
+        },
+        {
+          "en": "entregó",
+          "hacer": "resaltar",
+          "actor": "esperado",
+          "camara": "fija"
+        },
+        {
+          "en": "entonces",
+          "hacer": "contar",
+          "actor": "contado",
+          "valor": 10000,
+          "dur": 0.6,
+          "camara": "fija"
+        },
+        {
+          "en": "deberían",
+          "hacer": "aparecer",
+          "actor": "sobrante",
+          "encima_de": "contado"
+        },
+        {
+          "en": "cien#2",
+          "hacer": "resaltar",
+          "actor": "sobrante",
+          "camara": "fija"
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "enfasis": [
+        "reclamar"
+      ],
+      "acciones": [
+        {
+          "en": "inicio",
+          "hacer": "salir",
+          "actor": "esperado",
+          "camara": "fija"
+        },
+        {
+          "en": "inicio",
+          "hacer": "salir",
+          "actor": "sobrante",
+          "camara": "fija"
+        },
+        {
+          "en": "error",
+          "hacer": "aparecer",
+          "actor": "app",
+          "en_lugar_de": "contado"
+        },
+        {
+          "en": "corrige",
+          "hacer": "subrayar",
+          "actor": "app",
+          "fila": "saldo"
+        },
+        {
+          "en": "regresa",
+          "hacer": "cambiar",
+          "actor": "app",
+          "fila": "saldo",
+          "valor": 480,
+          "dur": 0.7,
+          "camara": "fija"
+        },
+        {
+          "en": "días",
+          "hacer": "aparecer",
+          "actor": "calendario",
+          "junto_a": "app"
+        },
+        {
+          "en": "días",
+          "hacer": "accionar",
+          "actor": "calendario",
+          "dur": 0.8,
+          "camara": "fija"
+        },
+        {
+          "en": "vuelve",
+          "hacer": "cambiar",
+          "actor": "app",
+          "fila": "saldo",
+          "valor": 380,
+          "dur": 0.6
+        },
+        {
+          "en": "toca",
+          "hacer": "salir",
+          "actor": "calendario",
+          "camara": "fija"
+        },
+        {
+          "en": "reclamar",
+          "hacer": "aparecer",
+          "actor": "reclamo",
+          "en_lugar_de": "app"
+        },
+        {
+          "en": "escrito",
+          "hacer": "resaltar",
+          "actor": "reclamo",
+          "camara": "fija"
+        }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "enfasis": [
+        "noventa",
+        "sesenta"
+      ],
+      "acciones": [
+        {
+          "en": "México",
+          "hacer": "aparecer",
+          "actor": "plazo_mx",
+          "en_lugar_de": "reclamo"
+        },
+        {
+          "en": "noventa",
+          "hacer": "accionar",
+          "actor": "plazo_mx",
+          "dur": 0.7,
+          "camara": "fija"
+        },
+        {
+          "en": "días",
+          "hacer": "aparecer",
+          "actor": "nota_mx",
+          "debajo_de": "plazo_mx"
+        },
+        {
+          "en": "aclaración",
+          "hacer": "resaltar",
+          "actor": "plazo_mx",
+          "camara": "fija"
+        },
+        {
+          "en": "Estados",
+          "hacer": "aparecer",
+          "actor": "plazo_us",
+          "junto_a": "plazo_mx"
+        },
+        {
+          "en": "sesenta",
+          "hacer": "accionar",
+          "actor": "plazo_us",
+          "dur": 0.7,
+          "camara": "fija"
+        },
+        {
+          "en": "tu",
+          "hacer": "aparecer",
+          "actor": "nota_us",
+          "debajo_de": "plazo_us",
+          "camara": "fija"
+        }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "enfasis": [
+        "registro",
+        "conteo"
+      ],
+      "acciones": [
+        {
+          "en": "inicio",
+          "hacer": "salir",
+          "actor": "plazo_us",
+          "camara": "fija"
+        },
+        {
+          "en": "inicio",
+          "hacer": "salir",
+          "actor": "nota_us",
+          "camara": "fija"
+        },
+        {
+          "en": "inicio",
+          "hacer": "salir",
+          "actor": "nota_mx",
+          "camara": "fija"
+        },
+        {
+          "en": "escribas",
+          "hacer": "aparecer",
+          "actor": "reclamo",
+          "en_lugar_de": "plazo_mx"
+        },
+        {
+          "en": "cajero",
+          "hacer": "subrayar",
+          "actor": "reclamo",
+          "fila": "queja"
+        },
+        {
+          "en": "dinero",
+          "hacer": "tachar",
+          "actor": "reclamo",
+          "fila": "queja"
+        },
+        {
+          "en": "registro",
+          "hacer": "mostrar",
+          "actor": "reclamo",
+          "fila": "registro"
+        },
+        {
+          "en": "operación",
+          "hacer": "subrayar",
+          "actor": "reclamo",
+          "fila": "registro",
+          "camara": "fija"
+        },
+        {
+          "en": "conteo",
+          "hacer": "mostrar",
+          "actor": "reclamo",
+          "fila": "conteo"
+        },
+        {
+          "en": "máquina",
+          "hacer": "subrayar",
+          "actor": "reclamo",
+          "fila": "conteo",
+          "camara": "fija"
+        }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "enfasis": [
+        "hora",
+        "monto",
+        "dirección"
+      ],
+      "acciones": [
+        {
+          "en": "hora",
+          "hacer": "mostrar",
+          "actor": "reclamo",
+          "fila": "hora"
+        },
+        {
+          "en": "monto",
+          "hacer": "mostrar",
+          "actor": "reclamo",
+          "fila": "monto"
+        },
+        {
+          "en": "dirección",
+          "hacer": "mostrar",
+          "actor": "reclamo",
+          "fila": "lugar"
+        },
+        {
+          "en": "foto",
+          "hacer": "aparecer",
+          "actor": "foto",
+          "sobre": "reclamo",
+          "fila": "hora",
+          "camara": "fija"
+        },
+        {
+          "en": "pantalla",
+          "hacer": "accionar",
+          "actor": "foto",
+          "dur": 0.5,
+          "camara": "fija"
+        },
+        {
+          "en": "mucho",
+          "hacer": "subrayar",
+          "actor": "reclamo",
+          "fila": "monto",
+          "camara": "fija"
+        },
+        {
+          "en": "enojo",
+          "hacer": "resaltar",
+          "actor": "foto",
+          "camara": "fija"
+        }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "enfasis": [
+        "mamá"
+      ],
+      "acciones": [
+        {
+          "en": "inicio",
+          "hacer": "salir",
+          "actor": "foto",
+          "camara": "fija"
+        },
+        {
+          "en": "Mándaselo",
+          "hacer": "transformar",
+          "actor": "reclamo",
+          "a": "chat"
+        },
+        {
+          "en": "mamá",
+          "hacer": "mostrar",
+          "actor": "chat",
+          "fila": "video"
+        },
+        {
+          "en": "pensión",
+          "hacer": "aparecer",
+          "actor": "cajero_mama",
+          "en_lugar_de": "chat"
+        },
+        {
+          "en": "Que",
+          "hacer": "aparecer",
+          "actor": "mama",
+          "junto_a": "cajero_mama"
+        },
+        {
+          "en": "sepa",
+          "hacer": "resaltar",
+          "actor": "cajero_mama",
+          "camara": "fija"
+        },
+        {
+          "en": "quedarse",
+          "hacer": "aparecer",
+          "actor": "billetes",
+          "sobre": "cajero_mama",
+          "fila": "ranura",
+          "camara": "fija"
+        },
+        {
+          "en": "quedarse",
+          "hacer": "sumar",
+          "actor": "billetes",
+          "cantidad": 5,
+          "camara": "fija"
+        },
+        {
+          "en": "antes",
+          "hacer": "viajar",
+          "actor": "billetes",
+          "cantidad": 5,
+          "a": "mama",
+          "dur": 0.9
+        },
+        {
+          "en": "pase",
+          "hacer": "resaltar",
+          "actor": "mama",
+          "camara": "fija"
+        }
+      ]
+    }
+  ]
+}

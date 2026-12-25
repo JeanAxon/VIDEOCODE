@@ -1,53 +1,84 @@
 {
   "id": "transferencia_desconocida_trampa",
-  "titulo": "Qué pasa si recibes dinero por error y lo devuelves tú mismo",
-  "descripcion": "Short vertical (720x1280, 30 fps) de 16 beats en Papel 2D Cinético Modo Fábrica (escenas/1) con beats estrella custom: perfil stupy_doo. Voz narrador_principal (Qwen3-TTS), música fondo_adictivo_v1. Contenido informativo general.",
+  "titulo": "Te cae dinero por error y devolverlo puede meterte en un problema",
+  "descripcion": "Reel vertical (720x1280, 30 fps) de 11 beats en Personajes 2D. Una sola llamada: te caen novecientos dólares, un hombre te ruega que los mandes a otra cuenta y ves la trampa que hay detrás antes de contestarle.",
   "modo": "papel2d",
   "perfil": "stupy_doo",
   "tema": "editorial_crema",
   "postproceso": "ninguno",
-  "resolucion": { "ancho": 720, "alto": 1280 },
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
   "fps": 30,
   "estado": "en_guion",
-  "ideaCentral": "Si recibes una transferencia de un desconocido y la devuelves por tu cuenta a otra cuenta, puedes caer en una estafa de triangulación y perder tu propio dinero; lo seguro es no tocar el saldo y reportarlo en tu banco.",
+  "ideaCentral": "Si te cae dinero de un desconocido no lo mandes a la cuenta que te pida: que lo reclame en su propio banco y tú llama al tuyo.",
   "operacionMental": [
-    "entender que devolver por tu cuenta un depósito desconocido te expone a perder doble si el banco revierte el abono original",
-    "recordar la secuencia segura: no tocar el saldo, guardar pruebas y pedir devolución formal con folio en tu banco"
+    "Entender que mandar el dinero a otra cuenta esconde al estafador y deja tu nombre a la vista, y que por eso el reclamo va por los bancos."
   ],
-  "lecturaEnFrio": "Te llega dinero de un desconocido y alguien te ruega que lo devuelvas a otra cuenta. El error es transferirlo por tu cuenta o gastarlo y terminas perdiendo tu propio dinero.",
+  "lecturaEnFrio": "Te cae dinero de un desconocido que llama y te pide mandarlo a otra cuenta. Si lo haces, tu nombre queda en una investigación y puedes perder tu propio dinero.",
   "lecturaEnFrioRevision": {
     "revisor": "Jean (usuario)",
     "metodo": "humano",
     "aprobado": true,
-    "fecha": "2026-12-20"
+    "fecha": "2026-12-25"
   },
   "rubricaEngagement": {
     "nivel": 3,
-    "disparadorComentarios": "Contraste en segunda persona entre quienes devuelven al instante por buena fe y quienes no tocan nada, sumado a la prueba verificable en 5 segundos de revisar alertas de movimientos en la app del banco.",
-    "razonCompartir": "Mándaselo hoy a tu mamá o a ese familiar que siempre confía rápido en mensajes de desconocidos para evitar que le vacíen la cuenta.",
-    "revisor": "Jean (usuario)",
-    "fecha": "2026-12-20"
+    "disparadorComentarios": "Beat 08: el hombre sigue en la línea, te mete prisa y piensas qué harías.",
+    "razonCompartir": "Mandarle el video a quien en la familia habría dicho que sí en esa llamada.",
+    "revisor": "Claude (autor del guion; rúbrica no puntuada por el dueño)",
+    "fecha": "2026-12-25"
   },
   "descripcionPublicacion": {
-    "promesa": "Qué pasa cuando te cae una transferencia de un desconocido, cómo funciona la trampa del triángulo bancario y los 4 pasos exactos para no perder tu propio dinero.",
-    "avisoLegal": "Contenido informativo general. Los procedimientos bancarios, plazos de reversión y reglas legales varían según tu entidad financiera y país."
+    "promesa": "Por qué te pueden investigar por querer devolver un dinero que te cayó por error, qué petición delata la trampa y qué contestar en esa llamada.",
+    "avisoLegal": "Contenido informativo general, basado en un caso publicado por la prensa. Que un banco retire un depósito, los plazos y las consecuencias legales dependen del país, del banco y del medio de pago."
   },
   "beats": [
-    { "id": "beat_01", "titulo": "TE CAE DINERO DE UN DESCONOCIDO" },
-    { "id": "beat_02", "titulo": "EL MENSAJE DESESPERADO" },
-    { "id": "beat_03", "titulo": "LA SEÑAL QUE DELATA LA TRAMPA" },
-    { "id": "beat_04", "titulo": "CÓMO FUNCIONA EL TRIÁNGULO" },
-    { "id": "beat_05", "titulo": "EL GOLPE DOBLE EN TU SALDO" },
-    { "id": "beat_06", "titulo": "GASTARLO TAMPOCO TE SALVA" },
-    { "id": "beat_07", "titulo": "EL PROBLEMA LEGAL SILENCIOSO" },
-    { "id": "beat_08", "titulo": "LOS DOS BANDOS DEL PÁNICO" },
-    { "id": "beat_09", "titulo": "LLAMADAS CON URGENCIA FALSA" },
-    { "id": "beat_10", "titulo": "Y SI FUE UN ERROR REAL" },
-    { "id": "beat_11", "titulo": "PASO UNO NO TOQUES EL SALDO" },
-    { "id": "beat_12", "titulo": "PASO DOS GUARDA LAS PRUEBAS" },
-    { "id": "beat_13", "titulo": "PASO TRES REPÓRTALO EN TU BANCO" },
-    { "id": "beat_14", "titulo": "EL BANCO DEVUELVE AL ORIGEN" },
-    { "id": "beat_15", "titulo": "EL AJUSTE DE CINCO SEGUNDOS" },
-    { "id": "beat_16", "titulo": "GUARDA ESTA REGLA Y COMPÁRTELA" }
-  ]
+    {
+      "id": "beat_01",
+      "titulo": "INVESTIGADO POR SER HONRADO"
+    },
+    {
+      "id": "beat_02",
+      "titulo": "LE PASÓ A UNA COMERCIANTE"
+    },
+    {
+      "id": "beat_03",
+      "titulo": "NOVECIENTOS DÓLARES Y UNA LLAMADA"
+    },
+    {
+      "id": "beat_04",
+      "titulo": "PERO A OTRA CUENTA"
+    },
+    {
+      "id": "beat_05",
+      "titulo": "AHÍ ESTÁ LA TRAMPA"
+    },
+    {
+      "id": "beat_06",
+      "titulo": "EL NOMBRE ES EL TUYO"
+    },
+    {
+      "id": "beat_07",
+      "titulo": "NOVECIENTOS DÓLARES TUYOS"
+    },
+    {
+      "id": "beat_08",
+      "titulo": "ÉL TE METE PRISA"
+    },
+    {
+      "id": "beat_09",
+      "titulo": "QUE LO RECLAME EN SU BANCO"
+    },
+    {
+      "id": "beat_10",
+      "titulo": "CUÉLGALE Y LLAMA TÚ"
+    },
+    {
+      "id": "beat_11",
+      "titulo": "QUIÉN HABRÍA DICHO QUE SÍ"
+    }
+  ],
+  "arquetipo": "trampa_buena_fe"
 }

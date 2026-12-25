@@ -1,0 +1,13 @@
+{
+  "id": "tres_cocos/muestras/coco",
+  "titulo": "Muestra: Laboratorio 2D",
+  "fps": 30,
+  "ancho": 720,
+  "alto": 1280,
+  "beats": [
+    {
+      "id": "beat_01",
+      "duracion": 5.3
+    }
+  ]
+}

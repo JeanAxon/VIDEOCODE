@@ -16,10 +16,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { cargarLimitesDuros, exigirHumanoParaForzar } from './limites_duros.mjs';
+import { cargarLimitesDuros } from './limites_duros.mjs';
 import { RAIZ_REPO as RAIZ, resolverRutasProyecto } from './nucleo_proyectos.mjs';
 import { puntuarImagenes, cargarModelo } from './medidor_estetico.mjs';
-import { gastarPermiso, huellaCapturas, huellaLibreria } from './permiso_regresion.mjs';
+import { OPCION_APROBAR, anotarRespuesta, gastarPermiso, huellaCapturas, huellaLibreria, prepararPregunta } from './permiso_regresion.mjs';
+import { NO_INSISTAS, preguntar } from './permiso_dueno.mjs';
 import { abrirNavegador } from './equipo_local.mjs';
 
 const DIR_DORADO = path.join(RAIZ, 'reglas', 'regresion_visual');
@@ -29,13 +30,12 @@ const RUTA_INFORME = path.join(RAIZ, 'salida', '_agente', 'regresion_visual.json
 const ANCHO = 360;
 const ALTO = 640;
 
-/** Set dorado: proyecto → beats → fracciones del beat. */
+/** Set dorado: proyecto → beats → fracciones del beat. Solo demos: ningún video del canal hace de referencia (lo pidió el dueño el 2026-12-25). */
 export const SET_DORADO = [
   { proyecto: '_pruebas/fabrica_planos', beats: ['beat_01', 'beat_02', 'beat_03', 'beat_04', 'beat_05', 'beat_06'], ps: [0.25, 0.75] },
   { proyecto: '_pruebas/planos_maestros', beats: ['beat_02', 'beat_06', 'beat_07', 'beat_08'], ps: [0.5] },
   { proyecto: '_pruebas/piloto_cine_banco', beats: ['beat_01'], ps: [0.3, 0.7] },
   { proyecto: '_pruebas/demo_guion_2fases', beats: ['beat_01', 'beat_04'], ps: [0.5] },
-  { proyecto: 'tres_comidas_al_dia', beats: ['beat_04', 'beat_12'], ps: [0.5] },
 ];
 
 function criterios() {
@@ -200,9 +200,17 @@ async function comparar() {
 }
 
 async function aprobar() {
-  // Permiso del dueño por botón, de un solo uso y solo para estos fotogramas; sin él, su terminal.
-  const permiso = gastarPermiso();
-  if (!permiso) exigirHumanoParaForzar({ comando: 'regresion:aprobar', proyecto: 'regresion' });
+  // Permiso del dueño, de un solo uso y solo para estos fotogramas: el de su botón en Claude Code o, si no lo hay, una ventana.
+  let permiso = gastarPermiso();
+  const via = permiso ? 'pregunta' : 'ventana';
+  if (!permiso) {
+    const falta = prepararPregunta();
+    if (falta) throw new Error(`[regresion] Aún no se puede aprobar: ${falta}`);
+    const { hojaDiferencias } = JSON.parse(fs.readFileSync(RUTA_INFORME, 'utf8'));
+    const si = preguntar({ titulo: 'dibujos de la librería', texto: 'Un cambio en la librería altera cómo se dibujan los videos. La imagen con el antes y el después se abre en otra ventana.\n\n¿Aceptas estos dibujos como la nueva referencia?', si: OPCION_APROBAR, no: 'No aprobar', imagen: path.join(RAIZ, hojaDiferencias) });
+    if (!anotarRespuesta(si ? OPCION_APROBAR : '')) throw new Error(`[regresion] ${NO_INSISTAS}`);
+    permiso = gastarPermiso();
+  }
   // Se aprueba exactamente lo que el dueño vio en la última comparación, si es de esta misma librería.
   const informe = fs.existsSync(RUTA_INFORME) ? JSON.parse(fs.readFileSync(RUTA_INFORME, 'utf8')) : null;
   const vigente = informe?.huellaLibreria === huellaLibreria() && fs.existsSync(DIR_TRABAJO);
@@ -219,7 +227,7 @@ async function aprobar() {
     version: 'regresion_visual/1',
     fecha: new Date().toISOString(),
     huellaLibreria: huellaLibreria(),
-    aprobado: permiso ? { via: 'pregunta', fecha: permiso.fecha } : { via: 'terminal' },
+    aprobado: { via, fecha: permiso.fecha },
     casos: lista.map((c, i) => {
       fs.copyFileSync(path.join(DIR_TRABAJO, c.archivo), path.join(DIR_DORADO, c.archivo));
       return { proyecto: c.proyecto, beat: c.beat, p: c.p, archivo: c.archivo, puntaje: puntajes[i]?.puntaje ?? null };
@@ -244,7 +252,7 @@ function verificarHook() {
     `\n[regresion] Este commit cambia ${tocados.length} archivo(s) de libreria/ o motor/ y no hay regresión visual en verde para esta versión.\n` +
       (informe && informe.huellaLibreria === huella && !informe.ok
         ? `  Último resultado: ${informe.totales.distintos} fotograma(s) distintos → ${informe.hojaDiferencias}\n` +
-          '  Si el cambio es intencional, el DUEÑO lo aprueba con la pregunta «Dibujos · librería: ...» (o en su terminal: npm run regresion:aprobar)\n'
+          '  Si el cambio es intencional, el DUEÑO lo aprueba con la pregunta «Dibujos · librería: ...» o en la ventana que le abre npm run regresion:aprobar\n'
         : '  Corre: npm run regresion:visual\n') +
       '  Los agentes no pueden aprobar por su cuenta ni saltarse esta compuerta (nunca uses git commit --no-verify).\n'
   );
@@ -283,7 +291,7 @@ async function principal() {
   if (informe.sinReferencia) console.log('  Aún no hay set dorado: estos fotogramas serían la primera referencia.');
   if (informe.hojaDiferencias) console.log(`  Imagen para el dueño: ${informe.hojaDiferencias}`);
   if (!informe.ok) {
-    console.log('  Si el cambio es intencional, enseña la imagen al dueño y pregúntale con AskUserQuestion: "Dibujos · librería: ..." (opciones "Aprobar" y "No aprobar").');
+    console.log('  Si el cambio es intencional, enseña la imagen al dueño y pregúntale con AskUserQuestion: "Dibujos · librería: ..." (opciones "Aprobar" y "No aprobar"). En otro programa: npm run regresion:aprobar le abre una ventana.');
     process.exit(2);
   }
 }

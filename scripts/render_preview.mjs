@@ -42,11 +42,19 @@ function esInvocacionDirecta() {
 }
 
 /** En modo --json o --json-progreso todo lo demás va a stderr para dejar stdout limpio. */
-function crearSalida(modoJson, modoProgreso) {
+function crearSalida(modoJson, modoProgreso, silencioso = false) {
   const redirigirStderr = modoJson || modoProgreso;
   return {
-    log: (...partes) => (redirigirStderr ? console.error(...partes) : console.log(...partes)),
-    warn: (...partes) => (redirigirStderr ? console.error(...partes) : console.warn(...partes)),
+    log: (...partes) => {
+      if (silencioso && !redirigirStderr) return;
+      if (redirigirStderr) console.error(...partes);
+      else console.log(...partes);
+    },
+    warn: (...partes) => {
+      if (silencioso && !redirigirStderr) return;
+      if (redirigirStderr) console.error(...partes);
+      else console.warn(...partes);
+    },
     error: (...partes) => console.error(...partes),
     json: (evento) => {
       if (modoJson && !modoProgreso) console.log(JSON.stringify(evento));
@@ -104,11 +112,11 @@ function resolverBeat(timelineInfo, filtroBeat) {
 }
 
 export async function renderizarPreview(opciones = {}) {
-  const args = { ...parsearArgs([]), ...opciones };
-  const { proyecto: proyectoRaw, beat: filtroBeat, json: modoJson, jsonProgreso } = args;
-  const salida = crearSalida(modoJson, jsonProgreso);
+  const args = { ...parsearArgs([]), entornoCompartido: null, silencioso: false, ...opciones };
+  const { proyecto: proyectoRaw, beat: filtroBeat, json: modoJson, jsonProgreso, entornoCompartido, silencioso } = args;
+  const salida = crearSalida(modoJson, jsonProgreso, Boolean(silencioso));
   const progreso = crearEmisorProgreso(jsonProgreso);
-  const modoSilenciosoStdout = modoJson || jsonProgreso;
+  const modoSilenciosoStdout = modoJson || jsonProgreso || Boolean(silencioso);
 
   const rutas = resolverRutasProyecto(proyectoRaw, RAIZ);
   const proyecto = rutas.id;
@@ -127,20 +135,29 @@ export async function renderizarPreview(opciones = {}) {
 
   fs.mkdirSync(carpetaTemp, { recursive: true });
 
+  const esCompartido = Boolean(entornoCompartido?.url && entornoCompartido?.navegador);
   let servidor = null;
-  let navegador = null;
+  let navegador = entornoCompartido?.navegador || null;
+  let paginaInicial = null;
   let servidorCerrado = false;
   let navegadorCerrado = false;
   let limpiezaHecha = false;
 
   const cerrarRecursos = async () => {
-    if (navegador && !navegadorCerrado) {
-      navegadorCerrado = true;
-      await navegador.close();
+    if (paginaInicial) {
+      const p = paginaInicial;
+      paginaInicial = null;
+      try { await p.close?.(); } catch { /* mejor esfuerzo */ }
     }
-    if (servidor && !servidorCerrado) {
-      servidorCerrado = true;
-      await servidor.close();
+    if (!esCompartido) {
+      if (navegador && !navegadorCerrado) {
+        navegadorCerrado = true;
+        await navegador.close();
+      }
+      if (servidor && !servidorCerrado) {
+        servidorCerrado = true;
+        await servidor.close();
+      }
     }
   };
 
@@ -181,23 +198,28 @@ export async function renderizarPreview(opciones = {}) {
       },
     });
 
-    const ejecutable = encontrarChromiumPlaywright();
-    salida.log(`[preview] Chromium: ${ejecutable}`);
+    let url = entornoCompartido?.url || null;
+    if (!esCompartido) {
+      const ejecutable = encontrarChromiumPlaywright();
+      salida.log(`[preview] Chromium: ${ejecutable}`);
 
-    servidor = await createServer({
-      configFile: path.join(RAIZ, 'vite.config.mjs'),
-      server: { host: '127.0.0.1', port: 0, strictPort: false },
-      logLevel: modoSilenciosoStdout ? 'silent' : 'error',
-    });
-    await servidor.listen();
-    const direccion = servidor.httpServer.address();
-    const url = `http://127.0.0.1:${direccion.port}/proyectos/${proyecto}/index.html`;
-    salida.log(`[preview] Vite listo en ${url}`);
+      servidor = await createServer({
+        configFile: path.join(RAIZ, 'vite.config.mjs'),
+        server: { host: '127.0.0.1', port: 0, strictPort: false },
+        logLevel: modoSilenciosoStdout ? 'silent' : 'error',
+      });
+      await servidor.listen();
+      const direccion = servidor.httpServer.address();
+      url = `http://127.0.0.1:${direccion.port}/proyectos/${proyecto}/index.html`;
+      salida.log(`[preview] Vite listo en ${url}`);
 
-    navegador = await abrirNavegador(chromium, {
-      executablePath: ejecutable,
-      carpeta: path.join(RAIZ, 'proyectos', proyecto),
-    });
+      navegador = await abrirNavegador(chromium, {
+        executablePath: ejecutable,
+        carpeta: path.join(RAIZ, 'proyectos', proyecto),
+      });
+    } else {
+      salida.log(`[preview] Entorno compartido en ${url}`);
+    }
 
     let tiemposClave = [];
     let columnas = 3;
@@ -206,6 +228,7 @@ export async function renderizarPreview(opciones = {}) {
     try {
       const abrir = () => abrirProyecto(navegador, {
         url, viewport: { width: ANCHO, height: ALTO },
+        omitirFrameInicial: true,
         tiempos: tiemposDisco?.fuente === 'audio_tiempos.json' ? tiemposDisco.crudo : null,
         preparar: (p) => {
           p.on('pageerror', (err) => console.error('[preview][pageerror]', err));
@@ -215,6 +238,7 @@ export async function renderizarPreview(opciones = {}) {
         },
       });
       const pagina = await abrir();
+      paginaInicial = pagina;
 
       const timelineNavegador = await pagina.evaluate(() => window.__TIMELINE_INFO__ || null);
       const timelineInfo = reconciliarTimeline(timelineNavegador, tiemposDisco);
@@ -291,7 +315,7 @@ export async function renderizarPreview(opciones = {}) {
             `Cuadro ${hechas}/${tiemposClave.length} (t=${segundos.toFixed(2)}s)`
           );
         }
-      });
+      }, undefined, { cerrarPaginas: esCompartido });
       monitor.registrarFrames(tiemposClave.length);
     } finally {
       await cerrarRecursos();

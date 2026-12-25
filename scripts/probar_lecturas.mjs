@@ -78,8 +78,63 @@ test('un subagente no espera controles largos; el coordinador sí los lanza', ()
     assert.match(sh(o), /coordinador/, o);
     assert.equal(sh(o, { agente: null }), null, o);
   }
-  assert.match(sh('sleep 300; ls'), /subagente/);
+  for (const o of ['sleep 300; ls', 'sleep 60', 'timeout 570 bash -c "until ls x/*final.png >/dev/null 2>&1; do sleep 15; done"; sleep 20', 'while [ ! -f a ]; do sleep 5; done', 'for i in 1 2 3; do sleep 10; ls; done', 'tail -f salida.log', 'tail -n 5 -f salida.log']) {
+    assert.match(sh(o), /esperas a ciegas/, o);
+    assert.equal(sh(o, { agente: null }), null, o);
+  }
+  for (const o of ['for f in a b; do ls $f; done', 'tail -n 20 salida.log', 'npm run exportar:redes -- --proyecto=x']) assert.equal(sh(o), null, o);
   for (const o of ['npm run ver:beats -- --proyecto=x --beats=1..5', 'npm run cerrar -- --proyecto=x --simular', 'grep -n "npm run ritmo" AGENTS.md', 'npm run auditar:visual -- --proyecto=x', 'sleep 30']) assert.equal(sh(o), null, o);
+});
+
+test('lo que ya recibió llega resumido, y al repetir la orden sale entero', () => {
+  const { cwd, poner } = taller();
+  const codigo = Array.from({ length: 60 }, (_, i) => `const pieza${i} = construir(${i}, 'texto de la línea');`);
+  poner('a.js', codigo.join('\n'));
+  const pasar = (command, stdout, agente = 'A') => {
+    const ev = { session_id: 's', agent_id: agente, tool_name: 'Bash', tool_input: { command }, cwd, tool_response: { stdout, stderr: '', interrupted: false, isImage: false } };
+    return atenderLecturas({ ...ev, hook_event_name: 'PostToolUse' }, path.join(cwd, 'mem'), path.join(cwd, 'reg'))?.hookSpecificOutput?.updatedToolOutput;
+  };
+  const texto = codigo.join('\n');
+  assert.equal(pasar('cat a.js | head -60', texto), undefined);
+  const cambiado = [...codigo.slice(0, 40), 'const nueva = 1;', ...codigo.slice(40)].join('\n');
+  const corto = pasar('cut -c1-200 a.js', cambiado);
+  assert.match(corto.stdout, /líneas idénticas/);
+  assert.match(corto.stdout, /const nueva = 1;/, 'lo nuevo siempre se ve');
+  assert.ok(corto.stdout.endsWith(codigo.at(-1)), 'el final siempre se ve');
+  assert.equal(corto.isImage, false, 'conserva la forma de la respuesta');
+  assert.equal(pasar('cut -c1-200 a.js', cambiado), undefined, 'la segunda vez sale entero');
+  assert.equal(pasar('cat a.js | head -60', texto, 'B'), undefined, 'otro agente no lo ha visto');
+  assert.equal(pasar('sort a.js', [...codigo].reverse().join('\n')), undefined, 'en otro orden no es lo mismo');
+  atenderLecturas({ session_id: 's', agent_id: 'A', hook_event_name: 'PreCompact' }, path.join(cwd, 'mem'));
+  assert.equal(pasar('cat a.js | tail -60', texto), undefined, 'tras compactar vuelve a salir entero');
+});
+
+test('un registro largo se guarda completo y enseña el principio, los errores y el final', () => {
+  const { cwd } = taller();
+  const registro = Array.from({ length: 500 }, (_, i) => (i === 200 ? '✗ ERROR beat_07 vacío' : `fotograma ${i} dibujado correctamente`)).join('\n');
+  const pasar = (command) => atenderLecturas({ session_id: 's', agent_id: command, hook_event_name: 'PostToolUse', tool_name: 'Bash', tool_input: { command }, cwd, tool_response: { stdout: registro, stderr: '' } }, path.join(cwd, 'mem'), path.join(cwd, 'reg'))?.hookSpecificOutput?.updatedToolOutput?.stdout;
+  const corto = pasar('npm run ver:beats -- --proyecto=x');
+  assert.ok(corto.length < registro.length / 5);
+  assert.match(corto, /fotograma 0 [\s\S]*beat_07 vacío[\s\S]*fotograma 499/);
+  assert.equal(fs.readFileSync(/en (\S+\.txt)/.exec(corto)[1], 'utf8'), registro);
+  assert.equal(pasar('cat registro.txt'), undefined, 'lo que pide leer no se recorta por largo');
+});
+
+test('primero la hoja y después las fotos que haya que juzgar; las piezas se abren siempre directas', () => {
+  const { cwd, poner, usar } = taller();
+  const abrir = (f, o) => usar('Read', { file_path: path.join(cwd, f) }, { respuesta: { type: 'image', file: {} }, ...o });
+  const tanda = (dir, conjunto, n) => { for (let i = 1; i <= n; i += 1) poner(`${dir}/0${i}_1.jpg`, `${i}`); poner(`${dir}/${conjunto}.jpg`, dir); };
+  tanda('salida/v/fotos/ultima', 'hoja', 5);
+  assert.match(abrir('salida/v/fotos/ultima/01_1.jpg'), /Mira primero .*hoja\.jpg/);
+  assert.equal(abrir('salida/v/fotos/ultima/01_1.jpg'), null, 'al repetir pasa');
+  assert.equal(abrir('salida/v/fotos/ultima/hoja.jpg', { agente: 'B' }), null);
+  assert.equal(abrir('salida/v/fotos/ultima/03_1.jpg', { agente: 'B' }), null, 'vista la hoja, elige las que quiera');
+  tanda('salida/v/fotos/banco', 'comparar', 6);
+  assert.equal(abrir('salida/v/fotos/banco/01_1.jpg', { agente: 'C' }), null, 'una pieza nunca espera a la hoja');
+  poner('salida/v/piezas/ciega_1.png', 'x');
+  assert.equal(abrir('salida/v/piezas/ciega_1.png', { agente: 'C' }), null);
+  tanda('salida/v/fotos/corta', 'hoja', 2);
+  assert.equal(abrir('salida/v/fotos/corta/01_1.jpg', { agente: 'C' }), null, 'con pocas fotos no hace falta');
 });
 
 test('avisa al pasar de cinco escenas, una sola vez y sin bloquear', () => {

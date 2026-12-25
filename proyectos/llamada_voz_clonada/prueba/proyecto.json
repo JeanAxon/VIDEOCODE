@@ -1,0 +1,37 @@
+{
+  "id": "llamada_voz_clonada/prueba",
+  "titulo": "Prueba en imágenes fijas: beats 03 y 14",
+  "fps": 30,
+  "ancho": 720,
+  "alto": 1280,
+  "beats": [
+    {
+      "id": "foto_0",
+      "duracion": 1
+    },
+    {
+      "id": "foto_1",
+      "duracion": 1
+    },
+    {
+      "id": "foto_2",
+      "duracion": 1
+    },
+    {
+      "id": "foto_3",
+      "duracion": 1
+    },
+    {
+      "id": "foto_4",
+      "duracion": 1
+    },
+    {
+      "id": "foto_5",
+      "duracion": 1
+    },
+    {
+      "id": "foto_6",
+      "duracion": 1
+    }
+  ]
+}

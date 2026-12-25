@@ -11,7 +11,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import {
   RAIZ_REPO,
@@ -21,7 +21,8 @@ import {
 } from './nucleo_proyectos.mjs';
 import { cargarLimitesDuros } from './limites_duros.mjs';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const CONCURRENCIA_FFMPEG = 4;
+const BYTES_LUMA_32 = 32 * 32;
 
 function parsearArgs(argv) {
   const r = {
@@ -70,35 +71,131 @@ function duracionVideo(rutaVideo) {
   return d;
 }
 
-function extraerPng(rutaVideo, tSeg, rutaPng, escala = null) {
+function ejecutarFfmpegAsync(args, { binario = false } = {}) {
+  return new Promise((resolver) => {
+    const hijo = spawn('ffmpeg', args, { stdio: ['ignore', 'pipe', 'pipe'] });
+    const trozosOut = [];
+    let stderr = '';
+    let error = null;
+    if (binario) {
+      hijo.stdout.on('data', (d) => trozosOut.push(d));
+    } else {
+      hijo.stdout.setEncoding('utf8').on('data', (d) => trozosOut.push(d));
+    }
+    hijo.stderr.setEncoding('utf8').on('data', (d) => { stderr += d; });
+    hijo.on('error', (err) => { error = err; });
+    hijo.on('close', (status) => {
+      resolver({
+        status,
+        error,
+        stdout: binario ? Buffer.concat(trozosOut) : trozosOut.join(''),
+        stderr,
+      });
+    });
+  });
+}
+
+async function mapearConLimite(elementos, limite, trabajar) {
+  const resultados = new Array(elementos.length);
+  let siguiente = 0;
+  await Promise.all(
+    Array.from({ length: Math.min(limite, elementos.length) }, async () => {
+      while (siguiente < elementos.length) {
+        const indice = siguiente;
+        siguiente += 1;
+        resultados[indice] = await trabajar(elementos[indice], indice);
+      }
+    })
+  );
+  return resultados;
+}
+
+async function extraerPngAsync(rutaVideo, tSeg, rutaPng, escala = null) {
   const vf = escala ? `scale=${escala}` : 'null';
   const args = ['-v', 'error', '-y'];
   if (tSeg > 0) args.push('-ss', String(tSeg));
   args.push('-i', rutaVideo, '-frames:v', '1', '-vf', vf, rutaPng);
-  const r = spawnSync('ffmpeg', args, { encoding: 'utf8' });
+  const r = await ejecutarFfmpegAsync(args);
   if (r.error) throw new Error(`ffmpeg no disponible: ${r.error.message}`);
   if (r.status !== 0 || !fs.existsSync(rutaPng)) {
     throw new Error(`No se pudo extraer el fotograma en t=${tSeg}s: ${(r.stderr || '').trim().slice(0, 300)}`);
   }
 }
 
-function medirLumaPng(rutaPng) {
-  const r = spawnSync(
-    'ffmpeg',
-    ['-v', 'error', '-i', rutaPng, '-vf', 'scale=32:32:flags=area,format=gray', '-f', 'rawvideo', '-pix_fmt', 'gray', 'pipe:1'],
-    { encoding: 'buffer', maxBuffer: 1024 * 1024 }
-  );
-  if (r.status !== 0 || !r.stdout || r.stdout.length < 1024) return null;
+function calcularLumaDesdeGris32(buf, desplazamiento = 0) {
+  if (!buf || buf.length < desplazamiento + BYTES_LUMA_32) return null;
   let suma = 0;
   let suma2 = 0;
-  for (let i = 0; i < 1024; i += 1) {
-    const v = r.stdout[i] / 255;
+  for (let i = 0; i < BYTES_LUMA_32; i += 1) {
+    const v = buf[desplazamiento + i] / 255;
     suma += v;
     suma2 += v * v;
   }
-  const media = suma / 1024;
-  const varianza = Math.max(0, suma2 / 1024 - media * media);
+  const media = suma / BYTES_LUMA_32;
+  const varianza = Math.max(0, suma2 / BYTES_LUMA_32 - media * media);
   return { media: Number(media.toFixed(3)), desviacion: Number(Math.sqrt(varianza).toFixed(3)) };
+}
+
+async function medirLumaPngAsync(rutaPng) {
+  const r = await ejecutarFfmpegAsync(
+    ['-v', 'error', '-i', rutaPng, '-vf', 'scale=32:32:flags=area,format=gray', '-f', 'rawvideo', '-pix_fmt', 'gray', 'pipe:1'],
+    { binario: true }
+  );
+  if (r.status !== 0 || !r.stdout || r.stdout.length < BYTES_LUMA_32) return null;
+  return calcularLumaDesdeGris32(r.stdout, 0);
+}
+
+async function medirLumaSecuenciaAsync(patron, rutasCuadros) {
+  const cantidad = rutasCuadros.length;
+  const r = await ejecutarFfmpegAsync(
+    [
+      '-v',
+      'error',
+      '-framerate',
+      '1',
+      '-start_number',
+      '1',
+      '-i',
+      patron,
+      '-frames:v',
+      String(cantidad),
+      '-vf',
+      'scale=32:32:flags=area,format=gray',
+      '-f',
+      'rawvideo',
+      '-pix_fmt',
+      'gray',
+      'pipe:1',
+    ],
+    { binario: true }
+  );
+  if (r.status === 0 && r.stdout && r.stdout.length >= cantidad * BYTES_LUMA_32) {
+    return rutasCuadros.map((_, i) => calcularLumaDesdeGris32(r.stdout, i * BYTES_LUMA_32));
+  }
+  return mapearConLimite(rutasCuadros, CONCURRENCIA_FFMPEG, (ruta) => medirLumaPngAsync(ruta));
+}
+
+async function montarHojaContactoAsync(patron, filtroTile, rutaHoja) {
+  const rTile = await ejecutarFfmpegAsync([
+    '-v',
+    'error',
+    '-y',
+    '-framerate',
+    '1',
+    '-start_number',
+    '1',
+    '-i',
+    patron,
+    '-frames:v',
+    '1',
+    '-vf',
+    filtroTile,
+    rutaHoja,
+  ]);
+  if (rTile.error) throw new Error(`ffmpeg no disponible: ${rTile.error.message}`);
+  if (rTile.status !== 0 || !fs.existsSync(rutaHoja)) {
+    throw new Error(`No se pudo montar la hoja de contacto: ${(rTile.stderr || '').trim().slice(0, 300)}`);
+  }
 }
 
 function beatEnTiempo(tiempos, tSeg) {
@@ -155,33 +252,26 @@ async function main() {
   const duracion = duracionVideo(rutaVideo);
   const tiempos = rutas ? leerJsonOpcional(rutas.archivoAudioTiempos) : null;
 
-  // 1) Fotograma 0 real.
+  // 1) Fotograma 0 y fotogramas de la hoja de contacto extraídos en paralelo (máx. 4 procesos ffmpeg).
   const rutaFrame0 = path.join(dirSalida, 'frame_0.png');
-  extraerPng(rutaVideo, 0, rutaFrame0);
-  const lumaFrame0 = medirLumaPng(rutaFrame0);
-
-  // 2) Fotogramas de la hoja de contacto.
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'videocode_hoja_'));
   const columnas = Math.min(5, cantidad);
   const filas = Math.ceil(cantidad / columnas);
-  const muestras = [];
   try {
-    for (let i = 0; i < cantidad; i += 1) {
-      const tSeg = Math.max(
-        0,
-        Math.min(duracion - 0.02, ((i + 0.5) * duracion) / cantidad)
-      );
+    const cuadrosPlan = Array.from({ length: cantidad }, (_, i) => {
+      const tSeg = Math.max(0, Math.min(duracion - 0.02, ((i + 0.5) * duracion) / cantidad));
       const rutaTmp = path.join(tmp, `f_${String(i + 1).padStart(2, '0')}.png`);
-      extraerPng(rutaVideo, tSeg, rutaTmp, '240:-2');
-      const luma = medirLumaPng(rutaTmp);
-      muestras.push({
-        indice: i + 1,
-        tSeg: Number(tSeg.toFixed(3)),
-        beat: beatEnTiempo(tiempos, tSeg),
-        luminanciaMedia: luma?.media ?? null,
-        contrasteLuma: luma?.desviacion ?? null,
-      });
-    }
+      return { indice: i + 1, tSeg, rutaTmp };
+    });
+
+    const tareasExtraccion = [
+      { tSeg: 0, rutaPng: rutaFrame0, escala: null },
+      ...cuadrosPlan.map((c) => ({ tSeg: c.tSeg, rutaPng: c.rutaTmp, escala: '240:-2' })),
+    ];
+    await mapearConLimite(tareasExtraccion, CONCURRENCIA_FFMPEG, (t) =>
+      extraerPngAsync(rutaVideo, t.tSeg, t.rutaPng, t.escala)
+    );
+
     // Si la cuadrícula no se llena exacta, repetir el último cuadro para que tile cierre.
     const totalCeldas = columnas * filas;
     if (totalCeldas > cantidad) {
@@ -190,33 +280,28 @@ async function main() {
         fs.copyFileSync(ultimo, path.join(tmp, `f_${String(i).padStart(2, '0')}.png`));
       }
     }
+
     const rutaHoja = path.join(dirSalida, 'hoja_contacto.png');
     const patron = path.join(tmp, 'f_%02d.png');
     const filtroTile = `tile=${columnas}x${filas}:padding=8:margin=8:color=0x141414`;
-    const rTile = spawnSync(
-      'ffmpeg',
-      [
-        '-v',
-        'error',
-        '-y',
-        '-framerate',
-        '1',
-        '-start_number',
-        '1',
-        '-i',
-        patron,
-        '-frames:v',
-        '1',
-        '-vf',
-        filtroTile,
-        rutaHoja,
-      ],
-      { encoding: 'utf8' }
-    );
-    if (rTile.error) throw new Error(`ffmpeg no disponible: ${rTile.error.message}`);
-    if (rTile.status !== 0 || !fs.existsSync(rutaHoja)) {
-      throw new Error(`No se pudo montar la hoja de contacto: ${(rTile.stderr || '').trim().slice(0, 300)}`);
-    }
+
+    // 2) Medición de luminancia (frame_0 + secuencia completa en 1 sola pasada) y montaje tile en paralelo.
+    const [lumaFrame0, lumasCuadros] = await Promise.all([
+      medirLumaPngAsync(rutaFrame0),
+      medirLumaSecuenciaAsync(patron, cuadrosPlan.map((c) => c.rutaTmp)),
+      montarHojaContactoAsync(patron, filtroTile, rutaHoja),
+    ]);
+
+    const muestras = cuadrosPlan.map((c, i) => {
+      const luma = lumasCuadros[i];
+      return {
+        indice: c.indice,
+        tSeg: Number(c.tSeg.toFixed(3)),
+        beat: beatEnTiempo(tiempos, c.tSeg),
+        luminanciaMedia: luma?.media ?? null,
+        contrasteLuma: luma?.desviacion ?? null,
+      };
+    });
 
     const frame0PosibleVacio = !lumaFrame0 || lumaFrame0.media < 0.05 || lumaFrame0.desviacion < 0.015;
     const informe = {
@@ -267,7 +352,7 @@ async function main() {
   }
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) {
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   await (await import('./en_colab.mjs')).pasarAColab(import.meta.url);
   main().catch((err) => {
     console.error('[hoja_contacto] Error:', err.message);

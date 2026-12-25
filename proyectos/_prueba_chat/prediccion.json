@@ -1,0 +1,10 @@
+{
+  "version": "prediccion/1",
+  "proyecto": "_prueba_chat",
+  "lote": 0,
+  "tipo": "exploratorio",
+  "retencionPct": 1,
+  "causa": "ninguna",
+  "cambio": "Ensayo técnico, no se publica",
+  "retirado": false
+}

@@ -1,0 +1,10 @@
+{
+  "version": "prediccion/1",
+  "proyecto": "orejas_crecen_edad",
+  "lote": 1,
+  "tipo": "exploratorio",
+  "retencionPct": 25,
+  "causa": "tema",
+  "cambio": "Tema de salud y cuerpo, por el resultado de policoria_dos_pupilas",
+  "registradaEn": "2026-12-25T16:23:58.308Z"
+}

@@ -134,3 +134,6 @@ Generado por `scripts/buscar_efectos.mjs`. Los `CC BY` exigen nombrar al autor e
 | sirena_02.wav | Singapore Public Warning System siren.ogg | Seloloving | CC0 1.0 | https://commons.wikimedia.org/wiki/File:Singapore_Public_Warning_System_siren.ogg |
 | ambiente_mercado.wav | Flea market in the rain.ogg | stephan | Dominio público | https://commons.wikimedia.org/wiki/File:Flea_market_in_the_rain.ogg |
 | ambiente_mar.wav | Oceanwavescrushing.ogg | Luftrum | CC BY | https://commons.wikimedia.org/wiki/File:Oceanwavescrushing.ogg |
+| puerta_entrada_abrir.wav | door - open 01.wav | Anthousai | CC0 1.0 | https://freesound.org/people/Anthousai/sounds/398750 |
+| pasos_entrar.wav | footsteps - wood stairs 03.wav | Anthousai | CC0 1.0 | https://freesound.org/people/Anthousai/sounds/398783 |
+| timbre_telefono_fijo.wav | Telephone Ringing (Digital) | ZoshP | CC0 1.0 | https://freesound.org/people/ZoshP/sounds/541796 |

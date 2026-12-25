@@ -1,0 +1,12 @@
+{
+  "necesidades": [
+    { "nombre": "ambiente_cocina", "buscar": "kitchen ambience", "categoria": "ambiente", "descripcion": "Fondo continuo de cocina de casa", "ambiente": true, "variantes": 1 },
+    { "nombre": "aceite_freir", "buscar": "deep frying", "categoria": "liquido", "descripcion": "Chisporroteo de fritura en aceite", "variantes": 2 },
+    { "nombre": "mordida_crujiente", "buscar": "crunch bite", "categoria": "impacto", "descripcion": "Mordida o crujido de fritura", "variantes": 2 },
+    { "nombre": "cuchillo_picar", "buscar": "knife chopping", "categoria": "madera_piedra", "descripcion": "Cuchillo cortando sobre tabla", "variantes": 2 },
+    { "nombre": "batir_cuenco", "buscar": "whisking bowl", "categoria": "movimiento", "descripcion": "Batido con tenedor en un cuenco", "variantes": 1 }
+  ],
+  "ambientes": [
+    { "nombre": "ambiente_cocina", "desde": "beat_01", "hasta": "beat_21", "volumenDb": 0 }
+  ]
+}

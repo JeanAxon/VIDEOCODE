@@ -1,0 +1,38 @@
+{
+  "version": "rendimiento_capturas/1",
+  "proyecto": "cajero_familiar_fallecido",
+  "publicado": "2026-12-16",
+  "duracionSeg": 161,
+  "capturasLeidas": [
+    {
+      "archivo": "captura_2026-12-25_25956fcc46edceef.png",
+      "huella": "25956fcc46edceef"
+    },
+    {
+      "archivo": "captura_2026-12-25_4a8b3165efaa16f1.png",
+      "huella": "4a8b3165efaa16f1"
+    },
+    {
+      "archivo": "captura_2026-12-25_d062f2862c0670c8.png",
+      "huella": "d062f2862c0670c8"
+    },
+    {
+      "archivo": "captura_2026-12-25_eca7b0424411e889.png",
+      "huella": "eca7b0424411e889"
+    }
+  ],
+  "lecturas": [
+    {
+      "fecha": "2026-12-25",
+      "vistas": 5726,
+      "compartidos": 6,
+      "comentarios": 0,
+      "reacciones": 68,
+      "retencionPct": 29,
+      "ret3sPct": 54.9,
+      "ret20sPct": 40.5,
+      "segundosMedios": 47,
+      "mayorCaidaSeg": 8
+    }
+  ]
+}

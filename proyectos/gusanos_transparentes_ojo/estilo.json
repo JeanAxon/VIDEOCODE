@@ -1,0 +1,32 @@
+{
+  "recomendada": "estudio_humano",
+  "propuestas": [
+    {
+      "id": "estudio_humano",
+      "nombre": "Estudio 3D humano",
+      "estilo": "estudio_3d",
+      "combinacion": "3d_con_rotulos_2d",
+      "por_que": "Sigue la línea de policoria_dos_pupilas: parte de una persona mirando al cielo y entra en plano macro a su ojo vivo con los filamentos flotando adentro y rótulos 2D claros.",
+      "costo": "alto: se programa cada escena 3D",
+      "riesgo": "medio: cuidar ojos de cerca, expresiones y el paso hacia el interior"
+    },
+    {
+      "id": "corte_anatomico",
+      "nombre": "3D anatómico en corte",
+      "estilo": "3d_procedural",
+      "combinacion": "3d_con_rotulos_2d",
+      "por_que": "Entra directo al globo ocular abierto en corte 3D: gel vítreo translúcido, luz proyectando sombras sobre la retina y el tirón silencioso cuando las manchas se multiplican.",
+      "costo": "alto: se modela el corte ocular, gel vítreo, retina y física",
+      "riesgo": "alto: evitar aspecto plástico en el gel y tejido; menos cercanía humana"
+    },
+    {
+      "id": "ilustrado_2d",
+      "nombre": "2D con personaje",
+      "estilo": "laboratorio_2d",
+      "combinacion": "laboratorio_con_personajes",
+      "por_que": "Alternativa 2D editorial más ligera: parque de día con personaje articulado mirando al cielo y corte vectorial del ojo con sombras sobre la retina y alerta limpia.",
+      "costo": "medio: personajes y fondos ya hechos más diagramas 2D del ojo",
+      "riesgo": "bajo: flujo 2D más rápido y controlado, pero menos volumen físico que 3D"
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "perfil": "stupy_doo",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "Aceite, leche y galletas",
+      "texto": "Con un coco puedes hacer aceite y leche. Y también unas ricas galletas.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.18,
+      "sfx": [
+        { "nombre": "whoosh_corto", "enSeg": 0.0, "volumenDb": -10 },
+        { "nombre": "banco_cc0/impacto_madera_01", "enSeg": 0.2, "volumenDb": -3 },
+        { "nombre": "hielo_crujir", "enSeg": 0.4, "volumenDb": -4 },
+        { "nombre": "aceite_fino_corto", "enSeg": 1.25, "volumenDb": -9 },
+        { "nombre": "leche_corta", "enSeg": 1.77, "volumenDb": -7 },
+        { "nombre": "galleta_cruje", "enSeg": 3.66, "volumenDb": -4 }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "Tres cocos maduros",
+      "texto": "Usa tres cocos maduros para que rinda. Sácales el agua y pártelos con un martillo.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "cocos_chocan", "enSeg": 0.42, "volumenDb": -6 },
+        { "nombre": "agua_agitada", "enSeg": 1.1, "volumenDb": -9 },
+        { "nombre": "clavo_dos", "enSeg": 2.55, "volumenDb": -8 },
+        { "nombre": "agua_vaso", "enSeg": 3.2, "volumenDb": -7 },
+        { "nombre": "golpe_tela", "enSeg": 4.62, "volumenDb": -3 },
+        { "nombre": "hielo_crujir", "enSeg": 4.76, "volumenDb": -7 },
+        { "nombre": "vapor_silbido", "enSeg": 5.15, "volumenDb": -13 }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "Cinco minutos al vapor",
+      "texto": "Cinco minutos al vapor y el coco se despega con una cuchara.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.18,
+      "sfx": [
+        { "nombre": "vapor_bajo", "enSeg": 0.1, "volumenDb": -13 },
+        { "nombre": "raspado_cuchara", "enSeg": 2.05, "volumenDb": -10 },
+        { "nombre": "babilonia_cincel_arcilla", "enSeg": 2.85, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "Licúa y cuela",
+      "texto": "Licúalo con cuatro tazas de agua caliente y cuela con un trapo.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.18,
+      "sfx": [
+        { "nombre": "cubos_caen", "enSeg": 0.12, "volumenDb": -9 },
+        { "nombre": "agua_cuatro", "enSeg": 0.84, "volumenDb": -9 },
+        { "nombre": "licuadora_breve", "enSeg": 1.6, "volumenDb": -10 },
+        { "nombre": "trapo_exprimir", "enSeg": 2.48, "volumenDb": -9 },
+        { "nombre": "chorro_frasco", "enSeg": 3.05, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "Ahora tienes dos cosas",
+      "texto": "Ahora tienes dos cosas. El líquido duerme en el refrigerador. La pulpa se vuelve galletas esta misma noche.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "tela_abre", "enSeg": 0.12, "volumenDb": -10 },
+        { "nombre": "sello_llenado", "enSeg": 3.45, "volumenDb": -11 },
+        { "nombre": "masa_blanda", "enSeg": 4.35, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "La masa de las galletas",
+      "texto": "Mézclala con huevo y azúcar y maicena y mantequilla.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.18,
+      "sfx": [
+        { "nombre": "huevo_casca", "enSeg": 0.95, "volumenDb": -8 },
+        { "nombre": "azucar_cae", "enSeg": 1.52, "volumenDb": -11 },
+        { "nombre": "harina_cae", "enSeg": 2.24, "volumenDb": -11 },
+        { "nombre": "golpe_tela", "enSeg": 3.02, "volumenDb": -10 },
+        { "nombre": "cuchara_mezcla", "enSeg": 3.35, "volumenDb": -11 }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "Hasta que doren los bordes",
+      "texto": "Haz bolitas y aplástalas. Al horno hasta que se doren los bordes.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.18,
+      "sfx": [
+        { "nombre": "masa_blanda", "enSeg": 1.2, "volumenDb": -7 },
+        { "nombre": "horno_zumbido", "enSeg": 2.3, "volumenDb": -13 },
+        { "nombre": "chisporroteo", "enSeg": 3.25, "volumenDb": -12 }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "La crema subió sola",
+      "texto": "Por la mañana mira el frasco. La crema subió sola y quedó firme.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.18,
+      "sfx": [
+        { "nombre": "banco_ampliado/puerta_entrada_abrir", "enSeg": 0.38, "volumenDb": -9 },
+        { "nombre": "vidrio_toque", "enSeg": 3.5, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "Suelta el aceite",
+      "texto": "Ponla a fuego bajito sin dejar de revolver. Primero burbujea. Entonces suelta el aceite.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.18,
+      "sfx": [
+        { "nombre": "caidas_metal", "enSeg": 0.12, "volumenDb": -9 },
+        { "nombre": "banco_cc0/interruptor_01", "enSeg": 0.66, "volumenDb": -10 },
+        { "nombre": "llama_baja", "enSeg": 0.85, "volumenDb": -13 },
+        { "nombre": "cuchara_olla", "enSeg": 2.18, "volumenDb": -11 },
+        { "nombre": "reventones", "enSeg": 3.52, "volumenDb": -9 },
+        { "nombre": "banco_cc0/brillo_cristal_01", "enSeg": 5.02, "volumenDb": -12 },
+        { "nombre": "aceite_fino", "enSeg": 5.6, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "Abajo estaba la leche",
+      "texto": "Lo que quedó abajo es tu leche. Bébela en dos o tres días.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.18,
+      "sfx": [
+        { "nombre": "leche_jarra", "enSeg": 1.48, "volumenDb": -7 },
+        { "nombre": "vidrio_toque", "enSeg": 2.45, "volumenDb": -9 },
+        { "nombre": "banco_cc0/whoosh_aire_01", "enSeg": 3.14, "volumenDb": -11 },
+        { "nombre": "banco_cc0/whoosh_aire_02", "enSeg": 3.57, "volumenDb": -15 }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "Tres cocos y tres recetas",
+      "texto": "Tres cocos y tres recetas. Dime desde qué país me ves y cómo preparan el coco en tu casa.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "cocos_chocan", "enSeg": 0.38, "volumenDb": -9 },
+        { "nombre": "toques_tres", "enSeg": 1.26, "volumenDb": -11 },
+        { "nombre": "galleta_moja", "enSeg": 3.05, "volumenDb": -9 },
+        { "nombre": "banco_cc0/pop_gota_01", "enSeg": 3.68, "volumenDb": -11 },
+        { "nombre": "sello_llenado", "enSeg": 4.7, "volumenDb": -8 },
+        { "nombre": "whoosh_corto", "enSeg": 5.2, "volumenDb": -12 }
+      ]
+    }
+  ]
+}

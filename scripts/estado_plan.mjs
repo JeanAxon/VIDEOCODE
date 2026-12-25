@@ -25,6 +25,7 @@ import { cargarLimitesDuros, registrarUsoForzar, exigirHumanoParaForzar, calcula
 import { asegurarSnapshotAntesDeReescribir } from './snapshots.mjs';
 import { detectarModoDeclarativo, leerEscenasProyecto } from './nucleo_proyectos.mjs';
 import { calcularHashBeatDeclarativo } from './esquema_escenas.mjs';
+import { revisaDueno } from './pasos.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -603,6 +604,9 @@ export async function verificarCompuertasPublicacion({
   const rutaPlan = resolverRutaPlan(dirProyecto, proyecto);
 
   if (forzar) exigirHumanoParaForzar({ comando, proyecto });
+
+  // El dueño decidió revisar él mismo: aprueba los fotogramas y el video en su pantalla (cerrar_video.mjs).
+  if (revisaDueno(proyecto, 'imagenes')) return { ok: true, omitido: true, manual: true, motivos: [] };
 
   // Compuertas de ritmo y auditoría visual: aplican aunque el proyecto no tenga PLAN_MAESTRO.
   // La estética calibrada (medidor_estetico) necesita el MP4 ya renderizado: solo bloquea al publicar.

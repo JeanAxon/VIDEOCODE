@@ -1,0 +1,70 @@
+{
+  "referencia": null,
+  "piezas": [
+    {
+      "id": "ojo_rostro_macro",
+      "acepta": [
+        "ojo",
+        "rostro",
+        "parpado",
+        "iris",
+        "cara"
+      ],
+      "beat": "beat_01",
+      "seg": 1.0
+    },
+    {
+      "id": "gotero_y_mano_cercana",
+      "acepta": [
+        "gotero",
+        "colirio",
+        "gotas",
+        "frasco",
+        "mano"
+      ],
+      "beat": "beat_02",
+      "seg": 1.0
+    },
+    {
+      "id": "camara_vitrea_y_grumos",
+      "acepta": [
+        "ojo",
+        "globo ocular",
+        "corte",
+        "vitreo",
+        "retina",
+        "cristalino"
+      ],
+      "beat": "beat_03",
+      "seg": 1.0
+    },
+    {
+      "id": "retina_y_desgarro_laser",
+      "acepta": [
+        "retina",
+        "desgarro",
+        "laser",
+        "ojo",
+        "fondo de ojo",
+        "grieta"
+      ],
+      "beat": "beat_06",
+      "seg": 1.0
+    },
+    {
+      "id": "lampara_hendidura_consultorio",
+      "acepta": [
+        "lampara de hendidura",
+        "biomicroscopio",
+        "microscopio",
+        "oftalmolog",
+        "optometr",
+        "mentonera",
+        "aparato de ojos",
+        "examen de vista"
+      ],
+      "beat": "beat_10",
+      "seg": 1.0
+    }
+  ]
+}

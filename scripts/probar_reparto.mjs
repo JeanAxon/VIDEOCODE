@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { anotarEstilo, atenderHook, leerRegistro, motivosReparto, trabajoDe } from './guardian_reparto.mjs';
-import { gastarPermiso, huellaCapturas, huellaLibreria } from './permiso_regresion.mjs';
+import { gastarPermiso, huellaCapturas, huellaLibreria, permisoVigente } from './permiso_regresion.mjs';
 
 function taller() {
   const raiz = fs.mkdtempSync(path.join(os.tmpdir(), 'vc_reparto_'));
@@ -83,14 +83,15 @@ test('solo la respuesta «Permitir» del dueño, con razones, levanta el bloqueo
   assert.equal(leerRegistro('nuevo', raiz).permisos[0].via, 'pregunta');
   assert.match(accion('Write', { file_path: 'proyectos/nuevo/.reparto.json' }), /registro/);
   assert.match(accion('Bash', { command: 'echo {} > proyectos/nuevo/.reparto.json' }), /registro/);
-  assert.match(accion('Bash', { command: 'npm run reparto:permitir -- --proyecto=nuevo' }), /dueño/);
-  assert.match(accion('Bash', { command: 'cd x && npm run -s reparto:permitir -- --proyecto=nuevo' }), /dueño/);
+  // Pedirlo se puede: abre la ventana del dueño. Anotar la respuesta por código, no.
+  assert.equal(accion('Bash', { command: 'npm run reparto:permitir -- --proyecto=nuevo' }), null);
+  assert.match(accion('Bash', { command: `node -e "import('./scripts/guardian_reparto.mjs').then((m) => m.anotarEstilo('nuevo', {}))"` }), /a mano/);
   // Nombrarlos en la documentación no es usarlos.
   assert.equal(accion('Write', { file_path: 'proyectos/nuevo/AVANCE.md', content: 'cita .reparto.json' }), null);
   assert.equal(accion('Bash', { command: 'python3 - <<E\nopen("AGENTS.md","w").write("no edites `.reparto.json`; usa `npm run reparto:permitir`")\nE' }), null);
 });
 
-test('los dibujos de la librería solo se aprueban con el botón del dueño, una vez y para lo que vio', () => {
+test('los dibujos de la librería solo se aprueban con la respuesta del dueño, una vez y para lo que vio', () => {
   const { raiz, accion } = taller();
   const w = (r, t) => { fs.mkdirSync(path.dirname(path.join(raiz, r)), { recursive: true }); fs.writeFileSync(path.join(raiz, r), t); };
   const revisar = (ok = false) => w('salida/_agente/regresion_visual.json', JSON.stringify({ ok, huellaLibreria: huellaLibreria(raiz), huellaCapturas: huellaCapturas(raiz), hojaDiferencias: 'salida/_agente/hoja.png' }));
@@ -99,7 +100,7 @@ test('los dibujos de la librería solo se aprueban con el botón del dueño, una
   const entrada = { questions: [{ question, multiSelect: false, options: [{ label: 'Aprobar' }, { label: 'No aprobar' }] }] };
   const antes = (extra = {}, ev = {}) => atenderHook({ hook_event_name: 'PreToolUse', tool_name: 'AskUserQuestion', tool_input: { ...entrada, ...extra }, ...ev }, raiz)?.hookSpecificOutput.permissionDecisionReason;
   const despues = (dicho) => atenderHook({ hook_event_name: 'PostToolUse', tool_name: 'AskUserQuestion', tool_input: entrada, tool_response: { answers: { [question]: dicho } } }, raiz).hookSpecificOutput.additionalContext;
-  const aprobar = () => accion('Bash', { command: 'npm run regresion:aprobar' });
+  const aprobado = () => Boolean(permisoVigente(raiz));
 
   assert.match(antes(), /regresion:visual/); // sin revisión no se pregunta
   revisar(true); assert.match(antes(), /verde/);
@@ -107,23 +108,25 @@ test('los dibujos de la librería solo se aprueban con el botón del dueño, una
   assert.match(antes({ answers: { [question]: 'Aprobar' } }), /no la rellenes/);
   assert.match(antes({}, { agent_id: 'A' }), /coordinador/);
   assert.match(despues('Aprobar'), /Sin aprobación/); // respuesta sin pregunta previa
-  assert.match(aprobar(), /del dueño/);
+  assert.equal(aprobado(), false);
 
   assert.equal(antes(), undefined);
-  assert.match(aprobar(), /del dueño/); // preguntado no es aprobado
+  assert.equal(aprobado(), false); // preguntado no es aprobado
   assert.match(despues('No aprobar'), /Sin aprobación/);
-  assert.match(aprobar(), /del dueño/);
+  assert.equal(aprobado(), false);
 
   antes(); w('libreria/a.js', '2'); // la librería cambia mientras responde
   assert.match(despues('Aprobar'), /Sin aprobación/);
 
   revisar(); antes(); assert.match(despues('Aprobar'), /aprobó/);
-  assert.equal(aprobar(), null);
-  w('salida/_agente/regresion_visual/f.png', 'otro'); assert.match(aprobar(), /del dueño/); // otros fotogramas
+  assert.equal(aprobado(), true);
+  w('salida/_agente/regresion_visual/f.png', 'otro'); assert.equal(aprobado(), false); // otros fotogramas
   w('salida/_agente/regresion_visual/f.png', 'x');
   assert.ok(gastarPermiso(raiz)); assert.equal(gastarPermiso(raiz), null); // un solo uso
-  assert.match(aprobar(), /del dueño/);
+  assert.equal(aprobado(), false);
 
+  assert.equal(accion('Bash', { command: 'npm run regresion:aprobar' }), null); // abre su ventana
+  assert.match(accion('Bash', { command: "node --input-type=module -e \"import { anotarRespuesta } from './scripts/permiso_regresion.mjs'\"" }), /a mano/);
   assert.match(accion('Write', { file_path: 'salida/_agente/regresion_permiso.json' }), /a mano/);
   assert.match(accion('Bash', { command: 'cp x.png reglas/regresion_visual/f.png' }), /a mano/);
   assert.match(accion('Bash', { command: 'rm -rf reglas/regresion_visual' }), /a mano/);

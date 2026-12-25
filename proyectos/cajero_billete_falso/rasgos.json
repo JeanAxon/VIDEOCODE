@@ -1,0 +1,74 @@
+{
+  "version": "rasgos/1",
+  "proyecto": "cajero_billete_falso",
+  "creadoEn": "2026-12-25T16:02:54.789Z",
+  "actualizadoEn": "2026-12-25T16:02:54.789Z",
+  "nota": "rasgos/prediccion/calidad se congelan una vez (usa --forzar para recalcular). lecturas[] acumula el rendimiento: ventana prematura = Día 0-1, no concluye; dia2 filtra; dia7 es estable. Las etiquetas son heurísticas del canal (APRENDIZAJES.md), no puertas de limites_duros.json.",
+  "publicacion": {
+    "idPublicacion": "29585040121189787",
+    "fecha": "12/24/2026 16:01",
+    "enlace": "https://www.facebook.com/reel/1535809488507828/",
+    "titulo": "Un cajero si podría darte un billete falso",
+    "duracionPublicadaSeg": 85,
+    "publicacionesEnRendimiento": 1
+  },
+  "rasgos": {
+    "duracionSeg": 84.13333333333334,
+    "fuenteDuracion": "audio_tiempos.json",
+    "beats": 13,
+    "palabras": 259,
+    "wpm": 184.7,
+    "sfx": 32,
+    "sfxPorMin": 22.8,
+    "hookTexto": "El cajero te acaba de dar un billete falso. Si lo entregas sin reclamar puedes perder ese dinero.",
+    "hookPalabras": 18,
+    "hookNumeros": 0,
+    "hookSegundaPersona": 1,
+    "hookPregunta": 0,
+    "arquetipo": "error_comun"
+  },
+  "prediccion": {
+    "ideaCentral": "Si un cajero te da un billete falso, no lo entregues sin más: guárdale foto y número, y presenta un reclamo en el banco dueño del cajero.",
+    "rubricaEngagement": {
+      "nivel": 2,
+      "disparadorComentarios": "Dilema de dos bandos en el beat 07: entregarlo aunque quizá pierdas el dinero o pasarlo en la tienda; el beat 08 aclara que gastarlo a sabiendas es delito.",
+      "razonCompartir": "Que tu pareja o el amigo que paga en efectivo le tome foto al billete antes de entregarlo y pueda reclamarlo.",
+      "revisor": "Agente vc-guion (autoevaluación, sin revisión humana)",
+      "fecha": "2026-12-23"
+    }
+  },
+  "calidad": {
+    "calificacionGlobal": 92.06,
+    "qaCompleto": "aprobado",
+    "qaGuionAudio": "aprobado"
+  },
+  "fuentes": {
+    "guion": true,
+    "audio_tiempos": true,
+    "proyecto_json": true,
+    "calificaciones": true,
+    "qa_resultados": true,
+    "qa_guion_audio": true
+  },
+  "lecturas": [
+    {
+      "leidoEn": "2026-12-25T16:02:54.789Z",
+      "datosGeneradosEn": "2026-12-25T15:58:04.297Z",
+      "diasAlGenerar": 1,
+      "ventana": "prematura",
+      "vistas": 10565,
+      "retencionPct": 38.5,
+      "segundosMedios": 32.731,
+      "compartidos": 14,
+      "comentarios": 0,
+      "guardados": 12,
+      "reacciones": 110,
+      "compartidosPor1k": 1.325,
+      "comentariosPor1k": 0,
+      "guardadosPor1k": 1.14,
+      "etiquetas": [
+        "sin_patron_claro"
+      ]
+    }
+  ]
+}

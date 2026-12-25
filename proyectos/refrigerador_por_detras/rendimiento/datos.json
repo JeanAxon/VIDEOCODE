@@ -1,0 +1,38 @@
+{
+  "version": "rendimiento_capturas/1",
+  "proyecto": "refrigerador_por_detras",
+  "publicado": "2026-12-15",
+  "duracionSeg": 161,
+  "capturasLeidas": [
+    {
+      "archivo": "captura_2026-12-25_6eceb6c9a9e793eb.png",
+      "huella": "6eceb6c9a9e793eb"
+    },
+    {
+      "archivo": "captura_2026-12-25_74a7daf1ee093aaa.png",
+      "huella": "74a7daf1ee093aaa"
+    },
+    {
+      "archivo": "captura_2026-12-25_8593efe4f8ee718c.png",
+      "huella": "8593efe4f8ee718c"
+    },
+    {
+      "archivo": "captura_2026-12-25_de9a94d1fe10b546.png",
+      "huella": "de9a94d1fe10b546"
+    }
+  ],
+  "lecturas": [
+    {
+      "fecha": "2026-12-25",
+      "vistas": 1418,
+      "compartidos": 2,
+      "comentarios": 0,
+      "reacciones": 19,
+      "retencionPct": 13,
+      "ret3sPct": 46.7,
+      "ret20sPct": 20.3,
+      "segundosMedios": 21,
+      "mayorCaidaSeg": 8
+    }
+  ]
+}

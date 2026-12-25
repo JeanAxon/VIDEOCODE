@@ -1,0 +1,38 @@
+{
+  "version": "rendimiento_capturas/1",
+  "proyecto": "cuenta_congelada",
+  "publicado": "2026-12-02",
+  "duracionSeg": 166,
+  "capturasLeidas": [
+    {
+      "archivo": "Imagen pegada (2).png",
+      "huella": "fbba67351b7db7cd"
+    },
+    {
+      "archivo": "Imagen pegada (3).png",
+      "huella": "487502f3f023d61e"
+    },
+    {
+      "archivo": "Imagen pegada (4).png",
+      "huella": "112cd2ad009b5ef3"
+    },
+    {
+      "archivo": "Imagen pegada.png",
+      "huella": "2377fd9136da6070"
+    }
+  ],
+  "lecturas": [
+    {
+      "fecha": "2026-12-25",
+      "vistas": 97734,
+      "compartidos": 354,
+      "comentarios": 46,
+      "reacciones": 1366,
+      "retencionPct": 32,
+      "ret3sPct": 50.3,
+      "ret20sPct": 38.2,
+      "segundosMedios": 53,
+      "mayorCaidaSeg": 4
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "version": "rendimiento_capturas/1",
+  "proyecto": "elecciones_catamayo_2026",
+  "publicado": "2026-11-28",
+  "duracionSeg": 213,
+  "capturasLeidas": [
+    {
+      "archivo": "captura_2026-12-25_07e155cc103980e5.png",
+      "huella": "07e155cc103980e5"
+    },
+    {
+      "archivo": "captura_2026-12-25_49f223256a898563.png",
+      "huella": "49f223256a898563"
+    },
+    {
+      "archivo": "captura_2026-12-25_91766d2af7946407.png",
+      "huella": "91766d2af7946407"
+    },
+    {
+      "archivo": "captura_2026-12-25_9a7f643a6b128129.png",
+      "huella": "9a7f643a6b128129"
+    },
+    {
+      "archivo": "captura_2026-12-25_d8fd6da05ac3860e.png",
+      "huella": "d8fd6da05ac3860e"
+    },
+    {
+      "archivo": "captura_2026-12-25_ef98d00c3e526153.png",
+      "huella": "ef98d00c3e526153"
+    }
+  ],
+  "lecturas": [
+    {
+      "fecha": "2026-12-25",
+      "vistas": 9197,
+      "compartidos": 6,
+      "comentarios": 22,
+      "reacciones": 82,
+      "retencionPct": 15,
+      "ret3sPct": 46.9,
+      "ret20sPct": 12.5,
+      "segundosMedios": 32,
+      "mayorCaidaSeg": 5
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "version": "rasgos/1",
+  "proyecto": "trampa_tarjeta_debito_v2",
+  "creadoEn": "2026-12-25T12:23:04.898Z",
+  "actualizadoEn": "2026-12-25T16:02:54.804Z",
+  "nota": "rasgos/prediccion/calidad se congelan una vez (usa --forzar para recalcular). lecturas[] acumula el rendimiento: ventana prematura = Día 0-1, no concluye; dia2 filtra; dia7 es estable. Las etiquetas son heurísticas del canal (APRENDIZAJES.md), no puertas de limites_duros.json.",
+  "publicacion": {
+    "idPublicacion": "29339615109065624",
+    "fecha": "12/03/2026 19:00",
+    "enlace": "https://www.facebook.com/reel/1938247970889094/",
+    "titulo": "Si mañana amaneces con un cobro desconocido en tu tarjeta de débito, el dinero que desaparece mientras investigan es el ",
+    "duracionPublicadaSeg": 66,
+    "publicacionesEnRendimiento": 1
+  },
+  "rasgos": {
+    "duracionSeg": 66,
+    "fuenteDuracion": "duracion publicada (rendimiento.json)",
+    "beats": 11,
+    "palabras": 201,
+    "wpm": 182.7,
+    "sfx": 48,
+    "sfxPorMin": 43.6,
+    "hookTexto": "Amaneces con tu cuenta bancaria en cero por un cargo desconocido que jamás autorizaste.",
+    "hookPalabras": 14,
+    "hookNumeros": 0,
+    "hookSegundaPersona": 1,
+    "hookPregunta": 0,
+    "arquetipo": null
+  },
+  "prediccion": {
+    "ideaCentral": null,
+    "rubricaEngagement": null
+  },
+  "calidad": {
+    "calificacionGlobal": null,
+    "qaCompleto": null,
+    "qaGuionAudio": null
+  },
+  "fuentes": {
+    "guion": true,
+    "audio_tiempos": false,
+    "proyecto_json": true,
+    "calificaciones": false,
+    "qa_resultados": false,
+    "qa_guion_audio": false
+  },
+  "lecturas": [
+    {
+      "leidoEn": "2026-12-25T12:23:04.898Z",
+      "datosGeneradosEn": "2026-12-24T15:36:27.817Z",
+      "diasAlGenerar": 20.9,
+      "ventana": "dia7",
+      "vistas": 329,
+      "retencionPct": 15.7,
+      "segundosMedios": 10.378,
+      "compartidos": 0,
+      "comentarios": 0,
+      "guardados": 0,
+      "reacciones": 2,
+      "compartidosPor1k": 0,
+      "comentariosPor1k": 0,
+      "guardadosPor1k": 0,
+      "etiquetas": [
+        "sospecha_gancho(ret<21%)"
+      ]
+    },
+    {
+      "leidoEn": "2026-12-25T16:02:54.804Z",
+      "datosGeneradosEn": "2026-12-25T15:58:04.297Z",
+      "diasAlGenerar": 21.9,
+      "ventana": "dia7",
+      "vistas": 330,
+      "retencionPct": 15.7,
+      "segundosMedios": 10.345,
+      "compartidos": 0,
+      "comentarios": 0,
+      "guardados": 0,
+      "reacciones": 2,
+      "compartidosPor1k": 0,
+      "comentariosPor1k": 0,
+      "guardadosPor1k": 0,
+      "etiquetas": [
+        "sospecha_gancho(ret<21%)"
+      ]
+    }
+  ]
+}

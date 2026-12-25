@@ -9,7 +9,7 @@ import { CRUZADOS } from './banco.js';
 
 export const NARANJA = '#ffa94d'; export const AZUL = '#5fdcf5';
 export const XEL = -0.50; export const XELLA = 0.52;
-export const VENT = { el: { ventana: [-0.5, 0.9, 0.9], reflejo: 0.9 }, ella: { ventana: [0.5, 0.9, 0.9], reflejo: 0.9 }, amiga: { ventana: [0.5, 0.9, 0.9], reflejo: 0.9 } };
+export const VENT = { el: { ventana: [-0.5, 0.9, 0.9], reflejo: 0.9 }, ella: { ventana: [0.5, 0.9, 0.9], reflejo: 0.9 }, amiga: { ventana: [0.5, 0.9, 0.9], reflejo: 0.9 }, vecino: { ventana: [0.5, 0.9, 0.9], reflejo: 0.9 } };
 export { CRUZADOS };
 
 /** Separa el gesto en cabeza y cara; `mas` cambia lo que haga falta. */

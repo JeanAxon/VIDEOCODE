@@ -1,0 +1,17 @@
+{
+  "id": "orejas_crecen_edad/muestras/oreja_animada",
+  "titulo": "Muestra: Oreja de cerca, Julián animado",
+  "fps": 30,
+  "ancho": 720,
+  "alto": 1280,
+  "beats": [
+    {
+      "id": "beat_01",
+      "duracion": 3.6333
+    },
+    {
+      "id": "beat_02",
+      "duracion": 4.4667
+    }
+  ]
+}

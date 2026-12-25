@@ -1,6 +1,6 @@
 ---
 name: vc-aprender
-description: Estación 6 (cierre de bucle) de VIDEOCODE: tras publicar, compara lo predicho por la rúbrica del guion con el rendimiento real (retención, compartidos, comentarios, guardados) a Día 2 y Día 7, deja un postmortem por proyecto y convierte el resultado en reglas o arquetipos para el siguiente guion. Úsala cuando el usuario pida analizar cómo rindió un vídeo publicado, revisar comentarios/rendimiento, actualizar aprendizajes o elegir el siguiente tema con datos.
+description: Estación 6 (cierre de bucle) de VIDEOCODE: lee en una sola pasada las capturas de rendimiento que el dueño deja en proyectos/<id>/rendimiento/ de varios videos, reescribe RENDIMIENTO.md y da la orden del siguiente lote (lazo tipo PID). Úsala cuando el usuario diga que puso capturas o datos de rendimiento, pida analizar cómo rindió un vídeo publicado, revisar comentarios, actualizar aprendizajes o elegir el siguiente tema con datos.
 ---
 
 # Estación 6: Aprender — VIDEOCODE (cierre de bucle)
@@ -13,7 +13,26 @@ Las estaciones 1–5 producen y publican; **nadie era dueño de aprender**. Sin 
 - **Día 7**: lectura estable para cerrar el caso y extraer el arquetipo.
 - Antes de aprobar el tema de un proyecto nuevo: consulta qué arquetipos rindieron y cuáles murieron, y con qué patrón.
 
-## Flujo paso a paso
+## La pasada única (lo normal: todos los videos a la vez)
+
+El dueño deja sus capturas en `proyectos/<id>/rendimiento/`, con cualquier nombre. Un solo agente ágil (`Sonnet / Flash`) hace todo:
+
+1. `npm run rendimiento` crea las carpetas que falten, refresca el CSV y lista **solo las capturas nuevas** en `salida/_aprendizaje/lote_capturas.json`. Si no hay ninguna, termina aquí.
+2. Abre **todas las capturas listadas en un único mensaje** y rellena ese JSON de una vez. Solo lo que se ve, como número; lo que no se ve queda en `null`. Nunca copies ingresos: el repositorio es público.
+3. `npm run rendimiento -- --guardar` valida, guarda `proyectos/<id>/rendimiento/datos.json` y reescribe `RENDIMIENTO.md`. Si algo queda pendiente, corrige solo esa entrada.
+
+`RENDIMIENTO.md` es lo único que lee el resto de estaciones. No vuelvas a abrir capturas ya leídas ni escribas un postmortem por video.
+
+## El lazo (`npm run lazo`, límites en `reglas/lazo.json`)
+
+- **P:** la causa principal del último lote cerrado. Se corrige **una sola** causa por lote.
+- **I:** la misma causa en 3 videos o más, y confirmada. Solo entonces es candidata a regla: primero motor, luego validador, al final skill.
+- **D:** últimos 5 videos contra los 5 anteriores. Si caen 5 puntos o más, la orden es frenar y volver a la fórmula.
+- **Lote:** 5 videos (3 de fórmula, 1 con un solo cambio, 1 exploratorio). Se cierra solo cuando los 5 tienen lectura de Día 7. Mientras uno se mide se produce el siguiente, pero no un tercero: la corrección llega un lote después.
+- **Predicción:** cada video nuevo la registra antes del guion con `npm run lazo -- --predecir`; sin ella `pre:vuelo` falla. No se escribe después de medir.
+- La captura que más vale es la de **Retención del público**: el dato «Porcentaje de visualización de 20 segundos» separa gancho (menos de 30 %) de mitad. El segundo de la mayor caída casi no distingue: está entre 4 y 11 hasta en los videos buenos. Sin el dato de 20 s la causa queda como hipótesis («?»).
+
+## Análisis a fondo de un caso (solo si el dueño lo pide o el resultado sorprende)
 
 1. **Datos frescos (0 tokens):**
    ```bash
@@ -21,7 +40,7 @@ Las estaciones 1–5 producen y publican; **nadie era dueño de aprender**. Sin 
    npm run tokens:runs         # gasto real vs estimado (si hay runs importados)
    npm run congelar:rasgos -- --todos   # congela los rasgos del guion y añade la lectura de hoy a proyectos/<id>/rasgos.json (historial Día 2 → Día 7)
    ```
-   Entrada manual: CSV de rendimiento de Facebook en `Reportes de rendimiento/` (export del canal). `npm run aprendizajes` empareja publicación ↔ proyecto y escribe `salida/<id>/rendimiento.json`. Si un vídeo no empareja, dilo: no inventes el mapeo.
+   Entrada opcional: CSV de rendimiento de Facebook en `Reportes de rendimiento/` (export del canal). `npm run aprendizajes` empareja publicación ↔ proyecto y escribe `salida/<id>/rendimiento.json`. Si un vídeo no empareja, dilo: no inventes el mapeo. Las correcciones van en `reglas/publicaciones_proyecto.json` o las enlaza el dueño en la interfaz.
    **Fallos de dirección (0 tokens):** `npm run aprender:direccion` cuenta los fallos de los jueces por código y proyecto (`reglas/aprendizajes_direccion.json`, autogenerado). Solo un código repetido en 3 o más proyectos puede volverse regla, y va primero al motor, luego al validador y, como último recurso, a una línea de skill (máximo 8 por skill, en la sección «Errores frecuentes (aprendidos)»): `npm run aprender:direccion -- --promover=<codigo> --donde=motor|validador|skill ...`. Las reglas se retiran solas si su código no reaparece en 5 proyectos. Nunca crees skills ni toques los jueces o sus umbrales.
 2. **Predicción vs realidad.** Recupera lo que el guion prometió registrar en `proyecto.json` (`rubricaEngagement.disparadorComentarios`, `razonCompartir`, `ideaCentral`) y contrasta con lo real usando la tabla comparada 0 tokens:
 
@@ -39,7 +58,7 @@ Las estaciones 1–5 producen y publican; **nadie era dueño de aprender**. Sin 
    - `cadencia` — canibalización: otro Reel el mismo día (límite operativo: 1/día).
    Anota también el `arquetipo` del proyecto (`proyecto.json`) en el postmortem: el panel de aprendizaje agrupa el rendimiento por ese id.
 3. **Comentarios como tema siguiente.** Lee los comentarios reales buscando: casos del espectador («a mí me pasó…»), brechas de país, objeciones («eso no aplica en…») y preguntas sin responder. Cada bloque repetido ≥ 3 veces es un candidato de tema para `npm run ideas` / Estación 1; anótalo textual, sin resumir en adjetivos.
-4. **Entrega escrita (obligatoria, en dos sitios):**
+4. **Entrega escrita del caso:**
    - `proyectos/<id>/postmortem.md` — predicción vs realidad, categoría del fallo, 1 arquetipo a repetir y 1 a evitar, con cifras. (Documento de proyecto: vive dentro de `proyectos/<id>/`.) Plantilla y umbrales heurísticos: `references/plantilla_postmortem.md`.
    - Si el aprendizaje es generalizable y con **n ≥ 3 vídeos** que lo sostienen: una línea en la sección manual de `APRENDIZAJES.md` (`<!-- manual:inicio -->` no se sobrescribe) con el coste evitado. Con n = 1, queda solo en el postmortem: un vídeo no cambia una regla.
 5. **Realimentación explícita:** en el postmortem deja «para el siguiente guion: …» en imperativo (qué gancho usar, qué disparador plantar y en qué beat, qué jerga evitar). La Estación 1 lo lee en su Paso 0.
@@ -54,6 +73,7 @@ Las estaciones 1–5 producen y publican; **nadie era dueño de aprender**. Sin 
 
 ## Salida lista
 
-- `proyectos/<id>/postmortem.md` con cifras Día 2/Día 7 y categoría de fallo.
+- `RENDIMIENTO.md` al día y ninguna captura pendiente.
+- Solo en un análisis a fondo: `proyectos/<id>/postmortem.md` con cifras Día 2/Día 7 y categoría de fallo.
 - `APRENDIZAJES.md` regenerado (`npm run aprendizajes`) y, si aplica, regla manual nueva con n y coste evitado.
 - Lista de temas-semilla desde comentarios para `vc-guion`.

@@ -4,7 +4,8 @@
     {
       "id": "el",
       "acepta": [
-        "hombre"
+        "hombre",
+        "joven"
       ],
       "beat": "beat_01",
       "seg": 1.7
@@ -35,7 +36,7 @@
         "llave"
       ],
       "beat": "beat_11",
-      "seg": 2.5
+      "seg": 2.1
     },
     {
       "id": "botella",
@@ -53,7 +54,7 @@
         "movil"
       ],
       "beat": "beat_12",
-      "seg": 0.5
+      "seg": 2.3
     },
     {
       "id": "carro",
@@ -72,7 +73,7 @@
         "llave"
       ],
       "beat": "beat_10",
-      "seg": 0.5
+      "seg": 4.2
     },
     {
       "id": "tapas",
@@ -91,10 +92,12 @@
         "carro",
         "auto",
         "coche",
-        "cabina"
+        "cabina",
+        "parabrisas",
+        "copiloto"
       ],
       "beat": "beat_11",
-      "seg": 0.5
+      "seg": 3.85
     },
     {
       "id": "volante",
@@ -107,7 +110,7 @@
         "conduce"
       ],
       "beat": "beat_11",
-      "seg": 1.5
+      "seg": 3.6
     },
     {
       "id": "guantera",
@@ -115,12 +118,13 @@
         "guantera"
       ],
       "beat": "beat_15",
-      "seg": 0.5
+      "seg": 1.35
     },
     {
       "id": "triunfo_el",
       "acepta": [
-        "hombre"
+        "hombre",
+        "joven"
       ],
       "beat": "beat_07",
       "seg": 1.15
@@ -131,7 +135,7 @@
         "mujer"
       ],
       "beat": "beat_13",
-      "seg": 0.5
+      "seg": 4.4
     }
   ]
 }

@@ -1,0 +1,119 @@
+{
+  "version": "reparto/1",
+  "agentes": {
+    "afe5ad08446dde61c": {
+      "estaciones": [
+        "guion",
+        "direccion",
+        "escenas"
+      ]
+    },
+    "a102a87909b81bfc1": {
+      "estaciones": [
+        "audio",
+        "publicacion"
+      ]
+    },
+    "ae2799214f9a91145": {
+      "estaciones": [
+        "guion",
+        "direccion",
+        "escenas"
+      ]
+    }
+  },
+  "archivos": {
+    "investigacion.md": {
+      "autor": "afe5ad08446dde61c",
+      "limpio": true,
+      "fecha": "2026-12-25T18:07:11.433Z",
+      "huella": "fedf2692428b8c9954d760dc"
+    },
+    "borrador_guion.md": {
+      "autor": "afe5ad08446dde61c",
+      "limpio": true,
+      "fecha": "2026-12-25T18:07:11.435Z",
+      "huella": "7cc23eeae366723253f03ef7"
+    },
+    "storyboard.md": {
+      "autor": "afe5ad08446dde61c",
+      "limpio": true,
+      "fecha": "2026-12-25T18:07:11.446Z",
+      "huella": "43ca3147b493e76b7264be4f"
+    },
+    "guion.json": {
+      "autor": "a102a87909b81bfc1",
+      "limpio": true,
+      "fecha": "2026-12-25T18:13:42.259Z",
+      "huella": "1900cbbe4a857e75c6d26015"
+    },
+    "escenas.json": {
+      "autor": "ae2799214f9a91145",
+      "limpio": true,
+      "fecha": "2026-12-25T18:17:04.265Z",
+      "huella": "52d2fc1b41f5da8f7aea77fb"
+    }
+  },
+  "acciones": {
+    "audio": {
+      "autor": "a102a87909b81bfc1",
+      "limpio": true,
+      "fecha": "2026-12-25T18:09:20.635Z"
+    }
+  },
+  "permisos": [],
+  "pasos": {
+    "guion": {
+      "quien": "auto",
+      "via": "pregunta",
+      "fecha": "2026-12-25T17:59:36.932Z"
+    },
+    "imagenes": {
+      "quien": "auto",
+      "via": "pregunta",
+      "fecha": "2026-12-25T17:59:36.940Z"
+    },
+    "voz": {
+      "quien": "auto",
+      "via": "pregunta",
+      "fecha": "2026-12-25T17:59:36.942Z"
+    },
+    "revision": {
+      "quien": "manual",
+      "via": "pregunta",
+      "fecha": "2026-12-25T17:59:36.955Z"
+    }
+  },
+  "modo": {
+    "modo": "rapido",
+    "via": "pregunta",
+    "fecha": "2026-12-25T18:03:38.046Z"
+  },
+  "estilo": {
+    "propuesta": "laboratorio_con_personajes",
+    "nombre": "Personajes 2D",
+    "estilo": "laboratorio_2d",
+    "combinacion": "laboratorio_con_personajes",
+    "via": "pregunta",
+    "fecha": "2026-12-25T18:03:38.047Z"
+  },
+  "aprobado": {
+    "guion": {
+      "huella": "cfbf16f471cb3c10170bf8ce",
+      "fecha": "2026-12-25T18:09:00.217Z"
+    },
+    "voz": {
+      "huella": "d7ef088c2d91e8363e7f5bd4",
+      "fecha": "2026-12-25T18:11:12.735Z"
+    },
+    "fotogramas": {
+      "huella": "0640d3fb900f15420a1b6dc40405a48f21bff472fb10432ca98340c832b4640e",
+      "fecha": "2026-12-25T18:19:57.969Z"
+    },
+    "revision": {
+      "huella": "0640d3fb900f15420a1b6dc40405a48f21bff472fb10432ca98340c832b4640e",
+      "via": "chat",
+      "fecha": "2026-12-25T18:30:52.524Z"
+    }
+  }
+}

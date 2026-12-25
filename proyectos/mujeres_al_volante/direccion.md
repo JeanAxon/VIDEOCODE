@@ -320,4 +320,12 @@ Cada tanda enseña fotogramas al dueño antes de moverse.
 
 ## Crítica visual
 
-Pendiente: se llena en la estación de escenas, mirando los fotogramas a tamaño completo y antes de enseñarlos. Mínimo 3 observaciones con su corrección.
+Revisión hecha sobre capturas fijas, comparando antes y después; el movimiento no se revisó aquí.
+
+| Fotograma | Qué está flojo | Qué cambié |
+|---|---|---|
+| beat 3, ~2,4 s (él sentado, carro detrás) | el faro es una placa blanca lisa y no se lee como faro | cubierta transparente con dos focos redondos encendidos |
+| beat 7, ~1,2 s (él se señala el ojo) | la anilla se ve de canto, pegada a los nudillos, y las llaves parecen sin sujetar | el índice pasa por dentro de la anilla y las llaves cuelgan de ella |
+| beat 13, 4,2 s (susto de ella), cinturón | la banda acaba en un corte recto sobre la falda | cruza el pecho, sigue por la cadera y termina en su broche |
+| beat 13, 4,2 s, llaves del contacto | la anilla y la llave se ven de canto, como una raya amarilla | anilla y llave de frente y más grandes: se reconoce la llave |
+| beat 15, 5,9 s («otra persona sobria») | una barra clara del fondo asoma entre «otra» y «persona» y ensucia el subtítulo | la barra ya no asoma; el fondo tras el texto queda oscuro |

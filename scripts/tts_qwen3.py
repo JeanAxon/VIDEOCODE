@@ -38,6 +38,20 @@ logging.basicConfig(
 logger = logging.getLogger("tts_qwen3")
 
 MODELO_POR_DEFECTO = os.environ.get("VIDEOCODE_TTS_MODEL", "Qwen/Qwen3-TTS-12Hz-0.6B-Base")
+UMBRAL_VRAM_BAJA_BYTES = 6 * (1024 ** 3)
+INTERVALO_LIMPIEZA_VRAM = 20
+
+
+def _leer_max_lote_tts() -> int:
+    """Lee el tamaño máximo de micro-lote desde `VIDEOCODE_TTS_BATCH` (por defecto 4)."""
+    valor = (os.environ.get("VIDEOCODE_TTS_BATCH", "4") or "4").strip()
+    try:
+        return max(1, int(valor))
+    except ValueError:
+        return 4
+
+
+MAX_LOTE_TTS = _leer_max_lote_tts()
 IDIOMAS = {
     "es": "Spanish",
     "esp": "Spanish",
@@ -286,48 +300,27 @@ def filtrar_kwargs_generacion(modelo, lote: dict, tarea: dict) -> dict:
     return aceptados
 
 
-def generar_tarea(modelo, prompt, tarea: dict, idioma_defecto: str, lote: dict, torch) -> None:
-    """Sintetiza una tarea individual y guarda el WAV en PCM_16."""
+def guardar_wav_tarea(
+    audio_crudo,
+    frecuencia: int,
+    identificador: str,
+    salida: str,
+    hash_beat,
+    cfg_recorte: dict | None,
+    duracion_inferencia_seg: float,
+) -> None:
+    """Aplica recorte opcional de silencio, escribe WAV PCM_16 atómicamente y emite `beat_ok`."""
     import numpy as np
     import soundfile as sf
 
-    identificador = tarea.get("id", "")
-    texto = (tarea.get("texto") or "").strip()
-    salida = os.path.abspath(tarea.get("salidaWav", ""))
-    idioma = traducir_idioma(tarea.get("idioma") or idioma_defecto)
-    hash_beat = tarea.get("hash")
-
-    if not texto:
-        logger.info("Beat %s sin texto; no se sintetiza voz.", identificador)
-        return
-
-    if not salida:
-        raise ValueError(f"Beat {identificador}: falta salidaWav.")
+    wav = np.asarray(audio_crudo, dtype=np.float32).reshape(-1)
+    if wav.size == 0:
+        raise RuntimeError(f"Beat {identificador}: Qwen3-TTS devolvió audio vacío.")
 
     carpeta = os.path.dirname(salida)
     if carpeta:
         os.makedirs(carpeta, exist_ok=True)
 
-    semilla = resolver_semilla(lote, tarea)
-    if semilla is not None:
-        torch.manual_seed(semilla)
-        if torch.cuda.is_available():
-            torch.cuda.manual_seed_all(semilla)
-
-    kwargs_extra = filtrar_kwargs_generacion(modelo, lote, tarea)
-
-    inicio = time.perf_counter()
-    wavs, frecuencia = modelo.generate_voice_clone(
-        text=texto,
-        language=idioma,
-        voice_clone_prompt=prompt,
-        **kwargs_extra,
-    )
-    wav = np.asarray(wavs[0], dtype=np.float32).reshape(-1)
-    if wav.size == 0:
-        raise RuntimeError(f"Beat {identificador}: Qwen3-TTS devolvió audio vacío.")
-
-    cfg_recorte = resolver_config_recorte(lote, tarea)
     if cfg_recorte is not None:
         wav, rec_ini_ms, rec_fin_ms = recortar_silencio_extremos(wav, int(frecuencia), **cfg_recorte)
         logger.info(
@@ -347,7 +340,7 @@ def generar_tarea(modelo, prompt, tarea: dict, idioma_defecto: str, lote: dict, 
         "Beat %s generado: %.3f s en %.2f s (%s)",
         identificador,
         duracion,
-        time.perf_counter() - inicio,
+        duracion_inferencia_seg,
         os.path.basename(salida),
     )
     responder(
@@ -359,6 +352,289 @@ def generar_tarea(modelo, prompt, tarea: dict, idioma_defecto: str, lote: dict, 
             "hash": hash_beat,
         }
     )
+
+
+def generar_tarea(modelo, prompt, tarea: dict, idioma_defecto: str, lote: dict, torch) -> bool:
+    """Sintetiza una tarea individual y guarda el WAV en PCM_16. Devuelve True si generó voz."""
+    identificador = tarea.get("id", "")
+    texto = (tarea.get("texto") or "").strip()
+    salida_cruda = (tarea.get("salidaWav") or "").strip()
+    salida = os.path.abspath(salida_cruda) if salida_cruda else ""
+    idioma = traducir_idioma(tarea.get("idioma") or idioma_defecto)
+    hash_beat = tarea.get("hash")
+
+    if not texto:
+        logger.info("Beat %s sin texto; no se sintetiza voz.", identificador)
+        return False
+
+    if not salida:
+        raise ValueError(f"Beat {identificador}: falta salidaWav.")
+
+    semilla = resolver_semilla(lote, tarea)
+    if semilla is not None:
+        torch.manual_seed(semilla)
+        if torch.cuda.is_available():
+            torch.cuda.manual_seed_all(semilla)
+
+    kwargs_extra = filtrar_kwargs_generacion(modelo, lote, tarea)
+    cfg_recorte = resolver_config_recorte(lote, tarea)
+
+    inicio = time.perf_counter()
+    wavs, frecuencia = modelo.generate_voice_clone(
+        text=texto,
+        language=idioma,
+        voice_clone_prompt=prompt,
+        **kwargs_extra,
+    )
+    guardar_wav_tarea(
+        audio_crudo=wavs[0],
+        frecuencia=int(frecuencia),
+        identificador=identificador,
+        salida=salida,
+        hash_beat=hash_beat,
+        cfg_recorte=cfg_recorte,
+        duracion_inferencia_seg=time.perf_counter() - inicio,
+    )
+    return True
+
+
+def preparar_descriptor_tarea(
+    modelo,
+    tarea: dict,
+    idioma_defecto: str,
+    ref_global_wav: str,
+    ref_global_txt: str,
+    lote: dict,
+) -> dict:
+    """Normaliza parámetros de una tarea para decidir si puede agruparse en micro-lote."""
+    texto = (tarea.get("texto") or "").strip()
+    salida_cruda = (tarea.get("salidaWav") or "").strip()
+    salida = os.path.abspath(salida_cruda) if salida_cruda else ""
+    ref_wav_bruto = (tarea.get("referenciaWav") or "").strip() or ref_global_wav
+    ref_wav = os.path.abspath(ref_wav_bruto) if ref_wav_bruto else ""
+    ref_txt_bruto = (
+        tarea.get("textoReferencia")
+        if tarea.get("textoReferencia") is not None
+        else ref_global_txt
+    )
+    ref_txt = (ref_txt_bruto or "").strip()
+    idioma = traducir_idioma(tarea.get("idioma") or idioma_defecto)
+    kwargs_extra = filtrar_kwargs_generacion(modelo, lote, tarea)
+    cfg_recorte = resolver_config_recorte(lote, tarea)
+    semilla = resolver_semilla(lote, tarea)
+
+    agrupable = bool(texto and salida and ref_wav and semilla is None)
+    clave_lote = (
+        ref_wav,
+        ref_txt,
+        idioma,
+        tuple(sorted(kwargs_extra.items())),
+        tuple(sorted(cfg_recorte.items())) if cfg_recorte is not None else None,
+    )
+    return {
+        "tarea": tarea,
+        "id": tarea.get("id", ""),
+        "texto": texto,
+        "salida": salida,
+        "hash": tarea.get("hash"),
+        "ref_wav": ref_wav,
+        "ref_txt": ref_txt,
+        "idioma": idioma,
+        "kwargs_extra": kwargs_extra,
+        "cfg_recorte": cfg_recorte,
+        "semilla": semilla,
+        "agrupable": agrupable,
+        "clave_lote": clave_lote,
+    }
+
+
+def _preferir_idioma_escalar_en_lote(modelo) -> bool:
+    """Inspecciona la firma de `generate_voice_clone` para saber si `language` solo declara `str`."""
+    try:
+        firma = inspect.signature(modelo.generate_voice_clone)
+        parametro = firma.parameters.get("language")
+        if parametro is None or parametro.annotation is inspect.Parameter.empty:
+            return False
+        anotacion = str(parametro.annotation).lower()
+        if (
+            "str" in anotacion
+            and "list" not in anotacion
+            and "sequence" not in anotacion
+            and "iterable" not in anotacion
+        ):
+            return True
+    except (TypeError, ValueError):
+        pass
+    return False
+
+
+def intentar_micro_lote(modelo, obtener_prompt_cacheado, grupo: list[dict]) -> tuple[int, bool]:
+    """Intenta sintetizar un micro-lote (`len(grupo) > 1`).
+
+    Devuelve `(tareas_guardadas, exito_completo)`. Si `generate_voice_clone` no soporta
+    listas o lanza cualquier excepción, permite caer sin pérdida al bucle individual 1x1.
+    """
+    import numpy as np
+
+    cantidad = len(grupo)
+    primero = grupo[0]
+    textos = [elemento["texto"] for elemento in grupo]
+    idioma = primero["idioma"]
+    kwargs_extra = primero["kwargs_extra"]
+    cfg_recorte = primero["cfg_recorte"]
+
+    idioma_escalar = _preferir_idioma_escalar_en_lote(modelo)
+    idioma_primario = idioma if idioma_escalar else [idioma] * cantidad
+    idioma_alterno = [idioma] * cantidad if idioma_escalar else idioma
+
+    inicio = time.perf_counter()
+    try:
+        prompt = obtener_prompt_cacheado(primero["ref_wav"], primero["ref_txt"])
+        try:
+            wavs, frecuencia = modelo.generate_voice_clone(
+                text=textos,
+                language=idioma_primario,
+                voice_clone_prompt=prompt,
+                **kwargs_extra,
+            )
+        except (TypeError, ValueError):
+            prompt_alt = prompt * cantidad if isinstance(prompt, list) and len(prompt) == 1 else prompt
+            wavs, frecuencia = modelo.generate_voice_clone(
+                text=textos,
+                language=idioma_alterno,
+                voice_clone_prompt=prompt_alt,
+                **kwargs_extra,
+            )
+
+        if wavs is None:
+            raise RuntimeError("generate_voice_clone devolvió None en modo micro-lote.")
+        if isinstance(wavs, np.ndarray) and wavs.ndim == 1 and wavs.dtype != object:
+            raise RuntimeError("generate_voice_clone devolvió un único vector 1D en lugar de una lista.")
+        if len(wavs) != cantidad:
+            raise RuntimeError(
+                f"Longitud de salida del micro-lote ({len(wavs)}) distinta al grupo ({cantidad})."
+            )
+
+        audios_validados = []
+        for elemento, wav_bruto in zip(grupo, wavs):
+            muestras = np.asarray(wav_bruto, dtype=np.float32).reshape(-1)
+            if muestras.size == 0:
+                raise RuntimeError(f"Beat {elemento['id']}: audio vacío en micro-lote.")
+            audios_validados.append(muestras)
+    except Exception as error:
+        identificadores_grupo = ", ".join(str(elemento["id"]) for elemento in grupo)
+        logger.warning(
+            "Micro-lote TTS no soportado o falló para [%s] (%s); cayendo a síntesis individual 1x1.",
+            identificadores_grupo,
+            error,
+        )
+        return 0, False
+
+    tiempo_por_item = (time.perf_counter() - inicio) / float(cantidad)
+    guardados = 0
+    try:
+        for elemento, muestras in zip(grupo, audios_validados):
+            guardar_wav_tarea(
+                audio_crudo=muestras,
+                frecuencia=int(frecuencia),
+                identificador=elemento["id"],
+                salida=elemento["salida"],
+                hash_beat=elemento["hash"],
+                cfg_recorte=cfg_recorte,
+                duracion_inferencia_seg=tiempo_por_item,
+            )
+            guardados += 1
+    except Exception as error_escritura:
+        logger.warning(
+            "Fallo al escribir elemento %d/%d del micro-lote (%s); reintentando restantes en 1x1.",
+            guardados + 1,
+            cantidad,
+            error_escritura,
+        )
+        return guardados, False
+
+    logger.info(
+        "Micro-lote de %d tareas sintetizado en %.2f s.",
+        cantidad,
+        time.perf_counter() - inicio,
+    )
+    return guardados, True
+
+
+def detectar_vram_baja(torch) -> bool:
+    """Devuelve True si la GPU activa tiene menos de 6 GiB de VRAM total."""
+    if not torch.cuda.is_available():
+        return False
+    try:
+        return bool(torch.cuda.get_device_properties(0).total_memory < UMBRAL_VRAM_BAJA_BYTES)
+    except Exception:
+        return False
+
+
+def registrar_avance_vram(
+    torch,
+    tareas_previas: int,
+    nuevas_generadas: int,
+    vram_baja: bool,
+) -> int:
+    """Limpia caché CUDA en flujo normal solo si la GPU tiene < 6 GiB de VRAM o cada 20 tareas."""
+    if nuevas_generadas <= 0:
+        return tareas_previas
+    total_actual = tareas_previas + nuevas_generadas
+    cruzo_intervalo = (tareas_previas // INTERVALO_LIMPIEZA_VRAM) < (
+        total_actual // INTERVALO_LIMPIEZA_VRAM
+    )
+    if torch.cuda.is_available() and (vram_baja or cruzo_intervalo):
+        torch.cuda.empty_cache()
+    return total_actual
+
+
+def ejecutar_tarea_con_reintento(
+    modelo,
+    obtener_prompt_cacheado,
+    descriptor: dict,
+    idioma_defecto: str,
+    lote: dict,
+    torch,
+) -> tuple[bool, bool]:
+    """Ejecuta una tarea individual con 1 reintento tras limpiar caché CUDA.
+
+    Devuelve `(sin_error, sintetizo_audio)`.
+    """
+    tarea = descriptor["tarea"]
+    identificador = descriptor["id"]
+    ref_wav = tarea.get("referenciaWav") or ""
+    ref_wav = ref_wav.strip() or descriptor["ref_wav"]
+    ref_txt = descriptor["ref_txt"]
+
+    for intento in (1, 2):
+        try:
+            prompt_tarea = obtener_prompt_cacheado(ref_wav, ref_txt)
+            sintetizo = generar_tarea(modelo, prompt_tarea, tarea, idioma_defecto, lote, torch)
+            return True, sintetizo
+        except Exception as error:
+            if intento == 1:
+                # Reintento único por beat tras liberar VRAM (evita fallos transitorios CUDA/OOM).
+                logger.warning(
+                    "Fallo transitorio en beat %s (intento 1/2): %s. Reintentando.",
+                    identificador,
+                    error,
+                )
+                if torch.cuda.is_available():
+                    torch.cuda.empty_cache()
+                continue
+            logger.exception("Fallo al generar el beat %s", identificador)
+            responder(
+                {
+                    "tipo": "beat_error",
+                    "id": identificador,
+                    "mensaje": str(error),
+                }
+            )
+            if identificador:
+                logger.warning("Beat %s no quedó generado tras reintentos.", identificador)
+            return False, False
+    return False, False
 
 
 def main() -> int:
@@ -399,49 +675,74 @@ def main() -> int:
         ref_global_wav = (lote.get("referenciaWav") or "").strip()
         ref_global_txt = (lote.get("textoReferencia") or "").strip()
         idioma = traducir_idioma(lote.get("idioma"))
-        logger.info("Generando %d tareas incrementales con idioma=%s", len(tareas), idioma)
+        vram_baja = detectar_vram_baja(torch)
+        soporta_lote = MAX_LOTE_TTS > 1
+        tareas_generadas = 0
+        logger.info(
+            "Generando %d tareas incrementales con idioma=%s (max_lote=%d, vram_baja=%s)",
+            len(tareas),
+            idioma,
+            MAX_LOTE_TTS,
+            vram_baja,
+        )
         responder({"tipo": "inicio", "total": len(tareas), "modelo": identificador_modelo})
 
-        for tarea in tareas:
-            identificador = tarea.get("id", "")
-            ref_wav = (tarea.get("referenciaWav") or "").strip() or ref_global_wav
-            ref_txt = (
-                tarea.get("textoReferencia")
-                if tarea.get("textoReferencia") is not None
-                else ref_global_txt
-            )
-            generado = False
-            for intento in (1, 2):
-                try:
-                    prompt_tarea = obtener_prompt_cacheado(ref_wav, ref_txt)
-                    generar_tarea(modelo, prompt_tarea, tarea, idioma, lote, torch)
-                    generado = True
-                    break
-                except Exception as error:
-                    if intento == 1:
-                        # Reintento único por beat tras liberar VRAM (evita fallos transitorios CUDA/OOM).
-                        logger.warning(
-                            "Fallo transitorio en beat %s (intento 1/2): %s. Reintentando.",
-                            identificador,
-                            error,
-                        )
-                        if torch.cuda.is_available():
-                            torch.cuda.empty_cache()
-                        continue
-                    errores += 1
-                    logger.exception("Fallo al generar el beat %s", identificador)
-                    responder(
-                        {
-                            "tipo": "beat_error",
-                            "id": identificador,
-                            "mensaje": str(error),
-                        }
+        descriptores = [
+            preparar_descriptor_tarea(modelo, tarea, idioma, ref_global_wav, ref_global_txt, lote)
+            for tarea in tareas
+        ]
+        indice = 0
+        total_tareas = len(descriptores)
+        while indice < total_tareas:
+            actual = descriptores[indice]
+            if soporta_lote and MAX_LOTE_TTS > 1 and actual["agrupable"]:
+                grupo = [actual]
+                siguiente = indice + 1
+                while siguiente < total_tareas and len(grupo) < MAX_LOTE_TTS:
+                    candidato = descriptores[siguiente]
+                    if candidato["agrupable"] and candidato["clave_lote"] == actual["clave_lote"]:
+                        grupo.append(candidato)
+                        siguiente += 1
+                    else:
+                        break
+
+                if len(grupo) > 1:
+                    indice = siguiente
+                    guardadas_lote, ok_lote = intentar_micro_lote(
+                        modelo=modelo,
+                        obtener_prompt_cacheado=obtener_prompt_cacheado,
+                        grupo=grupo,
                     )
-            # Liberar VRAM entre beats reduce fragmentación en GPUs con poca memoria (p. ej. 4 GB).
-            if torch.cuda.is_available():
-                torch.cuda.empty_cache()
-            if not generado and identificador:
-                logger.warning("Beat %s no quedó generado tras reintentos.", identificador)
+                    if guardadas_lote > 0:
+                        tareas_generadas = registrar_avance_vram(
+                            torch, tareas_generadas, guardadas_lote, vram_baja
+                        )
+                    if ok_lote:
+                        continue
+
+                    soporta_lote = False
+                    if torch.cuda.is_available():
+                        torch.cuda.empty_cache()
+                    for pendiente in grupo[guardadas_lote:]:
+                        sin_error, sintetizo = ejecutar_tarea_con_reintento(
+                            modelo, obtener_prompt_cacheado, pendiente, idioma, lote, torch
+                        )
+                        if not sin_error:
+                            errores += 1
+                        elif sintetizo:
+                            tareas_generadas = registrar_avance_vram(
+                                torch, tareas_generadas, 1, vram_baja
+                            )
+                    continue
+
+            indice += 1
+            sin_error, sintetizo = ejecutar_tarea_con_reintento(
+                modelo, obtener_prompt_cacheado, actual, idioma, lote, torch
+            )
+            if not sin_error:
+                errores += 1
+            elif sintetizo:
+                tareas_generadas = registrar_avance_vram(torch, tareas_generadas, 1, vram_baja)
     finally:
         if torch.cuda.is_available():
             torch.cuda.empty_cache()

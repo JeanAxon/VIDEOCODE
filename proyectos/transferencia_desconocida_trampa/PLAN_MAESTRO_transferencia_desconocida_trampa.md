@@ -4,26 +4,25 @@
 > **Perfil QA:** `stupy_doo` (vigente, 16 beats · 351 palabras · ~121.8 s).
 
 <!-- AUTO:ESTADO_PLAN:INICIO -->
-## Estado vivo automático *(0 tokens · actualizado: 20/12/2026, 15:28:37)*
-> **No edites este bloque a mano.** Refresca con `node scripts/estado_plan.mjs --proyecto=transferencia_desconocida_trampa` · Marca tandas revisadas con visión con `--visto=1-6`, `--visto=7-12`, `--visto=13-16`, `--visto=mp4`.
+## Estado vivo automático *(0 tokens · actualizado: 25/12/2026, 12:19:41)*
+> **No edites este bloque a mano.** Refresca con `node scripts/estado_plan.mjs --proyecto=transferencia_desconocida_trampa` · Marca tandas revisadas con visión con `--visto=1-6`, `--visto=7-11`, `--visto=mp4`.
 
-**Progreso:** **7/8 pasos listos** · **Gasto:** 215,930 tokens (estimados) · 60% menos vs. `cuenta_congelada` (545,827)
+**Progreso:** **5/7 pasos listos** · **Gasto:** sin medición aún (`npm run tokens:runs` al cerrar cada fase)
 
-### ▶ SIGUIENTE PASO: `C2.5` — QA completo + mezcla pro (`−14 LUFS`) + render MP4
+### ▶ SIGUIENTE PASO: `C2.2` — Tanda visual beats 7..11 + visión
 ```bash
-npm run qa -- --proyecto=transferencia_desconocida_trampa && npm run mezcla:pro -- --proyecto=transferencia_desconocida_trampa --publicar && npm run render:rapido -- --proyecto=transferencia_desconocida_trampa && npm run tokens:runs
+npm run ver:beats -- --proyecto=transferencia_desconocida_trampa --beats=7..11 && node scripts/estado_plan.mjs --proyecto=transferencia_desconocida_trampa --visto=7-11
 ```
 
 | Hecho | ID | Paso | Evidencia real en disco |
 |---|---|---|---|
-| [x] | C1.1 | Guion y manifiesto (`proyecto.json` + `guion.json`) | 16 beats · música: fondo_adictivo_v1 |
+| [x] | C1.1 | Guion y manifiesto (`proyecto.json` + `guion.json`) | 11 beats · música: fondo_adictivo_v1 |
 | [x] | C1.2 | Voz TTS + alineación (`audio` + `anclas:palabras`) | audio OK · anclas OK |
-| [x] | C1.3 | Compuerta 1 QA (`--solo-guion-audio`) | puertas 22/22 · Stupy Doo 100/100 (VERDE) |
-| [x] | C2.0 | Base visual + esqueletos (`--modo=papel2d`) + utilería | modo:papel2d · index:OK · proyecto.js:OK · utilería:1 · beats:16/16 |
+| [x] | C1.3 | Compuerta 1 QA (`--solo-guion-audio`) | puertas 20/20 · Stupy Doo 100/100 (VERDE) |
+| [x] | C2.0 | Base visual + esqueletos (`--modo=papel2d`) + utilería | modo:papel2d · index:OK · proyecto.js:OK · utilería:1 · beats:11/11 |
 | [x] | C2.1 | Tanda visual beats 1..6 + visión | revisado con visión (hash e736acec48df) |
-| [x] | C2.2 | Tanda visual beats 7..12 + visión | revisado con visión (hash 3cdea81f8ce0) |
-| [x] | C2.3 | Tanda visual beats 13..16 + visión | revisado con visión (hash 102691efe81d) |
-| [ ] | C2.5 | QA completo + mezcla pro (`−14 LUFS`) + render MP4 | qa:puertas 38/38 (80/100) · mezcla_pro:OK · mp4:generado, falta --visto=mp4 |
+| [ ] | C2.2 | Tanda visual beats 7..11 + visión | beats listos · falta revisar ver_beats.png con visión |
+| [ ] | C2.5 | QA completo + mezcla pro (`−14 LUFS`) + render MP4 | qa:no · mezcla_pro:no · mp4:no |
 <!-- AUTO:ESTADO_PLAN:FIN -->
 
 ## 1. Arquitectura visual (16 metáforas físicas en plano secuencia)

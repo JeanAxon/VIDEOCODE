@@ -1,0 +1,38 @@
+{
+  "version": "rendimiento_capturas/1",
+  "proyecto": "cuantas_veces_lavarse_dientes",
+  "publicado": "2026-12-21",
+  "duracionSeg": 114,
+  "capturasLeidas": [
+    {
+      "archivo": "captura_2026-12-25_6f8c7ba9c22a40f2.png",
+      "huella": "6f8c7ba9c22a40f2"
+    },
+    {
+      "archivo": "captura_2026-12-25_75edc759890566c4.png",
+      "huella": "75edc759890566c4"
+    },
+    {
+      "archivo": "captura_2026-12-25_89d2ca321025c86a.png",
+      "huella": "89d2ca321025c86a"
+    },
+    {
+      "archivo": "captura_2026-12-25_96ee36baac487e7c.png",
+      "huella": "96ee36baac487e7c"
+    }
+  ],
+  "lecturas": [
+    {
+      "fecha": "2026-12-25",
+      "vistas": 12209,
+      "compartidos": 5,
+      "comentarios": 2,
+      "reacciones": 129,
+      "retencionPct": 15,
+      "ret3sPct": 53.1,
+      "ret20sPct": 17.4,
+      "segundosMedios": 17,
+      "mayorCaidaSeg": 6
+    }
+  ]
+}

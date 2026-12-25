@@ -1,0 +1,500 @@
+{
+  "perfil": "stupy_doo",
+  "estilo": "laboratorio2d",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "TE LO DESCONTÓ",
+      "texto": "El cajero te descontó el dinero pero nunca te dio los billetes. Si te vas en ese momento otro puede llevárselos.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.05,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "pluma_firma",
+          "enSeg": 1.84,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "latido_grave",
+          "enSeg": 5.12,
+          "volumenDb": -9,
+          "clase": "impacto",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "LA MÁQUINA CONTÓ",
+      "texto": "Escuchaste cómo la máquina contaba tus billetes uno por uno. La ranura no soltó nada y aun así tu saldo ya bajó.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_aire_02",
+          "enSeg": 0.05,
+          "volumenDb": -12,
+          "clase": "movimiento",
+          "sinRotar": true
+        },
+        {
+          "nombre": "odometro_rodar",
+          "enSeg": 1.56,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "barrido_papel",
+          "enSeg": 2.62,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "EL ERROR",
+      "texto": "Casi todos piensan que el cajero se dañó y se marchan enojados. Esa reacción es justo la que espera un ladrón.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "whoosh_entrada",
+          "enSeg": 0.05,
+          "volumenDb": -12,
+          "clase": "movimiento",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/golpe_seco_01",
+          "enSeg": 1.26,
+          "volumenDb": -9,
+          "clase": "impacto",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_cc0/whoosh_corto_01",
+          "enSeg": 2.74,
+          "volumenDb": -12,
+          "clase": "movimiento",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "LA TAPA",
+      "texto": "A veces alguien tapó la ranura con una pieza de plástico. Tus billetes sí salieron pero chocaron contra esa tapa.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_rapido_01",
+          "enSeg": 0.05,
+          "volumenDb": -12,
+          "clase": "movimiento",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/caja_registradora_02",
+          "enSeg": 4.18,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/monedas_caer_01",
+          "enSeg": 4.98,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "EL LADRÓN VUELVE",
+      "texto": "Tú te vas a reclamar a otro lado y dejas todo solo. Entonces el ladrón vuelve y arranca la tapa con todo tu dinero.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "impacto_suave",
+          "enSeg": 0.1,
+          "volumenDb": -9,
+          "clase": "impacto",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/corazon_latir_02",
+          "enSeg": 3.92,
+          "volumenDb": -9,
+          "clase": "impacto",
+          "sinRotar": true
+        },
+        {
+          "nombre": "moneda_cae",
+          "enSeg": 5.34,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "NO TE MUEVAS",
+      "texto": "Por eso lo primero es quedarte frente al cajero. No repitas el retiro porque podrías dejar atrapados todavía más billetes.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "escoba_barrido",
+          "enSeg": 0.05,
+          "volumenDb": -12,
+          "clase": "movimiento",
+          "sinRotar": true
+        },
+        {
+          "nombre": "glitch_error",
+          "enSeg": 3.68,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_cc0/impacto_madera_01",
+          "enSeg": 5.98,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "MIRA LA RANURA",
+      "texto": "Mira la ranura sin forzarla y busca algo pegado o flojo. Rechaza la ayuda del desconocido que aparece justo a tiempo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/ui_cerrar_01",
+          "enSeg": 0.05,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "encaje_pvc",
+          "enSeg": 3.32,
+          "volumenDb": -9,
+          "clase": "impacto",
+          "sinRotar": true
+        },
+        {
+          "nombre": "latido_grave",
+          "enSeg": 5.48,
+          "volumenDb": -9,
+          "clase": "impacto",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "LLAMA DESDE AHÍ",
+      "texto": "Llama desde ahí mismo al número que está detrás de tu tarjeta. Pide que te den un número de reporte y anótalo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "metal_abanico",
+          "enSeg": 0.1,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_cc0/interruptor_01",
+          "enSeg": 1.78,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "vidrio_notificacion",
+          "enSeg": 4.54,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "SIN LADRÓN",
+      "texto": "Otras veces no hay ningún ladrón y la máquina simplemente falló por dentro. Esos billetes suelen caer en una caja interna de rechazo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/pop_entrada_01",
+          "enSeg": 0.1,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_cc0/ui_activar_01",
+          "enSeg": 2.9,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "vuelo_whoosh_fintech",
+          "enSeg": 5.5,
+          "volumenDb": -12,
+          "clase": "movimiento",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "EL CAJERO ANOTA",
+      "texto": "El cajero también guarda un registro interno que casi nadie sabe pedir. Ahí debería quedar anotado si entregó los billetes o los recogió.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 0.05,
+          "volumenDb": -12,
+          "clase": "movimiento",
+          "sinRotar": true
+        },
+        {
+          "nombre": "pagina_voltea",
+          "enSeg": 0.84,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_cc0/papel_01",
+          "enSeg": 1.76,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "SOBRAN CIEN",
+      "texto": "Luego alguien cuenta el efectivo que quedó dentro del cajero. Si no te entregó cien entonces ahí deberían sobrar cien.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_aire_02",
+          "enSeg": 0.05,
+          "volumenDb": -12,
+          "clase": "movimiento",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_cc0/tick_cuenta_01",
+          "enSeg": 0.84,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "odometro_rodar",
+          "enSeg": 2.26,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "A VECES VUELVE SOLO",
+      "texto": "A veces el error se corrige solo y el dinero regresa en días. Pero si no vuelve te toca reclamar por escrito.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.78,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_aire_02",
+          "enSeg": 0.05,
+          "volumenDb": -12,
+          "clase": "movimiento",
+          "sinRotar": true
+        },
+        {
+          "nombre": "solari_flip",
+          "enSeg": 2.86,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "odometro_rodar",
+          "enSeg": 4.2,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "TU PLAZO",
+      "texto": "En México la ley te da noventa días para pedir la aclaración. En Estados Unidos son sesenta desde tu estado de cuenta.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_aire_02",
+          "enSeg": 0.05,
+          "volumenDb": -12,
+          "clase": "movimiento",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_cc0/pagina_pasar_01",
+          "enSeg": 1.32,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "solari_flip",
+          "enSeg": 4.86,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "LA FRASE QUE SIRVE",
+      "texto": "No escribas solamente que el cajero se quedó con tu dinero. Pide el registro de esa operación y el conteo de efectivo de la máquina.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "whoosh_entrada",
+          "enSeg": 0.05,
+          "volumenDb": -12,
+          "clase": "movimiento",
+          "sinRotar": true
+        },
+        {
+          "nombre": "tachon_marcador",
+          "enSeg": 2.66,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_cc0/ui_abrir_01",
+          "enSeg": 4.04,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "TUS PRUEBAS",
+      "texto": "Agrega la hora exacta y el monto y la dirección del cajero. Una foto de la pantalla ayuda mucho más que tu enojo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "whoosh_entrada",
+          "enSeg": 0.05,
+          "volumenDb": -12,
+          "clase": "movimiento",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_cc0/obturador_01",
+          "enSeg": 4.64,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "MÁNDASELO",
+      "texto": "Mándaselo a tu mamá o a quien cobra su pensión en cajero. Que sepa quedarse ahí antes de que le pase.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_aire_01",
+          "enSeg": 0.1,
+          "volumenDb": -12,
+          "clase": "movimiento",
+          "sinRotar": true
+        },
+        {
+          "nombre": "vuelo_whoosh_fintech",
+          "enSeg": 5.34,
+          "volumenDb": -12,
+          "clase": "movimiento",
+          "sinRotar": true
+        }
+      ]
+    }
+  ]
+}

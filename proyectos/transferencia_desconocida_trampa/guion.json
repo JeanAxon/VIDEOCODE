@@ -1,6 +1,6 @@
 {
   "perfil": "stupy_doo",
-  "estilo": "papel2d",
+  "estilo": "personajes_2d",
   "voz": {
     "motor": "qwen3tts",
     "sintetizarPorFrase": false,
@@ -32,190 +32,91 @@
   "beats": [
     {
       "id": "beat_01",
-      "titularSugerido": "Te cae dinero de un desconocido",
-      "texto": "Si te cae dinero de un desconocido y lo devuelves puedes perder tu propia plata.",
+      "titularSugerido": "Investigado por ser honrado",
+      "texto": "Te pueden investigar por querer devolver un dinero que te cayó por error.",
       "pausaPreSeg": 0,
-      "pausaPostSeg": 0.22,
-      "sfx": [
-        { "nombre": "vidrio_notificacion", "enSeg": 0.08, "volumenDb": -7 },
-        { "nombre": "moneda_cae", "enSeg": 1.1, "volumenDb": -8 },
-        { "nombre": "bomba_riser_hit", "enSeg": 1.84, "volumenDb": -6 }
-      ]
+      "pausaPostSeg": 0.18,
+      "sfx": []
     },
     {
       "id": "beat_02",
-      "titularSugerido": "El mensaje desesperado",
-      "texto": "Te cuento cómo empieza. Te cae un abono de quinientos dólares y al minuto te escriben rogando que lo devuelvas.",
+      "titularSugerido": "Le pasó a una comerciante",
+      "texto": "Una comerciante aceptó devolverlo y terminó en una investigación. A ti te puede pasar con una sola llamada.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": [
-        { "nombre": "telefono_vibra", "enSeg": 0.08, "volumenDb": -7 },
-        { "nombre": "banco_cc0/pop_01", "enSeg": 1.25, "volumenDb": -8 },
-        { "nombre": "tictac_reloj", "enSeg": 2.86, "volumenDb": -9 }
-      ]
+      "sfx": []
     },
     {
       "id": "beat_03",
-      "titularSugerido": "La señal que delata la trampa",
-      "texto": "Te piden mandar la plata a otra cuenta distinta porque supuestamente la suya falló. Pero esa prisa es parte del engaño.",
+      "titularSugerido": "Novecientos dólares y una llamada",
+      "texto": "Te caen novecientos dólares y enseguida te llama un hombre. Dice que se equivocó y te ruega que se los devuelvas.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": [
-        { "nombre": "vuelo_whoosh_fintech", "enSeg": 0.08, "volumenDb": -8 },
-        { "nombre": "tachon_marcador", "enSeg": 0.85, "volumenDb": -7 },
-        { "nombre": "glitch_error", "enSeg": 2.94, "volumenDb": -7 }
-      ]
+      "sfx": []
     },
     {
       "id": "beat_04",
-      "titularSugerido": "Cómo funciona el triángulo",
-      "texto": "Detrás suele haber una cuenta robada. El estafador usa tu banco como puente para limpiar ese dinero y desaparecer sin rastro.",
+      "titularSugerido": "Pero a otra cuenta",
+      "texto": "Ves que ese dinero no es tuyo y le dices que sí. Pero te pide mandarlo a otra cuenta porque la suya está bloqueada.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": [
-        { "nombre": "whoosh_entrada", "enSeg": 0.08, "volumenDb": -8 },
-        { "nombre": "moneda_cae", "enSeg": 1.7, "volumenDb": -9 },
-        { "nombre": "latido_grave", "enSeg": 3.26, "volumenDb": -7 }
-      ]
+      "sfx": []
     },
     {
       "id": "beat_05",
-      "titularSugerido": "El golpe doble en tu saldo",
-      "texto": "Cuando el dueño real reporta el robo su banco revierte ese abono. Entonces pierdes lo que mandaste algo que casi nadie sabe hasta perderlo.",
-      "pausaPreSeg": 0.12,
-      "pausaPostSeg": 0.78,
-      "sfx": [
-        { "nombre": "succion_boveda", "enSeg": 0.12, "volumenDb": -7 },
-        { "nombre": "bomba_riser_hit", "enSeg": 3.44, "volumenDb": -6 },
-        { "nombre": "banco_cc0/boom_profundo_01", "enSeg": 3.95, "volumenDb": -7 }
-      ]
+      "titularSugerido": "Ahí está la trampa",
+      "texto": "Ahí está la trampa. Él amenazó a una mujer para que mandara ese dinero a tu cuenta. Así cobra sin que aparezca su nombre.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
     },
     {
       "id": "beat_06",
-      "titularSugerido": "Gastarlo tampoco te salva",
-      "texto": "Si te lo gastas caes en otra trampa. Ese saldo no es regalo y el banco puede descontarlo y dejarte en negativo.",
+      "titularSugerido": "El nombre es el tuyo",
+      "texto": "El nombre que aparece es el tuyo. Cuando ella denuncie van a ver que su dinero llegó a ti.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": [
-        { "nombre": "odometro_rodar", "enSeg": 0.1, "volumenDb": -8 },
-        { "nombre": "disco_drop", "enSeg": 2.84, "volumenDb": -7 },
-        { "nombre": "glitch_error", "enSeg": 4.2, "volumenDb": -9 }
-      ]
+      "sfx": []
     },
     {
       "id": "beat_07",
-      "titularSugerido": "El problema legal silencioso",
-      "texto": "En casi cualquier país quedarte con dinero ajeno trae problemas legales. Si retiras esa plata cuando te la reclamen tendrás que pagarla.",
+      "titularSugerido": "Novecientos dólares tuyos",
+      "texto": "Y si tu banco descubre el engaño puede quitarte ese depósito. Si ya lo mandaste pierdes novecientos dólares tuyos.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": [
-        { "nombre": "pagina_voltea", "enSeg": 0.08, "volumenDb": -8 },
-        { "nombre": "banco_cc0/impacto_madera_01", "enSeg": 2.95, "volumenDb": -7 },
-        { "nombre": "sello_goma", "enSeg": 3.15, "volumenDb": -6 }
-      ]
+      "sfx": []
     },
     {
       "id": "beat_08",
-      "titularSugerido": "Los dos bandos del pánico",
-      "texto": "Unos devuelven al instante por buena fe y otros no tocan nada. Pero en tu país devolver por tu cuenta es justo lo que buscan.",
-      "pausaPreSeg": 0.1,
-      "pausaPostSeg": 0.22,
-      "sfx": [
-        { "nombre": "whoosh_entrada", "enSeg": 0.08, "volumenDb": -8 },
-        { "nombre": "metal_abanico", "enSeg": 1.6, "volumenDb": -9 },
-        { "nombre": "banco_cc0/click_suave_01", "enSeg": 3.28, "volumenDb": -7 }
-      ]
+      "titularSugerido": "Él te mete prisa",
+      "texto": "El hombre sigue en la línea y te mete prisa. Piensa qué harías.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.75,
+      "sfx": []
     },
     {
       "id": "beat_09",
-      "titularSugerido": "Llamadas con urgencia falsa",
-      "texto": "A veces llaman llorando por una urgencia o amenazando con demandarte. Buscan que transfieras antes de hablar con tu banco.",
+      "titularSugerido": "Que lo reclame en su banco",
+      "texto": "Dile que lo reclame en su propio banco. Si de verdad se equivocó ese es el camino.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": [
-        { "nombre": "telefono_vibra", "enSeg": 0.08, "volumenDb": -7 },
-        { "nombre": "alerta_ping", "enSeg": 1.75, "volumenDb": -8 },
-        { "nombre": "latido_grave", "enSeg": 2.96, "volumenDb": -7 }
-      ]
+      "sfx": []
     },
     {
       "id": "beat_10",
-      "titularSugerido": "Y si fue un error real",
-      "texto": "Aunque sea un error honesto tampoco lo devuelvas directo. Quien se equivocó puede pedir el reclamo desde su banco un paso que casi nadie conoce.",
-      "pausaPreSeg": 0.12,
-      "pausaPostSeg": 0.74,
-      "sfx": [
-        { "nombre": "banco_cc0/whoosh_aire_01", "enSeg": 0.08, "volumenDb": -8 },
-        { "nombre": "vuelo_whoosh_fintech", "enSeg": 2.2, "volumenDb": -9 },
-        { "nombre": "banco_cc0/ui_confirmar_01", "enSeg": 3.56, "volumenDb": -7 }
-      ]
+      "titularSugerido": "Cuélgale y llama tú",
+      "texto": "Pero si insiste con la otra cuenta cuélgale. No muevas ese dinero y llama tú a tu banco.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.22,
+      "sfx": []
     },
     {
       "id": "beat_11",
-      "titularSugerido": "Paso uno no toques el saldo",
-      "texto": "Si mañana te pasa hazme caso y deja ese dinero quieto. No lo gastes ni lo muevas a otra cuenta tuya.",
-      "pausaPreSeg": 0.1,
-      "pausaPostSeg": 0.22,
-      "sfx": [
-        { "nombre": "puerta_boveda", "enSeg": 0.12, "volumenDb": -7 },
-        { "nombre": "clank_metal", "enSeg": 2.76, "volumenDb": -7 }
-      ]
-    },
-    {
-      "id": "beat_12",
-      "titularSugerido": "Paso dos guarda las pruebas",
-      "texto": "Guarda capturas de los mensajes del número y del comprobante. Si te llaman corta y jamás entregues ningún código ni dato.",
-      "pausaPreSeg": 0.1,
-      "pausaPostSeg": 0.22,
-      "sfx": [
-        { "nombre": "banco_cc0/obturador_01", "enSeg": 0.15, "volumenDb": -7 },
-        { "nombre": "banco_cc0/pop_01", "enSeg": 3.09, "volumenDb": -8 }
-      ]
-    },
-    {
-      "id": "beat_13",
-      "titularSugerido": "Paso tres repórtalo en tu banco",
-      "texto": "Llama al número detrás de tu tarjeta o escribe en tu app oficial. Reporta el abono desconocido y pide folio escrito.",
-      "pausaPreSeg": 0.1,
-      "pausaPostSeg": 0.22,
-      "sfx": [
-        { "nombre": "metal_abanico", "enSeg": 0.1, "volumenDb": -8 },
-        { "nombre": "barrido_papel", "enSeg": 1.65, "volumenDb": -9 },
-        { "nombre": "sello_goma", "enSeg": 3.01, "volumenDb": -6 }
-      ]
-    },
-    {
-      "id": "beat_14",
-      "titularSugerido": "El banco devuelve al origen",
-      "texto": "Tu banco verifica el origen y gestiona la devolución hacia la cuenta real. Así quedas cubierto con registro oficial algo que casi nadie sabe pedir.",
-      "pausaPreSeg": 0.1,
-      "pausaPostSeg": 0.22,
-      "sfx": [
-        { "nombre": "vuelo_whoosh_fintech", "enSeg": 0.1, "volumenDb": -8 },
-        { "nombre": "llave_abrir", "enSeg": 3.29, "volumenDb": -7 }
-      ]
-    },
-    {
-      "id": "beat_15",
-      "titularSugerido": "El ajuste que revisas en cinco segundos",
-      "texto": "Revisa hoy en tu app que tengas alertas de cada movimiento. Ver un abono raro al instante evita que te agarren desprevenido.",
-      "pausaPreSeg": 0.1,
-      "pausaPostSeg": 0.22,
-      "sfx": [
-        { "nombre": "vidrio_notificacion", "enSeg": 0.1, "volumenDb": -8 },
-        { "nombre": "banco_cc0/interruptor_01", "enSeg": 2.75, "volumenDb": -7 }
-      ]
-    },
-    {
-      "id": "beat_16",
-      "titularSugerido": "Guarda esta regla y compártela",
-      "texto": "No gastes ese saldo. No transfieras a terceros. Guarda capturas y reporta con folio. Mándaselo hoy a tu mamá o a quien confía rápido en mensajes.",
-      "pausaPreSeg": 0.1,
-      "pausaPostSeg": 0.28,
-      "sfx": [
-        { "nombre": "banco_cc0/ui_confirmar_01", "enSeg": 0.15, "volumenDb": -8 },
-        { "nombre": "banco_cc0/remate_exito_01", "enSeg": 4.17, "volumenDb": -7 }
-      ]
+      "titularSugerido": "Quién habría dicho que sí",
+      "texto": "Mándale este video a quien en tu familia habría dicho que sí.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.18,
+      "sfx": []
     }
   ]
 }

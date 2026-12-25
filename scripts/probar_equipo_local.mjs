@@ -4,12 +4,11 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { anotarPermisoLocal, abrirNavegador, enColab, exigirPermisoLocal, gastarPermisoLocal, leerPreguntaLocal, ordenProhibida, pcProtegida } from './equipo_local.mjs';
+import { abrirNavegador, enColab, exigirPermisoLocal, ordenProhibida, pcProtegida } from './equipo_local.mjs';
 import { diferencias } from './en_colab.mjs';
 import { atenderHook } from './guardian_reparto.mjs';
 
 const carpeta = () => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'vc_equipo_')); fs.writeFileSync(path.join(d, '.env.local'), 'VIDEOCODE_RENDER_COLAB=1\n'); return d; };
-const PREGUNTA = 'Equipo local · render de prueba: Colab no tiene GPU libre y son 2 minutos de carga alta';
 
 test('sin permiso no se abre ningún navegador', { skip: enColab() || !pcProtegida() }, async () => {
   let abierto = false;
@@ -25,32 +24,10 @@ test('una instalación 100 % local sigue funcionando sin permisos', () => {
   assert.equal(ordenProhibida('npx remotion render X', raiz, raiz), null);
 });
 
-test('el permiso vale una sola vez y caduca', () => {
-  const raiz = carpeta();
-  assert.equal(gastarPermisoLocal(raiz), false);
-  anotarPermisoLocal({ que: 'x', motivo: 'y' }, raiz);
-  assert.equal(gastarPermisoLocal(raiz), true);
-  assert.equal(gastarPermisoLocal(raiz), false);
-  anotarPermisoLocal({ que: 'x', motivo: 'y' }, raiz);
-  assert.equal(gastarPermisoLocal(raiz, Date.now() + 31 * 60 * 1000), false);
-});
-
-test('la pregunta exige explicar el motivo', () => {
-  assert.equal(leerPreguntaLocal('Reparto · x · guion: razones'), null);
-  assert.ok(leerPreguntaLocal('Equipo local · render: porque sí').error);
-  assert.equal(leerPreguntaLocal(PREGUNTA).que, 'render de prueba');
-});
-
-test('solo el botón «Permitir» del dueño da permiso', () => {
-  const raiz = carpeta();
-  const options = [{ label: 'Permitir' }, { label: 'No permitir' }];
-  const ev = (evento, extra = {}) => ({ hook_event_name: evento, tool_name: 'AskUserQuestion', tool_input: { questions: [{ question: PREGUNTA, options }], ...extra.entrada }, tool_response: extra.respuesta });
-  assert.equal(atenderHook(ev('PreToolUse'), raiz), null);
-  assert.equal(atenderHook(ev('PreToolUse', { entrada: { answers: { [PREGUNTA]: 'Permitir' } } }), raiz).hookSpecificOutput.permissionDecision, 'deny');
-  atenderHook(ev('PostToolUse', { respuesta: { answers: { [PREGUNTA]: 'No permitir' } } }), raiz);
-  assert.equal(gastarPermisoLocal(raiz), false);
-  atenderHook(ev('PostToolUse', { respuesta: { answers: { [PREGUNTA]: 'Permitir' } } }), raiz);
-  assert.equal(gastarPermisoLocal(raiz), true);
+test('el permiso para usar la PC no se pide en el chat, sino en la ventana', () => {
+  const pregunta = { question: 'Equipo local · render: Colab no tiene GPU libre', options: [{ label: 'Permitir' }, { label: 'No permitir' }] };
+  const r = atenderHook({ hook_event_name: 'PreToolUse', tool_name: 'AskUserQuestion', tool_input: { questions: [pregunta] } }, carpeta());
+  assert.match(r.hookSpecificOutput.permissionDecisionReason, /permiso:local/);
 });
 
 test('frena los scripts sueltos que dibujan, no el trabajo normal', () => {
@@ -60,15 +37,18 @@ test('frena los scripts sueltos que dibujan, no el trabajo normal', () => {
   fs.writeFileSync(path.join(raiz, 'fotos.mjs'), "import { chromium } from 'playwright-core';");
   fs.writeFileSync(path.join(raiz, 'fotos.py'), 'from playwright.sync_api import sync_playwright');
   fs.writeFileSync(path.join(raiz, 'datos.mjs'), 'console.log(1)');
+  fs.writeFileSync(path.join(raiz, 'captura.mjs'), "import { chromium } from 'playwright-core';\nawait p.screenshot({ path: 'x.png' });");
   const mal = [
     'node fotos.mjs --beat=3', `cd ${raiz} && timeout 90 node fotos.mjs`, 'python3 fotos.py', 'npx hyperframes render salida', 'npx remotion still X',
     "node -e \"require('playwright-core').chromium.launch()\"", "node --input-type=module <<'E'\nimport { chromium } from 'playwright-core';\nE",
-    'VIDEOCODE_RENDER_COLAB=0 npm run render -- --proyecto=x', 'VIDEOCODE_EN_COLAB=1 node scripts/ver_beats.mjs', 'export VIDEOCODE_LOCAL_PERMITIDO=1; node fotos.mjs',
+    'npm run colab:correr -- --proyecto=x -- node captura.mjs', `S=${raiz}; npm run -s colab:correr -- --proyecto=x -- node --input-type=module -e "$(cat $S/captura.mjs)"`,
+    "npm run colab:correr -- --proyecto=x -- node -e 'await p.screenshot()'",
+    'VIDEOCODE_RENDER_COLAB=0 npm run render -- --proyecto=x', 'VIDEOCODE_EN_COLAB=1 node scripts/ver_beats.mjs', 'chromium --headless --screenshot http://localhost',
   ];
   for (const o of mal) assert.ok(ordenProhibida(o, raiz, raiz), o);
   const bien = [
     'node scripts/ver_beats.mjs --proyecto=x', 'node datos.mjs', 'grep -rn playwright scripts', 'npm run cerrar -- --proyecto=x', 'cat fotos.mjs', "python3 - <<'E'\nprint(1)\nE\npgrep -fc ms-playwright/chromium",
-    'npm run colab:correr -- --proyecto=x -- node fotos.mjs', 'node --check fotos_nuevas.mjs',
+    'npm run colab:correr -- --proyecto=x -- node fotos.mjs', 'npm run fotos -- --proyecto=x --fotos="04:3.1"', 'npm run colab:correr -- --proyecto=x -- node scripts/ver_beats.mjs', 'node --check fotos_nuevas.mjs',
   ];
   for (const o of bien) assert.equal(ordenProhibida(o, raiz, raiz), null, o);
 });

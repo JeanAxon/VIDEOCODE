@@ -1,0 +1,96 @@
+{
+  "version": "rasgos/1",
+  "proyecto": "cuantas_veces_lavarse_dientes",
+  "creadoEn": "2026-12-25T12:23:04.869Z",
+  "actualizadoEn": "2026-12-25T16:02:54.792Z",
+  "nota": "rasgos/prediccion/calidad se congelan una vez (usa --forzar para recalcular). lecturas[] acumula el rendimiento: ventana prematura = Día 0-1, no concluye; dia2 filtra; dia7 es estable. Las etiquetas son heurísticas del canal (APRENDIZAJES.md), no puertas de limites_duros.json.",
+  "publicacion": {
+    "idPublicacion": "29552144007812732",
+    "fecha": "12/21/2026 14:04",
+    "enlace": "https://www.facebook.com/reel/991983433765334/",
+    "titulo": "Después de los 40 tus dientes ya no son lo mismo...",
+    "duracionPublicadaSeg": 114,
+    "publicacionesEnRendimiento": 1
+  },
+  "rasgos": {
+    "duracionSeg": 113.33333333333333,
+    "fuenteDuracion": "audio_tiempos.json",
+    "beats": 16,
+    "palabras": 352,
+    "wpm": 186.4,
+    "sfx": 40,
+    "sfxPorMin": 21.2,
+    "hookTexto": "Después de los cuarenta tus dientes ya no son lo mismo. Cepillarte después de cada comida no es tan sano como crees.",
+    "hookPalabras": 22,
+    "hookNumeros": 0,
+    "hookSegundaPersona": 1,
+    "hookPregunta": 0,
+    "arquetipo": "error_comun"
+  },
+  "prediccion": {
+    "ideaCentral": "El esmalte no se regenera; cepillarse justo después de cada comida desgasta el diente reblandecido por los ácidos y retrae las encías. Dos cepillados suaves al día, hilo dental en la noche y escupir sin enjuagar con agua protegen los dientes después de los cuarenta.",
+    "rubricaEngagement": {
+      "nivel": 3,
+      "disparadorComentarios": "Triple fricción psicológica declarativa sin preguntas: bandos 3 vs 2 cepillados (Beat 06), regla seca tras el almuerzo (Beat 10) y choque de no enjuagarse con agua al terminar (Beats 11–13).",
+      "razonCompartir": "Enviar a pareja o familia que corre al lavabo apenas termina de comer para evitar sensibilidad, encías retraídas y tratamientos dentales caros.",
+      "palancaSeguidores": "Cierre firme orientado a adultos 40+ con promesa de serie sobre fallos diarios (Beat 16) + comentario fijado en el minuto 1.",
+      "revisor": "Antigravity (Compuerta 1)",
+      "fecha": "2026-12-20"
+    }
+  },
+  "calidad": {
+    "calificacionGlobal": 99,
+    "qaCompleto": "aprobado",
+    "qaGuionAudio": "aprobado"
+  },
+  "fuentes": {
+    "guion": true,
+    "audio_tiempos": true,
+    "proyecto_json": true,
+    "calificaciones": true,
+    "qa_resultados": true,
+    "qa_guion_audio": true
+  },
+  "lecturas": [
+    {
+      "leidoEn": "2026-12-25T12:23:04.869Z",
+      "datosGeneradosEn": "2026-12-24T15:36:27.817Z",
+      "diasAlGenerar": 3.1,
+      "ventana": "dia2",
+      "vistas": 11543,
+      "retencionPct": 15,
+      "segundosMedios": 17.1,
+      "compartidos": 5,
+      "comentarios": 2,
+      "guardados": 51,
+      "reacciones": 129,
+      "compartidosPor1k": 0.433,
+      "comentariosPor1k": 0.173,
+      "guardadosPor1k": 4.42,
+      "etiquetas": [
+        "sospecha_gancho(ret<21%)",
+        "cierre_se_guarda_no_se_comparte"
+      ]
+    },
+    {
+      "leidoEn": "2026-12-25T16:02:54.792Z",
+      "datosGeneradosEn": "2026-12-25T15:58:04.297Z",
+      "diasAlGenerar": 4.1,
+      "ventana": "dia2",
+      "vistas": 12253,
+      "retencionPct": 14.9,
+      "segundosMedios": 16.999,
+      "compartidos": 5,
+      "comentarios": 2,
+      "guardados": 58,
+      "reacciones": 140,
+      "compartidosPor1k": 0.408,
+      "comentariosPor1k": 0.163,
+      "guardadosPor1k": 4.73,
+      "etiquetas": [
+        "sospecha_gancho(ret<21%)",
+        "cierre_se_guarda_no_se_comparte"
+      ]
+    }
+  ]
+}

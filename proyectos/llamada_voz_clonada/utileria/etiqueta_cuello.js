@@ -1,0 +1,32 @@
+// La palabra clave: una etiqueta cosida por dentro del cuello. Solo se ve al volverlo, y nunca se lee lo que dice.
+// cuelloVuelto(persona, { etiqueta }) → .abrir(k) (0 guardado, 1 vuelto), .sitio(a, v) punto del mundo sobre la cara de dentro.
+import * as THREE from 'three';
+import { V3, mez, lim, suave, malla, mate, lienzo, tejido, tubo } from './malla.js';
+import { ROJO } from './sueter.js';
+
+const CREMA = '#f6ecd2'; const HILO = '#b3261e';
+const puntadas = (c, W, H, m = 26) => { c.strokeStyle = HILO; c.lineWidth = 9; c.lineCap = 'round'; c.setLineDash([24, 20]); c.strokeRect(m, m, W - 2 * m, H - 2 * m); c.setLineDash([]); };
+const tramaCrema = (c, W, H) => { c.fillStyle = CREMA; c.fillRect(0, 0, W, H); c.strokeStyle = 'rgba(150,120,70,.10)'; c.lineWidth = 2; for (let x = 0; x < W; x += 9) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke(); } for (let y = 0; y < H; y += 9) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); } };
+const pastel = (c, W, H) => { const x = W / 2; const y = H / 2 + 22; c.fillStyle = '#d9667f'; c.beginPath(); c.roundRect(x - 130, y - 20, 260, 100, 16); c.fill(); c.fillStyle = '#fff6ea'; c.beginPath(); c.roundRect(x - 130, y - 40, 260, 44, 20); c.fill(); for (let i = 0; i < 5; i += 1) { c.beginPath(); c.arc(x - 104 + i * 52, y + 2, 24, 0, Math.PI); c.fill(); } for (const [i, k] of [[-70, '#3f78a8'], [0, '#e0a23a'], [70, '#2f9a6c']]) { c.fillStyle = k; c.fillRect(x + i - 7, y - 92, 14, 54); c.fillStyle = '#f08a24'; c.beginPath(); c.ellipse(x + i, y - 108, 9, 17, 0, 0, 7); c.fill(); } c.strokeStyle = '#8a3346'; c.lineWidth = 7; c.beginPath(); c.roundRect(x - 130, y - 40, 260, 120, 16); c.stroke(); };
+const huella = (c, W, H) => { const x = W / 2; const y = H / 2 + 30; c.fillStyle = '#6b4226'; c.beginPath(); c.ellipse(x, y + 14, 66, 52, 0, 0, 7); c.fill(); for (const [a, b, r, g] of [[-86, -36, 25, -0.4], [-34, -84, 28, -0.15], [34, -84, 28, 0.15], [86, -36, 25, 0.4]]) { c.beginPath(); c.ellipse(x + a, y + b, r, r * 1.32, g, 0, 7); c.fill(); } };
+/** Etiqueta de tela suelta, acostada en XY y mirando a +Z. tipo: 'pastel' | 'huella' | 'vacia'. */
+export function etiquetaTela(tipo = 'vacia', ancho = 0.24, alto = 0.16) {
+  const t = lienzo(640, Math.round(640 * alto / ancho), (c, W, H) => { tramaCrema(c, W, H); puntadas(c, W, H); if (tipo === 'pastel') pastel(c, W, H); if (tipo === 'huella') huella(c, W, H); });
+  const geo = new THREE.PlaneGeometry(ancho, alto, 24, 12); const p = geo.attributes.position; for (let i = 0; i < p.count; i += 1) p.setZ(i, 0.006 * Math.sin((p.getX(i) / ancho) * 5 + 0.6) + 0.004 * Math.cos((p.getY(i) / alto) * 4)); geo.computeVertexNormals();
+  const g = new THREE.Group(); g.add(malla(geo, mate('#ffffff', { map: t, roughness: 0.95, side: THREE.DoubleSide }))); g.ancho = ancho; g.alto = alto; return g;
+}
+export function cuelloVuelto(p, { etiqueta = true, r = 0.172, y = -0.050, alto = 0.150, gira = 0, medio = 1.15 } = {}) {
+  const g = new THREE.Group(); g.position.y = p.ficha.cuello + y; g.rotation.y = gira; const lana = tejido(ROJO, { rx: 5, ry: 2 }); lana.side = THREE.DoubleSide; let k = -1;
+  const punto = (a, v, d = 0) => { // enrolla la tira hacia fuera desde su base; en las puntas se abre menos
+    const q = lim(Math.abs(a) / medio); const ab = k * Math.sqrt(Math.max(0, 1 - q ** 5)); const H = alto * mez(0.35, 1, suave(k)) * Math.max(0, 1 - q ** 2.6) ** 0.8; /* la solapa se afina hasta morir dentro del suéter: nunca acaba en un corte */ const N = 10; let u = 0; let h = 0; let f = 0; for (let i = 0; i < N; i += 1) { const s = ((i + 0.5) / N) * v; f = ab * 2.45 * suave(s / 0.55); u += (Math.sin(f) * H * v) / N; h += (Math.cos(f) * H * v) / N; } f = ab * 2.45 * suave(v / 0.55);
+    const R = r + u - Math.cos(f) * d; return V3(Math.sin(a) * R, h + Math.sin(f) * d, Math.cos(a) * R * 0.92);
+  };
+  const tira = (A, v0, v1, d, NA, NV, mat) => { const geo = new THREE.BufferGeometry(); const pos = new Float32Array((NA + 1) * (NV + 1) * 3); const uv = []; const ind = []; for (let i = 0; i <= NA; i += 1) for (let j = 0; j <= NV; j += 1) { uv.push(i / NA, 1 - j / NV); if (i < NA && j < NV) { const a = i * (NV + 1) + j; const b = a + NV + 1; ind.push(a, b, a + 1, b, b + 1, a + 1); } } geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(ind); const m = malla(geo, mat); m.frustumCulled = false; g.add(m); return () => { let n = 0; for (let i = 0; i <= NA; i += 1) for (let j = 0; j <= NV; j += 1) { const q = punto(mez(-A, A, i / NA), mez(v0, v1, j / NV), d); pos[n] = q.x; pos[n + 1] = q.y; pos[n + 2] = q.z; n += 3; } geo.attributes.position.needsUpdate = true; geo.computeVertexNormals(); }; };
+  const partes = [tira(medio, 0, 1, 0, 60, 22, lana)]; const orilla = tubo([V3(), V3(0.1, 0, 0)], [0.009, 0.009], lana, 60, 10); g.add(orilla); orilla.frustumCulled = false;
+  if (etiqueta) partes.push(tira(0.46, 0.40, 0.90, 0.006, 24, 12, mate('#ffffff', { roughness: 0.95, side: THREE.DoubleSide, map: lienzo(640, 300, (c, W, H) => { tramaCrema(c, W, H); puntadas(c, W, H, 24); c.strokeStyle = HILO; c.lineWidth = 11; c.lineJoin = 'round'; c.beginPath(); for (let i = 0; i <= 160; i += 1) { const a = i / 160; const x = W * (0.27 + 0.46 * a) + 24 * Math.sin(a * 44); const y = H / 2 + 34 * Math.cos(a * 44); if (i) c.lineTo(x, y); else c.moveTo(x, y); } c.stroke(); /* rizos bordados: dicen que hay algo escrito, sin ninguna letra; el pulgar los tapa */ }) })));
+  /** k: 0 guardado (no se ve), 1 vuelto del todo. */
+  g.abrir = (q) => { g.visible = q > 0.02; const n = lim(q); if (n === k) return g; k = n; partes.forEach((f) => f()); orilla.poner(Array.from({ length: 25 }, (_, i) => punto(mez(-medio, medio, i / 24), 1)), [0.004, 0.009, 0.009, 0.009, 0.004]); return g; };
+  g.sitio = (a, v, d = 0.008) => { g.updateWorldMatrix(true, false); return g.localToWorld(punto(a, v, d)); }; g.abrir(1); return g;
+}
+/** Aguja con hebra roja. Punta en el origen, ojo hacia +Y. */
+export function aguja() { const g = new THREE.Group(); const m = new THREE.MeshStandardMaterial({ color: '#dfe6ec', metalness: 0.85, roughness: 0.25 }); g.add(tubo([V3(0, 0, 0), V3(0, 0.09, 0), V3(0, 0.21, 0)], [0.0015, 0.006, 0.007], m, 20, 12), tubo([V3(0, 0.200, 0), V3(0.03, 0.225, 0.02), V3(0.075, 0.12, 0.03), V3(0.055, -0.03, 0.03), V3(0.095, -0.16, 0.02)], [0.0052, 0.0052], mate(ROJO, { roughness: 1 }), 60, 8)); return g; }

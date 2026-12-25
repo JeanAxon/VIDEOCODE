@@ -268,33 +268,40 @@ export function informarVisual(r, muestras, cfg = limitesVisual()) {
   return rep;
 }
 
-export async function auditarVisual(id, { tanda = null } = {}) {
-  const { createServer } = await import('vite');
-  const { chromium } = await import('playwright-core');
+export async function auditarVisual(id, { tanda = null, entornoCompartido = null } = {}) {
   const cfg = limitesVisual();
   const r = resolverRutasProyecto(id, RAIZ);
   const tiempos = JSON.parse(fs.readFileSync(path.join(r.carpetaSalida, 'audio_tiempos.json'), 'utf8'));
   const fps = tiempos.fps || 30;
   const muestras = [];
-  const servidor = await createServer({ configFile: path.join(RAIZ, 'vite.config.mjs'), server: { host: '127.0.0.1', port: 0 }, logLevel: 'silent' });
-  let navegador;
+  const esCompartido = Boolean(entornoCompartido?.url && entornoCompartido?.navegador);
+  let servidor = null;
+  let navegador = entornoCompartido?.navegador || null;
+  let url = entornoCompartido?.url || null;
   try {
-    await servidor.listen();
-    navegador = await abrirNavegador(chromium, { carpeta: r.carpetaProyecto });
-    const url = `http://127.0.0.1:${servidor.httpServer.address().port}/proyectos/${r.id}/index.html`;
+    if (!esCompartido) {
+      const { createServer } = await import('vite');
+      const { chromium } = await import('playwright-core');
+      servidor = await createServer({ configFile: path.join(RAIZ, 'vite.config.mjs'), server: { host: '127.0.0.1', port: 0 }, logLevel: 'silent' });
+      await servidor.listen();
+      navegador = await abrirNavegador(chromium, { carpeta: r.carpetaProyecto });
+      url = `http://127.0.0.1:${servidor.httpServer.address().port}/proyectos/${r.id}/index.html`;
+    }
     const beats = tanda ? tiempos.beats.slice(tanda[0] - 1, tanda[1]) : tiempos.beats;
-    const porBeat = await repartir(beats, () => abrirProyecto(navegador, { url, tiempos }), async (pagina, b) => {
+    const porBeat = await repartir(beats, () => abrirProyecto(navegador, { url, tiempos, omitirFrameInicial: true }), async (pagina, b) => {
       const medidas = [];
       for (let t = cfg.pasoSeg / 2; t < b.duracionSeg; t += cfg.pasoSeg) {
         await pagina.evaluate(([f, v]) => window.irAFrame(f, v), [Math.round((b.inicioSeg + t) * fps), fps]);
         medidas.push({ beat: b.id, t, ...(await pagina.evaluate(medirCuadro)) });
       }
       return medidas;
-    });
+    }, undefined, { cerrarPaginas: esCompartido });
     muestras.push(...porBeat.flat());
   } finally {
-    await navegador?.close();
-    await servidor.close();
+    if (!esCompartido) {
+      await navegador?.close();
+      await servidor?.close();
+    }
   }
   if (!tanda) return informarVisual(r, muestras, cfg);
   const { fallos, avisos, conteo } = resumirMediciones(muestras, cfg);

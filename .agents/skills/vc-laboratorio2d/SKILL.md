@@ -20,7 +20,7 @@ Los videos 2D de Stupy Doo **no tienen ni un corte**. Hay **un solo mundo** y la
 1. `npm run laboratorio:preparar -- --proyecto=<id>` y reemplaza el esqueleto por `escenas/2` (ver ejemplo).
 2. **Antes, usa la skill `vc-direccion`**: enfoque propio, alternativas (`direccion.md`) y `storyboard.md` aprobado por el dueño. Luego tradúcelo a actores + acciones.
 3. `npm run partitura -- --proyecto=<id>` (sin huecos de más de 2,6 s) y `npm run pre:vuelo -- --proyecto=<id>` en verde (valida palabras, relaciones, ritmo y que nadie se use antes de aparecer).
-4. **Crítica y compuerta de Styleframes:** `npm run ver:beats -- --proyecto=<id> --beats=1..N`, haz la "Crítica visual" de `vc-direccion` y corrige lo flojo. Después muestra `salida/<id>/ver_beats.png` al usuario. No sigas sin su aprobación.
+4. **Mientras corriges**, mira momentos sueltos con `npm run fotos` (AGENTS.md, regla 7), sin scripts propios. **Crítica y compuerta de Styleframes:** `npm run ver:beats -- --proyecto=<id> --beats=1..N`, haz la "Crítica visual" de `vc-direccion` y corrige lo flojo. Después muestra `salida/<id>/ver_beats.png` al usuario. No sigas sin su aprobación.
 5. `npm run cerrar -- --proyecto=<id> --solo-previo` en verde (ritmo, auditoría visual, juez de dirección, contraste, mezcla y QA de una vez); `npm run juez:sin-audio -- --proyecto=<id>` como informe. Con los styleframes aprobados, `npm run cerrar -- --proyecto=<id>`.
 
 ## Formato

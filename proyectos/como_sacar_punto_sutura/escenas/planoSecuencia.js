@@ -89,16 +89,17 @@ const KEYFRAMES_CAM = [
   { t: 64.4, pos: [0.08, -0.01, 0.29], look: [0.0, -0.02, 0.06], fov: 36 },
   { t: 66.87, pos: [0.1, -0.02, 0.27], look: [0.0, -0.02, 0.06], fov: 36 },
 
-  // BEAT 10 (66.87 -> 75.43 s): Órbita suave probando bordes y retirando resto -> plano limpio de 4 Steri-Strips
-  { t: 69.5, pos: [-0.1, 0.01, 0.3], look: [0.0, -0.02, 0.06], fov: 36 },
-  { t: 72.2, pos: [0.06, 0.0, 0.28], look: [0.0, -0.02, 0.06], fov: 36 },
-  { t: 75.43, pos: [0.08, 0.01, 0.31], look: [0.0, -0.02, 0.06], fov: 38 },
+  // BEAT 10 (66.87 -> 75.43 s): Órbita expresiva probando bordes y retirando resto -> 3/4 limpio de 4 Steri-Strips
+  { t: 69.1, pos: [-0.16, 0.02, 0.34], look: [0.0, -0.02, 0.06], fov: 37 },
+  { t: 71.4, pos: [0.11, -0.01, 0.26], look: [0.0, -0.02, 0.06], fov: 35 },
+  { t: 73.6, pos: [-0.07, 0.02, 0.3], look: [0.0, -0.02, 0.06], fov: 36 },
+  { t: 75.43, pos: [0.09, 0.01, 0.33], look: [0.0, -0.02, 0.06], fov: 38 },
 
   // BEAT 11 (75.43 -> 83.20 s): TRAVELLING CONTINUO POR EL PACIENTE: rodilla -> rostro completo (5d) -> antebrazo (10d) -> rodilla (14d)
   { t: 75.95, pos: [0.16, 0.78, 0.14], look: [-0.08, 0.73, -0.38], fov: 38 }, // Rostro completo v5 + mejilla con 3 puntos
   { t: 77.6, pos: [0.12, 0.77, 0.06], look: [-0.08, 0.73, -0.38], fov: 36 },
-  { t: 78.6, pos: [0.34, 0.3, 0.06], look: [0.06, 0.16, -0.25], fov: 36 }, // Antebrazo derecho
-  { t: 79.8, pos: [0.28, 0.24, 0.02], look: [0.06, 0.15, -0.25], fov: 36 },
+  { t: 78.6, pos: [0.30, 0.30, 0.02], look: [0.06, 0.195, -0.24], fov: 34 }, // Antebrazo derecho centrado y despejado del badge
+  { t: 79.8, pos: [0.26, 0.26, -0.01], look: [0.06, 0.19, -0.24], fov: 34 },
   { t: 81.1, pos: [-0.36, 0.0, 0.3], look: [0.0, -0.04, 0.0], fov: 38 }, // Perfil lateral de rodilla flexionándose
   { t: 83.2, pos: [0.18, 0.01, 0.3], look: [0.0, -0.02, 0.05], fov: 36 }, // Contraplano cercano
 
@@ -226,10 +227,12 @@ export function crearPlanoSecuencia({
             );
           }
           const pArrastre = smoothstep(2.3, 4.3, t);
-          const yNudo = sutura.posNudoBase.y + pArrastre * 0.72;
-          sutura.grupoNudo.position.set(sutura.posNudoBase.x - pArrastre * 0.12, yNudo, sutura.posNudoBase.z);
+          const yNudo = sutura.posNudoBase.y + pArrastre * 0.68;
+          const xNudo = lerp(sutura.posNudoBase.x, -0.56, pArrastre);
+          sutura.grupoNudo.position.set(xNudo, yNudo, sutura.posNudoBase.z);
+          if (sutura.tramoConectado) sutura.tramoConectado.visible = pArrastre > 0.04;
           if (pArrastre > 0.02) {
-            instrumental.posicionarPinza(sutura.grupoNudo.position.x, yNudo + 0.05, sutura.posNudoBase.z + 0.02, 0.1, 0.15, 0.14, 0.02);
+            instrumental.posicionarPinza(xNudo, yNudo + 0.01, sutura.posNudoBase.z + 0.01, 0.08, 0.12, 0.12, 0.01);
           }
           sutura.matAlerta1.opacity = smoothstep(1.88, 2.15, t) * (1 - smoothstep(3.1, 3.7, t)) * 0.92;
           biologia.posicionarBacteriasEnCurva(sutura.curvaLazo, { desplazamiento: pArrastre * 0.46, escala: 1.05 + pArrastre * 0.25, t });
@@ -302,10 +305,11 @@ export function crearPlanoSecuencia({
         const pPinza = smoothstep(1.9, 2.75, t);
         const pJala = smoothstep(3.4, 6.8, t);
         if (pPinza > 0.01) {
-          const yNudo = sutura.posNudoBase.y + pJala * 0.95;
-          const xNudo = sutura.posNudoBase.x - pJala * 0.26;
+          const yNudo = sutura.posNudoBase.y + pJala * 0.66;
+          const xNudo = lerp(sutura.posNudoBase.x, -0.56, pJala);
           sutura.grupoNudo.position.set(xNudo, yNudo, sutura.posNudoBase.z);
-          instrumental.posicionarPinza(xNudo, lerp(2.5, yNudo + 0.05, pPinza), sutura.posNudoBase.z, 0.1, 0.15, 0.14, 0.02);
+          if (sutura.tramoConectado) sutura.tramoConectado.visible = pJala > 0.04;
+          instrumental.posicionarPinza(xNudo, lerp(2.5, yNudo + 0.02, pPinza), sutura.posNudoBase.z + 0.01, 0.08, 0.12, 0.12, 0.01);
         }
 
         sutura.matAlerta1.opacity = smoothstep(1.65, 2.0, t) * (1 - smoothstep(3.3, 3.8, t)) * 0.92;
@@ -393,16 +397,19 @@ export function crearPlanoSecuencia({
         instrumental.posicionarPinza(xNudo, yNudo + 0.06, sutura.posNudoBase.z, 0.1, 0.15, -0.12, 0.02);
 
         if (pEleva > 0.08) {
+          const altoCuello = Math.max(0.06, elevY * 0.92);
           sutura.cuelloLimpio.visible = true;
-          sutura.cuelloLimpio.scale.y = Math.max(0.25, pEleva * 1.15);
-          sutura.cuelloLimpio.position.set(-0.92, 0.74 + elevY * 0.65, 1.22);
+          sutura.cuelloLimpio.scale.set(1, altoCuello / 0.42, 1);
+          sutura.cuelloLimpio.rotation.set(0, 0, 0.06);
+          sutura.cuelloLimpio.position.set(-0.745 - pEleva * 0.01, 0.71 + altoCuello * 0.5, 1.202);
           sutura.matHiloLimpio.emissiveIntensity = 0.55 + smoothstep(1.6, 2.8, t) * 0.7;
         }
         const pTij = smoothstep(3.65, 5.25, t);
         const pCorte = smoothstep(5.55, 5.88, t);
         if (pTij > 0.01) {
-          instrumental.posicionarTijera(lerp(1.85, -0.22, pTij), lerp(1.05, 0.86, pTij), 1.28, 0.14, -0.18, 0.04, 0.22 * (1 - pCorte) + 0.025);
+          instrumental.posicionarTijera(lerp(1.85, -0.02, pTij), lerp(1.05, 0.82, pTij), 1.26, 0.12, -0.16, 0.04, 0.22 * (1 - pCorte) + 0.025);
         }
+        if (sutura.anilloCorteBien) sutura.anilloCorteBien.position.set(-0.745, 0.82, 1.34);
         sutura.matAcierto.opacity = smoothstep(5.6, 5.95, t) * 0.94;
 
         ctx.hud.fijarTitular('EL CORTE BAJO EL NUDO', 'blanco', 1);
@@ -590,12 +597,13 @@ export function crearPlanoSecuencia({
         h.puntos[2].grupo.visible = false;
         h.puntos[4].grupo.visible = false;
 
-        if (t < 4.2) {
-          consultorioPaciente.fijarFlexionRodilla(0.08 + Math.sin(smoothstep(0.3, 2.3, t) * Math.PI) * 0.22);
+        if (t < 3.9) {
+          consultorioPaciente.fijarFlexionRodilla(0.08 + Math.sin(smoothstep(0.25, 2.3, t) * Math.PI) * 0.26);
+          h.matTension.opacity = smoothstep(0.3, 0.9, t) * (1 - smoothstep(1.9, 2.4, t)) * 0.65;
           for (const r of [
-            { idx: 1, t0: 2.55, t1: 3.05 },
-            { idx: 3, t0: 3.1, t1: 3.6 },
-            { idx: 5, t0: 3.65, t1: 4.15 },
+            { idx: 1, t0: 2.35, t1: 2.85 },
+            { idx: 3, t0: 2.85, t1: 3.35 },
+            { idx: 5, t0: 3.35, t1: 3.85 },
           ]) {
             const pt = h.puntos[r.idx];
             const pr = smoothstep(r.t0, r.t1, t);
@@ -603,23 +611,26 @@ export function crearPlanoSecuencia({
             else if (pr > 0.01) pt.grupo.position.set(pr * 0.032, pt.yBase + pr * 0.01, pt.zBase + pr * 0.04);
           }
           ctx.hud.fijarTitular('LA PRUEBA DE LOS BORDES', 'blanco', 1);
-          rotulos.fijarInsigniaSuperior('BORDES FIRMES ✓', 'exito', smoothstep(0.7, 1.2, t));
+          rotulos.fijarInsigniaSuperior('BORDES FIRMES ✓', 'exito', smoothstep(0.6, 1.05, t));
         } else {
           h.puntos[1].grupo.visible = false;
           h.puntos[3].grupo.visible = false;
           h.puntos[5].grupo.visible = false;
           for (let i = 0; i < h.tiras.length; i++) {
             const tira = h.tiras[i];
-            const pT = smoothstep(4.45 + i * 0.42, 4.95 + i * 0.42, t);
+            const pT = smoothstep(3.95 + i * 0.52, 4.48 + i * 0.52, t);
             if (pT > 0.01) {
               tira.grupo.visible = true;
-              tira.grupo.position.set(0, tira.yBase, lerp(tira.zBase + 0.045, tira.zBase, pT));
-              if (i === 3 && t > 6.4) tira.grupo.rotation.z = -smoothstep(6.4, 7.6, t) * 0.08;
+              tira.grupo.position.set(0, tira.yBase, lerp(tira.zBase + 0.022, tira.zBase, pT));
+              if (i === 3 && t > 6.6) tira.grupo.rotation.z = -smoothstep(6.6, 7.9, t) * 0.05;
             }
           }
           ctx.hud.fijarTitular('LA PRUEBA DE LOS BORDES', 'blanco', 1);
-          if (t < 6.4) rotulos.fijarInsigniaSuperior('TIRAS ADHESIVAS · STERI-STRIPS', 'cian', smoothstep(4.35, 4.8, t));
-          else rotulos.fijarInsigniaSuperior('NO ARRANCAR · CAEN SOLAS', 'ambar', smoothstep(6.4, 6.8, t));
+          if (t < 6.35) rotulos.fijarInsigniaSuperior('TIRAS ADHESIVAS · STERI-STRIPS', 'cian', smoothstep(3.95, 4.3, t));
+          else {
+            rotulos.fijarInsigniaSuperior('NO ARRANCAR · CAEN SOLAS', 'ambar', smoothstep(6.35, 6.75, t));
+            rotulos.fijarInsigniaInferior('PIEL CERRADA Y PROTEGIDA ✓', 'exito', smoothstep(6.65, 7.05, t));
+          }
         }
         rotulos.actualizarSubtitulo('beat_10', t);
       },

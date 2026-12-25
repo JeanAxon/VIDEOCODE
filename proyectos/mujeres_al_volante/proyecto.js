@@ -15,10 +15,18 @@ import { beat05 } from './beats/beat_05.js';
 import { beat06 } from './beats/beat_06.js';
 import { beat07 } from './beats/beat_07.js';
 import { beat08 } from './beats/beat_08.js';
+import { beat09 } from './beats/beat_09.js';
+import { beat10 } from './beats/beat_10.js';
+import { beat11 } from './beats/beat_11.js';
+import { beat12 } from './beats/beat_12.js';
+import { beat13 } from './beats/beat_13.js';
+import { beat14 } from './beats/beat_14.js';
+import { beat15 } from './beats/beat_15.js';
+import { beat16 } from './beats/beat_16.js';
 
-const REALES = { beat_01: beat01, beat_02: beat02, beat_03: beat03, beat_04: beat04, beat_05: beat05, beat_06: beat06, beat_07: beat07, beat_08: beat08 };
+const REALES = { beat_01: beat01, beat_02: beat02, beat_03: beat03, beat_04: beat04, beat_05: beat05, beat_06: beat06, beat_07: beat07, beat_08: beat08, beat_09: beat09, beat_10: beat10, beat_11: beat11, beat_12: beat12, beat_13: beat13, beat_14: beat14, beat_15: beat15, beat_16: beat16 };
 // Mientras un beat no tenga escena real, guarda las piezas que saldrán en él. Al construirlo, sale de esta lista y se actualiza `seg` en piezas.json.
-const PENDIENTES = { beat_10: ['tablero'], beat_11: ['cabina', 'cabina_volante', 'mano_llaves'], beat_12: ['mano_celular'], beat_13: ['susto_ella'], beat_15: ['cabina_guantera'] };
+const PENDIENTES = {};
 
 await cargarLetra();
 const contenedor = document.getElementById('app');

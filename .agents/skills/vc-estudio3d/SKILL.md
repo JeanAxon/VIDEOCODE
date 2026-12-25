@@ -30,7 +30,8 @@ Construye escenas 3D estilizadas y cinematográficas usando `@libreria/estudio3d
 2. **Compuerta de Styleframes (obligatoria con el usuario):** muestra primero los frames iniciales de la tanda (`npm run ver:beats -- --proyecto=<id> --beats=A..B`) para validar iluminación, proporciones y composición antes de animar toda la secuencia.
 3. **Marca las bocas y las letras de la escena** para que `npm run auditar:visual` detecte subtítulos encima: desde la cámara 3D, coloca un `<div data-vc-boca="<nombre>">` del tamaño real de los labios dentro del `data-vc-personaje`, y `data-vc-letras="<qué dice>"` sobre letras u optotipos. Revisa tu tanda con `npm run auditar:visual -- --proyecto=<id> --beats=A..B` (unos 5 s por segundo de video; máximo 2 beats por orden).
 4. **Construir en tandas de ≤ 5 beats** usando `componerEscena3D` y `node scripts/contexto_beat.mjs <id> <beat>` para ediciones puntuales.
-5. **Validar visualmente y renderizar** pasando a `vc-render-qa`.
+5. **Mira mientras animas** con `npm run fotos -- --proyecto=<id> --fotos="04:3.1,04:palabra,13:2..4x6"`: mira primero la hoja (movimiento, composición, qué falla) y abre a tamaño completo solo las fotos que haya que juzgar. Las piezas se abren siempre completas. No escribas scripts de capturas.
+6. **Validar visualmente y renderizar** pasando a `vc-render-qa`.
 
 ## Reglas duras de calidad visual 3D
 
@@ -61,6 +62,8 @@ Construye escenas 3D estilizadas y cinematográficas usando `@libreria/estudio3d
 - Una mano `fina: true` se vuelve a esculpir en cada fotograma y cuesta varios segundos en cada uno: solo en planos muy cortos, y mejor con la mano quieta respecto a la muñeca.
 - Apoyar una prenda con `THREE.Raycaster` sale barato (`motor/rayosRapidos.js` lo acelera solo). No escribas otro.
 - Sin contornos negros, `grosorContorno: 0`: el motor se ahorra dibujar la escena dos veces.
+- **Preparación perezosa y beats solo 2D:** activa `preparacionPerezosa: true` en `proyecto.json` (o `perezoso: true` / `crear(ctx)` por beat) para que cada worker de render o revisión construya solo los beats 3D que le tocan y no los 16–20 beats enteros; en proyectos híbridos 2D↔3D, marca con `solo2d: true` los beats puramente 2D para omitir WebGL en esos tramos.
+- **Utilería privada por beat:** separa los props específicos de cada beat en archivos propios (`utileria/prop_bXX.js`) para que el caché incremental por grafo de imports de `scripts/render_video.mjs` no invalide los demás beats al corregir uno.
 
 ## Principios de movimiento y dirección de arte (aplicar siempre)
 

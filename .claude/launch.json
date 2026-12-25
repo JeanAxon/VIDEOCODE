@@ -4,9 +4,25 @@
     {
       "name": "vista-previa",
       "runtimeExecutable": "node_modules/.bin/vite",
-      "runtimeArgs": ["--port", "5199", "--strictPort", "--host", "127.0.0.1"],
+      "runtimeArgs": [
+        "--port",
+        "5199",
+        "--strictPort",
+        "--host",
+        "127.0.0.1"
+      ],
       "port": 5199,
       "url": "http://127.0.0.1:5199"
+    },
+    {
+      "name": "interfaz",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "interfaz/servidor.mjs",
+        "--puerto=3456"
+      ],
+      "port": 3456,
+      "url": "http://127.0.0.1:3456"
     }
   ]
 }

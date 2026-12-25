@@ -1,0 +1,425 @@
+{
+ "version": "escenas/2",
+ "motor": "laboratorio2d",
+ "fondo": "noche",
+ "subtitulos": "completos",
+ "portada": true,
+ "tamanoEstable": true,
+ "actores": {
+  "celular": {
+   "tipo": "objeto",
+   "objeto": "celular"
+  },
+  "tu": {
+   "tipo": "objeto",
+   "objeto": "persona"
+  },
+  "hermana": {
+   "tipo": "objeto",
+   "objeto": "persona"
+  },
+  "hijo": {
+   "tipo": "objeto",
+   "objeto": "persona"
+  },
+  "ladron": {
+   "tipo": "objeto",
+   "objeto": "ladron"
+  },
+  "billete": {
+   "tipo": "objeto",
+   "objeto": "billetes"
+  },
+  "calendario": {
+   "tipo": "objeto",
+   "objeto": "calendario",
+   "valor": 1,
+   "hasta": 7
+  }
+ },
+ "beats": [
+  {
+   "id": "beat_01",
+   "enfasis": [
+    "código",
+    "ella",
+    "ladrón"
+   ],
+   "acciones": [
+    {
+     "en": "inicio",
+     "hacer": "aparecer",
+     "actor": "celular"
+    },
+    {
+     "en": "código",
+     "hacer": "resaltar",
+     "actor": "celular"
+    },
+    {
+     "en": "WhatsApp",
+     "hacer": "aparecer",
+     "actor": "ladron",
+     "en_lugar_de": "celular"
+    },
+    {
+     "en": "ella",
+     "hacer": "resaltar",
+     "actor": "ladron"
+    },
+    {
+     "en": "Acabas",
+     "hacer": "aparecer",
+     "actor": "tu",
+     "en_lugar_de": "ladron"
+    },
+    {
+     "en": "cuenta",
+     "hacer": "aparecer",
+     "actor": "celular",
+     "en_lugar_de": "tu"
+    },
+    {
+     "en": "ladrón",
+     "hacer": "resaltar",
+     "actor": "celular"
+    }
+   ]
+  },
+  {
+   "id": "beat_02",
+   "enfasis": [
+    "foto",
+    "robaron",
+    "truco"
+   ],
+   "acciones": [
+    {
+     "en": "mensaje",
+     "hacer": "resaltar",
+     "actor": "celular"
+    },
+    {
+     "en": "número",
+     "hacer": "resaltar",
+     "actor": "celular"
+    },
+    {
+     "en": "foto",
+     "hacer": "resaltar",
+     "actor": "celular"
+    },
+    {
+     "en": "A",
+     "hacer": "aparecer",
+     "actor": "hermana",
+     "en_lugar_de": "celular"
+    },
+    {
+     "en": "robaron",
+     "hacer": "resaltar",
+     "actor": "hermana"
+    },
+    {
+     "en": "con#2",
+     "hacer": "aparecer",
+     "actor": "ladron",
+     "en_lugar_de": "hermana"
+    },
+    {
+     "en": "mismo",
+     "hacer": "resaltar",
+     "actor": "ladron"
+    }
+   ]
+  },
+  {
+   "id": "beat_03",
+   "enfasis": [
+    "error",
+    "número",
+    "llave"
+   ],
+   "acciones": [
+    {
+     "en": "inicio",
+     "hacer": "aparecer",
+     "actor": "celular",
+     "en_lugar_de": "ladron"
+    },
+    {
+     "en": "error",
+     "hacer": "resaltar",
+     "actor": "celular"
+    },
+    {
+     "en": "Pero",
+     "hacer": "aparecer",
+     "actor": "ladron",
+     "en_lugar_de": "celular"
+    },
+    {
+     "en": "poner",
+     "hacer": "aparecer",
+     "actor": "celular",
+     "en_lugar_de": "ladron"
+    },
+    {
+     "en": "teléfono",
+     "hacer": "resaltar",
+     "actor": "celular"
+    },
+    {
+     "en": "números",
+     "hacer": "resaltar",
+     "actor": "celular"
+    },
+    {
+     "en": "llave",
+     "hacer": "resaltar",
+     "actor": "celular"
+    }
+   ]
+  },
+  {
+   "id": "beat_04",
+   "enfasis": [
+    "cerró",
+    "dinero",
+    "paga"
+   ],
+   "acciones": [
+    {
+     "en": "diste",
+     "hacer": "resaltar",
+     "actor": "celular"
+    },
+    {
+     "en": "cerró",
+     "hacer": "resaltar",
+     "actor": "celular"
+    },
+    {
+     "en": "pide",
+     "hacer": "resaltar",
+     "actor": "celular"
+    },
+    {
+     "en": "hijo",
+     "hacer": "aparecer",
+     "actor": "hijo",
+     "en_lugar_de": "celular"
+    },
+    {
+     "en": "paga",
+     "hacer": "aparecer",
+     "actor": "ladron",
+     "en_lugar_de": "hijo"
+    },
+    {
+     "en": "cree",
+     "hacer": "resaltar",
+     "actor": "ladron"
+    }
+   ]
+  },
+  {
+   "id": "beat_05",
+   "enfasis": [
+    "sacarlo",
+    "nuevo",
+    "fuera"
+   ],
+   "acciones": [
+    {
+     "en": "inicio",
+     "hacer": "aparecer",
+     "actor": "tu",
+     "en_lugar_de": "ladron"
+    },
+    {
+     "en": "sacarlo",
+     "hacer": "resaltar",
+     "actor": "tu"
+    },
+    {
+     "en": "Entra",
+     "hacer": "aparecer",
+     "actor": "celular",
+     "en_lugar_de": "tu"
+    },
+    {
+     "en": "número",
+     "hacer": "resaltar",
+     "actor": "celular"
+    },
+    {
+     "en": "nuevo",
+     "hacer": "resaltar",
+     "actor": "celular"
+    },
+    {
+     "en": "ladrón",
+     "hacer": "aparecer",
+     "actor": "ladron",
+     "en_lugar_de": "celular"
+    },
+    {
+     "en": "fuera",
+     "hacer": "resaltar",
+     "actor": "ladron"
+    }
+   ]
+  },
+  {
+   "id": "beat_06",
+   "enfasis": [
+    "clave",
+    "siete",
+    "avisa"
+   ],
+   "acciones": [
+    {
+     "en": "inicio",
+     "hacer": "aparecer",
+     "actor": "celular",
+     "en_lugar_de": "ladron"
+    },
+    {
+     "en": "clave",
+     "hacer": "resaltar",
+     "actor": "celular"
+    },
+    {
+     "en": "cuenta",
+     "hacer": "aparecer",
+     "actor": "tu",
+     "en_lugar_de": "celular"
+    },
+    {
+     "en": "Entonces",
+     "hacer": "aparecer",
+     "actor": "calendario",
+     "en_lugar_de": "tu"
+    },
+    {
+     "en": "siete",
+     "hacer": "resaltar",
+     "actor": "calendario"
+    },
+    {
+     "en": "Mientras",
+     "hacer": "aparecer",
+     "actor": "tu",
+     "en_lugar_de": "calendario"
+    },
+    {
+     "en": "avisa",
+     "hacer": "resaltar",
+     "actor": "tu"
+    },
+    {
+     "en": "teléfono",
+     "hacer": "resaltar",
+     "actor": "tu"
+    }
+   ]
+  },
+  {
+   "id": "beat_07",
+   "enfasis": [
+    "clave",
+    "ajustes",
+    "verificación"
+   ],
+   "acciones": [
+    {
+     "en": "clave",
+     "hacer": "resaltar",
+     "actor": "tu"
+    },
+    {
+     "en": "Abre",
+     "hacer": "aparecer",
+     "actor": "celular",
+     "en_lugar_de": "tu"
+    },
+    {
+     "en": "ajustes",
+     "hacer": "resaltar",
+     "actor": "celular"
+    },
+    {
+     "en": "cuenta",
+     "hacer": "resaltar",
+     "actor": "celular"
+    },
+    {
+     "en": "activas",
+     "hacer": "resaltar",
+     "actor": "celular"
+    },
+    {
+     "en": "verificación",
+     "hacer": "resaltar",
+     "actor": "celular"
+    },
+    {
+     "en": "dos",
+     "hacer": "aparecer",
+     "actor": "ladron",
+     "en_lugar_de": "celular"
+    }
+   ]
+  },
+  {
+   "id": "beat_08",
+   "enfasis": [
+    "llámala",
+    "ella",
+    "foto"
+   ],
+   "acciones": [
+    {
+     "en": "inicio",
+     "hacer": "aparecer",
+     "actor": "celular",
+     "en_lugar_de": "ladron"
+    },
+    {
+     "en": "llámala",
+     "hacer": "resaltar",
+     "actor": "celular"
+    },
+    {
+     "en": "No",
+     "hacer": "aparecer",
+     "actor": "tu",
+     "en_lugar_de": "celular"
+    },
+    {
+     "en": "ella",
+     "hacer": "resaltar",
+     "actor": "tu"
+    },
+    {
+     "en": "Mándale",
+     "hacer": "aparecer",
+     "actor": "celular",
+     "en_lugar_de": "tu"
+    },
+    {
+     "en": "alguien",
+     "hacer": "aparecer",
+     "actor": "hermana",
+     "en_lugar_de": "celular"
+    },
+    {
+     "en": "foto",
+     "hacer": "resaltar",
+     "actor": "hermana"
+    }
+   ]
+  }
+ ]
+}

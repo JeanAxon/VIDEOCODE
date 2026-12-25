@@ -1,0 +1,9 @@
+{
+  "recomendada": "comida3d",
+  "propuestas": [
+    { "id": "comida3d", "nombre": "3D procedural", "estilo": "3d_procedural", "combinacion": "3d_con_rotulos_2d",
+      "por_que": "Se ve la comida de cerca, con brillo y volumen: el bocado se parte y las migas saltan", "costo": "alto: cada escena y casi cada objeto se programan", "riesgo": "que el pollo no parezca pollo; las manos se evitan o se cuidan mucho" },
+    { "id": "dibujo2d", "nombre": "Laboratorio 2D", "estilo": "laboratorio_2d",
+      "por_que": "Compara el crujiente y el blando partidos por dentro, como una lámina ilustrada", "costo": "medio: la comida no existe en la librería y se dibuja a mano", "riesgo": "explica muy bien, pero da menos hambre" }
+  ]
+}

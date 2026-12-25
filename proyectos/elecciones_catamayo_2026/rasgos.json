@@ -1,0 +1,68 @@
+{
+  "version": "rasgos/1",
+  "proyecto": "elecciones_catamayo_2026",
+  "creadoEn": "2026-12-25T16:02:54.796Z",
+  "actualizadoEn": "2026-12-25T16:02:54.796Z",
+  "nota": "rasgos/prediccion/calidad se congelan una vez (usa --forzar para recalcular). lecturas[] acumula el rendimiento: ventana prematura = Día 0-1, no concluye; dia2 filtra; dia7 es estable. Las etiquetas son heurísticas del canal (APRENDIZAJES.md), no puertas de limites_duros.json.",
+  "publicacion": {
+    "idPublicacion": "29285617881132014",
+    "fecha": "11/28/2026 20:04",
+    "enlace": "https://www.facebook.com/reel/30084117954608516/",
+    "titulo": "Analizamos quien podria ganar en las elecciones de Catamayo",
+    "duracionPublicadaSeg": 213,
+    "publicacionesEnRendimiento": 1
+  },
+  "rasgos": {
+    "duracionSeg": 213,
+    "fuenteDuracion": "duracion publicada (rendimiento.json)",
+    "beats": 28,
+    "palabras": 543,
+    "wpm": 153,
+    "sfx": 61,
+    "sfxPorMin": 17.2,
+    "hookTexto": "A horas de votar en Catamayo, un modelo matemático arroja un escenario inesperado.",
+    "hookPalabras": 13,
+    "hookNumeros": 0,
+    "hookSegundaPersona": 0,
+    "hookPregunta": 0,
+    "arquetipo": null
+  },
+  "prediccion": {
+    "ideaCentral": null,
+    "rubricaEngagement": null
+  },
+  "calidad": {
+    "calificacionGlobal": null,
+    "qaCompleto": null,
+    "qaGuionAudio": null
+  },
+  "fuentes": {
+    "guion": true,
+    "audio_tiempos": false,
+    "proyecto_json": true,
+    "calificaciones": false,
+    "qa_resultados": false,
+    "qa_guion_audio": false
+  },
+  "lecturas": [
+    {
+      "leidoEn": "2026-12-25T16:02:54.796Z",
+      "datosGeneradosEn": "2026-12-25T15:58:04.297Z",
+      "diasAlGenerar": 26.8,
+      "ventana": "dia7",
+      "vistas": 9197,
+      "retencionPct": 14.9,
+      "segundosMedios": 31.663,
+      "compartidos": 6,
+      "comentarios": 29,
+      "guardados": 4,
+      "reacciones": 88,
+      "compartidosPor1k": 0.652,
+      "comentariosPor1k": 3.153,
+      "guardadosPor1k": 0.43,
+      "etiquetas": [
+        "sospecha_gancho(ret<21%)"
+      ]
+    }
+  ]
+}

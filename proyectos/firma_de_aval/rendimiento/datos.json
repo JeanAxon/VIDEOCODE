@@ -1,0 +1,38 @@
+{
+  "version": "rendimiento_capturas/1",
+  "proyecto": "firma_de_aval",
+  "publicado": "2026-12-04",
+  "duracionSeg": 154,
+  "capturasLeidas": [
+    {
+      "archivo": "captura_2026-12-25_94f42608edbf3e61.png",
+      "huella": "94f42608edbf3e61"
+    },
+    {
+      "archivo": "captura_2026-12-25_a9cb690bffadde73.png",
+      "huella": "a9cb690bffadde73"
+    },
+    {
+      "archivo": "captura_2026-12-25_dacbee9d6f051f58.png",
+      "huella": "dacbee9d6f051f58"
+    },
+    {
+      "archivo": "captura_2026-12-25_f688ba32a33384c1.png",
+      "huella": "f688ba32a33384c1"
+    }
+  ],
+  "lecturas": [
+    {
+      "fecha": "2026-12-25",
+      "vistas": 484,
+      "compartidos": 0,
+      "comentarios": 0,
+      "reacciones": 4,
+      "retencionPct": 11,
+      "ret3sPct": 31.8,
+      "ret20sPct": 14.1,
+      "segundosMedios": 17,
+      "mayorCaidaSeg": 8
+    }
+  ]
+}
