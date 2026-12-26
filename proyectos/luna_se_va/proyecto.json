@@ -1,0 +1,94 @@
+{
+  "id": "luna_se_va",
+  "titulo": "La Luna está dejando a la Tierra",
+  "descripcion": "Reel vertical con planetas con cara: la ruptura entre la Tierra y la Luna, con un narrador y globos de texto.",
+  "perfil": "corto_dinamico",
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "estado": "en_guion",
+  "arquetipo": "dos_personas",
+  "ideaCentral": "La Luna se aleja porque la propia Tierra la empuja con sus mareas, pero ese empujón no le alcanza para irse del todo.",
+  "operacionMental": [
+    "multiplicar tu edad por cuatro para saber cuánto se ha alejado",
+    "entender que el mar de la Tierra empuja a la Luna y a cambio la Tierra gira más lento"
+  ],
+  "lecturaEnFrio": "La Luna se aleja un poco cada año. La Tierra le ruega que se quede sin saber que ella misma la empuja con su mar. Pierde eclipses y días cortos, pero no a la Luna.",
+  "lecturaEnFrioRevision": {
+    "revisor": "pendiente: lector sin contexto",
+    "metodo": "segundo_modelo",
+    "aprobado": false,
+    "fecha": "2026-12-24"
+  },
+  "rubricaEngagement": {
+    "nivel": 2,
+    "disparadorComentarios": "Beat 04: multiplica tu edad por cuatro y sabrás cuántos centímetros se ha alejado la Luna desde que naciste.",
+    "razonCompartir": "Enviárselo a esa persona que vive lejos y nunca se fue del todo.",
+    "revisor": "Agente VIDEOCODE (estación guion)",
+    "fecha": "2026-12-24"
+  },
+  "descripcionPublicacion": {
+    "promesa": "Por qué la Luna se aleja casi cuatro centímetros cada año, quién la empuja y por qué ese empujón no le alcanza para irse.",
+    "avisoLegal": "Historia de ficción con datos reales. Las cifras del futuro lejano son estimaciones de modelos científicos y pueden cambiar."
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titulo": "LA LUNA PIDIÓ ESPACIO"
+    },
+    {
+      "id": "beat_02",
+      "titulo": "CASI 4 CM POR AÑO"
+    },
+    {
+      "id": "beat_03",
+      "titulo": "LA PRUEBA DEL LÁSER"
+    },
+    {
+      "id": "beat_04",
+      "titulo": "TU EDAD × 4"
+    },
+    {
+      "id": "beat_05",
+      "titulo": "LA EMPUJA LA TIERRA"
+    },
+    {
+      "id": "beat_06",
+      "titulo": "EL MAR LA EMPUJA"
+    },
+    {
+      "id": "beat_07",
+      "titulo": "CADA TIRÓN LA ALEJA"
+    },
+    {
+      "id": "beat_08",
+      "titulo": "LOS DÍAS SE ALARGAN"
+    },
+    {
+      "id": "beat_09",
+      "titulo": "UN DÍA DE 23 HORAS Y MEDIA"
+    },
+    {
+      "id": "beat_10",
+      "titulo": "EL ÚLTIMO ECLIPSE TOTAL"
+    },
+    {
+      "id": "beat_11",
+      "titulo": "LE SOSTIENE EL EJE"
+    },
+    {
+      "id": "beat_12",
+      "titulo": "NO LE ALCANZA PARA IRSE"
+    },
+    {
+      "id": "beat_13",
+      "titulo": "EL SOL LLEGA ANTES"
+    },
+    {
+      "id": "beat_14",
+      "titulo": "NUNCA LE DA LA ESPALDA"
+    }
+  ]
+}

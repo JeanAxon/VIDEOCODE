@@ -1,0 +1,25 @@
+{
+  "trabajando": {},
+  "informes": [
+    {
+      "clave": "a96d4c98ba3a5069a",
+      "quien": "Agente visual-escenas",
+      "fecha": 1798153350234,
+      "texto": "**Los beats 04 a 06 están terminados y animados; los seis quedan en `ver_beats.png`.** El guardián no me bloqueó en ninguna edición del proyecto.\n1. **Promesas al dueño:** en 05 y 06 el subtítulo ya no tapa la cara del perro. En 04-1 el vecino muestra los dos ojos. 05-3 es una carrera de verdad: pies en el aire, galope y fondo que pasa hacia atrás.\n2. **Causas corregidas:** la cara tapada de 06-4 era el brillo del celular. La nube del 04 llegaba tarde de verdad, y acorté el viaje (pico calculado de unos 1.180 px/s). En árbol, aro y casa el juez medía partes fuera de cuadro; ajusté el dibujo sin quitar acciones.\n3. **Animación:** rehíce la entrada (cruzan el vano y la puerta se cierra), la sacudida del perro, que sigue en el mismo sitio de la sala, y la salida del vecino, que ahora retrocede de frente. Cambia lo aprobado en 06-2 (reloj, rótulo y personajes más arriba) y en 06-1 (plano más cerrado). En 02-1…\n…"
+    },
+    {
+      "clave": "a6ae4b91ab86688bc",
+      "quien": "Agente guion-textos",
+      "fecha": 1798155791311,
+      "texto": "1. **Título:** «¿A qué distancia cayó ese rayo? Cuenta los segundos» (51 caracteres). Los textos dicen que la distancia es aproximada, que no sirve para quedarse afuera y que al oír el trueno hay que entrar. El auto cerrado con techo metálico va en las 4 descripciones.\n2. **Redes:** Facebook, TikTok, YouTube Shorts e Instagram (usa el archivo de Facebook), cada una con comentario fijado. Incluye también un post corto y un carrusel.\n3. **Portada:** segundo 3,9, primer plano con el «3» y «CUENTA CONMIGO», en `C:\\Users\\Jean Ruiz\\Desktop\\VIDEOCODE\\salida\\trueno_cuenta_segundos\\exportes\\trueno_cuenta_segundos_portada.png` (y `.jpg`). La vi a tamaño completo y está limpia; descarté el «6» con el susto porque se entiende menos en pe…\n4. **Creados:** `C:\\Users\\Jean Ruiz\\Desktop\\VIDEOCODE\\proyectos\\trueno_cuenta_segundos\\publicacion.md` y, en la carpeta de la portada, `trueno_cuenta_segundos_facebook_reels.mp4`, `_tiktok.mp4` y `_youtube_shorts.mp4`.\n…"
+    }
+  ],
+  "decisiones": [],
+  "cierre": {
+    "sesion": "3e8254f4-d381-4988-9712-bc828c9b88f9",
+    "fecha": 1798158148992,
+    "texto": "Los dos renders completos están en marcha en Colab. En cuanto terminen los comparo, fotograma a fotograma, con el MP4 limpio.",
+    "pregunta": null,
+    "respuesta": null
+  }
+}

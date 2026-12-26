@@ -1,0 +1,3 @@
+import { cristiano } from '../utileria/cristiano.js';
+const cris = cristiano();   // después: cris.posar({ ... }), igual que persona('messi')
+// Otra copia en la misma escena: cristiano('_2'). Sombra joven de tiza: cristianoJoven().

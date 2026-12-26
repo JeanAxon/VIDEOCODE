@@ -17,6 +17,11 @@ import { RAIZ_REPO as RAIZ, resolverRutasProyecto } from './nucleo_proyectos.mjs
 import { enColab, exigirPermisoLocal, pcProtegida } from './equipo_local.mjs';
 import { tienePermiso } from './permiso_dueno.mjs';
 
+// En Windows el tar de Git lee «C:» como un servidor remoto: se usa el del sistema, que no admite «-I».
+const EN_WINDOWS = process.platform === 'win32';
+const TAR = EN_WINDOWS ? `${process.env.SystemRoot}\\System32\\tar.exe` : 'tar';
+const COMPRIMIR = EN_WINDOWS ? ['-czf'] : ['-I', 'gzip -1', '-cf'];
+
 const REMOTO = '/content/vc_remoto.py';
 const PARTE = 12 * 1024 * 1024; // una subida grande se corta con facilidad; por partes solo se repite la que falla
 const SUBIDAS_A_LA_VEZ = 4;
@@ -60,7 +65,14 @@ function citados(id, archivosProyecto) {
     .filter((f) => fs.existsSync(path.join(RAIZ, f))).map((f) => fs.readFileSync(path.join(RAIZ, f), 'utf8')).join('\n');
   const musica = listar('libreria/audio/musica').filter((f) => /\.(json|md)$/.test(f) || texto.includes(path.basename(f)));
   const referencias = [...new Set([...texto.matchAll(/Referencias\/([\w.-]+)/g)].map((m) => `Referencias/${m[1]}/video.mp4`))].filter((f) => fs.existsSync(path.join(RAIZ, f)));
-  return [...musica, ...referencias];
+  const piezas = archivosProyecto.filter((f) => f.endsWith('/piezas.json'))
+    .map((f) => JSON.parse(fs.readFileSync(path.join(RAIZ, f), 'utf8')).referencia).filter((f) => f && fs.existsSync(path.join(RAIZ, f)));
+  // Utilería de otros videos que el proyecto importa (muestras, piezas reutilizadas).
+  const otros = new Set(archivosProyecto.filter((f) => /\.m?js$/.test(f))
+    .flatMap((f) => [...fs.readFileSync(path.join(RAIZ, f), 'utf8').matchAll(/['"]@proyectos\/([\w-]+)\//g)].map((m) => m[1])));
+  otros.delete(id);
+  const prestadas = [...otros].flatMap((p) => listar(`proyectos/${p}/utileria`));
+  return [...musica, ...referencias, ...piezas, ...prestadas];
 }
 
 /** Solo archivos del núcleo del repo (sin `proyectos/*` ni audios/videos de proyectos), para calentar Colab sin proyecto. */
@@ -346,7 +358,7 @@ async function sincronizar(sesion, ids, extras, sinAudio, intentosGpu, { soloNuc
       if (subir.length) {
         fs.writeFileSync(path.join(tmp, 'lista'), subir.join('\n'));
         const tar = path.join(tmp, 'subida.tgz');
-        await ejecutarLocal('tar', ['-I', 'gzip -1', '-cf', tar, '-C', RAIZ, '--no-recursion', '-T', path.join(tmp, 'lista')]);
+        await ejecutarLocal(TAR, [...COMPRIMIR, tar, '-C', RAIZ, '--no-recursion', '-T', path.join(tmp, 'lista')]);
         const total = fs.statSync(tar).size;
         if (total <= CABE_EN_LLAMADA) {
           avisar(`Enviando ${subir.length} archivo(s) cambiados...`);
@@ -406,7 +418,7 @@ async function traer(sesion, { paquete, bytes, cambiados, borrados }, subidos, d
       const archivoPaquete = path.join(tmp, comprimido ? 'vuelta.tgz' : 'vuelta.tar');
       await transferir(sesion, 'download', paquete, archivoPaquete);
       fs.mkdirSync(path.join(tmp, 'd'));
-      await ejecutarLocal('tar', [comprimido ? '-xzf' : '-xf', archivoPaquete, '-C', path.join(tmp, 'd'), '--no-same-owner']);
+      await ejecutarLocal(TAR, [comprimido ? '-xzf' : '-xf', archivoPaquete, '-C', path.join(tmp, 'd'), '--no-same-owner']);
       for (const rel of cambiados.filter(permitido)) {
         const de = path.join(tmp, 'd', rel);
         if (!fs.lstatSync(de, { throwIfNoEntry: false })?.isFile()) continue;

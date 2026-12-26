@@ -1,0 +1,213 @@
+{
+  "perfil": "corto_dinamico",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "LA LUNA PIDIÓ ESPACIO",
+      "texto": "La Luna le pidió espacio a la Tierra y ya se está yendo. Tú la ves cada noche y no lo notas.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "vapor_silbido", "enSeg": 0.9, "volumenDb": -8 },
+        { "nombre": "vuelo_whoosh_fintech", "enSeg": 2.24, "volumenDb": -9 },
+        { "nombre": "puerta_chirriar", "enSeg": 5.24, "volumenDb": -10 }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "CASI 4 CM POR AÑO",
+      "texto": "Cada año se aleja casi cuatro centímetros. Es más o menos lo mismo que te crecen las uñas de la mano.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "impacto_madera_01", "enSeg": 0.1, "volumenDb": -8 },
+        { "nombre": "golpe_seco", "enSeg": 1.4, "volumenDb": -9 },
+        { "nombre": "whoosh_aire_01", "enSeg": 3.74, "volumenDb": -11 },
+        { "nombre": "hielo_crujir", "enSeg": 4.26, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "LA PRUEBA DEL LÁSER",
+      "texto": "La Tierra tiene pruebas porque los astronautas dejaron espejos en la Luna. Un láser rebota en ellos y mide la distancia con milímetros de error.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "brillo_cristal_01", "enSeg": 2.56, "volumenDb": -8 },
+        { "nombre": "holograma_impacto", "enSeg": 4.56, "volumenDb": -9 },
+        { "nombre": "rebote_agua", "enSeg": 4.94, "volumenDb": -10 },
+        { "nombre": "clic_raton", "enSeg": 7.02, "volumenDb": -6 }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "TU EDAD × 4",
+      "texto": "Haz la prueba y multiplica tu edad por cuatro. Esos son casi los centímetros que se ha alejado desde que naciste.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "lapiz_escribir", "enSeg": 1.04, "volumenDb": -8 },
+        { "nombre": "golpe_seco", "enSeg": 2.16, "volumenDb": -7 },
+        { "nombre": "cinta_adhesiva", "enSeg": 4.08, "volumenDb": -9 },
+        { "nombre": "pop_entrada_01", "enSeg": 5.84, "volumenDb": -8 }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "LA EMPUJA LA TIERRA",
+      "texto": "La Tierra le ruega que se quede. Casi nadie sabe que es ella quien la empuja con su propio mar.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "pop_gota_01", "enSeg": 1.54, "volumenDb": -7 },
+        { "nombre": "boom_profundo_01", "enSeg": 2.66, "volumenDb": -10 },
+        { "nombre": "agua_verter", "enSeg": 3.62, "volumenDb": -9 },
+        { "nombre": "agua_chorro", "enSeg": 4.22, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "EL MAR LA EMPUJA",
+      "texto": "La Luna le levanta el mar y se forma un bulto de agua. La Tierra gira tan rápido que se lo lleva por delante.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "agua_verter", "enSeg": 0.66, "volumenDb": -10 },
+        { "nombre": "burbuja_02", "enSeg": 2.26, "volumenDb": -8 },
+        { "nombre": "whoosh_aire_02", "enSeg": 3.92, "volumenDb": -9 },
+        { "nombre": "whoosh_rapido_01", "enSeg": 5.38, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "CADA TIRÓN LA ALEJA",
+      "texto": "Ese bulto tira de la Luna hacia adelante y la manda más lejos. La Tierra pone la fuerza y entonces gira más lento.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "tension_subir", "enSeg": 0.72, "volumenDb": -12 },
+        { "nombre": "vuelo_whoosh_fintech", "enSeg": 2.46, "volumenDb": -9 },
+        { "nombre": "apriete_tuerca", "enSeg": 4.8, "volumenDb": -9 },
+        { "nombre": "puerta_chirriar", "enSeg": 6.26, "volumenDb": -12 }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "LOS DÍAS SE ALARGAN",
+      "texto": "Por eso tus días se alargan casi dos milésimas de segundo cada siglo. Tu lunes eterno tiene algo de cierto.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "tictac_reloj", "enSeg": 0.64, "volumenDb": -10 },
+        { "nombre": "campana_mostrador", "enSeg": 3.22, "volumenDb": -11 },
+        { "nombre": "alarma", "enSeg": 4.26, "volumenDb": -12 },
+        { "nombre": "pop_01", "enSeg": 5.68, "volumenDb": -10 }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "UN DÍA DE 23 HORAS Y MEDIA",
+      "texto": "En tiempos de dinosaurios el día duraba unas veintitrés horas y media. Una almeja lo dejó anotado raya por raya en su concha.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "leon_rugido", "enSeg": 0.94, "volumenDb": -9 },
+        { "nombre": "odometro_rodar", "enSeg": 2.54, "volumenDb": -10 },
+        { "nombre": "burbuja_02", "enSeg": 4.78, "volumenDb": -9 },
+        { "nombre": "lapiz_escribir", "enSeg": 6.44, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "EL ÚLTIMO ECLIPSE TOTAL",
+      "texto": "De lejos la Luna se ve más chica y tapa menos al Sol. En unos seiscientos millones de años habrá un último eclipse total.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "whoosh_corto_01", "enSeg": 0.32, "volumenDb": -11 },
+        { "nombre": "pop_01", "enSeg": 1.64, "volumenDb": -9 },
+        { "nombre": "boom_profundo_01", "enSeg": 6.18, "volumenDb": -10 },
+        { "nombre": "remate_gong_01", "enSeg": 6.88, "volumenDb": -10 }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "LE SOSTIENE EL EJE",
+      "texto": "La Luna también le sostiene el eje a la Tierra. Dentro de miles de millones de años ese eje podría tambalearse muchísimo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "impacto_suave", "enSeg": 1.06, "volumenDb": -8 },
+        { "nombre": "latido_grave", "enSeg": 3.44, "volumenDb": -10 },
+        { "nombre": "cimientos_subir", "enSeg": 5.7, "volumenDb": -10 }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "NO LE ALCANZA PARA IRSE",
+      "texto": "Pero ese empujón no le alcanza para escaparse. La Luna se irá cada vez más despacio hasta quedar frente a frente.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "error_negado", "enSeg": 0.97, "volumenDb": -12 },
+        { "nombre": "whoosh_corto", "enSeg": 1.77, "volumenDb": -10 },
+        { "nombre": "tick_01", "enSeg": 4.37, "volumenDb": -8 },
+        { "nombre": "brillo_cristal_01", "enSeg": 5.81, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "EL SOL LLEGA ANTES",
+      "texto": "Para eso faltan unos cincuenta mil millones de años. El Sol se muere mucho antes y les arruina la escena romántica.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "odometro_rodar", "enSeg": 0.98, "volumenDb": -10 },
+        { "nombre": "tension_subir", "enSeg": 3.22, "volumenDb": -12 },
+        { "nombre": "explosion_lejana", "enSeg": 3.64, "volumenDb": -9 },
+        { "nombre": "glitch_error", "enSeg": 4.8, "volumenDb": -12 }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "NUNCA LE DA LA ESPALDA",
+      "texto": "Mientras tanto la Luna se aleja sin darle nunca la espalda. Mándaselo a quien vive lejos y nunca se fue del todo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "whoosh_aire_01", "enSeg": 1.28, "volumenDb": -11 },
+        { "nombre": "brillo_cristal_01", "enSeg": 2.58, "volumenDb": -11 },
+        { "nombre": "pop_entrada_01", "enSeg": 3.66, "volumenDb": -9 },
+        { "nombre": "cierre_feliz", "enSeg": 6.02, "volumenDb": -11 }
+      ]
+    }
+  ]
+}

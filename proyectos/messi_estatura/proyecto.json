@@ -1,0 +1,28 @@
+{
+  "id": "messi_estatura",
+  "titulo": "Messi iba a medir 1,60",
+  "descripcion": "Reel vertical: cómo creció Messi, por qué el Barcelona creyó en él y qué lo hizo tan bueno con 1,69 m.",
+  "perfil": "stupy_doo",
+  "resolucion": { "ancho": 720, "alto": 1280 },
+  "fps": 30,
+  "estado": "en_guion",
+  "arquetipo": "dos_personas",
+  "ideaCentral": "El tratamiento le dio a Messi centímetros, pero lo que lo hizo distinto fue cómo aprendió a usar ese cuerpo y a leer el partido.",
+  "operacionMental": [
+    "separar lo que dio la hormona de lo que puso Messi",
+    "comparar en qué gana cada uno, Messi y Cristiano"
+  ],
+  "lecturaEnFrio": "Un papá cree que su hijo no llegará al fútbol por bajito. Messi iba a medir como mucho uno sesenta. Si lo juzgas solo por la estatura, puedes frenar a un niño con talento.",
+  "lecturaEnFrioRevision": { "revisor": "Claude Sonnet (agente nuevo que solo vio el texto)", "metodo": "segundo_modelo", "aprobado": true, "fecha": "2026-12-24" },
+  "rubricaEngagement": {
+    "nivel": 2,
+    "disparadorComentarios": "Probar en casa el giro con pasos cortos y con zancadas (beat 11); Messi contra Cristiano con lo que gana cada uno (beats 15 a 20).",
+    "razonCompartir": "Enviárselo al papá que quiere sacar a su hijo del fútbol por bajito.",
+    "revisor": "Agente VIDEOCODE (estación guion)",
+    "fecha": "2026-12-24"
+  },
+  "descripcionPublicacion": {
+    "promesa": "Cómo creció Messi, quién creyó en él y por qué juega así midiendo 1,69 m.",
+    "avisoLegal": "Información general, no consejo médico: la hormona de crecimiento solo la indica un especialista. Estadísticas con corte a diciembre de 2026."
+  }
+}

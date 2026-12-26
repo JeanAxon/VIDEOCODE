@@ -1,0 +1,23 @@
+{
+  "recomendada": "cerca",
+  "propuestas": [
+    {
+      "id": "cerca",
+      "nombre": "Ella y su perro, de cerca",
+      "estilo": "laboratorio_2d",
+      "combinacion": "laboratorio_con_personajes",
+      "por_que": "Dibujo animado de noche: el relámpago les ilumina la cara, esperan bajo la lluvia y saltan del susto con el trueno",
+      "costo": "bajo: personas, perro, casa y árbol ya están hechos; se compone cada plano",
+      "riesgo": "hay que cuidar manos, correa y gestos en cada plano"
+    },
+    {
+      "id": "lejos",
+      "nombre": "Siluetas y la onda que viaja",
+      "estilo": "laboratorio_2d",
+      "combinacion": "laboratorio_con_personajes",
+      "por_que": "Atardecer con siluetas: se ve el sonido salir del rayo y acercarse un anillo por segundo hasta llegar a ellos",
+      "costo": "bajo: mismas figuras en silueta, casi sin gestos que cuidar",
+      "riesgo": "emociona menos: no se ven caras y las figuras salen pequeñas"
+    }
+  ]
+}

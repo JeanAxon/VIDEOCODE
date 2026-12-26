@@ -20,8 +20,8 @@
 - Ningún fallo registrado en las compuertas corridas hasta ahora.
 
 ## Siguiente paso (contexto mínimo obligatorio)
-- **Estación:** `guion` · **Modelo recomendado:** `Opus / Pro (creativo)`
-- **Skill única a cargar:** `vc-investigar → vc-guion (+ voz-canal)`
-- **Acción exacta:** Investigar fuentes verificadas (`investigacion.md`) y compilar `guion.json`
-- **Lee SOLO:** `proyectos/billete_falso_como_llega_al_cajero/PIZARRON.md`, `RENDIMIENTO.md`, `APRENDIZAJES.md`
+- **Estación:** `guion` · **Modelo recomendado:** `ninguno: es una pregunta al dueño`
+- **Skill única a cargar:** `ninguna`
+- **Acción exacta:** Preguntar al dueño con `AskUserQuestion`, en una sola ventana, quién lo hace y quién lo revisa: «Paso · billete_falso_como_llega_al_cajero · guion: ¿quién escribe el texto?» (Manual: escribes o pegas tu texto y queda aprobado) y «Revisión · billete_falso_como_llega_al_cajero · guion: ¿quién revisa el texto?» (Manual: lees el texto, lo corriges ahí mismo si quieres y lo apruebas). Opciones exactas `Manual` y `Automático`
+- **Lee SOLO:** `proyectos/billete_falso_como_llega_al_cajero/PIZARRON.md`
 - **PROHIBIDO leer (ahorro de contexto):** `AVANCE.md` completo, `qa_resultados.json` completo, `utileria/anclasPalabras.js`, `libreria/*.js` enteros, respaldos (`.snapshots/`, `piezas_previas/`), beats ya aprobados que no vayas a tocar ni skills de otras estaciones.

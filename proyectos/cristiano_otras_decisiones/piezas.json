@@ -1,0 +1,311 @@
+{
+ "referencia": "salida/cristiano_otras_decisiones/referencia_piezas.mp4",
+ "piezas": [
+  {
+   "id": "cara",
+   "acepta": [
+    "hombre",
+    "futbolista",
+    "jugador",
+    "cristiano",
+    "ronaldo"
+   ],
+   "beat": "beat_01",
+   "seg": 0.5,
+   "recorte": [
+    0,
+    0.05,
+    1,
+    0.6
+   ],
+   "referencia": {
+    "seg": 0.5,
+    "recorte": [
+     0.2,
+     0.1748,
+     0.55,
+     0.2927
+    ]
+   }
+  },
+  {
+   "id": "busto",
+   "acepta": [
+    "hombre",
+    "futbolista",
+    "jugador",
+    "cristiano",
+    "ronaldo"
+   ],
+   "beat": "beat_03",
+   "seg": 0.9,
+   "recorte": [
+    0,
+    0.18,
+    1,
+    0.49
+   ],
+   "referencia": {
+    "seg": 1.5,
+    "recorte": [
+     0.05,
+     0.1667,
+     0.9,
+     0.5556
+    ]
+   }
+  },
+  {
+   "id": "cuerpo_frente",
+   "acepta": [
+    "hombre",
+    "futbolista",
+    "jugador",
+    "cristiano",
+    "ronaldo"
+   ],
+   "beat": "beat_03",
+   "seg": 6.6,
+   "recorte": [
+    0.57,
+    0.155,
+    0.34,
+    0.455
+   ],
+   "referencia": {
+    "seg": 2.5,
+    "recorte": [
+     0.3,
+     0.06,
+     0.6,
+     0.8795
+    ]
+   }
+  },
+  {
+   "id": "cuerpo_espaldas",
+   "acepta": [
+    "hombre",
+    "futbolista",
+    "jugador",
+    "cristiano",
+    "ronaldo"
+   ],
+   "beat": "beat_02",
+   "seg": 4.2,
+   "recorte": [
+    0.1,
+    0.08,
+    0.8,
+    0.59
+   ]
+  },
+  {
+   "id": "manos_cruzadas",
+   "acepta": [
+    "mano",
+    "brazo"
+   ],
+   "beat": "beat_05",
+   "seg": 2.7,
+   "recorte": [
+    0.05,
+    0.4,
+    0.9,
+    0.265
+   ]
+  },
+  {
+   "id": "manos_cintura",
+   "acepta": [
+    "mano",
+    "brazo"
+   ],
+   "beat": "beat_04",
+   "seg": 0.6,
+   "recorte": [
+    0,
+    0.5,
+    1,
+    0.4
+   ]
+  },
+  {
+   "id": "manos_trofeo",
+   "acepta": [
+    "trofeo",
+    "balon",
+    "pelota"
+   ],
+   "beat": "beat_03",
+   "seg": 6.6,
+   "recorte": [
+    0.1,
+    0.005,
+    0.32,
+    0.2
+   ],
+   "referencia": {
+    "seg": 2.5,
+    "recorte": [
+     0.35,
+     0.2498,
+     0.3,
+     0.1999
+    ]
+   }
+  },
+  {
+   "id": "podio",
+   "acepta": [
+    "podio"
+   ],
+   "beat": "beat_03",
+   "seg": 6.6,
+   "recorte": [
+    0,
+    0.005,
+    1,
+    0.665
+   ]
+  },
+  {
+   "id": "copa",
+   "acepta": [
+    "copa",
+    "trofeo"
+   ],
+   "beat": "beat_02",
+   "seg": 0.4,
+   "recorte": [
+    0.1,
+    0.22,
+    0.8,
+    0.46
+   ]
+  },
+  {
+   "id": "copa_sostenida",
+   "acepta": [
+    "copa",
+    "trofeo"
+   ],
+   "beat": "beat_05",
+   "seg": 6,
+   "recorte": [
+    0,
+    0.118,
+    1,
+    0.55
+   ]
+  },
+  {
+   "id": "balones",
+   "acepta": [
+    "balon",
+    "pelota"
+   ],
+   "beat": "beat_02",
+   "seg": 2.3,
+   "recorte": [
+    0,
+    0.1,
+    1,
+    0.57
+   ]
+  },
+  {
+   "id": "camiseta_colgada",
+   "acepta": [
+    "camiseta",
+    "playera"
+   ],
+   "beat": "beat_05",
+   "seg": 0.3,
+   "recorte": [
+    0.02,
+    0.16,
+    0.62,
+    0.47
+   ]
+  },
+  {
+   "id": "mano_camiseta",
+   "acepta": [
+    "mano",
+    "camiseta",
+    "playera"
+   ],
+   "beat": "beat_07",
+   "seg": 5.1,
+   "recorte": [
+    0,
+    0.13,
+    1,
+    0.58
+   ]
+  },
+  {
+   "id": "bota_oro",
+   "acepta": [
+    "bota",
+    "botin",
+    "zapato",
+    "zapatilla"
+   ],
+   "beat": "beat_08",
+   "seg": 5.4,
+   "recorte": [
+    0,
+    0.2,
+    1,
+    0.56
+   ]
+  },
+  {
+   "id": "trofeo_liga",
+   "acepta": [
+    "copa",
+    "trofeo"
+   ],
+   "beat": "beat_08",
+   "seg": 7.2,
+   "recorte": [
+    0.1,
+    0.2,
+    0.8,
+    0.48
+   ]
+  },
+  {
+   "id": "camiseta_tu",
+   "acepta": [
+    "camiseta",
+    "playera"
+   ],
+   "beat": "beat_12",
+   "seg": 1.6,
+   "recorte": [
+    0.05,
+    0.17,
+    0.9,
+    0.5
+   ]
+  },
+  {
+   "id": "sentado_espaldas",
+   "acepta": [
+    "sentado",
+    "sentada"
+   ],
+   "beat": "beat_13",
+   "seg": 5.1,
+   "recorte": [
+    0.05,
+    0.14,
+    0.9,
+    0.58
+   ]
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": "escenas/2",
+  "motor": "laboratorio2d",
+  "fondo": "noche",
+  "subtitulos": "completos",
+  "actores": {
+    "hijo": { "tipo": "objeto", "objeto": "persona" },
+    "papa": { "tipo": "objeto", "objeto": "persona" },
+    "leo": { "tipo": "objeto", "objeto": "persona" },
+    "medida": { "tipo": "etiqueta", "texto": "1,60 m" }
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "enfasis": ["bajito", "sesenta"],
+      "acciones": [
+        { "en": "inicio", "hacer": "aparecer", "actor": "hijo" },
+        { "en": "bajito", "hacer": "resaltar", "actor": "hijo" },
+        { "en": "crees", "hacer": "aparecer", "actor": "papa", "en_lugar_de": "hijo" },
+        { "en": "Messi", "hacer": "aparecer", "actor": "leo", "en_lugar_de": "papa" },
+        { "en": "sesenta", "hacer": "aparecer", "actor": "medida", "encima_de": "leo" }
+      ]
+    }
+  ]
+}

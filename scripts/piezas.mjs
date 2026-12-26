@@ -38,7 +38,9 @@ const ESTILOS_MUNECO = ['estudio_3d'];
 // Excepción que autorizó el dueño el 2026-12-24, solo para ese video y esas seis piezas: que «recuerden a otra cosa»
 // es un aviso. Lo que no se reconoce o tiene un defecto grave sigue bloqueando. No añadas otras sin su permiso.
 // El 2026-12-25 autorizó lo mismo para ocho piezas de llamada_voz_clonada.
+// El 2026-12-25 autorizó lo mismo para los parecidos no graves de cristiano_otras_decisiones.
 const PARECIDOS_COMO_AVISO = {
+  cristiano_otras_decisiones: ['cara', 'busto', 'cuerpo_frente', 'cuerpo_espaldas', 'manos_cruzadas', 'manos_cintura', 'manos_trofeo', 'podio', 'copa', 'copa_sostenida', 'balones', 'camiseta_colgada', 'mano_camiseta', 'bota_oro', 'trofeo_liga', 'camiseta_tu', 'sentado_espaldas'],
   mujeres_al_volante: ['botella', 'llaves', 'tapas', 'celular', 'susto_ella', 'guantera'],
   llamada_voz_clonada: ['desconocido', 'sueter_que_se_teje', 'tenis', 'bolsa_de_mano', 'falso_abogado', 'etiqueta_cosida', 'fajo_con_hilo', 'maletin'],
 };

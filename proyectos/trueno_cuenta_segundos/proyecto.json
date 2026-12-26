@@ -1,0 +1,35 @@
+{
+  "id": "trueno_cuenta_segundos",
+  "titulo": "¿A qué distancia cayó ese rayo? Cuenta los segundos",
+  "descripcion": "Reel vertical corto: cuenta del rayo al trueno, qué distancia da y por qué no sirve para quedarte afuera.",
+  "perfil": "corto_dinamico",
+  "modoCine": true,
+  "capturaSegura": true,
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "estado": "en_guion",
+  "arquetipo": "riesgo_evitable",
+  "ideaCentral": "Contar los segundos te dice a qué distancia cayó el rayo, pero si oyes el trueno ya tienes que estar adentro.",
+  "operacionMental": "Dividir entre tres los segundos que pasan del rayo al trueno.",
+  "lecturaEnFrio": "Cae un rayo y esperas bajo un árbol. Cuentas los segundos hasta el trueno y crees que cayó lejos. Si lo oíste, el siguiente puede alcanzarte. Tienes que entrar a la casa.",
+  "lecturaEnFrioRevision": {
+    "revisor": "agente nuevo, solo texto",
+    "metodo": "segundo_modelo",
+    "aprobado": true,
+    "fecha": "2026-12-24"
+  },
+  "rubricaEngagement": {
+    "nivel": 2,
+    "disparadorComentarios": "Beat 04: un rayo puede caer a quince kilómetros de la lluvia con cielo azul, umbral que invita a contar casos propios.",
+    "razonCompartir": "Enviárselo a quien sale al patio apenas deja de llover, sin esperar la media hora.",
+    "revisor": "Agente VIDEOCODE (estación guion)",
+    "fecha": "2026-12-24"
+  },
+  "descripcionPublicacion": {
+    "promesa": "Cómo saber a qué distancia cayó un rayo contando los segundos y por qué debes entrar al primer trueno. Si no hay una casa cerca, también sirve un auto cerrado con techo metálico.",
+    "avisoLegal": "Información general: la distancia es aproximada. Durante una tormenta sigue siempre los avisos de protección civil o del servicio meteorológico de tu país."
+  }
+}

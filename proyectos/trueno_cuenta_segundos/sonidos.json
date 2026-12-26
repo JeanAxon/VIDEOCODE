@@ -1,0 +1,321 @@
+{
+  "necesidades": [],
+  "ambientes": [
+    {
+      "nombre": "ambiente_lluvia",
+      "desde": "beat_01",
+      "hasta": "beat_03",
+      "volumenDb": 1
+    },
+    {
+      "nombre": "ambiente_lluvia",
+      "desde": "beat_05",
+      "hasta": "beat_05",
+      "volumenDb": 0
+    }
+  ],
+  "efectos": {
+    "beat_01": [
+      {
+        "nombre": "tick_01",
+        "enSeg": 1.2,
+        "volumenDb": -10,
+        "tonoSt": 0,
+        "sinRotar": true,
+        "pan": 0
+      },
+      {
+        "nombre": "tick_01",
+        "enSeg": 2.2,
+        "volumenDb": -10,
+        "tonoSt": 0,
+        "sinRotar": true,
+        "pan": 0
+      },
+      {
+        "nombre": "tick_01",
+        "enSeg": 3.2,
+        "volumenDb": -10,
+        "tonoSt": 0,
+        "sinRotar": true,
+        "pan": 0
+      },
+      {
+        "nombre": "tick_01",
+        "enSeg": 4.2,
+        "volumenDb": -10,
+        "tonoSt": 0,
+        "sinRotar": true,
+        "pan": 0
+      },
+      {
+        "nombre": "tick_01",
+        "enSeg": 5.2,
+        "volumenDb": -10,
+        "tonoSt": 0,
+        "sinRotar": true,
+        "pan": 0
+      },
+      {
+        "nombre": "explosion_lejana_01",
+        "enSeg": 6.2,
+        "volumenDb": -2,
+        "tonoSt": 0,
+        "sinRotar": true,
+        "clase": "impacto",
+        "pan": 0.1
+      },
+      {
+        "nombre": "trueno_02",
+        "enSeg": 6.2,
+        "volumenDb": -2,
+        "tonoSt": 0,
+        "sinRotar": true,
+        "clase": "impacto",
+        "pan": -0.1
+      },
+      {
+        "nombre": "explosion_lejana_02",
+        "enSeg": 6.2,
+        "volumenDb": -2,
+        "tonoSt": -1,
+        "sinRotar": true,
+        "clase": "impacto",
+        "pan": 0
+      }
+    ],
+    "beat_02": [
+      {
+        "nombre": "rebote_agua",
+        "enSeg": 0.37,
+        "volumenDb": -10,
+        "pan": 0.35
+      },
+      {
+        "nombre": "zoom_aire_01",
+        "enSeg": 1.96,
+        "volumenDb": -10
+      },
+      {
+        "nombre": "tick_cuenta_01",
+        "enSeg": 2.96,
+        "volumenDb": -10,
+        "tonoSt": 0,
+        "sinRotar": true,
+        "pan": 0
+      },
+      {
+        "nombre": "tick_cuenta_01",
+        "enSeg": 3.96,
+        "volumenDb": -10,
+        "tonoSt": 0,
+        "sinRotar": true,
+        "pan": 0
+      },
+      {
+        "nombre": "pop_titulo",
+        "enSeg": 4.96,
+        "volumenDb": -10,
+        "sinRotar": true
+      },
+      {
+        "nombre": "tick_cuenta_01",
+        "enSeg": 5.96,
+        "volumenDb": -10,
+        "tonoSt": 0,
+        "sinRotar": true,
+        "pan": 0
+      },
+      {
+        "nombre": "tick_cuenta_01",
+        "enSeg": 6.96,
+        "volumenDb": -10,
+        "tonoSt": 0,
+        "sinRotar": true,
+        "pan": 0
+      },
+      {
+        "nombre": "pop_titulo",
+        "enSeg": 7.96,
+        "volumenDb": -9,
+        "sinRotar": true
+      }
+    ],
+    "beat_03": [
+      {
+        "nombre": "ropa_mover_03",
+        "enSeg": 0.62,
+        "volumenDb": -10,
+        "sinRotar": true
+      },
+      {
+        "nombre": "zoom_aire_03",
+        "enSeg": 1.9,
+        "volumenDb": -10,
+        "sinRotar": true
+      },
+      {
+        "nombre": "impacto_suave",
+        "enSeg": 3,
+        "volumenDb": -9
+      }
+    ],
+    "beat_04": [
+      {
+        "nombre": "agua_chorro",
+        "enSeg": 0,
+        "volumenDb": -12,
+        "sinRotar": true,
+        "pan": 0.2
+      },
+      {
+        "nombre": "zoom_aire_01",
+        "enSeg": 0.76,
+        "volumenDb": -8,
+        "sinRotar": true,
+        "pan": 0.3
+      },
+      {
+        "nombre": "zoom_aire_04",
+        "enSeg": 1.28,
+        "volumenDb": -10,
+        "sinRotar": true
+      },
+      {
+        "nombre": "rebote_agua",
+        "enSeg": 3.5,
+        "volumenDb": -10,
+        "sinRotar": true,
+        "pan": 0.3
+      },
+      {
+        "nombre": "paso_cemento_01",
+        "enSeg": 4,
+        "volumenDb": -11
+      },
+      {
+        "nombre": "paso_cemento_02",
+        "enSeg": 4.32,
+        "volumenDb": -11
+      }
+    ],
+    "beat_05": [
+      {
+        "nombre": "tachon_marcador",
+        "enSeg": 0.72,
+        "volumenDb": -8,
+        "sinRotar": true,
+        "pan": 0.3
+      },
+      {
+        "nombre": "rebote_agua",
+        "enSeg": 1.7,
+        "volumenDb": -10,
+        "sinRotar": true,
+        "pan": 0.3
+      },
+      {
+        "nombre": "zoom_aire_03",
+        "enSeg": 2.6,
+        "volumenDb": -9,
+        "sinRotar": true
+      },
+      {
+        "nombre": "rebote_agua",
+        "enSeg": 2.86,
+        "volumenDb": -9,
+        "sinRotar": true
+      },
+      {
+        "nombre": "trueno_02",
+        "enSeg": 3.94,
+        "volumenDb": -6,
+        "sinRotar": true,
+        "clase": "impacto",
+        "pan": -0.3
+      },
+      {
+        "nombre": "correr_pasos_01",
+        "enSeg": 4.2,
+        "volumenDb": -10,
+        "sinRotar": true
+      },
+      {
+        "nombre": "puerta_abrir_01",
+        "enSeg": 4.94,
+        "volumenDb": -9,
+        "sinRotar": true,
+        "pan": -0.2
+      },
+      {
+        "nombre": "puerta_cerrar_02",
+        "enSeg": 6.2,
+        "volumenDb": -7,
+        "sinRotar": true,
+        "pan": -0.2
+      }
+    ],
+    "beat_06": [
+      {
+        "nombre": "ropa_mover_03",
+        "enSeg": 0.1,
+        "volumenDb": -9,
+        "sinRotar": true,
+        "pan": 0.2
+      },
+      {
+        "nombre": "rebote_agua",
+        "enSeg": 0.3,
+        "volumenDb": -11,
+        "sinRotar": true,
+        "pan": 0.2
+      },
+      {
+        "nombre": "pop_titulo",
+        "enSeg": 1.51,
+        "volumenDb": -10,
+        "sinRotar": true
+      },
+      {
+        "nombre": "explosion_lejana_01",
+        "enSeg": 2.39,
+        "volumenDb": -13,
+        "sinRotar": true,
+        "pan": 0.4
+      },
+      {
+        "nombre": "tictac_reloj",
+        "enSeg": 2.7,
+        "volumenDb": -10,
+        "sinRotar": true,
+        "pan": -0.2
+      },
+      {
+        "nombre": "vidrio_toque",
+        "enSeg": 4.07,
+        "volumenDb": -9,
+        "sinRotar": true
+      },
+      {
+        "nombre": "paso_cemento_03",
+        "enSeg": 4.78,
+        "volumenDb": -11,
+        "sinRotar": true
+      },
+      {
+        "nombre": "vidrio_notificacion",
+        "enSeg": 5.12,
+        "volumenDb": -9,
+        "sinRotar": true,
+        "pan": -0.2
+      },
+      {
+        "nombre": "puerta_cerrar_02",
+        "enSeg": 6.42,
+        "volumenDb": -8,
+        "sinRotar": true,
+        "pan": -0.3
+      }
+    ]
+  }
+}

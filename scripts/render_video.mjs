@@ -4,6 +4,7 @@
 //      [--workers=N] [--formato=jpeg|png] [--json] [--json-progreso] [--mudo] [--audio=<ruta>]
 //      [--movimiento-reducido]  (genera <id>_movimiento_reducido.mp4 sin flashes/animaciones CSS y con SFX -6 dB)
 //      [--motion-blur] [--submuestras=1..16] [--obturador=0.05..1.0] [--aislar-red] [--sin-cdp]
+import { fotosIguales, medidaFoto } from './comparar_fotos.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -267,13 +268,13 @@ function basesPlaywright() {
 }
 
 /** Devuelve el ejecutable exacto de Chromium que se va a lanzar (Windows, Linux o macOS). */
-function encontrarChromiumPlaywright() {
+function encontrarChromiumPlaywright({ soloHeadlessShell = false } = {}) {
   const candidatos = [];
 
   // 1) Ruta canónica informada por playwright-core (funciona en cualquier sistema).
   try {
     const canonica = chromium.executablePath();
-    if (canonica && fs.existsSync(canonica)) candidatos.push(canonica);
+    if (!soloHeadlessShell && canonica && fs.existsSync(canonica)) candidatos.push(canonica);
   } catch {
     // Algunas versiones no exponen executablePath(): se continúa con el escaneo.
   }
@@ -300,7 +301,7 @@ function encontrarChromiumPlaywright() {
       .sort((a, b) => revision(b) - revision(a));
     for (const carpeta of carpetas) {
       let relativos = null;
-      if (/^chromium-\d+$/.test(carpeta)) relativos = relativosCompletos;
+      if (!soloHeadlessShell && /^chromium-\d+$/.test(carpeta)) relativos = relativosCompletos;
       else if (/^chromium_headless_shell-\d+$/.test(carpeta)) relativos = relativosHeadless;
       if (!relativos) continue;
       for (const relativo of relativos) {
@@ -312,6 +313,7 @@ function encontrarChromiumPlaywright() {
 
   const unicos = [...new Set(candidatos)];
   if (unicos.length === 0) {
+    if (soloHeadlessShell) return null;
     throw new Error(
       `No se encontró Chromium de Playwright (bases: ${bases.join(', ') || 'ninguna'}). ` +
       'Instálalo con: npx playwright-core install chromium'
@@ -496,10 +498,15 @@ async function abrirPaginaLista(
     escalaCaptura = ESCALA_CAPTURA_DEFECTO,
     omitirFrameInicial = false,
   } = opcionesExtra || {};
-  const pagina = await navegador.newPage({
-    viewport: { width: ANCHO, height: ALTO },
-    deviceScaleFactor: escalaCaptura,
-  });
+  const pagina = await navegador.newPage(
+    capturaSegura ? { viewport: null } : { viewport: { width: ANCHO, height: ALTO }, deviceScaleFactor: escalaCaptura }
+  );
+  if (capturaSegura) {
+    // Escala 0 = la nativa de Chrome (--force-device-scale-factor): la superficie ya mide lo que la foto.
+    const cdp = await pagina.context().newCDPSession(pagina);
+    await cdp.send('Emulation.setDeviceMetricsOverride', { width: ANCHO, height: ALTO, deviceScaleFactor: 0, mobile: false });
+    sesionesFoto.set(pagina, cdp);
+  }
 
   if (aislarRed) {
     await pagina.route(/^https?:\/\//i, (ruta) => {
@@ -568,6 +575,37 @@ async function abrirPaginaLista(
 
 let capturaSegura = false;
 const MAX_FOTOS_POR_FOTOGRAMA = 8;
+let medidaSegura = '';
+const sesionesFoto = new WeakMap(); // página → sesión CDP con la que se fotografía en captura segura
+
+/** Se ejecuta en la página: oculta y vuelve a mostrar todo para que Chrome pinte el fotograma de nuevo. */
+function repintar() {
+  const raiz = document.documentElement;
+  const previa = raiz.style.visibility;
+  raiz.style.visibility = 'hidden';
+  return new Promise((listo) => {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      raiz.style.visibility = previa;
+      listo();
+    }));
+  });
+}
+
+/** Ver reglas/CAPTURA_SEGURA.md: dos fotos por CDP sin repintar entre ellas saldrían iguales aunque estén dañadas. */
+async function fotografiarNativa(pagina, sesion, { type: format, quality }, fotograma) {
+  const foto = async () =>
+    Buffer.from((await sesion.send('Page.captureScreenshot', { format, quality, fromSurface: true })).data, 'base64');
+  let previa = await foto();
+  const medida = medidaFoto(previa);
+  if (medida !== medidaSegura) throw new Error(`La foto del fotograma ${fotograma} mide ${medida} y debía medir ${medidaSegura}.`);
+  for (let n = 2; n <= MAX_FOTOS_POR_FOTOGRAMA; n++) {
+    await pagina.evaluate(repintar);
+    const actual = await foto();
+    if (await fotosIguales(previa, actual, format)) return actual;
+    previa = actual;
+  }
+  throw new Error(`El fotograma ${fotograma} no se estabiliza tras ${MAX_FOTOS_POR_FOTOGRAMA} fotos.`);
+}
 
 /**
  * Crea un capturador reutilizable por página usando CDP directo (`Page.captureScreenshot`)
@@ -630,6 +668,7 @@ export async function fotografiar(
   capturador = null,
   { segura = capturaSegura } = {}
 ) {
+  if (segura && sesionesFoto.has(pagina)) return fotografiarNativa(pagina, sesionesFoto.get(pagina), opcionesCaptura, fotograma);
   let usarCapturador = Boolean(
     capturador && typeof capturador.capturar === 'function' && !capturador._degradado
   );
@@ -1403,7 +1442,7 @@ export function calcularHashComunProyecto(rutas, formato, encoderResuelto, fpsEf
   const carpetaProyectoAbs = path.resolve(rutas.carpetaProyecto);
   const hash = crypto.createHash('sha256');
   hash.update(
-    `v3|captura=${escalaCaptura}|entrada=${ANCHO}x${ALTO}|salida=${ANCHO_SALIDA}x${ALTO_SALIDA}|${fpsEfectivo}|${formato}|${encoderResuelto}`
+    `v3|${capturaSegura ? 'segura-nativa|' : ''}captura=${escalaCaptura}|entrada=${ANCHO}x${ALTO}|salida=${ANCHO_SALIDA}x${ALTO_SALIDA}|${fpsEfectivo}|${formato}|${encoderResuelto}`
   );
   // Un cambio en la librería o el motor también invalida los segmentos cacheados del render incremental.
   for (const dir of ['motor', 'libreria']) {
@@ -1815,9 +1854,14 @@ export async function renderizarVideo(opciones = {}) {
   // de pintar y dejar bloques vacíos. Pinta el 2D por CPU y repite cada foto hasta que dos seguidas coinciden.
   const rutaFicha = path.join(RAIZ, 'proyectos', proyecto, 'proyecto.json');
   capturaSegura = fs.existsSync(rutaFicha) && JSON.parse(fs.readFileSync(rutaFicha, 'utf8')).capturaSegura === true;
+  medidaSegura = `${ANCHO * escalaCaptura}x${ALTO * escalaCaptura}`;
+  const headlessShell = capturaSegura ? encontrarChromiumPlaywright({ soloHeadlessShell: true }) : null;
   if (capturaSegura) {
-    argumentosChromium.push('--disable-gpu-rasterization');
-    salida.log('[video] Captura segura: cada fotograma se comprueba dos veces.');
+    // La ventana y la escala nativas evitan que cada foto redimensione y repinte la superficie.
+    argumentosChromium.push(`--force-device-scale-factor=${escalaCaptura}`, `--window-size=${ANCHO},${ALTO}`);
+    // chrome-headless-shell pinta con la GPU sin daños; el Chromium completo solo es fiable componiendo por CPU.
+    if (!headlessShell) argumentosChromium.push('--disable-gpu-rasterization', '--disable-gpu-compositing');
+    salida.log(`[video] Captura segura: cada fotograma se comprueba dos veces (${headlessShell ? 'headless-shell, GPU' : 'Chromium completo, CPU'}).`);
   }
 
   const servidor = await createServer({
@@ -1832,7 +1876,7 @@ export async function renderizarVideo(opciones = {}) {
 
   exigirPermisoLocal('render de video');
   const navegador = await chromium.launch({
-    executablePath: ejecutable,
+    executablePath: headlessShell || ejecutable,
     headless: true,
     args: argumentosChromium,
   });

@@ -6,13 +6,11 @@
     "topePorSkill": 8,
     "maxTexto": 160
   },
-  "proyectosEvaluados": 17,
+  "proyectosEvaluados": 3,
   "ultimos": [
-    "estatura_hijos_pareja",
-    "como_sacar_punto_sutura",
-    "mujeres_al_volante",
-    "llamada_voz_clonada",
-    "tres_cocos"
+    "trueno_cuenta_segundos",
+    "messi_estatura",
+    "cristiano_otras_decisiones"
   ],
   "codigos": {
     "ritmo_sin_novedad": {
@@ -20,145 +18,49 @@
       "destinoSugerido": "validador",
       "pista": "la partitura debe rechazar el hueco antes del render",
       "proyectos": [
-        "comer_rapido_saciedad",
-        "broma_concepto_transferencia",
-        "estatura_hijos_pareja"
+        "messi_estatura"
       ],
-      "enUltimos": "1/5",
-      "candidato": true,
-      "ejemplo": "beat_06: sin novedad desde 34.4 s (máximo 3 s)"
-    },
-    "ritmo_arranque": {
-      "descripcion": "Menos de 2 cambios en los primeros 3 s",
-      "destinoSugerido": "validador",
-      "pista": "dos acciones antes de los 3 s",
-      "proyectos": [
-        "comer_rapido_saciedad"
-      ],
-      "enUltimos": "0/5",
+      "enUltimos": "1/3",
       "candidato": false,
-      "ejemplo": "gancho: 0 cambio(s) en los primeros 3 s, se exigen 2"
+      "ejemplo": "beat_06: sin novedad desde 39.0 s (máximo 3 s)"
+    },
+    "visual_flota": {
+      "descripcion": "Objeto flotando sin superficie",
+      "destinoSugerido": "motor",
+      "pista": "apoyar objetos en mesa o pedestal",
+      "proyectos": [
+        "messi_estatura"
+      ],
+      "enUltimos": "1/3",
+      "candidato": false,
+      "ejemplo": "beat_13/beat_13_2: «messi_pie_1» flota sin superficie debajo"
     }
   },
   "proyectos": [
     {
-      "id": "comer_rapido_saciedad",
-      "fecha": 1797896790006.7761,
+      "id": "trueno_cuenta_segundos",
+      "fecha": 1798154041353.2944,
+      "prueba": false,
+      "codigos": {}
+    },
+    {
+      "id": "messi_estatura",
+      "fecha": 1798173253190.2812,
       "prueba": false,
       "codigos": {
         "ritmo_sin_novedad": {
-          "n": 10,
-          "ejemplo": "beat_01: sin novedad desde 3.8 s (máximo 3 s)"
+          "n": 18,
+          "ejemplo": "beat_06: sin novedad desde 39.0 s (máximo 3 s)"
         },
-        "ritmo_arranque": {
-          "n": 1,
-          "ejemplo": "gancho: 0 cambio(s) en los primeros 3 s, se exigen 2"
+        "visual_flota": {
+          "n": 4,
+          "ejemplo": "beat_13/beat_13_2: «messi_pie_1» flota sin superficie debajo"
         }
       }
     },
     {
-      "id": "broma_concepto_transferencia",
-      "fecha": 1797897005404.7397,
-      "prueba": false,
-      "codigos": {
-        "ritmo_sin_novedad": {
-          "n": 2,
-          "ejemplo": "beat_04: sin novedad desde 27.6 s (máximo 3 s)"
-        }
-      }
-    },
-    {
-      "id": "tres_comidas_al_dia",
-      "fecha": 1797920109514.2803,
-      "prueba": false,
-      "codigos": {}
-    },
-    {
-      "id": "_pruebas/planos_maestros",
-      "fecha": 1797922223634.8125,
-      "prueba": true,
-      "codigos": {}
-    },
-    {
-      "id": "_pruebas/fabrica_planos",
-      "fecha": 1797963194746.8127,
-      "prueba": true,
-      "codigos": {}
-    },
-    {
-      "id": "_pruebas/laboratorio_2d",
-      "fecha": 1797971374167.2908,
-      "prueba": true,
-      "codigos": {}
-    },
-    {
-      "id": "_pruebas/demo_pago_minimo",
-      "fecha": 1797987573789.1416,
-      "prueba": true,
-      "codigos": {}
-    },
-    {
-      "id": "cajero_no_entrego_dinero",
-      "fecha": 1797996516580.8633,
-      "prueba": false,
-      "codigos": {}
-    },
-    {
-      "id": "policoria_dos_pupilas",
-      "fecha": 1798052234695.0974,
-      "prueba": false,
-      "codigos": {}
-    },
-    {
-      "id": "_pruebas/demo_personajes2d",
-      "fecha": 1798057179381.2954,
-      "prueba": true,
-      "codigos": {}
-    },
-    {
-      "id": "cuenta_congelada_definitivo",
-      "fecha": 1798096241345.433,
-      "prueba": false,
-      "codigos": {}
-    },
-    {
-      "id": "cajero_billete_falso",
-      "fecha": 1798118193281.7952,
-      "prueba": false,
-      "codigos": {}
-    },
-    {
-      "id": "estatura_hijos_pareja",
-      "fecha": 1798142654724.5664,
-      "prueba": false,
-      "codigos": {
-        "ritmo_sin_novedad": {
-          "n": 19,
-          "ejemplo": "beat_06: sin novedad desde 34.4 s (máximo 3 s)"
-        }
-      }
-    },
-    {
-      "id": "como_sacar_punto_sutura",
-      "fecha": 1798155611608.3687,
-      "prueba": false,
-      "codigos": {}
-    },
-    {
-      "id": "mujeres_al_volante",
-      "fecha": 1798199197439.0525,
-      "prueba": false,
-      "codigos": {}
-    },
-    {
-      "id": "llamada_voz_clonada",
-      "fecha": 1798218379617.0493,
-      "prueba": false,
-      "codigos": {}
-    },
-    {
-      "id": "tres_cocos",
-      "fecha": 1798229117488.1497,
+      "id": "cristiano_otras_decisiones",
+      "fecha": 1798241726977.627,
       "prueba": false,
       "codigos": {}
     }

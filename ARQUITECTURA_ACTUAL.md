@@ -1,5 +1,5 @@
-<!-- huella:b96997ff545f7033 -->
-<!-- actualizado:2026-12-25T20:39:39.929Z -->
+<!-- huella:9b3d4eb829be3bfc -->
+<!-- actualizado:2026-12-26T02:20:45.675Z -->
 # Arquitectura actual — VIDEOCODE
 
 > **Documento autogenerado.** Lo escribe `scripts/actualizar_mapa.mjs` en cada `npm run mapa` (y tras cada render). No editar a mano.
@@ -11,11 +11,11 @@
 |---|---:|
 | Módulos en `motor/` | 9 |
 | Módulos en la raíz de `libreria/` | 118 (11 subcarpeta(s) más) |
-| Scripts y utilidades en `scripts/` | 149 |
-| Documentos de reglas | 54 |
+| Scripts y utilidades en `scripts/` | 151 |
+| Documentos de reglas | 55 |
 | Archivos de interfaz | 21 |
-| Proyectos activos | 91 |
-| Beats en proyectos activos | 1564 |
+| Proyectos activos | 96 |
+| Beats en proyectos activos | 1637 |
 | Pruebas y demos (`proyectos/_pruebas/`) | 29 |
 | Proyectos archivados en `archivo/` | 0 |
 | Integridad | Sin proyectos retirados |
@@ -193,6 +193,7 @@ motor/     →  WebGL determinista, materiales toon, HUD, timeline
 | `scripts/auditoria_contraste.mjs` | 766 | `--ayuda`, `--beats`, `--help`, `--json`, `--muestras`, `--proyecto`, `--sin-guardar` | — |
 | `scripts/auditoria_diseno_2d.mjs` | 539 | `--ayuda`, `--estricto`, `--forzar`, `--generar-plan`, `--help`, `--json`, `--proyecto` | — |
 | `scripts/auditoria_flashes.mjs` | 319 | `--ayuda`, `--fps-muestreo`, `--help`, `--json`, `--movimiento-reducido`, `--proyecto`, `--sin-guardar`, `--umbral-luma`, `--video` | — |
+| `scripts/auditoria_fotogramas.mjs` | 207 | `--detalle`, `--json`, `--movimiento-reducido`, `--proyecto`, `--sin-guardar`, `--video` | — |
 | `scripts/auditoria_qa.mjs` | 2288 | `--json`, `--json-progreso`, `--proyecto`, `--python`, `--solo-guion-audio` | Auditoría automática de calidad (QA) de proyectos VIDEOCODE. |
 | `scripts/auditoria_ritmo.mjs` | 157 | `--con-visual`, `--proyecto` | — |
 | `scripts/auditoria_similitud_visual.mjs` | 413 | `--ayuda`, `--help`, `--json`, `--movimiento-reducido`, `--proyecto`, `--sin-guardar`, `--umbral-phash`, `--umbral-ssim`, `--video` | — |
@@ -208,6 +209,7 @@ motor/     →  WebGL determinista, materiales toon, HUD, timeline
 | `scripts/chat_contenido.mjs` | 483 | — | Contenido del modo de pocos mensajes (lo usa modo_chat.mjs): el texto que el dueño pega en el chat, la lectura de la |
 | `scripts/colab_remoto.py` | 421 | — | Ayudante que corre DENTRO de la máquina de Colab. Lo sube y lo llama scripts/en_colab.mjs. |
 | `scripts/colab_vigilante.mjs` | 173 | `--minutos`, `--sesion` | Vigilante ligero de inactividad para Google Colab CLI. |
+| `scripts/comparar_fotos.mjs` | 42 | — | Comparación de dos fotos del mismo fotograma para la captura segura de render_video.mjs. |
 | `scripts/compilar_guion.mjs` | 973 | `--entrada`, `--json`, `--proyecto`, `--sobrescribir`, `--solo-auditar` | — |
 | `scripts/congelar_rasgos.mjs` | 383 | — | — |
 | `scripts/consolidar_duplicados.mjs` | 334 | `--aplicar`, `--json`, `--restaurar` | Consolida proyectos duplicados (misma idea con otro nombre o sufijo `_v2`). |
@@ -215,7 +217,7 @@ motor/     →  WebGL determinista, materiales toon, HUD, timeline
 | `scripts/descargar_referencia.mjs` | 124 | — | — |
 | `scripts/diagnostico_utileria.mjs` | 224 | `--json`, `--plan`, `--proyecto` | Diagnostica la duplicación de `utileria/` por proyecto frente a `libreria/`. |
 | `scripts/efectos_sonido.mjs` | 229 | — | Lectura, búsqueda, nivelado y medición de efectos de sonido (0 tokens). |
-| `scripts/en_colab.mjs` | 598 | `--confirmar-local`, `--local`, `--opcion`, `--proyecto` | Ejecuta en Colab cualquier orden del repo que dibuje, renderice o codifique, y trae a la PC solo lo que cambió. |
+| `scripts/en_colab.mjs` | 610 | `--confirmar-local`, `--local`, `--opcion`, `--proyecto` | Ejecuta en Colab cualquier orden del repo que dibuje, renderice o codifique, y trae a la PC solo lo que cambió. |
 | `scripts/equipo_local.mjs` | 120 | — | La PC del dueño no dibuja, no renderiza y no sintetiza voz sin su permiso. Todo eso va a Colab. |
 | `scripts/escuela.mjs` | 157 | `--capturar`, `--desde`, `--devolver`, `--ejercicio`, `--encargar`, `--esfuerzo`, `--modelo`, `--vueltas` | — |
 | `scripts/esquema_escenas.mjs` | 997 | `--json` | — |
@@ -270,7 +272,7 @@ motor/     →  WebGL determinista, materiales toon, HUD, timeline
 | `scripts/patch_estado_escena.js` | 8 | — | — |
 | `scripts/permiso_dueno.mjs` | 135 | `--motivo` | La ventana de permiso del dueño. Es igual para todos los programas de agentes (Claude Code, Gemini, Antigravity, OpenCode…): |
 | `scripts/permiso_regresion.mjs` | 95 | — | Permiso del dueño para aceptar los fotogramas de la regresión visual como nueva referencia. |
-| `scripts/piezas.mjs` | 307 | `--estado`, `--pieza`, `--proyecto` | Compuerta de piezas (videos 3D y videos que replican una referencia): ¿se reconoce lo dibujado? |
+| `scripts/piezas.mjs` | 309 | `--estado`, `--pieza`, `--proyecto` | Compuerta de piezas (videos 3D y videos que replican una referencia): ¿se reconoce lo dibujado? |
 | `scripts/pizarron.mjs` | 550 | `--inconclusos`, `--proyecto`, `--todos` | Pizarrón automático por proyecto (0 tokens, sin navegador ni red): proyectos/<id>/PIZARRON.md |
 | `scripts/plan_mejoras_estado.mjs` | 179 | `--estado`, `--nota`, `--proyecto`, `--siguiente`, `--tarea` | Actualiza automáticamente el plan de mejoras de un proyecto (PLAN_MEJORAS.md). |
 | `scripts/pre_vuelo.mjs` | 1158 | `--con-qa`, `--estricto`, `--json`, `--proyecto`, `--quiet`, `--silencioso`, `--sin-cache`, `--solo-sintaxis` | Pre-vuelo sin IA: valida sintaxis, imports, JSON y salud del repositorio |
@@ -310,7 +312,7 @@ motor/     →  WebGL determinista, materiales toon, HUD, timeline
 | `scripts/render_colab.mjs` | 36 | `--apagar-colab`, `--beat`, `--encoder`, `--gpu`, `--incluir-modelos-3d`, `--incremental`, `--modo`, `--motion-blur`, `--mudo`, `--proyecto`, `--workers` | Render de video en la GPU de Google Colab. Cero uso de la PC. Lo usa también `npm run render`. |
 | `scripts/render_pixel3d.mjs` | 162 | `--proyecto`, `--solo-preview` | Renderizador determinista para proyectos @libreria/pixel3d (1080x1920, 30 fps, pixel-art exacto). |
 | `scripts/render_preview.mjs` | 414 | `--beat`, `--json`, `--json-progreso`, `--proyecto` | Hoja de contactos determinista de un proyecto o de un beat. |
-| `scripts/render_video.mjs` | 2235 | `--aislar-red`, `--audio`, `--beat`, `--encoder`, `--exigir-qa`, `--forzar`, `--gpu`, `--incremental`, `--json`, `--json-progreso`, `--local`, `--modo`, `--motion-blur`, `--movimiento-reducido`, `--mudo`, `--obturador`, `--proyecto`, `--sin-cdp`, `--submuestras`, `--workers` | Render de video con aceleración GPU (NVIDIA + NVENC + todos los núcleos) y caché incremental por beat. |
+| `scripts/render_video.mjs` | 2279 | `--aislar-red`, `--audio`, `--beat`, `--encoder`, `--exigir-qa`, `--forzar`, `--gpu`, `--incremental`, `--json`, `--json-progreso`, `--local`, `--modo`, `--motion-blur`, `--movimiento-reducido`, `--mudo`, `--obturador`, `--proyecto`, `--sin-cdp`, `--submuestras`, `--workers` | Render de video con aceleración GPU (NVIDIA + NVENC + todos los núcleos) y caché incremental por beat. |
 | `scripts/rendimiento.mjs` | 169 | `--guardar` | scripts/rendimiento.mjs — Una sola pasada por las capturas de rendimiento de todos los videos. |
 | `scripts/reporte_proyecto.mjs` | 614 | `--ayuda`, `--help` | Reporte unificado de un proyecto renderizado. |
 | `scripts/restaurar_musica_hifi.py` | 227 | — | Restauración espectral Hi-Fi con validación matemática estricta (>= 0.95). |
@@ -338,64 +340,68 @@ motor/     →  WebGL determinista, materiales toon, HUD, timeline
 | `babilonia_hombre_rico` | 18 | — | Sí | No | No |
 | `bancos_llaman_original` | 16 | 102.83 s (proyecto.json) | Sí | No | No |
 | `bancos_llaman_v2` | 15 | 132.00 s (proyecto.json) | Sí | No | No |
-| `beneficiario_hijo_o_pareja` | 14 | 83.40 s (audio_tiempos.json) | Sí | Sí | qa(37/38) |
-| `beneficiario_menor_edad` | 2 | 162.90 s (audio_tiempos.json) | Sí | Sí | qa(16/18) |
-| `broma_concepto_transferencia` | 15 | 124.00 s (audio_tiempos.json) | Sí | Sí | qa(38/38) |
+| `beneficiario_hijo_o_pareja` | 14 | 83.40 s (proyecto.json) | Sí | No | No |
+| `beneficiario_menor_edad` | 2 | 157.00 s (proyecto.json) | Sí | No | No |
+| `broma_concepto_transferencia` | 15 | — | Sí | No | No |
 | `bucle_montana_rusa` | 12 | — | Sí | No | No |
 | `buffett_como_respirar_v2` | 8 | 136.00 s (proyecto.json) | Sí | No | No |
 | `buffett_rolls_royce` | 21 | 152.40 s (proyecto.json) | Sí | No | No |
 | `buffett_rose_blumkin` | 23 | 150.70 s (proyecto.json) | Sí | No | No |
-| `cafe_en_ayunas_vs_desayuno` | 16 | 116.77 s (audio_tiempos.json) | Sí | Sí | qa(37/38) |
-| `cajero_billete_falso` | 13 | 84.13 s (audio_tiempos.json) | Sí | Sí | qa(36/36) |
+| `cafe_en_ayunas_vs_desayuno` | 16 | 116.77 s (proyecto.json) | Sí | No | No |
+| `cajero_billete_falso` | 13 | — | Sí | No | No |
 | `cajero_familiar_fallecido` | 21 | 156.00 s (proyecto.json) | Sí | No | No |
-| `cajero_no_entrego_dinero` | 16 | 114.30 s (audio_tiempos.json) | Sí | Sí | qa(35/35) |
-| `cajero_no_entrego_dinero_v2` | 16 | 114.30 s (audio_tiempos.json) | Sí | Sí | No |
-| `casa_sin_testamento` | 21 | 158.47 s (audio_tiempos.json) | Sí | Sí | qa(17/18) |
-| `celular_cuando_falleces` | 2 | 123.83 s (audio_tiempos.json) | Sí | Sí | qa(36/38) |
-| `celular_robado_banco` | 21 | 167.07 s (audio_tiempos.json) | Sí | Sí | qa(17/18) |
+| `cajero_no_entrego_dinero` | 16 | — | Sí | No | No |
+| `cajero_no_entrego_dinero_v2` | 16 | — | Sí | No | No |
+| `casa_sin_testamento` | 21 | 158.47 s (proyecto.json) | Sí | No | No |
+| `celular_cuando_falleces` | 2 | — | Sí | No | No |
+| `celular_robado_banco` | 21 | 167.07 s (proyecto.json) | Sí | No | No |
 | `celulas_ajenas` | 24 | 159.00 s (proyecto.json) | Sí | No | No |
 | `cinturon_inercia` | 24 | 146.40 s (proyecto.json) | Sí | No | No |
-| `codigo_seis_numeros` | 8 | 59.50 s (audio_tiempos.json) | Sí | Sí | No |
-| `comer_rapido_saciedad` | 16 | 120.70 s (audio_tiempos.json) | Sí | Sí | qa(19/19) |
-| `como_sacar_punto_sutura` | 13 | 99.70 s (audio_tiempos.json) | Sí | Sí | qa(37/37) |
+| `codigo_seis_numeros` | 8 | — | Sí | No | No |
+| `comer_rapido_saciedad` | 16 | — | Sí | No | No |
+| `como_sacar_punto_sutura` | 13 | — | Sí | No | No |
 | `construir_terreno_suegros` | 17 | 167.67 s (proyecto.json) | Sí | No | No |
 | `cosas_de_antes` | 20 | 140.00 s (proyecto.json) | Sí | No | No |
 | `cpccs_verdad_oculta_2026` | 24 | 165.00 s (proyecto.json) | Sí | No | No |
-| `cuantas_veces_lavarse_dientes` | 16 | 113.33 s (audio_tiempos.json) | Sí | Sí | qa(38/38) |
+| `cristiano_otras_decisiones` | 15 | 97.73 s (audio_tiempos.json) | Sí | Sí | qa(36/36) |
+| `cuantas_veces_lavarse_dientes` | 16 | 113.33 s (proyecto.json) | Sí | No | No |
 | `cuenta_congelada` | 21 | 155.00 s (proyecto.json) | Sí | No | No |
-| `cuenta_congelada_definitivo` | 17 | 127.83 s (audio_tiempos.json) | Sí | Sí | qa(35/35) |
+| `cuenta_congelada_definitivo` | 17 | — | Sí | No | No |
 | `cuenta_congelada_v2` | 15 | — | Sí | No | No |
 | `cuenta_embargada` | 16 | — | Sí | No | No |
 | `cuenta_olvidada` | 21 | 169.00 s (proyecto.json) | Sí | No | No |
 | `cuenta_olvidada_v2` | 15 | 125.00 s (proyecto.json) | Sí | No | No |
+| `daltonicos_color_real` | 15 | 109.37 s (audio_tiempos.json) | Sí | No | No |
 | `democracia_parche_a_parche` | 20 | 152.00 s (proyecto.json) | Sí | No | No |
-| `despertar_3am_todas_las_noches` | 16 | 98.23 s (audio_tiempos.json) | Sí | Sí | qa(37/38) |
+| `despertar_3am_todas_las_noches` | 16 | — | Sí | No | No |
 | `deudas_fallecido` | 20 | 136.50 s (proyecto.json) | Sí | No | No |
 | `dinero_banco_fallecido` | 27 | 164.70 s (proyecto.json) | Sí | No | No |
 | `dinero_banco_quiebra` | 24 | 171.90 s (proyecto.json) | Sí | No | No |
 | `dinero_banco_quiebra_v2` | 18 | 152.00 s (proyecto.json) | Sí | No | No |
-| `dormir_lado_izquierdo_vs_derecho` | 16 | 106.90 s (audio_tiempos.json) | Sí | No | qa(31/38) |
+| `dormir_lado_izquierdo_vs_derecho` | 16 | — | Sí | No | No |
 | `elecciones_catamayo_2026` | 28 | 150.00 s (proyecto.json) | Sí | No | No |
-| `estatura_hijos_pareja` | 5 | 155.67 s (audio_tiempos.json) | Sí | No | No |
+| `estatura_hijos_pareja` | 5 | — | Sí | No | No |
 | `firma_de_aval` | 22 | — | Sí | No | No |
 | `ford_modelo_t` | 20 | 95.77 s (proyecto.json) | Sí | No | No |
-| `glock18_pixel3d` | 0 | 28.80 s (proyecto.json) | No | Sí | No |
-| `gusanos_transparentes_ojo` | 11 | 85.50 s (audio_tiempos.json) | Sí | No | No |
-| `isla_de_calor_urbana` | 16 | 101.10 s (audio_tiempos.json) | Sí | No | No |
+| `glock18_pixel3d` | 0 | 28.80 s (proyecto.json) | No | No | No |
+| `gusanos_transparentes_ojo` | 11 | — | Sí | No | No |
+| `isla_de_calor_urbana` | 16 | 101.10 s (proyecto.json) | Sí | No | No |
 | `jarro_de_aire_boiler` | 22 | — | Sí | No | No |
 | `la_puerta_de_los_19m` | 20 | 152.00 s (proyecto.json) | Sí | No | No |
-| `llamada_voz_clonada` | 22 | 162.60 s (audio_tiempos.json) | Sí | No | qa(36/36) |
+| `llamada_voz_clonada` | 22 | — | Sí | No | No |
+| `luna_se_va` | 14 | 96.80 s (audio_tiempos.json) | Sí | No | No |
+| `messi_estatura` | 23 | 181.60 s (audio_tiempos.json) | Sí | Sí | No |
 | `minutos_regalados` | 17 | — | Sí | No | No |
-| `mujeres_al_volante` | 16 | 114.70 s (audio_tiempos.json) | Sí | Sí | qa(36/36) |
+| `mujeres_al_volante` | 16 | — | Sí | No | No |
 | `olla_express_por_dentro` | 20 | — | Sí | No | No |
-| `orejas_crecen_edad` | 20 | 153.67 s (audio_tiempos.json) | Sí | No | qa(20/34) |
+| `orejas_crecen_edad` | 20 | — | Sí | No | No |
 | `pago_minimo_tarjeta` | 22 | 141.70 s (proyecto.json) | Sí | No | No |
-| `papel_higienico_no_limpia` | 16 | 91.20 s (audio_tiempos.json) | Sí | Sí | qa(36/38) |
+| `papel_higienico_no_limpia` | 16 | 91.20 s (proyecto.json) | Sí | No | No |
 | `papeleta_cpccs_2026` | 24 | 148.00 s (proyecto.json) | Sí | No | No |
-| `piloto_skills_transferencia` | 4 | 35.37 s (audio_tiempos.json) | Sí | Sí | qa(13/16) |
-| `pizza_18_vs_12` | 7 | 52.80 s (audio_tiempos.json) | Sí | Sí | No |
-| `policoria_dos_pupilas` | 14 | 105.47 s (audio_tiempos.json) | Sí | Sí | qa(34/34) |
-| `pollo_naranja` | 21 | 153.90 s (audio_tiempos.json) | Sí | No | No |
+| `piloto_skills_transferencia` | 4 | — | Sí | No | No |
+| `pizza_18_vs_12` | 7 | — | Sí | No | No |
+| `policoria_dos_pupilas` | 14 | — | Sí | No | No |
+| `pollo_naranja` | 21 | — | Sí | No | No |
 | `portero_penal_quieto` | 20 | — | Sí | No | No |
 | `prestar_dinero_familia` | 20 | 148.20 s (proyecto.json) | Sí | No | No |
 | `refrigerador_por_detras` | 22 | — | Sí | No | No |
@@ -405,23 +411,24 @@ motor/     →  WebGL determinista, materiales toon, HUD, timeline
 | `ruedas_tren_v3` | 24 | 168.87 s (proyecto.json) | Sí | No | No |
 | `ryzen_3300x_error_ingenieria` | 24 | 146.00 s (proyecto.json) | Sí | No | No |
 | `seguro_casa_infonavit` | 25 | 151.00 s (proyecto.json) | Sí | No | No |
-| `seguro_vida_ex_pareja` | 20 | 159.00 s (audio_tiempos.json) | Sí | Sí | No |
+| `seguro_vida_ex_pareja` | 20 | — | Sí | No | No |
 | `sifon_lavabo` | 9 | 47.60 s (proyecto.json) | Sí | No | No |
-| `sistema_agua_lluvia_casa` | 16 | 106.10 s (audio_tiempos.json) | Sí | No | No |
+| `sistema_agua_lluvia_casa` | 16 | 106.10 s (proyecto.json) | Sí | No | No |
 | `telefono_segunda_mano` | 20 | 150.00 s (proyecto.json) | Sí | No | No |
-| `terreno_sin_registrar` | 15 | 123.30 s (audio_tiempos.json) | Sí | Sí | qa(38/38) |
+| `terreno_sin_registrar` | 15 | — | Sí | No | No |
 | `test_ia_proyecto` | 1 | 150.00 s (proyecto.json) | Sí | No | No |
 | `timbre_ciego_noche` | 27 | 90.00 s (proyecto.json) | Sí | No | No |
 | `titulo_de_adorno` | 21 | 150.00 s (proyecto.json) | Sí | No | No |
-| `trampa_cuenta_conjunta` | 20 | 152.37 s (audio_tiempos.json) | Sí | Sí | qa(14/18) |
+| `trampa_cuenta_conjunta` | 20 | 156.00 s (proyecto.json) | Sí | No | No |
 | `trampa_tarjeta_debito` | 18 | 132.00 s (proyecto.json) | Sí | No | No |
 | `trampa_tarjeta_debito_v2` | 11 | 65.93 s (proyecto.json) | Sí | No | No |
-| `transferencia_desconocida_trampa` | 16 | 63.63 s (audio_tiempos.json) | Sí | No | No |
+| `transferencia_desconocida_trampa` | 16 | — | Sí | No | No |
 | `transferencia_equivocada` | 21 | — | Sí | No | No |
 | `transferencia_equivocada_v2` | 21 | — | Sí | No | No |
-| `tres_cocos` | 11 | 52.63 s (audio_tiempos.json) | Sí | Sí | No |
-| `tres_comidas_al_dia` | 15 | 112.60 s (audio_tiempos.json) | Sí | Sí | qa(35/35) |
+| `tres_cocos` | 11 | — | Sí | No | No |
+| `tres_comidas_al_dia` | 15 | — | Sí | No | No |
 | `tres_errores_construccion` | 14 | — | Sí | No | No |
+| `trueno_cuenta_segundos` | 6 | 38.20 s (audio_tiempos.json) | Sí | Sí | qa(16/16) |
 | `valvula_check` | 6 | — | Sí | No | No |
 | `vigilancia_infrarroja` | 20 | 135.00 s (proyecto.json) | Sí | No | No |
 
@@ -429,34 +436,34 @@ motor/     →  WebGL determinista, materiales toon, HUD, timeline
 
 | Proyecto | Beats | Duración (fuente) | Guion | MP4 | QA |
 |---|---:|---|---|---|---|
-| `_prueba_chat` | 16 | 114.30 s (audio_tiempos.json) | Sí | No | No |
+| `_prueba_chat` | 16 | — | Sí | No | No |
 | `_pruebas/armado_mesa` | 4 | 12.40 s (proyecto.json) | Sí | No | No |
 | `_pruebas/auditoria_estudio3d` | 2 | — | No | No | No |
 | `_pruebas/demo_cartaron_3d_2d` | 3 | — | No | No | No |
 | `_pruebas/demo_cartoon_3d_2d` | 3 | 12.00 s (proyecto.json) | No | No | No |
 | `_pruebas/demo_editorial2d` | 3 | — | No | No | No |
-| `_pruebas/demo_escenas_vivas` | 5 | 25.63 s (audio_tiempos.json) | Sí | Sí | qa(15/16) |
+| `_pruebas/demo_escenas_vivas` | 5 | 25.63 s (proyecto.json) | Sí | No | No |
 | `_pruebas/demo_estudio3d` | 3 | — | No | No | No |
 | `_pruebas/demo_fintech_vidrio` | 3 | 6.00 s (proyecto.json) | No | No | No |
 | `_pruebas/demo_flujo_10s` | 3 | — | Sí | No | No |
 | `_pruebas/demo_graficos2d` | 1 | — | Sí | No | No |
-| `_pruebas/demo_guion_2fases` | 8 | 65.00 s (audio_tiempos.json) | Sí | No | qa(8/12) |
-| `_pruebas/demo_mejoras_2d` | 1 | 16.00 s (audio_tiempos.json) | Sí | No | No |
-| `_pruebas/demo_mejoras_3d` | 3 | 9.00 s (audio_tiempos.json) | Sí | No | No |
-| `_pruebas/demo_pago_minimo` | 7 | 55.03 s (audio_tiempos.json) | Sí | Sí | No |
-| `_pruebas/demo_personajes2d` | 0 | 21.40 s (audio_tiempos.json) | No | No | No |
-| `_pruebas/demo_skill_3d_procedural` | 4 | — | No | Sí | No |
+| `_pruebas/demo_guion_2fases` | 8 | 65.00 s (proyecto.json) | Sí | No | No |
+| `_pruebas/demo_mejoras_2d` | 1 | 16.00 s (proyecto.json) | Sí | No | No |
+| `_pruebas/demo_mejoras_3d` | 3 | 9.00 s (proyecto.json) | Sí | No | No |
+| `_pruebas/demo_pago_minimo` | 7 | — | Sí | No | No |
+| `_pruebas/demo_personajes2d` | 0 | — | No | No | No |
+| `_pruebas/demo_skill_3d_procedural` | 4 | — | No | No | No |
 | `_pruebas/demo_temas_postproceso` | 6 | 12.00 s (proyecto.json) | No | No | No |
-| `_pruebas/demo_voz_ab` | 3 | 26.73 s (audio_tiempos.json) | Sí | No | No |
+| `_pruebas/demo_voz_ab` | 3 | — | Sí | No | No |
 | `_pruebas/escritorio_fiesta` | 6 | 24.00 s (proyecto.json) | No | No | No |
-| `_pruebas/fabrica_planos` | 6 | 36.00 s (audio_tiempos.json) | Sí | No | No |
+| `_pruebas/fabrica_planos` | 6 | 36.00 s (proyecto.json) | Sí | No | No |
 | `_pruebas/laboratorio_2d` | 7 | 42.64 s (proyecto.json) | No | No | No |
 | `_pruebas/piloto_10s` | 3 | — | Sí | No | No |
-| `_pruebas/piloto_cine_banco` | 1 | 4.40 s (audio_tiempos.json) | Sí | No | No |
-| `_pruebas/planos_maestros` | 8 | 24.00 s (audio_tiempos.json) | Sí | No | No |
+| `_pruebas/piloto_cine_banco` | 1 | 4.40 s (proyecto.json) | Sí | No | No |
+| `_pruebas/planos_maestros` | 8 | 24.00 s (proyecto.json) | Sí | No | No |
 | `_pruebas/prueba_01` | 0 | — | No | No | No |
 | `_pruebas/prueba_02` | 3 | — | No | No | No |
-| `_pruebas/prueba_glb_rio` | 4 | — | No | Sí | No |
+| `_pruebas/prueba_glb_rio` | 4 | — | No | No | No |
 | `_pruebas/test_audio` | 2 | 6.60 s (proyecto.json) | Sí | No | No |
 
 ## 5. Contratos que no se pueden romper
@@ -471,9 +478,9 @@ motor/     →  WebGL determinista, materiales toon, HUD, timeline
 ## 6. Estado y deuda visible (calculado)
 
 - **Sin `guion.json`:** `glock18_pixel3d`.
-- **Sin `audio_tiempos.json`:** `alcaldes_surrealistas_2026`, `arbol_ingenieria`, `babilonia_hombre_rico`, `bancos_llaman_original`, `bancos_llaman_v2`, `bucle_montana_rusa`, `buffett_como_respirar_v2`, `buffett_rolls_royce`, `buffett_rose_blumkin`, `cajero_familiar_fallecido`, `celulas_ajenas`, `cinturon_inercia`, `construir_terreno_suegros`, `cosas_de_antes`, `cpccs_verdad_oculta_2026`, `cuenta_congelada`, `cuenta_congelada_v2`, `cuenta_embargada`, `cuenta_olvidada`, `cuenta_olvidada_v2`, `democracia_parche_a_parche`, `deudas_fallecido`, `dinero_banco_fallecido`, `dinero_banco_quiebra`, `dinero_banco_quiebra_v2`, `elecciones_catamayo_2026`, `firma_de_aval`, `ford_modelo_t`, `glock18_pixel3d`, `jarro_de_aire_boiler`, `la_puerta_de_los_19m`, `minutos_regalados`, `olla_express_por_dentro`, `pago_minimo_tarjeta`, `papeleta_cpccs_2026`, `portero_penal_quieto`, `prestar_dinero_familia`, `refrigerador_por_detras`, `rentar_vs_comprar_casa`, `rentar_vs_comprar_casa_en`, `ruedas_tren_v2`, `ruedas_tren_v3`, `ryzen_3300x_error_ingenieria`, `seguro_casa_infonavit`, `sifon_lavabo`, `telefono_segunda_mano`, `test_ia_proyecto`, `timbre_ciego_noche`, `titulo_de_adorno`, `trampa_tarjeta_debito`, `trampa_tarjeta_debito_v2`, `transferencia_equivocada`, `transferencia_equivocada_v2`, `tres_errores_construccion`, `valvula_check`, `vigilancia_infrarroja`.
-- **Sin auditoría QA:** `alcaldes_surrealistas_2026`, `arbol_ingenieria`, `babilonia_hombre_rico`, `bancos_llaman_original`, `bancos_llaman_v2`, `bucle_montana_rusa`, `buffett_como_respirar_v2`, `buffett_rolls_royce`, `buffett_rose_blumkin`, `cajero_familiar_fallecido`, `cajero_no_entrego_dinero_v2`, `celulas_ajenas`, `cinturon_inercia`, `codigo_seis_numeros`, `construir_terreno_suegros`, `cosas_de_antes`, `cpccs_verdad_oculta_2026`, `cuenta_congelada`, `cuenta_congelada_v2`, `cuenta_embargada`, `cuenta_olvidada`, `cuenta_olvidada_v2`, `democracia_parche_a_parche`, `deudas_fallecido`, `dinero_banco_fallecido`, `dinero_banco_quiebra`, `dinero_banco_quiebra_v2`, `elecciones_catamayo_2026`, `estatura_hijos_pareja`, `firma_de_aval`, `ford_modelo_t`, `glock18_pixel3d`, `gusanos_transparentes_ojo`, `isla_de_calor_urbana`, `jarro_de_aire_boiler`, `la_puerta_de_los_19m`, `minutos_regalados`, `olla_express_por_dentro`, `pago_minimo_tarjeta`, `papeleta_cpccs_2026`, `pizza_18_vs_12`, `pollo_naranja`, `portero_penal_quieto`, `prestar_dinero_familia`, `refrigerador_por_detras`, `rentar_vs_comprar_casa`, `rentar_vs_comprar_casa_en`, `ruedas_tren_v2`, `ruedas_tren_v3`, `ryzen_3300x_error_ingenieria`, `seguro_casa_infonavit`, `seguro_vida_ex_pareja`, `sifon_lavabo`, `sistema_agua_lluvia_casa`, `telefono_segunda_mano`, `test_ia_proyecto`, `timbre_ciego_noche`, `titulo_de_adorno`, `trampa_tarjeta_debito`, `trampa_tarjeta_debito_v2`, `transferencia_desconocida_trampa`, `transferencia_equivocada`, `transferencia_equivocada_v2`, `tres_cocos`, `tres_errores_construccion`, `valvula_check`, `vigilancia_infrarroja`.
-- **Sin MP4 final:** `alcaldes_surrealistas_2026`, `arbol_ingenieria`, `babilonia_hombre_rico`, `bancos_llaman_original`, `bancos_llaman_v2`, `bucle_montana_rusa`, `buffett_como_respirar_v2`, `buffett_rolls_royce`, `buffett_rose_blumkin`, `cajero_familiar_fallecido`, `celulas_ajenas`, `cinturon_inercia`, `construir_terreno_suegros`, `cosas_de_antes`, `cpccs_verdad_oculta_2026`, `cuenta_congelada`, `cuenta_congelada_v2`, `cuenta_embargada`, `cuenta_olvidada`, `cuenta_olvidada_v2`, `democracia_parche_a_parche`, `deudas_fallecido`, `dinero_banco_fallecido`, `dinero_banco_quiebra`, `dinero_banco_quiebra_v2`, `dormir_lado_izquierdo_vs_derecho`, `elecciones_catamayo_2026`, `estatura_hijos_pareja`, `firma_de_aval`, `ford_modelo_t`, `gusanos_transparentes_ojo`, `isla_de_calor_urbana`, `jarro_de_aire_boiler`, `la_puerta_de_los_19m`, `llamada_voz_clonada`, `minutos_regalados`, `olla_express_por_dentro`, `orejas_crecen_edad`, `pago_minimo_tarjeta`, `papeleta_cpccs_2026`, `pollo_naranja`, `portero_penal_quieto`, `prestar_dinero_familia`, `refrigerador_por_detras`, `rentar_vs_comprar_casa`, `rentar_vs_comprar_casa_en`, `ruedas_tren_v2`, `ruedas_tren_v3`, `ryzen_3300x_error_ingenieria`, `seguro_casa_infonavit`, `sifon_lavabo`, `sistema_agua_lluvia_casa`, `telefono_segunda_mano`, `test_ia_proyecto`, `timbre_ciego_noche`, `titulo_de_adorno`, `trampa_tarjeta_debito`, `trampa_tarjeta_debito_v2`, `transferencia_desconocida_trampa`, `transferencia_equivocada`, `transferencia_equivocada_v2`, `tres_errores_construccion`, `valvula_check`, `vigilancia_infrarroja`.
+- **Sin `audio_tiempos.json`:** `alcaldes_surrealistas_2026`, `arbol_ingenieria`, `babilonia_hombre_rico`, `bancos_llaman_original`, `bancos_llaman_v2`, `beneficiario_hijo_o_pareja`, `beneficiario_menor_edad`, `broma_concepto_transferencia`, `bucle_montana_rusa`, `buffett_como_respirar_v2`, `buffett_rolls_royce`, `buffett_rose_blumkin`, `cafe_en_ayunas_vs_desayuno`, `cajero_billete_falso`, `cajero_familiar_fallecido`, `cajero_no_entrego_dinero`, `cajero_no_entrego_dinero_v2`, `casa_sin_testamento`, `celular_cuando_falleces`, `celular_robado_banco`, `celulas_ajenas`, `cinturon_inercia`, `codigo_seis_numeros`, `comer_rapido_saciedad`, `como_sacar_punto_sutura`, `construir_terreno_suegros`, `cosas_de_antes`, `cpccs_verdad_oculta_2026`, `cuantas_veces_lavarse_dientes`, `cuenta_congelada`, `cuenta_congelada_definitivo`, `cuenta_congelada_v2`, `cuenta_embargada`, `cuenta_olvidada`, `cuenta_olvidada_v2`, `democracia_parche_a_parche`, `despertar_3am_todas_las_noches`, `deudas_fallecido`, `dinero_banco_fallecido`, `dinero_banco_quiebra`, `dinero_banco_quiebra_v2`, `dormir_lado_izquierdo_vs_derecho`, `elecciones_catamayo_2026`, `estatura_hijos_pareja`, `firma_de_aval`, `ford_modelo_t`, `glock18_pixel3d`, `gusanos_transparentes_ojo`, `isla_de_calor_urbana`, `jarro_de_aire_boiler`, `la_puerta_de_los_19m`, `llamada_voz_clonada`, `minutos_regalados`, `mujeres_al_volante`, `olla_express_por_dentro`, `orejas_crecen_edad`, `pago_minimo_tarjeta`, `papel_higienico_no_limpia`, `papeleta_cpccs_2026`, `piloto_skills_transferencia`, `pizza_18_vs_12`, `policoria_dos_pupilas`, `pollo_naranja`, `portero_penal_quieto`, `prestar_dinero_familia`, `refrigerador_por_detras`, `rentar_vs_comprar_casa`, `rentar_vs_comprar_casa_en`, `ruedas_tren_v2`, `ruedas_tren_v3`, `ryzen_3300x_error_ingenieria`, `seguro_casa_infonavit`, `seguro_vida_ex_pareja`, `sifon_lavabo`, `sistema_agua_lluvia_casa`, `telefono_segunda_mano`, `terreno_sin_registrar`, `test_ia_proyecto`, `timbre_ciego_noche`, `titulo_de_adorno`, `trampa_cuenta_conjunta`, `trampa_tarjeta_debito`, `trampa_tarjeta_debito_v2`, `transferencia_desconocida_trampa`, `transferencia_equivocada`, `transferencia_equivocada_v2`, `tres_cocos`, `tres_comidas_al_dia`, `tres_errores_construccion`, `valvula_check`, `vigilancia_infrarroja`.
+- **Sin auditoría QA:** `alcaldes_surrealistas_2026`, `arbol_ingenieria`, `babilonia_hombre_rico`, `bancos_llaman_original`, `bancos_llaman_v2`, `beneficiario_hijo_o_pareja`, `beneficiario_menor_edad`, `broma_concepto_transferencia`, `bucle_montana_rusa`, `buffett_como_respirar_v2`, `buffett_rolls_royce`, `buffett_rose_blumkin`, `cafe_en_ayunas_vs_desayuno`, `cajero_billete_falso`, `cajero_familiar_fallecido`, `cajero_no_entrego_dinero`, `cajero_no_entrego_dinero_v2`, `casa_sin_testamento`, `celular_cuando_falleces`, `celular_robado_banco`, `celulas_ajenas`, `cinturon_inercia`, `codigo_seis_numeros`, `comer_rapido_saciedad`, `como_sacar_punto_sutura`, `construir_terreno_suegros`, `cosas_de_antes`, `cpccs_verdad_oculta_2026`, `cuantas_veces_lavarse_dientes`, `cuenta_congelada`, `cuenta_congelada_definitivo`, `cuenta_congelada_v2`, `cuenta_embargada`, `cuenta_olvidada`, `cuenta_olvidada_v2`, `daltonicos_color_real`, `democracia_parche_a_parche`, `despertar_3am_todas_las_noches`, `deudas_fallecido`, `dinero_banco_fallecido`, `dinero_banco_quiebra`, `dinero_banco_quiebra_v2`, `dormir_lado_izquierdo_vs_derecho`, `elecciones_catamayo_2026`, `estatura_hijos_pareja`, `firma_de_aval`, `ford_modelo_t`, `glock18_pixel3d`, `gusanos_transparentes_ojo`, `isla_de_calor_urbana`, `jarro_de_aire_boiler`, `la_puerta_de_los_19m`, `llamada_voz_clonada`, `luna_se_va`, `messi_estatura`, `minutos_regalados`, `mujeres_al_volante`, `olla_express_por_dentro`, `orejas_crecen_edad`, `pago_minimo_tarjeta`, `papel_higienico_no_limpia`, `papeleta_cpccs_2026`, `piloto_skills_transferencia`, `pizza_18_vs_12`, `policoria_dos_pupilas`, `pollo_naranja`, `portero_penal_quieto`, `prestar_dinero_familia`, `refrigerador_por_detras`, `rentar_vs_comprar_casa`, `rentar_vs_comprar_casa_en`, `ruedas_tren_v2`, `ruedas_tren_v3`, `ryzen_3300x_error_ingenieria`, `seguro_casa_infonavit`, `seguro_vida_ex_pareja`, `sifon_lavabo`, `sistema_agua_lluvia_casa`, `telefono_segunda_mano`, `terreno_sin_registrar`, `test_ia_proyecto`, `timbre_ciego_noche`, `titulo_de_adorno`, `trampa_cuenta_conjunta`, `trampa_tarjeta_debito`, `trampa_tarjeta_debito_v2`, `transferencia_desconocida_trampa`, `transferencia_equivocada`, `transferencia_equivocada_v2`, `tres_cocos`, `tres_comidas_al_dia`, `tres_errores_construccion`, `valvula_check`, `vigilancia_infrarroja`.
+- **Sin MP4 final:** `alcaldes_surrealistas_2026`, `arbol_ingenieria`, `babilonia_hombre_rico`, `bancos_llaman_original`, `bancos_llaman_v2`, `beneficiario_hijo_o_pareja`, `beneficiario_menor_edad`, `broma_concepto_transferencia`, `bucle_montana_rusa`, `buffett_como_respirar_v2`, `buffett_rolls_royce`, `buffett_rose_blumkin`, `cafe_en_ayunas_vs_desayuno`, `cajero_billete_falso`, `cajero_familiar_fallecido`, `cajero_no_entrego_dinero`, `cajero_no_entrego_dinero_v2`, `casa_sin_testamento`, `celular_cuando_falleces`, `celular_robado_banco`, `celulas_ajenas`, `cinturon_inercia`, `codigo_seis_numeros`, `comer_rapido_saciedad`, `como_sacar_punto_sutura`, `construir_terreno_suegros`, `cosas_de_antes`, `cpccs_verdad_oculta_2026`, `cuantas_veces_lavarse_dientes`, `cuenta_congelada`, `cuenta_congelada_definitivo`, `cuenta_congelada_v2`, `cuenta_embargada`, `cuenta_olvidada`, `cuenta_olvidada_v2`, `daltonicos_color_real`, `democracia_parche_a_parche`, `despertar_3am_todas_las_noches`, `deudas_fallecido`, `dinero_banco_fallecido`, `dinero_banco_quiebra`, `dinero_banco_quiebra_v2`, `dormir_lado_izquierdo_vs_derecho`, `elecciones_catamayo_2026`, `estatura_hijos_pareja`, `firma_de_aval`, `ford_modelo_t`, `glock18_pixel3d`, `gusanos_transparentes_ojo`, `isla_de_calor_urbana`, `jarro_de_aire_boiler`, `la_puerta_de_los_19m`, `llamada_voz_clonada`, `luna_se_va`, `minutos_regalados`, `mujeres_al_volante`, `olla_express_por_dentro`, `orejas_crecen_edad`, `pago_minimo_tarjeta`, `papel_higienico_no_limpia`, `papeleta_cpccs_2026`, `piloto_skills_transferencia`, `pizza_18_vs_12`, `policoria_dos_pupilas`, `pollo_naranja`, `portero_penal_quieto`, `prestar_dinero_familia`, `refrigerador_por_detras`, `rentar_vs_comprar_casa`, `rentar_vs_comprar_casa_en`, `ruedas_tren_v2`, `ruedas_tren_v3`, `ryzen_3300x_error_ingenieria`, `seguro_casa_infonavit`, `seguro_vida_ex_pareja`, `sifon_lavabo`, `sistema_agua_lluvia_casa`, `telefono_segunda_mano`, `terreno_sin_registrar`, `test_ia_proyecto`, `timbre_ciego_noche`, `titulo_de_adorno`, `trampa_cuenta_conjunta`, `trampa_tarjeta_debito`, `trampa_tarjeta_debito_v2`, `transferencia_desconocida_trampa`, `transferencia_equivocada`, `transferencia_equivocada_v2`, `tres_cocos`, `tres_comidas_al_dia`, `tres_errores_construccion`, `valvula_check`, `vigilancia_infrarroja`.
 - **Duplicados:** los detecta `npm run pre:vuelo`; se archivan con `node scripts/consolidar_duplicados.mjs --aplicar`.
 - **Pruebas y demos:** 29 proyecto(s) en `proyectos/_pruebas/` (listados en §4, fuera del cómputo de deuda).
 - **Reglas de estilo:** `reglas/ESTILO.md`, `reglas/API_MOTOR.md`, `reglas/DIRECCION_2D_EDITORIAL.md`, `reglas/ESTUDIO_PAPEL2D.md`.
@@ -486,4 +493,4 @@ npm run mapa:vigilar  # modo continuo mientras trabaja el agente
 npm run pre:vuelo     # verifica sintaxis, imports, JSON y salud del repo
 ```
 
-_Generado: 2026-12-25T20:39:39.929Z_
+_Generado: 2026-12-26T02:20:45.675Z_

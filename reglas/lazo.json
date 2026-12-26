@@ -1,6 +1,6 @@
 {
   "version": "lazo/1",
-  "nota": "Lazo de mejora (scripts/lazo.mjs). exentos: videos anteriores al 2026-12-25; no añadas nuevos; el dueño sacó 5 el 2026-12-25 para medirlos en el lote 1. lotesEnMedicion: cuántos lotes llenos pueden seguir midiéndose cuando se abre otro (0 = hay que cerrar el anterior; 1 = decisión del dueño, 2026-12-25). Solo el dueño cambia metas y umbrales.",
+  "nota": "Lazo de mejora (scripts/lazo.mjs). exentos: videos anteriores al 2026-12-25; no añadas nuevos; el dueño sacó 5 el 2026-12-25 para medirlos en el lote 1. lotesEnMedicion: cuántos lotes llenos pueden seguir midiéndose cuando se abre otro (0 = hay que cerrar el anterior; 2 = decisión del dueño, 2026-12-26, para no frenar luna_se_va). Solo el dueño cambia metas y umbrales.",
   "meta": {
     "retencionPct": 25,
     "compartidosPor1k": 1.5,
@@ -15,7 +15,7 @@
     "cambio": 1,
     "exploratorio": 1
   },
-  "lotesEnMedicion": 1,
+  "lotesEnMedicion": 2,
   "diaAlerta": 2,
   "diaEstable": 7,
   "ventanaBase": 10,

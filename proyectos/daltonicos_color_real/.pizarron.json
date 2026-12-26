@@ -1,0 +1,44 @@
+{
+  "trabajando": {
+    "a7ec9bd9a43433194": {
+      "quien": "Agente audio-voz",
+      "inicio": 1798168284959,
+      "ultimo": 1798168815587,
+      "archivo": null
+    }
+  },
+  "informes": [
+    {
+      "clave": "ae8af75646e0f962b",
+      "quien": "Agente guion-textos",
+      "fecha": 1798167753306,
+      "texto": "1. **Premisa:** falsa como regla. Ningún ojo capta toda la información de la luz. Lo cierto: en un estudio de Cambridge (Current Biology, 2005), 3 personas con deuteranomalía, el daltonismo más común, separaron dos mezclas de pintura verde que 7 con visión común no separaron. A cambio, les cuesta d…\n2. **Ángulo:** «nadie ve el color completo; cada ojo pierde diferencias distintas». Responde a la pregunta, conserva la curiosidad y se sostiene con fuentes.\n3. **Correcciones dentro del guion:** no ven en blanco y negro (eso le pasa aprox. a 1 de cada 30 000). La ventaja con el camuflaje está en disputa. Los tipos de daltonismo están en `investigacion.md`; el guion solo habla del más común y de la falta total de color.\n4. **Rutas:** en `C:\\Users\\Jean Ruiz\\Desktop\\VIDEOCODE\\proyectos\\daltonicos_color_real\\`: `investigacion.md`, `fuentes.md`, `borrador_guion.md`, `guion.json`, `proyecto.json`.\n5. **Compuertas:** `compilar:guion` 0 errores y 1 aviso; `pre:vuelo` en verde (sus 6 avisos son de proyectos duplicados ajenos). 15 beats, 329 palabras, unos 116 s estimados, 10.97 palabras por frase.\n…"
+    },
+    {
+      "clave": "a154cb4c29223e042",
+      "quien": "Agente guion-textos",
+      "fecha": 1798168085576,
+      "texto": "1. **Beat 08:** «Pero casi ningún daltónico ve en blanco y negro. Eso le pasa más o menos a una persona de cada treinta mil.»\n2. **Beat 10:** «Tres personas con el daltonismo más común sí separaron las dos mezclas. Fue una prueba pequeña pero la diferencia estaba ahí en la pintura.»\n3. **Comparación con la copia previa:** en `guion.json` solo cambia el `texto` de esos dos beats; los otros 13, la voz y la música quedan idénticos. En `borrador_guion.md` ajusté también la nota del beat 10, que citaba «los dos grupos» para ubicar la pausa larga. Ningún otro campo repetía el texto …\n4. **`compilar:guion`:** el primer intento falló porque `guion.json` ya existía; repetí con `--sobrescribir`, con copia previa guardada. Resultado: 0 errores y el mismo aviso de antes (`reenganches_arco`, 0 de 3). 330 palabras, unos 116.3 s estimados.\n5. **`pre:vuelo`:** en verde, 0 errores y 6 avisos, todos de proyectos duplicados ajenos. Lo repetí después del registro y sigue en verde.\n…"
+    },
+    {
+      "clave": "a3b8988acb9bba8c1",
+      "quien": "Agente visual-escenas",
+      "fecha": 1798168633012,
+      "texto": "Estación `estilo` lista: las dos muestras están dibujadas y sin elección registrada. Las miré a tamaño completo; Write y Edit con ruta absoluta pasaron sin bloqueo.\n1. Enseña primero: `C:\\Users\\Jean Ruiz\\Desktop\\VIDEOCODE\\salida\\daltonicos_color_real\\muestras\\comparacion.png`.\n2. `amigos`: el hallazgo pasa entre dos personas. Ella ve «=», él señala A (rayas) y B (puntos), y dos latas «MEZCLA A / MEZCLA B» le dan la razón. `pintura`: el hallazgo está en el objeto. Dos discos verdes se solapan con «¿IGUALES?», giran y enseñan recetas distintas por detrás.\n3. Recomiendo `amigos`: ella se sorprende y él sonríe tranquilo, así que no queda como el raro. Si el dueño lo elige, pierde volumen y textura de pintura real; con `pintura` pierde caras y emoción. El giro de los discos explica la prueba con más claridad, y las latas podrían heredar esa idea.\n…"
+    }
+  ],
+  "decisiones": [
+    {
+      "fecha": 1798168834099,
+      "pregunta": "Estilo · daltonicos_color_real: ¿cuál prefieres para este video?",
+      "respuesta": "Dos amigos en 2D"
+    }
+  ],
+  "cierre": {
+    "sesion": "4e5e3d61-86b3-4d57-a235-a371fb9107eb",
+    "fecha": 1798168887158,
+    "texto": "Tu elección, **Dos amigos en 2D**, quedó registrada, y un agente ya prepara la dirección y el storyboard con ese estilo.\n- **Comprobé las latas en el estudio de Cambridge.** Las dos mezclas usaban pigmentos distintos: amarillo de cadmio con azul cobalto, y óxido amarillo con azul ultramar. Las dos recetas de la muestra son correctas.\n- **Pedí corregir lo más flojo de la muestra.** Son la parte de abajo oscura y vacía, la pared sin nada, las manchas verdes que no parecen brochazos y la sombra de los bordes, que cambia un poco el tono de los verdes.\n- **La voz está casi lista.** Los archivos ya existen, pero falta el informe final del agente. Cuando llegue te digo la duración real y si conviene que escuches algo.\nLo siguiente que verás es el storyboard, parte por parte, para que lo apruebes antes de dibujar las escenas.",
+    "pregunta": null,
+    "respuesta": null
+  }
+}

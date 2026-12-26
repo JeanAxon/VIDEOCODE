@@ -1,0 +1,1078 @@
+{
+ "version": "escenas/2",
+ "motor": "laboratorio2d",
+ "fondo": "noche",
+ "subtitulos": "completos",
+ "portada": true,
+ "actores": {
+  "cristiano": {
+   "tipo": "objeto",
+   "objeto": "persona"
+  },
+  "vinetas": {
+   "tipo": "objeto",
+   "objeto": "foto",
+   "texto": "MADRID Y CITY"
+  },
+  "figura_dorada": {
+   "tipo": "objeto",
+   "objeto": "persona"
+  },
+  "copa_hueca": {
+   "tipo": "objeto",
+   "objeto": "bandeja",
+   "acento": "ambar"
+  },
+  "marcador": {
+   "tipo": "cifra",
+   "valor": 1000,
+   "etiqueta": "LA META",
+   "acento": "ambar"
+  },
+  "rotulo": {
+   "tipo": "etiqueta",
+   "texto": "QUIZÁ",
+   "acento": "ambar"
+  },
+  "copas": {
+   "tipo": "objeto",
+   "objeto": "bandeja",
+   "acento": "ambar"
+  },
+  "balones": {
+   "tipo": "objeto",
+   "objeto": "moneda",
+   "acento": "ambar"
+  },
+  "estadio": {
+   "tipo": "objeto",
+   "objeto": "banco"
+  },
+  "camiseta_blanca": {
+   "tipo": "objeto",
+   "objeto": "foto",
+   "texto": "7"
+  },
+  "podio": {
+   "tipo": "objeto",
+   "objeto": "bandeja"
+  },
+  "silueta_10": {
+   "tipo": "objeto",
+   "objeto": "persona"
+  },
+  "balon_oro": {
+   "tipo": "objeto",
+   "objeto": "moneda",
+   "acento": "ambar"
+  },
+  "sello_rumor": {
+   "tipo": "etiqueta",
+   "texto": "RUMOR",
+   "acento": "naranja"
+  },
+  "carpeta": {
+   "tipo": "objeto",
+   "objeto": "contrato"
+  },
+  "diario": {
+   "tipo": "objeto",
+   "objeto": "contrato"
+  },
+  "anios": {
+   "tipo": "etiqueta",
+   "texto": "2018 A 2022",
+   "acento": "ambar"
+  },
+  "siluetas_blancas": {
+   "tipo": "objeto",
+   "objeto": "persona"
+  },
+  "copa": {
+   "tipo": "objeto",
+   "objeto": "bandeja",
+   "acento": "ambar"
+  },
+  "luz_foco": {
+   "tipo": "objeto",
+   "objeto": "banco"
+  },
+  "perchas": {
+   "tipo": "objeto",
+   "objeto": "banco"
+  },
+  "manos_camiseta": {
+   "tipo": "objeto",
+   "objeto": "foto",
+   "texto": "TÚ"
+  },
+  "tunel": {
+   "tipo": "objeto",
+   "objeto": "banco"
+  },
+  "calendario": {
+   "tipo": "objeto",
+   "objeto": "contrato"
+  },
+  "globo": {
+   "tipo": "objeto",
+   "objeto": "foto",
+   "texto": "¿?"
+  },
+  "hincha": {
+   "tipo": "objeto",
+   "objeto": "persona"
+  },
+  "vitrina": {
+   "tipo": "objeto",
+   "objeto": "bandeja"
+  },
+  "balon_hueco": {
+   "tipo": "objeto",
+   "objeto": "moneda",
+   "acento": "ambar"
+  },
+  "mano": {
+   "tipo": "objeto",
+   "objeto": "persona"
+  },
+  "camiseta_celeste": {
+   "tipo": "objeto",
+   "objeto": "foto",
+   "texto": "7"
+  },
+  "camiseta_roja": {
+   "tipo": "objeto",
+   "objeto": "foto",
+   "texto": "7"
+  },
+  "red": {
+   "tipo": "objeto",
+   "objeto": "bandeja"
+  },
+  "bota": {
+   "tipo": "objeto",
+   "objeto": "bandeja",
+   "acento": "ambar"
+  },
+  "pila": {
+   "tipo": "objeto",
+   "objeto": "moneda"
+  },
+  "trofeo_liga": {
+   "tipo": "objeto",
+   "objeto": "bandeja"
+  },
+  "trofeo_liga_hueco": {
+   "tipo": "objeto",
+   "objeto": "bandeja",
+   "acento": "ambar"
+  },
+  "bota_hueca": {
+   "tipo": "objeto",
+   "objeto": "bandeja",
+   "acento": "ambar"
+  },
+  "silueta_9": {
+   "tipo": "objeto",
+   "objeto": "persona"
+  }
+ },
+ "beats": [
+  {
+   "id": "beat_01",
+   "enfasis": [
+    "mil",
+    "quizá"
+   ],
+   "acciones": [
+    {
+     "en": "inicio",
+     "hacer": "aparecer",
+     "actor": "cristiano"
+    },
+    {
+     "en": "paso",
+     "hacer": "aparecer",
+     "actor": "marcador",
+     "junto_a": "cristiano"
+    },
+    {
+     "en": "mil",
+     "hacer": "resaltar",
+     "actor": "marcador"
+    },
+    {
+     "en": "Pero",
+     "hacer": "aparecer",
+     "actor": "vinetas",
+     "en_lugar_de": "marcador"
+    },
+    {
+     "en": "quizá",
+     "hacer": "aparecer",
+     "actor": "rotulo",
+     "junto_a": "vinetas"
+    },
+    {
+     "en": "carrera",
+     "hacer": "accionar",
+     "actor": "vinetas"
+    },
+    {
+     "en": "todavía",
+     "hacer": "aparecer",
+     "actor": "figura_dorada",
+     "en_lugar_de": "vinetas"
+    },
+    {
+     "en": "más",
+     "hacer": "aparecer",
+     "actor": "copa_hueca",
+     "junto_a": "figura_dorada"
+    },
+    {
+     "en": "grande",
+     "hacer": "resaltar",
+     "actor": "copa_hueca"
+    },
+    {
+     "en": "grande",
+     "hacer": "resaltar",
+     "actor": "cristiano"
+    }
+   ]
+  },
+  {
+   "id": "beat_02",
+   "enfasis": [
+    "champions",
+    "oro"
+   ],
+   "acciones": [
+    {
+     "en": "Tiene",
+     "hacer": "aparecer",
+     "actor": "copas",
+     "en_lugar_de": "figura_dorada"
+    },
+    {
+     "en": "Champions",
+     "hacer": "accionar",
+     "actor": "copas"
+    },
+    {
+     "en": "cinco#2",
+     "hacer": "aparecer",
+     "actor": "balones",
+     "en_lugar_de": "copas"
+    },
+    {
+     "en": "Oro",
+     "hacer": "accionar",
+     "actor": "balones"
+    },
+    {
+     "en": "Oro",
+     "hacer": "resaltar",
+     "actor": "rotulo"
+    },
+    {
+     "en": "carrera",
+     "hacer": "aparecer",
+     "actor": "cristiano",
+     "en_lugar_de": "balones"
+    },
+    {
+     "en": "ya",
+     "hacer": "aparecer",
+     "actor": "estadio",
+     "junto_a": "cristiano"
+    },
+    {
+     "en": "grandiosa",
+     "hacer": "resaltar",
+     "actor": "estadio"
+    }
+   ]
+  },
+  {
+   "id": "beat_03",
+   "enfasis": [
+    "dieciocho",
+    "segundo"
+   ],
+   "acciones": [
+    {
+     "en": "Su",
+     "hacer": "aparecer",
+     "actor": "cristiano",
+     "en_lugar_de": "estadio"
+    },
+    {
+     "en": "llegó",
+     "hacer": "accionar",
+     "actor": "cristiano"
+    },
+    {
+     "en": "dieciocho",
+     "hacer": "aparecer",
+     "actor": "rotulo",
+     "junto_a": "cristiano"
+    },
+    {
+     "en": "dejó",
+     "hacer": "accionar",
+     "actor": "cristiano"
+    },
+    {
+     "en": "Real",
+     "hacer": "aparecer",
+     "actor": "camiseta_blanca",
+     "junto_a": "cristiano"
+    },
+    {
+     "en": "Ese",
+     "hacer": "aparecer",
+     "actor": "podio",
+     "en_lugar_de": "camiseta_blanca"
+    },
+    {
+     "en": "Modric",
+     "hacer": "aparecer",
+     "actor": "silueta_10",
+     "junto_a": "podio"
+    },
+    {
+     "en": "Balón",
+     "hacer": "aparecer",
+     "actor": "balon_oro",
+     "junto_a": "silueta_10"
+    },
+    {
+     "en": "Cristiano",
+     "hacer": "resaltar",
+     "actor": "cristiano"
+    },
+    {
+     "en": "segundo",
+     "hacer": "resaltar",
+     "actor": "podio"
+    }
+   ]
+  },
+  {
+   "id": "beat_04",
+   "enfasis": [
+    "rumor",
+    "probado"
+   ],
+   "acciones": [
+    {
+     "en": "inicio",
+     "hacer": "aparecer",
+     "actor": "sello_rumor",
+     "en_lugar_de": "podio"
+    },
+    {
+     "en": "Ojo",
+     "hacer": "resaltar",
+     "actor": "cristiano"
+    },
+    {
+     "en": "sigue",
+     "hacer": "aparecer",
+     "actor": "carpeta",
+     "en_lugar_de": "podio"
+    },
+    {
+     "en": "rumor",
+     "hacer": "resaltar",
+     "actor": "sello_rumor"
+    },
+    {
+     "en": "nunca",
+     "hacer": "accionar",
+     "actor": "carpeta"
+    },
+    {
+     "en": "probado",
+     "hacer": "aparecer",
+     "actor": "rotulo",
+     "junto_a": "carpeta"
+    },
+    {
+     "en": "Un#2",
+     "hacer": "aparecer",
+     "actor": "diario",
+     "en_lugar_de": "carpeta"
+    },
+    {
+     "en": "acusó",
+     "hacer": "resaltar",
+     "actor": "diario"
+    },
+    {
+     "en": "a",
+     "hacer": "resaltar",
+     "actor": "cristiano"
+    },
+    {
+     "en": "influir",
+     "hacer": "accionar",
+     "actor": "cristiano"
+    },
+    {
+     "en": "perjudicarlo",
+     "hacer": "accionar",
+     "actor": "cristiano"
+    }
+   ]
+  },
+  {
+   "id": "beat_05",
+   "enfasis": [
+    "quizá",
+    "champions"
+   ],
+   "acciones": [
+    {
+     "en": "Ahora",
+     "hacer": "aparecer",
+     "actor": "camiseta_blanca",
+     "en_lugar_de": "diario"
+    },
+    {
+     "en": "imagina",
+     "hacer": "aparecer",
+     "actor": "copa_hueca",
+     "junto_a": "camiseta_blanca"
+    },
+    {
+     "en": "imagina",
+     "hacer": "resaltar",
+     "actor": "rotulo"
+    },
+    {
+     "en": "queda",
+     "hacer": "accionar",
+     "actor": "cristiano"
+    },
+    {
+     "en": "hasta",
+     "hacer": "aparecer",
+     "actor": "anios",
+     "junto_a": "cristiano"
+    },
+    {
+     "en": "veintidós",
+     "hacer": "resaltar",
+     "actor": "anios"
+    },
+    {
+     "en": "Ese",
+     "hacer": "aparecer",
+     "actor": "siluetas_blancas",
+     "en_lugar_de": "anios"
+    },
+    {
+     "en": "Madrid",
+     "hacer": "resaltar",
+     "actor": "rotulo"
+    },
+    {
+     "en": "volvió",
+     "hacer": "accionar",
+     "actor": "siluetas_blancas"
+    },
+    {
+     "en": "Champions",
+     "hacer": "aparecer",
+     "actor": "copa",
+     "junto_a": "siluetas_blancas"
+    }
+   ]
+  },
+  {
+   "id": "beat_06",
+   "enfasis": [
+    "seis",
+    "oro"
+   ],
+   "acciones": [
+    {
+     "en": "Quizá",
+     "hacer": "aparecer",
+     "actor": "cristiano",
+     "en_lugar_de": "siluetas_blancas"
+    },
+    {
+     "en": "Quizá",
+     "hacer": "resaltar",
+     "actor": "rotulo"
+    },
+    {
+     "en": "Cristiano",
+     "hacer": "accionar",
+     "actor": "cristiano"
+    },
+    {
+     "en": "tendría",
+     "hacer": "aparecer",
+     "actor": "vitrina",
+     "en_lugar_de": "cristiano"
+    },
+    {
+     "en": "seis",
+     "hacer": "aparecer",
+     "actor": "copa_hueca",
+     "junto_a": "vitrina"
+    },
+    {
+     "en": "Champions",
+     "hacer": "resaltar",
+     "actor": "copa_hueca"
+    },
+    {
+     "en": "y",
+     "hacer": "accionar",
+     "actor": "vitrina"
+    },
+    {
+     "en": "otro",
+     "hacer": "aparecer",
+     "actor": "balon_hueco",
+     "junto_a": "vitrina"
+    },
+    {
+     "en": "Oro",
+     "hacer": "resaltar",
+     "actor": "balon_hueco"
+    }
+   ]
+  },
+  {
+   "id": "beat_07",
+   "enfasis": [
+    "veintiuno",
+    "united"
+   ],
+   "acciones": [
+    {
+     "en": "Su",
+     "hacer": "aparecer",
+     "actor": "cristiano",
+     "en_lugar_de": "vitrina"
+    },
+    {
+     "en": "decisión",
+     "hacer": "aparecer",
+     "actor": "tunel",
+     "junto_a": "cristiano"
+    },
+    {
+     "en": "mil",
+     "hacer": "aparecer",
+     "actor": "rotulo",
+     "junto_a": "cristiano"
+    },
+    {
+     "en": "Él",
+     "hacer": "resaltar",
+     "actor": "cristiano"
+    },
+    {
+     "en": "Él",
+     "hacer": "resaltar",
+     "actor": "rotulo"
+    },
+    {
+     "en": "cerca",
+     "hacer": "aparecer",
+     "actor": "mano",
+     "en_lugar_de": "tunel"
+    },
+    {
+     "en": "cerca",
+     "hacer": "aparecer",
+     "actor": "camiseta_celeste",
+     "junto_a": "mano"
+    },
+    {
+     "en": "City",
+     "hacer": "accionar",
+     "actor": "mano"
+    },
+    {
+     "en": "volvió",
+     "hacer": "aparecer",
+     "actor": "camiseta_roja",
+     "en_lugar_de": "camiseta_celeste"
+    },
+    {
+     "en": "United",
+     "hacer": "accionar",
+     "actor": "cristiano"
+    }
+   ]
+  },
+  {
+   "id": "beat_08",
+   "enfasis": [
+    "dieciocho",
+    "veintitrés"
+   ],
+   "acciones": [
+    {
+     "en": "Allí",
+     "hacer": "aparecer",
+     "actor": "cristiano",
+     "en_lugar_de": "camiseta_roja"
+    },
+    {
+     "en": "metió",
+     "hacer": "accionar",
+     "actor": "cristiano"
+    },
+    {
+     "en": "dieciocho",
+     "hacer": "aparecer",
+     "actor": "rotulo",
+     "junto_a": "cristiano"
+    },
+    {
+     "en": "Premier",
+     "hacer": "aparecer",
+     "actor": "red",
+     "en_lugar_de": "cristiano"
+    },
+    {
+     "en": "temporada",
+     "hacer": "resaltar",
+     "actor": "rotulo"
+    },
+    {
+     "en": "Bota",
+     "hacer": "aparecer",
+     "actor": "bota",
+     "en_lugar_de": "red"
+    },
+    {
+     "en": "Bota",
+     "hacer": "aparecer",
+     "actor": "pila",
+     "junto_a": "bota"
+    },
+    {
+     "en": "ganó",
+     "hacer": "accionar",
+     "actor": "pila"
+    },
+    {
+     "en": "veintitrés",
+     "hacer": "resaltar",
+     "actor": "pila"
+    },
+    {
+     "en": "campeón",
+     "hacer": "aparecer",
+     "actor": "trofeo_liga",
+     "en_lugar_de": "bota"
+    },
+    {
+     "en": "City",
+     "hacer": "resaltar",
+     "actor": "trofeo_liga"
+    }
+   ]
+  },
+  {
+   "id": "beat_09",
+   "enfasis": [
+    "premier",
+    "oro"
+   ],
+   "acciones": [
+    {
+     "en": "Imagínalo",
+     "hacer": "aparecer",
+     "actor": "camiseta_celeste",
+     "en_lugar_de": "trofeo_liga"
+    },
+    {
+     "en": "Imagínalo",
+     "hacer": "resaltar",
+     "actor": "rotulo"
+    },
+    {
+     "en": "ahí",
+     "hacer": "accionar",
+     "actor": "camiseta_celeste"
+    },
+    {
+     "en": "quizá",
+     "hacer": "aparecer",
+     "actor": "cristiano",
+     "en_lugar_de": "camiseta_celeste"
+    },
+    {
+     "en": "Premier",
+     "hacer": "aparecer",
+     "actor": "trofeo_liga_hueco",
+     "junto_a": "cristiano"
+    },
+    {
+     "en": "quizá#2",
+     "hacer": "accionar",
+     "actor": "cristiano"
+    },
+    {
+     "en": "Bota",
+     "hacer": "aparecer",
+     "actor": "bota_hueca",
+     "junto_a": "cristiano"
+    },
+    {
+     "en": "Oro",
+     "hacer": "resaltar",
+     "actor": "bota_hueca"
+    }
+   ]
+  },
+  {
+   "id": "beat_10",
+   "enfasis": [
+    "haaland",
+    "veintitrés"
+   ],
+   "acciones": [
+    {
+     "en": "Un",
+     "hacer": "aparecer",
+     "actor": "cristiano",
+     "en_lugar_de": "bota_hueca"
+    },
+    {
+     "en": "después",
+     "hacer": "aparecer",
+     "actor": "rotulo",
+     "junto_a": "cristiano"
+    },
+    {
+     "en": "jugaba",
+     "hacer": "accionar",
+     "actor": "cristiano"
+    },
+    {
+     "en": "Haaland",
+     "hacer": "aparecer",
+     "actor": "silueta_9",
+     "junto_a": "cristiano"
+    },
+    {
+     "en": "peleaba",
+     "hacer": "aparecer",
+     "actor": "copa_hueca",
+     "en_lugar_de": "silueta_9"
+    },
+    {
+     "en": "Champions",
+     "hacer": "resaltar",
+     "actor": "copa_hueca"
+    },
+    {
+     "en": "Esa",
+     "hacer": "aparecer",
+     "actor": "copa",
+     "en_lugar_de": "copa_hueca"
+    },
+    {
+     "en": "ganó",
+     "hacer": "resaltar",
+     "actor": "copa"
+    },
+    {
+     "en": "City",
+     "hacer": "aparecer",
+     "actor": "camiseta_celeste",
+     "en_lugar_de": "copa"
+    },
+    {
+     "en": "mil",
+     "hacer": "resaltar",
+     "actor": "rotulo"
+    }
+   ]
+  },
+  {
+   "id": "beat_11",
+   "enfasis": [
+    "valorado",
+    "indispensable"
+   ],
+   "acciones": [
+    {
+     "en": "Pero",
+     "hacer": "aparecer",
+     "actor": "luz_foco"
+    },
+    {
+     "en": "mucho",
+     "hacer": "accionar",
+     "actor": "cristiano"
+    },
+    {
+     "en": "no",
+     "hacer": "accionar",
+     "actor": "luz_foco"
+    },
+    {
+     "en": "Del",
+     "hacer": "resaltar",
+     "actor": "cristiano"
+    },
+    {
+     "en": "dijo",
+     "hacer": "resaltar",
+     "actor": "rotulo"
+    },
+    {
+     "en": "presidente",
+     "hacer": "aparecer",
+     "actor": "perchas",
+     "en_lugar_de": "luz_foco"
+    },
+    {
+     "en": "veía",
+     "hacer": "accionar",
+     "actor": "perchas"
+    },
+    {
+     "en": "indispensable",
+     "hacer": "accionar",
+     "actor": "perchas"
+    }
+   ]
+  },
+  {
+   "id": "beat_12",
+   "enfasis": [
+    "lugar",
+    "valoran"
+   ],
+   "acciones": [
+    {
+     "en": "Ponte",
+     "hacer": "accionar",
+     "actor": "cristiano"
+    },
+    {
+     "en": "lugar",
+     "hacer": "aparecer",
+     "actor": "manos_camiseta",
+     "en_lugar_de": "perchas"
+    },
+    {
+     "en": "y",
+     "hacer": "accionar",
+     "actor": "manos_camiseta"
+    },
+    {
+     "en": "qué",
+     "hacer": "aparecer",
+     "actor": "tunel",
+     "en_lugar_de": "manos_camiseta"
+    },
+    {
+     "en": "ya",
+     "hacer": "accionar",
+     "actor": "tunel"
+    },
+    {
+     "en": "valoran",
+     "hacer": "accionar",
+     "actor": "tunel"
+    }
+   ]
+  },
+  {
+   "id": "beat_13",
+   "acciones": [
+    {
+     "en": "En",
+     "hacer": "aparecer",
+     "actor": "estadio",
+     "en_lugar_de": "tunel"
+    },
+    {
+     "en": "vivió",
+     "hacer": "accionar",
+     "actor": "estadio"
+    },
+    {
+     "en": "durísimo",
+     "hacer": "accionar",
+     "actor": "estadio"
+    },
+    {
+     "en": "perdió",
+     "hacer": "accionar",
+     "actor": "cristiano"
+    },
+    {
+     "en": "hijo",
+     "hacer": "accionar",
+     "actor": "cristiano"
+    },
+    {
+     "en": "hijo",
+     "hacer": "accionar",
+     "actor": "luz_foco"
+    },
+    {
+     "en": "nacido",
+     "hacer": "accionar",
+     "actor": "cristiano"
+    }
+   ]
+  },
+  {
+   "id": "beat_14",
+   "enfasis": [
+    "palabra"
+   ],
+   "acciones": [
+    {
+     "en": "Meses",
+     "hacer": "aparecer",
+     "actor": "calendario",
+     "en_lugar_de": "estadio"
+    },
+    {
+     "en": "hija",
+     "hacer": "accionar",
+     "actor": "calendario"
+    },
+    {
+     "en": "estuvo",
+     "hacer": "accionar",
+     "actor": "calendario"
+    },
+    {
+     "en": "hospital",
+     "hacer": "accionar",
+     "actor": "calendario"
+    },
+    {
+     "en": "Él#2",
+     "hacer": "resaltar",
+     "actor": "rotulo"
+    },
+    {
+     "en": "contó",
+     "hacer": "aparecer",
+     "actor": "globo",
+     "en_lugar_de": "calendario"
+    },
+    {
+     "en": "dudaron",
+     "hacer": "accionar",
+     "actor": "globo"
+    },
+    {
+     "en": "de",
+     "hacer": "accionar",
+     "actor": "cristiano"
+    },
+    {
+     "en": "palabra",
+     "hacer": "accionar",
+     "actor": "globo"
+    }
+   ]
+  },
+  {
+   "id": "beat_15",
+   "enfasis": [
+    "grandiosa",
+    "quizá"
+   ],
+   "acciones": [
+    {
+     "en": "Mándaselo",
+     "hacer": "aparecer",
+     "actor": "hincha",
+     "en_lugar_de": "globo"
+    },
+    {
+     "en": "creció",
+     "hacer": "accionar",
+     "actor": "hincha"
+    },
+    {
+     "en": "jugar",
+     "hacer": "accionar",
+     "actor": "hincha"
+    },
+    {
+     "en": "Su",
+     "hacer": "aparecer",
+     "actor": "perchas",
+     "en_lugar_de": "hincha"
+    },
+    {
+     "en": "grandiosa",
+     "hacer": "accionar",
+     "actor": "perchas"
+    },
+    {
+     "en": "eso",
+     "hacer": "accionar",
+     "actor": "cristiano"
+    },
+    {
+     "en": "se",
+     "hacer": "accionar",
+     "actor": "copas"
+    },
+    {
+     "en": "se",
+     "hacer": "accionar",
+     "actor": "balones"
+    },
+    {
+     "en": "quita",
+     "hacer": "accionar",
+     "actor": "cristiano"
+    },
+    {
+     "en": "Pero",
+     "hacer": "resaltar",
+     "actor": "rotulo"
+    },
+    {
+     "en": "decisiones",
+     "hacer": "aparecer",
+     "actor": "copa_hueca",
+     "en_lugar_de": "perchas"
+    },
+    {
+     "en": "quizá",
+     "hacer": "aparecer",
+     "actor": "figura_dorada",
+     "junto_a": "cristiano"
+    },
+    {
+     "en": "todavía",
+     "hacer": "accionar",
+     "actor": "cristiano"
+    },
+    {
+     "en": "mayor",
+     "hacer": "accionar",
+     "actor": "cristiano"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "messi_estatura/muestras/dibujos",
+  "titulo": "Muestra: Dibujos animados 2D",
+  "fps": 30,
+  "ancho": 720,
+  "alto": 1280,
+  "beats": [
+    {
+      "id": "beat_01",
+      "duracion": 7.18
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "necesidades": [],
+  "ambientes": [
+    {
+      "nombre": "ambiente_mar",
+      "desde": "beat_05",
+      "hasta": "beat_07",
+      "volumenDb": -4
+    }
+  ]
+}

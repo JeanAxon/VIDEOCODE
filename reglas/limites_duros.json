@@ -658,6 +658,12 @@
     "similitudMaximaPHash": 0.92,
     "cuadrosHojaContacto": 15
   },
+  "fotogramasDanados": {
+    "descripcion": "Render: ningún fotograma con bloques negros o zonas descolocadas que duren de 1 a 3 fotogramas. Un tramo que solo se aclara es un destello, no un daño.",
+    "ancho": 270, "alto": 480, "ladoBloqueNegro": 24, "canalNegroMax": 3, "difSaltoMin": 20, "difVecinosMax": 10,
+    "ladoVentanaSalto": 64, "ventanasNegrasMin": 500, "fraccionVentanaMax": 0.45, "fraccionVentanaTramoMax": 0.75,
+    "tramoMaxFotogramas": 3, "destelloAclaradosMin": 0.95, "maxFotogramasDanados": 0
+  },
   "publicacion": {
     "descripcion": "Máximo 1 Reel publicado por día; prohibido publicar lotes el mismo día.",
     "maxPorDia": 1

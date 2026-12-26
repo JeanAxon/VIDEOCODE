@@ -17,11 +17,11 @@
 | 6. Publicación | ⬜ | Pendiente (`publicacion.md`) |
 
 ## Bloqueos y fallos activos
-- [qa_audio] `densidad_sfx_minuto`: Densidad de SFX por minuto fuera de rango (35 SFX/min; objetivo 36.8–66.4 SFX/min).
+- Ningún fallo registrado en las compuertas corridas hasta ahora.
 
 ## Siguiente paso (contexto mínimo obligatorio)
-- **Estación:** `audio` · **Modelo recomendado:** `Sonnet / Flash (mecánico)`
-- **Skill única a cargar:** `vc-audio`
-- **Acción exacta:** Sintetizar voz en Colab, generar anclas y aprobar `qa_guion_audio.json`
-- **Lee SOLO:** `proyectos/cuenta_congelada_v2/PIZARRON.md`, `proyectos/cuenta_congelada_v2/guion.json`
+- **Estación:** `audio` · **Modelo recomendado:** `ninguno: es una pregunta al dueño`
+- **Skill única a cargar:** `ninguna`
+- **Acción exacta:** Preguntar al dueño con `AskUserQuestion`, en una sola ventana, quién lo hace y quién lo revisa: «Paso · cuenta_congelada_v2 · voz: ¿quién pone la voz?» (Manual: pones tu grabación en una carpeta) y «Revisión · cuenta_congelada_v2 · voz: ¿quién revisa la voz?» (Manual: la escuchas y la apruebas, o dices qué parte repetir). Opciones exactas `Manual` y `Automático`
+- **Lee SOLO:** `proyectos/cuenta_congelada_v2/PIZARRON.md`
 - **PROHIBIDO leer (ahorro de contexto):** `AVANCE.md` completo, `qa_resultados.json` completo, `utileria/anclasPalabras.js`, `libreria/*.js` enteros, respaldos (`.snapshots/`, `piezas_previas/`), beats ya aprobados que no vayas a tocar ni skills de otras estaciones.

@@ -1,0 +1,8 @@
+{
+  "version": "escenas/2",
+  "motor": "laboratorio2d",
+  "fondo": "rejilla",
+  "subtitulos": "completos",
+  "actores": { "cristiano": { "tipo": "objeto", "objeto": "persona", "valor": 30, "acento": "rojo" } },
+  "beats": [{ "id": "beat_01", "acciones": [{ "en": "Cristiano", "hacer": "aparecer", "actor": "cristiano" }] }]
+}

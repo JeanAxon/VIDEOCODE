@@ -1,0 +1,249 @@
+{
+  "perfil": "corto_dinamico",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "CUENTA LOS SEGUNDOS",
+      "texto": "Cae un rayo y tú esperas bajo un árbol con tu perro. Cuenta conmigo los segundos hasta que suene el trueno.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.5,
+      "sfx": [
+        {
+          "nombre": "tick_01",
+          "enSeg": 1.2,
+          "volumenDb": -10,
+          "tonoSt": 0,
+          "sinRotar": true,
+          "pan": 0
+        },
+        {
+          "nombre": "tick_01",
+          "enSeg": 2.2,
+          "volumenDb": -10,
+          "tonoSt": 0,
+          "sinRotar": true,
+          "pan": 0
+        },
+        {
+          "nombre": "tick_01",
+          "enSeg": 3.2,
+          "volumenDb": -10,
+          "tonoSt": 0,
+          "sinRotar": true,
+          "pan": 0
+        },
+        {
+          "nombre": "tick_01",
+          "enSeg": 4.2,
+          "volumenDb": -10,
+          "tonoSt": 0,
+          "sinRotar": true,
+          "pan": 0
+        },
+        {
+          "nombre": "tick_01",
+          "enSeg": 5.2,
+          "volumenDb": -10,
+          "tonoSt": 0,
+          "sinRotar": true,
+          "pan": 0
+        },
+        {
+          "nombre": "explosion_lejana_01",
+          "enSeg": 6.2,
+          "volumenDb": -2,
+          "tonoSt": 0,
+          "sinRotar": true,
+          "clase": "impacto",
+          "pan": 0.1
+        },
+        {
+          "nombre": "trueno_02",
+          "enSeg": 6.2,
+          "volumenDb": -2,
+          "tonoSt": 0,
+          "sinRotar": true,
+          "clase": "impacto",
+          "pan": -0.1
+        },
+        {
+          "nombre": "explosion_lejana_02",
+          "enSeg": 6.2,
+          "volumenDb": -2,
+          "tonoSt": -1,
+          "sinRotar": true,
+          "clase": "impacto",
+          "pan": 0
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "6 SEGUNDOS = 2 KM",
+      "texto": "Fueron seis segundos. El sonido tarda unos tres segundos en recorrer un kilómetro. Entonces ese rayo cayó a unos dos kilómetros de ti.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "rebote_agua",
+          "enSeg": 0.37,
+          "volumenDb": -10,
+          "pan": 0.35
+        },
+        {
+          "nombre": "zoom_aire_01",
+          "enSeg": 1.96,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "tick_cuenta_01",
+          "enSeg": 2.96,
+          "volumenDb": -10,
+          "tonoSt": 0,
+          "sinRotar": true,
+          "pan": 0
+        },
+        {
+          "nombre": "tick_cuenta_01",
+          "enSeg": 3.96,
+          "volumenDb": -10,
+          "tonoSt": 0,
+          "sinRotar": true,
+          "pan": 0
+        },
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 4.96,
+          "volumenDb": -10,
+          "sinRotar": true
+        },
+        {
+          "nombre": "tick_cuenta_01",
+          "enSeg": 5.96,
+          "volumenDb": -10,
+          "tonoSt": 0,
+          "sinRotar": true,
+          "pan": 0
+        },
+        {
+          "nombre": "tick_cuenta_01",
+          "enSeg": 6.96,
+          "volumenDb": -10,
+          "tonoSt": 0,
+          "sinRotar": true,
+          "pan": 0
+        },
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 7.96,
+          "volumenDb": -9,
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "YA ESTÁS A SU ALCANCE",
+      "texto": "Parece lejos pero si oyes un trueno ya estás al alcance de los rayos.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.34,
+      "sfx": [
+        {
+          "nombre": "ropa_mover_03",
+          "enSeg": 0.62,
+          "volumenDb": -10,
+          "sinRotar": true
+        },
+        {
+          "nombre": "zoom_aire_03",
+          "enSeg": 1.9,
+          "volumenDb": -10,
+          "sinRotar": true
+        },
+        {
+          "nombre": "impacto_suave",
+          "enSeg": 3,
+          "volumenDb": -9
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "A 15 KM DE LA LLUVIA",
+      "texto": "Un rayo puede caer a quince kilómetros de donde llueve aunque veas cielo azul.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        { "nombre": "agua_chorro", "enSeg": 0, "volumenDb": -12, "sinRotar": true, "pan": 0.2 },
+        { "nombre": "zoom_aire_01", "enSeg": 0.76, "volumenDb": -8, "sinRotar": true, "pan": 0.3 },
+        { "nombre": "zoom_aire_04", "enSeg": 1.28, "volumenDb": -10, "sinRotar": true },
+        { "nombre": "rebote_agua", "enSeg": 3.5, "volumenDb": -10, "sinRotar": true, "pan": 0.3 },
+        { "nombre": "paso_cemento_01", "enSeg": 4.0, "volumenDb": -11 },
+        { "nombre": "paso_cemento_02", "enSeg": 4.32, "volumenDb": -11 }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "ENTRA AL PRIMER TRUENO",
+      "texto": "No uses la cuenta para quedarte afuera ni el árbol como techo. Al primer trueno entra a la casa con tu perro.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.32,
+      "sfx": [
+        { "nombre": "tachon_marcador", "enSeg": 0.72, "volumenDb": -8, "sinRotar": true, "pan": 0.3 },
+        { "nombre": "rebote_agua", "enSeg": 1.7, "volumenDb": -10, "sinRotar": true, "pan": 0.3 },
+        { "nombre": "zoom_aire_03", "enSeg": 2.6, "volumenDb": -9, "sinRotar": true },
+        { "nombre": "rebote_agua", "enSeg": 2.86, "volumenDb": -9, "sinRotar": true },
+        { "nombre": "trueno_02", "enSeg": 3.94, "volumenDb": -6, "sinRotar": true, "clase": "impacto", "pan": -0.3 },
+        { "nombre": "correr_pasos_01", "enSeg": 4.2, "volumenDb": -10, "sinRotar": true },
+        { "nombre": "puerta_abrir_01", "enSeg": 4.94, "volumenDb": -9, "sinRotar": true, "pan": -0.2 },
+        { "nombre": "puerta_cerrar_02", "enSeg": 6.2, "volumenDb": -7, "sinRotar": true, "pan": -0.2 }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "ESPERA 30 MINUTOS",
+      "texto": "Espera adentro media hora después del último trueno. Mándaselo a quien sale al patio apenas deja de llover.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        { "nombre": "ropa_mover_03", "enSeg": 0.1, "volumenDb": -9, "sinRotar": true, "pan": 0.2 },
+        { "nombre": "rebote_agua", "enSeg": 0.3, "volumenDb": -11, "sinRotar": true, "pan": 0.2 },
+        { "nombre": "pop_titulo", "enSeg": 1.51, "volumenDb": -10, "sinRotar": true },
+        { "nombre": "explosion_lejana_01", "enSeg": 2.39, "volumenDb": -13, "sinRotar": true, "pan": 0.4 },
+        { "nombre": "tictac_reloj", "enSeg": 2.7, "volumenDb": -10, "sinRotar": true, "pan": -0.2 },
+        { "nombre": "vidrio_toque", "enSeg": 4.07, "volumenDb": -9, "sinRotar": true },
+        { "nombre": "paso_cemento_03", "enSeg": 4.78, "volumenDb": -11, "sinRotar": true },
+        { "nombre": "vidrio_notificacion", "enSeg": 5.12, "volumenDb": -9, "sinRotar": true, "pan": -0.2 },
+        { "nombre": "puerta_cerrar_02", "enSeg": 6.42, "volumenDb": -8, "sinRotar": true, "pan": -0.3 }
+      ]
+    }
+  ]
+}

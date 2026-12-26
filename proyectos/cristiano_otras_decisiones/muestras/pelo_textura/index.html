@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8" /><link rel="icon" href="data:," /><title>Prueba de pelo · actual y con textura</title>
+<style>*{box-sizing:border-box;margin:0}body{width:1600px;height:1080px;background:#26337c;display:flex}figure{width:800px;text-align:center;font:700 52px system-ui;color:#fff;padding-top:28px}svg{display:block;width:800px;height:960px;margin-top:12px}</style></head>
+<body><script type="module">
+import { CABEZAS } from '../../utileria/cabezas.js';
+import { cabezaConTextura } from './pelo.js';
+const dibuja = (rotulo, partes) => `<figure>${rotulo}<svg viewBox="140 40 640 768">${partes.join('')}</svg></figure>`;
+// Cada lado lleva sus propios identificadores para que los recortes no se crucen.
+const propio = (partes, p) => partes.map((s) => s.replace(/id="/g, `id="${p}`).replace(/url\(#/g, `url(#${p}`));
+document.body.innerHTML = dibuja('Actual', propio(CABEZAS.seria, 'a_')) + dibuja('Con textura', propio(cabezaConTextura('seria'), 'b_'));
+window.__LISTA__ = true;
+</script></body></html>

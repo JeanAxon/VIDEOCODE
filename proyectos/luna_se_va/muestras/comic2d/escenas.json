@@ -1,0 +1,17 @@
+{
+  "version": "escenas/2", "motor": "laboratorio2d", "fondo": "noche", "subtitulos": "completos",
+  "actores": {
+    "luna": { "tipo": "objeto", "objeto": "persona" },
+    "tierra": { "tipo": "objeto", "objeto": "persona" },
+    "tu": { "tipo": "objeto", "objeto": "persona" }
+  },
+  "beats": [
+    { "id": "beat_01", "enfasis": ["espacio", "yendo", "notas"], "acciones": [
+      { "en": "Luna", "hacer": "aparecer", "actor": "luna" },
+      { "en": "Tierra", "hacer": "aparecer", "actor": "tierra", "junto_a": "luna" },
+      { "en": "yendo", "hacer": "resaltar", "actor": "luna" },
+      { "en": "Tú", "hacer": "aparecer", "actor": "tu", "junto_a": "tierra" },
+      { "en": "notas", "hacer": "resaltar", "actor": "luna" }
+    ] }
+  ]
+}
