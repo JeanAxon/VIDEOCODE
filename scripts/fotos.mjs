@@ -28,7 +28,7 @@ import { abrirProyecto, procesosDeRender, repartir } from './paginas_paralelas.m
 const MAX_FOTOS = 48;
 const POR_HOJA = 8;
 const MIN_POR_PAGINA = 3; // construir una escena cuesta segundos y cada foto, décimas: partir más no compensa
-const OPCIONES = ['proyecto', 'fotos', 'pagina', 'limpio', 'recorte', 'escala', 'codigo', 'codigo64', 'redibujar', 'carpeta', 'png', 'local', 'confirmar-local'];
+const OPCIONES = ['proyecto', 'fotos', 'pagina', 'limpio', 'recorte', 'escala', 'codigo', 'codigo64', 'redibujar', 'carpeta', 'png', 'local', 'confirmar-local', 'esperar-cola'];
 
 const plano = (s) => String(s).normalize('NFD').replace(/[^\p{L}\p{N}]/gu, '').toLowerCase();
 const dos = (n) => String(Number(n.toFixed(2)));

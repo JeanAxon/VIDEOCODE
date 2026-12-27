@@ -1,7 +1,7 @@
 // ÉL, ELLA y LA AMIGA: adultos de unas 5,5 cabezas. Un esqueleto con cinemática inversa, de pie o sentados.
 // Orden: huesos → ropa por capas → cabeza esculpida (cabeza.js) → pelo (pelo.js). Frente = +Z, izquierda del personaje = +X.
 import * as THREE from 'three';
-import { crearMano } from './mano.js';
+import { crearMano } from './mano_persona.js';
 import { crearCabeza, CARA0, OJO, BOCA_Y } from './cabeza.js';
 import { peloEl, peloElla, barbaCerrada } from './pelo.js';
 import { crearZapato } from './zapato.js';

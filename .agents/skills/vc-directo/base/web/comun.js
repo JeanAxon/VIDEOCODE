@@ -17,7 +17,7 @@ function reset() {
   w.g.position.set(WX, 0, 0); m.g.position.set(MX, 0, 0); w.g.rotation.y = .42; m.g.rotation.y = -.42;
   key.position.set(-5, 6, 9); key.target.position.set(0, -1, 0);
   for (const c of [w, m]) for (const a of c.arms) a.prop.visible = false;
-  ocultar();
+  ocultar(); restaurar();
 }
 
 async function iniciar() {
@@ -34,7 +34,8 @@ async function iniciar() {
   rimM = new T.DirectionalLight(VIDEO.contraluz[1], 2.8); rimM.position.set(-8, 3, -6); S.add(rimC, rimM);
   room = new T.Group(); S.add(room);
   w = new Char('W', VIDEO.ella); m = new Char('M', VIDEO.el); S.add(w.g, m.g);
-  escenario();
+  iniciarMetros(); await cargarLetra2d();
+  await escenario(); await Promise.all(PENDIENTES);
   mkCaps();
   const porId = Object.fromEntries(VO.lines.map((l) => [l.id, l]));
   const limpia = (s) => s.toLowerCase().replace(/[^a-záéíóúñü]/g, '');
@@ -49,15 +50,16 @@ async function iniciar() {
   const add = (t, f) => shots.push([Math.max(0, t - .05), f]);
   planos({ at, add });
   shots.sort((a, b) => a[0] - b[0]);
-  window.irAFrame = (f, fps) => { window.frame(f / fps, 0); };
+  window.irAFrame = (f, fps) => window.frame(f / fps, 0);
   window.duracion = VO.dur;
   window.__VIDEOCODE_LISTO__ = true;
 }
 
-window.frame = (t, q = .92) => {
+window.frame = async (t, q = .92) => {
   let s = shots[0]; for (const x of shots) if (t >= x[0] - 1e-4) s = x;
   reset(); AL.f = null; s[1](t, t - s[0]);
-  C.updateMatrixWorld(); R.render(S, C); X.drawImage(R.domElement, 0, 0);
+  if (MUNDO?.svg) X.drawImage(await imagen(MUNDO.svg), 0, 0, W, H);
+  else { const c = CA(); c.updateMatrixWorld(); R.render(MUNDO ? S2 : S, c); X.drawImage(R.domElement, 0, 0); }
   const g = X.createRadialGradient(540, 900, 700, 540, 960, 1250); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.45)'); X.fillStyle = g; X.fillRect(0, 0, W, H);
   if (AL.f) AL.f(); caps(t);
   return q ? O.toDataURL('image/jpeg', q) : 0;

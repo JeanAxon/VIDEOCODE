@@ -4,3 +4,6 @@ Una línea por video: lugar · cómo se cuenta · recurso visual principal · re
 
 - quien_paga_la_cita (chat): restaurante · pareja discute y los datos dan la razón a uno y luego al otro · tableros de tarjetas y teléfono · «Comenta: ¿él, ella o mitad?»
 - directo_platos: cocina · pareja discute con datos · pila de platos, tableros de 100 y teléfono · «¿Quién cocinó o quién comió?»
+- directo_dormir: recámara vista desde arriba (cama puesta de frente) · un solo hombre rinde «examen» de cuatro posturas con sellos · corte lateral con línea de columna y almohadas de tres alturas · ella desterrada a la orilla y «¿Cómo amaneces tú?»
+- directo_catapulta: campo de aldea con castillo al fondo · «eres tú» en segunda persona, manual de ingeniería con narrador irónico, problema → remedio · catapulta que crece sobre el banco de carpintero y esposa que va perdiendo el pelo · la piedra sale hacia atrás y «¿Tú lo harías mejor, ingeniero?»
+- directo_dormir2: almohadería, ella vende y él llega con el cuello torcido · las tres posturas las hace un muñeco sobre el mostrador · línea de columna con almohada alta, baja y correcta, pizarra del estómago y despertador · sale con torre de almohadas y timbre, «¿Cómo amaneces?»

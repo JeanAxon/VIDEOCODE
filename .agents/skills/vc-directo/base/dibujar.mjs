@@ -41,6 +41,11 @@ fs.writeFileSync(path.join(tmp, 'lista.txt'), paginas.map((_, i) => `file '${i}.
 execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', path.join(tmp, 'lista.txt'), '-i', path.join(salida, 'mezcla.wav'),
   '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=9', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', path.join(salida, `${video}.mp4`)], { stdio: 'inherit' });
 fs.rmSync(tmp, { recursive: true, force: true });
+// Hojas a 2 fotogramas por segundo: así se ve el movimiento sin abrir el video.
+const hojas = path.join(salida, 'hojas');
+fs.rmSync(hojas, { recursive: true, force: true });
+fs.mkdirSync(hojas, { recursive: true });
+execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', path.join(salida, `${video}.mp4`), '-vf', "fps=2,scale=216:-1,drawtext=text='%{pts\\:hms}':x=4:y=4:fontsize=16:fontcolor=yellow:box=1:boxcolor=black,tile=8x4", '-q:v', '3', path.join(hojas, 'h_%d.jpg')], { stdio: 'inherit' });
 console.log(`video listo en ${((Date.now() - inicio) / 1000).toFixed(0)} s`);
 await navegador.close();
 await servidor.close();
