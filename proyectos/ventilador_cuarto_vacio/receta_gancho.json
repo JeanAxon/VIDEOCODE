@@ -1,0 +1,19 @@
+{
+  "version": "receta_gancho/1",
+  "receta": "dos_bandos",
+  "elegidaPor": "encaje",
+  "motivo": "pareja, ella lo apaga y el lo deja prendido, y el termometro dice quien acierta",
+  "candidatas": [
+    {
+      "receta": "creencia_rota",
+      "motivo": "todos creen que el ventilador enfria el cuarto y se desmiente con un termometro a la vista",
+      "puntos": 3
+    },
+    {
+      "receta": "dos_bandos",
+      "motivo": "pareja, ella lo apaga y el lo deja prendido, y el termometro dice quien acierta",
+      "puntos": 3.2
+    }
+  ],
+  "fecha": "2026-12-27T22:16:35.182Z"
+}

@@ -23,7 +23,7 @@ const esLeve = (aviso) => {
 export function separarAvisos(texto) {
   if (typeof texto !== 'string' || !texto.includes('HISTORIA ·') || !texto.includes('DIBUJO')) throw new Error('[graves] La revisión no terminó bien: no hay lista de avisos.');
   const lineas = texto.split('\n').map((l) => l.trim())
-    .filter((l) => l && !/^(?:HISTORIA · (?:\d+ avisos|todo lo prometido se ve)|DIBUJO|sin avisos|\(.* revisados en .*\))$/.test(l));
+    .filter((l) => l && !l.startsWith('♪') && !/^(?:HISTORIA · (?:\d+ avisos|todo lo prometido se ve)|DIBUJO|sin avisos|\(.* revisados en .*\))$/.test(l));
   return { graves: lineas.filter((l) => !esLeve(l)), leves: lineas.filter(esLeve) };
 }
 

@@ -24,7 +24,7 @@ export const MAT = {
   metal: est('#D3D7DC', { roughness: 0.26, metalness: 0.85 }), laton: est('#D9A24E', { roughness: 0.3, metalness: 0.75 }),
   oro: est('#F2BD4B', { roughness: 0.3, metalness: 0.55 }), cobre: est('#D98A5B', { roughness: 0.28, metalness: 0.75 }),
   cableClaro: fis('#FBF5E9', { roughness: 0.42 }), cableOscuro: fis('#454B59', { roughness: 0.45 }),
-  vidrio: fis('#EAF4FF', { roughness: 0.04, transparent: true, opacity: 0.16, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 3.2, depthWrite: false }),
+  vidrio: est('#05070A', { roughness: 0.07, transparent: true, blending: THREE.AdditiveBlending, envMapIntensity: 1.5, depthWrite: false }),
   piloto: new THREE.MeshBasicMaterial({ color: '#FFFFFF', toneMapped: false }),
 };
 export const propio = (m) => m.clone();
@@ -37,8 +37,12 @@ export function cajaR(w, h, d, mat, x = 0, y = 0, z = 0, r = 0.01, seg = 4) {
   return pieza(cache.get(k), mat, x, y, z);
 }
 export function pieza(geo, mat, x = 0, y = 0, z = 0) { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; return m; }
+/** Placa de esquinas redondas en el plano XY (radio r) y canto biselado. Va de z = 0 a z = d. */
+export function placaR(w, h, d, r, mat, x = 0, y = 0, z = 0) { const k = ['p', w, h, d, r].join(); if (!cache.has(k)) { const b = Math.min(d * 0.3, 0.004); const a = w / 2 - b; const c = h / 2 - b; const q = r - b; const s = new THREE.Shape(); s.moveTo(-a + q, -c); s.lineTo(a - q, -c); s.absarc(a - q, -c + q, q, -Math.PI / 2, 0); s.lineTo(a, c - q); s.absarc(a - q, c - q, q, 0, Math.PI / 2); s.lineTo(-a + q, c); s.absarc(-a + q, c - q, q, Math.PI / 2, Math.PI); s.lineTo(-a, -c + q); s.absarc(-a + q, -c + q, q, Math.PI, Math.PI * 1.5); const g = new THREE.ExtrudeGeometry(s, { depth: d - 2 * b, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: 4, curveSegments: 12 }); g.translate(0, 0, b); cache.set(k, g); } return pieza(cache.get(k), mat, x, y, z); }
 export const cil = (r1, r2, h, mat, x = 0, y = 0, z = 0, seg = 48) => pieza(new THREE.CylinderGeometry(r1, r2, h, seg), mat, x, y, z);
 /** Torno: perfil [[radio, alto], ...]. */
+/** El perfil va de abajo hacia arriba (al revés sale volteado). Con `curvaPerfil(perfil)` queda redondo. */
+export const curvaPerfil = (perfil, n = 48) => new THREE.SplineCurve(perfil.map(([r, y]) => new THREE.Vector2(r, y))).getPoints(n).map((q) => [Math.max(0.0001, q.x), q.y]);
 export const torno = (perfil, mat, seg = 56) => pieza(new THREE.LatheGeometry(perfil.map(([r, y]) => new THREE.Vector2(r, y)), seg), mat);
 export const grupo = (...hijos) => { const g = new THREE.Group(); if (hijos.length) g.add(...hijos); return g; };
 /** Punto de anclaje invisible (Object3D) para leer su posición de mundo con `enMundo`. */

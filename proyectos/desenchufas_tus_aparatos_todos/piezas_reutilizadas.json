@@ -2,6 +2,9 @@
   "version": "piezas_reutilizadas/1",
   "archivos": {
     "utileria/_reuso/cuenta_congelada_definitivo/utileria/papeles.js": "proyectos/cuenta_congelada_definitivo/utileria/papeles.js",
-    "utileria/_reuso/cuenta_congelada_definitivo/utileria/malla.js": "proyectos/cuenta_congelada_definitivo/utileria/malla.js"
+    "utileria/_reuso/cuenta_congelada_definitivo/utileria/malla.js": "proyectos/cuenta_congelada_definitivo/utileria/malla.js",
+    "utileria/_reuso/lavar_el_pollo/utileria/refri.js": "proyectos/lavar_el_pollo/utileria/refri.js",
+    "utileria/_reuso/lavar_el_pollo/utileria/base_objetos.js": "proyectos/lavar_el_pollo/utileria/base_objetos.js",
+    "utileria/_reuso/lavar_el_pollo/utileria/cocina_casa.js": "proyectos/lavar_el_pollo/utileria/cocina_casa.js"
   }
 }

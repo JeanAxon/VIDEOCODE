@@ -1,0 +1,15 @@
+{
+  "idea": "Él defiende su idea como un héroe y el termómetro, muy serio, lo deja en ridículo",
+  "pulso": 104, "arranque": "seco", "cierre": "boom",
+  "instrumentos": { "bajo": "contrabajo", "arpegio": "pizzicato", "acordes": "guitarra", "manto": "cuerdas", "comentario": "clarinete", "percusion": "casera" },
+  "tramos": [
+    { "beat": "beat_01", "siente": "chisme de casa, quiere saber quién gana", "emocion": "travesura" },
+    { "beat": "beat_02", "siente": "él se cree muy listo", "emocion": "orgullo" },
+    { "beat": "beat_03", "siente": "a ver qué sale", "emocion": "curiosidad" },
+    { "beat": "beat_04", "siente": "va a quedar mal", "emocion": "tension", "crece": true },
+    { "beat": "beat_04", "palabra": "antes", "calla": "marca", "siente": "se ríe de él", "emocion": "ridiculo", "remate": "torpe" },
+    { "beat": "beat_05", "siente": "quiere entender", "emocion": "curiosidad" },
+    { "beat": "beat_07", "siente": "le devuelve la esperanza a él", "emocion": "alivio" },
+    { "beat": "beat_08", "siente": "se acuerda de alguien y sonríe", "emocion": "travesura" }
+  ]
+}

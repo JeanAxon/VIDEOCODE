@@ -307,3 +307,28 @@ test('graves: sin revisión al día o con un grave no hay video; los leves no fr
   poner('proyectos/v/motor/escenas.js', 'b');
   assert.match(freno({ aceptados: true }), /cambió después/);
 });
+
+const fisica = await import('../proyectos/piezas_directo/utileria/fisica.js');
+const { aceleracion } = await import('../.agents/skills/vc-directo/base/web/movimiento.js');
+const bloque = (material = 'madera') => { const g = new T.Group(), m = new T.MeshStandardMaterial(); m.userData.material = material; g.add(new T.Mesh(new T.BoxGeometry(0.2, 0.2, 0.2).translate(0, 0.1, 0), m)); return g; };
+test('física: 1 m de caída tarda 0,45 s y el golpe se puede pedir en un segundo', () => {
+  const c = fisica.caer(bloque('roca'), { de: [0, 1, 0] });
+  assert.ok(Math.abs(c.golpes.length ? c.golpes[0].t - 0.4518 : 1) < 0.001);
+  assert.ok(Math.abs(c.poner(5, { golpe: 5 }).golpes[0].t - 5) < 1e-9);
+});
+test('física: el mismo segundo da la misma posición, en cualquier orden', () => {
+  const b = bloque('goma'); const c = fisica.lanzar(b, { de: [-1, 1, 0], a: [0, 0, 0], paredes: [{ x: 0.5 }] });
+  const ts = [0, 0.3, 0.9, 1.4, 3]; const en = (t) => { c.poner(t); return b.position.toArray().join(); };
+  const ida = ts.map(en); assert.deepEqual([...ts].reverse().map(en).reverse(), ida);
+});
+test('física: cada material choca a su manera y flota según su densidad', () => {
+  const golpes = (m) => fisica.caer(bloque(m), { de: [0, 1, 0] }).golpes.length;
+  assert.ok(golpes('goma') > golpes('roca')); assert.equal(golpes('barro'), 1); assert.equal(golpes('vidrio'), 1);
+  const y = (densidad) => fisica.inmersion({ y0: 0.8, agua: 0.5, fondo: 0, alto: 0.2, densidad })(8);
+  assert.ok(Math.abs(y(500) - 0.4) < 0.01); assert.ok(y(2690) < 0.001);
+});
+test('revisar: la aceleración distingue una caída de una bajada pareja', () => {
+  const t = [0, 1, 2, 3].map((i) => i / 15);
+  assert.ok(Math.abs(aceleracion(t.map((x) => [x, 1 - 4.9 * x * x])) + 9.8) < 1e-6);
+  assert.ok(Math.abs(aceleracion(t.map((x) => [x, 1 - 0.5 * x]))) < 1e-6);
+});

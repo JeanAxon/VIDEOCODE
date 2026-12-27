@@ -83,4 +83,14 @@ La tanda 1 es la más pesada: conviene dividirla en un agente de piezas y otro d
 - **Parte 12:** los 100 cargadores juntos son una cinta verde de sección menor (55 % o menos) que el chorro del refrigerador.
 
 ## Crítica visual
-Pendiente: se llena con las escenas hechas, mirando un fotograma por parte a tamaño completo (mínimo 3 correcciones).
+Mirado en `ver_beats.png` y en fotos antes y después de cada cambio.
+
+| Beat | Qué se veía mal | Corrección |
+|---|---|---|
+| 3, 5, 8, 9 y 11 | El chorro parecía una manguera naranja: opaco, muy grueso y afilado en las puntas | Funda de luz translúcida con el cable a la vista, 26 % más fina y desvanecida en las puntas (sigue 20 a 1 con el hilo) |
+| 2 | La manga tapaba media pantalla y la mano, la moneda | El brazo entra por la izquierda con la muñeca recta; cámara más atrás: caben mano, moneda y recibo |
+| 8 | Entre aparatos la cámara solo veía pared y el aire salía cortado | Una toma por aparato, con corte en su palabra; el calefactor cabe entero con su enchufe |
+| 10 | Seis tomas en 8,7 s: iba y venía entre ella y el enchufe | Una sola toma: ella entra, asoma el enchufe conectado y suelta la maleta |
+| 11 | Al final, regleta y consola cortadas | Vista en diagonal desde la izquierda: regleta, caja, consola y televisor en un cuadro |
+| 13 | Mano doblada y sin brazo; vuelta al inicio con otro corte | Mano recta con su puño; el cierre viaja sin corte del celular al enchufe |
+| 3 y 7 | La cúpula del medidor asomaba fuera del aro | Cámara casi de frente al medidor |

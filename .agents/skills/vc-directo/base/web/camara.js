@@ -146,6 +146,11 @@ window.revisar = async () => {
   let enPlano = 0; // un aviso por fallo y plano, con lo peor que llegó a medir
   const anotar = (t, que, cm = 0, lado = '') => { const r = avisos.get(que) || []; const u = r[r.length - 1]; if (u && u[2] === enPlano) { u[1] = t; u[3] = Math.max(u[3], cm); u[4].add(lado); } else r.push([t, t, enPlano, cm, new Set([lado])]); avisos.set(que, r); };
   const promesas = tabla && crearPromesas(tabla, M, anotar);
+  globalThis.GOLPES_FISICA?.clear();
+  const tocados = () => new Set(TOQUES.map((q) => raizDe(q.obj)));
+  const vigia = crearVigia({ M, anotar, visto, piezas: () => PIEZAS, persona: (o) => GENTE.some((p) => p.marco === o), juntos: (a, b) => JUNTOS.has([a.id, b.id].sort().join('-')),
+    tocado: (o) => [...tocados()].some((x) => { for (let q = x; q; q = q.parent) if (q === o) return true; for (let q = o; q; q = q.parent) if (q === x) return true; return false; }),
+    nombre: (r, o) => o.userData.fisica?.nombre || o.userData.solido || GENTE.find((p) => p.marco === r)?.nombre || (tabla?.planos || []).flatMap((p) => p.objetos || []).find((n) => raizDe(porNombre(n) || {}) === r) || (() => { const c = new T.Box3().setFromObject(o).getCenter(v3(0, 0, 0)); return `la pieza en (${c.x.toFixed(1)}, ${c.y.toFixed(1)}, ${c.z.toFixed(1)})`; })() });
   let antes = null, camAntes = null, plano = -1, svgAntes = null, svgDesde = 0;
   for (let t = 0; t < VO.dur; t += paso) {
     let n = 0; shots.forEach((s, i) => { if (t >= s[0] - 1e-4) n = i; });
@@ -165,6 +170,7 @@ window.revisar = async () => {
         for (const { p } of puntos) if (!usos.some((q) => q.p === p.nombre) && !TOQUES.some((q) => q.p === p) && dosManosAbiertas(p.hecho, (l) => p.grupo.worldToLocal(p.brazos[l === 'manoI' ? 1 : 0].mano.getWorldPosition(v3(0, 0, 0))).y)) usos.push({ p: p.nombre, gesto: 'las dos manos abiertas' });
         for (const { gesto, vez } of contar(t, usos)) anotar(t, `«${gesto}» sale ya ${vez} veces en el video: cambia el gesto`); }
       if (medir) medirContacto(M, hay, (...que) => anotar(t, ...que)); // 5 veces por segundo
+      vigia.fotograma(t, n);
       for (const a of puntos) { const f = a.cabeza.clone().project((C.updateMatrixWorld(), C)); if (Math.abs(f.x) > 1.5 || Math.abs(f.y) > 1.5) anotar(t, `${a.p.nombre} está encendido pero fuera de cuadro`); }
       const firma = puntos.flatMap((a) => [a.cabeza, ...a.manos]);
       if (n === plano && antes && antes.length === firma.length && firma.some((x, i) => x.distanceTo(antes[i]) > .24)) anotar(t, 'salto brusco de la animación');
@@ -215,6 +221,9 @@ window.revisar = async () => {
   const breve = /cortada$|tapa la cara/; // lo que dura un instante mientras la cámara se mueve no cuenta
   const lineas = [...avisos].flatMap(([que, r]) => r.filter(([a, z]) => !breve.test(que) || z - a >= .3).map(([a, z, , cm, lados]) => ({ a, texto: `${a.toFixed(1)}–${z.toFixed(1)} s · ${que.replace('{}', [...lados].sort().reverse().join(' y '))}${cm ? ` ${cm.toFixed(0)} cm` : ''}` })));
   const deTabla = promesas ? promesas.cerrar() : ['falta historia.json: no se compara lo prometido con lo dibujado'], historia = `HISTORIA · ${deTabla.length ? `${deTabla.length} avisos\n${deTabla.join('\n')}` : 'todo lo prometido se ve'}\n\nDIBUJO\n`;
+  // golpes de fisica.js, para ponerles sonido: empiezan con ♪ y no son avisos
+  const veces = {}; const golpes = [...(globalThis.GOLPES_FISICA?.values() || [])].filter((g) => g.t >= 0 && g.t < VO.dur).sort((a, b) => a.t - b.t).filter((g) => g.fuerza >= .2 && (veces[g.nombre] = (veces[g.nombre] || 0) + 1) <= 3).slice(0, 30).map((g) => { const i = VO.lines.findLastIndex((l) => l.words[0][1] <= g.t), l = VO.lines[Math.max(0, i)]; return `♪ golpe a los ${g.t.toFixed(2)} s · ${g.nombre} (${g.material}) contra ${g.que}, fuerza ${g.fuerza.toFixed(1)} · parte ${Math.max(0, i) + 1}, a ${(g.t - l.words[0][1]).toFixed(2)} s de su primera palabra`; });
+  const sonidos = golpes.length ? `\n${golpes.join('\n')}` : '';
   const tardo = `\n(${VO.dur.toFixed(0)} s de video revisados en ${((performance.now() - reloj) / 1000).toFixed(0)} s)`;
-  return historia + (lineas.length ? lineas.sort((x, y) => x.a - y.a).slice(0, 300).map((l) => l.texto).join('\n') + (lineas.length > 300 ? `\n… y ${lineas.length - 300} avisos más` : '') + tardo : `sin avisos${tardo}`);
+  return historia + (lineas.length ? lineas.sort((x, y) => x.a - y.a).slice(0, 300).map((l) => l.texto).join('\n') + (lineas.length > 300 ? `\n… y ${lineas.length - 300} avisos más` : '') + tardo : `sin avisos${tardo}`) + sonidos;
 };

@@ -1,0 +1,14 @@
+{
+  "version": "piezas_reutilizadas/1",
+  "archivos": {
+    "utileria/_reuso/piezas_directo/utileria/persona.js": "proyectos/piezas_directo/utileria/persona.js",
+    "utileria/_reuso/piezas_directo/utileria/tejidos.js": "proyectos/piezas_directo/utileria/tejidos.js",
+    "utileria/_reuso/piezas_directo/utileria/malla.js": "proyectos/piezas_directo/utileria/malla.js",
+    "utileria/_reuso/piezas_directo/utileria/caida.js": "proyectos/piezas_directo/utileria/caida.js",
+    "utileria/_reuso/piezas_directo/utileria/pelo.js": "proyectos/piezas_directo/utileria/pelo.js",
+    "utileria/_reuso/piezas_directo/utileria/ropa.js": "proyectos/piezas_directo/utileria/ropa.js",
+    "utileria/_reuso/piezas_directo/utileria/falda_viva.js": "proyectos/piezas_directo/utileria/falda_viva.js",
+    "utileria/_reuso/piezas_directo/utileria/mano.js": "proyectos/piezas_directo/utileria/mano.js",
+    "utileria/_reuso/piezas_directo/utileria/ojo.js": "proyectos/piezas_directo/utileria/ojo.js"
+  }
+}

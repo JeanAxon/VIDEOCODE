@@ -1,0 +1,17 @@
+{
+ "numeros": {
+  "1": "libreria/piezas3d#persona el",
+  "2": "libreria/piezas3d#persona ella",
+  "3": "casa_por_dentro/sala.js#crearSala",
+  "4": "pollo_naranja/fritura.js#crearTermometro",
+  "5": "cuenta_congelada_definitivo/lugares.js#crearSilla",
+  "6": "pasta_dientes_como_se_hace/cuarto_aseo.js#crearCuarto",
+  "7": "pollo_naranja/cocina.js#crearMesa",
+  "8": "libreria/2d_lugar#sala",
+  "9": "libreria/2d_objeto#silla",
+  "10": "libreria/2d_persona#hombre",
+  "11": "libreria/2d_persona#mujer",
+  "12": "libreria/2d_objeto#mesa"
+ },
+ "elegidas": []
+}

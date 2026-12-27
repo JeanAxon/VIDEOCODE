@@ -38,7 +38,23 @@
       "texto": "Desenchufar el cargador cada noche casi no te ahorra luz. Te agachas todo el año por apenas unas monedas.",
       "pausaPreSeg": 0,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "cargador_arrancar",
+          "enSeg": 0.24,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "tela_tiron",
+          "enSeg": 3.5,
+          "volumenDb": -14
+        },
+        {
+          "nombre": "monedas_caer_01",
+          "enSeg": 5.1,
+          "volumenDb": -11
+        }
+      ]
     },
     {
       "id": "beat_02",
@@ -46,7 +62,28 @@
       "texto": "Mira tu factura de cien dólares y ponle al lado ese ahorro. Un cargador moderno vacío te cuesta menos de cincuenta centavos al año.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "ropa_mover_01",
+          "enSeg": 0.05,
+          "volumenDb": -12
+        },
+        {
+          "nombre": "papel_01",
+          "enSeg": 0.65,
+          "volumenDb": -12
+        },
+        {
+          "nombre": "moneda_girar",
+          "enSeg": 2.1,
+          "volumenDb": -12
+        },
+        {
+          "nombre": "enchufe_meter",
+          "enSeg": 4.2,
+          "volumenDb": -10
+        }
+      ]
     },
     {
       "id": "beat_03",
@@ -54,7 +91,23 @@
       "texto": "Crees que ya bajaste la cuenta pero el medidor sigue corriendo. Persigues centavos pequeños y dejas pasar las fugas que inflan tu recibo.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "cargador_arrancar",
+          "enSeg": 0.16,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "medidor_girando",
+          "enSeg": 2,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "monedas_caer_01",
+          "enSeg": 4.36,
+          "volumenDb": -7
+        }
+      ]
     },
     {
       "id": "beat_04",
@@ -62,7 +115,23 @@
       "texto": "El televisor moderno en reposo consume menos de un solo vatio. Desconectarlo todas las noches apenas te ahorra un dólar en doce meses.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "moneda_topar",
+          "enSeg": 0.22,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "pantalla_apagar",
+          "enSeg": 1.4,
+          "volumenDb": -12
+        },
+        {
+          "nombre": "cargador_arrancar",
+          "enSeg": 4.12,
+          "volumenDb": -8
+        }
+      ]
     },
     {
       "id": "beat_05",
@@ -70,7 +139,23 @@
       "texto": "Pero hay una caja junto al televisor que gasta sin parar. Ese decodificador de cable puede consumir veinte veces más aunque esté apagado.",
       "pausaPreSeg": 0.15,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "enchufe_meter",
+          "enSeg": 0.46,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "zumbido_corriente",
+          "enSeg": 2.35,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "click_suave_01",
+          "enSeg": 6.65,
+          "volumenDb": -9
+        }
+      ]
     },
     {
       "id": "beat_06",
@@ -78,7 +163,18 @@
       "texto": "En tu casa esas cajas y consolas viejas trabajan todo el día. Un solo decodificador en espera puede costarte treinta dólares cada año.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "reloj_tictac_rapido",
+          "enSeg": 2.6,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "billetes_contar",
+          "enSeg": 6.45,
+          "volumenDb": -10
+        }
+      ]
     },
     {
       "id": "beat_07",
@@ -86,7 +182,28 @@
       "texto": "Entonces dónde se va de verdad el dinero de tu recibo eléctrico. El mayor golpe viene del calor y del frío dentro del hogar.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "whoosh_corto_01",
+          "enSeg": 0.02,
+          "volumenDb": -12
+        },
+        {
+          "nombre": "billetes_contar",
+          "enSeg": 1.75,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "whoosh_aire_01",
+          "enSeg": 3.9,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "medidor_girando",
+          "enSeg": 5.6,
+          "volumenDb": -10
+        }
+      ]
     },
     {
       "id": "beat_08",
@@ -100,7 +217,28 @@
       ],
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.28,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "aire_acondicionado_soplo",
+          "enSeg": 0.15,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "interruptor_01",
+          "enSeg": 1.44,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "agua_hervir_01",
+          "enSeg": 2.32,
+          "volumenDb": -16
+        },
+        {
+          "nombre": "billetes_mover_01",
+          "enSeg": 6.75,
+          "volumenDb": -11
+        }
+      ]
     },
     {
       "id": "beat_09",
@@ -108,7 +246,23 @@
       "texto": "Jalar cables todos los días además puede aflojar el enchufe de la pared. Un contacto flojo se calienta con la corriente y puede causar un incendio.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.28,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "tela_tiron",
+          "enSeg": 0.1,
+          "volumenDb": -13
+        },
+        {
+          "nombre": "plastico_crujido",
+          "enSeg": 2.15,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "contacto_chisporroteo",
+          "enSeg": 5.15,
+          "volumenDb": -10
+        }
+      ]
     },
     {
       "id": "beat_10",
@@ -116,7 +270,33 @@
       "texto": "Pero eso no significa que debas dejar todo conectado si sales lejos. Desconectar antes de una tormenta o un viaje largo protege tus equipos de picos.",
       "pausaPreSeg": 0.15,
       "pausaPostSeg": 0.28,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "paso_madera_01",
+          "enSeg": 0.1,
+          "volumenDb": -12
+        },
+        {
+          "nombre": "maleta_apoyar",
+          "enSeg": 3.5,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "clavija_sacar",
+          "enSeg": 4.2,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "clavija_sacar",
+          "enSeg": 4.86,
+          "volumenDb": -12
+        },
+        {
+          "nombre": "trueno_01",
+          "enSeg": 8,
+          "volumenDb": -15
+        }
+      ]
     },
     {
       "id": "beat_11",
@@ -124,7 +304,33 @@
       "texto": "Una regleta con interruptor corta ese consumo en espera al instante. Conectas ahí el decodificador y la consola para apagar sin jalar.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "pop_gota_01",
+          "enSeg": 0.1,
+          "volumenDb": -13
+        },
+        {
+          "nombre": "interruptor_01",
+          "enSeg": 1.7,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "interruptor_01",
+          "enSeg": 4.4,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "clavija_meter_regleta",
+          "enSeg": 6.35,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "interruptor_01",
+          "enSeg": 7.05,
+          "volumenDb": -10
+        }
+      ]
     },
     {
       "id": "beat_12",
@@ -142,7 +348,23 @@
       ],
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "papel_01",
+          "enSeg": 0.1,
+          "volumenDb": -12
+        },
+        {
+          "nombre": "refrigerador_motor",
+          "enSeg": 2.4,
+          "volumenDb": -13
+        },
+        {
+          "nombre": "puerta_abrir_01",
+          "enSeg": 4.15,
+          "volumenDb": -12
+        }
+      ]
     },
     {
       "id": "beat_13",
@@ -150,7 +372,23 @@
       "texto": "Deja de pelear cada noche por un cargador que cuesta pocos centavos. Mándaselo a quien en tu familia desenchufa todo esperando bajar la luz.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "ropa_mover_01",
+          "enSeg": 0.05,
+          "volumenDb": -13
+        },
+        {
+          "nombre": "celular_conectar",
+          "enSeg": 3.62,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "celular_mensaje",
+          "enSeg": 6.2,
+          "volumenDb": -9
+        }
+      ]
     }
   ]
 }

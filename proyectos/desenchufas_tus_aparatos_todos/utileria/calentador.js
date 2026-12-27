@@ -1,0 +1,30 @@
+// Calentador de agua eléctrico: 0,48 de diámetro × 1,30. Origen: centro en el piso (SITIOS.calentador, a 0,32 de la pared); mira a +Z.
+// .calentar(t, k) sube el termostato, enciende el piloto y entibia la luz (cada fotograma) · .entrada = ancla del cable, costado izquierdo abajo.
+import * as THREE from 'three';
+import { MAT, PALETA, cajaR, cil, torno, curvaPerfil, pieza, grupo, ancla, lienzo, propio } from './materiales.js';
+import { crearPiloto, girada } from './formas2a.js';
+import { sombraContacto } from './sombra.js';
+
+const R = 0.24;
+export function crearCalentador() {
+  const g = grupo(); const blanco = new THREE.MeshPhysicalMaterial({ color: '#F4EFE4', roughness: 0.30, clearcoat: 0.45, clearcoatRoughness: 0.25 }); const gris = new THREE.MeshStandardMaterial({ color: '#8E97A5', roughness: 0.45, metalness: 0.35 }); const cobre = propio(MAT.cobre); cobre.color.set('#DB9468'); cobre.metalness = 0.85; cobre.roughness = 0.24; cobre.emissive = new THREE.Color('#FF5A1E'); cobre.emissiveIntensity = 0;
+  g.add(torno([[0.0001, 0.090], [R - 0.012, 0.090], [R - 0.002, 0.098], [R, 0.110], ...Array.from({ length: 6 }, (_, i) => [R, 0.2 + i * 0.18]), [R, 1.190], ...curvaPerfil([[R, 1.200], [R - 0.010, 1.232], [R - 0.055, 1.262], [0.10, 1.286], [0.0001, 1.292]], 20)], blanco, 96));
+  for (const y of [0.115, 1.185]) { const a = pieza(new THREE.TorusGeometry(R + 0.0005, 0.0055, 12, 96), gris, 0, y, 0); a.rotation.x = Math.PI / 2; g.add(a); }
+  for (let i = 0; i < 4; i += 1) { const a = Math.PI / 4 + i * Math.PI / 2; const x = Math.sin(a) * 0.185; const z = Math.cos(a) * 0.185; g.add(cil(0.020, 0.015, 0.10, gris, x, 0.050, z, 24), cil(0.026, 0.028, 0.010, MAT.hueco, x, 0.005, z, 28), sombraContacto(0.045, 0.045, { dx: x, dz: z, fuerza: 0.6, y: 0.0016 })); }
+  g.add(sombraContacto(0.30, 0.28, { fuerza: 0.45, y: 0.0012 }));
+  // Dos tubos de cobre que suben y entran en la pared
+  for (const s of [-1, 1]) { const x = s * 0.105; const y1 = 1.475 + (s > 0 ? 0.05 : 0); const c = new THREE.CatmullRomCurve3([[x, 1.262, 0], [x, 1.34, 0], [x, y1 - 0.055, 0], [x, y1 - 0.014, -0.014], [x, y1, -0.055], [x, y1, -0.20], [x, y1, -0.319]].map((q) => new THREE.Vector3(...q)), false, 'centripetal'); g.add(pieza(new THREE.TubeGeometry(c, 90, 0.0125, 24), cobre), cil(0.0215, 0.0235, 0.026, MAT.laton, x, 1.292, 0, 6), cil(0.0165, 0.0165, 0.022, MAT.laton, x, 1.350, 0, 32)); const f = cil(0.030, 0.030, 0.006, gris, x, y1, -0.316, 36); f.rotation.x = Math.PI / 2; g.add(f); }
+  // Tapas de servicio y termostato
+  const curvo = (w, h, y, mat, r, map = null) => { const a = w / R; const p = pieza(new THREE.CylinderGeometry(R + r, R + r, h, 40, 1, true, -a / 2, a), map ? new THREE.MeshStandardMaterial({ map, roughness: 0.6 }) : mat, 0, y, 0); return p; };
+  g.add(cajaR(0.150, 0.205, 0.030, gris, 0, 0.360, R - 0.004, 0.010), cajaR(0.136, 0.191, 0.006, blanco, 0, 0.360, R + 0.011, 0.0028)); const zf = R + 0.0142; const dial = lienzo(512, 512, (c) => { c.fillStyle = '#F6F0E2'; c.fillRect(0, 0, 512, 512); c.lineWidth = 46; for (let i = 0; i < 18; i += 1) { const k = i / 17; c.strokeStyle = `rgb(${Math.round(110 + 145 * k)},${Math.round(160 - 10 * k)},${Math.round(215 - 150 * k)})`; c.beginPath(); c.arc(256, 256, 206, Math.PI * (0.80 + 1.4 * k), Math.PI * (0.80 + 1.4 * (k + 0.062))); c.stroke(); } });
+  const esfera = pieza(new THREE.CircleGeometry(0.044, 56), new THREE.MeshStandardMaterial({ map: dial, roughness: 0.6 }), 0, 0.392, zf + 0.0004); const mando = grupo(); mando.position.set(0, 0.392, zf); const m1 = cil(0.021, 0.024, 0.016, gris, 0, 0, 0.008, 44); m1.rotation.x = Math.PI / 2; mando.add(m1, cajaR(0.0050, 0.020, 0.0016, MAT.claro, 0, 0.010, 0.0164, 0.0006)); mando.rotation.z = -0.9; g.add(esfera, mando); const p = crearPiloto(0.0042); p.position.set(0, 0.302, zf + 0.0003); g.add(p);
+  // Etiqueta: gota con ondas de calor
+  g.add(curvo(0.17, 0.23, 0.80, null, 0.0012, lienzo(680, 920, (c, W, H) => { c.fillStyle = '#EAF0F7'; c.fillRect(0, 0, W, H); c.fillStyle = '#41618F'; c.fillRect(0, 0, W, 150); c.fillStyle = '#FFF8EA'; c.font = "800 96px 'Bricolage Grotesque','Montserrat',sans-serif"; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('AGUA', W / 2, 80); c.fillStyle = '#5E8FCB'; c.beginPath(); c.moveTo(340, 250); c.bezierCurveTo(430, 390, 500, 470, 500, 560); c.arc(340, 560, 160, 0, Math.PI); c.bezierCurveTo(180, 470, 250, 390, 340, 250); c.fill(); c.strokeStyle = '#FFF8EA'; c.lineWidth = 26; c.lineCap = 'round'; c.beginPath(); c.arc(340, 560, 98, 0.5, 1.7); c.stroke(); c.fillStyle = '#B9C6D8'; for (const [y, w] of [[790, 420], [840, 300]]) { c.beginPath(); c.roundRect((W - w) / 2, y, w, 20, 10); c.fill(); } })));
+  // Válvula de seguridad con palanca y tubo de descarga, a la derecha
+  const v = grupo(); v.rotation.y = 0.95; const cz = cil(0.014, 0.014, 0.060, MAT.laton, 0, 1.090, R + 0.018, 28); cz.rotation.x = Math.PI / 2; const baja = cil(0.0085, 0.0085, 0.930, cobre, 0, 0.615, R + 0.040, 24); v.add(cz, cil(0.019, 0.019, 0.052, MAT.laton, 0, 1.090, R + 0.040, 6), baja); const pal = cajaR(0.012, 0.0045, 0.062, MAT.metal, 0, 1.121, R + 0.058, 0.002); pal.rotation.x = -0.30; v.add(pal); g.add(v);
+  // Llave de purga abajo
+  const l = cil(0.013, 0.013, 0.070, MAT.laton, 0, 0.180, R + 0.026, 28); l.rotation.x = Math.PI / 2; g.add(l, cil(0.020, 0.020, 0.008, MAT.laton, 0, 0.180, R + 0.003, 6), cil(0.012, 0.014, 0.040, MAT.laton, 0, 0.162, R + 0.054, 28), cil(0.006, 0.006, 0.026, MAT.laton, 0, 0.200, R + 0.040, 20), cajaR(0.062, 0.011, 0.015, MAT.metal, 0, 0.214, R + 0.040, 0.005)); g.children.at(-5).rotation.x = Math.PI / 2; g.children.at(-4).rotation.x = Math.PI / 2;
+  const luz = new THREE.PointLight('#FF9A45', 0, 1.4, 1.6); luz.position.set(0, 1.45, 0.28); g.add(luz);
+  g.calentar = (t = 0, k = 0) => { cobre.emissiveIntensity = 0.06 * k; luz.intensity = 0.30 * k; p.poner(k, PALETA.ambar); mando.rotation.z = 0.9 - 1.8 * k; return g; };
+  g.add(cajaR(0.014, 0.026, 0.026, MAT.hueco, -R - 0.003, 0.170, 0, 0.004)); g.entrada = girada(ancla(g, -R - 0.010, 0.170, 0), 0, -Math.PI / 2); return g.calentar(0, 0);
+}

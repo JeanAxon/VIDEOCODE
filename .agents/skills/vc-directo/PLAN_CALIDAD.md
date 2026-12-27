@@ -14,7 +14,7 @@ Sigue a `PLAN_MEJORAS.md` (tareas 1 a 6, herramientas). Sale de mirar `directo_r
 | 12 | Rehacer `directo_ropa` y comparar (va la última) | 8, 9, 10, 11, 13, 15, 16 | pendiente |
 | 13 | Tela que se vea y se mueva como tela (va antes de la 12) | 9, 10 | hecha |
 | 14 | Banco de prueba y lecciones para piezas nuevas | 9 | hecha |
-| 15 | Materiales: metal, tierra, cemento, roca (va antes de la 16) | 13, 14 | pendiente |
+| 15 | Materiales: metal, tierra, cemento, roca (va antes de la 16) | 13, 14 | hecha |
 | 16 | Física: caer, rebotar, rodar, empujar, flotar (va antes de la 12) | 8, 9, 15 | pendiente |
 
 ## Reglas comunes
@@ -217,7 +217,11 @@ Sigue a `PLAN_MEJORAS.md` (tareas 1 a 6, herramientas). Sale de mirar `directo_r
 
 **Hecho cuando:** un agente nuevo reconoce cada material sin leer su nombre, el dueño los aprueba a tamaño completo, están en el catálogo y la skill los nombra en 2 líneas o menos.
 
-**Entregado:** —
+**Entregado (2026-12-27, sin commit; fotos aprobadas por el dueño):**
+- `piezas_directo/utileria/materiales.js`: 15 materiales por nombre, `quebrar`, `FISICA` con sus fuentes y 13 formas, ya en el catálogo.
+- Juez nuevo a ciegas: reconoció todos (6 a 9 de 10); después se corrigieron terrones, piedras atravesadas, pliegues de la arena y la jarra (pico, asa y brillo suave).
+- Mismo segundo en otro orden, igual. Tiempo de dibujo: dos medidas dispares (+4 % y −30 %), ninguna por encima del 25 %. Probado con `luz.js`, no en un video real.
+- Flojo todavía: la cubeta de lámina de cerca parece mosaico y el óxido no tiene relieve.
 
 ---
 

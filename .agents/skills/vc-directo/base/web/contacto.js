@@ -150,8 +150,14 @@ export function crearMedidor({ MeshBVH }) {
     const lado = (k) => (suyos.length ? Math.max(...suyos.map((q) => q[k])) - Math.min(...suyos.map((q) => q[k])) : 0) / 2;
     return { hay: true, dentro: en.length / l.length, libre: libres / en.length, alto: Math.max(lado('x'), lado('y')), tapa: [...tapas].sort((a, b) => b[1] - a[1])[0]?.[0] };
   };
+  /** ¿Hay alguna superficie a menos de 3 cm de su caja? Cualquier cosa vale: una mesa, una pared, una mano. Mirar punto por punto tardaba 260 ms. */
+  const apoyado = (obj, mundo, margen = .03) => {
+    const a = partes(obj); if (!a.length) return true;
+    const cajas = a.map((x) => x.caja.clone().expandByScalar(margen));
+    return mundo.flatMap(partes).some((q) => cajas.some((c) => c.intersectsBox(q.caja) && arbol(q.g).intersectsBox(c, q.inv)));
+  };
   const metido = (puntos, obj) => { const ps = partes(obj); let h = 0; for (const p of puntos) h = Math.max(h, hondura(p, ps)); return h; };
-  return { contacto, cruce, vestir, enSuRopa, metido, piel, seVe };
+  return { contacto, cruce, vestir, enSuRopa, metido, piel, seVe, apoyado };
 }
 
 /** Cuenta cuántas veces sale cada gesto en todo el video. Un gesto que sigue tras un corte es el mismo. Devuelve los que acaban de salir por tercera vez o más. */

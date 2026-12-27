@@ -1,0 +1,186 @@
+{
+  "necesidades": [
+    {
+      "nombre": "ambiente_cuarto_noche",
+      "descripcion": "Fondo muy suave de una casa de noche",
+      "categoria": "ambiente",
+      "ambiente": true,
+      "fabricar": {
+        "tipo": "viento",
+        "tono": "grave",
+        "forma": "igual",
+        "seg": 12
+      }
+    },
+    {
+      "nombre": "enchufe_sacar",
+      "descripcion": "Clavija que sale del enchufe",
+      "buscar": "unplug",
+      "maxSeg": 0.8,
+      "fabricar": {
+        "tipo": "golpe",
+        "tono": "agudo",
+        "forma": "baja",
+        "seg": 0.2
+      }
+    },
+    {
+      "nombre": "enchufe_meter",
+      "descripcion": "Clavija que entra en el enchufe",
+      "fabricar": {
+        "tipo": "golpe",
+        "tono": "medio",
+        "forma": "igual",
+        "seg": 0.2
+      }
+    },
+    {
+      "nombre": "zumbido_corriente",
+      "descripcion": "Corriente fuerte que corre por un cable",
+      "fabricar": {
+        "tipo": "zumbido",
+        "tono": "grave",
+        "forma": "igual",
+        "seg": 1.6
+      }
+    },
+    {
+      "nombre": "medidor_girando",
+      "descripcion": "Mecanismo de medidor eléctrico que gira",
+      "fabricar": {
+        "tipo": "maquina",
+        "tono": "medio",
+        "forma": "igual",
+        "seg": 1.5
+      }
+    },
+    {
+      "nombre": "pantalla_apagar",
+      "descripcion": "Televisor que se apaga",
+      "fabricar": {
+        "tipo": "pitido",
+        "tono": "agudo",
+        "forma": "baja",
+        "seg": 0.3
+      }
+    },
+    {
+      "nombre": "reloj_tictac_rapido",
+      "descripcion": "Agujas de reloj que corren deprisa",
+      "fabricar": {
+        "tipo": "tictac",
+        "tono": "medio",
+        "forma": "sube",
+        "seg": 1.1
+      }
+    },
+    {
+      "nombre": "aire_acondicionado_soplo",
+      "descripcion": "Aire acondicionado que empieza a soplar",
+      "fabricar": {
+        "tipo": "aire",
+        "tono": "medio",
+        "forma": "sube",
+        "seg": 1
+      }
+    },
+    {
+      "nombre": "contacto_chisporroteo",
+      "descripcion": "Contacto flojo que chisporrotea",
+      "fabricar": {
+        "tipo": "electricidad",
+        "tono": "agudo",
+        "forma": "igual",
+        "seg": 0.9
+      }
+    },
+    {
+      "nombre": "plastico_crujido",
+      "descripcion": "Placa de plástico que cruje al aflojarse",
+      "fabricar": {
+        "tipo": "crujido",
+        "tono": "agudo",
+        "forma": "igual",
+        "seg": 0.4
+      }
+    },
+    {
+      "nombre": "maleta_apoyar",
+      "descripcion": "Maleta que se apoya en el suelo",
+      "fabricar": {
+        "tipo": "golpe",
+        "tono": "grave",
+        "forma": "baja",
+        "seg": 0.35
+      }
+    },
+    {
+      "nombre": "refrigerador_motor",
+      "descripcion": "Motor de refrigerador en marcha",
+      "fabricar": {
+        "tipo": "motor",
+        "tono": "grave",
+        "forma": "igual",
+        "seg": 1.6
+      }
+    },
+    {
+      "nombre": "cargador_arrancar",
+      "descripcion": "Cargador que se arranca de la pared",
+      "fabricar": {
+        "tipo": "metal",
+        "tono": "agudo",
+        "forma": "baja",
+        "seg": 0.3
+      }
+    },
+    {
+      "nombre": "clavija_sacar",
+      "descripcion": "Clavija grande que sale del enchufe",
+      "fabricar": {
+        "tipo": "golpe",
+        "tono": "medio",
+        "forma": "baja",
+        "seg": 0.3
+      }
+    },
+    {
+      "nombre": "clavija_meter_regleta",
+      "descripcion": "Clavija que entra en una regleta",
+      "fabricar": {
+        "tipo": "golpe",
+        "tono": "agudo",
+        "forma": "igual",
+        "seg": 0.25
+      }
+    },
+    {
+      "nombre": "celular_conectar",
+      "descripcion": "Punta del cargador que entra en el celular",
+      "fabricar": {
+        "tipo": "golpe",
+        "tono": "agudo",
+        "forma": "baja",
+        "seg": 0.15
+      }
+    },
+    {
+      "nombre": "moneda_topar",
+      "descripcion": "Moneda que choca con un mueble",
+      "fabricar": {
+        "tipo": "metal",
+        "tono": "agudo",
+        "forma": "baja",
+        "seg": 0.4
+      }
+    }
+  ],
+  "ambientes": [
+    {
+      "nombre": "ambiente_cuarto_noche",
+      "desde": "beat_01",
+      "hasta": "beat_13",
+      "volumenDb": -4
+    }
+  ]
+}

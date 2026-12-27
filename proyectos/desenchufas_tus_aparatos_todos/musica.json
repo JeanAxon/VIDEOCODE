@@ -1,0 +1,23 @@
+{
+  "idea": "Ella se desvive cada noche por unos centavos mientras el dinero de verdad se le va por detrás; la música la acompaña con cariño y picardía, y se abre cuando aparece la casa entera",
+  "pulso": 98,
+  "arranque": "seco",
+  "cierre": "boom",
+  "instrumentos": { "bajo": "contrabajo", "arpegio": "pizzicato", "acordes": "guitarra", "manto": "cuerdas", "comentario": "clarinete", "percusion": "casera" },
+  "tema": { "notas": [0, 2, 4, 3, 0], "tiempos": [0.5, 0.5, 0.5, 0.5, 1.5] },
+  "tramos": [
+    { "beat": "beat_01", "siente": "se reconoce en ella y le hace gracia tanto empeño", "emocion": "travesura", "tema": "entero" },
+    { "beat": "beat_01", "palabra": "monedas", "siente": "¿todo eso por tres monedas?", "emocion": "curiosidad", "remate": "torpe" },
+    { "beat": "beat_03", "siente": "algo no cuadra: hizo el esfuerzo y nada cambió", "emocion": "intriga", "tema": "roto" },
+    { "beat": "beat_05", "siente": "sospecha de una caja en la que nunca se fijó", "emocion": "tension", "crece": true },
+    { "beat": "beat_05", "palabra": "apagado", "calla": "aunque", "siente": "sorpresa: la apagó y sigue gastando", "emocion": "intriga", "remate": "boom" },
+    { "beat": "beat_07", "siente": "quiere saber ya adónde se va su dinero", "emocion": "tension", "crece": true },
+    { "beat": "beat_07", "palabra": "eléctrico", "calla": "recibo", "siente": "la casa entera se abre: el gasto estaba en los cuartos", "emocion": "asombro", "fuerza": 1.2, "remate": "boom" },
+    { "beat": "beat_08", "palabra": "luz", "siente": "se queda pensando en el tamaño de esa cifra", "emocion": "silencio", "remate": "nada" },
+    { "beat": "beat_09", "siente": "inquietud: la costumbre además puede hacer daño", "emocion": "tension", "crece": true, "instrumentos": { "manto": "cello" } },
+    { "beat": "beat_10", "siente": "calma: hay un momento en que desconectar sí sirve", "emocion": "calma" },
+    { "beat": "beat_11", "palabra": "instante", "siente": "alivio: era así de fácil", "emocion": "alivio", "remate": "brillo" },
+    { "beat": "beat_12", "siente": "ganas de ir a mirar su propia cocina", "emocion": "curiosidad" },
+    { "beat": "beat_13", "siente": "cariño y una sonrisa: se acuerda de alguien de su familia", "emocion": "ternura", "tema": "lento" }
+  ]
+}

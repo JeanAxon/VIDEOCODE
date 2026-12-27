@@ -71,7 +71,7 @@
 | `cuenta_olvidada` | 21 | 169.00 s (proyecto.json) | Sí | `anclasPalabras.js`, `cajon.js`, `componentesCajon.js`, `fuentes.js` | — |
 | `cuenta_olvidada_v2` | 15 | 125.00 s (proyecto.json) | Sí | `anclasPalabras.js`, `componentesReloj.js`, `fuentes.js`, `reloj.js` | — |
 | `democracia_parche_a_parche` | 20 | 152.00 s (proyecto.json) | Sí | `anclasPalabras.js`, `ciudadanos.js`, `colcha.js`, `ilustraciones.js` | — |
-| `desenchufas_tus_aparatos_todos` | 13 | 104.30 s (audio_tiempos.json) | Sí | `anclasPalabras.js`, `cable.js`, `casa.js`, `dinero.js`, `enchufe.js`, `flujo.js`, `luz.js`, `materiales.js`, `medidor.js`, `mesita.js`, `montaje.js`, `recibo.js`, `sombra.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio` |
+| `desenchufas_tus_aparatos_todos` | 13 | 104.30 s (audio_tiempos.json) | Sí | `aire.js`, `anclasPalabras.js`, `cable.js`, `calefactor.js`, `calentador.js`, `cama.js`, `cargadores.js`, `casa.js`, `celular.js`, `cintas.js`, `consola.js`, `decodificador.js`, `dinero.js`, `enchufe.js`, `flujo.js`, `formas2a.js`, `luz.js`, `maleta.js`, `mano.js`, `materiales.js`, `medidor.js`, `mesita.js`, `montaje.js`, `persona.js`, `prop_b05.js`, `prop_b09.js`, `prop_b10.js`, `prop_b11.js`, `prop_b12.js`, `prop_b13.js`, `recibo.js`, `refrigerador.js`, `regleta.js`, `reloj.js`, `ritmo.js`, `sala.js`, `sombra.js`, `televisor.js`, `tormenta.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio`, `preview.png`, `qa(36/36)` |
 | `despertar_3am_todas_las_noches` | 16 | 98.23 s (audio_tiempos.json) | Sí | `anclasPalabras.js`, `escenarioSuenoCine.js`, `escenasSueno.js`, `infografiaSueno.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio`, `preview.png`, `qa(37/38)`, `despertar_3am_todas_las_noches.mp4` |
 | `deudas_fallecido` | 20 | 136.50 s (proyecto.json) | Sí | `anclasPalabras.js`, `buzon.js`, `fuentes.js` | — |
 | `devolver_dinero_directo` | 6 | 28.63 s (audio_tiempos.json) | Sí | `anclasPalabras.js`, `planos.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio` |
@@ -144,4 +144,5 @@
 | `tres_comidas_al_dia` | 15 | 112.60 s (audio_tiempos.json) | Sí | `anclasPalabras.js`, `escenariosComidaCine.js`, `propsComidaCine.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio`, `preview.png`, `qa(35/35)`, `tres_comidas_al_dia.mp4` |
 | `tres_errores_construccion` | 14 | — | Sí | `anclasPalabras.js`, `capas2DObra.js`, `construccionLego.js`, `escenaObra.js`, `maquetaCasa.js`, `paletaObra.js`, `personajeObra.js`, `rutaCamara.js` | — |
 | `valvula_check` | 6 | — | Sí | `sistemaValvula.js` | — |
+| `ventilador_cuarto_vacio` | 8 | 55.07 s (audio_tiempos.json) | Sí | `anclasPalabras.js`, `cuarto.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio` |
 | `vigilancia_infrarroja` | 20 | 135.00 s (proyecto.json) | Sí | `entornoLocal.js`, `estadoEscena.js`, `rackControl.js`, `sensoresYIntruso.js`, `sistemaCamaras.js` | — |

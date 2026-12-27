@@ -228,7 +228,7 @@ float lomo(vec2 p, out vec3 de) { float s = 0., mejor = -1e3, velo = 0.; de = ve
 }
 
 /* ---------- vapor, olor y nubes de polvo: láminas que miran a la cámara con ruido que se retuerce */
-function lamina({ ancho, alto, tono, sombra, fuerza, bola, hebras, semilla }) {
+export function lamina({ ancho, alto, tono, sombra, fuerza, bola, hebras, semilla }) {
   const u = { uRuido: { value: ruido() }, uTono: { value: color(tono) }, uSombra: { value: color(sombra) }, uT: { value: 0 }, uFuerza: { value: fuerza }, uEdad: { value: .4 }, uHebras: { value: hebras }, uSem: { value: semilla }, uAspecto: { value: ancho / alto }, uTam: { value: 1 }, uFin: { value: 1 }, uAbre: { value: 1 }, uLleno: { value: 0 } };
   const m = new T.ShaderMaterial({ uniforms: u, transparent: true, depthWrite: false, side: T.DoubleSide, defines: bola ? { BOLA: 1, LUZ: '1.5' } : { LUZ: '1.9' },
     vertexShader: `varying vec2 vU; uniform float uTam;

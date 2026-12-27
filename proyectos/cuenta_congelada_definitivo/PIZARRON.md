@@ -27,6 +27,6 @@
 ## Siguiente paso (contexto mínimo obligatorio)
 - **Estación:** `terminado (aprendizaje post-publicación)` · **Modelo recomendado:** `Sonnet / Flash`
 - **Skill única a cargar:** `vc-aprender`
-- **Acción exacta:** Video cerrado. El dueño deja sus capturas de Día 2 y Día 7 en `rendimiento/`; luego una sola pasada para todos los videos: `npm run rendimiento`
+- **Acción exacta:** Video cerrado. Cuando el video deje de crecer, el dueño deja sus capturas en `rendimiento/` y con eso queda medido; luego una sola pasada para todos los videos: `npm run rendimiento`
 - **Lee SOLO:** `proyectos/cuenta_congelada_definitivo/PIZARRON.md`, `RENDIMIENTO.md`
 - **PROHIBIDO leer (ahorro de contexto):** `AVANCE.md` completo, `qa_resultados.json` completo, `utileria/anclasPalabras.js`, `libreria/*.js` enteros, respaldos (`.snapshots/`, `piezas_previas/`), beats ya aprobados que no vayas a tocar ni skills de otras estaciones.

@@ -1,0 +1,118 @@
+{
+  "perfil": "stupy_doo",
+  "estilo": "estudio3d",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/voz_propia.wav",
+    "referenciaJson": "libreria/audio/voces/voz_propia.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "voz_propia",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "misterio",
+    "archivo": "libreria/audio/musica/misterio.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45,
+    "duckingVozDb": -5.5,
+    "duckingPausaDb": -1.5
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "VENTILADOR",
+      "texto": "El ventilador no enfría lo que tú crees que enfría. Esta mujer lo apagó antes de salir y su marido se enojó muchísimo.",
+      "pausas": [
+        {
+          "tras": 10,
+          "tipo": "larga"
+        }
+      ],
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.25,
+      "sfx": []
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "VENTILADOR",
+      "texto": "Él dice que así iba a encontrar el cuarto bien fresquito. Ella le contesta que está pagando luz para refrescar a nadie.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.3,
+      "sfx": []
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "VENTILADOR",
+      "texto": "Así que lo ponen a prueba con un termómetro sobre la mesa. Lo dejan prendido una hora, cierran la puerta y esperan afuera.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.4,
+      "sfx": []
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "VENTILADOR",
+      "texto": "Él entra sonriendo porque siente el aire fresco en la cara. Pero el termómetro no perdona y marca el mismo calor de antes.",
+      "pausas": [
+        {
+          "tras": 11,
+          "tipo": "pausa"
+        }
+      ],
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.4,
+      "sfx": []
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "VENTILADOR",
+      "texto": "Mira lo que pasa dentro de ese cuarto cerrado. El ventilador solo empuja el mismo aire de un lado a otro.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": []
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "VENTILADOR",
+      "texto": "Tú te sientes fresco porque ese viento se lleva el calor de tu piel. Sin nadie en el cuarto, no hay ninguna piel que refrescar.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.35,
+      "sfx": []
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "VENTILADOR",
+      "texto": "Solo hay un caso en el que él sale ganando. Si afuera ya está más fresco, ponlo en la ventana para que saque el aire caliente.",
+      "pausas": [
+        {
+          "tras": 10,
+          "tipo": "seguido"
+        }
+      ],
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.35,
+      "sfx": []
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "VENTILADOR",
+      "texto": "Mándale este video a esa persona que deja el ventilador prendido para que el cuarto la espere fresquito.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.6,
+      "sfx": []
+    }
+  ]
+}

@@ -8,10 +8,10 @@ export function crearLuz(base) {
   escena.traverse((o) => { if (o.isLight) o.intensity = 0; });
   renderizador.toneMapping = THREE.ACESFilmicToneMapping; renderizador.toneMappingExposure = 1.0;
   renderizador.shadowMap.enabled = true; renderizador.shadowMap.type = THREE.PCFSoftShadowMap;
-  const pm = new THREE.PMREMGenerator(renderizador); escena.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; escena.environmentIntensity = 0.38; pm.dispose();
+  const pm = new THREE.PMREMGenerator(renderizador); escena.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; escena.environmentIntensity = 0.26; pm.dispose();
   const g = new THREE.Group(); g.name = 'luces'; escena.add(g);
-  const cielo = new THREE.HemisphereLight('#FFEAD0', '#7D6A72', 1.15);
-  const clave = new THREE.DirectionalLight('#FFC98C', 2.3); clave.castShadow = true; clave.shadow.mapSize.set(2048, 2048); clave.shadow.radius = 4;
+  const cielo = new THREE.HemisphereLight('#F3E2D6', '#7C6E86', 1.15);
+  const clave = new THREE.DirectionalLight('#FFC48A', 2.05); clave.castShadow = true; clave.shadow.mapSize.set(2048, 2048); clave.shadow.radius = 4;
   const relleno = new THREE.DirectionalLight('#FFE7CC', 0.6); const contorno = new THREE.DirectionalLight('#7FA4E6', 1.0);
   g.add(cielo, clave, clave.target, relleno, relleno.target, contorno, contorno.target);
   const p = new THREE.Vector3(); const d = new THREE.Vector3();
@@ -24,7 +24,7 @@ export function crearLuz(base) {
       poner(clave, desde, k); poner(relleno, [-desde[0] * 1.2, 0.6, 1.6], k); poner(contorno, [-1.5 * Math.sign(desde[0] || 1), 1.3, 0.35], k);
       const c = clave.shadow.camera; c.left = c.bottom = -radio * 1.35; c.right = c.top = radio * 1.35; c.near = k * 0.05; c.far = k * 2.4; c.updateProjectionMatrix();
       clave.shadow.normalBias = (radio * 2.7 / 2048) * 1.6; clave.shadow.bias = -0.0006;
-      clave.intensity = 2.3 * fuerza * (1 - 0.55 * noche); cielo.intensity = 1.15 * (1 - 0.3 * noche); relleno.intensity = 0.6 * (1 - 0.35 * noche); contorno.intensity = 1.0 + 0.5 * noche;
+      clave.intensity = 2.05 * fuerza * (1 - 0.5 * noche); cielo.intensity = 0.62 * (1 - 0.2 * noche); relleno.intensity = 0.28 * (1 - 0.3 * noche); contorno.intensity = 0.55 + 0.45 * noche;
       return L;
     },
   };

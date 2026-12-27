@@ -126,7 +126,7 @@
 | `scripts/probar_cierre.mjs` | 150 | — | Pruebas rápidas del cierre mecánico (sin render ni navegador): npm run probar:cierre |
 | `scripts/probar_cola.mjs` | 65 | — | Pruebas de la cola del canal (npm run probar:cola), en una carpeta temporal. |
 | `scripts/probar_datos_al_dia.mjs` | 78 | — | Pruebas de la puesta al día de datos al pedir un tema: npm run probar:datos |
-| `scripts/probar_directo.mjs` | 310 | Exports: `crearMesaRedonda()`, `crearPastel()`, `crearBanca()`, `mesh` | Pruebas del modo directo, sin navegador: qué planos cambia cada corrección y el catálogo de piezas. |
+| `scripts/probar_directo.mjs` | 335 | Exports: `crearMesaRedonda()`, `crearPastel()`, `crearBanca()`, `mesh` | Pruebas del modo directo, sin navegador: qué planos cambia cada corrección y el catálogo de piezas. |
 | `scripts/probar_efectos.mjs` | 141 | — | Prueba de lectura, medición y revisión de efectos de sonido, con audio sintético: npm run probar:efectos |
 | `scripts/probar_elenco2d.mjs` | 30 | — | Revisa todas las fichas: huesos constantes, límites, pies en el suelo y dibujo sin valores rotos. |
 | `scripts/probar_equipo_local.mjs` | 101 | — | Pruebas del bloqueo de la PC y del envío a Colab (sin red ni navegador): npm run probar:equipo |

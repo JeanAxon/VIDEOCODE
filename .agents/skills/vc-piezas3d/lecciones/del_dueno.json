@@ -60,5 +60,18 @@
   "veces": 1,
   "fecha": "2026-12-27",
   "video": "directo_ropa"
+ },
+ {
+  "numero": 5,
+  "dice": "el jarron se ve un poco raro",
+  "regla": "El metal pulido lleva brillos suaves, sin franjas negras ni barras blancas, y una jarra lleva pico y asa bien unida.",
+  "temas": [
+   "metal",
+   "recipiente"
+  ],
+  "veces": 1,
+  "fecha": "2026-12-27",
+  "video": "piezas_directo",
+  "mal": "dueno_5_mal.jpg"
  }
 ]

@@ -1,0 +1,443 @@
+{
+ "nombra": {
+  "ventilador": [
+   "venti"
+  ],
+  "crees": "-es una opinión",
+  "mujer": [
+   "ella"
+  ],
+  "marido": [
+   "el"
+  ],
+  "cuarto": [
+   "cuarto"
+  ],
+  "termómetro": [
+   "termo"
+  ],
+  "mesa": [
+   "mesa"
+  ],
+  "puerta": [
+   "cuarto"
+  ],
+  "aire": [
+   "aire",
+   "calor"
+  ],
+  "calor": [
+   "calor",
+   "aire",
+   "termo"
+  ],
+  "viento": [
+   "calor"
+  ],
+  "ventana": [
+   "cuarto"
+  ],
+  "video": "-es el propio video",
+  "espere": "-es una broma"
+ },
+ "planos": [
+  {
+   "en": [
+    1,
+    "el"
+   ],
+   "se_ve": "él disfruta el aire del ventilador",
+   "lugar": "cuarto",
+   "encuadre": "medio 6 0",
+   "personas": {
+    "el": {
+     "ropa": "camisa",
+     "donde": "frente al ventilador",
+     "hace": "goza el aire"
+    }
+   },
+   "objetos": [
+    "venti",
+    "termo"
+   ],
+   "causa": "arranque",
+   "estado": {
+    "ventilador": "prendido"
+   }
+  },
+  {
+   "en": [
+    1,
+    "esta"
+   ],
+   "se_ve": "ella apaga el ventilador",
+   "lugar": "cuarto",
+   "encuadre": "medio -6 6",
+   "personas": {
+    "el": {
+     "ropa": "camisa",
+     "donde": "a la derecha",
+     "hace": "se sorprende"
+    },
+    "ella": {
+     "ropa": "camisa",
+     "donde": "a la izquierda",
+     "hace": "lo apaga"
+    }
+   },
+   "objetos": [
+    "venti",
+    "termo",
+    "cuarto"
+   ],
+   "causa": "él lo tiene prendido y van a salir"
+  },
+  {
+   "en": [
+    1,
+    "su"
+   ],
+   "se_ve": "él se lleva las manos a la cabeza",
+   "lugar": "cuarto",
+   "encuadre": "primer -10 0",
+   "personas": {
+    "el": {
+     "ropa": "camisa",
+     "donde": "al centro",
+     "hace": "reclama"
+    }
+   },
+   "objetos": [
+    "venti",
+    "termo"
+   ],
+   "causa": "ella lo apagó"
+  },
+  {
+   "en": [
+    2,
+    "él"
+   ],
+   "se_ve": "él lo prende y lo presume",
+   "lugar": "cuarto",
+   "encuadre": "medio 0 0",
+   "personas": {
+    "el": {
+     "ropa": "camisa",
+     "donde": "al centro",
+     "hace": "señala el ventilador"
+    }
+   },
+   "objetos": [
+    "venti",
+    "termo"
+   ],
+   "causa": "defiende su idea"
+  },
+  {
+   "en": [
+    2,
+    "ella"
+   ],
+   "se_ve": "ella le contesta de brazos cruzados",
+   "lugar": "cuarto",
+   "encuadre": "medio 10 6",
+   "personas": {
+    "el": {
+     "ropa": "camisa",
+     "donde": "a la derecha",
+     "hace": "duda"
+    },
+    "ella": {
+     "ropa": "camisa",
+     "donde": "a la izquierda",
+     "hace": "brazos cruzados"
+    }
+   },
+   "objetos": [
+    "venti",
+    "termo"
+   ],
+   "causa": "él presumió"
+  },
+  {
+   "en": [
+    2,
+    "refrescar"
+   ],
+   "se_ve": "el aire da vueltas en el cuarto sin nadie",
+   "lugar": "cuarto",
+   "encuadre": "amplio 0 12",
+   "personas": {},
+   "objetos": [
+    "venti",
+    "termo"
+   ],
+   "causa": "lo que ella dice: refrescar a nadie"
+  },
+  {
+   "en": [
+    3,
+    "así"
+   ],
+   "se_ve": "ponen un termómetro en la mesa",
+   "lugar": "cuarto",
+   "encuadre": "medio 0 8",
+   "personas": {
+    "el": {
+     "ropa": "camisa",
+     "donde": "a la derecha",
+     "hace": "mira"
+    },
+    "ella": {
+     "ropa": "camisa",
+     "donde": "a la izquierda",
+     "hace": "señala el termómetro"
+    }
+   },
+   "objetos": [
+    "venti",
+    "termo"
+   ],
+   "causa": "hay que saber quién tiene razón",
+   "estado": {
+    "ventilador": "prendido"
+   }
+  },
+  {
+   "en": [
+    3,
+    "dejan"
+   ],
+   "se_ve": "el ventilador solo una hora",
+   "lugar": "cuarto",
+   "encuadre": "amplio 0 16",
+   "personas": {},
+   "objetos": [
+    "venti",
+    "termo"
+   ],
+   "causa": "salen del cuarto"
+  },
+  {
+   "en": [
+    4,
+    "él"
+   ],
+   "se_ve": "él entra sonriendo",
+   "lugar": "cuarto",
+   "encuadre": "medio 0 0",
+   "personas": {
+    "el": {
+     "ropa": "camisa",
+     "donde": "entra por la puerta",
+     "hace": "sonríe"
+    }
+   },
+   "objetos": [
+    "venti",
+    "termo"
+   ],
+   "causa": "pasó la hora"
+  },
+  {
+   "en": [
+    4,
+    "pero"
+   ],
+   "se_ve": "el termómetro sigue en 30",
+   "lugar": "cuarto",
+   "encuadre": "detalle -4 0",
+   "personas": {},
+   "objetos": [
+    "venti",
+    "termo"
+   ],
+   "causa": "él cree que ganó; se comprueba"
+  },
+  {
+   "en": [
+    4,
+    "mismo"
+   ],
+   "se_ve": "su cara de derrota",
+   "lugar": "cuarto",
+   "encuadre": "primer 10 0",
+   "personas": {
+    "el": {
+     "ropa": "camisa",
+     "donde": "al centro",
+     "hace": "se asusta"
+    }
+   },
+   "objetos": [
+    "venti",
+    "termo"
+   ],
+   "causa": "vio el termómetro"
+  },
+  {
+   "en": [
+    5,
+    "mira"
+   ],
+   "se_ve": "el mismo aire caliente da vueltas",
+   "lugar": "cuarto",
+   "encuadre": "amplio 0 30",
+   "personas": {},
+   "objetos": [
+    "venti",
+    "termo"
+   ],
+   "causa": "por qué no bajó"
+  },
+  {
+   "en": [
+    5,
+    "empuja"
+   ],
+   "se_ve": "el ventilador empuja el aire",
+   "lugar": "cuarto",
+   "encuadre": "medio 0 0",
+   "personas": {},
+   "objetos": [
+    "venti",
+    "termo"
+   ],
+   "causa": "el mismo aire"
+  },
+  {
+   "en": [
+    6,
+    "tú"
+   ],
+   "se_ve": "el viento le quita calor de la piel",
+   "lugar": "cuarto",
+   "encuadre": "medio 0 0",
+   "personas": {
+    "el": {
+     "ropa": "camisa",
+     "donde": "frente al ventilador",
+     "hace": "goza"
+    }
+   },
+   "objetos": [
+    "venti",
+    "termo"
+   ],
+   "causa": "entonces por qué se siente fresco"
+  },
+  {
+   "en": [
+    6,
+    "sin"
+   ],
+   "se_ve": "cuarto sin nadie",
+   "lugar": "cuarto",
+   "encuadre": "amplio -8 10",
+   "personas": {},
+   "objetos": [
+    "venti",
+    "termo"
+   ],
+   "causa": "sin piel no hay alivio"
+  },
+  {
+   "en": [
+    7,
+    "solo"
+   ],
+   "se_ve": "él recupera el ánimo",
+   "lugar": "cuarto",
+   "encuadre": "medio 0 0",
+   "personas": {
+    "el": {
+     "ropa": "camisa",
+     "donde": "al centro",
+     "hace": "celebra"
+    }
+   },
+   "objetos": [
+    "venti",
+    "termo"
+   ],
+   "causa": "hay un caso a su favor"
+  },
+  {
+   "en": [
+    7,
+    "si"
+   ],
+   "se_ve": "mira por la ventana",
+   "lugar": "cuarto",
+   "encuadre": "medio -12 0",
+   "personas": {
+    "el": {
+     "ropa": "camisa",
+     "donde": "junto a la ventana",
+     "hace": "se asoma"
+    }
+   },
+   "objetos": [
+    "venti",
+    "termo"
+   ],
+   "causa": "la condición es afuera"
+  },
+  {
+   "en": [
+    7,
+    "ponlo"
+   ],
+   "se_ve": "ventilador hacia la ventana y el termómetro baja",
+   "lugar": "cuarto",
+   "encuadre": "medio -18 8",
+   "personas": {},
+   "objetos": [
+    "venti",
+    "termo"
+   ],
+   "causa": "el remedio"
+  },
+  {
+   "en": [
+    8,
+    "mándale"
+   ],
+   "se_ve": "ella lo señala y él se encoge de hombros",
+   "lugar": "cuarto",
+   "encuadre": "medio 0 6",
+   "personas": {
+    "el": {
+     "ropa": "camisa",
+     "donde": "a la derecha",
+     "hace": "encoge los hombros"
+    },
+    "ella": {
+     "ropa": "camisa",
+     "donde": "a la izquierda",
+     "hace": "lo señala"
+    }
+   },
+   "objetos": [
+    "venti"
+   ],
+   "causa": "a quién mandarlo"
+  },
+  {
+   "en": [
+    8,
+    "para"
+   ],
+   "se_ve": "el cuarto vacío esperando",
+   "lugar": "cuarto",
+   "encuadre": "amplio 0 12",
+   "personas": {},
+   "objetos": [
+    "venti",
+    "termo"
+   ],
+   "causa": "para que la espere fresquito"
+  }
+ ]
+}

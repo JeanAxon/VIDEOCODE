@@ -1,0 +1,89 @@
+{
+  "referencia": null,
+  "piezas": [
+    {
+      "id": "recibo",
+      "acepta": [
+        "recibo",
+        "factura",
+        "recibo de luz"
+      ],
+      "beat": "beat_02",
+      "seg": 3.4
+    },
+    {
+      "id": "medidor",
+      "acepta": [
+        "medidor",
+        "contador",
+        "medidor de luz"
+      ],
+      "beat": "beat_03",
+      "seg": 2.3
+    },
+    {
+      "id": "televisor",
+      "acepta": [
+        "televisor",
+        "televisión",
+        "tele",
+        "pantalla"
+      ],
+      "beat": "beat_04",
+      "seg": 1.2
+    },
+    {
+      "id": "decodificador",
+      "acepta": [
+        "decodificador",
+        "caja de cable",
+        "receptor",
+        "caja de televisión"
+      ],
+      "beat": "beat_05",
+      "seg": 4.3
+    },
+    {
+      "id": "aire",
+      "acepta": [
+        "aire acondicionado",
+        "minisplit",
+        "climatizador"
+      ],
+      "beat": "beat_08",
+      "seg": 0.9
+    },
+    {
+      "id": "calefactor",
+      "acepta": [
+        "calefactor",
+        "radiador",
+        "calefacción"
+      ],
+      "beat": "beat_08",
+      "seg": 1.9
+    },
+    {
+      "id": "calentador",
+      "acepta": [
+        "calentador",
+        "boiler",
+        "termo",
+        "calentador de agua"
+      ],
+      "beat": "beat_08",
+      "seg": 2.85
+    },
+    {
+      "id": "regleta",
+      "acepta": [
+        "regleta",
+        "multicontacto",
+        "zapatilla",
+        "barra de contactos"
+      ],
+      "beat": "beat_11",
+      "seg": 1.0
+    }
+  ]
+}

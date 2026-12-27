@@ -1,2 +1,0 @@
-import * as M from '/home/jean/Escritorio/VIDEOCODE/proyectos/piezas_directo/utileria/materiales.js';
-for (const [k,f] of Object.entries(M)) if (/^crear/.test(k)) { const t=performance.now(); try { const g=f(); let n=0,mal=0; g.traverse(o=>{const p=o.geometry?.attributes.position;if(p){n+=(o.geometry.index?.count??p.count)/3*(o.count||1);for(const v of p.array)if(!Number.isFinite(v))mal++;}}); console.log(k,Math.round(n),'mal',mal,(performance.now()-t|0)+'ms'); } catch(e){console.log(k,e.message.slice(0,200))} }

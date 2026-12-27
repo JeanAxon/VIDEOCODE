@@ -4,7 +4,7 @@ import { crearSubtitulosLab } from '@libreria/laboratorio2d/subtitulos.js';
 import { palabras } from '@libreria/piezas3d/index.js';
 import { ANCLAS } from './anclasPalabras.js';
 import { crearLuz } from './luz.js';
-import { PALETA } from './materiales.js';
+import { PALETA, lienzo, azar } from './materiales.js';
 import { crearCasa, SITIOS } from './casa.js';
 import { crearMesita, crearLampara, crearPuf, MESA_ALTO } from './mesita.js';
 
@@ -12,7 +12,7 @@ let M = null;
 export function preparar(base, contenedor) {
   base.configurarEntorno({ mostrarCesped: false, fondoHex: 0x3a5688 }); const { escena, camara } = base; camara.near = 0.02; camara.far = 80; camara.updateProjectionMatrix();
   M = { base, escena, camara, contenedor, luz: crearLuz(base), rotulo: crearRotulo(contenedor), grupos: new Map(), casa: null };
-  escena.background = new THREE.Color('#3A5688'); return M;
+  escena.background = lienzo(720, 1280, (c, W, H) => { const d = c.createLinearGradient(0, 0, 0, H * 0.62); d.addColorStop(0, '#1E3563'); d.addColorStop(1, '#5674AB'); c.fillStyle = d; c.fillRect(0, 0, W, H); for (let i = 0; i < 60; i += 1) { c.fillStyle = `rgba(255,244,214,${0.35 + 0.5 * azar(i)})`; c.beginPath(); c.arc(W * azar(i + 5), H * 0.5 * azar(i + 90), 0.9 + 1.5 * azar(i + 40), 0, 7); c.fill(); } }); return M;
 }
 /** Cámara sin adornos: posición, a dónde mira y campo de visión. */
 export function camaraEn(camara, pos, mira, fov = 37) { if (camara.fov !== fov) { camara.fov = fov; } camara.up.set(0, 1, 0); camara.position.set(...(pos.isVector3 ? pos.toArray() : pos)); camara.lookAt(...(mira.isVector3 ? mira.toArray() : mira)); camara.updateProjectionMatrix(); camara.updateMatrixWorld(true); }
@@ -27,7 +27,7 @@ function reposo(m) {
 function crearRotulo(contenedor) {
   const d = document.createElement('div'); d.style.cssText = `position:absolute;left:50%;top:92px;padding:18px 34px;border-radius:22px;background:${PALETA.papel};font:800 58px/1.08 'Bricolage Grotesque','Montserrat',sans-serif;text-align:center;white-space:nowrap;z-index:20;visibility:hidden;box-shadow:0 8px 26px rgba(20,22,40,.28)`; contenedor.appendChild(d); let ult = '';
   const tonos = { tinta: PALETA.tinta, centavos: '#23795A', gasto: '#C93F25' };
-  return { nodo: d, poner(texto, k = 1, { color = 'tinta' } = {}) { const ver = k > 0.01 && texto; d.style.visibility = ver ? 'visible' : 'hidden'; if (!ver) return; if (ult !== texto) { ult = texto; d.innerHTML = texto; } d.style.color = tonos[color] || color; d.style.opacity = String(Math.min(1, k * 1.6)); d.style.transform = `translateX(-50%) translateY(${((1 - k) * -26).toFixed(2)}px) scale(${(0.92 + 0.08 * k).toFixed(4)})`; } };
+  return { nodo: d, poner(texto, k = 1, { color = 'tinta' } = {}) { const ver = k > 0.01 && texto; d.style.visibility = ver ? 'visible' : 'hidden'; if (!ver) return; if (ult !== texto) { ult = texto; d.innerHTML = texto; } d.style.color = tonos[color] || color; /* siempre opaco: baja desde el borde de arriba, y así se lee en cualquier fondo */ d.style.transform = `translateX(-50%) translateY(${((1 - k) * -270).toFixed(2)}px) scale(${(0.92 + 0.08 * k).toFixed(4)})`; } };
 }
 /**
  * Molde de una parte. construir(m) corre una vez y devuelve la función de cada fotograma:

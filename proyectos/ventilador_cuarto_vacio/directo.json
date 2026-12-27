@@ -1,0 +1,70 @@
+{
+ "titulo": "VENTILADOR",
+ "necesita": [
+  "sala",
+  "ventilador",
+  "termometro",
+  "ventana",
+  "silla"
+ ],
+ "partes": [
+  {
+   "texto": "El ventilador no enfría lo que tú crees que enfría. [pausa larga] Esta mujer lo apagó antes de salir y su marido se enojó muchísimo.",
+   "pausa": 0.25,
+   "sfx": [
+    [
+     "banco_cc0/interruptor_01",
+     1.0
+    ]
+   ]
+  },
+  {
+   "texto": "Él dice que así iba a encontrar el cuarto bien fresquito. Ella le contesta que está pagando luz para refrescar a nadie.",
+   "pausa": 0.3
+  },
+  {
+   "texto": "Así que lo ponen a prueba con un termómetro sobre la mesa. Lo dejan prendido una hora, cierran la puerta y esperan afuera.",
+   "pausa": 0.4,
+   "sfx": [
+    [
+     "banco_ampliado/puerta_cerrar_01",
+     4.0
+    ]
+   ]
+  },
+  {
+   "texto": "Él entra sonriendo porque siente el aire fresco en la cara. [pausa] Pero el termómetro no perdona y marca el mismo calor de antes.",
+   "pausa": 0.4,
+   "sfx": [
+    [
+     "banco_ampliado/puerta_abrir_01",
+     0.05
+    ],
+    [
+     "banco_ampliado/paso_madera_01",
+     0.6
+    ],
+    [
+     "banco_ampliado/paso_madera_01",
+     1.1
+    ]
+   ]
+  },
+  {
+   "texto": "Mira lo que pasa dentro de ese cuarto cerrado. El ventilador solo empuja el mismo aire de un lado a otro.",
+   "pausa": 0.2
+  },
+  {
+   "texto": "Tú te sientes fresco porque ese viento se lleva el calor de tu piel. Sin nadie en el cuarto, no hay ninguna piel que refrescar.",
+   "pausa": 0.35
+  },
+  {
+   "texto": "Solo hay un caso en el que él sale ganando. [seguido] Si afuera ya está más fresco, ponlo en la ventana para que saque el aire caliente.",
+   "pausa": 0.35
+  },
+  {
+   "texto": "Mándale este video a esa persona que deja el ventilador prendido para que el cuarto la espere fresquito.",
+   "pausa": 0.6
+  }
+ ]
+}

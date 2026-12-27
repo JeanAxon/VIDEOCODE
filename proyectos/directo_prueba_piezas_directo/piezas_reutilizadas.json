@@ -1,0 +1,6 @@
+{
+  "version": "piezas_reutilizadas/1",
+  "archivos": {
+    "utileria/_reuso/piezas_directo/utileria/materiales.js": "proyectos/piezas_directo/utileria/materiales.js"
+  }
+}

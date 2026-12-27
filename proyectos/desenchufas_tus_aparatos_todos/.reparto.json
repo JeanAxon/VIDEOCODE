@@ -32,6 +32,40 @@
       "estaciones": [
         "escenas"
       ]
+    },
+    "ad33cd5dd7455ecdd": {
+      "estaciones": [
+        "guion",
+        "audio",
+        "escenas"
+      ]
+    },
+    "aa4acbbf34526d3a4": {
+      "estaciones": [
+        "guion",
+        "audio",
+        "escenas"
+      ]
+    },
+    "a600b49b7d1b04e11": {
+      "estaciones": [
+        "guion",
+        "audio",
+        "escenas"
+      ]
+    },
+    "a6d0e3a491664f8cc": {
+      "estaciones": [
+        "guion",
+        "audio",
+        "escenas"
+      ]
+    },
+    "ae6667bfe262a33d3": {
+      "estaciones": [
+        "direccion",
+        "escenas"
+      ]
     }
   },
   "archivos": {
@@ -60,10 +94,10 @@
       "huella": "132c7955943c3878c42d0660"
     },
     "guion.json": {
-      "autor": "af1fad57d79b0a602",
-      "limpio": true,
-      "fecha": "2026-12-27T21:06:58.351Z",
-      "huella": "f335e8e80166efba235e2443"
+      "autor": "coordinador",
+      "limpio": false,
+      "fecha": "2026-12-27T23:02:54.076Z",
+      "huella": "98cb6ec2db1cda74cfeaabc8"
     },
     "estilo.json": {
       "autor": "a32f89440b0366504",
@@ -72,10 +106,10 @@
       "huella": "8eee05ef220f4e4302217144"
     },
     "direccion.md": {
-      "autor": "a55175786ca9fcf66",
+      "autor": "ae6667bfe262a33d3",
       "limpio": true,
-      "fecha": "2026-12-27T21:06:22.996Z",
-      "huella": "bfb1d1458cbe93386f251c7b"
+      "fecha": "2026-12-27T22:48:43.461Z",
+      "huella": "ed6432f4db079220b2beb831"
     },
     "escenas.json": {
       "autor": "a2e37f62b2d9dbd77",
@@ -96,7 +130,14 @@
       "fecha": "2026-12-27T20:59:24.669Z"
     }
   },
-  "permisos": [],
+  "permisos": [
+    {
+      "estacion": "guion",
+      "motivo": "el agente de sonido y los de escenas añadieron efectos a guion.json (el texto no cambió), y un comando mío de consulta que nombraba ese archivo dejó el cambio anotado como del coordinador; por eso el render está frenado. Intenté que el agente de sonido lo registrara, pero no quedaba ningún cambio real que guardar. Repartirlo de nuevo cuesta un agente más que revise y vuelva a escribir los efectos.",
+      "via": "pregunta",
+      "fecha": "2026-12-27T23:17:46.751Z"
+    }
+  ],
   "modo": {
     "modo": "pesado",
     "via": "chat",
