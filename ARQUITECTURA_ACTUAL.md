@@ -1,5 +1,5 @@
-<!-- huella:944366b689e165ef -->
-<!-- actualizado:2026-12-27T17:02:40.572Z -->
+<!-- huella:9ab8b4640c62eb89 -->
+<!-- actualizado:2026-12-27T17:31:29.120Z -->
 # Arquitectura actual — VIDEOCODE
 
 > **Documento autogenerado.** Lo escribe `scripts/actualizar_mapa.mjs` en cada `npm run mapa` (y tras cada render). No editar a mano.
@@ -11,7 +11,7 @@
 |---|---:|
 | Módulos en `motor/` | 9 |
 | Módulos en la raíz de `libreria/` | 135 (12 subcarpeta(s) más) |
-| Scripts y utilidades en `scripts/` | 172 |
+| Scripts y utilidades en `scripts/` | 174 |
 | Documentos de reglas | 57 |
 | Archivos de interfaz | 21 |
 | Proyectos activos | 111 |
@@ -340,6 +340,7 @@ motor/     →  WebGL determinista, materiales toon, HUD, timeline
 | `scripts/probar_reparto.mjs` | 138 | — | Pruebas del guardián del reparto, en una carpeta temporal: npm run probar:cierre |
 | `scripts/probar_revisor.mjs` | 128 | — | — |
 | `scripts/probar_subtitulos.mjs` | 37 | — | Prueba del choque entre subtítulos, bocas y letras, con una página mínima: npm run probar:cierre |
+| `scripts/probar_voces_cifradas.mjs` | 98 | `--test` | Pruebas del respaldo cifrado de las voces, en una carpeta temporal y con una clave de prueba. |
 | `scripts/progreso.mjs` | 43 | — | Emisor estandarizado de eventos @@PROGRESO@@ para consumo por el backend web de VIDEOCODE. |
 | `scripts/puntuar_gancho.mjs` | 148 | `--archivo`, `--json`, `--proyecto`, `--texto` | scripts/puntuar_gancho.mjs — Puntúa variantes de gancho (Beat 01) en 0 tokens. |
 | `scripts/recetas_gancho.mjs` | 214 | `--azar`, `--confirmado-en-chat`, `--encaja`, `--entre`, `--motivo`, `--proyecto`, `--receta`, `--recuperar`, `--retirar` | Recetas del gancho: cómo arranca un video (beats 1 a 3). La elige el dueño o este programa: quien escribe solo dice |
@@ -368,6 +369,7 @@ motor/     →  WebGL determinista, materiales toon, HUD, timeline
 | `scripts/ver_beats.mjs` | 1733 | `--beats`, `--forzar`, `--proyecto`, `--solo-analizar` | Captura 5 fotogramas clave (p = 0.08, 0.25, 0.50, 0.75, 0.92) de los beats solicitados, |
 | `scripts/verificar_hecho.mjs` | 248 | `--con-render`, `--estricto`, `--json`, `--proyecto`, `--sin-pre-vuelo`, `--sin-qa` | "Definición de hecho" de un proyecto VIDEOCODE: una sola orden que revisa |
 | `scripts/verificar_sistema.mjs` | 175 | `--json` | scripts/verificar_sistema.mjs — Salud del sistema de skills/scripts (0 tokens). |
+| `scripts/voces_cifradas.mjs` | 292 | `--cifrar`, `--contrasena`, `--estado`, `--hook`, `--recuperar`, `--reemplazar` | Guarda las grabaciones de la voz del dueño en un solo archivo cifrado que sí puede subirse a GitHub (el repositorio es público). |
 
 ## 4. Proyectos y estado de sus salidas
 
@@ -548,4 +550,4 @@ npm run mapa:vigilar  # modo continuo mientras trabaja el agente
 npm run pre:vuelo     # verifica sintaxis, imports, JSON y salud del repo
 ```
 
-_Generado: 2026-12-27T17:02:40.572Z_
+_Generado: 2026-12-27T17:31:29.120Z_

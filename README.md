@@ -262,6 +262,8 @@ npm run juez:sin-audio -- --proyecto=<id>                    # hoja ciega sin su
 
 > **Regresión visual (`libreria/` y `motor/`):** activa el hook con `npm run hooks:instalar`. Todo commit que toque `libreria/` o `motor/` exige `npm run regresion:visual` en verde (el dueño aprueba cambios intencionales con un botón en el chat, o con `npm run regresion:aprobar` en su terminal).
 
+> **Voz del dueño:** el repositorio es público, así que sus grabaciones solo se suben cifradas en `respaldos_cifrados/voces.cifrado`. Tras grabar o cambiar una voz: `npm run voces:cifrar`. En otra PC, tras clonar: el dueño corre `npm run voces:recuperar` en su terminal y escribe su contraseña una sola vez (se elige con `npm run voces:contrasena`). Un agente nunca la pide en el chat. Sin la contraseña ni la clave (`~/.config/videocode/voces.clave`) no se recuperan.
+
 **Antes del render:** en 3D o con imagen de referencia, `npm run piezas -- --proyecto=<id>` captura las piezas a tamaño completo y un agente distinto las juzga a ciegas. **Después de publicar:** `npm run lazo` y `npm run rendimiento` comparan la predicción con los resultados reales (`vc-aprender`).
 
 ---

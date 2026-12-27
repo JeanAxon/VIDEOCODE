@@ -83,6 +83,6 @@ Si Qwen3-TTS termina con código 1, **los beats ya generados quedan en caché**.
    - Falta paquete Python (`qwen_tts`, `torch`, `soundfile`, `numpy`) o `VIDEOCODE_PYTHON_TTS`/`--python` mal apuntado.
    - Sin CUDA o sin VRAM → **detente y avisa al usuario**. La voz se genera en la GPU de Google Colab (`AGENTS.md`, regla 7). **Prohibido** generar en la PC (CPU o GPU): el script lo bloquea salvo permiso del dueño en su ventana (`npm run permiso:local`).
    - Modelo `Qwen/Qwen3-TTS-12Hz-0.6B-Base` sin caché local o sin red → define `VIDEOCODE_TTS_MODEL=<ruta>`.
-   - Voz de referencia `libreria/audio/voces/voz_propia.wav`+`.json` ausente/inválida o `texto` vacío.
+   - Voz de referencia `libreria/audio/voces/voz_propia.wav`+`.json` ausente/inválida o `texto` vacío. Si falta el `.wav`: `npm run voces:recuperar`; en una PC nueva lo corre el dueño en su terminal, porque pide su contraseña (nunca la pidas en el chat).
    - Si falla `faster_whisper`, `anclas:palabras` cae automáticamente a Plan B por sílabas (no es fatal).
 2. Corrige la causa, corre `npm run pre:vuelo -- --proyecto=<id>` y reintenta `npm run audio -- --proyecto=<id>` **una sola vez** aprovechando la caché.

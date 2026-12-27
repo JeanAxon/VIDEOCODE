@@ -1,4 +1,6 @@
 #!/bin/sh
 # Compuerta de regresión visual: un commit que toca libreria/ o motor/ necesita
 # `npm run regresion:visual` en verde (o el set dorado aprobado por el dueño) para esa versión.
+# La voz del dueño nunca sale sin cifrar (repositorio público).
+node scripts/voces_cifradas.mjs --hook || exit 1
 exec node scripts/regresion_visual.mjs --hook

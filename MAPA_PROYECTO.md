@@ -1,5 +1,5 @@
-<!-- huella:9857a026b42bd7b3 -->
-<!-- actualizado:2026-12-27T17:02:40.572Z -->
+<!-- huella:e9f043fb0a044e3a -->
+<!-- actualizado:2026-12-27T17:31:29.120Z -->
 # MAPA DEL PROYECTO — VIDEOCODE
 
 > **Documento maestro autogenerado** para que cualquier agente IA comprenda la arquitectura, APIs, proyectos activos y contratos JSON en una sola lectura sin recorrer el repositorio.
@@ -167,6 +167,11 @@
 | `npm run aprobar:custom` | `node scripts/aprobar_custom.mjs` |
 | `npm run regresion:visual` | `node scripts/regresion_visual.mjs` |
 | `npm run regresion:aprobar` | `node scripts/regresion_visual.mjs --aprobar` |
+| `npm run voces:cifrar` | `node scripts/voces_cifradas.mjs --cifrar` |
+| `npm run voces:recuperar` | `node scripts/voces_cifradas.mjs --recuperar` |
+| `npm run voces:contrasena` | `node scripts/voces_cifradas.mjs --contrasena` |
+| `npm run voces:estado` | `node scripts/voces_cifradas.mjs --estado` |
+| `npm run probar:voces` | `node --test scripts/probar_voces_cifradas.mjs` |
 | `npm run hooks:instalar` | `git config core.hooksPath .githooks` |
 | `npm run laboratorio:preparar` | `node scripts/preparar_laboratorio.mjs` |
 | `npm run partitura` | `node scripts/partitura.mjs` |
@@ -481,6 +486,7 @@
 | `scripts/probar_reparto.mjs` | 138 | — | Pruebas del guardián del reparto, en una carpeta temporal: npm run probar:cierre |
 | `scripts/probar_revisor.mjs` | 128 | — | — |
 | `scripts/probar_subtitulos.mjs` | 37 | — | Prueba del choque entre subtítulos, bocas y letras, con una página mínima: npm run probar:cierre |
+| `scripts/probar_voces_cifradas.mjs` | 98 | Flags: `--test` | Pruebas del respaldo cifrado de las voces, en una carpeta temporal y con una clave de prueba. |
 | `scripts/progreso.mjs` | 43 | Exports: `emitirProgreso({ fase, actual, total, detalle = '', activo = false })`, `crearEmisorProgreso(activo = false)`, `PREFIJO_PROGRESO` | Emisor estandarizado de eventos @@PROGRESO@@ para consumo por el backend web de VIDEOCODE. |
 | `scripts/puntuar_gancho.mjs` | 148 | Flags: `--archivo`, `--json`, `--proyecto`, `--texto` | scripts/puntuar_gancho.mjs — Puntúa variantes de gancho (Beat 01) en 0 tokens. |
 | `scripts/recetas_gancho.mjs` | 214 | Exports: `comprobarActiva(nombre)`, `usos(raiz = RAIZ)`, `sortear(raiz = RAIZ, entre = activas()`, `leerEncaje(texto)`, `puntuar(candidatas, { cuenta, medidas = {}, canal = null })`, `decidirEncaje(texto, raiz = RAIZ)`, `elegirReceta(id, receta, { raiz = RAIZ, entre, azar } = {})`, `textoReceta(nombre)`, `resultados({ videos, estables }, raiz = RAIZ)`, `avisosRecetas({ estables, recetas, config }, raiz = RAIZ, { catalogo = RECETAS, revisados = DATOS.videosRevisados } = {})`, `cambiarEstado(datos, nombre, motivo = '')`, `RECETAS`, `activas`, `leerReceta`, `mejor`, `decirReceta`, `guiaEncaje`, `PEDIR_ENCAJE`, `mensajeFalta` · Flags: `--azar`, `--confirmado-en-chat`, `--encaja`, `--entre`, `--motivo`, `--proyecto`, `--receta`, `--recuperar`, `--retirar` | Recetas del gancho: cómo arranca un video (beats 1 a 3). La elige el dueño o este programa: quien escribe solo dice |
@@ -509,6 +515,7 @@
 | `scripts/ver_beats.mjs` | 1733 | Exports: `evaluarBasicoRiqueza(b, umbrales = {})`, `evaluarTitularRect(titular, idBeat = '')`, `evaluarVelosLista(velos, idBeat = '')`, `evaluarBombaEstado({ habilitada = false, duracion = 0, tBomba = null, bomba = null, titular = null, idBeat = '' } = {})`, `evaluarParidadBucle(loopDiffHero, declaraBucle = false)`, `detectarBucleDeclarado({ carpetaProyecto, proyectoJson, guionJson })`, `inspeccionarDomActivo(docArg = null)`, `analizarCongelamientoBeats({ proyecto, beatNums = null, auditoriaDomNuevos = null, evaluarLoop = false, declaraBucle = null, } = {})`, `calcularHashesBeatsProyecto({ dirProyecto, beatNums })`, `extraerErroresDomBeat(dom)`, `seleccionarBeatsEnCache({ beatNums, dirTemp, ps, hashesActuales, tiemposPorBeatActuales = {}, metaPrevio, congelamientoPrevio, revisor3dPrevio = null, esModo3dOHibrido = false, forzar = false, })`, `verBeats({ proyecto, beatsSpec = null, soloAnalizar = false, forzar = false, entornoCompartido = null, silencioso = false })` · Flags: `--beats`, `--forzar`, `--proyecto`, `--solo-analizar` | Captura 5 fotogramas clave (p = 0.08, 0.25, 0.50, 0.75, 0.92) de los beats solicitados, |
 | `scripts/verificar_hecho.mjs` | 248 | Exports: `verificarHecho({ proyecto, conRender = false, sinPreVuelo = false, sinQa = false, estricto = false } = {})` · Flags: `--con-render`, `--estricto`, `--json`, `--proyecto`, `--sin-pre-vuelo`, `--sin-qa` | "Definición de hecho" de un proyecto VIDEOCODE: una sola orden que revisa |
 | `scripts/verificar_sistema.mjs` | 175 | Flags: `--json` | scripts/verificar_sistema.mjs — Salud del sistema de skills/scripts (0 tokens). |
+| `scripts/voces_cifradas.mjs` | 292 | Exports: `rutaClave()`, `esGrabacionPrivada(ruta)`, `listarGrabaciones(raiz)`, `leerClave({ crear = false } = {})`, `cifrar(archivos, clave)`, `descifrar(paquete, clave)`, `cerrarClave(clave, contrasena)`, `abrirClave(cerrada, contrasena)`, `guardar(raiz)`, `recuperar(raiz, { reemplazar = false } = {})`, `MINIMO_CONTRASENA`, `RUTA_CLAVE_CIFRADA`, `RUTA_PAQUETE` · Flags: `--cifrar`, `--contrasena`, `--estado`, `--hook`, `--recuperar`, `--reemplazar` | Guarda las grabaciones de la voz del dueño en un solo archivo cifrado que sí puede subirse a GitHub (el repositorio es público). |
 
 ## 6. Proyectos actuales y estado de `salida/`
 
@@ -611,7 +618,7 @@
 | `isla_de_calor_urbana` | 16 | 101.10 s (audio_tiempos.json) | Sí | `anclasPalabras.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio` |
 | `jarro_de_aire_boiler` | 22 | — | Sí | `anclasPalabras.js`, `camaraContinua.js`, `casaHidraulica.js`, `detallesPorBeat.js` | — |
 | `la_puerta_de_los_19m` | 20 | 152.00 s (proyecto.json) | Sí | `anclasPalabras.js`, `fuentes.js`, `puerta.js` | — |
-| `lavar_el_pollo` | 4 | 130.27 s (audio_tiempos.json) | Sí | `agua.js`, `anclasPalabras.js`, `bacteria.js`, `base_objetos.js`, `cara_09.js`, `caras.js`, `casa.js`, `celular.js`, `cocina_casa.js`, `contacto.js`, `cruces.js`, `diamantina.js`, `ensalada.js`, `fibra.js`, `gancho.js`, `jabon.js`, `limon.js`, `manos.js`, `marcas.js`, `medir_cruces.codigo.js`, `muro_pantallas.js`, `muslos.js`, `nube_idea.js`, `pared_sospechosas.js`, `persona.js`, `platos.js`, `pollo_crudo.js`, `pollo_por_dentro.js`, `prop_b02.js`, `prop_b03.js`, `prop_b04.js`, `refri.js`, `retrato_mama.js`, `subtitulos.js`, `tenedor.js`, `tiempos.js`, `trapo.js`, `vida.js`, `vinagre.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio` |
+| `lavar_el_pollo` | 4 | 130.27 s (audio_tiempos.json) | Sí | `agua.js`, `anclasPalabras.js`, `bacteria.js`, `base_objetos.js`, `cara_09.js`, `caras.js`, `casa.js`, `celular.js`, `cocina_casa.js`, `contacto.js`, `cruces.js`, `diamantina.js`, `ensalada.js`, `fibra.js`, `gancho.js`, `jabon.js`, `limon.js`, `manos.js`, `marcas.js`, `medir_cruces.codigo.js`, `muro_pantallas.js`, `muslos.js`, `nube_idea.js`, `pared_sospechosas.js`, `persona.js`, `platos.js`, `pollo_crudo.js`, `pollo_por_dentro.js`, `prop_b02.js`, `prop_b03.js`, `prop_b04.js`, `prop_b08.js`, `prop_b12.sonda.js`, `refri.js`, `retrato_mama.js`, `subtitulos.js`, `tenedor.js`, `tiempos.js`, `trapo.js`, `vida.js`, `vinagre.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio` |
 | `llamada_voz_clonada` | 22 | 162.60 s (audio_tiempos.json) | Sí | `acciones_16_19.js`, `actores.js`, `agarres.js`, `agenda.js`, `anclasPalabras.js`, `animar.js`, `bata.js`, `bolsa_pan.js`, `bolso.js`, `chat.js`, `comida.js`, `contactos.js`, `cuadros_14.js`, `desconocido.js`, `dinero_hilo.js`, `disfraces.js`, `elenco.js`, `entrada.js`, `etiqueta_cuello.js`, `fotos_familia.js`, `gafete.js`, `golpe_dos.js`, `lado_gris.js`, `lagrima.js`, `lejos.js`, `letrero.js`, `llamada.js`, `malla.js`, `mano.js`, `marcas.js`, `marco_celular.js`, `mesa_carpeta.js`, `mesa_familia.js`, `mitades.js`, `montaje.js`, `mundo.js`, `noche.js`, `ojo.js`, `otra_noche.js`, `otra_tarde.js`, `panaderia.js`, `pelo.js`, `perra.js`, `persona.js`, `pulgar.js`, `ropa.js`, `rotulos.js`, `sala_prueba.js`, `sueter.js`, `sueter_suelto.js`, `tela_plana.js`, `telefono.js`, `telefono_fijo.js`, `ventana.js`, `video_familiar.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio`, `preview.png`, `qa(36/36)` |
 | `minutos_regalados` | 17 | — | Sí | `anclasPalabras.js`, `propsMinutos.js`, `propsPiloto.js` | — |
 | `montes_mas_altos` | 17 | — | Sí | — | — |

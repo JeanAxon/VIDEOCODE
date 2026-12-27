@@ -149,6 +149,11 @@
 | `npm run aprobar:custom` | `node scripts/aprobar_custom.mjs` |
 | `npm run regresion:visual` | `node scripts/regresion_visual.mjs` |
 | `npm run regresion:aprobar` | `node scripts/regresion_visual.mjs --aprobar` |
+| `npm run voces:cifrar` | `node scripts/voces_cifradas.mjs --cifrar` |
+| `npm run voces:recuperar` | `node scripts/voces_cifradas.mjs --recuperar` |
+| `npm run voces:contrasena` | `node scripts/voces_cifradas.mjs --contrasena` |
+| `npm run voces:estado` | `node scripts/voces_cifradas.mjs --estado` |
+| `npm run probar:voces` | `node --test scripts/probar_voces_cifradas.mjs` |
 | `npm run hooks:instalar` | `git config core.hooksPath .githooks` |
 | `npm run laboratorio:preparar` | `node scripts/preparar_laboratorio.mjs` |
 | `npm run partitura` | `node scripts/partitura.mjs` |

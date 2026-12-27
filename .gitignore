@@ -53,3 +53,9 @@ _retirado/
 proyectos/*/motor/web/m/
 proyectos/*/motor/web/main.js
 proyectos/*/motor/web/voz.json
+
+# === Voz del dueño: el repositorio es público, solo se sube cifrada (npm run voces:cifrar) ===
+libreria/audio/voces/voz_propia*.wav
+proyectos/_pruebas/voz_nueva/**/*.wav
+proyectos/_pruebas/voz_nueva/**/*.m4a
+proyectos/_pruebas/voz_nueva/**/*.mp3
