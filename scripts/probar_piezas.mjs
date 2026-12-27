@@ -23,6 +23,7 @@ test('piezas.json exige piezas suficientes, palabras y momento', () => {
 
 test('no se puede callar la referencia ni declararla sin usarla', () => {
   assert.deepEqual(referenciasCitadas(['ver Referencias/fb_1/video.mp4 y Referencias/fb_1']), ['fb_1']);
+  assert.deepEqual(referenciasCitadas(['ver referencias/fb_2/video.mp4']), ['fb_2']);
   assert.equal(revisarConfig({ referencia: null, piezas: cuatro }, ['fb_1']).length, 1);
   assert.equal(revisarConfig({ referencia: 'Referencias/fb_1/video.mp4', piezas: cuatro }, ['fb_1']).length, 1);
 });

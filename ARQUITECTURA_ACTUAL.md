@@ -1,5 +1,5 @@
-<!-- huella:9ab8b4640c62eb89 -->
-<!-- actualizado:2026-12-27T17:31:29.120Z -->
+<!-- huella:9f9bb6c5fffe6dbf -->
+<!-- actualizado:2026-12-27T21:14:35.562Z -->
 # Arquitectura actual — VIDEOCODE
 
 > **Documento autogenerado.** Lo escribe `scripts/actualizar_mapa.mjs` en cada `npm run mapa` (y tras cada render). No editar a mano.
@@ -11,11 +11,11 @@
 |---|---:|
 | Módulos en `motor/` | 9 |
 | Módulos en la raíz de `libreria/` | 135 (12 subcarpeta(s) más) |
-| Scripts y utilidades en `scripts/` | 174 |
+| Scripts y utilidades en `scripts/` | 185 |
 | Documentos de reglas | 57 |
 | Archivos de interfaz | 21 |
-| Proyectos activos | 111 |
-| Beats en proyectos activos | 1816 |
+| Proyectos activos | 112 |
+| Beats en proyectos activos | 1843 |
 | Pruebas y demos (`proyectos/_pruebas/`) | 31 |
 | Proyectos archivados en `archivo/` | 0 |
 | Integridad | Sin proyectos retirados |
@@ -223,32 +223,35 @@ motor/     →  WebGL determinista, materiales toon, HUD, timeline
 | `scripts/cerrar_video.mjs` | 629 | `--desde-cero`, `--forzar`, `--mantener-colab`, `--proyecto`, `--simular`, `--solo-previo` | Cierre mecánico de un video (0 tokens): todo lo que NO necesita criterio, en una sola orden. |
 | `scripts/chat_arreglos.mjs` | 463 | — | Arregla sin gastar mensajes los fallos mecánicos de la respuesta del chat (lo usa modo_chat.mjs). |
 | `scripts/chat_contenido.mjs` | 498 | — | Contenido del modo de pocos mensajes (lo usa modo_chat.mjs): el texto que el dueño pega en el chat, la lectura de la |
+| `scripts/cola.mjs` | 156 | `--a-pruebas`, `--confirmado-en-chat`, `--fecha`, `--primero`, `--publicado` | scripts/cola.mjs — La cola del canal: un solo siguiente paso, para no abrir videos nuevos y olvidar los que ya están (0 tokens). |
 | `scripts/colab_remoto.py` | 421 | — | Ayudante que corre DENTRO de la máquina de Colab. Lo sube y lo llama scripts/en_colab.mjs. |
 | `scripts/colab_vigilante.mjs` | 173 | `--minutos`, `--sesion` | Vigilante ligero de inactividad para Google Colab CLI. |
 | `scripts/compilar_guion.mjs` | 1003 | `--entrada`, `--json`, `--proyecto`, `--sobrescribir`, `--solo-auditar` | — |
 | `scripts/congelar_rasgos.mjs` | 383 | — | — |
 | `scripts/consolidar_duplicados.mjs` | 334 | `--aplicar`, `--json`, `--restaurar` | Consolida proyectos duplicados (misma idea con otro nombre o sufijo `_v2`). |
 | `scripts/contexto_beat.mjs` | 248 | `--beat`, `--incluir-api`, `--proyecto`, `--salida` | Construye un paquete JSON compacto y acotado para editar un beat específico con IA. |
-| `scripts/datos_al_dia.mjs` | 60 | — | Al pedir un tema, en cualquier modo: lee los reportes de Facebook que el dueño haya dejado y avisa de lo que se puede actualizar. 0 tokens. |
+| `scripts/datos_al_dia.mjs` | 66 | — | Al pedir un tema, en cualquier modo: lee los reportes de Facebook que el dueño haya dejado y avisa de lo que se puede actualizar. 0 tokens. |
 | `scripts/descargar_referencia.mjs` | 125 | — | — |
 | `scripts/diagnostico_utileria.mjs` | 224 | `--json`, `--plan`, `--proyecto` | Diagnostica la duplicación de `utileria/` por proyecto frente a `libreria/`. |
 | `scripts/directo_catalogo.mjs` | 168 | — | Catálogo de piezas 3D y 2D del modo directo: fichas, familias, qué falta guardar y búsqueda. Sin navegador: las fotos las hace catalogo/generar.mjs. |
-| `scripts/directo_inventario.mjs` | 147 | — | Inventario del modo directo: del guion a las piezas que ya existen, sin modelos ni internet. Las palabras se editan en catalogo/sinonimos.json. |
+| `scripts/directo_graves.mjs` | 70 | `--paso` | Freno de Flash 3D: `--paso=video` no dibuja si la revisión de ESTA versión no existe o dejó avisos graves. Los leves solo se enseñan. |
+| `scripts/directo_historia.mjs` | 50 | — | Control de historia del modo directo, sin tokens ni navegador: proyectos/<id>/historia.json contra la voz y el guion. |
+| `scripts/directo_inventario.mjs` | 157 | — | Inventario del modo directo: del guion a las piezas que ya existen, sin modelos ni internet. Las palabras se editan en catalogo/sinonimos.json. |
 | `scripts/directo_lecciones.mjs` | 43 | `--bien`, `--dice`, `--foto`, `--numero`, `--paso`, `--proyecto`, `--quitar`, `--regla`, `--sobre`, `--temas` | Lecciones para dibujar piezas y escenas: las reglas de la skill vc-piezas3d y lo que el dueño ha corregido. Solo se imprime la regla: leerlas cuesta unos cientos de tokens. |
 | `scripts/directo_musica.mjs` | 20 | — | Música del modo directo: lo que directo.json dice de ella, convertido a lo que entiende la mezcla. |
-| `scripts/directo.mjs` | 367 | `--buscar`, `--confirmado-en-chat`, `--familia`, `--fotos`, `--motivo`, `--paso`, `--pieza`, `--planos`, `--proyecto`, `--sobre`, `--todas`, `--todo`, `--usar` | Modo directo (skill vc-directo): un video 3D con código propio, hecho por un solo agente en un chat nuevo. |
+| `scripts/directo.mjs` | 389 | `--buscar`, `--confirmado-en-chat`, `--familia`, `--fotos`, `--motivo`, `--paso`, `--pieza`, `--proyecto`, `--sobre`, `--todas`, `--usar` | Modo directo (skill vc-directo): un video 3D con código propio, hecho por un solo agente en un chat nuevo. |
 | `scripts/efectos_sonido.mjs` | 256 | — | Lectura, búsqueda, nivelado y medición de efectos de sonido (0 tokens). |
-| `scripts/en_colab.mjs` | 616 | `--confirmar-local`, `--esperar-cola`, `--local`, `--opcion`, `--proyecto` | Ejecuta en Colab cualquier orden del repo que dibuje, renderice o codifique, y trae a la PC solo lo que cambió. |
-| `scripts/equipo_local.mjs` | 146 | — | La PC del dueño no dibuja, no renderiza y no sintetiza voz sin su permiso. Todo eso va a Colab. |
+| `scripts/en_colab.mjs` | 656 | `--confirmar-local`, `--esperar-cola`, `--local`, `--opcion`, `--proyecto` | Ejecuta en Colab cualquier orden del repo que dibuje, renderice o codifique, y trae a la PC solo lo que cambió. |
+| `scripts/equipo_local.mjs` | 153 | `--colab-ocupado` | La PC del dueño no dibuja, no renderiza y no sintetiza voz sin su permiso. Todo eso va a Colab. |
 | `scripts/escuela.mjs` | 157 | `--capturar`, `--desde`, `--devolver`, `--ejercicio`, `--encargar`, `--esfuerzo`, `--modelo`, `--vueltas` | — |
 | `scripts/esquema_escenas.mjs` | 997 | `--json` | — |
 | `scripts/esquema_laboratorio.mjs` | 409 | — | Validación de escenas.json con motor "laboratorio2d" (@libreria/laboratorio2d). |
 | `scripts/estado_plan.mjs` | 821 | `--forzar`, `--reiniciar-visual`, `--todos` | — |
-| `scripts/exportar_redes.mjs` | 304 | `--ayuda`, `--entrada`, `--help`, `--perfiles`, `--portada-seg`, `--proyecto`, `--seco`, `--teaser`, `--teaser-beats` | — |
+| `scripts/exportar_redes.mjs` | 306 | `--ayuda`, `--entrada`, `--help`, `--perfiles`, `--portada-seg`, `--proyecto`, `--seco`, `--teaser`, `--teaser-beats` | — |
 | `scripts/extraer_fondo_espectral.py` | 483 | — | Extractor espectral avanzado multi-cluster (FFT sub-muestra + consenso STFT híbrido anti-voz). |
 | `scripts/fabricar_sonido.mjs` | 71 | `--descripcion`, `--forma`, `--nombre`, `--seg`, `--tipo`, `--tono` | Fabrica efectos de sonido con recetas ya hechas: quien los pide solo dice qué es, no cómo se calcula (0 tokens). |
 | `scripts/firma_sonora.mjs` | 252 | — | Firma sonora del canal: el motivo «Salto» en tres versiones, compuesto a la medida de cada video. |
-| `scripts/fotos.mjs` | 240 | `--carpeta`, `--codigo`, `--codigo64`, `--escala`, `--fotos`, `--limpio`, `--pagina`, `--png`, `--proyecto`, `--recorte`, `--redibujar` | Fotos rápidas de cualquier momento del video, para mirar y corregir mientras se dibuja. Es la ÚNICA forma de sacarlas: |
+| `scripts/fotos.mjs` | 263 | `--carpeta`, `--codigo`, `--codigo64`, `--escala`, `--fotos`, `--limpio`, `--pagina`, `--png`, `--proyecto`, `--recorte`, `--redibujar` | Fotos rápidas de cualquier momento del video, para mirar y corregir mientras se dibuja. Es la ÚNICA forma de sacarlas: |
 | `scripts/generar_anclas_beats.mjs` | 145 | `--ayuda`, `--help`, `--json`, `--proyecto` | — |
 | `scripts/generar_anclas_palabras.mjs` | 576 | `--proyecto` | Genera proyectos/<id>/utileria/anclasPalabras.js con tiempos exactos por palabra (faster_whisper + alineación al guion) |
 | `scripts/generar_audio.mjs` | 1852 | `--desfase-semilla`, `--forzar`, `--forzar-beats`, `--json`, `--json-progreso`, `--no-sincronizar`, `--proyecto`, `--python` | Generación incremental de voces con Qwen3-TTS y mezcla final voz + música + SFX. |
@@ -266,24 +269,26 @@ motor/     →  WebGL determinista, materiales toon, HUD, timeline
 | `scripts/generar_sfx_base.mjs` | 382 | `--forzar` | Generador de efectos de sonido base para VIDEOCODE. |
 | `scripts/gpu_dedicada.mjs` | 57 | — | En la PC del dueño solo se usa la gráfica dedicada (NVIDIA). La integrada queda bloqueada siempre, por tres vías: |
 | `scripts/guardian_lecturas.mjs` | 229 | — | Guardián de lecturas: evita que un agente pague dos veces por lo mismo, sin quitarle nada que necesite. |
-| `scripts/guardian_reparto.mjs` | 605 | `--estacion`, `--motivo`, `--proyecto` | Guardián del reparto: en un video nuevo, cada estación la hace un agente limpio. |
-| `scripts/guardian_universal.mjs` | 68 | — | El mismo guardián (guardian_reparto.mjs) para los programas que no son Claude Code. Traduce la acción que anuncia cada uno, |
+| `scripts/guardian_reparto.mjs` | 608 | `--estacion`, `--motivo`, `--proyecto` | Guardián del reparto: en un video nuevo, cada estación la hace un agente limpio. |
+| `scripts/guardian_universal.mjs` | 71 | — | El mismo guardián (guardian_reparto.mjs) para los programas que no son Claude Code. Traduce la acción que anuncia cada uno, |
 | `scripts/hacer_manual.mjs` | 388 | `--archivo`, `--paso`, `--proyecto`, `--sin-subtitulos` | Los pasos que hace el dueño (pasos.mjs). Cero agentes: él pone su texto, su voz o sus imágenes, y el programa hace el resto. |
 | `scripts/hoja_contacto.mjs` | 362 | `--ayuda`, `--cuadros`, `--directorio`, `--help`, `--json`, `--movimiento-reducido`, `--proyecto`, `--video` | — |
 | `scripts/informe_gasto.mjs` | 119 | `--proyecto` | Informe de gasto real de un video hecho con Claude Code (0 tokens). SOLO INFORMA: no limita, no |
 | `scripts/inspector_previo.mjs` | 464 | `--proyecto` | — |
 | `scripts/juez_direccion.mjs` | 507 | `--proyecto` | ============================================================================= |
 | `scripts/juez_sin_audio.mjs` | 183 | `--proyecto` | ============================================================================= |
-| `scripts/lazo.mjs` | 353 | `--cambio`, `--causa`, `--predecir`, `--proyecto`, `--retencion`, `--retirar`, `--tipo` | scripts/lazo.mjs — Lazo de mejora tipo PID entre videos (0 tokens, sin red ni navegador). |
+| `scripts/lazo.mjs` | 362 | `--cambio`, `--causa`, `--predecir`, `--proyecto`, `--retencion`, `--retirar`, `--tipo` | scripts/lazo.mjs — Lazo de mejora tipo PID entre videos (0 tokens, sin red ni navegador). |
 | `scripts/limites_duros.mjs` | 588 | — | Cargador central de reglas/limites_duros.json, perfiles por estilo, catálogo SFX y utilidades de validación de compuertas. |
 | `scripts/limpiar_proyecto.mjs` | 195 | `--completo`, `--dry-run`, `--json`, `--simular` | Limpieza automática y segura de logs, temporales y residuos de depuración en VIDEOCODE. |
 | `scripts/lint_beats.mjs` | 867 | `--json`, `--proyecto` | — |
-| `scripts/medidor_estetico.mjs` | 774 | `--ayuda`, `--calibrar`, `--help`, `--imagenes`, `--json`, `--proyecto`, `--sin-guardar`, `--sin-hoja`, `--styleframes`, `--video` | — |
+| `scripts/mcp_web_produccion.mjs` | 78 | — | Producción de un video pedida desde un chat web (la usa mcp_web.mjs). |
+| `scripts/mcp_web.mjs` | 599 | `--clave-nueva`, `--proyecto`, `--sin-tunel`, `--ver-enlace` | Conecta un chat web (Gemini) con el modo de pocos mensajes mediante un MCP y un túnel de Tailscale. |
+| `scripts/medidor_estetico.mjs` | 771 | `--ayuda`, `--calibrar`, `--help`, `--imagenes`, `--json`, `--proyecto`, `--sin-guardar`, `--sin-hoja`, `--styleframes`, `--video` | — |
 | `scripts/metricas_publicacion.mjs` | 137 | `--json`, `--proyecto` | scripts/metricas_publicacion.mjs — Tabla Ret/Eng comparada de vídeos publicados. |
 | `scripts/mezcla_pro_anterior.mjs` | 366 | `--movimiento-reducido`, `--proyecto`, `--publicar` | Mezclador de los videos creados hasta el 2026-12-24 (lista en `reglas/mezcla_anterior.json`), conservado tal cual |
 | `scripts/mezcla_pro.mjs` | 623 | `--forzar`, `--movimiento-reducido`, `--musica`, `--proyecto`, `--publicar`, `--salida` | Mezclador profesional genérico Float32 48 kHz estéreo para cualquier proyecto de VIDEOCODE. |
-| `scripts/modo_chat.mjs` | 565 | `--aprobar-fotogramas`, `--aprobar-guion`, `--confirmado-en-chat`, `--datos`, `--encaja`, `--mantener-colab`, `--proyecto`, `--tema` | — |
-| `scripts/modo_rapido.mjs` | 229 | `--buscar`, `--estilo`, `--pieza`, `--proyecto`, `--todos` | Los modos de producción. El estilo se elige igual en los dos; cambia de dónde salen las piezas: |
+| `scripts/modo_chat.mjs` | 583 | `--aprobar-fotogramas`, `--aprobar-guion`, `--confirmado-en-chat`, `--datos`, `--desde-chat-web`, `--encaja`, `--mantener-colab`, `--proyecto`, `--prueba`, `--tema` | — |
+| `scripts/modo_rapido.mjs` | 231 | `--buscar`, `--estilo`, `--pieza`, `--proyecto`, `--todos` | El dueño ve tres modos (AGENTS.md): Flash (3D: vc-directo; 2D: «auto»), Pesado, y Automático, que elige entre los dos. |
 | `scripts/montar_manual.mjs` | 104 | `--proyecto` | Monta el video con las fotos y clips del dueño, su voz, la música y los subtítulos. Corre en Colab, sin navegador ni agentes. |
 | `scripts/motor_calificador.mjs` | 333 | — | — |
 | `scripts/muestras_estilo.mjs` | 332 | `--proyecto` | Muestras de estilo: el mismo gancho en 2 o 3 estilos, para que el dueño elija mirando. |
@@ -294,15 +299,15 @@ motor/     →  WebGL determinista, materiales toon, HUD, timeline
 | `scripts/nucleo_proyectos.mjs` | 340 | — | Módulo único de rutas, validación de IDs, lectura de proyectos y tiempos para VIDEOCODE. |
 | `scripts/paginas_paralelas.mjs` | 60 | — | Reparte los fotogramas de una revisión entre varias páginas del navegador. |
 | `scripts/panel_aprendizaje.mjs` | 341 | `--json` | scripts/panel_aprendizaje.mjs — Panel de automejora: rendimiento real + rasgos del guion. |
-| `scripts/paquete_publicacion.mjs` | 346 | `--ayuda`, `--fecha`, `--forzar`, `--forzar-qa`, `--help`, `--proyecto`, `--stdout` | — |
+| `scripts/paquete_publicacion.mjs` | 348 | `--ayuda`, `--fecha`, `--forzar`, `--forzar-qa`, `--help`, `--proyecto`, `--stdout` | — |
 | `scripts/partitura.mjs` | 37 | `--proyecto` | Partitura de dirección (escenas/2): imprime cada acción en su segundo real de la voz y marca |
 | `scripts/pasos.mjs` | 138 | — | Quién hace cada paso de un video y quién lo revisa: el dueño (manual) o los agentes y programas (automático). |
 | `scripts/patch_estado_escena.js` | 8 | — | — |
 | `scripts/pausas_voz.mjs` | 187 | — | Pausas con intención: quien escribe el guion las marca en el texto y aquí se vuelven silencio exacto, sin repetir la voz. |
-| `scripts/permiso_dueno.mjs` | 142 | `--confirmado-en-chat`, `--motivo` | Permiso del dueño para usar la PC local (todo desde el chat, sin ventanas ni notificaciones de escritorio): |
+| `scripts/permiso_dueno.mjs` | 162 | `--colab-ocupado`, `--confirmado-en-chat`, `--motivo` | Permiso del dueño para usar la PC local (todo desde el chat, sin ventanas ni notificaciones de escritorio): |
 | `scripts/permiso_regresion.mjs` | 95 | — | Permiso del dueño para aceptar los fotogramas de la regresión visual como nueva referencia. |
 | `scripts/piezas.mjs` | 309 | `--estado`, `--pieza`, `--proyecto` | Compuerta de piezas (videos 3D y videos que replican una referencia): ¿se reconoce lo dibujado? |
-| `scripts/pizarron.mjs` | 563 | `--inconclusos`, `--proyecto`, `--todos` | Pizarrón automático por proyecto (0 tokens, sin navegador ni red): proyectos/<id>/PIZARRON.md |
+| `scripts/pizarron.mjs` | 565 | `--inconclusos`, `--proyecto`, `--todos` | Pizarrón automático por proyecto (0 tokens, sin navegador ni red): proyectos/<id>/PIZARRON.md |
 | `scripts/plan_mejoras_estado.mjs` | 179 | `--estado`, `--nota`, `--proyecto`, `--siguiente`, `--tarea` | Actualiza automáticamente el plan de mejoras de un proyecto (PLAN_MEJORAS.md). |
 | `scripts/pre_vuelo.mjs` | 1158 | `--con-qa`, `--estricto`, `--json`, `--proyecto`, `--quiet`, `--silencioso`, `--sin-cache`, `--solo-sintaxis` | Pre-vuelo sin IA: valida sintaxis, imports, JSON y salud del repositorio |
 | `scripts/preparar_laboratorio.mjs` | 114 | `--proyecto` | Prepara un proyecto para el motor Laboratorio 2D (estilo editorial oscuro). |
@@ -310,14 +315,15 @@ motor/     →  WebGL determinista, materiales toon, HUD, timeline
 | `scripts/probar_anclas_cache.mjs` | 190 | `--test` | Pruebas unitarias puras para la caché incremental SHA-256 de faster_whisper en generar_anclas_palabras.mjs. |
 | `scripts/probar_cache_voz.mjs` | 116 | `--test` | Pruebas de la caché de voz al cambiar de voz de referencia, sin sintetizar nada. |
 | `scripts/probar_calentar_colab.mjs` | 235 | — | Pruebas unitarias puras (sin Colab real, sin red ni Chromium) para pre-calentamiento |
-| `scripts/probar_candado.mjs` | 191 | `--default-cancel`, `--no-markup`, `--text` | Intenta saltarse el candado, la ventana y el guardián de cada programa, sin abrir ningún navegador real: npm run probar:candado |
+| `scripts/probar_candado.mjs` | 193 | `--default-cancel`, `--no-markup`, `--text` | Intenta saltarse el candado, la ventana y el guardián de cada programa, sin abrir ningún navegador real: npm run probar:candado |
 | `scripts/probar_chat.mjs` | 408 | — | Pruebas del modo de pocos mensajes, en una carpeta temporal y sin red: npm run probar:cierre |
 | `scripts/probar_cierre.mjs` | 150 | — | Pruebas rápidas del cierre mecánico (sin render ni navegador): npm run probar:cierre |
+| `scripts/probar_cola.mjs` | 65 | — | Pruebas de la cola del canal (npm run probar:cola), en una carpeta temporal. |
 | `scripts/probar_datos_al_dia.mjs` | 78 | — | Pruebas de la puesta al día de datos al pedir un tema: npm run probar:datos |
-| `scripts/probar_directo.mjs` | 234 | — | Pruebas del modo directo, sin navegador: qué planos cambia cada corrección y el catálogo de piezas. |
+| `scripts/probar_directo.mjs` | 310 | — | Pruebas del modo directo, sin navegador: qué planos cambia cada corrección y el catálogo de piezas. |
 | `scripts/probar_efectos.mjs` | 141 | — | Prueba de lectura, medición y revisión de efectos de sonido, con audio sintético: npm run probar:efectos |
 | `scripts/probar_elenco2d.mjs` | 30 | — | Revisa todas las fichas: huesos constantes, límites, pies en el suelo y dibujo sin valores rotos. |
-| `scripts/probar_equipo_local.mjs` | 79 | — | Pruebas del bloqueo de la PC y del envío a Colab (sin red ni navegador): npm run probar:equipo |
+| `scripts/probar_equipo_local.mjs` | 101 | — | Pruebas del bloqueo de la PC y del envío a Colab (sin red ni navegador): npm run probar:equipo |
 | `scripts/probar_escenarios2d.mjs` | 17 | — | Compuerta del molde de escenarios: cada lugar, hora y clima debe dibujarse limpio, repetible, ligero y sin saltos de cámara. |
 | `scripts/probar_escuela.mjs` | 39 | `--conversation`, `--dangerously-skip-permissions`, `--effort` | Recorre un encargo completo con un `agy` simulado: conversación, vueltas, captura real y corte cuando ya no hay fallas. |
 | `scripts/probar_esqueleto2d.mjs` | 27 | — | Prueba numérica del esqueleto: node scripts/probar_esqueleto2d.mjs |
@@ -329,19 +335,23 @@ motor/     →  WebGL determinista, materiales toon, HUD, timeline
 | `scripts/probar_lazo.mjs` | 154 | — | Pruebas del lazo de mejora y de la pasada única de capturas: npm run probar:lazo |
 | `scripts/probar_lecturas.mjs` | 160 | — | Pruebas del guardián de lecturas, en una carpeta temporal: npm run probar:cierre |
 | `scripts/probar_manual.mjs` | 281 | `--entry` | Pruebas de los pasos manuales, en una carpeta temporal: npm run probar:manual |
+| `scripts/probar_mcp_web.mjs` | 231 | — | Pruebas del MCP para chats web (npm run probar:mcp). Usa un video falso en una carpeta temporal: no abre el túnel, |
 | `scripts/probar_modo.mjs` | 113 | — | Pruebas de los modos rápido y pesado, en una carpeta temporal: npm run probar:cierre |
 | `scripts/probar_motor_optimizaciones.mjs` | 417 | — | Pruebas unitarias puras (sin navegador, sin Vite, sin FFmpeg ni Colab real) |
 | `scripts/probar_optimizaciones_render_colab.mjs` | 415 | — | Pruebas unitarias puras (sin navegador, sin Vite, sin FFmpeg ni Colab real) |
 | `scripts/probar_pausas.mjs` | 89 | `--test` | — |
-| `scripts/probar_piezas.mjs` | 111 | — | Pruebas de la compuerta de piezas (sin navegador): npm run probar:piezas |
+| `scripts/probar_piezas.mjs` | 112 | — | Pruebas de la compuerta de piezas (sin navegador): npm run probar:piezas |
 | `scripts/probar_pizarron.mjs` | 215 | — | Pruebas del pizarrón automático por proyecto (0 tokens, sin navegador): npm run probar:pizarron |
+| `scripts/probar_pruebas.mjs` | 97 | — | Pruebas de los videos de prueba (npm run probar:pruebas), en una carpeta temporal. |
 | `scripts/probar_rayos.mjs` | 51 | — | npm run probar:rayos — los rayos acelerados (motor/rayosRapidos.js) dan EXACTAMENTE lo mismo que three.js. |
 | `scripts/probar_receta.mjs` | 123 | — | Pruebas de las recetas del gancho: npm run probar:receta |
 | `scripts/probar_reparto.mjs` | 138 | — | Pruebas del guardián del reparto, en una carpeta temporal: npm run probar:cierre |
 | `scripts/probar_revisor.mjs` | 128 | — | — |
 | `scripts/probar_subtitulos.mjs` | 37 | — | Prueba del choque entre subtítulos, bocas y letras, con una página mínima: npm run probar:cierre |
+| `scripts/probar_vigia.mjs` | 79 | — | — |
 | `scripts/probar_voces_cifradas.mjs` | 98 | `--test` | Pruebas del respaldo cifrado de las voces, en una carpeta temporal y con una clave de prueba. |
 | `scripts/progreso.mjs` | 43 | — | Emisor estandarizado de eventos @@PROGRESO@@ para consumo por el backend web de VIDEOCODE. |
+| `scripts/pruebas.mjs` | 91 | `--confirmado-en-chat`, `--idea`, `--oficial`, `--proyecto` | Videos de prueba: se hacen fuera del plan del canal (cupo, predicción, receta, reparto y cola) y nunca se publican como prueba. |
 | `scripts/puntuar_gancho.mjs` | 148 | `--archivo`, `--json`, `--proyecto`, `--texto` | scripts/puntuar_gancho.mjs — Puntúa variantes de gancho (Beat 01) en 0 tokens. |
 | `scripts/recetas_gancho.mjs` | 214 | `--azar`, `--confirmado-en-chat`, `--encaja`, `--entre`, `--motivo`, `--proyecto`, `--receta`, `--recuperar`, `--retirar` | Recetas del gancho: cómo arranca un video (beats 1 a 3). La elige el dueño o este programa: quien escribe solo dice |
 | `scripts/recortar_salidas.mjs` | 79 | — | Acorta lo que una orden devuelve al agente, sin quitarle nada que necesite. Lo usa guardian_lecturas.mjs después de cada Bash. |
@@ -354,7 +364,7 @@ motor/     →  WebGL determinista, materiales toon, HUD, timeline
 | `scripts/rendimiento.mjs` | 189 | `--confirmado-en-chat`, `--guardar`, `--reconocer` | scripts/rendimiento.mjs — Una sola pasada por las capturas de rendimiento de todos los videos. |
 | `scripts/reporte_proyecto.mjs` | 614 | `--ayuda`, `--help` | Reporte unificado de un proyecto renderizado. |
 | `scripts/restaurar_musica_hifi.py` | 227 | — | Restauración espectral Hi-Fi con validación matemática estricta (>= 0.95). |
-| `scripts/resumir_referencias.mjs` | 201 | `--json`, `--max`, `--salida`, `--sin-ffprobe` | Resume `referencias/` en un JSON compacto para que los agentes IA no lean |
+| `scripts/resumir_referencias.mjs` | 199 | `--json`, `--max`, `--salida`, `--sin-ffprobe` | Resume `referencias/` en un JSON compacto para que los agentes IA no lean |
 | `scripts/revision_dueno.mjs` | 74 | — | La revisión manual: el dueño mira los fotogramas y el video y decide. En Claude Code, en el chat: la orden se detiene, el |
 | `scripts/sincronizar_duraciones_beats.mjs` | 174 | `--ayuda`, `--dry-run`, `--help`, `--json`, `--proyecto`, `--simular` | — |
 | `scripts/sincronizar_sfx_escenas.mjs` | 255 | `--json`, `--solo-verificar` | — |
@@ -369,6 +379,7 @@ motor/     →  WebGL determinista, materiales toon, HUD, timeline
 | `scripts/ver_beats.mjs` | 1733 | `--beats`, `--forzar`, `--proyecto`, `--solo-analizar` | Captura 5 fotogramas clave (p = 0.08, 0.25, 0.50, 0.75, 0.92) de los beats solicitados, |
 | `scripts/verificar_hecho.mjs` | 248 | `--con-render`, `--estricto`, `--json`, `--proyecto`, `--sin-pre-vuelo`, `--sin-qa` | "Definición de hecho" de un proyecto VIDEOCODE: una sola orden que revisa |
 | `scripts/verificar_sistema.mjs` | 175 | `--json` | scripts/verificar_sistema.mjs — Salud del sistema de skills/scripts (0 tokens). |
+| `scripts/vigia.mjs` | 99 | — | Seguro contra cuelgues en Claude Code. Lo llaman los hooks de .claude/settings.json: |
 | `scripts/voces_cifradas.mjs` | 292 | `--cifrar`, `--contrasena`, `--estado`, `--hook`, `--recuperar`, `--reemplazar` | Guarda las grabaciones de la voz del dueño en un solo archivo cifrado que sí puede subirse a GitHub (el repositorio es público). |
 
 ## 4. Proyectos y estado de sus salidas
@@ -413,6 +424,7 @@ motor/     →  WebGL determinista, materiales toon, HUD, timeline
 | `cuenta_olvidada` | 21 | 169.00 s (proyecto.json) | Sí | No | No |
 | `cuenta_olvidada_v2` | 15 | 125.00 s (proyecto.json) | Sí | No | No |
 | `democracia_parche_a_parche` | 20 | 152.00 s (proyecto.json) | Sí | No | No |
+| `desenchufas_tus_aparatos_todos` | 13 | 104.30 s (audio_tiempos.json) | Sí | No | No |
 | `despertar_3am_todas_las_noches` | 16 | 98.23 s (audio_tiempos.json) | Sí | Sí | qa(37/38) |
 | `deudas_fallecido` | 20 | 136.50 s (proyecto.json) | Sí | No | No |
 | `devolver_dinero_directo` | 6 | 28.63 s (audio_tiempos.json) | Sí | No | No |
@@ -441,7 +453,7 @@ motor/     →  WebGL determinista, materiales toon, HUD, timeline
 | `isla_de_calor_urbana` | 16 | 101.10 s (audio_tiempos.json) | Sí | No | No |
 | `jarro_de_aire_boiler` | 22 | — | Sí | No | No |
 | `la_puerta_de_los_19m` | 20 | 152.00 s (proyecto.json) | Sí | No | No |
-| `lavar_el_pollo` | 4 | 130.27 s (audio_tiempos.json) | Sí | No | No |
+| `lavar_el_pollo` | 18 | 130.27 s (audio_tiempos.json) | Sí | Sí | No |
 | `llamada_voz_clonada` | 22 | 162.60 s (audio_tiempos.json) | Sí | No | qa(36/36) |
 | `minutos_regalados` | 17 | — | Sí | No | No |
 | `montes_mas_altos` | 17 | — | Sí | No | No |
@@ -536,8 +548,8 @@ motor/     →  WebGL determinista, materiales toon, HUD, timeline
 
 - **Sin `guion.json`:** `glock18_pixel3d`, `historia_pasta_dientes`.
 - **Sin `audio_tiempos.json`:** `alcaldes_surrealistas_2026`, `ano_nuevo_en_el_mundo`, `arbol_ingenieria`, `babilonia_hombre_rico`, `bancos_llaman_original`, `bancos_llaman_v2`, `bucle_montana_rusa`, `buffett_como_respirar_v2`, `buffett_rolls_royce`, `buffett_rose_blumkin`, `cajero_familiar_fallecido`, `celulas_ajenas`, `cinturon_inercia`, `construir_terreno_suegros`, `cosas_de_antes`, `cpccs_verdad_oculta_2026`, `cuenta_congelada`, `cuenta_congelada_v2`, `cuenta_embargada`, `cuenta_olvidada`, `cuenta_olvidada_v2`, `democracia_parche_a_parche`, `deudas_fallecido`, `dinero_banco_fallecido`, `dinero_banco_quiebra`, `dinero_banco_quiebra_v2`, `elecciones_catamayo_2026`, `firma_de_aval`, `ford_modelo_t`, `glock18_pixel3d`, `irs_pregunta_ciudadania`, `jarro_de_aire_boiler`, `la_puerta_de_los_19m`, `minutos_regalados`, `montes_mas_altos`, `olla_express_por_dentro`, `pago_minimo_tarjeta`, `papeleta_cpccs_2026`, `portero_penal_quieto`, `prestar_dinero_familia`, `refrigerador_por_detras`, `rentar_vs_comprar_casa`, `rentar_vs_comprar_casa_en`, `ruedas_tren_v2`, `ruedas_tren_v3`, `ryzen_3300x_error_ingenieria`, `seguro_casa_infonavit`, `sifon_lavabo`, `telefono_segunda_mano`, `test_ia_proyecto`, `timbre_ciego_noche`, `titulo_de_adorno`, `trampa_tarjeta_debito`, `trampa_tarjeta_debito_v2`, `transferencia_equivocada`, `transferencia_equivocada_v2`, `tres_errores_construccion`, `valvula_check`, `vigilancia_infrarroja`.
-- **Sin auditoría QA:** `alcaldes_surrealistas_2026`, `ano_nuevo_en_el_mundo`, `arbol_ingenieria`, `babilonia_hombre_rico`, `bancos_llaman_original`, `bancos_llaman_v2`, `bucle_montana_rusa`, `buffett_como_respirar_v2`, `buffett_rolls_royce`, `buffett_rose_blumkin`, `cajero_familiar_fallecido`, `cajero_no_entrego_dinero_v2`, `casa_por_dentro`, `celulas_ajenas`, `cinturon_inercia`, `codigo_seis_numeros`, `construir_terreno_suegros`, `cosas_de_antes`, `cpccs_verdad_oculta_2026`, `cuenta_congelada`, `cuenta_congelada_v2`, `cuenta_embargada`, `cuenta_olvidada`, `cuenta_olvidada_v2`, `democracia_parche_a_parche`, `deudas_fallecido`, `devolver_dinero_directo`, `dinero_banco_fallecido`, `dinero_banco_quiebra`, `dinero_banco_quiebra_v2`, `directo_catapulta`, `directo_dormir`, `directo_dormir2`, `directo_ensayo`, `directo_platos`, `directo_ropa`, `ducha_electrica_por_dentro`, `ejercicios_en_silla`, `elecciones_catamayo_2026`, `empleado_del_mes`, `firma_de_aval`, `ford_modelo_t`, `glock18_pixel3d`, `gusanos_transparentes_ojo`, `hijo_que_cuido_a_mama`, `historia_pasta_dientes`, `irs_pregunta_ciudadania`, `isla_de_calor_urbana`, `jarro_de_aire_boiler`, `la_puerta_de_los_19m`, `lavar_el_pollo`, `minutos_regalados`, `montes_mas_altos`, `olla_express_por_dentro`, `pago_minimo_tarjeta`, `papeleta_cpccs_2026`, `pasta_dientes_como_se_hace`, `pizza_18_vs_12`, `pollo_naranja`, `portero_penal_quieto`, `prestar_dinero_familia`, `refrigerador_por_detras`, `rentar_vs_comprar_casa`, `rentar_vs_comprar_casa_en`, `ruedas_tren_v2`, `ruedas_tren_v3`, `ryzen_3300x_error_ingenieria`, `seguro_casa_infonavit`, `seguro_vida_ex_pareja`, `sifon_lavabo`, `sistema_agua_lluvia_casa`, `telefono_segunda_mano`, `test_ia_proyecto`, `timbre_ciego_noche`, `titulo_de_adorno`, `trampa_tarjeta_debito`, `trampa_tarjeta_debito_v2`, `transferencia_desconocida_trampa`, `transferencia_equivocada`, `transferencia_equivocada_v2`, `tres_cocos`, `tres_errores_construccion`, `valvula_check`, `vigilancia_infrarroja`.
-- **Sin MP4 final:** `alcaldes_surrealistas_2026`, `ano_nuevo_en_el_mundo`, `arbol_ingenieria`, `babilonia_hombre_rico`, `bancos_llaman_original`, `bancos_llaman_v2`, `bucle_montana_rusa`, `buffett_como_respirar_v2`, `buffett_rolls_royce`, `buffett_rose_blumkin`, `cajero_familiar_fallecido`, `casa_por_dentro`, `celulas_ajenas`, `cinturon_inercia`, `construir_terreno_suegros`, `cosas_de_antes`, `cpccs_verdad_oculta_2026`, `cuenta_congelada`, `cuenta_congelada_v2`, `cuenta_embargada`, `cuenta_olvidada`, `cuenta_olvidada_v2`, `democracia_parche_a_parche`, `deudas_fallecido`, `devolver_dinero_directo`, `dinero_banco_fallecido`, `dinero_banco_quiebra`, `dinero_banco_quiebra_v2`, `dormir_lado_izquierdo_vs_derecho`, `ducha_electrica_por_dentro`, `ejercicios_en_silla`, `elecciones_catamayo_2026`, `empleado_del_mes`, `firma_de_aval`, `ford_modelo_t`, `hijo_que_cuido_a_mama`, `irs_pregunta_ciudadania`, `isla_de_calor_urbana`, `jarro_de_aire_boiler`, `la_puerta_de_los_19m`, `lavar_el_pollo`, `llamada_voz_clonada`, `minutos_regalados`, `montes_mas_altos`, `olla_express_por_dentro`, `orejas_crecen_edad`, `pago_minimo_tarjeta`, `papeleta_cpccs_2026`, `pasta_dientes_como_se_hace`, `portero_penal_quieto`, `prestar_dinero_familia`, `refrigerador_por_detras`, `rentar_vs_comprar_casa`, `rentar_vs_comprar_casa_en`, `ruedas_tren_v2`, `ruedas_tren_v3`, `ryzen_3300x_error_ingenieria`, `seguro_casa_infonavit`, `sifon_lavabo`, `sistema_agua_lluvia_casa`, `telefono_segunda_mano`, `test_ia_proyecto`, `timbre_ciego_noche`, `titulo_de_adorno`, `trampa_tarjeta_debito`, `trampa_tarjeta_debito_v2`, `transferencia_desconocida_trampa`, `transferencia_equivocada`, `transferencia_equivocada_v2`, `tres_errores_construccion`, `valvula_check`, `vigilancia_infrarroja`.
+- **Sin auditoría QA:** `alcaldes_surrealistas_2026`, `ano_nuevo_en_el_mundo`, `arbol_ingenieria`, `babilonia_hombre_rico`, `bancos_llaman_original`, `bancos_llaman_v2`, `bucle_montana_rusa`, `buffett_como_respirar_v2`, `buffett_rolls_royce`, `buffett_rose_blumkin`, `cajero_familiar_fallecido`, `cajero_no_entrego_dinero_v2`, `casa_por_dentro`, `celulas_ajenas`, `cinturon_inercia`, `codigo_seis_numeros`, `construir_terreno_suegros`, `cosas_de_antes`, `cpccs_verdad_oculta_2026`, `cuenta_congelada`, `cuenta_congelada_v2`, `cuenta_embargada`, `cuenta_olvidada`, `cuenta_olvidada_v2`, `democracia_parche_a_parche`, `desenchufas_tus_aparatos_todos`, `deudas_fallecido`, `devolver_dinero_directo`, `dinero_banco_fallecido`, `dinero_banco_quiebra`, `dinero_banco_quiebra_v2`, `directo_catapulta`, `directo_dormir`, `directo_dormir2`, `directo_ensayo`, `directo_platos`, `directo_ropa`, `ducha_electrica_por_dentro`, `ejercicios_en_silla`, `elecciones_catamayo_2026`, `empleado_del_mes`, `firma_de_aval`, `ford_modelo_t`, `glock18_pixel3d`, `gusanos_transparentes_ojo`, `hijo_que_cuido_a_mama`, `historia_pasta_dientes`, `irs_pregunta_ciudadania`, `isla_de_calor_urbana`, `jarro_de_aire_boiler`, `la_puerta_de_los_19m`, `lavar_el_pollo`, `minutos_regalados`, `montes_mas_altos`, `olla_express_por_dentro`, `pago_minimo_tarjeta`, `papeleta_cpccs_2026`, `pasta_dientes_como_se_hace`, `pizza_18_vs_12`, `pollo_naranja`, `portero_penal_quieto`, `prestar_dinero_familia`, `refrigerador_por_detras`, `rentar_vs_comprar_casa`, `rentar_vs_comprar_casa_en`, `ruedas_tren_v2`, `ruedas_tren_v3`, `ryzen_3300x_error_ingenieria`, `seguro_casa_infonavit`, `seguro_vida_ex_pareja`, `sifon_lavabo`, `sistema_agua_lluvia_casa`, `telefono_segunda_mano`, `test_ia_proyecto`, `timbre_ciego_noche`, `titulo_de_adorno`, `trampa_tarjeta_debito`, `trampa_tarjeta_debito_v2`, `transferencia_desconocida_trampa`, `transferencia_equivocada`, `transferencia_equivocada_v2`, `tres_cocos`, `tres_errores_construccion`, `valvula_check`, `vigilancia_infrarroja`.
+- **Sin MP4 final:** `alcaldes_surrealistas_2026`, `ano_nuevo_en_el_mundo`, `arbol_ingenieria`, `babilonia_hombre_rico`, `bancos_llaman_original`, `bancos_llaman_v2`, `bucle_montana_rusa`, `buffett_como_respirar_v2`, `buffett_rolls_royce`, `buffett_rose_blumkin`, `cajero_familiar_fallecido`, `casa_por_dentro`, `celulas_ajenas`, `cinturon_inercia`, `construir_terreno_suegros`, `cosas_de_antes`, `cpccs_verdad_oculta_2026`, `cuenta_congelada`, `cuenta_congelada_v2`, `cuenta_embargada`, `cuenta_olvidada`, `cuenta_olvidada_v2`, `democracia_parche_a_parche`, `desenchufas_tus_aparatos_todos`, `deudas_fallecido`, `devolver_dinero_directo`, `dinero_banco_fallecido`, `dinero_banco_quiebra`, `dinero_banco_quiebra_v2`, `dormir_lado_izquierdo_vs_derecho`, `ducha_electrica_por_dentro`, `ejercicios_en_silla`, `elecciones_catamayo_2026`, `empleado_del_mes`, `firma_de_aval`, `ford_modelo_t`, `hijo_que_cuido_a_mama`, `irs_pregunta_ciudadania`, `isla_de_calor_urbana`, `jarro_de_aire_boiler`, `la_puerta_de_los_19m`, `llamada_voz_clonada`, `minutos_regalados`, `montes_mas_altos`, `olla_express_por_dentro`, `orejas_crecen_edad`, `pago_minimo_tarjeta`, `papeleta_cpccs_2026`, `pasta_dientes_como_se_hace`, `portero_penal_quieto`, `prestar_dinero_familia`, `refrigerador_por_detras`, `rentar_vs_comprar_casa`, `rentar_vs_comprar_casa_en`, `ruedas_tren_v2`, `ruedas_tren_v3`, `ryzen_3300x_error_ingenieria`, `seguro_casa_infonavit`, `sifon_lavabo`, `sistema_agua_lluvia_casa`, `telefono_segunda_mano`, `test_ia_proyecto`, `timbre_ciego_noche`, `titulo_de_adorno`, `trampa_tarjeta_debito`, `trampa_tarjeta_debito_v2`, `transferencia_desconocida_trampa`, `transferencia_equivocada`, `transferencia_equivocada_v2`, `tres_errores_construccion`, `valvula_check`, `vigilancia_infrarroja`.
 - **Duplicados:** los detecta `npm run pre:vuelo`; se archivan con `node scripts/consolidar_duplicados.mjs --aplicar`.
 - **Pruebas y demos:** 31 proyecto(s) en `proyectos/_pruebas/` (listados en §4, fuera del cómputo de deuda).
 - **Reglas de estilo:** `reglas/ESTILO.md`, `reglas/API_MOTOR.md`, `reglas/DIRECCION_2D_EDITORIAL.md`, `reglas/ESTUDIO_PAPEL2D.md`.
@@ -550,4 +562,4 @@ npm run mapa:vigilar  # modo continuo mientras trabaja el agente
 npm run pre:vuelo     # verifica sintaxis, imports, JSON y salud del repo
 ```
 
-_Generado: 2026-12-27T17:31:29.120Z_
+_Generado: 2026-12-27T21:14:35.562Z_

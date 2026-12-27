@@ -78,6 +78,57 @@ function medirContacto(M, hay, avisa) {
   solidos.forEach((a, i) => { for (const b of solidos.slice(i + 1)) if (!JUNTOS.has([a.id, b.id].sort().join('-'))) { const h = M.cruce(a, b); if (cm(h) >= 2) avisa(`${a.userData.solido} y ${b.userData.solido} se cruzan`, cm(h)); } });
 }
 
+/* ---------- lo que promete historia.json, mirado en el dibujo */
+/** Persona u objeto de escenas.js por el nombre de su variable. */
+const porNombre = (n) => { if (!/^[\p{L}_$][\p{L}\d_$]*(\.[\p{L}_$][\p{L}\d_$]*|\[\d+\])*$/u.test(n)) return null; try { return eval(n) || null; } catch { return null; } };
+/** Cabeza en pantalla, en píxeles: { x, y, r }. */
+const caraEn = (o) => {
+  const deMetros = Boolean(o.cabeza), nodo = o.cabeza || o.f; if (!nodo) return null; const C = CA(), c = deMetros ? nodo.getWorldPosition(v3(0, 0, 0)) : nodo.localToWorld(v3(0, .05, 0));
+  const r = deMetros ? o.ficha.R * (o.ficha.esc || 1) * o.grupo.scale.y : 1.05, lado = v3(1, 0, 0).applyQuaternion(C.quaternion), a = c.clone().project(C), b = c.clone().addScaledVector(lado, r).project(C);
+  return a.z > 1 ? null : { x: (a.x + 1) * W / 2, y: (1 - a.y) * H / 2, r: Math.hypot((b.x - a.x) * W, (b.y - a.y) * H) / 2 };
+};
+/** Mira cada plano con la tabla en la mano. `anotar(t, qué)` junta los avisos por plano. */
+function crearPromesas(historia, M, anotar) {
+  const F = filasHistoria(historia, VO), voces = dichasHistoria(historia, VO).map((d) => ({ ...d, vista: false, motivo: '' })), mejor = new Map(), faltas = [], mundoAhora = () => [...PIEZAS, ...[...S2.children].filter((o) => !PIEZAS.includes(o))].filter((o) => o.visible);
+  const nombreDe = (r) => GENTE.find((p) => p.marco === r)?.nombre || r.userData.solido || nombres.find((n) => raizDe(porNombre(n) || {}) === r) || 'otra cosa';
+  const nombres = [...new Set(F.flatMap((p) => [...p.objetos, ...Object.keys(p.personas)]))];
+  if (F.length !== shots.length) faltas.push(`historia.json tiene ${F.length} planos y escenas.js ${shots.length}`);
+  F.forEach((p, i) => { if (shots[i] && Math.abs(shots[i][0] - p.ini) > .1) faltas.push(`el plano ${p.n} empieza en ${shots[i][0].toFixed(1)} s y historia.json dice ${p.ini.toFixed(1)} s`); });
+  for (const n of nombres) if (!porNombre(n)) faltas.push(`historia.json nombra «${n}», que no es una variable de escenas.js`);
+  const mirar = (n) => {
+    const o = porNombre(n); if (!o) return { bien: true };
+    if (MUNDO !== 'm') return { bien: !(o === w || o === m) || (o.g.visible && Boolean(caraEn(o))), motivo: 'está apagado' };
+    const v = M.seVe(o, CA(), mundoAhora()); if (!v.hay) return { bien: false, motivo: 'está apagado', nota: 0 };
+    const nota = v.dentro * v.libre; if (!v.dentro) return { bien: false, motivo: 'está fuera de cuadro', nota };
+    if (v.libre < .08) return { bien: false, motivo: `lo tapa ${v.tapa ? nombreDe(v.tapa) : 'algo'}`, nota }; if (v.alto < .035) return { bien: false, motivo: 'se ve diminuto', nota };
+    return { bien: nota >= .02 || v.alto >= .12, motivo: 'casi no asoma', nota };
+  };
+  return {
+    faltas,
+    fotograma(t, n) {
+      const p = F[n]; if (!p) return; if (MUNDO?.svg) return;
+      for (const q of [...p.objetos, ...Object.keys(p.personas)]) { const k = `${n}|${q}`; if (mejor.get(k)?.bien) continue; const r = mirar(q); if (!mejor.has(k) || r.bien || r.nota > mejor.get(k).nota) mejor.set(k, { ...r, n, q }); }
+      for (const d of voces) if (!d.vista && t >= d.t - .1 && t <= d.t + .36) { const l = d.muestra.map(mirar); d.vista = l.some((x) => x.bien); d.motivo = l.find((x) => !x.bien)?.motivo; d.mirada = true; }
+      const detalle = /^detalle/.test(p.encuadre || '');
+      for (const [q, o] of Object.entries(p.personas)) {
+        const persona = porNombre(q), c = persona && caraEn(persona); if (!c || detalle || o.cara === false) continue;
+        const fuera = Math.max(c.r - c.y, c.y + c.r - H, c.r - c.x, c.x + c.r - W) / (2 * c.r); if (fuera > .2) anotar(t, `cabeza de ${q} cortada`);
+      }
+    },
+    cerrar() {
+      for (const { bien, motivo, n, q } of mejor.values()) if (!bien) faltas.push(`plano ${n + 1} (${F[n].ini.toFixed(1)} s): promete «${q}» y ${motivo}`);
+      for (const d of voces) if (d.mirada && !d.vista) faltas.push(`voz ${d.t.toFixed(1)} s: dice «${d.palabra}» y ${d.muestra.join(' o ')} no se ve a tiempo (${d.motivo})`);
+      return faltas;
+    },
+  };
+}
+/** Letras encima de una cara: compara lo escrito en este fotograma con cada cabeza encendida. */
+function textoEnCara(t, anotar) {
+  ROTULOS.length = 0; if (AL.f) AL.f(); if (!ROTULOS.length) return;
+  const gente = MUNDO === 'm' ? GENTE.filter((p) => p.marco.visible).map((p) => [p.nombre, p]) : [['ella', w], ['él', m]].filter(([, c]) => c.g.visible);
+  for (const [nombre, o] of gente) { const c = caraEn(o); if (!c) continue; for (const r of ROTULOS) { const dx = Math.min(r.x + r.an, c.x + c.r * .8) - Math.max(r.x, c.x - c.r * .8), dy = Math.min(r.y + r.al, c.y + c.r) - Math.max(r.y, c.y - c.r); if (dx > c.r * .3 && dy > c.r * .25) anotar(t, `el texto «${r.s}» tapa la cara de ${nombre}`); } }
+}
+
 /** Dos de cada tres fotogramas solo miran dónde están cabezas y manos: sin rehacer piel, mangas ni cara, tardan mucho menos. */
 function aligerar() {
   const l = []; const quita = (o, k) => { if (typeof o[k] === 'function') l.push([o, k, Object.hasOwn(o, k), o[k]]); };
@@ -91,18 +142,21 @@ window.revisar = async () => {
   const ligero = aligerar(), contar = contarGestos();
   const paso = 1 / 15, avisos = new Map(), firmas = [];
   const visto = (o) => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
+  const tabla = await fetch('../../historia.json').then((r) => (r.ok && /json/.test(r.headers.get('content-type') || '') ? r.json() : null)).catch(() => null);
   let enPlano = 0; // un aviso por fallo y plano, con lo peor que llegó a medir
   const anotar = (t, que, cm = 0, lado = '') => { const r = avisos.get(que) || []; const u = r[r.length - 1]; if (u && u[2] === enPlano) { u[1] = t; u[3] = Math.max(u[3], cm); u[4].add(lado); } else r.push([t, t, enPlano, cm, new Set([lado])]); avisos.set(que, r); };
+  const promesas = tabla && crearPromesas(tabla, M, anotar);
   let antes = null, camAntes = null, plano = -1, svgAntes = null, svgDesde = 0;
   for (let t = 0; t < VO.dur; t += paso) {
     let n = 0; shots.forEach((s, i) => { if (t >= s[0] - 1e-4) n = i; });
     const medir = n !== plano || cuenta++ % 3 === 0; ligero(!medir);
-    reset(); AL.f = null; shots[n][1](t, t - shots[n][0]); enPlano = n;
+    conPasado(n, shots[n], t); enPlano = n;
     if (MUNDO?.svg) { // 2D: solo se comprueba que no se quede quieto
       if (MUNDO.svg !== svgAntes) { svgAntes = MUNDO.svg; svgDesde = t; } else if (t - svgDesde > 2) anotar(t, 'dibujo 2D congelado 2 s');
       if (/NaN|undefined|Infinity/.test(MUNDO.svg)) anotar(t, 'dibujo 2D con números rotos');
       antes = camAntes = null; firmas.length = 0; plano = n; continue;
     }
+    if (medir) { (MUNDO === 'm' ? S2 : S).updateMatrixWorld(true); CA().updateMatrixWorld(); promesas?.fotograma(t, n); textoEnCara(t, anotar); }
     if (MUNDO === 'm') {
       S2.updateMatrixWorld(true); const C = CA(), hay = GENTE.filter((p) => visto(p.marco));
       const puntos = hay.map((p) => ({ p, cabeza: p.cabeza.getWorldPosition(v3(0, 0, 0)), manos: p.brazos.map((b) => b.mano.getWorldPosition(v3(0, 0, 0))) }));
@@ -158,7 +212,9 @@ window.revisar = async () => {
     }
   }
   ligero(false);
-  const lineas = [...avisos].flatMap(([que, r]) => r.map(([a, z, , cm, lados]) => ({ a, texto: `${a.toFixed(1)}–${z.toFixed(1)} s · ${que.replace('{}', [...lados].sort().reverse().join(' y '))}${cm ? ` ${cm.toFixed(0)} cm` : ''}` })));
+  const breve = /cortada$|tapa la cara/; // lo que dura un instante mientras la cámara se mueve no cuenta
+  const lineas = [...avisos].flatMap(([que, r]) => r.filter(([a, z]) => !breve.test(que) || z - a >= .3).map(([a, z, , cm, lados]) => ({ a, texto: `${a.toFixed(1)}–${z.toFixed(1)} s · ${que.replace('{}', [...lados].sort().reverse().join(' y '))}${cm ? ` ${cm.toFixed(0)} cm` : ''}` })));
+  const deTabla = promesas ? promesas.cerrar() : ['falta historia.json: no se compara lo prometido con lo dibujado'], historia = `HISTORIA · ${deTabla.length ? `${deTabla.length} avisos\n${deTabla.join('\n')}` : 'todo lo prometido se ve'}\n\nDIBUJO\n`;
   const tardo = `\n(${VO.dur.toFixed(0)} s de video revisados en ${((performance.now() - reloj) / 1000).toFixed(0)} s)`;
-  return lineas.length ? lineas.sort((x, y) => x.a - y.a).slice(0, 40).map((l) => l.texto).join('\n') + (lineas.length > 40 ? `\n… y ${lineas.length - 40} avisos más` : '') + tardo : `sin avisos${tardo}`;
+  return historia + (lineas.length ? lineas.sort((x, y) => x.a - y.a).slice(0, 300).map((l) => l.texto).join('\n') + (lineas.length > 300 ? `\n… y ${lineas.length - 300} avisos más` : '') + tardo : `sin avisos${tardo}`);
 };

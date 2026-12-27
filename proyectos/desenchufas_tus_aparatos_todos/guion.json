@@ -1,0 +1,156 @@
+{
+  "perfil": "stupy_doo",
+  "estilo": "estudio3d",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/voz_propia.wav",
+    "referenciaJson": "libreria/audio/voces/voz_propia.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "voz_propia",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "misterio",
+    "archivo": "libreria/audio/musica/misterio.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45,
+    "duckingVozDb": -5.5,
+    "duckingPausaDb": -1.5
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "NO AHORRAS CASI NADA",
+      "texto": "Desenchufar el cargador cada noche casi no te ahorra luz. Te agachas todo el año por apenas unas monedas.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "MENOS DE 50 CENTAVOS",
+      "texto": "Mira tu factura de cien dólares y ponle al lado ese ahorro. Un cargador moderno vacío te cuesta menos de cincuenta centavos al año.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "EL MEDIDOR SIGUE",
+      "texto": "Crees que ya bajaste la cuenta pero el medidor sigue corriendo. Persigues centavos pequeños y dejas pasar las fugas que inflan tu recibo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "MENOS DE UN VATIO",
+      "texto": "El televisor moderno en reposo consume menos de un solo vatio. Desconectarlo todas las noches apenas te ahorra un dólar en doce meses.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "LA CAJA OCULTA",
+      "texto": "Pero hay una caja junto al televisor que gasta sin parar. Ese decodificador de cable puede consumir veinte veces más aunque esté apagado.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "30 DÓLARES AL AÑO",
+      "texto": "En tu casa esas cajas y consolas viejas trabajan todo el día. Un solo decodificador en espera puede costarte treinta dólares cada año.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "DÓNDE SE VA EL DINERO",
+      "texto": "Entonces dónde se va de verdad el dinero de tu recibo eléctrico. El mayor golpe viene del calor y del frío dentro del hogar.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "CERCA DEL 40 %",
+      "texto": "El aire acondicionado con la calefacción y el agua caliente dominan tu consumo eléctrico. Esos tres pueden llevarse cerca del cuarenta por ciento de la luz.",
+      "pausas": [
+        {
+          "tras": 26,
+          "tipo": "larga"
+        }
+      ],
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.28,
+      "sfx": []
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "DAÑAS EL CONTACTO",
+      "texto": "Jalar cables todos los días además puede aflojar el enchufe de la pared. Un contacto flojo se calienta con la corriente y puede causar un incendio.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.28,
+      "sfx": []
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "CUÁNDO SÍ DESCONECTAR",
+      "texto": "Pero eso no significa que debas dejar todo conectado si sales lejos. Desconectar antes de una tormenta o un viaje largo protege tus equipos de picos.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.28,
+      "sfx": []
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "USA UNA REGLETA",
+      "texto": "Una regleta con interruptor corta ese consumo en espera al instante. Conectas ahí el decodificador y la consola para apagar sin jalar.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "EL AHORRO DE VERDAD",
+      "texto": "Para bajar el recibo de verdad revisa el refrigerador y el aire. Tan solo el refrigerador gasta más luz que cien cargadores vacíos.",
+      "pausas": [
+        {
+          "tras": 12,
+          "tipo": "pausa"
+        },
+        {
+          "tras": 23,
+          "tipo": "larga"
+        }
+      ],
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "MÁNDASELO A TU FAMILIA",
+      "texto": "Deja de pelear cada noche por un cargador que cuesta pocos centavos. Mándaselo a quien en tu familia desenchufa todo esperando bajar la luz.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+node proyectos/directo_ensayo_t15/motor/montar.mjs && npm run -s fotos -- --proyecto=directo_ensayo_t15 --pagina=motor/web --fotos="$1" --carpeta=$2 --esperar-cola ${@:3} 2>&1 | grep -v 'colab\]\|catalogo-est' | cut -c1-600

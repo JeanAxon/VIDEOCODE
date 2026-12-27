@@ -9,11 +9,13 @@ Sigue a `PLAN_MEJORAS.md` (tareas 1 a 6, herramientas). Sale de mirar `directo_r
 | 7 | Guardar las tareas 2 a 6 (commit) | `directo_ropa` terminado | hecha (`66ea213`) |
 | 8 | Contacto y cruces: que la revisión los mida | 7 | hecha |
 | 9 | Líquidos, espuma, polvo y vapor | 7 | hecha |
-| 10 | Mirada, gestos y ropa de los personajes | 7 | pendiente |
-| 11 | Control de historia, antes y después de dibujar | 8, 10 | pendiente |
-| 12 | Rehacer `directo_ropa` y comparar | 8, 9, 10, 11, 13 | pendiente |
-| 13 | Tela que se vea y se mueva como tela (va antes de la 12) | 9, 10 | pendiente |
+| 10 | Mirada, gestos y ropa de los personajes | 7 | hecha |
+| 11 | Control de historia, antes y después de dibujar | 8, 10 | hecha |
+| 12 | Rehacer `directo_ropa` y comparar (va la última) | 8, 9, 10, 11, 13, 15, 16 | pendiente |
+| 13 | Tela que se vea y se mueva como tela (va antes de la 12) | 9, 10 | hecha |
 | 14 | Banco de prueba y lecciones para piezas nuevas | 9 | hecha |
+| 15 | Materiales: metal, tierra, cemento, roca (va antes de la 16) | 13, 14 | pendiente |
+| 16 | Física: caer, rebotar, rodar, empujar, flotar (va antes de la 12) | 8, 9, 15 | pendiente |
 
 ## Reglas comunes
 
@@ -112,7 +114,11 @@ Sigue a `PLAN_MEJORAS.md` (tareas 1 a 6, herramientas). Sale de mirar `directo_r
 
 **Hecho cuando:** el dueño aprueba, en movimiento, un video corto de caras, otro de gestos y acciones y otro de ropa.
 
-**Entregado:** —
+**Entregado (2026-12-27, sin commit; cortos aprobados por el dueño):**
+- **Personas** (`piezas_directo/persona.js`, `persona_cocina.js`): blanco del ojo claro, párpado que acompaña a la mirada, chispa en el iris y reflejo que no se dobla; pierna desnuda de una pieza. El inventario las propone primero y no las mezcla con las cuatro de la librería.
+- **Gestos** (`base/web/gestos.js`): los 12 con `gesto:`, más `pisa`, `levanta`, `carga` y `empuja`. `revisar` avisa a la tercera repetición, también de las dos manos abiertas.
+- **Ropa** (`ropa_epoca.js`): `crearRomano`, `crearCampesino` y `crearConMandil`, solo adultos; `falda_viva.js` apoya la tela en las piernas.
+- Visto y no tocado: con las rodillas muy dobladas, el pantalón muerde el borde de la camisa; las puntadas del cuello de `hija` y `nuera` salen rotas. Toca a la 13.
 
 ---
 
@@ -134,7 +140,12 @@ Sigue a `PLAN_MEJORAS.md` (tareas 1 a 6, herramientas). Sale de mirar `directo_r
 
 **Hecho cuando:** sobre una copia de `directo_ropa` en su versión con fallos, entre el control, `revisar` y el revisor salen los cuatro de «Para qué»; se anota cuál encontró cada uno.
 
-**Entregado:** —
+**Entregado (2026-12-27, sin commit):**
+- `historia.json` y `--paso=historia` (`base/web/historia.js`, `scripts/directo_historia.mjs`); `revisar` mira si lo prometido se ve, cabezas cortadas y texto en la cara; hojas grandes `h_*` y `cortes_*`, y encargo en `base/revisor.md`. En planos 2D no mira lo prometido.
+- No quedaba la versión con fallos: se pusieron a mano en una copia. **Mancha que cambia de túnica:** control y revisor. **Calzones:** `revisar` y revisor. **Cabezas cortadas** (3 de 3): `revisar` y revisor. **Motor suelto:** solo el revisor. Revisor: 17 imágenes, 116.000 tokens.
+- Planos redibujados: la tarjeta no dibuja siempre igual el mismo instante y se tomaba por un cambio. `dibujar.mjs` compara ahora hasta 8 veces y también por zonas. Probado: 0 de 36 rehechos con un cambio inofensivo; con un azulejo algo más oscuro, justo los 6 suyos (el control de antes no lo veía).
+- `medir` busca el chat que lanzó las órdenes del video y guarda `medicion.json`; el de `directo_ropa` no está guardado.
+- Para la 12, en la versión corregida: «AMONÍACO» tapa la boca (18 a 21 s), cabeza cortada (19 y 45 s), encuadres repetidos (50, 52 y 55 s), cambio de ropa sin causa (43 s) y salto de Roma al patio (23 s).
 
 ---
 
@@ -143,6 +154,7 @@ Sigue a `PLAN_MEJORAS.md` (tareas 1 a 6, herramientas). Sale de mirar `directo_r
 **Para qué:** ver si las mejoras se notan, con el mismo guion y la misma voz.
 
 **Qué hacer**
+0. Luz y lugares nuevos (2026-12-27, fuera de tarea): `base/web/luz.js` (se apaga con `acabado: false` en `VIDEO`) y `piezas_directo/escenarios.js`, con río, Roma, patio y lavado de las mismas medidas que los de `lavaderos.js`: basta cambiar el import. Probado en `directo_ensayo_luz`; sin probar junto con la tela de la 13.
 0. Partir de la quinta versión, que el dueño ya vio. Comprobar qué fallos citados en este plan siguen ahí antes de tocar nada.
 1. Respaldo con `node scripts/snapshots.mjs crear --proyecto=directo_ropa --etiqueta=antes_calidad` y copia del MP4 actual como `salida/directo_ropa/antes.mp4`.
 2. Poner al día en el proyecto las partes de `base/` que cambiaron, sin perder sus escenas ni la voz.
@@ -169,7 +181,11 @@ Sigue a `PLAN_MEJORAS.md` (tareas 1 a 6, herramientas). Sale de mirar `directo_r
 
 **Hecho cuando:** el dueño aprueba, en movimiento, un video corto con un personaje vestido que camina y se sienta, y con tela suelta.
 
-**Entregado:** —
+**Entregado (2026-12-27, sin commit; corto aprobado por el dueño):**
+- `piezas_directo/utileria/`: `tejidos.js` (algodón, lana, lino, seda; hilo, grosor y dobladillo), `caida.js` (peso) y `telas.js` (túnica, calzones, trapo, cortina, sábana, manta, bulto, montón). Aplicado a `persona`, `persona_cocina`, `ropa`, `ropa_epoca`, `falda_viva` y `efectos`; en `base/web`, `pellizca`, `pende` y `conPasado` (repasa el plano desde su inicio). Resuelto lo que dejó la 10: camisa en cuclillas y cuellos de `hija` y `nuera`.
+- Medido: dibujo +13 % (71,4 → 80,8 ms); mismo segundo en otro orden, igual (en Colab, a lo sumo 1/255 en un instante); 0 puntos del cuerpo fuera de la falda al andar y sentarse; 44 combinaciones de persona y ropa sin fallos.
+- Muestras: `salida/directo_ensayo_t13c/directo_ensayo_t13c.mp4` y, en `salida/directo_ensayo_t13/`, `comparacion_1.jpg`, `comparacion_2.jpg` y `telas.jpg`.
+- Catálogo al día (8 piezas nuevas; `crearFaldaViva` no entra: solo existe puesta en un personaje). Ensayos borrados; sus pruebas, en la carpeta de notas, `pruebas_t13/`. Sin probar junto con `luz.js` ni `escenarios.js`.
 
 ---
 
@@ -182,3 +198,50 @@ Sigue a `PLAN_MEJORAS.md` (tareas 1 a 6, herramientas). Sale de mirar `directo_r
 - `--paso=lecciones` imprime solo las reglas (las diez de `vc-piezas3d` y lo que corrige el dueño); `--paso=leccion` anota sus palabras, la regla y la foto. Máximo 20.
 - Un aviso puede ser a propósito: las fichas de `crearTablero100` no tocan el tablero y el vapor blanco no se ve sobre blanco.
 - Falta ver en un video real si ahorra correcciones.
+
+---
+
+## Tarea 15 · Materiales que se reconozcan
+
+**Para qué:** el dueño quiere que el metal, la tierra, el cemento y las rocas parezcan lo que son (pedido el 2026-12-27).
+
+**Ya existe; míralo antes de crear nada:** `rugoso`, `baldosas` y `hierba` (`piezas_directo/escenarios.js`); `metal`, `madera` y `mate` (`malla.js`, el metal es un solo color liso); `acero`, `oro` y `barniz` (`mostrador.js`); `tejidos.js` como modelo de material con nombre; `crearTinaPiedra` (`directo_ropa`) y las piezas de concreto y óxido del catálogo (`--paso=piezas --buscar=concreto`).
+
+**Qué hacer**
+1. Hoja comparativa a tamaño completo de lo que existe, y elegir lo aprovechable.
+2. Un módulo en `proyectos/piezas_directo/utileria/` con materiales por nombre: metal pulido, metal oxidado, tierra seca, barro, cemento, roca, ladrillo y arena. Color, desgaste y tamaño del grano como opciones.
+3. La roca, el barro y la tierra también cambian la **forma** (bordes, grietas, terrones), no solo el color. El metal necesita algo que reflejar: probarlo con las luces del modo.
+4. El grano va en metros: el mismo cemento se ve igual en un bloque y en una pared. De cerca se ve el detalle; de lejos no vibra.
+5. Cada material lleva sus datos físicos para la tarea 16: densidad, rebote, fricción y qué hace al chocar (rebota, se queda, se aplasta o se rompe). Incluir también madera, vidrio, goma, corcho y tela, aunque su aspecto ya exista. Densidades tomadas de una fuente abierta y citada en el código.
+6. El mismo segundo da siempre la misma imagen. Como mucho un 25 % más de tiempo de dibujo.
+
+**Hecho cuando:** un agente nuevo reconoce cada material sin leer su nombre, el dueño los aprueba a tamaño completo, están en el catálogo y la skill los nombra en 2 líneas o menos.
+
+**Entregado:** —
+
+---
+
+## Tarea 16 · Física de los objetos
+
+**Para qué:** el dueño quiere que las cosas obedezcan a la física: gravedad, resortes, agua y gases, densidad, leyes de Newton, inercia, fricción y que ningún objeto atraviese a otro (pedido el 2026-12-27).
+
+**Ya existe; míralo antes de crear nada:** `caida.js` (telas, simuladas a pasos fijos) y `efectos.js` (chorro, salpicadura, vapor), los dos con 9,8; `contacto.js` y `solido()` (avisan de cruces, no los evitan); `pisa`, `levanta`, `carga` y `empuja` (`gestos.js`); `libreria/estudio3d/fisicaEstudio3d.js` (choque con fricción y objeto rompible), solo como referencia: la librería no se toca.
+
+**Reglas de la física**
+- Gravedad: 9,8 m/s **cada segundo**, en metros reales. Lo ligero y ancho (pluma, hoja, papel) cae más lento por el aire.
+- Ningún sólido atraviesa a otro, pero no todo rebota: lo decide el material (pelota rebota, roca se queda, barro se aplasta, vidrio se rompe). En un líquido sí se entra: flota o se hunde según su densidad.
+- Lo pesado tarda más en arrancar y en frenar. Quien empuja también recibe el empuje.
+- La cámara lenta y la exageración cómica se permiten si se piden a propósito.
+
+**Qué hacer**
+1. Un módulo en `proyectos/piezas_directo/utileria/` con llamadas cortas: caer y rebotar, lanzar, rodar, deslizarse hasta parar, empujar o chocar dos objetos, resorte, péndulo, flotar o hundirse, y gas que sube o llena un espacio. Usa los datos de la tarea 15.
+2. El mismo segundo da siempre la misma imagen, **aunque los planos se dibujen sueltos o en otro orden**: fórmula directa por tiempo, o simulación a pasos fijos calculada antes de dibujar, como en `caida.js`. Nada que dependa del fotograma anterior.
+3. Poder pedir el momento del golpe («que caiga en la palabra X») y devolver el segundo y la fuerza de cada choque, para poner el sonido.
+4. Que `revisar` avise de lo que cae a otra velocidad, de lo que queda en el aire sin apoyo y de los cruces entre objetos movidos por la física, sin tener que declararlos.
+5. Medir el tiempo de dibujo: como mucho un 25 % más.
+
+**Pruebas:** la caída desde 1 m tarda 0,45 s; el mismo segundo sale idéntico al dibujar los planos al revés; y un ensayo con cinco fallos puestos a propósito y cinco planos correctos: avisa de los cinco y calla en los otros.
+
+**Hecho cuando:** pasa todo lo anterior, el dueño aprueba en movimiento un video corto con todos los casos y la skill lo enseña en 4 líneas o menos, resumiendo otra cosa. Sin skill nueva: con `skill-creator` se comprueba al final que un agente nuevo aplica bien esas líneas.
+
+**Entregado:** —

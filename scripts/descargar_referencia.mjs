@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Descarga un video o audio de referencia (YouTube, Facebook, TikTok, Instagram, etc.)
- * usando yt-dlp directamente a Referencias/<nombre>/ con metadatos limpios
+ * usando yt-dlp directamente a referencias/<nombre>/ con metadatos limpios
  * y actualiza el índice de referencias sin gastar tokens de agentes.
  *
  * Uso:
@@ -72,7 +72,7 @@ if (!bin) {
 }
 
 const nombreLimpio = sanitizarNombre(args.nombre || `ref_${Date.now()}`);
-const dirDestino = path.join(RAIZ, "Referencias", nombreLimpio);
+const dirDestino = path.join(RAIZ, "referencias", nombreLimpio);
 fs.mkdirSync(dirDestino, { recursive: true });
 
 const plantilla = path.join(dirDestino, "video.%(ext)s");
@@ -96,7 +96,7 @@ if (args.soloAudio) {
 }
 flags.push(args.url);
 
-console.log(`[descargar:referencia] Ejecutando yt-dlp (${bin}) -> Referencias/${nombreLimpio}/`);
+console.log(`[descargar:referencia] Ejecutando yt-dlp (${bin}) -> referencias/${nombreLimpio}/`);
 const dl = spawnSync(bin, flags, { stdio: "inherit" });
 if (dl.status !== 0) {
   console.error(`[descargar:referencia] yt-dlp terminó con código ${dl.status}.`);
@@ -109,7 +109,7 @@ if (!args.soloAudio && args.extraerAudioWav && fs.existsSync(mp4)) {
   const wav = path.join(dirDestino, "audio.wav");
   const ff = spawnSync("ffmpeg", ["-y", "-i", mp4, "-vn", "-acodec", "pcm_s16le", "-ar", "48000", wav], { stdio: "pipe" });
   if (ff.status === 0) {
-    console.log(`[descargar:referencia] Audio extraído: Referencias/${nombreLimpio}/audio.wav`);
+    console.log(`[descargar:referencia] Audio extraído: referencias/${nombreLimpio}/audio.wav`);
   }
 }
 

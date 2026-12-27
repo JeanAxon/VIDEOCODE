@@ -3,6 +3,7 @@
 > **Estado vivo automático (0 tokens).** Punto único de entrada para retomar el proyecto con cualquier modelo. No edites este archivo a mano (`npm run pizarron -- --proyecto=panza_25`).
 
 - **Título:** Por qué te crece panza a partir de los 25 (y cómo bajarla)
+- **De prueba:** fuera del plan del canal y no se publica. Si al dueño le gusta: `npm run prueba -- --proyecto=panza_25 --oficial --confirmado-en-chat`
 - **Modo:** pesado
 - **Quién hace y quién revisa:** guion: lo hace un agente, lo revisa un control automático · imagenes: lo hace un agente, lo revisa un control automático · voz: lo hace un agente, lo revisa un control automático
 - **Estado:** **MP4 LISTO · Falta publicación** · 9 beats (91.6 s) · **Estilo:** Personajes 2D · **Skill visual:** `vc-laboratorio2d`

@@ -1,9 +1,9 @@
 ---
 name: vc-auto
-description: Modo automático completo de VIDEOCODE. El dueño escribe el tema y recibe el video terminado, sin preguntas ni aprobaciones en medio, con un solo agente. Admite varios temas a la vez. Solo Laboratorio 2D por ahora. Úsala cuando el dueño pida un video «automático», «full power», «hazlo todo» o varios videos de una vez, o cuando el pizarrón diga «Modo: automático».
+description: Modo Flash en 2D de VIDEOCODE. El dueño escribe el tema y recibe el video terminado, sin preguntas ni aprobaciones en medio, con un solo agente. Admite varios temas a la vez. Solo Laboratorio 2D por ahora. Úsala cuando el dueño pida un video «Flash» en 2D, cuando el modo Automático elija Flash 2D, o cuando el pizarrón diga «Modo: Flash 2D».
 ---
 
-# Modo automático
+# Flash 2D (`npm run auto`)
 
 Un solo agente escribe un archivo y una orden hace lo demás: revisa, pone la voz, dibuja, renderiza, mezcla y escribe la publicación. **No lances agentes, no preguntes quién hace cada paso, ni el modo, ni el estilo, y no pidas aprobaciones:** al pedir este modo, el dueño ya contestó.
 
@@ -16,6 +16,7 @@ npm run auto -- --tema="<lo que escribió el dueño, entero y con sus palabras>"
 - Varios videos: un `--tema="..."` por cada uno, en la misma orden. Las reglas salen una sola vez.
 - Con datos ya comprobados: `--datos=<archivo>`. Con nombre propio (un solo video): `--proyecto=<id>`.
 - Receta del gancho: la orden te pide cuáles encajan (`--encaja="..."`, uno por tema) y escoge. Si el dueño nombró una, `--receta=<esa> --confirmado-en-chat`. Dile cuál salió al entregar.
+- De prueba: `--prueba` y sin `--encaja`. No gasta sitio del plan ni prepara la publicación; a oficial, solo si el dueño lo dice (`AGENTS.md`, «De prueba»), y entonces repite `npm run auto -- --proyecto=<id>` para los textos y las copias.
 - Enciende Colab mientras escribes y te dice qué archivo leer. Léelo entero: es lo único que necesitas. **No abras otras guías ni scripts, ni más skill que `vc-musica`.**
 
 ## 2. Escribir
@@ -31,7 +32,7 @@ npm run auto -- --tema="<lo que escribió el dueño, entero y con sus palabras>"
 npm run auto -- --proyecto=<id>
 ```
 
-Con varios: `--proyecto=<id>,<id>`. Lánzala **en segundo plano** y no consultes su avance. Solo hay una máquina de Colab: los videos salen de uno en uno, y si otro chat la usa, la orden espera su turno. En ese caso añade `--mantener-colab`.
+Con varios: `--proyecto=<id>,<id>`. Lánzala **en segundo plano** y no consultes su avance. Solo hay una máquina de Colab: los videos salen de uno en uno, y si otro chat la usa, la orden pasa sola a la gráfica dedicada (o espera turno si tampoco está libre). En ese caso añade `--mantener-colab`.
 
 Colores que no se leen, botones pulsados, encuadres perdidos y tramos quietos los corrige el programa solo. Lo que te pide es lo que necesita criterio.
 
@@ -49,5 +50,5 @@ Si el dueño pide un cambio, escribe solo esas partes en `respuesta.json` y repi
 
 - Los controles automáticos son los mismos de los demás modos. Un video que no los pasa no se da por terminado.
 - El guion queda anotado como «delegado»: nadie lo leyó antes. Dilo si el tema es legal, de salud o de dinero.
-- Si la historia necesita personas que actúen, lugares o 3D, este modo no sirve: ofrece `vc-rapido`.
+- Si la historia necesita personas que actúen, lugares o 3D, no sirve: ofrece Flash 3D (`vc-directo`).
 - Si se abandona a medias, `npm run colab:apagar`.

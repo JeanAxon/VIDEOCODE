@@ -1,19 +1,12 @@
 // Materiales y prendas: tela de camisa, puños, cuello, tapeta, pantalón, zapatos y lazo. Nada de aquí mueve huesos ni manos.
 import * as THREE from 'three';
+import { tejer } from './tejidos.js';
 import { V3, mez, lim, suave, gauss, mate, malla, tubo, crearTubo, grano, lienzo } from './malla.js';
 
 const azar = (i) => { const s = Math.sin(i * 91.7 + 47.3) * 24634.6345; return s - Math.floor(s); };
-let trama = null;
-/** Tejido liso: hilos que pasan por encima y por debajo. Con mipmaps, de lejos queda un tono parejo (no hace muaré). */
-function tramaTela() {
-  if (trama) return trama; const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); const im = g.createImageData(256, 256);
-  for (let y = 0; y < 256; y += 1) for (let x = 0; x < 256; x += 1) { const i = x >> 3; const j = y >> 3; const u = ((x & 7) + 0.5) / 8; const v = ((y & 7) + 0.5) / 8; const urd = (i + j) % 2 === 0; const lomo = Math.sin(Math.PI * (urd ? u : v)) ** 0.6; const punta = Math.sin(Math.PI * (urd ? v : u)) ** 0.35; const hilo = urd ? azar(i) : azar(j + 77); const n = 196 + 46 * lomo * punta + 9 * (hilo - 0.5); const k = (x + y * 256) * 4; im.data[k] = im.data[k + 1] = im.data[k + 2] = n; im.data[k + 3] = 255; }
-  g.putImageData(im, 0, 0); trama = c; return c;
-}
-const repetir = (srgb, rx, ry) => { const t = new THREE.CanvasTexture(tramaTela()); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = 8; if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t; };
 const algodon = (color, k, blanco = 0.035) => new THREE.Color(color).lerp(new THREE.Color('#ffffff'), blanco).multiplyScalar(k);
-/** Algodón mate: sin barniz ni borde claro, que era lo que lo hacía parecer plástico. rx, ry: repeticiones de la trama. */
-export const tela = (color, { rx = 8, ry = 5, claro = 1.30, blanco = 0.035, ...o } = {}) => mate(algodon(color, claro, blanco), { roughness: 1, specularIntensity: 0.18, map: repetir(true, rx * 2, ry * 2), bumpMap: repetir(false, rx * 2, ry * 2), bumpScale: 0.6, ...o });
+/** Tela de prenda puesta. tipo: algodon, lana, lino o seda. rx y ry ya no hacen falta: el hilo se mide en metros. */
+export const tela = (color, { rx, ry, claro = 1.30, blanco = 0.035, tipo = 'algodon', ...o } = {}) => tejer(tipo, algodon(color, claro * 0.84, blanco), o);
 
 /** Desplaza una superficie de torno hacia fuera con fn(y, ángulo) y suaviza la costura. Ángulo 0 = frente. */
 export function arrugar(geo, fn, columnas) {
@@ -49,8 +42,8 @@ export const boton = (r, color = '#7a4d1c') => { const g = new THREE.Group(); co
 /** Puño de camisa: solapa que monta sobre sí misma, dos pespuntes y un botón. */
 export function puñoCamisa(color, R) {
   const g = new THREE.Group(); const largo = 0.072; const monta = 0.0048; const radio = (k, a) => R * 1.44 + monta * (a / (Math.PI * 2)) - 0.0016 * Math.sin(k * Math.PI) + 0.0012 * Math.sin(a * 3 + 1);
-  const mapa = lienzo(1024, 256, (c, W, H) => { c.fillStyle = '#ffffff'; c.fillRect(0, 0, W, H); c.globalAlpha = 0.55; const p = c.createPattern(tramaTela(), 'repeat'); p.setTransform(new DOMMatrix().scale(0.75)); c.fillStyle = p; c.fillRect(0, 0, W, H); c.globalAlpha = 1; c.strokeStyle = 'rgba(0,30,24,.42)'; c.lineWidth = 2.6; c.setLineDash([9, 6]); for (const y of [0.13, 0.72]) { c.beginPath(); c.moveTo(0, H * (1 - y)); c.lineTo(W, H * (1 - y)); c.stroke(); } c.beginPath(); c.moveTo(W - 22, 0); c.lineTo(W - 22, H); c.stroke(); });
-  g.add(malla(banda({ largo, radio, grueso: 0.0045, n: 97 }), mate(algodon(color, 1.10), { vertexColors: true, roughness: 1, specularIntensity: 0.18, map: mapa, side: THREE.DoubleSide })));
+  const mapa = lienzo(1024, 256, (c, W, H) => { c.fillStyle = '#ffffff'; c.fillRect(0, 0, W, H); c.strokeStyle = 'rgba(0,30,24,.42)'; c.lineWidth = 2.6; c.setLineDash([9, 6]); for (const y of [0.13, 0.72]) { c.beginPath(); c.moveTo(0, H * (1 - y)); c.lineTo(W, H * (1 - y)); c.stroke(); } c.beginPath(); c.moveTo(W - 22, 0); c.lineTo(W - 22, H); c.stroke(); });
+  g.add(malla(banda({ largo, radio, grueso: 0.0045, n: 97 }), tejer('algodon', algodon(color, 1.10), { vertexColors: true, map: mapa, side: THREE.DoubleSide })));
   const b = boton(0.0088, '#efe3cb'); const a = -0.30; const r = radio(0.5, Math.PI * 2 + a) + 0.0015; b.position.set(Math.sin(a) * r, -largo * 0.52, Math.cos(a) * r); b.rotation.y = a; g.add(b); return g;
 }
 /** Puño tejido: canalé con borde blando, algo más ceñido que la manga. */
@@ -61,21 +54,21 @@ export const cuelloTejido = (color, r, alto = 0.062) => { const n = 46; const g 
 export function bajo(tejida, color, rDe, alto) {
   const g = new THREE.Group(); if (tejida) { const n = 62; g.add(malla(canale(banda({ largo: 0.105, grueso: 0.012, n: n * 6, ry: 0.008, radio: (k, a) => mez(rDe(0.05) * 1.006, rDe(0.05) * 0.965, k) + 0.0022 * Math.cos(a * n) }), n), lana(color, n))); g.position.y = -0.052; g.rotation.x = Math.PI; return g; }
   const mapa = lienzo(1024, 128, (c, W, H) => { c.fillStyle = '#ffffff'; c.fillRect(0, 0, W, H); c.strokeStyle = 'rgba(0,30,24,.34)'; c.lineWidth = 3; c.setLineDash([7, 5]); c.beginPath(); c.moveTo(0, H * 0.33); c.lineTo(W, H * 0.33); c.stroke(); }); const ondas = arrugasTorso(alto);
-  g.add(malla(banda({ largo: 0.13, grueso: 0.006, n: 128, ry: 0.003, radio: (k, a) => rDe(0.06) * mez(0.992, 1.025, k) + 0.005 * k * Math.sin(a * 7 + 1) + ondas(0.06, Math.PI - a) * (1 - k) }), mate(algodon(color, 0.92), { vertexColors: true, roughness: 1, specularIntensity: 0.18, map: mapa, side: THREE.DoubleSide }))); g.position.y = -0.068; g.rotation.x = Math.PI; return g;
+  g.add(malla(banda({ largo: 0.13, grueso: 0.006, n: 128, ry: 0.003, radio: (k, a) => rDe(0.06) * mez(0.992, 1.025, k) + 0.005 * k * Math.sin(a * 7 + 1) + ondas(0.06, Math.PI - a) * (1 - k) }), tejer('algodon', algodon(color, 0.92), { vertexColors: true, map: mapa, side: THREE.DoubleSide }))); g.position.y = -0.068; g.rotation.x = Math.PI; return g;
 }
 
 /** Cuello de camisa: hoja plana doblada que descansa sobre los hombros y termina en dos puntas. */
 export function cuelloCamisa(F, mat, color) {
   const T = F.torso; const alturaEn = (r) => { for (let i = T.length - 1; i > 0; i -= 1) { const [r1, y1] = T[i]; const [r0, y0] = T[i - 1]; if (r <= r0 && r >= r1) return mez(y1, y0, (r - r1) / (r0 - r1)); } return r < T.at(-1)[0] ? T.at(-1)[1] : F.cuello - 0.2; };
-  const rn = F.rCuello * 1.16; const e = F.cuello / 0.86; const N = 110; const M = 18; const a0 = 0.13; const g = new THREE.Group(); const borde = [[], []];
+  let pecho = 0; for (let y = F.cuello - 0.112; !pecho; y = -9) for (let r = 0.4; r > 0.05; r -= 0.002) if (alturaEn(r) >= y && r <= Math.max(...T.map(([x]) => x))) { pecho = r; break; } /* la punta no baja más de una mano: en hombros estrechos acababa en la barriga */ const rn = F.rCuello * 1.16; const e = F.cuello / 0.86; const N = 110; const M = 18; const a0 = 0.13; const g = new THREE.Group(); const borde = [[], []];
   const P = (q, v, d) => { // q: 0 = frente izquierdo … 1 = frente derecho, dando la vuelta por la nuca
-    const lejos = Math.min(q, 1 - q) * 2; const s = q < 0.5 ? 1 : -1; const punta = suave(1 - lejos / 0.36); const angA = mez(a0, Math.PI, lejos); const ang = s * mez(angA, angA + 0.24 * punta, v); const rho = mez(rn, (0.172 + 0.092 * punta) * e, v); const base = alturaEn(rho); const alto = mez(F.cuello + 0.036 * e + 0.008 * lejos, base + 0.010, suave(v ** 0.75)); const vuelta = Math.sin(Math.PI * lim(v / 0.42)); const onda = suave((v - 0.35) / 0.5) * (0.0045 * Math.sin(lejos * 15 + (q < 0.5 ? 0 : 1.1)) + 0.0050 * punta * v); /* la tela da la vuelta blanda arriba y abajo no queda tiesa */ const y = Math.max(alto, base + 0.007) + 0.010 * e * vuelta + onda; return [Math.sin(ang) * (rho + 0.006 * e * vuelta + d), y + d * 0.7, Math.cos(ang) * (rho * mez(1, F.hondo, v) + 0.006 * e * vuelta + d)];
+    const lejos = Math.min(q, 1 - q) * 2; const s = q < 0.5 ? 1 : -1; const punta = suave(1 - lejos / 0.36); const angA = mez(a0, Math.PI, lejos); const ang = s * mez(angA, angA + 0.24 * punta, v); const rho = mez(rn, Math.min(pecho, (0.172 + 0.092 * punta) * e), v); const base = alturaEn(rho); const alto = mez(F.cuello + 0.036 * e + 0.008 * lejos, base + 0.010, suave(v ** 0.75)); const vuelta = Math.sin(Math.PI * lim(v / 0.42)); const onda = suave((v - 0.35) / 0.5) * (0.0045 * Math.sin(lejos * 15 + (q < 0.5 ? 0 : 1.1)) + 0.0050 * punta * v); /* la tela da la vuelta blanda arriba y abajo no queda tiesa */ const y = Math.max(alto, base + 0.007) + 0.010 * e * vuelta + onda; return [Math.sin(ang) * (rho + 0.006 * e * vuelta + d), y + d * 0.7, Math.cos(ang) * (rho * mez(1, F.hondo, v) + 0.006 * e * vuelta + d)];
   };
   // misma trama de la camisa, con pespunte a medio dedo del borde y la sombra de la vuelta
-  const mapa = lienzo(2048, 256, (c, w, h) => { c.fillStyle = '#ffffff'; c.fillRect(0, 0, w, h); c.globalAlpha = 0.6; const p = c.createPattern(tramaTela(), 'repeat'); p.setTransform(new DOMMatrix().scale(0.7)); c.fillStyle = p; c.fillRect(0, 0, w, h); c.globalAlpha = 1; const f = c.createLinearGradient(0, h, 0, 0); f.addColorStop(0, 'rgba(0,40,32,.26)'); f.addColorStop(0.22, 'rgba(0,40,32,0)'); f.addColorStop(1, 'rgba(0,40,32,0)'); c.fillStyle = f; c.fillRect(0, 0, w, h); c.strokeStyle = 'rgba(0,30,24,.50)'; c.lineWidth = 3; c.setLineDash([12, 8]); c.strokeRect(20, 34, w - 40, h * 2); });
-  const pos = []; const uv = []; const ind = []; const W = M + 1; for (const cara of [0, 1]) for (let i = 0; i <= N; i += 1) for (let j = 0; j <= M; j += 1) { const q = P(i / N, j / M, cara ? 0.0034 : 0); pos.push(...q); uv.push(i / N, j / M); if (cara && j === M) borde[0].push(V3(...P(i / N, 1, 0.0017))); }
+  const mapa = lienzo(2048, 256, (c, w, h) => { c.fillStyle = '#ffffff'; c.fillRect(0, 0, w, h); const f = c.createLinearGradient(0, h, 0, 0); f.addColorStop(0, 'rgba(0,40,32,.26)'); f.addColorStop(0.22, 'rgba(0,40,32,0)'); f.addColorStop(1, 'rgba(0,40,32,0)'); c.fillStyle = f; c.fillRect(0, 0, w, h); c.strokeStyle = 'rgba(0,30,24,.50)'; c.lineWidth = 3; c.setLineDash([12, 8]); c.strokeRect(20, 34, w - 40, h * 2); });
+  const largo = [0]; for (let i = 1; i <= N; i += 1) largo.push(largo[i - 1] + V3(...P(i / N, 1, 0)).distanceTo(V3(...P((i - 1) / N, 1, 0)))); /* puntadas del mismo largo en todo el borde */ const pos = []; const uv = []; const ind = []; const W = M + 1; for (const cara of [0, 1]) for (let i = 0; i <= N; i += 1) for (let j = 0; j <= M; j += 1) { const q = P(i / N, j / M, cara ? 0.0034 : 0); pos.push(...q); uv.push(largo[i] / largo[N], j / M); if (cara && j === M) borde[0].push(V3(...P(i / N, 1, 0.0017))); }
   const D = (N + 1) * W; for (let i = 0; i < N; i += 1) for (let j = 0; j < M; j += 1) { const a = i * W + j; const b = a + W; ind.push(D + a, D + a + 1, D + b, D + b, D + a + 1, D + b + 1, a, b, a + 1, b, b + 1, a + 1); }
-  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(ind); geo.computeVertexNormals(); g.add(malla(geo, mate(algodon(color, 1.22), { roughness: 1, specularIntensity: 0.18, map: mapa, bumpMap: mapa, bumpScale: 0.5, side: THREE.DoubleSide })));
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(ind); geo.computeVertexNormals(); g.add(malla(geo, tejer('algodon', algodon(color, 1.22), { map: mapa, side: THREE.DoubleSide })));
   // canto cosido: cierra el borde y las dos puntas
   const frente = (q) => Array.from({ length: 7 }, (_, j) => V3(...P(q, j / 6, 0.0017))); g.add(tubo([...frente(0), ...borde[0].filter((_, i) => i % 3 === 0 && i > 0 && i < N), ...frente(1).reverse()], [0.0022, 0.0022], mat, 260, 8)); return g;
 }
@@ -83,7 +76,7 @@ export function cuelloCamisa(F, mat, color) {
 export function tapeta(color, zEn, y0, y1, medio = 0.021) {
   const n = 40; const xs = [[-1.02, -0.004], [-1, 0.0050], [-0.5, 0.0060], [0.5, 0.0060], [1, 0.0050], [1.02, -0.004]]; const pos = []; const uv = []; const ind = []; for (let i = 0; i <= n; i += 1) { const y = mez(y0, y1, i / n); xs.forEach(([x, d]) => { pos.push(x * medio, y, zEn(x * medio, y) + d); uv.push(x * 0.49 + 0.5, i / n); }); } for (let i = 0; i < n; i += 1) for (let j = 0; j < 5; j += 1) { const a = i * 6 + j; const b = a + 6; ind.push(a, a + 1, b, b, a + 1, b + 1); }
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(ind); geo.computeVertexNormals();
-  return malla(geo, mate(algodon(color, 0.92), { roughness: 1, specularIntensity: 0.18, side: THREE.DoubleSide, map: lienzo(64, 1024, (c) => { c.fillStyle = '#ffffff'; c.fillRect(0, 0, 64, 1024); c.strokeStyle = 'rgba(0,30,24,.40)'; c.lineWidth = 3; c.setLineDash([11, 8]); for (const x of [10, 54]) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, 1024); c.stroke(); } }) }));
+  return malla(geo, tejer('algodon', algodon(color, 0.92), { side: THREE.DoubleSide, map: lienzo(64, 1024, (c) => { c.fillStyle = '#ffffff'; c.fillRect(0, 0, 64, 1024); c.strokeStyle = 'rgba(0,30,24,.40)'; c.lineWidth = 3; c.setLineDash([11, 8]); for (const x of [10, 54]) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, 1024); c.stroke(); } }) }));
 }
 
 /** Pliegues de una manga: se juntan en la cara interior del codo según cuánto se dobla. `dentro`: hacia dónde mira ese pliegue. */

@@ -4,10 +4,11 @@
 import * as THREE from 'three';
 import { crearGlobo } from './ojo.js';
 import { crearMano } from './mano.js';
-import { faldaQueCae } from './falda_viva.js';
+import { faldaQueCae, faldonDe } from './falda_viva.js';
 import { tela, arrugar, arrugasTorso, puñoCamisa, puñoTejido, cuelloTejido, bajo, cuelloCamisa, tapeta, boton, pliegueManga, caidaPantalon, crearZapato, crearLazo } from './ropa.js';
 import { melenaCorta } from './pelo.js';
-import { V3, aV3, mez, lim, suave, gauss, mate, paño, tejido, malla, bola, crearTubo, tubo, lienzo } from './malla.js';
+import { V3, aV3, mez, lim, suave, gauss, mate, tejido, malla, bola, crearTubo, tubo, lienzo } from './malla.js';
+import { paño, medirTelas, orillar } from './tejidos.js';
 
 const PIEL = '#df9670';
 const FICHAS = {
@@ -226,7 +227,7 @@ export function crearPersona(tipo, { ropa = tipo === 'nino' ? 'bata' : tipo === 
   }
 
   /* ---------------------------------------------------------------- cuerpo */
-  let mTorso; let mManga; let mPierna = piel; let mMuslo; let mPie; let largoManga = 0; let puños = null; let mPelvis = null; let faldaTela = null;
+  let mTorso; let mManga; let mPierna = piel; let mMuslo; let mPie; let largoManga = 0; let puños = null; let mPelvis = null; let faldaTela = null; let bajoDe = null; let tapetaDe = null;
   if (ropa === 'bata') {
     const tx = lienzo(256, 256, (g) => { g.fillStyle = '#9fd3da'; g.fillRect(0, 0, 256, 256); g.fillStyle = '#2f8496'; for (let i = 0; i < 4; i += 1) for (let j = 0; j < 4; j += 1) { g.beginPath(); g.arc(32 + i * 64 + (j % 2) * 32 - (j % 2 && i === 3 ? 256 : 0), 32 + j * 64, 7, 0, 7); g.fill(); } }); tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(5, 3);
     mTorso = paño('#ffffff', { map: tx }); mManga = paño('#9fd3da'); mMuslo = paño('#9fd3da'); mPie = paño('#e8542f');
@@ -234,20 +235,20 @@ export function crearPersona(tipo, { ropa = tipo === 'nino' ? 'bata' : tipo === 
     const tx = lienzo(64, 512, (g) => { g.fillStyle = '#f4efe2'; g.fillRect(0, 0, 64, 512); g.fillStyle = '#2f9aa6'; for (let i = 0; i < 7; i += 1) g.fillRect(0, 16 + i * 73, 64, 34); });
     mTorso = paño('#ffffff', { map: tx }); mManga = paño('#2f9aa6'); mMuslo = paño('#33456b'); mPie = paño('#e8542f'); mPelvis = mMuslo;
   } else if (ropa === 'vestido') { mTorso = tela(COLOR_ROPA[tipo] || '#b3173f', { rx: 15, ry: 9 }); mManga = tela(COLOR_ROPA[tipo] || '#b3173f', { rx: 3, ry: 5, side: THREE.DoubleSide }); mMuslo = piel; mPie = null;
-    const fa = malla(new THREE.LatheGeometry(new THREE.SplineCurve([[0.10, 0.12], [0.235, 0.10], [0.262, 0.0], [0.285, -0.22], [0.315, -0.52], [0.305, -0.53], [0.24, -0.4]].map(([x, y]) => new THREE.Vector2(x, y))).getPoints(50), 144), tela(COLOR_ROPA[tipo] || '#b3173f', { rx: 17, ry: 8, side: THREE.DoubleSide })); arrugar(fa.geometry, (y, a) => 0.017 * lim((0.02 - y) / 0.5) * (Math.sin(a * 9 + 0.8 * Math.sin(a * 2)) + 0.35 * Math.sin(a * 16 + 1)) + 0.003 * gauss(y + 0.02, 0.06) * Math.sin(a * 24), 144); fa.geometry.scale(1, 1, 0.8); raiz.add(fa); faldaTela = fa;
+    const fa = malla(new THREE.LatheGeometry(new THREE.SplineCurve([[0.10, 0.12], [0.235, 0.10], [0.262, 0.0], [0.285, -0.22], [0.315, -0.52], [0.305, -0.53], [0.24, -0.4]].map(([x, y]) => new THREE.Vector2(x, y))).getPoints(50), 144), tela(COLOR_ROPA[tipo] || '#b3173f', { rx: 17, ry: 8, side: THREE.DoubleSide, orilla: 'x' })); orillar(fa, (i, x, y) => [Math.max(0, y + 0.525)]); arrugar(fa.geometry, (y, a) => 0.017 * lim((0.02 - y) / 0.5) * (Math.sin(a * 9 + 0.8 * Math.sin(a * 2)) + 0.35 * Math.sin(a * 16 + 1)) + 0.003 * gauss(y + 0.02, 0.06) * Math.sin(a * 24), 144); fa.geometry.scale(1, 1, 0.8); raiz.add(fa); faldaTela = fa;
   } else if (ropa === 'camisa') { mTorso = tela(COLOR_ROPA[tipo] || '#ece2d2', { rx: 15, ry: 9 }); mManga = tela(COLOR_ROPA[tipo] || '#ece2d2', { rx: 7, ry: 5 }); mMuslo = tela('#2f3648', { rx: 11, ry: 6, blanco: 0.004 }); mPierna = mMuslo; mPie = '#6b3f26'; largoManga = 0.80; mPelvis = mMuslo; puños = mTorso;
   } else if (ropa === 'sueter') { mTorso = sudadera ? tela(COLOR_ROPA[tipo], { rx: 17, ry: 10 }) : tejido(COLOR_ROPA[tipo] || '#a83f5c', { rx: 13, ry: 7 }); mManga = sudadera ? tela(COLOR_ROPA[tipo], { rx: 8, ry: 6 }) : tejido(COLOR_ROPA[tipo] || '#a83f5c', { rx: 5.5, ry: 4, giro: true }); mMuslo = tela(sudadera ? '#3b3e45' : '#4d4853', { rx: 11, ry: 6, blanco: 0.004 }); mPierna = mMuslo; mPie = '#3a2c26'; largoManga = 0.9; mPelvis = mMuslo; puños = paño(COLOR_ROPA[tipo] || '#a83f5c', { rx: 3, ry: 12 });
   } else { mTorso = paño('#f1f3f2', { rx: 14, ry: 14 }); mManga = mTorso; mMuslo = paño('#3f9aa0'); mPierna = mMuslo; mPie = mate('#ffffff', { roughness: 0.4 }); largoManga = 0.93; mPelvis = mMuslo; puños = mTorso; }
-  const lat = malla(new THREE.LatheGeometry(new THREE.SplineCurve(F.torso.map(([x, y]) => new THREE.Vector2(x, y))).getPoints(60), 72), mTorso); lat.scale.z = F.hondo; torso.add(lat); if (ropa === 'camisa' || ropa === 'vestido') arrugar(lat.geometry, arrugasTorso(F.cuello, ropa === 'camisa' ? 1 : 0.6), 72);
+  const lat = malla(new THREE.LatheGeometry(new THREE.SplineCurve(F.torso.map(([x, y]) => new THREE.Vector2(x, y))).getPoints(72), 144), mTorso); lat.scale.z = F.hondo; torso.add(lat); if (ropa === 'camisa' || ropa === 'vestido') arrugar(lat.geometry, arrugasTorso(F.cuello, ropa === 'camisa' ? 1.5 : 0.9), 144);
   const pTorso = new THREE.SplineCurve(F.torso.map(([x, y]) => new THREE.Vector2(x, y))).getPoints(60).slice(6); const rTorso = (y) => { const i = Math.max(1, pTorso.findIndex((q) => q.y >= y)); const { x: x0, y: y0 } = pTorso[i - 1]; const { x: x1, y: y1 } = pTorso[i]; return mez(x0, x1, (y - y0) / (y1 - y0)); };
-  if (ropa === 'camisa' || ropa === 'sueter') { const b = bajo(ropa === 'sueter', COLOR_ROPA[tipo] || '#a83f5c', rTorso, F.cuello); b.scale.z = F.hondo; torso.add(b); }
+  if (ropa === 'camisa' || ropa === 'sueter') { const b = bajoDe = bajo(ropa === 'sueter', COLOR_ROPA[tipo] || (ropa === 'sueter' ? '#a83f5c' : '#ece2d2'), rTorso, F.cuello); b.scale.z = F.hondo; torso.add(b); }
   if (mPelvis) raiz.add(tubo([V3(-F.cadera, 0.004, 0), V3(0, 0.0, 0), V3(F.cadera, 0.004, 0)], [F.rMuslo[0], F.rMuslo[0] * 0.97, F.rMuslo[0]], mPelvis, 20, 26)); // une los dos muslos con su mismo grosor
   const mCuello = crearTubo(piel, { seg: 14 }); torso.add(mCuello);
   if (ropa === 'camisa' || ropa === 'medico') {
     const zT = (y) => rTorso(y) * F.hondo;
     // cuello abierto, tapeta y botones
     torso.add(cuelloCamisa(F, mTorso, COLOR_ROPA[tipo] || '#ece2d2'));
-    const ys = [0.08, 0.2, 0.32, 0.44, 0.56, 0.68].map((y) => y * Math.min(1, F.cuello / 0.86)); torso.add(tapeta(COLOR_ROPA[tipo] || '#ece2d2', (x, y) => { const r = y > 0.06 ? zT(y) / F.hondo : rTorso(0.06) * (1 + 0.040 * ((0.06 - y) / 0.13)); return F.hondo * Math.sqrt(Math.max(0, r * r - x * x)); }, -0.066, F.cuello - 0.03)); if (ropa === 'camisa') for (const y of ys.slice(1)) { const b = boton(0.0135); b.position.set(0, y, zT(y) + 0.0075); b.rotation.x = -Math.atan2(zT(y - 0.03) - zT(y + 0.03), 0.06); torso.add(b); }
+    const ys = [0.08, 0.2, 0.32, 0.44, 0.56, 0.68].map((y) => y * Math.min(1, F.cuello / 0.86)); torso.add(tapetaDe = tapeta(COLOR_ROPA[tipo] || '#ece2d2', (x, y) => { const r = y > 0.06 ? zT(y) / F.hondo : rTorso(0.06) * (1 + 0.040 * ((0.06 - y) / 0.13)); return F.hondo * Math.sqrt(Math.max(0, r * r - x * x)); }, -0.066, F.cuello - 0.03)); if (ropa === 'camisa') for (const y of ys.slice(1)) { const b = boton(0.0135); b.position.set(0, y, zT(y) + 0.0075); b.rotation.x = -Math.atan2(zT(y - 0.03) - zT(y + 0.03), 0.06); torso.add(b); }
   } else if (sudadera) { /* el cuello es la propia capucha */ } else if (ropa === 'sueter') { const rc = Math.min(0.112, F.rCuello * 1.12 + 0.012); const cu = cuelloTejido(COLOR_ROPA[tipo] || '#a83f5c', Math.max(rc, F.rCuello * 1.12 + 0.012) + 0.008); cu.position.set(0, F.cuello + 0.016, 0); cu.scale.z = 0.92; cu.rotation.x = 0.10; torso.add(cu);
   } else { const rc = Math.min(0.112, F.rCuello * 1.12 + 0.012); torso.add(tubo(Array.from({ length: 13 }, (_, i) => { const a = (i / 12) * Math.PI * 2; return V3(Math.sin(a) * rc, F.cuello - 0.008 + 0.012 * -Math.cos(a), Math.cos(a) * rc * 0.9); }), [0.017, 0.017], ropa === 'casa' || ropa === 'vestido' ? mManga : paño('#7fc0c9'), 48, 12)); }
 
@@ -256,7 +257,7 @@ export function crearPersona(tipo, { ropa = tipo === 'nino' ? 'bata' : tipo === 
     const m = { s, carne: crearTubo(piel, { seg: 40 }), manga: crearTubo(mManga, { seg: 64, lados: 48, tapa: puños ? [1, 0.1] : [1, -0.3], alLargo: true }), mano: crearMano(guantes || pielMano, { muneca: F.rBrazo[3], lado: s < 0 ? 1 : -1, escala: F.mano, uñas: !guantes, puño: guantes }), puño: ropa === 'sueter' ? puñoTejido(COLOR_ROPA[tipo] || '#a83f5c', F.rBrazo[3]) : puños ? puñoCamisa(COLOR_ROPA[tipo] || '#ece2d2', F.rBrazo[3]) : null };
     raiz.add(m.carne, m.manga, m.mano); if (m.puño) raiz.add(m.puño); return m;
   });
-  const piernas = [-1, 1].map((s) => { const m = { s, muslo: crearTubo(mMuslo, { seg: 84, lados: 48, tapa: [1, mPelvis ? -0.4 : 1], alLargo: true }), canilla: crearTubo(mPierna, { seg: 40 }), pie: mPie?.isMaterial ? crearTubo(mPie, { seg: 26 }) : crearZapato({ tobillo: F.tobillo, L: nino ? 1 : 1.4, tipo: ropa === 'vestido' ? 'correa' : tipo === 'suegra' ? 'mocasin' : 'cordones', color: mPie || '#1b1418', piel, ...(sudadera ? { color: '#eeeeea', suela: '#ffffff', cordon: '#a8e600', grueso: 1.75 } : {}) }) }; raiz.add(m.muslo, m.canilla, m.pie); return m; });
+  const piernas = [-1, 1].map((s) => { const m = { s, muslo: crearTubo(mMuslo, { seg: 84, lados: 48, tapa: [1, mPelvis ? -0.4 : 1], alLargo: true }), canilla: crearTubo(mPierna, { seg: 40 }), pie: mPie?.isMaterial ? crearTubo(mPie, { seg: 26 }) : crearZapato({ tobillo: F.tobillo, L: nino ? 1 : 1.4, tipo: ropa === 'vestido' ? 'correa' : tipo === 'suegra' ? 'mocasin' : 'cordones', color: mPie || '#1b1418', piel, ...(sudadera ? { color: '#eeeeea', suela: '#ffffff', cordon: '#a8e600', grueso: 1.75 } : {}) }) }; raiz.add(m.muslo, m.canilla, m.pie); if (ropa === 'vestido') { m.entera = crearTubo(piel, { seg: 96, lados: 48 }); m.muslo.visible = m.canilla.visible = false; raiz.add(m.entera); } /* se ve de una pieza, sin unión en la rodilla; las otras dos quedan para medir */ return m; });
 
   // sombra de contacto bajo cada pie que toca el piso
   const mancha = lienzo(128, 128, (g) => { const f = g.createRadialGradient(64, 64, 4, 64, 64, 64); f.addColorStop(0, 'rgba(30,18,10,.62)'); f.addColorStop(0.45, 'rgba(30,18,10,.34)'); f.addColorStop(1, 'rgba(30,18,10,0)'); g.fillStyle = f; g.fillRect(0, 0, 128, 128); });
@@ -266,9 +267,10 @@ export function crearPersona(tipo, { ropa = tipo === 'nino' ? 'bata' : tipo === 
   const doblar = (S, W, a, b, polo) => { const d = W.clone().sub(S); const L = lim(d.length(), Math.abs(a - b) + 0.01, (a + b) * 0.998); d.normalize(); const p = polo.clone().addScaledVector(d, -polo.dot(d)).normalize(); const x = (a * a - b * b + L * L) / (2 * L); const h = Math.sqrt(Math.max(0, a * a - x * x)); return { E: S.clone().addScaledVector(d, x).addScaledVector(p, h), W: S.clone().addScaledVector(d, L) }; };
 
   const pieles = [pielV, piel, pielMano, parpado, matNariz, matOreja].map((m) => ({ m, c: m.color.clone() }));
+  const rodillasDe = []; let faldon = null;
   const persona = {
     /** Iguala la piel entre lugares con luces distintas: factor por canal [r, g, b]. */
-    capas: [], rTorso, // prendas encima (utileria/sueter.js): se posan con el mismo brazo
+    capas: [], rTorso, rodillasDe, // prendas encima (utileria/sueter.js): se posan con el mismo brazo
     tono(k) { const f = [].concat(k); for (const q of pieles) q.m.color.setRGB(q.c.r * f[0], q.c.g * (f[1] ?? f[0]), q.c.b * (f[2] ?? f[0])); return persona; },
     tipo, ficha: F, lentes, grupo: raiz, torso, cabeza, cuello: mCuello, ojos, ojoI: ojos[1], ojoD: ojos[0], brazos, piernas, zCara,
     alto: F.pierna[0] + F.pierna[1] + F.tobillo,
@@ -301,11 +303,12 @@ export function crearPersona(tipo, { ropa = tipo === 'nino' ? 'bata' : tipo === 
         else { const h = E.clone().lerp(W, largoManga - (ropa === 'sueter' ? 0.09 : 0.08)); const dentro = S.clone().add(W).multiplyScalar(0.5).sub(E); const dobla = lim(dentro.length() * 2.4 / (F.brazo[0] + F.brazo[1])); dentro.normalize(); const via = [SS, S.clone().lerp(E, 0.3), S.clone().lerp(E, 0.78), E.clone().lerp(S.clone().lerp(W, 0.5), 0.08), E.clone().lerp(W, 0.25), h]; const gros = [F.rManga[0], F.rManga[1], F.rManga[2], F.rManga[2], F.rManga[3], F.rBrazo[3] * (ropa === 'sueter' ? 1.60 : 1.50)]; const pliegue = pliegueManga(dentro, dobla, ropa === 'sueter' ? 0.45 : 1); m.manga.poner(via, gros, pliegue); for (const q of persona.capas) q.manga(s, via, gros, pliegue); const eje = W.clone().sub(E).normalize(); const dorso = nM.clone().multiplyScalar(-1).addScaledVector(eje, nM.dot(eje)).normalize(); m.puño.position.copy(E).lerp(W, largoManga + 0.02); m.puño.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(eje.clone().cross(dorso), eje, dorso)); for (const q of persona.capas) q.puño(s, m.puño); }
       });
       piernas.forEach((m, i) => {
-        const { s } = m; const H = V3(s * F.cadera, 0.01, 0.0); const P = pies ? aV3(pies[i]) : raiz.localToWorld(V3(s * F.cadera * 1.05, -persona.alto + F.tobillo, 0.02)); const yaw = pies?.[i]?.[3]; const A = raiz.worldToLocal(P.clone()); const pol = rodillas ? dir(rodillas[i]) : V3(s * 0.12, 0.25, 1); const { E, W } = doblar(H, A, F.pierna[0], F.pierna[1], pol);
+        const { s } = m; const H = V3(s * F.cadera, 0.01, 0.0); const P = pies ? aV3(pies[i]) : raiz.localToWorld(V3(s * F.cadera * 1.05, -persona.alto + F.tobillo, 0.02)); const yaw = pies?.[i]?.[3]; const A = raiz.worldToLocal(P.clone()); const pol = rodillas ? dir(rodillas[i]) : V3(s * 0.12, 0.25, 1); const { E, W } = doblar(H, A, F.pierna[0], F.pierna[1], pol); rodillasDe[i] = E;
         if (mPelvis && !mPie?.isMaterial) { // pantalón de una sola pieza, de la cadera al bajo
           const g = pol.clone().normalize(); m.canilla.visible = false; m.muslo.poner([H, H.clone().lerp(E, 0.33), H.clone().lerp(E, 0.67), E, E.clone().lerp(W, 0.33), E.clone().lerp(W, 0.67), W.clone().add(W.clone().sub(E).normalize().multiplyScalar(0.022))], [F.rMuslo[0], F.rMuslo[1], mez(F.rMuslo[2], F.rMuslo[1], 0.4), F.rPierna[0] * 1.01, F.rPierna[0] * 0.98, F.rPierna[1] * 0.97, Math.max(0.072, F.rPierna[2] * 1.10)], caidaPantalon(g));
         } else if (ropa === 'vestido') { // pierna desnuda: rodilla, pantorrilla y tobillo
           const g = pol.clone().addScaledVector(W.clone().sub(E).normalize(), -pol.dot(W.clone().sub(E).normalize())).normalize(); const r = F.rPierna[0]; m.muslo.poner([H, H.clone().lerp(E, 0.5), H.clone().lerp(E, 0.94)], F.rMuslo); m.canilla.poner([E.clone().lerp(H, 0.14), E, E.clone().lerp(W, 0.15), E.clone().lerp(W, 0.36).addScaledVector(g, -0.014), E.clone().lerp(W, 0.70), W.clone().lerp(E, 0.03)], [F.rMuslo[2] * 0.97, r * 0.96, r * 0.86, r * 0.98, r * 0.70, r * 0.54], (u, d) => 0.007 * gauss(u - 0.19, 0.05) * Math.max(0, d.x * g.x + d.y * g.y + d.z * g.z));
+          m.entera.poner([H, H.clone().lerp(E, 0.5), H.clone().lerp(E, 0.88), E, E.clone().lerp(W, 0.15), E.clone().lerp(W, 0.36).addScaledVector(g, -0.014), E.clone().lerp(W, 0.70), W.clone().lerp(E, 0.03)], [F.rMuslo[0], F.rMuslo[1], F.rMuslo[2] * 0.97, r * 0.96, r * 0.90, r * 0.98, r * 0.70, r * 0.54], (u, d) => 0.007 * gauss(u - 3 / 7, 0.045) * Math.max(0, d.x * g.x + d.y * g.y + d.z * g.z));
         } else {
         const corto = ropa === 'casa' ? 0.94 : ropa === 'bata' ? 0.98 : 1; m.muslo.poner([H, H.clone().lerp(E, 0.5), H.clone().lerp(E, corto)], F.rMuslo); m.canilla.poner([E.clone().lerp(H, 0.12), E, E.clone().lerp(W, 0.5), W.clone().lerp(E, nino ? 0.14 : 0.07)], [F.rPierna[0], F.rPierna[0] * 1.02, F.rPierna[1], F.rPierna[2]]); }
         const fr = (yaw === undefined || yaw === null ? V3(s * 0.08, 0, 1) : V3(Math.sin(yaw - giro), 0, Math.cos(yaw - giro))).normalize(); const punta = pies?.[i]?.[4] || 0; const L = nino ? 1 : 1.4; const rp = nino ? 0.052 : 0.066;
@@ -314,7 +317,8 @@ export function crearPersona(tipo, { ropa = tipo === 'nino' ? 'bata' : tipo === 
         if (m.pie.isGroup) { m.pie.position.copy(W.distanceTo(A) < 0.03 ? A : W); /* la pierna estirada se queda 1 cm corta: el zapato baja hasta el piso */ m.pie.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(arr.clone().cross(fr).normalize(), t.clone().cross(arr.clone().cross(fr)).normalize(), t)); }
         else m.pie.poner([W.clone().lerp(E, nino ? 0.24 : 0.06), W.clone().addScaledVector(arr, 0.012), W.clone().addScaledVector(t, 0.05 * L).addScaledVector(arr, -(F.tobillo - rp) * 0.8), W.clone().addScaledVector(t, 0.145 * L).addScaledVector(arr, -(F.tobillo - rp * 0.86))], [alto, alto * 1.04, rp * 1.05, rp * 0.86]);
       });
-      persona.expresar(cara); raiz.updateMatrixWorld(true); return persona;
+      if (bajoDe) (faldon ||= faldonDe(persona, [lat, bajoDe.children[0], ...(tapetaDe ? [tapetaDe] : [])].map((o) => { if (o.parent === bajoDe) { bajoDe.updateMatrix(); o.geometry.applyMatrix4(bajoDe.matrix); bajoDe.position.set(0, 0, 0); bajoDe.rotation.set(0, 0, 0); bajoDe.scale.set(1, 1, 1); } return o; })))(rodillasDe); /* el pantalón no muerde la camisa */
+      if (globalThis.RELOJ_TELA?.repaso == null) persona.expresar(cara); /* en el repaso para las telas no se ve la cara */ raiz.updateMatrixWorld(true); return persona;
     },
     /** Punto de la cabeza en el mundo: ojoI, ojoD, boca, o [x,y,z] local de la cabeza. */
     punto(q) { cabeza.updateWorldMatrix(true, false); if (q === 'ojoI' || q === 'ojoD') return cabeza.localToWorld(V3((q === 'ojoI' ? 1 : -1) * OX, OY, ojos[0].g.position.z + RO)); return cabeza.localToWorld(aV3(q)); },
@@ -323,6 +327,6 @@ export function crearPersona(tipo, { ropa = tipo === 'nino' ? 'bata' : tipo === 
     brilloOjos({ ventana = [-0.75, 1, 0.75], reflejo = 1.1, lampara = [0.45, 0.42, 1], lampInt = 0, luz = 1, dirLuz = [-0.5, 0.6] } = {}) { for (const o of ojos) { const { u } = o.globo; u.uVentana.value.set(...ventana); u.uReflejo.value = reflejo; u.uLampInt.value = lampInt; u.uLampara.value.set(...lampara); u.uLuz.value = luz; u.uDirLuz.value.set(...dirLuz); } return persona; },
   };
   if (faldaTela) faldaQueCae(persona, { largo: 1, vuelo: 1, tela: faldaTela, torso }); // se apoya en las piernas: no asoman los muslos
-  persona.posar();
+  persona.posar(); medirTelas(raiz);
   return persona;
 }

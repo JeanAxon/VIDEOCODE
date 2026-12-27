@@ -132,6 +132,7 @@ const FRAGMENTO = /* glsl */ `
     vec2 q = vec2(dot(R,ux),dot(R,uy));
     float vis = step(0.,dot(R,W));
     float ven = caja(q,uVentTam,.02)*(1.-.92*caja(q,vec2(.014,.5),.006))*(1.-.92*caja(q-vec2(0.,.03),vec2(.5,.014),.006));
+    ven *= 1.-min(1.,uChispa*1.6)*smoothstep(-.20,0.,uMira.x); // de lado o hacia abajo caería en el borde del iris y se vería doblado: queda la chispa
     if(uSilueta>.001){ // reflejo entero sobre la córnea, por encima de las pupilas: el retrato real de quien lo mira
       vec2 w = (n.xy-uVentTam)/vec2(.265,.215); float r = 1.-smoothstep(.93,1.,pow(pow(abs(w.x),4.)+pow(abs(w.y),4.),.25));
       vec3 x = max(texture2D(uRetrato,w*.5+.5).rgb,0.)*.42; // la textura es lineal: se le aplica la misma curva de cine que a la escena

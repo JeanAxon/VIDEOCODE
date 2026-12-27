@@ -28,7 +28,9 @@ import { decirAlDia } from './datos_al_dia.mjs';
 import { PEDIR_ENCAJE, comprobarActiva, decidirEncaje, decirReceta, elegirReceta, guiaEncaje, leerEncaje, leerReceta, textoReceta } from './recetas_gancho.mjs';
 import { calcularLazo, cupoLazo, motivoPrediccion, predecir } from './lazo.mjs';
 import { esAuto, esChat, estilosDisponibles } from './modo_rapido.mjs';
-import { abrirVentana, elegir, preguntar, quienPide } from './permiso_dueno.mjs';
+import { esPrueba, marcarPrueba } from './pruebas.mjs';
+import { NO_APLICA, abrirVentana, elegir, preguntar, quienPide } from './permiso_dueno.mjs';
+import { colabOcupado } from './en_colab.mjs';
 import { actualizarPizarron } from './pizarron.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -67,14 +69,14 @@ function repartoLibre(raiz) {
 export function preparar({ id, tema, datos = '', raiz = RAIZ, via = 'terminal', modo = 'chat', receta = 'azar' }) {
   const r = rutas(id, raiz);
   if (fs.existsSync(path.join(r.base, 'guion.json'))) throw new Error(`«${id}» ya tiene guion. Usa otro nombre con --proyecto=.`);
-  const elegida = elegirReceta(id, receta, { raiz }).receta;
+  const elegida = receta && elegirReceta(id, receta, { raiz }).receta; // una prueba puede ir sin receta
   let orden = '';
   let reparto = '';
   try { orden = calcularLazo(raiz).pid.orden; reparto = repartoLibre(raiz); } catch { /* sin mediciones todavía */ }
   fs.mkdirSync(r.chat, { recursive: true });
   anotarModo(id, modo, via, raiz);
   anotarEstilo(id, estilosDisponibles(raiz).find((e) => e.id === 'laboratorio_2d'), via, raiz);
-  fs.writeFileSync(r.pegar, `${textoInicial({ tema, orden, datos, reparto, receta: textoReceta(elegida) })}\n`);
+  fs.writeFileSync(r.pegar, `${textoInicial({ tema, orden, datos, reparto, receta: elegida ? textoReceta(elegida) : '' })}\n`);
   return r.pegar;
 }
 
@@ -207,7 +209,15 @@ export async function recibir({ id, crudo, raiz = RAIZ, pedir = fetch, qa = fall
 
 /* ------------------------------------------------------------------ 3. producir */
 
+// «audio» no está: no hace cola, y en la PC saldría con el modelo pequeño.
+const HACEN_COLA = new Set(['anclas:palabras', 'cerrar', 'exportar:redes']);
+let sinEsperar = false; // en automático, si otro trabajo tiene Colab, la orden va a la PC (permiso permanente del dueño)
+
 function correr(script, ...args) {
+  if (sinEsperar && HACEN_COLA.has(script) && colabOcupado()) {
+    const l = spawnSync(process.execPath, [path.join('scripts', 'permiso_dueno.mjs'), '--colab-ocupado', '--', 'npm', 'run', '-s', script, '--', ...args], { cwd: RAIZ, stdio: 'inherit' });
+    if (l.status !== NO_APLICA) return l.status === 0;
+  }
   const s = spawnSync('npm', ['run', '-s', script, '--', ...args], { cwd: RAIZ, stdio: 'inherit' });
   return s.status === 0;
 }
@@ -361,6 +371,10 @@ async function producir(id, { aprobarGuion = false, aprobarFotogramas = false, a
     const cerrado = cerrar();
     if (cerrado === null) return await producir(id, { auto, apagar, rondas: rondas + 1 });
     if (!cerrado) return 'corregir';
+    if (esPrueba(id)) {
+      console.log(`[prueba] Video terminado: salida/${id}/${id}.mp4. Los textos y las copias para redes se hacen al pasarlo a oficial.`);
+      return 'terminado';
+    }
     // Si el video cambió después, los textos se rehacen, salvo que el dueño los haya retocado.
     const textosRedes = path.join(r.base, 'publicacion.md');
     const contenido = () => (fs.existsSync(textosRedes) ? fs.readFileSync(textosRedes, 'utf8') : null);
@@ -392,7 +406,7 @@ function decirCorreccion(id, errores) {
 /** Lo que el agente escribe de una vez. Con varios temas, las reglas se dicen una sola vez. */
 export function textoAuto(videos, { orden = '', datos = '', reparto = '' } = {}) {
   const uno = videos.length === 1;
-  const receta = uno ? textoReceta(videos[0].receta) : `Cada video lleva su propia receta del arranque:\n${videos.map((v) => `${v.id} → ${textoReceta(v.receta)}`).join('\n')}`;
+  const receta = videos.some((v) => !v.receta) ? '' : uno ? textoReceta(videos[0].receta) : `Cada video lleva su propia receta del arranque:\n${videos.map((v) => `${v.id} → ${textoReceta(v.receta)}`).join('\n')}`;
   const tema = uno ? videos[0].tema : `son ${videos.length} videos distintos, uno por archivo:\n${videos.map((v) => `- ${v.id}: ${v.tema}`).join('\n')}`;
   return `${textoInicial({ tema, orden, datos, reparto, receta })}
 
@@ -411,14 +425,14 @@ async function encenderColab() {
   spawn(process.execPath, [path.join('scripts', 'calentar_colab.mjs')], { cwd: RAIZ, detached: true, stdio: ['ignore', registro, registro] }).unref();
 }
 
-export async function prepararAuto(temas, { proyecto = '', datos = '', raiz = RAIZ, via = 'terminal', recetas = ['azar'], encaje = [] } = {}) {
+export async function prepararAuto(temas, { proyecto = '', datos = '', raiz = RAIZ, via = 'terminal', recetas = ['azar'], encaje = [], prueba = false } = {}) {
   if (encaje.length && encaje.length !== temas.length) throw new Error('Pon un --encaja="..." por cada --tema, en el mismo orden.');
   encaje.forEach(leerEncaje); // se comprueban todos antes de crear nada
   if (![1, temas.length].includes(recetas.length)) throw new Error('--receta lleva una sola receta para todos o una por tema, en el mismo orden y separadas por comas.');
-  for (const x of recetas) if (x !== 'azar') comprobarActiva(x);
+  for (const x of recetas) if (x && x !== 'azar') comprobarActiva(x);
   if (proyecto && temas.length > 1) throw new Error('Con varios temas, el nombre de cada video se pone solo: quita --proyecto.');
   const { libres, faltan } = cupoLazo(raiz);
-  if (temas.length > libres) throw new Error(`Caben ${libres} video(s) nuevo(s) y pediste ${temas.length}: antes hay que medir los publicados (${faltan.join(', ')}). El dueño deja sus capturas de Día 7 en proyectos/<id>/rendimiento/ y se corre npm run rendimiento.`);
+  if (!prueba && temas.length > libres) throw new Error(`Caben ${libres} video(s) nuevo(s) y pediste ${temas.length}: antes hay que medir los publicados (${faltan.join(', ')}). El dueño deja sus capturas, cuando dejen de crecer, en proyectos/<id>/rendimiento/ y se corre npm run rendimiento.`);
   const usados = new Set();
   const videos = temas.map((tema) => {
     const base = proyecto || idDeTema(tema);
@@ -429,8 +443,9 @@ export async function prepararAuto(temas, { proyecto = '', datos = '', raiz = RA
   });
   for (const [i, v] of videos.entries()) {
     v.receta = encaje.length ? await decidirEncaje(encaje[i], raiz) : recetas[recetas.length === 1 ? 0 : i];
+    if (prueba) marcarPrueba(v.id, { idea: v.tema, raiz });
     preparar({ ...v, datos, raiz, via, modo: 'auto' });
-    v.receta = leerReceta(v.id, raiz).receta; // la que quedó anotada
+    v.receta = leerReceta(v.id, raiz)?.receta; // la que quedó anotada
     const { estado } = rutas(v.id, raiz);
     fs.writeFileSync(estado, json({ ...leerJson(estado), tema: v.tema, pedido: new Date().toISOString() }));
   }
@@ -465,8 +480,10 @@ export async function recibirAuto(id, { raiz = RAIZ, ...pruebas } = {}) {
   return res.ok;
 }
 
-async function auto(ids, { mantenerColab = false } = {}) {
-  // Nadie está mirando: si Colab está ocupado se espera turno, sin preguntar por la gráfica de la PC.
+/** `apagarSiempre`: lo pidió un chat web, que puede tardar horas en corregir: la máquina no se queda encendida esperándolo. */
+async function auto(ids, { mantenerColab = false, apagarSiempre = false } = {}) {
+  // Nadie está mirando: con Colab ocupado se usa la gráfica de la PC y, si tampoco está libre, se espera turno.
+  sinEsperar = true;
   process.env.VIDEOCODE_ESPERAR_COLA = '1';
   const inicio = Date.now();
   const fin = {};
@@ -485,12 +502,12 @@ async function auto(ids, { mantenerColab = false } = {}) {
     anotarEnPizarron(id);
   }
   // Si queda algo por corregir, la máquina sigue encendida: la corrección llega en un minuto.
-  if (!mantenerColab && !Object.values(fin).includes('corregir')) await apagarColab();
+  if (!mantenerColab && (apagarSiempre || !Object.values(fin).includes('corregir'))) await apagarColab();
   console.log(`\n[auto] ${Math.round((Date.now() - inicio) / 60000)} min`);
   for (const id of ids) {
     const e = leerJson(rutas(id).estado) || {};
     const total = e.terminado && e.pedido ? ` · ${Math.round((Date.parse(e.terminado) - Date.parse(e.pedido)) / 60000)} min desde que se pidió` : '';
-    console.log(fin[id] === 'terminado' ? `  ✓ ${id}: salida/${id}/${id}.mp4${total} · mira salida/${id}/hoja_contacto.png · textos en proyectos/${id}/publicacion.md` : `  ✗ ${id}: ${fin[id] === 'corregir' ? 'falta corregir lo de arriba' : 'se detuvo; el motivo está arriba'}`);
+    console.log(fin[id] === 'terminado' ? `  ✓ ${id}: salida/${id}/${id}.mp4${total} · mira salida/${id}/hoja_contacto.png${esPrueba(id) ? ' · es una prueba: no se publica' : ` · textos en proyectos/${id}/publicacion.md`}` : `  ✗ ${id}: ${fin[id] === 'corregir' ? 'falta corregir lo de arriba' : 'se detuvo; el motivo está arriba'}`);
   }
   process.exitCode = Object.values(fin).every((x) => x === 'terminado') ? 0 : 1;
 }
@@ -506,7 +523,7 @@ function recetasPedidas(op, resto) {
   if (recetas.some((x) => x !== 'azar') && !resto.includes('--confirmado-en-chat')) throw new Error('Una receta concreta solo la elige el dueño: si la nombró él en el chat, añade --confirmado-en-chat. Si no, usa --encaja.');
   return recetas;
 }
-const decirRecetas = (ids) => { for (const id of ids) console.log(decirReceta(id, leerReceta(id))); };
+const decirRecetas = (ids) => { for (const id of ids) if (leerReceta(id)) console.log(decirReceta(id, leerReceta(id))); };
 /** Los --encaja de la orden, uno por tema y en el mismo orden. */
 const encajes = (resto) => resto.filter((x) => x.startsWith('--encaja=')).map((x) => x.slice(9));
 
@@ -547,14 +564,15 @@ async function principal() {
     const temas = resto.filter((x) => x.startsWith('--tema=')).map((x) => x.slice(7).trim()).filter(Boolean);
     if (temas.length) {
       const encaje = encajes(resto);
-      const recetas = encaje.length ? ['azar'] : recetasPedidas(op, resto);
+      const prueba = resto.includes('--prueba');
+      const recetas = encaje.length ? ['azar'] : prueba && !op.receta ? [null] : recetasPedidas(op, resto);
       decirAlDia();
-      const { videos, texto } = await prepararAuto(temas, { proyecto: op.proyecto, datos: op.datos ? fs.readFileSync(op.datos, 'utf8') : '', via: quienPide() === 'Una orden de tu terminal' ? 'terminal' : 'chat', recetas, encaje });
+      const { videos, texto } = await prepararAuto(temas, { proyecto: op.proyecto, datos: op.datos ? fs.readFileSync(op.datos, 'utf8') : '', via: quienPide() === 'Una orden de tu terminal' ? 'terminal' : 'chat', recetas, encaje, prueba });
       for (const v of videos) anotarEnPizarron(v.id);
       decirRecetas(videos.map((v) => v.id));
-      await encenderColab();
+      if (!resto.includes('--desde-chat-web')) await encenderColab();
       console.log(`[auto] Lee entero ${path.relative(RAIZ, rutas(videos[0].id).pegar)} (es lo único que necesitas) y escribe:\n${videos.map((v) => `  proyectos/${v.id}/chat/respuesta.json`).join('\n')}\n[auto] Después: npm run auto -- --proyecto=${videos.map((v) => v.id).join(',')}`);
-    } else if (op.proyecto) await auto([...new Set(op.proyecto.split(',').map((x) => x.trim()).filter(Boolean))], { mantenerColab: resto.includes('--mantener-colab') });
+    } else if (op.proyecto) await auto([...new Set(op.proyecto.split(',').map((x) => x.trim()).filter(Boolean))], { mantenerColab: resto.includes('--mantener-colab'), apagarSiempre: resto.includes('--desde-chat-web') });
     else throw new Error('Uso: npm run auto -- --tema="..." [--tema="..."] y después npm run auto -- --proyecto=<id>[,<id>]');
   } else throw new Error('Acciones: preparar, recibir, producir, auto.');
 }

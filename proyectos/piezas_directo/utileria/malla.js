@@ -1,5 +1,6 @@
 // Piezas básicas de modelado: material mate, cajas redondeadas y tubos que se pueden volver a posar.
 import * as THREE from 'three';
+import { normales } from './caida.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 
 export const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -56,6 +57,7 @@ export function crearTubo(mat, { seg = 36, lados = 22, tapa = 1, alLargo = false
   geo.setIndex(ind); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
   const m = new THREE.Mesh(geo, mat); m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false;
   m.poner = (puntos, radios, relieve = null) => {
+    if (globalThis.RELOJ_TELA?.repaso != null) return m; // repaso del plano para las telas (caida.js): no se dibuja
     const c = new THREE.CatmullRomCurve3(puntos.map(aV3), false, 'centripetal'); const P = []; const T = [];
     for (let i = 0; i <= seg; i += 1) { P.push(c.getPoint(i / seg)); T.push(c.getTangent(i / seg)); }
     let N = Math.abs(T[0].y) < 0.9 ? V3(0, 1, 0) : V3(1, 0, 0); N.addScaledVector(T[0], -N.dot(T[0])).normalize();
@@ -70,7 +72,7 @@ export function crearTubo(mat, { seg = 36, lados = 22, tapa = 1, alLargo = false
     for (let k = 0; k < TAPA; k += 1) { const a = (k / TAPA) * Math.PI / 2; anillo(P[0].clone().addScaledVector(T[0], -r0 * (tapa[0] ?? tapa) * Math.cos(a)), T[0], Math.max(1e-4, r0 * Math.sin(a)), -Math.cos(a), Math.sin(a), 0); }
     for (let i = 0; i <= seg; i += 1) { if (i) { N.addScaledVector(T[i], -N.dot(T[i])).normalize(); } anillo(P[i], T[i], R(i / seg), 0, 1, i / seg); }
     for (let k = 1; k <= TAPA; k += 1) { const a = (k / TAPA) * Math.PI / 2; anillo(P[seg].clone().addScaledVector(T[seg], r1 * (tapa[1] ?? tapa) * Math.sin(a)), T[seg], Math.max(1e-4, r1 * Math.cos(a)), Math.sin(a), Math.cos(a), 1); }
-    if (relieve) { geo.computeVertexNormals(); for (let i = 0; i < anillos; i += 1) { const a = i * ancho * 3; const b = a + lados * 3; const v = V3(nor[a] + nor[b], nor[a + 1] + nor[b + 1], nor[a + 2] + nor[b + 2]).normalize(); for (const k of [a, b]) { nor[k] = v.x; nor[k + 1] = v.y; nor[k + 2] = v.z; } } }
+    if (relieve) { normales(geo); for (let i = 0; i < anillos; i += 1) { const a = i * ancho * 3; const b = a + lados * 3; const v = V3(nor[a] + nor[b], nor[a + 1] + nor[b + 1], nor[a + 2] + nor[b + 2]).normalize(); for (const k of [a, b]) { nor[k] = v.x; nor[k + 1] = v.y; nor[k + 2] = v.z; } } }
     for (const k of ['position', 'normal', 'uv']) geo.attributes[k].needsUpdate = true; geo.computeBoundingSphere(); return m;
   };
   return m;

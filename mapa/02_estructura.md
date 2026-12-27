@@ -29,6 +29,9 @@
 | `npm run chat:preparar` | `node scripts/modo_chat.mjs preparar` |
 | `npm run chat:recibir` | `node scripts/modo_chat.mjs recibir` |
 | `npm run chat:producir` | `node scripts/modo_chat.mjs producir` |
+| `npm run mcp:encender` | `node scripts/mcp_web.mjs encender` |
+| `npm run mcp:apagar` | `node scripts/mcp_web.mjs apagar` |
+| `npm run probar:mcp` | `node --test scripts/probar_mcp_web.mjs` |
 | `npm run paso:elegir` | `node scripts/guardian_reparto.mjs paso` |
 | `npm run manual` | `node scripts/hacer_manual.mjs` |
 | `npm run revisar` | `node scripts/hacer_manual.mjs --revisar` |
@@ -70,6 +73,7 @@
 | `npm run probar:equipo` | `node --test scripts/probar_equipo_local.mjs` |
 | `npm run probar:gpu` | `node --test scripts/probar_gpu_dedicada.mjs` |
 | `npm run probar:candado` | `node --test scripts/probar_candado.mjs` |
+| `npm run probar:vigia` | `node --test scripts/probar_vigia.mjs` |
 | `npm run probar:directo` | `node --test scripts/probar_directo.mjs` |
 | `npm run probar:fotos` | `node --test scripts/probar_fotos.mjs` |
 | `npm run probar:rayos` | `node --test scripts/probar_rayos.mjs` |
@@ -93,6 +97,10 @@
 | `npm run probar:datos` | `node --test scripts/probar_datos_al_dia.mjs` |
 | `npm run rendimiento` | `node scripts/rendimiento.mjs` |
 | `npm run lazo` | `node scripts/lazo.mjs` |
+| `npm run cola` | `node scripts/cola.mjs` |
+| `npm run prueba` | `node scripts/pruebas.mjs` |
+| `npm run probar:pruebas` | `node --test scripts/probar_pruebas.mjs` |
+| `npm run probar:cola` | `node --test scripts/probar_cola.mjs` |
 | `npm run probar:lazo` | `node --test scripts/probar_lazo.mjs` |
 | `npm run metricas` | `node scripts/metricas_publicacion.mjs` |
 | `npm run aprender:panel` | `node scripts/panel_aprendizaje.mjs` |

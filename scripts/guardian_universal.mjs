@@ -11,6 +11,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { poner as ponerCandado } from './candado_navegador.mjs';
 import { atenderHook } from './guardian_reparto.mjs';
+import { AVISO_ESPERA, esperaTexto } from './vigia.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -48,6 +49,8 @@ export function consultar(programa, evento, raiz = RAIZ) {
   const { antes, nombre, entrada, cwd, agent_id, sin_autor } = PROGRAMAS[programa](evento);
   if (!nombre) throw new Error('el programa no dijo qué herramienta va a usar');
   for (const accion of traducir(nombre, entrada)) {
+    // manage_task escribe en un programa que ya está abierto: ahí un `cat` no es una orden nueva.
+    if (antes && nombre !== 'manage_task' && accion.tool_name === 'Bash' && esperaTexto(accion.tool_input.command)) return AVISO_ESPERA;
     const base = accion.cwd ? path.resolve(cwd || raiz, accion.cwd) : cwd || raiz;
     const { file_path: ruta } = accion.tool_input;
     if (ruta) accion.tool_input.file_path = path.resolve(base, ruta);

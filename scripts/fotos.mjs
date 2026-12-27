@@ -139,6 +139,10 @@ function vaciar(dir) {
   if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir)) if (/\.(png|jpg)$/.test(f)) fs.rmSync(path.join(dir, f));
 }
 
+const ERROR_MS = 30_000; // medir los cruces de una foto tarda 15 s como mucho
+/** Tiempo de sobra: lo normal es 1 s por foto y hasta 15 s cuando además mide cruces. */
+export const limiteSeg = (fotos) => Number(process.env.VIDEOCODE_FOTOS_MAX_SEG) || 180 + 30 * fotos;
+
 /** ¿Son fotos de una pieza o de un detalle? Esas se juzgan una a una, nunca en miniatura. */
 export const sonPiezas = (o, momentos) => /^banco(?:\/|$)/.test(o.pagina) || Boolean(o.recorte) || momentos.some((m) => m.vista);
 
@@ -171,6 +175,18 @@ async function sacar(o, { r, tiempos, momentos, dir }) {
   vaciar(dir);
   const errores = new Map();
   const anotar = (t) => errores.set(t, (errores.get(t) || 0) + 1);
+  // Un error de una escena puede dejar la página esperando para siempre: si tras él no sale ninguna foto, se corta y se enseña.
+  let avance = 0;
+  let relojError = null;
+  const vigilarError = () => {
+    const antes = avance;
+    relojError ||= setTimeout(() => {
+      relojError = null;
+      if (avance !== antes) return;
+      console.error(`[fotos] Cortado: la página falló y no avanza.\n${[...errores.keys()].join('\n')}`);
+      process.exit(1);
+    }, ERROR_MS);
+  };
   const servidor = await createServer({ configFile: path.join(RAIZ, 'vite.config.mjs'), server: { host: '127.0.0.1', port: 0, hmr: false, watch: null }, logLevel: 'silent' });
   let navegador = null;
   try {
@@ -180,7 +196,7 @@ async function sacar(o, { r, tiempos, momentos, dir }) {
     const url = `${base}/${o.pagina ? `${o.pagina}/` : ''}index.html`;
     const abrir = async () => {
       const p = await abrirProyecto(navegador, { url, tiempos, deviceScaleFactor: o.escala, preparar: async (q) => {
-        q.on('pageerror', (e) => anotar((e.stack || e.message).slice(0, 700)));
+        q.on('pageerror', (e) => { anotar((e.stack || e.message).slice(0, 700)); vigilarError(); });
         q.on('console', (m) => { if (m.type() === 'error' && !/favicon\.ico/.test(m.location().url)) anotar(`${m.text().slice(0, 400)}${/Failed to load/.test(m.text()) ? ` ${m.location().url}` : ''}`); });
       } }).catch((e) => { throw new Error(`${e.message.split('\n')[0]}\n${[...errores.keys()].join('\n')}`); });
       if (o.limpio) await p.addStyleTag({ content: 'body *:not(canvas):not(:has(canvas)){visibility:hidden!important}' });
@@ -206,10 +222,12 @@ async function sacar(o, { r, tiempos, momentos, dir }) {
         }
         await p.screenshot({ path: path.join(dir, `${m.nombre}.${ext}`), ...(ext === 'png' ? {} : { type: 'jpeg', quality: 95 }), ...(o.recorte ? { clip: o.recorte } : {}) });
         m.ms = performance.now() - t;
+        avance += 1;
       }
       return tanda;
     }, paginas)).flat();
     const orden = momentos.filter((m) => hechas.includes(m));
+    if (codigo) fs.writeFileSync(path.join(dir, 'datos.json'), JSON.stringify(Object.fromEntries(orden.map((m) => [m.nombre, m.dato ?? null])))); // entero: en pantalla se recorta
     const piezas = sonPiezas(o, momentos);
     const hojas = await hacerHojas(navegador, dir, orden, ext, piezas ? 'comparar' : 'hoja');
     const rel = path.relative(RAIZ, dir).split(path.sep).join('/');
@@ -219,6 +237,7 @@ async function sacar(o, { r, tiempos, momentos, dir }) {
     console.log(`[fotos] ${orden.length} foto(s) en ${((performance.now() - inicio) / 1000).toFixed(0)} s`);
     return errores.size === 0;
   } finally {
+    clearTimeout(relojError);
     await navegador?.close();
     await servidor.close();
   }
@@ -234,6 +253,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     }
     vaciar(plan.dir);
     await (await import('./en_colab.mjs')).pasarAColab(import.meta.url, { sinAudio: true, devolver: [path.relative(RAIZ, plan.dir).split(path.sep).join('/')] });
+    // Si una página se queda pensando para siempre, se corta aquí (en la PC y en Colab): al salir, Playwright cierra el navegador.
+    const limite = limiteSeg(plan.momentos.length);
+    const reloj = setTimeout(() => { console.error(`[fotos] Cortado: más de ${limite} s para ${plan.momentos.length} foto(s). Alguna escena no termina de dibujarse o de medirse; pide menos momentos para encontrar cuál.`); process.exit(124); }, limite * 1000);
     process.exitCode = (await sacar(o, plan)) ? 0 : 1;
+    clearTimeout(reloj);
   } catch (e) { console.error(e.message.split('\n').filter((x) => !/UtilityScript|eval at evaluate/.test(x)).slice(0, 12).join('\n')); process.exitCode = 1; }
 }

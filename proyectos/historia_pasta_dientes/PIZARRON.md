@@ -23,6 +23,6 @@
 ## Siguiente paso (contexto mínimo obligatorio)
 - **Estación:** `guion` · **Modelo recomendado:** `Opus / Pro (creativo)`
 - **Skill única a cargar:** `vc-guion (+ voz-canal)`
-- **Acción exacta:** Leer `RENDIMIENTO.md` y registrar la predicción con `npm run lazo -- --predecir …`; después, investigar y escribir el guion
+- **Acción exacta:** Leer `RENDIMIENTO.md` y fijar la receta del gancho (`npm run receta`), registrar la predicción con `npm run lazo -- --predecir …`; después, investigar y escribir el guion
 - **Lee SOLO:** `proyectos/historia_pasta_dientes/PIZARRON.md`, `RENDIMIENTO.md`, `APRENDIZAJES.md`, `proyectos/historia_pasta_dientes/investigacion.md`
 - **PROHIBIDO leer (ahorro de contexto):** `AVANCE.md` completo, `qa_resultados.json` completo, `utileria/anclasPalabras.js`, `libreria/*.js` enteros, respaldos (`.snapshots/`, `piezas_previas/`), beats ya aprobados que no vayas a tocar ni skills de otras estaciones.

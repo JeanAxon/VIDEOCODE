@@ -113,7 +113,7 @@ export function motivoAcceso(x, perfil, raiz, { creados = new Set() } = {}) {
   if (REGLAS_LIBRES.test(rel)) return null;
   if (rel === '.env.local' || rel === 'package.json') return x.modo === 'busca' ? null : `búscale solo el dato que necesitas: grep -n "<palabra>" ${rel}`;
   if (zona === '.agents' && video === 'skills') return susSkills.includes(resto[0]) ? null : `la skill ${resto[0] || ''} es de otra estación`;
-  if (zona === 'Referencias') return null;
+  if (zona === 'referencias') return null;
   // Buscar una regla concreta en UN script cuesta unas líneas y evita trabajar a ciegas cuando una compuerta falla; leerlo, no.
   if (zona === 'scripts') return !x.carpeta && corto(CABECERA) ? null : `es un script interno: se ejecuta, no se lee. Para ver cómo se usa: head -40 <script>; para entender por qué falla una compuerta, busca su mensaje en ese script: grep -n -A6 "<mensaje>" <script>`;
   if (zona === 'libreria' || zona === 'motor') {

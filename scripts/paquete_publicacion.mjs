@@ -10,6 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { exigirOficial } from './pruebas.mjs';
 import { cargarLimitesDuros, evaluarQaPublicacion, registrarUsoForzar } from './limites_duros.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -268,6 +269,7 @@ function main() {
   }
 
   const idProyecto = args.proyecto;
+  exigirOficial(idProyecto);
   const dirProyecto = path.join(RAIZ_REPO, 'proyectos', idProyecto);
   const rutaGuion = path.join(dirProyecto, 'guion.json');
   const rutaProyecto = path.join(dirProyecto, 'proyecto.json');

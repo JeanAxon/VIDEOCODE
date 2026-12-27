@@ -30,6 +30,7 @@ import { ordenProhibida, pcProtegida } from './equipo_local.mjs';
 import { CARPETA_PERMISOS, NO_INSISTAS, elegir, preguntar } from './permiso_dueno.mjs';
 import { ARCHIVO_PERMISO, OPCION_APROBAR, anotarRespuesta, prepararPregunta } from './permiso_regresion.mjs';
 import { actualizarPizarron } from './pizarron.mjs';
+import { ARCHIVO_PRUEBA, estadoPrueba } from './pruebas.mjs';
 import { MODOS, esAuto, esChat, esRapido, estilosDisponibles } from './modo_rapido.mjs';
 import { anotarRespuestaVisual, pendienteDe } from './revision_dueno.mjs';
 import { OPCIONES, OPCIONES_APROBAR, PASOS, REVISIONES, huellaRevision, leerPreguntaAprobar, esManual, esperaRevision, estacionManual, faltaPreguntar, faltaPreguntarRevision, leerPreguntaPaso, motivosPasos, ordenRevisar, pasoDe, revisaDueno, textoPregunta, textoRevision } from './pasos.mjs';
@@ -97,6 +98,7 @@ const huella = (id, archivo, raiz) => {
 /** Los proyectos anteriores a la regla y las pruebas no llevan reparto. */
 export function aplicaReparto(id, raiz = RAIZ) {
   if (!id || id.startsWith('_') || /[^\w-]/.test(id)) return false;
+  if (estadoPrueba(id, raiz)) return false; // la marca la pone npm run prueba
   return !leer(path.join(raiz, 'reglas', 'reparto.json'), { exentos: [] }).exentos.includes(id);
 }
 
@@ -179,7 +181,7 @@ export const anotarAprobado = (id, paso, datos, raiz = RAIZ) => actualizar(id, r
 
 const siguienteDePaso = (id, paso, quien) => {
   if (quien === 'manual') return `Lo hace él. No lances ningún agente para esto: corre npm run manual -- --proyecto=${id} --paso=${paso}, que le abre lo que necesita.`;
-  return paso === 'imagenes' ? 'Ahora pregunta «Modo · ...» y «Estilo · ...» en una sola ventana (skill vc-rapido).' : 'Sigue el recorrido normal de esa estación.';
+  return paso === 'imagenes' ? 'El estilo se elige con muestras (skill vc-estilo).' : 'Sigue el recorrido normal de esa estación.';
 };
 
 const siguienteDeRevision = (id, paso, quien) => {
@@ -362,7 +364,7 @@ function preguntaDibujos(ev, raiz, negar, contar) {
 
 function preguntaLocal(ev, negar) {
   if (ev.hook_event_name !== 'PreToolUse' || !(ev.tool_input.questions || []).some((q) => /^\s*equipo local\b/i.test(q.question || ''))) return null;
-  return negar('[equipo-local] Confirma con el dueño directamente en el chat (sin ventanas emergentes) y ejecuta `npm run permiso:local -- --confirmado-en-chat --motivo="<por qué no sirve Colab y cuánto cargará la PC>" -- <orden>`.');
+  return negar('[equipo-local] Si Colab está ocupado no hace falta preguntar: `npm run permiso:local -- --colab-ocupado -- <orden>`. Si falla, confirma con el dueño directamente en el chat (sin ventanas emergentes) y ejecuta `npm run permiso:local -- --confirmado-en-chat --motivo="<por qué no sirve Colab y cuánto cargará la PC>" -- <orden>`.');
 }
 
 /** Lo que sostiene el candado no se toca a mano: los permisos dados, el navegador original y el ajuste que protege la PC. */
@@ -392,7 +394,7 @@ export function decidir({ trabajo, agente, tipo, raiz = RAIZ, reparto = true }) 
     // Un comando sobre un proyecto que no existe no produce nada: es un ejemplo citado en un texto.
     if (t.comando && !fs.existsSync(carpeta(t.id, raiz))) continue;
     const r = leerRegistro(t.id, raiz);
-    if (esperaEstilo(t) && !r.estilo && !terminado(t.id, raiz)) return `[estilo] «${t.id}» aún no tiene estilo registrado. Si el dueño ya lo dijo en el chat, regístralo con \`npm run modo:elegir -- --proyecto=${t.id} --modo=rapido --estilo="<nombre>"\` o \`npm run estilo:elegir -- --proyecto=${t.id} --estilo="<nombre>"\`; si aún no eligió, ${esRapido(t.id, raiz) ? 'pregúntale en el chat qué estilo prefiere' : `enséñale muestras con vc-estilo y pregúntale en el chat`}. ${agente ? 'Detente y devuélveselo al coordinador.' : ''}`;
+    if (esperaEstilo(t) && !r.estilo && !terminado(t.id, raiz)) return `[estilo] «${t.id}» aún no tiene estilo registrado. Si el dueño ya lo dijo en el chat, regístralo con \`npm run estilo:elegir -- --proyecto=${t.id} --estilo="<nombre>"\`; si aún no eligió, ${esRapido(t.id, raiz) ? 'pregúntale en el chat qué estilo prefiere' : `enséñale muestras con vc-estilo y pregúntale en el chat`}. ${agente ? 'Detente y devuélveselo al coordinador.' : ''}`;
     if (!reparto) continue; // el programa no dice qué agente actúa: lo comprobará `npm run cerrar`
     if (t.estaciones.some((e) => permitido(r, e))) continue;
     // Con el video terminado los ajustes son directos; la publicación aún debe hacerla su agente.
@@ -518,6 +520,7 @@ export function atenderHook(ev, raiz = RAIZ) {
     const destinos = [entrada.file_path, entrada.path, entrada.destination].map((x) => String(x || ''));
     if ((destinos.some((x) => x.endsWith(registro)) && !/read|get_/.test(herramienta)) || escribeEnBash(orden, registro)) return negar('[reparto] El registro del reparto no se edita a mano: lo escribe el guardián.');
     if ((destinos.some((x) => /(?:^|\/)proyectos\/[\w-]+\/PIZARRON\.md$/.test(x.replace(/\\/g, '/'))) && !/read|get_/.test(herramienta)) || escribeEnBash(orden, 'PIZARRON.md')) return negar('[pizarrón] PIZARRON.md se genera solo (0 tokens) y no se edita a mano. Usa `npm run pizarron -- --proyecto=<id>` si necesitas refrescarlo.');
+    if ((!lee && destinos.some((x) => x.replace(/\\/g, '/').endsWith(`/${ARCHIVO_PRUEBA}`))) || escribeEnBash(orden, `/${ARCHIVO_PRUEBA}`)) return negar('[prueba] La marca de prueba no se escribe a mano: usa npm run prueba.');
     const enLaPc = ordenProhibida(orden, ev.cwd || raiz, raiz);
     if (enLaPc) return negar(enLaPc);
     if (!lee && tocaCandado(orden, destinos, entrada, raiz)) return negar('[candado] Los permisos, el navegador cerrado y .env.local no se cambian a mano: eso saltaría el permiso del dueño. Si hace falta usar su PC: npm run permiso:local.');

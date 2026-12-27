@@ -1,0 +1,174 @@
+{
+  "idea": "Suegra y nuera se acusan por un pollo; la luz violeta es la jueza, las condena a las dos y acaban haciendo las paces con una duda en las manos",
+  "pulso": 106,
+  "arranque": "seco",
+  "cierre": "boom",
+  "tema": {
+    "notas": [
+      0,
+      3,
+      0,
+      4,
+      2
+    ],
+    "tiempos": [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      1.5
+    ]
+  },
+  "instrumentos": {
+    "bajo": "pizzicato",
+    "arpegio": "guitarra",
+    "acordes": "guitarra",
+    "manto": "cuerdas",
+    "comentario": "clarinete",
+    "percusion": "casera"
+  },
+  "tramos": [
+    {
+      "beat": "beat_01",
+      "siente": "reconoce su casa y toma partido",
+      "emocion": "travesura"
+    },
+    {
+      "beat": "beat_01",
+      "siente": "sabe algo que ellas no: hay algo en la ensalada",
+      "emocion": "intriga",
+      "palabra": "bacterias",
+      "instrumentos": {
+        "comentario": "vibrafono"
+      }
+    },
+    {
+      "beat": "beat_02",
+      "siente": "entiende a la suegra y le cae bien: defiende a su mamá",
+      "emocion": "orgullo",
+      "fuerza": 0.7
+    },
+    {
+      "beat": "beat_03",
+      "siente": "se ríe porque en su casa pasa igual",
+      "emocion": "travesura",
+      "palabra": "eso",
+      "tema": "entero"
+    },
+    {
+      "beat": "beat_04",
+      "siente": "quiere saber qué buscaban",
+      "emocion": "curiosidad"
+    },
+    {
+      "beat": "beat_05",
+      "siente": "descubre que el pollo era una trampa",
+      "emocion": "intriga",
+      "palabra": "trampa",
+      "calla": "una",
+      "remate": "boom",
+      "instrumentos": {
+        "comentario": "vibrafono"
+      }
+    },
+    {
+      "beat": "beat_06",
+      "siente": "cada una se cree la buena, y él también",
+      "emocion": "orgullo",
+      "palabra": "unos",
+      "fuerza": 0.8
+    },
+    {
+      "beat": "beat_07",
+      "siente": "espera el veredicto de la luz violeta",
+      "emocion": "tension",
+      "crece": true,
+      "instrumentos": {
+        "comentario": "vibrafono"
+      }
+    },
+    {
+      "beat": "beat_07",
+      "siente": "cree que ya hay culpable y le da risa",
+      "emocion": "ridiculo",
+      "palabra": "ensaladas",
+      "remate": "torpe"
+    },
+    {
+      "beat": "beat_08",
+      "siente": "se le corta la burla: falta su propio plato",
+      "emocion": "tension",
+      "palabra": "pero",
+      "crece": true,
+      "instrumentos": {
+        "comentario": "vibrafono"
+      }
+    },
+    {
+      "beat": "beat_09",
+      "siente": "la sonrisa se le cae: aguanta la respiración",
+      "emocion": "silencio",
+      "palabra": "Te"
+    },
+    {
+      "beat": "beat_09",
+      "siente": "perdieron las dos, y él con ellas",
+      "emocion": "solemne",
+      "palabra": "dos#2",
+      "calla": "son",
+      "remate": "boom",
+      "fuerza": 1.3
+    },
+    {
+      "beat": "beat_10",
+      "siente": "se ríe del empate",
+      "emocion": "ridiculo",
+      "tema": "roto"
+    },
+    {
+      "beat": "beat_11",
+      "siente": "sospecha, pero todavía sin prueba",
+      "emocion": "intriga",
+      "instrumentos": {
+        "comentario": "vibrafono"
+      }
+    },
+    {
+      "beat": "beat_12",
+      "siente": "admira lo terca que es la suegra",
+      "emocion": "orgullo"
+    },
+    {
+      "beat": "beat_13",
+      "siente": "le da asco: la lechuga no pasa por el fuego",
+      "emocion": "tension",
+      "palabra": "Pero",
+      "crece": true
+    },
+    {
+      "beat": "beat_14",
+      "siente": "respira: seis de siete limpias",
+      "emocion": "alivio",
+      "palabra": "ensaladas",
+      "remate": "brillo"
+    },
+    {
+      "beat": "beat_16",
+      "siente": "le da ternura ver a la suegra ceder",
+      "emocion": "ternura",
+      "tema": "lento"
+    },
+    {
+      "beat": "beat_18",
+      "siente": "se queda con la duda y se mira las manos",
+      "emocion": "intriga",
+      "palabra": "pollo#2",
+      "calla": "mires",
+      "remate": "nada",
+      "tema": "roto",
+      "instrumentos": {
+        "comentario": "vibrafono"
+      }
+    }
+  ]
+}

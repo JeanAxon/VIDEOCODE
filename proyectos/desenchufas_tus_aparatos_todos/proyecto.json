@@ -1,0 +1,93 @@
+{
+  "id": "desenchufas_tus_aparatos_todos",
+  "titulo": "Si desenchufas tus aparatos todos los días, no estás ahorrando casi nada de luz",
+  "descripcion": "Explica por qué desenchufar cargadores y televisores modernos cada noche apenas ahorra centavos al año, qué equipos en espera sí consumen de verdad (como decodificadores y consolas) y en qué aparatos está la mayor parte de la factura eléctrica. El costo exacto varía según la tarifa eléctrica de cada país, pero la proporción entre cargadores, decodificadores y climatización se mantiene similar.",
+  "perfil": "stupy_doo",
+  "modoCine": true,
+  "capturaSegura": true,
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "estado": "en_guion",
+  "arquetipo": "cifra_oculta",
+  "ideaCentral": "Desenchufar cargadores y televisores a diario ahorra centavos mientras el decodificador y la climatización concentran el gasto real.",
+  "operacionMental": [
+    "Comparar el costo anual de un cargador vacío frente a un decodificador y los equipos de climatización",
+    "Usar una regleta con interruptor para lo que sí gasta en espera y enfocarse en los aparatos grandes"
+  ],
+  "lecturaEnFrio": "Mucha gente desenchufa cargadores y televisores cada noche esperando bajar la luz, pero solo ahorra centavos al año mientras ignora las fugas reales y afloja sus contactos.",
+  "descripcionPublicacion": {
+    "promesa": "Desenchufar cargadores cada noche casi no mueve tu recibo de luz.\nAquí ves cuánto ahorras de verdad y dónde se escapa tu dinero.",
+    "avisoLegal": "Cifras de referencia de hogares de Estados Unidos; el gasto real cambia con la tarifa, el clima y los equipos de cada casa."
+  },
+  "comentarioFijado": "¿En tu casa son de los que desenchufan hasta el cargador cada noche o solo apagan con el control?",
+  "beats": [
+    {
+      "id": "beat_01",
+      "titulo": "NO AHORRAS CASI NADA"
+    },
+    {
+      "id": "beat_02",
+      "titulo": "MENOS DE 50 CENTAVOS"
+    },
+    {
+      "id": "beat_03",
+      "titulo": "EL MEDIDOR SIGUE"
+    },
+    {
+      "id": "beat_04",
+      "titulo": "MENOS DE UN VATIO"
+    },
+    {
+      "id": "beat_05",
+      "titulo": "LA CAJA OCULTA"
+    },
+    {
+      "id": "beat_06",
+      "titulo": "30 DÓLARES AL AÑO"
+    },
+    {
+      "id": "beat_07",
+      "titulo": "DÓNDE SE VA EL DINERO"
+    },
+    {
+      "id": "beat_08",
+      "titulo": "CERCA DEL 40 %"
+    },
+    {
+      "id": "beat_09",
+      "titulo": "DAÑAS EL CONTACTO"
+    },
+    {
+      "id": "beat_10",
+      "titulo": "CUÁNDO SÍ DESCONECTAR"
+    },
+    {
+      "id": "beat_11",
+      "titulo": "USA UNA REGLETA"
+    },
+    {
+      "id": "beat_12",
+      "titulo": "EL AHORRO DE VERDAD"
+    },
+    {
+      "id": "beat_13",
+      "titulo": "MÁNDASELO A TU FAMILIA"
+    }
+  ],
+  "lecturaEnFrioRevision": {
+    "revisor": "dueño del canal",
+    "metodo": "humano",
+    "aprobado": true,
+    "fecha": "2026-12-27"
+  },
+  "rubricaEngagement": {
+    "nivel": 2,
+    "disparadorComentarios": "En el beat 6, al mencionar lo que pasa en tu casa con decodificadores y consolas encendidas todo el día, invita a reconocer quién discute por los enchufes en casa.",
+    "razonCompartir": "Se envía a la pareja, padres o familia que desconectan todos los cargadores cada noche esperando bajar el recibo de luz.",
+    "revisor": "dueño del canal",
+    "fecha": "2026-12-27"
+  }
+}

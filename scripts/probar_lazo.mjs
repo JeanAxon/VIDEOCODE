@@ -35,7 +35,7 @@ test('el lote respeta el reparto y no abre otro sin cerrar el anterior', () => {
   assert.throws(() => predecir(plan('f', 'formula'), raiz), /No se abre un lote nuevo.*a, b, c, d, e/);
   for (const id of ['a', 'b', 'c', 'd']) publicar(id, 20);
   publicar('e', 20, 3); // solo Día 3: todavía no cierra
-  assert.throws(() => predecir(plan('f', 'formula'), raiz), /Día 7 de e\./);
+  assert.throws(() => predecir(plan('f', 'formula'), raiz), /falta medir e\./);
   publicar('e', 20, 7);
   assert.equal(predecir(plan('f', 'formula'), raiz).lote, 2);
 });

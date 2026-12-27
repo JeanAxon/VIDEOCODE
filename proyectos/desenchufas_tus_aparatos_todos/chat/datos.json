@@ -1,0 +1,461 @@
+{
+  "titulo": "Si desenchufas tus aparatos todos los días, no estás ahorrando casi nada de luz",
+  "descripcion": "Explica por qué desenchufar cargadores y televisores modernos cada noche apenas ahorra centavos al año, qué equipos en espera sí consumen de verdad (como decodificadores y consolas) y en qué aparatos está la mayor parte de la factura eléctrica. El costo exacto varía según la tarifa eléctrica de cada país, pero la proporción entre cargadores, decodificadores y climatización se mantiene similar.",
+  "arquetipo": "cifra_oculta",
+  "ideaCentral": "Desenchufar cargadores y televisores a diario ahorra centavos mientras el decodificador y la climatización concentran el gasto real.",
+  "operacionMental": [
+    "Comparar el costo anual de un cargador vacío frente a un decodificador y los equipos de climatización",
+    "Usar una regleta con interruptor para lo que sí gasta en espera y enfocarse en los aparatos grandes"
+  ],
+  "lecturaEnFrio": "Mucha gente desenchufa cargadores y televisores cada noche esperando bajar la luz, pero solo ahorra centavos al año mientras ignora las fugas reales y afloja sus contactos.",
+  "disparadorComentarios": "En el beat 6, al mencionar lo que pasa en tu casa con decodificadores y consolas encendidas todo el día, invita a reconocer quién discute por los enchufes en casa.",
+  "razonCompartir": "Se envía a la pareja, padres o familia que desconectan todos los cargadores cada noche esperando bajar el recibo de luz.",
+  "promesa": "Desenchufar cargadores cada noche casi no mueve tu recibo de luz.\nAquí ves cuánto ahorras de verdad y dónde se escapa tu dinero.",
+  "avisoLegal": "Cifras referenciales basadas en consumos promedio; el ahorro real depende de la tarifa eléctrica y el equipo de cada hogar.",
+  "comentarioFijado": "¿En tu casa son de los que desenchufan hasta el cargador cada noche o solo apagan con el control?",
+  "prediccion": {
+    "tipo": "formula",
+    "retencionPct": 32,
+    "causa": "gancho",
+    "cambio": "Gancho que niega la creencia antes de los 3 segundos y muestra la cifra comparativa en el beat 2"
+  },
+  "respiro": 8,
+  "fuentes": [
+    {
+      "dato": "Un cargador de celular moderno enchufado sin uso consume menos de 0.5 vatios y cuesta menos de 50 centavos de dólar al año",
+      "url": "https://www.endesa.com/en/blogs/endesa-s-blog/tip/cargar-movil",
+      "beats": [
+        2
+      ]
+    },
+    {
+      "dato": "Los televisores modernos en reposo consumen menos de 1 vatio, menos de 1 dólar al año",
+      "url": "https://www.verdeenergy.com/truth-about-standby-power/",
+      "beats": [
+        4
+      ]
+    },
+    {
+      "dato": "Un decodificador de televisión por cable en espera consume entre 15 y 30 vatios, hasta 20 veces más que un televisor moderno y cerca de 30 dólares al año",
+      "url": "https://costrunning.com/standby-power-cost/",
+      "beats": [
+        5,
+        6
+      ]
+    },
+    {
+      "dato": "La climatización, el calentamiento de agua y la refrigeración concentran la mayor parte del consumo eléctrico del hogar",
+      "url": "https://www.eia.gov/energyexplained/use-of-energy/homes.php",
+      "beats": [
+        7,
+        8
+      ]
+    }
+  ],
+  "actores": {
+    "celular": {
+      "tipo": "objeto",
+      "objeto": "celular",
+      "acento": "azul",
+      "tamano": "chico"
+    },
+    "recibo": {
+      "tipo": "documento",
+      "titulo": "Recibo de luz",
+      "subtitulo": "Consumo mensual",
+      "acento": "azul",
+      "filas": [
+        {
+          "id": "total",
+          "tipo": "linea",
+          "etiqueta": "Total a pagar",
+          "valor": 100,
+          "prefijo": "$"
+        },
+        {
+          "id": "cargador",
+          "tipo": "linea",
+          "etiqueta": "Cargador vacio",
+          "valor": 0.04,
+          "prefijo": "$",
+          "oculta": true
+        }
+      ]
+    },
+    "moneda": {
+      "tipo": "objeto",
+      "objeto": "moneda",
+      "acento": "ambar",
+      "tamano": "chico"
+    },
+    "ahorro_anual": {
+      "tipo": "cifra",
+      "valor": 0.5,
+      "desde": 0,
+      "prefijo": "$",
+      "decimales": 2,
+      "etiqueta": "Cargador al año",
+      "acento": "ambar"
+    },
+    "reloj": {
+      "tipo": "objeto",
+      "objeto": "cronometro",
+      "acento": "naranja",
+      "tamano": "chico"
+    },
+    "tv_cifra": {
+      "tipo": "cifra",
+      "valor": 1,
+      "desde": 0,
+      "prefijo": "$",
+      "etiqueta": "TV en reposo al año",
+      "acento": "azul"
+    },
+    "balanza": {
+      "tipo": "objeto",
+      "objeto": "balanza",
+      "texto": "TV 1 W",
+      "subtexto": "Deco 20 W",
+      "acento": "naranja"
+    },
+    "casa": {
+      "tipo": "objeto",
+      "objeto": "casa",
+      "acento": "azul"
+    },
+    "deco_cifra": {
+      "tipo": "cifra",
+      "valor": 30,
+      "desde": 0,
+      "prefijo": "$",
+      "etiqueta": "Decodificador al año",
+      "acento": "naranja"
+    },
+    "barra_clima": {
+      "tipo": "barra",
+      "valor": 0,
+      "maximo": 100,
+      "etiqueta": "Clima agua y refri %",
+      "acento": "naranja"
+    },
+    "alerta_enchufe": {
+      "tipo": "etiqueta",
+      "texto": "Contacto flojo y calor",
+      "acento": "naranja"
+    },
+    "reloj_arena": {
+      "tipo": "objeto",
+      "objeto": "reloj_arena",
+      "acento": "naranja",
+      "tamano": "chico"
+    },
+    "candado": {
+      "tipo": "objeto",
+      "objeto": "candado",
+      "acento": "verde",
+      "tamano": "chico"
+    },
+    "plan": {
+      "tipo": "pantalla",
+      "app": "Ahorro real",
+      "acento": "azul",
+      "filas": [
+        {
+          "id": "regleta",
+          "tipo": "boton",
+          "texto": "Regleta con botón",
+          "confirmacion": "Apagado sin jalar"
+        },
+        {
+          "id": "deco",
+          "tipo": "texto",
+          "texto": "Deco y consola",
+          "oculta": true
+        },
+        {
+          "id": "clima",
+          "tipo": "texto",
+          "texto": "Revisa aire y refri",
+          "oculta": true
+        }
+      ]
+    },
+    "deslizador_clima": {
+      "tipo": "deslizador",
+      "izquierda": "Esfuerzo",
+      "derecha": "Ahorro",
+      "etiqueta": "Clima y refri",
+      "valor": 0.15,
+      "acento": "verde"
+    },
+    "billetes": {
+      "tipo": "objeto",
+      "objeto": "billetes",
+      "acento": "verde",
+      "tamano": "chico"
+    },
+    "titular_final": {
+      "tipo": "titular",
+      "texto": "Ataca el gasto real",
+      "acento": "verde"
+    }
+  },
+  "beats": [
+    {
+      "n": 1,
+      "titular": "NO AHORRAS CASI NADA",
+      "enfasis": [
+        "cargador",
+        "monedas"
+      ],
+      "texto": "Desenchufar tu cargador cada noche no te ahorra casi nada de luz. Pasas todo el año agachándote para bajar apenas unas monedas del recibo.",
+      "acciones": [
+        "inicio | aparecer | celular",
+        "cargador | resaltar | celular",
+        "ahorra | sacudir | celular",
+        "luz | aparecer | recibo | junto_a=celular",
+        "agachándote | subrayar | recibo | fila=total",
+        "monedas | aparecer | moneda | debajo_de=recibo, camara=fija",
+        "monedas | resaltar | moneda"
+      ]
+    },
+    {
+      "n": 2,
+      "titular": "MENOS DE 50 CENTAVOS",
+      "enfasis": [
+        "cien",
+        "cincuenta"
+      ],
+      "texto": "Mira tu factura de cien dólares y ponle al lado ese ahorro. Un cargador moderno vacío te cuesta menos de cincuenta centavos al año.",
+      "acciones": [
+        "factura | subrayar | recibo | fila=total",
+        "factura | salir | celular",
+        "ponle | aparecer | ahorro_anual | junto_a=recibo, camara=fija",
+        "ponle | resaltar | ahorro_anual",
+        "ponle | salir | moneda",
+        "cargador | contar | ahorro_anual | valor=0.5",
+        {
+          "en": "vacío",
+          "hacer": "resaltar",
+          "actor": "ahorro_anual"
+        },
+        "cincuenta | resaltar | ahorro_anual"
+      ]
+    },
+    {
+      "n": 3,
+      "titular": "EL MEDIDOR SIGUE",
+      "enfasis": [
+        "medidor",
+        "fugas"
+      ],
+      "texto": "Crees que ya bajaste la cuenta pero el medidor sigue corriendo. Persigues centavos pequeños y dejas pasar las fugas que inflan tu recibo.",
+      "acciones": [
+        {
+          "en": "Crees",
+          "hacer": "resaltar",
+          "actor": "ahorro_anual"
+        },
+        "cuenta | resaltar | recibo",
+        "medidor | aparecer | reloj | junto_a=recibo, camara=fija",
+        "medidor | resaltar | reloj",
+        "centavos | salir | ahorro_anual",
+        "centavos | accionar | reloj",
+        "fugas | subrayar | recibo | fila=total",
+        "recibo | sacudir | reloj"
+      ]
+    },
+    {
+      "n": 4,
+      "titular": "MENOS DE UN VATIO",
+      "enfasis": [
+        "vatio",
+        "dólar"
+      ],
+      "texto": "El televisor moderno en reposo consume menos de un solo vatio. Desconectarlo todas las noches apenas te ahorra un dólar en doce meses.",
+      "acciones": [
+        {
+          "en": "televisor",
+          "hacer": "aparecer",
+          "actor": "tv_cifra",
+          "junto_a": "reloj"
+        },
+        {
+          "en": "televisor",
+          "hacer": "aparecer",
+          "actor": "ahorro_anual",
+          "junto_a": "tv_cifra",
+          "camara": "fija"
+        },
+        "televisor | salir | ahorro_anual",
+        "consume | resaltar | tv_cifra",
+        "vatio | contar | tv_cifra | valor=1",
+        "noches | resaltar | tv_cifra",
+        "dólar | resaltar | tv_cifra",
+        "meses | encoger | tv_cifra | factor=0.8"
+      ]
+    },
+    {
+      "n": 5,
+      "titular": "LA CAJA OCULTA",
+      "enfasis": [
+        "caja",
+        "veinte"
+      ],
+      "texto": "Pero hay una caja junto al televisor que gasta sin parar. Ese decodificador de cable consume veinte veces más aunque esté apagado.",
+      "acciones": [
+        "caja | aparecer | balanza | junto_a=tv_cifra",
+        "gasta | accionar | balanza",
+        "decodificador | resaltar | balanza",
+        "decodificador | salir | tv_cifra",
+        "veinte | crecer | balanza | factor=1.3",
+        "apagado | sacudir | balanza"
+      ]
+    },
+    {
+      "n": 6,
+      "titular": "30 DÓLARES AL AÑO",
+      "enfasis": [
+        "casa",
+        "treinta"
+      ],
+      "texto": "En tu casa esas cajas y consolas viejas trabajan todo el día. Un solo decodificador en espera puede costarte treinta dólares cada año.",
+      "acciones": [
+        "casa | aparecer | casa | junto_a=balanza",
+        "trabajan | accionar | balanza",
+        "decodificador | aparecer | deco_cifra | junto_a=casa",
+        "decodificador | salir | balanza",
+        "treinta | contar | deco_cifra | valor=30",
+        "año | sacudir | deco_cifra"
+      ]
+    },
+    {
+      "n": 7,
+      "titular": "DÓNDE SE VA EL DINERO",
+      "enfasis": [
+        "calor",
+        "frío"
+      ],
+      "texto": "Entonces dónde se va casi todo el dinero de tu recibo eléctrico. El mayor golpe viene del calor y del frío dentro del hogar.",
+      "acciones": [
+        "todo | resaltar | deco_cifra",
+        "recibo | aparecer | barra_clima | junto_a=casa",
+        "recibo | salir | deco_cifra",
+        "golpe | resaltar | barra_clima",
+        "calor | contar | barra_clima | valor=30",
+        "hogar | resaltar | casa"
+      ]
+    },
+    {
+      "n": 8,
+      "titular": "MÁS DE LA MITAD",
+      "enfasis": [
+        "aire",
+        "mitad"
+      ],
+      "texto": "El aire acondicionado y el calentador de agua dominan tu consumo eléctrico. Junto al refrigerador se llevan más de la mitad del recibo [pausa larga].",
+      "acciones": [
+        "aire | contar | barra_clima | valor=42",
+        "calentador | resaltar | barra_clima",
+        "consumo | sacudir | barra_clima",
+        "refrigerador | contar | barra_clima | valor=55",
+        "mitad | crecer | barra_clima | factor=1.3"
+      ]
+    },
+    {
+      "n": 9,
+      "titular": "DAÑAS EL CONTACTO",
+      "enfasis": [
+        "afloja",
+        "calienta"
+      ],
+      "texto": "Jalar cables todos los días además afloja el enchufe de la pared. Un contacto flojo se calienta con el tiempo y daña tus aparatos.",
+      "acciones": [
+        "cables | aparecer | alerta_enchufe | debajo_de=casa",
+        "cables | salir | barra_clima",
+        "afloja | sacudir | alerta_enchufe",
+        "pared | resaltar | casa",
+        "calienta | aparecer | reloj_arena | junto_a=alerta_enchufe",
+        "daña | accionar | reloj_arena"
+      ]
+    },
+    {
+      "n": 10,
+      "titular": "CUÁNDO SÍ DESCONECTAR",
+      "enfasis": [
+        "tormentas",
+        "protege"
+      ],
+      "texto": "Pero eso no significa que debas dejar todo conectado si sales lejos. En tormentas eléctricas o viajes largos desconectar protege tus equipos de picos.",
+      "acciones": [
+        "significa | salir | reloj_arena",
+        "significa | salir | alerta_enchufe",
+        "significa | resaltar | casa",
+        "conectado | resaltar | casa",
+        "tormentas | aparecer | candado | junto_a=casa",
+        "desconectar | accionar | candado",
+        "picos | resaltar | candado"
+      ]
+    },
+    {
+      "n": 11,
+      "titular": "USA UNA REGLETA",
+      "enfasis": [
+        "regleta",
+        "apagar"
+      ],
+      "texto": "Una regleta con interruptor corta ese consumo en espera al instante. Conectas ahí el decodificador y la consola para apagar sin jalar.",
+      "acciones": [
+        "regleta | aparecer | plan | junto_a=casa",
+        "regleta | salir | candado",
+        "consumo | subrayar | plan | fila=regleta",
+        "Conectas | resaltar | plan",
+        "decodificador | mostrar | plan | fila=deco",
+        {
+          "en": "apagar",
+          "hacer": "cambiar",
+          "actor": "plan",
+          "fila": "regleta",
+          "valor": "Apagado sin jalar"
+        },
+        "jalar | resaltar | plan"
+      ]
+    },
+    {
+      "n": 12,
+      "titular": "EL AHORRO DE VERDAD",
+      "enfasis": [
+        "refrigerador",
+        "ahorra"
+      ],
+      "texto": "Para bajar el recibo de verdad revisa el refrigerador y el aire [pausa]. Bajar ese esfuerzo diario ahorra más que cien cargadores desconectados [pausa larga].",
+      "acciones": [
+        "recibo | mostrar | plan | fila=clima",
+        "recibo | salir | casa",
+        "refrigerador | subrayar | plan | fila=clima",
+        "esfuerzo | aparecer | deslizador_clima | junto_a=plan",
+        "esfuerzo | salir | plan",
+        "ahorra | valor | deslizador_clima | valor=0.85",
+        "desconectados | resaltar | deslizador_clima"
+      ]
+    },
+    {
+      "n": 13,
+      "titular": "MÁNDASELO A TU FAMILIA",
+      "enfasis": [
+        "Mándaselo",
+        "familia"
+      ],
+      "texto": "Deja de pelear cada noche por un cargador que cuesta pocos centavos. Mándaselo a quien en tu familia desenchufa todo esperando bajar la luz.",
+      "acciones": [
+        "pelear | aparecer | billetes | junto_a=deslizador_clima",
+        "cargador | salir | deslizador_clima",
+        "cargador | resaltar | billetes",
+        "centavos | crecer | billetes | factor=1.3",
+        "familia | aparecer | titular_final | debajo_de=billetes",
+        "esperando | crecer | titular_final | factor=1.15",
+        "luz | resaltar | titular_final"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "necesidades": [
+    {
+      "nombre": "grifo_abierto",
+      "descripcion": "Llave de cocina abierta, chorro sobre el fregadero",
+      "categoria": "liquido",
+      "buscar": "faucet water"
+    },
+    {
+      "nombre": "callar_shh",
+      "descripcion": "Shh para pedir silencio",
+      "categoria": "personas",
+      "fabricar": {
+        "tipo": "vapor",
+        "tono": "agudo",
+        "forma": "baja",
+        "seg": 0.6
+      }
+    },
+    {
+      "nombre": "celular_mensaje",
+      "descripcion": "Aviso de mensaje en el celular",
+      "categoria": "ui",
+      "buscar": "message notification",
+      "fabricar": {
+        "tipo": "pitido",
+        "tono": "agudo",
+        "forma": "sube",
+        "seg": 0.4
+      }
+    },
+    {
+      "nombre": "tallar_fibra",
+      "descripcion": "Fibra que talla una superficie mojada",
+      "categoria": "movimiento",
+      "buscar": "scrubbing"
+    },
+    {
+      "nombre": "tela_tiron",
+      "descripcion": "Tirón de un trapo",
+      "categoria": "movimiento",
+      "buscar": "cloth whoosh",
+      "fabricar": {
+        "tipo": "aire",
+        "tono": "medio",
+        "forma": "sube",
+        "seg": 0.4
+      }
+    },
+    {
+      "nombre": "baboso_estirar",
+      "descripcion": "Hilo pegajoso que se estira",
+      "fabricar": {
+        "tipo": "aplastar",
+        "tono": "agudo",
+        "forma": "sube",
+        "seg": 0.6
+      }
+    },
+    {
+      "nombre": "fruta_exprimir",
+      "descripcion": "Medio limón que se exprime",
+      "fabricar": {
+        "tipo": "aplastar",
+        "tono": "medio",
+        "forma": "baja",
+        "seg": 0.5
+      }
+    },
+    {
+      "nombre": "lechuga_trozar",
+      "descripcion": "Hojas de lechuga que se trozan",
+      "fabricar": {
+        "tipo": "crujido",
+        "tono": "agudo",
+        "forma": "igual",
+        "seg": 0.5
+      }
+    },
+    {
+      "nombre": "luz_violeta",
+      "descripcion": "Luz ultravioleta que se enciende y descubre algo",
+      "fabricar": {
+        "tipo": "zumbido",
+        "tono": "medio",
+        "forma": "sube",
+        "seg": 0.9
+      }
+    },
+    {
+      "nombre": "pantallas_encender",
+      "descripcion": "Muchas pantallas que se encienden en cadena",
+      "fabricar": {
+        "tipo": "electricidad",
+        "tono": "agudo",
+        "forma": "sube",
+        "seg": 0.8
+      }
+    },
+    {
+      "nombre": "horno_fuego",
+      "descripcion": "Fuego suave de horno",
+      "fabricar": {
+        "tipo": "fuego",
+        "tono": "grave",
+        "forma": "igual",
+        "seg": 2.5
+      }
+    },
+    {
+      "nombre": "palmas_chocan",
+      "descripcion": "Palma que frena a otra mano, choque suave",
+      "categoria": "impacto",
+      "fabricar": {
+        "tipo": "golpe",
+        "tono": "agudo",
+        "forma": "baja",
+        "seg": 0.2
+      }
+    },
+    {
+      "nombre": "espuma_jabon",
+      "descripcion": "Espuma de jabón que crece entre las manos",
+      "categoria": "liquido",
+      "fabricar": {
+        "tipo": "burbujas",
+        "tono": "agudo",
+        "forma": "igual",
+        "seg": 1.2
+      }
+    },
+    {
+      "nombre": "botella_glu",
+      "descripcion": "Botella que se vacía a borbotones",
+      "categoria": "liquido",
+      "fabricar": {
+        "tipo": "burbujas",
+        "tono": "grave",
+        "forma": "igual",
+        "seg": 0.8
+      }
+    }
+  ],
+  "ambientes": []
+}

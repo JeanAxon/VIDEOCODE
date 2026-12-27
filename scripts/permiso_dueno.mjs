@@ -1,8 +1,11 @@
 // Permiso del dueño para usar la PC local (todo desde el chat, sin ventanas ni notificaciones de escritorio):
 //
 //   npm run permiso:local -- --confirmado-en-chat --motivo="<por qué no sirve Colab y cuánto cargará la PC>" -- <orden>
+//   npm run permiso:local -- --colab-ocupado -- <orden>
 //
-// Solo se ejecuta cuando el dueño lo aprobó en el chat. La orden corre en su PC con prioridad baja. El permiso es de ESE proceso
+// --colab-ocupado es el permiso permanente del dueño (2026-12-27, todos los modos): aquí se comprueba que otro trabajo tenga Colab
+// y que la gráfica dedicada esté libre; si no, no se ejecuta (código 75). La voz sale entonces con el modelo local.
+// En cualquier otro caso solo se ejecuta cuando el dueño lo aprobó en el chat. La orden corre en su PC con prioridad baja. El permiso es de ESE proceso
 // y de los que él lance: muere con la orden y no sirve para otra.
 // El candado del navegador (candado_navegador.mjs) busca el mismo permiso subiendo por los procesos padre.
 // Solo usa módulos de Node: lo carga el guardián en cada acción.
@@ -97,6 +100,15 @@ export const NO_INSISTAS = 'El dueño no dio permiso. No insistas ni busques otr
 
 /* ------------------------------------------------------------------ una orden en la PC */
 
+export const NO_APLICA = 75;
+
+/** Por qué no vale ahora el permiso permanente; null si vale. `ocupado`: colabOcupado(). `gpu`: estadoGpuLocal(). */
+export function motivoNoAplica(ocupado, gpu) {
+  if (!ocupado) return '[permiso] Colab no está ocupado: lanza la orden normal, que va a Colab. Si Colab falla, pregunta al dueño en el chat y usa --confirmado-en-chat.';
+  if (!gpu.libre) return `[permiso] Colab está ocupado, pero la gráfica dedicada tampoco está libre (${gpu.resumen}): repite la orden normal con --esperar-cola.`;
+  return null;
+}
+
 /** Pasa la señal a la orden, no a la envoltura: si muriera solo la envoltura, la orden seguiría cargando la PC. */
 function detener(hijo, senal, envuelta) {
   let destinos = [];
@@ -106,7 +118,7 @@ function detener(hijo, senal, envuelta) {
 }
 
 /** Si el dueño aprobó en el chat (--confirmado-en-chat), ejecuta la orden aquí. Devuelve su código de salida. */
-export async function ejecutarConPermiso({ motivo, orden, confirmadoEnChat = false }, { raiz = RAIZ, ventana = abrirVentana } = {}) {
+export async function ejecutarConPermiso({ motivo, orden, confirmadoEnChat = false }, { raiz = RAIZ, ventana = abrirVentana, entorno = process.env } = {}) {
   if (!orden?.length || (motivo || '').trim().length < MOTIVO_MIN) throw new Error('Uso: npm run permiso:local -- --confirmado-en-chat --motivo="<por qué no sirve Colab y cuánto cargará la PC>" -- <orden>');
   if (!confirmadoEnChat) {
     if (ventana === abrirVentana) {
@@ -121,7 +133,7 @@ export async function ejecutarConPermiso({ motivo, orden, confirmadoEnChat = fal
   try {
     try { os.setPriority(10); } catch { /* sigue con la normal */ } // la heredan los hijos: la PC sigue respondiendo
     return await new Promise((listo, fallo) => {
-      const hijo = spawn(programa, argumentos, { stdio: 'inherit', env: entornoDedicada() });
+      const hijo = spawn(programa, argumentos, { stdio: 'inherit', env: entornoDedicada(entorno) });
       for (const s of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(s, () => detener(hijo, s, envuelta));
       hijo.on('error', fallo);
       hijo.on('exit', (codigo) => listo(codigo ?? 1));
@@ -134,8 +146,16 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const corte = args.indexOf('--');
   const flags = args.slice(0, corte < 0 ? args.length : corte);
   const motivo = flags.find((a) => a.startsWith('--motivo='))?.slice(9);
-  const confirmadoEnChat = flags.includes('--confirmado-en-chat');
-  ejecutarConPermiso({ motivo, orden: corte < 0 ? [] : args.slice(corte + 1), confirmadoEnChat })
+  const orden = corte < 0 ? [] : args.slice(corte + 1);
+  const porColabOcupado = async () => { // se cargan aquí: esos módulos cargan este
+    const [{ colabOcupado }, { entornoVozLocal, estadoGpuLocal }] = await Promise.all([import('./en_colab.mjs'), import('./equipo_local.mjs')]);
+    const ocupado = colabOcupado();
+    const no = motivoNoAplica(ocupado, estadoGpuLocal());
+    if (no) { console.error(no); return NO_APLICA; }
+    console.error(`[permiso] Colab ocupado${ocupado.dueno ? ` con «${ocupado.dueno}»` : ''}: esta orden corre en la gráfica dedicada.`);
+    return ejecutarConPermiso({ motivo: 'Permiso permanente del dueño: Colab está ocupado', orden, confirmadoEnChat: true }, { entorno: entornoVozLocal() });
+  };
+  (flags.includes('--colab-ocupado') ? porColabOcupado() : ejecutarConPermiso({ motivo, orden, confirmadoEnChat: flags.includes('--confirmado-en-chat') }))
     .then((codigo) => { process.exitCode = codigo; })
     .catch((e) => { console.error(e.message); process.exitCode = 1; });
 }

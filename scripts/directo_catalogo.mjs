@@ -139,10 +139,10 @@ export function sumar2d(catalogo, nuevas, fecha) {
   });
   return [...catalogo.filter((e) => e.dimension !== '2d').map((e) => ({ ...e, dimension: '3d' })), ...fichas].sort((a, b) => (a.pieza + a.nombre).localeCompare(b.pieza + b.nombre));
 }
-/** Cada video se modeló a su tamaño: su adulto más alto dice por cuánto multiplicar para que mida 1,75. Null si no se sabe o no hace falta. */
+/** Cada video se modeló a su tamaño (piezas_directo junta varios, así que no se sabe): su adulto más alto dice por cuánto multiplicar para que mida 1,75. Null si no se sabe o no hace falta. */
 export function escalas(catalogo) {
   const adulto = {};
-  for (const e of catalogo) if (e.nombre.startsWith('persona ')) adulto[e.video] = Math.max(adulto[e.video] || 0, e.mide[1]);
+  for (const e of catalogo) if (e.nombre.startsWith('persona ') && e.video !== 'piezas_directo') adulto[e.video] = Math.max(adulto[e.video] || 0, e.mide[1]);
   return (e) => (e.dimension === '2d' || e.nombre.startsWith('persona ') || !adulto[e.video] ? null : Number((1.75 / adulto[e.video]).toFixed(2)));
 }
 

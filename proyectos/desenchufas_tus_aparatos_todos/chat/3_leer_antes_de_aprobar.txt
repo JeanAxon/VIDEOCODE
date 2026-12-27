@@ -1,0 +1,65 @@
+Si desenchufas tus aparatos todos los días, no estás ahorrando casi nada de luz
+Dura alrededor de 105 segundos.
+
+LO QUE DICE LA VOZ
+
+1. Desenchufar tu cargador cada noche no te ahorra casi nada de luz. Pasas todo el año agachándote para bajar apenas unas monedas del recibo.
+
+2. Mira tu factura de cien dólares y ponle al lado ese ahorro. Un cargador moderno vacío te cuesta menos de cincuenta centavos al año.
+
+3. Crees que ya bajaste la cuenta pero el medidor sigue corriendo. Persigues centavos pequeños y dejas pasar las fugas que inflan tu recibo.
+
+4. El televisor moderno en reposo consume menos de un solo vatio. Desconectarlo todas las noches apenas te ahorra un dólar en doce meses.
+
+5. Pero hay una caja junto al televisor que gasta sin parar. Ese decodificador de cable consume veinte veces más aunque esté apagado.
+
+6. En tu casa esas cajas y consolas viejas trabajan todo el día. Un solo decodificador en espera puede costarte treinta dólares cada año.
+
+7. Entonces dónde se va casi todo el dinero de tu recibo eléctrico. El mayor golpe viene del calor y del frío dentro del hogar.
+
+8. El aire acondicionado y el calentador de agua dominan tu consumo eléctrico. Junto al refrigerador se llevan más de la mitad del recibo.
+
+9. Jalar cables todos los días además afloja el enchufe de la pared. Un contacto flojo se calienta con el tiempo y daña tus aparatos.
+
+10. Pero eso no significa que debas dejar todo conectado si sales lejos. En tormentas eléctricas o viajes largos desconectar protege tus equipos de picos.
+
+11. Una regleta con interruptor corta ese consumo en espera al instante. Conectas ahí el decodificador y la consola para apagar sin jalar.
+
+12. Para bajar el recibo de verdad revisa el refrigerador y el aire. Bajar ese esfuerzo diario ahorra más que cien cargadores desconectados.
+
+13. Deja de pelear cada noche por un cargador que cuesta pocos centavos. Mándaselo a quien en tu familia desenchufa todo esperando bajar la luz.
+
+DATOS QUE HAY QUE COMPROBAR
+Abre cada dirección y mira si dice lo mismo.
+
+- Un cargador de celular moderno enchufado sin uso consume menos de 0.5 vatios y cuesta menos de 50 centavos de dólar al año
+  https://www.endesa.com/en/blogs/endesa-s-blog/tip/cargar-movil
+- Los televisores modernos en reposo consumen menos de 1 vatio, menos de 1 dólar al año
+  https://www.verdeenergy.com/truth-about-standby-power/
+  Aviso: no pude abrirla desde el programa; ábrela tú
+- Un decodificador de televisión por cable en espera consume entre 15 y 30 vatios, hasta 20 veces más que un televisor moderno y cerca de 30 dólares al año
+  https://costrunning.com/standby-power-cost/
+- La climatización, el calentamiento de agua y la refrigeración concentran la mayor parte del consumo eléctrico del hogar
+  https://www.eia.gov/energyexplained/use-of-energy/homes.php
+
+EN UNA LECTURA RÁPIDA, EL VIDEO CUENTA ESTO
+Mucha gente desenchufa cargadores y televisores cada noche esperando bajar la luz, pero solo ahorra centavos al año mientras ignora las fugas reales y afloja sus contactos.
+
+POR QUÉ COMENTARÍAN
+En el beat 6, al mencionar lo que pasa en tu casa con decodificadores y consolas encendidas todo el día, invita a reconocer quién discute por los enchufes en casa.
+
+POR QUÉ LO COMPARTIRÍAN
+Se envía a la pareja, padres o familia que desconectan todos los cargadores cada noche esperando bajar el recibo de luz.
+
+COMENTARIO FIJADO
+¿En tu casa son de los que desenchufan hasta el cargador cada noche o solo apagan con el control?
+
+LO QUE ARREGLÓ EL PROGRAMA
+- Parte 2: Se resalta ahorro_anual en «vacío» para que no quede quieto
+- Parte 11: El botón «Regleta con botón» cambia a «Apagado sin jalar»: pulsado no se leía
+- Parte 3: Se resalta ahorro_anual en «Crees» para que no quede quieto
+- Parte 4: tv_cifra se colocó junto a reloj: ahorro_anual todavía no estaba
+- Parte 4: Se añadió la entrada de ahorro_anual
+
+¿Algo no te gusta? Escríbeselo al chat con tus palabras, pídele el JSON con lo que cambia y vuelve a usar npm run chat:recibir.
+¿Está bien? Usa npm run chat:producir: te pedirá tu aprobación y hará el video.

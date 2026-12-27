@@ -9,7 +9,7 @@
 //   npm run piezas -- --proyecto=<id> --estado   solo dice qué falta
 //
 // proyectos/<id>/piezas.json (lo escribe quien hace las escenas):
-//   { "referencia": "Referencias/<nombre>/video.mp4",      // o null si no hay
+//   { "referencia": "referencias/<nombre>/video.mp4",      // o null si no hay
 //     "piezas": [ { "id": "piel", "acepta": ["piel"], "beat": "beat_01", "seg": 1.0,
 //                   "recorte": [0, 0.3, 1, 0.5],           // opcional: x, y, ancho, alto (0 a 1)
 //                   "referencia": { "seg": 8.2, "recorte": [0, 0.2, 1, 0.6] } } ] }
@@ -52,16 +52,16 @@ const rutas = (id) => {
   return { ...r, config: path.join(r.carpetaProyecto, 'piezas.json'), dir: path.join(r.carpetaSalida, 'piezas') };
 };
 
-/** Referencias que nombran los documentos del proyecto (Referencias/<nombre>). */
+/** Referencias que nombran los documentos del proyecto (referencias/<nombre>). */
 export function referenciasCitadas(textos) {
   const halladas = new Set();
-  for (const t of textos) for (const m of t.matchAll(/Referencias\/([\w.-]+)/g)) halladas.add(m[1]);
+  for (const t of textos) for (const m of t.matchAll(/[Rr]eferencias\/([\w.-]+)/g)) halladas.add(m[1]);
   return [...halladas];
 }
 
 function citadasPor(r) {
   return referenciasCitadas(['AVANCE.md', 'estilo.json', 'storyboard.md'].map((f) => leerTexto(path.join(r.carpetaProyecto, f))))
-    .filter((n) => fs.existsSync(path.join(RAIZ, 'Referencias', n, 'video.mp4')));
+    .filter((n) => fs.existsSync(path.join(RAIZ, 'referencias', n, 'video.mp4')));
 }
 
 export function admiteAcabadoMuneco(estilo, referencia) {
@@ -96,7 +96,7 @@ export function revisarConfig(cfg, citadas = []) {
       }
     }
   }
-  if (!cfg.referencia && citadas.length) faltas.push(`piezas.json: el proyecto cita Referencias/${citadas[0]}, pero "referencia" está vacía.`);
+  if (!cfg.referencia && citadas.length) faltas.push(`piezas.json: el proyecto cita referencias/${citadas[0]}, pero "referencia" está vacía.`);
   if (cfg.referencia && piezas.filter((p) => Number.isFinite(p.referencia?.seg)).length < 3) {
     faltas.push('piezas.json: con referencia, al menos 3 piezas llevan "referencia.seg" (el momento donde se ve esa misma pieza).');
   }
@@ -213,7 +213,7 @@ export async function capturarPiezas(id, solo = null, { entornoCompartido = null
   const cfg = leerJsonOpcional(r.config);
   const errores = revisarConfig(cfg, citadasPor(r));
   if (errores.length) throw new Error(errores.join('\n'));
-  const video = cfg.referencia && path.join(RAIZ, cfg.referencia);
+  const video = cfg.referencia && path.join(RAIZ, cfg.referencia.replace(/^Referencias\//, 'referencias/')); // los proyectos antiguos la citan con mayúscula
   if (video && !fs.existsSync(video)) throw new Error(`No existe la referencia: ${cfg.referencia}`);
   const tiempos = JSON.parse(fs.readFileSync(path.join(r.carpetaSalida, 'audio_tiempos.json'), 'utf8'));
   const fps = tiempos.fps || 30;

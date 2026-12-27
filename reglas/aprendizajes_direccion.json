@@ -21,12 +21,11 @@
       "pista": "la partitura debe rechazar el hueco antes del render",
       "proyectos": [
         "comer_rapido_saciedad",
-        "broma_concepto_transferencia",
-        "lavar_el_pollo"
+        "broma_concepto_transferencia"
       ],
-      "enUltimos": "1/5",
-      "candidato": true,
-      "ejemplo": "beat_05: sin novedad desde 29.4 s (máximo 3 s)"
+      "enUltimos": "0/5",
+      "candidato": false,
+      "ejemplo": "beat_04: sin novedad desde 27.6 s (máximo 3 s)"
     },
     "ritmo_arranque": {
       "descripcion": "Menos de 2 cambios en los primeros 3 s",
@@ -183,14 +182,9 @@
     },
     {
       "id": "lavar_el_pollo",
-      "fecha": 1798383217167.6748,
+      "fecha": 1798401236595.837,
       "prueba": false,
-      "codigos": {
-        "ritmo_sin_novedad": {
-          "n": 13,
-          "ejemplo": "beat_05: sin novedad desde 29.4 s (máximo 3 s)"
-        }
-      }
+      "codigos": {}
     }
   ]
 }

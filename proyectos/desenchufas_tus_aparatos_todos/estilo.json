@@ -1,0 +1,34 @@
+{
+  "pedido_por_dueno": "corrije el texto, haz de nuevo los graficos, esta vez en 3d, y hazlo en automatico todo, solo entregame el video final",
+  "recomendada": "estudio",
+  "propuestas": [
+    {
+      "id": "estudio",
+      "nombre": "Estudio 3D",
+      "estilo": "estudio_3d",
+      "combinacion": "3d_con_rotulos_2d",
+      "por_que": "Los aparatos de la casa son los protagonistas: en 3D se reconocen, se tocan y se comparan por tamaño de gasto; los rótulos 2D dan las cifras exactas",
+      "costo": "alto: cada escena y cada aparato se programa",
+      "riesgo": "medio: que los aparatos parezcan juguetes, que los cables floten o que la noche quede demasiado oscura"
+    }
+  ],
+  "acabado": {
+    "look": "pixar_dorado",
+    "ambiente": "casa de noche cálida y legible",
+    "luz": "luz lateral de lámpara, relleno suave, contorno azul de ventana y sombra de contacto",
+    "camara": "a la altura del objeto, un aparato protagonista por plano",
+    "paleta": {
+      "pared": "#E9C9A0",
+      "madera": "#A8683C",
+      "noche": "#2F4A7A",
+      "lampara": "#FFC777",
+      "aparato_claro": "#F6EFE3",
+      "aparato_oscuro": "#3A3F4B",
+      "rotulo_texto": "#2B2420",
+      "rotulo_fondo": "#FFF8EA",
+      "gasto_centavos": "#4FB286",
+      "gasto_grande": "#E8553A"
+    },
+    "reglas_color": "Verde solo para gasto de centavos; coral solo para gasto grande"
+  }
+}

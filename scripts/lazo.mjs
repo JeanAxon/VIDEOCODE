@@ -14,6 +14,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { estadoPrueba, listarPruebas } from './pruebas.mjs';
 import { avisosRecetas, leerReceta, mensajeFalta, resultados } from './recetas_gancho.mjs';
 
 export const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -135,15 +136,18 @@ export function resumirVideo(id, config, raiz = RAIZ) {
   for (const l of mismaPublicacion ? capturas?.lecturas || [] : []) lecturas.push(normalizarLectura({ duracionSeg, ...l }, publicadoMs, fechaMs(l.fecha), 'captura'));
   lecturas.sort((a, b) => (a.leidaMs ?? 0) - (b.leidaMs ?? 0));
 
-  // Todos los videos se comparan con la primera lectura estable (Día 7), no con la más reciente.
+  // Las capturas del dueño son los datos finales, tengan los días que tengan: las sube cuando el video ya no crece (decisión
+  // suya, 2026-12-27). Sin capturas, vale la primera lectura estable (Día 7), no la más reciente.
   const conRet = lecturas.filter((l) => l.retencionPct !== null && l.vistas > 0);
   const estable = conRet.find((l) => l.dias !== null && l.dias >= config.diaEstable);
-  const elegida = estable || conRet.at(-1) || lecturas.at(-1);
+  const captura = conRet.findLast((l) => l.origen === 'captura');
+  const elegida = captura || estable || conRet.at(-1) || lecturas.at(-1);
   const ultima = (campo) => lecturas.findLast((l) => l[campo] !== null)?.[campo] ?? null;
   const prediccion = leerPrediccion(id, raiz);
   const v = {
     id, publicadoMs, duracionSeg, ...elegida,
     ret3sPct: ultima('ret3sPct'), ret20sPct: ultima('ret20sPct'), mayorCaidaSeg: ultima('mayorCaidaSeg'),
+    medido: Boolean(estable || captura),
     ventana: estable ? 'dia7' : elegida.dias !== null && elegida.dias >= config.diaAlerta ? 'dia2' : 'pronto',
     lote: prediccion && !prediccion.retirado ? prediccion.lote : null, prediccion,
   };
@@ -173,7 +177,7 @@ export function calcularPID(estables, config, loteBase = null) {
     .sort((a, b) => (b.causa === 'ninguna') - (a.causa === 'ninguna') || b.retencionPct - a.retencionPct)[0] || null;
 
   let orden;
-  if (!base.length) orden = 'Aún no hay videos con lectura de Día 7: mide antes de corregir.';
+  if (!base.length) orden = 'Aún no hay videos medidos: mide antes de corregir.';
   else if (cambio !== null && cambio <= -config.cambioRelevantePct && formula) orden = `FRENA: la retención cayó ${Math.abs(cambio)} puntos. Vuelve a la estructura de \`${formula.id}\` y no pruebes cambios en los videos de fórmula.`;
   else if (causaP !== 'ninguna') orden = `CORRIGE ${causaP.toUpperCase()}: ${CORRECCION[causaP]}. Pruébalo en 1 video; los de fórmula copian la estructura de \`${formula?.id ?? 'tu mejor video'}\`.`;
   else orden = 'MANTÉN: el lote cumple la meta. Repite la fórmula y explora un tema nuevo.';
@@ -200,14 +204,14 @@ export function calcularLazo(raiz = RAIZ) {
   const ids = listarProyectos(raiz);
   const videos = ids.map((id) => resumirVideo(id, config, raiz)).filter(Boolean)
     .sort((a, b) => (a.publicadoMs ?? 0) - (b.publicadoMs ?? 0));
-  const estables = videos.filter((v) => v.ventana === 'dia7' && v.retencionPct !== null);
+  const estables = videos.filter((v) => v.medido && v.retencionPct !== null);
   const lotes = new Map();
   for (const id of ids) {
     const p = leerPrediccion(id, raiz);
     if (!p || p.retirado || !Number.isInteger(p.lote)) continue;
     const video = videos.find((v) => v.id === id) || null;
     if (!lotes.has(p.lote)) lotes.set(p.lote, { numero: p.lote, miembros: [] });
-    lotes.get(p.lote).miembros.push({ id, prediccion: p, video, medido: video?.ventana === 'dia7' });
+    lotes.get(p.lote).miembros.push({ id, prediccion: p, video, medido: Boolean(video?.medido) });
   }
   const lista = [...lotes.values()].sort((a, b) => a.numero - b.numero);
   for (const l of lista) {
@@ -221,9 +225,11 @@ export function calcularLazo(raiz = RAIZ) {
   return { config, videos, estables, lotes: lista, recetas: resultados({ videos, estables }, raiz), pid: calcularPID(estables, config, ultimoCerrado?.miembros.map((m) => m.video)) };
 }
 
+// Lo escribe quien lee las capturas cuando Facebook muestra «--»: no falta nada por subir.
+const SIN_20S = /Facebook no da/i;
 const dato = (v, sufijo = '') => (v === null || v === undefined ? '—' : `${v}${sufijo}`);
 
-export function redactar({ config, videos, lotes, pid, recetas = [], avisos = [] }, ahora = Date.now()) {
+export function redactar({ config, videos, lotes, pid, recetas = [], avisos = [], pruebas = [] }, ahora = Date.now()) {
   const { P, I, D } = pid;
   const signo = D.cambio > 0 ? '+' : '';
   const l = [
@@ -239,7 +245,7 @@ export function redactar({ config, videos, lotes, pid, recetas = [], avisos = []
   const lote = lotes.at(-1);
   if (!lote) l.push('Sin lote abierto. El próximo video abre el lote 1 con `npm run lazo -- --predecir …`.');
   else {
-    l.push(`Lote ${lote.numero}: ${lote.miembros.length}/${config.tamanoLote} videos, ${lote.miembros.filter((m) => m.medido).length} medidos a Día ${config.diaEstable}${lote.cerrado ? ' · **cerrado**' : ''}. Base: ${dato(lote.basePct, ' %')}.`, '',
+    l.push(`Lote ${lote.numero}: ${lote.miembros.length}/${config.tamanoLote} videos, ${lote.miembros.filter((m) => m.medido).length} medidos${lote.cerrado ? ' · **cerrado**' : ''}. Base: ${dato(lote.basePct, ' %')}.`, '',
       '| Video | Tipo | Cambio probado | Predicho | Real | Decisión |', '|---|---|---|---:|---:|---|');
     for (const m of lote.miembros) l.push(`| \`${m.id}\` | ${m.prediccion.tipo} | ${m.prediccion.cambio.replaceAll('|', '/')} | ${m.prediccion.retencionPct} % | ${dato(m.medido ? m.video.retencionPct : null, ' %')} | ${m.juicio ? `${m.juicio.decision} (${m.juicio.dif})` : '—'} |`);
   }
@@ -250,25 +256,28 @@ export function redactar({ config, videos, lotes, pid, recetas = [], avisos = []
     for (const r of recetas) l.push(`| ${r.nombre} | ${r.usos} | ${r.medidos} | ${dato(r.retencion)} |`);
   }
   l.push('', '## Videos (del más nuevo al más antiguo)', '',
-    `Lectura: primera desde el Día ${config.diaEstable}; «*» = todavía no es estable. Causa con «?» = hipótesis, falta el % que llega a los 20 s (menos de ${config.meta.ret20sGanchoPct} % = gancho; más = mitad).`, '',
+    `Lectura: las capturas del dueño, que son finales; sin ellas, la primera desde el Día ${config.diaEstable}; «*» = todavía sin medir. Causa con «?» = hipótesis, falta el % que llega a los 20 s (menos de ${config.meta.ret20sGanchoPct} % = gancho; más = mitad).`, '',
     '| Video | Publicado | Día | Vistas | Ret % | 3 s % | 20 s % | Caída s | Comp/1k | Com/1k | Guard/1k | Causa |', '|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|');
   for (const v of [...videos].reverse()) {
-    l.push(`| \`${v.id}\` | ${dato(diaTexto(v.publicadoMs))} | ${dato(v.dias === null ? null : Math.round(v.dias))}${v.ventana === 'dia7' ? '' : '*'} | ${dato(v.vistas)} | ${dato(v.retencionPct)} | ${dato(v.ret3sPct)} | ${dato(v.ret20sPct)} | ${dato(v.mayorCaidaSeg)} | ${dato(v.comp1k)} | ${dato(v.com1k)} | ${dato(v.guard1k)} | ${v.causa ? `${v.causa}${v.segura ? '' : '?'}` : '—'} |`);
+    l.push(`| \`${v.id}\` | ${dato(diaTexto(v.publicadoMs))} | ${dato(v.dias === null ? null : Math.round(v.dias))}${v.medido ? '' : '*'} | ${dato(v.vistas)} | ${dato(v.retencionPct)} | ${dato(v.ret3sPct)} | ${v.ret20sPct === null && SIN_20S.test(v.nota || '') ? 'FB no lo da' : dato(v.ret20sPct)} | ${dato(v.mayorCaidaSeg)} | ${dato(v.comp1k)} | ${dato(v.com1k)} | ${dato(v.guard1k)} | ${v.causa ? `${v.causa}${v.segura ? '' : '?'}` : '—'} |`);
   }
+  const sinCapturas = videos.filter((v) => !v.medido).map((v) => `\`${v.id}\``);
+  if (sinCapturas.length) l.push('', `**Datos incompletos** (publicados, «*»): ${sinCapturas.join(', ')}. No cuentan en las conclusiones hasta tener sus capturas.`);
+  if (pruebas.length) l.push('', `**En pruebas** (sin publicar, fuera del plan hasta pasarlos a oficial): ${pruebas.map((p) => `\`${p.id}\`${p.conVideo ? '' : ' (sin video)'}`).join(', ')}.`);
   l.push('', `_Actualizado: ${diaTexto(ahora)}_`, '');
   return l.join('\n');
 }
 
 export function actualizarLazo(raiz = RAIZ) {
   const lazo = calcularLazo(raiz);
-  escribir(path.join(raiz, 'RENDIMIENTO.md'), redactar({ ...lazo, avisos: avisosRecetas(lazo, raiz) }));
+  escribir(path.join(raiz, 'RENDIMIENTO.md'), redactar({ ...lazo, avisos: avisosRecetas(lazo, raiz), pruebas: listarPruebas(raiz) }));
   return lazo;
 }
 
 /** Compuerta: un video nuevo no compila guion sin predicción registrada. Devuelve el motivo o null. */
 export function motivoPrediccion(id, raiz = RAIZ) {
   const config = leerConfig(raiz);
-  if (!config || !ID_VALIDO.test(id) || config.exentos.includes(id)) return null;
+  if (!config || !ID_VALIDO.test(id) || config.exentos.includes(id) || estadoPrueba(id, raiz)) return null;
   const p = leerPrediccion(id, raiz);
   if (p && !p.retirado && Number.isInteger(p.lote) && num(p.retencionPct) !== null && p.cambio) return null;
   return `Falta la predicción del video. Lee RENDIMIENTO.md y registra: npm run lazo -- --predecir --proyecto=${id} --tipo=formula|cambio|exploratorio --retencion=<pct> --causa=<causa> --cambio="<único cambio>"`;
@@ -304,7 +313,7 @@ export function predecir({ id, tipo, retencionPct, causa, cambio }, raiz = RAIZ)
     const midiendo = lotes.filter((l) => !l.cerrado);
     if (midiendo.length > config.lotesEnMedicion) {
       const faltan = midiendo.flatMap((l) => l.miembros.filter((m) => !m.medido).map((m) => m.id));
-      throw new Error(`No se abre un lote nuevo: falta la lectura de Día ${config.diaEstable} de ${faltan.join(', ')}. Deja sus capturas en proyectos/<id>/rendimiento/ y corre npm run rendimiento.`);
+      throw new Error(`No se abre un lote nuevo: falta medir ${faltan.join(', ')}. Deja sus capturas en proyectos/<id>/rendimiento/ cuando dejen de crecer y corre npm run rendimiento.`);
     }
     numero = (ultimo?.numero ?? 0) + 1;
   }
@@ -343,7 +352,7 @@ if (esDirecto(import.meta.url)) {
       console.log(`[lazo] ${a.proyecto} sale de su lote.`);
     }
     const { pid, videos, estables } = actualizarLazo();
-    console.log(`[lazo] ${videos.length} videos, ${estables.length} con lectura estable → RENDIMIENTO.md`);
+    console.log(`[lazo] ${videos.length} videos, ${estables.length} medidos → RENDIMIENTO.md`);
     console.log(`[lazo] ${pid.orden}`);
   } catch (e) {
     console.error(`[lazo] ${e.message}`);

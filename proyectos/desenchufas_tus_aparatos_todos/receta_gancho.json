@@ -1,0 +1,24 @@
+{
+  "version": "receta_gancho/1",
+  "receta": "creencia_rota",
+  "elegidaPor": "encaje",
+  "motivo": "casi todos creen que desenchufar cargadores y el televisor cada noche baja mucho el recibo y un medidor de vatios lo desmiente en segundos",
+  "candidatas": [
+    {
+      "receta": "creencia_rota",
+      "motivo": "casi todos creen que desenchufar cargadores y el televisor cada noche baja mucho el recibo y un medidor de vatios lo desmiente en segundos",
+      "puntos": 4.8
+    },
+    {
+      "receta": "fallo_a_la_vista",
+      "motivo": "el remedio diario de desconectar enchufes ahorra centavos mientras los aparatos de alto consumo siguen inflando la factura",
+      "puntos": 3.2
+    },
+    {
+      "receta": "dos_bandos",
+      "motivo": "en muchas casas discuten por dejar enchufes puestos y las cifras del medidor muestran quién tiene razón",
+      "puntos": 1.6
+    }
+  ],
+  "fecha": "2026-12-27T18:57:45.216Z"
+}

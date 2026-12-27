@@ -10,7 +10,8 @@ Esta skill no reescribe `limites_duros.json` ni toca escenas: interpreta datos y
 ## Cuándo correrla
 
 - **Día 2** (≈ 48 h): primera lectura — la de los `Ret/Eng` (retención filtra; compartidos + comentarios deciden).
-- **Día 7**: lectura estable para cerrar el caso y extraer el arquetipo.
+- **Capturas del dueño:** cierran la medición sea el día que sea; las sube cuando el video ya no crece. No le pidas esperar.
+- **Día 7** (si no hay capturas): lectura estable para cerrar el caso y extraer el arquetipo.
 - Antes de aprobar el tema de un proyecto nuevo: consulta qué arquetipos rindieron y cuáles murieron, y con qué patrón.
 
 ## La pasada única (lo normal: todos los videos a la vez)
@@ -28,7 +29,7 @@ El dueño deja sus capturas en `proyectos/<id>/rendimiento/`, con cualquier nomb
 - **P:** la causa principal del último lote cerrado. Se corrige **una sola** causa por lote.
 - **I:** la misma causa en 3 videos o más, y confirmada. Solo entonces es candidata a regla: primero motor, luego validador, al final skill.
 - **D:** últimos 5 videos contra los 5 anteriores. Si caen 5 puntos o más, la orden es frenar y volver a la fórmula.
-- **Lote:** 5 videos (3 de fórmula, 1 con un solo cambio, 1 exploratorio). Se cierra solo cuando los 5 tienen lectura de Día 7. Mientras uno se mide se produce el siguiente, pero no un tercero: la corrección llega un lote después.
+- **Lote:** 5 videos (3 de fórmula, 1 con un solo cambio, 1 exploratorio). Se cierra solo cuando los 5 están medidos (capturas del dueño o lectura de Día 7). Mientras uno se mide se produce el siguiente, pero no un tercero: la corrección llega un lote después.
 - **Predicción:** cada video nuevo la registra antes del guion con `npm run lazo -- --predecir`; sin ella `pre:vuelo` falla. No se escribe después de medir.
 - **Recetas del gancho:** si `RENDIMIENTO.md` trae «Decisiones del dueño sobre recetas», enséñaselas con tu recomendación. *Retirar:* `npm run receta -- --retirar=<receta> --motivo="..." --confirmado-en-chat`. *Nueva:* lee el arranque del video y los de su nivel; si hace algo que ninguna receta recoge, propón sus 3 beats y cuándo encaja, y con su sí añádela a `reglas/recetas_gancho.json` (el video, en `evidencia`). Si ya la recoge otra, el video va a la `evidencia` de esa; si no la quiere, a `videosRevisados`.
 - La captura que más vale es la de **Retención del público**: el dato «Porcentaje de visualización de 20 segundos» separa gancho (menos de 30 %) de mitad. El segundo de la mayor caída casi no distingue: está entre 4 y 11 hasta en los videos buenos. Sin el dato de 20 s la causa queda como hipótesis («?»).

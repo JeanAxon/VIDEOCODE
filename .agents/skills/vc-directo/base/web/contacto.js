@@ -121,8 +121,37 @@ export function crearMedidor({ MeshBVH }) {
     p.brazos.forEach((q, i) => { const ante = lineas(q.carne, .5); for (const [l, prenda] of [[torso, 'su cuerpo'], [faldas, 'su falda']]) for (const f of vistas(l)) { const h = Math.max(...ante.l.map((x) => atraviesa(x, f))); if (h) r.push({ quien: `el brazo ${lado(q.s ?? (i ? 1 : -1))}o`, prenda, h }); } });
     return r;
   };
+  /**
+   * Cuánto se ve un objeto desde la cámara: { hay, dentro, libre, alto, tapa }. dentro y libre: parte de su superficie en cuadro y sin nada delante (0 a 1);
+   * alto: lo que ocupa, en partes de la pantalla. `mundo`: las raíces encendidas, que pueden taparlo.
+   */
+  const seVe = (obj, cam, mundo) => {
+    const mallas = [], o = raizDe(obj); if (!visto(o)) return { hay: false }; o.updateWorldMatrix(true, true);
+    o.traverseVisible((m) => { if (m.isMesh && m.geometry.attributes.position?.count && [m.material].flat()[0]?.visible !== false && [m.material].flat()[0]?.opacity !== 0) mallas.push(m); });
+    const l = [], n = Math.max(6, Math.ceil(90 / Math.max(1, mallas.length)));
+    for (const m of mallas.slice(0, 60)) {
+      const poner = (M) => { if (Math.abs(M.determinant()) > 1e-12) for (const p of puntosDe(m.geometry, 260).filter((_, i) => i % Math.ceil(260 / n) === 0)) l.push(p.clone().applyMatrix4(M)); };
+      if (m.isInstancedMesh) for (let i = 0, q = new T.Matrix4(); i < Math.min(m.count, 20); i++) { m.getMatrixAt(i, q); poner(m.matrixWorld.clone().multiply(q)); } else poner(m.matrixWorld);
+    }
+    if (!l.length) return { hay: false };
+    const ojo = cam.getWorldPosition(V()), en = l.map((p) => [p, p.clone().project(cam)]).filter(([, q]) => Math.abs(q.x) < 1 && Math.abs(q.y) < 1 && q.z < 1 && q.z > -1);
+    if (!en.length) return { hay: true, dentro: 0, libre: 0, alto: 0 };
+    const propias = new Set(); o.traverse((x) => propias.add(x)); const delante = [], tapas = new Map(); let libres = 0; const suyos = [];
+    for (const r of mundo) r.traverseVisible((m) => { const mat = [m.material].flat()[0]; if (m.isMesh && !m.isInstancedMesh && !propias.has(m) && m.geometry.attributes.position?.count && mat?.visible && mat.depthWrite !== false && !(mat.transparent && mat.opacity < .8) && Math.abs(m.matrixWorld.determinant()) > 1e-12) { arbol(m.geometry); delante.push({ m, inv: m.matrixWorld.clone().invert(), caja: m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld), r }); } });
+    const vista = new T.Ray(), hay = V();
+    for (const [p, q] of en) {
+      vista.origin.copy(ojo); vista.direction.copy(p).sub(ojo).normalize(); const d = ojo.distanceTo(p) - .04;
+      const t = delante.find(({ m, inv, caja }) => {
+        if (!caja.containsPoint(ojo) && !(vista.intersectBox(caja, hay) && hay.distanceTo(ojo) < d)) return false;
+        rayo.copy(vista).applyMatrix4(inv); const h = arbol(m.geometry).raycastFirst(rayo, T.DoubleSide); return h && h.point.applyMatrix4(m.matrixWorld).distanceTo(ojo) < d;
+      });
+      if (t) tapas.set(t.r, (tapas.get(t.r) || 0) + 1); else { libres += 1; suyos.push(q); }
+    }
+    const lado = (k) => (suyos.length ? Math.max(...suyos.map((q) => q[k])) - Math.min(...suyos.map((q) => q[k])) : 0) / 2;
+    return { hay: true, dentro: en.length / l.length, libre: libres / en.length, alto: Math.max(lado('x'), lado('y')), tapa: [...tapas].sort((a, b) => b[1] - a[1])[0]?.[0] };
+  };
   const metido = (puntos, obj) => { const ps = partes(obj); let h = 0; for (const p of puntos) h = Math.max(h, hondura(p, ps)); return h; };
-  return { contacto, cruce, vestir, enSuRopa, metido, piel };
+  return { contacto, cruce, vestir, enSuRopa, metido, piel, seVe };
 }
 
 /** Cuenta cuántas veces sale cada gesto en todo el video. Un gesto que sigue tras un corte es el mismo. Devuelve los que acaban de salir por tercera vez o más. */

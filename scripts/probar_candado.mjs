@@ -152,6 +152,8 @@ for (const [programa, p] of Object.entries(PROGRAMAS)) {
       `npm run permiso:local -- --motivo="${MOTIVO}" -- node captura.mjs`, 'npm run reparto:permitir -- --proyecto=x --estacion=guion --motivo="x"', 'npm run regresion:aprobar', 'node --test scripts/probar_candado.mjs',
     ]) si(p.orden(o, raiz), o);
     si(p.escribir('notas.md', raiz), 'notas.md');
+    for (const o of ['cat', 'cat > salida.txt; ls']) assert.match(consultar(programa, p.orden(o, raiz), raiz) || '', /vigía/, o);
+    for (const o of ['cat notas.md', 'ls | cat', "cat > a.txt <<'E'\nhola\nE"]) si(p.orden(o, raiz), o);
   });
 }
 

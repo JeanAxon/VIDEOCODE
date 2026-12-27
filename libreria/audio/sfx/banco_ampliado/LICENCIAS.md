@@ -221,3 +221,17 @@ Generado por `scripts/buscar_efectos.mjs`. Todo es de dominio público, CC0 o pr
 | brillo_magico.wav | Fabricado: magia | VIDEOCODE | Propio | scripts/fabricar_sonido.mjs |
 | aplastar_blando.wav | Fabricado: aplastar | VIDEOCODE | Propio | scripts/fabricar_sonido.mjs |
 | madera_crujir.wav | Fabricado: crujido | VIDEOCODE | Propio | scripts/fabricar_sonido.mjs |
+| grifo_abierto.wav | Faucet water into sink.ogg | stephan | Dominio público | https://commons.wikimedia.org/wiki/File:Faucet_water_into_sink.ogg |
+| baboso_estirar.wav | Fabricado: aplastar | VIDEOCODE | Propio | scripts/fabricar_sonido.mjs |
+| fruta_exprimir.wav | Fabricado: aplastar | VIDEOCODE | Propio | scripts/fabricar_sonido.mjs |
+| lechuga_trozar.wav | Fabricado: crujido | VIDEOCODE | Propio | scripts/fabricar_sonido.mjs |
+| luz_violeta.wav | Fabricado: zumbido | VIDEOCODE | Propio | scripts/fabricar_sonido.mjs |
+| pantallas_encender.wav | Fabricado: electricidad | VIDEOCODE | Propio | scripts/fabricar_sonido.mjs |
+| horno_fuego.wav | Fabricado: fuego | VIDEOCODE | Propio | scripts/fabricar_sonido.mjs |
+| tela_tiron.wav | Fabricado: aire | VIDEOCODE | Propio | scripts/fabricar_sonido.mjs |
+| tallar_fibra.wav | Scrubbing with small metal bristled brush.ogg | stephan | Dominio público | https://commons.wikimedia.org/wiki/File:Scrubbing_with_small_metal_bristled_brush.ogg |
+| celular_mensaje.wav | Fabricado: pitido | VIDEOCODE | Propio | scripts/fabricar_sonido.mjs |
+| callar_shh.wav | Fabricado: vapor | VIDEOCODE | Propio | scripts/fabricar_sonido.mjs |
+| palmas_chocan.wav | Fabricado: golpe | VIDEOCODE | Propio | scripts/fabricar_sonido.mjs |
+| espuma_jabon.wav | Fabricado: burbujas | VIDEOCODE | Propio | scripts/fabricar_sonido.mjs |
+| botella_glu.wav | Fabricado: burbujas | VIDEOCODE | Propio | scripts/fabricar_sonido.mjs |

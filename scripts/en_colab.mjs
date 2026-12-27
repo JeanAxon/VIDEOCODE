@@ -21,13 +21,13 @@ const REMOTO = '/content/vc_remoto.py';
 const PARTE = 12 * 1024 * 1024; // una subida grande se corta con facilidad; por partes solo se repite la que falla
 const SUBIDAS_A_LA_VEZ = 4;
 const CABE_EN_LLAMADA = 600 * 1024; // hasta aquí los cambios viajan dentro de la orden, sin subir archivos aparte
-const NUCLEO = ['.agentmesh', 'interfaz', 'package.json', 'package-lock.json', 'vite.config.mjs', 'motor', 'scripts', 'reglas', 'libreria'];
+const NUCLEO = ['.agentmesh', '.agents/skills/vc-directo', 'interfaz', 'package.json', 'package-lock.json', 'vite.config.mjs', 'motor', 'scripts', 'reglas', 'libreria'];
 export const PAQUETES_WHISPER = ['faster-whisper==1.2.1', 'av==18.1.0', 'ctranslate2==4.8.5'];
 const FUERA = new Set(['node_modules', '__pycache__', '.snapshots', '.git', 'rendimiento']); // rendimiento/: capturas privadas del dueño
 // De salida/<id> solo sube lo que leen los scripts: styleframes, secuencias y copias pueden pesar cientos de MB.
 const SALIDA_DIRS = new Set(['cache_audio', 'cache_render', '_ver_beats_tmp', 'piezas', 'muestras', 'audio', 'beats', 'cierre', 'sin_audio', 'planos']);
 const SALIDA_ARCHIVOS = /\.(json|jsonl|md|txt)$|^mezcla.*\.wav$|^preview.*\.png$|^ver_beats\.png$/;
-const esAudio = (rel) => /\.(wav|mp3|mp4)$/.test(rel) && !rel.startsWith('Referencias/');
+const esAudio = (rel) => /\.(wav|mp3|mp4)$/.test(rel) && !rel.startsWith('referencias/');
 const esCacheRender = (rel, ids) => ids.some((id) => rel.startsWith(`salida/${id}/cache_render/`));
 const pesaDeMas = (rel) => rel.startsWith('libreria/audio/modelos/') || rel.startsWith('libreria/audio/musica/');
 const RUTA_CACHE_HUELLAS = path.join(os.tmpdir(), 'videocode_colab_huellas.json');
@@ -59,7 +59,7 @@ function citados(id, archivosProyecto) {
   const texto = [...archivosProyecto.filter((f) => /\.(json|md)$/.test(f)), `salida/${id}/audio_tiempos.json`]
     .filter((f) => fs.existsSync(path.join(RAIZ, f))).map((f) => fs.readFileSync(path.join(RAIZ, f), 'utf8')).join('\n');
   const musica = listar('libreria/audio/musica').filter((f) => /\.(json|md)$/.test(f) || texto.includes(path.basename(f)));
-  const referencias = [...new Set([...texto.matchAll(/Referencias\/([\w.-]+)/g)].map((m) => `Referencias/${m[1]}/video.mp4`))].filter((f) => fs.existsSync(path.join(RAIZ, f)));
+  const referencias = [...new Set([...texto.matchAll(/[Rr]eferencias\/([\w.-]+)/g)].map((m) => `referencias/${m[1]}/video.mp4`))].filter((f) => fs.existsSync(path.join(RAIZ, f)));
   return [...musica, ...referencias];
 }
 
@@ -325,7 +325,7 @@ async function sincronizar(sesion, ids, extras, sinAudio, intentosGpu, { soloNuc
   const rutasLocales = filtrarArchivosSincronizacion(candidatos, ids, sinAudio);
   const local = calcularHuellasLocales(rutasLocales);
   const fichas = soloNucleo ? [] : Object.keys(local).filter((f) => /^proyectos\/[^/]+\/(guion|proyecto)\.json$/.test(f));
-  const zonas = [...NUCLEO, ...fichas, ...ids.flatMap((id) => [`proyectos/${id}`, `salida/${id}`]), ...Object.keys(local).filter((f) => f.startsWith('Referencias/')), ...extras];
+  const zonas = [...NUCLEO, ...fichas, ...ids.flatMap((id) => [`proyectos/${id}`, `salida/${id}`]), ...Object.keys(local).filter((f) => f.startsWith('referencias/')), ...extras];
   const rutas = [...new Set(zonas)];
   let archivos;
   try { // lo normal es que la máquina ya esté encendida: una sola llamada
@@ -437,10 +437,51 @@ export function sesionOcupadaLocal(sesion = (process.env.VIDEOCODE_COLAB_SESSION
   }
 }
 
+/** ¿Otro trabajo tiene la sesión? Devuelve { dueno } o null. Encenderla («calentar») no cuenta: es el propio video preparándola. */
+export function colabOcupado() {
+  cargarEnvLocal();
+  const sesion = (process.env.VIDEOCODE_COLAB_SESSION || 'videocode').trim();
+  if (!sesionOcupadaLocal(sesion)) return null;
+  let dueno = '';
+  try { dueno = fs.readFileSync(rutaTurnoSesion(sesion), 'utf8').split('\n')[1] || ''; } catch { return null; } // acaba de terminar
+  return dueno === 'calentar' ? null : { dueno };
+}
+
+const entrecomillar = (a) => (/^[\w@%+=:,./-]+$/.test(a) ? a : `'${a.replace(/'/g, "'\\''")}'`);
+
+/** Saca un número y dice si es el siguiente: sin esto entraba el que tuviera suerte y otro podía esperar sin fin. */
+export function sacarNumero(dir, pid = process.pid) {
+  fs.mkdirSync(dir, { recursive: true });
+  const mio = `${String(Date.now()).padStart(15, '0')}_${pid}`;
+  fs.writeFileSync(path.join(dir, mio), '');
+  return {
+    toca: () => {
+      const vivos = fs.readdirSync(dir).filter((n) => {
+        if (n === mio) return true;
+        try { process.kill(Number(n.split('_')[1]) || -1, 0); return true; } catch (e) { if (e.code === 'EPERM') return true; }
+        fs.rmSync(path.join(dir, n), { force: true }); // quien esperaba ya murió
+        return false;
+      });
+      return vivos.sort()[0] === mio;
+    },
+    soltar: () => fs.rmSync(path.join(dir, mio), { force: true }),
+  };
+}
+
 /** Un trabajo por sesión de Colab a la vez: dos a la vez se quitan los núcleos y mezclarían versiones del código. */
-async function tomarTurno(sesion, etiqueta = '', { esperarCola = false, comando = null } = {}) {
+async function tomarTurno(sesion, etiqueta = '', opciones = {}) {
+  const numero = sacarNumero(`${rutaTurnoSesion(sesion)}.fila`);
+  try { return await esperarTurno(sesion, etiqueta, opciones, numero); } finally { numero.soltar(); }
+}
+
+const ESPERA_MAX_MIN = Number(process.env.VIDEOCODE_COLA_MAX_MIN) || 90;
+
+async function esperarTurno(sesion, etiqueta, { esperarCola = false, comando = null }, numero) {
   const ruta = rutaTurnoSesion(sesion);
+  const inicio = Date.now();
   for (let avisado = false; ;) {
+    if (Date.now() - inicio > ESPERA_MAX_MIN * 60_000) throw new Error(`[colab] ${ESPERA_MAX_MIN} minutos en cola sin que toque el turno: no se sigue esperando. Mira qué ocupa la sesión «${sesion}» y avisa al dueño.`);
+    if (!numero.toca()) { avisado = avisado || (avisar(`Hay otros antes en la cola de «${sesion}»; espero mi turno.`), true); await esperar(3000); continue; }
     try { fs.writeFileSync(ruta, `${process.pid}\n${etiqueta}\n`, { flag: 'wx' }); return () => fs.rmSync(ruta, { force: true }); } catch (e) { if (e.code !== 'EEXIST') throw e; }
     let vivo = false;
     let dueno = '';
@@ -453,15 +494,14 @@ async function tomarTurno(sesion, etiqueta = '', { esperarCola = false, comando 
     if (!vivo) { fs.rmSync(ruta, { force: true }); continue; }
     if (!avisado) {
       const debeEsperar = esperarCola || process.env.VIDEOCODE_ESPERAR_COLA === '1';
-      const gpu = debeEsperar ? null : estadoGpuLocal();
+      if (!debeEsperar && !comando?.length) throw new Error(`[colab] La sesión «${sesion}» ya está encendida y en uso${dueno ? ` con «${dueno}»` : ''}: no hace falta calentarla.`);
+      const gpu = debeEsperar || dueno === 'calentar' ? null : estadoGpuLocal();
       if (gpu?.libre) {
-        const ordenTexto = comando?.length ? comando.join(' ') : '<orden>';
         throw new Error(
           `[colab] La sesión Colab «${sesion}» está ocupada${dueno ? ` con «${dueno}»` : ''} (habría que esperar en cola).\n` +
           `[gpu-local] Gráfica local LIBRE: ${gpu.resumen}.\n` +
-          `[gpu-local] Pregunta al dueño en el chat si quiere usar su gráfica local para no esperar:\n` +
-          `  - Si acepta: npm run permiso:local -- --confirmado-en-chat --motivo="Colab ocupado${dueno ? ` con ${dueno}` : ''}; gráfica local libre (${gpu.nombre})" -- ${ordenTexto}\n` +
-          `  - Si prefiere esperar en cola en Colab: repite la orden con --esperar-cola`
+          `[gpu-local] El dueño ya dio permiso para este caso, en todos los modos. No preguntes ni esperes; corre:\n` +
+          `  npm run permiso:local -- --colab-ocupado -- ${comando.map(entrecomillar).join(' ')}`
         );
       }
       avisar(`La sesión Colab «${sesion}» está ocupada${dueno ? ` con «${dueno}»` : ''}${gpu?.disponible ? ` y la gráfica local también está ocupada (${gpu.resumen})` : ''}; espero mi turno en cola.`);

@@ -13,7 +13,6 @@
 - 100% del gasto registrado es estimado. Importa el uso real con `npm run tokens:runs` antes de optimizar.
 - QA: la regla `palabras_por_frase` (Palabras por frase) falla o alerta en 27 proyecto(s). Revisa `salida/<id>/qa_resultados.json` antes del render.
 - 9 proyecto(s) se rehicieron sin rondas de corrección (el mayor: `pollo_naranja`, 599,517 tokens). Usa `npm run contexto` + `npm run render:rapido` en lugar de reescribir.
-- Dirección: `ritmo_sin_novedad` (más de lo permitido sin nada nuevo en pantalla) falló en 3 proyectos. Resolverlo en validador: la partitura debe rechazar el hueco antes del render. Luego `npm run aprender:direccion -- --promover=ritmo_sin_novedad`.
 
 ## Datos reales acumulados
 
@@ -23,8 +22,8 @@
 | Tokens de agente | 0 |
 | Tokens perdidos en fallos/timeouts | 0 (0%) |
 | Tokens leídos de caché (no sumados) | 0 |
-| Gasto por proyecto (26 con registro) | 12,297,022 |
-| Medición exacta vs estimada | 0 exactos · 12,297,022 estimados |
+| Gasto por proyecto (26 con registro) | 12,609,147 |
+| Medición exacta vs estimada | 0 exactos · 12,609,147 estimados |
 | Proyectos con informe QA | 27 |
 
 **Reglas QA que más fallan:**
@@ -50,6 +49,7 @@
 ## Bitácora automática (últimas sesiones)
 
 <!-- bitacora:inicio -->
+- 2026-12-27 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (27)<!-- firma:8cfaa69df98f -->
 - 2026-12-27 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (27)<!-- firma:02c4c47564d4 -->
 - 2026-12-27 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (27)<!-- firma:29445e9cfcab -->
 - 2026-12-27 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (27)<!-- firma:a6c47a2e074f -->
@@ -69,7 +69,6 @@
 - 2026-12-25 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (25)<!-- firma:3dca39e94505 -->
 - 2026-12-25 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (24)<!-- firma:500ce43e76e3 -->
 - 2026-12-24 · ⚠ FORZADO `mezcla:pro --publicar` en `cajero_billete_falso` saltó 1 compuerta(s): Estética 24.6/100 por debajo del umbral 43.1 (calibrado con referencias buenas vs videos propios). Peores beats: beat_11
-- 2026-12-24 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (22)<!-- firma:aeb4a4b99840 -->
 <!-- bitacora:fin -->
 
 <!-- manual:inicio -->

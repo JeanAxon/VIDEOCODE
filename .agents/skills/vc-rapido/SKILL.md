@@ -1,6 +1,6 @@
 ---
 name: vc-rapido
-description: Modo rápido de VIDEOCODE, en cualquier estilo (2D o 3D). Produce un video completo gastando poco porque solo usa personajes, escenarios y objetos que ya existen en la librería o en otros videos. Úsala cuando el dueño pida un video rápido, barato o sencillo, o cuando el pizarrón diga «Modo: rápido».
+description: Antiguo modo rápido de VIDEOCODE, solo para terminar videos ya empezados en él (el pizarrón dice «Modo: rápido»). En videos nuevos lo sustituye Flash (vc-directo en 3D, vc-auto en 2D).
 ---
 
 # Modo rápido: piezas que ya existen
@@ -22,7 +22,7 @@ Crea `proyectos/<id>/`, pregunta quién hace y quién revisa `guion` e `imagenes
 - `Modo · <id>: ¿cómo lo producimos?` → opciones exactas `Rápido` y `Pesado`.
 - `Estilo · <id>: ¿con qué estilo?` → 2 a 4 de estas opciones exactas: `Laboratorio 2D`, `Personajes 2D`, `Estudio 3D`, `3D procedural`. Recomienda uno mirando antes qué hay: `npm run piezas:inventario -- --estilo=2d` o `--estilo=3d`.
 
-En otro programa: `npm run modo:elegir -- --proyecto=<id>` le abre una ventana.
+En OpenCode, Antigravity u otro programa: pregúntalo en el chat, si no lo ha dicho ya, y anota su respuesta con `npm run modo:elegir -- --proyecto=<id> --modo=<rapido|pesado> --estilo="<nombre>"`.
 
 ## 2. Repartir (coordinador)
 

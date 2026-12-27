@@ -1,13 +1,13 @@
 ---
 name: vc-producir-video
-description: Orquestador ligero de producción de videos completos en VIDEOCODE en 5 estaciones independientes (guion → audio → estilo visual → render/QA → publicación) más una 6ª de aprendizaje post-publicación. Úsala cuando el usuario pida crear o producir un video completo de principio a fin.
+description: Modo Pesado de VIDEOCODE, calidad primero. Orquestador de videos completos en 5 estaciones independientes (guion → audio → estilo visual → render/QA → publicación) más una 6ª de aprendizaje post-publicación. Úsala cuando el dueño elija Pesado, cuando el modo Automático lo elija, o para seguir un video sin otro modo. Si pide un video sin decir el modo, decide primero con «Modos de producción» de AGENTS.md.
 ---
 
 # Orquestador de Producción — VIDEOCODE
 
 > **Primero, quién hace y quién revisa cada paso** (skill `vc-manual`). Pregunta juntos `Paso · <id> · guion: ...`, `Revisión · <id> · guion: ...` y lo mismo con `imagenes`, opciones `Manual` y `Automático`; los demás pasos, al llegar a ellos. Lo que elija en manual no se reparte a ningún agente; lo que revise él espera su visto bueno (`npm run revisar`).
 >
-> **Después, el modo, solo si las imágenes son automáticas.** Pregunta al dueño con `AskUserQuestion`: `Modo · <id>: ¿cómo lo producimos?`, opciones exactas `Rápido` (solo piezas que ya existen; menos tiempo y tokens) y `Pesado` (se crean personajes y escenarios nuevos). Si elige `Rápido`, deja esta skill y sigue `vc-rapido`. Lo de abajo es el modo pesado.
+> **Esto es el modo Pesado:** anótalo con `npm run modo:elegir -- --proyecto=<id> --modo=pesado`. Lo nuevo que dibujes debe quedar reutilizable: al terminar, súmalo a la biblioteca con `npm run directo -- --proyecto=<id> --paso=guardar` si es 3D.
 
 VIDEOCODE es una fábrica determinista (`motor/`, `libreria/`, `scripts/`) operada por **5 estaciones independientes**. Nunca mezcles reglas de distintas estaciones en la misma tarea: activa **solo la skill de la estación actual** y pasa el artefacto de salida a la siguiente.
 
@@ -38,7 +38,7 @@ Cada paso de un chat vuelve a leer todo lo anterior. En `cajero_no_entrego_diner
 - Vale: la herramienta de agentes no existe o falló dos veces (di el error), o la estación depende de algo que solo está en esta conversación.
 - No vale: "es más rápido", "es poca cosa" o "ya tengo el contexto".
 - Si dice que no, reparte. Si dice que sí, el permiso vale solo para esa estación.
-- En otro programa, explícale lo mismo y lanza `npm run reparto:permitir -- --proyecto=<id> --estacion=<estación> --motivo="..."`: le abre una ventana donde él decide.
+- En OpenCode, Antigravity u otro programa: explícale lo mismo en el chat y espera su respuesta. Solo si acepta, anótalo con `npm run reparto:permitir -- --proyecto=<id> --estacion=<estación> --motivo="..."`.
 
 Estado del reparto: `npm run reparto -- --proyecto=<id>`.
 
@@ -48,6 +48,7 @@ Estado del reparto: `npm run reparto -- --proyecto=<id>`.
 |---|---|
 | Claude Code | `Agent` con `subagent_type: "general-purpose"` (nunca `"fork"`: copia toda la conversación) |
 | Antigravity | `invoke_subagent` con `TypeName: "self"` |
+| OpenCode | `subagent` con `agent: "general"` (trabaja en segundo plano; su resultado llega solo) |
 | Otro, o sin subagentes | Termina la estación, dile al dueño que abra un chat nuevo y dale el encargo ya escrito |
 
 **Reparto y modelo por estación:**
@@ -76,7 +77,7 @@ Todo proyecto activo mantiene `proyectos/<id>/PIZARRON.md` actualizado automáti
 
 > Proyecto `<id>`. Haz solo la estación `<nombre>` con la skill `<skill>`. Lee únicamente: `<rutas>`. Entrega: `<rutas>`. Decisiones del dueño: `<las que apliquen, con sus palabras>`. Devuelve máximo 10 líneas: qué decidiste y por qué, rutas creadas, compuertas y dudas. Para mirar tu trabajo usa solo `npm run fotos` (AGENTS.md, regla 7), con todos los momentos en una orden; no escribas scripts de capturas. No esperes controles largos: di cuáles faltan. No pegues archivos ni logs.
 
-**Si hay una referencia** (el dueño mandó un enlace o dijo «como este»), el encargo de B0, B y D incluye siempre su ruta en "Lee únicamente" y esta línea: *"Abre tú mismo de 6 a 10 fotogramas de `Referencias/<nombre>/video.mp4` a tamaño completo antes de empezar; no te fíes de mi descripción"*. Describirla con palabras no vale.
+**Si hay una referencia** (el dueño mandó un enlace o dijo «como este»), el encargo de B0, B y D incluye siempre su ruta en "Lee únicamente" y esta línea: *"Abre tú mismo de 6 a 10 fotogramas de `referencias/<nombre>/video.mp4` a tamaño completo antes de empezar; no te fíes de mi descripción"*. Describirla con palabras no vale.
 
 **Juez de piezas** (videos 3D o con referencia, antes de enseñar cada tanda): un agente **nuevo**, distinto de D, con este encargo y nada más: *"Haz lo que dice `salida/<id>/piezas/encargo_juez.md`"*. No le cuentes de qué trata el video. Lo que rechace lo corrige D.
 

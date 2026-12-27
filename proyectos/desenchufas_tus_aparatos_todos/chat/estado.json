@@ -1,0 +1,70 @@
+{
+  "respuestas": 5,
+  "arreglosTotales": 11,
+  "arreglos": [
+    {
+      "beat": 2,
+      "texto": "Se resalta ahorro_anual en «vacío» para que no quede quieto"
+    },
+    {
+      "beat": 11,
+      "texto": "El botón «Regleta con botón» cambia a «Apagado sin jalar»: pulsado no se leía"
+    },
+    {
+      "beat": 3,
+      "texto": "Se resalta ahorro_anual en «Crees» para que no quede quieto"
+    },
+    {
+      "beat": 4,
+      "texto": "tv_cifra se colocó junto a reloj: ahorro_anual todavía no estaba"
+    },
+    {
+      "beat": 4,
+      "texto": "Se añadió la entrada de ahorro_anual"
+    }
+  ],
+  "anadidas": [
+    {
+      "beat": 2,
+      "en": "vacío",
+      "hacer": "resaltar",
+      "actor": "ahorro_anual"
+    },
+    {
+      "beat": 3,
+      "en": "Crees",
+      "hacer": "resaltar",
+      "actor": "ahorro_anual"
+    },
+    {
+      "beat": 4,
+      "en": "televisor",
+      "hacer": "aparecer",
+      "actor": "ahorro_anual"
+    }
+  ],
+  "pendientes": [
+    [
+      "beat_03: junta ideas sin punto intermedio (12 palabras: «Mientras persigues centavos pequeños ignoras las fugas que inflan tu fac…»). Como las comas están prohibidas, separa cada idea, condición o explicación con puntos (frases cortas <= 14 palabras) para que la voz respire natural.",
+      "beat_11: junta ideas sin punto intermedio (12 palabras: «Si quieres cortar el consumo en espera usa una regleta con interruptor»). Como las comas están prohibidas, separa cada idea, condición o explicación con puntos (frases cortas <= 14 palabras) para que la voz respire natural.",
+      "beat_03: beat_03: 3.1 s sin ninguna acción (25.8–28.9 s, mientras dice «fugas que inflan tu factura mensual. El televisor»). Añade una acción en una palabra de ese tramo.",
+      "beat_04: beat_04: 2.7 s sin ninguna acción (36.4–39.1 s, mientras dice «dólar en doce meses. Pero hay una caja»). Añade una acción en una palabra de ese tramo.",
+      "beat_06: beat_06: 3.3 s sin ninguna acción (54.8–58.1 s, mientras dice «dólares cada año. Entonces dónde se va casi todo»). Añade una acción en una palabra de ese tramo.",
+      "beat_10: beat_10: 3.1 s sin ninguna acción (88.1–91.2 s, mientras dice «tormentas eléctricas o viajes largos desconectar protege»). Añade una acción en una palabra de ese tramo.",
+      "beat_10: beat_10: 3.7 s sin ninguna acción (91.2–94.9 s, mientras dice «protege tus equipos de picos. Si quieres cortar el consumo»). Añade una acción en una palabra de ese tramo.",
+      "beat_11: beat_11: 2.8 s sin ninguna acción (96.6–99.4 s, mientras dice «regleta con interruptor. Conectas ahí el decodificador»). Añade una acción en una palabra de ese tramo.",
+      "beat_11: beat_11: 2.9 s sin ninguna acción (101.2–104.1 s, mientras dice «apagas todo sin jalar. Para bajar el recibo»). Añade una acción en una palabra de ese tramo.",
+      "beat_12: beat_12: 2.7 s sin ninguna acción (110.4–113.0 s, mientras dice «cargadores desconectados. Deja de pelear»). Añade una acción en una palabra de ese tramo.",
+      "beat_13: beat_13: 2.7 s sin ninguna acción (118.6–121.3 s, mientras dice «familia desenchufa todo esperando bajar la luz.»). Añade una acción en una palabra de ese tramo."
+    ],
+    [
+      "beat_04: beat_04: 3.1 s sin ninguna acción (29.9–33.0 s, mientras dice «consume menos de un solo vatio. Desconectarlo todas»). Añade una acción en una palabra de ese tramo.",
+      "beat_04: beat_04.acciones[4].en \"hora\" no se dice en beat_04 (usa \"palabra#2\" para la segunda vez)."
+    ],
+    [
+      "beat_04: beat_04: 3.3 s sin ninguna acción (28.2–31.5 s, mientras dice «televisor moderno en reposo consume menos de un solo vatio.»). Añade una acción en una palabra de ese tramo.",
+      "beat_04: beat_04: 3.2 s sin ninguna acción (32.2–35.4 s, mientras dice «Desconectarlo todas las noches apenas te ahorra un dólar»). Añade una acción en una palabra de ese tramo."
+    ]
+  ],
+  "fuentes": "[{\"dato\":\"Un cargador de celular moderno enchufado sin uso consume menos de 0.5 vatios y cuesta menos de 50 centavos de dólar al año\",\"url\":\"https://www.endesa.com/en/blogs/endesa-s-blog/tip/cargar-movil\",\"beats\":[2]},{\"dato\":\"Los televisores modernos en reposo consumen menos de 1 vatio, menos de 1 dólar al año\",\"url\":\"https://www.verdeenergy.com/truth-about-standby-power/\",\"beats\":[4]},{\"dato\":\"Un decodificador de televisión por cable en espera consume entre 15 y 30 vatios, hasta 20 veces más que un televisor moderno y cerca de 30 dólares al año\",\"url\":\"https://costrunning.com/standby-power-cost/\",\"beats\":[5,6]},{\"dato\":\"La climatización, el calentamiento de agua y la refrigeración concentran la mayor parte del consumo eléctrico del hogar\",\"url\":\"https://www.eia.gov/energyexplained/use-of-energy/homes.php\",\"beats\":[7,8]}]"
+}

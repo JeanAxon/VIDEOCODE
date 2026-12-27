@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { leerJsonOpcional, resolverRutasProyecto } from '../scripts/nucleo_proyectos.mjs';
 import { construirPizarron } from '../scripts/pizarron.mjs';
+import { esPrueba } from '../scripts/pruebas.mjs';
 import { leerTextos } from './textos_publicacion.mjs';
 
 const fsp = fs.promises;
@@ -11,7 +12,7 @@ const VIGENCIA_MS = 1500;
 const ES_IMAGEN = /\.(png|jpe?g|webp)$/i;
 
 /** Archivos cuya fecha decide si hay que recalcular un proyecto. */
-const CLAVES_PROYECTO = ['.', 'proyecto.json', 'guion.json', 'estilo.json', '.reparto.json', 'AVANCE.md', 'direccion.md', 'storyboard.md', 'publicacion.md', 'sonidos.json', 'idea.json', 'escenas.json', 'beats', 'escenas', 'PIZARRON.md'];
+const CLAVES_PROYECTO = ['.', 'proyecto.json', 'guion.json', 'prueba.json', 'estilo.json', '.reparto.json', 'AVANCE.md', 'direccion.md', 'storyboard.md', 'publicacion.md', 'sonidos.json', 'idea.json', 'escenas.json', 'beats', 'escenas', 'PIZARRON.md'];
 const CLAVES_SALIDA = ['.', 'audio_tiempos.json', 'qa_guion_audio.json', 'qa_resultados.json', 'cierre.json', 'gasto_real.json', 'gasto_tokens.json', 'piezas/juicio.json', 'exportes', 'styleframes', '_ver_beats_tmp', 'fotos/identificar'];
 /** Señales de que un proyecto usa el flujo actual por estaciones. */
 const FLUJO_ACTUAL = ['.reparto.json', 'AVANCE.md', 'direccion.md', 'estilo.json'];
@@ -133,11 +134,11 @@ export function crearDatos({ raiz, rendimiento, administracion }) {
     const beats = guion?.beats?.length || manifiesto.beats?.length || 0;
     return {
       id,
-      titulo: guion?.titulo || manifiesto.titulo || idea?.titulo || id.replace(/_/g, ' '),
+      titulo: `${guion?.titulo || manifiesto.titulo || idea?.titulo || id.replace(/_/g, ' ')}${esPrueba(id, raiz) ? ' (prueba)' : ''}`,
       // Un MP4 con el cierre en rojo es un intento anterior: el video sigue en curso.
       esIdea: Boolean(idea),
       resumen: idea?.resumen || '',
-      estado: idea ? 'idea' : video && !(cierre && !cierre.ok) ? 'listo' : flujoActual ? 'en_curso' : video ? 'listo' : 'archivo',
+      estado: idea ? 'idea' : esPrueba(id, raiz) ? 'en_curso' : video && !(cierre && !cierre.ok) ? 'listo' : flujoActual ? 'en_curso' : video ? 'listo' : 'archivo',
       partes: beats,
       duracionSeg: tiempos?.duracionTotalSeg || manifiesto.duracionSeg || (guion?.beats || []).reduce((t, b) => t + (b.duracionMinSeg || 0), 0),
       video: video ? url('salida', path.relative(dirSalida, video)) : null,

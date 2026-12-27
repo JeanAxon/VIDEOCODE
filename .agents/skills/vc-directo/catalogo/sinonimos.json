@@ -45,6 +45,7 @@
     "fábrica": [], "sótano": [], "cueva": ["caverna"], "castillo": ["fortaleza"], "iglesia": [], "escuela": ["colegio"], "restaurante": [], "ciudad": [], "pueblo": [], "taller": [], "montaña": ["cerro"], "colina": [], "río": ["lago"], "gimnasio": []
   },
   "objetos": {
+    "romano": ["romana", "roma", "gladiador"], "medieval": ["edad media", "campesino"], "mandil": ["delantal"],
     "cama": ["litera"], "almohada": ["cojín"], "colchón": [], "manta": ["cobija", "sábana", "edredón"],
     "mesa": [], "silla": ["asiento", "banqueta"], "sofá": ["sillón"], "escritorio": [], "lámpara": [], "ventana": [], "puerta": [], "espejo": [], "estante": ["repisa", "librero"], "cuadro": ["retrato"], "reloj": ["despertador", "alarma"],
     "plato": ["plato_vacio", "vajilla", "loza", "traste"], "vaso": [], "taza": [], "olla": ["cazuela", "cacerola"], "sartén": [], "cuchara": ["cucharón"], "tenedor": ["cubierto"], "cuchillo": [], "cuenco": ["tazón"], "botella": [], "frasco": [], "jarra": [], "tabla": [], "trapo": ["servilleta"], "esponja": ["fibra"], "jabón": ["detergente"], "espuma": [],

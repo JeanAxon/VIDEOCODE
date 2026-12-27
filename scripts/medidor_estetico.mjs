@@ -2,7 +2,7 @@
 // Medidor estético calibrado con referencias reales (0 tokens, determinista).
 //
 // Idea: las compuertas existentes miden proxies (WPM, px de rótulos, ritmo). Este medidor
-// aprende, de frames de videos BUENOS (Referencias/ + shorts de Stupy Doo) y MALOS
+// aprende, de frames de videos BUENOS (referencias/ + shorts de Stupy Doo) y MALOS
 // (videos propios en salida/, todos con bajo rendimiento real), qué rasgos de composición,
 // color, nitidez y movimiento separan a unos de otros. Luego puntúa un proyecto 0–100
 // y explica, beat por beat, en qué se parece a los videos malos.
@@ -341,10 +341,7 @@ const EXCLUSIONES = [
 
 /** Arma el manifiesto bueno/malo. Solo videos verticales (formato del canal). */
 export function armarConjunto() {
-  const buenos = [
-    ...listarMp4(path.join(RAIZ, 'Referencias'), 1),
-    ...listarMp4(path.join(RAIZ, 'referencias', 'Stupy_Doo_shorts'), 0),
-  ];
+  const buenos = listarMp4(path.join(RAIZ, 'referencias'), 1); // incluye Stupy_Doo_shorts
   const malos = listarMp4(path.join(RAIZ, 'salida'), 1);
   const excluidos = [];
   const filtrar = (lista, etiqueta) =>

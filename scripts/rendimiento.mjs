@@ -78,7 +78,7 @@ export function preparar(raiz = RAIZ) {
   if (videos.length) {
     escribir(ruta, {
       instrucciones: 'Abre todas las capturas en un solo mensaje. Escribe solo lo que se vea, como número (97727, no "97,727" ni "97 mil"); lo que no se vea queda en null. ' +
-        'publicado: AAAA-MM-DD. ret3sPct: reproducciones de 3 s ÷ visualizaciones × 100. ret20sPct: «Porcentaje de visualización de 20 segundos». mayorCaidaSeg: segundo donde la curva cae más. nota: dato útil en menos de 120 letras. ' +
+        'publicado: AAAA-MM-DD. ret3sPct: reproducciones de 3 s ÷ visualizaciones × 100. ret20sPct: «Porcentaje de visualización de 20 segundos» (si sale «--», déjalo sin poner y escribe en nota: Facebook no da los 20 s). mayorCaidaSeg: segundo donde la curva cae más. nota: dato útil en menos de 120 letras. ' +
         'Si no se puede leer nada: ilegible true. No copies ingresos.',
       videos,
     });

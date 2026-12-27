@@ -1,0 +1,7 @@
+{
+  "version": "piezas_reutilizadas/1",
+  "archivos": {
+    "utileria/_reuso/cuenta_congelada_definitivo/utileria/papeles.js": "proyectos/cuenta_congelada_definitivo/utileria/papeles.js",
+    "utileria/_reuso/cuenta_congelada_definitivo/utileria/malla.js": "proyectos/cuenta_congelada_definitivo/utileria/malla.js"
+  }
+}

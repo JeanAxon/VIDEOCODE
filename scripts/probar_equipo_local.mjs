@@ -5,8 +5,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { abrirNavegador, enColab, estadoGpuLocal, exigirPermisoLocal, ordenProhibida, pcProtegida } from './equipo_local.mjs';
-import { diferencias } from './en_colab.mjs';
+import { colabOcupado, diferencias } from './en_colab.mjs';
 import { atenderHook } from './guardian_reparto.mjs';
+import { motivoNoAplica } from './permiso_dueno.mjs';
 
 const carpeta = () => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'vc_equipo_')); fs.writeFileSync(path.join(d, '.env.local'), 'VIDEOCODE_RENDER_COLAB=1\n'); return d; };
 
@@ -56,6 +57,27 @@ test('frena los scripts sueltos que dibujan, no el trabajo normal', () => {
 test('solo sube lo que cambió y no borra lo que pesa', () => {
   const d = diferencias({ a: '1', b: '2', c: '3' }, { a: '1', b: 'x', viejo: '9', 'libreria/audio/musica/m.mp3': '5', 'salida/x/exportes/v.mp4': '7' }, (f) => f.includes('/exportes/'));
   assert.deepEqual(d, { subir: ['b', 'c'], borrar: ['viejo'] });
+});
+
+test('el permiso permanente vale solo con Colab ocupado por otro trabajo y la gráfica libre', () => {
+  const gpu = { libre: true, resumen: 'RTX' };
+  assert.equal(motivoNoAplica({ dueno: 'otro' }, gpu), null);
+  assert.match(motivoNoAplica(null, gpu), /no está ocupado/);
+  assert.match(motivoNoAplica({ dueno: 'otro' }, { ...gpu, libre: false }), /--esperar-cola/);
+
+  const antes = process.env.VIDEOCODE_COLAB_SESSION;
+  process.env.VIDEOCODE_COLAB_SESSION = `prueba_${process.pid}`;
+  const turno = path.join(os.tmpdir(), `videocode_colab_sesion_prueba_${process.pid}.turno`);
+  const con = (texto) => { fs.writeFileSync(turno, texto); return colabOcupado(); };
+  try {
+    assert.equal(colabOcupado(), null);
+    assert.deepEqual(con(`${process.ppid}\notro_video\n`), { dueno: 'otro_video' });
+    assert.equal(con(`${process.ppid}\ncalentar\n`), null);
+    assert.equal(con('999999999\nmuerto\n'), null);
+  } finally {
+    fs.rmSync(turno, { force: true });
+    if (antes === undefined) delete process.env.VIDEOCODE_COLAB_SESSION; else process.env.VIDEOCODE_COLAB_SESSION = antes;
+  }
 });
 
 test('estadoGpuLocal distingue gráfica libre, ocupada y ausente', () => {

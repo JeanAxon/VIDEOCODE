@@ -1,4 +1,5 @@
-// Los modos de producción. El estilo se elige igual en los dos; cambia de dónde salen las piezas:
+// El dueño ve tres modos (AGENTS.md): Flash (3D: vc-directo; 2D: «auto»), Pesado, y Automático, que elige entre los dos.
+// Estos son los nombres internos que guarda cada video; «rápido» y «chat» ya no se ofrecen y siguen para lo empezado:
 //   rápido: cualquier estilo, SOLO con personajes, escenarios y objetos que ya existen (librería u otros videos).
 //   pesado: el de siempre; se pueden crear personajes, escenarios y objetos nuevos.
 //   chat (pocos mensajes, modo_chat.mjs): un rápido sin agentes; el guion y las escenas se escriben en un chat normal.
@@ -210,6 +211,7 @@ async function principal() {
   const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
   const modoRaw = norm(texto('modo'));
   const modo = modoRaw === 'rapido' ? 'rapido' : modoRaw === 'pesado' ? 'pesado' : modoRaw === 'chat' ? 'chat' : null;
+  if (modoRaw === 'flash') throw new Error('Flash no se registra aquí: en 3D empieza con `npm run directo` (skill vc-directo) y en 2D con `npm run auto` (skill vc-auto).');
   if (!modo) throw new Error('Indica --modo=rapido|pesado|chat (y opcionalmente --estilo="<nombre>") según lo que dijo el dueño en el chat.');
   anotarModo(id, modo, 'chat');
   console.log(`[modo] ${modo} (registrado desde el chat).`);

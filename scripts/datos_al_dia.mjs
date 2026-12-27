@@ -3,6 +3,7 @@
 // Un fallo se dice, pero nunca frena el video.
 import fs from 'node:fs';
 import path from 'node:path';
+import { apartarQuietos } from './cola.mjs';
 import { RAIZ, actualizarLazo, calcularLazo, escribir, leerJson } from './lazo.mjs';
 import { listarRendimiento } from './aprendizajes.mjs';
 import { preparar, refrescarCsv } from './rendimiento.mjs';
@@ -38,10 +39,15 @@ export function ponerAlDia({ raiz = RAIZ, refrescar = refrescarCsv, ahora = Date
       } else lineas.push('No pude leer el reporte nuevo de Facebook: sigo con los datos anteriores.');
     }
     if (nuevos.length) lineas.push(`No reconozco ${nuevos.length} reel(s) y no los cuento hasta que me digas si los hiciste fuera o de qué video son: ${nuevos.slice(0, 5).map((n) => `«${n.titulo}» (${n.reel}${n.sugerido ? `, se parece a ${n.sugerido}` : ''})`).join('; ')}${nuevos.length > 5 ? `; y ${nuevos.length - 5} más` : ''}. Se anota con npm run rendimiento -- --reconocer=<reel>=fuera|<proyecto> --confirmado-en-chat.`);
+    const quietos = apartarQuietos(raiz, ahora);
+    if (quietos.length) {
+      actualizarLazo(raiz);
+      lineas.push(`Pasé a pruebas ${nombres(quietos)}: llevaban días sin publicarse ni cambiar.`);
+    }
     const { videos, pid, config } = calcularLazo(raiz);
     const capturas = [...new Set(preparar(raiz).map((v) => v.proyecto))];
     if (capturas.length) lineas.push(`Hay capturas sin leer de ${nombres(capturas)}. Si quieres que cuenten, pide «lee las capturas».`);
-    const faltan = videos.filter((v) => v.ventana !== 'dia7' && v.publicadoMs !== null && !capturas.includes(v.id)
+    const faltan = videos.filter((v) => !v.medido && v.publicadoMs !== null && !capturas.includes(v.id)
       && ahora - v.publicadoMs >= config.diaEstable * DIA_MS && ahora - v.publicadoMs < 30 * DIA_MS).map((v) => v.id).reverse();
     // Tienen datos, pero de antes del Día 7: no es que falten, es que ya se pueden actualizar.
     if (faltan.length) lineas.push(`Hay datos de ${nombres(faltan)}, pero son de antes de cumplir ${config.diaEstable} días. Cuando descargues otro reporte de Facebook, se actualizan solos; no urge.`);

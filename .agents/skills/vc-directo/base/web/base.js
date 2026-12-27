@@ -2,6 +2,7 @@ import * as T from 'three';
 import {v3,cl,lerp,ss,back,G,load,mat,vm,mesh,Char} from './core.js';
 import {cvt,glow,rr,lathe} from './formas.js';
 import {crearMedidor,raizDe,contarGestos,dosManosAbiertas} from './contacto.js';
+import {filas as filasHistoria,dichas as dichasHistoria} from './historia.js';
 const W=1080,H=1920,O=document.getElementById('o'),X=O.getContext('2d');
 let R,S,C,VO,LI={},w,m,mz,men=[],P={},room,board,key,rimC,rimM,hemi,cand,shots=[];
 const lab={};
@@ -11,7 +12,9 @@ function env(){const s=new T.Scene();s.background=new T.Color(0x120a20);const p=
   const pm=new T.PMREMGenerator(R);S.environment=pm.fromScene(s,.03).texture;S.environmentIntensity=.38}
 
 // ---------- texto
-const OUT='#140a18';function tx(s,x,y,sz,c,a=1,sc=1){if(a<=0)return;X.save();X.translate(x,y);X.scale(sc,sc);X.globalAlpha=cl(a);X.font=`800 ${sz}px F`;X.textAlign='center';X.lineJoin='round';X.strokeStyle=OUT;X.lineWidth=sz*.24;X.shadowColor='rgba(0,0,0,.45)';X.shadowBlur=14;X.shadowOffsetY=6;X.strokeText(s,0,0);X.shadowColor='transparent';X.fillStyle=c;X.fillText(s,0,0);X.restore()}
+/** Texto puesto en este fotograma, en píxeles: `revisar` mira si pisa una cara. */
+const ROTULOS=[];
+const OUT='#140a18';function tx(s,x,y,sz,c,a=1,sc=1){if(a<=0)return;X.save();X.translate(x,y);X.scale(sc,sc);X.globalAlpha=cl(a);X.font=`800 ${sz}px F`;X.textAlign='center';X.lineJoin='round';X.strokeStyle=OUT;X.lineWidth=sz*.24;X.shadowColor='rgba(0,0,0,.45)';X.shadowBlur=14;X.shadowOffsetY=6;{const an=X.measureText(s).width*sc;ROTULOS.push({s,x:x-an/2,y:y-sz*sc*.75,an,al:sz*sc*.95})}X.strokeText(s,0,0);X.shadowColor='transparent';X.fillStyle=c;X.fillText(s,0,0);X.restore()}
 const pop=(t,a=0)=>lerp(.6,1,back((t-a)/.25)),ap=(t,a=0)=>cl((t-a)/.1);const OR='#ffa03c',CY='#4fdcff',YE='#ffd23f';
 let CAPS=[];function mkCaps(){for(const l of VO.lines){let g=[],n=0;const push=()=>{if(g.length)CAPS.push(g);g=[];n=0};for(const q of l.words){if(n&&n+q[0].length>19)push();g.push(q);n+=q[0].length+1;if(/[,.!?]$/.test(q[0]))push()}push()}
   CAPS.forEach((g,i)=>{const e=g.at(-1)[2],nx=CAPS[i+1]?.[0][1]??1e9;g.end=Math.min(nx,e+.6)})

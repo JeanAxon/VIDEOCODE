@@ -30,6 +30,20 @@
       "estaciones": [
         "audio"
       ]
+    },
+    "af36fbb10536554cb": {
+      "estaciones": [
+        "guion",
+        "audio",
+        "escenas"
+      ]
+    },
+    "a126f9e4a8cf387dc": {
+      "estaciones": [
+        "guion",
+        "audio",
+        "escenas"
+      ]
     }
   },
   "archivos": {
@@ -46,10 +60,10 @@
       "huella": "067d43c5d2274984f3289479"
     },
     "guion.json": {
-      "autor": "abc1872dcf742dc16",
+      "autor": "a126f9e4a8cf387dc",
       "limpio": true,
-      "fecha": "2026-12-27T13:53:41.691Z",
-      "huella": "7db09f9750fad311e4f89518"
+      "fecha": "2026-12-27T19:26:51.948Z",
+      "huella": "f67031a5881df5db905c68c5"
     },
     "estilo.json": {
       "autor": "a6a79bba45a59b01b",
@@ -104,6 +118,11 @@
       "quien": "auto",
       "via": "chat",
       "fecha": "2026-12-26T17:36:18.483Z"
+    },
+    "publicacion": {
+      "quien": "manual",
+      "via": "pregunta",
+      "fecha": "2026-12-27T20:19:34.059Z"
     }
   },
   "revisiones": {
@@ -121,6 +140,11 @@
       "quien": "auto",
       "via": "chat",
       "fecha": "2026-12-26T17:36:18.484Z"
+    },
+    "publicacion": {
+      "quien": "manual",
+      "via": "pregunta",
+      "fecha": "2026-12-27T20:19:34.072Z"
     }
   },
   "aprobado": {
@@ -128,6 +152,16 @@
       "huella": "05e27b15b7dbc86929ed8a3a",
       "via": "chat",
       "fecha": "2026-12-26T17:39:15.893Z"
+    },
+    "fotogramas": {
+      "huella": "69a5bc1ede2b40df055de9b2001244530f805be93ab95d9aa17a8cd76879a3fd",
+      "via": "chat",
+      "fecha": "2026-12-27T20:04:04.697Z"
+    },
+    "revision": {
+      "huella": "69a5bc1ede2b40df055de9b2001244530f805be93ab95d9aa17a8cd76879a3fd",
+      "via": "chat",
+      "fecha": "2026-12-27T20:18:57.740Z"
     }
   },
   "modo": {

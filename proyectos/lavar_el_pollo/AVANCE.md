@@ -18,3 +18,14 @@
 
 ## Pendiente
 - Publicación: el dueño aún no dijo quién la hace ni quién la revisa.
+
+## 2026-12-27 · Se retoma
+- El dueño pidió: «el proyecto del pollo lavado quedo inconcluso, terminalo».
+- `proyecto.js` y `utileria/cruces.js` cargan solos cualquier `beats/beat_XX.js` (exportación por defecto): no hay que tocarlos al añadir una parte.
+- Partes 5 a 18 en cuatro tandas a la vez: 05-08, 09-11, 12-14 y 15-18. Cada una solo toca sus beats y `utileria/prop_bXX.js`.
+- Tanda 1 unida con voz: `salida/lavar_el_pollo/muestras/partes_01_a_04.mp4`.
+- 2026-12-27 · Gráfica local: tras ver que la cola de Colab retrasaba las partes 5 a 18, el dueño dijo «usa mi grafica local». Vale para este proyecto; de una orden en una.
+- Pendiente al animar (tras el visto bueno): 10, falda tiesa en la caída · 11, manos grises de maniquí · 12, botella cortada por la izquierda · 13, el corte del pollo se lee poco como pollo, tenedor más metálico y agarrado con el puño · 14, a 2,9 s las manos que señalan quedan fuera de cuadro · 15, palma delante en vez de agarre y espuma sin bolitas · 16, sonrisa menos alegre al pedir perdón · 17, gesto de «poquito».
+- Medir cruces de 15 a 18: `--codigo=proyectos/lavar_el_pollo/utileria/prop_b18_medir.codigo.txt`.
+- 2026-12-27 · Fotogramas de las partes 5 a 18: «Apruebo, anima todo. Corrijo los defectos listados y animo de la 5 a la 18, sin más fotogramas». No se le enseñan más fotogramas: lo siguiente que ve es el video.
+- **2026-12-27 · Video terminado:** el dueño lo aprobó y lo dio por terminado. Los textos de publicación los lleva él. En unos días copiará sus capturas en `rendimiento/`; aún no ha dicho que esté publicado.

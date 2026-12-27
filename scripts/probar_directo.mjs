@@ -10,7 +10,10 @@ import { dibujar2d, lista2d } from '../.agents/skills/vc-directo/catalogo/lista2
 import { MAXIMO, anotar, deLaSkill, elegir, leer, texto } from './directo_lecciones.mjs';
 import * as T from 'three';
 import * as arbolDeMallas from 'three-mesh-bvh';
-import { crearMedidor } from '../.agents/skills/vc-directo/base/web/contacto.js';
+import { crearMedidor, contarGestos } from '../.agents/skills/vc-directo/base/web/contacto.js';
+import { controlar } from '../.agents/skills/vc-directo/base/web/historia.js';
+import { cosasDelGuion, ordenesDe } from './directo_historia.mjs';
+import { anotarRevision, huellaVideo, motivoFreno, separarAvisos } from './directo_graves.mjs';
 import { separar, huellas } from '../.agents/skills/vc-directo/base/planos.mjs';
 
 const CUERPOS = ["(t, u) => { dos(u); }", "(t, u) => { cu(w, 9, -1); }", "(t, u) => { cu(m, 9, -1); }"];
@@ -153,6 +156,14 @@ test('un sinónimo sirve, y las palabras engañosas dependen del resto del guion
   assert.ok(!propuesta('La columna queda derecha.').lista.length);
   assert.ok(propuesta('La columna de la casa se rompió en el terremoto.').lista.some((e) => e.familia === 'columna'));
 });
+test('personas: primero las corregidas, sin mezclar las cuatro de la librería con las demás', () => {
+  const quienes = (t) => propuesta(t).lista.filter((e) => e.nombre.startsWith('persona ') && e.dimension !== '2d');
+  assert.ok(quienes('Ella saluda a su vecino.').every((e) => e.pieza.startsWith('libreria/')));
+  const r = quienes('Ella saluda a su suegra y a su hija.');
+  assert.ok(r.length === 3 && r.every((e) => e.pieza.startsWith('piezas_directo/')), r.map(claveDe).join());
+  assert.equal(new Set(r.map((e) => e.nombre)).size, 3);
+  assert.ok(propuesta('Un romano camina.').lista.some((e) => e.nombre === 'crearRomano' && e.seccion === 'personas'));
+});
 test('necesita manda: va primero, quita con «-» y dice lo que falta', () => {
   const r = propuesta('Ella mira la mesa.', ['cachivache', 'taza', '-mesa']);
   assert.ok(para(r).includes('taza') && !para(r).includes('mesa'));
@@ -230,4 +241,69 @@ test('leccion: exige sus palabras, regla y temas; la repetida suma una vez y hay
   const otra = anotar(lista, { ...d, regla: 'pegada a la TELA.' }); assert.equal(otra.lista.length, 1); assert.equal(otra.leccion.veces, 2);
   for (const falta of ['dice', 'regla', 'temas']) assert.throws(() => anotar([], { ...d, [falta]: '' }), /Falta/);
   assert.throws(() => anotar(Array.from({ length: MAXIMO }, (_, i) => ({ ...lista[0], numero: i + 1, regla: `r${i}` })), d), /une dos/);
+});
+test('gestos: dos veces calla y a la tercera avisa; uno que sigue tras un corte es el mismo', () => {
+  const avisos = (veces, hueco) => { const c = contarGestos(), l = []; for (let v = 0; v < veces; v++) for (let q = 0; q < 15; q++) l.push(...c(v * (1 + hueco) + q / 15, [{ p: 'ana', gesto: 'señalar' }])); return l.map((x) => x.vez); };
+  assert.deepEqual(avisos(2, 2), []);
+  assert.deepEqual(avisos(3, 2), [3]);
+  assert.deepEqual(avisos(4, 0), []);
+});
+
+/* ---------- control de historia */
+const vozH = { dur: 8, lines: [{ words: [['Lavas', 0, .5], ['la', .5, .6], ['túnica.', .6, 1]] }, { words: [['Y', 4, 4.2], ['echas', 4.2, 4.6], ['los', 4.6, 4.8], ['calzones.', 5, 6]] }] };
+const fila = (en, mas = {}) => ({ en, se_ve: 'x', lugar: 'río', encuadre: `medio ${en[0] * 20} 0`, causa: 'x', personas: { tu: { ropa: 'verde', donde: 'río', hace: 'lava' } }, objetos: ['tunica'], ...mas });
+const tablaH = (dos = {}, tres = {}) => ({ nombra: { túnica: 'tunica', calzones: 'calzones' }, planos: [fila([1], { estado: { mancha: 'verde' } }), fila([2], dos), fila([2, 'calzones'], { encuadre: 'primer 0 0', objetos: ['calzones'], ...tres })] });
+test('historia: una tabla correcta calla', () => assert.deepEqual(controlar(tablaH(), vozH, ['tunica', 'calzones']), []));
+test('historia: avisa de lo que cambia sin motivo, y calla si está anotado', () => {
+  const mal = { estado: { mancha: 'blanca' }, personas: { tu: { ropa: 'camisa', donde: 'casa', hace: 'lava' } } };
+  assert.equal(controlar(tablaH(mal, { personas: {} }), vozH).length, 3); // mancha, ropa y sitio
+  assert.deepEqual(controlar(tablaH({ ...mal, cambia: { mancha: 'x', tu: 'x' } }, { personas: {} }), vozH), []);
+});
+test('historia: objeto dicho que no se ve, tarde o sin decir cuál', () => {
+  assert.match(controlar(tablaH({}, { objetos: [] }), vozH)[0], /5\.0 s · dice «calzones» y no se ve$/);
+  const tarde = structuredClone(vozH); tarde.lines[1].words.splice(3, 0, ['calzones', 4.4, 4.5]); // el objeto llega en la segunda vez
+  assert.match(controlar(tablaH({}, { en: [2, 'calzones', 2] }), tarde)[0], /sale 0\.[56] s tarde/);
+  const t = tablaH(); delete t.nombra.calzones; assert.match(controlar(t, vozH, ['calzones'])[0], /"nombra" no dice/);
+  assert.ok(cosasDelGuion('Y echas los calzones con los trapos').includes('calzones'));
+});
+test('historia: causa, unión, dos acciones, encuadre y gesto repetidos', () => {
+  const di = (dos) => controlar(tablaH(dos), vozH).join('\n');
+  assert.match(di({ causa: '' }), /falta "causa"/); assert.match(di({ lugar: 'casa' }), /falta "une"/);
+  assert.match(di({ personas: { tu: { ropa: 'verde', donde: 'río', hace: 'pisa y vierte' } } }), /dos cosas a la vez/);
+  const p = (n) => ({ planos: Array.from({ length: n }, (_, i) => fila([1], { encuadre: i % 2 ? 'amplio 0 0' : 'medio 0 0', personas: { tu: { ropa: 'a', donde: 'b', hace: 'c', gesto: i % 2 ? '' : 'pensar' } } })) });
+  assert.deepEqual(controlar(p(4), null), []); assert.equal(controlar(p(5), null).length, 2);
+});
+test('medir: cuenta las órdenes de ese proyecto y no las de otro que empieza igual', () => {
+  const l = (c, h) => JSON.stringify({ timestamp: h, message: { content: [{ type: 'tool_use', name: 'Bash', input: { command: c } }] } });
+  const r = ordenesDe('ropa', [[l('npm run directo -- --proyecto=ropa --paso=voz', '2026-01-01T10:00:00Z'), l('npm run directo -- --proyecto=ropa_2 --paso=voz', '2026-01-01T11:00:00Z')].join('\n')]);
+  assert.deepEqual(r, { ordenes: 1, desde: '2026-01-01T10:00:00Z', hasta: '2026-01-01T11:00:00Z' });
+});
+
+/* ---------- freno por avisos graves */
+const informeR = (tabla, dibujo) => `HISTORIA · ${tabla.length ? `${tabla.length} avisos\n${tabla.join('\n')}` : 'todo lo prometido se ve'}\n\nDIBUJO\n${dibujo.length ? dibujo.join('\n') : 'sin avisos'}\n(40 s de video revisados en 12 s)`;
+test('graves: separa lo que se ve roto de lo que solo molesta', () => {
+  const graves = ['plano 3 (4.0 s): promete «olla» y está fuera de cuadro', 'voz 5.0 s: dice «olla» y olla no se ve a tiempo (lo tapa ana)', 'falta historia.json: no se compara lo prometido con lo dibujado'];
+  const leves = ['plano 4 (6.0 s): promete «taza» y se ve diminuto', 'voz 7.0 s: dice «taza» y taza no se ve a tiempo (casi no asoma)'];
+  const gravesD = ['cabeza de ana cortada', 'el texto «HOLA» tapa la cara de ana', 'personajes congelados 2 s', 'la cabeza de ana se mete en la mesa 3 cm', 'mano derecha de ana sin tocar la olla: hueco de 9 cm', 'la olla y la mesa se cruzan 4 cm', 'mano izquierda de ana en la olla, que no se ve', 'un aviso que aún no existe'];
+  const levesD = ['encuadre igual al del plano anterior', '«señalar» sale ya 3 veces en el video: cambia el gesto', 'mano derecha de ana sin tocar la olla: hueco de 3 cm', 'mano derecha de ana se mete en la mesa 2 cm', 'salto brusco de la animación'];
+  const con = (l) => l.map((x) => `1.0–2.0 s · ${x}`);
+  assert.deepEqual(separarAvisos(informeR([...graves, ...leves], con([...gravesD, ...levesD]))), { graves: [...graves, ...con(gravesD)], leves: [...leves, ...con(levesD)] });
+  assert.deepEqual(separarAvisos(informeR([], [])), { graves: [], leves: [] });
+  assert.equal(separarAvisos(informeR([], ['… y 12 avisos más'])).graves.length, 1);
+  assert.throws(() => separarAvisos(undefined), /no terminó bien/);
+});
+test('graves: sin revisión al día o con un grave no hay video; los leves no frenan', (t) => {
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), 'vc_graves_')); t.after(() => fs.rmSync(raiz, { recursive: true, force: true }));
+  const poner = (f, x) => { fs.mkdirSync(path.dirname(path.join(raiz, f)), { recursive: true }); fs.writeFileSync(path.join(raiz, f), x); };
+  const freno = (o) => motivoFreno('v', { raiz, ...o });
+  const revisar = (dibujo) => anotarRevision('v', informeR([], dibujo), huellaVideo('v', raiz), raiz);
+  poner('proyectos/v/motor/escenas.js', 'a');
+  assert.match(freno(), /Falta la revisión/);
+  revisar(['1.0–2.0 s · cabeza de ana cortada']);
+  assert.match(freno(), /1 aviso\(s\) grave[\s\S]*cortada/); assert.equal(freno({ aceptados: true }), null);
+  revisar(['1.0–2.0 s · encuadre igual al del plano anterior']);
+  assert.equal(freno(), null);
+  poner('proyectos/v/motor/web/main.js', 'lo rehace preparar'); assert.equal(freno(), null);
+  poner('proyectos/v/motor/escenas.js', 'b');
+  assert.match(freno({ aceptados: true }), /cambió después/);
 });

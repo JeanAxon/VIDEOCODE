@@ -13,6 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { exigirOficial } from './pruebas.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ_REPO = path.resolve(__dirname, '..');
@@ -299,5 +300,6 @@ function main() {
   console.log(`Exportación finalizada en: salida/${idProyecto}/exportes/`);
 }
 
+exigirOficial((process.argv.find((a) => a.startsWith('--proyecto=')) || '').slice(11));
 if (!process.argv.includes('--seco')) await (await import('./en_colab.mjs')).pasarAColab(import.meta.url);
 main();

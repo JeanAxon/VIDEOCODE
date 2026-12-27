@@ -974,7 +974,7 @@ export async function auditarProyecto(opciones = {}) {
       );
     }
 
-    // Estética calibrada con referencias (Stupy Doo + Referencias/ vs videos propios). Aquí solo avisa:
+    // Estética calibrada con referencias (Stupy Doo + referencias/ vs videos propios). Aquí solo avisa:
     // el bloqueo duro está en `mezcla:pro --publicar` para no impedir re-renders mientras se corrige.
     if (cargarModeloEstetico() && fs.existsSync(path.join(RAIZ, 'salida', idProyecto, `${idProyecto}.mp4`))) {
       const motivosEst = motivosEstetica(idProyecto);

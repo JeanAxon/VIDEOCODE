@@ -6,11 +6,8 @@ import { MeshBVH } from 'three-mesh-bvh';
 import { casa } from './casa.js';
 import { MESON, TARJA } from './cocina_casa.js';
 import { ANCLAS } from './anclasPalabras.js';
-import beat01 from '../beats/beat_01.js';
-import beat02 from '../beats/beat_02.js';
-import beat03 from '../beats/beat_03.js';
-import beat04 from '../beats/beat_04.js';
-const BEATS = { 1: beat01, 2: beat02, 3: beat03, 4: beat04 };
+const ARCHIVOS = import.meta.glob('../beats/beat_*.js'); const BEATS = {}; const dos = (n) => String(n).padStart(2, '0'); // cada beat se carga solo al medirlo
+export const cargarBeat = async (n) => { BEATS[n] ||= (await ARCHIVOS[`../beats/beat_${dos(n)}.js`]()).default; return BEATS[n]; };
 export const CM = 0.01688; export const LIMITE = 1; const MUNECA = 75; // grados que puede doblarse una muñeca
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z); const RAYOS = [[0.31, 0.93, 0.17], [-0.29, -0.94, 0.19], [0.95, 0.21, -0.23], [-0.94, 0.27, 0.2], [0.22, -0.19, 0.96], [-0.18, 0.24, -0.95]].map((d) => V(...d).normalize());
 const arboles = new WeakMap(); const cajas = new WeakMap(); const rayo = new T.Ray(); const cerca = { point: V(), distance: 0, faceIndex: 0 };
@@ -80,9 +77,9 @@ export function medir(C) {
 }
 /** Recorre el beat `n` de `desde` a `hasta` (segundos del beat) cada `paso`. Devuelve texto: un renglón por cruce y plano, lo peor primero. `ver`: cm desde los que se anota. */
 export function revisar(n, { desde = 0, hasta = null, paso = 0.1, ver = 0.7 } = {}) {
-  const K = casa({ escena: new T.Scene() }); const fin = Math.min(hasta ?? 99, ANCLAS[`beat_0${n}`].duracion - 0.01); const mapa = new Map(); let momentos = 0; let peor = 0;
+  const K = casa({ escena: new T.Scene() }); const fin = Math.min(hasta ?? 99, ANCLAS[`beat_${dos(n)}`].duracion - 0.01); const mapa = new Map(); let momentos = 0; let peor = 0;
   for (let i = Math.ceil(desde / paso - 1e-6); i * paso < fin; i += 1) { const t = i * paso; BEATS[n].actualizar({ escena: K.escena }, t); K.grupo?.updateMatrixWorld(true); K.escena.updateMatrixWorld(true); momentos += 1; for (const q of medir(K)) { if (!q.grados) peor = Math.max(peor, q.cm); if (q.cm < ver) continue; const e = mapa.get(q.que) || { cm: 0, a: t, z: t, n: 0 }; if (q.cm > e.cm) { e.cm = q.cm; e.t = t; } e.z = t; e.n += 1; mapa.set(q.que, e); } }
   return JSON.stringify({ beat: n, desde, momentos, peor: +peor.toFixed(2), cruces: [...mapa].sort((x, y) => y[1].cm - x[1].cm).map(([que, e]) => `${e.cm.toFixed(1)}${e.cm >= LIMITE ? ' MAL' : ''} · ${que} · ${e.a.toFixed(1)}–${e.z.toFixed(1)} s, peor ${e.t.toFixed(1)}`) });
 }
 /** Para `--codigo`: el nombre de la foto dice qué trozo mide, «c<beat>_<trozo>_<de cuántos>». */
-export function revisarFoto(foto, o = {}) { const m = /c(\d)_(\d+)_(\d+)/.exec(typeof foto === 'string' ? foto : JSON.stringify(foto)); if (!m) return 'sin medir'; const n = +m[1]; const L = ANCLAS[`beat_0${n}`].duracion / +m[3]; return revisar(n, { paso: /_fino/.test(String(foto)) ? 1 / 30 : 0.1, desde: L * +m[2], hasta: L * (+m[2] + 1), ...o }); }
+export async function revisarFoto(foto, o = {}) { const m = /c(\d+)_(\d+)_(\d+)/.exec(typeof foto === 'string' ? foto : JSON.stringify(foto)); if (!m) return 'sin medir'; const n = +m[1]; await cargarBeat(n); const L = ANCLAS[`beat_${dos(n)}`].duracion / +m[3]; return revisar(n, { paso: /_fino/.test(String(foto)) ? 1 / 30 : 0.1, desde: L * +m[2], hasta: L * (+m[2] + 1), ...o }); }

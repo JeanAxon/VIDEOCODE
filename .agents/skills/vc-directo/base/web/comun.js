@@ -1,5 +1,6 @@
 // Parte común de todos los videos directos: arranque, luces, reloj de la voz y ayudas de plano.
 // Se monta como base.js + comun.js + escenas.js. escenas.js define VIDEO, escenario(), ocultar() y planos().
+import { crearAcabado } from './luz.js';
 const AL = {};
 const EXTRAS = [];
 /** Objeto propio del video: se oculta al empezar cada plano y el plano que lo usa lo enciende. */
@@ -36,6 +37,8 @@ async function iniciar() {
   w = new Char('W', VIDEO.ella); m = new Char('M', VIDEO.el); S.add(w.g, m.g);
   iniciarMetros(); await cargarLetra2d();
   await escenario(); await Promise.all(PENDIENTES);
+  for (const o of PIEZAS) { const q = new T.Box3().setFromObject(o).getSize(v3(0, 0, 0)); o.userData.lugar = !GENTE.some((p) => p.marco === o) && Math.max(q.x, q.z) > 2.5; }
+  if (VIDEO.acabado !== false) { ACABADO = crearAcabado(R, W, H); ACABADO.preparar(S, S2); }
   mkCaps();
   const porId = Object.fromEntries(VO.lines.map((l) => [l.id, l]));
   const limpia = (s) => s.toLowerCase().replace(/[^a-záéíóúñü]/g, '');
@@ -55,6 +58,22 @@ async function iniciar() {
   window.__VIDEOCODE_LISTO__ = true;
 }
 
+/** Dibuja el mundo 3D del plano. `acabado: false` en VIDEO vuelve a la luz sencilla. */
+let ACABADO = null;
+const hondo = (C, o) => -o.getWorldPosition(v3(0, 0, 0)).applyMatrix4(C.matrixWorldInverse).z;
+const esconder = (lista) => { const antes = lista.map((o) => o.visible); for (const o of lista) o.visible = false; return () => lista.forEach((o, i) => { o.visible = antes[i]; }); };
+async function pintar(c) {
+  if (!ACABADO) { R.render(MUNDO ? S2 : S, c); return; }
+  c.matrixWorldInverse.copy(c.matrixWorld).invert();
+  if (MUNDO) { // nítido hasta lo último que actúa; detrás, el lugar se va desenfocando
+    const ve = PIEZAS.filter((o) => o.visible), lugares = ve.filter((o) => o.userData.lugar), resto = ve.filter((o) => !o.userData.lugar), f = S2.background, { sol, lamp } = luces2;
+    const clave = JSON.stringify([f.isTexture ? f.uuid : f.getHex(), sol.position.toArray(), sol.color.getHex(), sol.intensity, lamp.intensity, lugares.map((o) => [o.id, ...o.position.toArray(), o.rotation.y])]);
+    await ACABADO.dibujar(S2, c, { sol, hemi: S2.children.find((o) => o.isHemisphereLight), lugar: { clave, centro: [0, 1.1, .5], soloLugar: () => esconder(resto) }, desde: Math.max(.5, ...resto.map((o) => hondo(c, o))) + .45, tramo: 5 }); return;
+  }
+  const actores = [w, m].filter((q) => q.g.visible), clave = `dos ${room.visible} ${S.background.isTexture ? S.background.uuid : S.background.getHex()} ${key.position.toArray()} ${key.intensity}`;
+  await ACABADO.dibujar(S, c, { sol: key, hemi, separa: .3, radio: 1.1, rebote: .55, lugar: { clave, centro: [0, 0, 3], soloLugar: () => esconder(S.children.filter((o) => !o.isLight && o !== room)) }, desde: actores.length ? Math.max(...actores.map((q) => hondo(c, q.g))) + 2.5 : 1e3, tramo: 22 });
+}
+
 const planoEn = (t) => { let n = 0; shots.forEach((s, i) => { if (t >= s[0] - 1e-4) n = i; }); return n; };
 /** Para dibujar.mjs: fotogramas exactos y código de cada plano, y la voz que usan los subtítulos y las bocas. */
 window.planosDelVideo = () => {
@@ -71,9 +90,9 @@ window.testigo = (w = 54, h = 96) => {
 
 window.frame = async (t, q = .92) => {
   const s = shots[planoEn(t)];
-  reset(); AL.f = null; s[1](t, t - s[0]);
+  conPasado(planoEn(t), s, t);
   if (MUNDO?.svg) X.drawImage(await imagen(MUNDO.svg), 0, 0, W, H);
-  else { const c = CA(); c.updateMatrixWorld(); R.render(MUNDO ? S2 : S, c); X.drawImage(R.domElement, 0, 0); }
+  else { const c = CA(); c.updateMatrixWorld(); await pintar(c); X.drawImage(R.domElement, 0, 0); }
   const g = X.createRadialGradient(540, 900, 700, 540, 960, 1250); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.45)'); X.fillStyle = g; X.fillRect(0, 0, W, H);
   if (AL.f) AL.f(); caps(t);
   return q ? O.toDataURL('image/jpeg', q) : 0;

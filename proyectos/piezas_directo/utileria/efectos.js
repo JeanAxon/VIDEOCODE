@@ -2,6 +2,7 @@
 // Vale en cualquier modo 3D.
 // Cada efecto nace ya visible (para el catálogo) y se mueve con .poner(t, {...}) en cada fotograma. Los tiempos `desde` y `hasta` van en la misma cuenta que `t`.
 import * as T from 'three';
+import { enMetros, orillar, tejer } from './tejidos.js';
 import { v3, cl, lerp, ss, mat } from '../motor/web/formas.js';
 
 const TAU = Math.PI * 2, G = 9.8;
@@ -334,10 +335,9 @@ export function mojar(malla, { oscuro = .42, brillo = .24, ...o } = {}) {
   }; m.customProgramCacheKey = () => `mojado_${clave}`; m.needsUpdate = true;
   return { material: m, poner(k, { en, radio, escurre, seca = 0 } = {}) { u.uK.value = k; u.uSeca.value = seca; if (en) u.uEn.value.set(...en); if (radio) u.uRadio.value = radio; if (escurre !== undefined) u.uEsc.value = escurre; } };
 }
-const tejido = (w, h) => { const N = 32, d = new Uint8Array(N * N * 4); for (let i = 0; i < N * N; i++) { const x = i % N, y = i / N | 0, trama = ((x >> 4) + (y >> 4)) % 2, k = Math.sin(((trama ? x : y) % 16 + .5) / 16 * Math.PI); d.fill(60 + 180 * k, i * 4, i * 4 + 4); } const t = acabar(new T.DataTexture(d, N, N)); t.repeat.set(w * 170, h * 170); return t; };
 /** Trapo colgado que se moja: la mancha de agua crece y gotea por abajo. .poner(t, k, { en, radio }). familia: trapo */
-export function crearTrapoMojado({ ancho = .5, alto = .62, tono = '#7fa6c4', liquido = 'agua' } = {}) {
-  const grupo = new T.Group(), g = new T.PlaneGeometry(ancho, alto, 50, 60).translate(0, alto / 2, 0), base = g.attributes.position.array.slice(), tela = new T.Mesh(g, mat({ color: tono, roughness: .92, side: T.DoubleSide, bumpMap: tejido(ancho, alto), bumpScale: .7 })); tela.castShadow = tela.receiveShadow = true; grupo.add(tela);
+export function crearTrapoMojado({ ancho = .5, alto = .62, tono = '#7fa6c4', liquido = 'agua', tela: tejidoDe = 'algodon' } = {}) {
+  const grupo = new T.Group(), g = new T.PlaneGeometry(ancho, alto, 50, 60).translate(0, alto / 2, 0), base = g.attributes.position.array.slice(), tela = orillar(enMetros(new T.Mesh(g, tejer(tejidoDe, tono, { side: T.DoubleSide, orilla: 'x' }))), (i, x, y) => [Math.min(y, alto - y)]); tela.castShadow = tela.receiveShadow = true; grupo.add(tela);
   const h = mojar(tela, { liquido }), NG = 7, caen = gotas(NG * 2, materialLiquido(elegir({ liquido }, .4), 'liso')); caen.o.renderOrder = 4; grupo.add(caen.o);
   const forma = (x, y, t) => { const b = 1 - y / alto; return (.02 * Math.sin(x * 34 + 1) + .011 * Math.sin(x * 61 + 2)) * (.45 + .55 * b) + .022 * b * Math.sin(t * 1.9 + x * 5 - b * 3); };
   const poner = (t, k = 1, { en = [0, alto * .62, 0], radio = .2, escurre = 1, seca = 0 } = {}) => {

@@ -40,7 +40,7 @@ Primero enseña `comparacion.png`. Después, con `AskUserQuestion`, una opción 
 - La respuesta queda anotada sola. Hasta entonces nadie puede escribir el storyboard ni las escenas.
 - Si responde otra cosa ("como la 2 pero más oscura"), se rehacen las muestras con eso y se vuelve a preguntar.
 - Para cambiar de estilo más tarde se repite la pregunta.
-- En otro programa: `npm run estilo:elegir -- --proyecto=<id>` le abre la comparación y una ventana con los estilos para que elija.
+- En OpenCode, Antigravity u otro programa: enséñale la comparación (ruta completa), pregunta en el chat con las mismas opciones y anota la que elija con `npm run estilo:elegir -- --proyecto=<id> --estilo="<nombre>"`.
 
 ## Estilo nuevo o combinado
 
@@ -48,6 +48,6 @@ Primero enseña `comparacion.png`. Después, con `AskUserQuestion`, una opción 
 - **Aspecto nuevo sobre un estilo existente** (colores, fondo, letra): es una propuesta más, con su muestra.
 - **Lenguaje visual nuevo:** no lo improvises dentro de un video. Dile al dueño que va aparte, como demo en `proyectos/_pruebas/`, y sigue los pasos del catálogo. Mientras tanto ofrece el estilo existente más cercano.
 - **Referencia de un video propio de VIDEOCODE:** **no abras fotogramas de otros proyectos para copiar su estilo a ojo** (gasta visión innecesaria). Usa el código real directamente: importa de `@libreria/piezas3d/index.js` (lee solo `libreria/piezas3d/GUIA.md`) o trae las piezas/luces exactas con `npm run piezas:inventario` y `npm run piezas:reutilizar -- --proyecto=<id> --pieza=<video>/<archivo>`.
-- **Referencia externa** (`Referencias/`, o enlace con `descargar-referencias-ytdlp`): sirve para el acabado; las imágenes salen del guion. Solo ahí (cuando no existe código) abre 6 a 10 fotogramas suyos antes de dibujar, y si el dueño pidió **replicarla**, pon en la muestra al menos dos de sus planos con el mismo ángulo, fondo y profundidad.
+- **Referencia externa** (`referencias/`, o enlace con `descargar-referencias-ytdlp`): sirve para el acabado; las imágenes salen del guion. Solo ahí (cuando no existe código) abre 6 a 10 fotogramas suyos antes de dibujar, y si el dueño pidió **replicarla**, pon en la muestra al menos dos de sus planos con el mismo ángulo, fondo y profundidad.
 
 `muestras/` no es el video: las escenas definitivas se hacen después del storyboard, aunque pueden reutilizar lo que gustó.

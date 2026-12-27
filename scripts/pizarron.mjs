@@ -12,6 +12,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { RAIZ_REPO as RAIZ, leerJsonOpcional, resolverRutasProyecto } from './nucleo_proyectos.mjs';
 import { motivoPrediccion } from './lazo.mjs';
+import { esPrueba } from './pruebas.mjs';
 import { aplicaReparto, leerRegistro, motivosEstilo, motivosReparto } from './guardian_reparto.mjs';
 import { esAuto, esChat, esRapido } from './modo_rapido.mjs';
 import { PASOS, REVISIONES, esManual, esperaRevision, faltaPreguntar, faltaPreguntarRevision, huellaTexto, ordenRevisar, pasoDe, revisaDueno, textoPregunta, textoRevision } from './pasos.mjs';
@@ -371,7 +372,7 @@ export function construirPizarron(id, { raiz = RAIZ } = {}) {
       estacion: 'terminado (aprendizaje post-publicación)',
       modelo: 'Sonnet / Flash',
       skill: 'vc-aprender',
-      accion: 'Video cerrado. El dueño deja sus capturas de Día 2 y Día 7 en `rendimiento/`; luego una sola pasada para todos los videos: `npm run rendimiento`',
+      accion: 'Video cerrado. Cuando el video deje de crecer, el dueño deja sus capturas en `rendimiento/` y con eso queda medido; luego una sola pasada para todos los videos: `npm run rendimiento`',
       leer: [pizarronRel, 'RENDIMIENTO.md'],
     };
   }
@@ -447,7 +448,8 @@ export function construirPizarron(id, { raiz = RAIZ } = {}) {
     '> **Estado vivo automático (0 tokens).** Punto único de entrada para retomar el proyecto con cualquier modelo. No edites este archivo a mano (`npm run pizarron -- --proyecto=' + r.id + '`).',
     '',
     `- **Título:** ${titulo}`,
-    ...(reparto?.modo ? [`- **Modo:** ${esAuto(r.id, raiz) ? 'automático (el dueño solo ve el video terminado)' : deChat ? 'pocos mensajes (sin agentes)' : rapido ? 'rápido (solo piezas que ya existen)' : 'pesado'}`] : []),
+    ...(esPrueba(r.id, raiz) ? ['- **De prueba:** fuera del plan del canal y no se publica. Si al dueño le gusta: `npm run prueba -- --proyecto=' + r.id + ' --oficial --confirmado-en-chat`'] : []),
+    ...(reparto?.modo ? [`- **Modo:** ${esAuto(r.id, raiz) ? 'Flash 2D (el dueño solo ve el video terminado)' : deChat ? 'pocos mensajes (sin agentes)' : rapido ? 'rápido (solo piezas que ya existen)' : 'pesado'}`] : []),
     ...(reparto?.pasos ? [`- **Quién hace y quién revisa:** ${Object.keys(PASOS).filter((p) => reparto.pasos[p]).map((p) => `${p}: lo hace ${manual(p) ? 'el dueño' : 'un agente'}, lo revisa ${revisa(p) ? 'el dueño' : 'un control automático'}`).join(' · ')}`] : []),
     `- **Estado:** **${estadoGlobal}** · ${totalBeats} beats${duracionSeg ? ` (${duracionSeg.toFixed(1)} s)` : ''} · **Estilo:** ${visual.nombre} · **Skill visual:** \`${visual.skill}\`${lineaGasto}`,
     '',

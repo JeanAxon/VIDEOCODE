@@ -56,11 +56,25 @@ function restaurar() {
   for (const [o, padre, v, p, q, e] of PARTIDA) { if (o.parent !== padre) padre.add(o); o.visible = v; o.position.copy(p); o.quaternion.copy(q); o.scale.copy(e); }
 }
 
+/**
+ * Telas con peso: lo que hace una tela depende de lo que pasó antes en el plano. La primera vez que una página dibuja un plano con
+ * telas, lo repasa desde su inicio sin dibujar (15 veces por segundo) para que anoten por dónde pasaron las manos y las piernas.
+ */
+const RELOJ = (globalThis.RELOJ_TELA ??= { plano: 0, repaso: null, hay: false }), PASADO = new Map();
+function conPasado(n, [inicio, f], t) {
+  const hacer = (u, k) => { reset(); AL.f = null; RELOJ.u = u; RELOJ.repaso = k; try { f(inicio + u, u); } finally { RELOJ.repaso = null; } };
+  if (RELOJ.plano !== n) { RELOJ.plano = n; PASADO.delete(n); } // las telas solo recuerdan un plano
+  const u = Math.max(0, t - inicio); let k = PASADO.get(n);
+  if (k === undefined) { RELOJ.hay = false; hacer(0, 0); k = RELOJ.hay ? 0 : Infinity; }
+  for (; k < Math.floor(u * 15 + 1e-6); ) hacer(++k / 15, k);
+  PASADO.set(n, k); hacer(u, null); if (RELOJ.repaso === null) RELOJ.u = null;
+}
+
 /* ---------- actuación en metros */
 const CARA = {
   calma: { ceja: .15, boca: .25, ancho: .085, abre: 1.04, linea: 1 },
   feliz: { ceja: .5, boca: 1, ancho: .115, abre: 1.04, abajo: .25, linea: 1 },
-  risa: { ceja: .7, boca: 1, ancho: .115, abreBoca: .065, dientes: 1, abre: .6, abajo: .7 },
+  risa: { ceja: .7, boca: 1, ancho: .115, abreBoca: .065, dientes: 1, abre: .84, abajo: .5 },
   enojo: { enojo: 1, ceja: -.75, boca: -.75, ancho: .085, linea: 1, abre: .92, abajo: .3 },
   triste: { ceja: .5, pena: 1.15, boca: -.85, ancho: .07, linea: 1, abre: .92, mira: [0, -.3] },
   susto: { ceja: 1.2, pena: .5, abre: 1.3, boca: -.1, ancho: .06, abreBoca: .06, dientes: .3 },
@@ -89,7 +103,7 @@ function gente(p, u, claves, o = {}) {
     const { en, sienta, peso, baja, salta, abre, ...r } = c; v = { en: en || v.en, giro: c.giro ?? v.giro, sienta: sienta === undefined ? v.sienta : sienta, peso: peso ?? v.peso, baja: baja ?? v.baja, salta: salta ?? v.salta, abre: abre ?? v.abre };
     for (const k of ['manoI', 'manoD']) { const m = mano(n ? r[k] : r[k] ?? null, k === 'manoI' ? 1 : -1); if (m) r[k] = m; else delete r[k]; } if (!n) r.hombros ??= 0; if (r.cara) r.cara = { ...LISA, ...r.cara };
     const [x, z] = v.en, sn = Math.sin(v.giro), cs = Math.cos(v.giro), F = p.ficha, e = p.grupo.scale.y, s = v.sienta !== null, ad = e * (s ? F.pierna[0] * .92 : .02), an = e * (s ? .16 : F.cadera * 1.1) + v.abre, y = s ? v.sienta + .17 * e : p.alto * e - v.baja + v.salta - .035 * e * Math.abs(v.peso), dx = s ? 0 : v.peso * F.cadera * e * .62;
-    return { pos: [x + cs * dx, y, z - sn * dx], giro: v.giro, ceñida: s, piso: .004 + y - y / e, pies: [-1, 1].map((q) => [x + cs * q * an + sn * ad, F.tobillo * e + (s ? 0 : v.salta), z - sn * q * an + cs * ad, v.giro + q * .1, 0]), rodillas: [-1, 1].map((q) => s ? [sn + cs * q * .1, .8, cs - sn * q * .1] : [sn + cs * q * .12, .25, cs - sn * q * .12]), ...r };
+    return { pos: [x + cs * dx, y, z - sn * dx], giro: v.giro, ceñida: s, asiento: s ? v.sienta : null, piso: .004 + y - y / e, pies: [-1, 1].map((q) => [x + cs * q * an + sn * ad, F.tobillo * e + (s ? 0 : v.salta), z - sn * q * an + cs * ad, v.giro + q * .1, 0]), rodillas: [-1, 1].map((q) => s ? [sn + cs * q * .1, .8, cs - sn * q * .1] : [sn + cs * q * .12, .25, cs - sn * q * .12]), ...r };
   });
   const pegada = (r) => { // la mano que toca la cara va detrás de la cabeza ya girada
     r = o.luego?.(r) || r; const van = ['manoI', 'manoD'].filter((k) => r[k]?.cab > .001); if (!van.length) return r;
@@ -126,11 +140,25 @@ function empuña(p, lado, obj, { en = [0, 0, 0], eje = [0, 1, 0], rueda = 0, nom
   o.quaternion.setFromUnitVectors(v3(...eje).normalize(), B.sub(A).normalize()).multiply(new T.Quaternion().setFromAxisAngle(v3(...eje).normalize(), rueda));
   o.position.copy(enHueco(p, lado)).sub(v3(...en).multiply(o.scale).applyQuaternion(o.quaternion)); o.updateMatrixWorld(true); return toca(p, lado, obj, nombre);
 }
+/** Cuerpo de una persona como cápsulas, para que la tela suelta se apoye en él. */
+function bultoDe(p) {
+  const F = p.ficha, e = p.grupo.scale.y, l = [], R = p.vestido?.radio || p.rTorso, une = (m, a, b, r) => { a.applyMatrix4(m); b.applyMatrix4(m); l.push([a.x, a.y, a.z, b.x, b.y, b.z, r * e]); };
+  if (R) for (const y of [.04, .2, .36, .52]) { const r = R(Math.min(y, F.cuello * .85)), h = r * (F.hondo || .8); une(p.torso.matrixWorld, v3(h - r, y, 0), v3(r - h, y, 0), h + .012); }
+  p.piernas.forEach((q, i) => { const H = v3((i ? 1 : -1) * F.cadera, .01, 0), W = q.pie.position?.lengthSq() ? q.pie.position.clone() : v3(H.x, -F.pierna[0] - F.pierna[1], 0), K = p.rodillasDe?.[i]?.clone() || H.clone().lerp(W, .5), g = p.vestido ? .035 : .012; une(p.grupo.matrixWorld, H, K.clone(), F.rMuslo[1] + g); une(p.grupo.matrixWorld, K, W, F.rPierna[0] + g * .5); });
+  return l;
+}
+/** Mano que pellizca una tela en `punto` [x, y, z]: va en manoI o manoD; después de gente(), pende(p, lado, tela). */
+const pellizca = (p, lado, punto, { giro = 0, dedos = [-ladoDe(lado) * .2, -.3, .93], palma = [0, -.95, -.3] } = {}) => pz.agarrarCanto(p, ladoDe(lado), punto, { dedos: girada(dedos, giro), palma: girada(palma, giro) });
+/** Tras gente(): la tela (telas.js) cuelga de esa mano, con su peso. por: de cuál de sus agarres. */
+function pende(p, lado, prenda, { por = 0, nombre = 'la tela' } = {}) {
+  prenda.sujetar(RELOJ.u, prenda.agarres.map((_, i) => (i === por ? enHueco(p, lado, BORDE).toArray() : null)), bultoDe(p)); return toca(p, lado, prenda.tela, nombre);
+}
 /** Prenda o tela colgada de las dos manos, delante del cuerpo. centro: punto medio entre ellas; ancho: lo que las separa. prenda.agarres: [izquierda, derecha] en local. claves: las de gente(), sin manos. */
 function cuelga(p, u, prenda, centro, ancho, claves = [{}], { nombre = 'la tela' } = {}) {
   const [a, b] = prenda.agarres.map((q) => v3(q[0], q[1], q[2] || 0)), o = raizDe(prenda); let giro = 0;
   gente(p, u, claves.map((c) => { giro = c.giro ?? giro; const M = (l) => { const s = ladoDe(l), d = girada([s * ancho / 2, 0, 0], giro); return pz.agarrarCanto(p, s, centro.map((v, i) => v + d[i]), { dedos: girada([-s * .2, -.3, .93], giro), palma: girada([0, -.95, -.3], giro) }); }; return { ...c, manoI: M('I'), manoD: M('D') }; }));
-  const A = enHueco(p, 'I', BORDE), B = enHueco(p, 'D', BORDE), X = A.clone().sub(B), e = X.length() / a.distanceTo(b); X.normalize(); const Y = v3(0, 1, 0).addScaledVector(X, -X.y).normalize();
+  const A = enHueco(p, 'I', BORDE), B = enHueco(p, 'D', BORDE); if (prenda.viva) { prenda.sujetar(RELOJ.u, [A.toArray(), B.toArray()], bultoDe(p)); toca(p, 'I', prenda.tela, nombre); toca(p, 'D', prenda.tela, nombre); return prenda; }
+  const X = A.clone().sub(B), e = X.length() / a.distanceTo(b); X.normalize(); const Y = v3(0, 1, 0).addScaledVector(X, -X.y).normalize();
   o.scale.setScalar(e); o.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(X, Y, X.clone().cross(Y))); o.position.copy(A.add(B).multiplyScalar(.5)).sub(a.add(b).multiplyScalar(.5 * e).applyQuaternion(o.quaternion)); o.updateMatrixWorld(true);
   toca(p, 'I', prenda.tela || o, nombre); toca(p, 'D', prenda.tela || o, nombre); return prenda;
 }

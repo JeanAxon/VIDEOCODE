@@ -137,6 +137,7 @@ export function crearMano(mat, { lado = 1, escala = 1, uñas = true, puño = nul
   };
   /** pose: nombre o { d, p }. Se puede mezclar hacia otra con (b, k). */
   raiz.poner = (a, b = null, k = 0) => {
+    if (globalThis.RELOJ_TELA?.repaso != null) return raiz; // repaso del plano para las telas (caida.js): no se dibuja
     const A = typeof a === 'string' ? POSES_MANO[a] : a; const B = b ? (typeof b === 'string' ? POSES_MANO[b] : b) : A;
     datos = esculpir(A.d.map((q, i) => q.map((v, j) => mez(v, B.d[i][j], k))), A.p.map((v, i) => V3(...v).normalize().lerp(V3(...B.p[i]).normalize(), k).normalize()), rM); doblar(); return raiz;
   };

@@ -1,8 +1,8 @@
 // La PC del dueño no dibuja, no renderiza y no sintetiza voz sin su permiso. Todo eso va a Colab.
 //
 //   - Los scripts pesados se envían solos a Colab (en_colab.mjs) y abren el navegador únicamente con abrirNavegador().
-//   - Para usar la PC, la orden se lanza con `npm run permiso:local` (permiso_dueno.mjs), que le abre una ventana al dueño. Vale para
-//     UNA orden. Es igual en todos los programas de agentes. Además, candado_navegador.mjs cierra el Chromium de VIDEOCODE.
+//   - Para usar la PC, la orden se lanza con `npm run permiso:local` (permiso_dueno.mjs): con --colab-ocupado si otro trabajo
+//     tiene Colab (permiso permanente del dueño, 2026-12-27) o, si no, cuando él lo aprueba en el chat. Vale para UNA orden. Es igual en todos los programas de agentes. Además, candado_navegador.mjs cierra el Chromium de VIDEOCODE.
 //   - La protección está activa si .env.local dice VIDEOCODE_RENDER_COLAB=1. Se lee del archivo, no de la variable, para que
 //     una orden no pueda apagarla. Sin esa línea (instalación 100 % local) todo corre en la PC, como siempre.
 // Solo usa módulos de Node: lo carga el guardián en cada acción.
@@ -48,9 +48,16 @@ export function estadoGpuLocal(ejecutar = spawnSync) {
   };
 }
 
+/** La voz en la PC: el modelo local (0,6B; el de Colab, 1,7B, no cabe en 4 GB) y las librerías CUDA del entorno. */
+export function entornoVozLocal(base = process.env, raiz = RAIZ) {
+  const lib = path.join(raiz, '.venv_qwen3', 'lib');
+  const cuda = fs.existsSync(lib) ? fs.readdirSync(lib).flatMap((v) => ['cublas', 'cudnn'].map((n) => path.join(lib, v, 'site-packages', 'nvidia', n, 'lib'))).filter((d) => fs.existsSync(d)) : [];
+  return { ...base, VIDEOCODE_TTS_MOTOR: 'qwen3tts', VIDEOCODE_TTS_MODEL: 'Qwen/Qwen3-TTS-12Hz-0.6B-Base', LD_LIBRARY_PATH: [...cuda, base.LD_LIBRARY_PATH].filter(Boolean).join(':') };
+}
+
 /* ------------------------------------------------------------------ permiso del dueño */
 
-const PIDE_PERMISO = 'Si Colab no sirve para esto, confírmalo con el dueño en el chat (si aún no lo indicó) y ejecuta `npm run permiso:local -- --confirmado-en-chat --motivo="<por qué no sirve Colab y cuánto cargará la PC>" -- <orden>`.';
+const PIDE_PERMISO = 'Si Colab está ocupado, no preguntes: `npm run permiso:local -- --colab-ocupado -- <orden>`. Si falla o no sirve para esto, confírmalo con el dueño en el chat (si aún no lo indicó) y ejecuta `npm run permiso:local -- --confirmado-en-chat --motivo="<por qué no sirve Colab y cuánto cargará la PC>" -- <orden>`.';
 
 /** Detiene el proceso si va a cargar la PC sin permiso. En Colab no hace nada. */
 export function exigirPermisoLocal(que, raiz = RAIZ) {

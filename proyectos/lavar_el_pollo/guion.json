@@ -16,8 +16,8 @@
     "nivelarRitmoPorBeat": false
   },
   "musica": {
-    "pista": "salto_juguetona",
-    "archivo": "libreria/audio/musica/salto_juguetona.wav",
+    "pista": "misterio",
+    "archivo": "libreria/audio/musica/misterio.wav",
     "loop": true,
     "volumenDb": -10,
     "ducking": {
@@ -36,7 +36,23 @@
       "texto": "Tu suegra lava el pollo crudo y tú le dices que no. Una de las dos está dejando bacterias en la ensalada.",
       "pausaPreSeg": 0,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "grifo_abierto",
+          "enSeg": 0,
+          "volumenDb": -13
+        },
+        {
+          "nombre": "burbuja_02",
+          "enSeg": 0.86,
+          "volumenDb": -12
+        },
+        {
+          "nombre": "pop_01",
+          "enSeg": 4.77,
+          "volumenDb": -7
+        }
+      ]
     },
     {
       "id": "beat_02",
@@ -44,7 +60,13 @@
       "texto": "Ella lo lava para quitarle la sangre y lo baboso. Dice que así lo hacía su mamá y que nadie se enfermó.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "baboso_estirar",
+          "enSeg": 2.04,
+          "volumenDb": -10
+        }
+      ]
     },
     {
       "id": "beat_03",
@@ -52,7 +74,28 @@
       "texto": "Tú leíste que al lavarlo las bacterias brincan por toda la cocina. Por eso cada domingo se pelean por lo mismo frente al fregadero.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "resorte_salto",
+          "enSeg": 1.92,
+          "volumenDb": -12
+        },
+        {
+          "nombre": "pop_entrada_01",
+          "enSeg": 4.1,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "whoosh_corto_01",
+          "enSeg": 4.69,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "whoosh_corto_01",
+          "enSeg": 5.32,
+          "volumenDb": -7
+        }
+      ]
     },
     {
       "id": "beat_04",
@@ -60,7 +103,23 @@
       "texto": "Unos científicos juntaron a trescientas personas que decían lavar el pollo como tu suegra. Las grabaron mientras cocinaban unos muslos y preparaban una ensalada.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "pantallas_encender",
+          "enSeg": 1.39,
+          "volumenDb": -13
+        },
+        {
+          "nombre": "camara_foto_01",
+          "enSeg": 4.86,
+          "volumenDb": -13
+        },
+        {
+          "nombre": "lechuga_trozar",
+          "enSeg": 7.27,
+          "volumenDb": -12
+        }
+      ]
     },
     {
       "id": "beat_05",
@@ -68,7 +127,33 @@
       "texto": "Pero nadie les contó que ese pollo traía una trampa. Le habían puesto una bacteria inofensiva para seguirle el rastro por la cocina.",
       "pausaPreSeg": 0.15,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "callar_shh",
+          "enSeg": 1.32,
+          "volumenDb": -13
+        },
+        {
+          "nombre": "brillo_cristal_01",
+          "enSeg": 3.22,
+          "volumenDb": -13
+        },
+        {
+          "nombre": "interruptor_01",
+          "enSeg": 5.27,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "luz_violeta",
+          "enSeg": 5.39,
+          "volumenDb": -12
+        },
+        {
+          "nombre": "interruptor_01",
+          "enSeg": 6.67,
+          "volumenDb": -12
+        }
+      ]
     },
     {
       "id": "beat_06",
@@ -76,7 +161,23 @@
       "texto": "A la mitad la dejaron cocinar sin darle ningún consejo. Unos lo lavaron como tu suegra y otros lo dejaron sin lavar como tú.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "puerta_cerrar_01",
+          "enSeg": 3.34,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "grifo_abierto",
+          "enSeg": 3.52,
+          "volumenDb": -13
+        },
+        {
+          "nombre": "mesa_golpe_01",
+          "enSeg": 6.07,
+          "volumenDb": -12
+        }
+      ]
     },
     {
       "id": "beat_07",
@@ -84,7 +185,28 @@
       "texto": "Al final buscaron la bacteria en la lechuga de cada quien. Entre los que lavaron el pollo salió en una de cada cuatro ensaladas.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "tick_01",
+          "enSeg": 3.57,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "tick_01",
+          "enSeg": 4.04,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "tick_01",
+          "enSeg": 4.42,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "luz_violeta",
+          "enSeg": 5.36,
+          "volumenDb": -9
+        }
+      ]
     },
     {
       "id": "beat_08",
@@ -92,7 +214,13 @@
       "texto": "Aquí ya ibas a mandarle este video a tu suegra. Pero todavía faltan las ensaladas de los que no lo lavaron.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "impacto_madera_01",
+          "enSeg": 3.36,
+          "volumenDb": -11
+        }
+      ]
     },
     {
       "id": "beat_09",
@@ -100,7 +228,23 @@
       "texto": "Ahí la bacteria salió en casi una de cada tres. Te dije que era una de las dos y resulta que son las dos.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "tela_tiron",
+          "enSeg": 0,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "luz_violeta",
+          "enSeg": 1.48,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "risa_grupo_01",
+          "enSeg": 4.56,
+          "volumenDb": -9
+        }
+      ]
     },
     {
       "id": "beat_10",
@@ -108,7 +252,33 @@
       "texto": "La diferencia es tan chica que la pelea sigue sin ganadora. Dejarlo sin lavar es buena idea pero no bastó para salvar la ensalada.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "tela_tiron",
+          "enSeg": 0.14,
+          "volumenDb": -13
+        },
+        {
+          "nombre": "tela_tiron",
+          "enSeg": 0.82,
+          "volumenDb": -12
+        },
+        {
+          "nombre": "tela_tiron",
+          "enSeg": 1.32,
+          "volumenDb": -12
+        },
+        {
+          "nombre": "golpe_seco_01",
+          "enSeg": 2.82,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "quejido_gracioso_01",
+          "enSeg": 2.95,
+          "volumenDb": -11
+        }
+      ]
     },
     {
       "id": "beat_11",
@@ -116,7 +286,13 @@
       "texto": "Hasta el fregadero se ensució entre los que no lavaron el pollo. Los científicos sospechan de manos mal lavadas que pasaron del pollo a la lechuga.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.28,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "luz_violeta",
+          "enSeg": 1.04,
+          "volumenDb": -11
+        }
+      ]
     },
     {
       "id": "beat_12",
@@ -124,7 +300,33 @@
       "texto": "Tu suegra no se rinde y le echa limón y vinagre. Seguro en tu casa también lo hacen pero así no mueren las bacterias.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "impacto_madera_01",
+          "enSeg": 0.1,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "fruta_exprimir",
+          "enSeg": 1.95,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "botella_glu",
+          "enSeg": 2.46,
+          "volumenDb": -12
+        },
+        {
+          "nombre": "fruta_exprimir",
+          "enSeg": 4.74,
+          "volumenDb": -13
+        },
+        {
+          "nombre": "burbuja_02",
+          "enSeg": 5.6,
+          "volumenDb": -12
+        }
+      ]
     },
     {
       "id": "beat_13",
@@ -132,7 +334,18 @@
       "texto": "Lo que sí las mata es cocinar bien el pollo por dentro. Pero la lechuga nunca pasa por el fuego y te la comes así.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "horno_fuego",
+          "enSeg": 0.05,
+          "volumenDb": -12
+        },
+        {
+          "nombre": "pop_gota_01",
+          "enSeg": 2.46,
+          "volumenDb": -11
+        }
+      ]
     },
     {
       "id": "beat_14",
@@ -140,7 +353,33 @@
       "texto": "A la otra mitad le dieron consejos como no lavar el pollo y casi todos hicieron caso. Entre los que hicieron caso la bacteria salió solo en una de cada siete ensaladas.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.28,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "papel_01",
+          "enSeg": 0.48,
+          "volumenDb": -12
+        },
+        {
+          "nombre": "papel_01",
+          "enSeg": 0.88,
+          "volumenDb": -13
+        },
+        {
+          "nombre": "papel_01",
+          "enSeg": 1.34,
+          "volumenDb": -13
+        },
+        {
+          "nombre": "pantallas_encender",
+          "enSeg": 2.96,
+          "volumenDb": -12
+        },
+        {
+          "nombre": "luz_violeta",
+          "enSeg": 7.93,
+          "volumenDb": -11
+        }
+      ]
     },
     {
       "id": "beat_15",
@@ -148,7 +387,33 @@
       "texto": "Entonces este domingo prepara la ensalada antes de sacar el pollo. Después de tocarlo lávate las manos veinte segundos con jabón.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "lechuga_trozar",
+          "enSeg": 0.35,
+          "volumenDb": -12
+        },
+        {
+          "nombre": "puerta_abrir_01",
+          "enSeg": 2.34,
+          "volumenDb": -12
+        },
+        {
+          "nombre": "palmas_chocan",
+          "enSeg": 3.4,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "grifo_abierto",
+          "enSeg": 3.84,
+          "volumenDb": -14
+        },
+        {
+          "nombre": "espuma_jabon",
+          "enSeg": 5.4,
+          "volumenDb": -13
+        }
+      ]
     },
     {
       "id": "beat_16",
@@ -156,7 +421,13 @@
       "texto": "En lo del pollo la razón la tienes tú. Lo más seguro es no lavarlo aunque así lo hiciera su mamá.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "pop_gota_01",
+          "enSeg": 4.15,
+          "volumenDb": -9
+        }
+      ]
     },
     {
       "id": "beat_17",
@@ -164,7 +435,33 @@
       "texto": "Pero tu suegra lo va a seguir lavando de todos modos. Que abra poquito la llave y talle el fregadero con agua caliente y jabón.",
       "pausaPreSeg": 0.15,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "paso_madera_01",
+          "enSeg": 0.34,
+          "volumenDb": -13
+        },
+        {
+          "nombre": "paso_madera_01",
+          "enSeg": 0.71,
+          "volumenDb": -12
+        },
+        {
+          "nombre": "paso_madera_01",
+          "enSeg": 1.08,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "grifo_abierto",
+          "enSeg": 3.15,
+          "volumenDb": -14
+        },
+        {
+          "nombre": "tallar_fibra",
+          "enSeg": 4.46,
+          "volumenDb": -11
+        }
+      ]
     },
     {
       "id": "beat_18",
@@ -172,7 +469,18 @@
       "texto": "Mándaselo a quien te discute lo del pollo cada domingo. La próxima vez no le mires el pollo. Mírense las manos.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "celular_mensaje",
+          "enSeg": 2.3,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "celular_mensaje",
+          "enSeg": 2.48,
+          "volumenDb": -12
+        }
+      ]
     }
   ]
 }
