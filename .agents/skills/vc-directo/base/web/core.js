@@ -1,7 +1,6 @@
 import * as T from 'three';
-export const v3=(x,y,z)=>new T.Vector3(x,y,z);
-export const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), lerp=(a,b,t)=>a+(b-a)*t, ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
-export const back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*(x-1)**3+c*(x-1)**2};
+import {v3,cl,lerp,ss,back,mat,vm,mesh} from './formas.js';
+export {v3,cl,lerp,ss,back,mat,vm,mesh};
 export const G={}; export let HM;
 export async function load(){
   const man=await (await fetch('m/man.json')).json(); HM=await (await fetch('m/hm.json')).json();
@@ -9,9 +8,6 @@ export async function load(){
     ['position','normal','color'].forEach((k,i)=>g.setAttribute(k,new T.BufferAttribute(new Float32Array(b,i*nv*12,nv*3),3)));
     g.setIndex(new T.BufferAttribute(new Uint32Array(b,nv*36,nt*3),1));g.computeBoundingSphere();G[n]=g}));
 }
-export const mat=(o={})=>new T.MeshStandardMaterial({roughness:.55,...o});
-export const vm=(o={})=>mat({vertexColors:true,...o});
-export function mesh(g,m,p,parent,sh=true){const o=new T.Mesh(g,m);if(p)o.position.set(...p);if(parent)parent.add(o);o.castShadow=o.receiveShadow=sh;return o}
 function hz(k,x,y){const H=HM[k];let i=cl((x+.7)/1.4*70,0,69.99),j=cl((y+1.05)/1.8*90,0,89.99);const a=i|0,b=j|0;i-=a;j-=b;
   const f=(q,w)=>Math.max(H[q][w],-.2);return (f(b,a)*(1-i)+f(b,a+1)*i)*(1-j)+(f(b+1,a)*(1-i)+f(b+1,a+1)*i)*j}
 // malla dinámica de anillos

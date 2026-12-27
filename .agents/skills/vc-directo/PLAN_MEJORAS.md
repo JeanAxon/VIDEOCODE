@@ -5,10 +5,10 @@ Seis tareas, **una por chat nuevo y en orden**: casi todas tocan `scripts/direct
 | # | Tarea | Necesita | Estado |
 |---|---|---|---|
 | 1 | Guardar lo que ya hay (regresión y commit) | — | hecha |
-| 2 | Render por planos | 1 | pendiente |
-| 3 | Piezas nuevas que se guardan solas, con variantes | 1 | pendiente |
-| 4 | Inventario automático desde el guion, 3D y 2D | 3 | pendiente |
-| 5 | Rescatar piezas de los cuatro videos directos | 3 | pendiente |
+| 2 | Render por planos | 1 | hecha |
+| 3 | Piezas nuevas que se guardan solas, con variantes | 1 | hecha |
+| 4 | Inventario automático desde el guion, 3D y 2D | 3 | hecha |
+| 5 | Rescatar piezas de los cuatro videos directos | 3 | hecha |
 | 6 | Prueba con un video real y medición | 2, 3, 4 | pendiente |
 
 ## Reglas comunes
@@ -65,7 +65,11 @@ Seis tareas, **una por chat nuevo y en orden**: casi todas tocan `scripts/direct
 
 **Hecho cuando:** todo lo anterior pasa y hay medida de antes y después para una corrección de un plano.
 
-**Entregado:** —
+**Entregado:** (2026-12-27)
+- `base/planos.mjs` (huellas), `base/dibujar.mjs`, `--todo` y `--planos=3,7`, `hojas/cambios_*.jpg`, `planos/` en Colab y `npm run probar:directo`. Sin commit.
+- Ensayo de 16 s y 11 planos: corregir un plano baja de 62 a 14 s de dibujo; el video entero, de 62 a 37 s. Se rehízo solo lo debido en todas las pruebas; audio y uniones, exactos.
+- Un plano solo va suelto si es un `add(...)` directo de `planos()`; en bucles, `escenario()` o funciones comunes se redibuja todo. Cambiar la voz rehace casi todo (el volumen se ajusta sobre el audio entero).
+- Repetir un fotograma no sale idéntico al bit: el suavizado de bordes varía un poco según lo dibujado antes en esa página. Ya pasaba, no se aprecia ni parpadea.
 
 ---
 
@@ -88,7 +92,12 @@ Seis tareas, **una por chat nuevo y en orden**: casi todas tocan `scripts/direct
 
 **Hecho cuando:** un ensayo con dos piezas nuevas (una, variante de otra existente) las guarda, un segundo ensayo las encuentra, las importa y salen bien en un video, y las 585 entradas anteriores siguen ahí.
 
-**Entregado:** —
+**Entregado:** (2026-12-27)
+- `base/web/formas.js` (ayudas sin efectos al importarse; viajan con la pieza), `scripts/directo_catalogo.mjs` (fichas, familias, búsqueda) y los pasos `guardar`, `aprobar --confirmado-en-chat`, `marcar` y `piezas --familia|--todas`. `catalogo` ya no borra nada. Sin commit.
+- Las 585 fichas siguen, con `video fecha estado familia huella`. Ninguna recomendada todavía; 8 defectuosas (los 5 `medico`, `crearPersonajeCandidato`, `crearSuegra` y `crearProtagonista` de la pasta de dientes).
+- Ensayado en Colab: dos piezas guardadas, encontradas, importadas y vistas en un video de 5 s. Pieza que cambia vuelve a `sin_revisar`; la que desaparece queda `defectuosa`. Solo 3D.
+- Se retratan en un proyecto de paso `directo_banco_<id>`, que se borra solo. `guardar` va siempre a Colab.
+- Visto sin arreglar: 8 efectos translúcidos (vapor, nube, espuma) salen casi en blanco en su foto; 5 letreros dicen «undefined» porque piden texto; `aprobar` no toca las piezas prestadas.
 
 ---
 
@@ -107,7 +116,12 @@ Seis tareas, **una por chat nuevo y en orden**: casi todas tocan `scripts/direct
 
 **Hecho cuando:** con los guiones de `directo_dormir`, `directo_platos` y `directo_catapulta` (copiados a proyectos de paso) la propuesta trae lo evidente y casi nada absurdo; se anota cuántas propuestas eran útiles. Una pieza 3D y una 2D elegidas por número salen bien en un ensayo.
 
-**Entregado:** —
+**Entregado:** (2026-12-27)
+- `--paso=inventario` y `--usar=3,7,12` (se suma a lo elegido; `-3` quita), `scripts/directo_inventario.mjs`, `catalogo/sinonimos.json`, `"necesita"` en `directo.json` y 6 pruebas más en `probar:directo`. Sin commit.
+- Catálogo: 684 fichas = 585 de antes + 95 en 2D (`--paso=catalogo2d` las rehace; son 11 lugares, no 12) + `ella el amiga vecino` de la librería, que no son los del mismo nombre de otros videos.
+- Propuestas útiles, a mi juicio: dormir 5 de 5, platos 12 de 14 (medido sin proyecto de paso: el guardián no dejó copiar su guion), catapulta 7 de 10. En 3D no hay cama, almohada, gallina, catapulta, cuerda ni castillo.
+- Ensayo de 7 s en Colab: casa y piedra 3D, y mujer y barrio 2D, elegidas por número, salen bien y a escala.
+- Visto sin arreglar: `colab_remoto.py` falla en subidas de más de 600 KB si existe `/content/vc_voz_venv` (quiere borrarla como archivo; al repetir, pasa). Los cuatro de la librería son de aspecto más realista que los de los otros videos: juntos desentonan.
 
 ---
 
@@ -125,7 +139,11 @@ Seis tareas, **una por chat nuevo y en orden**: casi todas tocan `scripts/direct
 
 **Hecho cuando:** cada pieza se ve igual que en su video, a tamaño completo, y el buscador la encuentra.
 
-**Entregado:** —
+**Entregado:** (2026-12-27)
+- `proyectos/piezas_directo/utileria/`: las 17 piezas aprobadas, en 19 funciones (plato, plato con huevo y pila van aparte; almohada y pila, también), en metros y con su video de origen en la descripción. Catálogo: 703 fichas; las 19 quedan `recomendada` (aprobadas por el dueño). Los cuatro videos no se tocaron. Sin commit.
+- El dueño pidió más detalle: las 19 se rehicieron (veta, sillares, tela con costuras y pliegues, plumas, herrajes, sopa, gemas), así que ya no son iguales a su video. Los materiales y formas comunes están en `piezas_directo/motor/web/detalle.js`. Nuevo: `arropar(q)` en la cama, minutero en el despertador, `ondear(t)` en el castillo, `forro` en la corona. Vistas en Colab de cerca y junto a personas y aprobadas por el dueño.
+- Fuera por decisión del dueño: vecino, roca y casa. Sin juzgar, por no salir en las fotos: mosca y bolsa de basura.
+- `probar:directo` usaba «castillo» como algo que no existe; ahora usa «cachivache».
 
 ---
 
@@ -141,4 +159,15 @@ Seis tareas, **una por chat nuevo y en orden**: casi todas tocan `scripts/direct
 
 **Hecho cuando:** el dueño vio el video y dijo si el modo sale de pruebas.
 
-**Entregado:** —
+**Entregado (2026-12-27). Opinión del dueño sobre la 1.ª versión: no sale de pruebas** (mancha flotando junto a la ropa, manos que no sujetan, objetos que se traspasan): `directo_ropa`, 57,4 s, 38 planos.
+- **Tiempo:** unos 17 min desde la aprobación del plan hasta el video corregido. **Tokens de la sesión:** 6,3 M (~4,9 USD de API), incluidos la elección del tema y el plan.
+- **Piezas:** reutilizadas 4 personas (un archivo), cubeta, jabón y fondo 2D de campo; nuevas 18. Copiadas y sin usar: cocina, trapo y árbol.
+- **Planos rehechos:** 1.ª corrección 38 de 38 (se quitó una función común); 2.ª 8 de 38, de los que solo 3 se habían tocado. Video: 101 s entero, 47 s por planos (54 s ahorrados).
+- **Sin comparación** con `directo_platos` ni `directo_dormir`: `--paso=medir` lee la sesión más reciente, no la del proyecto, y no hay medidas guardadas.
+- **Fallos de la skill:** no se puede activar por su nombre en Claude Code; no dice cómo copiar el archivo de personas (`--paso=piezas --usar=llamada_voz_clonada/persona.js`); la ropa `vestido` deja asomar los muslos en los hombres; rehízo 5 planos que nadie tocó (causa sin investigar).
+- **Segunda versión, a falta de que el dueño la vea:** la mancha es una capa líquida pegada a la tela (`crearGrasa`); cada prenda cuelga del hueco real de las manos; se movieron piedra, tabla de lavar, tina y botón para que manos y objetos se toquen. Todo el video se dibujó de nuevo.
+- **Por qué se escaparon los fallos:** la skill no menciona `libreria/piezas3d/agarres.js`; `--paso=revisar` no mide si la mano toca lo que sujeta, si un brazo no alcanza ni si dos objetos se cruzan; y se juzgó con hojas pequeñas. Medido en la 2.ª vuelta: las manos quedaban a 11 cm de la tabla, el dedo a 8 cm del botón y el bulto a 10 cm de la piedra.
+- **Segunda opinión del dueño:** el romano parecía un muñeco que solo se tambalea. Causa: se movía el cuerpo entero arriba y abajo con piernas y brazos casi fijos. Tercera versión: pisada con peso, rodilla, amortiguación y brazos contrarios, y falda que se apoya en las piernas (`falda_viva.js`). Falta su opinión.
+- **Tercera opinión del dueño:** el romano ya es natural, pero saltaba de pisar a echar la orina: «falta de dirección». Cuarta versión: la lavandería es una sola acción (la ropa cae en la tina, él la pisa y otro vuelca el ánfora mientras tanto) y se unieron otros cinco cortes. Se revisó cada corte con el fotograma de antes y el de después; la skill no lo pide y hace falta. Falta su opinión.
+- **Cuarta opinión del dueño:** la túnica parecía falda de mujer y la animación 2D del jabón confundía por cambiar de estilo. Quinta versión: túnica romana con cinturón, franjas y sandalias (`utileria/tunica_romana.js`), y el jabón explicado en el mismo mundo 3D (`utileria/jabon_en_accion.js`). Falta su opinión.
+- **Redibujar solo lo necesario:** antes, tocar una pieza común rehacía todo. Ahora se comparan cinco fotogramas de cada plano con lo guardado: probado, 6 de 36 planos y 50 s en vez de 146. Vale para videos nuevos; los ya creados llevan su propia copia. También se quitó el borde celeste de los fondos 2D desenfocados.

@@ -1,8 +1,9 @@
-// Se ejecuta en Colab (npm run directo -- --proyecto=directo_banco --paso=catalogo): retrata y mide cada pieza 3D copiada al banco.
+// Se ejecuta en Colab (--paso=guardar o catalogo): retrata y mide cada pieza 3D copiada a un proyecto de paso.
+//   node generar.mjs <proyecto de paso>
 import fs from 'node:fs';
 import path from 'node:path';
 const RAIZ = process.cwd();
-const ID = 'directo_banco';
+const ID = process.argv[2];
 const proyecto = path.join(RAIZ, 'proyectos', ID), salida = path.join(RAIZ, 'salida', ID, 'catalogo');
 
 const { createServer } = await import('vite');
@@ -30,12 +31,12 @@ await Promise.all(Array.from({ length: Math.min(5, procesosDeRender()) }, async 
         fs.writeFileSync(path.join(salida, 'fotos', f), Buffer.from(foto.split(',')[1], 'base64'));
         catalogo.push({ pieza, ...e, descripcion: piezas[pieza].descripcion, foto: f });
       }
-      fallos.push(...r.fallos.map((x) => `${pieza} · ${x}`));
-    } catch (e) { fallos.push(`${pieza} · ${e.message.slice(0, 120)}`); await p.close().catch(() => {}); p = await abrir(); }
+      fallos.push(...r.fallos.map((x) => ({ pieza, ...x })));
+    } catch (e) { fallos.push({ pieza, motivo: e.message.slice(0, 200) }); await p.close().catch(() => {}); p = await abrir(); }
   }
 }));
 catalogo.sort((a, b) => (a.pieza + a.nombre).localeCompare(b.pieza + b.nombre));
 fs.writeFileSync(path.join(salida, 'catalogo.json'), JSON.stringify(catalogo));
-fs.writeFileSync(path.join(salida, 'fallos.txt'), fallos.join('\n'));
+fs.writeFileSync(path.join(salida, 'fallos.json'), JSON.stringify(fallos));
 console.log(`${catalogo.length} piezas retratadas, ${fallos.length} fallos`);
 await navegador.close(); await servidor.close();

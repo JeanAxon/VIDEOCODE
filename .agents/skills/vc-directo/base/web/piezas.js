@@ -102,7 +102,7 @@ async function cargarLetra2d() { const b = new Uint8Array(await (await fetch('f.
 /** Dibujo 2D fijo como textura: fondo de mundo({ fondo }) o mapa de un plano 3D (cuadro, pantalla, cartel). Se crea en escenario(). */
 function lamina(svg, w = 720, h = 1280) {
   const c = document.createElement('canvas'); c.width = w * 1.5; c.height = h * 1.5; const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8;
-  PENDIENTES.push(imagen(svg, w, h).then((i) => { c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); t.needsUpdate = true; })); return t;
+  PENDIENTES.push(imagen(svg, w, h).then((i) => { const x = c.getContext('2d'), m = c.width * .035; x.drawImage(i, -m, -m, c.width + 2 * m, c.height + 2 * m); /* el desenfoque deja el borde transparente: queda fuera */ t.needsUpdate = true; })); return t;
 }
 /** Fondo de un lugar 2D (ver catálogo), desenfocado para que la persona 3D destaque. */
 const fondo2d = (ficha, desenfoque = 6) => lamina(desenfoque ? d2.borroso(d2.fondoFijo(ficha), desenfoque) : d2.fondoFijo(ficha));

@@ -25,7 +25,7 @@ const NUCLEO = ['.agentmesh', 'interfaz', 'package.json', 'package-lock.json', '
 export const PAQUETES_WHISPER = ['faster-whisper==1.2.1', 'av==18.1.0', 'ctranslate2==4.8.5'];
 const FUERA = new Set(['node_modules', '__pycache__', '.snapshots', '.git', 'rendimiento']); // rendimiento/: capturas privadas del dueño
 // De salida/<id> solo sube lo que leen los scripts: styleframes, secuencias y copias pueden pesar cientos de MB.
-const SALIDA_DIRS = new Set(['cache_audio', 'cache_render', '_ver_beats_tmp', 'piezas', 'muestras', 'audio', 'beats', 'cierre', 'sin_audio']);
+const SALIDA_DIRS = new Set(['cache_audio', 'cache_render', '_ver_beats_tmp', 'piezas', 'muestras', 'audio', 'beats', 'cierre', 'sin_audio', 'planos']);
 const SALIDA_ARCHIVOS = /\.(json|jsonl|md|txt)$|^mezcla.*\.wav$|^preview.*\.png$|^ver_beats\.png$/;
 const esAudio = (rel) => /\.(wav|mp3|mp4)$/.test(rel) && !rel.startsWith('Referencias/');
 const esCacheRender = (rel, ids) => ids.some((id) => rel.startsWith(`salida/${id}/cache_render/`));

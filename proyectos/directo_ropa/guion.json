@@ -1,0 +1,233 @@
+{
+  "perfil": "stupy_doo",
+  "estilo": "estudio3d",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -16,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "ROPA",
+      "texto": "Soy una mancha de grasa y vivo en tu túnica.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.15,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/zoom_aire_01",
+          "enSeg": 0,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "ROPA",
+      "texto": "Me golpeas contra una piedra del río. El polvo se va. Yo no: el agua y yo no nos juntamos.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/golpe_seco_01",
+          "enSeg": 0.5,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/golpe_seco_02",
+          "enSeg": 1.4,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "ROPA",
+      "texto": "Me llevas a la lavandería romana. Un hombre me pisa descalzo en una tina con... orina vieja.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.45,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/agua_verter_01",
+          "enSeg": 2.2,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "ROPA",
+      "texto": "Sí, orina. Y funciona: suelta amoníaco, y el amoníaco deshace la grasa. Pero ahora tu túnica huele a baño.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.35,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/risa_grupo_01",
+          "enSeg": 5.6,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "ROPA",
+      "texto": "Siglos después me remojas en agua con ceniza.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.15,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/agua_verter_02",
+          "enSeg": 1.2,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "ROPA",
+      "texto": "Me debilita, pero da tanto trabajo que juntas la ropa sucia durante semanas. ¡Semanas! Yo, feliz.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.35,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/ropa_mover_01",
+          "enSeg": 2.6,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "ROPA",
+      "texto": "Entonces mezclas esa ceniza con grasa de animal y sale jabón.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/tension_subir_01",
+          "enSeg": 0.6,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "ROPA",
+      "texto": "Una punta agarra el agua, la otra me agarra a mí, y me arranca. ¡Me venció otra grasa!",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.35,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/elastico_estirar",
+          "enSeg": 2.4,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "ROPA",
+      "texto": "Pero toca tallar. Y tallar. Y tallar.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/rallar_naranja",
+          "enSeg": 0.7,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "ROPA",
+      "texto": "Hasta que alguien le pone motor a la tina. Aprietas un botón y te vas.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/clic_raton_01",
+          "enSeg": 2.6,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "ROPA",
+      "texto": "Y ahora que es tan fácil, echas los calzones con los trapos de la cocina.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.35,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/ropa_mover_02",
+          "enSeg": 1.8,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "ROPA",
+      "texto": "¿En tu casa van juntos o aparte?",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.8,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/campana_mostrador_01",
+          "enSeg": 0,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    }
+  ]
+}

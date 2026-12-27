@@ -51,6 +51,7 @@
     "probar:equipo": "node --test scripts/probar_equipo_local.mjs",
     "probar:gpu": "node --test scripts/probar_gpu_dedicada.mjs",
     "probar:candado": "node --test scripts/probar_candado.mjs",
+    "probar:directo": "node --test scripts/probar_directo.mjs",
     "probar:fotos": "node --test scripts/probar_fotos.mjs",
     "probar:rayos": "node --test scripts/probar_rayos.mjs",
     "colab:estado": "colab status -s videocode || colab sessions",

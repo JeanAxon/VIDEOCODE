@@ -1,0 +1,16 @@
+{ "titulo": "ROPA", "musica": "fondo_adictivo_v1",
+  "necesita": ["cubeta", "canasta", "lavadora", "arbol", "tendedero", "trapo", "jabon", "-dedo"],
+  "partes": [
+  { "texto": "Soy una mancha de grasa y vivo en tu túnica.", "pausa": 0.15, "sfx": [["banco_ampliado/zoom_aire_01", 0]] },
+  { "texto": "Me golpeas contra una piedra del río. El polvo se va. Yo no: el agua y yo no nos juntamos.", "pausa": 0.3, "sfx": [["banco_ampliado/golpe_seco_01", 0.5], ["banco_ampliado/golpe_seco_02", 1.4]] },
+  { "texto": "Me llevas a la lavandería romana. Un hombre me pisa descalzo en una tina con... orina vieja.", "pausa": 0.45, "sfx": [["banco_ampliado/agua_verter_02", 1.0], ["banco_ampliado/agua_verter_01", 4.6]] },
+  { "texto": "Sí, orina. Y funciona: suelta amoníaco, y el amoníaco deshace la grasa. Pero ahora tu túnica huele a baño.", "pausa": 0.35, "sfx": [["banco_ampliado/risa_grupo_01", 5.6]] },
+  { "texto": "Siglos después me remojas en agua con ceniza.", "pausa": 0.15, "sfx": [["banco_ampliado/agua_verter_02", 1.2]] },
+  { "texto": "Me debilita, pero da tanto trabajo que juntas la ropa sucia durante semanas. ¡Semanas! Yo, feliz.", "pausa": 0.35, "sfx": [["banco_ampliado/ropa_mover_01", 2.6]] },
+  { "texto": "Entonces mezclas esa ceniza con grasa de animal y sale jabón.", "pausa": 0.2, "sfx": [["banco_ampliado/tension_subir_01", 0.6]] },
+  { "texto": "Una punta agarra el agua, la otra me agarra a mí, y me arranca. ¡Me venció otra grasa!", "pausa": 0.35, "sfx": [["banco_ampliado/elastico_estirar", 2.4]] },
+  { "texto": "Pero toca tallar. Y tallar. Y tallar.", "pausa": 0.25, "sfx": [["banco_ampliado/rallar_naranja", 0.7]] },
+  { "texto": "Hasta que alguien le pone motor a la tina. Aprietas un botón y te vas.", "pausa": 0.3, "sfx": [["banco_ampliado/clic_raton_01", 2.6]] },
+  { "texto": "Y ahora que es tan fácil, echas los calzones con los trapos de la cocina.", "pausa": 0.35, "sfx": [["banco_ampliado/ropa_mover_02", 1.8]] },
+  { "texto": "¿En tu casa van juntos o aparte?", "pausa": 0.8, "sfx": [["banco_ampliado/campana_mostrador_01", 0]] }
+] }

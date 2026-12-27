@@ -1,14 +1,9 @@
 import * as T from 'three';
 import {v3,cl,lerp,ss,back,G,load,mat,vm,mesh,Char} from './core.js';
+import {cvt,glow,rr,lathe} from './formas.js';
 const W=1080,H=1920,O=document.getElementById('o'),X=O.getContext('2d');
 let R,S,C,VO,LI={},w,m,mz,men=[],P={},room,board,key,rimC,rimM,hemi,cand,shots=[];
 const lab={};
-const cvt=(cw,ch,f)=>{const c=document.createElement('canvas');c.width=cw;c.height=ch;f(c.getContext('2d'),cw,ch);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;t.c=c;t.f=f;return t};
-let GT;const glow=(p,c,s,par,op=.6)=>{GT=GT||cvt(128,128,(x)=>{const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.18,'rgba(255,255,255,.5)');g.addColorStop(.5,'rgba(255,255,255,.13)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128)});
-  const o=new T.Sprite(new T.SpriteMaterial({map:GT,color:c,blending:T.AdditiveBlending,depthWrite:false,transparent:true,opacity:op}));o.position.set(...p);o.scale.setScalar(s);par.add(o);o.op=op;return o};
-const rr=(w,h,d,r=.08)=>{const s=new T.Shape(),a=w/2,b=h/2;s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.quadraticCurveTo(a,-b,a,-b+r);s.lineTo(a,b-r);s.quadraticCurveTo(a,b,a-r,b);s.lineTo(-a+r,b);s.quadraticCurveTo(-a,b,-a,b-r);s.lineTo(-a,-b+r);s.quadraticCurveTo(-a,-b,-a+r,-b);
-  const g=new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelSize:.012,bevelThickness:.012,bevelSegments:2,curveSegments:6});g.translate(0,0,-d/2);const u=g.attributes.uv,p=g.attributes.position;for(let i=0;i<u.count;i++)u.setXY(i,(p.getX(i)+a)/w,(p.getY(i)+b)/h);return g};
-const lathe=(pts,m,p,par,sh=true)=>mesh(new T.LatheGeometry(pts.map(a=>new T.Vector2(...a)),40),m,p,par,sh);
 
 function env(){const s=new T.Scene();s.background=new T.Color(0x120a20);const p=(c,i,x,y,z,a,b)=>{const o=new T.Mesh(new T.PlaneGeometry(a,b),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(i),side:T.DoubleSide}));o.position.set(x,y,z);o.lookAt(0,0,0);s.add(o)};
   p(0xffc890,5,-4,5,6,4,3);p(0xff2a9a,4,-7,1,-2,3,6);p(0x25c8ff,4,7,1,-2,3,6);p(0xffa040,2.5,3,-3,7,6,2);p(0x5030a0,1.2,0,8,0,10,10);

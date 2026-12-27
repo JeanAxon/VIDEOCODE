@@ -29,15 +29,17 @@ for (const [ruta, abre] of Object.entries(MODULOS)) if (/export const taller\b/.
 window.modulos = Object.keys(MODULOS);
 window.probar = async (ruta) => {
   const lista = [], fallos = [];
+  const falla = (nombre, motivo) => { if (!fallos.some((f) => f.nombre === nombre)) fallos.push({ nombre, motivo: motivo.slice(0, 140) }); };
   const mod = await MODULOS[ruta](), texto = await TEXTOS[ruta]();
   const prueba = async (nombre, llamada, hacer) => {
     try {
       const r = await espera(Promise.resolve(hacer()), 15000), h = objeto(r);
-      if (!h) return false;
+      if (!h) { falla(nombre, 'no devuelve un objeto 3D ni { grupo, ... }'); return false; }
       const f = retratar(h[0]);
       if (f) lista.push({ nombre, llamada: llamada + h[1], ...f, partes: r.isObject3D ? undefined : Object.keys(r).slice(0, 14) });
+      else falla(nombre, 'no se ve nada al construirla sin argumentos');
       return Boolean(f);
-    } catch (e) { fallos.push(`${nombre}: ${e.message.slice(0, 90)}`); return false; }
+    } catch (e) { falla(nombre, e.message); return false; }
   };
   if (/\/persona\w*\.js$/.test(ruta) && mod.crearPersona) {
     const nombres = [...(texto.match(/const FICHAS\s*=[\s\S]*?\n\};?/)?.[0] || '').matchAll(/^ {2}(\w+):\s*\{/gm), ...texto.matchAll(/FICHAS\.(\w+) = /g)].map((m) => m[1]);
@@ -47,6 +49,6 @@ window.probar = async (ruta) => {
     if (await prueba(n, `${n}()`, () => f())) continue;
     await prueba(n, `${n}(grupo)`, () => { const g = new T.Group(); f(g); return g; });
   }
-  return { lista, fallos: lista.length ? [] : fallos };
+  return { lista, fallos: fallos.filter((f) => !lista.some((e) => e.nombre === f.nombre)) };
 };
 window.__VIDEOCODE_LISTO__ = true;

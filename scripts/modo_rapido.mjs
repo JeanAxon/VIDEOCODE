@@ -69,6 +69,12 @@ function descripcion(texto) {
   return d.length > 170 ? `${d.slice(0, 169)}…` : d;
 }
 
+const RESERVADO = (archivo) => COMPOSICION.test(path.basename(archivo)) || /^(?:banco\w*|escena)\.js$/.test(archivo);
+/** Archivos con piezas (`crearAlgo`) que el inventario se salta por su nombre. */
+export const piezasOmitidas = (id, raiz = RAIZ) => archivosJs(path.join(dirProyecto(id, raiz), 'utileria'))
+  .filter((a) => !a.startsWith(`${CARPETA_REUSO}/`) && RESERVADO(a) && /^export (?:async )?(?:function|const) crear/m.test(leer(path.join(dirProyecto(id, raiz), 'utileria', a))))
+  .map((a) => ({ pieza: `${id}/${a}`, motivo: 'ese nombre de archivo está reservado: cámbialo' }));
+
 /** Piezas de los videos ya cerrados (con `todos`, de cualquiera que tenga utilería). */
 export function inventario({ raiz = RAIZ, buscar = '', estilo = '', todos = false } = {}) {
   const dir = path.join(raiz, 'proyectos');
@@ -82,9 +88,9 @@ export function inventario({ raiz = RAIZ, buscar = '', estilo = '', todos = fals
     const imagen = ['hoja_contacto.png', 'ver_beats.png'].map((f) => `salida/${id}/${f}`).find((f) => fs.existsSync(path.join(raiz, f))) || null;
     const utileria = path.join(dir, id, 'utileria');
     for (const archivo of archivosJs(utileria)) {
-      if (COMPOSICION.test(path.basename(archivo)) || /^(?:banco\w*|escena)\.js$/.test(archivo) || archivo.startsWith(`${CARPETA_REUSO}/`)) continue;
+      if (RESERVADO(archivo) || archivo.startsWith(`${CARPETA_REUSO}/`)) continue;
       const texto = leer(path.join(utileria, archivo));
-      const dimension = /from 'three'|@libreria\/(?:estudio3d|piezas3d)/.test(texto) ? '3d' : '2d';
+      const dimension = /from 'three'|@libreria\/(?:estudio3d|piezas3d)|\/motor\/web\/formas\.js'/.test(texto) ? '3d' : '2d';
       const exporta = [...texto.matchAll(/^export (?:async )?(?:function|const|class) ([\wñáéíóúÑ]+)/gm)].map((m) => m[1]);
       if (!exporta.length || (estilo && dimension !== estilo)) continue;
       const pieza = { pieza: `${id}/${archivo}`, tipo: tipoDe(archivo), dimension, descripcion: descripcion(texto), exporta, imagen };
@@ -97,7 +103,7 @@ export function inventario({ raiz = RAIZ, buscar = '', estilo = '', todos = fals
 
 /* ------------------------------------------------------------------ reutilizar */
 
-function importados(texto) {
+export function importados(texto) {
   const patron = /(?:\bfrom\s*|\bimport\s*\(?\s*|new URL\(\s*)['"](\.{1,2}\/[^'"]+)['"]/g;
   return [...new Set([...texto.matchAll(patron)].map((m) => m[1].split('?')[0]))];
 }

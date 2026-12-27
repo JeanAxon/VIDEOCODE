@@ -55,8 +55,22 @@ async function iniciar() {
   window.__VIDEOCODE_LISTO__ = true;
 }
 
+const planoEn = (t) => { let n = 0; shots.forEach((s, i) => { if (t >= s[0] - 1e-4) n = i; }); return n; };
+/** Para dibujar.mjs: fotogramas exactos y código de cada plano, y la voz que usan los subtítulos y las bocas. */
+window.planosDelVideo = () => {
+  const lista = shots.map(([inicio, f]) => ({ inicio, codigo: f.toString(), desde: 0, hasta: 0 }));
+  for (let f = 0, antes = -1; f < Math.floor(VO.dur * 30); f++) { const n = planoEn(f / 30); if (n !== antes) lista[n].desde = f; lista[n].hasta = f + 1; antes = n; }
+  const gl = R.getContext(), x = gl.getExtension('WEBGL_debug_renderer_info');
+  return { planos: lista, grafica: gl.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : gl.RENDERER), voz: { subtitulos: CAPS.map((g) => ({ palabras: g, fin: g.end })), volumen: VO.env, partes: VO.lines, dur: VO.dur } };
+};
+/** El cuadro que se acaba de dibujar, en miniatura, para saber si sigue viéndose igual. */
+window.testigo = (w = 54, h = 96) => {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(O, 0, 0, w, h);
+  let s = ''; x.getImageData(0, 0, w, h).data.forEach((v, i) => { if (i % 4 < 3) s += String.fromCharCode(v); }); return btoa(s);
+};
+
 window.frame = async (t, q = .92) => {
-  let s = shots[0]; for (const x of shots) if (t >= x[0] - 1e-4) s = x;
+  const s = shots[planoEn(t)];
   reset(); AL.f = null; s[1](t, t - s[0]);
   if (MUNDO?.svg) X.drawImage(await imagen(MUNDO.svg), 0, 0, W, H);
   else { const c = CA(); c.updateMatrixWorld(); R.render(MUNDO ? S2 : S, c); X.drawImage(R.domElement, 0, 0); }

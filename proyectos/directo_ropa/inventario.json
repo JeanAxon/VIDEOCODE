@@ -1,0 +1,29 @@
+{
+ "numeros": {
+  "1": "libreria/piezas3d#persona el",
+  "2": "historia_pasta_dientes/lugares.js#bano",
+  "3": "lavar_el_pollo/cocina_casa.js#crearCocina",
+  "4": "casa_por_dentro/casa.js#crearCasa",
+  "5": "casa_por_dentro/mezcla.js#crearCubeta",
+  "6": "bucle_montana_rusa/cieloYTerreno.js#crearArbolFrondoso",
+  "7": "lavar_el_pollo/trapo.js#crearTrapo",
+  "8": "lavar_el_pollo/jabon.js#crearJabon",
+  "9": "pasta_dientes_como_se_hace/diente_gigante.js#piedraAfilada",
+  "10": "piezas_directo/cocina.js#crearOlla",
+  "11": "libreria/2d_objeto#arbol",
+  "12": "libreria/2d_objeto#vaso_agua_hielo",
+  "13": "libreria/2d_objeto#roca",
+  "14": "libreria/2d_persona#hombre",
+  "15": "libreria/2d_lugar#cocina",
+  "16": "libreria/2d_lugar#barrio"
+ },
+ "elegidas": [
+  "libreria/piezas3d#persona el",
+  "lavar_el_pollo/cocina_casa.js#crearCocina",
+  "casa_por_dentro/mezcla.js#crearCubeta",
+  "bucle_montana_rusa/cieloYTerreno.js#crearArbolFrondoso",
+  "lavar_el_pollo/trapo.js#crearTrapo",
+  "lavar_el_pollo/jabon.js#crearJabon",
+  "libreria/2d_persona#hombre"
+ ]
+}

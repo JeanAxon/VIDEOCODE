@@ -1,0 +1,22 @@
+{
+  "version": "piezas_reutilizadas/1",
+  "archivos": {
+    "utileria/_reuso/lavar_el_pollo/utileria/cocina_casa.js": "proyectos/lavar_el_pollo/utileria/cocina_casa.js",
+    "utileria/_reuso/casa_por_dentro/utileria/mezcla.js": "proyectos/casa_por_dentro/utileria/mezcla.js",
+    "utileria/_reuso/casa_por_dentro/utileria/terreno_obra.js": "proyectos/casa_por_dentro/utileria/terreno_obra.js",
+    "utileria/_reuso/casa_por_dentro/utileria/varilla.js": "proyectos/casa_por_dentro/utileria/varilla.js",
+    "utileria/_reuso/casa_por_dentro/utileria/obra.js": "proyectos/casa_por_dentro/utileria/obra.js",
+    "utileria/_reuso/casa_por_dentro/utileria/malla.js": "proyectos/casa_por_dentro/utileria/malla.js",
+    "utileria/_reuso/casa_por_dentro/utileria/agua.js": "proyectos/casa_por_dentro/utileria/agua.js",
+    "utileria/_reuso/bucle_montana_rusa/utileria/cieloYTerreno.js": "proyectos/bucle_montana_rusa/utileria/cieloYTerreno.js",
+    "utileria/_reuso/lavar_el_pollo/utileria/trapo.js": "proyectos/lavar_el_pollo/utileria/trapo.js",
+    "utileria/_reuso/lavar_el_pollo/utileria/base_objetos.js": "proyectos/lavar_el_pollo/utileria/base_objetos.js",
+    "utileria/_reuso/lavar_el_pollo/utileria/jabon.js": "proyectos/lavar_el_pollo/utileria/jabon.js",
+    "utileria/_reuso/llamada_voz_clonada/utileria/persona.js": "proyectos/llamada_voz_clonada/utileria/persona.js",
+    "utileria/_reuso/llamada_voz_clonada/utileria/malla.js": "proyectos/llamada_voz_clonada/utileria/malla.js",
+    "utileria/_reuso/llamada_voz_clonada/utileria/pelo.js": "proyectos/llamada_voz_clonada/utileria/pelo.js",
+    "utileria/_reuso/llamada_voz_clonada/utileria/ropa.js": "proyectos/llamada_voz_clonada/utileria/ropa.js",
+    "utileria/_reuso/llamada_voz_clonada/utileria/mano.js": "proyectos/llamada_voz_clonada/utileria/mano.js",
+    "utileria/_reuso/llamada_voz_clonada/utileria/ojo.js": "proyectos/llamada_voz_clonada/utileria/ojo.js"
+  }
+}
