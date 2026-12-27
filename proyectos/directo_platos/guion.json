@@ -1,0 +1,217 @@
+{
+  "perfil": "stupy_doo",
+  "estilo": "laboratorio2d",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_casita_v1",
+    "archivo": "libreria/audio/musica/fondo_casita_v1.wav",
+    "loop": true,
+    "volumenDb": -16,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "PLATOS",
+      "texto": "Anoche ella le dijo: yo cociné, así que los platos son tuyos.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.12,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/golpe_seco_01",
+          "enSeg": 0.05,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/cubiertos_01",
+          "enSeg": 0.9,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "PLATOS",
+      "texto": "Y él contestó que en esta casa los platos siempre los lava él.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": []
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "PLATOS",
+      "texto": "Aquí viene el problema: casi todos creemos que hacemos más de lo que el otro ve.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.25,
+      "sfx": []
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "PLATOS",
+      "texto": "En una encuesta a tres mil personas en pareja, la mitad de las mujeres dijo que los platos los lava ella.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.15,
+      "sfx": []
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "PLATOS",
+      "texto": "Cuando les preguntaron a los hombres, solo uno de cada tres estuvo de acuerdo.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/error_negado_01",
+          "enSeg": 2.4,
+          "volumenDb": -16,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "PLATOS",
+      "texto": "Además, casi uno de cada cuatro hombres dijo: en mi casa lavo yo.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.15,
+      "sfx": []
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "PLATOS",
+      "texto": "¿Y las mujeres? Apenas una de cada siete dijo que lava él.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": []
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "PLATOS",
+      "texto": "O hay alguien lavando platos invisibles, o alguien no está contando bien.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.3,
+      "sfx": []
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "PLATOS",
+      "texto": "Ella saca la cuenta: cocinó cinco noches esta semana.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.12,
+      "sfx": []
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "PLATOS",
+      "texto": "Él responde muy serio que también sacó la basura.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.12,
+      "sfx": []
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "PLATOS",
+      "texto": "La basura se saca en un minuto.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/golpe_seco_02",
+          "enSeg": 1.5,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "PLATOS",
+      "texto": "Pero ella tampoco sale limpia: usó tres ollas para hacer un huevo.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/metal_golpe_01",
+          "enSeg": 2.2,
+          "volumenDb": -16,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "PLATOS",
+      "texto": "Y esto no es un chiste. Un estudio vio que cuando ella lava casi sola, la pareja discute más.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.3,
+      "sfx": []
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "PLATOS",
+      "texto": "Mientras deciden quién tiene razón, los platos siguen ahí.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.15,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/cubiertos_02",
+          "enSeg": 1.8,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "PLATOS",
+      "texto": "Para mí, el que cocina ensucia con cuidado, y el que comió, lava.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.25,
+      "sfx": []
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "PLATOS",
+      "texto": "Mándaselo a quien dejó el plato en el fregadero, y pregúntale a quién le toca hoy.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.8,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/campana_mostrador_01",
+          "enSeg": 3.2,
+          "volumenDb": -16,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    }
+  ]
+}

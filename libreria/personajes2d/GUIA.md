@@ -32,11 +32,11 @@ export const PLANOS = { beat_01: [
 ## Puesta en escena (todo en `index.js`)
 | Para | Funciones |
 |---|---|
-| Personas | `cuerpo(persona, pose, { x, y, e, t, fase })` pies en (x, y) con sombra y respiración · `primerPlano(persona, gesto, { x, y, e, giro })` · poses `caido(l)` `alaCabeza(l)` `cruzados` `alOido(l, movil())` · `amenaza(sonrie)` |
+| Personas | `cuerpo(persona, pose, { x, y, e, t, fase, sombra })` punto bajo apoyado en (x, y) con sombra (auto-ajustada en poses horizontales; `sombra: false` para cama) · `primerPlano(persona, gesto, { x, y, e, giro })` · poses `caido(l)` `alaCabeza(l)` `cruzados` `alOido(l, movil())` · `amenaza(sonrie)` |
 | Manos en detalle | `dedo(persona, x, y)` la yema toca (x, y) · `manoEscribe(persona, x, y, t)` la punta escribe en (x, y) · `sostiene(persona, objeto, { x, y, medio })` agarra los bordes |
 | Fondos | `calleNoche(h)` · `pared` · `fondoFijo(ficha, velo)` cualquier lugar de `../escenarios2d/GUIA.md` |
 | Luz y cámara | `cam(svg, zoom, x, y)` · `borroso(svg, 2, 6 o 14)` · `farol` `brillo` `calido` `silueta` |
-| Objetos | `cajeroDePie(x, y, e, { saldo, aviso })` · `cajero()` · `panelRanura(enRanura(…))` · `billete` `fajo` `tapa` `tarjeta` `celular` `movil` `hoja` `calendario` `registro` `reloj` `rodillo` `sello` `chispa` `boligrafo` |
+| Objetos | `cajeroDePie(x, y, e, { saldo, aviso })` · `cajero()` · `panelRanura(enRanura(…))` · `billete` `fajo` `tapa` `tarjeta` `celular` `movil` `hoja` `calendario` `registro` `reloj` `rodillo` `sello` `chispa` `boligrafo` `mancuernaMano(s, r)` `cintaMetrica(panza, { holgada, x, y, ancho, alerta })` `botonCamisaTenso(panza, { x, y, escala, colorBoton, colorPiel })` |
 | Tiempo | `sv(t, a, b)` suave · `golpe(t, a)` · `ida(t, a, b, c, d)` · `parpadea(t, …)` · `temblor` · `suave` |
 
 Texto que se debe leer: `txt` (28 px reales o más). Letra de decorado: `txtDecorado`, o `cajero({ lejos: true })`.
@@ -46,12 +46,12 @@ Texto que se debe leer: `txt` (28 px reales o más). Letra de decorado: `txtDeco
 |---|---|
 | `cabeza` (0.84) · `redondez` 0–1 | tamaño y cara redonda (infancia) |
 | `tronco` `piernas` `brazos` `hombros` `cintura` `grosor` `mano` | proporciones |
-| `barriga` 0–1 · `encorva` grados | volumen y postura |
+| `barriga` 0–1 · `panza` 0–1 · `encorva` grados | volumen simétrico · barriga frontal asimétrica (default `0`, con sombra inferior cuando `> 0.25`) · postura |
 | `ojos` `nariz` · `mejillas` color · `pestanas` `arrugas` `bigote` `lentes` | rasgos |
-| `peinado` | `corto` `largo` `mono` `rizado` `coletas` `calvo` `pelusa` `capucha` |
+| `peinado` | Cortos/medios: `corto` `copete` `raya_lado` `despeinado` `fade` `ondulado` `rizado` `afro` `rapado` `calvo_lados` `calvo` · Largos/recogidos: `largo` `ondas_largo` `bob` `coleta` `coletas` `mono` · Especiales: `pelusa` `capucha` |
 | `prenda` | `chaqueta` `camiseta` `vestido` `enterizo` |
 | `accesorio` | `baston` (mano del lado +1) |
-| `colores` | `piel pielOsc pielMed pielLuz pelo peloLuz ceja ropa ropaOsc puno pantalon pantalonOsc zapato zapatoOsc suela` |
+| `colores` | `piel pielOsc pielMed pielLuz pelo peloLuz peloBrillo liga ceja ropa ropaOsc puno pantalon pantalonOsc zapato zapatoOsc suela` |
 
 ## Ficha de animal
 Cuadrúpedo: `escala cuerpo patas grosor cuello craneo ojos`, `hocico` 0.3–1, `cola` largo, `orejas` `caidas|punta`, `bigotes`, `rayas`; colores `pelo peloOsc claro oreja nariz collar iris`. Ave: `escala craneo ojos`; colores `pelo peloOsc claro ala pico`.
@@ -63,11 +63,13 @@ Cuadrúpedo: `escala cuerpo patas grosor cuello craneo ojos`, `hocico` 0.3–1, 
 - Objeto más grande que la mano: dibuja la mano con `capa: 'atras'`, luego el objeto y luego `capa: 'delante'`.
 - Escribir: `punto(q)` da dónde cae la punta del bolígrafo; `tinta: trazos` escribe sobre la piel (mejor en el dorso). Hecho: `manoEscribe`.
 - `cabeza`: `gira cabecea ladea mx my ojo ceja(−1 enojo, 1 pena) boca(calma|seria|abierta|dientes) sudor parpado(0–1, mirada dura)`.
-- Boca que cambia sin saltos: `boca: ['calma', 'abierta', p]` (también `sonrisa` y `media`).
+- Boca que cambia sin saltos: `boca: ['calma', 'abierta', p]` (también `sonrisa` y `media`), o sincronizada con la voz: `boca: bocaVoz(ANCLAS, 'beat_01', t, { base: 'calma' })` (usa `habla(ANCLAS, beat, t)`).
 - Plano detalle de una mano: `antebrazo({ lado, codo, muneca, dir, pulgar, cierre, abre, dedos })`.
 - Subir o bajar una mano: `llevar(lado, desde, hasta, p)`; con `mezclar` a secas el brazo cruza el pecho.
 - La cabeza es un volumen: `gira` hasta ±70 y `cabecea` hasta ±35 (positivo = mira abajo) se ven bien. Un rasgo nuevo se dibuja con `raya`/`forma` sobre la piel, nunca como imagen movida a mano.
-- Ciclos: `caminar(fase, { guinada, enojo })`, `gatear`, `trotar(fase, { brio })`, `volar`. Entre dos poses: `mezclar(a, b, p)`.
+- Ciclos y posturas: `caminar(fase, { guinada, enojo })`, `gatear`, `sentar({ guinada, brazos: 'regazo'|'mesa'|'libre', cruza })`, `poseSubirEscalera(fase, { guinada })`, `poseAbdominal(fase, { agotado, guinada })`, `poseSentadilla(fase, { mancuernas, guinada, objetoIzq, objetoDer })`, `poseLagartija(fase, { guinada })`, `poseAcostado({ dormido, celular, inquieto, guinada, t, objetoCelular })`, `poseEstirar(fase, { guinada })`, `trotar(fase, { brio })`, `volar`. Entre dos poses: `mezclar(a, b, p)`.
+  - En `poseAbdominal`, `poseSentadilla`, `poseLagartija` y `poseEstirar`, `fase` admite `0..1` o continua (`0.5 − 0.5·cos(fase·π)`): `0` inicio/abajo/de pie/arriba, `1` pico del movimiento.
+  - Poses horizontales (`poseAbdominal`, `poseLagartija`, `poseAcostado`) usan `cuerpoIncl` en `resolver()`: se anclan con la espalda, manos o talones sobre `y` en `cuerpo(persona, pose, { x, y, e, sombra })`; usa `sombra: false` dentro de `cama_lateral`.
 - Animales: `sentado` 0–1, `cola` −1..1, `cabeza: { gira cabecea ojo boca mira }`; ave: `picotea`, `vuelo`, `aleteo`. `volar` devuelve `sube`: súmalo a la altura en la escena.
 
 ## Reglas
@@ -76,7 +78,6 @@ Cuadrúpedo: `escala cuerpo patas grosor cuello craneo ojos`, `hocico` 0.3–1, 
 3. Mirar siempre de frente, tres cuartos, perfil y espalda antes de componer planos.
 
 ## Límites actuales
-- Sin sentarse en silla y sin boca sincronizada con la voz. Manos y pies no se apoyan solos en objetos: se ajusta la `meta`.
+- Manos y pies no se apoyan solos en objetos: se ajusta la `meta` (para sentarse usa `sentar({ guinada, brazos: 'mesa'|'regazo' })` y ajusta la altura en la escena).
 - De pie, la mano no llega a la ranura de `cajeroDePie` (queda baja): usa el lector de tarjetas o corta a `panelRanura`.
-- La capucha vista de perfil exacto (85–95°) queda casi vacía: gira un poco más o un poco menos.
 - Los cambios aquí pasan por `npm run regresion:visual`. Los originales de `proyectos/_pruebas/` son historia: no se editan.

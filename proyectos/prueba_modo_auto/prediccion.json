@@ -1,0 +1,10 @@
+{
+  "version": "prediccion/1",
+  "proyecto": "prueba_modo_auto",
+  "lote": 3,
+  "tipo": "formula",
+  "retencionPct": 25,
+  "causa": "gancho",
+  "cambio": "Repite la estructura de cuenta_congelada: la pérdida en la primera frase y el error que parecía correcto en el centro.",
+  "registradaEn": "2026-12-26T17:37:53.617Z"
+}

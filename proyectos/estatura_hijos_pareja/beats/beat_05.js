@@ -22,10 +22,10 @@ function leQuita(e, camara, t) {
   posarFamilia(e, t, { novio, hija: { ...hija, manoD: m }, suegra: SUEGRA_QUIETA }); camara([-0.45, 2.02, 2.52 - 0.09 * sube(t, 0, 0.8)], [-0.42, 1.76, -0.8], 34);
 }
 
-/* 2 · tacha + 13, escribe − 13; se para la niña y el niño se recuesta */
+/* 2 · tacha + 13, escribe − 13; sale la niña y el niño se mete en la hoja */
 function menosTrece(e, camara, t) {
   base(e, 'pluma', 'papel'); e.ponerHoja({ dobla: 0.10 }); e.muñecos('nino', 'nina'); parar(e, 'nino', -0.24, 0.49, -0.08); parar(e, 'nina', 0.18, 0.49, 0.08);
-  parado(t, e.M.nina, 1.40, 0.44); if (t > 2.08) levanta(e.M.nino, 1 - 0.97 * sube(t, 2.08, 0.42)); if (t > 2.46) e.M.nina.rotation.x = 0.07 * golpe(t, 2.46, 0.44, 3);
+  parado(t, e.M.nina, 1.40, 0.44); if (t > 2.08) levanta(e.M.nino, 1 - sube(t, 2.08, 0.42)); if (t > 2.46) e.M.nina.rotation.x = 0.07 * golpe(t, 2.46, 0.44, 3);
   const punta = redacta(e.hoja, t, [...SUMA, MAS13, ENTRE2, { ...TACHA, de: 0.86, a: 1.18 }, { ...MENOS13, de: 1.28, a: 1.70 }]);
   const manoD = manoQueEscribe(e.hija, e, t, punta, { dedos: [0.80, -0.42, 0.42], palma: [0.10, -0.90, -0.42], codo: [-0.6, -0.4, 0.5], estira: 1.7 + 0.6 * Math.max(0, Math.min(1, (0.15 - punta.x) / 0.5)) }, { antes: [-0.42, 0.06, 0.03], llega: [0.74, 0.11], luego: [0.47, -0.09, 0.012], sale: [1.70, 0.19] });
   posarFamilia(e, t, { suegra: SUEGRA_QUIETA, novio: { giro: 0, inclina: 0 }, hija: { lado: 0, giro: 0.55, inclina: 0.06, manoD } }); camaraNovio(e, camara, { x: -0.13, mira: [-0.14, MESA + 0.06, 0.03], fov: 48.6 - 1.2 * sube(t, 0.8, 1.9) });
@@ -35,13 +35,13 @@ function menosTrece(e, camara, t) {
 const HUECOS = [{ texto: 'PAPÁ', x: -0.43, y: 0.09, alto: 0.20, an: 0.68 }, { texto: '_', x: 0.12, y: 0.09, alto: 0.17, an: 0.62 }, { texto: 'MAMÁ', x: -0.43, y: -0.26, alto: 0.20, an: 0.68 }, { texto: '_', x: 0.12, y: -0.26, alto: 0.17, an: 0.62 }];
 const tinta = (k) => `rgb(${[[31, 232], [79, 88], [168, 32]].map(([a, b]) => Math.round(mez(a, b, k))).join(',')})`;
 function hazLaTuya(e, camara, t) {
-  const l = [Math.max(pulso(t, 3.62, 0.42), pulso(t, 4.62, 0.36)), Math.max(pulso(t, 3.96, 0.42), pulso(t, 4.82, 0.36))]; const z = 0.30 - 0.42 * (1 - sube(t, 2.94, 0.62)) + 0.05 * sube(t, 4.22, 0.34);
+  const l = [Math.max(pulso(t, 3.62, 0.42), pulso(t, 4.62, 0.36)), Math.max(pulso(t, 3.96, 0.42), pulso(t, 4.82, 0.36))]; const llega = 1 - sube(t, 2.94, 0.62); const z = 0.30 - 0.34 * (1 - sube(t, 2.94, 0.62)) + 0.05 * sube(t, 4.22, 0.34);
   base(e); e.ponerHoja({ x: 0.02, z, giro: 0.10 * (1 - sube(t, 2.94, 0.62)) }); e.hoja.escribir(HUECOS.map((q, i) => (i % 2 ? { ...q, color: tinta(l[(i - 1) / 2]), grueso: Math.round(44 + 26 * l[(i - 1) / 2]) } : q))); e.fuente.visible = false; e.platos.children[1].visible = false; e.vasos.visible = false;
   const p = e.hoja.punto(-0.22, 0.45); const encima = { en: [p.x - 0.03, p.y + 0.055, p.z - 0.19], dedos: [0.10, -0.10, 1], palma: [0, -1, -0.05], pose: 'apoyada', codo: [-0.9, -0.5, -0.1], estira: 1.1 };
   const canto = { en: [-0.24, 1.36, -0.08], dedos: [0.10, 0.05, 1], palma: [0.95, 0.05, 0], pose: 'relajada', codo: [-0.9, -0.7, -0.1], estira: 1.1 }; const ofrece = { en: [-0.30, 1.36, 0.0], dedos: [0.05, 0.02, 1], palma: [0.25, 0.95, 0.1], pose: 'abierta', codo: [-0.9, -0.8, -0.1], estira: 1.1 };
   const G = GESTO.invita; const novio = parpadea(t, actua(t, { giro: 0, inclina: 0.14, cabeza: [0.10, 0.02, 0.0], cara: { ...G.cara, boca: 0.5, abreBoca: 0, abajo: 0.2, ceja: 0.2, abre: 0.80, mira: [0, -0.35] }, manoD: encima }, [2.96, 0.52, { inclina: 0.30, cabeza: [-0.10, 0.02, 0.02] }], [3.24, 0.36, { ...G, cabeza: [-0.22, 0.04, 0.08] }], [4.50, 0.30, { manoD: canto }], [4.72, 0.30, { inclina: 0.24, cabeza: [-0.14, 0.02, -0.06], cara: { ...G.cara, ceja: 0.95 }, manoD: ofrece }]), 3.20, 4.44);
   const hermano = actua(t, { giro: -0.22, inclina: 0.02, ...GESTO.ayuda }, [3.50, 0.4, { ...GESTO.cuenta }]);
-  posarFamilia(e, t, { novio, hija: { cabeza: [0.05, 0.40, 0.06], cara: GESTO.complice.cara }, hermano, suegra: SUEGRA_QUIETA }); camara([0.05, 2.28, 1.95], [0.03, 1.54, -0.25], 41.5);
+  posarFamilia(e, t, { novio, hija: { cabeza: [0.05, 0.40, 0.06], cara: GESTO.complice.cara }, hermano, suegra: SUEGRA_QUIETA }); /* mira primero su cara y baja con la hoja: PAPÁ queda siempre por debajo del subtítulo */ camara([0.05, 2.28, 1.95], [0.03, 1.54 + 0.17 * llega, -0.25], 41.5);
 }
 
 /* 4 · el hermano hace la suya tocándose los dedos, uno por uno, y se queda de una pieza */

@@ -7,24 +7,31 @@
 //      Los fallos mecánicos los arregla chat_arreglos.mjs sin gastar mensajes. Si queda alguno, deja chat/2_corregir.txt para pegarlo en la misma conversación, y se repite este paso.
 //   3. npm run chat:producir -- --proyecto=<id>   aprobación del dueño, voz, efectos, revisiones, video y publicación
 //
+// Modo automático (skill vc-auto): el dueño solo escribe el tema en el chat del agente y el agente escribe el JSON de una vez.
+//   1. npm run auto -- --tema="..." [--tema="..."]   crea los videos, enciende Colab y dice qué leer y dónde escribir
+//   2. npm run auto -- --proyecto=<id>[,<id>]        lo revisa y lo hace entero, sin parar a preguntar. Si algo falla en el texto o
+//      en las acciones, dice qué: se corrige en el mismo archivo y se repite la orden.
+//
 // Las revisiones automáticas son las mismas de los demás modos. Lo que en ellos aprueba el dueño (datos y lectura en frío,
-// fotogramas), aquí también: en una ventana en su pantalla. Ningún agente puede responderla.
+// fotogramas), en pocos mensajes también. En automático no aprueba nada antes: queda anotado como «delegado», no como leído por él.
 import fs from 'node:fs';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
   hacerBorrador, hacerEscenas, hacerGuion, hacerInvestigacion, hacerProyecto, hacerStoryboard, hojaParaRevisar, leerRespuesta, ponerEfectos, revisar, textoCorreccion, textoInicial, unir,
 } from './chat_contenido.mjs';
-import { arreglar, ordenarNumeros } from './chat_arreglos.mjs';
+import { arreglar, arreglarCamara, arreglarRitmo, ordenarNumeros } from './chat_arreglos.mjs';
 import { anotarEstilo, anotarModo } from './guardian_reparto.mjs';
-import { calcularLazo, motivoPrediccion, predecir } from './lazo.mjs';
-import { esChat, estilosDisponibles } from './modo_rapido.mjs';
+import { calcularLazo, cupoLazo, motivoPrediccion, predecir } from './lazo.mjs';
+import { esAuto, esChat, estilosDisponibles } from './modo_rapido.mjs';
 import { abrirVentana, elegir, preguntar, quienPide } from './permiso_dueno.mjs';
 import { actualizarPizarron } from './pizarron.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ESPERA_ENLACE_MS = 8000;
+const MAX_RESPUESTAS = 8; // en automático: a partir de aquí, corregir otra vez sale más caro que explicárselo al dueño
+const DE_RED = /Timeout|ECONN|ETIMEDOUT|EAI_AGAIN|se reinici|GPU|\bcolab\b|socket/i;
 // Pasos del cierre que se arreglan cambiando el texto o las acciones. Los demás son técnicos.
 const LO_ARREGLA_EL_CHAT = ['pre_vuelo', 'ritmo', 'visual', 'juez_direccion', 'contraste', 'estetica'];
 // Reglas del QA que dependen del audio, de la aprobación o de los efectos, no de lo que escribió el chat.
@@ -39,7 +46,7 @@ export function rutas(id, raiz = RAIZ) {
   const base = path.join(raiz, 'proyectos', id);
   const chat = path.join(base, 'chat');
   const en = (n) => path.join(chat, n);
-  return { base, chat, salida: path.join(raiz, 'salida', id), pegar: en('1_pegar.txt'), respuesta: en('respuesta.txt'), corregir: en('2_corregir.txt'), leer: en('3_leer_antes_de_aprobar.txt'), datos: en('datos.json'), estado: en('estado.json') };
+  return { base, chat, salida: path.join(raiz, 'salida', id), pegar: en('1_pegar.txt'), respuesta: en('respuesta.txt'), entrada: en('respuesta.json'), corregir: en('2_corregir.txt'), leer: en('3_leer_antes_de_aprobar.txt'), datos: en('datos.json'), estado: en('estado.json') };
 }
 
 export const idDeTema = (tema) => String(tema).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z0-9]+/).filter((p) => p.length > 2 && !['que', 'los', 'las', 'del', 'por', 'para', 'con', 'una', 'como'].includes(p)).slice(0, 4).join('_');
@@ -54,14 +61,14 @@ function repartoLibre(raiz) {
   return `"tipo" debe ser ${libres.map((t) => `"${t}"`).join(' o ')} (formula = repite lo que funciona; cambio = prueba una sola cosa nueva; exploratorio = tema nuevo).`;
 }
 
-export function preparar({ id, tema, datos = '', raiz = RAIZ, via = 'terminal' }) {
+export function preparar({ id, tema, datos = '', raiz = RAIZ, via = 'terminal', modo = 'chat' }) {
   const r = rutas(id, raiz);
   if (fs.existsSync(path.join(r.base, 'guion.json'))) throw new Error(`«${id}» ya tiene guion. Usa otro nombre con --proyecto=.`);
   let orden = '';
   let reparto = '';
   try { orden = calcularLazo(raiz).pid.orden; reparto = repartoLibre(raiz); } catch { /* sin mediciones todavía */ }
   fs.mkdirSync(r.chat, { recursive: true });
-  anotarModo(id, 'chat', via, raiz);
+  anotarModo(id, modo, via, raiz);
   anotarEstilo(id, estilosDisponibles(raiz).find((e) => e.id === 'laboratorio_2d'), via, raiz);
   fs.writeFileSync(r.pegar, `${textoInicial({ tema, orden, datos, reparto })}\n`);
   return r.pegar;
@@ -153,6 +160,10 @@ function arreglarYAnotar(r, datos, { respuesta = null, anclas = null } = {}) {
   return res.datos;
 }
 
+/** En automático, cuando ya se corrigió demasiadas veces: se para y se cuenta, en vez de seguir gastando. */
+/** Un cambio pedido con el video ya terminado empieza cuenta nueva. */
+export const agotado = (estado) => (estado?.respuestas || 0) - (estado?.respuestasAlTerminar || 0) >= MAX_RESPUESTAS;
+
 function dejarCorreccion(r, errores) {
   const estado = leerJson(r.estado) || {};
   fs.writeFileSync(r.estado, json({ ...estado, pendientes: [...(estado.pendientes || []), sinRepetir(errores).map((e) => `${e.beat || 'general'}: ${e.mensaje}`)] }));
@@ -196,16 +207,15 @@ function correr(script, ...args) {
   return s.status === 0;
 }
 
-/** La aprobación del guion queda a nombre del dueño porque la da él, en su pantalla. */
-export function anotarAprobacion(id, datos, raiz = RAIZ) {
+/** La aprobación del guion queda a nombre del dueño si la da él. En automático nadie lo leyó antes: se anota como delegado. */
+export function anotarAprobacion(id, datos, raiz = RAIZ, { delegado = false } = {}) {
+  const revisor = delegado ? 'modo automático' : 'dueño del canal';
   const f = path.join(rutas(id, raiz).base, 'proyecto.json');
   const p = leerJson(f);
-  p.lecturaEnFrioRevision = { revisor: 'dueño del canal', metodo: 'humano', aprobado: true, fecha: hoy() };
-  p.rubricaEngagement = { nivel: 2, disparadorComentarios: datos.disparadorComentarios, razonCompartir: datos.razonCompartir, revisor: 'dueño del canal', fecha: hoy() };
+  p.lecturaEnFrioRevision = { revisor, metodo: delegado ? 'delegado' : 'humano', aprobado: true, fecha: hoy() };
+  p.rubricaEngagement = { nivel: 2, disparadorComentarios: datos.disparadorComentarios, razonCompartir: datos.razonCompartir, revisor, fecha: hoy() };
   fs.writeFileSync(f, json(p));
 }
-
-const abrir = (f) => { try { spawnSync('xdg-open', [f], { stdio: 'ignore', timeout: 5000 }); } catch { /* sin visor */ } };
 
 /** Apaga la máquina de Colab de VIDEOCODE si nadie más la usa: parada también consume la cuota gratis. */
 async function apagarColab() {
@@ -213,17 +223,62 @@ async function apagarColab() {
   if (sesionOcupadaLocal()) return;
   const sesion = (process.env.VIDEOCODE_COLAB_SESSION || 'videocode').trim();
   const s = spawnSync('colab', ['status', '-s', sesion], { encoding: 'utf8', timeout: 60000 });
-  if (s.status === 0 && !/Status:\s*BUSY/i.test(`${s.stdout}${s.stderr}`)) correr('colab:apagar');
+  if (s.status === 0 && !/Status:\s*BUSY/i.test(`${s.stdout}${s.stderr}`)) spawnSync('colab', ['stop', '-s', sesion], { stdio: 'inherit', timeout: 60000 }); // esta sesión, no otra
+}
+
+const PISTAS_JUEZ = [
+  [/apagados/, 'para que quepan los dos la cámara se aleja tanto que el texto se borra. En vez de conectar o viajar entre actores grandes, resalta o acerca solo el que importa'],
+  [/no está en cuadro/, 'la cámara todavía está en otro actor. Deja en esa frase solo a este actor y lo que tiene al lado, o adelántalo dos o tres palabras. Si son puntos con menos de seis piezas, se ven demasiado chicos: usa una cifra o un objeto'],
+  [/no aparece en pantalla/, 'pon esa cifra a la vista en esa palabra (cambiar, contar o subrayar la fila que la lleva)'],
+  [/no se lee|muy pequeño/, 'acércate a él con subrayar o camara=acercar, o quita una acción de otro actor en esa palabra'],
+];
+
+/** El juez resume cuatro fallos en una línea: aquí salen todos, cada uno en su beat y con cómo se arregla. */
+export function motivosDelJuez(informe) {
+  const fallos = (informe?.fallos || []).map((m) => ({ beat: /beat_\d+/.exec(m)?.[0] || null, mensaje: m, tabla: m.startsWith('storyboard') }));
+  const dichas = new Set(); // cada pista, una sola vez
+  const directos = new Set(fallos.filter((f) => !f.tabla).map((f) => f.beat));
+  return fallos
+    .filter((f) => !f.tabla || !directos.has(f.beat)) // la tabla repite lo que ya dijo la acción
+    .map(({ beat, mensaje }) => {
+      let pista = PISTAS_JUEZ.find(([busca]) => busca.test(mensaje))?.[1];
+      if (dichas.has(pista)) pista = null; else dichas.add(pista);
+      return { beat, mensaje: `${mensaje.replace(/^(storyboard )?beat_\d+ /, '').replace(/\.$/, '')}${pista ? `. Arreglo (vale para todos los iguales): ${pista}` : ''}` };
+    });
 }
 
 function fallosDelCierre(r) {
   const fallos = leerJson(path.join(r.salida, 'cierre.json'))?.fallos || [];
   const tecnicos = fallos.filter((f) => !LO_ARREGLA_EL_CHAT.includes(f.paso) || f.motivos.some((m) => /Timeout|ECONN|Cannot find|SyntaxError/.test(m)));
-  const errores = fallos.filter((f) => !tecnicos.includes(f)).flatMap((f) => f.motivos.map((m) => ({ beat: /beat_\d+/.exec(m)?.[0] || null, mensaje: m.replace(/\s*Ejecuta: npm run.*$/, '') })));
+  const errores = fallos.filter((f) => !tecnicos.includes(f)).flatMap((f) => {
+    const delJuez = f.paso === 'juez_direccion' ? motivosDelJuez(leerJson(path.join(r.salida, 'juez_direccion.json'))) : [];
+    return delJuez.length ? delJuez : f.motivos.map((m) => ({ beat: /beat_\d+/.exec(m)?.[0] || null, mensaje: m.replace(/\s*Ejecuta: npm run.*$/, '') }));
+  });
   return { tecnicos, errores };
 }
 
-async function producir(id) {
+/** Si lo único que falla es que la cámara no llega o se queda quieta, lo corrige y lo guarda. Repetir la revisión cuesta un minuto y ningún mensaje. */
+function encuadrarSolo(r, datos, anclas) {
+  const pasos = new Set((leerJson(path.join(r.salida, 'cierre.json'))?.fallos || []).map((f) => f.paso));
+  const informe = (nombre) => leerJson(path.join(r.salida, nombre))?.fallos || [];
+  const arreglos = { juez_direccion: (d) => arreglarCamara(d, informe('juez_direccion.json')), ritmo: (d) => arreglarRitmo(d, informe('ritmo_visual.json'), anclas) };
+  if (!pasos.size || [...pasos].some((x) => !arreglos[x])) return false;
+  const res = { datos, hechos: [] };
+  for (const paso of pasos) {
+    const x = arreglos[paso](res.datos);
+    if (!x) return false; // o todo o nada: a medias habría que repetir igual
+    res.datos = x.datos;
+    res.hechos.push(...x.hechos);
+  }
+  const estado = leerJson(r.estado) || {};
+  fs.writeFileSync(r.datos, json(res.datos));
+  fs.writeFileSync(r.estado, json({ ...estado, arreglosTotales: (estado.arreglosTotales || 0) + res.hechos.length, arreglos: [...(estado.arreglos || []), ...res.hechos] }));
+  console.log(`[auto] ${res.hechos.length} momento(s) corregidos solos; repito la revisión.`);
+  return true;
+}
+
+/** Devuelve 'terminado', 'corregir' (hay algo que reescribir) o 'espera' (falta que el dueño apruebe). */
+async function producir(id, { aprobarGuion = false, aprobarFotogramas = false, auto = false, apagar = true, rondas = 0 } = {}) {
   const r = rutas(id);
   const p = `--proyecto=${id}`;
   let datos = leerJson(r.datos);
@@ -231,15 +286,18 @@ async function producir(id) {
   if (fs.existsSync(r.corregir)) throw new Error(`Hay una corrección pendiente: pega ${path.relative(RAIZ, r.corregir)} en el chat y usa npm run chat:recibir.`);
   const parar = (errores) => {
     dejarCorreccion(r, errores);
-    abrir(r.corregir);
-    console.log(`[chat] Hay ${sinRepetir(errores).length} cosa(s) que corregir. Pega ${path.relative(RAIZ, r.corregir)} en la misma conversación y usa npm run chat:recibir -- ${p}. Lo que ya está hecho se conserva.`);
+    if (auto) decirCorreccion(id, errores);
+    else console.log(`[chat] Hay ${sinRepetir(errores).length} cosa(s) que corregir. Pega ${path.relative(RAIZ, r.corregir)} en la misma conversación y usa npm run chat:recibir -- ${p}. Lo que ya está hecho se conserva.`);
     process.exitCode = 1;
+    return 'corregir';
   };
 
   if (!leerJson(path.join(r.base, 'proyecto.json'))?.lecturaEnFrioRevision?.aprobado) {
-    const si = preguntar({ titulo: 'aprobar guion', texto: `«${datos.titulo}»\n\nSe abrió el texto completo con sus fuentes. ¿Lo leíste, comprobaste los datos y se entiende a la primera?\n\nAl aprobar se genera la voz y el video en Colab.`, si: 'Aprobar y producir', no: 'Todavía no', imagen: r.leer });
-    if (!si) { console.log(`[chat] Sin aprobar. Léelo con calma en ${path.relative(RAIZ, r.leer)} y repite esta orden cuando quieras.`); return; }
-    anotarAprobacion(id, datos);
+    if (!aprobarGuion && !auto) {
+      console.log(`[chat] Revisa el guion completo en ${path.relative(RAIZ, r.leer)}. Cuando el dueño lo apruebe en el chat, corre: npm run chat:producir -- ${p} --aprobar-guion`);
+      return 'espera';
+    }
+    anotarAprobacion(id, datos, RAIZ, { delegado: auto && !aprobarGuion });
   }
 
   let encendido = false;
@@ -249,7 +307,8 @@ async function producir(id) {
     if (!anclas) {
       if (!fs.existsSync(path.join(r.base, 'proyecto.js')) && !correr('laboratorio:preparar', p)) throw new Error('No se pudo preparar el proyecto.');
       encendido = true;
-      if (!correr('audio', p) || !correr('anclas:palabras', p)) throw new Error('No se pudo generar la voz. El motivo está arriba.');
+      const voz = () => correr('audio', p) && correr('anclas:palabras', p); // lo ya generado se conserva: repetir solo hace lo que falta
+      if (!voz() && !(auto && voz())) throw new Error('No se pudo generar la voz. El motivo está arriba.');
       fs.writeFileSync(r.estado, json({ ...leerJson(r.estado), voz: textos(guion) }));
       anclas = await anclasDeLaVoz(id);
     }
@@ -271,31 +330,157 @@ async function producir(id) {
       throw new Error(`La voz no pasó la revisión: ${reglas.map((x) => x.mensaje).join(' | ') || 'sin informe'}`);
     }
 
+    // Colab queda encendido hasta el final: las copias para cada red también se hacen allí.
     const cerrar = (...extra) => {
       encendido = true;
-      if (correr('cerrar', p, ...extra)) return true;
-      const { tecnicos, errores: delChat } = fallosDelCierre(r);
+      if (correr('cerrar', p, '--mantener-colab', ...extra)) return true;
+      let { tecnicos, errores: delChat } = fallosDelCierre(r);
+      if (auto && !delChat.length && tecnicos.every((f) => f.motivos.some((m) => DE_RED.test(m)))) {
+        console.log('[auto] Fallo de red o de la máquina: lo repito una vez.');
+        if (correr('cerrar', p, '--mantener-colab', ...extra)) return true;
+        ({ tecnicos, errores: delChat } = fallosDelCierre(r));
+      }
+      if (auto && !tecnicos.length && rondas < 2 && encuadrarSolo(r, datos, anclas)) return null;
       if (delChat.length && !tecnicos.length) { parar(delChat); return false; }
       throw new Error(`El cierre se detuvo por algo que no se arregla en el chat: ${tecnicos.map((f) => `${f.paso}: ${f.motivos[0]}`).join(' | ') || 'mira el mensaje de arriba'}`);
     };
     const huella = JSON.stringify([final.beats, leerJson(path.join(r.base, 'escenas.json'))]);
-    if (leerJson(r.estado)?.fotogramas !== huella) {
-      if (!cerrar('--solo-previo')) return;
-      const si = preguntar({ titulo: 'aprobar fotogramas', texto: `«${datos.titulo}»\n\nSe abrió la hoja con los momentos del video. ¿Se ve bien?\n\nAl aprobar se hace el video final.`, si: 'Aprobar', no: 'No me gusta', imagen: path.join(r.salida, 'ver_beats.png') });
-      if (!si) { console.log(`[chat] Sin aprobar. Dile al chat qué cambiar, con tus palabras, y pídele el JSON con esos beats; después, npm run chat:recibir -- ${p}.`); return; }
+    if (!auto && leerJson(r.estado)?.fotogramas !== huella) {
+      if (!cerrar('--solo-previo')) return 'corregir';
+      if (!aprobarFotogramas) {
+        console.log(`[chat] Fotogramas listos en salida/${id}/ver_beats.png. Enséñalos al dueño en el chat y, cuando apruebe, corre: npm run chat:producir -- ${p} --aprobar-fotogramas`);
+        return 'espera';
+      }
       fs.writeFileSync(r.estado, json({ ...leerJson(r.estado), fotogramas: huella }));
     }
-    if (!cerrar()) return;
-    encendido = false; // el cierre completo ya apaga Colab
-    if (!fs.existsSync(path.join(r.base, 'publicacion.md')) && !correr('paquete:publicacion', p)) throw new Error('El video está listo, pero falló el texto de publicación.');
-    encendido = true;
+    const cerrado = cerrar();
+    if (cerrado === null) return await producir(id, { auto, apagar, rondas: rondas + 1 });
+    if (!cerrado) return 'corregir';
+    // Si el video cambió después, los textos se rehacen, salvo que el dueño los haya retocado.
+    const textosRedes = path.join(r.base, 'publicacion.md');
+    const contenido = () => (fs.existsSync(textosRedes) ? fs.readFileSync(textosRedes, 'utf8') : null);
+    if (contenido() !== null && contenido() === leerJson(r.estado)?.publicacion) fs.rmSync(textosRedes);
+    if (contenido() === null) {
+      if (!correr('paquete:publicacion', p)) throw new Error('El video está listo, pero falló el texto de publicación.');
+      fs.writeFileSync(r.estado, json({ ...leerJson(r.estado), publicacion: contenido() }));
+    }
     if (!correr('exportar:redes', p)) throw new Error('El video está listo, pero fallaron las copias para cada red.');
     const { respuestas = 0, arreglosTotales = 0 } = leerJson(r.estado) || {};
     console.log(`[chat] Video terminado: salida/${id}/${id}.mp4 · textos en proyectos/${id}/publicacion.md`);
     console.log(`[chat] Costó ${respuestas} respuesta(s) del chat; ${arreglosTotales} fallo(s) se arreglaron solos.`);
+    return 'terminado';
   } finally {
-    if (encendido) await apagarColab();
+    if (encendido && apagar) await apagarColab();
   }
+}
+
+/* ------------------------------------------------------------------ automático */
+
+function decirCorreccion(id, errores) {
+  const lista = sinRepetir(errores);
+  const beats = [...new Set(lista.map((e) => e.beat).filter(Boolean))].map((b) => Number(b.slice(5))).sort((a, b) => a - b);
+  console.log(`[auto] «${id}»: ${lista.length} cosa(s) que corregir.`);
+  for (const e of lista) console.log(`  - ${e.beat ? `beat ${Number(e.beat.slice(5))}` : 'general'}: ${e.mensaje}`);
+  console.log(`[auto] Escribe en proyectos/${id}/chat/respuesta.json SOLO lo que cambia (${beats.length ? `"beats" con ${beats.join(', ')} completos, y ` : ''}los campos o actores señalados) y repite: npm run auto -- --proyecto=${id}`);
+}
+
+/** Lo que el agente escribe de una vez. Con varios temas, las reglas se dicen una sola vez. */
+export function textoAuto(videos, { orden = '', datos = '', reparto = '' } = {}) {
+  const uno = videos.length === 1;
+  const tema = uno ? videos[0].tema : `son ${videos.length} videos distintos, uno por archivo:\n${videos.map((v) => `- ${v.id}: ${v.tema}`).join('\n')}`;
+  return `${textoInicial({ tema, orden, datos, reparto })}
+
+DÓNDE SE ESCRIBE
+${videos.map((v) => `- proyectos/${v.id}/chat/respuesta.json`).join('\n')}
+Solo el JSON, sin nada alrededor. ${uno ? '' : 'Que no se parezcan entre sí: otra idea visual, otro arranque y otros protagonistas en cada uno. '}Después: npm run auto -- --proyecto=${videos.map((v) => v.id).join(',')}`;
+}
+
+/** Enciende y prepara la máquina mientras se escribe el guion: así la voz empieza en cuanto esté. Si falla, la voz lo hará sola. */
+async function encenderColab() {
+  const { sesionOcupadaLocal } = await import('./en_colab.mjs');
+  if (sesionOcupadaLocal()) return; // otro video la está usando: ya está encendida
+  const dir = path.join(RAIZ, 'salida', '_agente');
+  fs.mkdirSync(dir, { recursive: true });
+  const registro = fs.openSync(path.join(dir, 'auto_colab.txt'), 'w');
+  spawn(process.execPath, [path.join('scripts', 'calentar_colab.mjs')], { cwd: RAIZ, detached: true, stdio: ['ignore', registro, registro] }).unref();
+}
+
+export function prepararAuto(temas, { proyecto = '', datos = '', raiz = RAIZ, via = 'terminal' } = {}) {
+  if (proyecto && temas.length > 1) throw new Error('Con varios temas, el nombre de cada video se pone solo: quita --proyecto.');
+  const { libres, faltan } = cupoLazo(raiz);
+  if (temas.length > libres) throw new Error(`Caben ${libres} video(s) nuevo(s) y pediste ${temas.length}: antes hay que medir los publicados (${faltan.join(', ')}). El dueño deja sus capturas de Día 7 en proyectos/<id>/rendimiento/ y se corre npm run rendimiento.`);
+  const usados = new Set();
+  const videos = temas.map((tema) => {
+    const base = proyecto || idDeTema(tema);
+    let id = base;
+    for (let n = 2; usados.has(id) || (!proyecto && fs.existsSync(path.join(raiz, 'proyectos', id))); n += 1) id = `${base}_${n}`;
+    usados.add(id);
+    return { id, tema: tema.trim() };
+  });
+  for (const v of videos) {
+    preparar({ ...v, datos, raiz, via, modo: 'auto' });
+    const { estado } = rutas(v.id, raiz);
+    fs.writeFileSync(estado, json({ ...leerJson(estado), tema: v.tema, pedido: new Date().toISOString() }));
+  }
+  let orden = '';
+  let reparto = '';
+  try { orden = calcularLazo(raiz).pid.orden; reparto = repartoLibre(raiz); } catch { /* sin mediciones todavía */ }
+  // En un archivo y no en pantalla: las salidas largas de una orden se recortan y se perderían reglas.
+  const texto = textoAuto(videos, { orden, datos, reparto });
+  for (const v of videos) fs.writeFileSync(rutas(v.id, raiz).pegar, `${texto}\n`);
+  return { videos, texto };
+}
+
+/** Lee lo que escribió el agente, si hay algo nuevo. Devuelve true si el guion está listo para producir. */
+export async function recibirAuto(id, { raiz = RAIZ, ...pruebas } = {}) {
+  const r = rutas(id, raiz);
+  if (!esAuto(id, raiz)) throw new Error(`«${id}» no es un video automático. Empieza con npm run auto -- --tema="...".`);
+  if (!fs.existsSync(r.entrada)) {
+    // Lo pendiente puede ser algo que el programa sabe arreglar: entonces no hace falta que nadie escriba.
+    const datos = fs.existsSync(r.corregir) && leerJson(r.datos);
+    const anclas = datos ? await anclasDeLaVoz(id, raiz) : null;
+    if (anclas && encuadrarSolo(r, datos, anclas)) { fs.rmSync(r.corregir); return true; }
+    if (fs.existsSync(r.corregir)) throw new Error(`Falta la corrección en proyectos/${id}/chat/respuesta.json. Lo que hay que cambiar está en proyectos/${id}/chat/2_corregir.txt.`);
+    if (!fs.existsSync(r.leer)) throw new Error(`Falta proyectos/${id}/chat/respuesta.json.`);
+    return true; // se interrumpió después de escribirlo: sigue donde iba
+  }
+  if (agotado(leerJson(r.estado))) throw new Error(`«${id}» ya se corrigió ${MAX_RESPUESTAS} veces y sigue fallando. Para aquí y explícale al dueño qué no se resuelve (proyectos/${id}/chat/2_corregir.txt).`);
+  const crudo = fs.readFileSync(r.entrada, 'utf8');
+  leerRespuesta(crudo); // mal escrito: se queda donde está para arreglarlo
+  fs.renameSync(r.entrada, r.respuesta);
+  const res = await recibir({ id, crudo, raiz, ...pruebas });
+  if (!res.ok) decirCorreccion(id, res.errores);
+  return res.ok;
+}
+
+async function auto(ids, { mantenerColab = false } = {}) {
+  // Nadie está mirando: si Colab está ocupado se espera turno, sin preguntar por la gráfica de la PC.
+  process.env.VIDEOCODE_ESPERAR_COLA = '1';
+  const inicio = Date.now();
+  const fin = {};
+  // Primero todos los textos (segundos, sin máquina): lo que haya que reescribir se sabe ya, no cuando le toque el turno.
+  for (const id of ids) {
+    try { fin[id] = (await recibirAuto(id)) ? 'listo' : 'corregir'; } catch (e) { fin[id] = 'detenido'; console.error(`[auto] «${id}»: ${e.message}`); }
+  }
+  for (const id of ids.filter((x) => fin[x] === 'listo')) {
+    console.log(`[auto] «${id}» · voz, imagen y video`);
+    try { fin[id] = await producir(id, { auto: true, apagar: false }); } catch (e) { fin[id] = 'detenido'; console.error(`[auto] «${id}»: ${e.message}`); }
+    const { estado } = rutas(id);
+    if (fin[id] === 'terminado') {
+      const e = leerJson(estado) || {};
+      fs.writeFileSync(estado, json({ ...e, terminado: e.terminado || new Date().toISOString(), respuestasAlTerminar: e.respuestas || 0 }));
+    }
+    anotarEnPizarron(id);
+  }
+  // Si queda algo por corregir, la máquina sigue encendida: la corrección llega en un minuto.
+  if (!mantenerColab && !Object.values(fin).includes('corregir')) await apagarColab();
+  console.log(`\n[auto] ${Math.round((Date.now() - inicio) / 60000)} min`);
+  for (const id of ids) {
+    const e = leerJson(rutas(id).estado) || {};
+    const total = e.terminado && e.pedido ? ` · ${Math.round((Date.parse(e.terminado) - Date.parse(e.pedido)) / 60000)} min desde que se pidió` : '';
+    console.log(fin[id] === 'terminado' ? `  ✓ ${id}: salida/${id}/${id}.mp4${total} · mira salida/${id}/hoja_contacto.png · textos en proyectos/${id}/publicacion.md` : `  ✗ ${id}: ${fin[id] === 'corregir' ? 'falta corregir lo de arriba' : 'se detuvo; el motivo está arriba'}`);
+  }
+  process.exitCode = Object.values(fin).every((x) => x === 'terminado') ? 0 : 1;
 }
 
 /* ------------------------------------------------------------------ CLI */
@@ -309,38 +494,38 @@ async function principal() {
     if (!op.tema?.trim()) throw new Error('Falta el tema: npm run chat:preparar -- --tema="qué hacer si..."');
     const id = op.proyecto || idDeTema(op.tema);
     rutas(id);
-    // El modo lo elige el dueño: si la orden la lanza un agente, se lo pregunta en su pantalla.
     const programa = quienPide();
     const deAgente = programa !== 'Una orden de tu terminal';
-    if (deAgente && elegir({ titulo: 'elegir modo', texto: `${programa} quiere preparar «${id}» para hacerlo con pocos mensajes, en Laboratorio 2D.\n\nTema: ${op.tema}`, opciones: ['Pocos mensajes', 'Otro modo'] }) !== 'Pocos mensajes') throw new Error('El dueño no eligió este modo. No insistas.');
-    const archivo = preparar({ id, tema: op.tema.trim(), datos: op.datos ? fs.readFileSync(op.datos, 'utf8') : '', via: deAgente ? 'ventana' : 'terminal' });
+    const archivo = preparar({ id, tema: op.tema.trim(), datos: op.datos ? fs.readFileSync(op.datos, 'utf8') : '', via: deAgente ? 'chat' : 'terminal' });
     anotarEnPizarron(id);
-    if (!deAgente) abrir(archivo);
-    console.log(`[chat] Listo. Copia todo el texto de proyectos/${id}/chat/1_pegar.txt en un chat nuevo de Claude, con la búsqueda web activada.\n[chat] Cuando responda: npm run chat:recibir -- --proyecto=${id}`);
+    console.log(`[chat] Listo. Copia todo el texto de proyectos/${id}/chat/1_pegar.txt en un chat nuevo de Claude, con la búsqueda web activada.\n[chat] Cuando responda: npm run chat:recibir -- --proyecto=${id} --archivo=<ruta>`);
   } else if (accion === 'recibir') {
     const r = rutas(op.proyecto);
     if (!esChat(op.proyecto)) throw new Error(`«${op.proyecto}» no es un video de pocos mensajes. Empieza con npm run chat:preparar.`);
-    let crudo = op.archivo ? fs.readFileSync(op.archivo, 'utf8') : '';
-    if (!crudo) {
-      const v = abrirVentana(['--text-info', '--editable', '--width=760', '--height=560', '--title=VIDEOCODE · pega aquí la respuesta del chat', '--ok-label=Revisar', '--cancel-label=Cancelar'], { esperaS: 1800 });
-      if (v.falta) throw new Error(`No se pudo abrir la ventana. Guarda la respuesta en un archivo y usa --archivo=<ruta>.`);
-      if (v.codigo !== 0 || !v.texto) throw new Error('No pegaste ninguna respuesta.');
-      crudo = v.texto;
-    }
+    const crudo = op.archivo ? fs.readFileSync(op.archivo, 'utf8') : '';
+    if (!crudo) throw new Error('No se abren ventanas emergentes. Guarda la respuesta en un archivo y pásalo con --archivo=<ruta>.');
     fs.writeFileSync(r.respuesta, crudo);
     const res = await recibir({ id: op.proyecto, crudo });
     anotarEnPizarron(op.proyecto);
-    if (quienPide() === 'Una orden de tu terminal') abrir(res.archivo);
     const archivo = path.relative(RAIZ, res.archivo);
-    if (res.ok) console.log(`[chat] El guion y las escenas pasaron la revisión. Lee ${archivo} y, si te gusta: npm run chat:producir -- --proyecto=${op.proyecto}`);
+    if (res.ok) console.log(`[chat] El guion y las escenas pasaron la revisión. Lee ${archivo} y, si te gusta: npm run chat:producir -- --proyecto=${op.proyecto} --aprobar-guion`);
     else {
       console.log(`[chat] ${res.errores.length} cosa(s) que corregir. Pega ${archivo} en la misma conversación y repite esta orden con la nueva respuesta.`);
       for (const e of res.errores.slice(0, 12)) console.log(`  - ${e.beat ? `${e.beat}: ` : ''}${e.mensaje}`);
       process.exitCode = 1;
     }
   } else if (accion === 'producir') {
-    try { await producir(op.proyecto); } finally { anotarEnPizarron(op.proyecto); }
-  } else throw new Error('Acciones: preparar, recibir, producir.');
+    try { await producir(op.proyecto, { aprobarGuion: resto.includes('--aprobar-guion'), aprobarFotogramas: resto.includes('--aprobar-fotogramas') }); } finally { anotarEnPizarron(op.proyecto); }
+  } else if (accion === 'auto') {
+    const temas = resto.filter((x) => x.startsWith('--tema=')).map((x) => x.slice(7).trim()).filter(Boolean);
+    if (temas.length) {
+      const { videos, texto } = prepararAuto(temas, { proyecto: op.proyecto, datos: op.datos ? fs.readFileSync(op.datos, 'utf8') : '', via: quienPide() === 'Una orden de tu terminal' ? 'terminal' : 'chat' });
+      for (const v of videos) anotarEnPizarron(v.id);
+      await encenderColab();
+      console.log(`[auto] Lee entero ${path.relative(RAIZ, rutas(videos[0].id).pegar)} (es lo único que necesitas) y escribe:\n${videos.map((v) => `  proyectos/${v.id}/chat/respuesta.json`).join('\n')}\n[auto] Después: npm run auto -- --proyecto=${videos.map((v) => v.id).join(',')}`);
+    } else if (op.proyecto) await auto([...new Set(op.proyecto.split(',').map((x) => x.trim()).filter(Boolean))], { mantenerColab: resto.includes('--mantener-colab') });
+    else throw new Error('Uso: npm run auto -- --tema="..." [--tema="..."] y después npm run auto -- --proyecto=<id>[,<id>]');
+  } else throw new Error('Acciones: preparar, recibir, producir, auto.');
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

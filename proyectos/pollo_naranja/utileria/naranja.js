@@ -1,0 +1,91 @@
+// La naranja y su trabajo: entera, media, rallador, ralladura, jarra medidora con jugo y grumos de maicena.
+import * as THREE from 'three';
+import { GLSL_RUIDO, azar, glslAbollar, mezclar, paso, ruido } from './ruido3d.js';
+import { crearPlato, lathe, mate, metal, sombras } from './cocina.js';
+import { lienzo } from './estudio.js';
+import { crearMaterialLiquido, hondura } from './salsa.js';
+import { crearVidrio } from './utensilios.js';
+
+const V = (p) => new THREE.Vector3(...p);
+const poros = (x, y, z) => (ruido(x * 2.2 + 3, y * 2.2, z * 2.2) - 0.5) * 0.045 + (ruido(x * 6, y * 6 + 2, z * 6) - 0.5) * 0.012;
+function cascara(tope) {
+  const g = new THREE.SphereGeometry(1, 260, tope > 2 ? 180 : 100, 0, Math.PI * 2, 0, tope), p = g.attributes.position;
+  for (let i = 0; i < p.count; i += 1) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), d = Math.hypot(x, z), k = 1 + poros(x, y, z); let h = y * k * 0.95; if (y > 0) h -= 0.07 * Math.exp(-((d / 0.17) ** 2)) + 0.02 * Math.exp(-((d / 0.4) ** 2)) * (1 + Math.cos(Math.atan2(z, x) * 6)); p.setXYZ(i, x * k, h, z * k); }
+  g.computeVertexNormals(); const N = g.attributes.normal, W = 261; for (let i = 0; i + 260 < p.count; i += W) { const n = new THREE.Vector3(N.getX(i) + N.getX(i + 260), N.getY(i) + N.getY(i + 260), N.getZ(i) + N.getZ(i + 260)).normalize(); N.setXYZ(i, n.x, n.y, n.z); N.setXYZ(i + 260, n.x, n.y, n.z); } return g;
+}
+function pielNaranja() {
+  const u = { uRaspa: { value: 0 }, uHacia: { value: new THREE.Vector3(0, 0, -1) } }, m = new THREE.MeshPhysicalMaterial({ color: '#f2730c', roughness: 0.42, clearcoat: 0.55, clearcoatRoughness: 0.28, envMapIntensity: 0.9 });
+  m.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, u); sh.vertexShader = `varying vec3 vObj;\n${sh.vertexShader}`.replace('#include <begin_vertex>', '#include <begin_vertex>\nvObj = position;'); sh.fragmentShader = `varying vec3 vObj; uniform float uRaspa; uniform vec3 uHacia;\n${glslAbollar('return -smoothstep(.5,.95, rz(p*30.));')}${sh.fragmentShader}`
+    .replace('#include <normal_fragment_maps>', 'normal = abollar(normal, vObj, .0035*(1.-ra));').replace('#include <clearcoat_normal_fragment_begin>', 'vec3 clearcoatNormal = normal;')
+    .replace('#include <color_fragment>', `float mn = rz(vObj*2.4)*.6 + rz(vObj*7.)*.4; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.,.36,.02), smoothstep(.35,.8,mn)*.5);
+      float ra = smoothstep(-.05,.05, dot(normalize(vObj), normalize(uHacia)) - (1.08 - uRaspa*.62) + (rz(vObj*vec3(9.,3.,9.))-.5)*.24) * step(.001, uRaspa); diffuseColor.rgb = mix(diffuseColor.rgb, mix(vec3(.96,.72,.36), vec3(.97,.88,.68), rz(vObj*vec3(26.,7.,26.))), ra*.94);`)
+    .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.clearcoat *= 1.-ra;').replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += diffuseColor.rgb*vec3(1.,.5,.2)*.06;'); };
+  m.customProgramCacheKey = () => 'naranja_v4'; return { m, u };
+}
+/** Naranja entera de radio 1. `raspar(0..1)` descubre lo blanco del lado `hacia`. */
+export function crearNaranja() {
+  const g = new THREE.Group(), { m, u } = pielNaranja(); g.add(new THREE.Mesh(cascara(Math.PI), m)); const s = new THREE.Shape(); for (let i = 0; i <= 60; i += 1) { const a = (i / 60) * 6.28318, r = 0.085 * (1 + 0.28 * Math.cos(a * 5)); s[i ? 'lineTo' : 'moveTo'](Math.cos(a) * r, Math.sin(a) * r); }
+  const boton = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: 0.03, bevelEnabled: true, bevelSize: 0.015, bevelThickness: 0.015, bevelSegments: 3 }).rotateX(-Math.PI / 2), mate('#7d8a3a', 0.75)); boton.position.y = 0.845; g.add(boton); sombras(g);
+  return { g, hacia: u.uHacia.value, raspar(k) { u.uRaspa.value = k; } };
+}
+let texCorte = null;
+const caraNaranja = () => (texCorte ||= lienzo(1024, 1024, (x) => {
+  const C = 512; x.fillStyle = '#ef7a10'; x.fillRect(0, 0, 1024, 1024); x.fillStyle = '#fbe6b8'; x.beginPath(); x.arc(C, C, 484, 0, 7); x.fill(); const n = 10;
+  for (let i = 0; i < n; i += 1) {
+    const a0 = (i / n) * 6.28318 + 0.035, a1 = ((i + 1) / n) * 6.28318 - 0.035, am = (a0 + a1) / 2; x.save(); x.beginPath(); x.moveTo(C + Math.cos(am) * 52, C + Math.sin(am) * 52); x.lineTo(C + Math.cos(a0) * 410, C + Math.sin(a0) * 410); x.quadraticCurveTo(C + Math.cos(a0 + 0.02) * 446, C + Math.sin(a0 + 0.02) * 446, C + Math.cos(a0 + 0.09) * 448, C + Math.sin(a0 + 0.09) * 448); x.arc(C, C, 448, a0 + 0.09, a1 - 0.09); x.quadraticCurveTo(C + Math.cos(a1 - 0.02) * 446, C + Math.sin(a1 - 0.02) * 446, C + Math.cos(a1) * 410, C + Math.sin(a1) * 410); x.closePath(); x.clip();
+    const gr = x.createRadialGradient(C, C, 40, C, C, 450); gr.addColorStop(0, '#ffc04a'); gr.addColorStop(0.6, '#fb9a1c'); gr.addColorStop(1, '#f28309'); x.fillStyle = gr; x.fillRect(0, 0, 1024, 1024);
+    for (let k = 0; k < 74; k += 1) { const a = mezclar(a0, a1, azar(i * 91 + k)), r = 70 + Math.sqrt(azar(i * 37 + k + 500)) * 370, l = 34 + azar(k + i * 5) * 62; x.save(); x.translate(C + Math.cos(a) * r, C + Math.sin(a) * r); x.rotate(a); const c = azar(k * 3 + i); x.fillStyle = c > 0.55 ? 'rgba(255,208,110,.42)' : 'rgba(214,92,0,.26)'; x.beginPath(); x.ellipse(0, 0, l, 6 + c * 9, 0, 0, 7); x.fill(); x.restore(); } x.restore();
+  }
+}));
+/** Media naranja: cáscara hacia +Y, cara cortada en y = 0 mirando a −Y. */
+export function crearMediaNaranja() {
+  const g = new THREE.Group(), t = caraNaranja(), cara = new THREE.Mesh(new THREE.CircleGeometry(0.992, 90).rotateX(Math.PI / 2), new THREE.MeshPhysicalMaterial({ map: t, bumpMap: t, bumpScale: 2.2, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.12, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: 0.1 })); g.add(new THREE.Mesh(cascara(Math.PI / 2), pielNaranja().m), cara); return sombras(g);
+}
+/** Rallador de caja: apoyado en y = 0, cara fina hacia +Z. `frente(y)` da la z de esa cara a la altura y. */
+export function crearRallador() {
+  const g = new THREE.Group(), a = metal('#d5dade', 0.26), negro = mate('#1b1512', 0.45), H = 3.3, F = 0.72, caja = (r0, r1, h, m) => { const q = new THREE.Mesh(new THREE.CylinderGeometry(r1, r0, h, 4, 1, false).rotateY(Math.PI / 4).toNonIndexed(), m); q.geometry.computeVertexNormals(); q.scale.z = F; return q; };
+  const cuerpo = caja(1.28, 0.98, H, a), base = caja(1.36, 1.34, 0.2, negro), tapa = caja(1.03, 0.98, 0.16, negro); cuerpo.position.y = H / 2; base.position.y = 0.1; tapa.position.y = H + 0.02; g.add(cuerpo, base, tapa, new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[-0.58, H, 0], [-0.56, H + 0.42, 0], [-0.36, H + 0.66, 0], [0.36, H + 0.66, 0], [0.56, H + 0.42, 0], [0.58, H, 0]].map(V)), 60, 0.12, 14), negro));
+  const lado = (y) => mezclar(1.28, 0.98, y / H) * Math.SQRT1_2, o = new THREE.Object3D(), NX = 9, NY = 15, n = NX * NY, diente = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 14, 10), a, n), hoyo = new THREE.InstancedMesh(new THREE.CircleGeometry(1, 16), new THREE.MeshBasicMaterial({ color: '#0d0906' }), n), inc = Math.atan(((1.28 - 0.98) * Math.SQRT1_2 * F) / H);
+  for (let j = 0, k = 0; j < NY; j += 1) for (let i = 0; i < NX; i += 1, k += 1) { const y = 0.42 + (j / (NY - 1)) * (H - 0.75), x = ((i + (j % 2 ? 0.75 : 0.25)) / NX - 0.5) * 2 * lado(y) * 0.86, z = lado(y) * F; o.rotation.set(-inc, 0, 0); o.position.set(x, y + 0.03, z); o.scale.set(0.055, 0.038, 0.05); o.updateMatrix(); diente.setMatrixAt(k, o.matrix); o.position.set(x, y - 0.018, z + 0.006); o.scale.set(0.05, 0.036, 1); o.updateMatrix(); hoyo.setMatrixAt(k, o.matrix); }
+  g.add(diente, hoyo); const ran = new THREE.InstancedMesh(new THREE.BoxGeometry(0.02, 0.1, 0.78), new THREE.MeshBasicMaterial({ color: '#0d0906' }), 12), fil = new THREE.InstancedMesh(new THREE.BoxGeometry(0.07, 0.05, 0.8), a, 12);
+  for (let s = 0, k = 0; s < 2; s += 1) for (let j = 0; j < 6; j += 1, k += 1) { const y = 0.55 + j * 0.44, q = s ? 1 : -1; o.rotation.set(0, 0, q * Math.atan(((1.28 - 0.98) * Math.SQRT1_2) / H)); o.scale.setScalar(1); o.position.set(q * (lado(y) + 0.002), y, 0); o.updateMatrix(); ran.setMatrixAt(k, o.matrix); o.position.set(q * (lado(y) + 0.03), y + 0.075, 0); o.updateMatrix(); fil.setMatrixAt(k, o.matrix); } g.add(ran, fil); sombras(g); return { g, frente: (y) => lado(y) * F };
+}
+/** Platito con ralladura. `poner(t, a, b, desde)`: los hilos salen entre los segundos a y b desde `desde` (en el espacio del platito) y se amontonan. Sin argumentos queda lleno. */
+/** Opciones: `plato: false` = solo los hilos; `radio` y `plano` los reparten sobre una superficie ancha. `vaciar(0..1)` quita hilos del platito. */
+export function crearRalladura(n = 330, { plato = true, radio = 0.68, plano = false } = {}) {
+  const g = new THREE.Group(), pl = crearPlato('#f3eee2', 1.3); pl.scale.y = 0.72; if (plato) g.add(pl); const o = new THREE.Object3D(), tonos = ['#ff7200', '#ff8a0c', '#f26000', '#ffa21e'].map((h) => new THREE.Color(h)), por = Math.ceil(n / 3), tandas = [0, 1, 2].map((v) => {
+    const c = new THREE.CatmullRomCurve3(Array.from({ length: 7 }, (_, i) => { const u = i / 6 - 0.5, a = u * (2.2 + v * 1.5); return new THREE.Vector3(Math.sin(a) * 0.1 + u * 0.1, Math.cos(a) * 0.05 * (1 + v * 0.4), u * (v - 1) * 0.1); })), m = new THREE.InstancedMesh(new THREE.TubeGeometry(c, 22, 0.013, 6).scale(1, 0.8, 1.9), new THREE.MeshPhysicalMaterial({ roughness: 0.5, clearcoat: 0.35, emissive: '#ff6a00', emissiveIntensity: 0.07 }), por); m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; for (let i = 0; i < por; i += 1) m.setColorAt(i, tonos[(i * 7 + v) % 4]); g.add(m); return m; });
+  const p = { g, vaciar(k) { tandas.forEach((m) => { m.count = Math.round(por * (1 - k)); }); }, poner(t = 99, a = 0, b = 1, desde = [0, 2, 0]) { tandas.forEach((m, v) => { for (let i = 0; i < por; i += 1) { const s = i * 3.3 + v * 57, k = i / por, an = azar(s) * 6.283, r = Math.sqrt(azar(s + 1)) * radio, y = plano ? azar(s + 2) * 0.05 : 0.1 + (1 - r / 0.78) * 0.42 * (0.25 + 0.75 * k) + azar(s + 2) * 0.05, sale = mezclar(a, b, k) + azar(s + 9) * 0.05, dur = 0.42, u = (t - sale) / dur, w = Math.min(1, Math.max(0, u)), e = 0.75 + azar(s + 3) * 0.6;
+    o.position.set(mezclar(desde[0] + (azar(s + 4) - 0.5) * 0.7, Math.cos(an) * r, w), mezclar(desde[1], y, w * w), mezclar(desde[2], Math.sin(an) * r, w)); o.rotation.set((azar(s + 5) - 0.5) * 1.1 + (1 - w) * 5, azar(s + 6) * 6.28 + (1 - w) * 3, (azar(s + 7) - 0.5) * 1.1); o.scale.setScalar(u <= 0 ? 0.0001 : e); o.updateMatrix(); m.setMatrixAt(i, o.matrix); } m.instanceMatrix.needsUpdate = true; }); return p; } };
+  return p.poner();
+}
+
+// ---------- jarra y jugo ----------
+/** Tonos del jugo: [claro, hondo, opacidad fina, opacidad honda]. */
+export const JUGOS = { natural: ['#ffb93a', '#f58d10', 0.82, 0.95], turbio: ['#ffd98c', '#f5b555', 0.95, 1], espeso: ['#f7a13a', '#cf6f14', 0.95, 1], oscuro: ['#b5601c', '#6a2c08', 0.96, 1], claro: ['#ffab3a', '#c95f0c', 0.3, 0.62] };
+const RJ = 1.12, HJ = 2.35;
+/** Altura del líquido para las marcas ½, 1 y 1½. */
+export const NIVEL = { media: 0.68, una: 1.26, una_y_media: 1.82 };
+/** Jarra medidora de vidrio con marcas y jugo. `lado` del asa. `nivel(y)`, `tenir(a, b, k)`, `veta(color, k)`, `mover(t)`, `helar(0..1)`. */
+export function crearJarra(lado = 1) {
+  const g = new THREE.Group(), vid = crearVidrio(), geo = lathe([[0, 0.12], [RJ - 0.12, 0.12], [RJ - 0.02, 0.24], [RJ, 0.5], [RJ, HJ - 0.1], [RJ + 0.05, HJ], [RJ + 0.1, HJ - 0.04], [RJ + 0.09, 0.4], [RJ + 0.02, 0.06], [RJ - 0.14, 0], [0, 0]], 130, 90), p = geo.attributes.position;
+  for (let i = 0; i < p.count; i += 1) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), a = Math.atan2(z, -lado * x), k = Math.exp(-((a / 0.26) ** 2)) * paso(HJ - 0.6, HJ, y); p.setX(i, x - lado * k * 0.34); p.setY(i, y + k * 0.05); } geo.computeVertexNormals(); const vaso = new THREE.Mesh(geo, vid); vaso.renderOrder = 5;
+  const asa = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[RJ + 0.03, HJ - 0.3, 0], [RJ + 0.42, HJ - 0.26, 0], [RJ + 0.72, HJ - 0.55, 0], [RJ + 0.7, 1.05, 0], [RJ + 0.42, 0.62, 0], [RJ + 0.03, 0.6, 0]].map(([x, y, z]) => V([x * lado, y, z]))), 70, 0.1, 16).scale(1, 1, 1.5), vid); asa.renderOrder = 5;
+  const marcas = new THREE.Mesh(new THREE.CylinderGeometry(RJ + 0.108, RJ + 0.108, HJ, 40, 1, true, -0.62, 1.24).translate(0, HJ / 2, 0), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false, map: lienzo(1024, 1536, (x, W, H) => { x.strokeStyle = '#d8301c'; x.fillStyle = '#d8301c'; x.lineCap = 'round'; x.textBaseline = 'middle'; [[0.68, '½', 1], [1.26, '1 TAZA', 1], [1.82, '1½', 1], [0.39, '', 0], [0.97, '', 0], [1.54, '', 0]].forEach(([y, s, g2]) => { const q = H * (1 - y / HJ); x.lineWidth = g2 ? 16 : 10; x.beginPath(); x.moveTo(130, q); x.lineTo(g2 ? 400 : 270, q); x.stroke(); if (s) { x.font = "800 128px 'Bricolage Grotesque', sans-serif"; x.fillText(s, 440, q); } }); }) })); marcas.renderOrder = 7;
+  const mat = crearMaterialLiquido({ claro: JUGOS.natural[0], hondo: JUGOS.natural[1], aFino: 0.82, aHondo: 0.95, luz: 0.1, onda: 0.01 }), u = mat.userData.u, r = RJ - 0.03, cuerpo = new THREE.Mesh(hondura(new THREE.CylinderGeometry(r, r, 1, 90, 1, true).translate(0, 0.5, 0), 0.6), mat), disco = new THREE.Mesh(hondura(new THREE.CircleGeometry(r, 90).rotateX(-Math.PI / 2), 0.75), mat), men = new THREE.Mesh(new THREE.TorusGeometry(r, 0.028, 10, 90).rotateX(Math.PI / 2), mat); hondura(men.geometry, 0.4); cuerpo.position.y = 0.14; cuerpo.renderOrder = 2; disco.renderOrder = 3; men.renderOrder = 3; disco.receiveShadow = true; cuerpo.castShadow = true;
+  const uk = { uK: { value: 0 }, uTope: { value: 1 } }, hielo = new THREE.MeshStandardMaterial({ color: '#f4f8fa', roughness: 0.9, transparent: true, depthWrite: false }); hielo.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, uk); sh.vertexShader = `varying vec3 vObj;\n${sh.vertexShader}`.replace('#include <begin_vertex>', '#include <begin_vertex>\nvObj = position;'); sh.fragmentShader = `varying vec3 vObj; uniform float uK, uTope;\n${GLSL_RUIDO}${sh.fragmentShader}`.replace('#include <opaque_fragment>', 'float nn = rz(vObj*2.6)*.35+rz(vObj*18.)*.3+rz(vObj*60.)*.35; diffuseColor.a = uK*smoothstep(.2,.8,nn)*.5*(1.-smoothstep(uTope-.1,uTope+.22,vObj.y+(nn-.5)*.5));\n#include <opaque_fragment>'); };
+  const escarcha = new THREE.Mesh(new THREE.CylinderGeometry(RJ + 0.1, RJ + 0.1, HJ - 0.25, 90, 1, true).translate(0, HJ / 2, 0), hielo); escarcha.renderOrder = 6; const NP = 150, perlas = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 14, 10), crearVidrio('#ffffff'), NP), o = new THREE.Object3D(); perlas.renderOrder = 8; perlas.frustumCulled = false;
+  g.add(cuerpo, disco, men, vaso, asa, marcas, escarcha, perlas); vaso.castShadow = false; const c = new THREE.Color(); let Y = 0;
+  const j = { g, disco, u, nivel(y) { Y = y; const v = y > 0.17; cuerpo.visible = disco.visible = men.visible = v; cuerpo.scale.y = Math.max(0.01, y - 0.14); disco.position.y = y; men.position.y = y; uk.uTope.value = y; }, mover(t) { u.uT.value = t; },
+    tenir(a, b = a, k = 0) { u.uClaro.value.set(a[0]).lerp(c.set(b[0]), k); u.uHondo.value.set(a[1]).lerp(c.set(b[1]), k); u.uFino.value = mezclar(a[2], b[2], k); u.uDenso.value = mezclar(a[3], b[3], k); }, veta(h, k) { u.uMez.value.set(h); u.uVeta.value = k; },
+    helar(k) { uk.uK.value = k; escarcha.visible = perlas.visible = k > 0.01; for (let i = 0; i < NP; i += 1) { const a = azar(i) * 6.283, y = 0.2 + azar(i + 40) * Math.max(0.2, Y - 0.15), e = k * (0.012 + azar(i + 80) ** 3 * 0.034); o.position.set(Math.cos(a) * (RJ + 0.1), y, Math.sin(a) * (RJ + 0.1)); o.scale.set(e, e * 1.35, e); o.updateMatrix(); perlas.setMatrixAt(i, o.matrix); } perlas.instanceMatrix.needsUpdate = true; } };
+  /** Inclina el jugo dentro de la jarra ya girada `ang` (rotation.z) para que su cara quede horizontal; `y` es el nivel en el eje. No mezclar con `nivel`. */
+  let malla = false; j.verter = (ang, y) => { const T = Math.tan(Math.min(1.45, ang)), alto = (x) => Math.min(HJ - 0.04, Math.max(0.15, y - x * T)); if (!malla) { malla = true; disco.geometry = hondura(new THREE.RingGeometry(0.001, r, 90, 26).rotateX(-Math.PI / 2), 0.75); cuerpo.geometry = cuerpo.geometry.clone(); men.visible = false; cuerpo.scale.y = 1; disco.position.y = 0; }
+    const d = disco.geometry.attributes.position; for (let i = 0; i < d.count; i += 1) d.setY(i, alto(d.getX(i))); d.needsUpdate = true; disco.geometry.computeVertexNormals(); const b = cuerpo.geometry.attributes.position; for (let i = 0; i < b.count / 2; i += 1) b.setY(i, alto(b.getX(i)) - 0.14); b.needsUpdate = true; };
+  j.nivel(NIVEL.una); j.helar(0); return j;
+}
+/** Bolas pegajosas de maicena: suben por el jugo y quedan a flote. Va dentro de `jarra.g`. `poner(t, k, nivel)`. */
+export function crearGrumosJugo(n = 34) {
+  const g = new THREE.Group(), o = new THREE.Object3D(), mat = new THREE.MeshPhysicalMaterial({ color: '#f2cd86', roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.12 }), por = Math.ceil(n / 2), tandas = [0, 1].map((v) => { const s = new THREE.SphereGeometry(1, 50, 34), p = s.attributes.position; for (let i = 0; i < p.count; i += 1) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = 0.62 + ruido(x * 1.5 + v * 7, y * 1.5, z * 1.5 + 4) * 0.62 + (ruido(x * 3.4, y * 3.4, z * 3.4 + v) - 0.5) * 0.22; p.setXYZ(i, x * k, y * k, z * k); } s.computeVertexNormals(); const m = new THREE.InstancedMesh(s, mat, por); m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; g.add(m); return m; });
+  return { g, poner(t, k, nivel) { g.visible = k > 0.001; tandas.forEach((m, v) => { for (let i = 0; i < por; i += 1) { const s = i * 2.7 + v * 43, pared = i % 3 === 0, a = pared ? (azar(s) - 0.5) * 2.6 + Math.PI / 2 : azar(s) * 6.283, u = paso(azar(s + 1) * 0.6, azar(s + 1) * 0.6 + 0.4, k), e = 0.08 + azar(s + 2) ** 1.5 * 0.17, r = pared ? RJ - 0.05 - e * 0.5 : Math.sqrt(azar(s + 3)) * (RJ - 0.3), fin = pared ? mezclar(0.45, nivel - 0.12, azar(s + 4)) : nivel - e * 0.2; o.position.set(Math.cos(a) * r, mezclar(0.3, fin, u) + Math.sin(t * 2.4 + s) * 0.018, Math.sin(a) * r); o.rotation.set(s + t * 0.4 * (1 - u), s * 2, 0); o.scale.setScalar(Math.max(0.0001, e * paso(0, 0.45, u))); o.updateMatrix(); m.setMatrixAt(i, o.matrix); } m.instanceMatrix.needsUpdate = true; }); } };
+}

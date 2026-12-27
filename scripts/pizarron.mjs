@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 import { RAIZ_REPO as RAIZ, leerJsonOpcional, resolverRutasProyecto } from './nucleo_proyectos.mjs';
 import { motivoPrediccion } from './lazo.mjs';
 import { aplicaReparto, leerRegistro, motivosEstilo, motivosReparto } from './guardian_reparto.mjs';
-import { esChat, esRapido } from './modo_rapido.mjs';
+import { esAuto, esChat, esRapido } from './modo_rapido.mjs';
 import { PASOS, REVISIONES, esManual, esperaRevision, faltaPreguntar, faltaPreguntarRevision, huellaTexto, ordenRevisar, pasoDe, revisaDueno, textoPregunta, textoRevision } from './pasos.mjs';
 
 const MAX_DECISIONES = 3;
@@ -376,7 +376,20 @@ export function construirPizarron(id, { raiz = RAIZ } = {}) {
     };
   }
 
-  if (deChat && !(okCierre && okPublicacion)) {
+  if (esAuto(r.id, raiz) && !(okCierre && okPublicacion)) {
+    const chat = (f) => existe(path.join(pDir, 'chat', f));
+    const porCorregir = chat('2_corregir.txt');
+    const escrito = chat('respuesta.json') || (chat('3_leer_antes_de_aprobar.txt') && !porCorregir);
+    const orden = `\`npm run auto -- --proyecto=${r.id}\``;
+    const instrucciones = `proyectos/${r.id}/chat/${porCorregir ? '2_corregir.txt' : '1_pegar.txt'}`;
+    paso = {
+      estacion: 'automático (un solo agente)',
+      modelo: 'Opus / Pro',
+      skill: 'vc-auto',
+      accion: escrito ? `Correr ${orden}: sigue donde iba, hasta el video terminado` : `Escribir en \`proyectos/${r.id}/chat/respuesta.json\` lo que pide \`${instrucciones}\` y correr ${orden}`,
+      leer: escrito ? [pizarronRel] : [pizarronRel, instrucciones],
+    };
+  } else if (deChat && !(okCierre && okPublicacion)) {
     const pendiente = existe(path.join(pDir, 'chat', '2_corregir.txt')) ? `pegar \`proyectos/${r.id}/chat/2_corregir.txt\` en la misma conversación y usar \`npm run chat:recibir -- --proyecto=${r.id}\`` : existe(path.join(pDir, 'chat', '3_leer_antes_de_aprobar.txt')) ? `leer \`proyectos/${r.id}/chat/3_leer_antes_de_aprobar.txt\` y usar \`npm run chat:producir -- --proyecto=${r.id}\`` : `pegar \`proyectos/${r.id}/chat/1_pegar.txt\` en un chat y usar \`npm run chat:recibir -- --proyecto=${r.id}\``;
     paso = { estacion: 'dueño (pocos mensajes)', modelo: 'ninguno: no se lanzan agentes', skill: 'vc-chat', accion: `El dueño debe ${pendiente}`, leer: [pizarronRel] };
   } else if (rapido && !okCierre) {
@@ -394,13 +407,13 @@ export function construirPizarron(id, { raiz = RAIZ } = {}) {
     if (porRevisar && !(porRevisar === 'publicacion' && !okCierre)) {
       paso = { estacion: 'dueño (revisión)', modelo: 'ninguno: no se lanzan agentes', skill: 'ninguna', accion: `El dueño revisa «${porRevisar}» (${REVISIONES[porRevisar].manual}): \`${ordenRevisar(r.id, porRevisar)}\``, leer: [pizarronRel] };
     } else if (faltaPreguntar(r.id, pasoActual, raiz) || faltaPreguntarRevision(r.id, pasoActual, raiz)) {
-      paso = { estacion: paso.estacion, modelo: 'ninguno: es una pregunta al dueño', skill: 'ninguna', accion: `Preguntar al dueño con \`AskUserQuestion\`, en una sola ventana, quién lo hace y quién lo revisa: ${[faltaPreguntar(r.id, pasoActual, raiz) && `«${textoPregunta(r.id, pasoActual)}» (Manual: ${PASOS[pasoActual].manual})`, `«${textoRevision(r.id, pasoActual)}» (Manual: ${REVISIONES[pasoActual].manual})`].filter(Boolean).join(' y ')}. Opciones exactas \`Manual\` y \`Automático\``, leer: [pizarronRel] };
+      paso = { estacion: paso.estacion, modelo: 'ninguno: es una decisión del dueño en el chat', skill: 'ninguna', accion: `Si el dueño aún no lo indicó en el chat, pregúntale quién lo hace y quién lo revisa (${[faltaPreguntar(r.id, pasoActual, raiz) && `«${textoPregunta(r.id, pasoActual)}» (Manual: ${PASOS[pasoActual].manual})`, `«${textoRevision(r.id, pasoActual)}» (Manual: ${REVISIONES[pasoActual].manual})`].filter(Boolean).join(' y ')}) y regístralo con \`npm run paso:elegir -- --proyecto=${r.id} --paso=${pasoActual} --quien=<auto|manual> --revisa=<auto|manual>\`. Si ya lo dijo en el chat, regístralo directo sin volver a preguntar`, leer: [pizarronRel] };
     } else if (manual(pasoActual)) {
       paso = { estacion: paso.estacion, modelo: 'ninguno: no se lanzan agentes', skill: 'ninguna', accion: pasoActual === 'publicacion' && okPublicacion ? `Hacer las copias para cada red: \`npm run exportar:redes -- --proyecto=${r.id}\`` : `Lo hace el dueño: \`npm run manual -- --proyecto=${r.id} --paso=${pasoActual}\``, leer: [pizarronRel] };
     }
   }
 
-  if (/^coordinador \(cierre\)/.test(paso.estacion) && revisa('imagenes')) paso.accion = `Lanzar \`npm run cerrar -- --proyecto=${r.id}\` en segundo plano: sin controles de calidad, el dueño aprueba los fotogramas y el video en su pantalla`;
+  if (/^coordinador \(cierre\)/.test(paso.estacion) && revisa('imagenes')) paso.accion = `Lanzar \`npm run cerrar -- --proyecto=${r.id}\` en segundo plano: sin controles de calidad, el dueño aprueba los fotogramas y el video en el chat`;
 
   const estadoGlobal = okCierre && okPublicacion
     ? 'TERMINADO'
@@ -434,7 +447,7 @@ export function construirPizarron(id, { raiz = RAIZ } = {}) {
     '> **Estado vivo automático (0 tokens).** Punto único de entrada para retomar el proyecto con cualquier modelo. No edites este archivo a mano (`npm run pizarron -- --proyecto=' + r.id + '`).',
     '',
     `- **Título:** ${titulo}`,
-    ...(reparto?.modo ? [`- **Modo:** ${deChat ? 'pocos mensajes (sin agentes)' : rapido ? 'rápido (solo piezas que ya existen)' : 'pesado'}`] : []),
+    ...(reparto?.modo ? [`- **Modo:** ${esAuto(r.id, raiz) ? 'automático (el dueño solo ve el video terminado)' : deChat ? 'pocos mensajes (sin agentes)' : rapido ? 'rápido (solo piezas que ya existen)' : 'pesado'}`] : []),
     ...(reparto?.pasos ? [`- **Quién hace y quién revisa:** ${Object.keys(PASOS).filter((p) => reparto.pasos[p]).map((p) => `${p}: lo hace ${manual(p) ? 'el dueño' : 'un agente'}, lo revisa ${revisa(p) ? 'el dueño' : 'un control automático'}`).join(' · ')}`] : []),
     `- **Estado:** **${estadoGlobal}** · ${totalBeats} beats${duracionSeg ? ` (${duracionSeg.toFixed(1)} s)` : ''} · **Estilo:** ${visual.nombre} · **Skill visual:** \`${visual.skill}\`${lineaGasto}`,
     '',

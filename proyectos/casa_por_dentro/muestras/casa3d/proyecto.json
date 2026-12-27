@@ -1,0 +1,21 @@
+{
+  "id": "casa_por_dentro/muestras/casa3d",
+  "titulo": "Muestra: Estudio 3D con rótulos",
+  "fps": 30,
+  "ancho": 720,
+  "alto": 1280,
+  "beats": [
+    {
+      "id": "beat_01",
+      "duracion": 6.68
+    },
+    {
+      "id": "beat_02",
+      "duracion": 5.97
+    },
+    {
+      "id": "beat_04",
+      "duracion": 7.33
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "recomendada": "tinta",
+  "pedido_por_dueno": "un video al estilo de stupy doo, contando como se hace la pasta de dientes. Estudio 3D",
+  "propuestas": [
+    { "id": "tinta", "nombre": "3D con tinta, de día", "estilo": "estudio_3d", "combinacion": "acabado_prestado",
+      "por_que": "Colores planos y contorno negro a pleno sol, como los 3D de la referencia. Ves al cavernícola de cuerpo entero y su cabeza se vuelve transparente para enseñar el diente que duele",
+      "costo": "alto: cada escena se programa, pero cada época cambia con poca ropa y un fondo",
+      "riesgo": "la cara es más simple: el dolor depende de la pose y del gesto exagerado" },
+    { "id": "hoguera", "nombre": "3D de cine, junto al fuego", "estilo": "estudio_3d",
+      "por_que": "Figura esculpida, piel y pelaje con volumen y luz de hoguera en una cueva. La cámara va a la cara y entra en la boca",
+      "costo": "más alto: cada época pide ropa, luces y materiales nuevos",
+      "riesgo": "de cerca se notan más los fallos de piel, manos y dientes" }
+  ]
+}

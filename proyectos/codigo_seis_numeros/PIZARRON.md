@@ -23,8 +23,8 @@
 - Ningún fallo registrado en las compuertas corridas hasta ahora.
 
 ## Siguiente paso (contexto mínimo obligatorio)
-- **Estación:** `publicacion` · **Modelo recomendado:** `ninguno: es una pregunta al dueño`
+- **Estación:** `publicacion` · **Modelo recomendado:** `ninguno: es una decisión del dueño en el chat`
 - **Skill única a cargar:** `ninguna`
-- **Acción exacta:** Preguntar al dueño con `AskUserQuestion`, en una sola ventana, quién lo hace y quién lo revisa: «Paso · codigo_seis_numeros · publicacion: ¿quién escribe los textos de publicación?» (Manual: los escribes tú) y «Revisión · codigo_seis_numeros · publicacion: ¿quién revisa los textos de publicación?» (Manual: los lees, los corriges y los apruebas). Opciones exactas `Manual` y `Automático`
+- **Acción exacta:** Si el dueño aún no lo indicó en el chat, pregúntale quién lo hace y quién lo revisa («Paso · codigo_seis_numeros · publicacion: ¿quién escribe los textos de publicación?» (Manual: los escribes tú) y «Revisión · codigo_seis_numeros · publicacion: ¿quién revisa los textos de publicación?» (Manual: los lees, los corriges y los apruebas)) y regístralo con `npm run paso:elegir -- --proyecto=codigo_seis_numeros --paso=publicacion --quien=<auto|manual> --revisa=<auto|manual>`. Si ya lo dijo en el chat, regístralo directo sin volver a preguntar
 - **Lee SOLO:** `proyectos/codigo_seis_numeros/PIZARRON.md`
 - **PROHIBIDO leer (ahorro de contexto):** `AVANCE.md` completo, `qa_resultados.json` completo, `utileria/anclasPalabras.js`, `libreria/*.js` enteros, respaldos (`.snapshots/`, `piezas_previas/`), beats ya aprobados que no vayas a tocar ni skills de otras estaciones.

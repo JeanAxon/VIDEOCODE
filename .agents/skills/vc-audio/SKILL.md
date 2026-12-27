@@ -47,7 +47,7 @@ npm run mezcla:pro -- --proyecto=<id> --publicar
 - **Repetidos:** solo alternan con sonidos que significan lo mismo (`EQUIVALENTES` en `scripts/efectos_sonido.mjs`); `"sinRotar": true` lo evita.
 - **Copia de escucha:** `npm run mezcla:pro -- --proyecto=<id> --salida=<ruta.wav>` no toca la mezcla del proyecto.
 - **Pausas:** el QA mide `pausaPreSeg + pausaPostSeg` por beat (tope y media en `reglas/limites_duros.json`).
-- **Música:** usa únicamente pista oficial permitida; prohibido crear scripts generadores de música local.
+- **Música:** los videos nuevos usan la firma sonora del canal (motivo «Salto»): `salto_intriga` (dinero y fraudes), `salto_calida` (familia e historia) o `salto_juguetona` (curiosidades y recetas), en `musica.pista`. `mezcla:pro` la compone a la medida del guion. Los videos hechos conservan su pista. No cambies las notas del motivo ni crees scripts generadores de música en un proyecto.
 - **Nunca leas `utileria/anclasPalabras.js` completo** (55–60 KB generados): consúltalo filtrado por beat si hace falta.
 
 ## Diseño de sonido (videos nuevos, obligatorio antes de `cerrar`)
@@ -67,6 +67,8 @@ Con las escenas decididas, escribe `proyectos/<id>/sonidos.json` pensando en tre
 }
 ```
 
+- **Momentos de la música (`"musica"` en `sonidos.json`):** la firma sigue la historia. `duda` cuando aparece el problema (el motivo queda sin su última nota) y `respuesta` cuando llega el remedio o la revelación (la música calla un instante y el motivo se completa). El beat 1 es siempre el gancho. Sin esta lista se deduce del texto; escríbela para clavar el giro en su palabra: `"musica": [{ "momento": "duda", "beat": "beat_02" }, { "momento": "respuesta", "beat": "beat_02", "palabra": "Camina" }]`. De 3 a 8 cambios por minuto; `palabra#2` es la segunda vez que se dice.
+- Para oír otra versión sin tocar el guion: `npm run mezcla:pro -- --proyecto=<id> --musica=salto_calida --salida=<ruta.wav>`.
 - Mira primero lo que hay: `grep -i "billete\|moneda" libreria/audio/sfx/catalogo_sfx.json`. En `necesidades` va **solo lo que falta**; si no falta nada, `[]`.
 - `npm run efectos:cubrir -- --proyecto=<id>` busca (Freesound si hay `FREESOUND_API_KEY` en `.env.local`, Openverse con 10 búsquedas al día, Wikimedia Commons y YouTube con licencia Creative Commons), descarga, recorta y añade al banco. `buscar` va en inglés y con 1 o 2 palabras. `"ambiente": true` para fondos de 6 s o más.
 - Para elegir a mano: `npm run efectos:buscar -- --texto="..."` y `npm run efectos:traer -- --id=... --nombre=... --categoria=... --descripcion="..." --desde=3 --hasta=5`.

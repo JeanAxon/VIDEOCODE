@@ -20,8 +20,8 @@
 - Ningún fallo registrado en las compuertas corridas hasta ahora.
 
 ## Siguiente paso (contexto mínimo obligatorio)
-- **Estación:** `audio` · **Modelo recomendado:** `Sonnet / Flash (mecánico)`
-- **Skill única a cargar:** `vc-audio`
-- **Acción exacta:** Sintetizar voz en Colab, generar anclas y aprobar `qa_guion_audio.json`
-- **Lee SOLO:** `proyectos/dinero_banco_fallecido/PIZARRON.md`, `proyectos/dinero_banco_fallecido/guion.json`
+- **Estación:** `audio` · **Modelo recomendado:** `ninguno: es una decisión del dueño en el chat`
+- **Skill única a cargar:** `ninguna`
+- **Acción exacta:** Si el dueño aún no lo indicó en el chat, pregúntale quién lo hace y quién lo revisa («Paso · dinero_banco_fallecido · voz: ¿quién pone la voz?» (Manual: pones tu grabación en una carpeta) y «Revisión · dinero_banco_fallecido · voz: ¿quién revisa la voz?» (Manual: la escuchas y la apruebas, o dices qué parte repetir)) y regístralo con `npm run paso:elegir -- --proyecto=dinero_banco_fallecido --paso=voz --quien=<auto|manual> --revisa=<auto|manual>`. Si ya lo dijo en el chat, regístralo directo sin volver a preguntar
+- **Lee SOLO:** `proyectos/dinero_banco_fallecido/PIZARRON.md`
 - **PROHIBIDO leer (ahorro de contexto):** `AVANCE.md` completo, `qa_resultados.json` completo, `utileria/anclasPalabras.js`, `libreria/*.js` enteros, respaldos (`.snapshots/`, `piezas_previas/`), beats ya aprobados que no vayas a tocar ni skills de otras estaciones.

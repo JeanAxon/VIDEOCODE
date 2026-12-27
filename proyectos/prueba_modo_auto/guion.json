@@ -1,0 +1,366 @@
+{
+  "perfil": "stupy_doo",
+  "estilo": "laboratorio2d",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "salto_intriga",
+    "archivo": "libreria/audio/musica/salto_intriga.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "GRATIS QUE COBRA",
+      "texto": "Tocaste un botón que decía gratis y ya perdiste ciento ochenta dólares. Y nadie te robó la tarjeta.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.05,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "odometro_rodar",
+          "enSeg": 2.6,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/golpe_seco_01",
+          "enSeg": 4.88,
+          "volumenDb": -9,
+          "clase": "impacto",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "TE PIDIÓ LA TARJETA",
+      "texto": "Todo empezó con una prueba de siete días. Pero para entrar te pidieron el número de tu tarjeta.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_aire_02",
+          "enSeg": 0.05,
+          "volumenDb": -12,
+          "clase": "movimiento",
+          "sinRotar": true
+        },
+        {
+          "nombre": "solari_flip",
+          "enSeg": 1.66,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_cc0/ui_confirmar_01",
+          "enSeg": 4.42,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "EL DÍA OCHO",
+      "texto": "El día ocho dejó de ser gratis y te cobraron quince dólares. No hubo ningún ruido y tú seguiste con tu vida.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "whoosh_entrada",
+          "enSeg": 0.05,
+          "volumenDb": -12,
+          "clase": "movimiento",
+          "sinRotar": true
+        },
+        {
+          "nombre": "glitch_error",
+          "enSeg": 1.14,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_cc0/impacto_madera_01",
+          "enSeg": 4.44,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "DOCE MESES",
+      "texto": "Al mes siguiente salieron otros quince dólares de tu tarjeta. Entonces pasaron doce meses y ya eran ciento ochenta.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_rapido_01",
+          "enSeg": 0.05,
+          "volumenDb": -12,
+          "clase": "movimiento",
+          "sinRotar": true
+        },
+        {
+          "nombre": "impacto_suave",
+          "enSeg": 3.06,
+          "volumenDb": -9,
+          "clase": "impacto",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_cc0/whoosh_aire_01",
+          "enSeg": 5,
+          "volumenDb": -12,
+          "clase": "movimiento",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "BORRAR NO CANCELA",
+      "texto": "Un día borraste la aplicación y creíste que todo había terminado. Pero borrar la aplicación no cancela el cobro.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.78,
+      "sfx": [
+        {
+          "nombre": "escoba_barrido",
+          "enSeg": 0.05,
+          "volumenDb": -12,
+          "clase": "movimiento",
+          "sinRotar": true
+        },
+        {
+          "nombre": "impacto_suave",
+          "enSeg": 1.74,
+          "volumenDb": -9,
+          "clase": "impacto",
+          "sinRotar": true
+        },
+        {
+          "nombre": "barrido_papel",
+          "enSeg": 5.8,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "SIGUE VIVA",
+      "texto": "La misma tienda de aplicaciones lo explica en su página de ayuda. Quitas el dibujo de la pantalla pero la suscripción sigue viva.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/ui_cerrar_01",
+          "enSeg": 0.05,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/golpe_seco_01",
+          "enSeg": 2.82,
+          "volumenDb": -9,
+          "clase": "impacto",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_cc0/impacto_madera_01",
+          "enSeg": 6.56,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "HAZ LA PRUEBA",
+      "texto": "Haz la prueba ahora mismo con tu estado de cuenta. Busca un cobro pequeño que se repite con el mismo nombre.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "pagina_voltea",
+          "enSeg": 0.05,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "pluma_firma",
+          "enSeg": 2.02,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "vidrio_notificacion",
+          "enSeg": 5.28,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "CHIQUITO PERO SUMA",
+      "texto": "Un cobro tan chiquito se te escapa entre todos los demás. Quince dólares no duelen pero ciento ochenta sí.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 0.05,
+          "volumenDb": -12,
+          "clase": "movimiento",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_cc0/papel_01",
+          "enSeg": 1.46,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_cc0/impacto_madera_01",
+          "enSeg": 4.81,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "ASÍ SE PARA",
+      "texto": "Para pararlo entra a la tienda de aplicaciones y abre tus suscripciones. Toca cancelar y espera hasta que te lo confirme.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "tachon_marcador",
+          "enSeg": 0.05,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/golpe_seco_01",
+          "enSeg": 0.78,
+          "volumenDb": -9,
+          "clase": "impacto",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "SI NO TE DEJAN",
+      "texto": "A veces el botón de cancelar no aparece. Entonces llama a la empresa de tu tarjeta. Pide que detengan esos pagos.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "succion_vacio",
+          "enSeg": 0.05,
+          "volumenDb": -12,
+          "clase": "movimiento",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/caja_registradora_01",
+          "enSeg": 4.34,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "LA PRÓXIMA VEZ",
+      "texto": "Y la próxima prueba gratis apúntala en el calendario ese mismo día. Así la cancelas antes de que empiece a cobrar.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "alerta_ping",
+          "enSeg": 0.05,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_cc0/pagina_pasar_01",
+          "enSeg": 0.94,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "MÁNDASELO",
+      "texto": "Mándaselo a tus padres si usan el teléfono para todo. Quizá siguen pagando algo que ya borraron.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "impacto_suave",
+          "enSeg": 0.1,
+          "volumenDb": -9,
+          "clase": "impacto",
+          "sinRotar": true
+        },
+        {
+          "nombre": "telefono_vibra",
+          "enSeg": 3.74,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    }
+  ]
+}

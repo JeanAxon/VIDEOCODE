@@ -2,6 +2,7 @@
 //   rápido: cualquier estilo, SOLO con personajes, escenarios y objetos que ya existen (librería u otros videos).
 //   pesado: el de siempre; se pueden crear personajes, escenarios y objetos nuevos.
 //   chat (pocos mensajes, modo_chat.mjs): un rápido sin agentes; el guion y las escenas se escriben en un chat normal.
+//   auto (npm run auto, también modo_chat.mjs): lo mismo, pero lo escribe el agente y nadie aprueba nada hasta el video terminado.
 //
 //   npm run piezas:inventario -- [--buscar=cajero] [--estilo=2d|3d] [--todos]   qué hay para reutilizar
 //   npm run piezas:reutilizar -- --proyecto=<id> --pieza=<video>/<archivo>[,...]  copia piezas con todo lo que necesitan
@@ -28,9 +29,12 @@ const leer = (f) => { try { return fs.readFileSync(f, 'utf8'); } catch { return 
 const dirProyecto = (id, raiz) => path.join(raiz, 'proyectos', id);
 
 const modoDe = (id, raiz) => leerJson(path.join(dirProyecto(id, raiz), '.reparto.json'))?.modo?.modo;
-export const esChat = (id, raiz = RAIZ) => modoDe(id, raiz) === 'chat';
-/** Solo usa piezas que ya existen. El de pocos mensajes también. */
-export const esRapido = (id, raiz = RAIZ) => ['rapido', 'chat'].includes(modoDe(id, raiz));
+/** Automático completo: el dueño escribe el tema y el siguiente paso suyo es ver el video. */
+export const esAuto = (id, raiz = RAIZ) => modoDe(id, raiz) === 'auto';
+/** Los que escribe y monta modo_chat.mjs a partir de un solo JSON: pocos mensajes y automático. */
+export const esChat = (id, raiz = RAIZ) => ['chat', 'auto'].includes(modoDe(id, raiz));
+/** Solo usa piezas que ya existen. Los de un solo JSON también. */
+export const esRapido = (id, raiz = RAIZ) => ['rapido', 'chat', 'auto'].includes(modoDe(id, raiz));
 
 /** Los estilos que se pueden elegir sin muestras, con la forma de una propuesta de estilo.json. */
 export function estilosDisponibles(raiz = RAIZ) {
@@ -73,13 +77,14 @@ export function inventario({ raiz = RAIZ, buscar = '', estilo = '', todos = fals
   for (const id of fs.readdirSync(dir).sort()) {
     if (id.startsWith('_') || NO_REUTILIZAR.includes(id)) continue;
     const fase = leerJson(path.join(raiz, 'salida', id, 'cierre.json'))?.fase;
-    if (!todos && !['final', 'terminado'].includes(fase)) continue;
+    const tieneMp4 = fs.existsSync(path.join(raiz, 'salida', id, `${id}.mp4`));
+    if (!todos && !['final', 'terminado'].includes(fase) && !tieneMp4) continue;
     const imagen = ['hoja_contacto.png', 'ver_beats.png'].map((f) => `salida/${id}/${f}`).find((f) => fs.existsSync(path.join(raiz, f))) || null;
     const utileria = path.join(dir, id, 'utileria');
     for (const archivo of archivosJs(utileria)) {
       if (COMPOSICION.test(path.basename(archivo)) || /^(?:banco\w*|escena)\.js$/.test(archivo) || archivo.startsWith(`${CARPETA_REUSO}/`)) continue;
       const texto = leer(path.join(utileria, archivo));
-      const dimension = /from 'three'|@libreria\/estudio3d/.test(texto) ? '3d' : '2d';
+      const dimension = /from 'three'|@libreria\/(?:estudio3d|piezas3d)/.test(texto) ? '3d' : '2d';
       const exporta = [...texto.matchAll(/^export (?:async )?(?:function|const|class) ([\wñáéíóúÑ]+)/gm)].map((m) => m[1]);
       if (!exporta.length || (estilo && dimension !== estilo)) continue;
       const pieza = { pieza: `${id}/${archivo}`, tipo: tipoDe(archivo), dimension, descripcion: descripcion(texto), exporta, imagen };
@@ -182,7 +187,7 @@ async function principal() {
       if (v !== video) { video = v; console.log(`\n${v}${p.imagen ? ` · así se ve: ${p.imagen}` : ''}`); }
       console.log(`  ${p.pieza} [${p.tipo} ${p.dimension}] ${p.descripcion}\n    da: ${p.exporta.slice(0, 8).join(', ')}${p.exporta.length > 8 ? ` y ${p.exporta.length - 8} más` : ''}`);
     }
-    console.log(`\n[inventario] ${lista.length} pieza(s)${op.todos ? '' : ' de videos cerrados; con --todos, de todos los videos'}. Además, la librería: libreria/personajes2d/GUIA.md, libreria/escenarios2d/GUIA.md y reglas/API_LIBRERIA.md.`);
+    console.log(`\n[inventario] ${lista.length} pieza(s)${op.todos ? '' : ' de videos cerrados o con MP4; con --todos, de todos los videos'}. Además, la librería: libreria/piezas3d/GUIA.md, libreria/personajes2d/GUIA.md, libreria/escenarios2d/GUIA.md y reglas/API_LIBRERIA.md.`);
     return;
   }
   if (accion === 'reutilizar') {
@@ -193,18 +198,21 @@ async function principal() {
   if (accion !== 'elegir') throw new Error('Acciones: inventario, reutilizar, elegir.');
   const id = texto('proyecto');
   if (!/^[\w-]+$/.test(id) || !fs.existsSync(dirProyecto(id, RAIZ))) throw new Error('Indica un proyecto que exista: --proyecto=<id>');
-  const { elegir } = await import('./permiso_dueno.mjs');
   const { anotarEstilo, anotarModo } = await import('./guardian_reparto.mjs');
-  const dicho = elegir({ titulo: 'elegir modo', texto: `¿Cómo se produce «${id}»?\n\nRápido: solo con personajes, escenarios y objetos que ya existen.\nPesado: se pueden crear nuevos; tarda y gasta más.`, opciones: Object.keys(MODOS) });
-  if (!MODOS[dicho]) throw new Error('El dueño no eligió modo.');
-  anotarModo(id, MODOS[dicho], 'ventana');
-  console.log(`[modo] ${dicho}.`);
-  if (MODOS[dicho] !== 'rapido') return;
-  const estilos = estilosDisponibles();
-  const e = estilos.find((x) => x.nombre === elegir({ titulo: 'elegir estilo', texto: `¿Qué estilo prefieres para «${id}»?`, opciones: estilos.map((x) => x.nombre) }));
-  if (!e) throw new Error('El dueño no eligió estilo.');
-  anotarEstilo(id, e, 'ventana');
-  console.log(`[estilo] El dueño eligió «${e.nombre}».`);
+  const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+  const modoRaw = norm(texto('modo'));
+  const modo = modoRaw === 'rapido' ? 'rapido' : modoRaw === 'pesado' ? 'pesado' : modoRaw === 'chat' ? 'chat' : null;
+  if (!modo) throw new Error('Indica --modo=rapido|pesado|chat (y opcionalmente --estilo="<nombre>") según lo que dijo el dueño en el chat.');
+  anotarModo(id, modo, 'chat');
+  console.log(`[modo] ${modo} (registrado desde el chat).`);
+  const estiloArg = texto('estilo');
+  if (estiloArg) {
+    const estilos = estilosDisponibles();
+    const e = estilos.find((x) => norm(x.nombre) === norm(estiloArg) || norm(x.id) === norm(estiloArg) || norm(x.estilo) === norm(estiloArg));
+    if (!e) throw new Error(`Estilo no encontrado: «${estiloArg}». Disponibles: ${estilos.map((x) => x.nombre).join(', ')}`);
+    anotarEstilo(id, e, 'chat');
+    console.log(`[estilo] El dueño eligió «${e.nombre}» (desde el chat).`);
+  }
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

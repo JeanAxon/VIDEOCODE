@@ -12,6 +12,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { enColab, pcProtegida } from './equipo_local.mjs';
+import { ENTORNO_DEDICADA } from './gpu_dedicada.mjs';
 import { NO_INSISTAS, preguntar, rutaPermisos } from './permiso_dueno.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -41,10 +42,26 @@ permitida() {
 }
 
 if protegida && ! permitida; then
-  echo '[candado] La PC del dueño no dibuja sin su permiso. Fotos: npm run fotos (Colab). Otro trabajo: npm run colab:correr. Si Colab no sirve: npm run permiso:local -- --motivo="..." -- <orden>, que le abre una ventana.' >&2
+  echo '[candado] La PC del dueño no dibuja sin su permiso. Fotos: npm run fotos (Colab). Otro trabajo: npm run colab:correr. Si Colab no sirve, confírmalo en el chat y usa: npm run permiso:local -- --confirmado-en-chat --motivo="..." -- <orden>' >&2
   exit 77
 fi
-exec "$real" "$@"
+
+# Solo la gráfica dedicada: controladores de NVIDIA y, además, tapados los dispositivos de cualquier otra gráfica.
+${Object.entries(ENTORNO_DEDICADA).map(([k, v]) => `export ${k}=${comillas(v)}`).join('\n')}
+n=$#
+for d in /sys/class/drm/card[0-9]* /sys/class/drm/renderD[0-9]*; do
+  nodo=/dev/dri/\${d##*/}
+  [ -c "$nodo" ] || continue # también descarta las salidas de vídeo (card1-eDP-1)
+  [ "$(command -p stat -c %t:%T "$nodo")" = 1:3 ] && continue # ya lo tapó permiso_dueno.mjs
+  marca=
+  IFS= read -r marca < "$d/device/vendor"
+  [ "$marca" = 0x10de ] || set -- "$@" --bind /dev/null "$nodo"
+done
+[ $# -eq $n ] && exec "$real" "$@"
+# Los argumentos del navegador van delante: se pasan uno a uno detrás de los de bwrap. Si bwrap falla, no se abre nada.
+set -- "$@" -- "$real"
+while [ $n -gt 0 ]; do a=$1; shift; set -- "$@" "$a"; n=$((n - 1)); done
+exec bwrap --die-with-parent --dev-bind / / "$@"
 `;
 
 /** Los ejecutables de Chromium ya instalados por Playwright. */
@@ -84,7 +101,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   try {
     if (accion === 'poner') poner();
     else if (accion === 'quitar') {
-      if (pcProtegida() && !preguntar({ titulo: 'quitar el candado', texto: 'Piden quitar el candado del navegador de VIDEOCODE.\n\nSin él, cualquier agente podría volver a dibujar en tu PC sin preguntarte.', si: 'Quitar el candado', no: 'Dejarlo puesto' })) throw new Error(`[permiso] ${NO_INSISTAS}`);
+      if (pcProtegida() && !process.argv.includes('--confirmado-en-chat')) throw new Error('[permiso] No se abren ventanas emergentes. Confirma con el dueño en el chat y ejecuta: npm run candado -- quitar --confirmado-en-chat');
       quitar();
     } else if (accion !== 'estado') throw new Error('Acciones: estado, poner, quitar.');
     const lista = estado();

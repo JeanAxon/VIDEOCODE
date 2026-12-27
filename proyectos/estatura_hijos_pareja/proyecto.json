@@ -5,6 +5,7 @@
   "perfil": "stupy_doo",
   "resolucion": { "ancho": 720, "alto": 1280 },
   "fps": 30,
+  "capturaSegura": true,
   "estado": "en_guion",
   "arquetipo": "dos_personas",
   "ideaCentral": "La pareja influye en la estatura de los hijos, pero la fórmula falla unos diez centímetros y no explica por qué crecieron las generaciones.",

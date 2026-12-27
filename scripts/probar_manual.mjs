@@ -44,7 +44,7 @@ test('nadie empieza un paso nuevo sin preguntar quién lo hace', () => {
   assert.match(accion(), /Paso · v · guion/);
   assert.match(accion(), /Revisión · v · guion/);
   assert.match(preguntar({ guion: 'Automático' }), /recorrido normal/);
-  assert.match(escribir('guion.json'), /pregunta al dueño quién lo hace y quién lo revisa.*"Revisión · v · guion/);
+  assert.match(escribir('guion.json'), /confirma con el dueño en el chat quién lo hace y quién lo revisa.*"Revisión · v · guion/);
   assert.match(preguntar({ rev_guion: 'Automático' }), /controles normales/);
   assert.equal(escribir('guion.json'), null);
   assert.equal(esManual('v', 'guion', raiz), false);

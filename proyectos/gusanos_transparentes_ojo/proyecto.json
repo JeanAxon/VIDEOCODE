@@ -2,6 +2,9 @@
   "id": "gusanos_transparentes_ojo",
   "titulo": "Por qué ves gusanos transparentes al mirar el cielo",
   "perfil": "stupy_doo",
+  "modoCine": true,
+  "fps": 30,
+  "preparacionPerezosa": true,
   "arquetipo": "riesgo_evitable",
   "ideaCentral": "Los gusanos transparentes son sombras dentro del gel que llena tu ojo y casi siempre son normales, pero si ese mismo gel jala y rasga tu retina sin dolor, tres señales visuales te avisan a tiempo para sellarlo con láser.",
   "operacionMental": [
@@ -17,10 +20,10 @@
   },
   "rubricaEngagement": {
     "nivel": 3,
-    "disparadorComentarios": "Prueba verificable de cinco segundos en Beat 04 (36 % del arco): mirar una pared blanca e intentar seguir un hilo para comprobar en vivo cómo el gel del ojo empuja la sombra.",
-    "razonCompartir": "Motivo altruista concreto en Beat 11: enviarlo hoy a tus padres porque un desgarro de retina no duele nada y reconocer las tres señales el mismo día permite sellar la grieta con láser.",
+    "disparadorComentarios": "Doble disparador en tramo medio: prueba verificable de cinco segundos frente a una pared blanca (Beat 04) + revelación de los puntitos blancos rápidos al mirar el cielo azul como tus propios glóbulos blancos cruzando la retina (Beat 05).",
+    "razonCompartir": "Motivo altruista concreto en Beat 12: enviarlo hoy a tus padres porque un desgarro de retina no duele nada y reconocer las tres señales el mismo día permite sellar la grieta con láser.",
     "revisor": "subagente_guion_vc",
-    "fecha": "2026-12-25"
+    "fecha": "2026-12-26"
   },
   "descripcionPublicacion": {
     "promesa": "Descubre por qué ves gusanos transparentes dentro del gel de tu ojo, por qué escapan si intentas mirarlos y las tres señales sin dolor que avisan un desgarro de retina.",

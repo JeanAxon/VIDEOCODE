@@ -1,0 +1,9 @@
+{
+  "version": "piezas_reutilizadas/1",
+  "archivos": {
+    "utileria/_reuso/policoria_dos_pupilas/utileria/persona.js": "proyectos/policoria_dos_pupilas/utileria/persona.js",
+    "utileria/_reuso/policoria_dos_pupilas/utileria/malla.js": "proyectos/policoria_dos_pupilas/utileria/malla.js",
+    "utileria/_reuso/policoria_dos_pupilas/utileria/mano.js": "proyectos/policoria_dos_pupilas/utileria/mano.js",
+    "utileria/_reuso/policoria_dos_pupilas/utileria/ojo.js": "proyectos/policoria_dos_pupilas/utileria/ojo.js"
+  }
+}

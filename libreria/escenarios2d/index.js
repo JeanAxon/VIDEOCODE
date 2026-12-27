@@ -5,7 +5,9 @@ import { bancos, cielo, clima, nube } from './cielo.js';
 import { casa, ciudad, edificio } from './construcciones.js';
 import { ANCHO_SOMBRA, CUELGAN, OBJETOS, pinta, resplandor } from './objetos.js';
 import { LUGARES } from './lugares.js';
-export { ambiente, camara, casa, cielo, ciudad, clima, edificio, nube, OBJETOS, LUGARES };
+/** Dibuja un objeto directo en centímetros (apoyo en 0,0) para planos macro, mano o primer plano. */
+const objeto = (tipo, opciones = {}, t = 0, { hora = 'dia', clima = 'despejado', z = 0, A } = {}) => pinta(tipo, opciones, A || ambiente(hora, clima), z, t);
+export { ambiente, camara, casa, cielo, ciudad, clima, edificio, nube, objeto, pinta, OBJETOS, LUGARES, CUELGAN, ANCHO_SOMBRA };
 /** Unidades del molde de personas por metro: con esto una persona adulta mide 1,72 m en cualquier escenario. */
 export const UNIDADES_PERSONA = 471;
 

@@ -1,0 +1,138 @@
+{
+  "perfil": "stupy_doo",
+  "estilo": "laboratorio2d",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "salto_intriga",
+    "archivo": "libreria/audio/musica/salto_intriga.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "Hay corriente en tu ducha",
+      "texto": "Tu ducha eléctrica esconde un alambre con corriente dentro del agua. Esa misma agua te cae directo en la cabeza.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "Un resorte desnudo",
+      "texto": "Ese alambre va enrollado como un resorte y en muchas duchas está desnudo. El agua lo toca al pasar y por eso sale caliente enseguida.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "El agua lleva corriente",
+      "texto": "Pero el agua de la llave también deja pasar la electricidad. Lleva sales disueltas y por ahí la corriente busca llegar hasta tu cuerpo.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "Primera defensa",
+      "texto": "Lo primero que te cuida es que esa agua conduce bastante mal. Por eso hay fabricantes que no permiten usarla con agua muy salada.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "Un hilito se escapa",
+      "texto": "Pero conducir mal no es lo mismo que no conducir nada. Un hilito de corriente todavía puede escaparse con el chorro.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "El cable verde",
+      "texto": "Entonces entra en juego el cable verde que sale de tu ducha. Por dentro se une a un metal que toca el agua antes de salir.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.85,
+      "sfx": []
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "Se va a la tierra",
+      "texto": "La corriente que se escapa encuentra ese metal antes de encontrarte a ti. Baja por el cable hasta la tierra y tú ni te enteras.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "Míralo en tu casa",
+      "texto": "El problema es que muchas veces ese cable queda suelto o cortado. En tu casa la ducha calienta igual y nada te avisa de la diferencia.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.28,
+      "sfx": []
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "El truco peligroso",
+      "texto": "Hay quien lo une al cable de al lado para salir del paso. Pero ese cable puede romperse y dejar la ducha con corriente.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "El guardián del tablero",
+      "texto": "Por eso en el tablero debe ir un guardián que mide la corriente. Cuando una parte no regresa corta todo en milésimas de segundo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "Aprieta el botón",
+      "texto": "Ese guardián trae un botón de prueba y al apretarlo debe saltar. Un guardián que no salta ya no te está cuidando.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "No era suerte",
+      "texto": "Así que no te salva la suerte cada vez que te bañas. Te salvan un agua que conduce mal y un cable y un guardián.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "Pregunta por el verde",
+      "texto": "Pregúntales a tus papás por el cable verde de su ducha. Con el primer cosquilleo hay que cortar la luz y llamar a un electricista.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    }
+  ]
+}

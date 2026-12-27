@@ -1,0 +1,553 @@
+{
+  "perfil": "stupy_doo",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "El mordisco",
+      "texto": "Eres un cavernícola y muerdes el jabalí que acabas de cazar. Pero un dolor te atraviesa el diente hasta la cabeza.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "mordida_crujiente",
+          "enSeg": 1.3,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "golpe_seco",
+          "enSeg": 3.74,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "babilonia_vidrio_roto",
+          "enSeg": 4.8,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "golpe_seco",
+          "enSeg": 5.95,
+          "volumenDb": -6
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "Una piedra afilada",
+      "texto": "Estás hace trece mil años y tienes un hoyo en el diente. Entonces lo raspas con una piedra para sacar lo podrido.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "impacto_suave",
+          "enSeg": 2.33,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "babilonia_cincel_arcilla",
+          "enSeg": 4.3,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "babilonia_cincel_arcilla",
+          "enSeg": 5.02,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "banco_cc0/pop_01",
+          "enSeg": 6.1,
+          "volumenDb": -9
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "Tapón de brea",
+      "texto": "Pero el hoyo queda abierto y cada bocado se mete ahí. Por eso lo rellenas con brea negra y fibras de planta.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_aire_01",
+          "enSeg": 0.62,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "impacto_suave",
+          "enSeg": 1.85,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "banco_cc0/impacto_madera_01",
+          "enSeg": 2.5,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "banco_cc0/pop_gota_01",
+          "enSeg": 4.65,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "impacto_suave",
+          "enSeg": 5.9,
+          "volumenDb": -7
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "Otro hoyo",
+      "texto": "El tapón aguanta pero ya se está pudriendo el diente de al lado. Te toca limpiarlos antes de que salga otro hoyo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "golpe_seco",
+          "enSeg": 0.3,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "banco_cc0/impacto_madera_01",
+          "enSeg": 0.66,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 0.75,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "banco_cc0/pop_entrada_01",
+          "enSeg": 3.05,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "escoba_barrido",
+          "enSeg": 4.18,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "banco_cc0/whoosh_aire_01",
+          "enSeg": 5.1,
+          "volumenDb": -10
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "Polvo de piedra",
+      "texto": "Miles de años después vives junto a las pirámides. Mueles cáscara de huevo con piedra volcánica y te tallas los dientes.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "cimientos_subir",
+          "enSeg": 1.75,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "mordida_crujiente",
+          "enSeg": 4.12,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "rallar_naranja",
+          "enSeg": 4.92,
+          "volumenDb": -10
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "Conchas quemadas",
+      "texto": "Pero esa piedra es tan áspera que también raspa tu diente. Entonces te vuelves romano y pruebas con conchas de ostra quemadas.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "rallar_naranja",
+          "enSeg": 2.2,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "whoosh_entrada",
+          "enSeg": 4.2,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "aceite_freir",
+          "enSeg": 5.75,
+          "volumenDb": -13
+        },
+        {
+          "nombre": "babilonia_cincel_arcilla",
+          "enSeg": 6.44,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "banco_cc0/impacto_madera_01",
+          "enSeg": 6.72,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "babilonia_cincel_arcilla",
+          "enSeg": 6.98,
+          "volumenDb": -9
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "El enjuague romano",
+      "texto": "Las conchas tallan mejor pero tu sonrisa sigue amarilla. Entonces copias a un pueblo lejano y te enjuagas la boca con orina.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "escoba_barrido",
+          "enSeg": 0.2,
+          "volumenDb": -12
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 1.5,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "glitch_error",
+          "enSeg": 2.6,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 4.7,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "trago",
+          "enSeg": 6.3,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "burbujas_gas",
+          "enSeg": 6.8,
+          "volumenDb": -11
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "Boca negra",
+      "texto": "Tus dientes se aclaran pero nadie aguanta tu aliento. Para taparlo te tallas con carbón y corteza y acabas con la boca negra.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "agua_chorro",
+          "enSeg": 0.12,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "banco_cc0/brillo_cristal_01",
+          "enSeg": 0.85,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "vapor_silbido",
+          "enSeg": 1.55,
+          "volumenDb": -12
+        },
+        {
+          "nombre": "mordida_crujiente",
+          "enSeg": 3.15,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "impacto_suave",
+          "enSeg": 6.45,
+          "volumenDb": -7
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "El polvo se cae",
+      "texto": "Llegas al siglo diecinueve con un cepillo de cerdas y otro polvo más. Pero se te cae al lavabo antes de llegar a la boca.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "agua_chorro",
+          "enSeg": 0.05,
+          "volumenDb": -13
+        },
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 0.66,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "banco_cc0/whoosh_aire_01",
+          "enSeg": 2.74,
+          "volumenDb": -12
+        },
+        {
+          "nombre": "banco_cc0/pop_gota_01",
+          "enSeg": 5.2,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "banco_cc0/click_suave_01",
+          "enSeg": 6.3,
+          "volumenDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "Nace la pasta",
+      "texto": "Por eso le echas un jarabe espeso llamado glicerina. El polvo se vuelve pasta y la guardas en un frasco sobre el lavabo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "agua_verter",
+          "enSeg": 0.15,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 2.1,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "batir_cuenco",
+          "enSeg": 3.35,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 4.4,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "banco_cc0/impacto_madera_01",
+          "enSeg": 6.12,
+          "volumenDb": -7
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "El frasco de todos",
+      "texto": "Pero en ese frasco mete el cepillo toda tu familia. Tu suegra acaba de remojar el suyo justo antes que tú.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "vidrio_toque",
+          "enSeg": 1.3,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "banco_cc0/click_suave_01",
+          "enSeg": 1.75,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "rebote_agua",
+          "enSeg": 4.7,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "banco_cc0/pop_gota_01",
+          "enSeg": 5.25,
+          "volumenDb": -9
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "El tubo de los pintores",
+      "texto": "Entonces ves a un pintor apretar su tubo de pintura. Metes tu pasta en uno igual y ningún cepillo vuelve a tocarla por dentro.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 0.1,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "banco_cc0/pop_01",
+          "enSeg": 2.4,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "banco_cc0/pop_entrada_01",
+          "enSeg": 3.9,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "vidrio_toque",
+          "enSeg": 5.58,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "clank_metal",
+          "enSeg": 5.98,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "vidrio_toque",
+          "enSeg": 6.36,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "banco_cc0/brillo_cristal_01",
+          "enSeg": 6.8,
+          "volumenDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "Siguen saliendo hoyos",
+      "texto": "Tus dientes quedan limpios pero todavía les salen hoyos. En el siglo veinte le pones flúor para que resistan más.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/interruptor_01",
+          "enSeg": 0.9,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "impacto_suave",
+          "enSeg": 2.8,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "banco_cc0/pop_01",
+          "enSeg": 3.75,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "banco_cc0/burbuja_02",
+          "enSeg": 4.6,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "banco_cc0/burbuja_02",
+          "enSeg": 5.4,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "rebote_agua",
+          "enSeg": 6.76,
+          "volumenDb": -7
+        }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "La tiza lo atrapa",
+      "texto": "Pero la tiza que talla tus dientes atrapa el flúor y lo arruina. Entonces cambias ese polvo por otro que lo deja libre.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "escoba_barrido",
+          "enSeg": 0.25,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "banco_cc0/burbuja_02",
+          "enSeg": 1.0,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "click_ui",
+          "enSeg": 1.85,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "glitch_error",
+          "enSeg": 3.25,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "banco_cc0/whoosh_aire_01",
+          "enSeg": 4.31,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "banco_cc0/tick_01",
+          "enSeg": 5.3,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "banco_cc0/brillo_cristal_01",
+          "enSeg": 6.6,
+          "volumenDb": -7
+        }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "El mismo mordisco",
+      "texto": "Trece mil años después muerdes otra vez tu jabalí y no duele. Cuéntaselo a quien en tu casa se acuesta sin lavarse los dientes.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "mordida_crujiente",
+          "enSeg": 1.35,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "banco_cc0/remate_exito_01",
+          "enSeg": 3.4,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "banco_cc0/whoosh_rapido_01",
+          "enSeg": 5.1,
+          "volumenDb": -12
+        },
+        {
+          "nombre": "cierre_feliz",
+          "enSeg": 6.95,
+          "volumenDb": -9
+        }
+      ]
+    }
+  ]
+}

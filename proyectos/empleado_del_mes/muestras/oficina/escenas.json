@@ -1,0 +1,20 @@
+{
+  "version": "escenas/2",
+  "motor": "laboratorio2d",
+  "fondo": "noche",
+  "subtitulos": "completos",
+  "actores": {
+    "tu": { "tipo": "objeto", "objeto": "persona", "texto": "Tú" },
+    "jefe": { "tipo": "objeto", "objeto": "persona", "texto": "Jefe" }
+  },
+  "beats": [
+    { "id": "beat_01", "enfasis": ["ejemplar", "orinar", "orgulloso"], "acciones": [
+      { "en": "inicio", "hacer": "aparecer", "actor": "tu" },
+      { "en": "ejemplar", "hacer": "resaltar", "actor": "tu" },
+      { "en": "cuatro", "hacer": "accionar", "actor": "tu" },
+      { "en": "ganas", "hacer": "sacudir", "actor": "tu" },
+      { "en": "jefe", "hacer": "aparecer", "actor": "jefe", "junto_a": "tu" },
+      { "en": "vejiga", "hacer": "sacudir", "actor": "tu" }
+    ] }
+  ]
+}

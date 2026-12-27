@@ -176,12 +176,13 @@ export function crearPersona(tipo, { ropa = tipo === 'nino' ? 'bata' : tipo === 
     const sup = new THREE.Group(); const inf = new THREE.Group(); sup.add(malla(med(1.085, 0, Math.PI / 2), parpado));
     // párpado inferior: más pegado al globo y sin sombra propia, para que no dibuje una bolsa
     const pi = malla(med(1.03, Math.PI / 2, Math.PI / 2), parpado); pi.castShadow = false; inf.add(pi);
-    const pest = malla(new THREE.TorusGeometry(RO * 1.09, nino ? 0.0062 : 0.0045, 10, 60, Math.PI * 0.86), mate('#24140c')); pest.rotation.set(Math.PI / 2, 0, Math.PI * 0.07); sup.add(pest);
-    // pestañas cortas en la esquina de fuera
-    for (let i = 0; i < ((nino && !F.sinPestanas) || F.pestanas ? 3 : 0); i += 1) { const a = (s > 0 ? 0.16 : 0.84) * Math.PI + (s > 0 ? 1 : -1) * i * 0.13; const r = RO * 1.09; const o = V3(Math.cos(a) * r, 0, Math.sin(a) * r); const q = V3(Math.cos(a) * r * 1.17 + s * 0.006, 0.012, Math.sin(a) * r * 1.13); sup.add(tubo([o, o.clone().lerp(q, 0.55).add(V3(0, 0.001, 0)), q], [nino ? 0.0052 : 0.003, 0.0038, 0.0012], mate('#24140c'), 8, 8)); }
+    const pestanas = new THREE.Group(); sup.add(pestanas);
+    const pest = malla(new THREE.TorusGeometry(RO * 1.09, nino ? 0.0062 : 0.0045, 10, 60, Math.PI * 0.86), mate('#24140c')); pest.rotation.set(Math.PI / 2, 0, Math.PI * 0.07); pestanas.add(pest);
+    // pestañas cortas en la esquina de fuera; van en `pestanas` con la línea del párpado: vistas desde atrás asoman sueltas y se esconden
+    for (let i = 0; i < ((nino && !F.sinPestanas) || F.pestanas ? 3 : 0); i += 1) { const a = (s > 0 ? 0.16 : 0.84) * Math.PI + (s > 0 ? 1 : -1) * i * 0.13; const r = RO * 1.09; const o = V3(Math.cos(a) * r, 0, Math.sin(a) * r); const q = V3(Math.cos(a) * r * 1.17 + s * 0.006, 0.012, Math.sin(a) * r * 1.13); pestanas.add(tubo([o, o.clone().lerp(q, 0.55).add(V3(0, 0.001, 0)), q], [nino ? 0.0052 : 0.003, 0.0038, 0.0012], mate('#24140c'), 8, 8)); }
     g.add(sup, inf);
     const k = F.ceja; const ceja = tubo([V3(-0.085, -0.012, 0), V3(-0.03, 0.014, 0.012), V3(0.035, 0.012, 0.01), V3(0.09, -0.014, -0.012)].map((v) => v.multiplyScalar(nino ? 1 : 1.02)), [0.013 * k, 0.021 * k, 0.019 * k, 0.007 * k], pelo, 24); const cg = new THREE.Group(); cg.rotation.order = 'YXZ'; cg.rotation.y = s * 0.32; if (s < 0) ceja.scale.x = -1; cg.add(ceja); cabeza.add(cg);
-    return { s, g, globo, sup, inf, ceja: cg };
+    return { s, g, globo, sup, inf, pestanas, ceja: cg };
   });
 
   /* boca: labios, dientes y lengua sobre la piel */

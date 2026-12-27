@@ -1,0 +1,54 @@
+La prueba gratis que te cobra cada mes
+Dura alrededor de 80 segundos.
+
+LO QUE DICE LA VOZ
+
+1. Tocaste un botón que decía gratis y ya perdiste ciento ochenta dólares. Y nadie te robó la tarjeta.
+
+2. Todo empezó con una prueba de siete días. Pero para entrar te pidieron el número de tu tarjeta.
+
+3. El día ocho dejó de ser gratis y te cobraron quince dólares. No hubo ningún ruido y tú seguiste con tu vida.
+
+4. Al mes siguiente salieron otros quince dólares de tu tarjeta. Entonces pasaron doce meses y ya eran ciento ochenta.
+
+5. Un día borraste la aplicación y creíste que todo había terminado. Pero borrar la aplicación no cancela el cobro.
+
+6. La misma tienda de aplicaciones lo explica en su página de ayuda. Quitas el dibujo de la pantalla pero la suscripción sigue viva.
+
+7. Haz la prueba ahora mismo con tu estado de cuenta. Busca un cobro pequeño que se repite con el mismo nombre.
+
+8. Un cobro tan chiquito se te escapa entre todos los demás. Quince dólares no duelen pero ciento ochenta sí.
+
+9. Para pararlo entra a la tienda de aplicaciones y abre tus suscripciones. Toca cancelar y espera hasta que te lo confirme.
+
+10. A veces el botón de cancelar no aparece. Entonces llama a la empresa de tu tarjeta. Pide que detengan esos pagos.
+
+11. Y la próxima prueba gratis apúntala en el calendario ese mismo día. Así la cancelas antes de que empiece a cobrar.
+
+12. Mándaselo a tus padres si usan el teléfono para todo. Quizá siguen pagando algo que ya borraron.
+
+DATOS QUE HAY QUE COMPROBAR
+Abre cada dirección y mira si dice lo mismo.
+
+- Desinstalar la aplicación no cancela la suscripción; se cancela en la página de suscripciones de la tienda.
+  https://support.google.com/googleplay/answer/7018481?hl=es
+- Hay que anotar en el calendario cuándo cancelar la prueba y, si no se puede cancelar, llamar a la empresa de la tarjeta para que detenga los pagos.
+  https://consumer.ftc.gov/getting-out-free-trials-auto-renewals-negative-option-subscriptions
+
+EN UNA LECTURA RÁPIDA, EL VIDEO CUENTA ESTO
+Alguien acepta una prueba gratis, da su tarjeta y se olvida. Borra la aplicación creyendo que terminó, pero el cobro sigue cada mes y pierde ciento ochenta dólares en un año.
+
+POR QUÉ COMENTARÍAN
+Beat 7: haz la prueba con tu estado de cuenta. Mucha gente encuentra un cobro que no recordaba y quiere contarlo.
+
+POR QUÉ LO COMPARTIRÍAN
+A los padres o a la pareja que usan muchas aplicaciones y no revisan su tarjeta.
+
+COMENTARIO FIJADO
+Revisa tu último estado de cuenta: ¿encontraste un cobro que ya no recordabas? ¿De qué era?
+
+LO QUE ARREGLÓ EL PROGRAMA
+- tarjeta pasó de ambar a azul: su texto no se leía
+
+¿Algo no te gusta? Escríbeselo al chat con tus palabras, pídele el JSON con lo que cambia y vuelve a usar npm run chat:recibir.
+¿Está bien? Usa npm run chat:producir: te pedirá tu aprobación y hará el video.

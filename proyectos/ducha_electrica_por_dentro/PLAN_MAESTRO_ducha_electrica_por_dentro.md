@@ -6,7 +6,26 @@
 > **Referencias de estilo (léelas, NO las modifiques, máx. 3 archivos):** `proyectos/olla_express_por_dentro/guion.json`, `proyectos/olla_express_por_dentro/beats/beat_08.js`, `proyectos/olla_express_por_dentro/utileria/camaraContinua.js`.
 
 <!-- AUTO:ESTADO_PLAN:INICIO -->
-<!-- Se actualiza automáticamente al correr el pipeline o `npm run estado:plan -- --proyecto=ducha_electrica_por_dentro`. No lo edites a mano. -->
+## Estado vivo automático *(0 tokens · actualizado: 26/12/2026, 20:00:23)*
+> **No edites este bloque a mano.** Refresca con `node scripts/estado_plan.mjs --proyecto=ducha_electrica_por_dentro` · Marca tandas revisadas con visión con `--visto=1-6`, `--visto=7-12`, `--visto=13-13`, `--visto=mp4`.
+
+**Progreso:** **3/8 pasos listos** · **Gasto:** sin medición aún (`npm run tokens:runs` al cerrar cada fase)
+
+### ▶ SIGUIENTE PASO: `C2.0` — Base visual + esqueletos (`--modo=laboratorio2d`) + utilería
+```bash
+npm run esqueleto:beat -- --proyecto=ducha_electrica_por_dentro --modo=laboratorio2d --todos
+```
+
+| Hecho | ID | Paso | Evidencia real en disco |
+|---|---|---|---|
+| [x] | C1.1 | Guion y manifiesto (`proyecto.json` + `guion.json`) | 13 beats · música: salto_intriga |
+| [x] | C1.2 | Voz TTS + alineación (`audio` + `anclas:palabras`) | audio OK · anclas OK |
+| [x] | C1.3 | Compuerta 1 QA (`--solo-guion-audio`) | puertas 20/20 · Stupy Doo 100/100 (VERDE) |
+| [ ] | C2.0 | Base visual + esqueletos (`--modo=laboratorio2d`) + utilería | modo:laboratorio2d · index:no · proyecto.js:no · utilería:0 · beats:0/13 |
+| [ ] | C2.1 | Tanda visual beats 1..6 + visión | 0/6 beats en disco |
+| [ ] | C2.2 | Tanda visual beats 7..12 + visión | 0/6 beats en disco |
+| [ ] | C2.3 | Tanda visual beats 13..13 + visión | 0/1 beats en disco |
+| [ ] | C2.5 | QA completo + mezcla pro (`−14 LUFS`) + render MP4 | qa:no · mezcla_pro:no · mp4:no |
 <!-- AUTO:ESTADO_PLAN:FIN -->
 
 ---

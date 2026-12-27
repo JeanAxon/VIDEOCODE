@@ -1,0 +1,85 @@
+{
+  "perfil": "corto_dinamico",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "4 ejercicios en silla",
+      "texto": "Tus piernas pueden trabajar sin que te levantes de una silla firme.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.18,
+      "sfx": []
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "Marcha",
+      "texto": "Sube una rodilla y luego la otra con la espalda recta.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.18,
+      "sfx": [],
+      "duracionMinSeg": 7.5
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "Estira la pierna",
+      "texto": "Estira una pierna al frente y baja despacio sin dejarla caer.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.18,
+      "sfx": [],
+      "duracionMinSeg": 7.5
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "Punta y talón",
+      "texto": "Con la pierna estirada lleva la punta lejos y luego hacia ti.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.18,
+      "sfx": [],
+      "duracionMinSeg": 7.5
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "Brazos arriba",
+      "texto": "Ahora sube los brazos por los lados pero deja los hombros bajos.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.18,
+      "sfx": [],
+      "duracionMinSeg": 7.5
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "Otra ronda",
+      "texto": "Si te sientes bien repite la ronda con alguien en casa.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.18,
+      "sfx": []
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 import { crearPersona } from './persona.js';
 import { crearAnimal } from './animal.js';
 import { FICHAS } from './fichas.js';
-export { caminar, gatear, mezclar } from './esqueleto.js';
+export { caminar, gatear, sentar, mezclar, poseSubirEscalera, poseAbdominal, poseSentadilla, poseLagartija, poseAcostado, poseEstirar } from './esqueleto.js';
 export { trotar, volar } from './animal.js';
 export { DEFS_PERSONA } from './paleta.js';
 export { FICHAS };

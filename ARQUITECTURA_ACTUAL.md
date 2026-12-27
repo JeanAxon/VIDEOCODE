@@ -1,5 +1,5 @@
-<!-- huella:b96997ff545f7033 -->
-<!-- actualizado:2026-12-25T20:39:39.929Z -->
+<!-- huella:d9e2611cdaffe6f0 -->
+<!-- actualizado:2026-12-27T03:17:34.464Z -->
 # Arquitectura actual — VIDEOCODE
 
 > **Documento autogenerado.** Lo escribe `scripts/actualizar_mapa.mjs` en cada `npm run mapa` (y tras cada render). No editar a mano.
@@ -10,13 +10,13 @@
 | Métrica | Valor |
 |---|---:|
 | Módulos en `motor/` | 9 |
-| Módulos en la raíz de `libreria/` | 118 (11 subcarpeta(s) más) |
-| Scripts y utilidades en `scripts/` | 149 |
-| Documentos de reglas | 54 |
+| Módulos en la raíz de `libreria/` | 134 (12 subcarpeta(s) más) |
+| Scripts y utilidades en `scripts/` | 154 |
+| Documentos de reglas | 55 |
 | Archivos de interfaz | 21 |
-| Proyectos activos | 91 |
-| Beats en proyectos activos | 1564 |
-| Pruebas y demos (`proyectos/_pruebas/`) | 29 |
+| Proyectos activos | 107 |
+| Beats en proyectos activos | 1781 |
+| Pruebas y demos (`proyectos/_pruebas/`) | 30 |
 | Proyectos archivados en `archivo/` | 0 |
 | Integridad | Sin proyectos retirados |
 
@@ -75,9 +75,9 @@ motor/     →  WebGL determinista, materiales toon, HUD, timeline
 | `libreria/escenarios2d/base.js` | 46 | `ambiente(hora = 'dia', clima = 'despejado')`, `camara({ x = 0, alto = 1.5, z = 0, foco = 1000, horizonte = 690, ancho = 720, largo = 1280 } = {})`, `TINTA`, `lim`, `mz`, `n`, `azar`, `mezcla`, `oscuro`, `claro`, `idDe`, `def`, `degradado`, `trazo` | Base de los escenarios: luz según la hora, cámara en metros y trazos. Todo es función de sus datos y de `t`. |
 | `libreria/escenarios2d/cielo.js` | 56 | `nube(x, y, ancho, s, A, op = 1)`, `cielo(q, A, C, t = 0)`, `clima(A, C, t = 0)`, `bancos(A, C, t = 0)` | Cielo por ficha: sol, luna con fase, estrellas, nubes, auroras y clima. Se mueve solo con `t`. |
 | `libreria/escenarios2d/construcciones.js` | 92 | `edificio(q, A, C, t = 0)`, `casa(q, A, C, t = 0)`, `ciudad({ z = 90, cantidad = 16, alto = 14, semilla = 3, colores = ['#8E7BB5', '#C98A7A', '#7F9CC9', '#B9A07E', '#6E8FA8'], x = 0, ancho = null } = {}, A, C, t = 0)` | Edificios y casas con volumen real: se calculan en metros y se proyectan con la cámara. (x, z) = centro de la fachada. |
-| `libreria/escenarios2d/index.js` | 64 | `escenario(ficha, t = 0)`, `UNIDADES_PERSONA` | Fondos y lugares 2D en metros (@libreria/escenarios2d/index.js). Guía: GUIA.md. |
+| `libreria/escenarios2d/index.js` | 66 | `escenario(ficha, t = 0)`, `UNIDADES_PERSONA` | Fondos y lugares 2D en metros (@libreria/escenarios2d/index.js). Guía: GUIA.md. |
 | `libreria/escenarios2d/lugares.js` | 24 | `LUGARES` | Lugares hechos: cada uno es una ficha. Copia el más parecido y cambia hora, clima, colores o cosas. |
-| `libreria/escenarios2d/objetos.js` | 73 | `resplandor(tipo, q, A)`, `OBJETOS`, `pinta`, `CUELGAN`, `ANCHO_SOMBRA` | Objetos cotidianos en centímetros: apoyo en (0,0), hacia arriba es −y. `d` trae los colores ya teñidos por la luz. |
+| `libreria/escenarios2d/objetos.js` | 214 | `resplandor(tipo, q, A)`, `OBJETOS`, `pinta`, `CUELGAN`, `ANCHO_SOMBRA` | Objetos cotidianos en centímetros: apoyo en (0,0), hacia arriba es −y. `d` trae los colores ya teñidos por la luz. |
 | `libreria/estadoEscena.js` | 390 | `descartarObjeto3D(obj3D, opciones = {})`, `crearGestorEscena(ctx, { clave = 'gestorEscena', construir = null, alReiniciar = null } = {})` | Gestor determinista de estado de escena 3D y overlays 2D/híbridos (@libreria/estadoEscena.js). |
 | `libreria/estudio3d/animacion3d.js` | 301 | `animarEnCurva(obj3D, curvaTHREE, u, { desfaseNormal = 0.5, inclinacion = 0, planoXY = true } = {})`, `fisicaProyectil(obj3D, { origen = [0, 0, 0], velocidad = [0, 8, 0], gravedad = 12, giro = [4, 2, 5], t = 0, sueloY = 0, } = {})`, `animarResorte(valorInicio, valorObjetivo, t, { rigidez = 180, amortiguacion = 14 } = {})`, `animarReboteCaida(obj3D, progreso, { altura = 3.5, yFinal = 0, squash = 0.28, escalaBase = null } = {})`, `animarDeformacionEscala(obj3D, progreso, { desde = [1, 1, 1], hasta = [0.7, 1.3, 1], curva = curvas.smootherstep } = {})` | ============================================================================ |
 | `libreria/estudio3d/camaraCine.js` | 1126 | `sacudidaImpacto(t, tImpacto, { intensidad = 0.2, duracion = 0.24, frecuencia = 60 } = {},)`, `encuadrarSeguro9x16({ anchoObjetos = 2.6, altoObjetos = 2.4, fov = 42, margen = 0.14, aspecto = 9 / 16, } = {})`, `convertirCamara2Da3D({ x = 360, y = 640, zoom = 1, ancho = 720, alto = 1280, altoMundo = 5.4, centroMundo = [0, 1.35, 0], fov = 42, ejeZ = null, compensarSubtitulos = 0, } = {})`, `convertirCamara3Da2D({ pos = [0, 1.35, 7], objetivo = [0, 1.35, 0], fov = 42, ancho = 720, alto = 1280, altoMundo = 5.4, centroMundo = [0, 1.35, 0], } = {})`, `sincronizarCapa2D(elemento, estadoCamara = null, { factorSacudida = 90, sincronizarRoll = true, escalaExtra = 1, opacidad = null, desfasePx = [0, 0], } = {},)`, `crearCamaraCine(ctx)`, `crearTransicionCine(contenedor = null)` | Cámara cinematográfica determinista, planos secuenciales, puente 2D↔3D y transiciones de cine 3D. |
@@ -151,15 +151,31 @@ motor/     →  WebGL determinista, materiales toon, HUD, timeline
 | `libreria/personajeBailando.js` | 354 | `crearPersonajeBailando({ escala = 1.0 } = {})` | — |
 | `libreria/personajes2d/animal.js` | 109 | `crearAnimal(datos)`, `trotar(fase, { guinada = 90, brio = 1 } = {})`, `volar` | Animales por ficha: cuadrúpedo (perro, gato…) y ave. Mismos ejes y mismo trazo que las personas; todo es volumen proyectado. |
 | `libreria/personajes2d/escenas.js` | 87 | `programarPlanos(id, planos, anclasBeat, duracion)`, `construirBeatsPersonajes(escenas, anclas, PLANOS = {})`, `VERSION_PERSONAJES2D` | Une los personajes con el motor (@libreria/personajes2d/escenas.js). |
-| `libreria/personajes2d/esqueleto.js` | 86 | `resolver({ guinada = 0, incl = 0, ladeo = 0, torsion = 0, brazos = [{}, {}], piernas = [{}, {}], cabeza = {} } = {}, H = HUESOS)`, `caminar(fase, { enojo = 0, guinada = 90 } = {})`, `mezclar(a, b, p)`, `gatear(fase, { guinada = 90 } = {})`, `HUESOS`, `LIMITES`, `acota`, `suma`, `resta`, `punto`, `largo`, `unit`, `cruz`, `perp`, `proyecta` | Esqueleto 3D del personaje: huesos de largo fijo, bisagras con límites y proyección con perspectiva. |
+| `libreria/personajes2d/esqueleto.js` | 207 | `resolver({ guinada = 0, cuerpoIncl = 0, incl = 0, ladeo = 0, torsion = 0, brazos = [{}, {}], piernas = [{}, {}], cabeza = {} } = {}, H = HUESOS)`, `caminar(fase, { enojo = 0, guinada = 90 } = {})`, `mezclar(a, b, p)`, `gatear(fase, { guinada = 90 } = {})`, `sentar({ guinada = 0, incl = 4, ladeo = 0, torsion = 0, cruza = 0, brazos = 'regazo', cabeza = {} } = {})`, `poseSubirEscalera(fase = 0, { guinada = 78 } = {})`, `poseAbdominal(fase = 0, { agotado = false, guinada = 90 } = {})`, `poseSentadilla(fase = 0, { mancuernas = false, guinada = 35, objetoIzq = null, objetoDer = null } = {})`, `poseLagartija(fase = 0, { guinada = 90 } = {})`, `poseAcostado({ dormido = false, celular = false, inquieto = 0, guinada = 90, t = 0, objetoCelular = null } = {})`, `poseEstirar(fase = 1, { guinada = 0 } = {})`, `HUESOS`, `LIMITES`, `acota`, `suma`, `resta`, `punto`, `largo`, `unit`, `cruz`, `perp`, `proyecta` | Esqueleto 3D del personaje: huesos de largo fijo, bisagras con límites y proyección con perspectiva. |
 | `libreria/personajes2d/fichas.js` | 19 | `FICHAS` | Elenco base. Un personaje nuevo = copiar la ficha más parecida y cambiar 3 o 4 valores (ver GUIA.md). |
 | `libreria/personajes2d/index.js` | 20 | `crear(ficha)` | Personajes 2D articulados y su puesta en escena (@libreria/personajes2d/index.js). Guía: GUIA.md. |
 | `libreria/personajes2d/paleta.js` | 4 | `TINTA_COLOR`, `DEFS_PERSONA` | Tinta común y luz de la cara. DEFS_PERSONA debe estar dentro del <svg> de la escena. |
-| `libreria/personajes2d/persona.js` | 324 | `union(c)`, `tubo(pts, rad, color, { sombra, desde = 0, tinta = TINTA } = {})`, `eje(a, b, c, redondo = 0.24)`, `banda(a, b, r, color)`, `crearPersona(datos = {})`, `n`, `mz`, `m3`, `P`, `trazo`, `circ`, `curva` | Viste el esqueleto a partir de una ficha (ver fichas.js y GUIA.md): cada pieza es un volumen proyectado, así el escorzo y el orden delante/detrás salen de la geometría. |
-| `libreria/personajes2d/piezas.js` | 49 | `cajero({ etiqueta = 'Tu saldo', saldo = '$380', aviso = '', resalta = 0, lejos = false } = {})`, `billete`, `fajo`, `cajeroDePie`, `panelRanura`, `enRanura`, `tapa`, `tarjeta`, `celular`, `movil`, `hoja`, `calendario`, `registro`, `reloj`, `rodillo`, `chispa`, `sello`, `boligrafo` | Objetos de dinero y banco para escenas con personajes (@libreria/personajes2d/piezas.js). Origen al centro salvo que se diga. |
-| `libreria/personajes2d/tiempo.js` | 20 | `respira(pose, t, fase = 0)`, `mz`, `lim`, `sv`, `golpe`, `ida`, `parpadea`, `temblor`, `suave` | Curvas de tiempo para actuar (@libreria/personajes2d/tiempo.js): funciones puras del instante `t`, en segundos. |
-| `libreria/personajes2d/tomas.js` | 83 | `cuerpo(persona, pose, { x = 360, y = 1100, e = 1, t = null, fase = 0, sombra = true } = {})`, `primerPlano(persona, gesto, { x = 360, y = 480, e = 3.1, giro = 0, sube = 0, nombre = '' } = {})`, `llevar(l, desde, hasta, p, abre = 95)`, `dedo(persona, x, y, { e = 3, l = 1 } = {})`, `manoEscribe(persona, x, y, t = 0, { activo = 1, e = 2.3 } = {})`, `sostiene(persona, objeto, { x = 360, y = 640, medio = 172, e = 2.9, manos = [-1, 1] } = {})`, `actor`, `cam`, `borroso`, `silueta`, `brillo`, `calido`, `farol`, `fondoFijo`, `calleNoche`, `pared`, `caido`, `alaCabeza`, `cruzados`, `alOido`, `amenaza` | Tomas y puesta en escena (@libreria/personajes2d/tomas.js): cámara, primeros planos, cuerpos apoyados, manos en detalle y fondos de noche. |
+| `libreria/personajes2d/persona.js` | 935 | `union(c)`, `tubo(pts, rad, color, { sombra, desde = 0, tinta = TINTA } = {})`, `eje(a, b, c, redondo = 0.24)`, `banda(a, b, r, color)`, `crearPersona(datos = {})`, `n`, `mz`, `m3`, `P`, `trazo`, `circ`, `curva` | Viste el esqueleto a partir de una ficha (ver fichas.js y GUIA.md): cada pieza es un volumen proyectado, así el escorzo y el orden delante/detrás salen de la geometría. |
+| `libreria/personajes2d/piezas.js` | 107 | `cajero({ etiqueta = 'Tu saldo', saldo = '$380', aviso = '', resalta = 0, lejos = false } = {})`, `cintaMetrica(panza = 0.5, { holgada = false, x = 0, y = 0, ancho = 110, alerta = panza > 0.55 } = {})`, `botonCamisaTenso(panza = 0.7, { x = 0, y = 0, escala = 1, colorBoton = '#E8EEF5', colorPiel = '#E7AC82' } = {})`, `billete`, `fajo`, `cajeroDePie`, `panelRanura`, `enRanura`, `tapa`, `tarjeta`, `celular`, `movil`, `hoja`, `calendario`, `registro`, `reloj`, `rodillo`, `chispa`, `sello`, `boligrafo`, `mancuernaMano` | Objetos de dinero y banco para escenas con personajes (@libreria/personajes2d/piezas.js). Origen al centro salvo que se diga. |
+| `libreria/personajes2d/tiempo.js` | 34 | `respira(pose, t, fase = 0)`, `habla(anclas, beat, t, de = 0, a = 999)`, `mz`, `lim`, `sv`, `golpe`, `ida`, `parpadea`, `temblor`, `suave`, `bocaVoz` | Curvas de tiempo para actuar (@libreria/personajes2d/tiempo.js): funciones puras del instante `t`, en segundos. |
+| `libreria/personajes2d/tomas.js` | 89 | `cuerpo(persona, pose, { x = 360, y = 1100, e = 1, t = null, fase = 0, sombra = true } = {})`, `primerPlano(persona, gesto, { x = 360, y = 480, e = 3.1, giro = 0, sube = 0, nombre = '' } = {})`, `llevar(l, desde, hasta, p, abre = 95)`, `dedo(persona, x, y, { e = 3, l = 1 } = {})`, `manoEscribe(persona, x, y, t = 0, { activo = 1, e = 2.3 } = {})`, `sostiene(persona, objeto, { x = 360, y = 640, medio = 172, e = 2.9, manos = [-1, 1] } = {})`, `actor`, `cam`, `borroso`, `silueta`, `brillo`, `calido`, `farol`, `fondoFijo`, `calleNoche`, `pared`, `caido`, `alaCabeza`, `cruzados`, `alOido`, `amenaza` | Tomas y puesta en escena (@libreria/personajes2d/tomas.js): cámara, primeros planos, cuerpos apoyados, manos en detalle y fondos de noche. |
 | `libreria/personajes2d/trazos.js` | 27 | `K`, `lin`, `g`, `rect`, `elipse`, `txt`, `txtDecorado`, `centro`, `DEFS_ESCENA` | Paleta, degradados y trazos comunes del dibujo 2D con personajes (@libreria/personajes2d/trazos.js). Todo devuelve texto SVG. |
+| `libreria/piezas3d/agarres.js` | 96 | `sujetar(persona, lado, obj, tipo, { bam = 0, mira = null } = {})`, `sujetarLapiz(obj, { en, hacia, dedos, palma, escala = 1.42, yema = [0.030, -0.066, 0.118] })`, `escribirCon(persona, s, pluma, punta, { dedos, palma, asoma = 0.040, ...o })`, `ofrecerPluma(persona, s, pluma, extremo, { cola, hacia, ...o })`, `sujetarTarjeta(persona, s, obj, { media = [0.075, 0.04725], desde = 'abajo', ladea = 0.30, muerde = [0.034, 0.028], ...o } = {})`, `AGARRE`, `manoCon`, `centroPu`, `conIndice`, `escalaDe`, `PINZA`, `PINZA_CERRADA`, `pellizcar`, `CANTO`, `agarrarCanto`, `indiceEn`, `TARJETA`, `TARJETA_FRENTE` | Cómo se sujeta cada objeto con la mano articulada: coloca el objeto entre los dedos o calcula la muñeca exacta. |
+| `libreria/piezas3d/animar.js` | 76 | `mezclar(a, b, k)`, `actuar(persona, t, claves, { parpadea = [], fase = 0, respira = 1, luego = null } = {})`, `caminar(t, { de, a, t0, t1, alto, tobillo = 0.09, paso: L = 1.0, separa = 0.15, giro, brazo = 0.2, F })`, `viaje(t, claves)`, `palabras`, `curva`, `sube`, `gesto`, `pulso`, `onda` | Movimiento determinista: todo depende solo del tiempo del beat, así cualquier fotograma se puede pedir suelto. |
+| `libreria/piezas3d/cabeza.js` | 146 | `crearCabeza(quien, { piel, pelo, labio, iris })`, `CENTRO`, `CARAS`, `OJO`, `BOCA_Y`, `CARA0` | Cabeza adulta esculpida en una sola piel: cráneo, pómulos, mandíbula, mentón, cuencas y nariz se funden entre sí. |
+| `libreria/piezas3d/espejo.js` | 18 | `espejoAtras({ muestra, oculta = [], ancho = 0.80, alto = 0.36, desde = [0, 1.76, 0.35], hacia = [0, 1.63, -1.2], media = 0.55, luz = null, fuerza = 1, sinSombra = null })` | Retrovisor que refleja de verdad el asiento de atrás: dibuja la misma escena desde el espejo y la voltea. |
+| `libreria/piezas3d/index.js` | 17 | — | Punto de entrada (barrel) de piezas 3D artesanales reutilizables (@libreria/piezas3d/index.js). |
+| `libreria/piezas3d/luces.js` | 18 | `crearLuces(grupo, { lampara = [0, 1.75, 0.1] } = {})` | Luz por momento del día: atardecer = lo que pasaría sin ti; mañana = hoy; noche = dilema y susto; sol = los vecinos. |
+| `libreria/piezas3d/malla.js` | 144 | `grano(tipo = 'tela', rx = 6, ry = 6)`, `malla(geo, mat, x = 0, y = 0, z = 0)`, `crearTubo(mat, { seg = 36, lados = 22, tapa = undefined, punta = 1, alLargo = false } = {})`, `lienzo(ancho, alto, pintar, { lineal = false } = {})`, `sombraApoyo(radio = 0.25, opacidad = 0.55)`, `distCadena(eje, radios, x, y, z, g)`, `fundir(P0, N0, P, N, q, propia, otra, ancho)`, `alisarUnion(P0, P, N, filas, cols, { doble = false, veces = 5, minimo = 0.0015 } = {})`, `empalmarNormal(N, q, d, g, k)`, `V3`, `aV3`, `lim`, `suave`, `paso`, `mez`, `gauss`, `azar`, `mate`, `pielSSS`, `pa`, `tejido`, `madera`, `metal`, `caja`, `bola`, `cilindro`, `tubo` | Primitivas de modelado 3D deterministas: materiales, cajas redondeadas, tubos posables, lienzos y uniones suaves. |
+| `libreria/piezas3d/mano_fina.js` | 52 | `crearPielFina(mat, PALMA, EXP)` | Piel única para una mano vista de cerca: palma, dedos, pulgar y antebrazo se suman en un solo volumen y se dibuja una sola malla. |
+| `libreria/piezas3d/mano.js` | 154 | `crearMano(mat, { lado = 1, escala = 1, uñas = true, puño = null, muneca = 0.035 } = {})`, `POSES_MANO`, `BASE`, `LARGO`, `pielDe` | Mano articulada de una sola piel: huesos → campo de distancias (uniones suaves) → malla. Nada se pega ni se encaja. |
+| `libreria/piezas3d/movimiento.js` | 81 | `manoEntre(a, b, k, arco = [0, 0, 0])`, `actua(t, inicio, ...claves)`, `habla(anclas, beat, t, de = 0, a = 99)`, `camaraEntre(t, a, d, A, B, forma = curva)`, `manoQueEscribe(persona, e, t, punta, como, { antes, llega, luego, sale } = {})`, `levanta(m, k, vaiven = 0)`, `recorre(obj, t, claves)`, `pega(obj, m0, T0, m)`, `yema(persona, s, m, i, fuera = 0)`, `parpadea`, `golpe`, `deGolpe`, `parado`, `marcoMano` | Movimiento reutilizable para escenas 3D: actuar por claves, manos con arco, boca sincronizada, pluma, papel y objetos. |
+| `libreria/piezas3d/ojo.js` | 176 | `uniformesIris(o = {})`, `crearGlobo({ radio = 1, rIris = 0.5, venas = 1, ...o } = {})`, `GLSL_IRIS` | Globo ocular procedural con dos pupilas en un mismo iris (del video; nace del ojo de la muestra elegida). |
+| `libreria/piezas3d/oreja.js` | 48 | `crearOreja({ s, sdf, mat, alto = 0.115, en = [-0.02, 0.022], abre = 0.38, atras = 0.17 })` | Oreja de verdad: hélix enrollada, surco, antihélix con sus dos ramas, concha hundida, trago, antitrago y lóbulo. |
+| `libreria/piezas3d/pelo.js` | 106 | `peloEl(cab, color, { rapado = false } = {})`, `peloElla(cab, color, { largo = -0.86, onda = 1, raya = 0.055 } = {})`, `barbaCerrada(cab, color)`, `melenaCorta(F)` | Pelo de los dos: él, corte adulto corto a los lados con rizos arriba; ella, melena de una masa con mechones y raya. |
+| `libreria/piezas3d/persona.js` | 172 | `crearPersona(tipo, { ropa = ROPA[tipo] } = {})` | ÉL, ELLA y LA AMIGA: adultos de unas 5,5 cabezas. Un esqueleto con cinemática inversa, de pie o sentados. |
+| `libreria/piezas3d/ropa.js` | 136 | `arrugar(geo, fn, columnas)`, `bajo(tejida, color, rDe, alto)`, `cuelloCamisa(F, mat, color)`, `tapeta(color, zEn, y0, y1, medio = 0.021)`, `crearZapatoRopa({ tobillo = 0.09, L = 1.4, tipo = 'cordones', color = '#3a2c26', piel = null, suela = null, cordon = null, grueso: gordo = 1 } = {})`, `crearLazo(color = '#74409a')`, `tela`, `arrugasTorso`, `boton`, `pu`, `cuelloTejido`, `pliegueManga`, `caidaPantalon` | Materiales y prendas: tela de camisa, puños, cuello, tapeta, pantalón, zapatos y lazo. Nada de aquí mueve huesos ni manos. |
+| `libreria/piezas3d/zapato.js` | 45 | `crearZapato(tipo, { cuero, suela, piel })` | Pie calzado. Origen en el tobillo (0,09 sobre el piso), +Z hacia la punta. 'ella': zapato bajo escotado, tacón corto y empeine a la vista. 'el': zapato de cordones con calcetín. |
 | `libreria/pixel3d/camaraCine.js` | 92 | `easingSuave(t)`, `evaluarCamaraCine(t, tomas, camara, opciones = {})` | Dirección de cámara cinematográfica continua (C1) para @libreria/pixel3d. |
 | `libreria/pixel3d/fisicaVerificador.js` | 88 | `auditarColisionesPares(pares, toleranciaDefecto = 0.03, espacioRef = null)` | Verificador geométrico de no-interpenetración (colisiones AABB en espacio del ensamblaje) |
 | `libreria/pixel3d/fuenteBitmap.js` | 167 | `medirTextoPixel(texto, escala = 1, espaciado = 1)`, `dibujarTextoPixel(ctx, texto, x, y, color = '#FFFFFF', escala = 1, opciones = {})`, `dibujarLineasResaltadas(ctx, lineasSegmentos, xCentro, yInicio, opciones = {})` | Fuente bitmap pixel-art 5x7 nativa para @libreria/pixel3d. |
@@ -179,7 +195,7 @@ motor/     →  WebGL determinista, materiales toon, HUD, timeline
 
 | Archivo | Líneas | Flags CLI | Función |
 |---|---:|---|---|
-| `scripts/acceso_lecturas.mjs` | 163 | — | Cada agente de estación abre solo lo que su tarea necesita. Lo llama guardian_lecturas.mjs antes de cada lectura. |
+| `scripts/acceso_lecturas.mjs` | 164 | — | Cada agente de estación abre solo lo que su tarea necesita. Lo llama guardian_lecturas.mjs antes de cada lectura. |
 | `scripts/actuaciones.mjs` | 298 | — | Catálogo cerrado de actuaciones vocales por micro-segmentos. |
 | `scripts/actualizar_mapa.mjs` | 962 | `--forzar`, `--vigilar` | Generador y vigilante automático de MAPA_PROYECTO.md para VIDEOCODE. |
 | `scripts/actualizar_stupy_doo.mjs` | 443 | `--conservar`, `--simular`, `--sin-audio`, `--sin-visual`, `--solo-lista`, `--video` | Automatiza por completo el flujo de Stupy Doo sin gastar tokens de ningún LLM. |
@@ -193,7 +209,7 @@ motor/     →  WebGL determinista, materiales toon, HUD, timeline
 | `scripts/auditoria_contraste.mjs` | 766 | `--ayuda`, `--beats`, `--help`, `--json`, `--muestras`, `--proyecto`, `--sin-guardar` | — |
 | `scripts/auditoria_diseno_2d.mjs` | 539 | `--ayuda`, `--estricto`, `--forzar`, `--generar-plan`, `--help`, `--json`, `--proyecto` | — |
 | `scripts/auditoria_flashes.mjs` | 319 | `--ayuda`, `--fps-muestreo`, `--help`, `--json`, `--movimiento-reducido`, `--proyecto`, `--sin-guardar`, `--umbral-luma`, `--video` | — |
-| `scripts/auditoria_qa.mjs` | 2288 | `--json`, `--json-progreso`, `--proyecto`, `--python`, `--solo-guion-audio` | Auditoría automática de calidad (QA) de proyectos VIDEOCODE. |
+| `scripts/auditoria_qa.mjs` | 2290 | `--json`, `--json-progreso`, `--proyecto`, `--python`, `--solo-guion-audio` | Auditoría automática de calidad (QA) de proyectos VIDEOCODE. |
 | `scripts/auditoria_ritmo.mjs` | 157 | `--con-visual`, `--proyecto` | — |
 | `scripts/auditoria_similitud_visual.mjs` | 413 | `--ayuda`, `--help`, `--json`, `--movimiento-reducido`, `--proyecto`, `--sin-guardar`, `--umbral-phash`, `--umbral-ssim`, `--video` | — |
 | `scripts/auditoria_video.mjs` | 232 | `--ayuda`, `--help`, `--json`, `--proyecto`, `--reusar-contraste`, `--solo` | — |
@@ -202,27 +218,29 @@ motor/     →  WebGL determinista, materiales toon, HUD, timeline
 | `scripts/buscar_video_skills.mjs` | 117 | — | — |
 | `scripts/calendario_publicacion.mjs` | 139 | `--fecha`, `--forzar`, `--json`, `--listar`, `--planificar`, `--verificar` | — |
 | `scripts/calentar_colab.mjs` | 135 | `--ayuda`, `--cache-dir`, `--con-whisper`, `--help`, `--intentos-gpu`, `--json`, `--sin-nucleo`, `--sin-whisper` | Pre-calienta la VM de Google Colab (GPU, Node, npm ci / caché de Drive, Chromium y Whisper) |
-| `scripts/candado_navegador.mjs` | 96 | — | Candado del Chromium de VIDEOCODE (el que instala Playwright). En su lugar queda un portero que solo lo abre si la orden tiene |
-| `scripts/cerrar_video.mjs` | 628 | `--desde-cero`, `--forzar`, `--mantener-colab`, `--proyecto`, `--simular`, `--solo-previo` | Cierre mecánico de un video (0 tokens): todo lo que NO necesita criterio, en una sola orden. |
-| `scripts/chat_arreglos.mjs` | 394 | — | Arregla sin gastar mensajes los fallos mecánicos de la respuesta del chat (lo usa modo_chat.mjs). |
-| `scripts/chat_contenido.mjs` | 483 | — | Contenido del modo de pocos mensajes (lo usa modo_chat.mjs): el texto que el dueño pega en el chat, la lectura de la |
+| `scripts/candado_navegador.mjs` | 113 | `--confirmado-en-chat` | Candado del Chromium de VIDEOCODE (el que instala Playwright). En su lugar queda un portero que solo lo abre si la orden tiene |
+| `scripts/cerrar_video.mjs` | 629 | `--desde-cero`, `--forzar`, `--mantener-colab`, `--proyecto`, `--simular`, `--solo-previo` | Cierre mecánico de un video (0 tokens): todo lo que NO necesita criterio, en una sola orden. |
+| `scripts/chat_arreglos.mjs` | 463 | — | Arregla sin gastar mensajes los fallos mecánicos de la respuesta del chat (lo usa modo_chat.mjs). |
+| `scripts/chat_contenido.mjs` | 489 | — | Contenido del modo de pocos mensajes (lo usa modo_chat.mjs): el texto que el dueño pega en el chat, la lectura de la |
 | `scripts/colab_remoto.py` | 421 | — | Ayudante que corre DENTRO de la máquina de Colab. Lo sube y lo llama scripts/en_colab.mjs. |
 | `scripts/colab_vigilante.mjs` | 173 | `--minutos`, `--sesion` | Vigilante ligero de inactividad para Google Colab CLI. |
-| `scripts/compilar_guion.mjs` | 973 | `--entrada`, `--json`, `--proyecto`, `--sobrescribir`, `--solo-auditar` | — |
+| `scripts/compilar_guion.mjs` | 983 | `--entrada`, `--json`, `--proyecto`, `--sobrescribir`, `--solo-auditar` | — |
 | `scripts/congelar_rasgos.mjs` | 383 | — | — |
 | `scripts/consolidar_duplicados.mjs` | 334 | `--aplicar`, `--json`, `--restaurar` | Consolida proyectos duplicados (misma idea con otro nombre o sufijo `_v2`). |
 | `scripts/contexto_beat.mjs` | 248 | `--beat`, `--incluir-api`, `--proyecto`, `--salida` | Construye un paquete JSON compacto y acotado para editar un beat específico con IA. |
 | `scripts/descargar_referencia.mjs` | 124 | — | — |
 | `scripts/diagnostico_utileria.mjs` | 224 | `--json`, `--plan`, `--proyecto` | Diagnostica la duplicación de `utileria/` por proyecto frente a `libreria/`. |
-| `scripts/efectos_sonido.mjs` | 229 | — | Lectura, búsqueda, nivelado y medición de efectos de sonido (0 tokens). |
-| `scripts/en_colab.mjs` | 598 | `--confirmar-local`, `--local`, `--opcion`, `--proyecto` | Ejecuta en Colab cualquier orden del repo que dibuje, renderice o codifique, y trae a la PC solo lo que cambió. |
-| `scripts/equipo_local.mjs` | 120 | — | La PC del dueño no dibuja, no renderiza y no sintetiza voz sin su permiso. Todo eso va a Colab. |
+| `scripts/directo.mjs` | 92 | `--esperar-cola`, `--fotos`, `--paso`, `--proyecto` | Modo directo (skill vc-directo): un video 3D con código propio, hecho por un solo agente en un chat nuevo. |
+| `scripts/efectos_sonido.mjs` | 233 | — | Lectura, búsqueda, nivelado y medición de efectos de sonido (0 tokens). |
+| `scripts/en_colab.mjs` | 616 | `--confirmar-local`, `--esperar-cola`, `--local`, `--opcion`, `--proyecto` | Ejecuta en Colab cualquier orden del repo que dibuje, renderice o codifique, y trae a la PC solo lo que cambió. |
+| `scripts/equipo_local.mjs` | 146 | — | La PC del dueño no dibuja, no renderiza y no sintetiza voz sin su permiso. Todo eso va a Colab. |
 | `scripts/escuela.mjs` | 157 | `--capturar`, `--desde`, `--devolver`, `--ejercicio`, `--encargar`, `--esfuerzo`, `--modelo`, `--vueltas` | — |
 | `scripts/esquema_escenas.mjs` | 997 | `--json` | — |
 | `scripts/esquema_laboratorio.mjs` | 409 | — | Validación de escenas.json con motor "laboratorio2d" (@libreria/laboratorio2d). |
 | `scripts/estado_plan.mjs` | 821 | `--forzar`, `--reiniciar-visual`, `--todos` | — |
-| `scripts/exportar_redes.mjs` | 291 | `--ayuda`, `--entrada`, `--help`, `--perfiles`, `--portada-seg`, `--proyecto`, `--seco`, `--teaser`, `--teaser-beats` | — |
+| `scripts/exportar_redes.mjs` | 304 | `--ayuda`, `--entrada`, `--help`, `--perfiles`, `--portada-seg`, `--proyecto`, `--seco`, `--teaser`, `--teaser-beats` | — |
 | `scripts/extraer_fondo_espectral.py` | 483 | — | Extractor espectral avanzado multi-cluster (FFT sub-muestra + consenso STFT híbrido anti-voz). |
+| `scripts/firma_sonora.mjs` | 245 | — | Firma sonora del canal: el motivo «Salto» en tres versiones, compuesto a la medida de cada video. |
 | `scripts/fotos.mjs` | 240 | `--carpeta`, `--codigo`, `--codigo64`, `--escala`, `--fotos`, `--limpio`, `--pagina`, `--png`, `--proyecto`, `--recorte`, `--redibujar` | Fotos rápidas de cualquier momento del video, para mirar y corregir mientras se dibuja. Es la ÚNICA forma de sacarlas: |
 | `scripts/generar_anclas_beats.mjs` | 145 | `--ayuda`, `--help`, `--json`, `--proyecto` | — |
 | `scripts/generar_anclas_palabras.mjs` | 560 | `--proyecto` | Genera proyectos/<id>/utileria/anclasPalabras.js con tiempos exactos por palabra (faster_whisper + alineación al guion) |
@@ -239,56 +257,59 @@ motor/     →  WebGL determinista, materiales toon, HUD, timeline
 | `scripts/generar_ideas.mjs` | 503 | `--guion`, `--json`, `--n`, `--no-guardar`, `--salida`, `--semilla`, `--sin-archivo`, `--tema` | Generador local de ideas y ganchos para shorts de VIDEOCODE (0 tokens, sin IA). |
 | `scripts/generar_musica_referencia.py` | 365 | — | Generador Hi-Fi de pistas de fondo estilo Synthwave / Analog Pad Retro (estilo Juno-106 / Lo-Fi 80s), |
 | `scripts/generar_sfx_base.mjs` | 382 | `--forzar` | Generador de efectos de sonido base para VIDEOCODE. |
+| `scripts/gpu_dedicada.mjs` | 57 | — | En la PC del dueño solo se usa la gráfica dedicada (NVIDIA). La integrada queda bloqueada siempre, por tres vías: |
 | `scripts/guardian_lecturas.mjs` | 229 | — | Guardián de lecturas: evita que un agente pague dos veces por lo mismo, sin quitarle nada que necesite. |
-| `scripts/guardian_reparto.mjs` | 595 | `--estacion`, `--motivo`, `--proyecto` | Guardián del reparto: en un video nuevo, cada estación la hace un agente limpio. |
+| `scripts/guardian_reparto.mjs` | 605 | `--estacion`, `--motivo`, `--proyecto` | Guardián del reparto: en un video nuevo, cada estación la hace un agente limpio. |
 | `scripts/guardian_universal.mjs` | 68 | — | El mismo guardián (guardian_reparto.mjs) para los programas que no son Claude Code. Traduce la acción que anuncia cada uno, |
-| `scripts/hacer_manual.mjs` | 365 | `--archivo`, `--paso`, `--proyecto`, `--sin-subtitulos` | Los pasos que hace el dueño (pasos.mjs). Cero agentes: él pone su texto, su voz o sus imágenes, y el programa hace el resto. |
+| `scripts/hacer_manual.mjs` | 388 | `--archivo`, `--paso`, `--proyecto`, `--sin-subtitulos` | Los pasos que hace el dueño (pasos.mjs). Cero agentes: él pone su texto, su voz o sus imágenes, y el programa hace el resto. |
 | `scripts/hoja_contacto.mjs` | 362 | `--ayuda`, `--cuadros`, `--directorio`, `--help`, `--json`, `--movimiento-reducido`, `--proyecto`, `--video` | — |
 | `scripts/informe_gasto.mjs` | 119 | `--proyecto` | Informe de gasto real de un video hecho con Claude Code (0 tokens). SOLO INFORMA: no limita, no |
 | `scripts/inspector_previo.mjs` | 464 | `--proyecto` | — |
 | `scripts/juez_direccion.mjs` | 507 | `--proyecto` | ============================================================================= |
 | `scripts/juez_sin_audio.mjs` | 183 | `--proyecto` | ============================================================================= |
-| `scripts/lazo.mjs` | 332 | `--cambio`, `--causa`, `--predecir`, `--proyecto`, `--retencion`, `--retirar`, `--tipo` | scripts/lazo.mjs — Lazo de mejora tipo PID entre videos (0 tokens, sin red ni navegador). |
+| `scripts/lazo.mjs` | 343 | `--cambio`, `--causa`, `--predecir`, `--proyecto`, `--retencion`, `--retirar`, `--tipo` | scripts/lazo.mjs — Lazo de mejora tipo PID entre videos (0 tokens, sin red ni navegador). |
 | `scripts/limites_duros.mjs` | 588 | — | Cargador central de reglas/limites_duros.json, perfiles por estilo, catálogo SFX y utilidades de validación de compuertas. |
 | `scripts/limpiar_proyecto.mjs` | 195 | `--completo`, `--dry-run`, `--json`, `--simular` | Limpieza automática y segura de logs, temporales y residuos de depuración en VIDEOCODE. |
-| `scripts/lint_beats.mjs` | 866 | `--json`, `--proyecto` | — |
+| `scripts/lint_beats.mjs` | 867 | `--json`, `--proyecto` | — |
 | `scripts/medidor_estetico.mjs` | 774 | `--ayuda`, `--calibrar`, `--help`, `--imagenes`, `--json`, `--proyecto`, `--sin-guardar`, `--sin-hoja`, `--styleframes`, `--video` | — |
 | `scripts/metricas_publicacion.mjs` | 137 | `--json`, `--proyecto` | scripts/metricas_publicacion.mjs — Tabla Ret/Eng comparada de vídeos publicados. |
 | `scripts/mezcla_pro_anterior.mjs` | 366 | `--movimiento-reducido`, `--proyecto`, `--publicar` | Mezclador de los videos creados hasta el 2026-12-24 (lista en `reglas/mezcla_anterior.json`), conservado tal cual |
-| `scripts/mezcla_pro.mjs` | 591 | `--forzar`, `--movimiento-reducido`, `--proyecto`, `--publicar`, `--salida` | Mezclador profesional genérico Float32 48 kHz estéreo para cualquier proyecto de VIDEOCODE. |
-| `scripts/modo_chat.mjs` | 349 | `--datos`, `--proyecto`, `--tema` | — |
-| `scripts/modo_rapido.mjs` | 213 | `--buscar`, `--estilo`, `--pieza`, `--proyecto`, `--todos` | Los modos de producción. El estilo se elige igual en los dos; cambia de dónde salen las piezas: |
+| `scripts/mezcla_pro.mjs` | 599 | `--forzar`, `--movimiento-reducido`, `--musica`, `--proyecto`, `--publicar`, `--salida` | Mezclador profesional genérico Float32 48 kHz estéreo para cualquier proyecto de VIDEOCODE. |
+| `scripts/modo_chat.mjs` | 534 | `--aprobar-fotogramas`, `--aprobar-guion`, `--datos`, `--mantener-colab`, `--proyecto`, `--tema` | — |
+| `scripts/modo_rapido.mjs` | 221 | `--buscar`, `--estilo`, `--pieza`, `--proyecto`, `--todos` | Los modos de producción. El estilo se elige igual en los dos; cambia de dónde salen las piezas: |
 | `scripts/montar_manual.mjs` | 104 | `--proyecto` | Monta el video con las fotos y clips del dueño, su voz, la música y los subtítulos. Corre en Colab, sin navegador ni agentes. |
 | `scripts/motor_calificador.mjs` | 333 | — | — |
 | `scripts/muestras_estilo.mjs` | 332 | `--proyecto` | Muestras de estilo: el mismo gancho en 2 o 3 estilos, para que el dueño elija mirando. |
 | `scripts/nucleo_proyectos.mjs` | 331 | — | Módulo único de rutas, validación de IDs, lectura de proyectos y tiempos para VIDEOCODE. |
 | `scripts/paginas_paralelas.mjs` | 60 | — | Reparte los fotogramas de una revisión entre varias páginas del navegador. |
 | `scripts/panel_aprendizaje.mjs` | 341 | `--json` | scripts/panel_aprendizaje.mjs — Panel de automejora: rendimiento real + rasgos del guion. |
-| `scripts/paquete_publicacion.mjs` | 340 | `--ayuda`, `--fecha`, `--forzar`, `--forzar-qa`, `--help`, `--proyecto`, `--stdout` | — |
+| `scripts/paquete_publicacion.mjs` | 346 | `--ayuda`, `--fecha`, `--forzar`, `--forzar-qa`, `--help`, `--proyecto`, `--stdout` | — |
 | `scripts/partitura.mjs` | 37 | `--proyecto` | Partitura de dirección (escenas/2): imprime cada acción en su segundo real de la voz y marca |
 | `scripts/pasos.mjs` | 138 | — | Quién hace cada paso de un video y quién lo revisa: el dueño (manual) o los agentes y programas (automático). |
 | `scripts/patch_estado_escena.js` | 8 | — | — |
-| `scripts/permiso_dueno.mjs` | 135 | `--motivo` | La ventana de permiso del dueño. Es igual para todos los programas de agentes (Claude Code, Gemini, Antigravity, OpenCode…): |
+| `scripts/permiso_dueno.mjs` | 142 | `--confirmado-en-chat`, `--motivo` | Permiso del dueño para usar la PC local (todo desde el chat, sin ventanas ni notificaciones de escritorio): |
 | `scripts/permiso_regresion.mjs` | 95 | — | Permiso del dueño para aceptar los fotogramas de la regresión visual como nueva referencia. |
-| `scripts/piezas.mjs` | 307 | `--estado`, `--pieza`, `--proyecto` | Compuerta de piezas (videos 3D y videos que replican una referencia): ¿se reconoce lo dibujado? |
-| `scripts/pizarron.mjs` | 550 | `--inconclusos`, `--proyecto`, `--todos` | Pizarrón automático por proyecto (0 tokens, sin navegador ni red): proyectos/<id>/PIZARRON.md |
+| `scripts/piezas.mjs` | 309 | `--estado`, `--pieza`, `--proyecto` | Compuerta de piezas (videos 3D y videos que replican una referencia): ¿se reconoce lo dibujado? |
+| `scripts/pizarron.mjs` | 563 | `--inconclusos`, `--proyecto`, `--todos` | Pizarrón automático por proyecto (0 tokens, sin navegador ni red): proyectos/<id>/PIZARRON.md |
 | `scripts/plan_mejoras_estado.mjs` | 179 | `--estado`, `--nota`, `--proyecto`, `--siguiente`, `--tarea` | Actualiza automáticamente el plan de mejoras de un proyecto (PLAN_MEJORAS.md). |
 | `scripts/pre_vuelo.mjs` | 1158 | `--con-qa`, `--estricto`, `--json`, `--proyecto`, `--quiet`, `--silencioso`, `--sin-cache`, `--solo-sintaxis` | Pre-vuelo sin IA: valida sintaxis, imports, JSON y salud del repositorio |
 | `scripts/preparar_laboratorio.mjs` | 114 | `--proyecto` | Prepara un proyecto para el motor Laboratorio 2D (estilo editorial oscuro). |
-| `scripts/probar_acceso.mjs` | 106 | — | Pruebas del acceso por estación, en un repositorio de mentira: npm run probar:acceso (también dentro de probar:cierre) |
+| `scripts/probar_acceso.mjs` | 107 | — | Pruebas del acceso por estación, en un repositorio de mentira: npm run probar:acceso (también dentro de probar:cierre) |
 | `scripts/probar_anclas_cache.mjs` | 190 | `--test` | Pruebas unitarias puras para la caché incremental SHA-256 de faster_whisper en generar_anclas_palabras.mjs. |
 | `scripts/probar_calentar_colab.mjs` | 235 | — | Pruebas unitarias puras (sin Colab real, sin red ni Chromium) para pre-calentamiento |
 | `scripts/probar_candado.mjs` | 191 | `--default-cancel`, `--no-markup`, `--text` | Intenta saltarse el candado, la ventana y el guardián de cada programa, sin abrir ningún navegador real: npm run probar:candado |
-| `scripts/probar_chat.mjs` | 292 | — | Pruebas del modo de pocos mensajes, en una carpeta temporal y sin red: npm run probar:cierre |
+| `scripts/probar_chat.mjs` | 401 | — | Pruebas del modo de pocos mensajes, en una carpeta temporal y sin red: npm run probar:cierre |
 | `scripts/probar_cierre.mjs` | 150 | — | Pruebas rápidas del cierre mecánico (sin render ni navegador): npm run probar:cierre |
 | `scripts/probar_efectos.mjs` | 116 | — | Prueba de lectura, medición y revisión de efectos de sonido, con audio sintético: npm run probar:efectos |
-| `scripts/probar_elenco2d.mjs` | 20 | — | Revisa todas las fichas: huesos constantes, límites, pies en el suelo y dibujo sin valores rotos. |
-| `scripts/probar_equipo_local.mjs` | 60 | — | Pruebas del bloqueo de la PC y del envío a Colab (sin red ni navegador): npm run probar:equipo |
+| `scripts/probar_elenco2d.mjs` | 30 | — | Revisa todas las fichas: huesos constantes, límites, pies en el suelo y dibujo sin valores rotos. |
+| `scripts/probar_equipo_local.mjs` | 79 | — | Pruebas del bloqueo de la PC y del envío a Colab (sin red ni navegador): npm run probar:equipo |
 | `scripts/probar_escenarios2d.mjs` | 17 | — | Compuerta del molde de escenarios: cada lugar, hora y clima debe dibujarse limpio, repetible, ligero y sin saltos de cámara. |
 | `scripts/probar_escuela.mjs` | 39 | `--conversation`, `--dangerously-skip-permissions`, `--effort` | Recorre un encargo completo con un `agy` simulado: conversación, vueltas, captura real y corte cuando ya no hay fallas. |
 | `scripts/probar_esqueleto2d.mjs` | 27 | — | Prueba numérica del esqueleto: node scripts/probar_esqueleto2d.mjs |
 | `scripts/probar_estilo.mjs` | 81 | — | Pruebas de la elección de estilo, en una carpeta temporal: npm run probar:cierre |
+| `scripts/probar_firma.mjs` | 82 | — | Pruebas de la firma sonora del canal: npm run probar:firma |
 | `scripts/probar_fotos.mjs` | 50 | — | Pruebas de la orden de fotos (sin red ni navegador): npm run probar:fotos |
+| `scripts/probar_gpu_dedicada.mjs` | 95 | — | Comprueba que la gráfica integrada no se puede usar en la PC, sin abrir ningún navegador: npm run probar:gpu |
 | `scripts/probar_inspector_y_mezcla.mjs` | 335 | — | Pruebas unitarias puras para el inspector pre-render unificado, paginas_paralelas y mezcla_pro. |
 | `scripts/probar_lazo.mjs` | 147 | — | Pruebas del lazo de mejora y de la pasada única de capturas: npm run probar:lazo |
 | `scripts/probar_lecturas.mjs` | 160 | — | Pruebas del guardián de lecturas, en una carpeta temporal: npm run probar:cierre |
@@ -306,11 +327,11 @@ motor/     →  WebGL determinista, materiales toon, HUD, timeline
 | `scripts/puntuar_gancho.mjs` | 148 | `--archivo`, `--json`, `--proyecto`, `--texto` | scripts/puntuar_gancho.mjs — Puntúa variantes de gancho (Beat 01) en 0 tokens. |
 | `scripts/recortar_salidas.mjs` | 79 | — | Acorta lo que una orden devuelve al agente, sin quitarle nada que necesite. Lo usa guardian_lecturas.mjs después de cada Bash. |
 | `scripts/registrar_tokens.mjs` | 635 | `--fase`, `--importar-runs`, `--json`, `--modelo`, `--nota`, `--presupuesto`, `--proyecto`, `--sincronizar`, `--tokens-in`, `--tokens-out` | Registro acumulativo de gasto de tokens de IA por proyecto (creación + modificaciones). |
-| `scripts/regresion_visual.mjs` | 305 | `--aprobar`, `--capturar`, `--hook` | — |
+| `scripts/regresion_visual.mjs` | 305 | `--aprobar`, `--capturar`, `--confirmado-en-chat`, `--hook` | — |
 | `scripts/render_colab.mjs` | 36 | `--apagar-colab`, `--beat`, `--encoder`, `--gpu`, `--incluir-modelos-3d`, `--incremental`, `--modo`, `--motion-blur`, `--mudo`, `--proyecto`, `--workers` | Render de video en la GPU de Google Colab. Cero uso de la PC. Lo usa también `npm run render`. |
 | `scripts/render_pixel3d.mjs` | 162 | `--proyecto`, `--solo-preview` | Renderizador determinista para proyectos @libreria/pixel3d (1080x1920, 30 fps, pixel-art exacto). |
 | `scripts/render_preview.mjs` | 414 | `--beat`, `--json`, `--json-progreso`, `--proyecto` | Hoja de contactos determinista de un proyecto o de un beat. |
-| `scripts/render_video.mjs` | 2235 | `--aislar-red`, `--audio`, `--beat`, `--encoder`, `--exigir-qa`, `--forzar`, `--gpu`, `--incremental`, `--json`, `--json-progreso`, `--local`, `--modo`, `--motion-blur`, `--movimiento-reducido`, `--mudo`, `--obturador`, `--proyecto`, `--sin-cdp`, `--submuestras`, `--workers` | Render de video con aceleración GPU (NVIDIA + NVENC + todos los núcleos) y caché incremental por beat. |
+| `scripts/render_video.mjs` | 2275 | `--aislar-red`, `--audio`, `--beat`, `--encoder`, `--exigir-qa`, `--forzar`, `--gpu`, `--incremental`, `--json`, `--json-progreso`, `--local`, `--modo`, `--motion-blur`, `--movimiento-reducido`, `--mudo`, `--obturador`, `--proyecto`, `--sin-cdp`, `--submuestras`, `--workers` | Render de video con aceleración GPU (NVIDIA + NVENC + todos los núcleos) y caché incremental por beat. |
 | `scripts/rendimiento.mjs` | 169 | `--guardar` | scripts/rendimiento.mjs — Una sola pasada por las capturas de rendimiento de todos los videos. |
 | `scripts/reporte_proyecto.mjs` | 614 | `--ayuda`, `--help` | Reporte unificado de un proyecto renderizado. |
 | `scripts/restaurar_musica_hifi.py` | 227 | — | Restauración espectral Hi-Fi con validación matemática estricta (>= 0.95). |
@@ -334,6 +355,7 @@ motor/     →  WebGL determinista, materiales toon, HUD, timeline
 | Proyecto | Beats | Duración (fuente) | Guion | MP4 | QA |
 |---|---:|---|---|---|---|
 | `alcaldes_surrealistas_2026` | 10 | 57.00 s (proyecto.json) | Sí | No | No |
+| `ano_nuevo_en_el_mundo` | 16 | — | Sí | No | No |
 | `arbol_ingenieria` | 20 | 172.00 s (proyecto.json) | Sí | No | No |
 | `babilonia_hombre_rico` | 18 | — | Sí | No | No |
 | `bancos_llaman_original` | 16 | 102.83 s (proyecto.json) | Sí | No | No |
@@ -350,6 +372,7 @@ motor/     →  WebGL determinista, materiales toon, HUD, timeline
 | `cajero_familiar_fallecido` | 21 | 156.00 s (proyecto.json) | Sí | No | No |
 | `cajero_no_entrego_dinero` | 16 | 114.30 s (audio_tiempos.json) | Sí | Sí | qa(35/35) |
 | `cajero_no_entrego_dinero_v2` | 16 | 114.30 s (audio_tiempos.json) | Sí | Sí | No |
+| `casa_por_dentro` | 4 | 91.30 s (audio_tiempos.json) | Sí | No | No |
 | `casa_sin_testamento` | 21 | 158.47 s (audio_tiempos.json) | Sí | Sí | qa(17/18) |
 | `celular_cuando_falleces` | 2 | 123.83 s (audio_tiempos.json) | Sí | Sí | qa(36/38) |
 | `celular_robado_banco` | 21 | 167.07 s (audio_tiempos.json) | Sí | Sí | qa(17/18) |
@@ -371,33 +394,47 @@ motor/     →  WebGL determinista, materiales toon, HUD, timeline
 | `democracia_parche_a_parche` | 20 | 152.00 s (proyecto.json) | Sí | No | No |
 | `despertar_3am_todas_las_noches` | 16 | 98.23 s (audio_tiempos.json) | Sí | Sí | qa(37/38) |
 | `deudas_fallecido` | 20 | 136.50 s (proyecto.json) | Sí | No | No |
+| `devolver_dinero_directo` | 6 | 28.63 s (audio_tiempos.json) | Sí | No | No |
 | `dinero_banco_fallecido` | 27 | 164.70 s (proyecto.json) | Sí | No | No |
 | `dinero_banco_quiebra` | 24 | 171.90 s (proyecto.json) | Sí | No | No |
 | `dinero_banco_quiebra_v2` | 18 | 152.00 s (proyecto.json) | Sí | No | No |
+| `directo_ensayo` | 2 | 5.17 s (audio_tiempos.json) | Sí | Sí | No |
+| `directo_platos` | 16 | 67.57 s (audio_tiempos.json) | Sí | Sí | No |
 | `dormir_lado_izquierdo_vs_derecho` | 16 | 106.90 s (audio_tiempos.json) | Sí | No | qa(31/38) |
+| `ducha_electrica_por_dentro` | 13 | 94.63 s (audio_tiempos.json) | Sí | No | No |
+| `ejercicios_en_silla` | 6 | 36.63 s (audio_tiempos.json) | Sí | No | No |
 | `elecciones_catamayo_2026` | 28 | 150.00 s (proyecto.json) | Sí | No | No |
-| `estatura_hijos_pareja` | 5 | 155.67 s (audio_tiempos.json) | Sí | No | No |
+| `empleado_del_mes` | 23 | 171.17 s (audio_tiempos.json) | Sí | No | No |
+| `estatura_hijos_pareja` | 20 | 155.67 s (audio_tiempos.json) | Sí | Sí | qa(35/36) |
 | `firma_de_aval` | 22 | — | Sí | No | No |
 | `ford_modelo_t` | 20 | 95.77 s (proyecto.json) | Sí | No | No |
 | `glock18_pixel3d` | 0 | 28.80 s (proyecto.json) | No | Sí | No |
-| `gusanos_transparentes_ojo` | 11 | 85.50 s (audio_tiempos.json) | Sí | No | No |
+| `gusanos_transparentes_ojo` | 12 | 91.97 s (audio_tiempos.json) | Sí | Sí | No |
+| `hijo_que_cuido_a_mama` | 21 | 150.87 s (audio_tiempos.json) | Sí | No | No |
+| `historia_pasta_dientes` | 15 | 84.33 s (audio_tiempos.json) | No | No | No |
+| `irs_pregunta_ciudadania` | 8 | — | Sí | No | No |
 | `isla_de_calor_urbana` | 16 | 101.10 s (audio_tiempos.json) | Sí | No | No |
 | `jarro_de_aire_boiler` | 22 | — | Sí | No | No |
 | `la_puerta_de_los_19m` | 20 | 152.00 s (proyecto.json) | Sí | No | No |
+| `lavar_el_pollo` | 18 | 132.90 s (audio_tiempos.json) | Sí | No | No |
 | `llamada_voz_clonada` | 22 | 162.60 s (audio_tiempos.json) | Sí | No | qa(36/36) |
 | `minutos_regalados` | 17 | — | Sí | No | No |
+| `montes_mas_altos` | 17 | — | Sí | No | No |
 | `mujeres_al_volante` | 16 | 114.70 s (audio_tiempos.json) | Sí | Sí | qa(36/36) |
 | `olla_express_por_dentro` | 20 | — | Sí | No | No |
 | `orejas_crecen_edad` | 20 | 153.67 s (audio_tiempos.json) | Sí | No | qa(20/34) |
 | `pago_minimo_tarjeta` | 22 | 141.70 s (proyecto.json) | Sí | No | No |
+| `panza_25` | 9 | 91.57 s (audio_tiempos.json) | Sí | Sí | qa(36/36) |
 | `papel_higienico_no_limpia` | 16 | 91.20 s (audio_tiempos.json) | Sí | Sí | qa(36/38) |
 | `papeleta_cpccs_2026` | 24 | 148.00 s (proyecto.json) | Sí | No | No |
+| `pasta_dientes_como_se_hace` | 15 | 107.23 s (audio_tiempos.json) | Sí | No | No |
 | `piloto_skills_transferencia` | 4 | 35.37 s (audio_tiempos.json) | Sí | Sí | qa(13/16) |
 | `pizza_18_vs_12` | 7 | 52.80 s (audio_tiempos.json) | Sí | Sí | No |
 | `policoria_dos_pupilas` | 14 | 105.47 s (audio_tiempos.json) | Sí | Sí | qa(34/34) |
-| `pollo_naranja` | 21 | 153.90 s (audio_tiempos.json) | Sí | No | No |
+| `pollo_naranja` | 21 | 153.90 s (audio_tiempos.json) | Sí | Sí | No |
 | `portero_penal_quieto` | 20 | — | Sí | No | No |
 | `prestar_dinero_familia` | 20 | 148.20 s (proyecto.json) | Sí | No | No |
+| `prueba_modo_auto` | 12 | 80.20 s (audio_tiempos.json) | Sí | Sí | qa(36/36) |
 | `refrigerador_por_detras` | 22 | — | Sí | No | No |
 | `rentar_vs_comprar_casa` | 24 | 232.50 s (proyecto.json) | Sí | No | No |
 | `rentar_vs_comprar_casa_en` | 24 | 225.00 s (proyecto.json) | Sí | No | No |
@@ -451,6 +488,7 @@ motor/     →  WebGL determinista, materiales toon, HUD, timeline
 | `_pruebas/escritorio_fiesta` | 6 | 24.00 s (proyecto.json) | No | No | No |
 | `_pruebas/fabrica_planos` | 6 | 36.00 s (audio_tiempos.json) | Sí | No | No |
 | `_pruebas/laboratorio_2d` | 7 | 42.64 s (proyecto.json) | No | No | No |
+| `_pruebas/maniqui_silla` | 1 | — | No | Sí | No |
 | `_pruebas/piloto_10s` | 3 | — | Sí | No | No |
 | `_pruebas/piloto_cine_banco` | 1 | 4.40 s (audio_tiempos.json) | Sí | No | No |
 | `_pruebas/planos_maestros` | 8 | 24.00 s (audio_tiempos.json) | Sí | No | No |
@@ -470,12 +508,12 @@ motor/     →  WebGL determinista, materiales toon, HUD, timeline
 
 ## 6. Estado y deuda visible (calculado)
 
-- **Sin `guion.json`:** `glock18_pixel3d`.
-- **Sin `audio_tiempos.json`:** `alcaldes_surrealistas_2026`, `arbol_ingenieria`, `babilonia_hombre_rico`, `bancos_llaman_original`, `bancos_llaman_v2`, `bucle_montana_rusa`, `buffett_como_respirar_v2`, `buffett_rolls_royce`, `buffett_rose_blumkin`, `cajero_familiar_fallecido`, `celulas_ajenas`, `cinturon_inercia`, `construir_terreno_suegros`, `cosas_de_antes`, `cpccs_verdad_oculta_2026`, `cuenta_congelada`, `cuenta_congelada_v2`, `cuenta_embargada`, `cuenta_olvidada`, `cuenta_olvidada_v2`, `democracia_parche_a_parche`, `deudas_fallecido`, `dinero_banco_fallecido`, `dinero_banco_quiebra`, `dinero_banco_quiebra_v2`, `elecciones_catamayo_2026`, `firma_de_aval`, `ford_modelo_t`, `glock18_pixel3d`, `jarro_de_aire_boiler`, `la_puerta_de_los_19m`, `minutos_regalados`, `olla_express_por_dentro`, `pago_minimo_tarjeta`, `papeleta_cpccs_2026`, `portero_penal_quieto`, `prestar_dinero_familia`, `refrigerador_por_detras`, `rentar_vs_comprar_casa`, `rentar_vs_comprar_casa_en`, `ruedas_tren_v2`, `ruedas_tren_v3`, `ryzen_3300x_error_ingenieria`, `seguro_casa_infonavit`, `sifon_lavabo`, `telefono_segunda_mano`, `test_ia_proyecto`, `timbre_ciego_noche`, `titulo_de_adorno`, `trampa_tarjeta_debito`, `trampa_tarjeta_debito_v2`, `transferencia_equivocada`, `transferencia_equivocada_v2`, `tres_errores_construccion`, `valvula_check`, `vigilancia_infrarroja`.
-- **Sin auditoría QA:** `alcaldes_surrealistas_2026`, `arbol_ingenieria`, `babilonia_hombre_rico`, `bancos_llaman_original`, `bancos_llaman_v2`, `bucle_montana_rusa`, `buffett_como_respirar_v2`, `buffett_rolls_royce`, `buffett_rose_blumkin`, `cajero_familiar_fallecido`, `cajero_no_entrego_dinero_v2`, `celulas_ajenas`, `cinturon_inercia`, `codigo_seis_numeros`, `construir_terreno_suegros`, `cosas_de_antes`, `cpccs_verdad_oculta_2026`, `cuenta_congelada`, `cuenta_congelada_v2`, `cuenta_embargada`, `cuenta_olvidada`, `cuenta_olvidada_v2`, `democracia_parche_a_parche`, `deudas_fallecido`, `dinero_banco_fallecido`, `dinero_banco_quiebra`, `dinero_banco_quiebra_v2`, `elecciones_catamayo_2026`, `estatura_hijos_pareja`, `firma_de_aval`, `ford_modelo_t`, `glock18_pixel3d`, `gusanos_transparentes_ojo`, `isla_de_calor_urbana`, `jarro_de_aire_boiler`, `la_puerta_de_los_19m`, `minutos_regalados`, `olla_express_por_dentro`, `pago_minimo_tarjeta`, `papeleta_cpccs_2026`, `pizza_18_vs_12`, `pollo_naranja`, `portero_penal_quieto`, `prestar_dinero_familia`, `refrigerador_por_detras`, `rentar_vs_comprar_casa`, `rentar_vs_comprar_casa_en`, `ruedas_tren_v2`, `ruedas_tren_v3`, `ryzen_3300x_error_ingenieria`, `seguro_casa_infonavit`, `seguro_vida_ex_pareja`, `sifon_lavabo`, `sistema_agua_lluvia_casa`, `telefono_segunda_mano`, `test_ia_proyecto`, `timbre_ciego_noche`, `titulo_de_adorno`, `trampa_tarjeta_debito`, `trampa_tarjeta_debito_v2`, `transferencia_desconocida_trampa`, `transferencia_equivocada`, `transferencia_equivocada_v2`, `tres_cocos`, `tres_errores_construccion`, `valvula_check`, `vigilancia_infrarroja`.
-- **Sin MP4 final:** `alcaldes_surrealistas_2026`, `arbol_ingenieria`, `babilonia_hombre_rico`, `bancos_llaman_original`, `bancos_llaman_v2`, `bucle_montana_rusa`, `buffett_como_respirar_v2`, `buffett_rolls_royce`, `buffett_rose_blumkin`, `cajero_familiar_fallecido`, `celulas_ajenas`, `cinturon_inercia`, `construir_terreno_suegros`, `cosas_de_antes`, `cpccs_verdad_oculta_2026`, `cuenta_congelada`, `cuenta_congelada_v2`, `cuenta_embargada`, `cuenta_olvidada`, `cuenta_olvidada_v2`, `democracia_parche_a_parche`, `deudas_fallecido`, `dinero_banco_fallecido`, `dinero_banco_quiebra`, `dinero_banco_quiebra_v2`, `dormir_lado_izquierdo_vs_derecho`, `elecciones_catamayo_2026`, `estatura_hijos_pareja`, `firma_de_aval`, `ford_modelo_t`, `gusanos_transparentes_ojo`, `isla_de_calor_urbana`, `jarro_de_aire_boiler`, `la_puerta_de_los_19m`, `llamada_voz_clonada`, `minutos_regalados`, `olla_express_por_dentro`, `orejas_crecen_edad`, `pago_minimo_tarjeta`, `papeleta_cpccs_2026`, `pollo_naranja`, `portero_penal_quieto`, `prestar_dinero_familia`, `refrigerador_por_detras`, `rentar_vs_comprar_casa`, `rentar_vs_comprar_casa_en`, `ruedas_tren_v2`, `ruedas_tren_v3`, `ryzen_3300x_error_ingenieria`, `seguro_casa_infonavit`, `sifon_lavabo`, `sistema_agua_lluvia_casa`, `telefono_segunda_mano`, `test_ia_proyecto`, `timbre_ciego_noche`, `titulo_de_adorno`, `trampa_tarjeta_debito`, `trampa_tarjeta_debito_v2`, `transferencia_desconocida_trampa`, `transferencia_equivocada`, `transferencia_equivocada_v2`, `tres_errores_construccion`, `valvula_check`, `vigilancia_infrarroja`.
+- **Sin `guion.json`:** `glock18_pixel3d`, `historia_pasta_dientes`.
+- **Sin `audio_tiempos.json`:** `alcaldes_surrealistas_2026`, `ano_nuevo_en_el_mundo`, `arbol_ingenieria`, `babilonia_hombre_rico`, `bancos_llaman_original`, `bancos_llaman_v2`, `bucle_montana_rusa`, `buffett_como_respirar_v2`, `buffett_rolls_royce`, `buffett_rose_blumkin`, `cajero_familiar_fallecido`, `celulas_ajenas`, `cinturon_inercia`, `construir_terreno_suegros`, `cosas_de_antes`, `cpccs_verdad_oculta_2026`, `cuenta_congelada`, `cuenta_congelada_v2`, `cuenta_embargada`, `cuenta_olvidada`, `cuenta_olvidada_v2`, `democracia_parche_a_parche`, `deudas_fallecido`, `dinero_banco_fallecido`, `dinero_banco_quiebra`, `dinero_banco_quiebra_v2`, `elecciones_catamayo_2026`, `firma_de_aval`, `ford_modelo_t`, `glock18_pixel3d`, `irs_pregunta_ciudadania`, `jarro_de_aire_boiler`, `la_puerta_de_los_19m`, `minutos_regalados`, `montes_mas_altos`, `olla_express_por_dentro`, `pago_minimo_tarjeta`, `papeleta_cpccs_2026`, `portero_penal_quieto`, `prestar_dinero_familia`, `refrigerador_por_detras`, `rentar_vs_comprar_casa`, `rentar_vs_comprar_casa_en`, `ruedas_tren_v2`, `ruedas_tren_v3`, `ryzen_3300x_error_ingenieria`, `seguro_casa_infonavit`, `sifon_lavabo`, `telefono_segunda_mano`, `test_ia_proyecto`, `timbre_ciego_noche`, `titulo_de_adorno`, `trampa_tarjeta_debito`, `trampa_tarjeta_debito_v2`, `transferencia_equivocada`, `transferencia_equivocada_v2`, `tres_errores_construccion`, `valvula_check`, `vigilancia_infrarroja`.
+- **Sin auditoría QA:** `alcaldes_surrealistas_2026`, `ano_nuevo_en_el_mundo`, `arbol_ingenieria`, `babilonia_hombre_rico`, `bancos_llaman_original`, `bancos_llaman_v2`, `bucle_montana_rusa`, `buffett_como_respirar_v2`, `buffett_rolls_royce`, `buffett_rose_blumkin`, `cajero_familiar_fallecido`, `cajero_no_entrego_dinero_v2`, `casa_por_dentro`, `celulas_ajenas`, `cinturon_inercia`, `codigo_seis_numeros`, `construir_terreno_suegros`, `cosas_de_antes`, `cpccs_verdad_oculta_2026`, `cuenta_congelada`, `cuenta_congelada_v2`, `cuenta_embargada`, `cuenta_olvidada`, `cuenta_olvidada_v2`, `democracia_parche_a_parche`, `deudas_fallecido`, `devolver_dinero_directo`, `dinero_banco_fallecido`, `dinero_banco_quiebra`, `dinero_banco_quiebra_v2`, `directo_ensayo`, `directo_platos`, `ducha_electrica_por_dentro`, `ejercicios_en_silla`, `elecciones_catamayo_2026`, `empleado_del_mes`, `firma_de_aval`, `ford_modelo_t`, `glock18_pixel3d`, `gusanos_transparentes_ojo`, `hijo_que_cuido_a_mama`, `historia_pasta_dientes`, `irs_pregunta_ciudadania`, `isla_de_calor_urbana`, `jarro_de_aire_boiler`, `la_puerta_de_los_19m`, `lavar_el_pollo`, `minutos_regalados`, `montes_mas_altos`, `olla_express_por_dentro`, `pago_minimo_tarjeta`, `papeleta_cpccs_2026`, `pasta_dientes_como_se_hace`, `pizza_18_vs_12`, `pollo_naranja`, `portero_penal_quieto`, `prestar_dinero_familia`, `refrigerador_por_detras`, `rentar_vs_comprar_casa`, `rentar_vs_comprar_casa_en`, `ruedas_tren_v2`, `ruedas_tren_v3`, `ryzen_3300x_error_ingenieria`, `seguro_casa_infonavit`, `seguro_vida_ex_pareja`, `sifon_lavabo`, `sistema_agua_lluvia_casa`, `telefono_segunda_mano`, `test_ia_proyecto`, `timbre_ciego_noche`, `titulo_de_adorno`, `trampa_tarjeta_debito`, `trampa_tarjeta_debito_v2`, `transferencia_desconocida_trampa`, `transferencia_equivocada`, `transferencia_equivocada_v2`, `tres_cocos`, `tres_errores_construccion`, `valvula_check`, `vigilancia_infrarroja`.
+- **Sin MP4 final:** `alcaldes_surrealistas_2026`, `ano_nuevo_en_el_mundo`, `arbol_ingenieria`, `babilonia_hombre_rico`, `bancos_llaman_original`, `bancos_llaman_v2`, `bucle_montana_rusa`, `buffett_como_respirar_v2`, `buffett_rolls_royce`, `buffett_rose_blumkin`, `cajero_familiar_fallecido`, `casa_por_dentro`, `celulas_ajenas`, `cinturon_inercia`, `construir_terreno_suegros`, `cosas_de_antes`, `cpccs_verdad_oculta_2026`, `cuenta_congelada`, `cuenta_congelada_v2`, `cuenta_embargada`, `cuenta_olvidada`, `cuenta_olvidada_v2`, `democracia_parche_a_parche`, `deudas_fallecido`, `devolver_dinero_directo`, `dinero_banco_fallecido`, `dinero_banco_quiebra`, `dinero_banco_quiebra_v2`, `dormir_lado_izquierdo_vs_derecho`, `ducha_electrica_por_dentro`, `ejercicios_en_silla`, `elecciones_catamayo_2026`, `empleado_del_mes`, `firma_de_aval`, `ford_modelo_t`, `hijo_que_cuido_a_mama`, `historia_pasta_dientes`, `irs_pregunta_ciudadania`, `isla_de_calor_urbana`, `jarro_de_aire_boiler`, `la_puerta_de_los_19m`, `lavar_el_pollo`, `llamada_voz_clonada`, `minutos_regalados`, `montes_mas_altos`, `olla_express_por_dentro`, `orejas_crecen_edad`, `pago_minimo_tarjeta`, `papeleta_cpccs_2026`, `pasta_dientes_como_se_hace`, `portero_penal_quieto`, `prestar_dinero_familia`, `refrigerador_por_detras`, `rentar_vs_comprar_casa`, `rentar_vs_comprar_casa_en`, `ruedas_tren_v2`, `ruedas_tren_v3`, `ryzen_3300x_error_ingenieria`, `seguro_casa_infonavit`, `sifon_lavabo`, `sistema_agua_lluvia_casa`, `telefono_segunda_mano`, `test_ia_proyecto`, `timbre_ciego_noche`, `titulo_de_adorno`, `trampa_tarjeta_debito`, `trampa_tarjeta_debito_v2`, `transferencia_desconocida_trampa`, `transferencia_equivocada`, `transferencia_equivocada_v2`, `tres_errores_construccion`, `valvula_check`, `vigilancia_infrarroja`.
 - **Duplicados:** los detecta `npm run pre:vuelo`; se archivan con `node scripts/consolidar_duplicados.mjs --aplicar`.
-- **Pruebas y demos:** 29 proyecto(s) en `proyectos/_pruebas/` (listados en §4, fuera del cómputo de deuda).
+- **Pruebas y demos:** 30 proyecto(s) en `proyectos/_pruebas/` (listados en §4, fuera del cómputo de deuda).
 - **Reglas de estilo:** `reglas/ESTILO.md`, `reglas/API_MOTOR.md`, `reglas/DIRECCION_2D_EDITORIAL.md`, `reglas/ESTUDIO_PAPEL2D.md`.
 
 ## 7. Cómo se mantiene actualizado
@@ -486,4 +524,4 @@ npm run mapa:vigilar  # modo continuo mientras trabaja el agente
 npm run pre:vuelo     # verifica sintaxis, imports, JSON y salud del repo
 ```
 
-_Generado: 2026-12-25T20:39:39.929Z_
+_Generado: 2026-12-27T03:17:34.464Z_

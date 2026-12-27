@@ -9,6 +9,7 @@ Construye escenas 3D estilizadas y cinematográficas usando `@libreria/estudio3d
 
 ## Referencias bajo demanda
 
+- **Piezas 3D artesanales listas para importar:** `libreria/piezas3d/GUIA.md` (`@libreria/piezas3d/index.js`: materiales, tubos, manos SDF, cabeza, ojos GLSL, oreja, agarres, zapato, espejo).
 - **Guía de arquitectura Estudio 3D:** `reglas/ESTUDIO_3D.md`.
 - **Dirección cinematográfica y continuidad (8 leyes de cine):** `reglas/DIRECCION_CINEMATOGRAFICA.md`.
 - **API completa de primitivas:** `reglas/API_LIBRERIA.md` (§8).
@@ -18,7 +19,7 @@ Construye escenas 3D estilizadas y cinematográficas usando `@libreria/estudio3d
 0. **Piezas antes que escenas (compuerta `npm run piezas`).** Declara en `proyectos/<id>/piezas.json` las 4 a 8 cosas que más tiempo están en pantalla (formato en la cabecera de `scripts/piezas.mjs`) y llévalas a buen nivel **antes** de animar:
    - Lee antes la skill `vc-piezas3d`: es corta y trae pares de imágenes mal/bien de fallas reales.
    - Mírala cerca, a tamaño completo y sin rótulos. Pregunta: *¿qué diría que es alguien que no conoce el guion?* Si duda, está mal.
-   - **Antes de modelar, reutiliza.** Busca la pieza en `reglas/API_LIBRERIA.md` y en los videos 3D aprobados. `proyectos/policoria_dos_pupilas/utileria/` tiene persona con ropa y gestos (`persona.js`), manos con agarres (`mano.js`), ojos (`ojo.js`), lugares y luces (`lugares.js`), objetos (`objetos_policoria.js`) y materiales y tubos (`malla.js`). Copia el archivo a la `utileria/` de tu proyecto con los que importa. Modela de cero solo lo que no exista.
+   - **Antes de modelar, reutiliza código (sin pedir fotos de otros videos propios).** Primero importa la base de `@libreria/piezas3d/index.js` (lee solo `libreria/piezas3d/GUIA.md`: `malla`, `mano`, `mano_fina`, `cabeza`, `ojo`, `oreja`, `agarres`, `zapato`, `espejo`). Para personajes, lugares, luces u objetos ya hechos en videos anteriores, consulta `npm run piezas:inventario -- --estilo=3d` y tráelos con `npm run piezas:reutilizar -- --proyecto=<id> --pieza=<video>/<archivo>` (copia el módulo y todo lo que importa). Nunca abras imágenes de otros proyectos propios para imitar su estilo o modelado a ojo; modela de cero solo lo que no exista.
    - **Una pieza por vez:** `npm run piezas -- --proyecto=<id> --pieza=<pieza>`. Abre solo su par (o su imagen, sin referencia), nombra en una línea la diferencia **más grande** y corrige solo esa.
    - **Máximo 3 vueltas por pieza.** Si no sale, no insistas ni añadas detalle: simplifica la forma, cambia el plano para que esa pieza no sea la protagonista, o detente y dile al dueño qué pieza falta.
    - Cambia la **forma** antes que la textura. Añadir detalles (líneas, poros, grumos) sobre una forma mala la empeora.

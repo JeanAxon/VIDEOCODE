@@ -35,8 +35,14 @@ export const pared = g(-150, -60, 1, rect(0, 0, 1200, 1500, K.muro) + LADRILLOS)
 
 /** Persona de cuerpo entero con los pies en (x, y) y su sombra. `t` la hace respirar; `fase` distinta por persona. `sombra: false` si los pies quedan fuera de cuadro. */
 export function cuerpo(persona, pose, { x = 360, y = 1100, e = 1, t = null, fase = 0, sombra = true } = {}) {
-  const quien = persona.ficha.nombre || persona.ficha.base || 'persona', ancho = 158 * e * (persona.ficha.hombros || 1);
-  return (sombra ? elipse(x, y - 2 * e, ancho, ancho * 0.11, '#05060D', `opacity=".6" data-vc-apoyo="${quien}"`) : '') + g(x, y, e, persona.dibuja(t === null ? pose : respira(pose, t, fase)));
+  const quien = persona.ficha.nombre || persona.ficha.base || 'persona';
+  const acostado = Boolean(pose?.cuerpoIncl && Math.abs(pose.cuerpoIncl) > 35);
+  const escCuerpo = ((persona.ficha.tronco || 1) + (persona.ficha.piernas || 1)) * 0.5;
+  const dir = acostado ? Math.sin(((pose.guinada ?? 90) * Math.PI) / 180) : 0;
+  const sX = acostado ? x - dir * (pose.cuerpoIncl > 0 ? 38 : 42) * e * (persona.ficha.tronco || 1) : x;
+  const sRx = acostado ? 290 * e * escCuerpo : 158 * e * (persona.ficha.hombros || 1);
+  const sRy = acostado ? 20 * e : sRx * 0.11;
+  return (sombra ? elipse(sX, y - 2 * e, sRx, sRy, '#05060D', `opacity=".6" data-vc-apoyo="${quien}"`) : '') + g(x, y, e, persona.dibuja(t === null ? pose : respira(pose, t, fase)));
 }
 /** Primer plano: cabeza en (x, y), con su cuello, su ropa y su melena por detrás. `e` 2.4 = plano medio corto, 3.1 = primer plano, 3.7 = muy cerca. `nombre` marca la cara como ese actor (el busto sale del cuadro y no cuenta como «se ve»). */
 export function primerPlano(persona, gesto, { x = 360, y = 480, e = 3.1, giro = 0, sube = 0, nombre = '' } = {}) {

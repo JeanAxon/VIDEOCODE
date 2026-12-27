@@ -1,0 +1,53 @@
+{
+  "tema": "La prueba gratis que se convierte en un cobro cada mes sin que te des cuenta, y cómo pararlo",
+  "pedido": "2026-12-26T17:34:48.797Z",
+  "respuestas": 9,
+  "arreglosTotales": 4,
+  "arreglos": [
+    {
+      "beat": null,
+      "texto": "tarjeta pasó de ambar a azul: su texto no se leía"
+    }
+  ],
+  "anadidas": [],
+  "pendientes": [
+    [
+      "beat_10: junta ideas sin punto intermedio (12 palabras: «Si no encuentras cómo cancelar llama a la empresa de tu tarjeta»). Como las comas están prohibidas, separa cada idea, condición o explicación con puntos (frases cortas <= 14 palabras) para que la voz respire natural.",
+      "beat_12: junta ideas sin punto intermedio (11 palabras: «Quizá hoy mismo están pagando algo que ya borraron hace meses»). Como las comas están prohibidas, separa cada idea, condición o explicación con puntos (frases cortas <= 14 palabras) para que la voz respire natural."
+    ],
+    [
+      "beat_03: text («4821DÉBITO») contraste 1.56:1 < 3:1 (texto rgb(247, 245, 239) sobre fondo rgb(245, 190, 69), 34px) en beat_03, beat_06, beat_07, beat_08, beat_09, beat_10",
+      "beat_03: text («4821DÉBITO») contraste 1.56:1 < 3:1 (texto rgb(247, 245, 239) sobre fondo rgb(245, 190, 69), 28px) en beat_03, beat_05, beat_07, beat_08",
+      "beat_12: text («PAPÁ») contraste 1.56:1 < 3:1 (texto rgb(247, 245, 239) sobre fondo rgb(245, 190, 69), 36px) en beat_12",
+      "beat_01: text («OfertaPrueba gratisLuego $15 al mes») contraste 1.98:1 < 3:1 (texto rgb(255, 255, 255) sobre fondo rgb(63, 208, 138), 36px) en beat_01, beat_02, beat_04",
+      "beat_09: text («SuscripcionesBorrarla no cancelaPlan activo$15Cancelada») contraste 1.98:1 < 3:1 (texto rgb(255, 255, 255) sobre fondo rgb(63, 208, 138), 36px) en beat_09, beat_10",
+      "beat_02: Juez de dirección en fallo (8): beat_02 «número» (10.0 s) conectar app: sus textos están apagados cuando se nombra | beat_03 «gratis» (12.3 s) tachar app.gratis: no está en cuadro (o está apagado) cuando se nombra | beat_03 «dólares» (13.8 s) aparecer cobros: no está en cuadro (o está apagado) cuando se nombra | beat_03 «ruido» (15.6 s) sumar cobros: no está en cuadro (o está apagado) cuando se nombra."
+    ],
+    [
+      "beat_04: beat_04.acciones[0].actor \"tarjeta, camara=fija\" no está en actores."
+    ],
+    [
+      "beat_03: «dólares» (13.8 s) aparecer cobros: no está en cuadro (o está apagado) cuando se nombra. Arreglo (vale para todos los iguales): la cámara todavía está en otro actor. Deja en esa frase solo a este actor y lo que tiene al lado, o adelántalo dos o tres palabras. Si son puntos en 0, dales cantidad",
+      "beat_05: «creíste» (27.1 s) resaltar tu: no está en cuadro (o está apagado) cuando se nombra",
+      "beat_11: «cobrar» (73.8 s) resaltar candado: no está en cuadro (o está apagado) cuando se nombra"
+    ],
+    [
+      "beat_03: «hubo» (15.2 s) aparecer cobros: no está en cuadro (o está apagado) cuando se nombra. Arreglo (vale para todos los iguales): la cámara todavía está en otro actor. Deja en esa frase solo a este actor y lo que tiene al lado, o adelántalo dos o tres palabras. Si son puntos en 0, dales cantidad",
+      "beat_03: «ruido» (15.6 s) sacudir cobros: no está en cuadro (o está apagado) cuando se nombra",
+      "beat_05: «creíste» (27.1 s) encoger app: sus textos están apagados cuando se nombra. Arreglo (vale para todos los iguales): para que quepan los dos la cámara se aleja tanto que el texto se borra. En vez de conectar o viajar entre actores grandes, resalta o acerca solo el que importa"
+    ],
+    [
+      "beat_07: «Busca» (42.4 s) aparecer lupa: no está en cuadro (o está apagado) cuando se nombra. Arreglo (vale para todos los iguales): la cámara todavía está en otro actor. Deja en esa frase solo a este actor y lo que tiene al lado, o adelántalo dos o tres palabras. Si son puntos con menos de seis piezas, se ven demasiado chicos: usa una cifra o un objeto"
+    ],
+    [
+      "beat_10: Ritmo visual en fallo (2): beat_10: sin novedad desde 57.3 s (máximo 2 s) | beat_10: sin novedad desde 59.5 s (máximo 2 s)."
+    ],
+    [
+      "beat_10: Ritmo visual en fallo (1): beat_10: sin novedad desde 57.3 s (máximo 2 s)."
+    ]
+  ],
+  "fuentes": "[{\"dato\":\"Desinstalar la aplicación no cancela la suscripción; se cancela en la página de suscripciones de la tienda.\",\"url\":\"https://support.google.com/googleplay/answer/7018481?hl=es\",\"beats\":[5,6,9]},{\"dato\":\"Hay que anotar en el calendario cuándo cancelar la prueba y, si no se puede cancelar, llamar a la empresa de la tarjeta para que detenga los pagos.\",\"url\":\"https://consumer.ftc.gov/getting-out-free-trials-auto-renewals-negative-option-subscriptions\",\"beats\":[10,11]}]",
+  "voz": "Tocaste un botón que decía gratis y ya perdiste ciento ochenta dólares. Y nadie te robó la tarjeta.\nTodo empezó con una prueba de siete días. Pero para entrar te pidieron el número de tu tarjeta.\nEl día ocho dejó de ser gratis y te cobraron quince dólares. No hubo ningún ruido y tú seguiste con tu vida.\nAl mes siguiente salieron otros quince dólares de tu tarjeta. Entonces pasaron doce meses y ya eran ciento ochenta.\nUn día borraste la aplicación y creíste que todo había terminado. Pero borrar la aplicación no cancela el cobro.\nLa misma tienda de aplicaciones lo explica en su página de ayuda. Quitas el dibujo de la pantalla pero la suscripción sigue viva.\nHaz la prueba ahora mismo con tu estado de cuenta. Busca un cobro pequeño que se repite con el mismo nombre.\nUn cobro tan chiquito se te escapa entre todos los demás. Quince dólares no duelen pero ciento ochenta sí.\nPara pararlo entra a la tienda de aplicaciones y abre tus suscripciones. Toca cancelar y espera hasta que te lo confirme.\nA veces el botón de cancelar no aparece. Entonces llama a la empresa de tu tarjeta. Pide que detengan esos pagos.\nY la próxima prueba gratis apúntala en el calendario ese mismo día. Así la cancelas antes de que empiece a cobrar.\nMándaselo a tus padres si usan el teléfono para todo. Quizá siguen pagando algo que ya borraron.",
+  "terminado": "2026-12-26T18:08:09.330Z",
+  "respuestasAlTerminar": 8
+}

@@ -1,0 +1,21 @@
+{
+  "version": "escenas/2",
+  "motor": "laboratorio2d",
+  "fondo": "noche",
+  "subtitulos": "completos",
+  "actores": {
+    "tu": { "tipo": "objeto", "objeto": "persona", "texto": "Tú" },
+    "vejiga": { "tipo": "barra", "valor": 4, "maximo": 4, "etiqueta": "Horas" },
+    "jefe": { "tipo": "objeto", "objeto": "persona", "texto": "Jefe" }
+  },
+  "beats": [
+    { "id": "beat_01", "enfasis": ["ejemplar", "orinar", "orgulloso"], "acciones": [
+      { "en": "inicio", "hacer": "aparecer", "actor": "tu" },
+      { "en": "Llevas", "hacer": "aparecer", "actor": "vejiga", "debajo_de": "tu" },
+      { "en": "cuatro", "hacer": "contar", "actor": "vejiga", "valor": 4 },
+      { "en": "ganas", "hacer": "sacudir", "actor": "tu" },
+      { "en": "jefe", "hacer": "aparecer", "actor": "jefe", "junto_a": "tu" },
+      { "en": "vejiga", "hacer": "sacudir", "actor": "vejiga" }
+    ] }
+  ]
+}

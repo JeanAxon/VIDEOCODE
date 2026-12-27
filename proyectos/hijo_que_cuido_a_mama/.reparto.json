@@ -1,0 +1,136 @@
+{
+  "version": "reparto/1",
+  "agentes": {
+    "a7f2b4afe73a9ca80": {
+      "estaciones": [
+        "guion"
+      ]
+    },
+    "a6ebb1d248882c5f9": {
+      "estaciones": [
+        "guion",
+        "direccion",
+        "escenas"
+      ]
+    },
+    "a257a507f98252646": {
+      "estaciones": [
+        "audio",
+        "publicacion"
+      ]
+    },
+    "a79905d8355962583": {
+      "estaciones": [
+        "guion",
+        "direccion",
+        "escenas"
+      ]
+    },
+    "a81df7c44dae4218b": {
+      "estaciones": [
+        "guion",
+        "direccion",
+        "escenas"
+      ]
+    }
+  },
+  "archivos": {
+    "investigacion.md": {
+      "autor": "a7f2b4afe73a9ca80",
+      "limpio": true,
+      "fecha": "2026-12-26T15:39:04.434Z",
+      "huella": "c9515476665ab77fac01c2c4"
+    },
+    "borrador_guion.md": {
+      "autor": "coordinador",
+      "limpio": false,
+      "fecha": "2026-12-26T15:46:42.828Z",
+      "huella": "3ae8d52ab9d0b289d9c99f10"
+    },
+    "guion.json": {
+      "autor": "a257a507f98252646",
+      "limpio": true,
+      "fecha": "2026-12-26T15:57:44.667Z",
+      "huella": "c74a570c9e34f54972781295"
+    },
+    "storyboard.md": {
+      "autor": "a6ebb1d248882c5f9",
+      "limpio": true,
+      "fecha": "2026-12-26T15:46:22.837Z",
+      "huella": "7ac304f22c60224b91266507"
+    },
+    "escenas.json": {
+      "autor": "a81df7c44dae4218b",
+      "limpio": true,
+      "fecha": "2026-12-26T16:42:43.868Z",
+      "huella": "b9954c44409f2042c3c929d6"
+    }
+  },
+  "acciones": {
+    "audio": {
+      "autor": "a257a507f98252646",
+      "limpio": true,
+      "fecha": "2026-12-26T15:57:44.668Z"
+    }
+  },
+  "permisos": [],
+  "pasos": {
+    "guion": {
+      "quien": "auto",
+      "via": "chat",
+      "fecha": "2026-12-26T15:39:41.476Z"
+    },
+    "imagenes": {
+      "quien": "auto",
+      "via": "chat",
+      "fecha": "2026-12-26T15:42:46.723Z"
+    },
+    "voz": {
+      "quien": "auto",
+      "via": "chat",
+      "fecha": "2026-12-26T15:48:53.871Z"
+    }
+  },
+  "revisiones": {
+    "guion": {
+      "quien": "manual",
+      "via": "chat",
+      "fecha": "2026-12-26T15:39:41.478Z"
+    },
+    "imagenes": {
+      "quien": "manual",
+      "via": "chat",
+      "fecha": "2026-12-26T15:42:46.724Z"
+    },
+    "voz": {
+      "quien": "manual",
+      "via": "chat",
+      "fecha": "2026-12-26T15:48:53.872Z"
+    }
+  },
+  "aprobado": {
+    "guion": {
+      "huella": "79fe5c1c36ce28225229f719",
+      "via": "chat",
+      "fecha": "2026-12-26T15:42:17.800Z"
+    },
+    "voz": {
+      "huella": "ea59a71e661b713ef1d3032a",
+      "via": "chat",
+      "fecha": "2026-12-26T16:01:22.924Z"
+    }
+  },
+  "modo": {
+    "modo": "rapido",
+    "via": "chat",
+    "fecha": "2026-12-26T15:43:19.758Z"
+  },
+  "estilo": {
+    "propuesta": "laboratorio_con_personajes",
+    "nombre": "Personajes 2D",
+    "estilo": "laboratorio_2d",
+    "combinacion": "laboratorio_con_personajes",
+    "via": "chat",
+    "fecha": "2026-12-26T15:43:19.762Z"
+  }
+}

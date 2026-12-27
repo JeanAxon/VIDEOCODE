@@ -1,0 +1,97 @@
+{
+  "perfil": "stupy_doo",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "LA DECLARACIÓN TRAE UNA PREGUNTA NUEVA",
+      "texto": "El formulario de tu declaración llega con una pregunta nueva inesperada. Si no sabes qué responder la dejas sin contestar hoy mismo.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "LA PREGUNTA PIDE TU ESTADO",
+      "texto": "La pregunta va en la sección de otra información del formulario oficial. Pide si tu familia es ciudadana estadounidense o está autorizada para trabajar.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "EN UNA DECLARACIÓN CONJUNTA",
+      "texto": "En una declaración conjunta tú y tu cónyuge responden por separado. Cada persona debe responder aunque no reclame créditos ni deducciones. Casi nadie conoce esa regla.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.28,
+      "sfx": []
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "EL FORMULARIO SE PRESENTA EN 2027",
+      "texto": "El formulario del año fiscal 2026 se presenta en 2027. Pero la obligación de presentar la declaración no cambia en nada.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "LULAC DEMANDÓ AL IRS",
+      "texto": "El 9 de diciembre LULAC demandó contra el IRS y el Tesoro federal. La demanda pide detener y vaciar las formas revisadas. Casi nadie conoce el debate en el juzgado federal.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.28,
+      "sfx": []
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "EL ANEXO DE ELEGIBILIDAD Y EL ITIN",
+      "texto": "El IRS publicó un borrador de un anexo para verificar elegibilidad. Ese anexo revisa ciertos créditos reembolsables como el crédito por ingreso del trabajo. Un ITIN no da autorización de trabajo ni elegibilidad para el crédito.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.28,
+      "sfx": []
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "LA CIFRA OCULTA",
+      "texto": "Entre doscientos mil y setecientos mil solicitantes podrían quedar excluidos. El impacto fiscal puede llegar a dos mil seiscientos millones de dólares. Que pasa si tu familia está en ese grupo de exclusión.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.28,
+      "sfx": []
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "EL EXFUNCIONARIO Y LAS INSTRUCCIONES",
+      "texto": "Un exfuncionario del IRS dijo que la pregunta no es necesaria. Las instrucciones del IRS no dicen qué pasa si se deja en blanco. Pide hablar con un preparador de impuestos sobre tu situación.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.28,
+      "sfx": []
+    }
+  ]
+}

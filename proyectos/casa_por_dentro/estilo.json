@@ -1,0 +1,15 @@
+{
+  "recomendada": "casa3d",
+  "pedido_por_dueno": "un video épico visualmente como el de las dos pupilas, pero combinado con el estilo de arqui juve y stupy doo",
+  "propuestas": [
+    {
+      "id": "casa3d",
+      "nombre": "Estudio 3D con rótulos",
+      "estilo": "estudio_3d",
+      "combinacion": "3d_con_rotulos_2d",
+      "por_que": "Papá e hijo viven el temblor en su sala, la cámara entra por la grieta hasta la varilla oxidada y la casa se desarma hasta dejar la columna: la casa es la protagonista y todo se cuenta casi sin cortes",
+      "costo": "alto: cada escena se programa, aunque la misma casa y la misma varilla sirven para casi todo el video",
+      "riesgo": "caras y manos del papá y el niño, y que el óxido se confunda con tierra o madera"
+    }
+  ]
+}

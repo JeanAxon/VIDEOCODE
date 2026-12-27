@@ -1,0 +1,41 @@
+{
+ "beats": [
+  {
+   "n": 1,
+   "titular": "GRATIS QUE COBRA",
+   "enfasis": [
+    "gratis",
+    "perdiste"
+   ],
+   "texto": "Tocaste un botón que decía gratis y ya perdiste ciento ochenta dólares. Y nadie te robó la tarjeta.",
+   "acciones": [
+    "inicio | aparecer | app | camara=acercar",
+    "botón | subrayar | app | fila=gratis",
+    "perdiste | aparecer | total | debajo_de=app",
+    "ciento | contar | total | valor=180",
+    "nadie | aparecer | tarjeta | junto_a=app, camara=fija",
+    "nadie | resaltar | tarjeta",
+    "robó | sacudir | tarjeta"
+   ]
+  },
+  {
+   "n": 9,
+   "titular": "ASÍ SE PARA",
+   "enfasis": [
+    "suscripciones",
+    "cancelar"
+   ],
+   "texto": "Para pararlo entra a la tienda de aplicaciones y abre tus suscripciones. Toca cancelar y espera hasta que te lo confirme.",
+   "acciones": [
+    "inicio | subrayar | tienda | fila=aviso",
+    "entra | sacudir | tienda | camara=fija",
+    "tienda | salir | suma | camara=fija",
+    "aplicaciones | subrayar | tienda | fila=plan",
+    "suscripciones | salir | estado | camara=fija",
+    "cancelar | cambiar | tienda | fila=cancelar, valor=Cancelada",
+    "confirme | subrayar | tienda | fila=cancelar",
+    "confirme | crecer | tienda | factor=1.15, camara=fija"
+   ]
+  }
+ ]
+}

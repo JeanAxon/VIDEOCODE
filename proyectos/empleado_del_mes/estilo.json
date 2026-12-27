@@ -1,0 +1,10 @@
+{
+  "recomendada": "oficina",
+  "pedido_por_dueno": "un video en tono satírico, con el estilo narrativo de stupy doo pero un poco más oscuro; prefiero estilo 2d pero en modo pesado",
+  "propuestas": [
+    { "id": "oficina", "nombre": "Comedia de oficina 2D", "estilo": "laboratorio_2d", "combinacion": "laboratorio_con_personajes",
+      "por_que": "Lo cuenta el cuerpo del empleado: sonríe por arriba mientras las piernas se le retuercen bajo el escritorio, en una oficina de noche", "costo": "medio: cada toma se programa sobre personajes ya hechos", "riesgo": "manos y piernas al sentarse; repetir siempre el mismo escritorio" },
+    { "id": "por_dentro", "nombre": "Por fuera y por dentro 2D", "estilo": "laboratorio_2d", "combinacion": "laboratorio_con_personajes",
+      "por_que": "Pantalla partida: arriba el empleado finge, abajo su vejiga se llena como otra oficina con bacterias que fichan", "costo": "medio-alto: hay que crear la vejiga y las bacterias", "riesgo": "dos focos a la vez y personas más pequeñas" }
+  ]
+}

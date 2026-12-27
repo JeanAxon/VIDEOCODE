@@ -8,7 +8,7 @@ Lo que emite `npm run compilar:guion -- --proyecto=<id> --solo-auditar` (`script
 |---|---|
 | `perfil` inválido en frontmatter | Usa una clave de `limites_duros.json.perfiles` (defecto `stupy_doo`). |
 | `voz_perfil` inválido | Elige uno de `PERFILES_VOZ_RECOMENDADOS` en `compilar_guion.mjs` (defecto `reel_qwen3_natural`). |
-| `musica_pista` no permitida | Usa una de `limites_duros.json.musica.pistasPermitidas` (defecto `fondo_adictivo_v1`). |
+| `musica_pista` no permitida | Usa una de `limites_duros.json.musica.pistasPermitidas` (videos nuevos: `salto_intriga`, `salto_calida` o `salto_juguetona`; sin escribirla, se elige por el tema). |
 | Beat vacío / sin encabezados `## Beat NN` | Cada beat con texto hablado; el formato exacto está en `GUIA_BORRADOR_GUION.md`. |
 | `[emocion: X]` no declarada | Declara `referencias_emocion: {X: <ref>}` en el frontmatter o quita la marca. |
 
@@ -20,7 +20,7 @@ Lo que emite `npm run compilar:guion -- --proyecto=<id> --solo-auditar` (`script
 - **`termino_tecnico_sin_traducir_beat01`** (p. ej. `beneficiario`, `póliza`, `aval` sin pista situacional). Arreglo: añade la pista en la misma frase («si faltas», «en tu cuenta», «a nombre de», «es decir…») o sustituye por palabras comunes.
 - **`primera_frase_agil`** (> 16 palabras). Arreglo: parte la frase; la primera debe decir escena+error. Presupuestar ~3.2–7.0 s de Beat 01 completo (≤ 25 palabras, perfil vigente).
 - **`reenganches_arco`** (menos de `minReenganchesArco` detectados en beats intermedios). ⚠️ **Trampa:** el detector premia comodines (`ahora viene`, `pero ojo`, `lo que nadie te dice`) y signos `¿?` que la regla editorial prohíbe como apertura y en el texto hablado. No gastes el aviso con un comodín: usa re-enganches declarativos con las palabras que el detector sí reconoce **después** del contenido — «casi nadie sabe el precio de ese silencio», «casi nadie conoce ese golpe doble» — o un contraste/umbral dentro de la frase. Si el aviso persiste con re-enganches declarativos reales, déjalo documentado en la nota de entrega: la regla editorial manda sobre el detector.
-- **`disparador_comentarios_medio`** (sin disparador en fracción 0.25–0.88, según perfil). Arreglo: integra uno de los 5 mecanismos de `voz-canal` en un beat medio (prueba de 5 s, fricción de hábito, umbral concreto, A vs B, segundo caso). Nunca un CTA obvio.
+- **`disparador_comentarios_medio`** (sin disparador en fracción 0.25–0.88, según perfil). Arreglo: integra uno de los 6 mecanismos de `voz-canal` en un beat medio (prueba de 5 s, fricción de hábito, umbral concreto, A vs B, segundo caso, práctica discutible en casa y oficios). Nunca un CTA obvio.
 - **`cta_obvio_comentarios`** («cuéntame en comentarios», «escribe abajo»…). Arreglo: borra el CTA; el disparador va dentro de la historia.
 - **`cierre_disclaimer_hablado`** / **`voz_cierre_ritual`** («esto es informativo…», «felicidades», «ya puedes» en el último beat). Arreglo: cierra con el pago + motivo altruista de compartir; el aviso legal va en `descripcionPublicacion.avisoLegal`.
 

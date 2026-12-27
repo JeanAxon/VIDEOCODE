@@ -1,0 +1,45 @@
+{
+  "version": "reparto/1",
+  "agentes": {},
+  "archivos": {
+    "escenas.json": {
+      "autor": "coordinador",
+      "limpio": false,
+      "fecha": "2026-12-26T17:58:01.615Z",
+      "huella": "04768f23b174a929e1fd5b11"
+    },
+    "publicacion.md": {
+      "autor": "coordinador",
+      "limpio": false,
+      "fecha": "2026-12-26T18:08:20.957Z",
+      "huella": "dad2f4c12db6a804c3575bc6"
+    },
+    "guion.json": {
+      "autor": "coordinador",
+      "limpio": false,
+      "fecha": "2026-12-27T02:43:34.994Z",
+      "huella": "7bef0f674ed615c2a4ef036e"
+    }
+  },
+  "acciones": {
+    "audio": {
+      "autor": "coordinador",
+      "limpio": false,
+      "fecha": "2026-12-27T02:43:34.996Z"
+    }
+  },
+  "permisos": [],
+  "modo": {
+    "modo": "auto",
+    "via": "chat",
+    "fecha": "2026-12-26T17:34:48.794Z"
+  },
+  "estilo": {
+    "propuesta": "laboratorio_2d",
+    "nombre": "Laboratorio 2D",
+    "estilo": "laboratorio_2d",
+    "combinacion": null,
+    "via": "chat",
+    "fecha": "2026-12-26T17:34:48.795Z"
+  }
+}

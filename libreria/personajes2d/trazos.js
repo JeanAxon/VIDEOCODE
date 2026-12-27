@@ -17,9 +17,9 @@ const lineal = (id, c0, c1) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" 
 const desenfoque = (k, m) => `<filter id="p2d${k}" x="-${m}%" y="-${m}%" width="${100 + 2 * m}%" height="${100 + 2 * m}%"><feGaussianBlur stdDeviation="${k}"/></filter>`;
 /** Definiciones que usan las piezas y las tomas: una sola vez dentro del <svg>. */
 export const DEFS_ESCENA = `<defs>${radial('p2Pantalla', '#8FD3FF', 0.55)}${radial('p2Calido', '#FFD98A', 0.6)}${radial('p2Alarma', '#F2552C', 0.55)}${radial('p2Farol', '#FFD98A', 0.5, 'cx=".5" cy="0" r="1"')}`
-  + '<radialGradient id="p2Vineta" cx=".5" cy=".42" r=".75"><stop offset=".5" stop-color="#05060D" stop-opacity="0"/><stop offset="1" stop-color="#05060D" stop-opacity=".85"/></radialGradient>'
+  + '<radialGradient id="p2Vineta" cx=".5" cy=".42" r=".75"><stop offset=".55" stop-color="#0B1020" stop-opacity="0"/><stop offset="1" stop-color="#0B1020" stop-opacity=".18"/></radialGradient>'
   // Franja de subtítulos: va a todo el alto para que la auditoría la trate como luz, no como un objeto que tapa.
-  + '<linearGradient id="p2Pie" x1="0" y1="0" x2="0" y2="1"><stop offset=".6" stop-color="#05060D" stop-opacity="0"/><stop offset=".73" stop-color="#05060D" stop-opacity=".66"/><stop offset="1" stop-color="#05060D" stop-opacity=".95"/></linearGradient>'
+  + '<linearGradient id="p2Pie" x1="0" y1="0" x2="0" y2="1"><stop offset=".74" stop-color="#0B1020" stop-opacity="0"/><stop offset=".82" stop-color="#0B1020" stop-opacity=".48"/><stop offset="1" stop-color="#0B1020" stop-opacity=".58"/></linearGradient>'
   + '<linearGradient id="gCara" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#4FA8F5" stop-opacity=".42"/><stop offset=".55" stop-color="#4FA8F5" stop-opacity="0"/></linearGradient>'
   + '<linearGradient id="p2Ranura" x1="0" y1="0" x2="0" y2="1"><stop offset=".35" stop-color="#04050B"/><stop offset="1" stop-color="#04050B" stop-opacity="0"/></linearGradient>'
   + lineal('p2Panel', '#24349B', '#121A52') + lineal('p2Metal', '#7885B4', '#3D4670') + desenfoque(2, 5) + desenfoque(6, 20) + desenfoque(14, 30)

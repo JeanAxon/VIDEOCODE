@@ -11,9 +11,8 @@
 - Cadencia: hubo hasta 4 publicaciones el mismo día (11 día(s) con lote). Límite operativo: 1 Reel/día; espacia las publicaciones para medir retención y comentarios sin canibalizarse.
 - 3 proyecto(s) acumulan más de 2 rondas de corrección (el mayor: `trampa_cuenta_conjunta`, 9 rondas, 1,326,371 tokens). Define "hecho" y valida con QA antes de la primera ronda.
 - 100% del gasto registrado es estimado. Importa el uso real con `npm run tokens:runs` antes de optimizar.
-- QA: la regla `palabras_por_frase` (Palabras por frase) falla o alerta en 24 proyecto(s). Revisa `salida/<id>/qa_resultados.json` antes del render.
-- 7 proyecto(s) se rehicieron sin rondas de corrección (el mayor: `celular_robado_banco`, 344,119 tokens). Usa `npm run contexto` + `npm run render:rapido` en lugar de reescribir.
-- Dirección: `ritmo_sin_novedad` (más de lo permitido sin nada nuevo en pantalla) falló en 3 proyectos. Resolverlo en validador: la partitura debe rechazar el hueco antes del render. Luego `npm run aprender:direccion -- --promover=ritmo_sin_novedad`.
+- QA: la regla `palabras_por_frase` (Palabras por frase) falla o alerta en 27 proyecto(s). Revisa `salida/<id>/qa_resultados.json` antes del render.
+- 8 proyecto(s) se rehicieron sin rondas de corrección (el mayor: `pollo_naranja`, 599,517 tokens). Usa `npm run contexto` + `npm run render:rapido` en lugar de reescribir.
 
 ## Datos reales acumulados
 
@@ -23,17 +22,17 @@
 | Tokens de agente | 0 |
 | Tokens perdidos en fallos/timeouts | 0 (0%) |
 | Tokens leídos de caché (no sumados) | 0 |
-| Gasto por proyecto (19 con registro) | 7,458,894 |
-| Medición exacta vs estimada | 0 exactos · 7,458,894 estimados |
-| Proyectos con informe QA | 24 |
+| Gasto por proyecto (24 con registro) | 10,669,949 |
+| Medición exacta vs estimada | 0 exactos · 10,669,949 estimados |
+| Proyectos con informe QA | 27 |
 
 **Reglas QA que más fallan:**
 
-- `palabras_por_frase` — Palabras por frase · calificada en 24 proyecto(s)
-- `conectores_giro` — Conectores de giro (%) · calificada en 24 proyecto(s)
-- `formula_modo_visual` — Fórmula: Modo visual (pastel/verde vs oscuro) · calificada en 24 proyecto(s)
-- `formula_curva_sfx_crescendo` — Fórmula: Curva de SFX decreciente · calificada en 24 proyecto(s)
-- `formula_cantidad_frases` — Fórmula: Cantidad de frases · calificada en 24 proyecto(s)
+- `palabras_por_frase` — Palabras por frase · calificada en 27 proyecto(s)
+- `conectores_giro` — Conectores de giro (%) · calificada en 27 proyecto(s)
+- `formula_modo_visual` — Fórmula: Modo visual (pastel/verde vs oscuro) · calificada en 27 proyecto(s)
+- `formula_curva_sfx_crescendo` — Fórmula: Curva de SFX decreciente · calificada en 27 proyecto(s)
+- `formula_cantidad_frases` — Fórmula: Cantidad de frases · calificada en 27 proyecto(s)
 
 **Rendimiento real (Facebook):** 44 video(s), retención media 19.6 % · 44 mapeado(s) a proyecto (0 sin mapa).
 
@@ -50,6 +49,17 @@
 ## Bitácora automática (últimas sesiones)
 
 <!-- bitacora:inicio -->
+- 2026-12-27 · ⚠ FORZADO `render` en `historia_pasta_dientes` saltó 6 compuerta(s): Los beats cambiaron después de medir el ritmo. Ejecuta: npm run ritmo -- --proyecto=historia_pasta_dientes | Los beats o la librería cambiaron después de la auditoría visual. Ejecuta: npm run auditar:visual -- --proyecto=historia | «dientes» parece otra cosa: «Un poco a un modelo dental de plástico».
+- 2026-12-26 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (27)<!-- firma:6a8fd4133b01 -->
+- 2026-12-26 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (27)<!-- firma:5d3188a7cdb9 -->
+- 2026-12-26 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (27)<!-- firma:3218d4ebb541 -->
+- 2026-12-26 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (26)<!-- firma:b7df90327d59 -->
+- 2026-12-26 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (25)<!-- firma:fbab8b328d13 -->
+- 2026-12-26 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (25)<!-- firma:471ae87a6f6b -->
+- 2026-12-26 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (26)<!-- firma:d8644bbcf99e -->
+- 2026-12-26 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (26)<!-- firma:82f06f951063 -->
+- 2026-12-26 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (26)<!-- firma:e8131faa37bc -->
+- 2026-12-26 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (24)<!-- firma:48ec5e1b5f77 -->
 - 2026-12-25 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (24)<!-- firma:9f686475f3ed -->
 - 2026-12-25 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (24)<!-- firma:83fdab206fec -->
 - 2026-12-25 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (25)<!-- firma:3dca39e94505 -->
@@ -60,16 +70,6 @@
 - 2026-12-23 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (18)<!-- firma:9675fb53a476 -->
 - 2026-12-21 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (17)<!-- firma:8c4d92f41b2c -->
 - 2026-12-21 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (16)<!-- firma:8aae8a73f890 -->
-- 2026-12-21 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (16)<!-- firma:9bfe424f2e07 -->
-- 2026-12-21 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (15)<!-- firma:1c6a1a64bdc3 -->
-- 2026-12-21 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (14)<!-- firma:893e34d50849 -->
-- 2026-12-21 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (14)<!-- firma:57f6d3ef98bf -->
-- 2026-12-20 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (13)<!-- firma:3807608a828c -->
-- 2026-12-20 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (13)<!-- firma:d0c323b47346 -->
-- 2026-12-20 · ⚠ FORZADO `render` en `celular_cuando_falleces` saltó 3 compuerta(s): QA completo NO está en verde (estado_general="fallo", fallos=2, alertas=0). Corrige y vuelve a correr: npm run qa -- --p | QA completo: la regla crítica "saturacion_visual" está en fallo (Saturación visual (0–1) fuera de rango (0.1492; objetiv | QA completo: la regla crítica "contraste_visual" está en fallo (Contraste visual (0–1) fuera de rango (0.3173; objetivo 
-- 2026-12-20 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (13)<!-- firma:fd0be51112e0 -->
-- 2026-12-20 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (13)<!-- firma:ffddbdd69969 -->
-- 2026-12-20 · ⚠ FORZADO `render:rapido` en `celular_cuando_falleces` saltó 3 compuerta(s): QA completo NO está en verde (estado_general="fallo", fallos=2, alertas=0). Corrige y vuelve a correr: npm run qa -- --p | QA completo: la regla crítica "saturacion_visual" está en fallo (Saturación visual (0–1) fuera de rango (0.1492; objetiv | QA completo: la regla crítica "contraste_visual" está en fallo (Contraste visual (0–1) fuera de rango (0.3173; objetivo 
 <!-- bitacora:fin -->
 
 <!-- manual:inicio -->

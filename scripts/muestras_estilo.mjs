@@ -316,14 +316,14 @@ async function principal() {
   const faltas = motivosMuestras(op.proyecto);
   if (faltas.length) throw new Error(faltas.join('\n  '));
   const { propuestas } = leerPropuestas(op.proyecto);
-  const { elegir } = await import('./permiso_dueno.mjs');
-  const hoja = path.join(RAIZ, 'salida', op.proyecto, 'muestras', 'comparacion.png');
-  const dicho = elegir({ titulo: 'elegir estilo', texto: `¿Qué estilo prefieres para «${op.proyecto}»? La comparación se abre en otra ventana.`, opciones: propuestas.map((x) => x.nombre), imagen: fs.existsSync(hoja) ? hoja : null });
-  const p = propuestas.find((x) => x.nombre === dicho);
-  if (!p) throw new Error('El dueño no eligió ninguna muestra. Pregúntale en el chat qué cambiaría y haz muestras nuevas.');
+  const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+  const pedido = norm(op.estilo || '');
+  if (!pedido) throw new Error(`Indica --estilo="<nombre o id>" según lo que eligió el dueño en el chat. Opciones: ${propuestas.map((x) => x.nombre).join(', ')}`);
+  const p = propuestas.find((x) => norm(x.nombre) === pedido || norm(x.id) === pedido || norm(x.estilo) === pedido);
+  if (!p) throw new Error(`No coincide «${op.estilo}». Opciones de este proyecto: ${propuestas.map((x) => `${x.nombre} (${x.id})`).join(', ')}`);
   const { anotarEstilo } = await import('./guardian_reparto.mjs');
-  anotarEstilo(op.proyecto, p, 'ventana');
-  console.log(`[estilo] El dueño eligió «${p.nombre}».`);
+  anotarEstilo(op.proyecto, p, 'chat');
+  console.log(`[estilo] El dueño eligió «${p.nombre}» (desde el chat).`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

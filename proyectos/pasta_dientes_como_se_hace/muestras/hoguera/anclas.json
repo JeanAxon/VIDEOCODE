@@ -1,0 +1,136 @@
+{
+ "beat_01": {
+  "duracion": 6.667,
+  "vozIni": 0,
+  "vozFin": 6.43,
+  "titular": "El mordisco",
+  "palabras": [
+   {
+    "txt": "Eres",
+    "t0": 0,
+    "t1": 0.3,
+    "clave": null
+   },
+   {
+    "txt": "un",
+    "t0": 0.3,
+    "t1": 0.42,
+    "clave": null
+   },
+   {
+    "txt": "cavernícola",
+    "t0": 0.42,
+    "t1": 1.04,
+    "clave": null
+   },
+   {
+    "txt": "y",
+    "t0": 1.04,
+    "t1": 1.22,
+    "clave": null
+   },
+   {
+    "txt": "muerdes",
+    "t0": 1.22,
+    "t1": 1.66,
+    "clave": null
+   },
+   {
+    "txt": "el",
+    "t0": 1.66,
+    "t1": 1.78,
+    "clave": null
+   },
+   {
+    "txt": "jabalí",
+    "t0": 1.78,
+    "t1": 2.18,
+    "clave": null
+   },
+   {
+    "txt": "que",
+    "t0": 2.18,
+    "t1": 2.24,
+    "clave": null
+   },
+   {
+    "txt": "acabas",
+    "t0": 2.24,
+    "t1": 2.6,
+    "clave": null
+   },
+   {
+    "txt": "de",
+    "t0": 2.6,
+    "t1": 2.68,
+    "clave": null
+   },
+   {
+    "txt": "cazar.",
+    "t0": 2.68,
+    "t1": 2.98,
+    "clave": null
+   },
+   {
+    "txt": "Pero",
+    "t0": 3.74,
+    "t1": 4.04,
+    "clave": null
+   },
+   {
+    "txt": "un",
+    "t0": 4.04,
+    "t1": 4.2,
+    "clave": null
+   },
+   {
+    "txt": "dolor",
+    "t0": 4.2,
+    "t1": 4.46,
+    "clave": null
+   },
+   {
+    "txt": "te",
+    "t0": 4.46,
+    "t1": 4.62,
+    "clave": null
+   },
+   {
+    "txt": "atraviesa",
+    "t0": 4.62,
+    "t1": 5.14,
+    "clave": null
+   },
+   {
+    "txt": "el",
+    "t0": 5.14,
+    "t1": 5.2,
+    "clave": null
+   },
+   {
+    "txt": "diente",
+    "t0": 5.2,
+    "t1": 5.48,
+    "clave": null
+   },
+   {
+    "txt": "hasta",
+    "t0": 5.48,
+    "t1": 5.66,
+    "clave": null
+   },
+   {
+    "txt": "la",
+    "t0": 5.66,
+    "t1": 5.8,
+    "clave": null
+   },
+   {
+    "txt": "cabeza.",
+    "t0": 5.8,
+    "t1": 6.08,
+    "clave": null
+   }
+  ]
+ }
+}

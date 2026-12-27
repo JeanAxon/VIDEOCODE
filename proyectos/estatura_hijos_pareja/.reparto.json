@@ -25,6 +25,23 @@
       "estaciones": [
         "audio"
       ]
+    },
+    "ab6bfe6d1d885130e": {
+      "estaciones": [
+        "guion",
+        "audio",
+        "escenas"
+      ]
+    },
+    "a19601e9e2af52abd": {
+      "estaciones": [
+        "publicacion"
+      ]
+    },
+    "a6a79bba45a59b01b": {
+      "estaciones": [
+        "estilo"
+      ]
     }
   },
   "archivos": {
@@ -41,10 +58,10 @@
       "huella": "feb17e417ba8c28c8d4b4b1e"
     },
     "guion.json": {
-      "autor": "a795e317e8200b28a",
+      "autor": "ab6bfe6d1d885130e",
       "limpio": true,
-      "fecha": "2026-12-24T18:53:23.564Z",
-      "huella": "0ee978fd800fc8b91f06533a"
+      "fecha": "2026-12-26T02:48:42.467Z",
+      "huella": "c158d7dee0ea2ea4680799d6"
     },
     "estilo.json": {
       "autor": "a4278cbb248d5cc8f",
@@ -63,13 +80,19 @@
       "limpio": true,
       "fecha": "2026-12-24T14:54:25.568Z",
       "huella": "b5293e722734e0fe0cd3569c"
+    },
+    "publicacion.md": {
+      "autor": "a19601e9e2af52abd",
+      "limpio": true,
+      "fecha": "2026-12-26T15:39:29.387Z",
+      "huella": "7677d5310414d412e06881c9"
     }
   },
   "acciones": {
     "estilo": {
-      "autor": "a4278cbb248d5cc8f",
+      "autor": "a6a79bba45a59b01b",
       "limpio": true,
-      "fecha": "2026-12-24T14:43:41.041Z"
+      "fecha": "2026-12-26T17:37:51.234Z"
     },
     "audio": {
       "autor": "a795e317e8200b28a",
@@ -85,5 +108,19 @@
     "combinacion": "3d_con_rotulos_2d",
     "via": "pregunta",
     "fecha": "2026-12-24T14:48:15.776Z"
+  },
+  "pasos": {
+    "publicacion": {
+      "quien": "auto",
+      "via": "chat",
+      "fecha": "2026-12-26T15:37:59.085Z"
+    }
+  },
+  "revisiones": {
+    "publicacion": {
+      "quien": "manual",
+      "via": "chat",
+      "fecha": "2026-12-26T15:37:59.086Z"
+    }
   }
 }

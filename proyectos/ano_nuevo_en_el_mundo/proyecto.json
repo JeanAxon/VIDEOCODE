@@ -1,0 +1,28 @@
+{
+  "titulo": "Te perdiste el Año Nuevo y tienes 24 horas para alcanzarlo",
+  "perfil": "stupy_doo",
+  "ideaCentral": "La medianoche de Año Nuevo tarda un día en recorrer el mundo y termina en la isla vecina de donde empezaste.",
+  "operacionMental": [
+    "Seguir una misma medianoche hacia el oeste",
+    "Entender que dos islas vecinas viven con un día de diferencia"
+  ],
+  "lecturaEnFrio": "Te quedas dormido y te pierdes la medianoche de Año Nuevo sin pedir tu deseo. Tienes veinticuatro horas para alcanzar el último lugar del mundo que brinda.",
+  "lecturaEnFrioRevision": {
+    "revisor": "dueño (pendiente)",
+    "metodo": "humano",
+    "aprobado": false,
+    "fecha": ""
+  },
+  "rubricaEngagement": {
+    "nivel": 2,
+    "disparadorComentarios": "Beats 11 y 12: las doce uvas y salir con la maleta, costumbres que cada familia defiende o niega",
+    "razonCompartir": "Mandárselo al familiar que siempre se duerme antes de las doce",
+    "revisor": "agente de guion",
+    "fecha": "2026-12-25"
+  },
+  "descripcionPublicacion": {
+    "promesa": "Persigue la medianoche por siete lugares y descubre por qué la última está en la isla de al lado.",
+    "avisoLegal": "Son costumbres populares que cambian según la región y la familia. El viaje es imaginario; las horas son las oficiales de cada lugar."
+  },
+  "arquetipo": "error_comun"
+}

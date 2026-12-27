@@ -1,0 +1,13 @@
+{
+  "id": "lavar_el_pollo/muestras/estudio_3d",
+  "titulo": "Muestra: Estudio 3D",
+  "fps": 30,
+  "ancho": 720,
+  "alto": 1280,
+  "beats": [
+    {
+      "id": "beat_01",
+      "duracion": 7.43
+    }
+  ]
+}

@@ -38,8 +38,10 @@ const ESTILOS_MUNECO = ['estudio_3d'];
 // Excepción que autorizó el dueño el 2026-12-24, solo para ese video y esas seis piezas: que «recuerden a otra cosa»
 // es un aviso. Lo que no se reconoce o tiene un defecto grave sigue bloqueando. No añadas otras sin su permiso.
 // El 2026-12-25 autorizó lo mismo para ocho piezas de llamada_voz_clonada.
+// El 2026-12-25 autorizó lo mismo para siete piezas de estatura_hijos_pareja.
 const PARECIDOS_COMO_AVISO = {
   mujeres_al_volante: ['botella', 'llaves', 'tapas', 'celular', 'susto_ella', 'guantera'],
+  estatura_hijos_pareja: ['dedo_a_camara', 'dedo_sobre_hombro', 'nietos_con_bigote', 'suegra_enojo', 'suegra_triunfo', 'suegra_culpa', 'suegra_nina'],
   llamada_voz_clonada: ['desconocido', 'sueter_que_se_teje', 'tenis', 'bolsa_de_mano', 'falso_abogado', 'etiqueta_cosida', 'fajo_con_hilo', 'maletin'],
 };
 

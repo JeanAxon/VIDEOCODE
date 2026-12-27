@@ -26,8 +26,8 @@
 - **Cierre completo (2026-12-24): AUTORIZADO, CON RENDER EN COLAB:** El dueño necesita el video cuanto antes. Palabras: «Sí, hazlo todo. Conecto efectos y renderizo en Colab si pasan los controles; no …
 
 ## Siguiente paso (contexto mínimo obligatorio)
-- **Estación:** `publicacion` · **Modelo recomendado:** `Sonnet / Flash (mecánico)`
-- **Skill única a cargar:** `distribucion-multired + ffmpeg-postrender`
-- **Acción exacta:** Generar `publicacion.md` (copys multired, comentario fijado min 1, aviso legal) y exportes por plataforma
-- **Lee SOLO:** `proyectos/mujeres_al_volante/PIZARRON.md`, `proyectos/mujeres_al_volante/guion.json`, `proyectos/mujeres_al_volante/proyecto.json`
+- **Estación:** `publicacion` · **Modelo recomendado:** `ninguno: es una decisión del dueño en el chat`
+- **Skill única a cargar:** `ninguna`
+- **Acción exacta:** Si el dueño aún no lo indicó en el chat, pregúntale quién lo hace y quién lo revisa («Paso · mujeres_al_volante · publicacion: ¿quién escribe los textos de publicación?» (Manual: los escribes tú) y «Revisión · mujeres_al_volante · publicacion: ¿quién revisa los textos de publicación?» (Manual: los lees, los corriges y los apruebas)) y regístralo con `npm run paso:elegir -- --proyecto=mujeres_al_volante --paso=publicacion --quien=<auto|manual> --revisa=<auto|manual>`. Si ya lo dijo en el chat, regístralo directo sin volver a preguntar
+- **Lee SOLO:** `proyectos/mujeres_al_volante/PIZARRON.md`
 - **PROHIBIDO leer (ahorro de contexto):** `AVANCE.md` completo, `qa_resultados.json` completo, `utileria/anclasPalabras.js`, `libreria/*.js` enteros, respaldos (`.snapshots/`, `piezas_previas/`), beats ya aprobados que no vayas a tocar ni skills de otras estaciones.

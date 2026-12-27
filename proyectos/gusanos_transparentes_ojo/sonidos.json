@@ -1,0 +1,26 @@
+{
+  "necesidades": [
+    {
+      "nombre": "pulso_laser",
+      "buscar": "laser beep",
+      "categoria": "ui",
+      "descripcion": "Pulso corto y suave de láser médico en consultorio",
+      "variantes": 2
+    },
+    {
+      "nombre": "elastico_estirar",
+      "buscar": "rubber stretch",
+      "categoria": "movimiento",
+      "descripcion": "Tensión elástica suave al estirar una membrana",
+      "variantes": 1
+    }
+  ],
+  "ambientes": [
+    {
+      "nombre": "ambiente_lluvia",
+      "desde": "beat_10",
+      "hasta": "beat_10",
+      "volumenDb": -10
+    }
+  ]
+}

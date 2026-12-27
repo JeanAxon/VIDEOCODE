@@ -1,0 +1,29 @@
+{
+  "id": "empleado_del_mes",
+  "titulo": "El empleado del mes",
+  "perfil": "stupy_doo",
+  "arquetipo": "riesgo_evitable",
+  "ideaCentral": "Le pides a tu cuerpo que espere porque el trabajo no puede. La medicina te da más tiempo, pero no te salva de morir.",
+  "operacionMental": [
+    "Seguir cómo «mi cuerpo puede esperar» lleva a enfermar dos veces",
+    "Distinguir curarse de salvarse"
+  ],
+  "lecturaEnFrio": "Un empleado aguanta las ganas de orinar y deja de beber agua para no parar de trabajar. Se enferma dos veces, se cura y sigue aplazando su vida. Cuando por fin va a vivirla, muere.",
+  "lecturaEnFrioRevision": {
+    "revisor": "dueño",
+    "metodo": "humano",
+    "aprobado": true,
+    "fecha": "2026-12-26"
+  },
+  "rubricaEngagement": {
+    "nivel": 2,
+    "disparadorComentarios": "Beat 10: en tu casa irías al baño sin pensarlo, en el trabajo te aguantas para no levantarte tanto.",
+    "razonCompartir": "Mandárselo a quien siempre dice que ya casi termina, para que se levante.",
+    "revisor": "agente de guion",
+    "fecha": "2026-12-26"
+  },
+  "descripcionPublicacion": {
+    "promesa": "La historia de un empleado ejemplar que aguantó las ganas, se curó dos veces y aun así no se salvó.",
+    "avisoLegal": "Sátira con información general. No sustituye una consulta médica. Los antibióticos solo se toman con receta. Si tienes fiebre, escalofríos o dolor de espalda junto con molestias al orinar, busca atención el mismo día."
+  }
+}

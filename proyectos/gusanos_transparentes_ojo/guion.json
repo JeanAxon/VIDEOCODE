@@ -35,103 +35,135 @@
     {
       "id": "beat_01",
       "titularSugerido": "Gusanos dentro de tu ojo",
-      "texto": "Esos gusanos transparentes no flotan afuera sino dentro de tu ojo. Ignorarlos cuando se multiplican puede quitarte la vista sin ningún dolor.",
-      "segmentos": [
-        {
-          "texto": "Esos gusanos transparentes no flotan afuera sino dentro de tu ojo.",
-          "actuacion": "normal",
-          "pausaPostSeg": 0.02
-        },
-        {
-          "texto": "Ignorarlos cuando se multiplican puede quitarte la vista sin ningún dolor.",
-          "actuacion": "normal",
-          "pausaPostSeg": 0
-        }
-      ],
+      "texto": "Ves un gusano transparente dentro de tu ojo. Si se multiplica de golpe, puede dejarte ciego sin dolor.",
       "emocion": "gancho",
       "pausaPreSeg": 0,
-      "pausaPostSeg": 0.05,
-      "sfx": []
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "whoosh_aire_01", "enSeg": 0.15, "volumenDb": -11 },
+        { "nombre": "alerta_ping", "enSeg": 3.68, "volumenDb": -10 },
+        { "nombre": "corazon_latir_02", "enSeg": 4.88, "volumenDb": -9, "sinRotar": true }
+      ]
     },
     {
       "id": "beat_02",
-      "titularSugerido": "El gel detrás de tu vista",
-      "texto": "Por eso jamás salen aunque te talles o te eches gotas. Todo tu ojo está relleno por dentro de un gel transparente.",
+      "titularSugerido": "La gelatina detrás de tu vista",
+      "texto": "Por eso nunca salen aunque te talles duro o te eches gotas. Todo tu ojo está lleno por dentro de una gelatina casi transparente.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        { "nombre": "pop_gota_01", "enSeg": 2.56, "volumenDb": -8 },
+        { "nombre": "pop_gota_01", "enSeg": 3.15, "volumenDb": -11 },
+        { "nombre": "burbuja_02", "enSeg": 5.36, "volumenDb": -12 }
+      ]
     },
     {
       "id": "beat_03",
-      "titularSugerido": "Cómo nacen las miodesopsias",
-      "texto": "Con los años ese gel se encoge y forma pequeños grumos. Entonces frente al cielo esos grumos proyectan sombras llamadas miodesopsias en tu vista.",
+      "titularSugerido": "De dónde salen esas sombras",
+      "texto": "Con los años ese relleno se encoge y forma pequeños grumos sueltos. Entonces frente a mucha luz proyectan sombras que parecen hilos en tu vista.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        { "nombre": "succion_vacio", "enSeg": 1.5, "volumenDb": -14 },
+        { "nombre": "brillo_cristal_01", "enSeg": 5.34, "volumenDb": -11 }
+      ]
     },
     {
       "id": "beat_04",
       "titularSugerido": "Prueba de cinco segundos",
-      "texto": "Por eso mismo escapan siempre que intentas mirarlos en una pared blanca. Haz la prueba cinco segundos y verás cómo ese gel empuja la sombra.",
+      "texto": "Haz la prueba cinco segundos mirando una pared blanca para cazar uno. Verás que siempre escapa porque ese gel gira y empuja la sombra.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        { "nombre": "tick_01", "enSeg": 0.68, "volumenDb": -10 },
+        { "nombre": "whoosh_aire_02", "enSeg": 5.25, "volumenDb": -12 }
+      ]
     },
     {
       "id": "beat_05",
-      "titularSugerido": "Dónde está pegado ese gel",
-      "texto": "Tener unas cuantas sombras viejas en ese gel es completamente normal. Pero casi nadie sabe que ese gel está pegado atrás de tu ojo.",
-      "pausaPreSeg": 0.1,
+      "titularSugerido": "Los puntitos blancos del cielo azul",
+      "texto": "Pero los puntitos blancos rápidos bailando en el cielo azul son otra cosa. Son tus propios glóbulos blancos cruzando los capilares de tu retina.",
+      "pausaPreSeg": 0.15,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        { "nombre": "whoosh_aire_01", "enSeg": 0.15, "volumenDb": -12 },
+        { "nombre": "brillo_cristal_01", "enSeg": 0.91, "volumenDb": -11 }
+      ]
     },
     {
       "id": "beat_06",
-      "titularSugerido": "El tirón que rasga la retina",
-      "texto": "Ese gel puede despegarse de golpe y jalar con fuerza tu retina. Uno de cada siete tirones repentinos logra rasgarla y casi nadie sabe notarlo.",
+      "titularSugerido": "Dónde está pegada esa gelatina",
+      "texto": "Ver unas pocas sombras viejas es completamente normal durante toda tu vida. Pero casi nadie sabe que esa gelatina está pegada atrás de tu ojo.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        { "nombre": "whoosh_corto_01", "enSeg": 4.35, "volumenDb": -11 }
+      ]
     },
     {
       "id": "beat_07",
-      "titularSugerido": "La grieta que nunca duele",
-      "texto": "No lo notas porque tu retina no tiene dolor al romperse adentro. Entonces mucha gente espera varios días mientras el líquido entra por esa grieta.",
-      "pausaPreSeg": 0.1,
-      "pausaPostSeg": 0.22,
-      "sfx": []
+      "titularSugerido": "El tirón que rasga la retina",
+      "texto": "Al desprenderse de golpe ese gel puede jalar con fuerza tu retina. El problema es que uno de cada siete tirones la rasga en silencio.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.75,
+      "sfx": [
+        { "nombre": "elastico_estirar", "enSeg": 1.95, "volumenDb": -11 },
+        { "nombre": "papel_rasgar_01", "enSeg": 6.7, "volumenDb": -10, "sinRotar": true }
+      ]
     },
     {
       "id": "beat_08",
-      "titularSugerido": "De la grieta a las tres señales",
-      "texto": "Ese líquido va despegando tu retina y puede dejarte ciego para siempre. Tu ojo jamás duele pero casi nadie conoce las tres señales de ese tirón.",
+      "titularSugerido": "La grieta silenciosa",
+      "texto": "Tu retina no tiene receptores de dolor para avisarte que se rompió. Entonces mucha gente espera varios días mientras entra líquido por esa grieta.",
       "pausaPreSeg": 0.1,
-      "pausaPostSeg": 0.8,
-      "sfx": []
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "pop_gota_01", "enSeg": 5.92, "volumenDb": -10 },
+        { "nombre": "burbujas_gas", "enSeg": 6.55, "volumenDb": -13 }
+      ]
     },
     {
       "id": "beat_09",
-      "titularSugerido": "Primeras dos señales del tirón",
-      "texto": "La primera es una lluvia repentina de muchas manchas nuevas de golpe. La segunda son relámpagos de luz por un costado porque el gel jala.",
-      "pausaPreSeg": 0.1,
-      "pausaPostSeg": 0.22,
-      "sfx": []
+      "titularSugerido": "De la grieta a las tres señales",
+      "texto": "Ese líquido va despegando tu retina y puede dejarte ciego para siempre. Lo peor es que jamás arde pero sí manda tres señales muy claras.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.7,
+      "sfx": [
+        { "nombre": "burbuja_02", "enSeg": 0.9, "volumenDb": -12 },
+        { "nombre": "alerta_ping", "enSeg": 6.7, "volumenDb": -9 }
+      ]
     },
     {
       "id": "beat_10",
-      "titularSugerido": "La cortina y el sello láser",
-      "texto": "La tercera es una sombra como cortina tapando parte de tu vista. Llegar el mismo día permite sellar esa grieta con láser sin cirugía mayor.",
+      "titularSugerido": "Primeras dos señales del tirón",
+      "texto": "La primera es una lluvia repentina de muchas manchas nuevas de golpe. La segunda son relámpagos de luz laterales cuando ese gel está jalando.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        { "nombre": "holograma_impacto", "enSeg": 4.28, "volumenDb": -10 }
+      ]
     },
     {
       "id": "beat_11",
+      "titularSugerido": "La cortina y el sello láser",
+      "texto": "La tercera es una sombra como cortina tapando parte de tu vista. Llegar el mismo día permite sellar esa grieta con láser en consultorio.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        { "nombre": "ropa_mover_03", "enSeg": 1.4, "volumenDb": -11, "sinRotar": true },
+        { "nombre": "pulso_laser_01", "enSeg": 5.05, "volumenDb": -10, "sinRotar": true }
+      ]
+    },
+    {
+      "id": "beat_12",
       "titularSugerido": "Cuida la vista de los tuyos",
       "texto": "Ver pocos hilos viejos es normal pero un cambio brusco nunca espera. Mándaselo hoy a tus padres porque reconocer esas tres señales salva la vista.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        { "nombre": "impacto_suave", "enSeg": 2.46, "volumenDb": -10 },
+        { "nombre": "vidrio_toque", "enSeg": 4.08, "volumenDb": -9 }
+      ]
     }
   ]
 }

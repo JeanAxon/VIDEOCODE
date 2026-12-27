@@ -1,0 +1,49 @@
+{
+  "id": "irs_pregunta_ciudadania",
+  "titulo": "El formulario 1040 trae una pregunta sobre ciudadanía y autorización de trabajo",
+  "descripcion": "Reel sobre el formulario 1040 del año fiscal 2026, que por primera vez pregunta si eres ciudadano o autorizado para trabajar, y la demanda de LULAC contra el IRS.",
+  "perfil": "stupy_doo",
+  "modoCine": true,
+  "capturaSegura": true,
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "estado": "en_guion",
+  "arquetipo": "riesgo_evitable",
+  "ideaCentral": "Si el IRS añadió una pregunta sobre ciudadanía y autorización de trabajo al formulario 1040 del año fiscal 2026, responde con la verdad y revisa tu declaración con un preparador.",
+  "operacionMental": [
+    "separar la nueva pregunta de la obligación de presentar la declaración",
+    "explicar qué pide la pregunta y qué no cambia en el cálculo de impuestos"
+  ],
+  "lecturaEnFrio": "El formulario de tu declaración llega con una pregunta nueva. Si no sabes qué responder la dejas sin contestar. Entonces tu declaración puede quedar en blanco y sin esa respuesta.",
+  "lecturaEnFrioRevision": {
+    "revisor": "dueño del canal",
+    "metodo": "humano",
+    "aprobado": true,
+    "fecha": "2026-12-25"
+  },
+  "rubricaEngagement": {
+    "nivel": 3,
+    "disparadorComentarios": "Umbral concreto en el beat 07: entre doscientos mil y setecientos mil solicitantes podrían quedar excluidos.",
+    "razonCompartir": "Que tu pareja o tu amigo revise su declaración y no tema la pregunta nueva.",
+    "revisor": "Agente vc-guion (autoevaluación, sin revisión humana)",
+    "fecha": "2026-12-25"
+  },
+  "descripcionPublicacion": {
+    "promesa": "Qué hacer si el formulario 1040 del año fiscal 2026 trae una pregunta sobre ciudadanía y autorización de trabajo.",
+    "avisoLegal": "Información general sobre el formulario 1040 del año fiscal 2026 en Estados Unidos. Las consecuencias varían según el formulario (1040, 1040-SR, 1040-NR), el estatus migratorio individual y la versión de las instrucciones."
+  },
+  "comentarioFijado": "¿Tú revisarías tu declaración aunque el IRS añadió una pregunta sobre ciudadanía y autorización de trabajo?",
+  "beats": [
+    { "id": "beat_01", "titulo": "LA DECLARACIÓN TRAE UNA PREGUNTA NUEVA" },
+    { "id": "beat_02", "titulo": "LA PREGUNTA PIDE TU ESTADO" },
+    { "id": "beat_03", "titulo": "EN UNA DECLARACIÓN CONJUNTA" },
+    { "id": "beat_04", "titulo": "EL FORMULARIO SE PRESENTA EN 2027" },
+    { "id": "beat_05", "titulo": "LULAC DEMANDÓ AL IRS" },
+    { "id": "beat_06", "titulo": "EL ANEXO DE ELEGIBILIDAD Y EL ITIN" },
+    { "id": "beat_07", "titulo": "LA CIFRA OCULTA" },
+    { "id": "beat_08", "titulo": "EL EXFUNCIONARIO Y LAS INSTRUCCIONES" }
+  ]
+}

@@ -115,6 +115,30 @@
       "loop": true,
       "volumenDb": -8,
       "notas": "Pista original en libreria/audio/musica/fondo_sobre_v1.wav."
+    },
+    "salto_intriga": {
+      "nombre": "Firma sonora · Intriga",
+      "archivo": "libreria/audio/musica/salto_intriga.wav",
+      "bpm": 107,
+      "loop": true,
+      "volumenDb": -10,
+      "notas": "Motivo «Salto» (La-Do-Sol-Fa), para dinero y fraudes. Original del canal. El WAV es una muestra: mezcla:pro la compone a la medida del guion (scripts/firma_sonora.mjs)."
+    },
+    "salto_calida": {
+      "nombre": "Firma sonora · Cálida",
+      "archivo": "libreria/audio/musica/salto_calida.wav",
+      "bpm": 97,
+      "loop": true,
+      "volumenDb": -10,
+      "notas": "Motivo «Salto» (La-Do-Sol-Fa), para familia e historia. Original del canal. El WAV es una muestra: mezcla:pro la compone a la medida del guion (scripts/firma_sonora.mjs)."
+    },
+    "salto_juguetona": {
+      "nombre": "Firma sonora · Juguetona",
+      "archivo": "libreria/audio/musica/salto_juguetona.wav",
+      "bpm": 130,
+      "loop": true,
+      "volumenDb": -10,
+      "notas": "Motivo «Salto» (La-Do-Sol-Fa), para curiosidades y recetas. Original del canal. El WAV es una muestra: mezcla:pro la compone a la medida del guion (scripts/firma_sonora.mjs)."
     }
   }
 }

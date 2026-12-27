@@ -1,0 +1,31 @@
+{
+  "id": "hijo_que_cuido_a_mama",
+  "titulo": "Un hijo cuidó a su mamá diez años y la casa se repartió entre cuatro",
+  "perfil": "stupy_doo",
+  "modoCine": true,
+  "capturaSegura": true,
+  "resolucion": { "ancho": 720, "alto": 1280 },
+  "fps": 30,
+  "arquetipo": "dos_personas",
+  "ideaCentral": "Sin testamento la casa suele repartirse igual entre los hijos, aunque solo uno haya cuidado a la madre, y solo ella puede dejar dicho en vida lo que quiere.",
+  "operacionMental": ["Comparar lo que hizo cada hijo con la parte igual que le da la ley"],
+  "lecturaEnFrio": "Una madre muere sin testamento. Un hijo la cuidó diez años y otros tres no. Ella nunca dijo qué quería, la casa se reparte igual y los hermanos dejan de hablarse.",
+  "lecturaEnFrioRevision": {
+    "revisor": "Claude (el mismo agente que escribió el guion)",
+    "metodo": "autorrevision",
+    "aprobado": false,
+    "fecha": "2026-12-26",
+    "nota": "Sin revisión independiente. Pendiente de la revisión del dueño."
+  },
+  "rubricaEngagement": {
+    "nivel": 2,
+    "disparadorComentarios": "Única pregunta hablada en el Beat 11: si la madre le dejaría más a Andrés, tras oír las razones de los dos lados. El guion no la contesta.",
+    "razonCompartir": "Enviarlo a una mamá con varios hijos para que diga en vida lo que quiere y no lo decida un juez.",
+    "revisor": "Claude (autoevaluación del autor, pendiente del dueño)",
+    "fecha": "2026-12-26"
+  },
+  "descripcionPublicacion": {
+    "promesa": "Qué pasa con la casa cuando un solo hijo cuidó a su mamá, y qué puede dejar arreglado ella en vida.",
+    "avisoLegal": "Historia ilustrativa. Las reglas de herencia, los gastos que se pueden reclamar y la parte que puedes repartir libremente cambian según el país y, en México, según el estado. Contenido informativo: consulta tu caso en una notaría o con un abogado."
+  }
+}

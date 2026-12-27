@@ -1,0 +1,17 @@
+# AVANCE — lavar_el_pollo
+
+## Decisiones del dueño
+- 2026-12-26 · Tema y guion: pidió un tema con potencial viral y el guion. Leyó las 18 partes y respondió «Apruebo el guion».
+- 2026-12-26 · Imágenes: respondió «Sí, en Estudio 3D» a esta propuesta: modo pesado; reutilizar la suegra, la nuera y las manos de `estatura_hijos_pareja`, el pollo crudo de `pollo_naranja` y la animación de ojos y caras de `policoria_dos_pupilas`; crear la cocina con fregadero y llave, la ensalada y las bacterias que brillan; cambiar ropa, peinado y lugar de las dos para que no parezca la continuación del video de la estatura.
+- 2026-12-26 · Reparto: imágenes y voz en automático; él revisa los fotogramas y el video final.
+- 2026-12-26 · Guion, partes 10 y 14: la lectura en frío dejó la idea de que lavar era mejor. Vio los dos textos nuevos y respondió «Sí, cámbialas». Se pierde a propósito el dato de las pocas bacterias junto al fregadero.
+- 2026-12-26 · Gráfica local: «Usa mi gráfica», solo para la muestra del gancho y sus 2 o 3 correcciones. Lo demás, en Colab.
+- 2026-12-26 · Muestra del gancho: vista en el chat; se corrigen en piezas el agua, la lechuga, la mano tapada de la suegra y la cola de la nuera.
+- 2026-12-26 · Storyboard: leyó las 18 líneas y respondió «Apruebo el storyboard». Primero se prueba la cara de la nuera en la parte 9.
+
+## Lo que no se puede perder
+- Primer fotograma: el pollo bajo la llave con bacterias que brillan y una ya sobre la lechuga.
+- La suegra y tú son ficción; el experimento es real. La voz dice «sospechan», nunca que lavar sea mejor.
+
+## Pendiente
+- Publicación: el dueño aún no dijo quién la hace ni quién la revisa.

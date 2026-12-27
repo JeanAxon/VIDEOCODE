@@ -1,0 +1,151 @@
+{
+  "perfil": "stupy_doo",
+  "estilo": "laboratorio2d",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1.12,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "A LOS 25 TU METABOLISMO CAMBIA",
+      "texto": "A partir de los veinticinco cambia tu metabolismo y sale panza. Pero hay hábitos que puedes cambiar para eliminarla y te lo cuento ahora.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.05,
+      "sfx": [
+        { "nombre": "whoosh_entrada", "enSeg": 0.05, "volumenDb": -8 },
+        { "nombre": "banco_cc0/pop_01", "enSeg": 1.66, "volumenDb": -11 },
+        { "nombre": "banco_cc0/boom_profundo_01", "enSeg": 3.1, "volumenDb": -9 },
+        { "nombre": "banco_cc0/ui_activar_01", "enSeg": 4.6, "volumenDb": -10 }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "COMES Y TE VUELVES A SENTAR",
+      "texto": "Comes y te vuelves a sentar sin moverte hasta la noche. Así después de los veinticinco quemas menos calorías y bajas tu gasto energético. Camina veinte o treinta minutos tras comer y usa escaleras sin elevador.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        { "nombre": "silla_arrastrar", "enSeg": 0.05, "volumenDb": -10 },
+        { "nombre": "banco_cc0/tick_cuenta_01", "enSeg": 4.5, "volumenDb": -10 },
+        { "nombre": "banco_ampliado/paso_madera_01", "enSeg": 6.44, "volumenDb": -11 },
+        { "nombre": "paso_cemento", "enSeg": 8.8, "volumenDb": -10 }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "EL CAFÉ DULCE DEL ESCRITORIO",
+      "texto": "Pero en tu escritorio nunca falta el refresco o café dulce con botana. Todo eso suma calorías extra que tu cuerpo convierte en grasa abdominal. Cámbialo por agua natural o café solo sin azúcar desde mañana.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        { "nombre": "burbujas_gas", "enSeg": 0.05, "volumenDb": -10 },
+        { "nombre": "mordida_crujiente", "enSeg": 2.8, "volumenDb": -10 },
+        { "nombre": "odometro_rodar", "enSeg": 4.21, "volumenDb": -11 },
+        { "nombre": "agua_verter", "enSeg": 7.8, "volumenDb": -10 }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "ATACAS EL PROBLEMA AL REVÉS",
+      "texto": "La mayoría jura que aguantar hambre o hacer cien abdominales baja esa panza. Pero atacas el problema al revés porque pierdes músculo y sigues con grasa abdominal. Falta cuidar dos hábitos que la mayoría deja siempre para después.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        { "nombre": "banco_cc0/whoosh_corto_01", "enSeg": 0.05, "volumenDb": -9 },
+        { "nombre": "glitch_error", "enSeg": 4.2, "volumenDb": -10 },
+        { "nombre": "tachon_marcador", "enSeg": 5.94, "volumenDb": -11 },
+        { "nombre": "tictac_reloj", "enSeg": 8.8, "volumenDb": -11 }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "SIN EXCUSA DE DINERO",
+      "texto": "Tampoco sirve la excusa de que comer proteína para tu músculo sale caro. Esa masa muscular quema energía todo el día aunque estés sentado trabajando. Huevos cocidos y atún en lata o pollo con lentejas y frijoles bastan.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        { "nombre": "moneda_cae", "enSeg": 0.05, "volumenDb": -9 },
+        { "nombre": "banco_ampliado/caja_registradora_01", "enSeg": 2.7, "volumenDb": -11 },
+        { "nombre": "banco_cc0/pop_entrada_01", "enSeg": 4.4, "volumenDb": -10 },
+        { "nombre": "cubiertos", "enSeg": 8.2, "volumenDb": -10 }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "EL GIMNASIO DE ENERO",
+      "texto": "Y deja en paz el gimnasio caro al que solo vas en enero. Protege tu masa muscular entrenando fuerza dos días semanales en tu sala. Veinte minutos de sentadillas y lagartijas o unas mancuernas simples bastan de sobra.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        { "nombre": "clank_metal", "enSeg": 0.05, "volumenDb": -10 },
+        { "nombre": "banco_cc0/pagina_pasar_01", "enSeg": 2.36, "volumenDb": -11 },
+        { "nombre": "impacto_suave", "enSeg": 4.5, "volumenDb": -10 },
+        { "nombre": "banco_cc0/remate_exito_01", "enSeg": 8.8, "volumenDb": -10 }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "LA TRAMPA DE LOS DISCIPLINADOS",
+      "texto": "Pero incluso si comes bien y entrenas existe una trampa que nadie vigila. Dormir poco y vivir estresado le ordenan al cuerpo guardar grasa en la panza.",
+      "pausaPreSeg": 0.25,
+      "pausaPostSeg": 0.65,
+      "sfx": [
+        { "nombre": "tension_subir", "enSeg": 0.2, "volumenDb": -11 },
+        { "nombre": "banco_ampliado/candado_cerrar_02", "enSeg": 2.51, "volumenDb": -11 },
+        { "nombre": "corazon_latir", "enSeg": 4.5, "volumenDb": -10 },
+        { "nombre": "sello_llenado", "enSeg": 6.65, "volumenDb": -11 }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "EL CELULAR EN LA CAMA",
+      "texto": "Deja el celular fuera de la cama media hora antes de acostarte. Dormir siete u ocho horas seguidas baja el estrés de todo tu día. Entonces tu cuerpo por fin frena la grasa que manda a tu abdomen.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        { "nombre": "telefono_vibra", "enSeg": 0.05, "volumenDb": -10 },
+        { "nombre": "banco_cc0/interruptor_01", "enSeg": 2.28, "volumenDb": -11 },
+        { "nombre": "banco_cc0/brillo_cristal_01", "enSeg": 4.8, "volumenDb": -10 },
+        { "nombre": "banco_cc0/ui_confirmar_01", "enSeg": 7.68, "volumenDb": -11 }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "CUÁL HÁBITO TE DELATÓ",
+      "texto": "Seguro uno de estos hábitos ya te está sacando panza sin notarlo. Dinos cuál te costó más dejar mientras recuperas tu ropa favorita. Y mándaselo al amigo que culpa a su edad mientras toma café dulce.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        { "nombre": "alerta_ping", "enSeg": 0.05, "volumenDb": -10 },
+        { "nombre": "vidrio_notificacion", "enSeg": 3.54, "volumenDb": -11 },
+        { "nombre": "banco_ampliado/cremallera_01", "enSeg": 5.9, "volumenDb": -11 },
+        { "nombre": "cierre_feliz", "enSeg": 8.2, "volumenDb": -9 }
+      ]
+    }
+  ]
+}

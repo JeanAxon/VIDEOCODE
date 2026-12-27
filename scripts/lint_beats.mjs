@@ -748,6 +748,7 @@ export function auditarLintBeats({ proyecto, dirProyecto = null, silencioso = fa
       'crearGloboDialogo2D', 'crearTrazoAnimado', 'crearOndaChoque2D',
       'crearDestelloEstrella', 'crearClima2D', 'crearLineasVelocidad2D',
       'crearEscenarioExteriorBanco', 'crearEscenarioSalaBanco',
+      'crearLuces',
     ]);
     const esEscenografiaBase = (nombre) =>
       /^crear(?:Escenario|Fondo|Ambiente|Cielo|Interior|Exterior|Calle|Sala|Cocina|Habitacion|Oficina)/.test(nombre);

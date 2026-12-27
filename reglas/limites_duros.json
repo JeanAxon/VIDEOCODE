@@ -23,8 +23,11 @@
     "descripcion": "Promedio de palabras por frase de todo el guion (puerta QA palabras_por_frase cuando el perfil exige límites). En Fase A cada frase va con punto y ≤14 palabras (regla de prosodia), pero el promedio no debe bajar de min: frases de 6-8 palabras pasan Fase A y fallan la puerta por cortas. Objetivo práctico al redactar: promedio 11-14 palabras/frase."
   },
   "musica": {
-    "pistaRecomendada": "fondo_adictivo_v1",
+    "pistaRecomendada": "salto_intriga",
     "pistasPermitidas": [
+      "salto_intriga",
+      "salto_calida",
+      "salto_juguetona",
       "fondo_adictivo_v1",
       "fondo_aval_v1",
       "fondo_buzon_v1",
@@ -38,6 +41,9 @@
       "stupy_doo_audio_2_original"
     ],
     "archivosPermitidos": [
+      "libreria/audio/musica/salto_intriga.wav",
+      "libreria/audio/musica/salto_calida.wav",
+      "libreria/audio/musica/salto_juguetona.wav",
       "libreria/audio/musica/fondo_adictivo_v1.wav",
       "libreria/audio/musica/fondo_aval_v1.wav",
       "libreria/audio/musica/fondo_buzon_v1.wav",
@@ -352,7 +358,7 @@
         "densidadMin": 20,
         "densidadMax": 30,
         "porBeatMin": 1,
-        "porBeatMax": 3,
+        "porBeatMax": 4,
         "cortesConSfxMinPct": 50,
         "exigirSfxPorBeat": true,
         "exigirDensidad": true,

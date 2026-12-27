@@ -1,0 +1,11 @@
+{
+  "necesidades": [],
+  "ambientes": [
+    {
+      "nombre": "babilonia_viento_arena",
+      "desde": "beat_04",
+      "hasta": "beat_05",
+      "volumenDb": -4
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 // Render de video con aceleración GPU (NVIDIA + NVENC + todos los núcleos) y caché incremental por beat.
 // Uso: node scripts/render_video.mjs --proyecto=<nombre> [--beat=<id>] [--modo=max|normal]
-//      [--incremental] [--exigir-qa] [--gpu=auto|nvidia|intel] [--encoder=auto|nvenc|x264]
+//      [--incremental] [--exigir-qa] [--gpu=auto|nvidia] [--encoder=auto|nvenc|x264]
 //      [--workers=N] [--formato=jpeg|png] [--json] [--json-progreso] [--mudo] [--audio=<ruta>]
 //      [--movimiento-reducido]  (genera <id>_movimiento_reducido.mp4 sin flashes/animaciones CSS y con SFX -6 dB)
 //      [--motion-blur] [--submuestras=1..16] [--obturador=0.05..1.0] [--aislar-red] [--sin-cdp]
@@ -12,6 +12,8 @@ import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
 import { chromium } from 'playwright-core';
 import { enColab, exigirPermisoLocal, pcProtegida } from './equipo_local.mjs';
+import { tienePermiso } from './permiso_dueno.mjs';
+import { entornoDedicada, exigirDedicada } from './gpu_dedicada.mjs';
 import { procesosDeRender } from './paginas_paralelas.mjs';
 import { MonitorTelemetria, detectarWebGL } from './telemetria.mjs';
 import { crearEmisorProgreso } from './progreso.mjs';
@@ -56,7 +58,7 @@ const MAX_WORKERS = 12;
 // Las tarjetas de escritorio limitan los codificadores a la vez; las de Colab (T4, L4, A100) no.
 const MAX_WORKERS_NVENC = enColab() ? 12 : 3;
 const MODOS = ['normal', 'max'];
-const GPUS = ['auto', 'nvidia', 'intel'];
+const GPUS = ['auto', 'nvidia']; // la integrada está prohibida: gpu_dedicada.mjs
 const ENCODERS = ['auto', 'nvenc', 'x264'];
 const FORMATOS = ['jpeg', 'png'];
 
@@ -112,7 +114,7 @@ function parsearArgs(argv) {
 
   const gpu = (valores['--gpu'] ?? (esMax ? 'auto' : 'auto')).toLowerCase();
   if (!GPUS.includes(gpu)) {
-    throw new Error(`GPU inválida para --gpu: "${gpu}". Usa "auto", "nvidia" o "intel".`);
+    throw new Error(`GPU inválida para --gpu: "${gpu}". Usa "auto" o "nvidia": la gráfica integrada está bloqueada.`);
   }
 
   const encoder = (valores['--encoder'] ?? 'auto').toLowerCase();
@@ -241,7 +243,8 @@ function detectarGpuAutomatica() {
     );
     if (salida && /nvidia|geforce|rtx|quadro|tesla|\bl4\b|\ba100\b|\bv100\b/i.test(salida)) return 'nvidia';
   }
-  return 'intel';
+  if (!enColab()) throw new Error('[gpu] No se encontró la gráfica dedicada NVIDIA; no se renderiza con la integrada.');
+  return 'ninguna';
 }
 
 function detectarNvenc() {
@@ -664,6 +667,29 @@ export async function fotografiar(
   throw new Error(`El fotograma ${fotograma} no se estabiliza tras ${MAX_FOTOS_POR_FOTOGRAMA} fotos.`);
 }
 
+const CAIDA_SOSPECHOSA = 0.5; // una foto que pesa menos de la mitad que la anterior puede ser un lienzo sin entregar
+const MAX_REDIBUJOS = 6;
+
+/**
+ * Con WebGL, Chrome entrega a veces el lienzo en negro un solo fotograma, y repetir la foto sin volver a dibujar da
+ * el mismo negro. Si la foto pesa mucho menos que la anterior (o es la primera del bloque), se vuelve a dibujar y se
+ * exige que dos dibujos seguidos coincidan. Un fotograma oscuro a propósito sale igual y se conserva.
+ */
+export async function confirmarFoto(foto, { pesoAnterior = 0, redibujar, fotograma }) {
+  if (pesoAnterior && foto.length >= pesoAnterior * CAIDA_SOSPECHOSA) return foto;
+  let previa = foto;
+  for (let n = 1; n <= MAX_REDIBUJOS; n++) {
+    const actual = await redibujar();
+    // Dos dibujos del mismo fotograma pueden variar unos bytes en la tarjeta: basta con que pesen casi lo mismo.
+    if (Math.abs(actual.length - previa.length) <= Math.max(actual.length, previa.length) * 0.03) {
+      if (n > 1) console.log(`[video] Fotograma ${fotograma}: salió vacío y se volvió a dibujar`);
+      return actual;
+    }
+    previa = actual;
+  }
+  throw new Error(`El fotograma ${fotograma} no se estabiliza tras ${MAX_REDIBUJOS} dibujos.`);
+}
+
 async function codificarBloque({
   pagina,
   capturador = null,
@@ -732,13 +758,25 @@ async function codificarBloque({
   promesaFfmpeg.catch(() => {});
 
   try {
+    let pesoAnterior = 0;
     for (let f = bloque.inicio; f < bloque.fin; f++) {
       if (errorFfmpegTemprano) throw errorFfmpegTemprano;
       await pagina.evaluate(
         ({ frame, fps }) => window.irAFrame(frame, fps),
         { frame: f, fps: FPS }
       );
-      const buffer = await fotografiar(pagina, opcionesCaptura, f, capturador);
+      const buffer = await confirmarFoto(await fotografiar(pagina, opcionesCaptura, f, capturador), {
+        pesoAnterior,
+        fotograma: f,
+        redibujar: async () => {
+          await pagina.evaluate(async ({ frame, fps }) => {
+            window.irAFrame(frame, fps);
+            await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+          }, { frame: f, fps: FPS });
+          return fotografiar(pagina, opcionesCaptura, f, capturador);
+        },
+      });
+      pesoAnterior = buffer.length;
       if (errorFfmpegTemprano) throw errorFfmpegTemprano;
 
       if (!ffmpeg.stdin.write(buffer)) {
@@ -1835,6 +1873,7 @@ export async function renderizarVideo(opciones = {}) {
     executablePath: ejecutable,
     headless: true,
     args: argumentosChromium,
+    env: entornoDedicada(),
   });
 
   const temporales = [];
@@ -1863,6 +1902,7 @@ export async function renderizarVideo(opciones = {}) {
     const webgl = await detectarWebGL(paginaInicial);
     monitor.registrarWebGL(webgl);
     informarWebGL(webgl, salida);
+    if (!enColab()) exigirDedicada(webgl?.renderer);
 
     monitor.registrarVideo({
       resolucion: `${ANCHO_SALIDA}x${ALTO_SALIDA}`,
@@ -2216,7 +2256,7 @@ async function ejecutarCLI() {
   }
   try {
     if (!enColab() && pcProtegida()) {
-      if (!argv.includes('--local')) {
+      if (!argv.includes('--local') && !tienePermiso()) {
         const { ejecutarRenderColab } = await import('./render_colab.mjs');
         process.exitCode = await ejecutarRenderColab(argv);
         return;

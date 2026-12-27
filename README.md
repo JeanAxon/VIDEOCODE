@@ -98,6 +98,7 @@ Antes de publicar, los jueces capturan y evalúan el video completo para confirm
 
 | Modo | Skill | Cuándo usarlo | Qué puede dibujar |
 |---|---|---|---|
+| **Automático** | `vc-auto` | Escribes el tema y recibes el video terminado: un solo agente y una orden (`npm run auto`), sin preguntas. Admite varios temas a la vez | Solo Laboratorio 2D |
 | **Pocos mensajes** | `vc-chat` | El más barato: 3 o 4 mensajes en un chat normal, sin agentes (`npm run chat:preparar`, `chat:recibir`, `chat:producir`) | Solo Laboratorio 2D |
 | **Rápido** | `vc-rapido` | Cualquier estilo, con menos agentes y aprobaciones | Personajes, escenarios y objetos que ya existen |
 | **Pesado** | `vc-producir-video` | Producción completa | Puede crear piezas nuevas |

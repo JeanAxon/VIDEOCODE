@@ -1,0 +1,302 @@
+{
+  "perfil": "stupy_doo",
+  "estilo": "laboratorio2d",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "salto_juguetona",
+    "archivo": "libreria/audio/musica/salto_juguetona.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "Empleado ejemplar",
+      "texto": "Eres un empleado ejemplar. Llevas cuatro horas aguantando las ganas de orinar. Tu jefe está orgulloso. Tu vejiga no.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "Falta un correo",
+      "texto": "Te levantarías pero te falta contestar un solo correo. Piensas que tu cuerpo puede esperar y el trabajo no. Por eso te quedas sentado.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "Y otro más",
+      "texto": "Pero ese correo trae otro y ese otro trae una reunión. Cuando miras la hora ya es de noche. Tu cuerpo esperó y no pasó nada.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.28,
+      "sfx": [],
+      "segmentos": [
+        {
+          "texto": "Pero ese correo trae otro y ese otro trae una reunión. Cuando miras la hora ya es de noche.",
+          "actuacion": "normal",
+          "pausaPostSeg": 0.5
+        },
+        {
+          "texto": "Tu cuerpo esperó y no pasó nada.",
+          "actuacion": "normal",
+          "pausaPostSeg": 0
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "Una mejora",
+      "texto": "Como no pasó nada piensas que puedes hacerlo todos los días. Hasta dejas llena la botella porque sin agua tampoco te dan ganas.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "Se quedaron",
+      "texto": "Pero orinar también servía para sacar las bacterias de tu vejiga. Tú dejaste de ir y ellas se quedaron.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.7,
+      "sfx": []
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "Arde",
+      "texto": "Por eso te arde el día que por fin vas al baño. Vuelves a los cinco minutos porque ahora tu cuerpo ya no espera.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.5,
+      "sfx": []
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "La doctora",
+      "texto": "Entonces vas a la doctora porque con ese ardor no puedes trabajar. Te receta un antibiótico para la infección y te pide no aguantarte más.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "Como nuevo",
+      "texto": "Te tomas todo el tratamiento y el ardor desaparece. Podrías pensar que tu cuerpo te avisó. Pero tú piensas que ya estás como nuevo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [],
+      "segmentos": [
+        {
+          "texto": "Te tomas todo el tratamiento y el ardor desaparece. Podrías pensar que tu cuerpo te avisó.",
+          "actuacion": "normal",
+          "pausaPostSeg": 0.5
+        },
+        {
+          "texto": "Pero tú piensas que ya estás como nuevo.",
+          "actuacion": "normal",
+          "pausaPostSeg": 0
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "La foto",
+      "texto": "Y si estás como nuevo puedes volver a la silla. Tu jefe te recibe con tu foto en la pared de empleado del mes.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "La botella llena",
+      "texto": "La foto te gusta pero un empleado del mes no se levanta tanto. En tu casa irías sin pensarlo. Por eso la botella vuelve a quedarse llena.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.28,
+      "sfx": []
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "Ya lo conoces",
+      "texto": "Un mes después vuelve el ardor pero ya lo conoces y no te asusta. Piensas que si la otra vez se curó esta puede esperar.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "No espera",
+      "texto": "Pero la infección no espera. Sube de la vejiga al riñón y una noche tiemblas de fiebre. También te duele la espalda.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.22,
+      "sfx": [],
+      "segmentos": [
+        {
+          "texto": "Pero la infección no espera.",
+          "actuacion": "normal",
+          "pausaPostSeg": 0.5
+        },
+        {
+          "texto": "Sube de la vejiga al riñón y una noche tiemblas de fiebre. También te duele la espalda.",
+          "actuacion": "normal",
+          "pausaPostSeg": 0
+        }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "Urgencias",
+      "texto": "Primero culpas a la silla pero la fiebre ya no te deja sentarte. Entonces vas a urgencias y ahí nadie te pide que esperes.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.5,
+      "sfx": []
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "El mismo día",
+      "texto": "El médico te dice que debiste venir el mismo día. Del riñón la infección puede pasar a la sangre. De eso la gente se muere.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.7,
+      "sfx": [],
+      "segmentos": [
+        {
+          "texto": "El médico te dice que debiste venir el mismo día. Del riñón la infección puede pasar a la sangre.",
+          "actuacion": "normal",
+          "pausaPostSeg": 0.5
+        },
+        {
+          "texto": "De eso la gente se muere.",
+          "actuacion": "normal",
+          "pausaPostSeg": 0
+        }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "El juramento",
+      "texto": "Por primera vez tienes miedo y piensas en todo lo que dejaste pendiente. Con el suero en el brazo juras que vas a vivir distinto.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.7,
+      "sfx": []
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "Puede esperar",
+      "texto": "El antibiótico funciona otra vez. Pero lo que se cura también se olvida. El lunes hay un correo urgente y tu juramento puede esperar.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [],
+      "segmentos": [
+        {
+          "texto": "El antibiótico funciona otra vez. Pero lo que se cura también se olvida.",
+          "actuacion": "normal",
+          "pausaPostSeg": 0.5
+        },
+        {
+          "texto": "El lunes hay un correo urgente y tu juramento puede esperar.",
+          "actuacion": "normal",
+          "pausaPostSeg": 0
+        }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "titularSugerido": "Suerte",
+      "texto": "Esta vez tienes suerte y la infección no regresa. Por eso dejas la calma para cuando te jubiles.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_18",
+      "titularSugerido": "Treinta años después",
+      "texto": "Treinta años después te jubilas sano y te regalan un reloj. Por fin vas al baño cuando quieres. Piensas que ahora sí empieza tu vida.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.45,
+      "sfx": []
+    },
+    {
+      "id": "beat_19",
+      "titularSugerido": "Ese martes",
+      "texto": "Pero ese martes te mueres. No fue la vejiga ni el riñón. Fue otra cosa.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.22,
+      "sfx": [],
+      "segmentos": [
+        {
+          "texto": "Pero ese martes te mueres.",
+          "actuacion": "normal",
+          "pausaPostSeg": 0.5
+        },
+        {
+          "texto": "No fue la vejiga ni el riñón. Fue otra cosa.",
+          "actuacion": "normal",
+          "pausaPostSeg": 0
+        }
+      ]
+    },
+    {
+      "id": "beat_20",
+      "titularSugerido": "Más tiempo",
+      "texto": "La medicina te curó las dos veces. Pero curarte no era salvarte. Solo era darte más tiempo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [],
+      "segmentos": [
+        {
+          "texto": "La medicina te curó las dos veces. Pero curarte no era salvarte.",
+          "actuacion": "normal",
+          "pausaPostSeg": 0.5
+        },
+        {
+          "texto": "Solo era darte más tiempo.",
+          "actuacion": "normal",
+          "pausaPostSeg": 0
+        }
+      ]
+    },
+    {
+      "id": "beat_21",
+      "titularSugerido": "Esperó",
+      "texto": "Y ese tiempo lo pasaste sentado diciéndole a tu cuerpo que esperara. Tu cuerpo esperó todo lo que pudo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.9,
+      "sfx": []
+    },
+    {
+      "id": "beat_22",
+      "titularSugerido": "Otra foto",
+      "texto": "En la oficina ya cuelga la foto de otro empleado ejemplar. También lleva cuatro horas aguantando. Dice que ya casi termina.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_23",
+      "titularSugerido": "Que se levante",
+      "texto": "Tú conoces a alguien que siempre dice eso. Mándale este video y dile que se levante.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    }
+  ]
+}

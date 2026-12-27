@@ -1,0 +1,400 @@
+{
+  "estilo": "hibrido",
+  "perfil": "hibrido",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "sfxExcepciones": ["tachon_marcador"],
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "SE ABRIÓ TU PARED",
+      "texto": "Tiembla y la pared de tu sala se abre junto a tu hijo. La acababas de pintar y parecía nueva.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "latido_grave",
+          "enSeg": 0.04,
+          "volumenDb": -4,
+          "clase": "impacto",
+          "pan": 0
+        },
+        {
+          "nombre": "hielo_crujir",
+          "enProgreso": 0.35,
+          "volumenDb": -4,
+          "clase": "impacto",
+          "pan": 0.15
+        },
+        {
+          "nombre": "impacto_suave",
+          "enProgreso": 0.94,
+          "volumenDb": -8,
+          "clase": "impacto",
+          "pan": -0.1
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "ADENTRO HAY ÓXIDO",
+      "texto": "La grieta sube por la columna y te metes en ella. Al fondo hay una varilla comida por el óxido.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "hielo_crujir",
+          "enProgreso": 0.11,
+          "volumenDb": -6,
+          "clase": "impacto",
+          "pan": -0.15
+        },
+        {
+          "nombre": "succion_vacio",
+          "enProgreso": 0.37,
+          "volumenDb": -6,
+          "clase": "movimiento",
+          "pan": 0
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.71,
+          "volumenDb": -7,
+          "clase": "metal",
+          "pan": 0.1
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "ALGUIEN DEJÓ ENTRAR AGUA",
+      "texto": "Ese acero vivía encerrado en concreto para no mojarse. Entonces alguien dejó entrar el agua mucho antes del temblor.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "sello_llenado",
+          "enProgreso": 0.14,
+          "volumenDb": -7,
+          "clase": "impacto",
+          "pan": 0
+        },
+        {
+          "nombre": "rebote_agua",
+          "enProgreso": 0.75,
+          "volumenDb": -6,
+          "clase": "liquido",
+          "pan": 0.2
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "LA CASA SE DESARMA",
+      "texto": "La casa se desarma frente a ti hasta dejar la columna sola. El óxido infló la varilla durante años y reventó el concreto.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "whoosh_entrada",
+          "enProgreso": 0.09,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "pan": -0.2
+        },
+        {
+          "nombre": "bomba_riser_hit",
+          "enProgreso": 0.83,
+          "volumenDb": -5,
+          "clase": "impacto",
+          "pan": 0
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "OTRA CUBETA DE AGUA",
+      "texto": "Regresa al día en que llenaron de concreto esa columna. La mezcla estaba espesa y le echaron otra cubeta de agua para terminar temprano.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "solari_flip",
+          "enSeg": 0.04,
+          "volumenDb": -7,
+          "clase": "ui",
+          "pan": -0.2
+        },
+        {
+          "nombre": "agua_chorro",
+          "enProgreso": 0.72,
+          "volumenDb": -5,
+          "clase": "liquido",
+          "pan": 0.1
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "COMO UNA ESPONJA",
+      "texto": "El agua que sobró se evaporó y dejó túneles diminutos por dentro. Tu columna parecía dura pero chupaba humedad como una esponja.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "vapor_silbido",
+          "enProgreso": 0.16,
+          "volumenDb": -6,
+          "clase": "liquido",
+          "pan": -0.2
+        },
+        {
+          "nombre": "burbujas_gas",
+          "enProgreso": 0.28,
+          "volumenDb": -7,
+          "clase": "liquido",
+          "pan": 0.15
+        },
+        {
+          "nombre": "rebote_agua",
+          "enProgreso": 0.74,
+          "volumenDb": -7,
+          "clase": "liquido",
+          "pan": 0
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "GANÓ EL SOL",
+      "texto": "Al día siguiente unos querían mojarla con la manguera. Otros la dejaron al sol para que endureciera más rápido.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "agua_chorro",
+          "enProgreso": 0.41,
+          "volumenDb": -7,
+          "clase": "liquido",
+          "pan": -0.25
+        },
+        {
+          "nombre": "tictac_reloj",
+          "enProgreso": 0.68,
+          "volumenDb": -8,
+          "clase": "reloj",
+          "pan": 0.2
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "NO ENDURECE POR SECARSE",
+      "texto": "Pero el concreto no endurece por secarse sino por conservar su agua. El sol se la quitó y la superficie se llenó de grietas.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "tachon_marcador",
+          "enProgreso": 0.27,
+          "volumenDb": -6,
+          "clase": "ui",
+          "pan": 0
+        },
+        {
+          "nombre": "vapor_silbido",
+          "enProgreso": 0.66,
+          "volumenDb": -7,
+          "clase": "liquido",
+          "pan": 0.2
+        },
+        {
+          "nombre": "hielo_crujir",
+          "enProgreso": 0.94,
+          "volumenDb": -5,
+          "clase": "impacto",
+          "pan": -0.15
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "UN TUBO EN EL CENTRO",
+      "texto": "Todavía faltaba abrir el centro de la columna. Por ahí bajaba el tubo del drenaje para no romper la pared.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "puerta_metal_abrir",
+          "enProgreso": 0.15,
+          "volumenDb": -7,
+          "clase": "metal",
+          "pan": -0.2
+        },
+        {
+          "nombre": "encaje_pvc",
+          "enProgreso": 0.61,
+          "volumenDb": -5,
+          "clase": "impacto",
+          "pan": 0
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "YA ESTABA DÉBIL",
+      "texto": "Donde debía haber concreto macizo había un tubo vacío. Llegó el temblor y la columna ya no tenía toda su fuerza.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "aire_ventilacion",
+          "enProgreso": 0.43,
+          "volumenDb": -7,
+          "clase": "movimiento",
+          "pan": 0.1
+        },
+        {
+          "nombre": "latido_grave",
+          "enProgreso": 0.57,
+          "volumenDb": -4,
+          "clase": "impacto",
+          "pan": 0
+        },
+        {
+          "nombre": "cimientos_subir",
+          "enProgreso": 0.94,
+          "volumenDb": -7,
+          "clase": "ui",
+          "pan": -0.1
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "EL TUBO VA APARTE",
+      "texto": "Entonces la casa se arma otra vez pieza por pieza. El tubo baja por un ducto aparte y el acero queda completo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "golpe_seco_01",
+          "enProgreso": 0.18,
+          "volumenDb": -6,
+          "clase": "metal",
+          "pan": -0.2,
+          "sinRotar": true
+        },
+        {
+          "nombre": "encaje_pvc",
+          "enProgreso": 0.65,
+          "volumenDb": -6,
+          "clase": "impacto",
+          "pan": 0.3
+        },
+        {
+          "nombre": "clank_metal",
+          "enProgreso": 0.81,
+          "volumenDb": -7,
+          "clase": "metal",
+          "pan": 0
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "AGUA MEDIDA",
+      "texto": "El agua entra medida y la mezcla se vibra para sacarle el aire.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.18,
+      "sfx": [
+        {
+          "nombre": "agua_chorro",
+          "enProgreso": 0.22,
+          "volumenDb": -7,
+          "clase": "liquido",
+          "pan": 0.15
+        },
+        {
+          "nombre": "burbujas_gas",
+          "enProgreso": 0.57,
+          "volumenDb": -7,
+          "clase": "liquido",
+          "pan": 0
+        }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "SIETE DÍAS HÚMEDA",
+      "texto": "Durante siete días se mantiene húmeda para ganar la fuerza que le faltaba.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.18,
+      "sfx": [
+        {
+          "nombre": "solari_flip",
+          "enProgreso": 0.11,
+          "volumenDb": -7,
+          "clase": "ui",
+          "pan": -0.2
+        },
+        {
+          "nombre": "whoosh_aire_02",
+          "enProgreso": 0.7,
+          "volumenDb": -6,
+          "clase": "impacto",
+          "pan": 0
+        }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "ANTES DE TAPARLA",
+      "texto": "Tu hijo vuelve a jugar en la sala y por fuera nada cambió. Mándaselo a quien va a construir antes de que tapen la columna.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "whoosh_corto",
+          "enProgreso": 0.07,
+          "volumenDb": -8,
+          "clase": "movimiento",
+          "pan": 0.15
+        },
+        {
+          "nombre": "cierre_feliz",
+          "enProgreso": 0.48,
+          "volumenDb": -7,
+          "clase": "ui",
+          "pan": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+// Beat 6: diente sano con surcos de verdad (la superficie se hunde), granos volcánicos con picos y virutas de esmalte.
+import * as THREE from 'three';
+import { crearMaterialToon as toon } from '@motor/materiales.js';
+import { V3, lim, suave, mez, azar, malla, bola } from '@libreria/piezas3d/index.js';
+import { plano, sinTinta } from './tinta.js';
+import { crearDiente, PASO } from './diente_gigante.js';
+
+const A = 0.93; const B = 0.86; const NS = 360; const N1 = 96; const N3 = 64; const C = (h) => new THREE.Color(h); const ESM = C('#fbf3dc'); const SOM = C('#ecdcb4'); const LABIO = C('#fffdf4'); const MED = C('#d8ccb4'); const HONDO = C('#a59680');
+const metrica = (x, z) => ((Math.abs(x) / A) ** 4 + (Math.abs(z) / B) ** 4) ** 0.25;
+/** Surcos de atrás hacia delante: [x,z] inicio, medio y fin; ancho y fondo. */
+export const SURCOS = [[[-0.62, -0.42], [-0.40, 0.18], [-0.46, 0.84], 0.044, 0.060], [[0.10, -0.55], [0.02, 0.10], [0.13, 0.85], 0.054, 0.080], [[0.70, -0.20], [0.50, 0.30], [0.56, 0.82], 0.038, 0.052]];
+const curva = ([a, b, c], s) => [0, 1].map((i) => (1 - s) ** 2 * a[i] + 2 * s * (1 - s) * (2 * b[i] - 0.5 * (a[i] + c[i])) + s * s * c[i]);
+
+/** Roca partida. Cada cara es un plano que corta la esfera, así las aristas son de verdad y no de la malla. */
+export const rocaPartida = (sem, color) => { const b = new THREE.SphereGeometry(1, 72, 54); const p = b.attributes.position; const caras = Array.from({ length: 11 }, (_, i) => { const y = 1 - 2 * ((i + 0.5) / 11); const f = i * 2.4 + sem * 1.7 + 0.8 * azar(sem * 3 + i); const r = Math.sqrt(1 - y * y); return [V3(Math.cos(f) * r, y, Math.sin(f) * r).normalize(), 0.62 + 0.30 * azar(sem * 5 + i)]; }); for (let i = 0; i < p.count; i += 1) { const v = V3(p.getX(i), p.getY(i), p.getZ(i)).normalize(); let e = 1.55; for (const [d2, h] of caras) { const k = v.dot(d2); if (k > 0.05) e = Math.min(e, h / k); } e *= 1 + 0.012 * Math.sin(v.x * 11 + sem) * Math.cos(v.y * 9); p.setXYZ(i, v.x * e, v.y * e, v.z * e); } b.computeVertexNormals(); return malla(b, toon(color)); };
+
+export function crearRaspado() {
+  const g = new THREE.Group(); const molde = crearDiente({ semilla: 4.2 }); const d = new THREE.Group(); d.position.x = -PASO; g.add(d); molde.children.slice(1).forEach((q) => d.add(q));
+  const alt = (x, z) => molde.superficie(x, z, 0); const an = N1 + N3 + 1; const n = an * NS; const P0 = new Float32Array(n * 3); const K0 = new Float32Array(n * 3); const c = new THREE.Color(); const I = [];
+  for (let i = 0; i < an; i += 1) for (let j = 0; j < NS; j += 1) { const f = (j / NS) * 6.283185; const dx = Math.sin(f); const dz = Math.cos(f); const R = 1 / metrica(dx, dz); let r = R * 0.988 * Math.min(1, i / N1); let x = dx * r; let z = dz * r; let y = alt(x, z); if (i > N1) { const v = (i - N1) / N3; r = R; y = mez(alt(dx * R * 0.988, dz * R * 0.988), -1.3, v); const e = 1 + 0.045 * Math.sin(Math.PI * Math.min(1, v * 2.2)) - 0.17 * v * v; x = dx * r * e; z = dz * r * e; } c.copy(ESM).lerp(SOM, suave((0.2 - y) / 1.2) * 0.8); const o = (i * NS + j) * 3; P0.set([x, y, z], o); K0.set([c.r, c.g, c.b], o); if (i < an - 1) { const a = i * NS + j; const b = i * NS + ((j + 1) % NS); I.push(a, a + NS, b, b, a + NS, b + NS); } }
+  const geo = new THREE.BufferGeometry(); const pos = new THREE.BufferAttribute(Float32Array.from(P0), 3); const col = new THREE.BufferAttribute(Float32Array.from(K0), 3); geo.setAttribute('position', pos); geo.setAttribute('color', col); geo.setIndex(I); geo.computeVertexNormals(); const cuerpo = malla(geo, toon('#ffffff', null, { vertexColors: true })); cuerpo.frustumCulled = false; d.add(cuerpo);
+  /* de cada vértice a cada surco: distancia y avance */
+  const cerca = SURCOS.map((q) => { const S = Array.from({ length: 81 }, (_, i) => curva(q, i / 80)); const L = []; for (let i = 0; i < n; i += 1) { const x = P0[i * 3]; const y = P0[i * 3 + 1]; const z = P0[i * 3 + 2]; if (y < 0.05) continue; let m = 9; let s = 0; S.forEach(([a, b], k) => { const e = Math.hypot(x - a, z - b); if (e < m) { m = e; s = k / 80; } }); const w = q[3]; if (m < w * 1.6) L.push([i, m / w, s, suave((y - 0.10) / 0.55)]); } return L; }); let antes = '';
+  const rayar = (K) => { const k = K.map((v) => v.toFixed(3)).join(); if (k === antes) return; antes = k; pos.array.set(P0); col.array.set(K0); SURCOS.forEach((q, j) => { if (K[j] <= 0) return; for (const [i, m, s, alto] of cerca[j]) { const vivo = suave((K[j] - s) / 0.05) * suave((s + 0.03) / 0.16) * alto; if (vivo <= 0) continue; const tiembla = m * (1 + 0.16 * Math.sin(s * 23 + j * 2)); const h = (1 - suave((tiembla - 0.10) / 0.86)) * vivo; const labio = Math.max(0, 1 - Math.abs(tiembla - 1.18) / 0.30) * vivo; const o = i * 3; pos.array[o + 1] += -q[4] * h + 0.012 * labio; c.setRGB(col.array[o], col.array[o + 1], col.array[o + 2]); if (labio > 0) c.lerp(LABIO, labio); c.lerp(MED, suave((h - 0.20) / 0.25)); c.lerp(HONDO, suave((h - 0.55) / 0.25)); col.array.set([c.r, c.g, c.b], o); } }); pos.needsUpdate = col.needsUpdate = true; geo.computeVertexNormals(); };
+  const granos = [[1, '#a39da2', 0.38], [2, '#8b858b', 0.30], [3, '#b3adb0', 0.33], [4, '#948e94', 0.22], [5, '#a9a3a7', 0.26], [6, '#857f86', 0.18]].map(([s, k, r]) => { const q = rocaPartida(s, k); q.scale.setScalar(r); q.userData.r = r; g.add(q); return q; });
+  /* esquirlas de esmalte: lascas blancas con esquinas y motas de polvo */
+  const lasca = (i) => { const n = 5 + (i % 2); const f = new THREE.Shape(); for (let k = 0; k < n; k += 1) { const a = (k / n) * 6.2832 + 0.5 * azar(i * 9 + k); const r = 0.45 + 0.55 * azar(i * 5 + k * 3); f[k ? 'lineTo' : 'moveTo'](Math.cos(a) * r, Math.sin(a) * r * 0.75); } f.closePath(); const m = malla(new THREE.ExtrudeGeometry(f, { depth: 0.22, bevelEnabled: false }), toon(i % 3 ? '#fffdf4' : '#f1e4c4')); m.scale.setScalar(0.050 + 0.045 * azar(i + 4)); return m; };
+  const virutas = Array.from({ length: 34 }, (_, i) => { const q = new THREE.Group(); q.add(i % 3 === 0 ? lasca(i) : sinTinta(bola(0.014 + 0.014 * azar(i), plano(i % 2 ? '#ffffff' : '#efe2c2')))); g.add(q); return q; });
+  /** Punto del surco j en el avance s (coordenadas de la boca). */
+  const enSurco = (j, s) => { const [x, z] = curva(SURCOS[j], lim(s)); return V3(x - PASO, metrica(x, z) < 1 ? alt(x, z) : 0.45, z); };
+  g.traverse((o) => { if (o.isMesh) o.castShadow = true; }); cuerpo.castShadow = false; return { g, d, granos, virutas, rayar, enSurco, alt };
+}

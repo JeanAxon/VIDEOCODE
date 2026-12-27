@@ -13,6 +13,10 @@ export const MAX_ANADIDAS = 3;
 
 const CON_FILA = ['tocar', 'cambiar', 'subrayar', 'mostrar', 'tachar'];
 const CON_DESTINO = ['conectar', 'viajar', 'transformar'];
+// Escriben en claro sobre su propio color: con ámbar, verde, lima o lila no se lee y la revisión de contraste detiene el video.
+const ROTULAN_SOBRE_SU_COLOR = ['tarjeta', 'tarjeta_reverso', 'calendario', 'persona'];
+const COLORES_CON_LECTURA = ['azul', 'naranja'];
+const OTRO_NOMBRE = { a_la_derecha_de: 'junto_a', al_lado_de: 'junto_a', arriba_de: 'encima_de', abajo_de: 'debajo_de' };
 const COORDENADAS = ['x', 'y', 'escala', 'rot', 'rotacion', 'foco', 'destino', 'zoom', 'pan', 'posicion', 'coordenadas', 'reencuadre', 'tEntra'];
 const VACIAS = new Set(['para', 'como', 'pero', 'entonces', 'cuando', 'donde', 'porque', 'desde', 'hasta', 'sobre', 'esta', 'este', 'esto', 'esos', 'esas']);
 
@@ -204,6 +208,11 @@ function escritura(datos, anotar) {
       cambiar(f, 'tipo', TIPOS_FILA, nombre);
       cambiar(f, 'acento', ACENTOS_NOMBRES_LAB, nombre, null, { quitar: true });
     }
+    const rotula = ROTULAN_SOBRE_SU_COLOR.includes(def.objeto) || (Array.isArray(def.filas) && def.filas.some((f) => f?.tipo === 'boton' || f?.tipo === 'mensaje'));
+    if (rotula && def.acento && !COLORES_CON_LECTURA.includes(def.acento)) {
+      anotar(null, `${nombre} pasó de ${def.acento} a azul: su texto no se leía`);
+      def.acento = 'azul';
+    }
   }
 
   const actores = Object.keys(datos.actores);
@@ -213,7 +222,7 @@ function escritura(datos, anotar) {
       const antes = JSON.stringify(a);
       for (const k of Object.keys(a)) {
         if (COORDENADAS.includes(k)) { delete a[k]; anotar(b.n, `Se quitó «${k}»: la posición la decide el programa`); continue; }
-        const rel = RELACIONES_DIRECTOR.includes(k) ? k : k.length > 5 ? parecido(k, RELACIONES_DIRECTOR) : null;
+        const rel = RELACIONES_DIRECTOR.includes(k) ? k : OTRO_NOMBRE[k] ? OTRO_NOMBRE[k] : k.length > 5 ? parecido(k, RELACIONES_DIRECTOR) : null;
         if (rel && rel !== k) { a[rel] = a[k]; delete a[k]; }
       }
       cambiar(a, 'hacer', VERBOS_DIRECTOR, 'una acción', b.n);
@@ -229,11 +238,71 @@ function escritura(datos, anotar) {
         const def = datos.actores[a.actor];
         cambiar(a, 'fila', [...(def?.filas || []).map((f) => f?.id).filter(Boolean), ...(def?.tipo === 'cajero' ? ['ranura'] : [])], a.actor, b.n);
       }
+      // El botón pulsado se pinta de verde con letra blanca, que no se lee: se acerca la cámara y cambia el rótulo.
+      if (a.hacer === 'tocar') {
+        const boton = datos.actores[a.actor]?.filas?.find?.((f) => f?.id === a.fila && f.tipo === 'boton');
+        if (boton) {
+          a.hacer = boton.confirmacion ? 'cambiar' : 'subrayar';
+          if (boton.confirmacion) a.valor = boton.confirmacion;
+          anotar(b.n, `El botón «${boton.texto}» ${boton.confirmacion ? `cambia a «${boton.confirmacion}»` : 'se subraya'}: pulsado no se leía`);
+        }
+      }
       const en = palabraDicha(a.en, b.texto);
       if (en && en !== a.en) { anotar(b.n, `La acción de ${a.actor} pasó de la palabra «${a.en}» a «${en}»`); a.en = en; }
       return JSON.stringify(a) === antes ? cruda : a;
     });
   }
+}
+
+/**
+ * Encuadres que el juez da por perdidos y tienen un arreglo único: soltar una cámara fija, acercarse solo a lo nombrado
+ * o ir a la fila antes de tacharla. Devuelve null si alguno necesita a quien escribe: así no se gasta una revisión a medias.
+ */
+export function arreglarCamara(original, fallos) {
+  const datos = structuredClone(original);
+  const hechos = [];
+  for (const fallo of fallos.filter((f) => !f.startsWith('storyboard'))) {
+    const m = /^beat_(\d+) «(.+?)» \([\d.]+ s\) (\w+) ([\w.]+): (?:no está en cuadro|sus textos están apagados)/.exec(fallo);
+    const beat = m && datos.beats.find((b) => b.n === Number(m[1]));
+    if (!beat) return null;
+    const [quien, fila] = m[4].split('.');
+    const i = beat.acciones.findIndex((x) => { const a = leerAccion(x); return a.en === m[2] && a.hacer === m[3] && [a.actor, a.a].includes(quien) && (!fila || a.fila === fila); });
+    if (i < 0) return null;
+    const a = { ...leerAccion(beat.acciones[i]) };
+    if (a.hacer === 'tachar' && fila) {
+      const antes = i > 0 ? leerAccion(beat.acciones[i - 1]) : {};
+      if (antes.hacer === 'subrayar' && antes.fila === fila) return null; // ya se había probado
+      beat.acciones.splice(i, 0, { en: a.en, hacer: 'subrayar', actor: quien, fila });
+    } else if (a.camara === 'fija') {
+      delete a.camara;
+      beat.acciones[i] = a;
+    } else if (!a.camara && !fila && a.actor === quien && !['conectar', 'viajar', 'transformar'].includes(a.hacer)) {
+      beat.acciones[i] = { ...a, camara: 'acercar' };
+    } else return null;
+    hechos.push({ beat: beat.n, texto: `La cámara va a ${quien} en «${a.en}»: no se veía` });
+  }
+  return hechos.length ? { datos, hechos } : null;
+}
+
+/**
+ * Tramos donde la imagen no cambia (la cámara ya estaba ahí y solo se subraya o resalta): lo que se nombra crece un poco.
+ * El aviso cita el beat donde se agota el plazo, no donde empieza el tramo; por eso se busca por segundos.
+ */
+export function arreglarRitmo(original, fallos, anclas) {
+  const datos = structuredClone(original);
+  const hechos = [];
+  for (const fallo of fallos) {
+    const desde = Number(/sin novedad desde ([\d.]+) s/.exec(fallo)?.[1] ?? NaN);
+    const a = partituraDirector(hacerEscenas(datos), anclas).filas.find((f) => f.t > desde + 0.3 && f.t <= desde + 1.8 && f.hacer !== 'salir');
+    const beat = a && datos.beats.find((b) => idBeat(b.n) === a.beat);
+    if (!beat) return null;
+    const enPalabra = beat.acciones.map(leerAccion).filter((x) => x.en === a.en);
+    if (enPalabra.some((x) => ['crecer', 'encoger'].includes(x.hacer))) return null; // ya se había probado
+    const i = beat.acciones.findIndex((x) => { const c = leerAccion(x); return c.en === a.en && c.hacer === a.hacer && c.actor === a.actor; });
+    beat.acciones.splice(i + 1, 0, { en: a.en, hacer: 'crecer', actor: a.actor, factor: 1.15, camara: 'fija' });
+    hechos.push({ beat: beat.n, texto: `${a.actor} crece un poco en «${a.en}»: la imagen llevaba 2 segundos quieta` });
+  }
+  return hechos.length ? { datos, hechos } : null;
 }
 
 /** Recorre las acciones en orden y dice qué hay en el mundo justo antes de cada una. */

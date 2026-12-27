@@ -1,0 +1,56 @@
+{
+  "version": "reparto/1",
+  "agentes": {
+    "aabfbe1f63320a38c": {
+      "estaciones": [
+        "audio"
+      ]
+    }
+  },
+  "archivos": {
+    "investigacion.md": {
+      "autor": "coordinador",
+      "limpio": false,
+      "fecha": "2026-12-27T01:33:57.963Z",
+      "huella": "784820599317ea15b43e5f12"
+    },
+    "publicacion.md": {
+      "autor": "coordinador",
+      "limpio": false,
+      "fecha": "2026-12-27T01:33:57.965Z",
+      "huella": "ef6100bf6fbe3a6bbd80e7ac"
+    }
+  },
+  "acciones": {
+    "audio": {
+      "autor": "aabfbe1f63320a38c",
+      "limpio": true,
+      "fecha": "2026-12-27T01:37:18.388Z"
+    }
+  },
+  "permisos": [],
+  "pasos": {
+    "voz": {
+      "quien": "auto",
+      "via": "chat",
+      "fecha": "2026-12-27T01:36:21.953Z"
+    },
+    "imagenes": {
+      "quien": "auto",
+      "via": "chat",
+      "fecha": "2026-12-27T02:37:48.455Z"
+    }
+  },
+  "revisiones": {
+    "voz": {
+      "quien": "auto",
+      "via": "chat",
+      "fecha": "2026-12-27T01:36:21.954Z"
+    },
+    "imagenes": {
+      "quien": "auto",
+      "via": "chat",
+      "fecha": "2026-12-27T02:37:48.456Z"
+    }
+  }
+}

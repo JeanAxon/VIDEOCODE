@@ -1,0 +1,423 @@
+{
+  "titulo": "La prueba gratis que te cobra cada mes",
+  "descripcion": "Cómo una prueba gratis se convierte en un cobro mensual, por qué borrar la aplicación no lo detiene y qué hacer para pararlo. Los pasos y plazos cambian según la tienda, la tarjeta y el país.",
+  "arquetipo": "error_comun",
+  "ideaCentral": "Borrar la aplicación no cancela el cobro: hay que cancelar la suscripción.",
+  "operacionMental": [
+    "La aplicación y la suscripción son dos cosas distintas."
+  ],
+  "lecturaEnFrio": "Alguien acepta una prueba gratis, da su tarjeta y se olvida. Borra la aplicación creyendo que terminó, pero el cobro sigue cada mes y pierde ciento ochenta dólares en un año.",
+  "disparadorComentarios": "Beat 7: haz la prueba con tu estado de cuenta. Mucha gente encuentra un cobro que no recordaba y quiere contarlo.",
+  "razonCompartir": "A los padres o a la pareja que usan muchas aplicaciones y no revisan su tarjeta.",
+  "promesa": "Borraste la aplicación y te siguen cobrando.\nAsí se encuentra ese cobro y así se detiene.",
+  "avisoLegal": "Información general. Los montos son un ejemplo. Las condiciones dependen de cada tienda, empresa, banco y país.",
+  "comentarioFijado": "Revisa tu último estado de cuenta: ¿encontraste un cobro que ya no recordabas? ¿De qué era?",
+  "prediccion": {
+    "tipo": "formula",
+    "retencionPct": 25,
+    "causa": "gancho",
+    "cambio": "Repite la estructura de cuenta_congelada: la pérdida en la primera frase y el error que parecía correcto en el centro."
+  },
+  "respiro": 5,
+  "fuentes": [
+    {
+      "dato": "Desinstalar la aplicación no cancela la suscripción; se cancela en la página de suscripciones de la tienda.",
+      "url": "https://support.google.com/googleplay/answer/7018481?hl=es",
+      "beats": [
+        5,
+        6,
+        9
+      ]
+    },
+    {
+      "dato": "Hay que anotar en el calendario cuándo cancelar la prueba y, si no se puede cancelar, llamar a la empresa de la tarjeta para que detenga los pagos.",
+      "url": "https://consumer.ftc.gov/getting-out-free-trials-auto-renewals-negative-option-subscriptions",
+      "beats": [
+        10,
+        11
+      ]
+    }
+  ],
+  "actores": {
+    "app": {
+      "tipo": "pantalla",
+      "app": "Oferta",
+      "acento": "azul",
+      "filas": [
+        {
+          "id": "gratis",
+          "tipo": "boton",
+          "texto": "Prueba gratis"
+        },
+        {
+          "id": "luego",
+          "tipo": "texto",
+          "texto": "Luego $15 al mes"
+        }
+      ]
+    },
+    "total": {
+      "tipo": "cifra",
+      "valor": 0,
+      "prefijo": "$",
+      "etiqueta": "Perdido",
+      "acento": "naranja"
+    },
+    "tarjeta": {
+      "tipo": "objeto",
+      "objeto": "tarjeta",
+      "texto": "4821",
+      "acento": "azul"
+    },
+    "dias": {
+      "tipo": "objeto",
+      "objeto": "calendario",
+      "valor": 1,
+      "hasta": 7,
+      "subtexto": "día",
+      "acento": "azul"
+    },
+    "cobros": {
+      "tipo": "puntos",
+      "figura": "billete",
+      "cantidad": 12,
+      "maximo": 13,
+      "forma": "rejilla",
+      "acento": "naranja"
+    },
+    "suma": {
+      "tipo": "cifra",
+      "valor": 180,
+      "prefijo": "$",
+      "etiqueta": "En un año",
+      "acento": "naranja"
+    },
+    "tu": {
+      "tipo": "objeto",
+      "objeto": "persona",
+      "texto": "Tú",
+      "acento": "azul",
+      "tamano": "chico"
+    },
+    "tienda": {
+      "tipo": "pantalla",
+      "app": "Suscripciones",
+      "acento": "azul",
+      "filas": [
+        {
+          "id": "aviso",
+          "tipo": "texto",
+          "texto": "Borrarla no cancela"
+        },
+        {
+          "id": "plan",
+          "tipo": "dato",
+          "etiqueta": "Plan activo",
+          "valor": 15,
+          "prefijo": "$"
+        },
+        {
+          "id": "cancelar",
+          "tipo": "boton",
+          "texto": "Cancelar",
+          "confirmacion": "Cancelada"
+        }
+      ]
+    },
+    "estado": {
+      "tipo": "documento",
+      "titulo": "Estado de cuenta",
+      "acento": "naranja",
+      "filas": [
+        {
+          "id": "enero",
+          "tipo": "linea",
+          "etiqueta": "Enero",
+          "valor": 15,
+          "prefijo": "$"
+        },
+        {
+          "id": "febrero",
+          "tipo": "linea",
+          "etiqueta": "Febrero",
+          "valor": 15,
+          "prefijo": "$"
+        },
+        {
+          "id": "marzo",
+          "tipo": "linea",
+          "etiqueta": "Marzo",
+          "valor": 15,
+          "prefijo": "$",
+          "oculta": true
+        }
+      ]
+    },
+    "lupa": {
+      "tipo": "objeto",
+      "objeto": "lupa",
+      "acento": "ambar",
+      "tamano": "chico"
+    },
+    "banco": {
+      "tipo": "objeto",
+      "objeto": "banco",
+      "acento": "azul"
+    },
+    "candado": {
+      "tipo": "objeto",
+      "objeto": "candado",
+      "acento": "verde",
+      "tamano": "chico"
+    },
+    "nota": {
+      "tipo": "etiqueta",
+      "texto": "Cancelar hoy",
+      "acento": "verde"
+    },
+    "padre": {
+      "tipo": "objeto",
+      "objeto": "persona",
+      "texto": "Mamá",
+      "mayor": true,
+      "acento": "azul"
+    },
+    "movil": {
+      "tipo": "objeto",
+      "objeto": "celular",
+      "acento": "naranja",
+      "tamano": "chico",
+      "texto": "COBRO",
+      "subtexto": "$15"
+    },
+    "cuota": {
+      "tipo": "cifra",
+      "valor": 15,
+      "prefijo": "$",
+      "etiqueta": "Cada mes",
+      "acento": "naranja"
+    }
+  },
+  "beats": [
+    {
+      "n": 1,
+      "titular": "GRATIS QUE COBRA",
+      "enfasis": [
+        "gratis",
+        "perdiste"
+      ],
+      "texto": "Tocaste un botón que decía gratis y ya perdiste ciento ochenta dólares. Y nadie te robó la tarjeta.",
+      "acciones": [
+        "inicio | aparecer | app | camara=acercar",
+        "botón | subrayar | app | fila=gratis",
+        "perdiste | aparecer | total | debajo_de=app",
+        "ciento | contar | total | valor=180",
+        "nadie | aparecer | tarjeta | junto_a=app, camara=fija",
+        "nadie | resaltar | tarjeta",
+        "robó | sacudir | tarjeta"
+      ]
+    },
+    {
+      "n": 2,
+      "titular": "TE PIDIÓ LA TARJETA",
+      "enfasis": [
+        "siete",
+        "tarjeta"
+      ],
+      "texto": "Todo empezó con una prueba de siete días. Pero para entrar te pidieron el número de tu tarjeta.",
+      "acciones": [
+        "inicio | salir | total | camara=fija",
+        "empezó | subrayar | app | fila=gratis",
+        "siete | aparecer | dias | a_la_izquierda_de=app, camara=fija",
+        "siete | resaltar | dias",
+        "días | accionar | dias",
+        "entrar | resaltar | tarjeta",
+        "tarjeta | sacudir | tarjeta"
+      ]
+    },
+    {
+      "n": 3,
+      "titular": "EL DÍA OCHO",
+      "enfasis": [
+        "ocho",
+        "quince"
+      ],
+      "texto": "El día ocho dejó de ser gratis y te cobraron quince dólares. No hubo ningún ruido y tú seguiste con tu vida.",
+      "acciones": [
+        "ocho | subrayar | app | fila=gratis",
+        "gratis | tachar | app | fila=gratis",
+        "quince | subrayar | app | fila=luego",
+        "hubo | aparecer | cuota | debajo_de=tarjeta, camara=fija",
+        "hubo | resaltar | cuota",
+        "ruido | sacudir | cuota | camara=fija",
+        "seguiste | aparecer | tu | junto_a=cuota"
+      ]
+    },
+    {
+      "n": 4,
+      "titular": "DOCE MESES",
+      "enfasis": [
+        "doce",
+        "ochenta"
+      ],
+      "texto": "Al mes siguiente salieron otros quince dólares de tu tarjeta. Entonces pasaron doce meses y ya eran ciento ochenta.",
+      "acciones": [
+        "mes | resaltar | tarjeta",
+        "salieron | resaltar | cuota",
+        "tarjeta | sacudir | cuota | camara=fija",
+        "pasaron | salir | tu | camara=fija",
+        "doce | transformar | cuota | a=cobros",
+        "ciento | aparecer | suma | debajo_de=cobros",
+        "ochenta | crecer | suma | factor=1.2"
+      ]
+    },
+    {
+      "n": 5,
+      "titular": "BORRAR NO CANCELA",
+      "enfasis": [
+        "borraste",
+        "no"
+      ],
+      "texto": "Un día borraste la aplicación y creíste que todo había terminado. Pero borrar la aplicación no cancela el cobro.",
+      "acciones": [
+        "inicio | salir | suma | camara=fija",
+        "borraste | tachar | app",
+        "creíste | sacudir | app | camara=fija",
+        "terminado | salir | app | camara=fija",
+        "terminado | resaltar | tarjeta",
+        "borrar | resaltar | cobros",
+        "cancela | sumar | cobros | cantidad=1",
+        "cobro | sacudir | cobros"
+      ]
+    },
+    {
+      "n": 6,
+      "titular": "SIGUE VIVA",
+      "enfasis": [
+        "suscripción",
+        "viva"
+      ],
+      "texto": "La misma tienda de aplicaciones lo explica en su página de ayuda. Quitas el dibujo de la pantalla pero la suscripción sigue viva.",
+      "acciones": [
+        "misma | aparecer | tienda | a_la_izquierda_de=tarjeta, camara=acercar",
+        "explica | subrayar | tienda | fila=aviso",
+        "ayuda | sacudir | tienda | camara=fija",
+        "dibujo | resaltar | tienda | camara=fija",
+        "suscripción | subrayar | tienda | fila=plan",
+        "viva | sacudir | tienda | camara=fija"
+      ]
+    },
+    {
+      "n": 7,
+      "titular": "HAZ LA PRUEBA",
+      "enfasis": [
+        "prueba",
+        "repite"
+      ],
+      "texto": "Haz la prueba ahora mismo con tu estado de cuenta. Busca un cobro pequeño que se repite con el mismo nombre.",
+      "acciones": [
+        "inicio | salir | cobros | camara=fija",
+        "inicio | aparecer | estado | debajo_de=tarjeta, camara=fija",
+        "prueba | resaltar | estado",
+        "cuenta | subrayar | estado | fila=enero",
+        "Busca | aparecer | lupa | junto_a=estado",
+        "pequeño | subrayar | estado | fila=enero",
+        "repite | subrayar | estado | fila=febrero",
+        "nombre | mostrar | estado | fila=marzo"
+      ]
+    },
+    {
+      "n": 8,
+      "titular": "CHIQUITO PERO SUMA",
+      "enfasis": [
+        "chiquito",
+        "ochenta"
+      ],
+      "texto": "Un cobro tan chiquito se te escapa entre todos los demás. Quince dólares no duelen pero ciento ochenta sí.",
+      "acciones": [
+        "chiquito | resaltar | lupa",
+        "escapa | sacudir | estado",
+        "demás | salir | lupa | camara=fija",
+        "Quince | subrayar | estado | fila=marzo",
+        "duelen | resaltar | estado | camara=fija",
+        "ciento | aparecer | suma | debajo_de=estado, camara=fija",
+        "ciento | resaltar | suma",
+        "ochenta | sacudir | suma"
+      ]
+    },
+    {
+      "n": 9,
+      "titular": "ASÍ SE PARA",
+      "enfasis": [
+        "suscripciones",
+        "cancelar"
+      ],
+      "texto": "Para pararlo entra a la tienda de aplicaciones y abre tus suscripciones. Toca cancelar y espera hasta que te lo confirme.",
+      "acciones": [
+        "inicio | subrayar | tienda | fila=aviso",
+        "entra | sacudir | tienda | camara=fija",
+        "tienda | salir | suma | camara=fija",
+        "aplicaciones | subrayar | tienda | fila=plan",
+        "suscripciones | salir | estado | camara=fija",
+        "cancelar | cambiar | tienda | fila=cancelar, valor=Cancelada",
+        "confirme | subrayar | tienda | fila=cancelar",
+        "confirme | crecer | tienda | factor=1.15, camara=fija"
+      ]
+    },
+    {
+      "n": 10,
+      "titular": "SI NO TE DEJAN",
+      "enfasis": [
+        "llama",
+        "detengan"
+      ],
+      "texto": "A veces el botón de cancelar no aparece. Entonces llama a la empresa de tu tarjeta. Pide que detengan esos pagos.",
+      "acciones": [
+        "inicio | encoger | tienda | factor=0.8, camara=fija",
+        "botón | cambiar | tienda | fila=cancelar, valor=Cancelar",
+        "aparece | tachar | tienda | fila=cancelar",
+        "aparece | crecer | tienda | factor=1.25, camara=fija",
+        "llama | aparecer | banco | debajo_de=tarjeta, camara=acercar",
+        "empresa | sacudir | banco",
+        "detengan | aparecer | candado | sobre=tarjeta",
+        "pagos | accionar | candado"
+      ]
+    },
+    {
+      "n": 11,
+      "titular": "LA PRÓXIMA VEZ",
+      "enfasis": [
+        "calendario",
+        "antes"
+      ],
+      "texto": "Y la próxima prueba gratis apúntala en el calendario ese mismo día. Así la cancelas antes de que empiece a cobrar.",
+      "acciones": [
+        "inicio | salir | banco | camara=fija",
+        "inicio | resaltar | dias",
+        "gratis | sacudir | dias | camara=fija",
+        "calendario | crecer | dias | factor=1.2",
+        "cancelas | aparecer | nota | debajo_de=dias",
+        "empiece | resaltar | nota",
+        "cobrar | sacudir | nota"
+      ]
+    },
+    {
+      "n": 12,
+      "titular": "MÁNDASELO",
+      "enfasis": [
+        "Mándaselo",
+        "borraron"
+      ],
+      "texto": "Mándaselo a tus padres si usan el teléfono para todo. Quizá siguen pagando algo que ya borraron.",
+      "acciones": [
+        "Mándaselo | aparecer | padre | debajo_de=nota, camara=fija",
+        "Mándaselo | resaltar | padre",
+        "usan | aparecer | movil | junto_a=padre",
+        "todo | resaltar | movil",
+        "siguen | accionar | movil",
+        "pagando | resaltar | padre",
+        "borraron | sacudir | movil"
+      ]
+    }
+  ]
+}

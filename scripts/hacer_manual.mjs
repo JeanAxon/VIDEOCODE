@@ -22,7 +22,7 @@ import { leerJsonOpcional, RAIZ_REPO as RAIZ, resolverRutasProyecto } from './nu
 import { PASOS, comoAprobar, enChat, esManual, esperaRevision, huellaRevision, huellaTexto, revisaDueno, textoPregunta, textoRevision } from './pasos.mjs';
 import { preguntar } from './permiso_dueno.mjs';
 import { actualizarPizarron } from './pizarron.mjs';
-import { aprobarVideo, ventanaLarga } from './revision_dueno.mjs';
+import { anotarRespuestaVisual, aprobarVideo, pendienteDe, ventanaLarga } from './revision_dueno.mjs';
 
 const FPS = 30;
 const PAUSA_SEG = 0.25; // respiro entre partes cuando cada una es un archivo
@@ -35,7 +35,7 @@ const json = (x) => `${JSON.stringify(x, null, 2)}\n`;
 const idBeat = (n) => `beat_${String(n).padStart(2, '0')}`;
 const palabras = (t) => t.split(/\s+/).filter(Boolean).length;
 const enOrden = (a, b) => a.localeCompare(b, 'es', { numeric: true, sensitivity: 'base' });
-const abrir = (f) => { if (!enChat()) spawnSync('xdg-open', [f], { stdio: 'ignore', timeout: 5000 }); };
+const abrir = () => {}; // sin ventanas emergentes: todo se ve en el chat
 
 export function rutasManual(id, raiz = RAIZ) {
   const r = resolverRutasProyecto(id, raiz);
@@ -345,11 +345,34 @@ function principal() {
   const id = op.proyecto;
   if (typeof id !== 'string' || !/^[\w-]+$/.test(id) || !fs.existsSync(path.join(RAIZ, 'proyectos', id))) throw new Error('Indica un proyecto que exista: --proyecto=<id>');
   if (op.revisar) {
-    if (op.paso === 'imagenes') throw new Error(`La imagen se revisa al cerrar: npm run cerrar -- --proyecto=${id}`);
-    if (!REVISAR[op.paso]) throw new Error(`Indica --paso= con uno de: ${Object.keys(REVISAR).join(', ')}`);
-    if (!revisaDueno(id, op.paso)) throw new Error(`«${op.paso}» de «${id}» no lo revisa el dueño. Lo elige él: "${textoRevision(id, op.paso)}".`);
-    if (!huellaRevision(id, op.paso)) throw new Error(`Todavía no hay nada que revisar en «${op.paso}» de «${id}».`);
-    console.log(`[revisión] ${esperaRevision(id, op.paso) ? (enChat() ? revisarEnChat(id, op.paso) : REVISAR[op.paso](id)) : 'Ya está aprobado y no ha cambiado.'}`);
+    if (op.paso === 'fotogramas' || op.paso === 'video') {
+      const pend = pendienteDe(id, RAIZ);
+      if (op.aprobar) {
+        if (pend?.que !== op.paso) throw new Error(`«${op.paso}» de «${id}» no tiene una revisión pendiente. Corre primero npm run cerrar -- --proyecto=${id}.`);
+        anotarRespuestaVisual(id, true, '', RAIZ);
+        console.log(`[revisión] «${op.paso}» de «${id}» aprobado desde el chat.`);
+        return;
+      }
+      if (op.cambio) {
+        if (pend?.que !== op.paso) throw new Error(`«${op.paso}» de «${id}» no tiene una revisión pendiente.`);
+        anotarRespuestaVisual(id, false, String(op.cambio), RAIZ);
+        console.log(`[revisión] Cambio anotado para «${op.paso}» de «${id}»: ${op.cambio}`);
+        return;
+      }
+      throw new Error(`La imagen se revisa en el chat al cerrar: npm run cerrar -- --proyecto=${id} (y luego --aprobar o --cambio="...").`);
+    }
+    if (op.paso === 'imagenes') throw new Error(`La imagen se revisa en el chat al cerrar: npm run cerrar -- --proyecto=${id}`);
+    if (!REVISAR[op.paso]) throw new Error(`Indica --paso= con uno de: ${Object.keys(REVISAR).join(', ')}, fotogramas, video`);
+    if (!revisaDueno(id, op.paso)) throw new Error(`«${op.paso}» de «${id}» no lo revisa el dueño.`);
+    const h = huellaRevision(id, op.paso);
+    if (!h) throw new Error(`Todavía no hay nada que revisar en «${op.paso}» de «${id}».`);
+    if (op.aprobar) {
+      anotarAprobado(id, op.paso, { huella: h, via: 'chat' });
+      console.log(`[revisión] «${op.paso}» de «${id}» aprobado desde el chat.`);
+      try { actualizarPizarron(id, { raiz: RAIZ }); } catch { /* informativo */ }
+      return;
+    }
+    console.log(`[revisión] ${esperaRevision(id, op.paso) ? `${revisarEnChat(id, op.paso)}\nO regístralo cuando el dueño apruebe en el chat: npm run revisar -- --proyecto=${id} --paso=${op.paso} --aprobar` : 'Ya está aprobado y no ha cambiado.'}`);
     try { actualizarPizarron(id, { raiz: RAIZ }); } catch { /* informativo */ }
     return;
   }

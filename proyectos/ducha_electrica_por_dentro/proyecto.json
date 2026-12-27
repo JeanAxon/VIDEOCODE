@@ -1,0 +1,37 @@
+{
+  "id": "ducha_electrica_por_dentro",
+  "titulo": "Tu ducha mezcla agua y corriente: por qué no te electrocuta",
+  "modo": "laboratorio2d",
+  "estilo": "laboratorio2d",
+  "perfil": "stupy_doo",
+  "usarReglasNuevas": true,
+  "arquetipo": "riesgo_evitable",
+  "ideaCentral": "Una ducha eléctrica no te da la corriente por tres defensas, y dos de ellas pueden fallar sin avisar.",
+  "operacionMental": [
+    "Seguir el camino de la corriente desde el alambre hasta ti y ver qué la frena."
+  ],
+  "lecturaEnFrio": "La ducha eléctrica tiene un alambre con corriente dentro del agua. Mucha gente deja suelto el cable verde. La ducha calienta igual, pero pierde la protección que desvía la corriente.",
+  "lecturaEnFrioRevision": {
+    "revisor": "dueño",
+    "metodo": "humano",
+    "aprobado": true,
+    "fecha": "2026-12-26"
+  },
+  "rubricaEngagement": {
+    "nivel": 2,
+    "disparadorComentarios": "Mirar si el cable verde de tu ducha está suelto o cortado.",
+    "razonCompartir": "Preguntar a los papás si su ducha tiene conectado el cable verde.",
+    "revisor": "agente de guion",
+    "fecha": "2026-12-26"
+  },
+  "descripcionPublicacion": {
+    "promesa": "Qué impide que la ducha eléctrica te dé la corriente y qué puedes revisar en casa.",
+    "avisoLegal": "Contenido educativo, no es una guía de instalación. No abras la ducha ni toques sus cables: la revisión la hace un electricista. Hay modelos con el alambre cubierto y las normas cambian según el país."
+  },
+  "capturaSegura": true,
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30
+}

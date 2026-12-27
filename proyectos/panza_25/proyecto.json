@@ -1,0 +1,30 @@
+{
+  "id": "panza_25",
+  "titulo": "Por qué te crece panza a partir de los 25 (y cómo bajarla)",
+  "perfil": "stupy_doo",
+  "estilo": "laboratorio2d",
+  "combinacionEstilo": "laboratorio_con_personajes",
+  "modo": "pesado",
+  "arquetipo": "error_comun",
+  "usarReglasNuevas": true,
+  "ideaCentral": "A los veinticinco tu metabolismo cambia y quemas menos energía que antes; sumado a trabajar sentado, picar antojos diarios y dormir poco, crece la panza, y se baja atacando esas tres causas.",
+  "operacionMental": "Entender por qué cambia el gasto a los veinticinco (menos quema + silla + antojos + poco sueño) y aplicar los tres arreglos en orden: caminar y agua, proteína más fuerza dos días, y dormir bien.",
+  "lecturaEnFrio": "A los veinticinco tu metabolismo cambia y quemas menos. Si trabajas sentado, picas antojos y duermes poco, acumulas grasa abdominal. El error es aguantar hambre o hacer abdominales; se baja caminando, con agua, proteína, fuerza y sueño.",
+  "lecturaEnFrioRevision": {
+    "revisor": "agente_historia_vc_guion",
+    "metodo": "segundo_modelo",
+    "aprobado": true,
+    "fecha": "2026-12-26"
+  },
+  "rubricaEngagement": {
+    "nivel": 3,
+    "disparadorComentarios": "Contraste de hábito cotidiano en Beats 03–05 (café dulce/botana en el trabajo + error típico de hacer mil abdominales o aguantar hambre).",
+    "razonCompartir": "Cierre directo para mandárselo al amigo que ya cumplió veinticinco y pasa el día sentado.",
+    "revisor": "agente_historia_vc_guion",
+    "fecha": "2026-12-26"
+  },
+  "descripcionPublicacion": {
+    "promesa": "Descubre por qué a los 25 tu metabolismo cambia y empieza a salir panza, y los tres pasos concretos que sí la bajan.",
+    "avisoLegal": "Contenido educativo de carácter general; no sustituye valoración médica ni nutricional individual. Las metas de alimentación, proteína y ejercicio varían según cada persona y condición de salud."
+  }
+}

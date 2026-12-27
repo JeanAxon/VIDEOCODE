@@ -1,0 +1,18 @@
+// Bacterias: bastoncitos violeta con ojos, pelillos y cola. El violeta es SOLO suyo: nada más en la cocina lo lleva.
+import * as THREE from 'three';
+export const VIOLETA = '#7a14ff';
+const M = (color, extra = {}) => new THREE.MeshPhysicalMaterial({ color, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.15, ...extra });
+let comunes = null;
+const piezas = () => { if (comunes) return comunes; const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); const f = g.createRadialGradient(64, 64, 6, 64, 64, 64); f.addColorStop(0, 'rgba(150,60,255,.95)'); f.addColorStop(0.35, 'rgba(130,30,255,.50)'); f.addColorStop(1, 'rgba(120,20,255,0)'); g.fillStyle = f; g.fillRect(0, 0, 128, 128); const halo = new THREE.CanvasTexture(c); halo.colorSpace = THREE.SRGBColorSpace;
+  comunes = { cuerpo: new THREE.CapsuleGeometry(0.5, 1.15, 14, 28), ojo: new THREE.SphereGeometry(1, 20, 16), piel: M(VIOLETA, { emissive: '#7a1cff', emissiveIntensity: 0.95 }), pelo: M('#a45cff', { emissive: '#8a35ff', emissiveIntensity: 0.8 }), blanco: M('#ffffff', { emissive: '#ffffff', emissiveIntensity: 0.25 }), negro: M('#140326'), halo: new THREE.SpriteMaterial({ map: halo, transparent: true, depthWrite: false, opacity: 0.60 }) }; return comunes; };
+
+/** `largo` en metros de escena. Su −Y se apoya en la superficie y +Z es la cara. */
+export function crearBacteria({ largo = 0.07, semilla = 0, brillo = 1 } = {}) {
+  const K = piezas(); const grupo = new THREE.Group(); const dentro = new THREE.Group(); grupo.add(dentro); const e = largo / 2.15; dentro.scale.setScalar(e); const cuerpo = new THREE.Mesh(K.cuerpo, K.piel); cuerpo.rotation.x = Math.PI / 2; cuerpo.position.y = 0.47; cuerpo.castShadow = true; dentro.add(cuerpo);
+  for (const s of [-1, 1]) { const o = new THREE.Mesh(K.ojo, K.blanco); o.scale.set(0.235, 0.27, 0.2); o.position.set(s * 0.235, 0.86, 0.70); const p = new THREE.Mesh(K.ojo, K.negro); p.scale.set(0.125, 0.15, 0.1); p.position.set(s * 0.225, 0.88, 0.84); dentro.add(o, p); }
+  for (let i = 0; i < 10; i += 1) { const s = i % 2 ? 1 : -1; const z = -0.72 + Math.floor(i / 2) * 0.34; const c = new THREE.CatmullRomCurve3([new THREE.Vector3(s * 0.42, 0.42, z), new THREE.Vector3(s * 0.66, 0.40, z - 0.05), new THREE.Vector3(s * 0.80, 0.16, z - 0.10)]); dentro.add(new THREE.Mesh(new THREE.TubeGeometry(c, 8, 0.045, 6), K.pelo)); }
+  const colas = [0, 1].map((j) => { const c = new THREE.CatmullRomCurve3(Array.from({ length: 9 }, (_, i) => new THREE.Vector3(Math.sin(i * 1.25 + j * 2.1 + semilla) * 0.17 * (i / 5), 0.45 + 0.10 * Math.sin(i * 0.9 + j) * (i / 6), -1.02 - i * 0.17))); const m = new THREE.Mesh(new THREE.TubeGeometry(c, 40, 0.05, 6), K.pelo); dentro.add(m); return m; });
+  const halo = new THREE.Sprite(K.halo); halo.scale.setScalar(largo * 1.95 * brillo); halo.position.y = largo * 0.22; halo.renderOrder = 3; grupo.add(halo);
+  return { grupo, /** Apoya la bacteria en un punto del mundo o local, con la cara hacia `mira`. */ apoyar(punto, normal, mira) { const Y = normal.clone().normalize(); const Z = mira.clone().addScaledVector(Y, -mira.dot(Y)).normalize(); const X = Y.clone().cross(Z); grupo.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Y, Z)); grupo.position.copy(punto).addScaledVector(Y, -0.002); return this; },
+    mover(t) { const f = semilla * 1.7; dentro.rotation.y = 0.16 * Math.sin(t * 5.2 + f); dentro.scale.set(e * (1 + 0.05 * Math.sin(t * 8 + f)), e * (1 - 0.05 * Math.sin(t * 8 + f)), e * (1 + 0.04 * Math.sin(t * 8 + f + 1))); colas.forEach((c, j) => { c.rotation.y = 0.35 * Math.sin(t * 9 + f + j); }); } };
+}

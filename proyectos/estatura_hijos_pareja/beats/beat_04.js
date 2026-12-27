@@ -5,19 +5,21 @@ import { cena, montarEn, TODOS } from '../utileria/mundo.js';
 import { posarFamilia, apoyo, MESA } from '../utileria/familia.js';
 import { SUEGRA_QUIETA } from '../utileria/gestos.js';
 import { agarrarCanto } from '../utileria/agarres.js';
-import { camaraNovio, sujetaHoja, MANO_ESCRIBE, SUMA, MAS13, ENTRE2 } from '../utileria/planos_cuenta.js';
+import { camaraNovio, sujetaHoja, SUMA, MAS13, ENTRE2 } from '../utileria/planos_cuenta.js';
 import { actua, parpadea, golpe, sube, mez, manoEntre, parado, redacta, manoQueEscribe } from '../utileria/movimiento.js';
 
 /** Un muñeco de pie en la hoja, mirando a quien la lee. */
 const parar = (e, k, x, y = 0.47, giro = 0) => { const p = e.hoja.punto(x, y); e.M[k].colocar(p.x, p.y, p.z, Math.PI + giro); };
 const base = (e, ...mas) => { e.solo(...TODOS, 'hoja', ...mas); e.despejar(); e.tenedor.visible = false; };
+/* el brazo entra por la derecha y no cruza la hoja: su cuerpo, fuera de cuadro, se corre a un lado */
+const AL_LADO = { pos: [-0.62, 0.80, -0.96] }; const ESCRIBE = { dedos: [0.74, -0.42, 0.50], palma: [0.15, -0.90, -0.40], codo: [-0.8, -0.4, 0.3] }; const largo = (p) => 1.5 + 0.3 * Math.max(0, Math.min(1, (0.15 - p.x) / 0.5));
 const con = (q, de, a) => ({ ...q, de, a });
 
 /* 1 · escribe PAPÁ + MAMÁ y cada muñeco se para sobre su palabra */
 function suma(e, camara, t) {
   base(e, 'pluma', 'papel'); e.ponerHoja(); e.muñecos('papa', 'mama'); parar(e, 'papa', -0.25, 0.49, -0.10); parar(e, 'mama', 0.25, 0.49, 0.10); parado(t, e.M.papa, 1.46, 0.50); parado(t, e.M.mama, 2.74, 0.46);
   const punta = redacta(e.hoja, t, [con(SUMA[0], 0.16, 1.40), con(SUMA[1], 1.62, 1.86), con(SUMA[2], 2.02, 3.06)]);
-  posarFamilia(e, t, { suegra: SUEGRA_QUIETA, novio: { inclina: 0.16, giro: 0, manoD: manoQueEscribe(e.novio, e, t, punta, MANO_ESCRIBE, { antes: [-0.36, 0.20, 0.05], llega: [-0.10, 0.26], luego: [0.475, 0.235, 0.012], sale: [3.08, 0.20] }), manoI: sujetaHoja(e) } });
+  posarFamilia(e, t, { suegra: SUEGRA_QUIETA, novio: { ...AL_LADO, inclina: 0.16, giro: 0.9, manoD: manoQueEscribe(e.novio, e, t, punta, { ...ESCRIBE, estira: largo(punta) }, { antes: [-0.36, 0.20, 0.05], llega: [-0.10, 0.26], luego: [0.475, 0.235, 0.012], sale: [3.08, 0.20] }), manoI: { ...sujetaHoja(e), estira: 2.3 } } });
   const z = sube(t, 1.9, 1.3); camaraNovio(e, camara, { fov: 47.5 - 1.5 * z });
 }
 
@@ -36,7 +38,7 @@ const CARA_ELLA = [-0.984, 1.816, 0.476];
 function masTrece(e, camara, t) {
   base(e, 'pluma', 'papel'); e.ponerHoja(); e.muñecos('nino'); parar(e, 'nino', 0.25, 0.49, 0.10); parado(t, e.M.nino, 4.82, 0.42);
   const punta = redacta(e.hoja, t, [...SUMA, con(MAS13, 4.70, 5.12)]);
-  posarFamilia(e, t, { suegra: SUEGRA_QUIETA, novio: { inclina: 0.16, giro: 0, manoD: manoQueEscribe(e.novio, e, t, punta, MANO_ESCRIBE, { antes: [-0.40, 0.06, 0.03], llega: [4.60, 0.10], luego: [0.22, -0.17, 0.012], sale: [5.11, 0.20] }), manoI: sujetaHoja(e) } }); camaraNovio(e, camara, { fov: 45.4 - 1.4 * sube(t, 4.66, 0.8) });
+  posarFamilia(e, t, { suegra: SUEGRA_QUIETA, novio: { ...AL_LADO, inclina: 0.16, giro: 0.9, manoD: manoQueEscribe(e.novio, e, t, punta, { ...ESCRIBE, estira: largo(punta) }, { antes: [-0.40, 0.06, 0.03], llega: [4.60, 0.10], luego: [0.22, -0.17, 0.012], sale: [5.11, 0.20] }), manoI: { ...sujetaHoja(e), estira: 2.3 } } }); camaraNovio(e, camara, { fov: 45.4 - 1.4 * sube(t, 4.66, 0.8) });
 }
 
 /* 4 · la dobla por la mitad y, al abrirla un poco, queda ÷ 2 bajo el doblez */

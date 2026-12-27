@@ -1,0 +1,15 @@
+{
+  "pedido_por_dueno": "Sí, en Estudio 3D",
+  "recomendada": "estudio_3d",
+  "propuestas": [
+    {
+      "id": "estudio_3d",
+      "nombre": "Estudio 3D",
+      "estilo": "estudio_3d",
+      "combinacion": "3d_con_rotulos_2d",
+      "por_que": "La pelea se cuenta con dos caras y unas manos: se ve quién lava, quién reclama y por dónde pasan las bacterias del pollo a la lechuga",
+      "costo": "alto: cada escena se programa",
+      "riesgo": "manos sobre el pollo, y que el pollo crudo se reconozca al instante"
+    }
+  ]
+}

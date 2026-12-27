@@ -56,11 +56,11 @@ function empezado(id, paso, raiz) {
   return hay(p('publicacion.md'));
 }
 
-/** ¿Falta preguntarle al dueño quién hace este paso? Los videos de pocos mensajes tienen su propio recorrido. */
+/** ¿Falta preguntarle al dueño quién hace este paso? Los videos de pocos mensajes y los automáticos tienen su propio recorrido. */
 export function faltaPreguntar(id, paso, raiz = RAIZ) {
   if (!leer(path.join(raiz, 'reglas', 'reparto.json'))?.preguntarPasos || !fs.existsSync(enProyecto(id, raiz))) return false;
   const r = registroDe(id, raiz);
-  if (r.modo?.modo === 'chat' || r.pasos?.[paso] || esManual(id, paso, raiz)) return false;
+  if (['chat', 'auto'].includes(r.modo?.modo) || r.pasos?.[paso] || esManual(id, paso, raiz)) return false;
   return !empezado(id, paso, raiz);
 }
 
@@ -117,8 +117,8 @@ export function esperaRevision(id, paso, raiz = RAIZ) {
   const h = huellaRevision(id, paso, raiz);
   return Boolean(h) && registroDe(id, raiz).aprobado?.[paso]?.huella !== h;
 }
-/** En Claude Code el dueño ve y aprueba en el chat: no se le abren ventanas ni programas. En lo demás, ventana. */
-export const enChat = () => Boolean(process.env.CLAUDECODE);
+/** Todo se ve y aprueba en el chat: nunca se abren ventanas ni notificaciones de escritorio. */
+export const enChat = () => true;
 /** Lo que se aprueba en el chat, y cómo se pregunta. La respuesta la anota el guardián. */
 export const APROBABLES = { guion: '¿apruebas el texto?', voz: '¿apruebas la voz?', fotogramas: '¿se ven bien?', video: '¿apruebas el video terminado?', publicacion: '¿apruebas los textos?' };
 export const OPCIONES_APROBAR = ['Aprobar', 'Cambiar algo'];

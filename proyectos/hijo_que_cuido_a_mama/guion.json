@@ -1,0 +1,203 @@
+{
+  "perfil": "stupy_doo",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "Tu casa entre cuatro",
+      "texto": "El día que faltes tus cuatro hijos se van a repartir tu casa. Solo uno de ellos te cuidó diez años.",
+      "segmentos": [{"texto":"El día que faltes tus cuatro hijos se van a repartir tu casa.","actuacion":"pausada","pausaPostSeg":0.25},{"texto":"Solo uno de ellos te cuidó diez años.","actuacion":"pausada","pausaPostSeg":0}],
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "Partes iguales",
+      "texto": "Si no dejaste testamento la ley suele darles partes iguales. Los años de cuidado no agrandan por sí solos ninguna parte.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "La caída",
+      "texto": "Todo empieza con una caída en la cocina de tu casa. Ya eres viuda y no puedes quedarte sola ni una noche.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "Iban a ser dos meses",
+      "texto": "Por eso tu hijo Andrés se muda a tu cuarto de visitas. Iban a ser dos meses mientras volvías a caminar.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "Los meses se hicieron años",
+      "texto": "Pero no volviste a caminar igual y los meses se hicieron años. Entonces Andrés dejó su trabajo para bañarte y darte las medicinas.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "Los domingos",
+      "texto": "Tus otros tres hijos solo te llamaban los domingos por la tarde. Pero casi nunca venían y Andrés empezó a guardarles rencor.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "Lo que Andrés no sabía",
+      "texto": "Pero ellos también tenían razones que Andrés no conocía. Rosa te mandaba dinero cada mes y nunca se lo contaste a él.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "Luis y Marta",
+      "texto": "Luis cuidaba a un hijo enfermo y no podía dejarlo solo. Marta quiso ayudar pero Andrés le dijo que no hacía falta.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "La mesa",
+      "texto": "Diez años después mueres y los cuatro se sientan a tu mesa. Andrés pide más porque entregó diez años de su vida.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "La respuesta de sus hermanos",
+      "texto": "Pero sus hermanos le recuerdan que vivió ahí sin pagar renta. Dicen que una madre quiere por igual a sus cuatro hijos.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "Las dos versiones",
+      "texto": "Esa silla vacía era la tuya y tú conocías las dos versiones. ¿Le dejarías más a Andrés?",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.26,
+      "sfx": []
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "Nunca lo dijiste",
+      "texto": "Tus hijos no pueden saberlo porque nunca lo dijiste en vida. Por eso cada uno jura que conoce tu voluntad.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "Nadie cede",
+      "texto": "Los cuatro todavía podían acordar otro reparto y dejarlo firmado. Pero ninguno quiso ceder y terminaron delante de un juez.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "Lo que el juez no mide",
+      "texto": "El juez no mide quién te quiso más ni quién se cansó más. Sin testamento reparte la casa en cuatro partes iguales.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "Lo que pagó Andrés",
+      "texto": "Pero en algunos lugares Andrés puede reclamar algo aparte de la herencia. Es lo que pagó de su bolsillo en tu última enfermedad.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "Sin recibos",
+      "texto": "Ese dinero saldría de la herencia antes de hacer el reparto. Pero Andrés nunca guardó los recibos y no puede demostrarlo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_17",
+      "titularSugerido": "Una cuarta parte",
+      "texto": "Entonces recibe una cuarta parte igual que sus tres hermanos. La casa se vende y los cuatro dejan de hablarse.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_18",
+      "titularSugerido": "Hoy sigues aquí",
+      "texto": "Pero hoy sigues aquí y todavía puedes decidirlo en un testamento. Ahí puedes dejar partes iguales o darle más a uno.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_19",
+      "titularSugerido": "El límite",
+      "texto": "Pero ese poder tiene un límite según el lugar donde vives. Varios países reservan una parte de la herencia para todos los hijos.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_20",
+      "titularSugerido": "Primero la notaría",
+      "texto": "Por eso pregunta en una notaría cuánto puedes repartir a tu manera. Después reúne a tus hijos y cuéntales lo que decidiste.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_21",
+      "titularSugerido": "Que lo oigan de ella",
+      "texto": "Mándale esto a esa mamá que tiene un Andrés en su casa. Que sus hijos lo escuchen de ella y no de un juez.",
+      "segmentos": [{"texto":"Mándale esto a esa mamá que tiene un Andrés en su casa.","actuacion":"pausada","pausaPostSeg":0.5},{"texto":"Que sus hijos lo escuchen de ella y no de un juez.","actuacion":"pausada","pausaPostSeg":0}],
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    }
+  ]
+}

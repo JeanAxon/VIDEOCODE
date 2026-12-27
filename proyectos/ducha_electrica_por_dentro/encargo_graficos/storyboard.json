@@ -1,0 +1,745 @@
+{
+ "fps": 30,
+ "framesTotales": 2839,
+ "planos": [
+  {
+   "id": "01a",
+   "bloque": "beat_01",
+   "inicioSeg": 0,
+   "palabra": null,
+   "encuadre": "Medio frontal, persona de hombros arriba bajo la ducha",
+   "seVe": "Persona tranquila con champú, el chorro cae. La cámara ya sube hacia la ducha",
+   "entrada": "Arranca en movimiento",
+   "rotulo": "",
+   "golpes": [
+    {
+     "t": 0.88,
+     "palabra": "esconde",
+     "accion": "la carcasa se vuelve transparente"
+    }
+   ],
+   "finSeg": 1.4,
+   "frameInicio": 0,
+   "frameFin": 42,
+   "duracionSeg": 1.4
+  },
+  {
+   "id": "01b",
+   "bloque": "beat_01",
+   "inicioSeg": 1.4,
+   "palabra": "alambre",
+   "encuadre": "Detalle grande de la ducha en corte",
+   "seVe": "Resorte naranja encendido, bañado por agua; destellos amarillos lo recorren",
+   "entrada": "Empuje rápido",
+   "rotulo": "CORRIENTE EN EL AGUA",
+   "golpes": [
+    {
+     "t": 1.77,
+     "palabra": "corriente",
+     "accion": "los destellos se vuelven un pulso amarillo: es LA CORRIENTE, la protagonista"
+    }
+   ],
+   "finSeg": 4.74,
+   "frameInicio": 42,
+   "frameFin": 142,
+   "duracionSeg": 3.34
+  },
+  {
+   "id": "01c",
+   "bloque": "beat_01",
+   "inicioSeg": 4.74,
+   "palabra": "cae",
+   "encuadre": "Picado siguiendo el chorro",
+   "seVe": "La cámara baja con el agua desde el alambre hasta la cabeza; la persona mira hacia arriba",
+   "entrada": "Seguir el chorro",
+   "rotulo": "",
+   "golpes": [
+    {
+     "t": 5.52,
+     "palabra": "cabeza",
+     "accion": "salpica y la persona abre los ojos"
+    }
+   ],
+   "finSeg": 6.267,
+   "frameInicio": 142,
+   "frameFin": 188,
+   "duracionSeg": 1.53
+  },
+  {
+   "id": "02a",
+   "bloque": "beat_02",
+   "inicioSeg": 6.267,
+   "palabra": null,
+   "encuadre": "Macro del alambre",
+   "seVe": "El alambre recto se enrolla y queda como un resorte",
+   "entrada": "Sube otra vez dentro de la ducha",
+   "rotulo": "",
+   "golpes": [
+    {
+     "t": 8.067,
+     "palabra": "resorte",
+     "accion": "rebota al terminar de enrollarse"
+    },
+    {
+     "t": 9.847,
+     "palabra": "desnudo",
+     "accion": "una funda transparente aparece y se retira: queda sin cubrir"
+    }
+   ],
+   "finSeg": 11.047,
+   "frameInicio": 188,
+   "frameFin": 331,
+   "duracionSeg": 4.78
+  },
+  {
+   "id": "02b",
+   "bloque": "beat_02",
+   "inicioSeg": 11.047,
+   "palabra": "agua",
+   "encuadre": "Corte lateral de la cámara de agua",
+   "seVe": "Agua azul entra por arriba y rodea el resorte",
+   "entrada": "Giro suave",
+   "rotulo": "SIN FUNDA",
+   "golpes": [
+    {
+     "t": 11.407,
+     "palabra": "toca",
+     "accion": "el agua choca con el alambre"
+    },
+    {
+     "t": 12.927,
+     "palabra": "caliente",
+     "accion": "el agua pasa de azul a naranja y suelta vapor"
+    }
+   ],
+   "finSeg": 14.267,
+   "frameInicio": 331,
+   "frameFin": 428,
+   "duracionSeg": 3.22
+  },
+  {
+   "id": "03a",
+   "bloque": "beat_03",
+   "inicioSeg": 14.267,
+   "palabra": null,
+   "encuadre": "Macro dentro del agua",
+   "seVe": "Gotas y corriente de agua a gran tamaño; el pulso amarillo asoma desde el alambre",
+   "entrada": "Zambullida en el agua",
+   "rotulo": "",
+   "golpes": [
+    {
+     "t": 16.377,
+     "palabra": "electricidad",
+     "accion": "el pulso da su primer paso fuera del alambre"
+    }
+   ],
+   "finSeg": 17.757,
+   "frameInicio": 428,
+   "frameFin": 533,
+   "duracionSeg": 3.49
+  },
+  {
+   "id": "03b",
+   "bloque": "beat_03",
+   "inicioSeg": 17.757,
+   "palabra": "sales",
+   "encuadre": "Más cerca, bolitas de sal flotando",
+   "seVe": "Las bolitas forman un camino de piedras",
+   "entrada": "Acercamiento",
+   "rotulo": "SALES DISUELTAS",
+   "golpes": [
+    {
+     "t": 19.297,
+     "palabra": "corriente",
+     "accion": "el pulso salta de bolita en bolita"
+    }
+   ],
+   "finSeg": 20.037,
+   "frameInicio": 533,
+   "frameFin": 601,
+   "duracionSeg": 2.28
+  },
+  {
+   "id": "03c",
+   "bloque": "beat_03",
+   "inicioSeg": 20.037,
+   "palabra": "llegar",
+   "encuadre": "Contrapicado hacia abajo del chorro",
+   "seVe": "Al fondo se ve la silueta de la persona; el pulso apunta a ella",
+   "entrada": "La cámara gira para mirar abajo",
+   "rotulo": "",
+   "golpes": [
+    {
+     "t": 20.697,
+     "palabra": "cuerpo",
+     "accion": "la silueta queda enmarcada por el pulso"
+    }
+   ],
+   "finSeg": 21.5,
+   "frameInicio": 601,
+   "frameFin": 645,
+   "duracionSeg": 1.46
+  },
+  {
+   "id": "04a",
+   "bloque": "beat_04",
+   "inicioSeg": 21.5,
+   "palabra": null,
+   "encuadre": "Lateral del chorro",
+   "seVe": "El pulso intenta avanzar y el agua lo frena como si fuera miel; se encoge",
+   "entrada": "Continúa la bajada",
+   "rotulo": "DEFENSA 1",
+   "golpes": [
+    {
+     "t": 22.38,
+     "palabra": "cuida",
+     "accion": "aparece un escudo azul de agua"
+    },
+    {
+     "t": 24.42,
+     "palabra": "mal",
+     "accion": "el pulso queda pequeño y cansado"
+    }
+   ],
+   "finSeg": 25.98,
+   "frameInicio": 645,
+   "frameFin": 779,
+   "duracionSeg": 4.48
+  },
+  {
+   "id": "04b",
+   "bloque": "beat_04",
+   "inicioSeg": 25.98,
+   "palabra": "fabricantes",
+   "encuadre": "Dos vasos lado a lado",
+   "seVe": "Izquierda agua con pocas sales, derecha muy salada",
+   "entrada": "El chorro se separa en dos vasos",
+   "rotulo": "",
+   "golpes": [
+    {
+     "t": 26.92,
+     "palabra": "permiten",
+     "accion": "una X cae sobre el vaso salado"
+    },
+    {
+     "t": 28.34,
+     "palabra": "salada",
+     "accion": "en el salado el pulso cruza rápido"
+    }
+   ],
+   "finSeg": 29.2,
+   "frameInicio": 779,
+   "frameFin": 876,
+   "duracionSeg": 3.22
+  },
+  {
+   "id": "05a",
+   "bloque": "beat_05",
+   "inicioSeg": 29.2,
+   "palabra": null,
+   "encuadre": "Macro del pulso pequeño",
+   "seVe": "El pulso se ve casi apagado",
+   "entrada": "Regresa al chorro",
+   "rotulo": "",
+   "golpes": [
+    {
+     "t": 30.85,
+     "palabra": "mismo",
+     "accion": "vuelve a parpadear"
+    },
+    {
+     "t": 31.91,
+     "palabra": "nada",
+     "accion": "suelta un hilo amarillo muy fino"
+    }
+   ],
+   "finSeg": 32.87,
+   "frameInicio": 876,
+   "frameFin": 986,
+   "duracionSeg": 3.67
+  },
+  {
+   "id": "05b",
+   "bloque": "beat_05",
+   "inicioSeg": 32.87,
+   "palabra": "hilito",
+   "encuadre": "Seguimiento vertical",
+   "seVe": "El hilo baja dentro del chorro, lento",
+   "entrada": "Baja con el hilo",
+   "rotulo": "UN HILITO",
+   "golpes": [
+    {
+     "t": 34.47,
+     "palabra": "escaparse",
+     "accion": "sale de la ducha"
+    },
+    {
+     "t": 35.19,
+     "palabra": "chorro",
+     "accion": "queda a medio camino de la persona, sin tocarla"
+    }
+   ],
+   "finSeg": 35.9,
+   "frameInicio": 986,
+   "frameFin": 1077,
+   "duracionSeg": 3.03
+  },
+  {
+   "id": "06a",
+   "bloque": "beat_06",
+   "inicioSeg": 35.9,
+   "palabra": null,
+   "encuadre": "General de la ducha en la pared",
+   "seVe": "Tres cables salen de la ducha",
+   "entrada": "El tiempo retrocede: el hilo sube y vuelve a la ducha",
+   "rotulo": "DEFENSA 2",
+   "golpes": [
+    {
+     "t": 37.56,
+     "palabra": "verde",
+     "accion": "el verde se ilumina y los otros dos se apagan"
+    }
+   ],
+   "finSeg": 39.64,
+   "frameInicio": 1077,
+   "frameFin": 1189,
+   "duracionSeg": 3.74
+  },
+  {
+   "id": "06b",
+   "bloque": "beat_06",
+   "inicioSeg": 39.64,
+   "palabra": "dentro",
+   "encuadre": "Corte de la ducha",
+   "seVe": "La cámara recorre el cable verde hacia dentro",
+   "entrada": "Viaje por el cable",
+   "rotulo": "",
+   "golpes": [
+    {
+     "t": 40.68,
+     "palabra": "metal",
+     "accion": "aparece una pieza metálica brillante junto a la salida"
+    },
+    {
+     "t": 41.14,
+     "palabra": "toca",
+     "accion": "el agua la rodea"
+    },
+    {
+     "t": 42.36,
+     "palabra": "salir",
+     "accion": "el agua sale después de pasar por ella"
+    }
+   ],
+   "finSeg": 43.633,
+   "frameInicio": 1189,
+   "frameFin": 1309,
+   "duracionSeg": 3.99
+  },
+  {
+   "id": "07a",
+   "bloque": "beat_07",
+   "inicioSeg": 43.633,
+   "palabra": null,
+   "encuadre": "Corte, el hilo baja hacia el metal",
+   "seVe": "Mismo hilo del bloque 05, ahora con el metal en su camino",
+   "entrada": "Continuo",
+   "rotulo": "",
+   "golpes": [
+    {
+     "t": 45.093,
+     "palabra": "encuentra",
+     "accion": "el hilo toca el metal y se detiene"
+    },
+    {
+     "t": 47.233,
+     "palabra": "ti",
+     "accion": "destello: el hilo cambia de rumbo. Momento más importante del video"
+    }
+   ],
+   "finSeg": 47.853,
+   "frameInicio": 1309,
+   "frameFin": 1436,
+   "duracionSeg": 4.22
+  },
+  {
+   "id": "07b",
+   "bloque": "beat_07",
+   "inicioSeg": 47.853,
+   "palabra": "baja",
+   "encuadre": "Seguimiento a lo largo de la pared",
+   "seVe": "El hilo corre por el cable verde hacia abajo",
+   "entrada": "Descenso veloz",
+   "rotulo": "A LA TIERRA",
+   "golpes": [
+    {
+     "t": 49.193,
+     "palabra": "tierra",
+     "accion": "entra en el suelo y se deshace en ondas"
+    }
+   ],
+   "finSeg": 49.973,
+   "frameInicio": 1436,
+   "frameFin": 1499,
+   "duracionSeg": 2.12
+  },
+  {
+   "id": "07c",
+   "bloque": "beat_07",
+   "inicioSeg": 49.973,
+   "palabra": "tú",
+   "encuadre": "Medio de la persona",
+   "seVe": "Se enjuaga tranquila, tararea",
+   "entrada": "Corte",
+   "rotulo": "",
+   "golpes": [
+    {
+     "t": 50.433,
+     "palabra": "enteras",
+     "accion": "una sola gota le cae en la nariz"
+    }
+   ],
+   "finSeg": 51.233,
+   "frameInicio": 1499,
+   "frameFin": 1537,
+   "duracionSeg": 1.26
+  },
+  {
+   "id": "08a",
+   "bloque": "beat_08",
+   "inicioSeg": 51.233,
+   "palabra": null,
+   "encuadre": "Detalle del cable verde",
+   "seVe": "El cable baja por la pared",
+   "entrada": "Vuelve al cable",
+   "rotulo": "",
+   "golpes": [
+    {
+     "t": 53.403,
+     "palabra": "suelto",
+     "accion": "el extremo se suelta y cuelga"
+    },
+    {
+     "t": 54.003,
+     "palabra": "cortado",
+     "accion": "otro aparece cortado con cinta"
+    }
+   ],
+   "finSeg": 55.203,
+   "frameInicio": 1537,
+   "frameFin": 1656,
+   "duracionSeg": 3.97
+  },
+  {
+   "id": "08b",
+   "bloque": "beat_08",
+   "inicioSeg": 55.203,
+   "palabra": "casa",
+   "encuadre": "Pantalla partida: dos duchas idénticas",
+   "seVe": "Izquierda con verde conectado, derecha suelto. Por fuera son iguales, las dos con vapor",
+   "entrada": "Se abre en dos",
+   "rotulo": "¿CUÁL ES LA TUYA?",
+   "golpes": [
+    {
+     "t": 56.503,
+     "palabra": "igual",
+     "accion": "las dos echan agua caliente a la vez"
+    },
+    {
+     "t": 57.463,
+     "palabra": "avisa",
+     "accion": "la carcasa derecha se transparenta y el hilo pasa de largo"
+    }
+   ],
+   "finSeg": 58.967,
+   "frameInicio": 1656,
+   "frameFin": 1769,
+   "duracionSeg": 3.76
+  },
+  {
+   "id": "09a",
+   "bloque": "beat_09",
+   "inicioSeg": 58.967,
+   "palabra": null,
+   "encuadre": "Detalle de dos cables en la pared",
+   "seVe": "El verde aparece unido al cable azul de al lado, sin manos",
+   "entrada": "Entra en la pared derecha",
+   "rotulo": "",
+   "golpes": [
+    {
+     "t": 60.807,
+     "palabra": "lado",
+     "accion": "los dos cables brillan juntos"
+    },
+    {
+     "t": 61.727,
+     "palabra": "paso",
+     "accion": "un sello rojo de error cae encima"
+    }
+   ],
+   "finSeg": 63.707,
+   "frameInicio": 1769,
+   "frameFin": 1911,
+   "duracionSeg": 4.74
+  },
+  {
+   "id": "09b",
+   "bloque": "beat_09",
+   "inicioSeg": 63.707,
+   "palabra": "romperse",
+   "encuadre": "Seguimiento del cable azul",
+   "seVe": "El azul se parte",
+   "entrada": "Recorre el cable",
+   "rotulo": "ASÍ NO",
+   "golpes": [
+    {
+     "t": 64.587,
+     "palabra": "dejar",
+     "accion": "el pulso rebota en el corte y regresa"
+    },
+    {
+     "t": 65.277,
+     "palabra": "corriente",
+     "accion": "la carcasa de la ducha se tiñe de amarillo, sin nadie debajo"
+    }
+   ],
+   "finSeg": 66.233,
+   "frameInicio": 1911,
+   "frameFin": 1987,
+   "duracionSeg": 2.53
+  },
+  {
+   "id": "10a",
+   "bloque": "beat_10",
+   "inicioSeg": 66.233,
+   "palabra": null,
+   "encuadre": "Viaje por el cable hasta el tablero",
+   "seVe": "La cámara recorre la pared y llega al tablero",
+   "entrada": "Recorrido rápido",
+   "rotulo": "DEFENSA 3",
+   "golpes": [
+    {
+     "t": 66.953,
+     "palabra": "tablero",
+     "accion": "se abre la puerta"
+    },
+    {
+     "t": 67.973,
+     "palabra": "guardián",
+     "accion": "un interruptor con dos ojos despierta"
+    },
+    {
+     "t": 68.553,
+     "palabra": "mide",
+     "accion": "dos filas de pulsos: los que van y los que vuelven"
+    }
+   ],
+   "finSeg": 71.133,
+   "frameInicio": 1987,
+   "frameFin": 2134,
+   "duracionSeg": 4.9
+  },
+  {
+   "id": "10b",
+   "bloque": "beat_10",
+   "inicioSeg": 71.133,
+   "palabra": "regresa",
+   "encuadre": "Detalle de las dos filas",
+   "seVe": "Falta uno en la fila de vuelta",
+   "entrada": "Acercamiento",
+   "rotulo": "FALTA UNO",
+   "golpes": [
+    {
+     "t": 71.493,
+     "palabra": "corta",
+     "accion": "la palanca cae de golpe"
+    },
+    {
+     "t": 72.293,
+     "palabra": "milésimas",
+     "accion": "toda la corriente se apaga"
+    }
+   ],
+   "finSeg": 73.633,
+   "frameInicio": 2134,
+   "frameFin": 2209,
+   "duracionSeg": 2.5
+  },
+  {
+   "id": "11a",
+   "bloque": "beat_11",
+   "inicioSeg": 73.633,
+   "palabra": null,
+   "encuadre": "Detalle del guardián",
+   "seVe": "Botón con la palabra PRUEBA",
+   "entrada": "Se aleja un poco",
+   "rotulo": "",
+   "golpes": [
+    {
+     "t": 74.733,
+     "palabra": "botón",
+     "accion": "el botón se ilumina"
+    },
+    {
+     "t": 75.833,
+     "palabra": "apretarlo",
+     "accion": "un dedo lo presiona"
+    },
+    {
+     "t": 76.533,
+     "palabra": "saltar",
+     "accion": "la palanca salta"
+    }
+   ],
+   "finSeg": 77.733,
+   "frameInicio": 2209,
+   "frameFin": 2332,
+   "duracionSeg": 4.1
+  },
+  {
+   "id": "11b",
+   "bloque": "beat_11",
+   "inicioSeg": 77.733,
+   "palabra": "guardián#2",
+   "encuadre": "Otro guardián, polvoriento",
+   "seVe": "Sus ojos están cerrados; el dedo aprieta y no pasa nada",
+   "entrada": "Paso lateral",
+   "rotulo": "SI NO SALTA, CÁMBIALO",
+   "golpes": [
+    {
+     "t": 78.393,
+     "palabra": "salta",
+     "accion": "la palanca sigue arriba, quieta"
+    },
+    {
+     "t": 79.253,
+     "palabra": "cuidando",
+     "accion": "se cae una telaraña y se apaga"
+    }
+   ],
+   "finSeg": 80.167,
+   "frameInicio": 2332,
+   "frameFin": 2405,
+   "duracionSeg": 2.43
+  },
+  {
+   "id": "12a",
+   "bloque": "beat_12",
+   "inicioSeg": 80.167,
+   "palabra": null,
+   "encuadre": "General de la persona bajo la ducha",
+   "seVe": "Un trébol de la suerte cae y el agua se lo lleva",
+   "entrada": "Regresa al baño",
+   "rotulo": "",
+   "golpes": [
+    {
+     "t": 81.407,
+     "palabra": "suerte",
+     "accion": "el trébol se deshoja"
+    },
+    {
+     "t": 82.567,
+     "palabra": "bañas",
+     "accion": "la carcasa se vuelve transparente otra vez"
+    }
+   ],
+   "finSeg": 84.107,
+   "frameInicio": 2405,
+   "frameFin": 2523,
+   "duracionSeg": 3.94
+  },
+  {
+   "id": "12b",
+   "bloque": "beat_12",
+   "inicioSeg": 84.107,
+   "palabra": "agua",
+   "encuadre": "General en corte, toda la instalación",
+   "seVe": "El pulso baja y encuentra las tres defensas en orden",
+   "entrada": "La cámara se abre",
+   "rotulo": "3 DEFENSAS",
+   "golpes": [
+    {
+     "t": 84.967,
+     "palabra": "mal",
+     "accion": "se enciende el escudo azul"
+    },
+    {
+     "t": 85.647,
+     "palabra": "cable",
+     "accion": "se enciende el cable verde"
+    },
+    {
+     "t": 86.447,
+     "palabra": "guardián",
+     "accion": "se enciende el guardián y el pulso se apaga"
+    }
+   ],
+   "finSeg": 87.2,
+   "frameInicio": 2523,
+   "frameFin": 2616,
+   "duracionSeg": 3.09
+  },
+  {
+   "id": "13a",
+   "bloque": "beat_13",
+   "inicioSeg": 87.2,
+   "palabra": null,
+   "encuadre": "Medio, cocina de los papás",
+   "seVe": "Hija adulta con su mamá y su papá, señala hacia el baño",
+   "entrada": "Entra por la puerta",
+   "rotulo": "",
+   "golpes": [
+    {
+     "t": 88.22,
+     "palabra": "papás",
+     "accion": "los dos voltean"
+    },
+    {
+     "t": 89.24,
+     "palabra": "verde",
+     "accion": "en una nube aparece el cable verde"
+    }
+   ],
+   "finSeg": 91.18,
+   "frameInicio": 2616,
+   "frameFin": 2735,
+   "duracionSeg": 3.98
+  },
+  {
+   "id": "13b",
+   "bloque": "beat_13",
+   "inicioSeg": 91.18,
+   "palabra": "cosquilleo",
+   "encuadre": "Medio del papá en la puerta del baño",
+   "seVe": "Retira la mano de la llave, con cara de extrañeza, sin dolor",
+   "entrada": "Corte",
+   "rotulo": "SI SIENTES COSQUILLEO",
+   "golpes": [
+    {
+     "t": 92.08,
+     "palabra": "cortar",
+     "accion": "la palanca del tablero baja"
+    }
+   ],
+   "finSeg": 93.56,
+   "frameInicio": 2735,
+   "frameFin": 2807,
+   "duracionSeg": 2.38
+  },
+  {
+   "id": "13c",
+   "bloque": "beat_13",
+   "inicioSeg": 93.56,
+   "palabra": "electricista",
+   "encuadre": "Medio del electricista que llega",
+   "seVe": "Entra con su caja; detrás, la ducha con la misma pose y luz del primer fotograma",
+   "entrada": "Se acerca hasta igualar el inicio",
+   "rotulo": "",
+   "golpes": [],
+   "finSeg": 94.633,
+   "frameInicio": 2807,
+   "frameFin": 2839,
+   "duracionSeg": 1.07
+  }
+ ]
+}

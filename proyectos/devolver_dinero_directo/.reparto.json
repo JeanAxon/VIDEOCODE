@@ -1,0 +1,126 @@
+{
+  "version": "reparto/1",
+  "agentes": {},
+  "archivos": {
+    "guion.json": {
+      "autor": "coordinador",
+      "limpio": false,
+      "fecha": "2026-12-26T16:45:46.058Z",
+      "huella": "70edde1a188c6ebc48434722"
+    },
+    "escenas.json": {
+      "autor": "coordinador",
+      "limpio": false,
+      "fecha": "2026-12-26T16:47:40.198Z",
+      "huella": "3ca2bc7ba2ffaa75cd7755c5"
+    },
+    "investigacion.md": {
+      "autor": "coordinador",
+      "limpio": false,
+      "fecha": "2026-12-26T16:48:14.565Z",
+      "huella": null
+    },
+    "publicacion.md": {
+      "autor": "coordinador",
+      "limpio": false,
+      "fecha": "2026-12-26T16:48:14.567Z",
+      "huella": "14577df3fda1443fcbdb481c"
+    }
+  },
+  "acciones": {
+    "audio": {
+      "autor": "coordinador",
+      "limpio": false,
+      "fecha": "2026-12-26T16:45:46.059Z"
+    }
+  },
+  "permisos": [
+    {
+      "estacion": "guion",
+      "motivo": "El dueño pidió en el chat el 2026-12-26 una prueba con un solo agente y sin compuertas",
+      "via": "chat",
+      "fecha": "2026-12-26T16:42:49.450Z"
+    },
+    {
+      "estacion": "estilo",
+      "motivo": "El dueño pidió en el chat el 2026-12-26 una prueba con un solo agente y sin compuertas",
+      "via": "chat",
+      "fecha": "2026-12-26T16:42:49.707Z"
+    },
+    {
+      "estacion": "direccion",
+      "motivo": "El dueño pidió en el chat el 2026-12-26 una prueba con un solo agente y sin compuertas",
+      "via": "chat",
+      "fecha": "2026-12-26T16:42:49.966Z"
+    },
+    {
+      "estacion": "audio",
+      "motivo": "El dueño pidió en el chat el 2026-12-26 una prueba con un solo agente y sin compuertas",
+      "via": "chat",
+      "fecha": "2026-12-26T16:42:50.226Z"
+    },
+    {
+      "estacion": "escenas",
+      "motivo": "El dueño pidió en el chat el 2026-12-26 una prueba con un solo agente y sin compuertas",
+      "via": "chat",
+      "fecha": "2026-12-26T16:42:50.495Z"
+    }
+  ],
+  "pasos": {
+    "guion": {
+      "quien": "auto",
+      "via": "chat",
+      "fecha": "2026-12-26T16:43:11.008Z"
+    },
+    "voz": {
+      "quien": "auto",
+      "via": "chat",
+      "fecha": "2026-12-26T16:43:11.298Z"
+    },
+    "publicacion": {
+      "quien": "auto",
+      "via": "chat",
+      "fecha": "2026-12-26T16:43:11.564Z"
+    },
+    "imagenes": {
+      "quien": "auto",
+      "via": "chat",
+      "fecha": "2026-12-26T16:43:11.857Z"
+    }
+  },
+  "revisiones": {
+    "guion": {
+      "quien": "auto",
+      "via": "chat",
+      "fecha": "2026-12-26T16:43:11.009Z"
+    },
+    "voz": {
+      "quien": "auto",
+      "via": "chat",
+      "fecha": "2026-12-26T16:43:11.300Z"
+    },
+    "publicacion": {
+      "quien": "auto",
+      "via": "chat",
+      "fecha": "2026-12-26T16:43:11.566Z"
+    },
+    "imagenes": {
+      "quien": "manual",
+      "via": "chat",
+      "fecha": "2026-12-26T16:43:11.859Z"
+    }
+  },
+  "modo": {
+    "modo": "rapido",
+    "via": "chat",
+    "fecha": "2026-12-26T16:46:58.213Z"
+  },
+  "estilo": {
+    "propuesta": "laboratorio_con_personajes",
+    "nombre": "Personajes 2D",
+    "estilo": "laboratorio_2d",
+    "combinacion": "laboratorio_con_personajes",
+    "via": "chat",
+    "fecha": "2026-12-26T16:46:58.218Z"
+  }
+}

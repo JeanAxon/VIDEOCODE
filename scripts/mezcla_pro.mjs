@@ -3,6 +3,7 @@
 // buses SFX con variación determinista, paneo, cola Schroeder y masterización -14 LUFS / <= -1.5 dBTP.
 // Uso: node scripts/mezcla_pro.mjs --proyecto=<id> [--publicar] [--movimiento-reducido] [--salida=<ruta.wav>]
 //   --salida: copia de escucha en otra ruta; no toca la mezcla del proyecto ni su estado.
+//   --musica=<pista>: con --salida, prueba otra versión de la firma sonora sin cambiar el guion.
 //   --movimiento-reducido: variante accesible -> mezcla_pro_movimiento_reducido.wav con SFX a -6 dB (50 %).
 import fs from 'node:fs';
 import os from 'node:os';
@@ -15,6 +16,7 @@ import { mezclarPro as mezclarAnterior } from './mezcla_pro_anterior.mjs';
 import {
   usaMezclaAnterior, creditosDe, compararConFondo, gananciaNivelado, huellaEfectos, medirBandas, nombreInforme, resolverEfecto, reunirEfectos, variantesDe,
 } from './efectos_sonido.mjs';
+import { componerFirma, esFirma, musicaDelProyecto } from './firma_sonora.mjs';
 import {
   verificarCompuertasPublicacion,
   sincronizarEstadoPlanSilencioso,
@@ -251,12 +253,14 @@ function escribirWav(ruta, L, R) {
   fs.writeFileSync(ruta, buf);
 }
 
-export async function mezclarPro({ proyecto, publicar = false, forzar = false, movimientoReducido = false, salida = null }) {
+export async function mezclarPro({ proyecto, publicar = false, forzar = false, movimientoReducido = false, salida = null, musica = null }) {
   if (usaMezclaAnterior(proyecto)) {
     if (salida) throw new Error('--salida solo existe en la mezcla nueva y este video conserva la anterior (reglas/mezcla_anterior.json).');
     return mezclarAnterior({ proyecto, publicar, forzar, movimientoReducido });
   }
   if (publicar && salida) throw new Error('--salida es una copia de escucha: no se combina con --publicar.');
+  if (musica && !salida) throw new Error('--musica solo prueba una copia: añade --salida=<ruta.wav>. Para cambiarla de verdad, edita musica.pista en guion.json.');
+  if (musica && !esFirma(musica)) throw new Error(`--musica=${musica} no es una versión de la firma sonora.`);
   if (!proyecto) throw new Error('Indica --proyecto=<id>');
   if (publicar) {
     await verificarCompuertasPublicacion({
@@ -322,8 +326,10 @@ export async function mezclarPro({ proyecto, publicar = false, forzar = false, m
   });
 
   // Precarga en paralelo (concurrencia 6) de música, ambientes y efectos SFX únicos (incluidas sus variantes).
-  const rutaMus = tiempos.musica?.archivo ? path.join(RAIZ_REPO, tiempos.musica.archivo) : null;
-  const tieneMusica = Boolean(rutaMus && fs.existsSync(rutaMus));
+  // La firma sonora se compone a la medida del guion; las demás pistas se repiten desde su archivo.
+  const firma = await musicaDelProyecto({ guion, tiempos, dirProyecto: rutas.carpetaProyecto, ...(musica ? { pista: musica } : {}) });
+  const rutaMus = firma ? null : tiempos.musica?.archivo ? path.join(RAIZ_REPO, tiempos.musica.archivo) : null;
+  const tieneMusica = Boolean(firma || (rutaMus && fs.existsSync(rutaMus)));
   const rutasSfxUnicas = new Set();
   const contPrevio = new Map();
   for (const s of reunidos.efectos) {
@@ -338,7 +344,7 @@ export async function mezclarPro({ proyecto, publicar = false, forzar = false, m
   }
   const rutasAmbUnicas = new Set(reunidos.ambientes.map((a) => a.ruta).filter(Boolean));
   const listaPrecarga = [...new Set([
-    ...(tieneMusica ? [rutaMus] : []),
+    ...(tieneMusica && rutaMus ? [rutaMus] : []),
     ...rutasAmbUnicas,
     ...rutasSfxUnicas,
   ])];
@@ -350,7 +356,8 @@ export async function mezclarPro({ proyecto, publicar = false, forzar = false, m
 
   // Música con loop crossfade + ducking calculado
   if (tieneMusica) {
-    const mus = audiosPrecargados.get(rutaMus) || leerAudioFloat32(rutaMus);
+    // Un segundo de más evita que el bucle de abajo la vuelva a empezar al final.
+    const mus = firma ? componerFirma({ ...firma, muestras: totalMuestras + SR + 1 }) : audiosPrecargados.get(rutaMus) || leerAudioFloat32(rutaMus);
     const volMusDb = Number.isFinite(Number(guion.musica?.volumenDb)) ? Number(guion.musica.volumenDb) : -8;
     const xfade = Math.min(Math.floor(mus.n * 0.2), SR), paso = Math.max(SR, mus.n - xfade), baseG = dbAGanancia(volMusDb);
     for (let pos = 0; pos < totalMuestras; pos += paso) {
@@ -548,7 +555,7 @@ export async function mezclarPro({ proyecto, publicar = false, forzar = false, m
     return { ...e, tAbs: Number(e.tAbs.toFixed(3)), duracionSeg: Number(e.duracionSeg.toFixed(3)), audible: Number(audible.toFixed(1)), exceso: Number(exceso.toFixed(1)) };
   });
   const rutaInforme = salida ? rutaPro.replace(/\.wav$/i, '') + '_efectos.json' : path.join(rutas.carpetaSalida, nombreInforme(aplicarReduccion));
-  fs.writeFileSync(rutaInforme, `${JSON.stringify({ version: 'efectos_mezcla/1', proyecto, mezclaSha256: sha256, huella: huellaEfectos(reunidos), ambientes: reunidos.ambientes.map((a) => a.nombre), efectos }, null, 2)}\n`);
+  fs.writeFileSync(rutaInforme, `${JSON.stringify({ version: 'efectos_mezcla/1', proyecto, mezclaSha256: sha256, huella: huellaEfectos(reunidos), ambientes: reunidos.ambientes.map((a) => a.nombre), ...(firma ? { musica: firma } : {}), efectos }, null, 2)}\n`);
 
   if (!salida) {
     const creditos = creditosDe([...colocados.map((c) => c.usado), ...reunidos.ambientes.map((a) => a.nombre)]);
@@ -573,16 +580,17 @@ export async function mezclarPro({ proyecto, publicar = false, forzar = false, m
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) {
   if (!process.argv.includes('--forzar')) await (await import('./en_colab.mjs')).pasarAColab(import.meta.url); // --forzar pide la terminal del dueño
-  let proyecto = null, publicar = false, forzar = false, movimientoReducido = false, salida = null;
+  let proyecto = null, publicar = false, forzar = false, movimientoReducido = false, salida = null, musica = null;
   for (const a of process.argv.slice(2)) {
     if (a.startsWith('--proyecto=')) proyecto = a.slice('--proyecto='.length).trim();
     if (a.startsWith('--salida=')) salida = a.slice('--salida='.length).trim();
+    if (a.startsWith('--musica=')) musica = a.slice('--musica='.length).trim();
     if (a === '--publicar') publicar = true;
     if (a === '--forzar') forzar = true;
     if (a === '--movimiento-reducido') movimientoReducido = true;
   }
   try {
-    await mezclarPro({ proyecto, publicar, forzar, movimientoReducido, salida });
+    await mezclarPro({ proyecto, publicar, forzar, movimientoReducido, salida, musica });
   } catch (err) {
     console.error(err.message);
     process.exit(1);

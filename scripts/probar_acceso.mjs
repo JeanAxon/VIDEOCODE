@@ -34,6 +34,7 @@ test('quien dibuja abre su video, su skill y la guía; no scripts, librería ent
   assert.match(abrir('scripts/piezas.mjs'), /se ejecuta, no se lee/);
   assert.match(abrir('libreria/x/director.js'), /no se lee entera/);
   assert.match(abrir('proyectos/v2/utileria/persona.js'), /otro video/);
+  assert.match(abrir('salida/v2/hoja_contacto.png'), /piezas:reutilizar/);
   assert.match(abrir('proyectos/v1/piezas_previas/a.js'), /respaldo/);
   assert.match(abrir('.agents/skills/vc-guion/SKILL.md'), /otra estación/);
   assert.ok(sh('cd proyectos/v1; cat ../../scripts/piezas.mjs | cut -c1-99; ls'), 'una tubería no lo esconde');

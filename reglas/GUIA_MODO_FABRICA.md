@@ -17,7 +17,7 @@
 ## 2. Flujo oficial paso a paso (0 re-síntesis innecesarias)
 
 1. **Narrativa natural (Fase 1):** redacta `proyectos/<id>/borrador_guion.md` sin SFX (ver `reglas/GUIA_BORRADOR_GUION.md`).
-2. **Compilar guion:** `npm run compilar:guion -- --proyecto=<id>` → genera `guion.json` con voz y música oficial (`fondo_adictivo_v1` a `-10 dB`).
+2. **Compilar guion:** `npm run compilar:guion -- --proyecto=<id>` → genera `guion.json` con voz y la firma sonora del canal (`salto_*` según el tema, a `-10 dB`).
 3. **Voz y anclas:** `npm run audio -- --proyecto=<id>` + `npm run anclas:palabras -- --proyecto=<id>` (llena el caché SHA-256 de Qwen3-TTS y `utileria/anclasPalabras.js`).
 4. **Dirección visual declarativa:** escribe `proyectos/<id>/escenas.json` (`version: "escenas/1"`, `motor: "papel2d"`) declarando plantillas, props, temas/post-procesos y **SFX ligados a elementos animados**.
 5. **Sincronizar SFX sin re-sintetizar voz:**

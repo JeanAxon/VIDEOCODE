@@ -55,7 +55,7 @@ Escribe primero el esqueleto en los comentarios `> Nota:` de cada beat (no se le
 - **Una sola pregunta grande** abierta en el Beat 01 y cerrada solo en el pago final (contrato de promesa: lo prometido en el gancho se paga entero al final; bait sin pago destruye retención y confianza).
 - **Cerrar y abrir en cada costura:** al terminar un beat, una frase corta (3–7 palabras) cierra su mini-pregunta y abre la siguiente. Nunca señales el final antes del pago («y ya para terminar…» es una señal de salida).
 - **Micro-pago por beat:** cada beat (~4.5–7.5 s a 14–24 palabras) entrega un hecho, mecanismo, acción o límite nuevo. Sin beat sin valor nuevo: se fusiona o se elimina.
-- **Disparador de comentarios en tramo medio** (fracción 0.25–0.88 de los beats, según `retencionEngagement`): uno de los 5 mecanismos de `voz-canal`, nunca un CTA obvio.
+- **Disparador de comentarios en tramo medio** (fracción 0.25–0.88 de los beats, según `retencionEngagement`): uno de los 6 mecanismos de `voz-canal`, nunca un CTA obvio. En temas de casa y oficios, busca primero una práctica discutible.
 - Detalle y fundamentos: `references/retencion-y-ganchos.md`.
 
 ### Paso 2 — Gancho: 3 variantes, una elegida con rúbrica
@@ -90,7 +90,7 @@ Narrativa natural con `voz-canal` siempre activa. Reglas duras (resumen operativ
 npm run compilar:guion -- --proyecto=<id> --solo-auditar
 ```
 
-Corrige siguiendo `references/auditoria-fase-a.md` (qué significa cada `regla`, cómo se arregla sin crear otro aviso). Orden de trabajo: primero errores duros, luego 🔴 (`puntuacion_solo_puntos`, `frase_sin_separar_por_puntos`, `jerga_fria_inicio`, `voz_*`), luego el resto. **Trampa conocida del detector:** `reenganches_arco` premia frases comodín y signos `¿?` que la regla editorial prohíbe como apertura; satisfácelo con re-enganches declarativos con contenido («…casi nadie conoce ese golpe doble hasta que lo sufre»), nunca añadiendo un comodín para silenciar el aviso. Si tras 2 rondas el guion sigue fallando, no alargues: recorta, fusiona beats o cambia el ángulo, y dilo explícitamente.
+Corrige siguiendo `references/auditoria-fase-a.md` (qué significa cada `regla`, cómo se arregla sin crear otro aviso). Orden de trabajo: primero errores duros, luego 🔴 (`puntuacion_solo_puntos`, `frase_sin_separar_por_puntos`, `promedio_palabras_por_frase`, `jerga_fria_inicio`, `voz_*`), luego el resto. **Trampa conocida del detector:** `reenganches_arco` premia frases comodín y signos `¿?` que la regla editorial prohíbe como apertura; satisfácelo con re-enganches declarativos con contenido («…casi nadie conoce ese golpe doble hasta que lo sufre»), nunca añadiendo un comodín para silenciar el aviso. Si tras 2 rondas el guion sigue fallando, no alargues: recorta, fusiona beats o cambia el ángulo, y dilo explícitamente.
 
 ### Paso 5 — Compilar y validar (0 tokens)
 

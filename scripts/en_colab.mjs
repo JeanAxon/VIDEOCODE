@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 import { cargarEnvLocal } from './proveedores_voz/registro.mjs';
 import { registrarActividadColab } from './colab_vigilante.mjs';
 import { RAIZ_REPO as RAIZ, resolverRutasProyecto } from './nucleo_proyectos.mjs';
-import { enColab, exigirPermisoLocal, pcProtegida } from './equipo_local.mjs';
+import { enColab, estadoGpuLocal, exigirPermisoLocal, pcProtegida } from './equipo_local.mjs';
 import { tienePermiso } from './permiso_dueno.mjs';
 
 const REMOTO = '/content/vc_remoto.py';
@@ -438,7 +438,7 @@ export function sesionOcupadaLocal(sesion = (process.env.VIDEOCODE_COLAB_SESSION
 }
 
 /** Un trabajo por sesión de Colab a la vez: dos a la vez se quitan los núcleos y mezclarían versiones del código. */
-async function tomarTurno(sesion, etiqueta = '') {
+async function tomarTurno(sesion, etiqueta = '', { esperarCola = false, comando = null } = {}) {
   const ruta = rutaTurnoSesion(sesion);
   for (let avisado = false; ;) {
     try { fs.writeFileSync(ruta, `${process.pid}\n${etiqueta}\n`, { flag: 'wx' }); return () => fs.rmSync(ruta, { force: true }); } catch (e) { if (e.code !== 'EEXIST') throw e; }
@@ -451,7 +451,22 @@ async function tomarTurno(sesion, etiqueta = '') {
       vivo = true;
     } catch { /* quedó de un proceso muerto */ }
     if (!vivo) { fs.rmSync(ruta, { force: true }); continue; }
-    if (!avisado) { avisar(`La sesión Colab «${sesion}» está ocupada${dueno ? ` con «${dueno}»` : ''}; espero mi turno.`); avisado = true; }
+    if (!avisado) {
+      const debeEsperar = esperarCola || process.env.VIDEOCODE_ESPERAR_COLA === '1';
+      const gpu = debeEsperar ? null : estadoGpuLocal();
+      if (gpu?.libre) {
+        const ordenTexto = comando?.length ? comando.join(' ') : '<orden>';
+        throw new Error(
+          `[colab] La sesión Colab «${sesion}» está ocupada${dueno ? ` con «${dueno}»` : ''} (habría que esperar en cola).\n` +
+          `[gpu-local] Gráfica local LIBRE: ${gpu.resumen}.\n` +
+          `[gpu-local] Pregunta al dueño en el chat si quiere usar su gráfica local para no esperar:\n` +
+          `  - Si acepta: npm run permiso:local -- --confirmado-en-chat --motivo="Colab ocupado${dueno ? ` con ${dueno}` : ''}; gráfica local libre (${gpu.nombre})" -- ${ordenTexto}\n` +
+          `  - Si prefiere esperar en cola en Colab: repite la orden con --esperar-cola`
+        );
+      }
+      avisar(`La sesión Colab «${sesion}» está ocupada${dueno ? ` con «${dueno}»` : ''}${gpu?.disponible ? ` y la gráfica local también está ocupada (${gpu.resumen})` : ''}; espero mi turno en cola.`);
+      avisado = true;
+    }
     await esperar(3000);
   }
 }
@@ -461,7 +476,7 @@ async function tomarTurno(sesion, etiqueta = '') {
  * `ids`: proyectos que necesita. `extras`: otras rutas que subir. `devolver`: carpetas cuyo contenido vuelve a la PC.
  * `sinAudio`: para lo que solo mira la imagen; ahorra más de la mitad de la primera subida. `paquetes`: los de Python que necesite.
  */
-export async function ejecutarEnColab({ ids, comando, extras = [], devolver = null, sinAudio = false, paquetes = null, silencioso = false, intentosGpu = 1 }) {
+export async function ejecutarEnColab({ ids, comando, extras = [], devolver = null, sinAudio = false, paquetes = null, silencioso = false, intentosGpu = 1, esperarCola = false }) {
   cargarEnvLocal();
   const proyectos = ids.map((id) => {
     const r = resolverRutasProyecto(id, RAIZ);
@@ -470,7 +485,7 @@ export async function ejecutarEnColab({ ids, comando, extras = [], devolver = nu
   });
   const sesion = (process.env.VIDEOCODE_COLAB_SESSION || 'videocode').trim();
   const vuelve = devolver || proyectos.flatMap((id) => [`salida/${id}`, `proyectos/${id}`]);
-  const soltar = await tomarTurno(sesion, proyectos.join('+'));
+  const soltar = await tomarTurno(sesion, proyectos.join('+'), { esperarCola, comando });
   const trabajo = `t${Date.now()}_${process.pid}`;
   let lanzado = false;
   const interrumpir = async () => {
@@ -573,10 +588,12 @@ export async function pasarAColab(urlScript, { ids = null, ...opciones } = {}) {
       process.argv = [...process.argv.slice(0, 2), ...args.filter((a) => a !== '--local' && a !== '--confirmar-local')];
       return;
     }
-    const i = args.findIndex((a) => a === '--proyecto' || a.startsWith('--proyecto='));
-    const id = i < 0 ? '' : args[i].includes('=') ? args[i].slice(11).trim() : args[i + 1];
+    const esperarCola = args.includes('--esperar-cola');
+    const argsLimpios = args.filter((a) => a !== '--esperar-cola');
+    const i = argsLimpios.findIndex((a) => a === '--proyecto' || a.startsWith('--proyecto='));
+    const id = i < 0 ? '' : argsLimpios[i].includes('=') ? argsLimpios[i].slice(11).trim() : argsLimpios[i + 1];
     if (!ids && !id) return; // sin proyecto el script explica su uso o falla solo
-    const { codigo } = await ejecutarEnColab({ ids: ids || [id], comando: ['node', script, ...args], ...opciones });
+    const { codigo } = await ejecutarEnColab({ ids: ids || [id], comando: ['node', script, ...argsLimpios], esperarCola, ...opciones });
     process.exit(codigo);
   } catch (e) {
     console.error(e.message);
@@ -590,8 +607,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const antes = corte < 0 ? args : args.slice(0, corte);
   const comando = corte < 0 ? [] : args.slice(corte + 1);
   const ids = antes.filter((a) => a.startsWith('--proyecto=')).map((a) => a.slice(11));
+  const esperarCola = antes.includes('--esperar-cola');
   try {
-    if (!ids.length || !comando.length) throw new Error('Uso: npm run colab:correr -- --proyecto=<id> -- node <script> <opciones>');
-    process.exitCode = (await ejecutarEnColab({ ids, comando })).codigo;
+    if (!ids.length || !comando.length) throw new Error('Uso: npm run colab:correr -- --proyecto=<id> [--esperar-cola] -- node <script> <opciones>');
+    process.exitCode = (await ejecutarEnColab({ ids, comando, esperarCola })).codigo;
   } catch (e) { console.error(e.message); process.exitCode = 1; }
 }

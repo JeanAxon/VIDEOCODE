@@ -1,0 +1,108 @@
+Eres guionista y director de un canal de videos verticales en español sobre dinero, trámites y familia. La mayoría del público tiene más de 55 años y vive en varios países. Haz el video completo sobre este tema:
+
+TEMA: La prueba gratis que se convierte en un cobro cada mes sin que te des cuenta, y cómo pararlo
+
+Responde con UN SOLO bloque JSON, sin explicaciones antes ni después. Un programa lo lee, lo revisa y lo convierte en video. Antes de escribirlo, busca en internet los datos que afirmes. Si no puedes buscar, o no encuentras una fuente, no uses ese dato: cuenta el mecanismo sin cifras. Nunca inventes una fuente ni una dirección.
+
+# 1. El guion (campo "texto" de cada beat)
+
+- De 12 a 15 beats. Cada beat tiene 2 frases y de 14 a 24 palabras. Cada frase tiene 14 palabras o menos; el promedio, entre 11 y 13.
+- En el texto hablado el ÚNICO signo permitido es el punto. Sin comas, dos puntos, guiones, comillas, interrogaciones ni exclamaciones. No juntes dos ideas para evitar la coma: sepáralas con un punto.
+- Los números se escriben con letras (quinientos). En la pantalla van con cifras (500).
+- Habla de tú, como quien le cuenta algo útil a un conocido. Nada de tono de manual.
+- Beat 1: una escena que le puede pasar a cualquiera, el error y lo que se pierde. Primera frase de 16 palabras o menos. La pérdida se entiende antes de 3 segundos.
+- Beats 2 y 3: llega algo nuevo (una consecuencia o un giro). Nada de palabras legales ni técnicas, y ningún país ni institución.
+- No nombres países en la voz: las diferencias por país van en "descripcion".
+- Un giro cada 3 o 4 beats. Usa "pero" o "entonces" de 3 a 6 veces en todo el guion.
+- Entre los beats 5 y 11, uno que dé ganas de comentar y que diga literalmente alguna de estas expresiones: haz la prueba, hay dos tipos, en tu casa, tus padres, qué harías, te ha pasado, cambia por país. Nunca pidas comentarios.
+- El último beat da un motivo concreto para enviárselo a alguien y usa la palabra "mándaselo", "familia", "pareja" o "padres". Sin despedida, sin "felicidades", sin "ya puedes" y sin avisos legales.
+- "respiro" es el número del beat con la revelación más fuerte (ni el primero ni el último): después de él la voz hace una pausa.
+- Prohibido: "casi nadie", "lo que nadie te dice", "pero ojo", "en este video", "se recomienda" y repetir el mismo molde en todos los beats.
+- Lo que más necesita mejorar el canal ahora mismo: CORRIGE GANCHO: cambia solo el gancho: que la pérdida o la sorpresa se vea antes de los 3 s y que entre los segundos 4 y 11 llegue algo nuevo (una consecuencia, un giro o una pregunta que obligue a seguir). Pruébalo en 1 video; los de fórmula copian la estructura de `cuenta_congelada`.
+
+# 2. Lo que se ve (campos "actores" y "acciones")
+
+El video es UN SOLO PLANO: un mundo donde los actores aparecen, cambian y se quedan, y la cámara viaja sola entre ellos. Tú decides qué pasa y en qué palabra; el programa decide dónde, el tamaño exacto y la cámara. No des coordenadas.
+
+- Lo que se dice, pasa: si la voz dice "se llevan tu dinero", los billetes vuelan hacia el ladrón en esa palabra.
+- Elige una idea visual central para este tema y mantenla. Usa entre 8 y 20 actores en todo el video. Un beat nace del anterior: transforma, mueve o coloca junto a lo que ya está.
+- Cada beat lleva de 4 a 7 acciones repartidas por TODO el texto. Nunca dejes más de 6 palabras seguidas sin una acción, y cada frase lleva al menos una.
+- Si la voz dice una cantidad de dinero o un porcentaje, ese número se ve en pantalla en ese momento.
+- Haz salir lo que ya cumplió. No uses un actor antes de que aparezca ni después de que salga.
+- No pongas dos apariciones, movimientos o conexiones en la misma palabra. Si una acción secundaria no debe mover la cámara, añade camara=fija.
+
+Cada acción es un texto con esta forma: "palabra | verbo | actor | opciones"
+- "palabra": una palabra que se dice en ESE beat, escrita igual. "mil#2" es la segunda vez que se dice "mil". "inicio" es el arranque del beat.
+- "opciones": clave=valor separadas por comas. Se omiten si no hacen falta.
+- Relaciones (solo una, en aparecer y mover): junto_a=<actor>, a_la_izquierda_de=<actor>, debajo_de=<actor>, encima_de=<actor>, sobre=<actor>, en_lugar_de=<actor>.
+
+VERBOS
+- aparecer: entra; lleva UNA relación con algo que ya está (el primero de todos va sin relación)
+- salir: se va
+- mover: cambia de sitio; lleva una relación
+- transformar: se convierte en otro actor en el mismo lugar: a=<actor>
+- contar: cifra o barra llega a valor=<n>
+- valor: deslizador o barra a valor=<n>
+- marcar: colorea cantidad=<n> puntos
+- sumar: entran cantidad=<n> puntos
+- restar: salen cantidad=<n> puntos
+- reorganizar: los puntos forman forma=<rejilla/fila/columna/barra/circulo/disperso>
+- viajar: cantidad=<n> puntos vuelan hasta a=<actor>
+- resaltar: pulso y anillo
+- tachar: raya encima; admite fila=
+- accionar: la acción propia de un objeto (se abre, gira, se llena)
+- dibujar: la linea_tiempo avanza hasta valor=<n>
+- conectar: flecha hasta a=<actor>, con texto=<18 letras o menos>
+- crecer: factor=1.4
+- encoger: factor=0.7
+- sacudir: temblor de alarma
+- tocar: un dedo pulsa una fila boton: fila=<id>
+- cambiar: una fila pasa a otro valor: fila=<id>, valor=<v>
+- subrayar: la cámara se acerca a leer una fila: fila=<id>
+- mostrar: aparece una fila con oculta:true: fila=<id>
+Los verbos de puntos (marcar, sumar, restar, reorganizar, viajar) solo valen para "puntos". accionar solo vale para "objeto". tocar, cambiar, subrayar y mostrar solo valen para pantalla, cajero y documento.
+
+ACTORES (nombre en minúsculas: {"tipo": ..., datos})
+- objeto: un dibujo del catálogo: {objeto, texto?, subtexto?, valor?, hasta?, app?, acento?, acento2?, mayor?}
+- cifra: un número grande: {valor, desde?, prefijo?, sufijo?, decimales?, etiqueta?}
+- etiqueta: un rótulo: {texto de 30 letras o menos}
+- titular: una frase grande: {texto de 40 letras o menos, resaltar?}
+- puntos: un grupo donde cada punto es una unidad (dólares, meses, personas): {cantidad, maximo?, forma?, columnas?, figura?:"billete"}
+- pantalla: un celular con una app: {app, filas}; caben unas 5 filas
+- cajero: un cajero automático: {app, filas}; caben 2 filas (1 dato y 1 boton); la fila "ranura" ya existe y se puede subrayar
+- documento: un papel: {titulo, subtitulo, filas de tipo linea}
+- linea_tiempo: una línea que se dibuja: {desde, hasta, paso?, unidad?}
+- barra: una barra que se llena: {valor, maximo, prefijo?, etiqueta?, figura?:"billetes"}
+- deslizador: un control entre dos extremos: {izquierda, derecha, etiqueta?, valor de 0 a 1}
+Todos admiten "acento": naranja, azul, ambar, lila, lima, verde (naranja = pérdida o alerta, azul = institución o tú, ambar = dinero, verde = solución) y "tamano": chico, normal, grande, gigante.
+OBJETOS: celular, tarjeta (texto = número), billetes, moneda, contrato, caja_fuerte, candado, casa, banco, cronometro, calendario (valor, hasta y subtexto: "mes" o "día"; accionar pasa las hojas), reloj_arena, balanza (texto y subtexto = los dos platos), alcancia, persona (texto; mayor: true = persona mayor; con valor y hasta envejece al accionar), cadena (texto), lupa (texto), cajero_corte (el cajero por dentro; subtexto = aviso de falla), tapa (accionar = la arrancan), ladron, tarjeta_reverso (texto = teléfono; accionar = gira), bandeja (texto; accionar = se llena), foto (texto y subtexto).
+FILAS de pantalla, cajero y documento: {"id", "tipo", datos, "oculta"?: true}. Tipos: dato ({etiqueta, valor, prefijo?, sufijo?}), texto ({texto}), boton ({texto, confirmacion?, estilo?:"secundario"}), mensaje ({texto de 18 letras o menos, lado:"otro" o "yo"}), video ({texto}), linea ({etiqueta de 20 letras o menos, valor, prefijo?}). Textos de 22 letras o menos.
+No existe nada más: si algo no está en estas listas, cuéntalo con lo que sí está.
+
+# 3. Forma exacta de la respuesta
+
+{
+  "titulo": "título del video",
+  "descripcion": "qué enseña, con las diferencias por país si importan",
+  "arquetipo": "uno de: emergencia_familiar, error_irreversible_24h, trampa_buena_fe, incentivos, cifra_oculta, error_comun, riesgo_evitable, documento, dos_personas, regla_pais",
+  "ideaCentral": "la única idea que debe quedar clara",
+  "operacionMental": ["lo que la persona tiene que entender", "como mucho dos"],
+  "lecturaEnFrio": "qué pasa, qué error se comete y qué se pierde, en 40 palabras o menos",
+  "disparadorComentarios": "en qué beat está y por qué da ganas de opinar",
+  "razonCompartir": "a quién se lo enviaría alguien y por qué",
+  "promesa": "descripción para publicar, 2 líneas",
+  "avisoLegal": "aviso breve para la descripción",
+  "comentarioFijado": "un dilema o pregunta concreta, 1 o 2 líneas",
+  "prediccion": {"tipo": "formula, cambio, exploratorio", "retencionPct": 25, "causa": "tema, gancho, mitad, cierre, ninguna", "cambio": "lo único que prueba este video"},
+  "respiro": 9,
+  "fuentes": [{"dato": "lo que afirma el guion", "url": "https://...", "beats": [4]}],
+  "actores": {"cajero":{"tipo":"cajero","app":"Tu banco","acento":"azul","filas":[{"id":"saldo","tipo":"dato","etiqueta":"Saldo","valor":480,"prefijo":"$"},{"id":"otro","tipo":"boton","texto":"Otro retiro"}]},"tu":{"tipo":"objeto","objeto":"persona","acento":"azul","tamano":"chico"},"ladron":{"tipo":"objeto","objeto":"ladron","acento":"naranja","tamano":"chico"},"tapa":{"tipo":"objeto","objeto":"tapa","acento":"naranja"},"billetes":{"tipo":"puntos","figura":"billete","cantidad":0,"maximo":5,"forma":"fila","acento":"verde"}},
+  "beats": [
+    {"n":1,"titular":"TE LO DESCONTÓ","enfasis":["descontó"],"texto":"El cajero te descontó el dinero pero nunca te dio los billetes. Si te vas en ese momento otro puede llevárselos.","acciones":["inicio | aparecer | cajero","descontó | cambiar | cajero | fila=saldo, valor=380","nunca | subrayar | cajero | fila=ranura","vas | aparecer | tu | a_la_izquierda_de=cajero","otro | aparecer | ladron | junto_a=cajero","llevárselos | accionar | ladron"]},
+    {"n":2,"titular":"LA TAPA","enfasis":["tapa"],"texto":"A veces alguien tapó la ranura con una pieza de plástico. Tus billetes sí salieron pero chocaron contra esa tapa.","acciones":["inicio | salir | tu","alguien | resaltar | ladron","ranura | aparecer | tapa | sobre=cajero, fila=ranura","plástico | resaltar | tapa","billetes | aparecer | billetes | debajo_de=tapa","salieron | sumar | billetes | cantidad=5","chocaron | sacudir | billetes","tapa | accionar | tapa"]}
+  ]
+}
+En "prediccion", "tipo" debe ser "formula" (formula = repite lo que funciona; cambio = prueba una sola cosa nueva; exploratorio = tema nuevo).
+Los actores y los dos beats de arriba son un ejemplo de otro video: no los copies.
+
+Antes de responder, revisa: solo puntos en el texto; cada palabra de una acción se dice en su beat; todo actor aparece antes de usarse; ninguna parte del texto queda sin acciones; el JSON es válido.

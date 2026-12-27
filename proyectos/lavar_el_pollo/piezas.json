@@ -1,0 +1,26 @@
+{
+  "referencia": null,
+  "piezas": [
+    {"id": "muslos", "acepta": ["muslos de pollo crudos", "muslos", "pollo crudo", "piernas de pollo"], "beat": "beat_04", "seg": 7.6},
+    {"id": "pollo_por_dentro", "acepta": ["pollo partido a la mitad", "pollo cortado", "pollo por dentro", "pollo cocinado"], "beat": "beat_13", "seg": 1.6},
+    {"id": "cientifica", "acepta": ["científica", "doctora", "mujer con bata", "cubrebocas"], "beat": "beat_05", "seg": 0.8},
+    {"id": "retrato_mama", "acepta": ["retrato antiguo", "foto antigua de una señora", "marco con una señora", "retrato"], "beat": "beat_02", "seg": 4.6},
+    {"id": "cara_nuera_09", "acepta": ["sorpresa", "susto", "se le cae la sonrisa", "preocupada", "angustia"], "beat": "beat_09", "seg": 4.3},
+    {"id": "manos_sospechosas", "acepta": ["manos en alto", "palmas", "manos levantadas"], "beat": "beat_11", "seg": 5.0},
+    {"id": "manos_jabon", "acepta": ["manos con jabón", "lavarse las manos", "manos enjabonadas", "espuma"], "beat": "beat_15", "seg": 6.6},
+    {"id": "agua_pollo", "acepta": ["agua", "chorro de agua sobre un pollo", "lavar un pollo"], "beat": "beat_01", "seg": 0.0},
+    {"id": "muro_pantallas", "acepta": ["muro de pantallas", "pantallas", "monitores", "videollamada", "cámaras", "gente cocinando en pantallas"], "beat": "beat_04", "seg": 2.2},
+    {"id": "refri", "acepta": ["refrigerador", "refri", "nevera", "frigorífico", "heladera"], "beat": "beat_14", "seg": 1.3},
+    {"id": "platos", "acepta": ["ensalada", "ensaladas", "platos de ensalada", "plato con lechuga"], "beat": "beat_07", "seg": 5.7},
+    {"id": "diamantina", "acepta": ["diamantina", "purpurina", "brillantina", "glitter", "bote de diamantina", "escarcha"], "beat": "beat_05", "seg": 2.6},
+    {"id": "trapo", "acepta": ["trapo", "trapo de cocina", "mantel", "servilleta", "tela a cuadros"], "beat": "beat_08", "seg": 5.4},
+    {"id": "celular", "acepta": ["celular", "teléfono", "móvil", "smartphone"], "beat": "beat_03", "seg": 0.4},
+    {"id": "limon", "acepta": ["limón", "medio limón", "lima", "limón partido"], "beat": "beat_12", "seg": 2.1},
+    {"id": "vinagre", "acepta": ["vinagre", "botella de vinagre", "vinagre de manzana", "botella"], "beat": "beat_12", "seg": 2.8},
+    {"id": "jabon", "acepta": ["jabón", "barra de jabón", "jabón con espuma"], "beat": "beat_15", "seg": 7.7},
+    {"id": "fibra", "acepta": ["fibra", "esponja", "estropajo", "esponja de lavar trastes"], "beat": "beat_17", "seg": 5.0},
+    {"id": "tenedor", "acepta": ["tenedor"], "beat": "beat_13", "seg": 5.9},
+    {"id": "nube_idea", "acepta": ["nube", "nube de pensamiento", "globo de pensamiento", "bocadillo de pensamiento"], "beat": "beat_03", "seg": 2.0},
+    {"id": "pared_sospechosas", "acepta": ["pared de comisaría", "rayas de estatura", "rueda de reconocimiento", "pared para medir estatura", "ficha policial"], "beat": "beat_11", "seg": 5.1}
+  ]
+}

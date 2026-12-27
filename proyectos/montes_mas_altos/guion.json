@@ -1,0 +1,169 @@
+{
+  "perfil": "stupy_doo",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "La montaña equivocada",
+      "texto": "Este hombre sube sangrando la montaña más alta del mundo. Pero después dirán que se equivocó de montaña.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "Chimborazo 1802",
+      "texto": "Se llama Humboldt y sube el Chimborazo en el año mil ochocientos dos. En ese tiempo se creía que ninguna montaña era más alta.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "Sin guantes",
+      "texto": "Sus botas están rotas y empapadas y ni siquiera lleva guantes. El aire es tan delgado que le sangra la nariz.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "La grieta",
+      "texto": "Ya tiene la cumbre cerca pero una grieta enorme le corta el paso. Entonces da la vuelta sin haber pisado la cima.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "La corona cambia",
+      "texto": "Su montaña se queda con la corona pero no para siempre. Medio siglo después los cálculos se la dan al Everest.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "Desde el mar",
+      "texto": "Para comparar dos montañas hay que empezar a medir desde el mismo lugar. Por eso se usa el mar como si fuera el piso.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "Everest",
+      "texto": "Desde el nivel del mar el Everest sube casi ocho mil ochocientos cincuenta metros. El Chimborazo se queda más de dos mil quinientos metros abajo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "Bajo el agua",
+      "texto": "La discusión parecía terminada pero el mar también esconde montañas. En Hawái hay una con los pies en el fondo del océano.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "Mauna Kea",
+      "texto": "Se llama Mauna Kea y sobre el agua parece una montaña mediana. Pero quítale el mar y aparecen otros seis mil metros hacia abajo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "De pies a cabeza",
+      "texto": "Medida desde su base hasta la punta pasa de los diez mil metros. De pies a cabeza le gana al Everest por más de un kilómetro.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.28,
+      "sfx": []
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "Agua o pies",
+      "texto": "Es como comparar a dos hermanos con uno metido en la alberca. Tu familia puede pasar la cena discutiendo si cuenta el agua o los pies.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.28,
+      "sfx": []
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "La tercera medida",
+      "texto": "Con esas dos medidas el Chimborazo pierde y Humboldt sigue equivocado. Pero falta una tercera que empieza en el centro de la Tierra.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "La cintura del planeta",
+      "texto": "El planeta gira sin parar y por eso se ensancha por la cintura. Parece una pelota apenas aplastada por arriba y por abajo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "Encima de la cintura",
+      "texto": "El Chimborazo está parado casi encima de esa cintura. Por eso arranca mucho más lejos del centro que el Everest.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "Se voltea el orden",
+      "texto": "Mídelas desde el centro de la Tierra y el orden se voltea. La punta del Chimborazo queda unos dos kilómetros más lejos que la del Everest.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.28,
+      "sfx": []
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "Cerca de las estrellas",
+      "texto": "En ningún otro lugar del suelo estarías más cerca de las estrellas. Entonces aquel hombre no se equivocó de montaña.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_17",
+      "titularSugerido": "Desde dónde mides",
+      "texto": "Mándaselo a quien siempre quiere tener la razón en tu casa. A veces los dos la tienen y solo miden desde distinto lugar.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    }
+  ]
+}

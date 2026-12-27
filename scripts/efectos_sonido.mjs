@@ -6,6 +6,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { cargarCatalogoSfx, normalizarNombreSfx } from './limites_duros.mjs';
 import { RAIZ_REPO, leerJsonOpcional } from './nucleo_proyectos.mjs';
+import { esFirma } from './firma_sonora.mjs';
 
 export const DIR_SFX = path.join(RAIZ_REPO, 'libreria', 'audio', 'sfx');
 
@@ -108,13 +109,16 @@ export function reunirEfectos({ guion, tiempos, dirProyecto }) {
     for (const s of porId.get(t.id)?.sfx || []) anotar(s, t.id, t.inicioSeg, t.duracionSeg);
   }
   const amb = reunirAmbientes({ tiempos, dirProyecto });
-  return { efectos, ambientes: amb.ambientes, faltantes: [...faltantes, ...amb.faltantes] };
+  // Solo con la firma sonora: así las mezclas de los demás videos conservan su huella.
+  const musica = esFirma(guion?.musica?.pista) ? [guion.musica.pista, (dirProyecto && leerJsonOpcional(path.join(dirProyecto, 'sonidos.json'))?.musica) || null] : null;
+  return { efectos, ambientes: amb.ambientes, musica, faltantes: [...faltantes, ...amb.faltantes] };
 }
 
 /** Cambia si se añade, quita, mueve o cambia de volumen un efecto: detecta mezclas anticuadas. */
-export function huellaEfectos({ efectos, ambientes = [] }) {
+export function huellaEfectos({ efectos, ambientes = [], musica = null }) {
   const datos = efectos.map((e) => [e.nombre, e.tAbs.toFixed(3), e.volumenDb, e.gananciaDb ?? 0, e.pan ?? null, e.tonoSt ?? null, e.clase ?? null]);
   for (const a of ambientes) datos.push([a.nombre, a.iniSeg, a.finSeg, a.volumenDb]);
+  if (musica) datos.push(musica);
   return crypto.createHash('sha256').update(JSON.stringify(datos)).digest('hex').slice(0, 16);
 }
 

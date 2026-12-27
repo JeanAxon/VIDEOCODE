@@ -1,0 +1,42 @@
+{
+  "version": "escenas/2", "motor": "laboratorio2d", "fondo": "noche", "subtitulos": "completos",
+  "actores": {
+    "hoja": { "tipo": "objeto", "objeto": "contrato" },
+    "tu": { "tipo": "objeto", "objeto": "persona" },
+    "hombre": { "tipo": "objeto", "objeto": "persona" },
+    "abuela": { "tipo": "objeto", "objeto": "persona" },
+    "celular": { "tipo": "objeto", "objeto": "celular" },
+    "tarjeta": { "tipo": "objeto", "objeto": "tarjeta" }
+  },
+  "beats": [
+    { "id": "beat_01", "enfasis": ["investigar", "devolver", "error"], "acciones": [
+      { "en": "inicio", "hacer": "aparecer", "actor": "hoja" },
+      { "en": "devolver", "hacer": "aparecer", "actor": "tu", "en_lugar_de": "hoja" },
+      { "en": "cayó", "hacer": "aparecer", "actor": "celular", "en_lugar_de": "tu" }] },
+    { "id": "beat_02", "enfasis": ["novecientos", "llama", "ruega"], "acciones": [
+      { "en": "novecientos", "hacer": "resaltar", "actor": "celular" },
+      { "en": "llama", "hacer": "resaltar", "actor": "celular" },
+      { "en": "Dice", "hacer": "aparecer", "actor": "hombre", "en_lugar_de": "celular" },
+      { "en": "ruega", "hacer": "resaltar", "actor": "hombre" }] },
+    { "id": "beat_03", "enfasis": ["otra", "bloqueada"], "acciones": [
+      { "en": "inicio", "hacer": "aparecer", "actor": "tu", "en_lugar_de": "hombre" },
+      { "en": "pide", "hacer": "aparecer", "actor": "celular", "en_lugar_de": "tu" },
+      { "en": "suya", "hacer": "aparecer", "actor": "tarjeta", "en_lugar_de": "celular" },
+      { "en": "bloqueada", "hacer": "resaltar", "actor": "tarjeta" }] },
+    { "id": "beat_04", "enfasis": ["trampa", "estafó", "tuyo"], "acciones": [
+      { "en": "inicio", "hacer": "aparecer", "actor": "hombre", "en_lugar_de": "tarjeta" },
+      { "en": "trampa", "hacer": "resaltar", "actor": "hombre" },
+      { "en": "dinero", "hacer": "aparecer", "actor": "abuela", "en_lugar_de": "hombre" },
+      { "en": "nombre", "hacer": "aparecer", "actor": "hoja", "en_lugar_de": "abuela" },
+      { "en": "tuyo", "hacer": "resaltar", "actor": "hoja" }] },
+    { "id": "beat_05", "enfasis": ["muevas", "reclame", "llama"], "acciones": [
+      { "en": "inicio", "hacer": "aparecer", "actor": "celular", "en_lugar_de": "hoja" },
+      { "en": "muevas", "hacer": "resaltar", "actor": "celular" },
+      { "en": "Dile", "hacer": "aparecer", "actor": "tu", "en_lugar_de": "celular" },
+      { "en": "llama", "hacer": "aparecer", "actor": "celular", "en_lugar_de": "tu" }] },
+    { "id": "beat_06", "enfasis": ["video", "familia", "dicho"], "acciones": [
+      { "en": "video", "hacer": "resaltar", "actor": "celular" },
+      { "en": "familia", "hacer": "aparecer", "actor": "abuela", "en_lugar_de": "celular" },
+      { "en": "dicho", "hacer": "resaltar", "actor": "abuela" }] }
+  ]
+}

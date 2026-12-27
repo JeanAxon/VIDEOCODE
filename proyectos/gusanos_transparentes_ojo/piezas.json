@@ -2,69 +2,40 @@
   "referencia": null,
   "piezas": [
     {
-      "id": "ojo_rostro_macro",
-      "acepta": [
-        "ojo",
-        "rostro",
-        "parpado",
-        "iris",
-        "cara"
-      ],
+      "id": "globo_ocular_translucido",
+      "acepta": ["ojo", "globo ocular", "ojo humano", "ojo translucido", "corte de ojo"],
       "beat": "beat_01",
-      "seg": 1.0
+      "seg": 2.75
     },
     {
-      "id": "gotero_y_mano_cercana",
-      "acepta": [
-        "gotero",
-        "colirio",
-        "gotas",
-        "frasco",
-        "mano"
-      ],
-      "beat": "beat_02",
-      "seg": 1.0
-    },
-    {
-      "id": "camara_vitrea_y_grumos",
-      "acepta": [
-        "ojo",
-        "globo ocular",
-        "corte",
-        "vitreo",
-        "retina",
-        "cristalino"
-      ],
+      "id": "gel_vitreo_y_gusanos",
+      "acepta": ["gel", "gelatina", "ojo", "globo ocular", "hilos", "gusanos", "filamentos", "grumos"],
       "beat": "beat_03",
-      "seg": 1.0
+      "seg": 3.6
     },
     {
-      "id": "retina_y_desgarro_laser",
-      "acepta": [
-        "retina",
-        "desgarro",
-        "laser",
-        "ojo",
-        "fondo de ojo",
-        "grieta"
-      ],
-      "beat": "beat_06",
-      "seg": 1.0
+      "id": "personaje_mateo",
+      "acepta": ["hombre", "persona", "joven", "chico", "personaje", "rostro"],
+      "beat": "beat_02",
+      "seg": 1.35
     },
     {
-      "id": "lampara_hendidura_consultorio",
-      "acepta": [
-        "lampara de hendidura",
-        "biomicroscopio",
-        "microscopio",
-        "oftalmolog",
-        "optometr",
-        "mentonera",
-        "aparato de ojos",
-        "examen de vista"
-      ],
-      "beat": "beat_10",
-      "seg": 1.0
+      "id": "gotero_oftalmico",
+      "acepta": ["gotero", "frasco", "gotas", "colirio", "ojo", "botella"],
+      "beat": "beat_02",
+      "seg": 2.95
+    },
+    {
+      "id": "capilares_globulos_blancos",
+      "acepta": ["capilares", "globulos", "retina", "ojo", "globo ocular", "puntos blancos"],
+      "beat": "beat_05",
+      "seg": 6.0
+    },
+    {
+      "id": "grieta_herradura_y_liquido",
+      "acepta": ["grieta", "desgarro", "herradura", "liquido", "retina", "ojo", "globo ocular"],
+      "beat": "beat_08",
+      "seg": 6.8
     }
   ]
 }

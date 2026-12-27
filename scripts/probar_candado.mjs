@@ -64,7 +64,7 @@ test('sin un «Permitir» no se ejecuta: no, sin respuesta, sin pantalla o sin m
   const correr = (ventana, motivo = MOTIVO) => ejecutarConPermiso({ motivo, orden: ['touch', path.join(m.raiz, 'hecho')] }, { raiz: m.raiz, ventana });
   await assert.rejects(correr(pulsa(1)), /no dio permiso/);
   await assert.rejects(correr(pulsa(5)), /no dio permiso/);
-  await assert.rejects(correr(() => ({ falta: true })), /Sin ventana no hay permiso/);
+  await assert.rejects(correr(() => ({ falta: true })), /ventanas emergentes están desactivadas/);
   let abierta = false;
   await assert.rejects(correr(() => { abierta = true; return { codigo: 0 }; }, 'porque sí'), /motivo/);
   assert.equal(abierta, false);

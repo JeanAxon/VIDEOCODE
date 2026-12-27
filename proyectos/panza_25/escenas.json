@@ -1,0 +1,164 @@
+{
+  "version": "escenas/2",
+  "motor": "laboratorio2d",
+  "fondo": "noche",
+  "subtitulos": "completos",
+  "portada": true,
+  "tamanoEstable": true,
+  "actores": {
+    "prota": { "tipo": "objeto", "objeto": "persona", "texto": "PROTA", "acento": "verde" },
+    "espejo_cuerpo": { "tipo": "objeto", "objeto": "foto", "texto": "ESPEJO", "acento": "azul" },
+    "cinta_metrica": { "tipo": "barra", "valor": 12, "maximo": 100, "etiqueta": "CINTURA", "acento": "ambar" },
+    "silla_oficina": { "tipo": "objeto", "objeto": "bandeja", "texto": "SILLA", "acento": "azul" },
+    "bateria_metabolica": { "tipo": "barra", "valor": 80, "maximo": 100, "etiqueta": "GASTO", "acento": "verde" },
+    "escalera_elevador": { "tipo": "objeto", "objeto": "bandeja", "texto": "ESCALERAS", "acento": "verde" },
+    "vaso_cafe_dulce": { "tipo": "objeto", "objeto": "bandeja", "texto": "CAFÉ DULCE", "acento": "naranja" },
+    "bolsa_botana": { "tipo": "objeto", "objeto": "bandeja", "texto": "BOTANA", "acento": "ambar" },
+    "vaso_agua_hielo": { "tipo": "objeto", "objeto": "bandeja", "texto": "AGUA", "acento": "azul" },
+    "taza_cafe_negro": { "tipo": "objeto", "objeto": "bandeja", "texto": "CAFÉ SOLO", "acento": "verde" },
+    "plato_vacio": { "tipo": "objeto", "objeto": "bandeja", "texto": "PLATO VACÍO", "acento": "naranja" },
+    "colchoneta_ejercicio": { "tipo": "objeto", "objeto": "bandeja", "texto": "COLCHONETA", "acento": "verde" },
+    "barra_musculo": { "tipo": "barra", "valor": 75, "maximo": 100, "etiqueta": "MÚSCULO", "acento": "naranja" },
+    "ticket_caro": { "tipo": "objeto", "objeto": "contrato", "texto": "$$$$", "acento": "naranja" },
+    "barra_cocina": { "tipo": "objeto", "objeto": "bandeja", "texto": "COCINA", "acento": "verde" },
+    "plato_huevos": { "tipo": "objeto", "objeto": "bandeja", "texto": "HUEVOS", "acento": "ambar" },
+    "lata_atun": { "tipo": "objeto", "objeto": "bandeja", "texto": "ATÚN", "acento": "azul" },
+    "plato_pollo_legumbres": { "tipo": "objeto", "objeto": "bandeja", "texto": "POLLO", "acento": "verde" },
+    "tarjeta_gym": { "tipo": "objeto", "objeto": "tarjeta", "texto": "GYM VIP", "acento": "naranja" },
+    "papelera_interior": { "tipo": "objeto", "objeto": "bandeja", "texto": "PAPELERA", "acento": "azul" },
+    "mancuerna": { "tipo": "objeto", "objeto": "bandeja", "texto": "MANCUERNA", "acento": "verde" },
+    "cama_lateral": { "tipo": "objeto", "objeto": "bandeja", "texto": "CAMA", "acento": "azul" },
+    "celular_noche": { "tipo": "objeto", "objeto": "celular", "texto": "3:15 AM", "acento": "azul" },
+    "senales_grasa": { "tipo": "etiqueta", "texto": "SEÑAL GRASA", "acento": "ambar" },
+    "mesita_noche": { "tipo": "objeto", "objeto": "bandeja", "texto": "MESITA", "acento": "verde" },
+    "lista_habitos": { "tipo": "etiqueta", "texto": "3 HÁBITOS", "acento": "verde" },
+    "ropa_favorita": { "tipo": "etiqueta", "texto": "ROPA HOLGADA", "acento": "lima" },
+    "amigo": { "tipo": "objeto", "objeto": "persona", "texto": "AMIGO", "acento": "naranja" }
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "enfasis": ["veinticinco", "panza", "hábitos", "ahora"],
+      "acciones": [
+        { "en": "inicio", "hacer": "aparecer", "actor": "prota" },
+        { "en": "veinticinco", "hacer": "aparecer", "actor": "espejo_cuerpo", "junto_a": "prota" },
+        { "en": "cambia", "hacer": "aparecer", "actor": "cinta_metrica", "sobre": "prota" },
+        { "en": "panza", "hacer": "contar", "actor": "cinta_metrica", "valor": 72 },
+        { "en": "Pero", "hacer": "resaltar", "actor": "espejo_cuerpo" },
+        { "en": "eliminarla", "hacer": "resaltar", "actor": "prota" },
+        { "en": "ahora", "hacer": "resaltar", "actor": "prota" }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "enfasis": ["sentar", "noche", "calorías", "Camina", "escaleras"],
+      "acciones": [
+        { "en": "sentar", "hacer": "aparecer", "actor": "silla_oficina", "debajo_de": "prota" },
+        { "en": "noche", "hacer": "sacudir", "actor": "silla_oficina" },
+        { "en": "quemas", "hacer": "aparecer", "actor": "bateria_metabolica", "junto_a": "prota" },
+        { "en": "energético", "hacer": "contar", "actor": "bateria_metabolica", "valor": 15 },
+        { "en": "Camina", "hacer": "resaltar", "actor": "prota" },
+        { "en": "escaleras", "hacer": "aparecer", "actor": "escalera_elevador", "junto_a": "prota" }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "enfasis": ["refresco", "café", "botana", "grasa", "agua"],
+      "acciones": [
+        { "en": "escritorio", "hacer": "aparecer", "actor": "vaso_cafe_dulce", "junto_a": "prota" },
+        { "en": "escritorio", "hacer": "resaltar", "actor": "silla_oficina" },
+        { "en": "refresco", "hacer": "aparecer", "actor": "bolsa_botana", "junto_a": "vaso_cafe_dulce" },
+        { "en": "suma", "hacer": "resaltar", "actor": "vaso_cafe_dulce" },
+        { "en": "convierte", "hacer": "sacudir", "actor": "prota" },
+        { "en": "Cámbialo", "hacer": "transformar", "actor": "vaso_cafe_dulce", "a": "vaso_agua_hielo" },
+        { "en": "café#2", "hacer": "aparecer", "actor": "taza_cafe_negro", "junto_a": "vaso_agua_hielo" },
+        { "en": "mañana", "hacer": "resaltar", "actor": "taza_cafe_negro" }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "enfasis": ["hambre", "abdominales", "revés", "músculo", "dos"],
+      "acciones": [
+        { "en": "hambre", "hacer": "aparecer", "actor": "plato_vacio", "junto_a": "prota" },
+        { "en": "hacer", "hacer": "aparecer", "actor": "colchoneta_ejercicio", "debajo_de": "prota" },
+        { "en": "abdominales", "hacer": "resaltar", "actor": "prota" },
+        { "en": "atacas", "hacer": "sacudir", "actor": "colchoneta_ejercicio" },
+        { "en": "pierdes", "hacer": "aparecer", "actor": "barra_musculo", "junto_a": "prota" },
+        { "en": "grasa", "hacer": "contar", "actor": "barra_musculo", "valor": 20 },
+        { "en": "Falta", "hacer": "resaltar", "actor": "prota" },
+        { "en": "siempre", "hacer": "resaltar", "actor": "prota" }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "enfasis": ["proteína", "caro", "energía", "Huevos", "atún", "pollo", "lentejas"],
+      "acciones": [
+        { "en": "inicio", "hacer": "aparecer", "actor": "barra_cocina", "debajo_de": "prota" },
+        { "en": "comer", "hacer": "resaltar", "actor": "prota" },
+        { "en": "excusa", "hacer": "aparecer", "actor": "ticket_caro", "encima_de": "barra_cocina" },
+        { "en": "proteína", "hacer": "tachar", "actor": "ticket_caro" },
+        { "en": "Esa", "hacer": "resaltar", "actor": "bateria_metabolica" },
+        { "en": "masa", "hacer": "resaltar", "actor": "silla_oficina" },
+        { "en": "día", "hacer": "contar", "actor": "bateria_metabolica", "valor": 92 },
+        { "en": "Huevos", "hacer": "aparecer", "actor": "plato_huevos", "sobre": "barra_cocina" },
+        { "en": "atún", "hacer": "aparecer", "actor": "lata_atun", "junto_a": "plato_huevos" },
+        { "en": "pollo", "hacer": "aparecer", "actor": "plato_pollo_legumbres", "junto_a": "plato_huevos" },
+        { "en": "frijoles", "hacer": "resaltar", "actor": "plato_pollo_legumbres" }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "enfasis": ["gimnasio", "enero", "fuerza", "sala", "sentadillas"],
+      "acciones": [
+        { "en": "gimnasio", "hacer": "aparecer", "actor": "tarjeta_gym", "junto_a": "prota" },
+        { "en": "solo", "hacer": "aparecer", "actor": "papelera_interior", "debajo_de": "tarjeta_gym" },
+        { "en": "enero", "hacer": "tachar", "actor": "tarjeta_gym" },
+        { "en": "Protege", "hacer": "resaltar", "actor": "colchoneta_ejercicio" },
+        { "en": "fuerza", "hacer": "resaltar", "actor": "prota" },
+        { "en": "Veinte", "hacer": "sacudir", "actor": "prota" },
+        { "en": "mancuernas", "hacer": "aparecer", "actor": "mancuerna", "junto_a": "prota" }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "enfasis": ["trampa", "Dormir", "estresado", "panza"],
+      "acciones": [
+        { "en": "inicio", "hacer": "aparecer", "actor": "cama_lateral", "debajo_de": "prota" },
+        { "en": "trampa", "hacer": "aparecer", "actor": "celular_noche", "junto_a": "prota" },
+        { "en": "Dormir", "hacer": "accionar", "actor": "celular_noche" },
+        { "en": "estresado", "hacer": "sacudir", "actor": "prota" },
+        { "en": "guardar", "hacer": "aparecer", "actor": "senales_grasa", "sobre": "prota" },
+        { "en": "panza", "hacer": "resaltar", "actor": "senales_grasa" }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "enfasis": ["celular", "cama", "ocho", "estrés", "frena"],
+      "acciones": [
+        { "en": "inicio", "hacer": "aparecer", "actor": "mesita_noche", "a_la_izquierda_de": "cama_lateral" },
+        { "en": "celular", "hacer": "mover", "actor": "celular_noche", "sobre": "mesita_noche" },
+        { "en": "cama", "hacer": "resaltar", "actor": "cama_lateral" },
+        { "en": "Dormir", "hacer": "resaltar", "actor": "prota" },
+        { "en": "estrés", "hacer": "resaltar", "actor": "cama_lateral" },
+        { "en": "Entonces", "hacer": "resaltar", "actor": "senales_grasa" },
+        { "en": "grasa", "hacer": "salir", "actor": "senales_grasa" }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "enfasis": ["hábitos", "Dinos", "favorita", "amigo", "café", "dulce"],
+      "acciones": [
+        { "en": "inicio", "hacer": "contar", "actor": "cinta_metrica", "valor": 12 },
+        { "en": "inicio", "hacer": "resaltar", "actor": "espejo_cuerpo" },
+        { "en": "hábitos", "hacer": "aparecer", "actor": "lista_habitos", "junto_a": "prota" },
+        { "en": "panza", "hacer": "resaltar", "actor": "prota" },
+        { "en": "Dinos", "hacer": "resaltar", "actor": "prota" },
+        { "en": "recuperas", "hacer": "aparecer", "actor": "ropa_favorita", "sobre": "prota" },
+        { "en": "mándaselo", "hacer": "aparecer", "actor": "amigo", "en_lugar_de": "prota" },
+        { "en": "culpa", "hacer": "resaltar", "actor": "silla_oficina" },
+        { "en": "café", "hacer": "aparecer", "actor": "vaso_cafe_dulce", "junto_a": "amigo" },
+        { "en": "dulce", "hacer": "resaltar", "actor": "bolsa_botana" }
+      ]
+    }
+  ]
+}

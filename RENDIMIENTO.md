@@ -11,13 +11,14 @@
 
 ## Lote
 
-Lote 2: 3/5 videos, 0 medidos a Día 7. Base: 19.4 %.
+Lote 3: 4/5 videos, 0 medidos a Día 7. Base: 19.4 %.
 
 | Video | Tipo | Cambio probado | Predicho | Real | Decisión |
 |---|---|---|---:|---:|---|
-| `gusanos_transparentes_ojo` | cambio | Sorpresa visual antes de 3 s sobre gusanos en el ojo y giro entre s 4 y 11 en linea policoria_dos_pupilas | 32 % | — | — |
-| `pollo_naranja` | formula | Receta en pasos como tres_cocos, con gancho de contraste: crujido visible antes de 1 s y pista nueva entre los segundos 5 y 11 (los diez minutos de descanso que le faltan al tuyo) | 30 % | — | — |
-| `tres_cocos` | exploratorio | Meta del dueño: 40 %. Primera receta del canal y versión corta de unos 54 s en vez de 98: los tres productos terminados se ven antes de los 3 s y cada paso acaba en un cambio visible | 32 % | — | — |
+| `empleado_del_mes` | formula | Repite la estructura de cuenta_congelada: la consecuencia en la primera escena y el error que parecia correcto (beber menos agua) en el centro; el tono pasa a satira en segunda persona | 27 % | — | — |
+| `lavar_el_pollo` | exploratorio | Gancho de dos bandos (suegra y tu) con experimento real y giro en el que pierden los dos | 30 % | — | — |
+| `panza_25` | cambio | Gancho de contraste fisico antes de 3 s (panza a los 25) y promesa de habitos concretos entre s 4 y 11 en Laboratorio 2D con personajes | 27 % | — | — |
+| `prueba_modo_auto` | formula | Repite la estructura de cuenta_congelada: la pérdida en la primera frase y el error que parecía correcto en el centro. | 25 % | — | — |
 
 ## Videos (del más nuevo al más antiguo)
 
@@ -70,4 +71,4 @@ Lectura: primera desde el Día 7; «*» = todavía no es estable. Causa con «?�
 | `papeleta_cpccs_2026` | 2026-11-29 | 25 | 14031 | 25.8 | 44.1 | 31.9 | 7 | 2.49 | 1.78 | 1.78 | ninguna |
 | `elecciones_catamayo_2026` | 2026-11-28 | 27 | 9197 | 14.9 | 46.9 | 12.5 | 5 | 0.65 | 3.15 | 0.43 | gancho |
 
-_Actualizado: 2026-12-25_
+_Actualizado: 2026-12-26_

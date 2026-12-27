@@ -1,0 +1,22 @@
+{
+  "id": "pasta_dientes_como_se_hace",
+  "perfil": "stupy_doo",
+  "capturaSegura": true,
+  "ideaCentral": "La pasta de dientes nació de miles de años de remedios que arreglaban un problema y dejaban otro.",
+  "operacionMental": [
+    "Seguir una cadena: cada remedio falla y obliga a probar otro"
+  ],
+  "lecturaEnFrio": "Eres un cavernícola y te duele un diente al morder. Cada remedio que pruebas trae un problema nuevo, época tras época, hasta llegar a la pasta en tubo que usas hoy.",
+  "rubricaEngagement": {
+    "nivel": 2,
+    "disparadorComentarios": "Beat 11: toda la familia mete el cepillo en el mismo frasco.",
+    "razonCompartir": "Contárselo a quien en casa se acuesta sin lavarse los dientes.",
+    "revisor": "agente de guion (falta la revisión del dueño)",
+    "fecha": "2026-12-25"
+  },
+  "descripcionPublicacion": {
+    "promesa": "De la brea de un cavernícola al tubo de tu baño: cada remedio que probaste te dejó un problema nuevo.",
+    "avisoLegal": "Recorrido histórico con fines educativos. Los remedios antiguos podían dañar los dientes: no los pruebes. Si te duele un diente, consulta a un dentista."
+  },
+  "arquetipo": "error_comun"
+}

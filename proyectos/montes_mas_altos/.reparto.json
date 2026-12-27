@@ -1,0 +1,65 @@
+{
+  "version": "reparto/1",
+  "agentes": {
+    "a4cd37b85eacb9ac6": {
+      "estaciones": [
+        "guion"
+      ]
+    }
+  },
+  "archivos": {
+    "investigacion.md": {
+      "autor": "a4cd37b85eacb9ac6",
+      "limpio": true,
+      "fecha": "2026-12-26T00:33:39.785Z",
+      "huella": "b55f3a62fa22a7ea33568ab0"
+    },
+    "borrador_guion.md": {
+      "autor": "a4cd37b85eacb9ac6",
+      "limpio": true,
+      "fecha": "2026-12-26T00:33:50.191Z",
+      "huella": "40b7168d56489474f9a9adcd"
+    },
+    "guion.json": {
+      "autor": "a4cd37b85eacb9ac6",
+      "limpio": true,
+      "fecha": "2026-12-26T00:33:50.192Z",
+      "huella": "03881f2f5f4e7c2b08913383"
+    }
+  },
+  "acciones": {},
+  "permisos": [],
+  "pasos": {
+    "guion": {
+      "quien": "auto",
+      "via": "pregunta",
+      "fecha": "2026-12-26T00:30:45.188Z"
+    },
+    "imagenes": {
+      "quien": "auto",
+      "via": "pregunta",
+      "fecha": "2026-12-26T00:30:45.201Z"
+    }
+  },
+  "revisiones": {
+    "guion": {
+      "quien": "manual",
+      "via": "pregunta",
+      "fecha": "2026-12-26T00:30:45.197Z"
+    },
+    "imagenes": {
+      "quien": "manual",
+      "via": "pregunta",
+      "fecha": "2026-12-26T00:30:45.204Z"
+    }
+  },
+  "modo": {
+    "modo": "pesado",
+    "via": "pregunta",
+    "fecha": "2026-12-26T00:31:12.851Z"
+  },
+  "porAprobar": {
+    "que": "guion",
+    "huella": "6a2ec99fde242406e5e78c87"
+  }
+}

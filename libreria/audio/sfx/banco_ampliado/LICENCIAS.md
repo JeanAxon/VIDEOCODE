@@ -137,3 +137,12 @@ Generado por `scripts/buscar_efectos.mjs`. Los `CC BY` exigen nombrar al autor e
 | puerta_entrada_abrir.wav | door - open 01.wav | Anthousai | CC0 1.0 | https://freesound.org/people/Anthousai/sounds/398750 |
 | pasos_entrar.wav | footsteps - wood stairs 03.wav | Anthousai | CC0 1.0 | https://freesound.org/people/Anthousai/sounds/398783 |
 | timbre_telefono_fijo.wav | Telephone Ringing (Digital) | ZoshP | CC0 1.0 | https://freesound.org/people/ZoshP/sounds/541796 |
+| ambiente_cocina.wav | Room tone steady AC soft fridge medium sound room kitchen ambience edlarez vsnr.wav | visionear | CC0 1.0 | https://freesound.org/people/visionear/sounds/565534 |
+| aceite_freir.wav | Deep Frying French Fries.wav | jbez1 | CC0 1.0 | https://freesound.org/people/jbez1/sounds/510835 |
+| cuchillo_picar.wav | Chopping | editor_adp | CC0 1.0 | https://freesound.org/people/editor_adp/sounds/269484 |
+| mordida_crujiente.wav | Long Wet Pepper Crunch with Rip.wav | minituffy | CC0 1.0 | https://freesound.org/people/minituffy/sounds/385965 |
+| batir_cuenco.wav | whisk handle - plastic teaspoon.aif | bcimmet | CC0 1.0 | https://freesound.org/people/bcimmet/sounds/215552 |
+| rallar_naranja.wav | cheese_grater_02.wav | Noisehag | CC0 1.0 | https://freesound.org/people/Noisehag/sounds/110546 |
+| pulso_laser_01.wav | Sci-Fi Electronic Beep Laser Beep Number tick click.wav | ryusa | CC BY | https://freesound.org/people/ryusa/sounds/531163 |
+| pulso_laser_02.wav | Charging laser | lavik89 | CC0 1.0 | https://freesound.org/people/lavik89/sounds/168986 |
+| elastico_estirar.wav | squeak rubber stretch | MattRuthSound | CC BY | https://freesound.org/people/MattRuthSound/sounds/384704 |

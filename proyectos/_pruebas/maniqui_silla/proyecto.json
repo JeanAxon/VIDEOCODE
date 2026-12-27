@@ -1,0 +1,7 @@
+{
+  "id": "_pruebas/maniqui_silla",
+  "titulo": "Muestra: extensión de pierna en silla",
+  "fps": 30,
+  "resolucion": { "ancho": 720, "alto": 1280 },
+  "beats": [{ "id": "beat_01", "titulo": "Extensión de pierna", "duracion": 8, "archivo": "proyecto.js" }]
+}

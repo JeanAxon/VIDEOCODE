@@ -46,3 +46,61 @@ export const chispa = (x, y, s = 1, r = 0) => g(x, y, s, `<path d="M 0 -30 L 7 -
 export const sello = (texto, color = K.lima, fs = 66) => { const w = String(texto).length * fs * 0.62 + 56; return rect(-w / 2, -fs * 0.77, w, fs * 1.54, color, `rx="22" ${lin}`) + txt(texto, 0, fs * 0.35, fs, K.tinta, centro); };
 /** Bolígrafo para el agarre `pluma`: la punta está en (0,0) y el cuerpo va hacia −X. */
 export const boligrafo = `<path d="M -103 -5.5 H -16 L -2 -1.4 Q 0 0 -2 1.4 L -16 5.5 H -103 Q -107 0 -103 -5.5 Z" fill="${K.azul}" stroke="${K.tinta}" stroke-width="3" stroke-linejoin="round"/><path d="M -16 -5.5 L -2 -1.4 Q 0 0 -2 1.4 L -16 5.5 Z" fill="#E9ECFF"/><path d="M -98 -2 H -24" stroke="#7C8BFF" stroke-width="2" stroke-linecap="round"/><path d="M -92 -6 H -62" stroke="${K.lima}" stroke-width="3" stroke-linecap="round"/>`;
+/** Mancuerna hexagonal compacta para agarre `puno` (origen en el centro del mango). */
+export const mancuernaMano = (s = 1, r = 0) => g(0, 0, s,
+  rect(-34, -5.5, 68, 11, '#CBD5E1', `rx="4" stroke="${K.tinta}" stroke-width="3.5"`)
+  + [-1, 1].map((l) => `<path d="M ${l * 24} -21 L ${l * 43} -19 L ${l * 48} 0 L ${l * 43} 19 L ${l * 24} 21 L ${l * 21} 0 Z" fill="#3B4659" stroke="${K.tinta}" stroke-width="4" stroke-linejoin="round"/><path d="M ${l * 26} -17 L ${l * 41} -15 L ${l * 44} -2 L ${l * 25} -2 Z" fill="#52617A"/>`).join(''),
+  r);
+/**
+ * Cinta métrica amarilla flexible curva alrededor de la panza (0..1).
+ * `alerta` pinta el tramo final en rojo de exceso; `holgada: true` la separa dejando hueco visible en la cintura.
+ */
+export function cintaMetrica(panza = 0.5, { holgada = false, x = 0, y = 0, ancho = 110, alerta = panza > 0.55 } = {}) {
+  const p = Math.max(0, Math.min(1, panza));
+  const w = holgada ? ancho + 26 : ancho;
+  const hw = w / 2, alto = Math.max(15, Math.round(w * 0.16)), sag = holgada ? 22 : 10 + 18 * p;
+  const enAlerta = Boolean(alerta) && !holgada;
+  const yBorde = (t) => sag * 4 * t * (1 - t);
+  const banda = (t0, t1, fill, conBorde = true) => {
+    const pasos = 12, sup = [], inf = [];
+    for (let i = 0; i <= pasos; i += 1) {
+      const t = t0 + (t1 - t0) * (i / pasos), px = -hw + w * t, py = yBorde(t);
+      sup.push(`${px.toFixed(1)} ${(py - alto / 2).toFixed(1)}`);
+      inf.push(`${px.toFixed(1)} ${(py + alto / 2).toFixed(1)}`);
+    }
+    return `<path d="M ${sup.join(' L ')} L ${inf.reverse().join(' L ')} Z" fill="${fill}" ${conBorde ? `stroke="${K.tinta}" stroke-width="3.6" stroke-linejoin="round"` : ''}/>`;
+  };
+  const corteAlerta = enAlerta ? Math.max(0.58, 0.78 - p * 0.18) : 1;
+  let marcas = '';
+  const nMarcas = 18;
+  for (let i = 1; i < nMarcas; i += 1) {
+    const t = i / nMarcas, px = -hw + w * t, py = yBorde(t), hM = i % 5 === 0 ? alto * 0.58 : alto * 0.34;
+    const colM = enAlerta && t >= corteAlerta ? '#FFF5F5' : K.tinta;
+    marcas += `<path d="M ${px.toFixed(1)} ${(py - alto / 2 + 1).toFixed(1)} V ${(py - alto / 2 + 1 + hM).toFixed(1)}" stroke="${colM}" stroke-width="${i % 5 === 0 ? 2.6 : 1.7}" stroke-linecap="round"/>`;
+  }
+  const sombraHueco = holgada
+    ? `<path d="M ${(-hw + 12).toFixed(1)} -12 Q 0 ${(sag - 28).toFixed(1)} ${(hw - 12).toFixed(1)} -12" fill="none" stroke="${K.tinta}" stroke-width="2.5" stroke-dasharray="6 5" opacity=".35"/>`
+      + `<path d="M ${(-hw + 2).toFixed(1)} ${(-alto / 2 + 2).toFixed(1)} L ${(-hw - 8).toFixed(1)} ${(alto + 18).toFixed(1)}" stroke="#E0B424" stroke-width="9" stroke-linecap="round"/>`
+      + `<path d="M ${(hw - 2).toFixed(1)} ${(-alto / 2 + 2).toFixed(1)} L ${(hw + 8).toFixed(1)} ${(alto + 16).toFixed(1)}" stroke="#E0B424" stroke-width="9" stroke-linecap="round"/>`
+    : '';
+  const tension = enAlerta && p > 0.62
+    ? [-1, 1].map((l) => `<path d="M ${(l * (hw + 5)).toFixed(1)} -8 L ${(l * (hw + 13)).toFixed(1)} -13 M ${(l * (hw + 6)).toFixed(1)} 4 L ${(l * (hw + 14)).toFixed(1)} 8" stroke="#E05252" stroke-width="3" stroke-linecap="round"/>`).join('')
+    : '';
+  const puntera = rect(hw - 7, -alto / 2 - 1, 8, alto + 2, '#CBD5E1', `rx="2" stroke="${K.tinta}" stroke-width="2.5"`);
+  return g(x, y, 1, sombraHueco + banda(0, 1, '#F6D043', false) + (enAlerta ? banda(corteAlerta, 1, '#E05252', false) : '') + `<path d="M ${(-hw).toFixed(1)} ${(alto / 2 - 3).toFixed(1)} Q 0 ${(sag + alto / 2 + 3).toFixed(1)} ${hw.toFixed(1)} ${(alto / 2 - 3).toFixed(1)}" fill="none" stroke="#C99912" stroke-width="3.2" opacity=".45"/>` + banda(0, 1, 'none', true) + marcas + puntera + tension);
+}
+/** Botón de camisa sometido a tensión horizontal según `panza` (0..1); detalle opcional para macros sin tocar `persona.js`. */
+export function botonCamisaTenso(panza = 0.7, { x = 0, y = 0, escala = 1, colorBoton = '#E8EEF5', colorPiel = '#E7AC82' } = {}) {
+  const p = Math.max(0, Math.min(1, panza)), abre = Math.max(0, (p - 0.35) / 0.65);
+  const hGap = 4 + 14 * abre, ySpan = 26 + 18 * abre;
+  const abertura = abre > 0.04
+    ? `<path d="M 0 ${(-ySpan).toFixed(1)} Q ${hGap.toFixed(1)} 0 0 ${ySpan.toFixed(1)} Q ${(-hGap).toFixed(1)} 0 0 ${(-ySpan).toFixed(1)} Z" fill="${colorPiel}" stroke="${K.tinta}" stroke-width="3.4" stroke-linejoin="round"/>`
+    : '';
+  const pliegues = abre > 0.08
+    ? [-1, 1].map((l) => `<path d="M ${(l * (hGap + 4)).toFixed(1)} -10 Q ${(l * (hGap + 24)).toFixed(1)} -18 ${(l * (hGap + 40 * abre + 16)).toFixed(1)} -22 M ${(l * (hGap + 6)).toFixed(1)} 2 Q ${(l * (hGap + 26)).toFixed(1)} 2 ${(l * (hGap + 44 * abre + 18)).toFixed(1)} 4 M ${(l * (hGap + 4)).toFixed(1)} 13 Q ${(l * (hGap + 22)).toFixed(1)} 21 ${(l * (hGap + 38 * abre + 14)).toFixed(1)} 24" fill="none" stroke="${K.tinta}" stroke-width="2.6" stroke-linecap="round" opacity="${(0.25 + 0.45 * abre).toFixed(2)}"/>`).join('')
+    : '';
+  const bx = 2 + 6 * abre;
+  const hilo = abre > 0.05 ? `<path d="M ${(-hGap * 0.6).toFixed(1)} 0 L ${(bx - 6).toFixed(1)} 0" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round"/>` : '';
+  const boton = `<circle cx="${bx.toFixed(1)}" cy="0" r="10.5" fill="${colorBoton}" stroke="${K.tinta}" stroke-width="3.4"/><path d="M ${(bx - 3.5).toFixed(1)} -3.5 L ${(bx + 3.5).toFixed(1)} 3.5 M ${(bx + 3.5).toFixed(1)} -3.5 L ${(bx - 3.5).toFixed(1)} 3.5" stroke="${K.tinta}" stroke-width="2.3" stroke-linecap="round"/>`;
+  return g(x, y, escala, abertura + pliegues + hilo + boton);
+}

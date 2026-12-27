@@ -1,0 +1,114 @@
+{
+  "id": "casa_por_dentro",
+  "titulo": "La casa por dentro: quién dejó entrar el agua",
+  "descripcion": "Una grieta en la sala lleva la cámara hasta la varilla oxidada. La casa se desarma y se reconstruye para mostrar los tres errores que la debilitaron.",
+  "modo": "hibrido",
+  "fps": 30,
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titulo": "SE ABRIÓ TU PARED",
+      "duracion": 7.0,
+      "archivo": "beats/beat_01.js"
+    },
+    {
+      "id": "beat_02",
+      "titulo": "ADENTRO HAY ÓXIDO",
+      "duracion": 7.1,
+      "archivo": "beats/beat_02.js"
+    },
+    {
+      "id": "beat_03",
+      "titulo": "ALGUIEN DEJÓ ENTRAR AGUA",
+      "duracion": 6.7,
+      "archivo": "beats/beat_03.js"
+    },
+    {
+      "id": "beat_04",
+      "titulo": "LA CASA SE DESARMA",
+      "duracion": 8.1,
+      "archivo": "beats/beat_04.js"
+    },
+    {
+      "id": "beat_05",
+      "titulo": "OTRA CUBETA DE AGUA",
+      "duracion": 8.4,
+      "archivo": "beats/beat_05.js"
+    },
+    {
+      "id": "beat_06",
+      "titulo": "COMO UNA ESPONJA",
+      "duracion": 7.8,
+      "archivo": "beats/beat_06.js"
+    },
+    {
+      "id": "beat_07",
+      "titulo": "GANÓ EL SOL",
+      "duracion": 6.7,
+      "archivo": "beats/beat_07.js"
+    },
+    {
+      "id": "beat_08",
+      "titulo": "NO ENDURECE POR SECARSE",
+      "duracion": 8.5,
+      "archivo": "beats/beat_08.js"
+    },
+    {
+      "id": "beat_09",
+      "titulo": "UN TUBO EN EL CENTRO",
+      "duracion": 7.1,
+      "archivo": "beats/beat_09.js"
+    },
+    {
+      "id": "beat_10",
+      "titulo": "YA ESTABA DÉBIL",
+      "duracion": 7.4,
+      "archivo": "beats/beat_10.js"
+    },
+    {
+      "id": "beat_11",
+      "titulo": "EL TUBO VA APARTE",
+      "duracion": 7.8,
+      "archivo": "beats/beat_11.js"
+    },
+    {
+      "id": "beat_12",
+      "titulo": "AGUA MEDIDA",
+      "duracion": 4.7,
+      "archivo": "beats/beat_12.js"
+    },
+    {
+      "id": "beat_13",
+      "titulo": "SIETE DÍAS HÚMEDA",
+      "duracion": 4.7,
+      "archivo": "beats/beat_13.js"
+    },
+    {
+      "id": "beat_14",
+      "titulo": "ANTES DE TAPARLA",
+      "duracion": 8.8,
+      "archivo": "beats/beat_14.js"
+    }
+  ],
+  "ideaCentral": "La fuerza de una columna depende de lo que queda tapado: agua medida, siete días húmeda y ningún tubo adentro.",
+  "operacionMental": [
+    "Seguir la grieta hacia atrás en el tiempo hasta los tres errores que debilitaron la columna."
+  ],
+  "lecturaEnFrio": "Tiembla y se abre la pared de una sala recién pintada. Adentro hay acero oxidado por agua de más, secado al sol y un tubo metido en la columna.",
+  "rubricaEngagement": {
+    "nivel": 2,
+    "disparadorComentarios": "Beat 07: dos bandos en la obra, mojar el concreto o dejarlo al sol.",
+    "razonCompartir": "Avisar a quien va a construir antes de que tapen la columna.",
+    "revisor": "agente de guion (falta la revisión del dueño)",
+    "fecha": "2026-12-25"
+  },
+  "arquetipo": "riesgo_evitable",
+  "descripcionPublicacion": {
+    "promesa": "Qué puede esconder una columna recién pintada y qué mirar antes de que la tapen.",
+    "avisoLegal": "Contenido educativo. Las normas cambian según el país. Una grieta en una columna debe revisarla un ingeniero estructural."
+  }
+}

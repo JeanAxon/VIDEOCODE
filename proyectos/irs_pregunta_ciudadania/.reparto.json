@@ -1,0 +1,59 @@
+{
+  "version": "reparto/1",
+  "agentes": {},
+  "archivos": {},
+  "acciones": {},
+  "permisos": [],
+  "modo": {
+    "modo": "rapido",
+    "via": "ventana",
+    "fecha": "2026-12-25T22:49:21.487Z"
+  },
+  "estilo": {
+    "propuesta": "laboratorio_con_personajes",
+    "nombre": "Personajes 2D",
+    "estilo": "laboratorio_2d",
+    "combinacion": "laboratorio_con_personajes",
+    "via": "ventana",
+    "fecha": "2026-12-25T22:49:44.174Z"
+  },
+  "pasos": {
+    "guion": {
+      "quien": "auto",
+      "via": "ventana",
+      "fecha": "2026-12-25T22:50:07.578Z"
+    },
+    "imagenes": {
+      "quien": "auto",
+      "via": "ventana",
+      "fecha": "2026-12-25T22:50:18.146Z"
+    },
+    "voz": {
+      "quien": "auto",
+      "via": "ventana",
+      "fecha": "2026-12-25T22:50:30.884Z"
+    },
+    "publicacion": {
+      "quien": "manual",
+      "via": "ventana",
+      "fecha": "2026-12-25T22:50:43.383Z"
+    }
+  },
+  "revisiones": {
+    "guion": {
+      "quien": "manual",
+      "via": "ventana",
+      "fecha": "2026-12-25T22:50:10.948Z"
+    },
+    "imagenes": {
+      "quien": "manual",
+      "via": "ventana",
+      "fecha": "2026-12-25T22:50:22.683Z"
+    },
+    "voz": {
+      "quien": "manual",
+      "via": "ventana",
+      "fecha": "2026-12-25T22:50:33.684Z"
+    }
+  }
+}

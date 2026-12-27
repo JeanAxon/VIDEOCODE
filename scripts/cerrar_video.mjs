@@ -25,6 +25,7 @@ import { fileURLToPath } from 'node:url';
 import { RAIZ_REPO as RAIZ, leerJsonOpcional, listarProyectos, resolverRutasProyecto, rutaRelativaRepo as rel } from './nucleo_proyectos.mjs';
 import { cargarEnvLocal } from './proveedores_voz/registro.mjs';
 import { enColab, pcProtegida } from './equipo_local.mjs';
+import { tienePermiso } from './permiso_dueno.mjs';
 import { procesosDeRender, revisionesALaVez } from './paginas_paralelas.mjs';
 import { aplicaRitmo, motivosRitmo } from './auditoria_ritmo.mjs';
 import { aplicaAuditoriaVisual, motivosVisual } from './auditoria_visual.mjs';
@@ -217,7 +218,7 @@ function faltasDeRegistro(id) {
 /** Desde la PC: envía el cierre completo a Colab (o lo hace aquí si la instalación es local) y después hace los registros. */
 async function cerrarDesdeLaPc(args, r) {
   const id = r.id;
-  const remoto = pcProtegida();
+  const remoto = pcProtegida() && !tienePermiso();
   const dirLog = path.join(r.carpetaSalida, 'cierre');
   fs.mkdirSync(dirLog, { recursive: true });
   fs.writeFileSync(path.join(dirLog, 'registros.json'), `${JSON.stringify(faltasDeRegistro(id), null, 2)}\n`);

@@ -1,0 +1,88 @@
+{
+  "id": "prueba_modo_auto",
+  "titulo": "La prueba gratis que te cobra cada mes",
+  "descripcion": "Cómo una prueba gratis se convierte en un cobro mensual, por qué borrar la aplicación no lo detiene y qué hacer para pararlo. Los pasos y plazos cambian según la tienda, la tarjeta y el país.",
+  "perfil": "stupy_doo",
+  "modoCine": true,
+  "capturaSegura": true,
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "estado": "en_guion",
+  "arquetipo": "error_comun",
+  "ideaCentral": "Borrar la aplicación no cancela el cobro: hay que cancelar la suscripción.",
+  "operacionMental": [
+    "La aplicación y la suscripción son dos cosas distintas."
+  ],
+  "lecturaEnFrio": "Alguien acepta una prueba gratis, da su tarjeta y se olvida. Borra la aplicación creyendo que terminó, pero el cobro sigue cada mes y pierde ciento ochenta dólares en un año.",
+  "descripcionPublicacion": {
+    "promesa": "Borraste la aplicación y te siguen cobrando.\nAsí se encuentra ese cobro y así se detiene.",
+    "avisoLegal": "Información general. Los montos son un ejemplo. Las condiciones dependen de cada tienda, empresa, banco y país."
+  },
+  "comentarioFijado": "Revisa tu último estado de cuenta: ¿encontraste un cobro que ya no recordabas? ¿De qué era?",
+  "beats": [
+    {
+      "id": "beat_01",
+      "titulo": "GRATIS QUE COBRA"
+    },
+    {
+      "id": "beat_02",
+      "titulo": "TE PIDIÓ LA TARJETA"
+    },
+    {
+      "id": "beat_03",
+      "titulo": "EL DÍA OCHO"
+    },
+    {
+      "id": "beat_04",
+      "titulo": "DOCE MESES"
+    },
+    {
+      "id": "beat_05",
+      "titulo": "BORRAR NO CANCELA"
+    },
+    {
+      "id": "beat_06",
+      "titulo": "SIGUE VIVA"
+    },
+    {
+      "id": "beat_07",
+      "titulo": "HAZ LA PRUEBA"
+    },
+    {
+      "id": "beat_08",
+      "titulo": "CHIQUITO PERO SUMA"
+    },
+    {
+      "id": "beat_09",
+      "titulo": "ASÍ SE PARA"
+    },
+    {
+      "id": "beat_10",
+      "titulo": "SI NO TE DEJAN"
+    },
+    {
+      "id": "beat_11",
+      "titulo": "LA PRÓXIMA VEZ"
+    },
+    {
+      "id": "beat_12",
+      "titulo": "MÁNDASELO"
+    }
+  ],
+  "lecturaEnFrioRevision": {
+    "revisor": "modo automático",
+    "metodo": "delegado",
+    "aprobado": true,
+    "fecha": "2026-12-26"
+  },
+  "rubricaEngagement": {
+    "nivel": 2,
+    "disparadorComentarios": "Beat 7: haz la prueba con tu estado de cuenta. Mucha gente encuentra un cobro que no recordaba y quiere contarlo.",
+    "razonCompartir": "A los padres o a la pareja que usan muchas aplicaciones y no revisan su tarjeta.",
+    "revisor": "modo automático",
+    "fecha": "2026-12-26"
+  }
+}

@@ -121,6 +121,12 @@ function construirMarkdown({
   const razonCompartir = String(proyecto?.rubricaEngagement?.razonCompartir || '').trim()
     || 'Envíaselo a alguien de tu familia o pareja antes de que le pase.';
 
+  // `disparadorComentarios` y `razonCompartir` son notas internas («Beat 7: ...»). Si el video trae su comentario ya
+  // escrito, se publica ese, y para invitar a compartir se usa la frase final de la voz.
+  const comentario = String(proyecto?.comentarioFijado || '').trim() || disparadorComentarios;
+  const invitacion = proyecto?.comentarioFijado && cierreUltimoBeat ? cierreUltimoBeat : razonCompartir;
+  const escucha = proyecto?.lecturaEnFrioRevision?.metodo === 'delegado' ? 'nadie la ha escuchado ni ha leído el guion todavía' : 'escucha humana aprobada';
+
   const beatsClave = resumirBeatsClave(beats);
   const tituloShorts = truncar(titularBase, 70);
   const estadoQa1 = qaGuionAudio?.resumen?.estado_general || 'sin ejecutar';
@@ -163,7 +169,7 @@ ${alertaCalendario}
 | Compuerta de publicación (\`qaPublicacion\`) | ${compuertaQa.ok ? '`superada`' : `\`forzada\`: ${truncar(compuertaQa.motivos.join(' · '), 160)}`} |
 
 - [${mp4Existe ? 'x' : ' '}] Video final generado (\`salida/${idProyecto}/${idProyecto}.mp4\`)
-- [${mezclaProExiste ? 'x' : ' '}] Mezcla masterizada (\`salida/${idProyecto}/mezcla_pro.wav\`) y escucha humana aprobada
+- [${mezclaProExiste ? 'x' : ' '}] Mezcla masterizada (\`salida/${idProyecto}/mezcla_pro.wav\`) · ${escucha}
 - [${frame0Existe ? 'x' : ' '}] Portada verificada (\`salida/${idProyecto}/frame_0.png\` sin iris negro ni texto cortado)
 - [${calendario.fechaPlanificada ? 'x' : ' '}] Fecha reservada en calendario editorial (1 publicación/día)
 - [ ] Comentario fijado copiado y listo para publicar en el **minuto 1**
@@ -178,14 +184,14 @@ ${alertaCalendario}
 ### Descripción
 ${promesa}
 
-${razonCompartir}
+${invitacion}
 
 ${avisoLegal}
 
 #finanzaspersonales #datoutil #vidacotidiana
 
 ### Comentario fijado (publicar en el minuto 1)
-> ${disparadorComentarios}
+> ${comentario}
 
 ---
 
@@ -197,7 +203,7 @@ ${truncar(promesa, 150)}
 #datoutil #finanzas #aprendeentiktok #sabiasque
 
 ### Comentario fijado
-> ${disparadorComentarios}
+> ${comentario}
 
 ---
 
@@ -217,7 +223,7 @@ ${avisoLegal}
 #shorts #datoutil
 
 ### Comentario fijado
-> ${disparadorComentarios}
+> ${comentario}
 
 ---
 
@@ -229,7 +235,7 @@ ${promesa}
 Lo que conviene recordar:
 ${bulletsClave}
 
-${razonCompartir}
+${invitacion}
 
 ${avisoLegal}
 
@@ -246,11 +252,11 @@ ${ideaCentral}
 
 ${cierreUltimoBeat || razonCompartir}
 
-${disparadorComentarios}
+${comentario}
 
 ### Esqueleto de carrusel
 ${laminasCarrusel}
-${beatsClave.length + 1}. **Lámina final (Cierre compartible):** ${razonCompartir}
+${beatsClave.length + 1}. **Lámina final (Cierre compartible):** ${invitacion}
 `;
 }
 

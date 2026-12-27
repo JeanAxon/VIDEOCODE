@@ -1,0 +1,4 @@
+{
+  "necesidades": [],
+  "ambientes": [{ "nombre": "ambiente_lluvia", "desde": "beat_03", "hasta": "beat_03", "volumenDb": -6 }]
+}

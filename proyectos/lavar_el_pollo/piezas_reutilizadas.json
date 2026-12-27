@@ -1,0 +1,14 @@
+{
+  "version": "piezas_reutilizadas/1",
+  "archivos": {
+    "utileria/_reuso/estatura_hijos_pareja/utileria/persona.js": "proyectos/estatura_hijos_pareja/utileria/persona.js",
+    "utileria/_reuso/estatura_hijos_pareja/utileria/malla.js": "proyectos/estatura_hijos_pareja/utileria/malla.js",
+    "utileria/_reuso/estatura_hijos_pareja/utileria/ropa.js": "proyectos/estatura_hijos_pareja/utileria/ropa.js",
+    "utileria/_reuso/estatura_hijos_pareja/utileria/mano.js": "proyectos/estatura_hijos_pareja/utileria/mano.js",
+    "utileria/_reuso/estatura_hijos_pareja/utileria/ojo.js": "proyectos/estatura_hijos_pareja/utileria/ojo.js",
+    "utileria/_reuso/estatura_hijos_pareja/utileria/agarres.js": "proyectos/estatura_hijos_pareja/utileria/agarres.js",
+    "utileria/_reuso/pollo_naranja/utileria/cocina.js": "proyectos/pollo_naranja/utileria/cocina.js",
+    "utileria/_reuso/pollo_naranja/utileria/estudio.js": "proyectos/pollo_naranja/utileria/estudio.js",
+    "utileria/_reuso/pollo_naranja/utileria/ruido3d.js": "proyectos/pollo_naranja/utileria/ruido3d.js"
+  }
+}

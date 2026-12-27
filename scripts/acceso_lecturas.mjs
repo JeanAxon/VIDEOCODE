@@ -125,7 +125,8 @@ export function motivoAcceso(x, perfil, raiz, { creados = new Set() } = {}) {
     if (!propio) {
       if (/\/GUIA\.md$/.test(rel) || (video === '_pruebas' && IMAGEN.test(rel)) || mandadoPorSkills(susSkills, raiz).includes(rel)) return null;
       if (estaciones.includes('direccion') && /\/(?:storyboard|postmortem)\.md$/.test(rel)) return null; // vc-direccion compara con los últimos videos
-      if (estaciones.some((e) => ['estilo', 'direccion'].includes(e)) && /\/(?:muestras\/comparacion|hoja_contacto)\.png$/.test(rel)) return null; // para no repetir el aspecto
+      if (estaciones.includes('direccion') && /\/(?:muestras\/comparacion|hoja_contacto)\.png$/.test(rel)) return null; // para no repetir el aspecto
+      if (IMAGEN.test(rel)) return `es una imagen de otro video (${video || 'todos'}); no copies estilos propios mirando fotos: usa @libreria/piezas3d/index.js (libreria/piezas3d/GUIA.md) o npm run piezas:reutilizar`;
       return `es de otro video (${video || 'todos'})`;
     }
     if (zona === 'salida') return /^(?:\.snapshots|piezas_previas)\//.test(resto.join('/')) ? 'es un respaldo de una versión anterior' : null;

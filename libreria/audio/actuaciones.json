@@ -23,5 +23,10 @@
     "velocidadRelativa": 1.12,
     "tonoSemitonos": 0.2,
     "filtroFfmpeg": ""
+  },
+  "pausada": {
+    "velocidadRelativa": 0.82,
+    "tonoSemitonos": 0,
+    "filtroFfmpeg": ""
   }
 }

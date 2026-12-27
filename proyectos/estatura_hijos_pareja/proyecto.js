@@ -6,13 +6,10 @@ import { prepararBase } from './utileria/montaje.js';
 import { cargarLetra } from './utileria/rotulos.js';
 import { crearBanco } from './banco_piezas.js';
 import manifiesto from './proyecto.json';
-import { beat01 } from './beats/beat_01.js';
-import { beat02 } from './beats/beat_02.js';
-import { beat03 } from './beats/beat_03.js';
-import { beat04 } from './beats/beat_04.js';
-import { beat05 } from './beats/beat_05.js';
 
-const REALES = { beat_01: beat01, beat_02: beat02, beat_03: beat03, beat_04: beat04, beat_05: beat05 };
+// Cada archivo beats/beat_XX.js exporta `beatXX` y entra solo.
+const REALES = Object.fromEntries(Object.entries(import.meta.glob('./beats/beat_*.js', { eager: true }))
+  .map(([ruta, modulo]) => { const n = ruta.match(/beat_(\d+)\.js$/)[1]; return [`beat_${n}`, modulo[`beat${n}`]]; }));
 
 await cargarLetra();
 const contenedor = document.getElementById('app');

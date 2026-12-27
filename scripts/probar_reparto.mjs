@@ -27,7 +27,7 @@ function taller() {
 
 test('el coordinador no hace estaciones; sí anota decisiones y toca videos anteriores', () => {
   const { escribir, accion } = taller();
-  assert.match(escribir('nuevo', 'guion.json'), /AskUserQuestion/);
+  assert.match(escribir('nuevo', 'guion.json'), /reparto:permitir/);
   assert.match(accion('Bash', { command: 'npm run audio -- --proyecto=nuevo' }), /audio/);
   assert.equal(escribir('nuevo', 'AVANCE.md'), null);
   assert.equal(escribir('viejo', 'guion.json'), null);

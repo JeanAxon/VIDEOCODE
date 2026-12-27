@@ -1,0 +1,11 @@
+{
+  "referencia": null,
+  "piezas": [
+    { "id": "columna_abierta", "acepta": ["columna de concreto", "concreto con varilla", "columna cortada", "pared de concreto", "varilla de acero"], "beat": "beat_03", "seg": 2.7 },
+    { "id": "varilla_oxidada", "acepta": ["varilla oxidada", "fierro oxidado", "óxido", "tubo oxidado"], "beat": "beat_02", "seg": 5.0 },
+    { "id": "abrazo", "acepta": ["abrazo", "papá abrazando a su hijo", "hombre abrazando a un niño"], "beat": "beat_01", "seg": 3.0 },
+    { "id": "casa_calle", "acepta": ["casa", "casa desarmándose", "calle con una casa"], "beat": "beat_04", "seg": 0.95 },
+    { "id": "sombra_cubeta", "acepta": ["sombra de una persona con una cubeta", "sombra con balde"], "beat": "beat_03", "seg": 4.4 },
+    { "id": "columna_sola", "acepta": ["columna agrietada", "columna de concreto", "pilar"], "beat": "beat_04", "seg": 3.2 }
+  ]
+}

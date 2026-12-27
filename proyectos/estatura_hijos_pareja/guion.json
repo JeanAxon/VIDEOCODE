@@ -38,12 +38,12 @@
       "sfx": [
         {
           "nombre": "banco_cc0/whoosh_rapido_01",
-          "enSeg": 0.0,
+          "enSeg": 0,
           "volumenDb": -4
         },
         {
-          "nombre": "banco_ampliado/zoom_aire_01",
-          "enSeg": 2.0,
+          "nombre": "banco_cc0/whoosh_corto_01",
+          "enSeg": 2,
           "volumenDb": -6
         },
         {
@@ -66,7 +66,7 @@
           "volumenDb": -4
         },
         {
-          "nombre": "banco_ampliado/cubiertos_02",
+          "nombre": "vidrio_toque",
           "enSeg": 2.7,
           "volumenDb": -2
         },
@@ -114,7 +114,7 @@
       "pausaPostSeg": 0.22,
       "sfx": [
         {
-          "nombre": "banco_ampliado/lapiz_escribir_01",
+          "nombre": "pluma_firma",
           "enSeg": 0.16,
           "volumenDb": -8
         },
@@ -170,7 +170,23 @@
       "texto": "El novio mide uno sesenta y tres y ella mide uno sesenta. El hijo les salió de uno sesenta y ocho en la servilleta.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "pluma_firma",
+          "enSeg": 0.16,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "banco_cc0/papel_01",
+          "enSeg": 4.98,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "banco_cc0/pop_gota_01",
+          "enSeg": 5.92,
+          "volumenDb": -9
+        }
+      ]
     },
     {
       "id": "beat_07",
@@ -178,7 +194,23 @@
       "texto": "La suegra contestó que con un novio de uno ochenta saldrían más altos. Es cierto pero diecisiete centímetros más de novio solo suben ocho y medio.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.28,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "barrido_papel",
+          "enSeg": 0.1,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "banco_cc0/whoosh_aire_01",
+          "enSeg": 2.32,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "banco_cc0/tick_01",
+          "enSeg": 5.52,
+          "volumenDb": -8
+        }
+      ]
     },
     {
       "id": "beat_08",
@@ -186,7 +218,23 @@
       "texto": "Y la cuenta trae un margen de unos diez centímetros para cada lado. Ese niño puede medir entre uno cincuenta y ocho y uno setenta y ocho.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.28,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "banco_cc0/brillo_cristal_01",
+          "enSeg": 1.06,
+          "volumenDb": -12
+        },
+        {
+          "nombre": "banco_cc0/papel_01",
+          "enSeg": 5.42,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "pagina_voltea",
+          "enSeg": 7.02,
+          "volumenDb": -9
+        }
+      ]
     },
     {
       "id": "beat_09",
@@ -194,7 +242,23 @@
       "texto": "Dos papás altísimos suelen tener hijos altos pero no tanto como ellos. Con dos papás muy bajitos los hijos suelen subir un poco.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "banco_cc0/impacto_madera_01",
+          "enSeg": 0.2,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "banco_cc0/pop_gota_01",
+          "enSeg": 2.45,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "banco_cc0/impacto_madera_01",
+          "enSeg": 5.86,
+          "volumenDb": -13
+        }
+      ]
     },
     {
       "id": "beat_10",
@@ -202,7 +266,23 @@
       "texto": "Entonces la hija señaló a su hermano que mide uno setenta y nueve. Ahí nadie más pasa de uno setenta y en las fotos parece prestado.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.28,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_corto_01",
+          "enSeg": 0.1,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "banco_cc0/whoosh_aire_02",
+          "enSeg": 2.05,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "banco_ampliado/risa_grupo_01",
+          "enSeg": 7.2,
+          "volumenDb": -11
+        }
+      ]
     },
     {
       "id": "beat_11",
@@ -210,7 +290,23 @@
       "texto": "Cada hijo recibe una mezcla distinta de miles de piezas genéticas. A uno le tocan más de las que suman y a otro menos.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "banco_cc0/impacto_madera_01",
+          "enSeg": 0.2,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "banco_cc0/tick_cuenta_01",
+          "enSeg": 5.55,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "banco_cc0/tick_cuenta_01",
+          "enSeg": 6.25,
+          "volumenDb": -9
+        }
+      ]
     },
     {
       "id": "beat_12",
@@ -218,7 +314,23 @@
       "texto": "Una pubertad muy temprana o una hormona que falta también cambian la estatura. Y hay quien solo da el estirón más tarde que sus compañeros.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "banco_cc0/pop_gota_01",
+          "enSeg": 0.1,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "banco_cc0/whoosh_corto_01",
+          "enSeg": 1.26,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "banco_cc0/impacto_madera_01",
+          "enSeg": 6.55,
+          "volumenDb": -11
+        }
+      ]
     },
     {
       "id": "beat_13",
@@ -226,7 +338,23 @@
       "texto": "Un niño que dejó de crecer necesita que lo revise su pediatra. Llévalo también si va quedando muy lejos de la estatura de su familia.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "pluma_firma",
+          "enSeg": 0.2,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "banco_cc0/pop_gota_01",
+          "enSeg": 3.06,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "pagina_voltea",
+          "enSeg": 4.22,
+          "volumenDb": -10
+        }
+      ]
     },
     {
       "id": "beat_14",
@@ -234,7 +362,23 @@
       "texto": "La hija miró otra vez la servilleta y encontró algo raro. Con esa cuenta sola el promedio no subiría de una generación a otra.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.75,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "banco_cc0/papel_01",
+          "enSeg": 0.05,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "tachon_marcador",
+          "enSeg": 5.22,
+          "volumenDb": -12
+        },
+        {
+          "nombre": "barrido_papel",
+          "enSeg": 6.7,
+          "volumenDb": -11
+        }
+      ]
     },
     {
       "id": "beat_15",
@@ -242,7 +386,23 @@
       "texto": "Pero en cien años los hombres de Latinoamérica ganaron unos once centímetros. Ese estirón no salió de escoger novios más altos.",
       "pausaPreSeg": 0.15,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "whoosh_entrada",
+          "enSeg": 0.45,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "pagina_voltea",
+          "enSeg": 1.5,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "barrido_papel",
+          "enSeg": 6.35,
+          "volumenDb": -10
+        }
+      ]
     },
     {
       "id": "beat_16",
@@ -250,7 +410,23 @@
       "texto": "Los niños comieron mejor y se enfermaron menos mientras crecían. Pero en varios países de la región el estirón ya casi se frenó.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "impacto_suave",
+          "enSeg": 0.1,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "vidrio_toque",
+          "enSeg": 0.98,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "banco_cc0/papel_01",
+          "enSeg": 4.1,
+          "volumenDb": -10
+        }
+      ]
     },
     {
       "id": "beat_17",
@@ -258,7 +434,18 @@
       "texto": "La suegra bajó la mirada porque de niña comió muy poco. En la escuela se burlaban de su estatura y temía eso para un nieto.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "banco_cc0/click_suave_01",
+          "enSeg": 0.55,
+          "volumenDb": -14
+        },
+        {
+          "nombre": "banco_cc0/papel_01",
+          "enSeg": 5.55,
+          "volumenDb": -15
+        }
+      ]
     },
     {
       "id": "beat_18",
@@ -266,7 +453,18 @@
       "texto": "Entre casi mil alumnos estudiados los bajitos tenían tantos amigos como los altos. Lo que sí lastima es la burla y esa empezó en su mesa.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.28,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "banco_cc0/papel_01",
+          "enSeg": 0.05,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "barrido_papel",
+          "enSeg": 1.96,
+          "volumenDb": -13
+        }
+      ]
     },
     {
       "id": "beat_19",
@@ -274,7 +472,18 @@
       "texto": "Tu pareja sí influye en la estatura de tus hijos pero no la decide. A ti te toca que coman bien y que nadie los apode.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.28,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "banco_cc0/papel_01",
+          "enSeg": 0.1,
+          "volumenDb": -13
+        },
+        {
+          "nombre": "impacto_suave",
+          "enSeg": 5.38,
+          "volumenDb": -13
+        }
+      ]
     },
     {
       "id": "beat_20",
@@ -282,7 +491,23 @@
       "texto": "Mándaselo a quien ya le puso estatura mínima a su yerno. Y que primero haga la cuenta con su propia familia.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_corto_01",
+          "enSeg": 0,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "banco_ampliado/risa_grupo_01",
+          "enSeg": 3.9,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 5.62,
+          "volumenDb": -8
+        }
+      ]
     }
   ]
 }

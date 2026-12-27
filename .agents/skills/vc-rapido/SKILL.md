@@ -40,7 +40,7 @@ Orden: Historia → el dueño aprueba guion y storyboard juntos → Voz → Esce
 
 ## 3. Historia: escribir para lo que hay
 
-1. Mira el inventario **antes** de escribir: `npm run piezas:inventario -- --buscar=<palabra>`, y abre la imagen del video que te interese. Las fichas de la librería están en `libreria/personajes2d/GUIA.md`, `libreria/escenarios2d/GUIA.md` y `reglas/API_LIBRERIA.md`.
+1. Mira el inventario **antes** de escribir: `npm run piezas:inventario -- --buscar=<palabra>` (usa su texto y exports; abre la imagen del video solo si el nombre/descripción no basta para decidir, nunca para copiar el estilo a ojo). Las fichas de la librería están en `libreria/piezas3d/GUIA.md`, `libreria/personajes2d/GUIA.md`, `libreria/escenarios2d/GUIA.md` y `reglas/API_LIBRERIA.md`.
 2. Si una frase pide algo que no existe, **cambia la imagen o la frase**, no fabriques la pieza.
 3. `storyboard.md` es una sola tabla, sin `direccion.md` ni alternativas: `| Beat | Frase | Qué se ve | Por qué explica | Piezas |`. En Laboratorio 2D, **Piezas** lleva los nombres de `escenas.json`; en lo demás, `<video>/<archivo>` o la ficha de la librería.
 4. El gancho no se abarata: la pérdida o la sorpresa se ve antes de los 3 s. Los datos se verifican igual.

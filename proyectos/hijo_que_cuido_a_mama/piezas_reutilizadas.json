@@ -1,0 +1,7 @@
+{
+  "version": "piezas_reutilizadas/1",
+  "archivos": {
+    "utileria/_reuso/tres_cocos/utileria/recetas.js": "proyectos/tres_cocos/utileria/recetas.js",
+    "utileria/_reuso/tres_cocos/utileria/piezas.js": "proyectos/tres_cocos/utileria/piezas.js"
+  }
+}

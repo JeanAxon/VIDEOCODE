@@ -1,6 +1,6 @@
 // Render de video en la GPU de Google Colab. Cero uso de la PC. Lo usa también `npm run render`.
 // Uso: npm run render:colab -- --proyecto=<id> [--beat=<beat>] [--modo=max|normal] [--incremental] [--motion-blur]
-//      [--mudo] [--workers=N] [--encoder=auto|nvenc|x264] [--gpu=auto|nvidia|intel] [--formato=jpeg|png] [--apagar-colab]
+//      [--mudo] [--workers=N] [--encoder=auto|nvenc|x264] [--gpu=auto|nvidia] [--formato=jpeg|png] [--apagar-colab]
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';

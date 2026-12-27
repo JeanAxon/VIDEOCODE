@@ -1,0 +1,68 @@
+{
+  "id": "ejercicios_en_silla",
+  "titulo": "4 ejercicios en silla",
+  "ideaCentral": "Puedes mover piernas y hombros sentado en una silla firme, con control y a tu ritmo.",
+  "operacionMental": "Imitar cada movimiento mientras se cuenta.",
+  "lecturaEnFrio": "Un maniquí sentado muestra cuatro ejercicios. Sube las rodillas, estira las piernas, mueve los pies y levanta los brazos. El error es dejar caer la pierna. Se hace una ronda y se repite si te sientes bien.",
+  "lecturaEnFrioRevision": {
+    "revisor": "dueño",
+    "metodo": "humano",
+    "aprobado": false,
+    "fecha": null
+  },
+  "rubricaEngagement": {
+    "nivel": 2,
+    "disparadorComentarios": "Prueba en vivo: bajar la pierna despacio sin dejarla caer.",
+    "razonCompartir": "Repetir la ronda con alguien en casa que pasa mucho tiempo sentado.",
+    "revisor": "agente de guion (propuesta, pendiente del dueño)",
+    "fecha": "2026-12-26"
+  },
+  "descripcionPublicacion": {
+    "promesa": "Cuatro ejercicios suaves para mover piernas y hombros sin levantarte de la silla.",
+    "avisoLegal": "Contenido educativo general, no sustituye la consulta médica. Si tienes una enfermedad, dolor, una cirugía reciente o llevas tiempo sin moverte, consulta antes a un profesional de salud. Detente si sientes dolor, mareo o falta de aire; ante dolor de pecho o síntomas graves que no ceden, busca atención urgente."
+  },
+  "arquetipo": "error_comun",
+  "fps": 30,
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titulo": "4 ejercicios en silla",
+      "duracion": 3.433333,
+      "archivo": "beats/beat_01.js"
+    },
+    {
+      "id": "beat_02",
+      "titulo": "Marcha",
+      "duracion": 7.5,
+      "archivo": "beats/beat_02.js"
+    },
+    {
+      "id": "beat_03",
+      "titulo": "Estira la pierna",
+      "duracion": 7.5,
+      "archivo": "beats/beat_03.js"
+    },
+    {
+      "id": "beat_04",
+      "titulo": "Punta y talón",
+      "duracion": 7.5,
+      "archivo": "beats/beat_04.js"
+    },
+    {
+      "id": "beat_05",
+      "titulo": "Brazos arriba",
+      "duracion": 7.5,
+      "archivo": "beats/beat_05.js"
+    },
+    {
+      "id": "beat_06",
+      "titulo": "Otra ronda",
+      "duracion": 3.2,
+      "archivo": "beats/beat_06.js"
+    }
+  ]
+}

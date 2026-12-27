@@ -32,6 +32,7 @@ import {
 import { validarEscenasJson } from './esquema_escenas.mjs';
 import { resolverPythonTts } from './util_python.mjs';
 import { reglasDelDueno } from './pasos.mjs';
+import { esAuto } from './modo_rapido.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PYTHON_DEFECTO = resolverPythonTts();
@@ -633,7 +634,8 @@ export async function auditarProyecto(opciones = {}) {
   const metodoFrio = String(revisionFrioRaw?.metodo ?? revisionFrioRaw?.tipo ?? '').trim().toLowerCase();
   const fechaRevisionFrio = String(revisionFrioRaw?.fecha ?? '').trim();
   const aprobadoFrio = revisionFrioRaw?.aprobado === true || revisionFrioRaw?.estado === 'aprobado';
-  const metodosFrioValidos = new Set(['humano', 'segundo_modelo']);
+  // «delegado»: al pedir el modo automático, el dueño renunció a leer el guion antes. Queda dicho así, no como si lo hubiera leído.
+  const metodosFrioValidos = new Set(['humano', 'segundo_modelo', ...(esAuto(proyecto) ? ['delegado'] : [])]);
   const okRevisionFrio =
     Boolean(revisorFrio) && metodosFrioValidos.has(metodoFrio) && aprobadoFrio && Boolean(fechaRevisionFrio);
   const puertaRevisionFrio = puertasForzadasPorPerfil.has('lectura_en_frio_revisada') || exigirQaEstricto;

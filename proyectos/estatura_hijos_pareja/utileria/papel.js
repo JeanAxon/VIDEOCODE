@@ -62,6 +62,7 @@ let quiebres = null; const arrugado = () => { if (quiebres) return quiebres; con
  * Muñeco de papel de `cm` centímetros. Queda de pie con los pies en y = 0 y mirando a +Z.
  *   .estatura(cm)        cambia la altura estirando el recorte (muñecos distintos)
  *   .plegar(k)           0 = abierto, 1 = doblado en acordeón (para salir de la servilleta)
+ *   .hundir(k)           sale de la hoja o se mete en ella sin deformarse
  *   .plegarHasta(cm)     el mismo papel pliega lo justo para medir eso: 178 → 158 sin deformarse
  */
 export function crearMuneco(tipo, { cm = 163, raya = 0.40 } = {}) {
@@ -77,10 +78,10 @@ export function crearMuneco(tipo, { cm = 163, raya = 0.40 } = {}) {
     for (let k = 0; k < XS.length - 1; k += 1) { const P = cortarX(cortarX(tira, XS[k], 1), XS[k + 1], -1).filter((p, n, a) => n === 0 || Math.hypot(p[0] - a[n - 1][0], p[1] - a[n - 1][1]) > 1e-6); if (P.length < 3) continue; const c = P.map(([x, y]) => new THREE.Vector2(x, y)); for (const t of THREE.ShapeUtils.triangulateShape(c, [])) for (const d of [0.5, -0.5]) for (const q of (s * d > 0 ? t : [t[0], t[2], t[1]])) V[0].push([s * c[q].x, c[q].y, d, i]); }
     for (let k = 0; k < media.length - 1; k += 1) { let [a, b] = [media[k], media[k + 1]]; const lo = Math.min(a[1], b[1]); const hi = Math.max(a[1], b[1]); if (hi <= y0 || lo >= y1) { if (!(hi === lo && lo >= y0 && lo < y1)) continue; } const en = (y) => { const r = (y - a[1]) / (b[1] - a[1]); return [a[0] + (b[0] - a[0]) * r, y]; }; if (hi > lo) { const A = a[1] < y0 ? en(y0) : a[1] > y1 ? en(y1) : a; const B = b[1] < y0 ? en(y0) : b[1] > y1 ? en(y1) : b; a = A; b = B; } for (const [p, d] of [[a, 0.5], [b, 0.5], [a, -0.5], [a, -0.5], [b, 0.5], [b, -0.5]]) V[1].push([s * p[0], p[1], d, i]); }
   }
-  const grupo = new THREE.Group(); const piezas = V.map((v, q) => { const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(v.length * 3), 3)); geo.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(v.length * 3), 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(v.flatMap(([x, y]) => [x / ANCHO + 0.5, y]), 2)); const m = new THREE.Mesh(geo, q ? canto : cara); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; grupo.add(m); return { geo, v }; });
+  const grupo = new THREE.Group(); const piezas = V.map((v, q) => { const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(v.length * 3), 3)); geo.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(v.length * 3), 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(v.flatMap(([x, y]) => [x / ANCHO + 0.5, y]), 2)); const m = new THREE.Mesh(geo, q ? canto : cara); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; grupo.add(m); return { geo, v, m }; });
   // sombra de contacto: crece con lo que ocupa el papel sobre la mesa
   const sombra = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, map: sombraSuave() })); sombra.rotation.x = -Math.PI / 2; sombra.renderOrder = 1; grupo.add(sombra);
-  const est = { cm, ang: 0 }; const fase = cm * 0.7 + tipo.length;
+  const est = { cm, ang: 0, sale: 1 }; const fase = cm * 0.7 + tipo.length;
   const poner = () => {
     const h = est.cm * CM; const c = Math.cos(est.ang); const sn = Math.sin(est.ang); // la altura total es la misma de siempre; la cabeza solo se recuesta al final, casi cerrado del todo
     const cCab = Math.max(c, Math.min(1, c + (1 - c) * ((c - 0.15) / 0.27))); const cCue = (c - hf * cCab) / (1 - hf); const sCab = Math.sqrt(1 - cCab ** 2); const sCue = Math.sqrt(Math.max(0, 1 - cCue ** 2)); const cuello = 1 - hf; const l = cuello / CUERPO;
@@ -88,12 +89,14 @@ export function crearMuneco(tipo, { cm = 163, raya = 0.40 } = {}) {
     const punto = (x, y, i, o, ex = 1) => { const ax = Math.abs(x); const u = y - i * l; const zig = i === CUERPO ? (y - cuello) * sCab : (i % 2 ? l - u : u) * sCue; const yy = i === CUERPO ? cuello * cCue + (y - cuello) * cCab : y * cCue; const comba = 0.95 * Math.max(0, ax - 0.09) ** 1.6 * (x > 0 ? 1 : -0.45) + 0.016 * Math.sin(y * 5.2 + fase) + 0.007 * Math.sin(x * 15 + y * 9 + fase) - 0.05 * Math.max(0, y - 0.8) ** 1.2; return o.set(x * h * Math.cos(raya), yy * h, (zig + (ax - 0.08) * Math.sin(raya) + comba * ex) * h); };
     const P = V3(); const A = V3(); const B = V3(); const N = V3(); const e = 0.002;
     piezas.forEach(({ geo, v }, q) => { const p = geo.attributes.position; const nn = geo.attributes.normal; v.forEach(([x, y, d, i], k) => { punto(x, y, i, P, 3); const sx = x >= 0 ? 1 : -1; punto(x + sx * e, y, i, A, 3).sub(P).multiplyScalar(sx); punto(x, y + e, i, B, 3).sub(P); N.crossVectors(A, B).normalize(); /* la luz exagera la comba; la forma no */ punto(x, y, i, P); p.setXYZ(k, P.x + N.x * d * GRUESO, P.y + N.y * d * GRUESO * (y > 0.001 && y < 0.999 ? 1 : 0), P.z + N.z * d * GRUESO); if (q) nn.setXYZ(k, N.x * 0.3 + Math.sign(x) * 0.9, 0.3, N.z * 0.3); else { const f = d > 0 ? 1 : -1; nn.setXYZ(k, N.x * f, N.y * f, N.z * f); } }); p.needsUpdate = nn.needsUpdate = true; });
-    const pie = TIPOS[tipo].startsWith('adult') ? 0.40 : 0.46; sombra.scale.set(pie * h, (0.24 + 0.05 * sn) * h, 1); sombra.position.set(0, 0.0015, (0.03 + 0.02 * sn) * h);
+    const pie = TIPOS[tipo].startsWith('adult') ? 0.40 : 0.46; sombra.visible = est.sale > 0.02; sombra.scale.set(pie * h * (0.5 + 0.5 * est.sale), (0.24 + 0.05 * sn) * h, 1); sombra.position.set(0, 0.0015, (0.03 + 0.02 * sn) * h);
     return grupo;
   };
   grupo.estatura = (v) => { est.cm = v; return poner(); };
   grupo.plegar = (k) => { est.ang = Math.min(1, Math.max(0, k)) * 1.42; return poner(); };
   grupo.plegarHasta = (v) => { est.ang = Math.acos(Math.min(1, v / est.cm)); return poner(); };
+  /** 0 = entero sobre la mesa, 1 = todo bajo ella: sale de la hoja como de una ranura y nunca se ve aplastado. */
+  grupo.hundir = (k) => { est.sale = 1 - k; for (const q of piezas) q.m.position.y = -k * est.cm * CM * 1.03; poner(); return grupo; };
   grupo.alto = () => est.cm * CM * Math.cos(est.ang); grupo.coronilla = () => grupo.localToWorld(V3(0, grupo.alto(), 0));
   grupo.colocar = (x, y, z, giro = 0) => { grupo.position.set(x, y, z); grupo.rotation.y = giro; return grupo; };
   poner(); return grupo;

@@ -8,7 +8,7 @@ perfil: stupy_doo
 estilo: papel2d
 voz_perfil: reel_qwen3_natural
 voz_referencia: narrador_principal
-musica_pista: fondo_adictivo_v1
+musica_pista: <salto_intriga: dinero y fraudes | salto_calida: familia e historia | salto_juguetona: curiosidades y recetas>
 musica_volumen_db: -10
 ---
 

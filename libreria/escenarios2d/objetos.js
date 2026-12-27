@@ -1,5 +1,5 @@
 // Objetos cotidianos en centímetros: apoyo en (0,0), hacia arriba es −y. `d` trae los colores ya teñidos por la luz.
-import { TINTA, azar, claro, degradado, mezcla, n, oscuro } from './base.js';
+import { TINTA, azar, claro, def, degradado, lim, mezcla, n, oscuro } from './base.js';
 
 /** Lápiz de un objeto: r rect, c círculo, e elipse, p ruta, l línea; todos con contorno parejo. */
 function lapiz(A, z) {
@@ -60,10 +60,151 @@ export const OBJETOS = {
   colgante: (d, { alto = 215, techo = 310, color = '#F5BE45' }, t, A) => d.r(-1.5, -techo, 3, techo - alto - 26, '#39426A', 0, 1.6) + d.p(`M-9 ${-alto - 28}H9L34 ${-alto}H-34Z`, color) + d.e(0, -alto, 34, 5, A.luces ? '!#FFF0C0' : '#FFF6D8', 2.2),
   cuadro: (d, { alto = 170, color = '#8FD3FF' }) => d.r(-38, -alto - 28, 76, 56, '#8A5230', 2) + d.r(-31, -alto - 21, 62, 42, color, 0, 2) + d.p(`M-31 ${-alto + 21}L-10 ${-alto - 6}L6 ${-alto + 10}L16 ${-alto}L31 ${-alto + 21}Z`, '#3FA867', 0) + d.c(17, -alto - 10, 6, '#FFD772', 0),
   reloj: (d, { alto = 200, hora = 10, minuto = 10 }) => { const m = (a, l) => `M0 ${-alto}L${n(Math.sin(a) * l)} ${n(-alto - Math.cos(a) * l)}`; return d.c(0, -alto, 22, '#F7F5EF', 4) + d.l(m(((hora % 12) + minuto / 60) * Math.PI / 6, 10), TINTA, 3.4) + d.l(m(minuto * Math.PI / 30, 15), TINTA, 2.4); },
+  // ——— P1/P2 hábitos, interior y nutrición (cm, apoyo en 0,0)
+  escalera_elevador(d, { abierto = 0, piso = '2', colorPared = '#F4EFE6', colorEscalon = '#DDD5C7' }) {
+    const ab = lim(abierto, 0, 1), dx = ab * 39, cl = def((id) => `<clipPath id="${id}"><rect x="42" y="-190" width="90" height="190"/></clipPath>`);
+    const pared = d.r(-162, -240, 318, 240, colorPared, 4, 2.4) + d.r(-162, -12, 318, 12, '#C9C1B4', 0, 1.8) + d.l('M22 -240V0', '#B8AE9E', 2.4);
+    const macizo = d.p('M-160 0L20 -132V0Z', oscuro(colorEscalon, 0.14), 2.2);
+    const peldanos = Array.from({ length: 6 }, (_, i) => {
+      const x = -160 + i * 30, y = -(i + 1) * 22;
+      return d.r(x, y, 30, 22, '#B8AE9E', 0, 2) + d.r(x - 2, y - 4, 34, 6, colorEscalon, 1.5, 2) + d.l(`M${x + 1} ${y - 2}H${x + 29}`, claro(colorEscalon, 0.45), 1.6);
+    }).join('');
+    const poste = (i) => { const x = -146 + i * 30, y = -(i + 1) * 22 - 4; return d.l(`M${x} ${y}V${y - 78}`, '#4A5A70', 5.2) + d.l(`M${x - 1} ${y - 2}V${y - 76}`, '#7487A0', 1.4); };
+    const barandal = poste(0) + poste(2) + poste(5) + d.l('M-154 -96L12 -218', TINTA, 10) + d.l('M-154 -96L12 -218', '#4A5A70', 6.4) + d.l('M-153 -98L11 -220', '#8DA0B8', 1.8);
+    const marco = d.r(34, -198, 106, 198, '#64748B', 3, 2.4) + d.r(42, -190, 90, 190, '#283449', 0, 2);
+    const cabina = d.r(42, -190, 90, 190, '#E8E1D4', 0, 0) + d.r(42, -22, 90, 22, '#94A3B8', 0, 0) + d.r(56, -184, 62, 6, '!#FFF4D4', 2, 0) + d.l('M50 -90H124', '#CBD5E1', 4) + d.l('M50 -91H124', '#F8FAFC', 1.4);
+    const hoja = (x) => d.r(x, -190, 45, 190, '#CBD5E1', 0, 2) + d.r(x + 6, -184, 14, 178, '#E2E8F0', 0, 0, 'opacity=".65"') + d.r(x + 34, -184, 9, 178, '#94A3B8', 0, 0, 'opacity=".45"');
+    const puertas = cl.svg + `<g clip-path="${cl.url}">${cabina}${hoja(42 - dx)}${hoja(87 + dx)}${ab < 0.04 ? d.l('M87 -190V0', '#475569', 2.4) : ''}</g>` + d.p('M42 -190H132V0', 'none', 2.4);
+    const panel = d.r(61, -226, 52, 22, '#283449', 4, 2) + d.t(piso, 80, -210, 14, '!#FFE29A') + d.p('M99 -219L105 -211H93Z', '#22C58B', 0);
+    const botonera = d.r(142, -116, 10, 28, '#CBD5E1', 2, 1.8) + d.c(147, -106, 2.4, ab > 0.1 ? '!#22C58B' : '!#FFE29A', 1) + d.c(147, -96, 2.2, '#94A3B8', 1);
+    return pared + macizo + peldanos + barandal + marco + puertas + panel + botonera;
+  },
+  espejo_cuerpo(d, { ancho = 65, alto = 175, color = '#C6925C', capa = 'todo' }) {
+    const sx = ancho / 65, sy = alto / 175, brillo = d.p('M-22 -148L6 -160L-22 -74Z', '#F8FCFF', 0, 'opacity=".58"') + d.p('M2 -156L16 -156L-22 -42V-62Z', '#F8FCFF', 0, 'opacity=".36"') + d.l('M-19 -28L17 -136', '#F8FCFF', 3.2);
+    if (capa === 'frente') return `<g transform="scale(${n(sx)} ${n(sy)})">${brillo}${d.r(-28, -169, 54, 152, 'none', 14, 2.8)}</g>`;
+    const pie = d.p('M18 -134L33 -4H26L14 -128Z', oscuro(color, 0.25), 2.2) + d.l('M15 -34H29', oscuro(color, 0.3), 4) + d.r(-23, -15, 7, 15, oscuro(color, 0.18), 2.5, 2) + d.r(16, -15, 7, 15, oscuro(color, 0.18), 2.5, 2);
+    const canto = d.r(-21, -173, 55, 160, oscuro(color, 0.22), 16, 2.6), marco = d.r(-31, -175, 60, 164, color, 16, 2.6) + d.r(-27, -171, 52, 156, claro(color, 0.15), 13, 0, 'opacity=".35"');
+    const cristal = d.r(-24, -166, 46, 146, '#DDF0F8', 11, 2.2) + d.p('M-24 -152Q-24 -166 -10 -166H12Q22 -166 22 -156V-20H-12Z', '#EAF6FC', 0, 'opacity=".55"');
+    return `<g transform="scale(${n(sx)} ${n(sy)})">${pie}${canto}${marco}${cristal}${capa === 'todo' ? brillo : ''}</g>`;
+  },
+  silla_oficina(d, { reclinada = 0, color = '#475569', lado = 1 }) {
+    const rec = lim(reclinada, 0, 1), ang = -rec * 28, rda = (x) => d.c(x, -3.5, 3.5, '#283449', 1.6) + d.c(x, -3.5, 1.4, '#64748B', 0);
+    const base = [[-28, -4], [-10, -7], [11, -7], [28, -4], [0, -2]].map(([x, y]) => d.l(`M0 -14L${x} ${y}`, '#2B3548', 5.2)).join('') + [-28, -10, 0, 11, 28].map(rda).join('') + d.r(-4.5, -28, 9, 16, '#2B3548', 2, 2) + d.r(-3, -46, 6, 19, '#94A3B8', 1, 1.8) + d.r(-12, -50, 24, 8, '#2B3548', 2.5, 2) + d.l('M6 -44L17 -41', '#2B3548', 3.4);
+    const respaldo = rot(ang, -16, -50, d.p('M-16 -50Q-27 -56 -28 -78L-30 -106Q-29 -113 -21 -113H-14Q-10 -113 -11 -104L-13 -76Q-12 -58 -6 -50Z', '#2B3548', 2.4) + d.p('M-24 -58Q-29 -82 -26 -107H-16Q-13 -82 -16 -58Z', color, 1.8) + [-98, -88, -78, -68].map((y) => d.l(`M-25 ${y}H-15`, '#64748B', 1.4)).join('') + d.r(-29, -116, 18, 9, color, 4, 2));
+    const asiento = d.r(-24, -58, 50, 12, color, 6, 2.4) + d.r(-21, -56, 44, 4, claro(color, 0.22), 2, 0) + d.r(-23, -49, 48, 4, '#2B3548', 2, 0);
+    const brazo = rot(ang * 0.35, -16, -50, d.l('M-2 -54V-70', '#2B3548', 4.6) + d.r(-16, -74, 30, 6.5, '#334155', 3, 2) + d.l('M-13 -72H11', '#64748B', 1.5));
+    return `<g transform="scale(${lado} 1)">${base}${respaldo}${asiento}${brazo}</g>`;
+  },
+  colchoneta_ejercicio(d, { enrollada = 0, color = '#2AA88D', largo = 185 }) {
+    const e = lim(enrollada, 0, 1), canto = '#1B7E68', L = largo * (1 - e), x0 = -largo / 2, rx = x0 + L;
+    const plana = L > 4 ? d.p(`M${n(x0 + 8)} -16H${n(rx + 6)}L${n(rx)} -4H${n(x0)}Z`, color, 2.2) + d.r(x0, -5, L, 5, canto, 2, 2) + d.l(`M${n(x0 + 12)} -10H${n(rx - 4)}`, claro(color, 0.28), 1.6) : '';
+    const rad = 4.2 + e * 6.5, wR = rad * 2.4 + e * 38, cx = e > 0.99 ? -(wR - rad * 1.6) / 2 : rx, roll = e > 0.04 ? d.r(cx - rad * 0.8, -rad * 2, wR, rad * 2, color, rad, 2.2) + d.c(cx - rad * 0.2, -rad, rad, canto, 2.2) + d.c(cx - rad * 0.2, -rad, rad * 0.62, color, 1.5) + d.c(cx - rad * 0.2, -rad, rad * 0.26, '#145E4E', 1.2) + (e > 0.55 ? d.r(cx + e * 14, -rad * 2 - 0.5, 4.5, rad * 2 + 1, '#283449', 1.5, 1.2) : '') : '';
+    return plana + roll;
+  },
+  mancuerna(d, { color = '#3B4659', centrada = false }) {
+    const dy = centrada ? 7 : 0, cab = (x) => d.p(`M${x - 5} -13.5H${x + 5}L${x + 7} -7L${x + 5} -0.5H${x - 5}L${x - 7} -7Z`, color, 1.5) + d.p(`M${x - 4.2} -12.5H${x + 4.2}L${x + 5.6} -8H${x - 5.6}Z`, '#52617A', 0) + d.r(x - 5.5, -2.8, 11, 2, '#283449', 0.8, 0);
+    return `<g transform="translate(0 ${dy})">` + d.r(-9.5, -8.8, 19, 3.6, '#CBD5E1', 1, 1.2) + d.l('M-4.5 -8.5V-5.5M-1.5 -8.5V-5.5M1.5 -8.5V-5.5M4.5 -8.5V-5.5', '#64748B', 0.9) + cab(-10) + cab(10) + '</g>';
+  },
+  cama_lateral(d, { colorManta = '#5E8CB8', colorMadera = '#BA8858', colorSabana = '#F4F1EA', capa = 'todo', bulto = 0.25 }) {
+    const fondo = d.r(-101, -18, 12, 18, oscuro(colorMadera, 0.22), 2, 2.2) + d.r(89, -18, 12, 18, oscuro(colorMadera, 0.22), 2, 2.2) + d.r(-102, -95, 14, 95, colorMadera, 5, 2.6) + d.r(-98, -86, 6, 48, oscuro(colorMadera, 0.16), 2, 1.4) + d.r(90, -58, 13, 58, colorMadera, 4, 2.6) + d.r(-90, -32, 181, 18, oscuro(colorMadera, 0.12), 2, 2.4) + d.r(-89, -52, 180, 23, colorSabana, 7, 2.4) + d.l('M-84 -36H86', oscuro(colorSabana, 0.12), 2) + d.p('M-87 -52Q-88 -70 -68 -70Q-48 -69 -46 -51Z', '#FFFFFF', 2.2) + d.l('M-76 -62Q-66 -58 -56 -61', '#DFDBD2', 2);
+    const h = 14 * lim(bulto, 0, 1.2), manta = d.p(`M-48 -52Q-12 ${n(-60 - h)} 44 ${n(-56 - h * 0.55)}Q78 -54 91 -50V-24H-48Z`, colorManta, 2.4) + d.p(`M-48 -52Q-40 -54 -34 -52V-24H-48Z`, colorSabana, 2.2) + d.l(`M-18 ${n(-51 - h * 0.45)}Q22 ${n(-46 - h * 0.35)} 74 -40`, claro(colorManta, 0.2), 2) + d.l('M-34 -28H90', oscuro(colorManta, 0.24), 2.8);
+    return capa === 'fondo' ? fondo : capa === 'manta' ? manta : fondo + manta;
+  },
+  mesita_noche(d, { luz = 0, color = '#BA8858', colorPantalla = '#F4EFE6', conLampara = true }) {
+    const l = lim(luz, 0, 1), halo = conLampara && l > 0.02 ? degradado([[0, '#FFE09E', 0.65 * l], [0.5, '#FFE09E', 0.2 * l], [1, '#FFE09E', 0]], true) : null;
+    const mueble = d.r(-21, -12, 5, 12, oscuro(color, 0.22), 1.5, 2) + d.r(16, -12, 5, 12, oscuro(color, 0.22), 1.5, 2) + d.r(-24, -52, 48, 40, color, 3, 2.4) + d.r(-20, -47, 40, 14, claro(color, 0.14), 2, 1.8) + d.r(-20, -29, 40, 14, claro(color, 0.14), 2, 1.8) + d.c(0, -40, 2.2, '#E0A83E', 1.2) + d.c(0, -22, 2.2, '#E0A83E', 1.2) + d.r(-26, -58, 52, 6, claro(color, 0.1), 2, 2.2);
+    const lampara = conLampara ? (halo ? halo.svg + `<circle cx="-2" cy="-84" r="34" fill="${halo.url}"/>` : '') + d.r(-10, -62, 16, 4, '#5E8CB8', 2, 1.6) + d.r(-4.5, -72, 5, 10, '#E0A83E', 1.5, 1.5) + d.p('M-11 -96H7L13 -72H-17Z', l > 0.05 ? '!#FFE09E' : colorPantalla, 2) + (l > 0.05 ? d.p('M-15 -72H11L24 -58H-26Z', '#FFE09E', 0, `opacity="${n(0.32 * l)}"`) : '') : '';
+    return mueble + lampara;
+  },
+  barra_cocina(d, { ancho = 260, conEstufa = true, colorTablero = '#C9935B', colorAzulejo = '#E6EFF0' }) {
+    const a = ancho / 2, cols = 10, rows = 4, dx = ancho / cols, dy = 54 / rows;
+    const pared = d.r(-a, -156, ancho, 58, colorAzulejo, 0, 2.4) + Array.from({ length: rows }, (_, i) => d.l(`M${-a} ${n(-156 + i * dy)}H${a}`, '#CBD7DA', 1.2)).join('') + Array.from({ length: cols }, (_, i) => d.l(`M${n(-a + i * dx)} -156V-98`, '#CBD7DA', 1.2)).join('') + d.r(-a, -160, ancho, 5, colorTablero, 1, 1.8);
+    const mueble = d.r(-a + 6, -10, ancho - 12, 10, '#CBD5E1', 0, 2) + d.r(-a, -92, ancho, 82, '#F7F4EE', 2, 2.4) + [-1, 0, 1].map((i) => { const cx = i * (ancho / 3.2), w = ancho / 3.45; return d.r(cx - w / 2, -84, w, 16, '#FFFFFF', 2, 1.6) + d.r(cx - 10, -77, 20, 2.5, '#64748B', 1, 0) + d.r(cx - w / 2, -64, w, 50, '#F1EEE7', 2, 1.6) + d.r(cx - w / 2 + 8, -46, 3, 14, '#64748B', 1, 0); }).join('');
+    const tablero = d.r(-a - 4, -102, ancho + 8, 10, colorTablero, 3, 2.4) + d.l(`M${-a} -99H${a}`, claro(colorTablero, 0.28), 2) + d.l(`M${-a} -94H${a}`, oscuro(colorTablero, 0.22), 2);
+    const ex = a - 68, estufa = conEstufa ? d.r(ex, -105, 58, 5, '#374151', 2, 1.8) + d.r(ex + 6, -108, 18, 3, '#1E2738', 1, 0) + d.r(ex + 32, -108, 20, 3, '#1E2738', 1, 0) + d.p(`M${ex + 22} -108L${ex + 25} -118H${ex + 59}L${ex + 62} -108Z`, '#374151', 2) + d.e(ex + 42, -118, 18, 3, '#475569', 1.6) + d.l(`M${ex + 59} -115L${ex + 78} -123`, colorTablero, 4.8) + d.l(`M${ex + 59} -115L${ex + 78} -123`, TINTA, 1.2) : '';
+    return pared + mueble + tablero + estufa;
+  },
+  vaso_cafe_dulce(d, { variante = 'cafe', colorLiquido, popote = '#E05252', centrada = false }, t) {
+    const dy = centrada ? 10 : 0, esRef = variante === 'refresco', liq = colorLiquido || (esRef ? '#7B2420' : '#8B5530');
+    const pop = `<g transform="rotate(9 1 -16)">` + d.r(-0.7, -28, 2.4, 24, '#FFFFFF', 0.8, 0.9) + [-26, -22, -18, -14, -10].map((y) => d.l(`M-0.7 ${y}L1.7 ${y - 1.6}`, popote, 1.4)).join('') + '</g>';
+    const cuerpo = d.p('M-3.4 0H3.4L5 -15H-5Z', liq, 1.2) + (esRef ? [0, 1, 2, 3, 4].map((i) => { const fy = -((t * 4 + i * 2.7) % 12) - 1.5; return d.c(-2.6 + (i % 3) * 2.4 + Math.sin(t * 2 + i) * 0.4, fy, 0.55 + (i % 2) * 0.25, '#FFE4D8', 0, 'opacity=".7"'); }).join('') : d.l('M-3.6 -9Q0 -6 3.5 -10M-3 -4Q0 -2 2.8 -5', '#B97B4A', 1.1));
+    const hielo = d.r(-3.1, -13.6, 2.5, 2.4, '#D8F0FA', 0.5, 0.7) + d.r(0.4, -12.8, 2.4, 2.2, '#D8F0FA', 0.5, 0.7) + d.r(-1.2, -11.4, 2.1, 2, '#E8F7FC', 0.4, 0.6);
+    const brillo = d.l('M-3.4 -13.5L-2.3 -1.8', '#FFFFFF', 0.9);
+    const tapa = esRef ? d.r(-5.6, -16.4, 11.2, 1.8, '#E8F6FC', 0.8, 1) : d.p('M-4.3 -15Q0 -20.5 4.3 -15Z', '#FFF8EC', 0.9) + d.p('M-3.2 -16.8Q0 -21.2 3.2 -16.8Z', '#FFF8EC', 0.8) + d.p('M-5.4 -15A5.4 5.4 0 0 1 5.4 -15Z', '#E8F6FC', 1.1, 'opacity=".55"') + d.r(-5.7, -15.6, 11.4, 1.3, '#F4FBFF', 0.6, 0.9);
+    return `<g transform="translate(0 ${dy})">${pop}${cuerpo}${hielo}${brillo}${tapa}</g>`;
+  },
+  vaso_agua_hielo(d, { nivel = 0.8, centrada = false }) {
+    const dy = centrada ? 7 : 0, nv = lim(nivel, 0.15, 0.92), top = -13 * nv;
+    return `<g transform="translate(0 ${dy})">` + d.p('M-3.4 0H3.4L4.6 -14H-4.6Z', '#E8F8FF', 1.1, 'opacity=".65"') + d.p(`M-3.2 -0.8H3.2L${n(3.4 + 1.1 * nv)} ${n(top)}H${n(-3.4 - 1.1 * nv)}Z`, '#BFEAFF', 0) + d.e(0, top, 3.4 + 1.1 * nv, 0.9, '#68C5EB', 0.8) + d.r(-2.6, top - 0.6, 2.4, 2.4, '#F0FBFF', 0.5, 0.7) + d.r(0.4, top - 0.2, 2.2, 2.2, '#DCF5FF', 0.5, 0.7) + d.l('M-3 -12.5L-2.1 -1.8', '#FFFFFF', 0.9) + [[-3.7, -5], [3.6, -8], [2.4, -3.5], [-1.8, -8.5], [3.9, -4.8]].map(([x, y]) => d.c(x, y, 0.45, '#FFFFFF', 0.4)).join('') + d.p('M-3.4 0H3.4L4.6 -14H-4.6Z', 'none', 1.1) + '</g>';
+  },
+  taza_cafe_negro(d, { color = '#F5F2EB', vapor = true, centrada = false }, t) {
+    const dy = centrada ? 5 : 0;
+    const asa = d.p('M4.2 -8.2Q7.8 -8.2 7.6 -4.8Q7.4 -1.8 3.9 -2.2', 'none', 2.4) + d.p('M4.2 -8.2Q7.8 -8.2 7.6 -4.8Q7.4 -1.8 3.9 -2.2', color, 1.3);
+    const cuerpo = d.p('M-4.6 -9.4H4.6L4 -1.2Q3.8 0 2.5 0H-2.5Q-3.8 0 -4 -1.2Z', color, 1.1) + d.p('M1.8 -9H4.2L3.6 -1H1.4Z', oscuro(color, 0.14), 0, 'opacity=".65"') + d.e(0, -9.4, 4.6, 1.4, color, 1) + d.e(0, -9.4, 3.8, 0.95, '#3E271E', 0.6) + d.l('M-2.2 -9.6Q-1 -10 0.6 -9.6', '#6B4230', 0.6);
+    const v = vapor ? [-2.1, 0, 2.1].map((x, i) => { const f = Math.sin(t * 2.4 + i * 2) * 0.9, up = ((t * 2.2 + i * 1.1) % 3) * 0.8; return `<g opacity="${n(0.75 - up * 0.18)}">${d.l(`M${n(x)} ${n(-11.5 - up)}Q${n(x + f)} ${n(-14 - up)} ${n(x - f * 0.6)} ${n(-16.5 - up)}T${n(x + f * 0.5)} ${n(-19.5 - up)}`, '#FFFFFF', 0.9)}</g>`; }).join('') : '';
+    return `<g transform="translate(0 ${dy})">${asa}${cuerpo}${v}</g>`;
+  },
+  plato_vacio(d, { color = '#FAF8F4', diametro = 26 }) {
+    const k = diametro / 26, migas = [[-4.5, -4.4], [-2.2, -3.5], [1.4, -4.9], [3.6, -3.8], [0.2, -3.1], [-1.3, -5.2]].map(([x, y], i) => d.c(x, y, i % 2 ? 0.38 : 0.5, i % 2 ? '#9A7443' : '#C9965B', 0)).join('');
+    return `<g transform="scale(${n(k)})">` + d.e(0, -1.8, 8.6, 1.8, oscuro(color, 0.2), 1) + d.e(0, -4.5, 13, 4.4, color, 1.1) + d.e(0, -4.5, 9.5, 2.8, oscuro(color, 0.08), 0.7) + migas + d.p('M3.8 -4.4Q6.2 -7.2 8.2 -4.8Q6.2 -3.4 3.8 -4.4Z', '#4EA868', 0.6) + d.l('M4.2 -4.4L7.4 -4.8', '#2E7A45', 0.45) + '</g>';
+  },
+  plato_huevos(d, { color = '#FAF8F4', diametro = 26 }) {
+    const k = diametro / 26, huevo = (x, y, a) => rot(a, x, y, d.e(x, y, 4.8, 3.1, '#FFFFFF', 0.9) + d.e(x, y + 0.5, 4.3, 1.9, '#E5E7EB', 0, 'opacity=".5"') + d.e(x, y - 0.3, 2.5, 1.9, '#F4A623', 0.7) + d.e(x + 0.5, y + 0.1, 1.8, 1.1, '#D48216', 0, 'opacity=".45"') + d.c(x - 0.8, y - 0.8, 0.5, '#FFE49E', 0) + d.c(x + 0.7, y - 0.2, 0.25, '#283449', 0) + d.c(x - 0.1, y - 0.9, 0.22, '#283449', 0) + d.c(x + 0.2, y + 0.4, 0.2, '#283449', 0));
+    return `<g transform="scale(${n(k)})">` + d.e(0, -1.8, 8.6, 1.8, oscuro(color, 0.2), 1) + d.e(0, -4.5, 13, 4.4, color, 1.1) + d.e(0, -4.5, 9.5, 2.8, oscuro(color, 0.08), 0.7) + d.p('M-2.2 -6.2Q0 -8.8 2.4 -6.4Q0 -5.4 -2.2 -6.2Z', '#4EA868', 0.5) + huevo(-4.2, -5.2, -10) + huevo(4.1, -5, 12) + '</g>';
+  },
+  lata_atun(d, { colorEtiqueta = '#2E5F8A', tenedor = true }) {
+    const tapa = rot(-24, 4.6, -5.8, d.e(3.2, -8.5, 4.2, 1.8, '#CBD5E1', 0.9) + d.e(2.2, -9.6, 2.4, 0.9, '#94A3B8', 0.6));
+    const cuerpo = d.r(-5.5, -5.8, 11, 5.8, '#94A3B8', 1.1, 1) + d.r(-5.2, -4.8, 10.4, 3.6, colorEtiqueta, 0, 0.7) + d.p('M-2.4 -3Q0 -4.2 2.4 -3Q0 -1.8 -2.4 -3Z', '#F4EFE6', 0) + d.r(-4.2, -5.6, 1.8, 5.2, '#E2E8F0', 0, 0, 'opacity=".45"') + d.e(0, -5.8, 5.5, 1.8, '#CBD5E1', 0.9) + d.e(0, -5.8, 4.8, 1.3, '#C97E75', 0);
+    const trozos = [[-2.2, -5.9, 1.7], [0.8, -6.2, 1.8], [2.4, -5.5, 1.4], [-0.4, -5.3, 1.5]].map(([x, y, r], i) => d.e(x, y, r, r * 0.56, i % 2 ? '#F4C4BD' : '#E8A69E', 0.45)).join('');
+    const ten = tenedor ? rot(32, 3.8, -7, d.r(3.3, -12.6, 1, 6.8, '#CBD5E1', 0.4, 0.6) + d.r(2.4, -7.2, 2.8, 1.2, '#94A3B8', 0.3, 0.5) + d.l('M2.6 -6.2V-4.6M3.4 -6.2V-4.6M4.2 -6.2V-4.6M5 -6.2V-4.6', '#64748B', 0.45)) : '';
+    return tapa + cuerpo + trozos + ten;
+  },
+  plato_pollo_legumbres(d, { color = '#FAF8F4', diametro = 26 }) {
+    const k = diametro / 26;
+    const pollo = d.p('M-9.5 -5.4Q-7 -9.6 -1.5 -8.8Q2.5 -8.1 2.8 -5.4Q2 -2.6 -4.2 -2.7Q-9 -3 -9.5 -5.4Z', '#D48A49', 0.95) + d.p('M-8.2 -6.4Q-4.5 -8.8 -0.6 -7.4Q-3.8 -5.2 -8.2 -6.4Z', '#E7A96C', 0) + d.l('M-6.8 -7.2L-5 -4.4M-4.6 -7.8L-2.8 -4.4M-2.2 -7.7L-0.6 -4.6M0 -7.2L1.2 -5', '#6F3B18', 0.85);
+    const cuenco = d.p('M2.2 -6.2H11.6L10.4 -2.8Q6.9 -1.2 3.4 -2.8Z', '#F5F2EB', 0.9) + d.e(6.9, -6.2, 4.7, 1.7, '#2AA88D', 0.7) + d.e(6.9, -6.3, 4.1, 1.4, '#9A7443', 0) + [[5.1, -6.4, '#3B2F2F'], [6.8, -6.8, '#3B2F2F'], [8.6, -6.2, '#3B2F2F'], [6, -5.8, '#B89056'], [7.7, -5.7, '#5A4A4A'], [4.4, -6, '#B89056'], [9.1, -6.6, '#5A4A4A']].map(([x, y, c]) => d.e(x, y, 0.85, 0.52, c, 0)).join('') + d.p('M6.3 -6.8Q6.9 -8.6 7.8 -6.9Q7 -6.1 6.3 -6.8Z', '#3FA867', 0.45);
+    return `<g transform="scale(${n(k)})">` + d.e(0, -1.8, 8.6, 1.8, oscuro(color, 0.2), 1) + d.e(0, -4.5, 13, 4.4, color, 1.1) + d.e(0, -4.5, 9.5, 2.8, oscuro(color, 0.08), 0.7) + pollo + cuenco + '</g>';
+  },
+  bolsa_botana(d, { color = '#E86F3A', acento = '#F7B733', migas = true }) {
+    const papas = d.p('M-6.4 -21Q-8.2 -26.5 -3.6 -27.2Q-1 -26 -2 -21Z', '#F5C443', 1) + d.p('M-1.8 -21Q0 -28 3.6 -26.8Q5 -24.5 2.4 -21Z', '#F7D262', 1) + d.p('M2.6 -21Q6.2 -26.2 7.8 -24Q7.4 -21.2 4.8 -21Z', '#E8AE2F', 1);
+    const bolsa = d.p('M-8.6 0L-7.4 -2H7.4L8.6 0Z', oscuro(color, 0.22), 1.1) + d.p('M-7.8 -2Q-9.6 -11 -7.6 -20.5L-5.2 -22.2L-2.8 -20.6L0 -22.8L3 -20.5L5.6 -22L7.8 -20.2Q9.6 -11 7.8 -2Z', color, 1.3) + d.p('M-7.4 -13.5Q0 -18.5 7.4 -13.5V-7.5Q0 -10.5 -7.4 -7.5Z', acento, 0.9) + d.c(0, -12, 3.4, '#FFF3C9', 0, 'opacity=".85"') + d.l('M-5.8 -19.5L-5 -3.5', '#FFFFFF', 1.4);
+    const boca = d.p('M-7.6 -20.5L-5.2 -22.2L-2.8 -20.6L0 -22.8L3 -20.5L5.6 -22L7.8 -20.2L6.6 -19H-6.6Z', '#6B2C1A', 0.9);
+    const m = migas ? d.p('M9.6 -0.8Q11.5 -2.4 13 -0.6Q11.4 0.4 9.6 -0.8Z', '#F5C443', 0.6) + d.c(-10.2, -0.6, 0.7, '#E8AE2F', 0.4) + d.c(14.2, -0.4, 0.5, '#D89A24', 0) : '';
+    return papas + bolsa + boca + m;
+  },
+  ticket_caro(d, { arrugado = 0, tacha = false, total = '$$$$' }) {
+    const a = lim(arrugado, 0, 1), sy = 1 - a * 0.24, dy = a * 2, ang = a * 9;
+    const papel = d.p(`M-7 -31L-5 -32.2L-3 -31L-1 -32.2L1 -31L3 -32.2L5 -31L7 -32.2L${n(7 - a * 0.9)} -22L${n(7 + a * 0.7)} -11L7 -1L5 0L3 -1L1 0L-1 -1L-3 0L-5 -1L-7 0L${n(-7 - a * 0.6)} -12L${n(-7 + a * 0.9)} -23Z`, '#FCFBF7', 1.2);
+    const renglones = [-26, -22.5, -19, -15.5].map((y, i) => d.l(`M-5 ${y}H${i % 2 ? 0.5 : 1.5}M3 ${y}H5`, '#64748B', 1.1)).join('') + d.l('M-5 -12H5', '#94A3B8', 0.8) + d.t('TOTAL', -0.4, -7.2, 3.1, '#283449') + d.t(total, 0, -2.8, 4.1, '#E05252');
+    const pliegues = a > 0.08 ? d.l('M-6.4 -22L6.2 -17.5M-5.8 -11.5L6 -15M-4.6 -5L4.8 -9', '#D8D3C6', 0.7 + a * 0.6) : '';
+    const x = tacha ? d.l('M-6.5 -27L6.5 -5M6.5 -27L-6.5 -5', '#FFFFFF', 3.4) + d.l('M-6.5 -27L6.5 -5M6.5 -27L-6.5 -5', '#E05252', 1.9) : '';
+    return `<g transform="translate(0 ${n(-dy)}) rotate(${n(ang)}) scale(1 ${n(sy)})">${papel}${renglones}${pliegues}${x}</g>`;
+  },
+  tarjeta_gym(d, { tacha = false, texto = 'GYM VIP', precio = '$$$', centrada = false }) {
+    const dy = centrada ? 7.5 : 0;
+    const base = d.r(-12, -15, 24, 15, '#2E3F5E', 1.8, 1.2) + d.p('M-6 -15H10.2Q12 -15 12 -13.2V-1.8Q12 0 10.2 0H-2Z', '#3D5278', 0, 'opacity=".45"') + d.r(-12, -12.6, 24, 2.8, '#E0A83E', 0, 0) + d.r(-9.8, -8.6, 3.8, 2.8, '#F4D078', 0.6, 0.7) + d.t(texto, 1.8, -6.2, 3.2, '#FFFFFF') + d.t(precio, 1.8, -2.2, 3.4, '#F4D078') + d.r(-9.6, -4.4, 3.4, 1.2, '#CBD5E1', 0.4, 0) + d.c(-9.6, -3.8, 1, '#E0A83E', 0) + d.c(-6.2, -3.8, 1, '#E0A83E', 0);
+    const x = tacha ? d.l('M-9.5 -12.5L9.5 -2.5M9.5 -12.5L-9.5 -2.5', '#FFFFFF', 3.4) + d.l('M-9.5 -12.5L9.5 -2.5M9.5 -12.5L-9.5 -2.5', '#E05252', 1.9) : '';
+    return `<g transform="translate(0 ${dy})">${base}${x}</g>`;
+  },
+  papelera_interior(d, { color = '#64748B', papeles = false }) {
+    const fondo = d.p('M-13.6 -35H13.6L10.4 0H-10.4Z', '#2B3548', 0, 'opacity=".82"');
+    const hoja = papeles ? d.p('M-6 -33Q-2 -41 4 -37L6 -32Z', '#FCFBF7', 1.3) + d.p('M1 -33Q5 -39 9 -34L8 -30Z', '#E8E4DA', 1.1) : '';
+    const malla = [-28, -21, -14, -7].map((y) => d.l(`M${n(-13.2 + (y + 35) * 0.085)} ${y}H${n(13.2 - (y + 35) * 0.085)}`, color, 1)).join('') + Array.from({ length: 5 }, (_, i) => { const x = -10 + i * 5; return d.l(`M${x * 1.28} -34L${x * 0.96} -2`, color, 1); }).join('') + [-1, 1].map((s) => Array.from({ length: 4 }, (_, i) => { const x0 = -12 + i * 5.8; return d.l(`M${n(x0)} -33L${n(x0 + s * 6)} -3`, '#475569', 0.9); }).join('')).join('');
+    const aro = d.r(-10.5, -3.5, 21, 3.5, '#475569', 1.2, 1.8) + d.p('M-14 -35H14L10.5 0H-10.5Z', 'none', 2.2) + d.e(0, -35, 14, 3, '#94A3B8', 2) + d.e(0, -35, 12.2, 2, '#1E2738', 0);
+    return fondo + hoja + malla + aro;
+  },
+  bateria_metabolica(d, { nivel = 0.8, encendida = true, etiqueta = '' }) {
+    const nv = lim(nivel, 0, 1), llenas = encendida ? Math.round(nv * 5) : 0, col = !encendida ? '#94A3B8' : nv >= 0.5 ? '#22C58B' : '#F59E0B';
+    const caja = d.r(-14, -14.5, 27, 14.5, '#283449', 2.8, 1.6) + d.r(13, -10, 2.6, 5.6, '#475569', 1, 1.3);
+    const barras = Array.from({ length: 5 }, (_, i) => d.r(-11.4 + i * 4.7, -12, 3.6, 9.5, i < llenas ? col : '#475569', 0.9, 0.6)).join('');
+    const llama = d.p('M-15.5 -12.5Q-19.5 -16 -16.8 -20.5Q-16.2 -17.5 -14.2 -19.2Q-12.6 -16 -15.5 -12.5Z', encendida && nv > 0 ? '#F59E0B' : '#94A3B8', 1) + (encendida && nv > 0 ? d.p('M-15.5 -13.6Q-17.2 -15.6 -15.6 -17.4Q-14.2 -15.6 -15.5 -13.6Z', '#FFE09E', 0) : '');
+    const lbl = etiqueta ? d.t(etiqueta, 0, -17.2, 4.2, encendida ? col : '#94A3B8') : '';
+    return caja + barras + llama + lbl;
+  },
 };
 export const pinta = (tipo, q, A, z, t) => { if (!OBJETOS[tipo]) throw new Error(`objeto desconocido: ${tipo}. Hay: ${Object.keys(OBJETOS).join(' ')}`); return OBJETOS[tipo](lapiz(A, z), q, t, A); };
 export const CUELGAN = ['cuadro', 'reloj', 'colgante'];
-export const ANCHO_SOMBRA = { arbol: 60, banca: 92, carro: 205, bus: 410, bicicleta: 80, puesto: 125, fuente: 155, sofa: 108, cama: 108, mesa: 76, escritorio: 86, parada: 150, cerca: 0, nevera: 40, estante: 54, televisor: 84, arbusto: 66, flores: 50, roca: 48 };
+export const ANCHO_SOMBRA = { arbol: 60, banca: 92, carro: 205, bus: 410, bicicleta: 80, puesto: 125, fuente: 155, sofa: 108, cama: 108, mesa: 76, escritorio: 86, parada: 150, cerca: 0, nevera: 40, estante: 54, televisor: 84, arbusto: 66, flores: 50, roca: 48, escalera_elevador: 158, espejo_cuerpo: 38, silla_oficina: 34, colchoneta_ejercicio: 94, mancuerna: 18, cama_lateral: 104, mesita_noche: 27, barra_cocina: 132, vaso_cafe_dulce: 6, vaso_agua_hielo: 5, taza_cafe_negro: 6, plato_vacio: 13, plato_huevos: 13, lata_atun: 7, plato_pollo_legumbres: 14, bolsa_botana: 11, ticket_caro: 8, tarjeta_gym: 13, papelera_interior: 15, bateria_metabolica: 15 };
 /** Halo y cono de una luz encendida, por delante del objeto. */
 export function resplandor(tipo, q, A) {
   if (!A.luces || !['farola', 'lampara', 'colgante'].includes(tipo)) return '';

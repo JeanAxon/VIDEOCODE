@@ -1,21 +1,19 @@
-// La ventana de permiso del dueño. Es igual para todos los programas de agentes (Claude Code, Gemini, Antigravity, OpenCode…):
-// la abre la propia orden en la pantalla del dueño, así que ningún agente puede responderla desde su chat.
+// Permiso del dueño para usar la PC local (todo desde el chat, sin ventanas ni notificaciones de escritorio):
 //
-//   npm run permiso:local -- --motivo="<por qué no sirve Colab y cuánto cargará la PC>" -- <orden>
+//   npm run permiso:local -- --confirmado-en-chat --motivo="<por qué no sirve Colab y cuánto cargará la PC>" -- <orden>
 //
-// Si el dueño pulsa «Permitir», la orden corre en su PC con prioridad baja. El permiso es de ESE proceso y de los que él lance:
-// muere con la orden y no sirve para otra. Sin respuesta en 2 minutos, sin pantalla o al cerrar la ventana, es un no.
+// Solo se ejecuta cuando el dueño lo aprobó en el chat. La orden corre en su PC con prioridad baja. El permiso es de ESE proceso
+// y de los que él lance: muere con la orden y no sirve para otra.
 // El candado del navegador (candado_navegador.mjs) busca el mismo permiso subiendo por los procesos padre.
 // Solo usa módulos de Node: lo carga el guardián en cada acción.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { spawn, spawnSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { bloquearIntegrada, entornoDedicada } from './gpu_dedicada.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const ZENITY = '/usr/bin/zenity';
-const ESPERA_S = 120;
 const MOTIVO_MIN = 20;
 export const CARPETA_PERMISOS = 'permisos_pc';
 export const rutaPermisos = (raiz = RAIZ) => path.join(raiz, 'salida', '_agente', CARPETA_PERMISOS);
@@ -72,32 +70,24 @@ export function quienPide(pid = process.pid) {
   return 'Una orden de tu terminal';
 }
 
-/* ------------------------------------------------------------------ ventana */
+/* ------------------------------------------------------------------ sin ventanas de escritorio */
 
-/** Abre la ventana con zenity y espera. { codigo: 0 si aceptó, texto, falta: no se pudo abrir }. */
-export function abrirVentana(argumentos, { esperaS = ESPERA_S } = {}) {
-  const correr = `/run/user/${os.userInfo().uid}`;
-  const env = { ...process.env, XDG_RUNTIME_DIR: process.env.XDG_RUNTIME_DIR || correr, DBUS_SESSION_BUS_ADDRESS: process.env.DBUS_SESSION_BUS_ADDRESS || `unix:path=${correr}/bus` };
-  if (!env.WAYLAND_DISPLAY && !env.DISPLAY && fs.existsSync(`${correr}/wayland-0`)) env.WAYLAND_DISPLAY = 'wayland-0';
-  const r = spawnSync(ZENITY, [...argumentos, `--timeout=${esperaS}`], { env, encoding: 'utf8', timeout: (esperaS + 15) * 1000, stdio: ['ignore', 'pipe', 'pipe'] });
-  const sinPantalla = /cannot open display|failed to open display/i.test(r.stderr || '');
-  return { codigo: r.status, texto: (r.stdout || '').trim(), falta: Boolean(r.error) || sinPantalla || ![0, 1, 5].includes(r.status) };
+/** Las ventanas emergentes (zenity) están desactivadas: todo se decide en el chat. */
+export function abrirVentana() {
+  return { codigo: 1, texto: '', falta: true };
 }
 
-const mostrar = (imagen) => { try { spawn('xdg-open', [imagen], { detached: true, stdio: 'ignore' }).on('error', () => {}).unref(); } catch { /* sin visor */ } };
-const SIN_PANTALLA = 'No se pudo abrir la ventana de permiso en la pantalla del dueño (hace falta Linux con escritorio y zenity, fuera de un snap). Sin ventana no hay permiso.';
+const SIN_PANTALLA = 'Las ventanas emergentes están desactivadas en VIDEOCODE: todo se pregunta y confirma directamente en el chat (sin zenity ni notificaciones).';
 
-/** Pregunta de sí o no. true solo si el dueño pulsa el botón de aceptar. */
-export function preguntar({ titulo, texto, si = 'Permitir', no = 'No permitir', imagen = null }, ventana = abrirVentana) {
-  if (imagen) mostrar(imagen);
+/** Pregunta de sí o no (solo si se inyecta una ventana simulada en pruebas). */
+export function preguntar({ titulo, texto, si = 'Permitir', no = 'No permitir' }, ventana = abrirVentana) {
   const r = ventana(['--question', '--no-markup', '--default-cancel', '--width=520', '--icon=dialog-warning', `--title=VIDEOCODE · ${titulo}`, `--text=${texto}`, `--ok-label=${si}`, `--cancel-label=${no}`]);
   if (r.falta) throw new Error(`[permiso] ${SIN_PANTALLA}`);
   return r.codigo === 0;
 }
 
-/** El dueño elige una opción de una lista. null si no eligió. */
-export function elegir({ titulo, texto, opciones, imagen = null }, ventana = abrirVentana) {
-  if (imagen) mostrar(imagen);
+/** Elegir una opción de una lista (solo si se inyecta una ventana simulada en pruebas). */
+export function elegir({ titulo, texto, opciones }, ventana = abrirVentana) {
   const r = ventana(['--list', '--width=520', '--height=360', `--title=VIDEOCODE · ${titulo}`, `--text=${texto}`, '--column=Opción', '--ok-label=Elegir', '--cancel-label=Ninguna', ...opciones]);
   if (r.falta) throw new Error(`[permiso] ${SIN_PANTALLA}`);
   return r.codigo === 0 && opciones.includes(r.texto) ? r.texto : null;
@@ -107,17 +97,32 @@ export const NO_INSISTAS = 'El dueño no dio permiso. No insistas ni busques otr
 
 /* ------------------------------------------------------------------ una orden en la PC */
 
-/** Pregunta y, si el dueño acepta, ejecuta la orden aquí. Devuelve su código de salida. */
-export async function ejecutarConPermiso({ motivo, orden }, { raiz = RAIZ, ventana = abrirVentana } = {}) {
-  if (!orden?.length || (motivo || '').trim().length < MOTIVO_MIN) throw new Error('Uso: npm run permiso:local -- --motivo="<por qué no sirve Colab y cuánto cargará la PC>" -- <orden>');
-  const texto = `${quienPide()} quiere usar tu PC para un trabajo pesado.\n\nMotivo: ${motivo.trim().slice(0, 400)}\n\nOrden: ${orden.join(' ').slice(0, 400)}\n\nEl permiso vale solo para esta orden. Si no respondes en 2 minutos, no se ejecuta.`;
-  if (!preguntar({ titulo: 'usar tu PC', texto }, ventana)) throw new Error(`[permiso] ${NO_INSISTAS}`);
+/** Pasa la señal a la orden, no a la envoltura: si muriera solo la envoltura, la orden seguiría cargando la PC. */
+function detener(hijo, senal, envuelta) {
+  let destinos = [];
+  if (envuelta) try { destinos = fs.readFileSync(`/proc/${hijo.pid}/task/${hijo.pid}/children`, 'utf8').trim().split(' ').filter(Boolean).map(Number); } catch { /* ya terminó */ }
+  if (!destinos.length) { hijo.kill(senal); return; }
+  for (const pid of destinos) try { process.kill(pid, senal); } catch { /* ya terminó */ }
+}
+
+/** Si el dueño aprobó en el chat (--confirmado-en-chat), ejecuta la orden aquí. Devuelve su código de salida. */
+export async function ejecutarConPermiso({ motivo, orden, confirmadoEnChat = false }, { raiz = RAIZ, ventana = abrirVentana } = {}) {
+  if (!orden?.length || (motivo || '').trim().length < MOTIVO_MIN) throw new Error('Uso: npm run permiso:local -- --confirmado-en-chat --motivo="<por qué no sirve Colab y cuánto cargará la PC>" -- <orden>');
+  if (!confirmadoEnChat) {
+    if (ventana === abrirVentana) {
+      throw new Error('[permiso] No se abren ventanas emergentes. Pide confirmación al dueño en el chat (si aún no lo dijo) y vuelve a ejecutar con --confirmado-en-chat.');
+    }
+    const texto = `${quienPide()} quiere usar tu PC para un trabajo pesado.\n\nMotivo: ${motivo.trim().slice(0, 400)}\n\nOrden: ${orden.join(' ').slice(0, 400)}\n\nEl permiso vale solo para esta orden. Si no respondes en 2 minutos, no se ejecuta.`;
+    if (!preguntar({ titulo: 'usar tu PC', texto }, ventana)) throw new Error(`[permiso] ${NO_INSISTAS}`);
+  }
+  const [programa, ...argumentos] = bloquearIntegrada(orden); // en la PC solo existe la gráfica dedicada
+  const envuelta = programa !== orden[0];
   const retirar = anotar(raiz);
   try {
     try { os.setPriority(10); } catch { /* sigue con la normal */ } // la heredan los hijos: la PC sigue respondiendo
     return await new Promise((listo, fallo) => {
-      const hijo = spawn(orden[0], orden.slice(1), { stdio: 'inherit' });
-      for (const s of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(s, () => hijo.kill(s));
+      const hijo = spawn(programa, argumentos, { stdio: 'inherit', env: entornoDedicada() });
+      for (const s of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(s, () => detener(hijo, s, envuelta));
       hijo.on('error', fallo);
       hijo.on('exit', (codigo) => listo(codigo ?? 1));
     });
@@ -127,8 +132,10 @@ export async function ejecutarConPermiso({ motivo, orden }, { raiz = RAIZ, venta
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2);
   const corte = args.indexOf('--');
-  const motivo = args.slice(0, corte < 0 ? args.length : corte).find((a) => a.startsWith('--motivo='))?.slice(9);
-  ejecutarConPermiso({ motivo, orden: corte < 0 ? [] : args.slice(corte + 1) })
+  const flags = args.slice(0, corte < 0 ? args.length : corte);
+  const motivo = flags.find((a) => a.startsWith('--motivo='))?.slice(9);
+  const confirmadoEnChat = flags.includes('--confirmado-en-chat');
+  ejecutarConPermiso({ motivo, orden: corte < 0 ? [] : args.slice(corte + 1), confirmadoEnChat })
     .then((codigo) => { process.exitCode = codigo; })
     .catch((e) => { console.error(e.message); process.exitCode = 1; });
 }

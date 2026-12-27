@@ -31,7 +31,7 @@ function enseña(e, camara, t) {
   posarFamilia(e, t, { rubor: 0.15, novio: { ...novio, manoI: mano(1), manoD: mano(-1) }, hija, hermano, suegra: SUEGRA_QUIETA }); const z = sube(t, 1.7, 1.2); camara([-0.10, 1.98, 2.20 + 0.15 * z], [0.0, mez(1.76, 1.72, z), -0.6], 34);
 }
 
-/* 3 · el dibujo se despega: se levanta la pediatra, luego el niño y su regla; la barra baja hasta su cabeza */
+/* 3 · el dibujo sale de la hoja: se levanta la pediatra, luego el niño y su regla; la barra baja hasta su cabeza */
 const PIE = MESA + 0.006;
 function pediatra(e, camara, t) {
   e.solo('hija', 'novio', 'cuarto', 'sillas', 'papel', 'hoja', 'medidor'); e.despejar(); e.cubiertos.visible = false; e.vasos.visible = false; e.platos.children[3].visible = false; e.muñecos('pediatra', 'nino'); e.ponerHoja({ x: -0.62, z: 0.10, giro: 0.06 }); e.platos.children[0].visible = false;
@@ -39,7 +39,7 @@ function pediatra(e, camara, t) {
   e.hoja.escribir([[0, 6, tA], [6, 12, tB], [12, 99, tC]].filter(([, , a]) => t < a + 0.08).map(([a, b]) => ({ trazos: DIBUJO.slice(a, b), alto: 0.10 })));
   e.M.pediatra.colocar(-0.78, PIE, 0.08, 0.16); e.M.nino.colocar(-0.50, PIE, 0.14, -0.10); parado(t, e.M.pediatra, tA, 0.52); parado(t, e.M.nino, tB, 0.46);
   const cm = e.M.nino; const altoNino = 118 * 0.003; const baja = sube(t, 5.76, 0.38); const toca = 0.010 * pulso(t, 6.10, 0.16); const regla = sube(t, tC, 0.36);
-  e.medidor.colocar(-0.47, PIE, 0.095, 0); e.medidor.rotation.order = 'YXZ'; e.medidor.rotation.x = -1.50 * (1 - regla) + 0.08 * golpe(t, tC + 0.30, 0.4, 3); e.medidor.visible = regla > 0.001; e.medidor.barra(mez(altoNino + 0.105, altoNino, baja) - toca); if (toca > 0) cm.plegar(0.16 * pulso(t, 6.10, 0.16));
+  e.medidor.colocar(-0.47, PIE - 0.62 * (1 - regla), 0.095, 0); e.medidor.rotation.order = 'YXZ'; e.medidor.rotation.x = 0.08 * golpe(t, tC + 0.30, 0.4, 3); e.medidor.visible = regla > 0.001; e.medidor.barra(mez(altoNino + 0.105, altoNino, baja) - toca); if (toca > 0) cm.plegar(0.16 * pulso(t, 6.10, 0.16));
   const C = GESTO.calma; const novio = parpadea(t, actua(t, { cabeza: [0.20, -0.30, 0], cara: { ...C.cara, mira: [-0.15, -0.35] } }, [5.0, 0.4, { cabeza: [0.24, -0.50, 0], cara: { ...C.cara, mira: [-0.2, -0.3] } }]), 5.5);
   const A = GESTO.asombro; const hija = parpadea(t, actua(t, { lado: 0, giro: 0.05, inclina: 0.03, cabeza: [0.14, 0.10, 0.0], cara: { ceja: 0.2, abre: 0.92, boca: 0.1, ancho: 0.045, mira: [0.05, -0.35] } }, [4.52, 0.30, { inclina: -0.02, cabeza: [0.02, -0.08, 0.02], cara: { ...A.cara, abreBoca: 0.035, mira: [-0.12, -0.25] } }], [5.12, 0.34, { cabeza: [0.08, 0.10, 0.03], cara: { ...A.cara, abreBoca: 0.030, mira: [0.16, -0.28] } }], [6.12, 0.42, { inclina: 0.12, ...A }]), 4.98);
   posarFamilia(e, t, { rubor: 0, novio, hija }); camara(...camaraEntre(t, 4.28, 2.2, [[-0.86, 1.50, 1.50], [-0.70, 1.36, 0.0], 46], [[-0.58, 1.56, 1.85], [-0.65, 1.41, 0.0], 46]));

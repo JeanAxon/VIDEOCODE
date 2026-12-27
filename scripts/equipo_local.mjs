@@ -8,7 +8,9 @@
 // Solo usa módulos de Node: lo carga el guardián en cada acción.
 import fs from 'node:fs';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { entornoDedicada, exigirDedicada } from './gpu_dedicada.mjs';
 import { tienePermiso } from './permiso_dueno.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -19,9 +21,36 @@ export function pcProtegida(raiz = RAIZ) {
   try { return /^\s*VIDEOCODE_RENDER_COLAB\s*=\s*["']?1\b/m.test(fs.readFileSync(path.join(raiz, '.env.local'), 'utf8')); } catch { return false; }
 }
 
+/**
+ * Comprueba con nvidia-smi si la gráfica local existe y está libre (uso ≤ 35 % y ≥ 1500 MB de VRAM libres).
+ * No ejecuta nada pesado: solo consulta telemetría en milisegundos.
+ */
+export function estadoGpuLocal(ejecutar = spawnSync) {
+  if (enColab()) return { disponible: false, libre: false, resumen: 'en Colab' };
+  const r = ejecutar('nvidia-smi', ['--query-gpu=name,utilization.gpu,memory.used,memory.total', '--format=csv,noheader,nounits'], { encoding: 'utf8', timeout: 3000 });
+  if (r.error || r.status !== 0 || !r.stdout?.trim()) return { disponible: false, libre: false, resumen: 'sin gráfica NVIDIA disponible' };
+  const [nombre, usoRaw, usadaRaw, totalRaw] = r.stdout.trim().split('\n')[0].split(',').map((s) => s.trim());
+  const usoGpuPct = Number(usoRaw);
+  const vramUsadaMb = Number(usadaRaw);
+  const vramTotalMb = Number(totalRaw);
+  if ([usoGpuPct, vramUsadaMb, vramTotalMb].some((n) => !Number.isFinite(n))) return { disponible: false, libre: false, resumen: 'lectura de GPU no válida' };
+  const vramLibreMb = Math.max(0, vramTotalMb - vramUsadaMb);
+  const libre = usoGpuPct <= 35 && vramLibreMb >= 1500;
+  return {
+    disponible: true,
+    libre,
+    nombre,
+    usoGpuPct,
+    vramUsadaMb,
+    vramTotalMb,
+    vramLibreMb,
+    resumen: `${nombre} (${usoGpuPct}% uso, ${vramUsadaMb}/${vramTotalMb} MB VRAM)`,
+  };
+}
+
 /* ------------------------------------------------------------------ permiso del dueño */
 
-const PIDE_PERMISO = 'Si Colab no sirve para esto, pídele permiso con `npm run permiso:local -- --motivo="<por qué no sirve Colab y cuánto cargará la PC>" -- <orden>`: le abre una ventana. Hazlo también si te lo pidió él mismo.';
+const PIDE_PERMISO = 'Si Colab no sirve para esto, confírmalo con el dueño en el chat (si aún no lo indicó) y ejecuta `npm run permiso:local -- --confirmado-en-chat --motivo="<por qué no sirve Colab y cuánto cargará la PC>" -- <orden>`.';
 
 /** Detiene el proceso si va a cargar la PC sin permiso. En Colab no hace nada. */
 export function exigirPermisoLocal(que, raiz = RAIZ) {
@@ -35,7 +64,7 @@ export function exigirPermisoLocal(que, raiz = RAIZ) {
 export function esEscena3D(carpeta) {
   const js = (dir) => { try { return fs.readdirSync(dir).filter((f) => f.endsWith('.js') && f !== 'anclasPalabras.js').map((f) => path.join(dir, f)); } catch { return []; } };
   return ['', 'beats', 'escenas', 'utileria'].flatMap((d) => js(path.join(carpeta, d)))
-    .some((f) => /from ['"]three['"]|@libreria\/estudio3d/.test(fs.readFileSync(f, 'utf8')));
+    .some((f) => /from ['"]three['"]|@libreria\/(?:estudio3d|piezas3d)/.test(fs.readFileSync(f, 'utf8')));
 }
 
 /**
@@ -48,19 +77,16 @@ export async function abrirNavegador(chromium, { carpeta = null, gpu = Boolean(c
   const args = gpu
     ? ['--use-gl=angle', `--use-angle=${angle}`, '--enable-webgl', '--ignore-gpu-blocklist', '--disable-gpu-rasterization', '--disable-dev-shm-usage', '--no-sandbox']
     : ['--disable-dev-shm-usage', '--no-sandbox'];
-  const navegador = await chromium.launch({ headless: true, ...opciones, args });
+  const navegador = await chromium.launch({ headless: true, ...opciones, args, env: entornoDedicada(opciones.env) });
   if (!gpu) return navegador;
-  // Sin esta comprobación, un fallo del controlador pasaría inadvertido y todo el 3D volvería a la CPU.
+  // Sin esta comprobación, un fallo del controlador pasaría inadvertido y el 3D volvería a la CPU o a la integrada.
   const pagina = await navegador.newPage();
   const motor = await pagina.evaluate(() => {
     const g = document.createElement('canvas').getContext('webgl2');
     return g ? g.getParameter(g.getExtension('WEBGL_debug_renderer_info')?.UNMASKED_RENDERER_WEBGL ?? g.RENDERER) : 'sin WebGL';
   });
   await pagina.close();
-  if (/swiftshader|llvmpipe|sin WebGL/i.test(motor)) {
-    await navegador.close();
-    throw new Error(`[equipo-local] Chrome no está usando la tarjeta gráfica (${motor}); no se dibuja 3D con la CPU.`);
-  }
+  try { exigirDedicada(motor); } catch (e) { await navegador.close(); throw e; }
   return navegador;
 }
 

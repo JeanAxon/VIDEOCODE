@@ -1,0 +1,16 @@
+{
+  "id": "devolver_dinero_directo",
+  "titulo": "Te cae dinero por error y devolverlo puede meterte en un problema",
+  "descripcion": "Prueba de un solo agente, sin compuertas (2026-12-26). Datos de proyectos/transferencia_desconocida_trampa/investigacion.md.",
+  "modo": "laboratorio2d",
+  "estilo": "laboratorio2d",
+  "perfil": "stupy_doo",
+  "postproceso": "ninguno",
+  "capturaSegura": true,
+  "resolucion": { "ancho": 720, "alto": 1280 },
+  "fps": 30,
+  "descripcionPublicacion": {
+    "promesa": "Qué hacer si te cae dinero de un desconocido y te pide devolverlo a otra cuenta.",
+    "avisoLegal": "Que un banco retire un depósito, los plazos y las consecuencias legales dependen del país, del banco y del medio de pago."
+  }
+}

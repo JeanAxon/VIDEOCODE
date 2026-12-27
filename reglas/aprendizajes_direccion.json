@@ -6,13 +6,13 @@
     "topePorSkill": 8,
     "maxTexto": 160
   },
-  "proyectosEvaluados": 17,
+  "proyectosEvaluados": 20,
   "ultimos": [
+    "tres_cocos",
+    "pollo_naranja",
     "estatura_hijos_pareja",
-    "como_sacar_punto_sutura",
-    "mujeres_al_volante",
-    "llamada_voz_clonada",
-    "tres_cocos"
+    "panza_25",
+    "prueba_modo_auto"
   ],
   "codigos": {
     "ritmo_sin_novedad": {
@@ -21,12 +21,11 @@
       "pista": "la partitura debe rechazar el hueco antes del render",
       "proyectos": [
         "comer_rapido_saciedad",
-        "broma_concepto_transferencia",
-        "estatura_hijos_pareja"
+        "broma_concepto_transferencia"
       ],
-      "enUltimos": "1/5",
-      "candidato": true,
-      "ejemplo": "beat_06: sin novedad desde 34.4 s (máximo 3 s)"
+      "enUltimos": "0/5",
+      "candidato": false,
+      "ejemplo": "beat_04: sin novedad desde 27.6 s (máximo 3 s)"
     },
     "ritmo_arranque": {
       "descripcion": "Menos de 2 cambios en los primeros 3 s",
@@ -128,17 +127,6 @@
       "codigos": {}
     },
     {
-      "id": "estatura_hijos_pareja",
-      "fecha": 1798142654724.5664,
-      "prueba": false,
-      "codigos": {
-        "ritmo_sin_novedad": {
-          "n": 19,
-          "ejemplo": "beat_06: sin novedad desde 34.4 s (máximo 3 s)"
-        }
-      }
-    },
-    {
       "id": "como_sacar_punto_sutura",
       "fecha": 1798155611608.3687,
       "prueba": false,
@@ -159,6 +147,30 @@
     {
       "id": "tres_cocos",
       "fecha": 1798229117488.1497,
+      "prueba": false,
+      "codigos": {}
+    },
+    {
+      "id": "pollo_naranja",
+      "fecha": 1798239297227.0913,
+      "prueba": false,
+      "codigos": {}
+    },
+    {
+      "id": "estatura_hijos_pareja",
+      "fecha": 1798298693950.68,
+      "prueba": false,
+      "codigos": {}
+    },
+    {
+      "id": "panza_25",
+      "fecha": 1798308324408.4216,
+      "prueba": false,
+      "codigos": {}
+    },
+    {
+      "id": "prueba_modo_auto",
+      "fecha": 1798308868091.517,
       "prueba": false,
       "codigos": {}
     }

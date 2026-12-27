@@ -35,7 +35,10 @@
       "texto": "Así cruje un pollo a la naranja de restaurante. El tuyo queda blando y no es solo por la salsa.",
       "pausaPreSeg": 0,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {"nombre":"mordida_crujiente","palabra":"cruje","enSeg":0.26,"volumenDb":-3},
+        {"nombre":"impacto_suave","palabra":"blando","enSeg":3.1,"volumenDb":-8}
+      ]
     },
     {
       "id": "beat_02",
@@ -43,7 +46,9 @@
       "texto": "Al tuyo le faltan diez minutos de descanso fuera del aceite. Pero antes hay que preparar bien la carne.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {"nombre":"burbujas_gas","palabra":"aceite.","enSeg":2.8,"volumenDb":-10}
+      ]
     },
     {
       "id": "beat_03",
@@ -51,7 +56,10 @@
       "texto": "Corta una libra de muslos sin hueso en trozos de una pulgada. Sécalos con papel porque el agua hace saltar el aceite.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {"nombre":"cuchillo_picar","palabra":"Corta","enSeg":0.1,"volumenDb":-5},
+        {"nombre":"pop_gota_01","palabra":"aceite.","enSeg":6.14,"volumenDb":-6}
+      ]
     },
     {
       "id": "beat_04",
@@ -59,7 +67,9 @@
       "texto": "Bate una clara con dos cucharadas de salsa de soya y dos de agua. Aparta dos cucharadas de esa mezcla y no las tires.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {"nombre":"batir_cuenco","palabra":"Bate","enSeg":0.1,"volumenDb":-5}
+      ]
     },
     {
       "id": "beat_05",
@@ -67,7 +77,10 @@
       "texto": "Al resto ponle tres cucharadas de maicena y mete el pollo. Déjalo quince minutos mientras preparas la capa que truena.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {"nombre":"impacto_suave","palabra":"mete","enSeg":2.72,"volumenDb":-8},
+        {"nombre":"tictac_reloj","palabra":"minutos","enSeg":4.5,"volumenDb":-10}
+      ]
     },
     {
       "id": "beat_06",
@@ -75,7 +88,9 @@
       "texto": "Mezcla media taza de maicena con media taza de harina. Añade media cucharadita de polvo de hornear y media de sal.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {"nombre":"pop_titulo","palabra":"Mezcla","enSeg":0.1,"volumenDb":-9}
+      ]
     },
     {
       "id": "beat_07",
@@ -83,7 +98,10 @@
       "texto": "Echa ahí las dos cucharadas que apartaste y revuelve con un tenedor. Salen unos grumos feos y esos son los picos que crujen.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {"nombre":"agua_chorro","palabra":"Echa","enSeg":0.1,"volumenDb":-12},
+        {"nombre":"batir_cuenco","palabra":"tenedor.","enSeg":3.78,"volumenDb":-7}
+      ]
     },
     {
       "id": "beat_08",
@@ -91,7 +109,9 @@
       "texto": "Aprieta cada trozo contra la harina hasta que quede bien cubierto. Sacúdelo porque la harina suelta se quema en el aceite.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {"nombre":"whoosh_corto","palabra":"Sacúdelo","enSeg":4.74,"volumenDb":-8}
+      ]
     },
     {
       "id": "beat_09",
@@ -99,7 +119,9 @@
       "texto": "Calienta el aceite a trescientos veinticinco grados. Fríe pocos trozos a la vez para que el aceite no se enfríe.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {"nombre":"aceite_freir","palabra":"Fríe","enSeg":3.58,"volumenDb":-8}
+      ]
     },
     {
       "id": "beat_10",
@@ -107,7 +129,9 @@
       "texto": "A los cuatro minutos sigue pálido pero es hora de sacarlo. Antes revisa que marque ciento sesenta y cinco grados por dentro.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {"nombre":"brillo_cristal_01","palabra":"grados","enSeg":5.93,"volumenDb":-10}
+      ]
     },
     {
       "id": "beat_11",
@@ -115,7 +139,9 @@
       "texto": "Se ve listo pero la carne todavía está soltando vapor. Por eso no le pongas la salsa todavía o la capa se ablanda.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {"nombre":"vapor_silbido","palabra":"vapor.","enSeg":2.3,"volumenDb":-9}
+      ]
     },
     {
       "id": "beat_12",
@@ -123,7 +149,10 @@
       "texto": "Déjalo diez minutos en una rejilla y no lo tapes. La humedad de adentro sale hacia la capa y la ablanda otra vez.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {"nombre":"impacto_suave","palabra":"rejilla","enSeg":1.56,"volumenDb":-8},
+        {"nombre":"tictac_reloj","palabra":"tapes.","enSeg":2.54,"volumenDb":-10}
+      ]
     },
     {
       "id": "beat_13",
@@ -131,7 +160,10 @@
       "texto": "Parece mala idea pero deja que descanse y empieza la salsa. Ralla una naranja antes de exprimirla y aparta esa ralladura.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {"nombre":"rallar_naranja","palabra":"Ralla","enSeg":4.06,"volumenDb":-4},
+        {"nombre":"pop_gota_01","palabra":"exprimirla","enSeg":5.48,"volumenDb":-7}
+      ]
     },
     {
       "id": "beat_14",
@@ -139,7 +171,9 @@
       "texto": "Disuelve una cucharada y media de maicena en una taza de jugo frío. En el jugo caliente se hace bolas y arruina la salsa.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {"nombre":"agua_verter_01","palabra":"Disuelve","enSeg":0.1,"volumenDb":-10}
+      ]
     },
     {
       "id": "beat_15",
@@ -147,7 +181,9 @@
       "texto": "Ponle un tercio de taza de azúcar y dos cucharadas de soya. Dos cucharadas de vinagre de arroz le quitan lo empalagoso.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {"nombre":"whoosh_corto","palabra":"azúcar","enSeg":1.42,"volumenDb":-10}
+      ]
     },
     {
       "id": "beat_16",
@@ -155,7 +191,9 @@
       "texto": "Dora ajo y jengibre treinta segundos en una sartén con poco aceite. Échale chile seco si en tu casa mandan los del picante.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {"nombre":"aceite_freir","palabra":"Dora","enSeg":0.1,"volumenDb":-9}
+      ]
     },
     {
       "id": "beat_17",
@@ -163,7 +201,9 @@
       "texto": "Vierte la mezcla y revuelve hasta que caiga brillante como miel. Apaga el fuego y entonces agrega la ralladura para que huela a naranja.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {"nombre":"agua_chorro","palabra":"Vierte","enSeg":0.1,"volumenDb":-11}
+      ]
     },
     {
       "id": "beat_18",
@@ -171,7 +211,10 @@
       "texto": "Ahora sube el aceite a trescientos setenta y cinco grados. El pollo vuelve uno o dos minutos y esa humedad se escapa hirviendo.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {"nombre":"alarma_01","palabra":"grados.","enSeg":2.57,"volumenDb":-13},
+        {"nombre":"aceite_freir","palabra":"vuelve","enSeg":4.38,"volumenDb":-7}
+      ]
     },
     {
       "id": "beat_19",
@@ -179,7 +222,9 @@
       "texto": "Por eso el tuyo no crujía aunque la receta fuera buena. La primera fritura cocina la carne pero la segunda seca la capa.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {"nombre":"mordida_crujiente","palabra":"capa.","enSeg":6.9,"volumenDb":-5}
+      ]
     },
     {
       "id": "beat_20",
@@ -187,7 +232,9 @@
       "texto": "Pásalo por la salsa solo hasta que brille y sírvelo enseguida. Si lo dejas esperando en el plato se vuelve a ablandar.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {"nombre":"burbujas_gas","palabra":"salsa","enSeg":0.92,"volumenDb":-11}
+      ]
     },
     {
       "id": "beat_21",
@@ -195,7 +242,11 @@
       "texto": "Ten listo el arroz y sienta a todos antes de bañarlo. Mándaselo a quien siempre pide este pollo por teléfono.",
       "pausaPreSeg": 0.1,
       "pausaPostSeg": 0.22,
-      "sfx": []
+      "sfx": [
+        {"nombre":"vapor_silbido","palabra":"arroz","enSeg":0.7,"volumenDb":-12},
+        {"nombre":"timbre_telefono_fijo","palabra":"teléfono.","enSeg":5.98,"volumenDb":-9},
+        {"nombre":"mordida_crujiente","palabra":"teléfono.","enSeg":6.48,"volumenDb":-5}
+      ]
     }
   ]
 }

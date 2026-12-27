@@ -199,16 +199,16 @@ async function comparar() {
   return informe;
 }
 
-async function aprobar() {
-  // Permiso del dueño, de un solo uso y solo para estos fotogramas: el de su botón en Claude Code o, si no lo hay, una ventana.
+async function aprobar({ confirmadoEnChat = false } = {}) {
+  // Permiso del dueño, de un solo uso y solo para estos fotogramas: confirmado en el chat.
   let permiso = gastarPermiso();
-  const via = permiso ? 'pregunta' : 'ventana';
+  const via = permiso ? 'pregunta' : 'chat';
   if (!permiso) {
     const falta = prepararPregunta();
     if (falta) throw new Error(`[regresion] Aún no se puede aprobar: ${falta}`);
     const { hojaDiferencias } = JSON.parse(fs.readFileSync(RUTA_INFORME, 'utf8'));
-    const si = preguntar({ titulo: 'dibujos de la librería', texto: 'Un cambio en la librería altera cómo se dibujan los videos. La imagen con el antes y el después se abre en otra ventana.\n\n¿Aceptas estos dibujos como la nueva referencia?', si: OPCION_APROBAR, no: 'No aprobar', imagen: path.join(RAIZ, hojaDiferencias) });
-    if (!anotarRespuesta(si ? OPCION_APROBAR : '')) throw new Error(`[regresion] ${NO_INSISTAS}`);
+    if (!confirmadoEnChat) throw new Error(`[regresion] Enseña ${hojaDiferencias} al dueño en el chat (no se abren ventanas). Cuando apruebe, corre: npm run regresion:aprobar -- --confirmado-en-chat`);
+    if (!anotarRespuesta(OPCION_APROBAR)) throw new Error(`[regresion] ${NO_INSISTAS}`);
     permiso = gastarPermiso();
   }
   // Se aprueba exactamente lo que el dueño vio en la última comparación, si es de esta misma librería.
@@ -252,7 +252,7 @@ function verificarHook() {
     `\n[regresion] Este commit cambia ${tocados.length} archivo(s) de libreria/ o motor/ y no hay regresión visual en verde para esta versión.\n` +
       (informe && informe.huellaLibreria === huella && !informe.ok
         ? `  Último resultado: ${informe.totales.distintos} fotograma(s) distintos → ${informe.hojaDiferencias}\n` +
-          '  Si el cambio es intencional, el DUEÑO lo aprueba con la pregunta «Dibujos · librería: ...» o en la ventana que le abre npm run regresion:aprobar\n'
+          '  Si el cambio es intencional, enséñale la imagen al dueño en el chat y, cuando apruebe, corre npm run regresion:aprobar -- --confirmado-en-chat\n'
         : '  Corre: npm run regresion:visual\n') +
       '  Los agentes no pueden aprobar por su cuenta ni saltarse esta compuerta (nunca uses git commit --no-verify).\n'
   );
@@ -270,7 +270,7 @@ async function principal() {
   }
   if (args.includes('--aprobar')) {
     try {
-      const m = await aprobar();
+      const m = await aprobar({ confirmadoEnChat: args.includes('--confirmado-en-chat') });
       console.log(`[regresion] ✓ Set dorado aprobado: ${m.casos.length} fotogramas (huella ${m.huellaLibreria}).`);
     } catch (e) {
       console.error(e.message);
@@ -291,7 +291,7 @@ async function principal() {
   if (informe.sinReferencia) console.log('  Aún no hay set dorado: estos fotogramas serían la primera referencia.');
   if (informe.hojaDiferencias) console.log(`  Imagen para el dueño: ${informe.hojaDiferencias}`);
   if (!informe.ok) {
-    console.log('  Si el cambio es intencional, enseña la imagen al dueño y pregúntale con AskUserQuestion: "Dibujos · librería: ..." (opciones "Aprobar" y "No aprobar"). En otro programa: npm run regresion:aprobar le abre una ventana.');
+    console.log('  Si el cambio es intencional, enseña la imagen al dueño en el chat y, cuando apruebe, corre: npm run regresion:aprobar -- --confirmado-en-chat');
     process.exit(2);
   }
 }

@@ -34,6 +34,9 @@ svg += escenario({ lugar: 'parque', hora: 'atardecer', mas: [{ tipo: 'bicicleta'
 - **Naturaleza:** `arbol` (`especie`: `frondoso pino cipres palmera florido otono frutal seco`; `alto` en cm, `semilla`), `arbusto flores roca`.
 - **Calle:** `banca farola semaforo(luz) basurero hidrante buzon senal(especie: alto|calle|aviso, texto) poste parada cerca(ancho) carro(color, taxi, avanza) bus(letrero) bicicleta puesto(letrero) fuente maceta bolsas`.
 - **Interior:** `mesa silla sofa cama lampara colgante televisor nevera estante escritorio cuadro reloj(hora, minuto)`.
+- **Hábitos y oficina:** `escalera_elevador(abierto, piso, colorPared, colorEscalon)` · `espejo_cuerpo(ancho, alto, color, capa: 'todo'|'fondo'|'frente')` · `silla_oficina(reclinada, color, lado)` · `colchoneta_ejercicio(enrollada, color, largo)` · `mancuerna(color, centrada)` · `cama_lateral(colorManta, colorMadera, colorSabana, capa: 'todo'|'fondo'|'manta', bulto)` · `mesita_noche(luz, color, colorPantalla, conLampara)` · `barra_cocina(ancho, conEstufa, colorTablero, colorAzulejo)` · `papelera_interior(color, papeles)` · `bateria_metabolica(nivel, encendida, etiqueta)`.
+- **Nutrición y gasto:** `vaso_cafe_dulce(variante: 'cafe'|'refresco', colorLiquido, popote, centrada)` · `vaso_agua_hielo(nivel, centrada)` · `taza_cafe_negro(color, vapor, centrada)` · `plato_vacio(color, diametro)` · `plato_huevos(color, diametro)` · `lata_atun(colorEtiqueta, tenedor)` · `plato_pollo_legumbres(color, diametro)` · `bolsa_botana(color, acento, migas)` · `ticket_caro(arrugado, tacha, total)` · `tarjeta_gym(tacha, texto, precio, centrada)`.
+- **Uso directo (macro / mano / primer plano):** `import { objeto } from '@libreria/escenarios2d/index.js';` → `objeto(tipo, opciones, t, { hora, clima, z, A })` devuelve el SVG en cm con apoyo en `(0,0)`. (`centrada: true` en mano/agarre.)
 
 ## Reglas
 1. Varía lugar, hora y clima entre videos y dentro de un video: el clima también cuenta la emoción.
@@ -43,4 +46,4 @@ svg += escenario({ lugar: 'parque', hora: 'atardecer', mas: [{ tipo: 'bicicleta'
 5. Tras tocar el molde: `npm run probar:escenarios` debe dar 0 fallos.
 
 ## Límites actuales
-Muebles, vehículos y árboles se ven siempre de frente o de lado: se acercan y se tapan bien, pero no giran. Edificios, casas, suelo y cuartos sí tienen volumen. Las personas aún no se sientan. En `sala` y `oficina` la lámpara `colgante` puede quedar a la altura de las cabezas: quítala de `cosas`. En un video se usa dentro de un plano (ver «Usarlos en un video» en `../personajes2d/GUIA.md`).
+Muebles, vehículos y árboles se ven siempre de frente o de lado: se acercan y se tapan bien, pero no giran. Edificios, casas, suelo y cuartos sí tienen volumen. Para sentar una persona usa `sentar({ guinada, brazos: 'mesa'|'regazo' })` de `@libreria/personajes2d`. En `sala` y `oficina` la lámpara `colgante` puede quedar a la altura de las cabezas: quítala de `cosas`. En un video se usa dentro de un plano (ver «Usarlos en un video» en `../personajes2d/GUIA.md`).

@@ -131,7 +131,7 @@ Salida principal: `salida/<id>/<id>.mp4` (y `salida/<id>/<id>_movimiento_reducid
 
 - `--exigir-qa`: aborta si el puntaje Stupy Doo es < 85. Se omite con `--beat=<id>` y no actúa si `qa_resultados.json` no existe: **no sustituye tu lectura del QA**.
 - `--modo=max|normal`: más workers y ajustes de máxima potencia.
-- `--gpu=auto|nvidia|intel` y `--encoder=auto|nvenc|x264`: para problemas de GPU o encoder.
+- `--gpu=auto|nvidia` y `--encoder=auto|nvenc|x264`: para problemas de GPU o encoder. La gráfica integrada está bloqueada.
 - `--workers=N`, `--formato=jpeg|png`.
 - `--motion-blur` con `--submuestras=1..16` y `--obturador=0.05..1.0`: solo si el proyecto lo pide.
 - `--beat=<id>`: renderiza un solo beat (no usa la ruta incremental).

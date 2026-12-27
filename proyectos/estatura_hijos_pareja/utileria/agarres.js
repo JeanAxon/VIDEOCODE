@@ -23,8 +23,11 @@ export const CANTO = { d: [[0.85, 0.75, 0.40, 0.04], [0.85, 0.78, 0.40, 0], [0.8
 export const agarrarCanto = (persona, s, punto, { dedos, palma, hondo = 0.094, ...o }) => ({ en: muñecaPara(punto, [0.045, -0.050, hondo], { dedos, palma, escala: escalaDe(persona), lado: s < 0 ? 1 : -1 }), dedos, palma, pose: CANTO, ...o });
 /** Escribir: la pluma pasa por las yemas y descansa en la horquilla del pulgar; su punta cae justo en `punta`. s: -1 mano derecha. */
 const YEMAS = [0.0300, -0.0660, 0.1180]; const COLA = [0.10, 0.78, -0.62];
-export function escribirCon(persona, s, pluma, punta, { dedos, palma, asoma = 0.040, ...o }) {
-  const lado = s < 0 ? 1 : -1; const escala = escalaDe(persona); const c = V3(...COLA).normalize(); const q = [0, 1, 2].map((i) => YEMAS[i] - c.getComponent(i) * asoma); const cola = V3(c.x * lado, c.y, c.z).applyMatrix4(mano(dedos, palma)); pluma.visible = true; pluma.poner(punta, cola); return { en: muñecaPara(punta, q, { dedos, palma, escala, lado }), dedos, palma, pose: 'lapiz', ...o };
+/** Trípode visible de frente: la pluma pasa entre el índice (delante) y el pulgar (a su lado), sobre el corazón, y sale por la horquilla. Contactos calculados con `pielDe` para una pluma de 12,5 mm: no retocar a ojo. Se pide con `agarre: TRIPODE`. */
+export const TRIPODE = { yemas: [0.0338, -0.0707, 0.0883], cola: [0.3567, 0.8294, -0.4299], pose: { d: [[0.479, 1.307, 0.604, 0.046], [1.048, 1.294, 0.058, 0.084], [1.248, 1.15, 0.6, -0.02], [1.3, 1.3, 0.7, -0.05]], p: [[0.165, -0.919, 0.438], [0.119, -0.307, 0.229]] } };
+const LAPIZ = { yemas: YEMAS, cola: COLA, pose: 'lapiz' };
+export function escribirCon(persona, s, pluma, punta, { dedos, palma, asoma = 0.040, agarre = LAPIZ, ...o }) {
+  const lado = s < 0 ? 1 : -1; const escala = escalaDe(persona); const c = V3(...agarre.cola).normalize(); const q = [0, 1, 2].map((i) => agarre.yemas[i] - c.getComponent(i) * asoma); const cola = V3(c.x * lado, c.y, c.z).applyMatrix4(mano(dedos, palma)); pluma.visible = true; pluma.poner(punta, cola); return { en: muñecaPara(punta, q, { dedos, palma, escala, lado }), dedos, palma, pose: agarre.pose, ...o };
 }
 /** Ofrecer la pluma: igual que al escribir, pero al revés. El extremo del clip queda en `extremo`, del lado de quien la recibe, y la punta apunta a quien la da. `cola`: del extremo hacia la mano; `hacia`: a dónde miran los dedos. */
 export function ofrecerPluma(persona, s, pluma, extremo, { cola, hacia, ...o }) {

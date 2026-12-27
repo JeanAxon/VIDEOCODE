@@ -1,0 +1,178 @@
+{
+  "perfil": "stupy_doo",
+  "estilo": "estudio3d",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "salto_juguetona",
+    "archivo": "libreria/audio/musica/salto_juguetona.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "¿QUIÉN ENSUCIÓ LA ENSALADA?",
+      "texto": "Tu suegra lava el pollo crudo y tú le dices que no. Una de las dos está dejando bacterias en la ensalada.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "«MI MAMÁ LO LAVABA»",
+      "texto": "Ella lo lava para quitarle la sangre y lo baboso. Dice que así lo hacía su mamá y que nadie se enfermó.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "LA PELEA DEL DOMINGO",
+      "texto": "Tú leíste que al lavarlo las bacterias brincan por toda la cocina. Por eso cada domingo se pelean por lo mismo frente al fregadero.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "300 COCINEROS GRABADOS",
+      "texto": "Unos científicos juntaron a trescientas personas que decían lavar el pollo como tu suegra. Las grabaron mientras cocinaban unos muslos y preparaban una ensalada.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "EL POLLO TRAMPA",
+      "texto": "Pero nadie les contó que ese pollo traía una trampa. Le habían puesto una bacteria inofensiva para seguirle el rastro por la cocina.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "DOS BANDOS",
+      "texto": "A la mitad la dejaron cocinar sin darle ningún consejo. Unos lo lavaron como tu suegra y otros lo dejaron sin lavar como tú.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "LOS QUE LO LAVARON",
+      "texto": "Al final buscaron la bacteria en la lechuga de cada quien. Entre los que lavaron el pollo salió en una de cada cuatro ensaladas.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "YA LO IBAS A MANDAR",
+      "texto": "Aquí ya ibas a mandarle este video a tu suegra. Pero todavía faltan las ensaladas de los que no lo lavaron.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "SON LAS DOS",
+      "texto": "Ahí la bacteria salió en casi una de cada tres. Te dije que era una de las dos y resulta que son las dos.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "NADIE VA GANANDO",
+      "texto": "La diferencia es tan chica que la pelea sigue sin ganadora. Dejarlo sin lavar es buena idea pero no bastó para salvar la ensalada.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "LA SOSPECHA",
+      "texto": "Hasta el fregadero se ensució entre los que no lavaron el pollo. Los científicos sospechan de manos mal lavadas que pasaron del pollo a la lechuga.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.28,
+      "sfx": []
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "LIMÓN Y VINAGRE",
+      "texto": "Tu suegra no se rinde y le echa limón y vinagre. Seguro en tu casa también lo hacen pero así no mueren las bacterias.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "LA LECHUGA NO SE COCINA",
+      "texto": "Lo que sí las mata es cocinar bien el pollo por dentro. Pero la lechuga nunca pasa por el fuego y te la comes así.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "LA OTRA MITAD",
+      "texto": "A la otra mitad le dieron consejos como no lavar el pollo y casi todos hicieron caso. Entre los que hicieron caso la bacteria salió solo en una de cada siete ensaladas.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.28,
+      "sfx": []
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "PRIMERO LA ENSALADA",
+      "texto": "Entonces este domingo prepara la ensalada antes de sacar el pollo. Después de tocarlo lávate las manos veinte segundos con jabón.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "LO MÁS SEGURO",
+      "texto": "En lo del pollo la razón la tienes tú. Lo más seguro es no lavarlo aunque así lo hiciera su mamá.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_17",
+      "titularSugerido": "SI AUN ASÍ LO LAVA",
+      "texto": "Pero tu suegra lo va a seguir lavando de todos modos. Que abra poquito la llave y talle el fregadero con agua caliente y jabón.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_18",
+      "titularSugerido": "MÍRENSE LAS MANOS",
+      "texto": "Mándaselo a quien te discute lo del pollo cada domingo. La próxima vez no le mires el pollo. Mírense las manos.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    }
+  ]
+}

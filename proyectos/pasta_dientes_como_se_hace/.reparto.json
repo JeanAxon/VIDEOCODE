@@ -1,0 +1,167 @@
+{
+  "version": "reparto/1",
+  "agentes": {
+    "a1e5c9da01143c811": {
+      "estaciones": [
+        "guion"
+      ]
+    },
+    "aca83545f5501a41d": {
+      "estaciones": [
+        "estilo"
+      ]
+    },
+    "aeae2966cb0105825": {
+      "estaciones": [
+        "audio"
+      ]
+    },
+    "a3c50de988925f8d2": {
+      "estaciones": [
+        "estilo"
+      ]
+    },
+    "a2d1db1de8b9ef485": {
+      "estaciones": [
+        "direccion"
+      ]
+    },
+    "af3c241902f43c77d": {
+      "estaciones": [
+        "guion",
+        "audio",
+        "escenas"
+      ]
+    }
+  },
+  "archivos": {
+    "investigacion.md": {
+      "autor": "a1e5c9da01143c811",
+      "limpio": true,
+      "fecha": "2026-12-26T03:00:43.081Z",
+      "huella": "00257f018e09a43419400dce"
+    },
+    "borrador_guion.md": {
+      "autor": "a1e5c9da01143c811",
+      "limpio": true,
+      "fecha": "2026-12-26T03:00:43.082Z",
+      "huella": "a9143dba4e0e94a19dc8d2dc"
+    },
+    "guion.json": {
+      "autor": "af3c241902f43c77d",
+      "limpio": true,
+      "fecha": "2026-12-27T02:35:24.561Z",
+      "huella": "69afc41b22465358fe1e0752"
+    },
+    "estilo.json": {
+      "autor": "aca83545f5501a41d",
+      "limpio": true,
+      "fecha": "2026-12-26T03:07:05.132Z",
+      "huella": "68da705a62d20ae64437445e"
+    },
+    "storyboard.md": {
+      "autor": "a2d1db1de8b9ef485",
+      "limpio": true,
+      "fecha": "2026-12-26T16:42:33.949Z",
+      "huella": "f66f1fadede6fec0435e7bfd"
+    },
+    "direccion.md": {
+      "autor": "a2d1db1de8b9ef485",
+      "limpio": true,
+      "fecha": "2026-12-26T16:42:31.559Z",
+      "huella": "57435f543cf28cf0dee2e60d"
+    },
+    "escenas.json": {
+      "autor": "a2d1db1de8b9ef485",
+      "limpio": false,
+      "fecha": "2026-12-26T16:40:45.529Z",
+      "huella": null
+    }
+  },
+  "acciones": {
+    "estilo": {
+      "autor": "a3c50de988925f8d2",
+      "limpio": true,
+      "fecha": "2026-12-26T16:36:11.761Z"
+    },
+    "audio": {
+      "autor": "aeae2966cb0105825",
+      "limpio": true,
+      "fecha": "2026-12-26T03:09:22.253Z"
+    }
+  },
+  "permisos": [],
+  "pasos": {
+    "guion": {
+      "quien": "auto",
+      "via": "pregunta",
+      "fecha": "2026-12-26T02:50:00.195Z"
+    },
+    "imagenes": {
+      "quien": "auto",
+      "via": "pregunta",
+      "fecha": "2026-12-26T02:50:00.208Z"
+    },
+    "voz": {
+      "quien": "auto",
+      "via": "pregunta",
+      "fecha": "2026-12-26T03:05:54.703Z"
+    },
+    "publicacion": {
+      "quien": "auto",
+      "via": "pregunta",
+      "fecha": "2026-12-26T03:05:54.720Z"
+    }
+  },
+  "revisiones": {
+    "guion": {
+      "quien": "manual",
+      "via": "pregunta",
+      "fecha": "2026-12-26T02:50:00.204Z"
+    },
+    "imagenes": {
+      "quien": "manual",
+      "via": "pregunta",
+      "fecha": "2026-12-26T02:50:00.211Z"
+    },
+    "voz": {
+      "quien": "manual",
+      "via": "pregunta",
+      "fecha": "2026-12-26T03:05:54.716Z"
+    },
+    "publicacion": {
+      "quien": "manual",
+      "via": "pregunta",
+      "fecha": "2026-12-26T03:05:54.724Z"
+    }
+  },
+  "modo": {
+    "modo": "pesado",
+    "via": "pregunta",
+    "fecha": "2026-12-26T02:50:22.848Z"
+  },
+  "porAprobar": {
+    "que": "guion",
+    "huella": "aae595eb8094200820b7b39e"
+  },
+  "aprobado": {
+    "guion": {
+      "huella": "aae595eb8094200820b7b39e",
+      "via": "chat",
+      "fecha": "2026-12-26T03:02:24.034Z"
+    },
+    "voz": {
+      "huella": "8bcc16495b51a62024d88f23",
+      "via": "chat",
+      "fecha": "2026-12-26T16:29:32.689Z"
+    }
+  },
+  "estilo": {
+    "propuesta": "tinta",
+    "nombre": "3D con tinta, de día",
+    "estilo": "estudio_3d",
+    "combinacion": "acabado_prestado",
+    "via": "chat",
+    "fecha": "2026-12-26T16:37:22.687Z"
+  }
+}

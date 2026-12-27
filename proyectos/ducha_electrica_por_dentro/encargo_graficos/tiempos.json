@@ -1,0 +1,1707 @@
+{
+ "proyecto": "ducha_electrica_por_dentro",
+ "fps": 30,
+ "framesTotales": 2839,
+ "duracionTotalSeg": 94.63333333333334,
+ "voz": "salida/ducha_electrica_por_dentro/voz_completa.wav",
+ "bloques": [
+  {
+   "id": "beat_01",
+   "titular": "Hay corriente en tu ducha",
+   "texto": "Tu ducha eléctrica esconde un alambre con corriente dentro del agua. Esa misma agua te cae directo en la cabeza.",
+   "inicioSeg": 0,
+   "finSeg": 6.267,
+   "inicioFrame": 0,
+   "frames": 188,
+   "palabras": [
+    {
+     "txt": "Tu",
+     "t0": 0,
+     "t1": 0.16
+    },
+    {
+     "txt": "ducha",
+     "t0": 0.16,
+     "t1": 0.42
+    },
+    {
+     "txt": "eléctrica",
+     "t0": 0.42,
+     "t1": 0.88
+    },
+    {
+     "txt": "esconde",
+     "t0": 0.88,
+     "t1": 1.26
+    },
+    {
+     "txt": "un",
+     "t0": 1.26,
+     "t1": 1.4
+    },
+    {
+     "txt": "alambre",
+     "t0": 1.4,
+     "t1": 1.74
+    },
+    {
+     "txt": "con",
+     "t0": 1.74,
+     "t1": 1.77
+    },
+    {
+     "txt": "corriente",
+     "t0": 1.77,
+     "t1": 2.42
+    },
+    {
+     "txt": "dentro",
+     "t0": 2.42,
+     "t1": 2.76
+    },
+    {
+     "txt": "del",
+     "t0": 2.76,
+     "t1": 3.02
+    },
+    {
+     "txt": "agua.",
+     "t0": 3.02,
+     "t1": 3.28
+    },
+    {
+     "txt": "Esa",
+     "t0": 3.78,
+     "t1": 4.08
+    },
+    {
+     "txt": "misma",
+     "t0": 4.08,
+     "t1": 4.22
+    },
+    {
+     "txt": "agua",
+     "t0": 4.22,
+     "t1": 4.58
+    },
+    {
+     "txt": "te",
+     "t0": 4.58,
+     "t1": 4.74
+    },
+    {
+     "txt": "cae",
+     "t0": 4.74,
+     "t1": 4.98
+    },
+    {
+     "txt": "directo",
+     "t0": 4.98,
+     "t1": 5.4
+    },
+    {
+     "txt": "en",
+     "t0": 5.4,
+     "t1": 5.46
+    },
+    {
+     "txt": "la",
+     "t0": 5.46,
+     "t1": 5.52
+    },
+    {
+     "txt": "cabeza.",
+     "t0": 5.52,
+     "t1": 5.76
+    }
+   ]
+  },
+  {
+   "id": "beat_02",
+   "titular": "Un resorte desnudo",
+   "texto": "Ese alambre va enrollado como un resorte y en muchas duchas está desnudo. El agua lo toca al pasar y por eso sale caliente enseguida.",
+   "inicioSeg": 6.267,
+   "finSeg": 14.267,
+   "inicioFrame": 188,
+   "frames": 240,
+   "palabras": [
+    {
+     "txt": "Ese",
+     "t0": 6.367,
+     "t1": 6.687
+    },
+    {
+     "txt": "alambre",
+     "t0": 6.687,
+     "t1": 7.087
+    },
+    {
+     "txt": "va",
+     "t0": 7.087,
+     "t1": 7.227
+    },
+    {
+     "txt": "enrollado",
+     "t0": 7.227,
+     "t1": 7.727
+    },
+    {
+     "txt": "como",
+     "t0": 7.727,
+     "t1": 7.927
+    },
+    {
+     "txt": "un",
+     "t0": 7.927,
+     "t1": 8.067
+    },
+    {
+     "txt": "resorte",
+     "t0": 8.067,
+     "t1": 8.487
+    },
+    {
+     "txt": "y",
+     "t0": 8.487,
+     "t1": 8.727
+    },
+    {
+     "txt": "en",
+     "t0": 8.727,
+     "t1": 8.867
+    },
+    {
+     "txt": "muchas",
+     "t0": 8.867,
+     "t1": 9.107
+    },
+    {
+     "txt": "duchas",
+     "t0": 9.107,
+     "t1": 9.567
+    },
+    {
+     "txt": "está",
+     "t0": 9.567,
+     "t1": 9.847
+    },
+    {
+     "txt": "desnudo.",
+     "t0": 9.847,
+     "t1": 10.287
+    },
+    {
+     "txt": "El",
+     "t0": 10.847,
+     "t1": 11.047
+    },
+    {
+     "txt": "agua",
+     "t0": 11.047,
+     "t1": 11.247
+    },
+    {
+     "txt": "lo",
+     "t0": 11.247,
+     "t1": 11.407
+    },
+    {
+     "txt": "toca",
+     "t0": 11.407,
+     "t1": 11.647
+    },
+    {
+     "txt": "al",
+     "t0": 11.647,
+     "t1": 11.807
+    },
+    {
+     "txt": "pasar",
+     "t0": 11.807,
+     "t1": 12.107
+    },
+    {
+     "txt": "y",
+     "t0": 12.107,
+     "t1": 12.367
+    },
+    {
+     "txt": "por",
+     "t0": 12.367,
+     "t1": 12.547
+    },
+    {
+     "txt": "eso",
+     "t0": 12.547,
+     "t1": 12.707
+    },
+    {
+     "txt": "sale",
+     "t0": 12.707,
+     "t1": 12.927
+    },
+    {
+     "txt": "caliente",
+     "t0": 12.927,
+     "t1": 13.347
+    },
+    {
+     "txt": "enseguida.",
+     "t0": 13.347,
+     "t1": 13.827
+    }
+   ]
+  },
+  {
+   "id": "beat_03",
+   "titular": "El agua lleva corriente",
+   "texto": "Pero el agua de la llave también deja pasar la electricidad. Lleva sales disueltas y por ahí la corriente busca llegar hasta tu cuerpo.",
+   "inicioSeg": 14.267,
+   "finSeg": 21.5,
+   "inicioFrame": 428,
+   "frames": 217,
+   "palabras": [
+    {
+     "txt": "Pero",
+     "t0": 14.417,
+     "t1": 14.637
+    },
+    {
+     "txt": "el",
+     "t0": 14.637,
+     "t1": 14.757
+    },
+    {
+     "txt": "agua",
+     "t0": 14.757,
+     "t1": 14.897
+    },
+    {
+     "txt": "de",
+     "t0": 14.897,
+     "t1": 15.037
+    },
+    {
+     "txt": "la",
+     "t0": 15.037,
+     "t1": 15.137
+    },
+    {
+     "txt": "llave",
+     "t0": 15.137,
+     "t1": 15.377
+    },
+    {
+     "txt": "también",
+     "t0": 15.377,
+     "t1": 15.617
+    },
+    {
+     "txt": "deja",
+     "t0": 15.617,
+     "t1": 15.917
+    },
+    {
+     "txt": "pasar",
+     "t0": 15.917,
+     "t1": 16.197
+    },
+    {
+     "txt": "la",
+     "t0": 16.197,
+     "t1": 16.377
+    },
+    {
+     "txt": "electricidad.",
+     "t0": 16.377,
+     "t1": 16.977
+    },
+    {
+     "txt": "Lleva",
+     "t0": 17.337,
+     "t1": 17.757
+    },
+    {
+     "txt": "sales",
+     "t0": 17.757,
+     "t1": 17.997
+    },
+    {
+     "txt": "disueltas",
+     "t0": 17.997,
+     "t1": 18.717
+    },
+    {
+     "txt": "y",
+     "t0": 18.717,
+     "t1": 18.857
+    },
+    {
+     "txt": "por",
+     "t0": 18.857,
+     "t1": 19.037
+    },
+    {
+     "txt": "ahí",
+     "t0": 19.037,
+     "t1": 19.197
+    },
+    {
+     "txt": "la",
+     "t0": 19.197,
+     "t1": 19.297
+    },
+    {
+     "txt": "corriente",
+     "t0": 19.297,
+     "t1": 19.737
+    },
+    {
+     "txt": "busca",
+     "t0": 19.737,
+     "t1": 20.037
+    },
+    {
+     "txt": "llegar",
+     "t0": 20.037,
+     "t1": 20.297
+    },
+    {
+     "txt": "hasta",
+     "t0": 20.297,
+     "t1": 20.557
+    },
+    {
+     "txt": "tu",
+     "t0": 20.557,
+     "t1": 20.697
+    },
+    {
+     "txt": "cuerpo.",
+     "t0": 20.697,
+     "t1": 20.957
+    }
+   ]
+  },
+  {
+   "id": "beat_04",
+   "titular": "Primera defensa",
+   "texto": "Lo primero que te cuida es que esa agua conduce bastante mal. Por eso hay fabricantes que no permiten usarla con agua muy salada.",
+   "inicioSeg": 21.5,
+   "finSeg": 29.2,
+   "inicioFrame": 645,
+   "frames": 231,
+   "palabras": [
+    {
+     "txt": "Lo",
+     "t0": 21.6,
+     "t1": 21.82
+    },
+    {
+     "txt": "primero",
+     "t0": 21.82,
+     "t1": 22.1
+    },
+    {
+     "txt": "que",
+     "t0": 22.1,
+     "t1": 22.26
+    },
+    {
+     "txt": "te",
+     "t0": 22.26,
+     "t1": 22.38
+    },
+    {
+     "txt": "cuida",
+     "t0": 22.38,
+     "t1": 22.72
+    },
+    {
+     "txt": "es",
+     "t0": 22.72,
+     "t1": 23.0
+    },
+    {
+     "txt": "que",
+     "t0": 23.0,
+     "t1": 23.14
+    },
+    {
+     "txt": "esa",
+     "t0": 23.14,
+     "t1": 23.4
+    },
+    {
+     "txt": "agua",
+     "t0": 23.4,
+     "t1": 23.7
+    },
+    {
+     "txt": "conduce",
+     "t0": 23.7,
+     "t1": 24.14
+    },
+    {
+     "txt": "bastante",
+     "t0": 24.14,
+     "t1": 24.42
+    },
+    {
+     "txt": "mal.",
+     "t0": 24.42,
+     "t1": 24.88
+    },
+    {
+     "txt": "Por",
+     "t0": 25.36,
+     "t1": 25.6
+    },
+    {
+     "txt": "eso",
+     "t0": 25.6,
+     "t1": 25.8
+    },
+    {
+     "txt": "hay",
+     "t0": 25.8,
+     "t1": 25.98
+    },
+    {
+     "txt": "fabricantes",
+     "t0": 25.98,
+     "t1": 26.58
+    },
+    {
+     "txt": "que",
+     "t0": 26.58,
+     "t1": 26.78
+    },
+    {
+     "txt": "no",
+     "t0": 26.78,
+     "t1": 26.92
+    },
+    {
+     "txt": "permiten",
+     "t0": 26.92,
+     "t1": 27.32
+    },
+    {
+     "txt": "usarla",
+     "t0": 27.32,
+     "t1": 27.72
+    },
+    {
+     "txt": "con",
+     "t0": 27.72,
+     "t1": 27.88
+    },
+    {
+     "txt": "agua",
+     "t0": 27.88,
+     "t1": 28.12
+    },
+    {
+     "txt": "muy",
+     "t0": 28.12,
+     "t1": 28.34
+    },
+    {
+     "txt": "salada.",
+     "t0": 28.34,
+     "t1": 28.8
+    }
+   ]
+  },
+  {
+   "id": "beat_05",
+   "titular": "Un hilito se escapa",
+   "texto": "Pero conducir mal no es lo mismo que no conducir nada. Un hilito de corriente todavía puede escaparse con el chorro.",
+   "inicioSeg": 29.2,
+   "finSeg": 35.9,
+   "inicioFrame": 876,
+   "frames": 201,
+   "palabras": [
+    {
+     "txt": "Pero",
+     "t0": 29.35,
+     "t1": 29.55
+    },
+    {
+     "txt": "conducir",
+     "t0": 29.55,
+     "t1": 30.05
+    },
+    {
+     "txt": "mal",
+     "t0": 30.05,
+     "t1": 30.29
+    },
+    {
+     "txt": "no",
+     "t0": 30.29,
+     "t1": 30.63
+    },
+    {
+     "txt": "es",
+     "t0": 30.63,
+     "t1": 30.73
+    },
+    {
+     "txt": "lo",
+     "t0": 30.73,
+     "t1": 30.85
+    },
+    {
+     "txt": "mismo",
+     "t0": 30.85,
+     "t1": 31.11
+    },
+    {
+     "txt": "que",
+     "t0": 31.11,
+     "t1": 31.31
+    },
+    {
+     "txt": "no",
+     "t0": 31.31,
+     "t1": 31.43
+    },
+    {
+     "txt": "conducir",
+     "t0": 31.43,
+     "t1": 31.91
+    },
+    {
+     "txt": "nada.",
+     "t0": 31.91,
+     "t1": 32.17
+    },
+    {
+     "txt": "Un",
+     "t0": 32.69,
+     "t1": 32.87
+    },
+    {
+     "txt": "hilito",
+     "t0": 32.87,
+     "t1": 33.23
+    },
+    {
+     "txt": "de",
+     "t0": 33.23,
+     "t1": 33.35
+    },
+    {
+     "txt": "corriente",
+     "t0": 33.35,
+     "t1": 33.77
+    },
+    {
+     "txt": "todavía",
+     "t0": 33.77,
+     "t1": 34.09
+    },
+    {
+     "txt": "puede",
+     "t0": 34.09,
+     "t1": 34.47
+    },
+    {
+     "txt": "escaparse",
+     "t0": 34.47,
+     "t1": 34.97
+    },
+    {
+     "txt": "con",
+     "t0": 34.97,
+     "t1": 35.09
+    },
+    {
+     "txt": "el",
+     "t0": 35.09,
+     "t1": 35.19
+    },
+    {
+     "txt": "chorro.",
+     "t0": 35.19,
+     "t1": 35.53
+    }
+   ]
+  },
+  {
+   "id": "beat_06",
+   "titular": "El cable verde",
+   "texto": "Entonces entra en juego el cable verde que sale de tu ducha. Por dentro se une a un metal que toca el agua antes de salir.",
+   "inicioSeg": 35.9,
+   "finSeg": 43.633,
+   "inicioFrame": 1077,
+   "frames": 232,
+   "palabras": [
+    {
+     "txt": "Entonces",
+     "t0": 36.0,
+     "t1": 36.4
+    },
+    {
+     "txt": "entra",
+     "t0": 36.4,
+     "t1": 36.86
+    },
+    {
+     "txt": "en",
+     "t0": 36.86,
+     "t1": 36.98
+    },
+    {
+     "txt": "juego",
+     "t0": 36.98,
+     "t1": 37.14
+    },
+    {
+     "txt": "el",
+     "t0": 37.14,
+     "t1": 37.34
+    },
+    {
+     "txt": "cable",
+     "t0": 37.34,
+     "t1": 37.56
+    },
+    {
+     "txt": "verde",
+     "t0": 37.56,
+     "t1": 37.88
+    },
+    {
+     "txt": "que",
+     "t0": 37.88,
+     "t1": 38.04
+    },
+    {
+     "txt": "sale",
+     "t0": 38.04,
+     "t1": 38.28
+    },
+    {
+     "txt": "de",
+     "t0": 38.28,
+     "t1": 38.44
+    },
+    {
+     "txt": "tu",
+     "t0": 38.44,
+     "t1": 38.6
+    },
+    {
+     "txt": "ducha.",
+     "t0": 38.6,
+     "t1": 38.98
+    },
+    {
+     "txt": "Por",
+     "t0": 39.44,
+     "t1": 39.64
+    },
+    {
+     "txt": "dentro",
+     "t0": 39.64,
+     "t1": 39.9
+    },
+    {
+     "txt": "se",
+     "t0": 39.9,
+     "t1": 40.14
+    },
+    {
+     "txt": "une",
+     "t0": 40.14,
+     "t1": 40.36
+    },
+    {
+     "txt": "a",
+     "t0": 40.36,
+     "t1": 40.56
+    },
+    {
+     "txt": "un",
+     "t0": 40.56,
+     "t1": 40.68
+    },
+    {
+     "txt": "metal",
+     "t0": 40.68,
+     "t1": 40.94
+    },
+    {
+     "txt": "que",
+     "t0": 40.94,
+     "t1": 41.14
+    },
+    {
+     "txt": "toca",
+     "t0": 41.14,
+     "t1": 41.46
+    },
+    {
+     "txt": "el",
+     "t0": 41.46,
+     "t1": 41.6
+    },
+    {
+     "txt": "agua",
+     "t0": 41.6,
+     "t1": 41.82
+    },
+    {
+     "txt": "antes",
+     "t0": 41.82,
+     "t1": 42.22
+    },
+    {
+     "txt": "de",
+     "t0": 42.22,
+     "t1": 42.36
+    },
+    {
+     "txt": "salir.",
+     "t0": 42.36,
+     "t1": 42.58
+    }
+   ]
+  },
+  {
+   "id": "beat_07",
+   "titular": "Se va a la tierra",
+   "texto": "La corriente que se escapa encuentra ese metal antes de encontrarte a ti. Baja por el cable hasta la tierra y tú ni te enteras.",
+   "inicioSeg": 43.633,
+   "finSeg": 51.233,
+   "inicioFrame": 1309,
+   "frames": 228,
+   "palabras": [
+    {
+     "txt": "La",
+     "t0": 43.733,
+     "t1": 43.933
+    },
+    {
+     "txt": "corriente",
+     "t0": 43.933,
+     "t1": 44.373
+    },
+    {
+     "txt": "que",
+     "t0": 44.373,
+     "t1": 44.513
+    },
+    {
+     "txt": "se",
+     "t0": 44.513,
+     "t1": 44.613
+    },
+    {
+     "txt": "escapa",
+     "t0": 44.613,
+     "t1": 45.093
+    },
+    {
+     "txt": "encuentra",
+     "t0": 45.093,
+     "t1": 45.473
+    },
+    {
+     "txt": "ese",
+     "t0": 45.473,
+     "t1": 45.773
+    },
+    {
+     "txt": "metal",
+     "t0": 45.773,
+     "t1": 46.053
+    },
+    {
+     "txt": "antes",
+     "t0": 46.053,
+     "t1": 46.453
+    },
+    {
+     "txt": "de",
+     "t0": 46.453,
+     "t1": 46.613
+    },
+    {
+     "txt": "encontrarte",
+     "t0": 46.613,
+     "t1": 47.153
+    },
+    {
+     "txt": "a",
+     "t0": 47.153,
+     "t1": 47.233
+    },
+    {
+     "txt": "ti.",
+     "t0": 47.233,
+     "t1": 47.353
+    },
+    {
+     "txt": "Baja",
+     "t0": 47.853,
+     "t1": 48.153
+    },
+    {
+     "txt": "por",
+     "t0": 48.153,
+     "t1": 48.333
+    },
+    {
+     "txt": "el",
+     "t0": 48.333,
+     "t1": 48.433
+    },
+    {
+     "txt": "cable",
+     "t0": 48.433,
+     "t1": 48.673
+    },
+    {
+     "txt": "hasta",
+     "t0": 48.673,
+     "t1": 49.033
+    },
+    {
+     "txt": "la",
+     "t0": 49.033,
+     "t1": 49.193
+    },
+    {
+     "txt": "tierra",
+     "t0": 49.193,
+     "t1": 49.493
+    },
+    {
+     "txt": "y",
+     "t0": 49.493,
+     "t1": 49.973
+    },
+    {
+     "txt": "tú",
+     "t0": 49.973,
+     "t1": 50.173
+    },
+    {
+     "txt": "ni",
+     "t0": 50.173,
+     "t1": 50.333
+    },
+    {
+     "txt": "te",
+     "t0": 50.333,
+     "t1": 50.433
+    },
+    {
+     "txt": "enteras.",
+     "t0": 50.433,
+     "t1": 50.833
+    }
+   ]
+  },
+  {
+   "id": "beat_08",
+   "titular": "Míralo en tu casa",
+   "texto": "El problema es que muchas veces ese cable queda suelto o cortado. En tu casa la ducha calienta igual y nada te avisa de la diferencia.",
+   "inicioSeg": 51.233,
+   "finSeg": 58.967,
+   "inicioFrame": 1537,
+   "frames": 232,
+   "palabras": [
+    {
+     "txt": "El",
+     "t0": 51.383,
+     "t1": 51.563
+    },
+    {
+     "txt": "problema",
+     "t0": 51.563,
+     "t1": 51.823
+    },
+    {
+     "txt": "es",
+     "t0": 51.823,
+     "t1": 52.003
+    },
+    {
+     "txt": "que",
+     "t0": 52.003,
+     "t1": 52.063
+    },
+    {
+     "txt": "muchas",
+     "t0": 52.063,
+     "t1": 52.243
+    },
+    {
+     "txt": "veces",
+     "t0": 52.243,
+     "t1": 52.563
+    },
+    {
+     "txt": "ese",
+     "t0": 52.563,
+     "t1": 52.903
+    },
+    {
+     "txt": "cable",
+     "t0": 52.903,
+     "t1": 53.183
+    },
+    {
+     "txt": "queda",
+     "t0": 53.183,
+     "t1": 53.403
+    },
+    {
+     "txt": "suelto",
+     "t0": 53.403,
+     "t1": 53.863
+    },
+    {
+     "txt": "o",
+     "t0": 53.863,
+     "t1": 54.003
+    },
+    {
+     "txt": "cortado.",
+     "t0": 54.003,
+     "t1": 54.503
+    },
+    {
+     "txt": "En",
+     "t0": 54.903,
+     "t1": 55.083
+    },
+    {
+     "txt": "tu",
+     "t0": 55.083,
+     "t1": 55.203
+    },
+    {
+     "txt": "casa",
+     "t0": 55.203,
+     "t1": 55.503
+    },
+    {
+     "txt": "la",
+     "t0": 55.503,
+     "t1": 55.803
+    },
+    {
+     "txt": "ducha",
+     "t0": 55.803,
+     "t1": 56.043
+    },
+    {
+     "txt": "calienta",
+     "t0": 56.043,
+     "t1": 56.503
+    },
+    {
+     "txt": "igual",
+     "t0": 56.503,
+     "t1": 56.683
+    },
+    {
+     "txt": "y",
+     "t0": 56.683,
+     "t1": 57.043
+    },
+    {
+     "txt": "nada",
+     "t0": 57.043,
+     "t1": 57.283
+    },
+    {
+     "txt": "te",
+     "t0": 57.283,
+     "t1": 57.463
+    },
+    {
+     "txt": "avisa",
+     "t0": 57.463,
+     "t1": 57.743
+    },
+    {
+     "txt": "de",
+     "t0": 57.743,
+     "t1": 57.863
+    },
+    {
+     "txt": "la",
+     "t0": 57.863,
+     "t1": 57.943
+    },
+    {
+     "txt": "diferencia.",
+     "t0": 57.943,
+     "t1": 58.183
+    }
+   ]
+  },
+  {
+   "id": "beat_09",
+   "titular": "El truco peligroso",
+   "texto": "Hay quien lo une al cable de al lado para salir del paso. Pero ese cable puede romperse y dejar la ducha con corriente.",
+   "inicioSeg": 58.967,
+   "finSeg": 66.233,
+   "inicioFrame": 1769,
+   "frames": 218,
+   "palabras": [
+    {
+     "txt": "Hay",
+     "t0": 59.067,
+     "t1": 59.347
+    },
+    {
+     "txt": "quien",
+     "t0": 59.347,
+     "t1": 59.507
+    },
+    {
+     "txt": "lo",
+     "t0": 59.507,
+     "t1": 59.707
+    },
+    {
+     "txt": "une",
+     "t0": 59.707,
+     "t1": 59.967
+    },
+    {
+     "txt": "al",
+     "t0": 59.967,
+     "t1": 60.207
+    },
+    {
+     "txt": "cable",
+     "t0": 60.207,
+     "t1": 60.487
+    },
+    {
+     "txt": "de",
+     "t0": 60.487,
+     "t1": 60.687
+    },
+    {
+     "txt": "al",
+     "t0": 60.687,
+     "t1": 60.807
+    },
+    {
+     "txt": "lado",
+     "t0": 60.807,
+     "t1": 61.047
+    },
+    {
+     "txt": "para",
+     "t0": 61.047,
+     "t1": 61.287
+    },
+    {
+     "txt": "salir",
+     "t0": 61.287,
+     "t1": 61.547
+    },
+    {
+     "txt": "del",
+     "t0": 61.547,
+     "t1": 61.727
+    },
+    {
+     "txt": "paso.",
+     "t0": 61.727,
+     "t1": 62.067
+    },
+    {
+     "txt": "Pero",
+     "t0": 62.447,
+     "t1": 62.887
+    },
+    {
+     "txt": "ese",
+     "t0": 62.887,
+     "t1": 63.067
+    },
+    {
+     "txt": "cable",
+     "t0": 63.067,
+     "t1": 63.407
+    },
+    {
+     "txt": "puede",
+     "t0": 63.407,
+     "t1": 63.707
+    },
+    {
+     "txt": "romperse",
+     "t0": 63.707,
+     "t1": 64.387
+    },
+    {
+     "txt": "y",
+     "t0": 64.387,
+     "t1": 64.587
+    },
+    {
+     "txt": "dejar",
+     "t0": 64.587,
+     "t1": 64.807
+    },
+    {
+     "txt": "la",
+     "t0": 64.807,
+     "t1": 64.947
+    },
+    {
+     "txt": "ducha",
+     "t0": 64.947,
+     "t1": 65.247
+    },
+    {
+     "txt": "con",
+     "t0": 65.247,
+     "t1": 65.277
+    },
+    {
+     "txt": "corriente.",
+     "t0": 65.277,
+     "t1": 65.827
+    }
+   ]
+  },
+  {
+   "id": "beat_10",
+   "titular": "El guardián del tablero",
+   "texto": "Por eso en el tablero debe ir un guardián que mide la corriente. Cuando una parte no regresa corta todo en milésimas de segundo.",
+   "inicioSeg": 66.233,
+   "finSeg": 73.633,
+   "inicioFrame": 1987,
+   "frames": 222,
+   "palabras": [
+    {
+     "txt": "Por",
+     "t0": 66.333,
+     "t1": 66.533
+    },
+    {
+     "txt": "eso",
+     "t0": 66.533,
+     "t1": 66.733
+    },
+    {
+     "txt": "en",
+     "t0": 66.733,
+     "t1": 66.873
+    },
+    {
+     "txt": "el",
+     "t0": 66.873,
+     "t1": 66.953
+    },
+    {
+     "txt": "tablero",
+     "t0": 66.953,
+     "t1": 67.393
+    },
+    {
+     "txt": "debe",
+     "t0": 67.393,
+     "t1": 67.653
+    },
+    {
+     "txt": "ir",
+     "t0": 67.653,
+     "t1": 67.853
+    },
+    {
+     "txt": "un",
+     "t0": 67.853,
+     "t1": 67.973
+    },
+    {
+     "txt": "guardián",
+     "t0": 67.973,
+     "t1": 68.413
+    },
+    {
+     "txt": "que",
+     "t0": 68.413,
+     "t1": 68.553
+    },
+    {
+     "txt": "mide",
+     "t0": 68.553,
+     "t1": 68.833
+    },
+    {
+     "txt": "la",
+     "t0": 68.833,
+     "t1": 68.933
+    },
+    {
+     "txt": "corriente.",
+     "t0": 68.933,
+     "t1": 69.433
+    },
+    {
+     "txt": "Cuando",
+     "t0": 69.953,
+     "t1": 70.293
+    },
+    {
+     "txt": "una",
+     "t0": 70.293,
+     "t1": 70.533
+    },
+    {
+     "txt": "parte",
+     "t0": 70.533,
+     "t1": 70.893
+    },
+    {
+     "txt": "no",
+     "t0": 70.893,
+     "t1": 71.133
+    },
+    {
+     "txt": "regresa",
+     "t0": 71.133,
+     "t1": 71.493
+    },
+    {
+     "txt": "corta",
+     "t0": 71.493,
+     "t1": 71.833
+    },
+    {
+     "txt": "todo",
+     "t0": 71.833,
+     "t1": 72.093
+    },
+    {
+     "txt": "en",
+     "t0": 72.093,
+     "t1": 72.293
+    },
+    {
+     "txt": "milésimas",
+     "t0": 72.293,
+     "t1": 72.773
+    },
+    {
+     "txt": "de",
+     "t0": 72.773,
+     "t1": 72.913
+    },
+    {
+     "txt": "segundo.",
+     "t0": 72.913,
+     "t1": 73.233
+    }
+   ]
+  },
+  {
+   "id": "beat_11",
+   "titular": "Aprieta el botón",
+   "texto": "Ese guardián trae un botón de prueba y al apretarlo debe saltar. Un guardián que no salta ya no te está cuidando.",
+   "inicioSeg": 73.633,
+   "finSeg": 80.167,
+   "inicioFrame": 2209,
+   "frames": 196,
+   "palabras": [
+    {
+     "txt": "Ese",
+     "t0": 73.733,
+     "t1": 74.033
+    },
+    {
+     "txt": "guardián",
+     "t0": 74.033,
+     "t1": 74.433
+    },
+    {
+     "txt": "trae",
+     "t0": 74.433,
+     "t1": 74.653
+    },
+    {
+     "txt": "un",
+     "t0": 74.653,
+     "t1": 74.733
+    },
+    {
+     "txt": "botón",
+     "t0": 74.733,
+     "t1": 75.073
+    },
+    {
+     "txt": "de",
+     "t0": 75.073,
+     "t1": 75.133
+    },
+    {
+     "txt": "prueba",
+     "t0": 75.133,
+     "t1": 75.473
+    },
+    {
+     "txt": "y",
+     "t0": 75.473,
+     "t1": 75.733
+    },
+    {
+     "txt": "al",
+     "t0": 75.733,
+     "t1": 75.833
+    },
+    {
+     "txt": "apretarlo",
+     "t0": 75.833,
+     "t1": 76.253
+    },
+    {
+     "txt": "debe",
+     "t0": 76.353,
+     "t1": 76.533
+    },
+    {
+     "txt": "saltar.",
+     "t0": 76.533,
+     "t1": 77.033
+    },
+    {
+     "txt": "Un",
+     "t0": 77.513,
+     "t1": 77.733
+    },
+    {
+     "txt": "guardián",
+     "t0": 77.733,
+     "t1": 78.133
+    },
+    {
+     "txt": "que",
+     "t0": 78.133,
+     "t1": 78.273
+    },
+    {
+     "txt": "no",
+     "t0": 78.273,
+     "t1": 78.393
+    },
+    {
+     "txt": "salta",
+     "t0": 78.393,
+     "t1": 78.713
+    },
+    {
+     "txt": "ya",
+     "t0": 78.713,
+     "t1": 78.853
+    },
+    {
+     "txt": "no",
+     "t0": 78.853,
+     "t1": 78.993
+    },
+    {
+     "txt": "te",
+     "t0": 78.993,
+     "t1": 79.073
+    },
+    {
+     "txt": "está",
+     "t0": 79.073,
+     "t1": 79.253
+    },
+    {
+     "txt": "cuidando.",
+     "t0": 79.253,
+     "t1": 79.673
+    }
+   ]
+  },
+  {
+   "id": "beat_12",
+   "titular": "No era suerte",
+   "texto": "Así que no te salva la suerte cada vez que te bañas. Te salvan un agua que conduce mal y un cable y un guardián.",
+   "inicioSeg": 80.167,
+   "finSeg": 87.2,
+   "inicioFrame": 2405,
+   "frames": 211,
+   "palabras": [
+    {
+     "txt": "Así",
+     "t0": 80.267,
+     "t1": 80.567
+    },
+    {
+     "txt": "que",
+     "t0": 80.567,
+     "t1": 80.747
+    },
+    {
+     "txt": "no",
+     "t0": 80.747,
+     "t1": 80.867
+    },
+    {
+     "txt": "te",
+     "t0": 80.867,
+     "t1": 81.007
+    },
+    {
+     "txt": "salva",
+     "t0": 81.007,
+     "t1": 81.307
+    },
+    {
+     "txt": "la",
+     "t0": 81.307,
+     "t1": 81.407
+    },
+    {
+     "txt": "suerte",
+     "t0": 81.407,
+     "t1": 81.787
+    },
+    {
+     "txt": "cada",
+     "t0": 81.787,
+     "t1": 82.047
+    },
+    {
+     "txt": "vez",
+     "t0": 82.047,
+     "t1": 82.307
+    },
+    {
+     "txt": "que",
+     "t0": 82.307,
+     "t1": 82.427
+    },
+    {
+     "txt": "te",
+     "t0": 82.427,
+     "t1": 82.567
+    },
+    {
+     "txt": "bañas.",
+     "t0": 82.567,
+     "t1": 82.927
+    },
+    {
+     "txt": "Te",
+     "t0": 83.327,
+     "t1": 83.647
+    },
+    {
+     "txt": "salvan",
+     "t0": 83.647,
+     "t1": 83.987
+    },
+    {
+     "txt": "un",
+     "t0": 83.987,
+     "t1": 84.107
+    },
+    {
+     "txt": "agua",
+     "t0": 84.107,
+     "t1": 84.367
+    },
+    {
+     "txt": "que",
+     "t0": 84.367,
+     "t1": 84.547
+    },
+    {
+     "txt": "conduce",
+     "t0": 84.547,
+     "t1": 84.967
+    },
+    {
+     "txt": "mal",
+     "t0": 84.967,
+     "t1": 85.307
+    },
+    {
+     "txt": "y",
+     "t0": 85.307,
+     "t1": 85.527
+    },
+    {
+     "txt": "un",
+     "t0": 85.527,
+     "t1": 85.647
+    },
+    {
+     "txt": "cable",
+     "t0": 85.647,
+     "t1": 86.007
+    },
+    {
+     "txt": "y",
+     "t0": 86.007,
+     "t1": 86.327
+    },
+    {
+     "txt": "un",
+     "t0": 86.327,
+     "t1": 86.447
+    },
+    {
+     "txt": "guardián.",
+     "t0": 86.447,
+     "t1": 86.887
+    }
+   ]
+  },
+  {
+   "id": "beat_13",
+   "titular": "Pregunta por el verde",
+   "texto": "Pregúntales a tus papás por el cable verde de su ducha. Con el primer cosquilleo hay que cortar la luz y llamar a un electricista.",
+   "inicioSeg": 87.2,
+   "finSeg": 94.633,
+   "inicioFrame": 2616,
+   "frames": 223,
+   "palabras": [
+    {
+     "txt": "Pregúntales",
+     "t0": 87.3,
+     "t1": 87.9
+    },
+    {
+     "txt": "a",
+     "t0": 87.9,
+     "t1": 88.08
+    },
+    {
+     "txt": "tus",
+     "t0": 88.08,
+     "t1": 88.22
+    },
+    {
+     "txt": "papás",
+     "t0": 88.22,
+     "t1": 88.66
+    },
+    {
+     "txt": "por",
+     "t0": 88.66,
+     "t1": 88.84
+    },
+    {
+     "txt": "el",
+     "t0": 88.84,
+     "t1": 88.94
+    },
+    {
+     "txt": "cable",
+     "t0": 88.94,
+     "t1": 89.24
+    },
+    {
+     "txt": "verde",
+     "t0": 89.24,
+     "t1": 89.54
+    },
+    {
+     "txt": "de",
+     "t0": 89.54,
+     "t1": 89.66
+    },
+    {
+     "txt": "su",
+     "t0": 89.66,
+     "t1": 89.82
+    },
+    {
+     "txt": "ducha.",
+     "t0": 89.82,
+     "t1": 90.14
+    },
+    {
+     "txt": "Con",
+     "t0": 90.6,
+     "t1": 90.8
+    },
+    {
+     "txt": "el",
+     "t0": 90.8,
+     "t1": 90.92
+    },
+    {
+     "txt": "primer",
+     "t0": 90.92,
+     "t1": 91.18
+    },
+    {
+     "txt": "cosquilleo",
+     "t0": 91.18,
+     "t1": 91.8
+    },
+    {
+     "txt": "hay",
+     "t0": 91.8,
+     "t1": 91.98
+    },
+    {
+     "txt": "que",
+     "t0": 91.98,
+     "t1": 92.08
+    },
+    {
+     "txt": "cortar",
+     "t0": 92.08,
+     "t1": 92.34
+    },
+    {
+     "txt": "la",
+     "t0": 92.34,
+     "t1": 92.58
+    },
+    {
+     "txt": "luz",
+     "t0": 92.58,
+     "t1": 92.78
+    },
+    {
+     "txt": "y",
+     "t0": 92.78,
+     "t1": 93.0
+    },
+    {
+     "txt": "llamar",
+     "t0": 93.0,
+     "t1": 93.34
+    },
+    {
+     "txt": "a",
+     "t0": 93.34,
+     "t1": 93.44
+    },
+    {
+     "txt": "un",
+     "t0": 93.44,
+     "t1": 93.56
+    },
+    {
+     "txt": "electricista.",
+     "t0": 93.56,
+     "t1": 94.18
+    }
+   ]
+  }
+ ]
+}

@@ -7,6 +7,7 @@ import { crearMarcoNietos } from './marco_nietos.js';
 import { marcaEstatura } from './marcas.js';
 import { crearServilleta, crearPluma, crearMedidor } from './cuenta.js';
 import { MESA, tenedorDeMesa } from './comedor.js';
+import { colgarRetrato } from './retrato.js';
 
 export const TODOS = ['novio', 'hermano', 'hija', 'suegra', 'cuarto', 'sillas', 'tenedor'];
 let unico = null;
@@ -23,10 +24,10 @@ export function cena() {
   /** La servilleta de la cuenta delante del novio, para que él la lea. */
   e.ponerHoja = (o = {}) => { const { x = -0.10, z = -0.02, giro = Math.PI, y = MESA + 0.001, vuelco = 0 } = o; e.hoja.visible = true; e.hoja.doblar(o.dobla ?? 0); e.hoja.colocar(x, y, z, giro, vuelco); return e.hoja; };
   /** Deja visible solo lo pedido: nombres de personas, 'cuarto', 'sillas', 'tenedor' y extras. */
-  e.solo = (...ver) => { e.medidor.rotation.x = 0; extra.marco.rotation.z = 0; for (const [o, p] of sitios) o.position.copy(p); for (const o of [...e.cubiertos.children, ...e.vasos.children]) o.visible = true; for (const q of ['novio', 'hija', 'hermano', 'suegra']) { e[q].cabeza.visible = e[q].cuello.visible = true; e[q].lentes.position.set(0, 0, 0); e[q].lentes.rotation.set(0, 0, 0); } for (const q of ['novio', 'hermano', 'hija', 'suegra']) e[q].grupo.visible = ver.includes(q); for (const q of ['cuarto', 'sillas', 'tenedor']) e[q].visible = ver.includes(q); e.reves.visible = e.luces.relleno.visible = false; e.platos.children.forEach((p) => { p.visible = true; p.children.forEach((o) => { o.visible = !o.userData.nina; }); }); for (const k of ['fotos', 'fuente', 'servilletas', 'platos', 'vasos', 'cubiertos', 'mesa']) e[k].visible = true; for (const [k, o] of Object.entries(extra)) (o.grupo || o).visible = ver.includes(k); };
-  e.muñecos = (...ver) => { for (const [k, o] of Object.entries(M)) { o.visible = ver.includes(k); if (o.rotation.x || o.userData.movido) { o.rotation.x = 0; o.userData.movido = false; o.plegar(0); } } };
+  e.solo = (...ver) => { e.medidor.rotation.x = 0; extra.marco.rotation.z = 0; for (const [o, p] of sitios) o.position.copy(p); for (const o of [...e.cubiertos.children, ...e.vasos.children]) o.visible = true; for (const q of ['novio', 'hija', 'hermano', 'suegra']) { e[q].cabeza.visible = e[q].cuello.visible = true; e[q].lentes.position.set(0, 0, 0); e[q].lentes.rotation.set(0, 0, 0); for (const o of e[q].ojos) o.pestanas.visible = true; } for (const q of ['novio', 'hermano', 'hija', 'suegra']) e[q].grupo.visible = ver.includes(q); for (const q of ['cuarto', 'sillas', 'tenedor']) e[q].visible = ver.includes(q); e.reves.visible = e.luces.relleno.visible = false; e.platos.children.forEach((p) => { p.visible = true; p.children.forEach((o) => { o.visible = !o.userData.nina; }); }); for (const k of ['fotos', 'fuente', 'servilletas', 'platos', 'vasos', 'cubiertos', 'mesa']) e[k].visible = true; for (const [k, o] of Object.entries(extra)) (o.grupo || o).visible = ver.includes(k); };
+  e.muñecos = (...ver) => { for (const [k, o] of Object.entries(M)) { o.visible = ver.includes(k); if (o.rotation.x || o.userData.movido) { o.rotation.x = 0; o.userData.movido = false; o.hundir(0).plegar(0); } } };
   window.__E__ = e; window.__MEDIR__ = () => Object.fromEntries(['novio', 'hija', 'hermano', 'suegra'].map((q) => [q, medirDePie(e[q])]));
-  unico = e; return e;
+  e.retratar = colgarRetrato(e); unico = e; return e;
 }
-/** Envuelve un plano: cuelga el comedor del beat que se dibuja y le pasa la escena completa. */
-export const montarEn = (montar) => (e, camara, t) => { cena(); e.suelto.add(unico.grupo); unico.ambiente = window.__VIDEOCODE_CTX__?.escena?.environment || null; montar(unico, camara, t); };
+/** Envuelve un plano: cuelga el comedor del beat que se dibuja, deja hecho el retrato de la pared (una sola vez) y le pasa la escena completa. */
+export const montarEn = (montar) => (e, camara, t) => { cena(); e.suelto.add(unico.grupo); unico.ambiente = window.__VIDEOCODE_CTX__?.escena?.environment || null; unico.retratar(e.suelto); montar(unico, camara, t); };

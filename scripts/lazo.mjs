@@ -266,6 +266,17 @@ export function motivoPrediccion(id, raiz = RAIZ) {
   return `Falta la predicción del video. Lee RENDIMIENTO.md y registra: npm run lazo -- --predecir --proyecto=${id} --tipo=formula|cambio|exploratorio --retencion=<pct> --causa=<causa> --cambio="<único cambio>"`;
 }
 
+/** Cuántos videos nuevos caben antes de que falten mediciones: { libres, faltan }. */
+export function cupoLazo(raiz = RAIZ) {
+  const { config, lotes } = calcularLazo(raiz);
+  const midiendo = lotes.filter((l) => !l.cerrado);
+  const abierto = lotes.at(-1) && !lotes.at(-1).lleno ? config.tamanoLote - lotes.at(-1).miembros.length : 0;
+  // Un lote abierto ya cuenta como «en medición»: es la misma cuenta que hace predecir() al llenarse.
+  const nuevos = Math.max(0, config.lotesEnMedicion + 1 - midiendo.length) * config.tamanoLote;
+  const faltan = midiendo.filter((l) => l.lleno).flatMap((l) => l.miembros.filter((m) => !m.medido).map((m) => m.id));
+  return { libres: abierto + nuevos, faltan };
+}
+
 export function predecir({ id, tipo, retencionPct, causa, cambio }, raiz = RAIZ) {
   const { config, lotes, videos } = calcularLazo(raiz);
   if (!ID_VALIDO.test(id || '')) throw new Error('--proyecto no es válido');

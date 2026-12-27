@@ -11,6 +11,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cargarLimitesDuros, normalizarNombrePerfil, resolverPerfilProyecto } from './limites_duros.mjs';
+import { elegirVersion } from './firma_sonora.mjs';
+import { leerJsonOpcional } from './nucleo_proyectos.mjs';
 import { PERFILES_VOZ_RECOMENDADOS } from './proveedores_voz/registro.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -19,7 +21,6 @@ const RAIZ = path.resolve(__dirname, '..');
 
 const WPM_ESTIMACION_REAL = 160; // objetivo del perfil estricto (150–180 WPM)
 const PAUSA_MAX_BEAT_SEG = 1.2; // pausa total máxima por beat en perfil estricto
-const MUSICA_PISTA_DEFECTO = 'fondo_adictivo_v1';
 const MUSICA_VOLUMEN_DB_DEFECTO = -10;
 const VOZ_PERFIL_DEFECTO = 'reel_qwen3_natural';
 const VOZ_REFERENCIA_DEFECTO = 'narrador_principal';
@@ -394,11 +395,11 @@ export function auditarNarrativaBorrador(borrador, limites = null) {
     );
   }
 
-  const pistaMusica = String(meta.musica_pista || MUSICA_PISTA_DEFECTO).trim();
-  const pistasPermitidas = new Set(lim?.musica?.pistasPermitidas || [MUSICA_PISTA_DEFECTO]);
+  const pistaMusica = pistaMusicaDe(borrador);
+  const pistasPermitidas = new Set(lim?.musica?.pistasPermitidas || [pistaMusica]);
   if (!pistasPermitidas.has(pistaMusica)) {
     errores.push(
-      `musica_pista "${pistaMusica}" no está permitida en reglas/limites_duros.json. Usa "${MUSICA_PISTA_DEFECTO}".`
+      `musica_pista "${pistaMusica}" no está permitida en reglas/limites_duros.json. Usa "salto_intriga", "salto_calida" o "salto_juguetona".`
     );
   }
 
@@ -754,6 +755,12 @@ export function auditarNarrativaBorrador(borrador, limites = null) {
   };
 }
 
+/** La que nombra el borrador o, si no nombra ninguna, la versión de la firma sonora que corresponde al tema. */
+function pistaMusicaDe(borrador) {
+  const escrita = String(borrador?.meta?.musica_pista || '').trim();
+  return escrita || elegirVersion((borrador?.beats || []).map((b) => `${b.titularSugerido || ''} ${b.texto || ''}`).join(' '));
+}
+
 function resolverArchivoMusicaOficial(pista, limites) {
   const archivos = Array.isArray(limites?.musica?.archivosPermitidos) ? limites.musica.archivosPermitidos : [];
   const sufijo = `/${pista}.wav`.toLowerCase();
@@ -801,7 +808,7 @@ export function compilarBorradorAGuion(borrador, limites = null) {
     voz.referenciasEmocion = refsEmocion;
   }
 
-  const pistaMusica = String(meta.musica_pista || MUSICA_PISTA_DEFECTO).trim();
+  const pistaMusica = pistaMusicaDe(borrador);
   const volMin = Number(lim?.musica?.volumenDbMin ?? -18);
   const volMax = Number(lim?.musica?.volumenDbMax ?? -6);
   const volRaw = Number(meta.musica_volumen_db);
@@ -908,6 +915,9 @@ export function compilarGuionProyecto({
       );
     }
 
+    // Un video ya empezado conserva su música si el borrador no pide otra.
+    const pistaPrevia = fs.existsSync(rutaSalida) ? leerJsonOpcional(rutaSalida)?.musica?.pista : null;
+    if (pistaPrevia && !borrador.meta?.musica_pista) borrador.meta = { ...borrador.meta, musica_pista: pistaPrevia };
     guion = compilarBorradorAGuion(borrador, limites);
     fs.mkdirSync(path.dirname(rutaSalida), { recursive: true });
     fs.writeFileSync(rutaSalida, `${JSON.stringify(guion, null, 2)}\n`, 'utf8');

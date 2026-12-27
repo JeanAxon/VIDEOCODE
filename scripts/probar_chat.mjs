@@ -10,11 +10,13 @@ import { TIPOS_FILA } from '../libreria/laboratorio2d/escena.js';
 import {
   EJEMPLO, NOTA_ACTOR, NOTA_FILA, NOTA_OBJETO, NOTA_VERBO, SONIDO_OBJETO, SONIDO_VERBO, anclasEstimadas, hacerEscenas, hacerGuion, leerAccion, leerRespuesta, ponerEfectos, revisar, textoInicial, unir,
 } from './chat_contenido.mjs';
-import { arreglar, arreglarTexto, enLetras, ordenarNumeros, palabraDicha, parecido } from './chat_arreglos.mjs';
+import { arreglar, arreglarCamara, arreglarRitmo, arreglarTexto, enLetras, ordenarNumeros, palabraDicha, parecido } from './chat_arreglos.mjs';
 import { decidir, motivosEstilo, motivosReparto } from './guardian_reparto.mjs';
 import { auditarSfxGuion, cargarCatalogoSfx, cargarLimitesDuros } from './limites_duros.mjs';
-import { anotarAprobacion, comprobarEnlaces, idDeTema, preparar, recibir } from './modo_chat.mjs';
-import { esChat, esRapido, motivosModo } from './modo_rapido.mjs';
+import { agotado, anotarAprobacion, comprobarEnlaces, idDeTema, motivosDelJuez, preparar, prepararAuto, recibir, recibirAuto } from './modo_chat.mjs';
+import { cupoLazo, predecir } from './lazo.mjs';
+import { esAuto, esChat, esRapido, motivosModo } from './modo_rapido.mjs';
+import { faltaPreguntar } from './pasos.mjs';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const copia = (x) => structuredClone(x);
@@ -228,6 +230,55 @@ test('cada fallo mecánico se arregla solo', () => {
   }
 });
 
+test('lo que no se lee sobre su color, o al pulsar un botón, se cambia sin preguntar', () => {
+  const r = respuesta();
+  r.actores.tarjeta = { tipo: 'objeto', objeto: 'tarjeta', texto: '4821', acento: 'ambar' };
+  r.actores.moneda = { tipo: 'objeto', objeto: 'moneda', acento: 'ambar' };
+  r.actores.app = { tipo: 'pantalla', app: 'App', acento: 'verde', filas: [{ id: 'cancelar', tipo: 'boton', texto: 'Cancelar', confirmacion: 'Cancelada' }, { id: 'seguir', tipo: 'boton', texto: 'Seguir' }] };
+  r.beats[1].acciones.push('contra | aparecer | app | junto_a=cajero', 'contra | tocar | app | fila=cancelar', 'esa | tocar | app | fila=seguir');
+  const { datos, hechos } = arreglar(r);
+  assert.deepEqual([datos.actores.tarjeta.acento, datos.actores.app.acento, datos.actores.moneda.acento], ['azul', 'azul', 'ambar']);
+  const [uno, dos] = datos.beats[1].acciones.map(leerAccion).filter((a) => a.actor === 'app' && a.hacer !== 'aparecer');
+  assert.deepEqual([uno.hacer, uno.valor, dos.hacer], ['cambiar', 'Cancelada', 'subrayar']);
+  assert.ok(hechos.some((h) => /no se leía/.test(h.texto)));
+});
+
+test('un encuadre perdido se corrige solo, y si no hay arreglo único vuelve a quien escribe', () => {
+  const r = { beats: [{ n: 7, acciones: ['busca | aparecer | lupa | junto_a=hoja, camara=fija', 'gratis | tachar | app | fila=uno', 'tu | resaltar | tu', 'va | conectar | tu | a=app'] }] };
+  const f = (en, hacer, quien, motivo = 'no está en cuadro (o está apagado) cuando se nombra') => `beat_07 «${en}» (42.4 s) ${hacer} ${quien}: ${motivo}`;
+  const { datos, hechos } = arreglarCamara(r, [f('busca', 'aparecer', 'lupa'), f('gratis', 'tachar', 'app.uno'), f('tu', 'resaltar', 'tu'), 'storyboard beat_07 «x»: `lupa` no está en cuadro.']);
+  const a = datos.beats[0].acciones.map(leerAccion);
+  assert.deepEqual([a[0].camara, a[0].junto_a, a[1].hacer, a[1].fila, a[2].hacer, a[3].camara, hechos.length], [undefined, 'hoja', 'subrayar', 'uno', 'tachar', 'acercar', 3]);
+  assert.equal(arreglarCamara(datos, [f('tu', 'resaltar', 'tu')]), null, 'lo ya probado no se repite');
+  assert.equal(arreglarCamara(r, [f('va', 'conectar', 'app')]), null);
+  assert.equal(arreglarCamara(r, [f('busca', 'aparecer', 'lupa'), 'beat_07 «quince» (19.7 s): se dice 15 y no aparece en pantalla en 2 s']), null, 'o todo o nada');
+});
+
+test('un tramo quieto se mueve solo, en su beat aunque el aviso cite el siguiente', () => {
+  const palabras = (txt) => txt.split(' ').map((x, i) => ({ txt: x, t0: i * 0.5 }));
+  const anclas = { beat_01: { duracion: 3, palabras: palabras('uno dos tres cuatro cinco seis') }, beat_02: { duracion: 3, palabras: palabras('siete ocho nueve diez once doce') } };
+  const r = { actores: {}, beats: [{ n: 1, acciones: ['uno | aparecer | app', 'cinco | subrayar | app | fila=x'] }, { n: 2, acciones: ['ocho | resaltar | app'] }] };
+  const fallo = ['beat_02: sin novedad desde 1.2 s (máximo 2 s)'];
+  const res = arreglarRitmo(r, fallo, anclas);
+  assert.deepEqual(leerAccion(res.datos.beats[0].acciones[2]), { en: 'cinco', hacer: 'crecer', actor: 'app', factor: 1.15, camara: 'fija' });
+  assert.equal(res.datos.beats[1].acciones.length, 1);
+  assert.equal(arreglarRitmo(res.datos, fallo, anclas), null, 'lo ya probado no se repite');
+  assert.equal(arreglarRitmo(r, ['gancho: 1 cambio(s) en los primeros 3 s, se exigen 2'], anclas), null);
+});
+
+test('entiende las opciones pegadas al actor y otros nombres para una posición', () => {
+  assert.deepEqual(leerAccion('mes | sacudir | tarjeta, camara=fija'), { en: 'mes', hacer: 'sacudir', actor: 'tarjeta', camara: 'fija' });
+  const r = respuesta();
+  r.beats[0].acciones[3] = 'vas | aparecer | tu | a_la_derecha_de=cajero';
+  assert.equal(leerAccion(arreglar(r).datos.beats[0].acciones[3]).junto_a, 'cajero');
+});
+
+test('los fallos del juez llegan todos, sin repetir los de la tabla, y con la pista una sola vez', () => {
+  const m = motivosDelJuez({ fallos: ['beat_03 «gratis» (12.3 s) tachar app: no está en cuadro', 'beat_04 «doce» (22.7 s) sumar cobros: no está en cuadro', 'beat_04 «quince» (19.7 s): se dice 15 y no aparece en pantalla en 2 s', 'storyboard beat_03 «El día»: `cobros` no está en cuadro.', 'storyboard beat_07 «Haz»: no pasa nada mientras se dice.', '1.0–2.0 s: cámara demasiado rápida'] });
+  assert.deepEqual(m.map((x) => x.beat), ['beat_03', 'beat_04', 'beat_04', 'beat_07', null]);
+  assert.deepEqual(m.map((x) => /Arreglo/.test(x.mensaje)), [true, false, true, false, false]);
+});
+
 test('un hueco se resalta y una cantidad dicha se muestra', () => {
   const quieto = (cuantas, arranque) => romper((d) => {
     d.beats[0].acciones = d.beats[0].acciones.slice(0, cuantas);
@@ -288,4 +339,62 @@ test('un fallo simple no gasta un segundo mensaje, y el dueño ve qué se arregl
   assert.match(fs.readFileSync(r.archivo, 'utf8'), /LO QUE ARREGLÓ EL PROGRAMA\n- Parte 1: .*descontó/);
   const e = leer('chat/estado.json');
   assert.deepEqual([e.respuestas, e.arreglosTotales, e.pendientes], [1, 1, undefined]);
+});
+
+/* ------------------------------------------------------------------ modo automático */
+
+const escuchar = async (f) => { const d = console.log; const dicho = []; console.log = (...x) => dicho.push(x.join(' ')); try { return [await f(), dicho.join('\n')]; } finally { console.log = d; } };
+
+test('automático: el agente escribe un archivo, corrige solo lo que falla y nadie tiene que aprobar', async () => {
+  const { raiz, en, leer } = taller();
+  const pruebas = { raiz, pedir: async () => ({ status: 200 }), qa: async () => [] };
+  const { videos, texto } = prepararAuto(['Qué hacer si el cajero no te da los billetes'], { raiz, proyecto: 'video' });
+  assert.deepEqual(videos.map((v) => v.id), ['video']);
+  assert.match(texto, /proyectos\/video\/chat\/respuesta\.json/);
+  assert.match(texto, /npm run auto -- --proyecto=video$/);
+  assert.ok(esAuto('video', raiz) && esChat('video', raiz) && esRapido('video', raiz));
+  assert.equal(['guion', 'imagenes', 'voz', 'publicacion'].some((p) => faltaPreguntar('video', p, raiz)), false, 'no pregunta quién hace cada paso');
+  assert.match(decidir({ trabajo: [{ id: 'video', archivo: 'escenas.json', estaciones: ['escenas'] }], agente: null, raiz }), /respuesta\.json/);
+  await assert.rejects(recibirAuto('video', pruebas), /Falta proyectos\/video\/chat\/respuesta\.json/);
+
+  fs.writeFileSync(en('chat/respuesta.json'), '{"a": [1');
+  await assert.rejects(recibirAuto('video', pruebas), /cortada|No encuentro/);
+  assert.ok(fs.existsSync(en('chat/respuesta.json')), 'mal escrito, se queda para arreglarlo');
+  const mala = respuesta();
+  mala.beats[1].acciones[3] = 'metal | resaltar | nave';
+  fs.writeFileSync(en('chat/respuesta.json'), JSON.stringify(mala));
+  const [ok, dicho] = await escuchar(() => recibirAuto('video', pruebas));
+  assert.equal(ok, false);
+  assert.match(dicho, /beat 2: /);
+  await assert.rejects(recibirAuto('video', pruebas), /Falta la corrección/);
+  fs.writeFileSync(en('chat/respuesta.json'), JSON.stringify({ beats: [respuesta().beats[1]] }));
+  assert.equal(await recibirAuto('video', pruebas), true);
+  assert.equal(await recibirAuto('video', pruebas), true, 'si se interrumpe, se repite la orden y sigue');
+  assert.deepEqual([motivosEstilo('video', raiz), motivosReparto('video', raiz), motivosModo('video', raiz)], [[], [], []]);
+  anotarAprobacion('video', respuesta(), raiz, { delegado: true });
+  const { revisor, metodo } = leer('proyecto.json').lecturaEnFrioRevision;
+  assert.deepEqual([revisor, metodo], ['modo automático', 'delegado'], 'no se hace pasar por el dueño');
+  assert.deepEqual([agotado({ respuestas: 7 }), agotado({ respuestas: 8 }), agotado({ respuestas: 9, respuestasAlTerminar: 8 })], [false, true, false], 'un cambio al video terminado no cuenta como fallo');
+});
+
+test('automático: varios temas a la vez, sin pasar de los que se pueden medir', () => {
+  const { raiz } = taller();
+  const { videos, texto } = prepararAuto(['Herencia de la casa', 'Herencia de la casa', 'Cuenta en dólares'], { raiz });
+  assert.deepEqual(videos.map((v) => v.id), ['herencia_casa', 'herencia_casa_2', 'cuenta_dolares']);
+  assert.equal(texto.match(/# 1\. El guion/g).length, 1, 'las reglas se pagan una sola vez');
+  assert.throws(() => prepararAuto(['un tema', 'otro tema'], { raiz, proyecto: 'x' }), /quita --proyecto/);
+
+  // La cuenta del cupo tiene que coincidir con lo que predecir() deja pasar de verdad.
+  const { tamanoLote, lotesEnMedicion } = JSON.parse(fs.readFileSync(path.join(raiz, 'reglas/lazo.json'), 'utf8'));
+  const tipos = ['formula', 'formula', 'formula', 'cambio', 'exploratorio'];
+  let hechos = 0;
+  for (let entro = true; entro && hechos < 40;) {
+    const { libres } = cupoLazo(raiz);
+    fs.mkdirSync(path.join(raiz, 'proyectos', `v${hechos}`), { recursive: true });
+    try { predecir({ id: `v${hechos}`, tipo: tipos[hechos % 5], retencionPct: 25, causa: 'gancho', cambio: 'x' }, raiz); } catch { entro = false; }
+    assert.equal(entro, libres > 0, `con ${hechos} hechos, el cupo dice ${libres}`);
+    if (entro) hechos += 1;
+  }
+  assert.equal(hechos, tamanoLote * (lotesEnMedicion + 1));
+  assert.throws(() => prepararAuto(['Otro tema nuevo'], { raiz }), /Caben 0 video.*v0/);
 });

@@ -17,3 +17,17 @@ export function respira(pose, t, fase = 0) {
 }
 /** Trayecto sin saltos: promedia el punto `f(t)` → [x, y] en una ventana corta. */
 export const suave = (f, t, v = 0.13) => { let x = 0, y = 0; for (let i = -6; i <= 6; i += 1) { const p = f(t + (i / 6) * v); x += p[0] / 13; y += p[1] / 13; } return [x, y]; };
+/** Apertura de boca 0..1 sincronizada a las palabras de `anclas[beat]` entre `de` y `a` (un pulso por sílaba). */
+export function habla(anclas, beat, t, de = 0, a = 999) {
+  const fuente = beat ? anclas?.[beat] : anclas;
+  if (!fuente?.palabras) return 0;
+  for (const p of fuente.palabras) {
+    if (p.t0 >= de && p.t0 < a && t >= p.t0 && t < p.t1) {
+      const s = Math.max(1, (p.txt.match(/[aeiouáéíóú]+/gi) || []).length);
+      return Math.abs(Math.sin((Math.PI * s * (t - p.t0)) / Math.max(0.04, p.t1 - p.t0)));
+    }
+  }
+  return 0;
+}
+/** Valor listo para `cabeza.boca` (`[base, abierta, k]`) sincronizado con la voz. */
+export const bocaVoz = (anclas, beat, t, { base = 'calma', abierta = 'abierta', de = 0, a = 999, fuerza = 0.85 } = {}) => [base, abierta, lim(habla(anclas, beat, t, de, a) * fuerza)];

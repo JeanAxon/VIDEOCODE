@@ -48,3 +48,8 @@ proyectos/*/rendimiento/*
 # === Copias retiradas y salidas sueltas de otros programas ===
 _retirado/
 /result.json
+
+# === Modo directo: se regeneran solos ===
+proyectos/*/motor/web/m/
+proyectos/*/motor/web/main.js
+proyectos/*/motor/web/voz.json

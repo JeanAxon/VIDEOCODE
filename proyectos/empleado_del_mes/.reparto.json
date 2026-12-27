@@ -1,0 +1,115 @@
+{
+  "version": "reparto/1",
+  "agentes": {
+    "a8632a381aa41e295": {
+      "estaciones": [
+        "guion"
+      ]
+    },
+    "a4584d57b90e84c5c": {
+      "estaciones": [
+        "estilo"
+      ]
+    },
+    "a90f8a8fa3a533939": {
+      "estaciones": [
+        "audio"
+      ]
+    }
+  },
+  "archivos": {
+    "investigacion.md": {
+      "autor": "a8632a381aa41e295",
+      "limpio": true,
+      "fecha": "2026-12-27T02:47:21.295Z",
+      "huella": "010d6a0bbafc5b5be4319c5e"
+    },
+    "borrador_guion.md": {
+      "autor": "a8632a381aa41e295",
+      "limpio": true,
+      "fecha": "2026-12-27T03:04:34.385Z",
+      "huella": "9bad9d607a97072ab61db31b"
+    },
+    "guion.json": {
+      "autor": "a90f8a8fa3a533939",
+      "limpio": true,
+      "fecha": "2026-12-27T03:05:26.260Z",
+      "huella": "39f94a569b121360cf486128"
+    },
+    "estilo.json": {
+      "autor": "a4584d57b90e84c5c",
+      "limpio": true,
+      "fecha": "2026-12-27T03:05:09.794Z",
+      "huella": "1e6768610202a210c9f966b0"
+    }
+  },
+  "acciones": {
+    "estilo": {
+      "autor": "a4584d57b90e84c5c",
+      "limpio": true,
+      "fecha": "2026-12-27T03:15:55.228Z"
+    },
+    "audio": {
+      "autor": "a90f8a8fa3a533939",
+      "limpio": true,
+      "fecha": "2026-12-27T03:13:35.997Z"
+    }
+  },
+  "permisos": [],
+  "pasos": {
+    "guion": {
+      "quien": "auto",
+      "via": "chat",
+      "fecha": "2026-12-27T02:44:55.928Z"
+    },
+    "imagenes": {
+      "quien": "auto",
+      "via": "chat",
+      "fecha": "2026-12-27T02:44:55.932Z"
+    },
+    "voz": {
+      "quien": "auto",
+      "via": "chat",
+      "fecha": "2026-12-27T02:44:55.942Z"
+    },
+    "publicacion": {
+      "quien": "auto",
+      "via": "chat",
+      "fecha": "2026-12-27T02:44:55.943Z"
+    }
+  },
+  "revisiones": {
+    "guion": {
+      "quien": "manual",
+      "via": "chat",
+      "fecha": "2026-12-27T02:44:55.929Z"
+    },
+    "imagenes": {
+      "quien": "manual",
+      "via": "chat",
+      "fecha": "2026-12-27T02:44:55.941Z"
+    },
+    "voz": {
+      "quien": "manual",
+      "via": "chat",
+      "fecha": "2026-12-27T02:44:55.942Z"
+    },
+    "publicacion": {
+      "quien": "manual",
+      "via": "chat",
+      "fecha": "2026-12-27T02:44:55.943Z"
+    }
+  },
+  "modo": {
+    "modo": "pesado",
+    "via": "chat",
+    "fecha": "2026-12-27T02:44:56.198Z"
+  },
+  "aprobado": {
+    "guion": {
+      "huella": "0f7a378201a743b3c325a510",
+      "via": "chat",
+      "fecha": "2026-12-27T03:04:40.765Z"
+    }
+  }
+}

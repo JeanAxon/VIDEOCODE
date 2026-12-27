@@ -73,8 +73,8 @@ export function manoQueEscribe(persona, e, t, punta, como, { antes, llega, luego
 }
 
 /* ── papel ──────────────────────────────────────────────── */
-/** Un muñeco se despega de la hoja y se pone de pie: k = 0 acostado, 1 de pie. Se pasa un poco y vuelve, como papel. */
-export function levanta(m, k, vaiven = 0) { m.visible = k > 0.001; m.userData.movido = true; m.rotation.order = 'YXZ'; m.rotation.x = -1.50 * (1 - k) + 0.10 * vaiven; m.plegar(0.42 * Math.sin(Math.PI * lim(k)) * (1 - lim(k) * 0.4)); return m; }
+/** Un muñeco sale de la hoja como de una ranura, siempre de frente: k = 0 dentro, 1 de pie. Se pasa un poco y vuelve, como papel. */
+export function levanta(m, k, vaiven = 0) { const q = lim(k); m.visible = q > 0.001; m.userData.movido = true; m.rotation.order = 'YXZ'; m.rotation.x = -0.16 * (1 - q) + 0.10 * vaiven; m.hundir(1 - q); return m; }
 /** Curva de levantarse: despega despacio, llega con impulso, se pasa y se asienta. */
 export const deGolpe = (t, a, d = 0.5) => [sube(t, a, d), t < a + d * 0.8 ? 0 : golpe(t, a + d * 0.8, 0.45, 3.2)];
 export const parado = (t, m, a, d = 0.5) => levanta(m, ...deGolpe(t, a, d));

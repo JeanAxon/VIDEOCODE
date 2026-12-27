@@ -1,0 +1,31 @@
+{
+  "version": "reparto/1",
+  "agentes": {},
+  "archivos": {},
+  "acciones": {},
+  "permisos": [],
+  "pasos": {
+    "guion": {
+      "quien": "auto",
+      "via": "pregunta",
+      "fecha": "2026-12-26T01:48:00.289Z"
+    },
+    "imagenes": {
+      "quien": "auto",
+      "via": "pregunta",
+      "fecha": "2026-12-26T01:48:00.308Z"
+    }
+  },
+  "revisiones": {
+    "guion": {
+      "quien": "manual",
+      "via": "pregunta",
+      "fecha": "2026-12-26T01:48:00.297Z"
+    },
+    "imagenes": {
+      "quien": "manual",
+      "via": "pregunta",
+      "fecha": "2026-12-26T01:48:00.311Z"
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "version": "reparto/1",
+  "agentes": {},
+  "archivos": {},
+  "acciones": {
+    "audio": {
+      "autor": "coordinador",
+      "limpio": false,
+      "fecha": "2026-12-27T02:45:00.438Z"
+    }
+  },
+  "permisos": [
+    {
+      "estacion": "guion",
+      "motivo": "El dueño pidió en el chat la prueba del modo directo: un solo agente y una sola conversación",
+      "via": "chat",
+      "fecha": "2026-12-27T02:44:45.371Z"
+    },
+    {
+      "estacion": "audio",
+      "motivo": "El dueño pidió en el chat la prueba del modo directo: un solo agente y una sola conversación",
+      "via": "chat",
+      "fecha": "2026-12-27T02:44:45.627Z"
+    },
+    {
+      "estacion": "escenas",
+      "motivo": "El dueño pidió en el chat la prueba del modo directo: un solo agente y una sola conversación",
+      "via": "chat",
+      "fecha": "2026-12-27T02:44:45.887Z"
+    }
+  ],
+  "pasos": {
+    "guion": {
+      "quien": "auto",
+      "via": "chat",
+      "fecha": "2026-12-27T02:45:00.100Z"
+    },
+    "imagenes": {
+      "quien": "auto",
+      "via": "chat",
+      "fecha": "2026-12-27T02:45:00.113Z"
+    },
+    "voz": {
+      "quien": "auto",
+      "via": "chat",
+      "fecha": "2026-12-27T02:45:00.114Z"
+    },
+    "publicacion": {
+      "quien": "auto",
+      "via": "chat",
+      "fecha": "2026-12-27T02:45:00.115Z"
+    }
+  },
+  "revisiones": {
+    "guion": {
+      "quien": "auto",
+      "via": "chat",
+      "fecha": "2026-12-27T02:45:00.101Z"
+    },
+    "imagenes": {
+      "quien": "auto",
+      "via": "chat",
+      "fecha": "2026-12-27T02:45:00.113Z"
+    },
+    "voz": {
+      "quien": "auto",
+      "via": "chat",
+      "fecha": "2026-12-27T02:45:00.114Z"
+    },
+    "publicacion": {
+      "quien": "auto",
+      "via": "chat",
+      "fecha": "2026-12-27T02:45:00.115Z"
+    }
+  }
+}

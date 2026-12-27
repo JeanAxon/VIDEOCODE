@@ -1,0 +1,23 @@
+{
+  "id": "montes_mas_altos",
+  "titulo": "La montaña más alta del mundo depende de desde dónde midas",
+  "perfil": "stupy_doo",
+  "ideaCentral": "La montaña más alta del mundo cambia según el punto desde donde se empieza a medir.",
+  "operacionMental": [
+    "Comparar alturas desde el mar y desde la base",
+    "Entender que la Tierra es más ancha en la cintura"
+  ],
+  "lecturaEnFrio": "Un hombre sube herido la montaña que todos creen la más alta. Después dicen que se equivocó y el Everest se queda con el título. Pero según desde dónde se mida cambia la ganadora.",
+  "rubricaEngagement": {
+    "nivel": 2,
+    "disparadorComentarios": "Dos bandos en la mesa familiar: contar la montaña desde el agua o desde los pies",
+    "razonCompartir": "Mandárselo a quien en casa siempre quiere tener la razón",
+    "revisor": "agente de guion (autoevaluación)",
+    "fecha": "2026-12-25"
+  },
+  "descripcionPublicacion": {
+    "promesa": "Tres maneras de medir una montaña y tres ganadoras distintas: Everest, Mauna Kea y Chimborazo.",
+    "avisoLegal": "Alturas redondeadas; pueden variar unos metros según el método y el año de medición. La forma de la Tierra se muestra exagerada."
+  },
+  "arquetipo": "error_comun"
+}

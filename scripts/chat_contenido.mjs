@@ -37,7 +37,7 @@ export const NOTA_ACTOR = {
 export const NOTA_OBJETO = {
   celular: '', tarjeta: 'texto = número', billetes: '', moneda: '', contrato: '', caja_fuerte: '', candado: '', casa: '', banco: '', cronometro: '',
   calendario: 'valor, hasta y subtexto: "mes" o "día"; accionar pasa las hojas', reloj_arena: '', balanza: 'texto y subtexto = los dos platos', alcancia: '',
-  persona: 'texto; mayor: true = persona mayor; con valor y hasta envejece al accionar', cadena: 'texto', lupa: 'texto',
+  persona: 'texto; mayor: true = una abuela, rotúlala como mujer; con valor y hasta envejece al accionar', cadena: 'texto', lupa: 'texto',
   cajero_corte: 'el cajero por dentro; subtexto = aviso de falla', tapa: 'accionar = la arrancan', ladron: '',
   tarjeta_reverso: 'texto = teléfono; accionar = gira', bandeja: 'texto; accionar = se llena', foto: 'texto y subtexto',
 };
@@ -48,7 +48,7 @@ export const NOTA_VERBO = {
   marcar: 'colorea cantidad=<n> puntos', sumar: 'entran cantidad=<n> puntos', restar: 'salen cantidad=<n> puntos', reorganizar: `los puntos forman forma=<${FORMAS_PUNTOS.join('/')}>`,
   viajar: 'cantidad=<n> puntos vuelan hasta a=<actor>', resaltar: 'pulso y anillo', tachar: 'raya encima; admite fila=', accionar: 'la acción propia de un objeto (se abre, gira, se llena)',
   dibujar: 'la linea_tiempo avanza hasta valor=<n>', conectar: 'flecha hasta a=<actor>, con texto=<18 letras o menos>', crecer: 'factor=1.4', encoger: 'factor=0.7', sacudir: 'temblor de alarma',
-  tocar: 'un dedo pulsa una fila boton: fila=<id>', cambiar: 'una fila pasa a otro valor: fila=<id>, valor=<v>', subrayar: 'la cámara se acerca a leer una fila: fila=<id>', mostrar: 'aparece una fila con oculta:true: fila=<id>',
+  tocar: 'la cámara va a una fila boton, que pasa a su confirmacion: fila=<id>', cambiar: 'una fila pasa a otro valor: fila=<id>, valor=<v>', subrayar: 'la cámara se acerca a leer una fila: fila=<id>', mostrar: 'aparece una fila con oculta:true: fila=<id>',
 };
 
 export const NOTA_FILA = {
@@ -111,8 +111,11 @@ El video es UN SOLO PLANO: un mundo donde los actores aparecen, cambian y se que
 - Elige una idea visual central para este tema y mantenla. Usa entre 8 y 20 actores en todo el video. Un beat nace del anterior: transforma, mueve o coloca junto a lo que ya está.
 - Cada beat lleva de 4 a 7 acciones repartidas por TODO el texto. Nunca dejes más de 6 palabras seguidas sin una acción, y cada frase lleva al menos una.
 - Si la voz dice una cantidad de dinero o un porcentaje, ese número se ve en pantalla en ese momento.
-- Haz salir lo que ya cumplió. No uses un actor antes de que aparezca ni después de que salga.
+- Haz salir lo que ya cumplió, en la misma palabra en que entra o actúa otra cosa: si sale en "inicio" o sola, el cuadro queda vacío mientras viaja la cámara. No uses un actor antes de que aparezca ni después de que salga.
 - No pongas dos apariciones, movimientos o conexiones en la misma palabra. Si una acción secundaria no debe mover la cámara, añade camara=fija.
+- Lo que se nombra tiene que estar en cuadro. La cámara tarda más de un segundo en cruzar de un actor a otro: en una misma frase actúa como mucho sobre dos actores, y que estén juntos. tachar una fila no mueve la cámara: antes acércate con subrayar en ese mismo actor. conectar y viajar, solo entre actores chicos y juntos: con pantallas o documentos la cámara se aleja y no se lee nada.
+- Unos "puntos" con menos de seis piezas casi no se ven: para una sola cosa usa un objeto o una cifra. Con cantidad 0 no se ven hasta que se suman.
+- Lo que aparece junto a una pantalla o documento lleva camara=fija y, en la misma palabra, resaltar sobre él: si la cámara encuadra a los dos, el texto se borra por lejano.
 
 Cada acción es un texto con esta forma: "palabra | verbo | actor | opciones"
 - "palabra": una palabra que se dice en ESE beat, escrita igual. "mil#2" es la segunda vez que se dice "mil". "inicio" es el arranque del beat.
@@ -125,7 +128,7 @@ Los verbos de puntos (marcar, sumar, restar, reorganizar, viajar) solo valen par
 
 ACTORES (nombre en minúsculas: {"tipo": ..., datos})
 ${Object.keys(ACTORES_DIRECTOR).map((t) => `- ${t}: ${NOTA_ACTOR[t]}`).join('\n')}
-Todos admiten "acento": ${ACENTOS_NOMBRES_LAB.join(', ')} (naranja = pérdida o alerta, azul = institución o tú, ambar = dinero, verde = solución) y "tamano": ${Object.keys(TAMANOS_DIRECTOR).join(', ')}.
+Todos admiten "acento": ${ACENTOS_NOMBRES_LAB.join(', ')} (naranja = pérdida o alerta, azul = institución o tú, ambar = dinero, verde = solución; tarjeta, calendario, persona y pantallas con botones, solo azul o naranja) y "tamano": ${Object.keys(TAMANOS_DIRECTOR).join(', ')}.
 OBJETOS: ${linea(NOTA_OBJETO, OBJETOS_LAB)}.
 FILAS de pantalla, cajero y documento: {"id", "tipo", datos, "oculta"?: true}. Tipos: ${linea(NOTA_FILA, TIPOS_FILA)}. Textos de 22 letras o menos.
 No existe nada más: si algo no está en estas listas, cuéntalo con lo que sí está.
@@ -196,7 +199,10 @@ const valorDe = (s) => (/^-?\d+(\.\d+)?$/.test(s) ? Number(s) : s === 'true' ? t
 /** «mil | contar | deuda | valor=1000» → { en, hacer, actor, valor }. Admite también el objeto ya hecho. */
 export function leerAccion(a) {
   if (a && typeof a === 'object') return a;
-  const [en = '', hacer = '', actor = '', ...resto] = String(a ?? '').split('|').map((x) => x.trim());
+  let [en = '', hacer = '', actor = '', ...resto] = String(a ?? '').split('|').map((x) => x.trim());
+  // «sacudir | tarjeta, camara=fija»: opciones pegadas al actor.
+  const pegadas = /^([^,=]+),\s*(\w+\s*=.*)$/.exec(actor);
+  if (pegadas) { actor = pegadas[1].trim(); resto = [pegadas[2], ...resto]; }
   const accion = { en, hacer, actor };
   // Una coma solo separa opciones si detrás viene otra «clave=»: un texto puede llevar comas.
   for (const par of resto.join(', ').split(/,\s*(?=[a-z_]+\s*=)/).filter((x) => x.includes('='))) {
@@ -223,7 +229,7 @@ const enLinea = (t) => limpiarTexto(t).replace(/\|/g, '/');
 
 export function hacerBorrador(datos) {
   const beats = (datos.beats || []).map((b) => `## Beat ${String(b.n).padStart(2, '0')} | ${enLinea(b.titular).toUpperCase()}\n${limpiarTexto(b.texto)}\n`);
-  return `---\nperfil: stupy_doo\nestilo: laboratorio2d\nvoz_perfil: reel_qwen3_natural\nvoz_referencia: narrador_principal\nmusica_pista: fondo_adictivo_v1\nmusica_volumen_db: -10\n---\n\n${beats.join('\n')}`;
+  return `---\nperfil: stupy_doo\nestilo: laboratorio2d\nvoz_perfil: reel_qwen3_natural\nvoz_referencia: narrador_principal\nmusica_volumen_db: -10\n---\n\n${beats.join('\n')}`;
 }
 
 /** Compila el guion y deja respirar la revelación que marcó el chat: el control final exige al menos una pausa larga. */

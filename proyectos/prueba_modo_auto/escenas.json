@@ -1,0 +1,791 @@
+{
+  "version": "escenas/2",
+  "motor": "laboratorio2d",
+  "fondo": "rejilla",
+  "subtitulos": "completos",
+  "portada": true,
+  "tamanoEstable": true,
+  "actores": {
+    "app": {
+      "tipo": "pantalla",
+      "app": "Oferta",
+      "acento": "azul",
+      "filas": [
+        {
+          "id": "gratis",
+          "tipo": "boton",
+          "texto": "Prueba gratis"
+        },
+        {
+          "id": "luego",
+          "tipo": "texto",
+          "texto": "Luego $15 al mes"
+        }
+      ]
+    },
+    "total": {
+      "tipo": "cifra",
+      "valor": 0,
+      "prefijo": "$",
+      "etiqueta": "Perdido",
+      "acento": "naranja"
+    },
+    "tarjeta": {
+      "tipo": "objeto",
+      "objeto": "tarjeta",
+      "texto": "4821",
+      "acento": "azul"
+    },
+    "dias": {
+      "tipo": "objeto",
+      "objeto": "calendario",
+      "valor": 1,
+      "hasta": 7,
+      "subtexto": "día",
+      "acento": "azul"
+    },
+    "cobros": {
+      "tipo": "puntos",
+      "figura": "billete",
+      "cantidad": 12,
+      "maximo": 13,
+      "forma": "rejilla",
+      "acento": "naranja"
+    },
+    "suma": {
+      "tipo": "cifra",
+      "valor": 180,
+      "prefijo": "$",
+      "etiqueta": "En un año",
+      "acento": "naranja"
+    },
+    "tu": {
+      "tipo": "objeto",
+      "objeto": "persona",
+      "texto": "Tú",
+      "acento": "azul",
+      "tamano": "chico"
+    },
+    "tienda": {
+      "tipo": "pantalla",
+      "app": "Suscripciones",
+      "acento": "azul",
+      "filas": [
+        {
+          "id": "aviso",
+          "tipo": "texto",
+          "texto": "Borrarla no cancela"
+        },
+        {
+          "id": "plan",
+          "tipo": "dato",
+          "etiqueta": "Plan activo",
+          "valor": 15,
+          "prefijo": "$"
+        },
+        {
+          "id": "cancelar",
+          "tipo": "boton",
+          "texto": "Cancelar",
+          "confirmacion": "Cancelada"
+        }
+      ]
+    },
+    "estado": {
+      "tipo": "documento",
+      "titulo": "Estado de cuenta",
+      "acento": "naranja",
+      "filas": [
+        {
+          "id": "enero",
+          "tipo": "linea",
+          "etiqueta": "Enero",
+          "valor": 15,
+          "prefijo": "$"
+        },
+        {
+          "id": "febrero",
+          "tipo": "linea",
+          "etiqueta": "Febrero",
+          "valor": 15,
+          "prefijo": "$"
+        },
+        {
+          "id": "marzo",
+          "tipo": "linea",
+          "etiqueta": "Marzo",
+          "valor": 15,
+          "prefijo": "$",
+          "oculta": true
+        }
+      ]
+    },
+    "lupa": {
+      "tipo": "objeto",
+      "objeto": "lupa",
+      "acento": "ambar",
+      "tamano": "chico"
+    },
+    "banco": {
+      "tipo": "objeto",
+      "objeto": "banco",
+      "acento": "azul"
+    },
+    "candado": {
+      "tipo": "objeto",
+      "objeto": "candado",
+      "acento": "verde",
+      "tamano": "chico"
+    },
+    "nota": {
+      "tipo": "etiqueta",
+      "texto": "Cancelar hoy",
+      "acento": "verde"
+    },
+    "padre": {
+      "tipo": "objeto",
+      "objeto": "persona",
+      "texto": "Mamá",
+      "mayor": true,
+      "acento": "azul"
+    },
+    "movil": {
+      "tipo": "objeto",
+      "objeto": "celular",
+      "acento": "naranja",
+      "tamano": "chico",
+      "texto": "COBRO",
+      "subtexto": "$15"
+    },
+    "cuota": {
+      "tipo": "cifra",
+      "valor": 15,
+      "prefijo": "$",
+      "etiqueta": "Cada mes",
+      "acento": "naranja"
+    }
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "enfasis": [
+        "gratis",
+        "perdiste"
+      ],
+      "acciones": [
+        {
+          "en": "inicio",
+          "hacer": "aparecer",
+          "actor": "app",
+          "camara": "acercar"
+        },
+        {
+          "en": "botón",
+          "hacer": "subrayar",
+          "actor": "app",
+          "fila": "gratis"
+        },
+        {
+          "en": "perdiste",
+          "hacer": "aparecer",
+          "actor": "total",
+          "debajo_de": "app"
+        },
+        {
+          "en": "ciento",
+          "hacer": "contar",
+          "actor": "total",
+          "valor": 180
+        },
+        {
+          "en": "nadie",
+          "hacer": "aparecer",
+          "actor": "tarjeta",
+          "junto_a": "app",
+          "camara": "fija"
+        },
+        {
+          "en": "nadie",
+          "hacer": "resaltar",
+          "actor": "tarjeta"
+        },
+        {
+          "en": "robó",
+          "hacer": "sacudir",
+          "actor": "tarjeta"
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "enfasis": [
+        "siete",
+        "tarjeta"
+      ],
+      "acciones": [
+        {
+          "en": "inicio",
+          "hacer": "salir",
+          "actor": "total",
+          "camara": "fija"
+        },
+        {
+          "en": "empezó",
+          "hacer": "subrayar",
+          "actor": "app",
+          "fila": "gratis"
+        },
+        {
+          "en": "siete",
+          "hacer": "aparecer",
+          "actor": "dias",
+          "a_la_izquierda_de": "app",
+          "camara": "fija"
+        },
+        {
+          "en": "siete",
+          "hacer": "resaltar",
+          "actor": "dias"
+        },
+        {
+          "en": "días",
+          "hacer": "accionar",
+          "actor": "dias"
+        },
+        {
+          "en": "entrar",
+          "hacer": "resaltar",
+          "actor": "tarjeta"
+        },
+        {
+          "en": "tarjeta",
+          "hacer": "sacudir",
+          "actor": "tarjeta"
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "enfasis": [
+        "ocho",
+        "quince"
+      ],
+      "acciones": [
+        {
+          "en": "ocho",
+          "hacer": "subrayar",
+          "actor": "app",
+          "fila": "gratis"
+        },
+        {
+          "en": "gratis",
+          "hacer": "tachar",
+          "actor": "app",
+          "fila": "gratis"
+        },
+        {
+          "en": "quince",
+          "hacer": "subrayar",
+          "actor": "app",
+          "fila": "luego"
+        },
+        {
+          "en": "hubo",
+          "hacer": "aparecer",
+          "actor": "cuota",
+          "debajo_de": "tarjeta",
+          "camara": "fija"
+        },
+        {
+          "en": "hubo",
+          "hacer": "resaltar",
+          "actor": "cuota"
+        },
+        {
+          "en": "ruido",
+          "hacer": "sacudir",
+          "actor": "cuota",
+          "camara": "fija"
+        },
+        {
+          "en": "seguiste",
+          "hacer": "aparecer",
+          "actor": "tu",
+          "junto_a": "cuota"
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "enfasis": [
+        "doce",
+        "ochenta"
+      ],
+      "acciones": [
+        {
+          "en": "mes",
+          "hacer": "resaltar",
+          "actor": "tarjeta"
+        },
+        {
+          "en": "salieron",
+          "hacer": "resaltar",
+          "actor": "cuota"
+        },
+        {
+          "en": "tarjeta",
+          "hacer": "sacudir",
+          "actor": "cuota",
+          "camara": "fija"
+        },
+        {
+          "en": "pasaron",
+          "hacer": "salir",
+          "actor": "tu",
+          "camara": "fija"
+        },
+        {
+          "en": "doce",
+          "hacer": "transformar",
+          "actor": "cuota",
+          "a": "cobros"
+        },
+        {
+          "en": "ciento",
+          "hacer": "aparecer",
+          "actor": "suma",
+          "debajo_de": "cobros"
+        },
+        {
+          "en": "ochenta",
+          "hacer": "crecer",
+          "actor": "suma",
+          "factor": 1.2
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "enfasis": [
+        "borraste",
+        "no"
+      ],
+      "acciones": [
+        {
+          "en": "inicio",
+          "hacer": "salir",
+          "actor": "suma",
+          "camara": "fija"
+        },
+        {
+          "en": "borraste",
+          "hacer": "tachar",
+          "actor": "app"
+        },
+        {
+          "en": "creíste",
+          "hacer": "sacudir",
+          "actor": "app",
+          "camara": "fija"
+        },
+        {
+          "en": "terminado",
+          "hacer": "salir",
+          "actor": "app",
+          "camara": "fija"
+        },
+        {
+          "en": "terminado",
+          "hacer": "resaltar",
+          "actor": "tarjeta"
+        },
+        {
+          "en": "borrar",
+          "hacer": "resaltar",
+          "actor": "cobros"
+        },
+        {
+          "en": "cancela",
+          "hacer": "sumar",
+          "actor": "cobros",
+          "cantidad": 1
+        },
+        {
+          "en": "cobro",
+          "hacer": "sacudir",
+          "actor": "cobros"
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "enfasis": [
+        "suscripción",
+        "viva"
+      ],
+      "acciones": [
+        {
+          "en": "misma",
+          "hacer": "aparecer",
+          "actor": "tienda",
+          "a_la_izquierda_de": "tarjeta",
+          "camara": "acercar"
+        },
+        {
+          "en": "explica",
+          "hacer": "subrayar",
+          "actor": "tienda",
+          "fila": "aviso"
+        },
+        {
+          "en": "ayuda",
+          "hacer": "sacudir",
+          "actor": "tienda",
+          "camara": "fija"
+        },
+        {
+          "en": "dibujo",
+          "hacer": "resaltar",
+          "actor": "tienda",
+          "camara": "fija"
+        },
+        {
+          "en": "suscripción",
+          "hacer": "subrayar",
+          "actor": "tienda",
+          "fila": "plan"
+        },
+        {
+          "en": "viva",
+          "hacer": "sacudir",
+          "actor": "tienda",
+          "camara": "fija"
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "enfasis": [
+        "prueba",
+        "repite"
+      ],
+      "acciones": [
+        {
+          "en": "inicio",
+          "hacer": "salir",
+          "actor": "cobros",
+          "camara": "fija"
+        },
+        {
+          "en": "inicio",
+          "hacer": "aparecer",
+          "actor": "estado",
+          "debajo_de": "tarjeta",
+          "camara": "fija"
+        },
+        {
+          "en": "prueba",
+          "hacer": "resaltar",
+          "actor": "estado"
+        },
+        {
+          "en": "cuenta",
+          "hacer": "subrayar",
+          "actor": "estado",
+          "fila": "enero"
+        },
+        {
+          "en": "Busca",
+          "hacer": "aparecer",
+          "actor": "lupa",
+          "junto_a": "estado"
+        },
+        {
+          "en": "pequeño",
+          "hacer": "subrayar",
+          "actor": "estado",
+          "fila": "enero"
+        },
+        {
+          "en": "repite",
+          "hacer": "subrayar",
+          "actor": "estado",
+          "fila": "febrero"
+        },
+        {
+          "en": "nombre",
+          "hacer": "mostrar",
+          "actor": "estado",
+          "fila": "marzo"
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "enfasis": [
+        "chiquito",
+        "ochenta"
+      ],
+      "acciones": [
+        {
+          "en": "chiquito",
+          "hacer": "resaltar",
+          "actor": "lupa"
+        },
+        {
+          "en": "escapa",
+          "hacer": "sacudir",
+          "actor": "estado"
+        },
+        {
+          "en": "demás",
+          "hacer": "salir",
+          "actor": "lupa",
+          "camara": "fija"
+        },
+        {
+          "en": "Quince",
+          "hacer": "subrayar",
+          "actor": "estado",
+          "fila": "marzo"
+        },
+        {
+          "en": "duelen",
+          "hacer": "resaltar",
+          "actor": "estado",
+          "camara": "fija"
+        },
+        {
+          "en": "ciento",
+          "hacer": "aparecer",
+          "actor": "suma",
+          "debajo_de": "estado",
+          "camara": "fija"
+        },
+        {
+          "en": "ciento",
+          "hacer": "resaltar",
+          "actor": "suma"
+        },
+        {
+          "en": "ochenta",
+          "hacer": "sacudir",
+          "actor": "suma"
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "enfasis": [
+        "suscripciones",
+        "cancelar"
+      ],
+      "acciones": [
+        {
+          "en": "inicio",
+          "hacer": "subrayar",
+          "actor": "tienda",
+          "fila": "aviso"
+        },
+        {
+          "en": "entra",
+          "hacer": "sacudir",
+          "actor": "tienda",
+          "camara": "fija"
+        },
+        {
+          "en": "tienda",
+          "hacer": "salir",
+          "actor": "suma",
+          "camara": "fija"
+        },
+        {
+          "en": "aplicaciones",
+          "hacer": "subrayar",
+          "actor": "tienda",
+          "fila": "plan"
+        },
+        {
+          "en": "suscripciones",
+          "hacer": "salir",
+          "actor": "estado",
+          "camara": "fija"
+        },
+        {
+          "en": "cancelar",
+          "hacer": "cambiar",
+          "actor": "tienda",
+          "fila": "cancelar",
+          "valor": "Cancelada"
+        },
+        {
+          "en": "confirme",
+          "hacer": "subrayar",
+          "actor": "tienda",
+          "fila": "cancelar"
+        },
+        {
+          "en": "confirme",
+          "hacer": "crecer",
+          "actor": "tienda",
+          "factor": 1.15,
+          "camara": "fija"
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "enfasis": [
+        "llama",
+        "detengan"
+      ],
+      "acciones": [
+        {
+          "en": "inicio",
+          "hacer": "encoger",
+          "actor": "tienda",
+          "factor": 0.8,
+          "camara": "fija"
+        },
+        {
+          "en": "botón",
+          "hacer": "cambiar",
+          "actor": "tienda",
+          "fila": "cancelar",
+          "valor": "Cancelar"
+        },
+        {
+          "en": "aparece",
+          "hacer": "tachar",
+          "actor": "tienda",
+          "fila": "cancelar"
+        },
+        {
+          "en": "aparece",
+          "hacer": "crecer",
+          "actor": "tienda",
+          "factor": 1.25,
+          "camara": "fija"
+        },
+        {
+          "en": "llama",
+          "hacer": "aparecer",
+          "actor": "banco",
+          "debajo_de": "tarjeta",
+          "camara": "acercar"
+        },
+        {
+          "en": "empresa",
+          "hacer": "sacudir",
+          "actor": "banco"
+        },
+        {
+          "en": "detengan",
+          "hacer": "aparecer",
+          "actor": "candado",
+          "sobre": "tarjeta"
+        },
+        {
+          "en": "pagos",
+          "hacer": "accionar",
+          "actor": "candado"
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "enfasis": [
+        "calendario",
+        "antes"
+      ],
+      "acciones": [
+        {
+          "en": "inicio",
+          "hacer": "salir",
+          "actor": "banco",
+          "camara": "fija"
+        },
+        {
+          "en": "inicio",
+          "hacer": "resaltar",
+          "actor": "dias"
+        },
+        {
+          "en": "gratis",
+          "hacer": "sacudir",
+          "actor": "dias",
+          "camara": "fija"
+        },
+        {
+          "en": "calendario",
+          "hacer": "crecer",
+          "actor": "dias",
+          "factor": 1.2
+        },
+        {
+          "en": "cancelas",
+          "hacer": "aparecer",
+          "actor": "nota",
+          "debajo_de": "dias"
+        },
+        {
+          "en": "empiece",
+          "hacer": "resaltar",
+          "actor": "nota"
+        },
+        {
+          "en": "cobrar",
+          "hacer": "sacudir",
+          "actor": "nota"
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "enfasis": [
+        "Mándaselo",
+        "borraron"
+      ],
+      "acciones": [
+        {
+          "en": "Mándaselo",
+          "hacer": "aparecer",
+          "actor": "padre",
+          "debajo_de": "nota",
+          "camara": "fija"
+        },
+        {
+          "en": "Mándaselo",
+          "hacer": "resaltar",
+          "actor": "padre"
+        },
+        {
+          "en": "usan",
+          "hacer": "aparecer",
+          "actor": "movil",
+          "junto_a": "padre"
+        },
+        {
+          "en": "todo",
+          "hacer": "resaltar",
+          "actor": "movil"
+        },
+        {
+          "en": "siguen",
+          "hacer": "accionar",
+          "actor": "movil"
+        },
+        {
+          "en": "pagando",
+          "hacer": "resaltar",
+          "actor": "padre"
+        },
+        {
+          "en": "borraron",
+          "hacer": "sacudir",
+          "actor": "movil"
+        }
+      ]
+    }
+  ]
+}

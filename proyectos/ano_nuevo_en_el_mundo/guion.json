@@ -1,0 +1,161 @@
+{
+  "perfil": "stupy_doo",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "Te perdiste el Año Nuevo",
+      "texto": "Te quedas dormido en una playa y te pierdes la medianoche de Año Nuevo. Tu deseo se queda sin pedir.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "Queda otra medianoche",
+      "texto": "Estás en Samoa y un pescador se ríe. El último lugar del mundo en brindar lo hará en veinticuatro horas. Pero no quiere decirte dónde.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "Faltan 20 horas",
+      "texto": "Entonces agarras tu maleta y persigues la noche hacia el oeste. Cuatro horas después te alcanza en un templo de Japón.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "108 campanadas",
+      "texto": "Un tronco enorme golpea la campana ciento ocho veces. Dicen que cada golpe borra un deseo que te hace sufrir. Tú venías a pedir uno.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "Brinca para crecer",
+      "texto": "Por eso huyes a Filipinas donde los niños brincan a medianoche para crecer. Tú también brincas con todas tus fuerzas y te truena la rodilla.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "Faltan 8 horas",
+      "texto": "Necesitas brincar donde no duela y la noche te lleva hasta Brasil. A las doce entras al mar entre miles de personas vestidas de blanco.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "Siete olas",
+      "texto": "Ahí saltas siete olas y en cada una puedes pedir un deseo. Abres la boca para pedir el tuyo y la séptima te revuelca.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "Faltan 6 horas",
+      "texto": "Sales empapado y dos horas después buscas una fogata en Ecuador. Pero lo que arde en la calle es un señor sentado en su silla.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "El año viejo",
+      "texto": "Es un muñeco de ropa vieja y aserrín que llaman año viejo. Con él se quema todo lo malo que te pasó.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "La viuda",
+      "texto": "A su lado llora la viuda y te pide monedas para el entierro. Le das todas las que traes. Pero la viuda tiene bigote.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "Doce uvas",
+      "texto": "Llegas a México sin una moneda y te sientan a la mesa. En cada casa te juran que doce uvas cumplen doce deseos.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "La maleta",
+      "texto": "Pero con la quinta uva ya no puedes ni hablar. Afuera los vecinos corren con maletas para viajar todo el año.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "La última medianoche",
+      "texto": "Cinco horas después pisas la última playa y ahí te espera el pescador. Es Samoa Americana y tú empezaste en la isla de al lado.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "El viernes que no existió",
+      "texto": "Entre las dos pasa la línea donde cambia la fecha. Samoa la cruzó en dos mil once y se saltó un viernes entero.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "Otra vez es 31",
+      "texto": "Por eso aquí apenas se está acabando el treinta y uno. Mándaselo al de tu familia que se duerme antes de las doce.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "Solo un momento",
+      "texto": "Aquí faltan diez minutos y por fin tienes listo tu deseo. Te recuestas en la arena solo un momento. Pero se te cierran los ojos.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    }
+  ]
+}

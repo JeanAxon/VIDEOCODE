@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="data:," />
+    <title>Muestra: maniquí en silla</title>
+    <style>
+      @font-face { font-family: 'Bricolage Grotesque'; font-weight: 800; src: url('/libreria/fuentes/bricolage-grotesque-800.woff2') format('woff2'); }
+      @font-face { font-family: 'Bricolage Grotesque'; font-weight: 700; src: url('/libreria/fuentes/bricolage-grotesque-700.woff2') format('woff2'); }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body, #app { position: relative; width: 720px; height: 1280px; overflow: hidden; background: #0b2027; }
+      #cuerpo { position: absolute; inset: 0; width: 720px; height: 1280px; z-index: 5; }
+      #rotulos { position: absolute; inset: 0; z-index: 6; font-family: 'Bricolage Grotesque', sans-serif; color: #fff; }
+      #nombre { position: absolute; left: 56px; top: 150px; width: 400px; font-weight: 800; font-size: 66px; line-height: 0.98; }
+      #musculo { position: absolute; left: 56px; top: 300px; font-weight: 700; font-size: 36px; color: #ff8a66; }
+      #contador { position: absolute; right: 52px; top: 142px; width: 196px; height: 196px; }
+      #contador svg { position: absolute; inset: 0; }
+      #segundos { position: absolute; left: 0; right: 0; top: 32px; text-align: center; font-weight: 800; font-size: 96px; line-height: 1; font-variant-numeric: tabular-nums; }
+      #unidad { position: absolute; left: 0; right: 0; top: 126px; text-align: center; font-weight: 700; font-size: 30px; line-height: 1; color: #bfe0e2; }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="./proyecto.js"></script>
+  </body>
+</html>

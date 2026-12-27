@@ -1,0 +1,449 @@
+{
+ "version": "escenas/2",
+ "motor": "laboratorio2d",
+ "fondo": "noche",
+ "subtitulos": "completos",
+ "actores": {
+  "casa": {
+   "tipo": "objeto",
+   "objeto": "casa"
+  },
+  "silla": {
+   "tipo": "etiqueta",
+   "texto": "SILLA"
+  },
+  "andres": {
+   "tipo": "objeto",
+   "objeto": "persona",
+   "texto": "ANDRES"
+  },
+  "rosa": {
+   "tipo": "objeto",
+   "objeto": "persona",
+   "texto": "ROSA"
+  },
+  "luis": {
+   "tipo": "objeto",
+   "objeto": "persona",
+   "texto": "LUIS"
+  },
+  "marta": {
+   "tipo": "objeto",
+   "objeto": "persona",
+   "texto": "MARTA"
+  },
+  "mama": {
+   "tipo": "objeto",
+   "objeto": "persona",
+   "texto": "MAMÁ",
+   "mayor": true
+  },
+  "calendario": {
+   "tipo": "objeto",
+   "objeto": "calendario",
+   "valor": 1,
+   "hasta": 10,
+   "subtexto": "AÑOS"
+  },
+  "hoja": {
+   "tipo": "objeto",
+   "objeto": "contrato",
+   "texto": "TESTAMENTO"
+  },
+  "trozo": {
+   "tipo": "objeto",
+   "objeto": "casa"
+  },
+  "celular": {
+   "tipo": "objeto",
+   "objeto": "celular"
+  },
+  "retrato": {
+   "tipo": "objeto",
+   "objeto": "foto",
+   "texto": "ESPOSO"
+  },
+  "credencial": {
+   "tipo": "etiqueta",
+   "texto": "EMPLEADO"
+  },
+  "lista": {
+   "tipo": "etiqueta",
+   "texto": "CADA DÍA"
+  },
+  "vaso": {
+   "tipo": "etiqueta",
+   "texto": "VASO"
+  }
+ },
+ "beats": [
+  {
+   "id": "beat_01",
+   "acciones": [
+    {
+     "en": "inicio",
+     "hacer": "aparecer",
+     "actor": "casa"
+    },
+    {
+     "en": "inicio",
+     "hacer": "aparecer",
+     "actor": "silla",
+     "junto_a": "casa"
+    },
+    {
+     "en": "inicio",
+     "hacer": "aparecer",
+     "actor": "mama",
+     "junto_a": "silla"
+    },
+    {
+     "en": "faltes",
+     "hacer": "salir",
+     "actor": "mama"
+    },
+    {
+     "en": "cuatro",
+     "hacer": "aparecer",
+     "actor": "andres",
+     "junto_a": "casa"
+    },
+    {
+     "en": "cuatro",
+     "hacer": "aparecer",
+     "actor": "rosa",
+     "junto_a": "casa"
+    },
+    {
+     "en": "cuatro",
+     "hacer": "aparecer",
+     "actor": "luis",
+     "junto_a": "casa"
+    },
+    {
+     "en": "cuatro",
+     "hacer": "aparecer",
+     "actor": "marta",
+     "junto_a": "casa"
+    },
+    {
+     "en": "hijos",
+     "hacer": "sacudir",
+     "actor": "casa"
+    },
+    {
+     "en": "repartir",
+     "hacer": "resaltar",
+     "actor": "casa"
+    },
+    {
+     "en": "uno",
+     "hacer": "resaltar",
+     "actor": "andres"
+    },
+    {
+     "en": "cuidó",
+     "hacer": "aparecer",
+     "actor": "mama",
+     "junto_a": "andres"
+    },
+    {
+     "en": "diez",
+     "hacer": "aparecer",
+     "actor": "calendario",
+     "junto_a": "andres"
+    }
+   ],
+   "enfasis": [
+    "faltes",
+    "cuatro",
+    "diez"
+   ]
+  },
+  {
+   "id": "beat_02",
+   "enfasis": [
+    "partes",
+    "ninguna"
+   ],
+   "acciones": [
+    {
+     "en": "inicio",
+     "hacer": "aparecer",
+     "actor": "hoja",
+     "junto_a": "casa"
+    },
+    {
+     "en": "dejaste",
+     "hacer": "resaltar",
+     "actor": "hoja"
+    },
+    {
+     "en": "partes",
+     "hacer": "sacudir",
+     "actor": "casa"
+    },
+    {
+     "en": "iguales",
+     "hacer": "resaltar",
+     "actor": "casa"
+    },
+    {
+     "en": "años",
+     "hacer": "aparecer",
+     "actor": "trozo",
+     "junto_a": "andres"
+    },
+    {
+     "en": "cuidado",
+     "hacer": "resaltar",
+     "actor": "andres"
+    },
+    {
+     "en": "agrandan",
+     "hacer": "sacudir",
+     "actor": "trozo"
+    }
+   ]
+  },
+  {
+   "id": "beat_03",
+   "acciones": [
+    {
+     "en": "inicio",
+     "hacer": "resaltar",
+     "actor": "mama"
+    },
+    {
+     "en": "caída",
+     "hacer": "sacudir",
+     "actor": "mama"
+    },
+    {
+     "en": "cocina",
+     "hacer": "sacudir",
+     "actor": "silla"
+    },
+    {
+     "en": "casa",
+     "hacer": "aparecer",
+     "actor": "celular",
+     "junto_a": "silla"
+    },
+    {
+     "en": "viuda",
+     "hacer": "aparecer",
+     "actor": "retrato",
+     "junto_a": "mama"
+    },
+    {
+     "en": "sola",
+     "hacer": "encoger",
+     "actor": "mama"
+    }
+   ],
+   "enfasis": [
+    "caída",
+    "sola"
+   ]
+  },
+  {
+   "id": "beat_04",
+   "acciones": [
+    {
+     "en": "Andrés",
+     "hacer": "resaltar",
+     "actor": "andres"
+    },
+    {
+     "en": "muda",
+     "hacer": "resaltar",
+     "actor": "mama"
+    },
+    {
+     "en": "visitas",
+     "hacer": "resaltar",
+     "actor": "andres"
+    },
+    {
+     "en": "dos",
+     "hacer": "resaltar",
+     "actor": "calendario"
+    },
+    {
+     "en": "caminar",
+     "hacer": "resaltar",
+     "actor": "mama"
+    }
+   ],
+   "enfasis": [
+    "Andrés",
+    "dos"
+   ]
+  },
+  {
+   "id": "beat_05",
+   "acciones": [
+    {
+     "en": "inicio",
+     "hacer": "resaltar",
+     "actor": "mama"
+    },
+    {
+     "en": "meses",
+     "hacer": "sacudir",
+     "actor": "calendario"
+    },
+    {
+     "en": "años",
+     "hacer": "resaltar",
+     "actor": "andres"
+    },
+    {
+     "en": "trabajo",
+     "hacer": "aparecer",
+     "actor": "credencial",
+     "junto_a": "andres"
+    },
+    {
+     "en": "bañarte",
+     "hacer": "aparecer",
+     "actor": "lista",
+     "junto_a": "andres"
+    },
+    {
+     "en": "medicinas",
+     "hacer": "aparecer",
+     "actor": "vaso",
+     "junto_a": "andres"
+    }
+   ],
+   "enfasis": [
+    "años",
+    "trabajo"
+   ]
+  },
+  {
+   "id": "beat_06",
+   "acciones": []
+  },
+  {
+   "id": "beat_07",
+   "acciones": []
+  },
+  {
+   "id": "beat_08",
+   "acciones": []
+  },
+  {
+   "id": "beat_09",
+   "enfasis": [
+    "cuatro"
+   ],
+   "acciones": [
+    {
+     "en": "cuatro",
+     "hacer": "resaltar",
+     "actor": "silla"
+    },
+    {
+     "en": "cuatro",
+     "hacer": "resaltar",
+     "actor": "andres"
+    },
+    {
+     "en": "cuatro",
+     "hacer": "resaltar",
+     "actor": "rosa"
+    },
+    {
+     "en": "cuatro",
+     "hacer": "resaltar",
+     "actor": "luis"
+    },
+    {
+     "en": "cuatro",
+     "hacer": "resaltar",
+     "actor": "marta"
+    }
+   ]
+  },
+  {
+   "id": "beat_10",
+   "acciones": []
+  },
+  {
+   "id": "beat_11",
+   "enfasis": [
+    "dejarías"
+   ],
+   "acciones": [
+    {
+     "en": "dejarías",
+     "hacer": "resaltar",
+     "actor": "silla"
+    },
+    {
+     "en": "dejarías",
+     "hacer": "resaltar",
+     "actor": "andres"
+    },
+    {
+     "en": "dejarías",
+     "hacer": "resaltar",
+     "actor": "rosa"
+    },
+    {
+     "en": "dejarías",
+     "hacer": "resaltar",
+     "actor": "luis"
+    },
+    {
+     "en": "dejarías",
+     "hacer": "resaltar",
+     "actor": "marta"
+    }
+   ]
+  },
+  {
+   "id": "beat_12",
+   "acciones": []
+  },
+  {
+   "id": "beat_13",
+   "acciones": []
+  },
+  {
+   "id": "beat_14",
+   "acciones": []
+  },
+  {
+   "id": "beat_15",
+   "acciones": []
+  },
+  {
+   "id": "beat_16",
+   "acciones": []
+  },
+  {
+   "id": "beat_17",
+   "acciones": []
+  },
+  {
+   "id": "beat_18",
+   "acciones": []
+  },
+  {
+   "id": "beat_19",
+   "acciones": []
+  },
+  {
+   "id": "beat_20",
+   "acciones": []
+  },
+  {
+   "id": "beat_21",
+   "acciones": []
+  }
+ ]
+}

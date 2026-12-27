@@ -1,0 +1,143 @@
+{
+  "perfil": "stupy_doo",
+  "estilo": "laboratorio2d",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1.12,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "TE PUEDEN INVESTIGAR",
+      "texto": "Te pueden investigar por querer devolver un dinero que te cayó por error.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.15,
+      "sfx": [
+        {
+          "nombre": "moneda_cae",
+          "enSeg": 0.05,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "banco_cc0/boom_profundo_01",
+          "enSeg": 1,
+          "volumenDb": -10
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "TE CAEN 900 DÓLARES",
+      "texto": "Te caen novecientos dólares y enseguida te llama un hombre. Dice que se equivocó y te ruega que se los devuelvas.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        {
+          "nombre": "alerta_ping",
+          "enSeg": 0.3,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "telefono_vibra",
+          "enSeg": 2.2,
+          "volumenDb": -10
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "A OTRA CUENTA",
+      "texto": "Tú le dices que sí. Pero te pide mandarlos a otra cuenta porque la suya está bloqueada.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/pop_01",
+          "enSeg": 0.1,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "banco_ampliado/candado_cerrar_02",
+          "enSeg": 4.2,
+          "volumenDb": -10
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "AHÍ ESTÁ LA TRAMPA",
+      "texto": "Ahí está la trampa. Ese dinero puede ser de alguien a quien él estafó. Y el nombre que queda a la vista es el tuyo.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.35,
+      "sfx": [
+        {
+          "nombre": "tension_subir",
+          "enSeg": 0.1,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "impacto_suave",
+          "enSeg": 5.6,
+          "volumenDb": -9
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "QUE LO RECLAME EN SU BANCO",
+      "texto": "Por eso no muevas ese dinero. Dile que lo reclame en su banco y llama tú al tuyo.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        {
+          "nombre": "tachon_marcador",
+          "enSeg": 1,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "banco_cc0/ui_confirmar_01",
+          "enSeg": 4.4,
+          "volumenDb": -10
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "MÁNDASELO",
+      "texto": "Mándale este video a quien en tu familia habría dicho que sí.",
+      "pausaPreSeg": 0.12,
+      "pausaPostSeg": 0.4,
+      "sfx": [
+        {
+          "nombre": "cierre_feliz",
+          "enSeg": 2.6,
+          "volumenDb": -9
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "referencia": null,
+  "piezas": [
+    { "id": "dientes", "acepta": ["diente", "muela", "dentadura", "encia"], "beat": "beat_01", "seg": 1.9 },
+    { "id": "cavernicola", "acepta": ["cavernicola", "hombre", "persona", "senor"], "beat": "beat_01", "seg": 0.8 },
+    { "id": "mortero", "acepta": ["mortero", "molcajete", "cuenco", "tazon"], "beat": "beat_04", "seg": 2.2 },
+    { "id": "cepillo", "acepta": ["cepillo"], "beat": "beat_07", "seg": 4.0 },
+    { "id": "frasco", "acepta": ["frasco", "tarro", "bote"], "beat": "beat_08", "seg": 2.0 },
+    { "id": "tubo", "acepta": ["tubo"], "beat": "beat_10", "seg": 5.0 },
+    { "id": "bichos", "acepta": ["bicho", "bacteria", "germen", "microbio", "monstruo"], "beat": "beat_11", "seg": 3.3 }
+  ]
+}

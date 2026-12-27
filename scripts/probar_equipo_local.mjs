@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { abrirNavegador, enColab, exigirPermisoLocal, ordenProhibida, pcProtegida } from './equipo_local.mjs';
+import { abrirNavegador, enColab, estadoGpuLocal, exigirPermisoLocal, ordenProhibida, pcProtegida } from './equipo_local.mjs';
 import { diferencias } from './en_colab.mjs';
 import { atenderHook } from './guardian_reparto.mjs';
 
@@ -56,4 +56,23 @@ test('frena los scripts sueltos que dibujan, no el trabajo normal', () => {
 test('solo sube lo que cambió y no borra lo que pesa', () => {
   const d = diferencias({ a: '1', b: '2', c: '3' }, { a: '1', b: 'x', viejo: '9', 'libreria/audio/musica/m.mp3': '5', 'salida/x/exportes/v.mp4': '7' }, (f) => f.includes('/exportes/'));
   assert.deepEqual(d, { subir: ['b', 'c'], borrar: ['viejo'] });
+});
+
+test('estadoGpuLocal distingue gráfica libre, ocupada y ausente', () => {
+  const libre = estadoGpuLocal(() => ({ status: 0, stdout: 'NVIDIA GeForce RTX 3050 Laptop GPU, 5, 120, 4096\n' }));
+  assert.equal(libre.disponible, true);
+  assert.equal(libre.libre, true);
+  assert.equal(libre.vramLibreMb, 3976);
+
+  const ocupadaUso = estadoGpuLocal(() => ({ status: 0, stdout: 'NVIDIA GeForce RTX 3050 Laptop GPU, 82, 500, 4096\n' }));
+  assert.equal(ocupadaUso.disponible, true);
+  assert.equal(ocupadaUso.libre, false);
+
+  const ocupadaVram = estadoGpuLocal(() => ({ status: 0, stdout: 'NVIDIA GeForce RTX 3050 Laptop GPU, 10, 3200, 4096\n' }));
+  assert.equal(ocupadaVram.disponible, true);
+  assert.equal(ocupadaVram.libre, false);
+
+  const sinGpu = estadoGpuLocal(() => ({ status: 1, stdout: '', error: new Error('ENOENT') }));
+  assert.equal(sinGpu.disponible, false);
+  assert.equal(sinGpu.libre, false);
 });

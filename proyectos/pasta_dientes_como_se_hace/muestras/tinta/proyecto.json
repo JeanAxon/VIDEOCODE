@@ -1,0 +1,13 @@
+{
+  "id": "pasta_dientes_como_se_hace/muestras/tinta",
+  "titulo": "Muestra: 3D con tinta, de día",
+  "fps": 30,
+  "ancho": 720,
+  "alto": 1280,
+  "beats": [
+    {
+      "id": "beat_01",
+      "duracion": 6.667
+    }
+  ]
+}
