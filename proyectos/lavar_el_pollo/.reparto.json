@@ -25,6 +25,11 @@
       "estaciones": [
         "direccion"
       ]
+    },
+    "abc1872dcf742dc16": {
+      "estaciones": [
+        "audio"
+      ]
     }
   },
   "archivos": {
@@ -41,10 +46,10 @@
       "huella": "067d43c5d2274984f3289479"
     },
     "guion.json": {
-      "autor": "ab2a156c37a39c8c6",
+      "autor": "abc1872dcf742dc16",
       "limpio": true,
-      "fecha": "2026-12-26T17:39:00.109Z",
-      "huella": "9130c93a5e3926cd8fc73c50"
+      "fecha": "2026-12-27T13:53:41.691Z",
+      "huella": "7db09f9750fad311e4f89518"
     },
     "estilo.json": {
       "autor": "a6a79bba45a59b01b",
@@ -78,9 +83,9 @@
       "fecha": "2026-12-26T17:50:32.696Z"
     },
     "audio": {
-      "autor": "a4b5356bc140919c3",
+      "autor": "abc1872dcf742dc16",
       "limpio": true,
-      "fecha": "2026-12-26T17:44:20.638Z"
+      "fecha": "2026-12-27T13:57:07.993Z"
     }
   },
   "permisos": [],

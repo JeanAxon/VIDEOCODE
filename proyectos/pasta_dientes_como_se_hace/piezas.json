@@ -18,7 +18,7 @@
     {"id": "espejo_bronce", "acepta": ["espejo", "espejo de mano", "espejo de bronce"], "beat": "beat_07", "seg": 2.2},
     {"id": "cachetes", "acepta": ["hombre con las mejillas infladas", "cachetes llenos", "buche"], "beat": "beat_07", "seg": 7.0},
     {"id": "carbon_corteza", "acepta": ["carbón y corteza", "carbón", "trozo de corteza", "corteza de árbol"], "beat": "beat_08", "seg": 3.9},
-    {"id": "boca_negra", "acepta": ["dientes negros", "boca negra", "sonrisa negra"], "beat": "beat_08", "seg": 6.0},
+    {"id": "boca_negra", "acepta": ["dientes negros", "dientes ennegrecidos", "boca negra", "sonrisa negra"], "beat": "beat_08", "seg": 6.0},
     {"id": "cepillo_cerdas", "acepta": ["cepillo de dientes", "cepillo"], "beat": "beat_09", "seg": 2.6},
     {"id": "lata_polvo", "acepta": ["polvo cayendo de una lata", "lata de polvo", "lata volcando polvo sobre un cepillo"], "beat": "beat_09", "seg": 3.6},
     {"id": "jarabe", "acepta": ["jarabe", "miel", "líquido espeso", "jarabe cayendo en un cuenco"], "beat": "beat_10", "seg": 1.4},

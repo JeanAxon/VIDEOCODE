@@ -1,0 +1,15 @@
+{ "titulo": "DORMIR BIEN", "musica": "fondo_buzon_v1",
+  "partes": [
+    { "texto": "Este señor duerme mal, y su cuello lo sabe.", "pausa": 0.2, "sfx": [["banco_ampliado/golpe_seco_01", 0.05]] },
+    { "texto": "Postura uno: boca abajo. Para respirar gira la cabeza horas enteras, y sufren cuello y espalda baja. Reprobado.", "pausa": 0.45, "sfx": [["banco_ampliado/zoom_aire_01", 0.0]] },
+    { "texto": "Postura dos: boca arriba. La espalda descansa, sobre todo con una almohada bajo las rodillas.", "pausa": 0.15, "sfx": [["banco_ampliado/ropa_mover_01", 0.0]] },
+    { "texto": "Pero si roncas, cuidado: así los ronquidos y la apnea suelen empeorar.", "pausa": 0.2, "sfx": [["banco_ampliado/bocina_01", 0.05]] },
+    { "texto": "Postura tres: de lado. Suele ser la mejor para quien ronca.", "pausa": 0.3, "sfx": [["banco_ampliado/ropa_mover_02", 0.0]] },
+    { "texto": "Pero todo depende de la almohada.", "pausa": 0.15, "sfx": [["banco_ampliado/zoom_aire_02", 0.0]] },
+    { "texto": "Muy alta, el cuello se dobla hacia arriba. Muy baja, se cae.", "pausa": 0.15, "sfx": [["banco_ampliado/error_negado_01", 0.3]] },
+    { "texto": "La correcta llena el hueco entre la cabeza y el colchón. La columna queda derecha.", "pausa": 0.2, "sfx": [["banco_ampliado/aprobado_01", 0.05]] },
+    { "texto": "Y pon otra almohada delgada entre las rodillas.", "pausa": 0.2, "sfx": [["banco_ampliado/ropa_mover_03", 0.3]] },
+    { "texto": "¿Te sube el ácido de noche? En un estudio con cincuenta y siete pacientes, el lado izquierdo le ganó al derecho y a dormir boca arriba.", "pausa": 0.25, "sfx": [["banco_ampliado/trago_01", 0.2]] },
+    { "texto": "Y la postura no reemplaza las horas: un adulto necesita al menos siete.", "pausa": 0.2, "sfx": [["banco_ampliado/alarma_01", 0.0, -18]] },
+    { "texto": "Si hay dolor o ronquidos fuertes, ve al médico. Y tú, ¿cómo amaneces: de lado, boca arriba o boca abajo?", "pausa": 0.9, "sfx": [["banco_ampliado/campana_mostrador_01", 0.05]] }
+  ] }

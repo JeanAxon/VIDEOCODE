@@ -1,0 +1,1 @@
+const a = Date.now(); let r; try { const { revisarFoto } = await importar('utileria/cruces.js'); r = revisarFoto(foto); } catch (e) { r = 'FALLO ' + foto + ' ' + (e.stack || e); } return r + ' ms' + (Date.now() - a);

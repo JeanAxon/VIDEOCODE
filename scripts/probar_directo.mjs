@@ -7,6 +7,10 @@ import path from 'node:path';
 import { CARPETA, aprobar, buscar, claveDe, deFamilia, familiaDe, leerCatalogo, marcar, porGuardar, sumar, sumar2d } from './directo_catalogo.mjs';
 import { informe, leerSinonimos, ponerImport, proponer } from './directo_inventario.mjs';
 import { dibujar2d, lista2d } from '../.agents/skills/vc-directo/catalogo/lista2d.mjs';
+import { MAXIMO, anotar, deLaSkill, elegir, leer, texto } from './directo_lecciones.mjs';
+import * as T from 'three';
+import * as arbolDeMallas from 'three-mesh-bvh';
+import { crearMedidor } from '../.agents/skills/vc-directo/base/web/contacto.js';
 import { separar, huellas } from '../.agents/skills/vc-directo/base/planos.mjs';
 
 const CUERPOS = ["(t, u) => { dos(u); }", "(t, u) => { cu(w, 9, -1); }", "(t, u) => { cu(m, 9, -1); }"];
@@ -177,4 +181,53 @@ test('todo lo 2D está en el catálogo y su línea dibuja; sumarlo no toca lo 3D
   const tres = c.filter((e) => e.dimension === '3d');
   assert.ok(tres.length >= 585 && c.every((e) => e.dimension));
   assert.deepEqual(sumar2d(c, [], '2026-01-01'), tres);
+});
+const cubo = (x, y, z, ...en) => { const o = new T.Mesh(new T.BoxGeometry(x, y, z, 4, 4, 4), new T.MeshBasicMaterial({ side: T.DoubleSide })); o.position.set(...en); o.updateMatrixWorld(true); return o; };
+/** Mano de mentira: un taco de 4 cm de medio lado, delante de la muñeca. */
+const manoEn = (...en) => { const mano = new T.Group(); mano.interior = new T.Group(); mano.add(mano.interior); mano.interior.add(new T.Mesh(new T.BoxGeometry(.04, .04, .04, 6, 6, 6).translate(0, 0, .06), new T.MeshBasicMaterial())); mano.position.set(...en); mano.updateMatrixWorld(true); return mano; };
+const cerca = (a, b, m = .006) => assert.ok(Math.abs(a - b) <= m, `${a} debía ser ${b}`);
+
+test('contacto: mide el hueco y lo hundido en la superficie, no en la caja', () => {
+  const M = crearMedidor(arbolDeMallas), caja = cubo(.2, .2, .2, 0, 0, 0);
+  cerca(M.contacto(manoEn(0, 0, -.23), caja).hueco, .05); cerca(M.contacto(manoEn(0, 0, -.18), caja).hueco, 0); cerca(M.contacto(manoEn(0, 0, -.13), caja).hundido, .05);
+  const tela = new T.Mesh(new T.PlaneGeometry(.4, .4, 8, 8), new T.MeshBasicMaterial({ side: T.DoubleSide }));
+  assert.equal(M.contacto(manoEn(0, 0, -.06), tela).hundido, 0); cerca(M.contacto(manoEn(0, 0, -.13), tela).hueco, .05);
+  tela.geometry.translate(0, 0, .04); cerca(M.contacto(manoEn(0, 0, -.13), tela).hueco, .09); // la tela se movió: el árbol se ajusta
+  tela.visible = false; assert.equal(M.contacto(manoEn(0, 0, 0), tela).hueco, null);
+  const olla = new T.Mesh(new T.LatheGeometry([[0, 0], [.2, 0], [.2, .3], [.19, .3], [.19, .01], [0, .01]].map((q) => new T.Vector2(...q)), 32), new T.MeshBasicMaterial());
+  assert.equal(M.metido([new T.Vector3(0, .15, 0)], olla), 0); // dentro de su caja, pero en el hueco de la olla
+});
+test('cruce: apoyado calla; clavado avisa, también en algo fino', () => {
+  const M = crearMedidor(arbolDeMallas), mesa = cubo(1, .1, .6, 0, 0, 0), tabla = cubo(1, .015, .6, 0, 3, 0);
+  assert.ok(M.cruce(cubo(.2, .2, .2, 0, .15, 0), mesa) < .02); assert.ok(M.cruce(cubo(.2, .2, .2, 0, .145, 0), mesa) < .02); assert.ok(M.cruce(cubo(.2, .2, .2, 0, .07, 0), mesa) >= .02);
+  assert.ok(M.cruce(cubo(.2, .2, .2, 0, 3.1075, 0), tabla) < .02); assert.ok(M.cruce(cubo(.2, .2, .2, 0, 3, 0), tabla) >= .04);
+  assert.equal(M.cruce(cubo(.2, .2, .2, 0, 1, 0), mesa), 0);
+});
+test('ropa: la pierna sale por el bajo sin aviso y avisa si atraviesa la falda', () => {
+  const M = crearMedidor(arbolDeMallas), pieza = (g, padre) => { const m = new T.Mesh(g, new T.MeshBasicMaterial({ side: T.DoubleSide })); padre.add(m); return m; };
+  const tubo = (r, a, b) => { const p = [], I = []; for (let i = 0; i <= 20; i++) for (let j = 0; j <= 16; j++) { const q = j / 16 * Math.PI * 2; p.push(Math.sin(q) * r, a + (b - a) * i / 20, Math.cos(q) * r); if (i < 20 && j < 16) { const k = i * 17 + j; I.push(k, k + 1, k + 17, k + 17, k + 1, k + 18); } } const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setIndex(I); return g; };
+  const grupo = new T.Group(), torso = new T.Group(), cabeza = new T.Group(); grupo.add(torso); torso.add(cabeza);
+  pieza(new T.LatheGeometry([[.2, .1], [.26, -.25], [.3, -.55], [.29, -.56], [.24, -.42]].map((q) => new T.Vector2(...q)), 48), grupo); // con dobladillo por dentro
+  const pierna = (s) => { const g = new T.Group(); g.position.x = s * .1; grupo.add(g); return { s, g, muslo: pieza(tubo(.08, 0, -.5), g), canilla: pieza(tubo(.06, -.48, -1), g) }; }, piernas = [pierna(-1), pierna(1)];
+  const p = { grupo, torso, cabeza, piernas, brazos: [] }; grupo.updateMatrixWorld(true); M.vestir(p);
+  assert.deepEqual(M.enSuRopa(p), []);
+  piernas[1].g.rotation.x = -.6; grupo.updateMatrixWorld(true); const r = M.enSuRopa(p);
+  assert.equal(r.length, 1); assert.equal(r[0].quien, 'la pierna izquierda'); assert.ok(r[0].h >= .02);
+});
+
+/* ---------- lecciones */
+test('lecciones: salen las diez de la skill, se filtran por tema y sin coincidencias salen todas', () => {
+  const skill = deLaSkill(); assert.equal(skill.length, 10);
+  const suyas = [{ numero: 1, dice: 'solo se infla', regla: 'Que nazca en un punto.', temas: ['espuma'], veces: 1 }, { numero: 2, dice: 'flota', regla: 'Pegada a la tela.', temas: ['mancha'], veces: 2 }];
+  assert.deepEqual(elegir(suyas, [], 'Espumas').suyas.map((l) => l.numero), [1]);
+  assert.equal(elegir(suyas, skill, 'zzz').skill.length, 10);
+  assert.match(texto({ suyas, skill: [] }), /2\. Pegada a la tela\. \(dijo: «flota», 2 veces\)/);
+  assert.ok(texto({ suyas: leer(), skill }).length < 5000, 'leerlas todas debe seguir siendo barato');
+});
+test('leccion: exige sus palabras, regla y temas; la repetida suma una vez y hay un máximo', () => {
+  const d = { dice: 'flota', regla: 'Pegada a la tela.', temas: 'mancha,tela', fecha: '2026-12-27', video: 'x' };
+  const { lista } = anotar([], d); assert.equal(lista[0].numero, 1);
+  const otra = anotar(lista, { ...d, regla: 'pegada a la TELA.' }); assert.equal(otra.lista.length, 1); assert.equal(otra.leccion.veces, 2);
+  for (const falta of ['dice', 'regla', 'temas']) assert.throws(() => anotar([], { ...d, [falta]: '' }), /Falta/);
+  assert.throws(() => anotar(Array.from({ length: MAXIMO }, (_, i) => ({ ...lista[0], numero: i + 1, regla: `r${i}` })), d), /une dos/);
 });

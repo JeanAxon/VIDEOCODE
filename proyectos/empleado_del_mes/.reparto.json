@@ -15,6 +15,21 @@
       "estaciones": [
         "audio"
       ]
+    },
+    "a3be7ef3dcb13bee9": {
+      "estaciones": [
+        "escenas"
+      ]
+    },
+    "a4d3a2bf66e46c81c": {
+      "estaciones": [
+        "direccion"
+      ]
+    },
+    "a93ab3704876b4a46": {
+      "estaciones": [
+        "escenas"
+      ]
     }
   },
   "archivos": {
@@ -41,13 +56,31 @@
       "limpio": true,
       "fecha": "2026-12-27T03:05:09.794Z",
       "huella": "1e6768610202a210c9f966b0"
+    },
+    "escenas.json": {
+      "autor": "a93ab3704876b4a46",
+      "limpio": true,
+      "fecha": "2026-12-27T03:51:07.426Z",
+      "huella": "8aa46b016989546875d60a46"
+    },
+    "storyboard.md": {
+      "autor": "a4d3a2bf66e46c81c",
+      "limpio": true,
+      "fecha": "2026-12-27T03:37:49.682Z",
+      "huella": "b87f6e5bd2cb62a185f5cbb3"
+    },
+    "direccion.md": {
+      "autor": "a4d3a2bf66e46c81c",
+      "limpio": true,
+      "fecha": "2026-12-27T03:37:49.683Z",
+      "huella": "06f6d2ba8f0f7940dce763da"
     }
   },
   "acciones": {
     "estilo": {
       "autor": "a4584d57b90e84c5c",
       "limpio": true,
-      "fecha": "2026-12-27T03:15:55.228Z"
+      "fecha": "2026-12-27T03:30:47.745Z"
     },
     "audio": {
       "autor": "a90f8a8fa3a533939",
@@ -110,6 +143,19 @@
       "huella": "0f7a378201a743b3c325a510",
       "via": "chat",
       "fecha": "2026-12-27T03:04:40.765Z"
+    },
+    "voz": {
+      "huella": "911f6952881b320212c71f70",
+      "via": "chat",
+      "fecha": "2026-12-27T03:23:12.070Z"
     }
+  },
+  "estilo": {
+    "propuesta": "oficina",
+    "nombre": "Comedia de oficina 2D",
+    "estilo": "laboratorio_2d",
+    "combinacion": "laboratorio_con_personajes",
+    "via": "chat",
+    "fecha": "2026-12-27T03:32:36.418Z"
   }
 }

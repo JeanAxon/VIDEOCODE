@@ -22,6 +22,8 @@ const CAMBIO_MAX = 0.35; // más que esto ya no es adaptar una pieza: es hacer o
 // Lo propio de cada video: tomas, tiempos, cámara y textos. No son personajes, escenarios ni objetos.
 const COMPOSICION = /^(?:anclasPalabras|planos\w*|montaje|animar|marcas|poses|rotulos\w*)\.js$/i;
 // El dueño no los quiere como modelo.
+// Piezas hechas para reutilizarse: no son un video, así que nunca tendrán MP4 y siempre se enseñan.
+const BIBLIOTECA = 'piezas_directo';
 const NO_REUTILIZAR = ['tres_comidas_al_dia', 'como_sacar_punto_sutura', 'babilonia_hombre_rico'];
 
 const leerJson = (f, defecto = null) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return defecto; } };
@@ -84,7 +86,7 @@ export function inventario({ raiz = RAIZ, buscar = '', estilo = '', todos = fals
     if (id.startsWith('_') || NO_REUTILIZAR.includes(id)) continue;
     const fase = leerJson(path.join(raiz, 'salida', id, 'cierre.json'))?.fase;
     const tieneMp4 = fs.existsSync(path.join(raiz, 'salida', id, `${id}.mp4`));
-    if (!todos && !['final', 'terminado'].includes(fase) && !tieneMp4) continue;
+    if (!todos && id !== BIBLIOTECA && !['final', 'terminado'].includes(fase) && !tieneMp4) continue;
     const imagen = ['hoja_contacto.png', 'ver_beats.png'].map((f) => `salida/${id}/${f}`).find((f) => fs.existsSync(path.join(raiz, f))) || null;
     const utileria = path.join(dir, id, 'utileria');
     for (const archivo of archivosJs(utileria)) {

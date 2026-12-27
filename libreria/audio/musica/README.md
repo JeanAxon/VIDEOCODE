@@ -16,6 +16,10 @@ Carpeta limpia para tus nuevas pistas de música de fondo.
    ```
 3. En cualquier `guion.json` podrás usar `"musica": { "pista": "principal_v1" }` sin escribir rutas largas.
 
-## Firma sonora del canal (videos nuevos)
+## Música de los videos nuevos
+
+`misterio` (aprobada por el dueño el 2026-12-27): acordes menores que flotan, pulso apagado y un boom grande. El WAV es una muestra de 48 s para la mezcla base; la mezcla final la compone a la medida de cada guion con `scripts/musica_misterio.mjs`.
+
+## Firma «Salto» (solo si el guion la nombra)
 
 `salto_intriga`, `salto_calida` y `salto_juguetona` llevan el mismo motivo de cuatro notas (La, Do, Sol, Fa), aprobado por el dueño. Estos WAV son muestras de 32 s para la mezcla base: la mezcla final compone la música a la medida de cada guion con `scripts/firma_sonora.mjs`.

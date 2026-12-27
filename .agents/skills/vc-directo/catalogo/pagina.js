@@ -15,12 +15,16 @@ function retratar(o) {
   const sol = new T.DirectionalLight(0xfff0d8, 2.4); s.add(o, sol, sol.target); s.updateMatrixWorld(true);
   const caja = new T.Box3(); let mallas = 0;
   o.traverse((x) => { let v = true; for (let p = x; p; p = p.parent) v &&= p.visible; if (v && FUERA.has(x.type) && x.geometry) { mallas += 1; caja.expandByObject(x); } });
+  const efecto = o.userData.efecto; // agua, vapor o polvo: sus formas se mueven en la gráfica, así que dice él mismo cuánto ocupa
+  if (efecto) caja.set(new T.Vector3(...efecto.min), new T.Vector3(...efecto.max)).applyMatrix4(o.matrixWorld);
   if (!mallas || caja.isEmpty()) return null;
   const t = caja.getSize(new T.Vector3()), c = caja.getCenter(new T.Vector3()), radio = t.length() / 2;
   if (!(radio > .001 && radio < 400)) return null;
   sol.position.copy(c).add(new T.Vector3(.8, 1.4, 1.2).multiplyScalar(radio)); sol.target.position.copy(c);
   const cam = new T.PerspectiveCamera(30, 1, radio / 50, radio * 20); cam.position.copy(c).add(new T.Vector3(.45, .3, 1).normalize().multiplyScalar(radio / Math.sin(Math.PI / 12) * .86)); cam.lookAt(c);
-  R.render(s, cam); s.remove(o);
+  R.render(s, cam);
+  if (efecto) { R.setScissorTest(true); R.setScissor(150, 0, 150, 300); s.background = new T.Color(0x1a2430); R.render(s, cam); R.setScissorTest(false); } // lo translúcido se juzga sobre claro y sobre oscuro
+  s.remove(o);
   return { foto: R.domElement.toDataURL('image/jpeg', .85), mide: [t.x, t.y, t.z].map((x) => Number(x.toFixed(2))), base: Number(caja.min.y.toFixed(2)) };
 }
 const espera = (p, ms) => Promise.race([p, new Promise((_, no) => { setTimeout(() => no(new Error('tarda demasiado')), ms); })]);

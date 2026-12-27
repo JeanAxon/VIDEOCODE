@@ -1,0 +1,115 @@
+{
+  "version": "recetas_gancho/1",
+  "nota": "Recetas del arranque (beats 1 a 3). La elige el dueño, o scripts/recetas_gancho.mjs entre las 2 o 3 que encajan con el tema (o por sorteo, si el dueño lo pide). «cuando» dice con qué temas encaja. «evidencia» son videos anteriores que ya se parecían: orienta, no prueba nada. Para añadir una receta, copia una entrada. «retirada» (fecha y motivo) la saca de las opciones sin perder sus datos. videosRevisados: videos que pegaron y de los que el dueño no quiso receta.",
+  "videosRevisados": [
+    "papeleta_cpccs_2026",
+    "cpccs_verdad_oculta_2026"
+  ],
+  "recetas": {
+    "fallo_a_la_vista": {
+      "nombre": "El remedio falla",
+      "resumen": "Haces lo que haría cualquiera para arreglarlo, y falla delante de ti.",
+      "cuando": "Hay un remedio que casi todos intentan y se puede ver cómo falla. No sirve si nadie intenta nada.",
+      "beats": [
+        "El problema ya está ocurriendo en una escena cotidiana, y se ve lo que se pierde.",
+        "El remedio que cualquiera intentaría se prueba y falla a la vista, en el mismo lugar y con los mismos objetos.",
+        "Por qué falló, en palabras comunes. Después, cada arreglo abre otro problema."
+      ],
+      "ejemplo": "Te tomas un café y corres a cepillarte para cuidar tus dientes. Con cada pasada te estás llevando el esmalte.",
+      "evidencia": [],
+      "referencia": "Stupy Doo: 7 de 11 de sus shorts más vistos"
+    },
+    "perdida_inmediata": {
+      "nombre": "La pérdida de golpe",
+      "resumen": "Un hecho cotidiano y lo que te quita ese mismo día, sin rodeos.",
+      "cuando": "El tema quita dinero, acceso o un derecho el mismo día. No sirve si el daño tarda años o es una curiosidad.",
+      "beats": [
+        "Un hecho que le pasa a cualquiera y su consecuencia inmediata, dichos de frente.",
+        "Alguien de la familia se topa con esa consecuencia: lo intenta y recibe un no.",
+        "La pregunta que todos se harían en ese momento y su respuesta corta, que abre otra."
+      ],
+      "ejemplo": "Cuando alguien fallece su cuenta del banco se congela el mismo día. La familia va al cajero y no sale nada.",
+      "evidencia": [
+        "cuenta_congelada",
+        "cuenta_congelada_v2",
+        "cajero_billete_falso"
+      ]
+    },
+    "amenaza": {
+      "nombre": "Llega la amenaza",
+      "resumen": "Todo parece normal y alguien o algo viene por lo tuyo.",
+      "cuando": "Hay alguien o algo que se aprovecha: ladrón, estafador, cobrador, plaga. No sirve si el culpable es un trámite sin rostro.",
+      "beats": [
+        "Una persona con algo valioso que cuidar, en una escena normal donde ya hay algo raro.",
+        "Aparece quien puede quitárselo y se le ve acercarse, en el mismo lugar.",
+        "La reacción normal de la persona es justo la que le conviene a la amenaza."
+      ],
+      "ejemplo": "El cajero te descontó el dinero pero nunca te dio los billetes. Si te vas en ese momento otro puede llevárselos.",
+      "evidencia": [
+        "cajero_no_entrego_dinero_v2"
+      ]
+    },
+    "caso_real": {
+      "nombre": "Le pasó a alguien",
+      "resumen": "Un caso verdadero y extraño, contado como si te pasara a ti.",
+      "cuando": "Existe un caso verdadero, con fuente, que se cuenta en dos frases. Sin caso comprobado, no.",
+      "beats": [
+        "Entras en el caso con una escena normal y en la segunda frase aparece lo extraño, que se ve de cerca.",
+        "Eso pasó de verdad: a quién, y la señal que nadie atendió.",
+        "Lo que esa persona creía que era, y que estaba equivocado."
+      ],
+      "ejemplo": "Llevas a tu hijo al hospital por un cólico de riñón. Los médicos le encuentran dos pupilas en el mismo ojo.",
+      "requisito": "El caso tiene que existir y llevar fuente. Si no hay uno comprobado, dilo y pide otra receta.",
+      "evidencia": [
+        "policoria_dos_pupilas"
+      ]
+    },
+    "creencia_rota": {
+      "nombre": "Lo que creías está al revés",
+      "resumen": "Se niega de frente algo que todos dan por cierto, y se demuestra enseguida.",
+      "cuando": "Todos creen algo concreto y se puede desmentir con una prueba que se ve en segundos. No sirve si hay que explicarlo con historia o estudios.",
+      "beats": [
+        "La creencia común se niega en una sola frase clara, con el objeto a la vista.",
+        "Una prueba que se ve lo demuestra en el acto: comparar, medir o partir. Nada de historia ni de autoridades.",
+        "Lo que has estado perdiendo por creerlo."
+      ],
+      "ejemplo": "Dos pizzas medianas no son más que una grande. Ponlas encima y mira todo lo que sobra.",
+      "evidencia": [
+        "pizza_18_vs_12",
+        "tres_comidas_al_dia",
+        "cuantas_veces_lavarse_dientes"
+      ]
+    },
+    "objeto_misterioso": {
+      "nombre": "Eso no está de adorno",
+      "resumen": "Una parte rara de algo que tienes en casa o en la cartera, y lo que pasa si no está.",
+      "cuando": "El tema gira en torno a un objeto que la gente tiene y ha visto de cerca. No sirve para trámites ni ideas.",
+      "beats": [
+        "Un detalle que todos han visto en algo cotidiano, de cerca, y la afirmación de que no está de adorno.",
+        "Se quita ese detalle y se ve qué sale mal.",
+        "Vuelve a su sitio y se entiende para qué sirve."
+      ],
+      "ejemplo": "Ese hilo que atraviesa tu billete no está de adorno. Sin él cualquiera podría imprimir uno en su casa.",
+      "evidencia": [
+        "refrigerador_por_detras",
+        "jarro_de_aire_boiler"
+      ],
+      "referencia": "Stupy Doo: 27 títulos «no está de adorno», mediana de 1 M de vistas frente a 372 mil del resto"
+    },
+    "dos_bandos": {
+      "nombre": "Dos bandos",
+      "resumen": "Dos personas chocan por algo de todos los días, lo ponen a prueba y alguien queda mal.",
+      "cuando": "Pareja, suegra, familia o vecinos hacen lo mismo de dos maneras y se puede probar a la vista quién acierta. No sirve si solo es cuestión de gustos o si la prueba no se puede ver.",
+      "beats": [
+        "Los dos chocan por algo concreto que se ve, cada uno seguro de tener razón. Se entiende qué defiende cada uno.",
+        "Dejan de discutir y lo ponen a prueba ahí mismo, con lo que tienen en las manos. Nada de más argumentos ni cifras.",
+        "El resultado se ve y deja mal a uno, o a los dos, y abre la pregunta de por qué."
+      ],
+      "ejemplo": "Tu suegra lava el pollo y tú le dices que no hace falta. Echan colorante en el agua y miran hasta dónde salpica.",
+      "requisito": "El resultado de la prueba tiene que ser cierto y llevar fuente. No ridiculices a un sexo ni a una edad: pierde la idea, no el grupo.",
+      "evidencia": [
+        "mujeres_al_volante"
+      ]
+    }
+  }
+}

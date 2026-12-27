@@ -1,0 +1,58 @@
+{
+  "perfil": "stupy_doo",
+  "estilo": "estudio3d",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_casita_v1",
+    "archivo": "libreria/audio/musica/fondo_casita_v1.wav",
+    "loop": true,
+    "volumenDb": -16,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "ENSAYO",
+      "texto": "Ahora esta voz se genera en la tarjeta de tu propia computadora.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/golpe_seco_01",
+          "enSeg": 0.05,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "ENSAYO",
+      "texto": "Y las palabras se marcan en el mismo lugar.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.6,
+      "sfx": []
+    }
+  ]
+}

@@ -1,11 +1,11 @@
 // Muestra A: la oficina de noche como escenario de comedia; todo lo cuenta el cuerpo del empleado.
 import { cuerpo, primerPlano, sentar, actor, cam, fondoFijo, dedo, sv, borroso } from '@libreria/personajes2d/index.js';
-import { empleado, jefe } from '../comun/elenco.js';
-import { DEFS, vineta, escritorio, portatil, papeles, cartel, relojPared } from '../comun/piezas.js';
-import { estrella, puertaBano, garrafon, silla } from '../comun/utiles.js';
+import { empleado, jefe } from '../../comun/elenco.js';
+import { DEFS, vineta, escritorio, portatil, papeles, cartel, relojPared } from '../../comun/piezas.js';
+import { estrella, puertaBano, garrafon, silla } from '../../comun/utiles.js';
 
-const lejos = fondoFijo({ lugar: 'oficina', hora: 'noche', cosas: [{ tipo: 'estante', x: -1.5, z: 5.2 }] }, 0.35);
-const vacia = fondoFijo({ lugar: 'oficina', hora: 'noche', cosas: [] }, 0.45);
+const lejos = fondoFijo({ lugar: 'oficina', hora: 'noche', camara: { horizonte: 500 }, cosas: [{ tipo: 'estante', x: -1.5, z: 5.2 }] }, 0.35);
+const vacia = fondoFijo({ lugar: 'oficina', hora: 'noche', camara: { horizonte: 500 }, cosas: [] }, 0.45);
 const tiembla = (t, f, a) => Math.sin(t * f) * a;
 const sentado = (cabeza) => ({ ...sentar({ guinada: 0, brazos: 'mesa', cruza: true }), cabeza });
 
@@ -24,18 +24,18 @@ export const PLANOS = { beat_01: [
   { en: 'aguantando', svg: (t, v) => {
     const g = sv(t, v.s('ganas') - 0.2, v.s('ganas') + 0.2);
     const pose = { ...sentar({ guinada: 45, brazos: 'regazo', cruza: true }), incl: 6 + g * 8, cabeza: { gira: g * 25, boca: 'dientes', ceja: 1, sudor: 1 } };
-    return DEFS + cam(vacia + puertaBano(500, 330, 130, 430) + cartel(565, 270, 'BAÑO', { w: 170, fondo: '#1F7A4D', tinta: '#F4FFE9', tam: 36 })
-      + garrafon(410, 800, t) + silla(205, 860)
+    return DEFS + cam(vacia + puertaBano(500, 370, 130, 430) + cartel(565, 305, 'BAÑO', { w: 170, fondo: '#1F7A4D', tinta: '#F4FFE9', tam: 36 })
+      + garrafon(412, 835, t) + silla(205, 860)
       + actor('tu', cuerpo(empleado, pose, { x: 205 + tiembla(t, 30, 4), y: 860, e: 0.78, t })), 1 + sv(t, 0, 2.2) * 0.1, 330, 620) + vineta;
   } },
   { en: 'jefe', svg: (t) => DEFS + vacia + '<path d="M360 -40L-60 1000H780z" fill="#FFE2A0" opacity=".2"/>'
-      + primerPlano(jefe, { boca: 'sonrisa', ceja: 0.1, cabecea: 16, my: 1 }, { x: 360, y: 700 - sv(t, 0, 0.35) * 290, e: 1.55, nombre: 'jefe' })
-      + cuerpo(empleado, sentado({ boca: 'dientes', ceja: 1, sudor: 1, my: -1 }), { x: 360 + tiembla(t, 34, 3), y: 1010, e: 0.62, sombra: false })
+      + primerPlano(jefe, { boca: 'dientes', ceja: 0.1, cabecea: 10, my: 1 }, { x: 360, y: 700 - sv(t, 0, 0.35) * 300, e: 1.75, nombre: 'jefe' })
+      + cuerpo(empleado, sentado({ boca: 'dientes', ceja: 1, sudor: 1, my: -1 }), { x: 360 + tiembla(t, 34, 3), y: 965, e: 0.55, sombra: false })
       + escritorio(810, { x0: 40, x1: 680, alto: 400 }) + papeles(150, 810, 16) + papeles(580, 810, 9) + portatil(360, 810, 0.7) + vineta },
   { en: 'vejiga', svg: (t) => {
     const p = 0.5 + 0.5 * Math.sin(t * 14);
     return DEFS + `<rect width="720" height="1280" fill="#16060C"/><circle cx="360" cy="740" r="620" fill="url(#emRojo)" opacity="${0.35 + p * 0.2}"/>`
-      + cam(actor('tu', cuerpo(empleado, { ...sentar({ guinada: 0, brazos: 'regazo', cruza: true }), cabeza: { boca: 'dientes', ceja: 1, sudor: 1, ojo: 1, my: 1, cabecea: 8 } }, { x: 360 + tiembla(t, 46, 5), y: 1060, e: 1.25, sombra: false }))
+      + cam(`<g transform="translate(360 1060) scale(1.25)">${silla(0, 0)}</g>` + actor('tu', cuerpo(empleado, { ...sentar({ guinada: 0, brazos: 'regazo', cruza: true }), cabeza: { boca: 'dientes', ceja: 1, sudor: 1, ojo: 1, my: 1, cabecea: 8 } }, { x: 360 + tiembla(t, 46, 5), y: 1060, e: 1.25, sombra: false }))
       + `<circle cx="360" cy="790" r="${130 + p * 45}" fill="url(#emRojo)"/>`, 1 + sv(t, 0, 0.9) * 0.14, 360, 760) + vineta;
   } },
 ] };

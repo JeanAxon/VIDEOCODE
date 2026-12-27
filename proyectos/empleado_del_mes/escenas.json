@@ -1,0 +1,243 @@
+{
+  "version": "escenas/2",
+  "motor": "laboratorio2d",
+  "fondo": "noche",
+  "subtitulos": "completos",
+  "actores": {
+    "tu": {"tipo": "objeto", "objeto": "persona", "texto": "Tú"},
+    "jefe": {"tipo": "objeto", "objeto": "persona", "texto": "Jefe"},
+    "doctora": {"tipo": "objeto", "objeto": "persona", "texto": "Doctora"},
+    "medico": {"tipo": "objeto", "objeto": "persona", "texto": "Médico"},
+    "otro": {"tipo": "objeto", "objeto": "persona", "texto": "Otro empleado"},
+    "estrella": {"tipo": "etiqueta", "texto": "Estrella"},
+    "reloj": {"tipo": "objeto", "objeto": "cronometro"},
+    "puerta": {"tipo": "etiqueta", "texto": "BAÑO"},
+    "correo": {"tipo": "etiqueta", "texto": "Un correo sin leer"},
+    "nota": {"tipo": "etiqueta", "texto": "DESPUÉS"},
+    "luces": {"tipo": "etiqueta", "texto": "Luces de la oficina"},
+    "ventanal": {"tipo": "etiqueta", "texto": "Ventanal"},
+    "calendario": {"tipo": "objeto", "objeto": "calendario", "valor": 1, "hasta": 31, "subtexto": "estrellas"},
+    "botella": {"tipo": "etiqueta", "texto": "Botella llena"},
+    "planta": {"tipo": "etiqueta", "texto": "Planta"},
+    "vejiga": {"tipo": "etiqueta", "texto": "Tu vejiga"},
+    "bacterias": {"tipo": "puntos", "cantidad": 5, "maximo": 5},
+    "compuerta": {"tipo": "etiqueta", "texto": "CERRADO"},
+    "receta": {"tipo": "objeto", "objeto": "contrato", "texto": "Receta"},
+    "pastillas": {"tipo": "puntos", "cantidad": 10, "maximo": 10},
+    "espejo": {"tipo": "etiqueta", "texto": "Espejo"},
+    "silla": {"tipo": "etiqueta", "texto": "Silla"},
+    "foto": {"tipo": "objeto", "objeto": "foto", "texto": "Empleado del mes", "subtexto": "Tú"},
+    "ascensor": {"tipo": "etiqueta", "texto": "SUBIR"},
+    "rinon": {"tipo": "etiqueta", "texto": "RIÑÓN"},
+    "hospital": {"tipo": "etiqueta", "texto": "URGENCIAS"},
+    "camilla": {"tipo": "etiqueta", "texto": "Camilla"},
+    "cama_vacia": {"tipo": "etiqueta", "texto": "Cama vacía"},
+    "notas": {"tipo": "puntos", "cantidad": 12, "maximo": 12},
+    "suero": {"tipo": "etiqueta", "texto": "Suero"},
+    "pulsera": {"tipo": "etiqueta", "texto": "Pulsera"},
+    "celular": {"tipo": "objeto", "objeto": "celular"},
+    "poster": {"tipo": "etiqueta", "texto": "Póster de playa"},
+    "maleta": {"tipo": "etiqueta", "texto": "Maleta"},
+    "sombrero": {"tipo": "etiqueta", "texto": "Sombrero"},
+    "certificado": {"tipo": "objeto", "objeto": "contrato", "texto": "Formulario"},
+    "sello": {"tipo": "etiqueta", "texto": "OTRA COSA"},
+    "dias": {"tipo": "puntos", "cantidad": 30, "maximo": 30},
+    "video": {"tipo": "etiqueta", "texto": "Este video"}
+  },
+  "beats": [
+    { "id": "beat_01", "acciones": [
+      {"en": "inicio", "hacer": "aparecer", "actor": "tu"},
+      {"en": "ejemplar", "hacer": "aparecer", "actor": "estrella"},
+      {"en": "Llevas", "hacer": "aparecer", "actor": "reloj"},
+      {"en": "horas", "hacer": "accionar", "actor": "reloj"},
+      {"en": "aguantando", "hacer": "sacudir", "actor": "tu"},
+      {"en": "orinar", "hacer": "aparecer", "actor": "puerta"},
+      {"en": "jefe", "hacer": "aparecer", "actor": "jefe"},
+      {"en": "vejiga", "hacer": "sacudir", "actor": "tu"}
+    ] },
+    { "id": "beat_02", "acciones": [
+      {"en": "inicio", "hacer": "aparecer", "actor": "tu"},
+      {"en": "falta", "hacer": "aparecer", "actor": "correo"},
+      {"en": "solo", "hacer": "resaltar", "actor": "correo"},
+      {"en": "Piensas", "hacer": "aparecer", "actor": "nota"},
+      {"en": "esperar", "hacer": "sacudir", "actor": "nota"},
+      {"en": "trabajo", "hacer": "resaltar", "actor": "nota"},
+      {"en": "Por", "hacer": "aparecer", "actor": "tu"},
+      {"en": "sentado", "hacer": "aparecer", "actor": "luces"}
+    ] },
+    { "id": "beat_03", "acciones": [
+      {"en": "inicio", "hacer": "aparecer", "actor": "correo"},
+      {"en": "otro", "hacer": "crecer", "actor": "correo"},
+      {"en": "reunión", "hacer": "aparecer", "actor": "tu"},
+      {"en": "Cuando", "hacer": "aparecer", "actor": "ventanal"},
+      {"en": "noche", "hacer": "sacudir", "actor": "ventanal"},
+      {"en": "Tu", "hacer": "aparecer", "actor": "tu"},
+      {"en": "nada", "hacer": "accionar", "actor": "tu"}
+    ] },
+    { "id": "beat_04", "acciones": [
+      {"en": "inicio", "hacer": "aparecer", "actor": "calendario"},
+      {"en": "piensas", "hacer": "crecer", "actor": "calendario"},
+      {"en": "Hasta", "hacer": "aparecer", "actor": "botella"},
+      {"en": "botella", "hacer": "aparecer", "actor": "nota"},
+      {"en": "porque", "hacer": "aparecer", "actor": "tu"},
+      {"en": "ganas", "hacer": "aparecer", "actor": "planta"}
+    ] },
+    { "id": "beat_05", "acciones": [
+      {"en": "inicio", "hacer": "aparecer", "actor": "vejiga"},
+      {"en": "bacterias", "hacer": "aparecer", "actor": "bacterias"},
+      {"en": "Tú", "hacer": "aparecer", "actor": "compuerta"},
+      {"en": "ellas", "hacer": "aparecer", "actor": "bacterias"}
+    ] },
+    { "id": "beat_06", "acciones": [
+      {"en": "inicio", "hacer": "aparecer", "actor": "tu"},
+      {"en": "arde", "hacer": "accionar", "actor": "tu"},
+      {"en": "Vuelves", "hacer": "aparecer", "actor": "tu"},
+      {"en": "minutos", "hacer": "crecer", "actor": "tu"},
+      {"en": "ahora", "hacer": "aparecer", "actor": "puerta"},
+      {"en": "espera", "hacer": "resaltar", "actor": "tu"}
+    ] },
+    { "id": "beat_07", "acciones": [
+      {"en": "inicio", "hacer": "aparecer", "actor": "doctora"},
+      {"en": "ardor", "hacer": "aparecer", "actor": "tu"},
+      {"en": "trabajar", "hacer": "accionar", "actor": "tu"},
+      {"en": "Te", "hacer": "aparecer", "actor": "receta"},
+      {"en": "antibiótico", "hacer": "accionar", "actor": "receta"},
+      {"en": "pide", "hacer": "aparecer", "actor": "doctora"}
+    ] },
+    { "id": "beat_08", "acciones": [
+      {"en": "inicio", "hacer": "aparecer", "actor": "pastillas"},
+      {"en": "tratamiento", "hacer": "restar", "actor": "pastillas", "cantidad": 9},
+      {"en": "ardor", "hacer": "reorganizar", "actor": "bacterias", "forma": "fila"},
+      {"en": "Podrías", "hacer": "aparecer", "actor": "espejo"},
+      {"en": "avisó", "hacer": "resaltar", "actor": "tu"},
+      {"en": "Pero", "hacer": "accionar", "actor": "tu"},
+      {"en": "nuevo", "hacer": "resaltar", "actor": "espejo"}
+    ] },
+    { "id": "beat_09", "acciones": [
+      {"en": "inicio", "hacer": "aparecer", "actor": "silla"},
+      {"en": "volver", "hacer": "aparecer", "actor": "tu"},
+      {"en": "Tu", "hacer": "aparecer", "actor": "jefe"},
+      {"en": "foto", "hacer": "aparecer", "actor": "foto"},
+      {"en": "pared", "hacer": "resaltar", "actor": "foto"}
+    ] },
+    { "id": "beat_10", "acciones": [
+      {"en": "inicio", "hacer": "aparecer", "actor": "tu"},
+      {"en": "foto", "hacer": "resaltar", "actor": "foto"},
+      {"en": "empleado", "hacer": "aparecer", "actor": "foto"},
+      {"en": "levanta", "hacer": "accionar", "actor": "tu"},
+      {"en": "En", "hacer": "aparecer", "actor": "tu"},
+      {"en": "pensarlo", "hacer": "crecer", "actor": "tu"},
+      {"en": "Por", "hacer": "aparecer", "actor": "botella"},
+      {"en": "llena", "hacer": "resaltar", "actor": "botella"}
+    ] },
+    { "id": "beat_11", "acciones": [
+      {"en": "inicio", "hacer": "aparecer", "actor": "vejiga"},
+      {"en": "vuelve", "hacer": "reorganizar", "actor": "bacterias", "forma": "fila"},
+      {"en": "conoces", "hacer": "aparecer", "actor": "tu"},
+      {"en": "asusta", "hacer": "accionar", "actor": "tu"},
+      {"en": "Piensas", "hacer": "aparecer", "actor": "nota"},
+      {"en": "curó", "hacer": "resaltar", "actor": "nota"},
+      {"en": "esperar", "hacer": "sacudir", "actor": "nota"}
+    ] },
+    { "id": "beat_12", "acciones": [
+      {"en": "inicio", "hacer": "aparecer", "actor": "ascensor"},
+      {"en": "espera", "hacer": "resaltar", "actor": "ascensor"},
+      {"en": "Sube", "hacer": "reorganizar", "actor": "bacterias", "forma": "fila"},
+      {"en": "riñón", "hacer": "aparecer", "actor": "rinon"},
+      {"en": "noche", "hacer": "aparecer", "actor": "tu"},
+      {"en": "fiebre", "hacer": "sacudir", "actor": "tu"},
+      {"en": "También", "hacer": "sacudir", "actor": "tu"},
+      {"en": "espalda", "hacer": "resaltar", "actor": "tu"}
+    ] },
+    { "id": "beat_13", "acciones": [
+      {"en": "inicio", "hacer": "aparecer", "actor": "silla"},
+      {"en": "culpas", "hacer": "accionar", "actor": "tu"},
+      {"en": "fiebre", "hacer": "aparecer", "actor": "tu"},
+      {"en": "sentarte", "hacer": "accionar", "actor": "tu"},
+      {"en": "Entonces", "hacer": "aparecer", "actor": "hospital"},
+      {"en": "ahí", "hacer": "aparecer", "actor": "camilla"},
+      {"en": "esperes", "hacer": "crecer", "actor": "camilla"}
+    ] },
+    { "id": "beat_14", "acciones": [
+      {"en": "inicio", "hacer": "aparecer", "actor": "medico"},
+      {"en": "debiste", "hacer": "aparecer", "actor": "tu"},
+      {"en": "Del", "hacer": "aparecer", "actor": "ascensor"},
+      {"en": "sangre", "hacer": "reorganizar", "actor": "bacterias", "forma": "columna"},
+      {"en": "eso", "hacer": "aparecer", "actor": "cama_vacia"}
+    ] },
+    { "id": "beat_15", "acciones": [
+      {"en": "inicio", "hacer": "aparecer", "actor": "tu"},
+      {"en": "miedo", "hacer": "accionar", "actor": "tu"},
+      {"en": "piensas", "hacer": "aparecer", "actor": "notas"},
+      {"en": "pendiente", "hacer": "reorganizar", "actor": "notas", "forma": "disperso"},
+      {"en": "Con", "hacer": "aparecer", "actor": "suero"},
+      {"en": "juras", "hacer": "accionar", "actor": "tu"},
+      {"en": "distinto", "hacer": "aparecer", "actor": "nota"}
+    ] },
+    { "id": "beat_16", "acciones": [
+      {"en": "inicio", "hacer": "aparecer", "actor": "suero"},
+      {"en": "funciona", "hacer": "accionar", "actor": "tu"},
+      {"en": "Pero", "hacer": "aparecer", "actor": "pulsera"},
+      {"en": "olvida", "hacer": "crecer", "actor": "pulsera"},
+      {"en": "El", "hacer": "aparecer", "actor": "celular"},
+      {"en": "urgente", "hacer": "sacudir", "actor": "celular"},
+      {"en": "juramento", "hacer": "aparecer", "actor": "nota"},
+      {"en": "esperar", "hacer": "sacudir", "actor": "nota"}
+    ] },
+    { "id": "beat_17", "acciones": [
+      {"en": "inicio", "hacer": "aparecer", "actor": "tu"},
+      {"en": "suerte", "hacer": "accionar", "actor": "tu"},
+      {"en": "Por", "hacer": "aparecer", "actor": "poster"},
+      {"en": "calma", "hacer": "aparecer", "actor": "nota"}
+    ] },
+    { "id": "beat_18", "acciones": [
+      {"en": "inicio", "hacer": "aparecer", "actor": "tu"},
+      {"en": "jubilas", "hacer": "aparecer", "actor": "jefe"},
+      {"en": "reloj", "hacer": "aparecer", "actor": "reloj"},
+      {"en": "Por", "hacer": "crecer", "actor": "tu"},
+      {"en": "quieres", "hacer": "resaltar", "actor": "puerta"},
+      {"en": "Piensas", "hacer": "aparecer", "actor": "maleta"},
+      {"en": "vida", "hacer": "accionar", "actor": "tu"}
+    ] },
+    { "id": "beat_19", "acciones": [
+      {"en": "inicio", "hacer": "aparecer", "actor": "maleta"},
+      {"en": "mueres", "hacer": "aparecer", "actor": "sombrero"},
+      {"en": "No", "hacer": "aparecer", "actor": "certificado"},
+      {"en": "vejiga", "hacer": "tachar", "actor": "certificado"},
+      {"en": "Fue", "hacer": "resaltar", "actor": "certificado"},
+      {"en": "cosa", "hacer": "aparecer", "actor": "sello"}
+    ] },
+    { "id": "beat_20", "acciones": [
+      {"en": "inicio", "hacer": "aparecer", "actor": "doctora"},
+      {"en": "curó", "hacer": "aparecer", "actor": "medico"},
+      {"en": "dos", "hacer": "aparecer", "actor": "dias"},
+      {"en": "Pero", "hacer": "aparecer", "actor": "tu"},
+      {"en": "Solo", "hacer": "resaltar", "actor": "dias"},
+      {"en": "tiempo", "hacer": "restar", "actor": "dias", "cantidad": 1}
+    ] },
+    { "id": "beat_21", "acciones": [
+      {"en": "inicio", "hacer": "aparecer", "actor": "tu"},
+      {"en": "tiempo", "hacer": "reorganizar", "actor": "dias", "forma": "disperso"},
+      {"en": "diciéndole", "hacer": "sumar", "actor": "notas", "cantidad": 1},
+      {"en": "esperara", "hacer": "resaltar", "actor": "notas"},
+      {"en": "Tu", "hacer": "aparecer", "actor": "silla"},
+      {"en": "pudo", "hacer": "sacudir", "actor": "luces"}
+    ] },
+    { "id": "beat_22", "acciones": [
+      {"en": "inicio", "hacer": "aparecer", "actor": "jefe"},
+      {"en": "foto", "hacer": "accionar", "actor": "foto"},
+      {"en": "ejemplar", "hacer": "resaltar", "actor": "foto"},
+      {"en": "También", "hacer": "aparecer", "actor": "otro"},
+      {"en": "aguantando", "hacer": "accionar", "actor": "otro"},
+      {"en": "Dice", "hacer": "aparecer", "actor": "nota"},
+      {"en": "termina", "hacer": "sacudir", "actor": "nota"}
+    ] },
+    { "id": "beat_23", "acciones": [
+      {"en": "inicio", "hacer": "aparecer", "actor": "celular"},
+      {"en": "alguien", "hacer": "resaltar", "actor": "celular"},
+      {"en": "Mándale", "hacer": "aparecer", "actor": "video"},
+      {"en": "dile", "hacer": "aparecer", "actor": "otro"},
+      {"en": "levante", "hacer": "crecer", "actor": "otro"}
+    ] }
+  ]
+}

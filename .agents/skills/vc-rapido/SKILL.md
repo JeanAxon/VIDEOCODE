@@ -31,7 +31,7 @@ Tres agentes limpios (`general-purpose`), con encargos de pocas líneas. El coor
 | Agente | Estación en el encargo | Skills | Entrega |
 |---|---|---|---|
 | Historia (Opus) | `guion/direccion` | `vc-guion`, `voz-canal`; `vc-investigar` si hay cifras, leyes o salud | `guion.json` y `storyboard.md` a la vez |
-| Voz (Sonnet) | `audio`; al final, `publicacion` | `vc-audio`; luego `distribucion-multired` y `ffmpeg-postrender` | voz aprobada y efectos; después, copys y exportes |
+| Voz (Sonnet) | `audio`; al final, `publicacion` | `vc-audio`; con las escenas hechas, `vc-musica` y `vc-sonidos`; al final `distribucion-multired` y `ffmpeg-postrender` | voz aprobada y efectos; después, copys y exportes |
 | Escenas (Opus) | `escenas` | la del estilo elegido | todas las escenas en una tanda y fotogramas |
 
 Orden: Historia → el dueño aprueba guion y storyboard juntos → Voz → Escenas → el dueño aprueba los fotogramas → `npm run cerrar` en segundo plano → publicación.

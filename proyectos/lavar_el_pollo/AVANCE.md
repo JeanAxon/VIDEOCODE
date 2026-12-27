@@ -8,6 +8,9 @@
 - 2026-12-26 · Gráfica local: «Usa mi gráfica», solo para la muestra del gancho y sus 2 o 3 correcciones. Lo demás, en Colab.
 - 2026-12-26 · Muestra del gancho: vista en el chat; se corrigen en piezas el agua, la lechuga, la mano tapada de la suegra y la cola de la nuera.
 - 2026-12-26 · Storyboard: leyó las 18 líneas y respondió «Apruebo el storyboard». Primero se prueba la cara de la nuera en la parte 9.
+- 2026-12-27 · Voz: «quiero usar la voz propia». Se rehace toda la voz con `voz_propia`; el texto y la música no cambian. El borrador aún dice `voz_referencia: narrador_principal`: si se vuelve a compilar el guion, cambiarlo antes.
+- 2026-12-27 · Gráfica local: «si colab esta ocupado, puedes usar mi grafica local». Solo cuando habría que esperar turno en Colab.
+- 2026-12-27 · Fotogramas de las partes 1 a 4 y cara de la 9: «Apruebo, corrige y anima». Correcciones que aceptó: asco y muñeca de la suegra (2), mano que agarre el celular y lados de la pelea iguales a la parte 1 (3), científicas distintas (4), bacterias encimadas (1).
 
 ## Lo que no se puede perder
 - Primer fotograma: el pollo bajo la llave con bacterias que brillan y una ya sobre la lechuga.

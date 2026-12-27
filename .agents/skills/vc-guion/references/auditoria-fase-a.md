@@ -8,7 +8,7 @@ Lo que emite `npm run compilar:guion -- --proyecto=<id> --solo-auditar` (`script
 |---|---|
 | `perfil` inválido en frontmatter | Usa una clave de `limites_duros.json.perfiles` (defecto `stupy_doo`). |
 | `voz_perfil` inválido | Elige uno de `PERFILES_VOZ_RECOMENDADOS` en `compilar_guion.mjs` (defecto `reel_qwen3_natural`). |
-| `musica_pista` no permitida | Usa una de `limites_duros.json.musica.pistasPermitidas` (videos nuevos: `salto_intriga`, `salto_calida` o `salto_juguetona`; sin escribirla, se elige por el tema). |
+| `musica_pista` no permitida | Usa una de `limites_duros.json.musica.pistasPermitidas` (videos nuevos: `misterio`; sin escribirla, se pone sola). |
 | Beat vacío / sin encabezados `## Beat NN` | Cada beat con texto hablado; el formato exacto está en `GUIA_BORRADOR_GUION.md`. |
 | `[emocion: X]` no declarada | Declara `referencias_emocion: {X: <ref>}` en el frontmatter o quita la marca. |
 
@@ -32,6 +32,7 @@ Lo que emite `npm run compilar:guion -- --proyecto=<id> --solo-auditar` (`script
   - ✅ «El dueño real reporta el robo. Su banco revierte ese abono. Entonces pierdes lo que mandaste.»
 - **`beat_largo_riesgo_tts_y_ritmo`** (> 26 palabras) / **`beat_muy_largo`** (> 40) / **`frase_muy_larga`** (> 26). Arreglo: parte en 2 beats ágiles (ideal 14–24 palabras); el segundo beat hereda la pregunta abierta del primero.
 - **`promedio_palabras_por_frase`** (promedio fuera de `limites_duros.json.palabrasPorFrase`, 10.7–15.9; es la misma puerta que el QA completo evalúa como `palabras_por_frase`). Caso típico: todas las frases ≤ 14 palabras pero de 6–8 → promedio bajo el mínimo. Arreglo si va corto: completa sujeto+verbo+consecuencia en algunas frases sin pasar de 14. Si va largo: parte las frases más largas con punto. Objetivo al redactar: promedio 11–14.
+- **`frase_corta_plana`** (frase de menos de `palabrasPorFrase.minPorFrase`, 7 palabras). La voz del canal la dice sin subir ni rematar. Arreglo: añade sujeto, verbo o consecuencia, o únela a la frase vecina sin pasar de 14 («Tú. Cada mes.» → «Ese turno lo pagas tú cada mes sin darte cuenta.»).
 - **`coma_pausa_tts`** (legado: comas residuales). Con la regla «solo puntos» vigente, cualquier coma ya cae en `puntuacion_solo_puntos`; resuelve por esa vía.
 
 ### Voz de canal

@@ -6,6 +6,7 @@
 //   2) La IA abre todas esas capturas en un único mensaje y rellena los campos que se vean.
 //   3) npm run rendimiento -- --guardar  valida, guarda en proyectos/<id>/rendimiento/datos.json
 //                                        y reescribe RENDIMIENTO.md.
+//   npm run rendimiento -- --reconocer=<idReel>=fuera|<proyecto> --confirmado-en-chat   de qué video es un reel que el sistema no reconoce
 // Cada captura se reconoce por su contenido: nunca se vuelve a leer una ya procesada.
 // Los ingresos no se copian: el repositorio es público.
 import fs from 'node:fs';
@@ -132,18 +133,37 @@ export function guardar(raiz = RAIZ) {
   return { guardados, pendientes };
 }
 
-/** Refresca los datos del CSV con los scripts que ya existen. */
-function refrescarCsv() {
+/** Lo que dijo el dueño sobre un reel: de qué proyecto es, o «fuera» si no se hizo aquí. */
+export function reconocer(texto, raiz = RAIZ) {
+  const [reel, video] = String(texto).split('=').map((x) => x.trim());
+  if (!/^\d+$/.test(reel || '') || !video) throw new Error('Uso: --reconocer=<idReel>=fuera o --reconocer=<idReel>=<proyecto>');
+  if (video !== 'fuera' && !listarProyectos(raiz).includes(video)) throw new Error(`No existe el proyecto «${video}».`);
+  const ruta = path.join(raiz, 'reglas', 'publicaciones_proyecto.json');
+  const datos = leerJson(ruta) || { version: 'publicaciones/1', publicaciones: {} };
+  datos.publicaciones[reel] = video === 'fuera' ? null : video;
+  escribir(ruta, datos);
+  return { reel, video };
+}
+
+/** Refresca los datos del CSV con los scripts que ya existen. Devuelve si salió bien. */
+export function refrescarCsv() {
+  let bien = true;
   for (const [script, ...args] of [['aprendizajes.mjs', '--silencioso'], ['congelar_rasgos.mjs', '--todos', '--json']]) {
     const r = spawnSync(process.execPath, [path.join(RAIZ, 'scripts', script), ...args], { cwd: RAIZ, encoding: 'utf8' });
-    if (r.status !== 0) console.error(`[rendimiento] ${script} falló: ${String(r.stderr).trim().split('\n').at(-1)}`);
+    if (r.status !== 0) { bien = false; console.error(`[rendimiento] ${script} falló: ${String(r.stderr).trim().split('\n').at(-1)}`); }
   }
+  return bien;
 }
 
 if (esDirecto(import.meta.url)) {
   try {
     const a = argumentos(process.argv.slice(2));
-    if (a.guardar) {
+    if (a.reconocer) {
+      if (!a['confirmado-en-chat']) throw new Error('De qué video es un reel lo dice el dueño: con su respuesta en el chat, añade --confirmado-en-chat.');
+      const { reel, video } = reconocer(a.reconocer);
+      refrescarCsv();
+      console.log(`[rendimiento] El reel ${reel} ${video === 'fuera' ? 'se hizo fuera: no cuenta para ningún proyecto' : `es de ${video}`}.`);
+    } else if (a.guardar) {
       const { guardados, pendientes } = guardar();
       console.log(`[rendimiento] Guardados: ${guardados.join(', ') || 'ninguno'}`);
       for (const p of pendientes) console.error(`[rendimiento] Pendiente ${p.v.proyecto} (${p.v.fecha}): ${p.errores.join('; ')}`);

@@ -41,7 +41,7 @@ Cuidado: lo que lleva `sinTinta` no tapa las líneas de lo que tiene detrás.
 ## Tanda 3 (beats 9–12): archivos nuevos
 - `utileria/cuarto_aseo.js`: `aseo()` → `a.entrar({ giro, en, luz })` (tirantes, barba corta, todo lo suelto apagado), `a.actuar(o)` (como `actuar`, y mueve las mangas), `a.L(punto)` (cuarto → coordenadas de sus manos, sin giro), `a.dir(v)` (dirección de la cabeza). `a.c`: `poner(objeto)`, `acomodar(cam)` después de `m.camara`, `agua(si)`, `traerSuegra()`, `traerPintor()`. Para el azulejo del 13: `a.c.pared` (papel) y `a.c.zocalo`. Otro traje: `p.agregarTraje` y `p.vestir` después de `a.entrar`; `crearMangas(p, color, hasta)`.
 - `utileria/aseo_objetos.js`: `orientar(objeto, punto, Y, Z)`; `PASTA` y `SUEGRA` son los colores fijos.
-  - `crearCepillo(mango, cerdas, usado)`: cerdas a +Z, cabeza en y 0,156. El de él es el de hueso (sin argumentos); el de la suegra, `crearCepillo(SUEGRA, '#f6ecd0', 0.8)`.
+  - `crearCepillo(mango, cerdas, usado)`: cerdas a +Z, cabeza en y 0,156. El de él es el de hueso (sin argumentos); el de la suegra, `crearCepillo(SUEGRA, '#f6ecd0', 0.4)`.
   - `crearFrasco()`: base en el origen, `nivel(0..1)`. Sitio fijo: `SITIO` en `beats/beat_10.js`.
   - `crearTuboMetal(banda, relleno)`: el suyo es `('#58b3a4', PASTA)`; `poner({ aprieta, en, cristal })`, boquilla en y `BOQUILLA`, `tapa.visible` (nunca vista en fotos). `crearChorizo(color).salir(k, camino)`.
   - También `crearCrema`, `crearRayos`, cuenco, cuchara, botella, jarabe, lata y paleta.
@@ -67,14 +67,31 @@ Cuidado: lo que lleva `sinTinta` no tapa las líneas de lo que tiene detrás.
 
 ## Corrección tras el juez ciego (10 piezas graves)
 Respaldo previo: `.snapshots/20261226_213802_184_antes_piezas_graves`. Fotos en `fotos/j1`, `j2`, `j3`. Falta que un juez nuevo las vuelva a juzgar.
-- `crearCerdas` (`aseo_objetos.js`): pelos finos en una sola malla; la usan todos los cepillos, también los de dentro del frasco.
-- `crearTuboMetal`: `cristal` abre una ventana solo en medio (cola y hombro siguen de metal, pasta blanca con rayas verdes); `asoma` pone una gota en la boquilla.
 - `fluor.js`: `crearTiza` es una barra con un extremo entero y otro roto; `F.polvo.poner(t, t0, origen)` son motas finas; las bolitas llevan una «F» (`letraF`): tras `m.camara` hay que llamar `F.mirar(cam)`.
 - Beat 14: dos tizas frotan y luego quedan en montón sobre el diente (`NT`). Beat 6: surcos estrechos, cámara más alta, y los granos se quedan al final de su surco.
 - `epocas.js`: con `cachetes` el bigote solo sale hacia delante; el hollín son tiznajos desparejos.
 - `campamento.js`: la manta es una tela a cuadros que cae por los lados; la palma de la suegra se lee abierta.
 - `rocaPartida(sem, color)` (`boca_aspera.js`): piedra de caras grandes sin líneas de malla; la usan los granos y las brasas.
 - La túnica de piel se ciñó al pecho (beats 1 a 4, ya aprobados: cambia unos milímetros).
+
+## Segunda corrección de piezas (6 graves y las que «parecían otra cosa»)
+Respaldo previo: `.snapshots/20261226_220201_300_antes_piezas_2`. Fotos en `fotos/k1`, `k2`, `k3`. Falta que las juzgue un juez nuevo.
+- Afecta a los beats 1 a 4, ya aprobados: túnica de piel con cuerda y cintura recogida, tela por debajo del tronco, y pierna de carne con corte de jamón (`protagonista.js`). `posar` admite `pierna.P`, la dirección de la palma.
+- `crearCerdas({ tono, usado, filas, columnas, semilla, sucio, alto })`: mechones en una malla, con normales de bloque para que la tinta no los ennegrezca. Dentro del frasco, 21 × 9 finos; en la mano, 9 × 4.
+- `crearTuboMetal`: opaco, con etiqueta pintada (muela = pasta, pincelada = pintura). `cristal` es una ventana pintada, tampoco transparenta. `medidaTubo(y)` da su medio ancho y fondo. No recibe sombra: salía escalonada.
+- `crearChorroPolvo().poner(t, de, a, sale, w)`: el polvo de la lata. Botella con nivel de líquido.
+- `epocas.js`: `regazo(mat, borde)` es la falda egipcia, de una pieza. `patio_egipcio.js`: pirámides que ya no se cortan, cáscaras y pómez nuevas.
+- `terraza_romana.js`: brasas, carbón y corteza nuevos. `fluor.js`: tizas gruesas de colores, perlas y capa más clara. `campamento.js`: la manta baja hasta el suelo por delante; `K.humo` son volutas.
+- Queda a la vista: 05:4.6, las medias cáscaras se amontonan junto a la pómez; 10:2.9, el colmillo del collar cae justo encima del corcho; 12:6.25, las puntas del cepillo morado se ven punteadas; 15:5.4, líneas juntas en los pliegues de la tienda.
+
+## Tercera corrección de piezas (3 graves y las que «parecían otra cosa»)
+Respaldo previo: `.snapshots/20261226_223721_529_antes_piezas_3`. Fotos en `fotos/m1`, `m2a`, `m2b`. Falta que las juzgue un juez nuevo.
+- `crearCerdas({ tono, usado, alto, suelto })`: bloque blanco cortado a ras con mechones pintados, igual en todos los cepillos; `suelto` es la versión de muy cerca (frasco). Ya no hay `filas`, `columnas`, `semilla` ni `sucio`. En el frasco los cepillos se ven de perfil y la comida va medio hundida (`hunde`).
+- Beat 3: la brea sale de una bola en una mano y se estira en diagonal en cuatro hilos hasta los dedos de la otra; manos y cámara suben unos 10 cm (beat ya aprobado por el dueño: enseñárselo).
+- Beats 12 y 13: el tubo se agarra con `empuñar` y pose `vaso`. En el 12 el cepillo de la suegra llega en diagonal. `crearPincel` es el pincel del pintor.
+- `epocas.js`: dientes de abajo cuadrados solo con `e.hilera`; franja roja en la toga. Corteza y carbón con placas irregulares (`placas`). Tizas más finas y largas, con el extremo entero hacia la cámara.
+- Pedir más de 5 o 6 beats en una sola orden de `fotos` puede dar «page.goto: Timeout»: partir en dos.
+- Sin arreglo desde el dibujo: `pino`, `tapon_brea`, `granos_asperos`, `surcos`, `cachetes`, `lata_polvo`, `capa_brillante`, `polvo_perlado`, `tienda_campana` y `suegra_dormida` las describió bien el juez, pero con palabras que no coinciden con `acepta`.
 
 ## Pendiente
 Ver en video los beats 5 a 15 (solo hay fotos sueltas). Aprobación del dueño de las tandas 2, 3 y 4, juez de piezas, `ritmo`, `auditar:visual`, crítica visual en `direccion.md`.

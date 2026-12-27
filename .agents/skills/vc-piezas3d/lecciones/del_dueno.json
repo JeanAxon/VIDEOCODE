@@ -1,0 +1,64 @@
+[
+ {
+  "numero": 1,
+  "dice": "la formación de la espuma no se siente natural, es como si simplemente se expandiera",
+  "regla": "Lo que crece no solo se agranda: nace en un punto, se amontona, se une, rompe por partes y se asienta. Míralo en movimiento, no en una foto.",
+  "temas": [
+   "espuma",
+   "agua",
+   "humo",
+   "líquido",
+   "crecer",
+   "movimiento"
+  ],
+  "veces": 1,
+  "fecha": "2026-12-27",
+  "video": "piezas_directo"
+ },
+ {
+  "numero": 2,
+  "dice": "errores bastante serios: una mancha al lado de la tela, manos que no sujetan y objetos que se traspasan",
+  "regla": "Una mancha va pegada a la tela y se deforma con ella; lo sujeto toca de verdad las manos; nada atraviesa nada. Mira esos planos grandes y seguidos.",
+  "temas": [
+   "mancha",
+   "tela",
+   "mano",
+   "agarre",
+   "líquido",
+   "contacto"
+  ],
+  "veces": 1,
+  "fecha": "2026-12-27",
+  "video": "directo_ropa"
+ },
+ {
+  "numero": 3,
+  "dice": "un muñeco que solo se tambalea",
+  "regla": "Una acción lleva peso: pasa de una pierna a otra, las rodillas amortiguan y los brazos compensan. Subir y bajar el cuerpo entero no vale.",
+  "temas": [
+   "persona",
+   "acción",
+   "caminar",
+   "pisar",
+   "movimiento"
+  ],
+  "veces": 1,
+  "fecha": "2026-12-27",
+  "video": "directo_ropa"
+ },
+ {
+  "numero": 4,
+  "dice": "parece tener falda de mujer",
+  "regla": "La ropa se elige por época, lugar y quién la lleva, y se comprueba de cuerpo entero: en un hombre no debe leerse como vestido.",
+  "temas": [
+   "ropa",
+   "época",
+   "túnica",
+   "persona",
+   "tela"
+  ],
+  "veces": 1,
+  "fecha": "2026-12-27",
+  "video": "directo_ropa"
+ }
+]

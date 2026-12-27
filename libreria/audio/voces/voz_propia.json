@@ -1,0 +1,13 @@
+{
+  "version": "1.0",
+  "perfil": "voz_propia",
+  "idioma": "es",
+  "archivo": "voz_propia.wav",
+  "origen": "Voz del dueño: toma 3 actuada (referencias/Nueva Voz/3.m4a), restaurada con Sidon y ajuste de brillo, clonada y acelerada 1.15x; es la muestra que él eligió el 2026-12-27",
+  "frecuencia_salida": 24000,
+  "canales": 1,
+  "duracion_segundos": 11.37,
+  "lufs_objetivo": -20.0,
+  "pico_maximo_db": -3.0,
+  "texto_referencia": "Eres un cavernícola y te duele una muela. No hay dentista, no hay pastillas, y falta mucho para que alguien los invente. ¿Qué haces? Pues lo mismo que haría cualquiera: aguantarte."
+}

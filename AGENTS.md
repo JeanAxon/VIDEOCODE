@@ -16,7 +16,9 @@
 | Investigar y verificar datos/fuentes | `vc-investigar` | `proyectos/<id>/investigacion.md` (hechos, alcance y URLs) |
 | Idear, escribir o compilar guion | `vc-guion` + `voz-canal` | `borrador_guion.md` → `guion.json` (`pre:vuelo` verde) |
 | Elegir el estilo visual con muestras, combinar estilos o traer uno nuevo | `vc-estilo` | `estilo.json` + `salida/<id>/muestras/comparacion.png` → elige el dueño |
-| Voz TTS, anclas de palabras, diseño de sonido (buscar y descargar efectos) y mezcla | `vc-audio` | `sonidos.json` + `audio_tiempos.json` + `qa_guion_audio.json` verde + `mezcla_pro.wav` |
+| Voz TTS, anclas de palabras y mezcla | `vc-audio` | `audio_tiempos.json` + `qa_guion_audio.json` verde + `mezcla_pro.wav` |
+| Música a medida de la historia (qué debe sentir el público y cómo suena) | `vc-musica` | `musica.json`; la fabrica `mezcla:pro` y sin él suena «Misterio» |
+| Sonidos de cada escena: banco, fabricar o descargar | `vc-sonidos` | `sonidos.json` + `sfx` en el guion |
 | Visual 3D procedural (PBR, IBL, IK) | `video-3d-procedural-remotion` | Escena 3D 9:16 determinista *(o skills `threejs-*`)* |
 | Visual Estudio 3D estilizado / híbrido | `vc-estudio3d` | Escenas 3D en `@libreria/estudio3d/*` (looks, planos, personajes) |
 | Construir o corregir una pieza 3D que se reconozca (lecciones con imágenes) | `vc-piezas3d` | Pieza vista a tamaño completo y corregida en 3 vueltas o menos |

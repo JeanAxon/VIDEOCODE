@@ -1,0 +1,130 @@
+{
+ "titulo": "CATAPULTA",
+ "musica": "fondo_adictivo_v1",
+ "partes": [
+  {
+   "texto": "Eres un aldeano, y tu vecino acaba de robarte una gallina.",
+   "pausa": 0.2,
+   "sfx": [
+    [
+     "banco_ampliado/zoom_aire_01",
+     0
+    ]
+   ]
+  },
+  {
+   "texto": "Podrías hablarlo. Pero tú eres un hombre razonable: vas a construir una catapulta.",
+   "pausa": 0.2,
+   "sfx": [
+    [
+     "banco_ampliado/redoble_01",
+     2.6
+    ]
+   ]
+  },
+  {
+   "texto": "Pones una cuchara gigante sobre un tronco y saltas en la otra punta.",
+   "pausa": 0.15,
+   "sfx": [
+    [
+     "banco_ampliado/elastico_estirar",
+     2.4
+    ]
+   ]
+  },
+  {
+   "texto": "La piedra sube preciosa. Y te cae en la cabeza. Ciencia.",
+   "pausa": 0.45,
+   "sfx": [
+    [
+     "banco_ampliado/golpe_seco_01",
+     1.9
+    ]
+   ]
+  },
+  {
+   "texto": "Por eso descubres que necesitas cuerda retorcida, muy fuerte. No tienes cuerda.",
+   "pausa": 0.25
+  },
+  {
+   "texto": "Entonces miras el pelo de tu esposa.",
+   "pausa": 0.6,
+   "sfx": [
+    [
+     "banco_ampliado/tension_subir_01",
+     0
+    ]
+   ]
+  },
+  {
+   "texto": "No es broma: en una ciudad sitiada, las mujeres se cortaron el cabello para sus catapultas. A la tuya nadie le preguntó.",
+   "pausa": 0.3,
+   "sfx": [
+    [
+     "banco_ampliado/tijeras_cortar_01",
+     4.2
+    ]
+   ]
+  },
+  {
+   "texto": "Ya tienes brazo, cuerda y una esposa que no te habla. Por eso la haces enorme.",
+   "pausa": 0.2,
+   "sfx": [
+    [
+     "banco_ampliado/martillo_clavo_01",
+     2.2
+    ]
+   ]
+  },
+  {
+   "texto": "Como aquel rey: el castillo quería rendirse, y él dijo que no, que primero quería probar su juguete.",
+   "pausa": 0.3,
+   "sfx": [
+    [
+     "banco_ampliado/fanfarria_01",
+     0
+    ]
+   ]
+  },
+  {
+   "texto": "Así que rechazas las disculpas, rechazas la gallina, y sueltas la cuerda.",
+   "pausa": 0.5,
+   "sfx": [
+    [
+     "banco_ampliado/elastico_estirar",
+     2.6
+    ]
+   ]
+  },
+  {
+   "texto": "La piedra sale hacia atrás y aplasta tu propia casa.",
+   "pausa": 0.6,
+   "sfx": [
+    [
+     "banco_ampliado/explosion_lejana_01",
+     1.6
+    ]
+   ]
+  },
+  {
+   "texto": "El vecino se queda la gallina. Tú, la catapulta. Ganaste.",
+   "pausa": 0.35,
+   "sfx": [
+    [
+     "banco_ampliado/fanfarria_02",
+     2.2
+    ]
+   ]
+  },
+  {
+   "texto": "¿Tú lo harías mejor, ingeniero? Explícalo en los comentarios.",
+   "pausa": 0.4,
+   "sfx": [
+    [
+     "banco_ampliado/risa_grupo_01",
+     2.6
+    ]
+   ]
+  }
+ ]
+}

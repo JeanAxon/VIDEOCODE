@@ -14,6 +14,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { avisosRecetas, leerReceta, mensajeFalta, resultados } from './recetas_gancho.mjs';
 
 export const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const CAUSAS = ['tema', 'gancho', 'mitad', 'cierre', 'ninguna'];
@@ -90,7 +91,8 @@ function normalizarLectura(l, publicadoMs, leidaMs, origen) {
   const seg = positivo(l.segundosMedios);
   return {
     origen, leidaMs,
-    dias: publicadoMs !== null && leidaMs !== null ? red((leidaMs - publicadoMs) / DIA_MS) : null,
+    // Una captura trae el día, no la hora: se cuentan días de calendario.
+    dias: publicadoMs !== null && leidaMs !== null ? red((leidaMs - (origen === 'captura' ? fechaMs(diaTexto(publicadoMs)) : publicadoMs)) / DIA_MS) : null,
     vistas, segundosMedios: seg,
     retencionPct: positivo(l.retencionPct) ?? (dur && seg !== null ? red((seg / dur) * 100) : null),
     comp1k: por1k(l.compartidos), com1k: por1k(l.comentarios), guard1k: por1k(l.guardados),
@@ -216,12 +218,12 @@ export function calcularLazo(raiz = RAIZ) {
     for (const m of l.miembros) m.juicio = m.medido ? juzgarCambio(m.video, l.basePct, config) : null;
   }
   const ultimoCerrado = lista.filter((l) => l.cerrado).at(-1);
-  return { config, videos, estables, lotes: lista, pid: calcularPID(estables, config, ultimoCerrado?.miembros.map((m) => m.video)) };
+  return { config, videos, estables, lotes: lista, recetas: resultados({ videos, estables }, raiz), pid: calcularPID(estables, config, ultimoCerrado?.miembros.map((m) => m.video)) };
 }
 
 const dato = (v, sufijo = '') => (v === null || v === undefined ? '—' : `${v}${sufijo}`);
 
-export function redactar({ config, videos, lotes, pid }, ahora = Date.now()) {
+export function redactar({ config, videos, lotes, pid, recetas = [], avisos = [] }, ahora = Date.now()) {
   const { P, I, D } = pid;
   const signo = D.cambio > 0 ? '+' : '';
   const l = [
@@ -241,6 +243,12 @@ export function redactar({ config, videos, lotes, pid }, ahora = Date.now()) {
       '| Video | Tipo | Cambio probado | Predicho | Real | Decisión |', '|---|---|---|---:|---:|---|');
     for (const m of lote.miembros) l.push(`| \`${m.id}\` | ${m.prediccion.tipo} | ${m.prediccion.cambio.replaceAll('|', '/')} | ${m.prediccion.retencionPct} % | ${dato(m.medido ? m.video.retencionPct : null, ' %')} | ${m.juicio ? `${m.juicio.decision} (${m.juicio.dif})` : '—'} |`);
   }
+  if (avisos.length) l.push('', '## Decisiones del dueño sobre recetas', '', ...avisos.map((a) => `- ${a.texto}`));
+  if (recetas.some((r) => r.usos)) {
+    l.push('', '## Recetas del gancho', '', 'Se eligen con `npm run receta`: el dueño, la más apropiada para el tema o el sorteo. Con menos de 3 medidos no se saca conclusión.', '',
+      '| Receta | Videos | Medidos | Ret % mediana |', '|---|---:|---:|---:|');
+    for (const r of recetas) l.push(`| ${r.nombre} | ${r.usos} | ${r.medidos} | ${dato(r.retencion)} |`);
+  }
   l.push('', '## Videos (del más nuevo al más antiguo)', '',
     `Lectura: primera desde el Día ${config.diaEstable}; «*» = todavía no es estable. Causa con «?» = hipótesis, falta el % que llega a los 20 s (menos de ${config.meta.ret20sGanchoPct} % = gancho; más = mitad).`, '',
     '| Video | Publicado | Día | Vistas | Ret % | 3 s % | 20 s % | Caída s | Comp/1k | Com/1k | Guard/1k | Causa |', '|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|');
@@ -253,7 +261,7 @@ export function redactar({ config, videos, lotes, pid }, ahora = Date.now()) {
 
 export function actualizarLazo(raiz = RAIZ) {
   const lazo = calcularLazo(raiz);
-  escribir(path.join(raiz, 'RENDIMIENTO.md'), redactar(lazo));
+  escribir(path.join(raiz, 'RENDIMIENTO.md'), redactar({ ...lazo, avisos: avisosRecetas(lazo, raiz) }));
   return lazo;
 }
 
@@ -326,6 +334,8 @@ if (esDirecto(import.meta.url)) {
   try {
     const a = argumentos(process.argv.slice(2));
     if (a.predecir) {
+      // Los que ya tenían predicción antes de las recetas siguen como estaban.
+      if (!leerReceta(a.proyecto || '') && !leerPrediccion(a.proyecto || '')) throw new Error(mensajeFalta(a.proyecto));
       const p = predecir({ id: a.proyecto, tipo: a.tipo, retencionPct: a.retencion, causa: a.causa, cambio: a.cambio });
       console.log(`[lazo] ${p.proyecto}: lote ${p.lote}, tipo ${p.tipo}, predice ${p.retencionPct} %.`);
     } else if (a.retirar) {

@@ -1,0 +1,234 @@
+{
+  "perfil": "stupy_doo",
+  "estilo": "estudio3d",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -16,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "CATAPULTA",
+      "texto": "Eres un aldeano, y tu vecino acaba de robarte una gallina.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/zoom_aire_01",
+          "enSeg": 0,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "CATAPULTA",
+      "texto": "Podrías hablarlo. Pero tú eres un hombre razonable: vas a construir una catapulta.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/redoble_01",
+          "enSeg": 2.6,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "CATAPULTA",
+      "texto": "Pones una cuchara gigante sobre un tronco y saltas en la otra punta.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.15,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/elastico_estirar",
+          "enSeg": 2.4,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "CATAPULTA",
+      "texto": "La piedra sube preciosa. Y te cae en la cabeza. Ciencia.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.45,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/golpe_seco_01",
+          "enSeg": 1.9,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "CATAPULTA",
+      "texto": "Por eso descubres que necesitas cuerda retorcida, muy fuerte. No tienes cuerda.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.25,
+      "sfx": []
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "CATAPULTA",
+      "texto": "Entonces miras el pelo de tu esposa.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.6,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/tension_subir_01",
+          "enSeg": 0,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "CATAPULTA",
+      "texto": "No es broma: en una ciudad sitiada, las mujeres se cortaron el cabello para sus catapultas. A la tuya nadie le preguntó.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/tijeras_cortar_01",
+          "enSeg": 4.2,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "CATAPULTA",
+      "texto": "Ya tienes brazo, cuerda y una esposa que no te habla. Por eso la haces enorme.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/martillo_clavo_01",
+          "enSeg": 2.2,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "CATAPULTA",
+      "texto": "Como aquel rey: el castillo quería rendirse, y él dijo que no, que primero quería probar su juguete.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/fanfarria_01",
+          "enSeg": 0,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "CATAPULTA",
+      "texto": "Así que rechazas las disculpas, rechazas la gallina, y sueltas la cuerda.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.5,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/elastico_estirar",
+          "enSeg": 2.6,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "CATAPULTA",
+      "texto": "La piedra sale hacia atrás y aplasta tu propia casa.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.6,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/explosion_lejana_01",
+          "enSeg": 1.6,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "CATAPULTA",
+      "texto": "El vecino se queda la gallina. Tú, la catapulta. Ganaste.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.35,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/fanfarria_02",
+          "enSeg": 2.2,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "CATAPULTA",
+      "texto": "¿Tú lo harías mejor, ingeniero? Explícalo en los comentarios.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.4,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/risa_grupo_01",
+          "enSeg": 2.6,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    }
+  ]
+}

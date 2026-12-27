@@ -5,13 +5,13 @@
 **Orden para el siguiente lote:** CORRIGE GANCHO: cambia solo el gancho: que la pérdida o la sorpresa se vea antes de los 3 s y que entre los segundos 4 y 11 llegue algo nuevo (una consecuencia, un giro o una pregunta que obligue a seguir). Pruébalo en 1 video; los de fórmula copian la estructura de `cuenta_congelada`.
 
 - **Meta:** retención ≥ 25 % y ≥ 1.5 compartidos por mil vistas.
-- **P (ahora):** gancho en 4 de 5; retención mediana 20.8 %, faltan 4.2 puntos.
-- **I (acumulado):** gancho en 11 de los últimos 15, 10 con causa confirmada → **candidata a regla**.
-- **D (tendencia):** 11.6 % → 20.8 % (+9.2); se considera ruido por debajo de 5.
+- **P (ahora):** gancho en 3 de 5; retención mediana 23.9 %, faltan 1.1 puntos.
+- **I (acumulado):** gancho en 10 de los últimos 15, 9 con causa confirmada → **candidata a regla**.
+- **D (tendencia):** 20.8 % → 23.9 % (+3.1); se considera ruido por debajo de 5.
 
 ## Lote
 
-Lote 3: 4/5 videos, 0 medidos a Día 7. Base: 19.4 %.
+Lote 3: 4/5 videos, 0 medidos a Día 7. Base: 21.4 %.
 
 | Video | Tipo | Cambio probado | Predicho | Real | Decisión |
 |---|---|---|---:|---:|---|
@@ -37,7 +37,7 @@ Lectura: primera desde el Día 7; «*» = todavía no es estable. Causa con «?�
 | `seguro_vida_ex_pareja` | 2026-12-20 | 5* | 5907 | 15 | 54.4 | 25.9 | 8 | 1.19 | 0.17 | — | gancho |
 | `papel_higienico_no_limpia` | 2026-12-19 | 6* | 1832 | 24 | 51.9 | 28 | 5 | 0 | 0 | — | gancho |
 | `trampa_cuenta_conjunta` | 2026-12-19 | 6* | 4051 | 23 | 66 | 39.9 | 8 | 0.74 | 0 | — | mitad |
-| `pizza_18_vs_12` | 2026-12-18 | 7* | 2766 | 41 | 62.1 | — | 44 | 0 | 0 | — | cierre |
+| `pizza_18_vs_12` | 2026-12-18 | 7 | 2766 | 41 | 62.1 | — | 44 | 0 | 0 | — | cierre |
 | `casa_sin_testamento` | 2026-12-18 | 7 | 2322 | 23.9 | 38.3 | 27.4 | 8 | 3.45 | 2.15 | 4.31 | gancho |
 | `cuenta_congelada_v2` | 2026-12-17 | 7 | 5890 | 18 | 43.6 | 28 | 7 | 1.87 | 0.51 | 5.6 | gancho |
 | `cajero_familiar_fallecido` | 2026-12-16 | 8 | 5722 | 29.4 | 54.9 | 40.5 | 8 | 1.05 | 0 | 2.8 | cierre |
@@ -71,4 +71,4 @@ Lectura: primera desde el Día 7; «*» = todavía no es estable. Causa con «?�
 | `papeleta_cpccs_2026` | 2026-11-29 | 25 | 14031 | 25.8 | 44.1 | 31.9 | 7 | 2.49 | 1.78 | 1.78 | ninguna |
 | `elecciones_catamayo_2026` | 2026-11-28 | 27 | 9197 | 14.9 | 46.9 | 12.5 | 5 | 0.65 | 3.15 | 0.43 | gancho |
 
-_Actualizado: 2026-12-26_
+_Actualizado: 2026-12-27_

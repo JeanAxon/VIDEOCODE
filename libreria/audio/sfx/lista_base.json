@@ -101,6 +101,19 @@
     {"nombre": "ambiente_supermercado", "buscar": "supermarket ambience", "categoria": "ambiente", "descripcion": "Supermercado, continuo", "ambiente": true},
     {"nombre": "ambiente_obra", "buscar": "construction site", "categoria": "ambiente", "descripcion": "Obra en construcción, continuo", "ambiente": true},
     {"nombre": "ambiente_auto", "buscar": "car interior", "categoria": "ambiente", "descripcion": "Interior de auto en marcha, continuo", "ambiente": true},
-    {"nombre": "ambiente_tension", "buscar": "dark drone", "categoria": "ambiente", "descripcion": "Zumbido grave de tensión, continuo", "ambiente": true}
+    {"nombre": "ambiente_tension", "buscar": "dark drone", "categoria": "ambiente", "descripcion": "Zumbido grave de tensión, continuo", "ambiente": true},
+    {"nombre": "quejido_hombre", "buscar": "male hurt grunt", "categoria": "personas", "descripcion": "Quejido corto de hombre al recibir un golpe, como en los videojuegos", "variantes": 5},
+    {"nombre": "quejido_mujer", "buscar": "female hurt grunt", "categoria": "personas", "descripcion": "Quejido corto de mujer al recibir un golpe", "variantes": 4},
+    {"nombre": "esfuerzo_hombre", "buscar": "male effort grunt", "categoria": "personas", "descripcion": "Hombre que hace fuerza: empuja, carga o tira", "variantes": 3},
+    {"nombre": "caballo_relincho", "buscar": "horse whinny", "categoria": "animales", "descripcion": "Relincho de caballo"},
+    {"nombre": "perro_ladrido", "buscar": "dog bark", "categoria": "animales", "descripcion": "Ladrido de perro", "variantes": 2},
+    {"nombre": "gato_maullido", "buscar": "cat meow", "categoria": "animales", "descripcion": "Maullido de gato", "variantes": 2},
+    {"nombre": "gallina_cacareo", "buscar": "chicken cluck", "categoria": "animales", "descripcion": "Cacareo de gallina", "variantes": 2},
+    {"nombre": "vaca_mugido", "buscar": "cow moo", "categoria": "animales", "descripcion": "Mugido de vaca", "variantes": 2},
+    {"nombre": "oveja_balido", "buscar": "sheep bleat", "categoria": "animales", "descripcion": "Balido de oveja", "variantes": 2},
+    {"nombre": "agua_salpicar", "buscar": "water splash", "categoria": "liquido", "descripcion": "Salpicadura de agua", "variantes": 2},
+    {"nombre": "paso_hierba", "buscar": "footstep grass", "categoria": "movimiento", "descripcion": "Paso sobre hierba", "variantes": 4},
+    {"nombre": "paso_barro", "buscar": "footstep mud", "categoria": "movimiento", "descripcion": "Paso sobre barro", "variantes": 3},
+    {"nombre": "vapor_escape", "buscar": "steam hiss", "categoria": "liquido", "descripcion": "Chorro de vapor que se escapa", "variantes": 3}
   ]
 }

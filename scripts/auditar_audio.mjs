@@ -24,7 +24,7 @@ import {
   resolverRutasProyecto,
   rutaRelativaRepo as rutaRelativa,
 } from './nucleo_proyectos.mjs';
-import { revisarEfectos } from './efectos_sonido.mjs';
+import { nombreInforme, revisarEfectos } from './efectos_sonido.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 
@@ -286,10 +286,13 @@ export async function auditarAudio({ proyecto, silencioso = false, json = false 
   const atenuacionDuckingDb = usaMezclaPro ? duckPro : dk.ratio ? -Math.min(10, (Number(dk.ratio) - 1) * 2.2) : -6.0;
   const musicaDuranteVozDb =
     musicaRmsDb !== null ? Number((musicaRmsDb + volMusDb + atenuacionDuckingDb).toFixed(2)) : null;
+  // La música compuesta a medida no existe como archivo: su relación con la voz la mide la mezcla en los buses reales.
+  const informeMezcla = usaMezclaPro ? leerJsonOpcional(path.join(rutas.carpetaSalida, nombreInforme(false))) : null;
+  const medidaReal = Number.isFinite(informeMezcla?.vozMusicaDb) ? informeMezcla.vozMusicaDb : null;
   const relacionVozMusicaDb =
-    vozRmsDb !== null && musicaDuranteVozDb !== null
+    medidaReal ?? (vozRmsDb !== null && musicaDuranteVozDb !== null
       ? Number((vozRmsDb - musicaDuranteVozDb).toFixed(2))
-      : null;
+      : null);
   const relMin = limAud.relacionVozMusicaMinDb ?? 6.0;
   const okRelacionNivel = relacionVozMusicaDb === null ? true : relacionVozMusicaDb >= relMin;
   const okDucking = dkConfigOk && okRelacionNivel;
@@ -327,7 +330,7 @@ export async function auditarAudio({ proyecto, silencioso = false, json = false 
       valor: { vozRmsDb, musicaDuranteVozDb, relacionVozMusicaDb, ducking: dk },
       objetivo: `Relación voz/música >= ${relMin} dB y ducking dentro de limites_duros.json`,
       mensaje: okDucking
-        ? `Voz clara sobre música (relación estimada ${relacionVozMusicaDb ?? 'N/D'} dB >= ${relMin} dB, ducking válido).`
+        ? `Voz clara sobre música (relación ${medidaReal === null ? 'estimada' : 'medida'} ${relacionVozMusicaDb ?? 'N/D'} dB >= ${relMin} dB, ducking válido).`
         : `Mezcla/ducking fuera de rango: relación voz/música=${relacionVozMusicaDb ?? 'N/D'} dB (mín ${relMin} dB), ducking=${JSON.stringify(dk)} (threshold ${dkLim.thresholdMin}..${dkLim.thresholdMax}, ratio ${dkLim.ratioMin}..${dkLim.ratioMax}).`,
     },
     {

@@ -5,7 +5,7 @@ description: Estación 6 (cierre de bucle) de VIDEOCODE: lee en una sola pasada 
 
 # Estación 6: Aprender — VIDEOCODE (cierre de bucle)
 
-Las estaciones 1–5 producen y publican; **nadie era dueño de aprender**. Sin esta estación, cada vídeo nuevo vuelve a adivinar el gancho en vez de heredar lo que ya midió el canal. Esta skill no reescribe `limites_duros.json` ni toca escenas: interpreta datos y deja decisiones escritas.
+Esta skill no reescribe `limites_duros.json` ni toca escenas: interpreta datos y deja decisiones escritas.
 
 ## Cuándo correrla
 
@@ -30,6 +30,7 @@ El dueño deja sus capturas en `proyectos/<id>/rendimiento/`, con cualquier nomb
 - **D:** últimos 5 videos contra los 5 anteriores. Si caen 5 puntos o más, la orden es frenar y volver a la fórmula.
 - **Lote:** 5 videos (3 de fórmula, 1 con un solo cambio, 1 exploratorio). Se cierra solo cuando los 5 tienen lectura de Día 7. Mientras uno se mide se produce el siguiente, pero no un tercero: la corrección llega un lote después.
 - **Predicción:** cada video nuevo la registra antes del guion con `npm run lazo -- --predecir`; sin ella `pre:vuelo` falla. No se escribe después de medir.
+- **Recetas del gancho:** si `RENDIMIENTO.md` trae «Decisiones del dueño sobre recetas», enséñaselas con tu recomendación. *Retirar:* `npm run receta -- --retirar=<receta> --motivo="..." --confirmado-en-chat`. *Nueva:* lee el arranque del video y los de su nivel; si hace algo que ninguna receta recoge, propón sus 3 beats y cuándo encaja, y con su sí añádela a `reglas/recetas_gancho.json` (el video, en `evidencia`). Si ya la recoge otra, el video va a la `evidencia` de esa; si no la quiere, a `videosRevisados`.
 - La captura que más vale es la de **Retención del público**: el dato «Porcentaje de visualización de 20 segundos» separa gancho (menos de 30 %) de mitad. El segundo de la mayor caída casi no distingue: está entre 4 y 11 hasta en los videos buenos. Sin el dato de 20 s la causa queda como hipótesis («?»).
 
 ## Análisis a fondo de un caso (solo si el dueño lo pide o el resultado sorprende)

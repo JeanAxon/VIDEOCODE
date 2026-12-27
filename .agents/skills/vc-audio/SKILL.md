@@ -43,40 +43,14 @@ npm run mezcla:pro -- --proyecto=<id> --publicar
 - **Caché incremental SHA-256 (`salida/<id>/cache_audio/hashes_audio.json`):** reutiliza segmentos y beats ya sintetizados. El hash incluye `texto` + parámetros efectivos de voz/preset: cambiar cualquiera de ellos sí invalida. No incluye `velocidadVoz` global ni SFX.
 - **Ajustar WPM sin re-sintetizar:** modifica `velocidadVoz` (rango vigente en `reglas/limites_duros.json`, aplica `atempo` sobre el WAV base y **no invalida la caché TTS**). No recortes palabras a ciegas solo para cuadrar WPM.
 - **SFX:** cambiar SFX tampoco invalida la caché TTS.
-- **Forma única de un efecto:** `{ "nombre", "enSeg", "volumenDb" }`, con `enSeg` relativo al beat. `mezcla:pro` iguala el volumen de origen, sube lo que quedaría tapado y baja lo que pisaría la voz: usa `volumenDb` entre −16 y −2 solo para dar más o menos importancia, no para compensar grabaciones flojas.
-- **Repetidos:** solo alternan con sonidos que significan lo mismo (`EQUIVALENTES` en `scripts/efectos_sonido.mjs`); `"sinRotar": true` lo evita.
 - **Copia de escucha:** `npm run mezcla:pro -- --proyecto=<id> --salida=<ruta.wav>` no toca la mezcla del proyecto.
-- **Pausas:** el QA mide `pausaPreSeg + pausaPostSeg` por beat (tope y media en `reglas/limites_duros.json`).
-- **Música:** los videos nuevos usan la firma sonora del canal (motivo «Salto»): `salto_intriga` (dinero y fraudes), `salto_calida` (familia e historia) o `salto_juguetona` (curiosidades y recetas), en `musica.pista`. `mezcla:pro` la compone a la medida del guion. Los videos hechos conservan su pista. No cambies las notas del motivo ni crees scripts generadores de música en un proyecto.
+- **Pausas:** las marca el guion (`[pausa]`, `[pausa larga]`, `[seguido]` → `pausas` en `guion.json`) y `anclas:palabras` las pone. Si avisa «de corrido», mueve la seña. El QA mide `pausaPreSeg + pausaPostSeg` por beat (tope y media en `reglas/limites_duros.json`).
+- **Música:** en los videos nuevos se compone para su historia (`musica.json`, skill `vc-musica`); sin ese archivo suena `misterio`. Los videos hechos conservan su pista. No crees scripts generadores de música en un proyecto.
 - **Nunca leas `utileria/anclasPalabras.js` completo** (55–60 KB generados): consúltalo filtrado por beat si hace falta.
 
-## Diseño de sonido (videos nuevos, obligatorio antes de `cerrar`)
+## Efectos y música
 
-Con las escenas decididas, escribe `proyectos/<id>/sonidos.json` pensando en tres capas:
-
-1. **Lugar:** un ambiente continuo por sitio donde ocurre la historia. Cambia de ambiente al cambiar de lugar; en un fondo abstracto, ninguno.
-2. **Lo que se ve:** pasos, ropa, puertas, billetes, teclas. Suena lo que se mueve en pantalla, en el instante en que se mueve.
-3. **Acentos:** golpe, tensión o silencio en la palabra clave. Un silencio antes del giro vale más que otro efecto.
-
-```json
-{
-  "necesidades": [
-    { "nombre": "recibo_cajero", "buscar": "receipt printer", "categoria": "papel_oficina", "descripcion": "Recibo que sale del cajero", "variantes": 2 }
-  ],
-  "ambientes": [{ "nombre": "ambiente_calle", "desde": "beat_01", "hasta": "beat_04", "volumenDb": 0 }]
-}
-```
-
-- **Momentos de la música (`"musica"` en `sonidos.json`):** la firma sigue la historia. `duda` cuando aparece el problema (el motivo queda sin su última nota) y `respuesta` cuando llega el remedio o la revelación (la música calla un instante y el motivo se completa). El beat 1 es siempre el gancho. Sin esta lista se deduce del texto; escríbela para clavar el giro en su palabra: `"musica": [{ "momento": "duda", "beat": "beat_02" }, { "momento": "respuesta", "beat": "beat_02", "palabra": "Camina" }]`. De 3 a 8 cambios por minuto; `palabra#2` es la segunda vez que se dice.
-- Para oír otra versión sin tocar el guion: `npm run mezcla:pro -- --proyecto=<id> --musica=salto_calida --salida=<ruta.wav>`.
-- Mira primero lo que hay: `grep -i "billete\|moneda" libreria/audio/sfx/catalogo_sfx.json`. En `necesidades` va **solo lo que falta**; si no falta nada, `[]`.
-- `npm run efectos:cubrir -- --proyecto=<id>` busca (Freesound si hay `FREESOUND_API_KEY` en `.env.local`, Openverse con 10 búsquedas al día, Wikimedia Commons y YouTube con licencia Creative Commons), descarga, recorta y añade al banco. `buscar` va en inglés y con 1 o 2 palabras. `"ambiente": true` para fondos de 6 s o más.
-- Para elegir a mano: `npm run efectos:buscar -- --texto="..."` y `npm run efectos:traer -- --id=... --nombre=... --categoria=... --descripcion="..." --desde=3 --hasta=5`.
-- Usa el nombre sin número (`paso_madera`): la mezcla alterna sus tomas sola.
-- Un agente no oye: da al dueño `salida/_efectos/escuchar.html` si descargaste algo y retira lo que rechace con `npm run efectos:quitar -- --nombre=...`.
-- Si YouTube pide «confirmar que no eres un bot», el buscador deja de usarlo. No lo rodees con cookies ni otras vías: espera unas horas o usa otra fuente. Volver a correr `efectos:cubrir` solo busca lo que falta.
-- YouTube con licencia estándar se rechaza siempre: no lo rodees con `descargar:referencia`. Si la mezcla deja `salida/<id>/creditos_sonido.txt`, ese texto va en la descripción.
-- Los videos de `reglas/mezcla_anterior.json` conservan su sonido: no les apliques esto.
+Los pone quien diseña el sonido, con `vc-musica` y `vc-sonidos`; aquí no los toques. Para oír otra versión sin cambiar nada: `npm run mezcla:pro -- --proyecto=<id> --musica=misterio --salida=<ruta.wav>`. Si la mezcla deja `salida/<id>/creditos_sonido.txt`, ese texto va en la descripción. Los videos de `reglas/mezcla_anterior.json` conservan su sonido.
 
 ## Verificación objetiva antes de publicar (no sustituye el oído)
 
@@ -109,6 +83,6 @@ Si Qwen3-TTS termina con código 1, **los beats ya generados quedan en caché**.
    - Falta paquete Python (`qwen_tts`, `torch`, `soundfile`, `numpy`) o `VIDEOCODE_PYTHON_TTS`/`--python` mal apuntado.
    - Sin CUDA o sin VRAM → **detente y avisa al usuario**. La voz se genera en la GPU de Google Colab (`AGENTS.md`, regla 7). **Prohibido** generar en la PC (CPU o GPU): el script lo bloquea salvo permiso del dueño en su ventana (`npm run permiso:local`).
    - Modelo `Qwen/Qwen3-TTS-12Hz-0.6B-Base` sin caché local o sin red → define `VIDEOCODE_TTS_MODEL=<ruta>`.
-   - Voz de referencia `libreria/audio/voces/narrador_principal.wav`+`.json` ausente/inválida o `texto` vacío.
+   - Voz de referencia `libreria/audio/voces/voz_propia.wav`+`.json` ausente/inválida o `texto` vacío.
    - Si falla `faster_whisper`, `anclas:palabras` cae automáticamente a Plan B por sílabas (no es fatal).
 2. Corrige la causa, corre `npm run pre:vuelo -- --proyecto=<id>` y reintenta `npm run audio -- --proyecto=<id>` **una sola vez** aprovechando la caché.

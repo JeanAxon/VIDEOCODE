@@ -62,10 +62,10 @@ FICHAS.mama = { ...FICHAS.suegra, mandil: null, pelo: '#5b5358', labio: '#7d3a34
 /** Estaturas del video (cm) y la escala común de la cocina. */
 export const ESTATURA = { suegra: 156, nuera: 163, cientifica: 166, mama: 154 }; const U = 0.01688;
 /** Persona ya a la escala de `cocina_casa`: suegra y mama con 'vestido', nuera con 'camisa', cientifica con 'laboratorio'. */
-export const crearAdulta = (q, ropa = { suegra: 'vestido', mama: 'vestido', cientifica: 'laboratorio' }[q] || 'camisa') => { const p = crearPersona(q, { ropa }); p.grupo.scale.setScalar((ESTATURA[q] * U) / alturaNatural(q)); return p; };
+export const crearAdulta = (q, ropa = { suegra: 'vestido', mama: 'vestido', cientifica: 'laboratorio' }[q] || 'camisa', cambios = null) => { const p = crearPersona(q, { ropa, cambios }); p.grupo.scale.setScalar((ESTATURA[q] * U) / alturaNatural(q)); return p; };
 const COLOR_ROPA = { cientifica: '#f3f5f4', mama: '#8a5a4a', nuera: '#4f86bd', nina: '#74409a', nieto: '#1f8f7c', novio: '#1f8f7c', hermano: '#c4472f', hija: '#e39a22', suegra: '#b5363a' };
 
-const EXPRESION = { ceja: 0, pena: 0, enojo: 0, cejaI: 0, cejaD: 0, abre: 1, abreI: null, abreD: null, abajo: 0, boca: 0, ancho: 0.06, abreBoca: 0, arriba: 0.5, ladeo: 0, linea: 0, dientes: 0, mira: [0, 0], luz: 0.2, pomulo: 0, inflar: 0, rubor: 0, arruga: 0 };
+const EXPRESION = { ceja: 0, pena: 0, enojo: 0, cejaI: 0, cejaD: 0, abre: 1, abreI: null, abreD: null, abajo: 0, boca: 0, ancho: 0.06, abreBoca: 0, arriba: 0.5, ladeo: 0, linea: 0, dientes: 0, mira: [0, 0], luz: 0.2, pomulo: 0, inflar: 0, rubor: 0, arruga: 0, nariz: 0, lengua: 0 };
 
 /** Hebras del pelo: rayas finas a lo largo del mechón, en color y en relieve. `giro`: para el casquete, donde el pelo baja por la otra coordenada. */
 const HEBRAS = {};
@@ -112,9 +112,9 @@ function ponerBata(raiz, torso, F, color, rTorso) {
   const fa = malla(new THREE.LatheGeometry(new THREE.SplineCurve([[0.262, 0.075], [0.272, 0.0], [0.290, -0.16], [0.325, -0.52], [0.318, -0.525], [0.27, -0.2]].map(([x, y]) => new THREE.Vector2(x, y))).getPoints(44), 140, 0.07, Math.PI * 2 - 0.14), blanca); arrugar(fa.geometry, (y, a) => 0.010 * lim((0.02 - y) / 0.5) * (Math.sin(a * 7 + 0.8 * Math.sin(a * 2)) + 0.3 * Math.sin(a * 13 + 1)), 140); fa.scale.z = 0.8; raiz.add(fa);
 }
 
-export function crearPersona(tipo, { ropa = tipo === 'nino' ? 'bata' : tipo === 'medico' ? 'medico' : 'camisa' } = {}) {
+export function crearPersona(tipo, { ropa = tipo === 'nino' ? 'bata' : tipo === 'medico' ? 'medico' : 'camisa', cambios = null } = {}) {
   const lab = ropa === 'laboratorio'; if (lab) ropa = 'camisa';
-  const F = FICHAS[tipo]; const { R } = F; const medico = tipo === 'medico'; const nino = tipo === 'nino' || !!F.infantil;
+  const F = cambios ? { ...FICHAS[tipo], ...cambios } : FICHAS[tipo]; const { R } = F; const medico = tipo === 'medico'; const nino = tipo === 'nino' || !!F.infantil;
   const raiz = new THREE.Group(); const torso = new THREE.Group(); const cabeza = new THREE.Group(); raiz.add(torso); torso.add(cabeza); cabeza.rotation.order = 'YXZ'; const esc = F.esc || 1; cabeza.scale.setScalar(esc);
   const brillo = { roughness: 0.55, sheenColor: new THREE.Color('#ff7a55'), sheen: 0.22 };
   const pielV = mate(F.piel, { ...brillo, vertexColors: true }); const piel = mate(F.piel, brillo); const pielMano = mate(F.piel, { ...brillo, vertexColors: true }); const parpado = mate(F.piel, { ...brillo, side: THREE.DoubleSide });
@@ -156,8 +156,9 @@ export function crearPersona(tipo, { ropa = tipo === 'nino' ? 'bata' : tipo === 
   const velo = (cx, cy, rx, ry, color) => { const g = new THREE.PlaneGeometry(2, 2, 20, 20); const q = g.attributes.position; const base = []; for (let i = 0; i < q.count; i += 1) base.push([cx + q.getX(i) * rx, cy + q.getY(i) * ry]); const t = lienzo(128, 128, (c2) => { const f = c2.createRadialGradient(64, 64, 2, 64, 64, 64); f.addColorStop(0, 'rgba(255,255,255,1)'); f.addColorStop(0.5, 'rgba(255,255,255,.55)'); f.addColorStop(1, 'rgba(255,255,255,0)'); c2.fillStyle = f; c2.fillRect(0, 0, 128, 128); }); const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color, map: t, transparent: true, depthWrite: false, roughness: 0.6, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })); m.renderOrder = 1; m.frustumCulled = false; m.poner = (a, b, op) => { m.visible = op > 0.01; m.material.opacity = op; if (!m.visible) return; base.forEach(([x, y], i) => { const z = zCara(x, y); const u = subePomulo(x, y, z); const w = inflaCachete(x, y, z); q.setXYZ(i, x + a * u[0] + b * w[0], y + a * u[1] + b * w[1], z + a * u[2] + b * w[2] + 0.004); }); q.needsUpdate = true; g.computeVertexNormals(); }; cabeza.add(m); return m; };
   const rubores = [-1, 1].map((s) => velo(s * 0.215, -0.150, 0.105, 0.080, '#d2432f'));
   const matSurco = mate(new THREE.Color(F.piel).multiplyScalar(0.42)); const surcos = [[[-0.030, 0.062], [0, 0.050], [0.030, 0.062]], [[-0.034, 0.030], [0, 0.016], [0.034, 0.030]], [[-0.020, 0.150], [-0.016, 0.120], [-0.020, 0.090]], [[0.020, 0.150], [0.016, 0.120], [0.020, 0.090]]].map((l) => { const m = crearTubo(matSurco, { seg: 16, lados: 8 }); m.castShadow = false; m.linea = l; cabeza.add(m); return m; });
+  /* nariz fruncida (asco): pliegue bajo el entrecejo y uno a cada lado */ for (const l of [[[-0.036, 0.000], [0, -0.014], [0.036, 0.000]], [[-0.060, -0.055], [-0.080, -0.085], [-0.088, -0.130]], [[0.060, -0.055], [0.080, -0.085], [0.088, -0.130]]]) { const m = crearTubo(matSurco, { seg: 16, lados: 8 }); m.castShadow = false; m.linea = l; cabeza.add(m); surcos.push(m); }
   let matNariz; const matOreja = mate(F.nar || (tipo === 'otra' ? '#a9643f' : '#cf7f62')); const n = F.nariz; const zN = zCara(0, n.y);
-  cabeza.add(bola(n.r, matNariz = mate(F.nar ? F.nar : nino ? '#dc8a66' : tipo === 'otra' ? '#b8714e' : '#d2835f', { roughness: 0.45, sheen: 0.22, sheenColor: new THREE.Color('#ff7f5b') }), 0, n.y, zN + n.r * (F.esc ? 0.06 : 0.32), n.ex, n.ey, n.ez));
+  const bolaNariz = (bola(n.r, matNariz = mate(F.nar ? F.nar : nino ? '#dc8a66' : tipo === 'otra' ? '#b8714e' : '#d2835f', { roughness: 0.45, sheen: 0.22, sheenColor: new THREE.Color('#ff7f5b') }), 0, n.y, zN + n.r * (F.esc ? 0.06 : 0.32), n.ex, n.ey, n.ez)); cabeza.add(bolaNariz); const escNariz = bolaNariz.scale.clone();
   for (const s of [-1, 1]) {
     const o = bola(0.082, piel, s * R * c.ancho, -0.035, -0.02, 0.42, 1, 0.78); o.rotation.z = -s * 0.16; cabeza.add(o, bola(0.05, matOreja, s * (R * c.ancho + 0.026), -0.035, 0.008, 0.3, 1, 0.75));
   }
@@ -266,7 +267,7 @@ export function crearPersona(tipo, { ropa = tipo === 'nino' ? 'bata' : tipo === 
   const labS = crearTubo(matLabio, { seg: 40, lados: 12 }); const labI = crearTubo(matLabio, { seg: 40, lados: 12 });
   const raya = crearTubo(mate('#5a1016', { roughness: 0.9 }), { seg: 40, lados: 8 }); raya.castShadow = false; raya.visible = false; boca.add(raya);
   const banda = (mat, nx = 28, ny = 8) => { const g = new THREE.PlaneGeometry(1, 1, nx, ny); const m = new THREE.Mesh(g, mat); m.frustumCulled = false; m.poner = (fn) => { const p = g.attributes.position; for (let j = 0; j <= ny; j += 1) for (let i = 0; i <= nx; i += 1) { const [x, y, z] = fn((i / nx) * 2 - 1, j / ny); p.setXYZ(j * (nx + 1) + i, x, y, z); } p.needsUpdate = true; g.computeVertexNormals(); }; return m; };
-  const hueco = banda(new THREE.MeshBasicMaterial({ color: '#3d0f10' })); const dien = banda(mate('#fbf6ee', { roughness: 0.3 })); const leng = banda(mate('#d9615c', { roughness: 0.5 })); boca.add(hueco, dien, leng, labS, labI); boca.visible = !medico;
+  const hueco = banda(new THREE.MeshBasicMaterial({ color: '#3d0f10' })); const dien = banda(mate('#fbf6ee', { roughness: 0.3 })); const leng = banda(mate('#d9615c', { roughness: 0.5 })); boca.add(hueco, dien, leng, labS, labI); const afuera = new THREE.Group(); const matLeng = mate('#e0605f', { roughness: 0.35 }); afuera.add(bola(0.040, matLeng, 0, -0.030, 0, 0.92, 1.45, 0.42), bola(0.006, mate('#a83a40'), 0, -0.030, 0.0155, 0.5, 6, 0.4)); boca.add(afuera); boca.visible = !medico;
   const ponerBoca = (e) => {
     const w = e.ancho; const yb = F.bocaY; const ab = e.abreBoca; const cerrada = ab < 0.006;
     const medio = (s) => yb + e.boca * 0.05 * (Math.abs(s) ** (e.boca > 0 ? 1.75 : 2) * (1 - 0.18 * s * s) - 0.30) * (w / 0.07) + e.ladeo * 0.016 * s; const arco = (s) => Math.sqrt(Math.max(0, 1 - Math.abs(s) ** 2.4));
@@ -274,6 +275,7 @@ export function crearPersona(tipo, { ropa = tipo === 'nino' ? 'bata' : tipo === 
     hueco.visible = !cerrada; dien.visible = !cerrada && e.dientes > 0; leng.visible = !cerrada && ab > 0.03;
     hueco.poner((s, v) => P(s, mez(yU(s), yL(s), v), 0.0015)); const hd = Math.min(0.026, ab * 0.36) * e.dientes; dien.poner((s, v) => P(s * 0.9, yU(s * 0.9) - v * hd * arco(s * 0.94), 0.0045));
     leng.poner((s, v) => { const x = s * 0.62; const al = ab * 0.34 * Math.sqrt(Math.max(0, 1 - s * s)); return P(x, yL(x) + v * al, 0.004); });
+    /* lengua fuera: cuelga sobre el labio de abajo */ afuera.visible = !cerrada && e.lengua > 0.05; if (afuera.visible) { const [lx, ly, lz] = P(0.08, yL(0.08) + 0.022, 0.010); afuera.position.set(lx, ly, lz); afuera.rotation.set(-0.10, 0, 0.10); afuera.scale.set(1, e.lengua, 1); }
     const L = (fn) => Array.from({ length: 9 }, (_, i) => { const s = -1 + i / 4; return V3(...P(s, fn(s), 0.002)); }); const g = nino ? 0.0085 : F.labio ? 0.0155 : 0.0095; const rad = [0.55, 0.95, 1, 0.95, 0.55].map((k) => k * g);
     labS.poner(L(yU), rad); labI.visible = !cerrada; if (!cerrada) labI.poner(L(yL), rad);
     /* `linea`: boca cerrada con los dos labios separados por su raya; con 0 la boca es la de siempre */
@@ -355,7 +357,8 @@ export function crearPersona(tipo, { ropa = tipo === 'nino' ? 'bata' : tipo === 
         const ys = Math.sin(mez(-0.22, 0.80, abre)); o.globo.u.uParpado.value.set(ys + 0.05, -0.7, 0.3, 0.6);
       }
       if (carne) { carne.morphTargetInfluences[0] = e.pomulo; carne.morphTargetInfluences[1] = e.inflar; } rubores.forEach((m) => m.poner(e.pomulo, e.inflar, 0.62 * e.rubor));
-      surcos.forEach((m, i) => { const k = i < 2 ? e.arruga : Math.max(0, e.enojo - 0.35) * 1.3; m.visible = k > 0.05; if (m.visible) m.poner(m.linea.map(([x, y]) => V3(x, y - 0.010 * e.enojo, zCara(x, y - 0.010 * e.enojo) - 0.0012)), [0.0012, 0.0042 * Math.min(1.2, k), 0.0012]); });
+      surcos.forEach((m, i) => { const k = i < 2 ? e.arruga : i > 3 ? e.nariz * 1.6 : Math.max(0, e.enojo - 0.35) * 1.3; m.visible = k > 0.05; if (m.visible) m.poner(m.linea.map(([x, y]) => V3(x, y - 0.010 * e.enojo, zCara(x, y - 0.010 * e.enojo) - 0.0012)), [0.0012, 0.0042 * Math.min(1.9, k), 0.0012]); });
+      bolaNariz.position.y = n.y + 0.022 * e.nariz; bolaNariz.scale.set(escNariz.x * (1 + 0.20 * e.nariz), escNariz.y * (1 - 0.10 * e.nariz), escNariz.z);
       ponerBoca(e); persona.expresion = e; return persona;
     },
     /** Todo en metros del mundo (salvo `loc: true` en una mano: metros desde la cadera, girando con el cuerpo). */
@@ -371,7 +374,7 @@ export function crearPersona(tipo, { ropa = tipo === 'nino' ? 'bata' : tipo === 
         const f = dir(q.dedos || [0, 0, 1], q.loc).normalize(); const nM = dir(q.palma || [0, -1, 0], q.loc); m.mano.position.copy(W); m.mano.scale.setScalar(s < 0 ? escalaMano : 1); m.mano.orientar(f, nM); m.mano.antebrazo(E.clone().sub(W).applyQuaternion(m.mano.quaternion.clone().invert())); if (Array.isArray(q.pose)) m.mano.poner(...q.pose); else m.mano.poner(q.pose || 'relajada');
         const largo = W.distanceTo(E); const fin = W.clone().lerp(E, (0.050 * F.mano) / largo); m.carne.poner([S.clone().lerp(E, largoManga ? 0.8 : 0.45), S.clone().lerp(E, largoManga ? 0.85 : 0.65), E.clone().lerp(S, 0.1), E.clone().lerp(W, 0.12), E.clone().lerp(W, 0.55), fin], [F.rBrazo[0], F.rBrazo[0], F.rBrazo[0] * 0.96, F.rBrazo[1], F.rBrazo[2], F.rBrazo[3] * 0.97]);
         const SS = S.clone().add(V3(-s * 0.05, 0.0, 0).applyEuler(torso.rotation));
-        if (!largoManga) m.manga.poner([SS, S.clone().lerp(E, 0.22), S.clone().lerp(E, 0.62), S.clone().lerp(E, 0.90)], [F.rManga[0], F.rManga[1], F.rManga[2], F.rManga[2] * 0.97], (u, d) => 0.0035 * lim((u - 0.1) / 0.3) * lim((1 - u) / 0.12) * Math.sin(u * 17 + 2.6 * d.x + 2.1 * d.z) + 0.0030 * gauss(u - 0.90, 0.018) - 0.0022 * gauss(u - 0.86, 0.014));
+        if (!largoManga) m.manga.poner([SS, S.clone().lerp(E, 0.20), S.clone().lerp(E, 0.50), S.clone().lerp(E, 0.74)] /* acaba antes del codo: si no, al doblarlo la piel salía por fuera */, [F.rManga[0], F.rManga[1], F.rManga[2], F.rManga[2] * 0.97], (u, d) => 0.0035 * lim((u - 0.1) / 0.3) * lim((1 - u) / 0.12) * Math.sin(u * 17 + 2.6 * d.x + 2.1 * d.z) + 0.0030 * gauss(u - 0.90, 0.018) - 0.0022 * gauss(u - 0.86, 0.014));
         else { const h = E.clone().lerp(W, largoManga - (ropa === 'sueter' ? 0.09 : 0.08)); const dentro = S.clone().add(W).multiplyScalar(0.5).sub(E); const dobla = lim(dentro.length() * 2.4 / (F.brazo[0] + F.brazo[1])); dentro.normalize(); m.manga.poner([SS, S.clone().lerp(E, 0.3), S.clone().lerp(E, 0.78), E.clone().lerp(S.clone().lerp(W, 0.5), 0.08), E.clone().lerp(W, 0.25), h], [F.rManga[0], F.rManga[1], F.rManga[2], F.rManga[2], F.rManga[3], F.rBrazo[3] * (ropa === 'sueter' ? 1.60 : 1.50)], pliegueManga(dentro, dobla, ropa === 'sueter' ? 0.45 : 1)); const eje = W.clone().sub(E).normalize(); const dorso = nM.clone().multiplyScalar(-1).addScaledVector(eje, nM.dot(eje)).normalize(); m.puño.position.copy(E).lerp(W, largoManga + 0.02); m.puño.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(eje.clone().cross(dorso), eje, dorso)); }
       });
       piernas.forEach((m, i) => {

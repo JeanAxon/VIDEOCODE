@@ -1,0 +1,166 @@
+// Puente con lo que ya existe en VIDEOCODE: personajes de cuerpo entero, piezas 3D de otros videos y dibujo 2D.
+// pz = @libreria/piezas3d · d2 = @libreria/personajes2d · lugar2d = @libreria/escenarios2d
+import * as pz from '@libreria/piezas3d/index.js';
+import * as d2 from '@libreria/personajes2d/index.js';
+import { escenario as lugar2d } from '@libreria/escenarios2d/index.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+
+let MUNDO = null; // null: los dos de medio cuerpo · 'm': mundo en metros · { svg }: plano 2D
+let S2, C2, luces2, PARTIDA = null;
+const PIEZAS = [], GENTE = [], PENDIENTES = [];
+
+function iniciarMetros() {
+  S2 = new T.Scene(); S2.background = new T.Color(VIDEO.fondo);
+  S2.environment = new T.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture;
+  C2 = new T.PerspectiveCamera(30, W / H, .03, 80);
+  luces2 = pz.crearLuces(S2); R.localClippingEnabled = true;
+}
+/** Algunas piezas retratan a otras (fotos en la pared): antes de crearlas, prestar(taller) de su montaje.js. */
+const prestar = (taller) => Object.assign(taller, { render: R, entorno: S2.environment });
+/** Mete una pieza (o lo que devuelve su función crear) en el mundo en metros. Solo se ve si el plano la nombra en mundo(). */
+const pieza = (p, pos, giro = 0, escala = 1) => {
+  const o = p.marco || p.grupo || p.g || p;
+  if (pos) o.position.set(...pos);
+  if (giro) o.rotation.y = giro;
+  if (escala !== 1) o.scale.setScalar(escala);
+  S2.add(o); o.visible = false; PIEZAS.push(o); return p;
+};
+const hombroDe = (p, i) => { const [x, y, z = 0] = p.ficha.hombro; p.torso.updateMatrix(); return v3(i ? x : -x, y, z).applyMatrix4(p.torso.matrix); };
+/** Persona entera, en metros: persona('ella' | 'el' | 'amiga' | 'vecino', { alto: 1.7 }), o persona('suegra', { crear: crearPersona, ropa: 'sueter' }) con el de otro video. */
+function persona(tipo, { crear = pz.crearPersona, alto, ...opciones } = {}) {
+  const p = crear(tipo, opciones); p.grupo.updateMatrixWorld(true);
+  const mide = p.cabeza.getWorldPosition(v3(0, 0, 0)).y + p.ficha.R * (p.ficha.esc || 1) * 1.15; // coronilla
+  p.grupo.scale.setScalar(p.grupo.scale.y * (alto || (p.ficha.infantil || tipo === 'nino' ? 1.2 : /^(el|vecino|hermano|papa|medico|desconocido)$/.test(tipo) ? 1.75 : 1.65)) / mide);
+  p.nombre = tipo; p.hecho = null; p.falta = { I: 0, D: 0 }; // centímetros que le faltaron a cada brazo para llegar a lo pedido
+  const posar = p.posar.bind(p); p.posar = (o = {}) => {
+    p.hecho = o; const r = posar(o); for (const [l, i, q] of [['I', 1, o.manoI], ['D', 0, o.manoD]]) { const F = p.ficha, W = p.brazos[i].mano.position; if (!q) { p.falta[l] = 0; continue; }
+      const P = q.loc ? v3(...q.en) : p.grupo.worldToLocal(v3(...q.en)), estirado = P.distanceTo(hombroDe(p, i)) > (F.brazo[0] + F.brazo[1]) * .99 * (q.estira || 1);
+      p.falta[l] = estirado ? P.distanceTo(W) * p.grupo.scale.y * 100 : 0; } return r; };
+  p.marco = new T.Group(); p.marco.add(p.grupo); GENTE.push(p); return pieza(p);
+}
+/** Abre un plano en metros. luz: atardecer manana banco sol noche oscuro (o { modo, de, a, lamp }). fondo: color o textura. ver: lo que sale. */
+function mundo({ luz = 'manana', fondo = VIDEO.fondo, ver = [] } = {}) {
+  MUNDO = 'm'; S2.environmentIntensity = luces2.poner(luz);
+  S2.background = fondo.isTexture ? fondo : new T.Color(fondo);
+  for (const p of ver) (p.marco || p.grupo || p.g || p).visible = true;
+}
+/** Plano 2D entero (lienzo de 720 × 1280): devuelve el SVG del segundo u. */
+const dibujo = (svg) => { MUNDO = { svg }; };
+
+// Todo vuelve a su sitio antes de cada fotograma: así cada uno se dibuja solo, en cualquier orden.
+function restaurar() {
+  MUNDO = null; TOQUES.length = 0; USOS.length = 0; for (const p of GENTE) p.hecho = null;
+  if (!PARTIDA) { PARTIDA = []; const guarda = (o) => PARTIDA.push([o, o.parent, o.visible, o.position.clone(), o.quaternion.clone(), o.scale.clone()]);
+    const cuerpos = new Set(GENTE.map((p) => p.marco)); // el cuerpo se posa entero en cada plano; tocar sus partes le borraría dientes y párpados
+    for (const r of PIEZAS) if (cuerpos.has(r)) guarda(r); else r.traverse(guarda); }
+  for (const [o, padre, v, p, q, e] of PARTIDA) { if (o.parent !== padre) padre.add(o); o.visible = v; o.position.copy(p); o.quaternion.copy(q); o.scale.copy(e); }
+}
+
+/* ---------- actuación en metros */
+const CARA = {
+  calma: { ceja: .15, boca: .25, ancho: .085, abre: 1.04, linea: 1 },
+  feliz: { ceja: .5, boca: 1, ancho: .115, abre: 1.04, abajo: .25, linea: 1 },
+  risa: { ceja: .7, boca: 1, ancho: .115, abreBoca: .065, dientes: 1, abre: .6, abajo: .7 },
+  enojo: { enojo: 1, ceja: -.75, boca: -.75, ancho: .085, linea: 1, abre: .92, abajo: .3 },
+  triste: { ceja: .5, pena: 1.15, boca: -.85, ancho: .07, linea: 1, abre: .92, mira: [0, -.3] },
+  susto: { ceja: 1.2, pena: .5, abre: 1.3, boca: -.1, ancho: .06, abreBoca: .06, dientes: .3 },
+  duda: { cejaI: .9, cejaD: -.5, enojo: .15, boca: -.2, ladeo: .7, ancho: .075, linea: 1, abreI: 1.12, abreD: .86 },
+  picaro: { cejaI: .8, cejaD: -.3, boca: .85, ladeo: 1, ancho: .095, linea: 1, abre: .86, abajo: .35 },
+  dormido: { abre: 0, boca: .15, ancho: .08, linea: 1 },
+};
+const LISA = { ceja: 0, pena: 0, enojo: 0, cejaI: 0, cejaD: 0, abre: 1, abajo: 0, boca: 0, ancho: .06, abreBoca: 0, ladeo: 0, linea: 0, dientes: 0, mira: [0, 0], nariz: 0 }; // sin esto, una cara nueva arrastraba el ceño de la anterior
+/** Cara con la boca al ritmo de la voz: cara('enojo', habla(t)). */
+const cara = (nombre, voz = 0, extras = {}) => { const c = CARA[nombre]; if (!c) throw new Error(`cara «${nombre}»: hay ${Object.keys(CARA).join(', ')}`); const b = Math.min(.07, Math.max(c.abreBoca || 0, voz * .2)); return { ...c, ...(b ? { abreBoca: b, linea: 0, dientes: c.dientes ?? .7 } : {}), ...extras }; };
+/** Brazo caído al lado del cuerpo, por fuera de la ropa que lleve. va: cuánto adelanta la mano al caminar. */
+function caido(p, s, va = 0) {
+  const F = p.ficha, R = p.vestido?.radio || p.rTorso, c = R ? Math.max(...[.04, .15, .2, .3, .42].map((y) => R(y))) + (p.vestido ? 0 : .02) : F.hombro[0], x = Math.max(F.hombro[0] + .12, c + F.rBrazo[2] + .075);
+  return { loc: true, en: [s * x, F.hombro[1] - (F.brazo[0] + F.brazo[1]) * .92, .05 + va], dedos: [0, -1, .13 + 1.6 * va], palma: [-s, 0, .1], pose: 'relajada', codo: [s, -.25, -.45] };
+}
+const parpadeos = (u, fase) => [0, 1, 2, 3, 4, 5].map((i) => .9 + fase + i * 2.6);
+/**
+ * Actuación por momentos: gente(p, u, [{ en: [x, z], giro, cara, manoI, manoD, inclina, cabeza }, { t: .6, cara: ... }, { t: 1, gesto: 'señalar' }]).
+ * Cada momento hereda el anterior. sienta: altura del asiento. Las manos sin `loc` van en metros del mundo.
+ * peso: -1 a 1, sobre qué pierna carga (+: su izquierda) · baja: metros que dobla las rodillas · salta: metros que despega · abre: pies más separados · hombros: cuánto los sube.
+ */
+function gente(p, u, claves, o = {}) {
+  let v = { en: [0, 0], giro: 0, sienta: null, peso: 0, baja: 0, salta: 0, abre: 0 };
+  const mano = (q, s) => (q === undefined ? undefined : { cab: 0, enCab: [0, 0, 0], ...(q || caido(p, s)) }); // cab: 1 si va pegada a la cabeza
+  const lista = desplegar(p, u, claves).map((c, n) => {
+    const { en, sienta, peso, baja, salta, abre, ...r } = c; v = { en: en || v.en, giro: c.giro ?? v.giro, sienta: sienta === undefined ? v.sienta : sienta, peso: peso ?? v.peso, baja: baja ?? v.baja, salta: salta ?? v.salta, abre: abre ?? v.abre };
+    for (const k of ['manoI', 'manoD']) { const m = mano(n ? r[k] : r[k] ?? null, k === 'manoI' ? 1 : -1); if (m) r[k] = m; else delete r[k]; } if (!n) r.hombros ??= 0; if (r.cara) r.cara = { ...LISA, ...r.cara };
+    const [x, z] = v.en, sn = Math.sin(v.giro), cs = Math.cos(v.giro), F = p.ficha, e = p.grupo.scale.y, s = v.sienta !== null, ad = e * (s ? F.pierna[0] * .92 : .02), an = e * (s ? .16 : F.cadera * 1.1) + v.abre, y = s ? v.sienta + .17 * e : p.alto * e - v.baja + v.salta - .035 * e * Math.abs(v.peso), dx = s ? 0 : v.peso * F.cadera * e * .62;
+    return { pos: [x + cs * dx, y, z - sn * dx], giro: v.giro, ceñida: s, piso: .004 + y - y / e, pies: [-1, 1].map((q) => [x + cs * q * an + sn * ad, F.tobillo * e + (s ? 0 : v.salta), z - sn * q * an + cs * ad, v.giro + q * .1, 0]), rodillas: [-1, 1].map((q) => s ? [sn + cs * q * .1, .8, cs - sn * q * .1] : [sn + cs * q * .12, .25, cs - sn * q * .12]), ...r };
+  });
+  const pegada = (r) => { // la mano que toca la cara va detrás de la cabeza ya girada
+    r = o.luego?.(r) || r; const van = ['manoI', 'manoD'].filter((k) => r[k]?.cab > .001); if (!van.length) return r;
+    p.posar(r); const G = p.grupo.matrixWorld.clone().invert().multiply(p.cabeza.matrixWorld), giro = new T.Quaternion().setFromRotationMatrix(new T.Matrix4().extractRotation(G)); r = { ...r };
+    for (const k of van) { const m = r[k], c = m.cab, P = v3(...m.enCab).applyMatrix4(G), A = v3(...m.en).lerp(P, c); A.z += .16 * 4 * c * (1 - c); r[k] = { ...m, en: A.toArray(), dedos: v3(...m.dedos).lerp(v3(...m.dedos).applyQuaternion(giro), c).toArray(), palma: v3(...m.palma).lerp(v3(...m.palma).applyQuaternion(giro), c).toArray() }; }
+    return r;
+  };
+  return pz.actuar(p, u, lista, { parpadea: parpadeos(u, GENTE.indexOf(p) * .7), fase: GENTE.indexOf(p) * .37, ...o, luego: pegada });
+}
+/** Camina de un punto a otro [x, z] entre los segundos t0 y t1. */
+function camina(p, u, { de, a, t0 = 0, t1 = 2, ...r }, c = CARA.calma) {
+  const e = p.grupo.scale.y, y = p.alto * e;
+  const m = pz.caminar(u, { de, a, t0, t1, alto: y, tobillo: p.ficha.tobillo * e, paso: e, separa: .12 * e, F: p.ficha, ...r }); for (const [k, s] of [['manoI', 1], ['manoD', -1]]) m[k] = caido(p, s, m[k].en[2] - .05);
+  return p.posar({ piso: .004 + y - y / e, ...m, cara: { ...c } });
+}
+/* ---------- manos que sujetan de verdad. lado: 'I' o 'D'. Cada una coloca y además declara el contacto, para que `revisar` lo mida */
+const TOQUES = [], JUNTOS = new Set();
+/** Esta mano toca este objeto en este fotograma. margen: centímetros que se perdonan (2; en ropa blanda, 6). */
+const toca = (p, lado, obj, nombre, margen = 2) => { TOQUES.push({ p, lado, obj, nombre: nombre || raizDe(obj).userData.solido || 'lo que sujeta', margen }); return obj; };
+/** Dos objetos marcados con solido() que van metidos uno en otro a propósito (tapa y frasco): no avisa. */
+const juntos = (a, b) => JUNTOS.add([raizDe(a).id, raizDe(b).id].sort().join('-'));
+const HUECO = [0, -.052, .08], BORDE = [.045, -.05, .094]; // dentro de la mano: rodeando algo y pellizcando un canto
+const girada = ([x, y, z], a) => [x * Math.cos(a) + z * Math.sin(a), y, z * Math.cos(a) - x * Math.sin(a)];
+const ladoDe = (lado) => (lado === 'I' ? 1 : -1);
+const enHueco = (p, lado, q = HUECO) => p.enMano ? p.enMano(lado, q) : (() => { const h = p.brazos[lado === 'I' ? 1 : 0].mano; h.updateWorldMatrix(true, true); return h.interior.localToWorld(v3(...q)); })();
+/** Mano cerrada cuyo hueco cae en `punto` [x, y, z]: va en manoI o manoD. dedos y palma, relativos al `giro` de la persona. */
+function asir(p, lado, punto, { giro = 0, dedos = [-ladoDe(lado) * .35, -.1, 1], palma = [-ladoDe(lado), -.15, -.2], pose = 'agarre', codo } = {}) {
+  const D = girada(dedos, giro), P = girada(palma, giro), c = pz.centroPuño({ en: [0, 0, 0], dedos: D, palma: P, escala: pz.escalaDe(p), lado: -ladoDe(lado) }, HUECO);
+  return { en: [punto[0] - c.x, punto[1] - c.y, punto[2] - c.z], dedos: D, palma: P, pose, ...(codo && { codo: girada(codo, giro) }) };
+}
+/** Tras gente(): mete el mango de `obj` en la mano ya posada. en: punto del mango (local); eje: hacia dónde sale el objeto por el lado del pulgar (local). */
+function empuña(p, lado, obj, { en = [0, 0, 0], eje = [0, 1, 0], rueda = 0, nombre } = {}) {
+  const o = raizDe(obj), A = enHueco(p, lado, [HUECO[0] - .05, HUECO[1], HUECO[2]]), B = enHueco(p, lado, [HUECO[0] + .05, HUECO[1], HUECO[2]]);
+  o.quaternion.setFromUnitVectors(v3(...eje).normalize(), B.sub(A).normalize()).multiply(new T.Quaternion().setFromAxisAngle(v3(...eje).normalize(), rueda));
+  o.position.copy(enHueco(p, lado)).sub(v3(...en).multiply(o.scale).applyQuaternion(o.quaternion)); o.updateMatrixWorld(true); return toca(p, lado, obj, nombre);
+}
+/** Prenda o tela colgada de las dos manos, delante del cuerpo. centro: punto medio entre ellas; ancho: lo que las separa. prenda.agarres: [izquierda, derecha] en local. claves: las de gente(), sin manos. */
+function cuelga(p, u, prenda, centro, ancho, claves = [{}], { nombre = 'la tela' } = {}) {
+  const [a, b] = prenda.agarres.map((q) => v3(q[0], q[1], q[2] || 0)), o = raizDe(prenda); let giro = 0;
+  gente(p, u, claves.map((c) => { giro = c.giro ?? giro; const M = (l) => { const s = ladoDe(l), d = girada([s * ancho / 2, 0, 0], giro); return pz.agarrarCanto(p, s, centro.map((v, i) => v + d[i]), { dedos: girada([-s * .2, -.3, .93], giro), palma: girada([0, -.95, -.3], giro) }); }; return { ...c, manoI: M('I'), manoD: M('D') }; }));
+  const A = enHueco(p, 'I', BORDE), B = enHueco(p, 'D', BORDE), X = A.clone().sub(B), e = X.length() / a.distanceTo(b); X.normalize(); const Y = v3(0, 1, 0).addScaledVector(X, -X.y).normalize();
+  o.scale.setScalar(e); o.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(X, Y, X.clone().cross(Y))); o.position.copy(A.add(B).multiplyScalar(.5)).sub(a.add(b).multiplyScalar(.5 * e).applyQuaternion(o.quaternion)); o.updateMatrixWorld(true);
+  toca(p, 'I', prenda.tela || o, nombre); toca(p, 'D', prenda.tela || o, nombre); return prenda;
+}
+/** Bulto, caja u olla entre las dos palmas. ancho: lo que mide de lado a lado; alto: del origen del objeto al sitio de las palmas. */
+function lleva(p, u, obj, centro, ancho, claves = [{}], { alto = 0, nombre } = {}) {
+  let giro = 0; gente(p, u, claves.map((c) => { giro = c.giro ?? giro; const { codo: _i, ...I } = palmas(p, centro, ancho, giro).manoI, { codo: _d, ...D } = palmas(p, centro, ancho, giro).manoD; return { ...c, manoI: I, manoD: D }; }));
+  return sostener(p, obj, alto, nombre);
+}
+/** Yema del índice en `punto` (un botón): va en manoI o manoD. Declara tú el momento en que llega: if (u > .5) toca(p, 'D', boton). */
+const aprieta = (p, lado, punto, { giro = 0, dedos = [0, -.1, 1], palma = [0, -1, -.1] } = {}) => { const D = girada(dedos, giro), P = girada(palma, giro); return { en: pz.conIndice(punto, D, P, { escala: pz.escalaDe(p), lado: -ladoDe(lado) }).toArray(), dedos: D, palma: P, pose: 'uno' }; };
+
+/** Acostado: en = [x, altura de la superficie, z] de los pies; la cabeza queda hacia -z (gira con `giro`). postura: arriba | abajo | lado. */
+function acostado(p, u, { en = [0, 0, 0], giro = 0, postura = 'arriba', encoge = 0 } = {}, claves = [{}]) {
+  const rueda = { arriba: 0, lado: Math.PI / 2, abajo: Math.PI }[postura], M = p.marco, F = p.ficha, e = p.grupo.scale.y;
+  const q = (x, y) => new T.Quaternion().setFromEuler(new T.Euler(x, y, 0));
+  M.quaternion.copy(q(0, giro)).multiply(q(-Math.PI / 2, 0)).multiply(q(0, rueda));
+  M.position.set(en[0], en[1] + e * (postura === 'lado' ? F.hombro[0] + .05 : .19), en[2]); M.updateMatrixWorld(true);
+  const pie = (l) => M.localToWorld(v3(l * F.cadera * e, e * (F.tobillo + encoge * .5), -encoge * .15 * e)).toArray();
+  pz.actuar(p, u, claves.map((c) => ({ pos: [0, p.alto * e, 0], giro: 0, rodillas: [[-.05, 0, 1], [.05, 0, 1]], ...c })), { luego: (r) => ({ ...r, pies: [pie(-1), pie(1)], piso: null }) });
+}
+
+/* ---------- 2D */
+let letra2d = '';
+const svgEntero = (svg, w = 720, h = 1280) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w * 1.5}" height="${h * 1.5}"><style>@font-face{font-family:'Bricolage Grotesque';src:url(${letra2d});font-weight:800}</style>${d2.DEFS_ESCENA}${svg}</svg>`;
+const imagen = async (svg, w, h) => { const i = new Image(); i.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgEntero(svg, w, h))}`; await i.decode().catch(() => { throw new Error('dibujo 2D con SVG roto (etiqueta sin cerrar o número NaN)'); }); return i; };
+async function cargarLetra2d() { const b = new Uint8Array(await (await fetch('f.woff2')).arrayBuffer()); let s = ''; for (const x of b) s += String.fromCharCode(x); letra2d = `data:font/woff2;base64,${btoa(s)}`; }
+/** Dibujo 2D fijo como textura: fondo de mundo({ fondo }) o mapa de un plano 3D (cuadro, pantalla, cartel). Se crea en escenario(). */
+function lamina(svg, w = 720, h = 1280) {
+  const c = document.createElement('canvas'); c.width = w * 1.5; c.height = h * 1.5; const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8;
+  PENDIENTES.push(imagen(svg, w, h).then((i) => { const x = c.getContext('2d'), m = c.width * .035; x.drawImage(i, -m, -m, c.width + 2 * m, c.height + 2 * m); /* el desenfoque deja el borde transparente: queda fuera */ t.needsUpdate = true; })); return t;
+}
+/** Fondo de un lugar 2D (ver catálogo), desenfocado para que la persona 3D destaque. */
+const fondo2d = (ficha, desenfoque = 6) => lamina(desenfoque ? d2.borroso(d2.fondoFijo(ficha), desenfoque) : d2.fondoFijo(ficha));

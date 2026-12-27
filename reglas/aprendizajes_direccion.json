@@ -6,13 +6,13 @@
     "topePorSkill": 8,
     "maxTexto": 160
   },
-  "proyectosEvaluados": 20,
+  "proyectosEvaluados": 22,
   "ultimos": [
-    "tres_cocos",
-    "pollo_naranja",
     "estatura_hijos_pareja",
     "panza_25",
-    "prueba_modo_auto"
+    "prueba_modo_auto",
+    "historia_pasta_dientes",
+    "lavar_el_pollo"
   ],
   "codigos": {
     "ritmo_sin_novedad": {
@@ -21,11 +21,12 @@
       "pista": "la partitura debe rechazar el hueco antes del render",
       "proyectos": [
         "comer_rapido_saciedad",
-        "broma_concepto_transferencia"
+        "broma_concepto_transferencia",
+        "lavar_el_pollo"
       ],
-      "enUltimos": "0/5",
-      "candidato": false,
-      "ejemplo": "beat_04: sin novedad desde 27.6 s (máximo 3 s)"
+      "enUltimos": "1/5",
+      "candidato": true,
+      "ejemplo": "beat_05: sin novedad desde 29.4 s (máximo 3 s)"
     },
     "ritmo_arranque": {
       "descripcion": "Menos de 2 cambios en los primeros 3 s",
@@ -173,6 +174,23 @@
       "fecha": 1798308868091.517,
       "prueba": false,
       "codigos": {}
+    },
+    {
+      "id": "historia_pasta_dientes",
+      "fecha": 1798336882833.5603,
+      "prueba": false,
+      "codigos": {}
+    },
+    {
+      "id": "lavar_el_pollo",
+      "fecha": 1798383217167.6748,
+      "prueba": false,
+      "codigos": {
+        "ritmo_sin_novedad": {
+          "n": 13,
+          "ejemplo": "beat_05: sin novedad desde 29.4 s (máximo 3 s)"
+        }
+      }
     }
   ]
 }

@@ -20,8 +20,8 @@ const SKILLS = {
   guion: ['vc-guion', 'vc-investigar', 'voz-canal'],
   estilo: ['vc-estilo', 'vc-estudio3d', 'vc-laboratorio2d', 'vc-personajes', 'vc-escenarios', 'vc-piezas3d', 'video-3d-procedural-remotion'],
   direccion: ['vc-direccion', 'voz-canal'],
-  audio: ['vc-audio', 'voz-canal'],
-  escenas: ['vc-estudio3d', 'vc-laboratorio2d', 'vc-personajes', 'vc-escenarios', 'vc-piezas3d', 'video-3d-procedural-remotion', 'vc-direccion', 'vc-render-qa'],
+  audio: ['vc-audio', 'vc-musica', 'vc-sonidos', 'voz-canal'],
+  escenas: ['vc-estudio3d', 'vc-laboratorio2d', 'vc-personajes', 'vc-escenarios', 'vc-piezas3d', 'video-3d-procedural-remotion', 'vc-direccion', 'vc-render-qa', 'vc-musica', 'vc-sonidos'],
   publicacion: ['distribucion-multired', 'ffmpeg-postrender'],
   aprender: ['vc-aprender'],
 };

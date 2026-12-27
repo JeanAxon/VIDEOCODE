@@ -145,6 +145,11 @@ if (existsSync(dirFuentes)) {
   }
 }
 
+// --- sonidos: nada que pida créditos o no se sepa de dónde salió ---
+for (const [k, v] of Object.entries(JSON.parse(readFileSync('libreria/audio/sfx/catalogo_sfx.json', 'utf8')).sfx)) {
+  if (!/^(CC0|Dominio público|Propio)/.test(v.licencia || '')) errores.push(`sonido sin licencia libre: ${k} (${v.licencia || 'sin anotar'})`);
+}
+
 // --- archivos .bak ---
 for (const p of todosMjs) { /* placeholder: la búsqueda .bak es recursiva abajo */ }
 function buscarBak(dir) {

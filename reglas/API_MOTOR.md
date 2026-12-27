@@ -290,7 +290,7 @@ Con `--beat=<id>` se recorta la pista con `tInicio` y `duracion` del beat desde 
 * **Nuevas primitivas `@libreria/*` (indexadas en `libreria/catalogo.json`):**
   * `@libreria/mecanismos.js`: `crearEngranaje`, `crearResorte`, `crearTuberiaCurva`, `crearValvula`.
   * `@libreria/capas2d.js`: `crearCapa2D()` con `crearTarjetaDato`, `crearBarraComparativa`, `crearMedidorCircular`, `crearInsigniaEstado`, `crearAnotacionFlechaSVG`.
-* **Catálogo de audio (`libreria/audio/catalogo.json`):** en `guion.json` puedes usar `"voz": { "perfil": "narrador_principal" }` y `"musica": { "pista": "fondo_adictivo_v1" }` sin escribir rutas largas.
+* **Catálogo de audio (`libreria/audio/catalogo.json`):** en `guion.json` puedes usar `"voz": { "perfil": "voz_propia" }` y `"musica": { "pista": "fondo_adictivo_v1" }` sin escribir rutas largas.
 * **QA Fórmula Stupy Doo (`auditoria_qa.mjs`):** además de las 15 puertas, agrega `formula_stupy_doo` (`puntaje_100`, `modo_visual`, `palancas`, `curva_sfx`, `recomendaciones`).
 * **Render incremental + gasto de tokens + limpieza:**
   * `node scripts/render_video.mjs --proyecto=<id> --incremental` cachea beats en `salida/<id>/cache_render/` y re-renderiza solo lo modificado.

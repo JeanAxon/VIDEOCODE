@@ -1,6 +1,7 @@
 // Firma sonora del canal: el motivo «Salto» en tres versiones, compuesto a la medida de cada video.
 //   salto_intriga (dinero y fraudes) · salto_calida (familia e historia) · salto_juguetona (curiosidades y recetas)
-// Aprobada por el dueño el 2026-12-26. La música sigue al guion por momentos:
+// Aprobada por el dueño el 2026-12-26. Desde el 2026-12-27 los videos nuevos usan «Misterio» (musica_misterio.mjs), que entra por aquí mismo.
+// «Salto» queda para quien la nombre en su guion. La música sigue al guion por momentos:
 //   gancho    → motivo completo
 //   duda      → aparece el problema: motivo sin su última nota
 //   respuesta → la música calla un instante y el motivo se completa
@@ -9,6 +10,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { PISTA_MISTERIO, componerMisterio, mapaMisterio } from './musica_misterio.mjs';
+import { PISTA_HISTORIA, choquesHistoria, componerHistoria, mapaHistoria } from './musica_historia.mjs';
 import { leerJsonOpcional } from './nucleo_proyectos.mjs';
 
 const SR = 48000;
@@ -21,24 +24,10 @@ const NIVEL_RMS_DB = -15.65; // el de fondo_adictivo_v1: con el mismo volumenDb 
 const SILENCIO_SEG = 0.46; // hueco antes de cada respuesta
 const TRAMO_MIN_SEG = 3.2;
 
-export const esFirma = (pista) => Object.hasOwn(PULSOS, String(pista || ''));
+/** Pistas que se componen a la medida del guion en vez de repetirse desde un archivo. */
+export const esFirma = (pista) => pista === PISTA_MISTERIO || pista === PISTA_HISTORIA || Object.hasOwn(PULSOS, String(pista || ''));
 const plano = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const soloLetras = (s) => plano(s).replace(/[^a-z0-9$%]/g, '');
-
-/* ------------------------------------------------------------------ qué versión */
-
-const TEMAS = {
-  salto_intriga: /\b(dinero|banc\w+|cajero\w*|tarjeta\w*|cuenta congelada|fraude\w*|estafa\w*|ladron\w*|robo|roban|robaron|deuda\w*|deben?|prestamo\w*|credito\w*|interes(es)?|contrasena\w*|codigo\w*|billete\w*|aval|firma\w*|abogado\w*|clon\w+|hackea\w*|deposit\w+|transferencia\w*)\b/g,
-  salto_calida: /\b(famili\w+|mama|papa|papas|abuel[oa]s?|hij[oa]s?|niet[oa]s?|suegr[oa]s?|novi[oa]s?|espos[oa]s?|pareja|herman[oa]s?|nin[oa]s?|bebe\w*|viud[oa]s?|recuerd\w+|carino|amor|siglos?|antigu\w+|guerra|pueblo)\b/g,
-};
-/** Versión según el tema cuando el guion no la nombra. Sin señales claras, la juguetona. */
-export function elegirVersion(texto) {
-  const t = plano(texto);
-  const intriga = (t.match(TEMAS.salto_intriga) || []).length, calida = (t.match(TEMAS.salto_calida) || []).length;
-  if (Math.max(intriga, calida) < 3) return 'salto_juguetona';
-  // En un fraude a la familia manda el fraude: por eso el dinero pesa más.
-  return intriga * 1.5 >= calida ? 'salto_intriga' : 'salto_calida';
-}
 
 /* ------------------------------------------------------------------ momentos del guion */
 
@@ -114,12 +103,28 @@ export function tramosDeMusica({ guion, tiempos, anclas = null, escritos = null 
 }
 
 /** Reúne lo que necesita un proyecto. Devuelve null si su música no es de la firma. */
-export async function musicaDelProyecto({ guion, tiempos, dirProyecto, pista = guion?.musica?.pista }) {
+export async function musicaDelProyecto({ guion, tiempos, dirProyecto, pista = guion?.musica?.pista, voz = null }) {
   if (!esFirma(pista)) return null;
   const rutaAnclas = path.join(dirProyecto, 'utileria', 'anclasPalabras.js');
   const anclas = fs.existsSync(rutaAnclas) ? (await import(`${pathToFileURL(rutaAnclas).href}?v=${fs.statSync(rutaAnclas).mtimeMs}`)).ANCLAS : null;
+  // Con musica.json escrito, la música cuenta la historia; sin él, «Misterio» queda de reserva.
+  const historia = [PISTA_HISTORIA, PISTA_MISTERIO].includes(pista) ? leerJsonOpcional(path.join(dirProyecto, 'musica.json')) : null;
+  if (historia || pista === PISTA_HISTORIA) {
+    if (!historia) throw new Error('[historia] Falta proyectos/<id>/musica.json: lo escribe la skill vc-musica.');
+    const { efectos } = (await import('./efectos_sonido.mjs')).reunirEfectos({ guion, tiempos, dirProyecto });
+    const mapa = mapaHistoria({ historia, tiempos, anclas, voz, efectos });
+    return { ...mapa, choques: choquesHistoria({ tramos: mapa.tramos, efectos }) };
+  }
   const escritos = leerJsonOpcional(path.join(dirProyecto, 'sonidos.json'))?.musica || null;
-  return { version: pista, tramos: tramosDeMusica({ guion, tiempos, anclas, escritos }) };
+  // Cada música lee sus propias líneas: «energia» es de Misterio y «momento», de Salto.
+  const momentos = (Array.isArray(escritos) ? escritos : []).filter((m) => !m.energia);
+  const energias = (Array.isArray(escritos) ? escritos : []).filter((m) => m.energia);
+  if (pista === PISTA_MISTERIO && energias.length) {
+    if (momentos.length) throw new Error('[misterio] sonidos.json · cada línea de "musica" necesita su "energia".');
+    return mapaMisterio({ tiempos, anclas, escritos: energias, voz });
+  }
+  const tramos = tramosDeMusica({ guion, tiempos, anclas, escritos: momentos });
+  return pista === PISTA_MISTERIO ? mapaMisterio({ tiempos, anclas, momentos: tramos, voz }) : { version: pista, tramos };
 }
 
 /* ------------------------------------------------------------------ composición */
@@ -141,7 +146,9 @@ function entradasMotivo(tramo, pulso) {
 }
 
 /** Compone `muestras` muestras estéreo a 48 kHz. */
-export function componerFirma({ version, tramos, muestras }) {
+export function componerFirma({ version, tramos, muestras, voz = null, ...mapa }) {
+  if (version === PISTA_HISTORIA) return componerHistoria({ ...mapa, tramos, muestras, voz });
+  if (version === PISTA_MISTERIO) return componerMisterio({ ...mapa, tramos, muestras, voz });
   if (!esFirma(version)) throw new Error(`[firma] Versión desconocida: ${version}. Usa: ${Object.keys(PULSOS).join(', ')}.`);
   const PULSO = PULSOS[version], intriga = version === 'salto_intriga', calida = version === 'salto_calida';
   const M = muestras, L = new Float32Array(M), R = new Float32Array(M), eco = new Float32Array(M);

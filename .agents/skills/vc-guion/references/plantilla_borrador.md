@@ -1,14 +1,14 @@
 # Plantilla de `borrador_guion.md` (Fase A) — con mapa de retención
 
-Copia y rellena. Los comentarios `> Nota:` no se leen en voz: ahí va el mapa de cada beat (tipo, pregunta abierta, valor nuevo). Sin `> Nota:` útil en un beat, el beat no tiene mapa: vuelve al Paso 1 de la skill. Formato exacto del frontmatter: `reglas/GUIA_BORRADOR_GUION.md`.
+Copia y rellena. Los comentarios `> Nota:` no se leen en voz: ahí va el mapa de cada beat (tipo, pregunta abierta, valor nuevo) y `siente:`, lo que debe sentir el público en ese momento. De ahí sale la música: escribe una sensación («le da pena reírse»), no un tema («habla de dinero»). Sin `> Nota:` útil en un beat, el beat no tiene mapa: vuelve al Paso 1 de la skill. Formato exacto del frontmatter: `reglas/GUIA_BORRADOR_GUION.md`.
 
 ```markdown
 ---
 perfil: stupy_doo
 estilo: papel2d
 voz_perfil: reel_qwen3_natural
-voz_referencia: narrador_principal
-musica_pista: <salto_intriga: dinero y fraudes | salto_calida: familia e historia | salto_juguetona: curiosidades y recetas>
+voz_referencia: voz_propia
+musica_pista: misterio
 musica_volumen_db: -10
 ---
 
@@ -17,23 +17,23 @@ musica_volumen_db: -10
 <!-- Motivo de compartir: <persona concreta + razón> -->
 
 ## Beat 01 | <titular corto en pantalla>
-> Nota: gancho — escena: <quién hace qué> · error: <…> · consecuencia: <…> · pregunta abierta: <…>
+> Nota: gancho — escena: <quién hace qué> · error: <…> · consecuencia: <…> · pregunta abierta: <…> · siente: <…>
 <1.ª frase ≤16 palabras. Escena + error + consecuencia en 2.ª persona. Solo puntos.>
 
 ## Beat 02 | <titular>
-> Nota: mecanismo en palabras comunes — valor nuevo: <mecanismo explicado sin jerga>
-<Frases cortas ≤14 palabras. Cada idea con su punto.>
+> Nota: mecanismo en palabras comunes — valor nuevo: <mecanismo explicado sin jerga> · siente: <…>
+<Frases de 7 a 14 palabras. Cada idea con su punto.>
 
 ## Beat 03 | <titular>
-> Nota: primer micro-pago — prueba de 5 s / cifra-umbral: <…>
+> Nota: primer micro-pago — prueba de 5 s / cifra-umbral: <…> · siente: <…>
 <…>
 
 ## Beat NN | <…>
-> Nota: <tipo> — cierra: <mini-pregunta de este beat> · abre: <siguiente pregunta en 3–7 palabras> · valor nuevo: <hecho/mecanismo/acción/límite>
+> Nota: <tipo> — cierra: <mini-pregunta de este beat> · abre: <siguiente pregunta en 3–7 palabras> · valor nuevo: <hecho/mecanismo/acción/límite> · siente: <…>
 <…>
 
 ## Beat final | <titular>
-> Nota: pago de la pregunta grande + acción concreta + motivo de compartir (sin ritual ni disclaimer)
+> Nota: pago de la pregunta grande + acción concreta + motivo de compartir (sin ritual ni disclaimer) · siente: <…>
 <…>
 ```
 

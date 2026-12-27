@@ -59,7 +59,7 @@ Estado del reparto: `npm run reparto -- --proyecto=<id>`.
 | B. Dirección | **Opus / Pro** *(creativo)* | `vc-direccion` | `PIZARRON.md`, `guion.json`, `investigacion.md`, estilo elegido | `direccion.md`, `storyboard.md` | el dueño aprueba el storyboard |
 | C. Audio *(en paralelo a B0/B)* | **Sonnet / Flash** *(mecánico)* | `vc-audio` | `PIZARRON.md`, `guion.json` | `audio_tiempos.json`, `qa_guion_audio.json` | — |
 | D. Escenas y crítica *(tandas ≤ 4–5 beats)* | **Opus / Pro** *(visual)* | solo la del estilo elegido | `PIZARRON.md`, `FICHA_ESCENAS.md`, tramo de `storyboard.md` y `direccion.md`, último `ver_beats.png` | `escenas.json` o `beats/` de su tanda, `FICHA_ESCENAS.md`, `ver_beats.png` | el dueño aprueba styleframes |
-| D-sfx. Conexión de efectos | **Sonnet / Flash** *(mecánico)* | sección SFX de `vc-audio` | `PIZARRON.md`, `sonidos.json`, `guion.json` | `sonidos.json` + `sfx` en `guion.json` (`efectos:cubrir`) | — |
+| D-sfx. Diseño de sonido | **Opus / Pro** *(creativo)* | `vc-musica` y luego `vc-sonidos` | `PIZARRON.md`, `sonidos.json`, `guion.json`, notas de `borrador_guion.md` | `musica.json` primero; luego `sonidos.json` + `sfx` en `guion.json` (`efectos:cubrir`) | — |
 | — Cierre | **Coordinador** *(0 subagentes)* | ninguna | `PIZARRON.md` | `npm run cerrar` (render incremental en Colab) | en segundo plano |
 | E. Publicación | **Sonnet / Flash** *(mecánico)* | `distribucion-multired` + `ffmpeg-postrender` | `PIZARRON.md`, `guion.json`, `proyecto.json` | `publicacion.md` + `salida/<id>/exportes/` | — |
 

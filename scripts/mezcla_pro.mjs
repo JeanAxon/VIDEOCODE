@@ -17,6 +17,8 @@ import {
   usaMezclaAnterior, creditosDe, compararConFondo, gananciaNivelado, huellaEfectos, medirBandas, nombreInforme, resolverEfecto, reunirEfectos, variantesDe,
 } from './efectos_sonido.mjs';
 import { componerFirma, esFirma, musicaDelProyecto } from './firma_sonora.mjs';
+import { DUCKING_MISTERIO, PISTA_MISTERIO } from './musica_misterio.mjs';
+import { DUCKING_HISTORIA, PISTA_HISTORIA } from './musica_historia.mjs';
 import {
   verificarCompuertasPublicacion,
   sincronizarEstadoPlanSilencioso,
@@ -327,8 +329,9 @@ export async function mezclarPro({ proyecto, publicar = false, forzar = false, m
 
   // Precarga en paralelo (concurrencia 6) de música, ambientes y efectos SFX únicos (incluidas sus variantes).
   // La firma sonora se compone a la medida del guion; las demás pistas se repiten desde su archivo.
-  const firma = await musicaDelProyecto({ guion, tiempos, dirProyecto: rutas.carpetaProyecto, ...(musica ? { pista: musica } : {}) });
+  const firma = await musicaDelProyecto({ guion, tiempos, dirProyecto: rutas.carpetaProyecto, voz: busVozL, ...(musica ? { pista: musica } : {}) });
   const rutaMus = firma ? null : tiempos.musica?.archivo ? path.join(RAIZ_REPO, tiempos.musica.archivo) : null;
+  if (/stupy_doo/.test(rutaMus || '')) throw new Error('[mezcla_pro] Esa música es de otro canal y puede quitarte la monetización: pon "misterio" en musica.pista de guion.json.');
   const tieneMusica = Boolean(firma || (rutaMus && fs.existsSync(rutaMus)));
   const rutasSfxUnicas = new Set();
   const contPrevio = new Map();
@@ -357,7 +360,7 @@ export async function mezclarPro({ proyecto, publicar = false, forzar = false, m
   // Música con loop crossfade + ducking calculado
   if (tieneMusica) {
     // Un segundo de más evita que el bucle de abajo la vuelva a empezar al final.
-    const mus = firma ? componerFirma({ ...firma, muestras: totalMuestras + SR + 1 }) : audiosPrecargados.get(rutaMus) || leerAudioFloat32(rutaMus);
+    const mus = firma ? componerFirma({ ...firma, voz: busVozL, muestras: totalMuestras + SR + 1 }) : audiosPrecargados.get(rutaMus) || leerAudioFloat32(rutaMus);
     const volMusDb = Number.isFinite(Number(guion.musica?.volumenDb)) ? Number(guion.musica.volumenDb) : -8;
     const xfade = Math.min(Math.floor(mus.n * 0.2), SR), paso = Math.max(SR, mus.n - xfade), baseG = dbAGanancia(volMusDb);
     for (let pos = 0; pos < totalMuestras; pos += paso) {
@@ -368,12 +371,13 @@ export async function mezclarPro({ proyecto, publicar = false, forzar = false, m
         busMusL[pos + i] += mus.L[i] * g * baseG; busMusR[pos + i] += mus.R[i] * g * baseG;
       }
     }
-    const duckVozDb = Number.isFinite(Number(guion.musica?.duckingVozDb))
+    const duckVozDb = firma?.version === PISTA_HISTORIA ? DUCKING_HISTORIA.duckingVozDb : Number.isFinite(Number(guion.musica?.duckingVozDb))
       ? lim(Number(guion.musica.duckingVozDb), -14, -4)
-      : -8.5;
-    const duckPausaDb = Number.isFinite(Number(guion.musica?.duckingPausaDb))
+      : firma?.version === PISTA_MISTERIO ? DUCKING_MISTERIO.duckingVozDb : -8.5;
+    const duckPausaDb = firma?.version === PISTA_HISTORIA ? DUCKING_HISTORIA.duckingPausaDb : Number.isFinite(Number(guion.musica?.duckingPausaDb))
       ? lim(Number(guion.musica.duckingPausaDb), -2, 3)
-      : 1.5;
+      : firma?.version === PISTA_MISTERIO ? DUCKING_MISTERIO.duckingPausaDb : 1.5;
+    const suspensos = beats.flatMap((b) => (b.suspenso || []).map((x) => x.map((t) => t + b.inicioSeg)));
     const pasoEnv = Math.round(SR * 0.01), env = new Float32Array(Math.ceil(totalMuestras / pasoEnv));
     for (let b = 0; b < env.length; b += 1) {
       const t = (b * pasoEnv) / SR;
@@ -381,14 +385,34 @@ export async function mezclarPro({ proyecto, publicar = false, forzar = false, m
       let fade = 1;
       if (t < 0.4) fade = t / 0.4;
       if (t > durTotal - 1.2) fade = Math.max(0, (durTotal - t) / 1.2);
-      env[b] = dbAGanancia(enVoz ? duckVozDb : duckPausaDb) * fade;
+      const suspenso = suspensos.some(([a, z]) => t >= a - 0.05 && t <= z - 0.02); // la música también contiene el aliento
+      env[b] = dbAGanancia(suspenso ? -26 : enVoz ? duckVozDb : duckPausaDb) * fade;
     }
     let sm = env[0];
     for (let i = 0; i < totalMuestras; i += 1) {
       const tgt = env[Math.min(env.length - 1, Math.floor(i / pasoEnv))];
-      sm += (tgt - sm) * (tgt < sm ? 0.0006 : 0.00018);
+      sm += (tgt - sm) * (tgt < sm ? 0.0006 : sm < 0.12 ? 0.0012 : 0.00018);
       busMusL[i] *= sm; busMusR[i] *= sm;
     }
+  }
+
+  // Cuánto sobresale la voz sobre la música, medido en los buses reales y solo mientras alguien habla.
+  let vozMusicaDb = null, vozPalabrasDb = null;
+  if (firma) {
+    let ev = 0, em = 0, cv = 0, cm = 0; // c*: solo la zona donde se entienden las palabras (300-3400 Hz)
+    const a1 = 1 - Math.exp((-2 * Math.PI * 300) / SR), a2 = 1 - Math.exp((-2 * Math.PI * 3400) / SR), f = [0, 0, 0, 0];
+    for (let i = 0; i + 480 <= totalMuestras; i += 480) {
+      let v = 0, m = 0, w = 0, u = 0;
+      for (let j = i; j < i + 480; j += 1) {
+        const x = (busVozL[j] + busVozR[j]) / 2, y = (busMusL[j] + busMusR[j]) / 2;
+        f[0] += a2 * (x - f[0]); f[1] += a1 * (f[0] - f[1]); f[2] += a2 * (y - f[2]); f[3] += a1 * (f[2] - f[3]);
+        w += (f[0] - f[1]) ** 2; u += (f[2] - f[3]) ** 2; v += busVozL[j] ** 2 + busVozR[j] ** 2; m += busMusL[j] ** 2 + busMusR[j] ** 2;
+      }
+      if (10 * Math.log10(v / 960 + 1e-12) > -38) { ev += v; em += m; cv += w; cm += u; }
+    }
+    if (ev && em) vozMusicaDb = Number((10 * Math.log10(ev / em)).toFixed(1));
+    if (cv && cm) vozPalabrasDb = Number((10 * Math.log10(cv / cm)).toFixed(1));
+    for (const c of firma.choques || []) console.warn(`[mezcla_pro] Choque con la música: ${c}`);
   }
 
   // Ingeniería SFX: cada efecto se nivela, varía solo entre equivalentes y se ajusta a lo que suena a la vez.
@@ -555,7 +579,7 @@ export async function mezclarPro({ proyecto, publicar = false, forzar = false, m
     return { ...e, tAbs: Number(e.tAbs.toFixed(3)), duracionSeg: Number(e.duracionSeg.toFixed(3)), audible: Number(audible.toFixed(1)), exceso: Number(exceso.toFixed(1)) };
   });
   const rutaInforme = salida ? rutaPro.replace(/\.wav$/i, '') + '_efectos.json' : path.join(rutas.carpetaSalida, nombreInforme(aplicarReduccion));
-  fs.writeFileSync(rutaInforme, `${JSON.stringify({ version: 'efectos_mezcla/1', proyecto, mezclaSha256: sha256, huella: huellaEfectos(reunidos), ambientes: reunidos.ambientes.map((a) => a.nombre), ...(firma ? { musica: firma } : {}), efectos }, null, 2)}\n`);
+  fs.writeFileSync(rutaInforme, `${JSON.stringify({ version: 'efectos_mezcla/1', proyecto, mezclaSha256: sha256, huella: huellaEfectos(reunidos), ambientes: reunidos.ambientes.map((a) => a.nombre), ...(firma ? { musica: firma, vozMusicaDb, vozPalabrasDb } : {}), efectos }, null, 2)}\n`);
 
   if (!salida) {
     const creditos = creditosDe([...colocados.map((c) => c.usado), ...reunidos.ambientes.map((a) => a.nombre)]);

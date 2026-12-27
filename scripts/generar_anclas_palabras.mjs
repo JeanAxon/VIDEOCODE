@@ -10,6 +10,7 @@ import { resolverRutasProyecto, RAIZ_REPO } from './nucleo_proyectos.mjs';
 import { sincronizarEstadoPlanSilencioso } from './estado_plan.mjs';
 import { resolverPythonTts } from './util_python.mjs';
 import { enColab } from './equipo_local.mjs';
+import { aplicarPausas, quitarPausas } from './pausas_voz.mjs';
 
 const PYTHON = resolverPythonTts();
 const VERSION_CACHE_WHISPER = 'whisper_small/1';
@@ -299,6 +300,7 @@ export function generarAnclasPalabras({ proyecto }) {
   const rutas = resolverRutasProyecto(proyecto, RAIZ_REPO);
   const tiempos = JSON.parse(fs.readFileSync(path.join(rutas.carpetaSalida, 'audio_tiempos.json'), 'utf8').replace(/^\uFEFF/, ''));
   const guion = JSON.parse(fs.readFileSync(path.join(rutas.carpetaProyecto, 'guion.json'), 'utf8').replace(/^\uFEFF/, ''));
+  const habiaPausas = quitarPausas(tiempos);
   const mapaGuion = new Map((guion.beats || []).map((b) => [b.id, b]));
 
   const idiomaRaw = String(guion.voz?.idioma || guion.idioma || 'es').trim().toLowerCase();
@@ -502,6 +504,14 @@ print(json.dumps(salida, ensure_ascii=False))
     };
   }
 
+  // Las pausas que marcó el guion: silencio exacto en la voz y todos los tiempos rehechos.
+  const pausas = aplicarPausas({ guion, tiempos, anclas, raiz: RAIZ_REPO, habia: habiaPausas });
+  if (pausas.length || habiaPausas) {
+    fs.writeFileSync(path.join(rutas.carpetaSalida, 'audio_tiempos.json'), `${JSON.stringify(tiempos, null, 2)}\n`, 'utf8');
+    for (const p of pausas.filter((x) => x.deCorrido)) console.warn(`[pausas] ${p.id}, tras «${p.tras}»: la voz lo dijo de corrido y ahí no cabe una pausa sin partir la palabra. Cierra la frase con un punto o mueve la seña.`);
+    console.log(`[pausas] ${pausas.filter((x) => !x.deCorrido).length} puestas en la voz: ${pausas.filter((x) => !x.deCorrido).map((p) => `${p.id} «${p.tras}» ${p.seg.toFixed(2)} s`).join(' · ')}`);
+  }
+
   const beatsConCorte = diagnosticosBeats.filter((d) => d.fraseTruncada);
   const beatsConPausa = diagnosticosBeats.filter((d) => d.pausasAnomalas.length > 0);
   const beatsAfectados = [...new Set([...beatsConCorte.map((d) => d.id), ...beatsConPausa.map((d) => d.id)])];
@@ -556,4 +566,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToP
   await (await import('./en_colab.mjs')).pasarAColab(import.meta.url, { paquetes: ['faster-whisper==1.2.1', 'av==18.1.0', 'ctranslate2==4.8.5'] });
   const { proyecto } = parsearArgs(process.argv.slice(2));
   generarAnclasPalabras({ proyecto });
+  // Con pausas nuevas la mezcla provisional ya no cuadra: se rehace aquí mismo.
+  const { carpetaSalida } = resolverRutasProyecto(proyecto, RAIZ_REPO), tiempos = JSON.parse(fs.readFileSync(path.join(carpetaSalida, 'audio_tiempos.json'), 'utf8'));
+  if (tiempos.beats.some((b) => b.sinPausas)) {
+    const r = spawnSync(process.execPath, [path.join(RAIZ_REPO, 'scripts', 'mezcla_pro.mjs'), `--proyecto=${proyecto}`, `--salida=${path.join(carpetaSalida, 'mezcla.wav')}`], { cwd: RAIZ_REPO, stdio: 'inherit' });
+    if (r.status !== 0) process.exit(1);
+  }
 }

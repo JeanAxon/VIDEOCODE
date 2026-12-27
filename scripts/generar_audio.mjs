@@ -23,6 +23,7 @@ import { normalizarEfecto, resolverEfecto } from './efectos_sonido.mjs';
 import { cargarLimitesDuros } from './limites_duros.mjs';
 import { resolverMotorVoz } from './proveedores_voz/registro.mjs';
 import { exigirPermisoLocal } from './equipo_local.mjs';
+import { textoParaVoz } from './pausas_voz.mjs';
 import { esManual, esperaRevision, ordenRevisar } from './pasos.mjs';
 import {
   cargarActuaciones,
@@ -501,6 +502,86 @@ export function calcularHashBeat({ texto, configuracionVoz, segmentos, semillaBe
     ...(Array.isArray(segmentos) && segmentos.length > 0 ? { segmentos } : {}),
   });
   return crypto.createHash('sha256').update(contenido, 'utf8').digest('hex');
+}
+
+/**
+ * Describe la voz con la que se sintetiza un beat, para dejar constancia junto a su WAV en hashes_audio.json.
+ * La firma solo cubre lo que cambia el sonido: ni pausas, ni velocidad, ni notas del catálogo, ni el equipo
+ * donde se sintetiza (`motor` local o Colab con el mismo modelo).
+ */
+export function describirVozBeat(configuracionVoz, semillaBeat) {
+  const { modelo = '', idioma = '', referenciaWav = '', textoReferencia = '' } = configuracionVoz || {};
+  const contenido = serializarCanonico({
+    modelo,
+    idioma,
+    referenciaWav,
+    textoReferencia,
+    opcionales: extraerOpcionalesLoteVoz(configuracionVoz),
+    ...(semillaBeat !== undefined && semillaBeat !== null && semillaBeat !== '' ? { semillaBeat } : {}),
+  });
+  return {
+    modelo,
+    idioma,
+    referenciaWav,
+    firma: crypto.createHash('sha256').update(contenido, 'utf8').digest('hex'),
+  };
+}
+
+/**
+ * Voz que consta para el WAV de un beat ya generado, o `null` si no se sabe.
+ * Los manifiestos antiguos no la guardan por beat: vale la voz global con la que terminó aquella corrida.
+ */
+export function vozRegistradaBeat(manifiesto, id) {
+  const entrada = manifiesto?.beats?.[id];
+  if (!entrada) return null;
+  return entrada.voz || manifiesto.voz || null;
+}
+
+/** Solo es la misma voz si consta; ante un dato que falta, no lo es. */
+export function esMismaVoz(registrada, actual) {
+  if (!registrada || !actual) return false;
+  if (registrada.firma) return registrada.firma === actual.firma;
+  // Registro antiguo sin firma: basta con modelo, idioma y referencia. Sin referencia (Kokoro) no consta qué voz era.
+  return (
+    Boolean(registrada.referenciaWav) &&
+    registrada.referenciaWav === actual.referenciaWav &&
+    registrada.modelo === actual.modelo &&
+    registrada.idioma === actual.idioma
+  );
+}
+
+/** Copia las entradas previas anotando su voz, para que una corrida interrumpida no les atribuya la voz nueva. */
+export function heredarEntradasConVoz(manifiesto) {
+  return Object.fromEntries(
+    Object.entries(manifiesto?.beats || {}).map(([id, entrada]) => {
+      const voz = vozRegistradaBeat(manifiesto, id);
+      return [id, voz ? { ...entrada, voz } : entrada];
+    })
+  );
+}
+
+/**
+ * Busca un WAV ya sintetizado que siga sirviendo aunque el hash del beat haya cambiado por algo que no se oye.
+ * Exige el mismo texto y que conste la misma voz; si no, devuelve `null` y el beat se vuelve a sintetizar.
+ */
+export function buscarWavHeredado({ id, texto, vozActual, manifiestoPrevio, tiemposPrevios, rutaWav, carpetaSalida }) {
+  const beatPrevio = Array.isArray(tiemposPrevios?.beats) ? tiemposPrevios.beats.find((b) => b && b.id === id) : null;
+  if (!beatPrevio || typeof beatPrevio.texto !== 'string' || beatPrevio.texto.trim() !== texto) return null;
+  // El texto sale de audio_tiempos.json y la voz del manifiesto: deben hablar de la misma síntesis.
+  const hashPrevio = manifiestoPrevio?.beats?.[id]?.hash;
+  if (!hashPrevio || beatPrevio.hash !== hashPrevio) return null;
+  if (!esMismaVoz(vozRegistradaBeat(manifiestoPrevio, id), vozActual)) return null;
+
+  // Nunca heredar un derivado `atempo` (`<id>__v1.050.wav`) como voz base: se aceleraría dos veces.
+  // Primero la base limpia de cache_audio, luego la ruta heredada solo si no es un derivado.
+  const archivoPrevio = beatPrevio.archivoVoz ? rutaDesdeRaiz(beatPrevio.archivoVoz) : null;
+  const esDerivadoAtempo = (ruta) => /__v\d+(\.\d+)?\.wav$/i.test(String(ruta || ''));
+  const candidatos = [
+    rutaWav,
+    archivoPrevio && !esDerivadoAtempo(archivoPrevio) ? archivoPrevio : null,
+    path.join(carpetaSalida, 'audio', 'beats', `${id}.wav`),
+  ].filter(Boolean);
+  return candidatos.find((ruta) => fs.existsSync(ruta) && fs.statSync(ruta).isFile()) || null;
 }
 
 /**
@@ -1062,7 +1143,7 @@ export async function generarAudio(opciones = {}) {
     voz.modelo || (proveedorVoz.id === 'kokoro' ? 'kokoro-v1.0.onnx' : MODELO_DEFECTO);
   const idioma = traducirIdioma(voz.idioma || 'es');
   const rutaReferencia = proveedorVoz.requiereReferencia
-    ? rutaDesdeRaiz(voz.referenciaWav || 'libreria/audio/voces/narrador_principal.wav')
+    ? rutaDesdeRaiz(voz.referenciaWav || 'libreria/audio/voces/voz_propia.wav')
     : null;
   const textoReferencia = proveedorVoz.requiereReferencia ? resolverTextoReferencia(voz, salida) : '';
   const opcionalesLote = extraerOpcionalesLoteVoz(voz);
@@ -1123,6 +1204,7 @@ export async function generarAudio(opciones = {}) {
     const id = String(beat.id || '');
     if (!id) throw new Error('Hay un beat sin id en guion.json');
     const texto = typeof beat.texto === 'string' ? beat.texto.trim() : '';
+    const textoVoz = textoParaVoz({ texto, pausas: beat.pausas });
     const rutaWav = path.join(carpetaCache, `${id}.wav`);
     // Micro-segmentos opcionales: valida contra el catálogo cerrado y normaliza. `null` si no hay `segmentos`.
     const segmentosNorm = normalizarSegmentos(beat, actuacionesVocales);
@@ -1139,7 +1221,7 @@ export async function generarAudio(opciones = {}) {
         ? beat.semilla
         : undefined;
     const hash = calcularHashBeat({
-      texto,
+      texto: textoVoz,
       configuracionVoz: configVozEfectiva,
       ...(semillaBeatExplicita !== undefined ? { semillaBeat: semillaBeatExplicita } : {}),
       // SFX no entra en el hash: se remezcla sin re-sintetizar.
@@ -1177,6 +1259,7 @@ export async function generarAudio(opciones = {}) {
       esSegmentado: Boolean(segmentosNorm),
       segmentos: segmentosNorm,
       configVozEfectiva,
+      voz: describirVozBeat(configVozEfectiva, semillaBeatExplicita),
       referenciaWavBeat: refBeat.referenciaWav,
       textoReferenciaBeat: refBeat.textoReferencia,
     };
@@ -1196,31 +1279,23 @@ export async function generarAudio(opciones = {}) {
     let reusable = !forzadoBeat && hashAnterior === hash && fs.existsSync(rutaWav);
 
     // Migración automática de caché heredada solo si NO está activa la síntesis frase por frase
-    if (!reusable && !forzadoBeat && !sintetizarPorFrase && tiemposPrevios && Array.isArray(tiemposPrevios.beats)) {
-      const mismoModelo = !tiemposPrevios.modelo || tiemposPrevios.modelo === modelo;
-      const mismoIdioma = !tiemposPrevios.idioma || traducirIdioma(tiemposPrevios.idioma) === idioma;
-      const beatPrevio = tiemposPrevios.beats.find((b) => b && b.id === id);
-      const textoPrevio = typeof beatPrevio?.texto === 'string' ? beatPrevio.texto.trim() : '';
-      if (mismoModelo && mismoIdioma && beatPrevio && textoPrevio === texto) {
-        // Nunca heredar un derivado `atempo` (`<id>__v1.050.wav`) como voz base: se aceleraría dos veces.
-        // Primero la base limpia de cache_audio, luego la ruta heredada solo si no es un derivado.
-        const archivoPrevio = beatPrevio.archivoVoz ? rutaDesdeRaiz(beatPrevio.archivoVoz) : null;
-        const esDerivadoAtempo = (ruta) => /__v\d+(\.\d+)?\.wav$/i.test(String(ruta || ''));
-        const candidatosHeredados = [
-          rutaWav,
-          archivoPrevio && !esDerivadoAtempo(archivoPrevio) ? archivoPrevio : null,
-          path.join(carpetaSalida, 'audio', 'beats', `${id}.wav`),
-        ].filter(Boolean);
-        const wavHeredado = candidatosHeredados.find(
-          (ruta) => fs.existsSync(ruta) && fs.statSync(ruta).isFile()
-        );
-        if (wavHeredado) {
-          if (path.resolve(wavHeredado) !== path.resolve(rutaWav)) {
-            fs.copyFileSync(wavHeredado, rutaWav);
-          }
-          reusable = true;
-          salida.log(`[audio] Beat ${id} migrado desde caché previa (${rutaRelativa(wavHeredado)}).`);
+    // y consta que ese WAV se hizo con la misma voz.
+    if (!reusable && !forzadoBeat && !sintetizarPorFrase) {
+      const wavHeredado = buscarWavHeredado({
+        id,
+        texto: textoVoz,
+        vozActual: resultado.voz,
+        manifiestoPrevio: manifiestoHashesPrevio,
+        tiemposPrevios,
+        rutaWav,
+        carpetaSalida,
+      });
+      if (wavHeredado) {
+        if (path.resolve(wavHeredado) !== path.resolve(rutaWav)) {
+          fs.copyFileSync(wavHeredado, rutaWav);
         }
+        reusable = true;
+        salida.log(`[audio] Beat ${id} migrado desde caché previa (${rutaRelativa(wavHeredado)}).`);
       }
     }
 
@@ -1233,7 +1308,7 @@ export async function generarAudio(opciones = {}) {
     }
 
     resultado.archivoVoz = rutaWav;
-    const frases = sintetizarPorFrase ? dividirEnFrases(texto) : [texto];
+    const frases = sintetizarPorFrase ? dividirEnFrases(textoVoz) : [textoVoz];
     const extrasRefTarea =
       refBeat.referenciaWav
         ? { referenciaWav: refBeat.referenciaWav, textoReferencia: refBeat.textoReferencia || '' }
@@ -1274,7 +1349,7 @@ export async function generarAudio(opciones = {}) {
 
     tareasPendientes.push({
       id,
-      texto,
+      texto: textoVoz,
       hash,
       idioma,
       salidaWav: rutaWav,
@@ -1332,12 +1407,13 @@ export async function generarAudio(opciones = {}) {
         idioma: configuracionVoz.idioma,
         referenciaWav: configuracionVoz.referenciaWav,
       },
-      beats: { ...(manifiestoHashesPrevio?.beats || {}) },
+      beats: heredarEntradasConVoz(manifiestoHashesPrevio),
     };
     for (const beat of beatsPreparados) {
       if (beat.reutilizado && beat.archivoVoz) {
         hashesProgresivos.beats[beat.id] = {
           hash: beat.hash,
+          voz: beat.voz,
           archivo: rutaRelativa(beat.archivoVoz),
           sinTexto: false,
           actualizadoEn:
@@ -1368,6 +1444,7 @@ export async function generarAudio(opciones = {}) {
               hashesProgresivos.actualizadoEn = new Date().toISOString();
               hashesProgresivos.beats[id] = {
                 hash: tareaBeat.hash,
+                voz: beatsPreparados.find((b) => b.id === id)?.voz,
                 archivo: rutaRelativa(tareaBeat.salidaWav),
                 sinTexto: false,
                 actualizadoEn: hashesProgresivos.actualizadoEn,
@@ -1410,6 +1487,7 @@ export async function generarAudio(opciones = {}) {
       hashesEnsamblado.actualizadoEn = new Date().toISOString();
       hashesEnsamblado.beats[beat.id] = {
         hash: beat.hash,
+        voz: beat.voz,
         archivo: rutaRelativa(beat.archivoVoz),
         sinTexto: false,
         frases: beat.frasesBeat.length,
@@ -1577,6 +1655,7 @@ export async function generarAudio(opciones = {}) {
     const entradaPrevia = manifiestoHashesPrevio?.beats?.[beat.id];
     mapaHashesNuevo[beat.id] = {
       hash: beat.hash,
+      ...(archivoBase ? { voz: beat.voz } : {}),
       archivo: archivoBase ? rutaRelativa(archivoBase) : null,
       duracionVozSeg: Number(duracionVozSeg.toFixed(6)),
       sinTexto: !archivoBase,

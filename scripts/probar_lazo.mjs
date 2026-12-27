@@ -133,6 +133,13 @@ test('las capturas de otra publicación del mismo video no se mezclan', () => {
   assert.equal(calcularLazo(raiz).videos[0].ret20sPct, 12);
 });
 
+test('una captura del séptimo día de calendario cuenta como Día 7', () => {
+  const { raiz, poner } = repo(['a']);
+  const con = (fecha) => { poner('proyectos/a/rendimiento/datos.json', { publicado: '12/01/2026 17:00', lecturas: [{ fecha, vistas: 10, retencionPct: 20 }] }); return calcularLazo(raiz).videos[0].ventana; };
+  assert.equal(con('2026-12-08'), 'dia7');
+  assert.equal(con('2026-12-07'), 'dia2');
+});
+
 test('valida los datos leídos de la captura', () => {
   const base = { publicado: '2026-12-01', vistas: 10 };
   assert.deepEqual(validar(base), []);

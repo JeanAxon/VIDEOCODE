@@ -6,6 +6,7 @@
 - **Modo:** pesado
 - **Quién hace y quién revisa:** guion: lo hace un agente, lo revisa el dueño · imagenes: lo hace un agente, lo revisa el dueño
 - **Estado:** **EN CURSO · dueño (revisión)** · 16 beats · **Estilo:** Sin elegir · **Skill visual:** `vc-estilo`
+- **Gasto acumulado:** 2.2 M tokens (~2.3 USD API)
 
 ## Estaciones
 | Estación | Estado | Detalle |

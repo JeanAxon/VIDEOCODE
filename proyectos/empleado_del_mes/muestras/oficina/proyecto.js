@@ -4,7 +4,7 @@ import { crearHUD } from '@motor/hud.js';
 import { crearTimeline, sincronizarBeatsConProyecto } from '@motor/timeline.js';
 import { precargarFuentes } from '@libreria/laboratorio2d/index.js';
 import { construirBeatsPersonajes } from '@libreria/personajes2d/escenas.js';
-import { PLANOS } from './planos.js';
+import { PLANOS } from './utileria/planos.js';
 import manifiesto from './proyecto.json';
 import escenas from './escenas.json';
 import anclas from './anclas.json';

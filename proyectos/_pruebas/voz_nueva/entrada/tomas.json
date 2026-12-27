@@ -1,0 +1,22 @@
+{
+ "T1": {
+  "a": 0.6699999999999992,
+  "b": 13.83,
+  "texto": "¿Sabes qué es lo peor de tu almohada? Que no estás durmiendo solo, ahí adentro hay miles de bichos, y están cenando, y ¿sabes qué cenan? A ti, tu piel, todas las noches."
+ },
+ "T2": {
+  "a": 0,
+  "b": 12.77,
+  "texto": "¿Sabes qué es lo peor de tu almohada? Que no estás durmiendo solo, ahí adentro hay miles de bichos y están cenando. ¿Y qué cenan? A ti, tu piel, todas las noches."
+ },
+ "T3": {
+  "a": 0.9299999999999994,
+  "b": 14.85,
+  "texto": "¿Sabes qué es lo peor de tu almohada? Que no estás durmiendo solo. Ahí adentro hay miles de bichos y están cenando. ¿Y sabes qué cenan? A ti, tu piel, todas las noches."
+ },
+ "T4": {
+  "a": 2.0099999999999993,
+  "b": 16.23,
+  "texto": "¿Sabes qué es lo peor de tu almohada? Que no estás durmiendo solo. Allá adentro hay miles de bichos y están cenando. ¿Y sabes qué cena? A ti, tu piel, todas las noches."
+ }
+}

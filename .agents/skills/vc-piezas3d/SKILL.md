@@ -11,6 +11,7 @@ Tu código no dice si la pieza está bien. **La imagen sí.** Trabaja con razona
 1. **Antes de escribir**, di en una línea qué 3 rasgos hacen que la pieza se reconozca solo por su silueta. Empieza por esos.
 2. **Reutiliza código antes de modelar (cero visión en otros proyectos):** importa directo desde `@libreria/piezas3d/index.js` (lee solo `libreria/piezas3d/GUIA.md`: ya incluye `malla`, `mano`, `mano_fina`, `cabeza`, `ojo`, `oreja`, `agarres`, `zapato` y `espejo`). Si la pieza ya existe en otro video del canal, búscala en `npm run piezas:inventario -- --estilo=3d` y cópiala con `npm run piezas:reutilizar` en vez de pedir fotos del otro proyecto para rehacerla a ojo. No vuelvas a escribir `malla.js` ni piezas que ya existen.
 3. Sácala con `npm run fotos` (`--limpio`, y `--recorte=x,y,ancho,alto --escala=2` para un detalle; `--pagina=banco --fotos="v:<vista>"` si el proyecto tiene banco de piezas). Abre la captura a tamaño completo, nunca una hoja de miniaturas, y ponla junto a la referencia.
+   Pieza suelta de `utileria/`, sin escena todavía: `npm run directo -- --proyecto=<id> --paso=banco --esperar-cola` (cualquier modo) hace una hoja con vistas, fondos, tamaño y movimiento, y avisa de lo que flota, se hunde o no se ve.
 4. Escribe qué **ves**: qué parece, cada parte con «bien» o «mal» (también las que no has tocado), cuál es la falla mayor y qué forma cambias.
 5. Corrige solo esa falla. Primero la silueta, luego las uniones, luego el material y al final los detalles.
 
@@ -30,7 +31,7 @@ Mal: rayas paralelas y motas sobre un cilindro se leen como madera. Bien: piel l
 
 ### 4. Más detalle no arregla una forma mala
 Mal: muchos óvalos sueltos para hacer grasa se leyeron como semillas.
-**Regla:** si no se reconoce, borra detalles y cambia la forma grande. Una masa continua con relieve suave vale más que cien piezas sueltas.
+**Regla:** si no se reconoce, borra detalles y cambia la forma grande. Una masa continua con relieve suave vale más que cien piezas sueltas. Agua, sangre, espuma, vapor, humo, polvo o tela mojada ya existen: `npm run piezas:reutilizar -- --proyecto=<id> --pieza=piezas_directo/efectos.js`.
 
 ### 5. Lo que sobresale se mira primero → `lecciones/4_puntas.png`
 Mal: orejas hechas con un `tubo` aplastado, con el borde en tramos rectos y un botoncito en la punta; tres vueltas seguidas sin que nadie las nombrara. Bien: una hoja gruesa de borde curvo continuo, con la base hundida en la cabeza y un hueco suave al frente.
@@ -60,4 +61,4 @@ Mal: al hablar, el labio de arriba flota suelto; «preocupada» con el párpado 
 `npm run escuela -- --ejercicio=<id> --capturar` dibuja la pieza en grande y girada. Los ejercicios están en `proyectos/_pruebas/escuela_gemini/`.
 
 ## Quién escribe las lecciones
-Las añade quien dirige, con una imagen real de un ejercicio. Entra una lección cuando la falla se repite o el espectador la notaría en 2 segundos. Máximo 10: para agregar otra, une o quita una.
+Lo que corrige el dueño se anota al momento con `--paso=leccion` y se lee con `--paso=lecciones --sobre=<tema>` (`scripts/directo_lecciones.mjs`). Las de esta página las añade quien dirige, con una imagen real de un ejercicio. Entra una lección cuando la falla se repite o el espectador la notaría en 2 segundos. Máximo 10: para agregar otra, une o quita una.

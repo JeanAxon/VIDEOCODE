@@ -4,10 +4,11 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { licenciaLibre, pareceAjeno, esCreativeCommons, extraerAmbiente, extraerSucesos, puntuar } from './buscar_efectos.mjs';
+import { TIPOS, fabricar } from './fabricar_sonido.mjs';
+import { hay, licenciaLibre, pareceAjeno, esLibre, registrar, extraerAmbiente, extraerSucesos, puntuar } from './buscar_efectos.mjs';
 import {
   usaMezclaAnterior, compararConFondo, gananciaNivelado, huellaEfectos, medirBandas, nombreInforme, normalizarEfecto, resolverEfecto,
-  reunirEfectos, revisarEfectos, sha256Archivo, variantesDe,
+  reunirEfectos, revisarEfectos, sonidosQueFaltan, sha256Archivo, variantesDe,
 } from './efectos_sonido.mjs';
 
 const SR = 48000;
@@ -96,9 +97,10 @@ test('los videos anteriores conservan su mezcla; los nuevos exigen diseño de so
 });
 
 test('el buscador solo acepta licencias reutilizables y recorta el suceso, no el silencio', () => {
-  assert.equal(esCreativeCommons('Creative Commons Attribution license (reuse allowed)'), true);
-  assert.equal(esCreativeCommons(undefined), false);
-  assert.deepEqual(['CC0', 'Public domain', 'CC BY 4.0', 'CC BY-SA 4.0', 'CC BY-NC 3.0', 'GFDL', ''].map(licenciaLibre), ['CC0 1.0', 'Dominio público', 'CC BY', null, null, null, null]);
+  assert.deepEqual(['CC0 1.0', 'Dominio público', 'Propio', 'CC BY', 'CC BY (YouTube)', undefined].map(esLibre), [true, true, true, false, false, false]);
+  assert.throws(() => registrar([['banco_ampliado/no_existe_prueba', { archivo: 'banco_ampliado/no_existe_prueba.wav', licencia: 'CC BY' }]]), /pide créditos/);
+  for (const [k, v] of Object.entries(JSON.parse(fs.readFileSync('libreria/audio/sfx/catalogo_sfx.json', 'utf8')).sfx)) assert.ok(esLibre(v.licencia), k);
+  assert.deepEqual(['CC0', 'Public domain', 'CC BY 4.0', 'CC BY-SA 4.0', 'CC BY-NC 3.0', 'GFDL', ''].map(licenciaLibre), ['CC0 1.0', 'Dominio público', null, null, null, null, null]);
   assert.equal(licenciaLibre('http://creativecommons.org/publicdomain/zero/1.0/'), 'CC0 1.0');
   assert.equal(licenciaLibre('https://creativecommons.org/licenses/by-nc/4.0/'), null);
   assert.deepEqual([pareceAjeno('Samsung notification sound'), pareceAjeno('Coins drop on table')], [true, false]);
@@ -112,4 +114,27 @@ test('el buscador solo acepta licencias reutilizables y recorta el suceso, no el
   assert.throws(() => extraerSucesos({ L: new Float32Array(SR), R: new Float32Array(SR), n: SR }), /silencio/);
   const r = Float32Array.from({ length: SR * 16 }, (_, i) => Math.sin(i * 12.9898) * 0.1);
   assert.equal(extraerAmbiente({ L: r, R: r, n: r.length }).n, SR * 12);
+});
+
+test('avisa de lo que se nombra y no suena', () => {
+  const guion = { beats: [{ id: 'a', texto: 'Tu vecino te roba una gallina.' }, { id: 'b', texto: 'La piedra te cae en la cabeza.' }] };
+  assert.equal(sonidosQueFaltan({ guion, efectos: [] }).length, 2);
+  assert.deepEqual(sonidosQueFaltan({ guion, efectos: [{ nombre: 'banco_ampliado/gallina_cacareo_01' }, { nombre: 'banco_ampliado/quejido_gracioso_01' }] }), []);
+});
+
+test('fabrica todos los tipos: suenan, no saturan y salen siempre iguales', () => {
+  for (const tipo of TIPOS) for (const forma of ['sube', 'baja']) {
+    const s = fabricar({ nombre: 'p', tipo, forma, tono: 'agudo', seg: 0.6 });
+    let pico = 0, e = 0;
+    for (const x of s.L) { assert.ok(Number.isFinite(x), tipo); pico = Math.max(pico, Math.abs(x)); e += x * x; }
+    assert.ok(pico <= 0.81 && Math.sqrt(e / s.n) > 0.01, `${tipo} ${pico} ${Math.sqrt(e / s.n)}`);
+  }
+  assert.deepEqual(fabricar({ nombre: 'q', tipo: 'vidrio' }).L, fabricar({ nombre: 'q', tipo: 'vidrio' }).L);
+  assert.throws(() => fabricar({ nombre: 'grito', tipo: 'grito' }), /se buscan, no se fabrican/);
+});
+
+test('el banco contesta en pocas líneas', () => {
+  const l = hay(['gallinas', 'xyzxyz']);
+  assert.match(l[0], /gallina_cacareo_01 \(2 tomas\)/);
+  assert.equal(l[1], 'xyzxyz: nada');
 });

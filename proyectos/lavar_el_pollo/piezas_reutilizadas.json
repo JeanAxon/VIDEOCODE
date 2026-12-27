@@ -9,6 +9,8 @@
     "utileria/_reuso/estatura_hijos_pareja/utileria/agarres.js": "proyectos/estatura_hijos_pareja/utileria/agarres.js",
     "utileria/_reuso/pollo_naranja/utileria/cocina.js": "proyectos/pollo_naranja/utileria/cocina.js",
     "utileria/_reuso/pollo_naranja/utileria/estudio.js": "proyectos/pollo_naranja/utileria/estudio.js",
-    "utileria/_reuso/pollo_naranja/utileria/ruido3d.js": "proyectos/pollo_naranja/utileria/ruido3d.js"
+    "utileria/_reuso/pollo_naranja/utileria/ruido3d.js": "proyectos/pollo_naranja/utileria/ruido3d.js",
+    "utileria/_reuso/piezas_directo/utileria/efectos.js": "proyectos/piezas_directo/utileria/efectos.js",
+    "utileria/_reuso/piezas_directo/motor/web/formas.js": "proyectos/piezas_directo/motor/web/formas.js"
   }
 }

@@ -20,11 +20,13 @@
   "palabrasPorFrase": {
     "min": 10.7,
     "max": 15.9,
+    "minPorFrase": 7,
     "descripcion": "Promedio de palabras por frase de todo el guion (puerta QA palabras_por_frase cuando el perfil exige límites). En Fase A cada frase va con punto y ≤14 palabras (regla de prosodia), pero el promedio no debe bajar de min: frases de 6-8 palabras pasan Fase A y fallan la puerta por cortas. Objetivo práctico al redactar: promedio 11-14 palabras/frase."
   },
   "musica": {
-    "pistaRecomendada": "salto_intriga",
+    "pistaRecomendada": "misterio",
     "pistasPermitidas": [
+      "misterio",
       "salto_intriga",
       "salto_calida",
       "salto_juguetona",
@@ -36,11 +38,10 @@
       "fondo_ladrillo_v1",
       "fondo_tension_v1",
       "buffett_pulso_v2",
-      "fondo_sobre_v1",
-      "stupy_doo_audio_1_original",
-      "stupy_doo_audio_2_original"
+      "fondo_sobre_v1"
     ],
     "archivosPermitidos": [
+      "libreria/audio/musica/misterio.wav",
       "libreria/audio/musica/salto_intriga.wav",
       "libreria/audio/musica/salto_calida.wav",
       "libreria/audio/musica/salto_juguetona.wav",
@@ -52,9 +53,7 @@
       "libreria/audio/musica/fondo_ladrillo_v1.wav",
       "libreria/audio/musica/fondo_tension_v1.wav",
       "libreria/audio/musica/buffett_pulso_v2.wav",
-      "libreria/audio/musica/fondo_sobre_v1.wav",
-      "libreria/audio/musica/stupy_doo_audio_1_original.wav",
-      "libreria/audio/musica/stupy_doo_audio_2_original.wav"
+      "libreria/audio/musica/fondo_sobre_v1.wav"
     ],
     "scriptsGeneradoresProhibidosEnProyecto": [
       "generar_musica.py",

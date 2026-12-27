@@ -16,7 +16,7 @@ export const planos = [
   { t: T.que - 0.04, tipo: 'DETALLE_HEROE', de: [[X + 0.9, 4.1, 5.7], [X + 0.02, 1.10, 0.15]], a: [[X + 0.4, 3.5, 4.7], [X + 0.02, 1.05, 0.15]], fov: 40 },
 ];
 const SOPLA = { ...GESTOS.concentrado, boca: -0.1, abreBoca: 0.034, ancho: 0.044, ceja: 0.6, abre: 0.75, mira: [0, -0.26], pena: 0, enojo: 0.35, aprieta: 0.2 };
-const NT = [[-0.10, 1.66, 0.16, 0.10, 1.46, 0.35], [0.46, 1.27, 0.40, 0.05, -1.50, -0.30], [0.42, 1.25, -0.20, 0.05, -1.55, 0.15], [-0.48, 1.27, 0.24, 0.05, 1.52, 0.55]]; /* montón de tizas sobre el diente: sitio y giro (x, z, y) */
+const NT = [[-0.06, 1.52, 0.12, 0.06, 1.50, 0.75], [0.42, 1.20, 0.42, 0.05, -1.54, -0.75], [0.44, 1.18, -0.16, 0.05, -1.55, -0.40], [-0.46, 1.20, 0.20, 0.05, 1.54, 0.90]]; /* montón de tizas sobre el diente: sitio y giro (x, z, y) */
 let cuenco; let bote; let perlitas;
 export default { id: ID, duracion: FIN, perezoso: true, preparar() { const { a } = veinte(); fluor(); if (cuenco) return; cuenco = a.c.poner(crearCuenco()); cuenco.mezcla(0); bote = a.c.poner(crearBote()); perlitas = crearPerlitas(); cuenco.add(perlitas); }, actualizar(ctx, t) {
   let k = 0; while (k < 3 && t >= planos[k + 1].t) k += 1;
@@ -33,7 +33,7 @@ export default { id: ID, duracion: FIN, perezoso: true, preparar() { const { a }
   const F = fluor(); const { m, e } = F; const cam = m.base.camara; F.entrar(); m.camara(t, planos, FIN); F.mirar(cam);
   if (k === 0) {
     /* tres trozos caen y friegan de lado a lado; el sarro desaparece y detrás bajan las bolitas */
-    const baja = S(t, -0.25, T.tiza - 0.08); const w = (t - 0.15) * 8.6; const Z = [0.46, -0.16]; const GY = [-0.42, 0.34]; F.tizas.slice(0, 2).forEach((q, i) => { const x = 0.34 * Math.sin(w + i * 2.4) * baja + (i ? 0.16 : -0.10); const z = Z[i]; const y = F.sup(lim(x, -0.6, 0.6), z); q.visible = true; q.position.set(x, y + q.userData.r * 0.92 + 2.6 * (1 - baja), z); q.rotation.set(0.12 * Math.sin(w * 2 + i), GY[i], (i ? 1 : -1) * Math.PI / 2 + 0.06 * Math.cos(w + i)); });
+    const baja = S(t, -0.25, T.tiza - 0.08); const w = (t - 0.15) * 8.6; const Z = [0.46, -0.16]; const GY = [-0.92, 0.62]; F.tizas.slice(0, 2).forEach((q, i) => { const x = 0.34 * Math.sin(w + i * 2.4) * baja + (i ? 0.16 : -0.10); const z = Z[i]; const y = F.sup(lim(x, -0.6, 0.6), z); q.visible = true; q.position.set(x, y + q.userData.r * 0.92 + 2.6 * (1 - baja), z); q.rotation.set(0.12 * Math.sin(w * 2 + i), GY[i], (i ? 1 : -1) * Math.PI / 2 + 0.06 * Math.cos(w + i)); });
     F.placas.forEach((q, i) => { const s = 1 - S(t, 0.55 + i * 0.20, 0.80 + i * 0.20); q.visible = s > 0.02; q.children.forEach((o, n) => { const r0 = o.geometry.parameters.radius; o.scale.set(s, 0.16 * s, s); o.userData.r0 = r0 + n * 0; }); });
     F.polvo.poner(t, 0.12, (i, t0) => { const j = i % 2; const x = 0.34 * Math.sin((t0 - 0.15) * 8.6 + j * 2.4) + (j ? 0.16 : -0.10) + 0.9 * (azar(i * 13) - 0.5); return [x, F.sup(lim(x, -0.7, 0.7), Z[j]) + 0.03, Z[j] + 0.16]; });
     F.bolitas.slice(0, 9).forEach((b, i) => { const u = lim((t - T.talla + 0.10 - i * 0.045) / 1.0); b.visible = u > 0; b.position.set(-1.0 + 0.27 * i + 0.10 * Math.sin(t * 4 + i), mez(4.6, 1.85 + 0.45 * azar(i + 2), 1 - (1 - u) ** 2), 0.3 + 0.9 * azar(i * 3)); });

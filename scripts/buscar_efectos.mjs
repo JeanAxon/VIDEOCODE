@@ -1,20 +1,23 @@
 // Busca, descarga y prepara efectos de sonido con licencia reutilizable, y los añade al banco (0 tokens).
-//   npm run efectos:buscar -- --texto="cash register" [--fuente=todas|freesound|openverse|commons|youtube] [--max=8]
-//   npm run efectos:traer  -- --id=<ov:...|yt:...> --nombre=caja_registradora --categoria=metal --descripcion="..." [--desde=3 --hasta=5] [--ambiente]
+//   npm run efectos:hay -- caballo pasos agua                                       qué hay ya en el banco, en pocas líneas
+//   npm run efectos:fabricar -- --nombre=... --tipo=vapor [--tono=grave] [--forma=sube] [--seg=1]   lo crea sin descargar (fabricar_sonido.mjs)
+//   npm run efectos:buscar -- --texto="cash register" [--fuente=todas|freesound|openverse|commons] [--max=8]
+//   npm run efectos:traer  -- --id=<ov:...|wc:...> --nombre=caja_registradora --categoria=metal --descripcion="..." [--desde=3 --hasta=5] [--ambiente]
 //   npm run efectos:cubrir -- --proyecto=<id>   |   --archivo=<lista.json>     cubre lo que falte de una lista
 //   npm run efectos:escuchar                    página para oír todo lo descargado
 //   npm run efectos:quitar -- --nombre=<nombre> retira un sonido descargado
 //
 // Fuentes, en orden: Freesound (si hay FREESOUND_API_KEY en .env.local; clave gratuita y la mejor opción), Openverse
-// (sin clave, solo 10 búsquedas al día), Wikimedia Commons (sin clave) y YouTube, solo videos que su autor publicó con
-// licencia Creative Commons. Lo demás de YouTube se rechaza: puede traer reclamos de derechos al publicar.
+// (sin clave, solo 10 búsquedas al día) y Wikimedia Commons (sin clave). YouTube no se usa: lo libre allí pide créditos
+// y suele subirlo quien no es su dueño.
 // Lista (`proyectos/<id>/sonidos.json`): { "necesidades": [{ "nombre", "buscar" (en inglés), "categoria", "descripcion",
-//   "variantes"?, "maxSeg"?, "ambiente"?, "fuente"? }] }
+//   "variantes"?, "maxSeg"?, "ambiente"?, "fuente"?, "fabricar"? }] }. Con «fabricar» y «buscar», primero se busca. `cubrir` solo acepta lo que no pide créditos.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
+import { categoriaDe, fabricar } from './fabricar_sonido.mjs';
 import { cargarCatalogoSfx, normalizarNombreSfx } from './limites_duros.mjs';
 import { cargarEnvLocal } from './proveedores_voz/registro.mjs';
 import { RAIZ_REPO as RAIZ, leerJsonOpcional, resolverRutasProyecto } from './nucleo_proyectos.mjs';
@@ -27,7 +30,9 @@ const DIR_TRABAJO = path.join(RAIZ, 'salida', '_efectos');
 const SR = 48000;
 const MAX_BYTES = 40 * 1024 * 1024;
 const FUENTE_MAX_SEG = 600;
-const LICENCIAS_OV = { cc0: 'CC0 1.0', pdm: 'Dominio público', by: 'CC BY' };
+const LICENCIAS_OV = { cc0: 'CC0 1.0', pdm: 'Dominio público' };
+/** El canal cobra por sus videos: en el banco solo entra lo que nadie puede reclamar ni pide créditos. */
+export const esLibre = (licencia) => /^(CC0|Dominio público|Propio)/.test(licencia || '');
 
 const limpiar = (s, n = 160) => String(s ?? '').replace(/[\u0000-\u001f\u007f-\u009f|<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -45,11 +50,6 @@ function ejecutar(cmd, args, { ms = 90000, binario = false } = {}) {
     p.on('error', (e) => { clearTimeout(reloj); mal(e); });
     p.on('close', (c) => {
       clearTimeout(reloj);
-      if (cmd === 'yt-dlp' && c !== 0 && /not a bot|HTTP Error 429/i.test(error)) {
-        agotadas.add('youtube'); // no se esquiva la comprobación: se deja de pedir
-        mal(new Error('YouTube pide comprobar que no eres un bot; se deja de usar por ahora. Repite dentro de unas horas.'));
-        return;
-      }
       const b = Buffer.concat(partes);
       if (c === 0) ok(binario ? b : b.toString('utf8'));
       else mal(new Error(`${cmd} falló: ${limpiar(error, 400) || `código ${c}`}`));
@@ -80,28 +80,28 @@ function enTurno(tarea) {
 }
 const pedirOpenverse = (url) => pedirJson('openverse', url);
 
-const fichaOpenverse = (r) => ({
+export const fichaOpenverse = (r) => ({
   id: `ov:${r.id}`, fuente: 'openverse', titulo: limpiar(r.title), autor: limpiar(r.creator, 80), licencia: LICENCIAS_OV[r.license] || r.license,
   duracionSeg: r.duration ? r.duration / 1000 : null, pagina: r.foreign_landing_url, descarga: r.url, etiquetas: (r.tags || []).map((t) => limpiar(t.name, 40)),
 });
 
 async function buscarOpenverse(texto, max) {
-  const q = new URLSearchParams({ q: texto, license: 'cc0,pdm,by', page_size: String(Math.min(20, max)) });
+  const q = new URLSearchParams({ q: texto, license: 'cc0,pdm', page_size: String(Math.min(20, max)) });
   const d = await pedirOpenverse(`https://api.openverse.org/v1/audio/?${q}`);
   return (d.results || []).filter((r) => LICENCIAS_OV[r.license] && !r.mature).map(fichaOpenverse);
 }
 
-/** Solo CC0, dominio público y CC BY. «Compartir igual», «no comercial» y «sin derivadas» no sirven para publicar aquí. */
+/** Solo CC0 y dominio público. Lo que obliga a nombrar al autor (CC BY) o pone otras condiciones no sirve aquí. */
 export function licenciaLibre(texto) {
   const l = String(texto || '').toLowerCase().replace(/[-_/]/g, ' ');
   if (/\b(sa|nc|nd|sharealike|noncommercial|noderivs)\b/.test(l)) return null;
   if (/cc0|cc zero|creative commons 0|publicdomain zero/.test(l)) return 'CC0 1.0';
   if (/public domain|^pd\b/.test(l)) return 'Dominio público';
-  return /\bcc by\b|creative commons attribution|licenses by\b|^attribution/.test(l) ? 'CC BY' : null;
+  return null;
 }
 
 async function buscarFreesound(texto, max) {
-  const q = new URLSearchParams({ query: texto, page_size: String(max), fields: 'id,name,username,license,duration,previews,url,tags', filter: 'license:("Creative Commons 0" OR "Attribution")' });
+  const q = new URLSearchParams({ query: texto, page_size: String(max), fields: 'id,name,username,license,duration,previews,url,tags', filter: 'license:"Creative Commons 0"' });
   const d = await pedirJson('freesound', `https://freesound.org/apiv2/search/text/?${q}`, { Authorization: `Token ${process.env.FREESOUND_API_KEY}` });
   return (d.results || []).map((r) => ({
     id: `fs:${r.id}`, fuente: 'freesound', titulo: limpiar(r.name), autor: limpiar(r.username, 80), licencia: licenciaLibre(r.license), duracionSeg: r.duration,
@@ -109,7 +109,7 @@ async function buscarFreesound(texto, max) {
   })).filter((c) => c.licencia && c.descarga);
 }
 
-async function pedirCommons(extra) {
+export async function pedirCommons(extra) {
   const q = new URLSearchParams({ action: 'query', format: 'json', prop: 'imageinfo', iiprop: 'url|size|extmetadata', iiextmetadatafilter: 'LicenseShortName|Artist|ImageDescription', ...extra });
   let d;
   for (let i = 0; i < 3; i += 1) {
@@ -135,28 +135,6 @@ async function buscarCommons(texto, max) {
   return l.filter((c) => !ES_PRONUNCIACION.test(c.titulo));
 }
 
-export const esCreativeCommons = (licencia) => /creative commons/i.test(licencia || '');
-
-async function datosYoutube(id) {
-  if (!/^[\w-]{11}$/.test(id)) throw new Error(`Id de YouTube no válido: ${limpiar(id, 30)}`);
-  const v = JSON.parse(await ejecutar('yt-dlp', ['-J', '--no-playlist', '--no-warnings', `https://www.youtube.com/watch?v=${id}`]));
-  return {
-    id: `yt:${id}`, fuente: 'youtube', titulo: limpiar(v.title), autor: limpiar(v.channel || v.uploader, 80), duracionSeg: v.duration || null,
-    licencia: esCreativeCommons(v.license) ? 'CC BY (YouTube)' : 'Licencia estándar de YouTube', reutilizable: esCreativeCommons(v.license),
-    pagina: `https://www.youtube.com/watch?v=${id}`, etiquetas: (v.tags || []).map((t) => limpiar(t, 40)),
-  };
-}
-
-async function buscarYoutube(texto, max) {
-  // sp=EgIwAQ== es el filtro «Creative Commons» de YouTube; al descargar se vuelve a comprobar video por video.
-  const url = `https://www.youtube.com/results?${new URLSearchParams({ search_query: `${texto} sound effect`, sp: 'EgIwAQ==' })}`;
-  const d = JSON.parse(await ejecutar('yt-dlp', ['--flat-playlist', '-J', '--no-warnings', '--playlist-end', String(max), url]));
-  return (d.entries || []).filter((e) => /^[\w-]{11}$/.test(e?.id || '') && e.duration && e.duration <= FUENTE_MAX_SEG).map((e) => ({
-    id: `yt:${e.id}`, fuente: 'youtube', titulo: limpiar(e.title), autor: limpiar(e.channel || e.uploader, 80), licencia: 'CC BY (YouTube)',
-    duracionSeg: e.duration, pagina: `https://www.youtube.com/watch?v=${e.id}`, etiquetas: [],
-  }));
-}
-
 const raiz = (p) => p.toLowerCase().replace(/(ing|es|s)$/, '');
 /** Sonidos de marcas, series o memes: quien los sube como «libres» no suele ser su dueño. Se descartan siempre. */
 export const pareceAjeno = (titulo) => /\b(samsung|iphone|ios|apple|android|nokia|xiaomi|huawei|motorola|whatsapp|messenger|facebook|instagram|tiktok|telegram|discord|skype|windows|playstation|xbox|nintendo|mario|minecraft|roblox|fortnite|netflix|disney|marvel|star wars|lego|memes?|ringtones?|anime|movie|film)\b/i.test(titulo);
@@ -176,7 +154,7 @@ export function puntuar(c, texto, ambiente = false) {
   return p;
 }
 
-const FUENTES = { freesound: buscarFreesound, openverse: buscarOpenverse, commons: buscarCommons, youtube: buscarYoutube };
+const FUENTES = { freesound: buscarFreesound, openverse: buscarOpenverse, commons: buscarCommons };
 const fuentesActivas = () => Object.keys(FUENTES).filter((f) => (f !== 'freesound' || process.env.FREESOUND_API_KEY) && !agotadas.has(f));
 
 export async function buscar(texto, { fuente = 'todas', max = 8, ambiente = false } = {}) {
@@ -193,16 +171,6 @@ export async function buscar(texto, { fuente = 'todas', max = 8, ambiente = fals
 /* ------------------------------------------------------------------ descarga y preparación */
 
 async function descargar(ficha, dir) {
-  if (ficha.fuente === 'youtube') {
-    const real = await datosYoutube(ficha.id.slice(3));
-    if (pareceAjeno(real.titulo)) throw new Error('parece un sonido de marca, serie o meme: su licencia no es fiable');
-    if (!real.reutilizable) throw new Error('el video no tiene licencia Creative Commons');
-    if ((real.duracionSeg || 0) > FUENTE_MAX_SEG) throw new Error('el video es demasiado largo');
-    await ejecutar('yt-dlp', ['-f', 'bestaudio/best', '--no-playlist', '--no-warnings', '--max-filesize', '40M', '-o', path.join(dir, 'crudo.%(ext)s'), real.pagina], { ms: 120000 });
-    const f = fs.readdirSync(dir).find((x) => x.startsWith('crudo.'));
-    if (!f) throw new Error('YouTube no entregó el audio');
-    return { ruta: path.join(dir, f), ficha: real };
-  }
   if (!/^https:\/\//.test(ficha.descarga || '')) throw new Error('enlace de descarga no seguro');
   const r = await fetch(ficha.descarga, { headers: AGENTE, signal: AbortSignal.timeout(60000) });
   if (!r.ok) throw new Error(`descarga rechazada (${r.status})`);
@@ -305,7 +273,7 @@ function escribirWav(ruta, a, pico) {
 
 const leerCatalogo = () => JSON.parse(fs.readFileSync(RUTA_CATALOGO, 'utf8').replace(/^\uFEFF/, ''));
 
-function guardarCatalogo(c) {
+export function guardarCatalogo(c) {
   const { sfx, ...cabeza } = c;
   const lineas = Object.entries(sfx).map(([k, v]) => `    ${JSON.stringify(k)}: ${JSON.stringify(v, null, 1).replace(/\n\s*/g, ' ')}`);
   const texto = `${JSON.stringify(cabeza, null, 2).replace(/\n\}$/, '')},\n  "sfx": {\n${lineas.join(',\n')}\n  }\n}\n`;
@@ -316,9 +284,9 @@ function guardarCatalogo(c) {
 
 const descargados = (c) => Object.entries(c.sfx).filter(([k]) => k.startsWith(`${BANCO}/`));
 
-function escribirLicencias(c) {
+export function escribirLicencias(c) {
   const filas = descargados(c).map(([k, v]) => `| ${k.slice(BANCO.length + 1)}.wav | ${v.titulo} | ${v.autor} | ${v.licencia} | ${v.pagina} |`);
-  fs.writeFileSync(path.join(DIR_BANCO, 'LICENCIAS.md'), `# Banco ampliado de efectos\n\nGenerado por \`scripts/buscar_efectos.mjs\`. Los \`CC BY\` exigen nombrar al autor en la descripción del video (la mezcla deja la lista en \`salida/<id>/creditos_sonido.txt\`).\n\n| Archivo | Título original | Autor | Licencia | Fuente |\n|---|---|---|---|---|\n${filas.join('\n')}\n`);
+  fs.writeFileSync(path.join(DIR_BANCO, 'LICENCIAS.md'), `# Banco ampliado de efectos\n\nGenerado por \`scripts/buscar_efectos.mjs\`. Todo es de dominio público, CC0 o propio: no hay que dar créditos.\n\n| Archivo | Título original | Autor | Licencia | Fuente |\n|---|---|---|---|---|\n${filas.join('\n')}\n`);
 }
 
 function validarPedido(p, categorias) {
@@ -333,7 +301,7 @@ async function traer(ficha, pedido, nombres) {
   try {
     const d = await descargar(ficha, dir);
     const a = await decodificar(d.ruta, pedido.desde, pedido.hasta);
-    const sonidos = pedido.ambiente ? [extraerAmbiente(a)] : extraerSucesos(a, { maxSeg: pedido.maxSeg || 2.5, cuantos: nombres.length });
+    const sonidos = pedido.ambiente ? [extraerAmbiente(a)] : pedido.entero ? [recortar(a, 0, Math.min(a.n, Math.round((pedido.maxSeg || 4) * SR)), 5, 250)] : extraerSucesos(a, { maxSeg: pedido.maxSeg || 2.5, cuantos: nombres.length });
     const picos = sonidos.map(comprobarCalidad);
     const hechos = [];
     sonidos.forEach((s, i) => {
@@ -350,7 +318,8 @@ async function traer(ficha, pedido, nombres) {
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 }
 
-function registrar(hechos) { // síncrono: dos descargas a la vez no se pisan
+export function registrar(hechos) { // síncrono: dos descargas a la vez no se pisan
+  for (const [k, v] of hechos) if (!esLibre(v.licencia)) { fs.rmSync(path.join(DIR_SFX, v.archivo), { force: true }); throw new Error(`${k} pide créditos o condiciones (${v.licencia || 'sin licencia'}): no entra en el banco`); }
   const c = leerCatalogo();
   c.subcarpetas = [...new Set([...(c.subcarpetas || []), BANCO])];
   for (const [k, v] of hechos) c.sfx[k] = v;
@@ -358,11 +327,55 @@ function registrar(hechos) { // síncrono: dos descargas a la vez no se pisan
   escribirLicencias(c);
 }
 
+/** Añade fichas ya elegidas a mano: [{ ficha, nombre, categoria, descripcion, variantes?, maxSeg?, desde?, hasta?, entero?, ambiente? }]. Solo sin créditos obligatorios. */
+export async function traerFichas(lista, { hilos = 5, decir = console.log } = {}) {
+  const cola = [...lista], { archivosDisco, aliasDisco } = cargarCatalogoSfx({ recargar: true });
+  await Promise.all(Array.from({ length: hilos }, async () => {
+    for (let p = cola.shift(); p; p = cola.shift()) {
+      try {
+        validarPedido(p, leerCatalogo().categorias);
+        if (!/^(CC0|Dominio)/.test(p.ficha.licencia)) throw new Error(`licencia ${p.ficha.licencia}`);
+        const nombres = (p.nombres || nombresDe(p)).filter((n) => !archivosDisco.has(n) && !aliasDisco.has(n));
+        if (!nombres.length) { decir(`  = ${p.nombre} ya estaba`); continue; }
+        const hechos = await traer(p.ficha, p, nombres);
+        registrar(hechos);
+        decir(`  ✓ ${hechos.map(([, v]) => `${v.alias} ${v.duracionSeg}s`).join(' · ')}`);
+      } catch (e) { decir(`  ⚠ ${p.nombre}: ${e.message}`); }
+    }
+  }));
+  escribirPagina();
+}
+
 const nombresDe = (p) => (p.variantes > 1 ? Array.from({ length: Math.min(5, p.variantes) }, (_, i) => `${p.nombre}_${String(i + 1).padStart(2, '0')}`) : [p.nombre]);
+
+/** Crea el sonido con su receta y lo guarda en el banco como cualquier otro. */
+function fabricarYGuardar(p) {
+  const spec = { ...p.fabricar, nombre: p.nombre }, crudo = fabricar(spec), s = p.ambiente ? extraerAmbiente(crudo) : crudo;
+  const pedido = { ...p, categoria: p.categoria || categoriaDe(spec.tipo) };
+  validarPedido(pedido, leerCatalogo().categorias);
+  escribirWav(path.join(DIR_BANCO, `${p.nombre}.wav`), s, comprobarCalidad(s));
+  const clave = `${BANCO}/${p.nombre}`;
+  registrar([[clave, { archivo: `${clave}.wav`, alias: p.nombre, categoria: pedido.categoria, descripcion: limpiar(p.descripcion), ...(p.ambiente ? { ambiente: true } : {}), duracionSeg: Number((s.n / SR).toFixed(2)), licencia: 'Propio', autor: 'VIDEOCODE', titulo: `Fabricado: ${spec.tipo}`, pagina: 'scripts/fabricar_sonido.mjs' }]]);
+  return clave;
+}
+
+const llano = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+/** Qué hay en el banco para cada palabra: nombres sin número de toma y sin los que piden créditos, salvo que no haya otro. */
+export function hay(palabras) {
+  const todos = Object.values(leerCatalogo().sfx).filter((v) => v.alias);
+  return palabras.map((w) => {
+    const r = llano(w).replace(/(es|s)$/, ''), son = todos.filter((v) => llano(`${v.alias} ${v.descripcion}`).split(/[^a-z0-9]+/).some((x) => x.startsWith(r)));
+    const libres = son.filter((v) => !/BY/.test(v.licencia || '')), g = {};
+    for (const v of libres.length ? libres : son) { const b = v.alias.replace(/_\d\d$/, ''); (g[b] = g[b] || []).push(v); }
+    const enNombre = (l) => llano(l[0].alias).split('_').some((x) => x.startsWith(r)); // primero lo que se llama así
+    const lista = Object.values(g).sort((x, y) => enNombre(y) - enNombre(x)).slice(0, 12).map((l) => `${l[0].alias}${l.length > 1 ? ` (${l.length} tomas)` : ''} ${l[0].duracionSeg ?? '?'}s${l[0].ambiente ? ' ambiente' : ''}`);
+    return `${w}: ${lista.length ? `${lista.join(' · ')}${libres.length ? '' : ' [piden créditos]'}` : 'nada'}`;
+  });
+}
 
 export async function cubrir(necesidades, { hilos = 4, decir = console.log } = {}) {
   const c = leerCatalogo();
-  for (const p of necesidades) { validarPedido(p, c.categorias); if (!p.buscar) throw new Error(`${p.nombre}: falta «buscar» (en inglés).`); }
+  for (const p of necesidades) { if (p.fabricar) fabricar({ ...p.fabricar, nombre: p.nombre, seg: 0.1 }); validarPedido({ ...p, categoria: p.categoria || categoriaDe(p.fabricar?.tipo) }, c.categorias); if (!p.buscar && !p.fabricar) throw new Error(`${p.nombre}: falta «buscar» (en inglés) o «fabricar».`); }
   const { archivosDisco, aliasDisco } = cargarCatalogoSfx({ recargar: true });
   const existe = (n) => archivosDisco.has(n) || aliasDisco.has(n);
   const cola = [...necesidades], informe = { cubiertos: [], yaEstaban: [], sinCubrir: [] };
@@ -371,11 +384,11 @@ export async function cubrir(necesidades, { hilos = 4, decir = console.log } = {
     if (!faltan.length || (p.variantes > 1 && existe(p.nombre))) { informe.yaEstaban.push(p.nombre); return; }
     const motivos = [];
     const autores = new Set();
-    for (const fuente of p.fuente ? [p.fuente] : fuentesActivas()) {
+    for (const fuente of !p.buscar ? [] : p.fuente ? [p.fuente] : fuentesActivas()) {
       if (!faltan.length) break;
       const { lista, avisos } = await buscar(p.buscar, { fuente, max: 12, ambiente: p.ambiente });
       motivos.push(...avisos);
-      for (const ficha of lista.filter((x) => x.puntos > 1).slice(0, 6)) {
+      for (const ficha of lista.filter((x) => x.puntos > 1 && /^(CC0|Dominio)/.test(x.licencia)).slice(0, 6)) {
         if (!faltan.length) break;
         if (autores.has(ficha.pagina) || agotadas.has(ficha.fuente)) continue;
         try {
@@ -387,6 +400,7 @@ export async function cubrir(necesidades, { hilos = 4, decir = console.log } = {
         } catch (e) { motivos.push(`${ficha.titulo.slice(0, 40)}: ${e.message}`); }
       }
     }
+    if (faltan.length && p.fabricar) { for (const n of faltan) informe.cubiertos.push(fabricarYGuardar({ ...p, nombre: n })); faltan = []; }
     if (faltan.length) informe.sinCubrir.push({ nombres: faltan, motivos: motivos.slice(0, 5) });
     decir(`  ${faltan.length ? '⚠' : '✓'} ${p.nombre}${faltan.length ? ` · faltan ${faltan.join(', ')}` : ''}`);
   };
@@ -419,7 +433,13 @@ export function quitar(nombre) {
 async function principal([orden, ...resto]) {
   cargarEnvLocal();
   const o = Object.fromEntries(resto.filter((x) => x.startsWith('--')).map((x) => { const [k, ...v] = x.slice(2).split('='); return [k, v.length ? v.join('=') : true]; }));
-  if (orden === 'buscar' && o.texto) {
+  const palabras = resto.filter((x) => !x.startsWith('--'));
+  if (orden === 'hay' && palabras.length) console.log(hay(palabras).join('\n'));
+  else if (orden === 'fabricar' && o.nombre && o.tipo) {
+    if (cargarCatalogoSfx({ recargar: true }).aliasDisco.has(o.nombre)) throw new Error(`Ya existe «${o.nombre}»: usa otro nombre o retíralo antes.`);
+    console.log(`✓ ${fabricarYGuardar({ nombre: o.nombre, categoria: o.categoria, descripcion: o.descripcion, ambiente: Boolean(o.ambiente), fabricar: { tipo: o.tipo, tono: o.tono, forma: o.forma, seg: o.seg } })}`);
+    escribirPagina();
+  } else if (orden === 'buscar' && o.texto) {
     const { lista, avisos } = await buscar(o.texto, { fuente: o.fuente || 'todas', max: Number(o.max) || 8, ambiente: Boolean(o.ambiente) });
     for (const c of lista) console.log(`${c.id} · ${c.duracionSeg ? `${c.duracionSeg.toFixed(1)} s` : '?'} · ${c.licencia} · ${c.titulo} (${c.autor})`);
     for (const a of avisos) console.log(`⚠ ${a}`);
@@ -430,13 +450,12 @@ async function principal([orden, ...resto]) {
     const [origen, clave] = o.id.split(/:(.*)/);
     let ficha = null;
     if (origen === 'ov' && /^[\w-]+$/.test(clave)) ficha = fichaOpenverse(await pedirOpenverse(`https://api.openverse.org/v1/audio/${clave}/`));
-    else if (origen === 'yt') ficha = await datosYoutube(clave);
     else if (origen === 'wc' && /^\d+$/.test(clave)) [ficha] = await pedirCommons({ pageids: clave });
     else if (origen === 'fs' && /^\d+$/.test(clave)) {
       const r = await pedirJson('freesound', `https://freesound.org/apiv2/sounds/${clave}/`, { Authorization: `Token ${process.env.FREESOUND_API_KEY}` });
       ficha = { id: o.id, fuente: 'freesound', titulo: limpiar(r.name), autor: limpiar(r.username, 80), licencia: licenciaLibre(r.license), pagina: r.url, descarga: r.previews?.['preview-hq-mp3'] };
     }
-    if (!ficha?.licencia) throw new Error('No se encontró, o su licencia no permite reutilizarlo. El id (ov:, wc:, fs: o yt:) sale de efectos:buscar.');
+    if (!ficha?.licencia) throw new Error('No se encontró, o su licencia no permite reutilizarlo. El id (ov:, wc: o fs:) sale de efectos:buscar.');
     const hechos = await traer(ficha, p, [p.nombre]);
     registrar(hechos); escribirPagina();
     console.log(`✓ ${hechos[0][0]} · ${hechos[0][1].duracionSeg} s · ${ficha.licencia}`);
@@ -450,7 +469,7 @@ async function principal([orden, ...resto]) {
     if (r.sinCubrir.length) process.exitCode = 2;
   } else if (orden === 'escuchar') console.log(path.relative(RAIZ, escribirPagina()));
   else if (orden === 'quitar' && o.nombre) { quitar(o.nombre); console.log(`Retirado: ${o.nombre}`); }
-  else throw new Error('Órdenes: buscar --texto= · traer --id= --nombre= --categoria= --descripcion= · cubrir --proyecto=|--archivo= · escuchar · quitar --nombre=');
+  else throw new Error('Órdenes: hay <palabras> · fabricar --nombre= --tipo= --descripcion= · buscar --texto= · traer --id= --nombre= --categoria= --descripcion= · cubrir --proyecto=|--archivo= · escuchar · quitar --nombre=');
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {

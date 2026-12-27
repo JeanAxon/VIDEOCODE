@@ -5,7 +5,7 @@
 - **Título:** «No te cases con ese bajito»
 - **Quién hace y quién revisa:** publicacion: lo hace un agente, lo revisa el dueño
 - **Estado:** **TERMINADO** · 20 beats (155.7 s) · **Estilo:** La cena en 3D · **Skill visual:** `vc-estudio3d`
-- **Gasto acumulado:** 11.5 M tokens (~4.8 USD API)
+- **Gasto acumulado:** 20.8 M tokens (~11.1 USD API)
 
 ## Estaciones
 | Estación | Estado | Detalle |

@@ -124,6 +124,13 @@ test('los efectos existen, no piden créditos y cumplen los límites del canal',
   assert.deepEqual([a.inexistentes, a.repetidos, a.escalera.detectado], [[], [], false]);
 });
 
+test('un animal que se nombra se oye después de su palabra', () => {
+  const guion = hacerGuion(respuesta()), escenas = hacerEscenas(respuesta()), anclas = anclasEstimadas(guion), id = guion.beats[3].id;
+  const p = anclas[id].palabras.at(-1); p.txt = 'gallina.';
+  ponerEfectos(guion, escenas, anclas);
+  assert.ok(guion.beats[3].sfx.some((s) => s.nombre.endsWith('gallina_cacareo_01') && s.enSeg >= p.t0));
+});
+
 test('de la primera respuesta al proyecto listo, con una corrección en medio', async () => {
   const { raiz, enviar, en, leer } = taller();
   await assert.rejects(enviar(respuesta()), /no es un video de pocos mensajes/);
@@ -348,7 +355,7 @@ const escuchar = async (f) => { const d = console.log; const dicho = []; console
 test('automático: el agente escribe un archivo, corrige solo lo que falla y nadie tiene que aprobar', async () => {
   const { raiz, en, leer } = taller();
   const pruebas = { raiz, pedir: async () => ({ status: 200 }), qa: async () => [] };
-  const { videos, texto } = prepararAuto(['Qué hacer si el cajero no te da los billetes'], { raiz, proyecto: 'video' });
+  const { videos, texto } = await prepararAuto(['Qué hacer si el cajero no te da los billetes'], { raiz, proyecto: 'video' });
   assert.deepEqual(videos.map((v) => v.id), ['video']);
   assert.match(texto, /proyectos\/video\/chat\/respuesta\.json/);
   assert.match(texto, /npm run auto -- --proyecto=video$/);
@@ -377,12 +384,12 @@ test('automático: el agente escribe un archivo, corrige solo lo que falla y nad
   assert.deepEqual([agotado({ respuestas: 7 }), agotado({ respuestas: 8 }), agotado({ respuestas: 9, respuestasAlTerminar: 8 })], [false, true, false], 'un cambio al video terminado no cuenta como fallo');
 });
 
-test('automático: varios temas a la vez, sin pasar de los que se pueden medir', () => {
+test('automático: varios temas a la vez, sin pasar de los que se pueden medir', async () => {
   const { raiz } = taller();
-  const { videos, texto } = prepararAuto(['Herencia de la casa', 'Herencia de la casa', 'Cuenta en dólares'], { raiz });
+  const { videos, texto } = await prepararAuto(['Herencia de la casa', 'Herencia de la casa', 'Cuenta en dólares'], { raiz });
   assert.deepEqual(videos.map((v) => v.id), ['herencia_casa', 'herencia_casa_2', 'cuenta_dolares']);
   assert.equal(texto.match(/# 1\. El guion/g).length, 1, 'las reglas se pagan una sola vez');
-  assert.throws(() => prepararAuto(['un tema', 'otro tema'], { raiz, proyecto: 'x' }), /quita --proyecto/);
+  await assert.rejects(prepararAuto(['un tema', 'otro tema'], { raiz, proyecto: 'x' }), /quita --proyecto/);
 
   // La cuenta del cupo tiene que coincidir con lo que predecir() deja pasar de verdad.
   const { tamanoLote, lotesEnMedicion } = JSON.parse(fs.readFileSync(path.join(raiz, 'reglas/lazo.json'), 'utf8'));
@@ -396,5 +403,5 @@ test('automático: varios temas a la vez, sin pasar de los que se pueden medir',
     if (entro) hechos += 1;
   }
   assert.equal(hechos, tamanoLote * (lotesEnMedicion + 1));
-  assert.throws(() => prepararAuto(['Otro tema nuevo'], { raiz }), /Caben 0 video.*v0/);
+  await assert.rejects(prepararAuto(['Otro tema nuevo'], { raiz }), /Caben 0 video.*v0/);
 });

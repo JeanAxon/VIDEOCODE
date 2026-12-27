@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {v3,cl,lerp,ss,back,G,load,mat,vm,mesh,Char} from './core.js';
 import {cvt,glow,rr,lathe} from './formas.js';
+import {crearMedidor,raizDe,contarGestos,dosManosAbiertas} from './contacto.js';
 const W=1080,H=1920,O=document.getElementById('o'),X=O.getContext('2d');
 let R,S,C,VO,LI={},w,m,mz,men=[],P={},room,board,key,rimC,rimM,hemi,cand,shots=[];
 const lab={};

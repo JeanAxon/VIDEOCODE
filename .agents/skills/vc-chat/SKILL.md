@@ -13,7 +13,7 @@ El dueño hace el video; un agente solo le explica los pasos o arregla un progra
 npm run chat:preparar -- --proyecto=<id> --tema="qué hacer si el cajero no te da los billetes"
 ```
 
-Deja `proyectos/<id>/chat/1_pegar.txt`. Se pega entero en un chat nuevo de claude.ai, con la búsqueda web activada. Con datos ya comprobados, añade `--datos=<archivo>`.
+Deja `proyectos/<id>/chat/1_pegar.txt`. Se pega entero en un chat nuevo de claude.ai, con la búsqueda web activada. Con datos ya comprobados, añade `--datos=<archivo>`. Receta del gancho (`npm run receta`): `--receta=<la que quiera> --confirmado-en-chat`; sin ella se sortea en su terminal, y un agente usa `--encaja`.
 
 ```bash
 npm run chat:recibir -- --proyecto=<id>

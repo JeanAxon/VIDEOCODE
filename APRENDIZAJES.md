@@ -12,7 +12,8 @@
 - 3 proyecto(s) acumulan más de 2 rondas de corrección (el mayor: `trampa_cuenta_conjunta`, 9 rondas, 1,326,371 tokens). Define "hecho" y valida con QA antes de la primera ronda.
 - 100% del gasto registrado es estimado. Importa el uso real con `npm run tokens:runs` antes de optimizar.
 - QA: la regla `palabras_por_frase` (Palabras por frase) falla o alerta en 27 proyecto(s). Revisa `salida/<id>/qa_resultados.json` antes del render.
-- 8 proyecto(s) se rehicieron sin rondas de corrección (el mayor: `pollo_naranja`, 599,517 tokens). Usa `npm run contexto` + `npm run render:rapido` en lugar de reescribir.
+- 9 proyecto(s) se rehicieron sin rondas de corrección (el mayor: `pollo_naranja`, 599,517 tokens). Usa `npm run contexto` + `npm run render:rapido` en lugar de reescribir.
+- Dirección: `ritmo_sin_novedad` (más de lo permitido sin nada nuevo en pantalla) falló en 3 proyectos. Resolverlo en validador: la partitura debe rechazar el hueco antes del render. Luego `npm run aprender:direccion -- --promover=ritmo_sin_novedad`.
 
 ## Datos reales acumulados
 
@@ -22,8 +23,8 @@
 | Tokens de agente | 0 |
 | Tokens perdidos en fallos/timeouts | 0 (0%) |
 | Tokens leídos de caché (no sumados) | 0 |
-| Gasto por proyecto (24 con registro) | 10,669,949 |
-| Medición exacta vs estimada | 0 exactos · 10,669,949 estimados |
+| Gasto por proyecto (26 con registro) | 12,297,022 |
+| Medición exacta vs estimada | 0 exactos · 12,297,022 estimados |
 | Proyectos con informe QA | 27 |
 
 **Reglas QA que más fallan:**
@@ -49,6 +50,9 @@
 ## Bitácora automática (últimas sesiones)
 
 <!-- bitacora:inicio -->
+- 2026-12-27 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (27)<!-- firma:02c4c47564d4 -->
+- 2026-12-27 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (27)<!-- firma:29445e9cfcab -->
+- 2026-12-27 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (27)<!-- firma:a6c47a2e074f -->
 - 2026-12-27 · ⚠ FORZADO `render` en `historia_pasta_dientes` saltó 6 compuerta(s): Los beats cambiaron después de medir el ritmo. Ejecuta: npm run ritmo -- --proyecto=historia_pasta_dientes | Los beats o la librería cambiaron después de la auditoría visual. Ejecuta: npm run auditar:visual -- --proyecto=historia | «dientes» parece otra cosa: «Un poco a un modelo dental de plástico».
 - 2026-12-26 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (27)<!-- firma:6a8fd4133b01 -->
 - 2026-12-26 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (27)<!-- firma:5d3188a7cdb9 -->
@@ -66,10 +70,6 @@
 - 2026-12-25 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (24)<!-- firma:500ce43e76e3 -->
 - 2026-12-24 · ⚠ FORZADO `mezcla:pro --publicar` en `cajero_billete_falso` saltó 1 compuerta(s): Estética 24.6/100 por debajo del umbral 43.1 (calibrado con referencias buenas vs videos propios). Peores beats: beat_11
 - 2026-12-24 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (22)<!-- firma:aeb4a4b99840 -->
-- 2026-12-23 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (20)<!-- firma:404ab0ed9219 -->
-- 2026-12-23 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (18)<!-- firma:9675fb53a476 -->
-- 2026-12-21 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (17)<!-- firma:8c4d92f41b2c -->
-- 2026-12-21 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (16)<!-- firma:8aae8a73f890 -->
 <!-- bitacora:fin -->
 
 <!-- manual:inicio -->

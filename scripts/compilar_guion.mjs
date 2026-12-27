@@ -11,8 +11,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cargarLimitesDuros, normalizarNombrePerfil, resolverPerfilProyecto } from './limites_duros.mjs';
-import { elegirVersion } from './firma_sonora.mjs';
-import { leerJsonOpcional } from './nucleo_proyectos.mjs';
+import { DUCKING_MISTERIO, PISTA_MISTERIO } from './musica_misterio.mjs';
+import { avisosPausas, leerPausas } from './pausas_voz.mjs';
+import { leerJsonOpcional, vozDeProyecto } from './nucleo_proyectos.mjs';
 import { PERFILES_VOZ_RECOMENDADOS } from './proveedores_voz/registro.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -23,7 +24,6 @@ const WPM_ESTIMACION_REAL = 160; // objetivo del perfil estricto (150–180 WPM)
 const PAUSA_MAX_BEAT_SEG = 1.2; // pausa total máxima por beat en perfil estricto
 const MUSICA_VOLUMEN_DB_DEFECTO = -10;
 const VOZ_PERFIL_DEFECTO = 'reel_qwen3_natural';
-const VOZ_REFERENCIA_DEFECTO = 'narrador_principal';
 
 function esInvocacionDirecta() {
   return Boolean(process.argv[1]) && path.resolve(process.argv[1]) === __filename;
@@ -192,13 +192,14 @@ export function parsearBorradorMarkdown(contenido) {
       if (colapsado) lineasLimpias.push(colapsado);
     }
 
-    const textoHablado = lineasLimpias.join(' ').replace(/\s+/g, ' ').trim();
+    const { texto: textoHablado, pausas } = leerPausas(lineasLimpias.join(' '));
     beats.push({
       numero: beatActual.numero,
       id: `beat_${String(beatActual.numero).padStart(2, '0')}`,
       titularSugerido: beatActual.titular || null,
       emocion: beatActual.emocion || null,
       texto: textoHablado,
+      ...(pausas ? { pausas } : {}),
       sfxManuales,
       tieneMarcaDisparador,
     });
@@ -399,7 +400,7 @@ export function auditarNarrativaBorrador(borrador, limites = null) {
   const pistasPermitidas = new Set(lim?.musica?.pistasPermitidas || [pistaMusica]);
   if (!pistasPermitidas.has(pistaMusica)) {
     errores.push(
-      `musica_pista "${pistaMusica}" no está permitida en reglas/limites_duros.json. Usa "salto_intriga", "salto_calida" o "salto_juguetona".`
+      `musica_pista "${pistaMusica}" no está permitida en reglas/limites_duros.json. Los videos nuevos usan "misterio".`
     );
   }
 
@@ -639,6 +640,8 @@ export function auditarNarrativaBorrador(borrador, limites = null) {
     }
   }
 
+  avisosNarrativos.push(...avisosPausas(beats).map((mensaje) => ({ regla: 'pausas_con_intencion', mensaje })));
+
   // 2k) Puntuación hablada solo con puntos (regla editorial 2026-12-20): en el texto que se lee solo se permiten puntos.
   //     Además, como las comas están prohibidas, cada idea o explicación debe separarse en frases cortas con punto (<= 16 palabras).
   const signosProhibidos = /[,;:¿?¡!()[\]{}"'…—–\-]/g;
@@ -718,6 +721,20 @@ export function auditarNarrativaBorrador(borrador, limites = null) {
     });
   }
 
+  // 2n) Frases muy cortas: la voz clonada las dice planas, sin subir ni rematar (decisión del dueño, 2026-12-27).
+  const minPorFrase = Number(lim?.palabrasPorFrase?.minPorFrase) || 7;
+  for (const b of beats) {
+    for (const frase of extraerFrases(b.texto || '')) {
+      const n = contarPalabras(frase);
+      if (n > 0 && n < minPorFrase) {
+        avisosNarrativos.push({
+          regla: 'frase_corta_plana',
+          mensaje: `${b.id} tiene una frase de ${n} palabras («${frase.trim()}»). La voz las dice planas: complétala o únela a la de al lado (mínimo ${minPorFrase} palabras).`,
+        });
+      }
+    }
+  }
+
   // 2h) Lectura cómoda (beats > 40 palabras o frases > 26 palabras)
   for (const b of beats) {
     const palBeat = contarPalabras(b.texto);
@@ -755,10 +772,9 @@ export function auditarNarrativaBorrador(borrador, limites = null) {
   };
 }
 
-/** La que nombra el borrador o, si no nombra ninguna, la versión de la firma sonora que corresponde al tema. */
+/** La que nombra el borrador o, si no nombra ninguna, la música adaptable de los videos nuevos. */
 function pistaMusicaDe(borrador) {
-  const escrita = String(borrador?.meta?.musica_pista || '').trim();
-  return escrita || elegirVersion((borrador?.beats || []).map((b) => `${b.titularSugerido || ''} ${b.texto || ''}`).join(' '));
+  return String(borrador?.meta?.musica_pista || '').trim() || PISTA_MISTERIO;
 }
 
 function resolverArchivoMusicaOficial(pista, limites) {
@@ -781,7 +797,7 @@ export function compilarBorradorAGuion(borrador, limites = null) {
   const pausasLim = limitesEfectivos?.pausas || null;
   const vozPerfilClave = String(meta.voz_perfil || VOZ_PERFIL_DEFECTO).trim();
   const perfilVozBase = PERFILES_VOZ_RECOMENDADOS[vozPerfilClave] || PERFILES_VOZ_RECOMENDADOS[VOZ_PERFIL_DEFECTO];
-  const refVoz = String(meta.voz_referencia || VOZ_REFERENCIA_DEFECTO).trim();
+  const refVoz = String(meta.voz_referencia || vozDeProyecto()).trim();
 
   const refsEmocion =
     meta.referencias_emocion &&
@@ -814,7 +830,7 @@ export function compilarBorradorAGuion(borrador, limites = null) {
   const volRaw = Number(meta.musica_volumen_db);
   const volumenDb = Number.isFinite(volRaw)
     ? Math.max(volMin, Math.min(volMax, volRaw))
-    : Number(lim?.musica?.volumenDbObjetivo ?? MUSICA_VOLUMEN_DB_DEFECTO);
+    : pistaMusica === PISTA_MISTERIO ? MUSICA_VOLUMEN_DB_DEFECTO : Number(lim?.musica?.volumenDbObjetivo ?? MUSICA_VOLUMEN_DB_DEFECTO);
 
   const musica = {
     pista: pistaMusica,
@@ -829,6 +845,7 @@ export function compilarBorradorAGuion(borrador, limites = null) {
     },
     fadeInSeg: 0.25,
     fadeOutSeg: 0.45,
+    ...(pistaMusica === PISTA_MISTERIO ? DUCKING_MISTERIO : {}),
   };
 
   const beatsCompilados = beats.map((b, idx) => {
@@ -844,6 +861,7 @@ export function compilarBorradorAGuion(borrador, limites = null) {
       id: b.id,
       titularSugerido: b.titularSugerido || generarTitularSugerido(b.texto, idx),
       texto: b.texto,
+      ...(b.pausas ? { pausas: b.pausas } : {}),
       ...(b.emocion ? { emocion: b.emocion } : {}),
       pausaPreSeg,
       pausaPostSeg,
@@ -915,8 +933,10 @@ export function compilarGuionProyecto({
       );
     }
 
-    // Un video ya empezado conserva su música si el borrador no pide otra.
-    const pistaPrevia = fs.existsSync(rutaSalida) ? leerJsonOpcional(rutaSalida)?.musica?.pista : null;
+    // Un video ya empezado conserva su música y su voz si el borrador no pide otras.
+    const guionPrevio = fs.existsSync(rutaSalida) ? leerJsonOpcional(rutaSalida) : null;
+    const pistaPrevia = guionPrevio?.musica?.pista;
+    if (guionPrevio && !borrador.meta?.voz_referencia) borrador.meta = { ...borrador.meta, voz_referencia: vozDeProyecto(guionPrevio) };
     if (pistaPrevia && !borrador.meta?.musica_pista) borrador.meta = { ...borrador.meta, musica_pista: pistaPrevia };
     guion = compilarBorradorAGuion(borrador, limites);
     fs.mkdirSync(path.dirname(rutaSalida), { recursive: true });

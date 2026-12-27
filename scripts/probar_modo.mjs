@@ -67,6 +67,14 @@ test('en rápido un agente lleva la historia y las escenas; la voz es de otro y 
   assert.equal(escribir('publicacion.md', 'B'), null);
 });
 
+test('la biblioteca de piezas sale en el inventario aunque no sea un video', () => {
+  const { raiz, poner } = taller();
+  poner('proyectos/piezas_directo/utileria/efectos.js', "// Agua.\nimport * as T from 'three';\nexport const crearAgua = () => new T.Group();\n");
+  poner('proyectos/a_medias/utileria/cosa.js', "// Cosa.\nimport * as T from 'three';\nexport const crearCosa = () => new T.Group();\n");
+  const hay = inventario({ raiz }).map((p) => p.pieza);
+  assert.ok(hay.includes('piezas_directo/efectos.js')); assert.ok(!hay.includes('a_medias/cosa.js'));
+});
+
 test('reutilizar trae la pieza con lo que importa y usa los tiempos del video nuevo', async () => {
   const { raiz } = taller();
   assert.deepEqual(inventario({ raiz }).map((p) => [p.pieza, p.tipo, p.dimension]), [['origen/base/malla.js', 'objeto', '2d'], ['origen/persona.js', 'personaje', '3d']]);

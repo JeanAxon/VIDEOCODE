@@ -9,16 +9,16 @@
 | El tiempo medio de atención en vídeo corto cayó a **3.75 s** (2025, −20 % interanual); si no enganchas ahí, el espectador ya está en el siguiente. | Metricool, *State of Short Video 2025* (582k cuentas, 5.7M vídeos) | El Beat 01 debe entregar escena+error+consecuencia en la **primera frase ≤ 16 palabras**, no «presentar el tema». |
 | El 90 % de los vídeos flojos falla en los **primeros 3 s**; marco: s1 interruptor de patrón → s2 señal de valor → s3 bloqueo de curiosidad. | HookScores (5,247 vídeos TikTok/Reels/Shorts, 2025) | 3 trabajos en la primera frase: parar el pulgar (escena concreta), decir qué se va a aprender/perder, abrir la pregunta grande. |
 | Instagram mide desde ago-2025 el **skip rate en 3 s**; en logs públicos (2.2M plays KuaiRand) solo el 68 % de plays recomendados llegó a 3 s y el quartil que mejor sostuvo 3 s recibió **2.7× impresiones**. | ReelsBot (2026) sobre KuaiRand/VK; anuncio oficial de Instagram | La primera frase es la compuerta algorítmica; se puntúa y se elige entre variantes (rúbrica §3), no se improvisa. |
-| **Re-enganche ≠ corte decorativo:** cerrar una mini-pregunta y abrir la siguiente en la misma costura; cada respuesta sin nueva pregunta es una salida. En vídeos cortos: uno en cada costura, cada 5–8 s, nunca > ~10 s sin pregunta nueva; frase corta (3–7 palabras). | Análisis de rehooks (opus-pro/reel-runbook; Short-form playbook) | Cada beat de 4.5–7.5 s cierra con su mini-pago y abre el siguiente. Máx. ~2 beats seguidos sin re-enganche declarativo. |
+| **Re-enganche ≠ corte decorativo:** cerrar una mini-pregunta y abrir la siguiente en la misma costura; cada respuesta sin nueva pregunta es una salida. En vídeos cortos: uno en cada costura, cada 5–8 s, nunca > ~10 s sin pregunta nueva; frase breve (en este canal, 7–10 palabras: más corta, la voz la dice plana). | Análisis de rehooks (opus-pro/reel-runbook; Short-form playbook) | Cada beat de 4.5–7.5 s cierra con su mini-pago y abre el siguiente. Máx. ~2 beats seguidos sin re-enganche declarativo. |
 | **Micro-pagos:** entregar valor incremental cada 3–8 s; nunca señalar el final antes del pago («wrap-up language is an exit cue»). | Playbooks de retención 2025 | Prohibido «y para cerrar…» antes del último beat; el cierre llega cuando la pregunta grande se paga. |
 | **Contrato de promesa:** gancho que promete de más y paga de menos crea un acantilado de retención a mitad y castiga la distribución futura. | Short-form video skill (iart-ai); WATCH framework | La pregunta grande del Beat 01 se responde **entera** en el pago final. Si el pago real es menor que la promesa, se baja la promesa en el gancho, no se infla el pago. |
 | **Cierre-bucle:** frase final que empalma con la primera línea fabrica re-vistas (señal fuerte en Shorts/Reels). | WATCH «H»; shorts retention guides | Opcional en este canal: solo si empalma sin romper el motivo de compartir. El cierre compartible tiene prioridad sobre el bucle perfecto. |
-| TTS: el punto crea pausa de fin de frase; sin puntuación el ritmo es plano o atropellado; frases cortas y variadas suenan conversacionales. | Docs TTS (ElevenLabs, Inworld, Deepgram Aura) | Coherente con la regla «solo puntos»: cada idea su propia frase ≤ 14 palabras es la pausa natural de Qwen3-TTS. |
 
 ## 2. Lo que dice la evidencia del canal (manda sobre lo externo)
 
 - `cuenta_congelada` (97.6k vistas, 32.1 % retención, 354 compartidos, 702 guardados, 50 comentarios): gancho = hecho cotidiano con consecuencia el mismo día, sin jerga. Es el arquetipo a copiar en **estructura**, no en tema.
 - `pizza_18_vs_12` (40.8 % retención): contraste visual/geometría verificable en la primera frase.
+- **Qué pasa entre los segundos 4 y 10** (2026-12-27): algo le pasa a alguien en ese tramo → 29–38 % (`cajero_billete_falso`, `policoria_dos_pupilas`, `cajero_no_entrego_dinero_v2`); se discute o se explica → 15 % (`mujeres_al_volante`, `cuantas_veces_lavarse_dientes`, `tres_comidas_al_dia`). Son pocos casos. Las recetas que salen de aquí están en `reglas/recetas_gancho.json` (`npm run receta`).
 - Vídeos con buena retención pero 0 comentarios y < 1.2 compartidos/1k **mueren en el Día 2** (`cajero_familiar_fallecido`, `olla_express`). Retención filtra; compartidos+comentarios deciden.
 - Beats 1–3 con jerga jurídica fría o país excluyente → abandono temprano (`seguro_casa_infonavit` 7.9 %, `dinero_banco_quiebra_v2` 10.2 %).
 - Duración media publicada ≈ 151 s legado, pero el perfil vigente es 90–130 s: las guías externas que piden «más corto» **no** derogan la decisión editorial de 90 s mínimo; se cumple acortando beats muertos, no el total.
@@ -49,7 +49,7 @@
 | Tramo | Trabajo |
 |---|---|
 | Beat 01 | Escena + error + consecuencia; abrir la pregunta grande. |
-| Beats 02–03 | Bajada a tierra: mecanismo en palabras comunes, cero jerga fría. |
+| Beats 02–03 | Los de la receta elegida: algo pasa a la vista y luego el porqué, en palabras comunes. |
 | Primer tercio | Primer micro-pago (prueba de 5 s o cifra-umbral verificable). |
 | Tramo medio (25–88 %) | Disparador de comentarios integrado + re-enganche fuerte en la costura del 50 %: cerrar una mini-pregunta y abrir la mayor («eso era lo fácil; lo caro viene ahora» — siempre con contenido después). |
 | Último tercio | Escalar stakes → acción concreta del espectador (qué hacer, en qué orden) → pago de la pregunta grande. |
@@ -63,5 +63,4 @@
 - Hootsuite — *YouTube Shorts: everything you need to know in 2025*: retención/replays como señal.
 - reel-runbook (opus-pro) — `hooks-and-rehooks.md`: cerrar-y-abrir, tiempos por costura.
 - iart-ai/tiktok-video-skills — `short-form-video`: contrato de retención, una idea por vídeo, Hook→Setup→Body→Payoff.
-- Docs TTS: ElevenLabs best practices, Inworld TTS, Deepgram Aura formatting (puntuación = prosodia).
 - Evidencia interna: `APRENDIZAJES.md`, `reglas/limites_duros.json`, CSVs de `Reportes de rendimiento/` (36 vídeos, nov–dic 2026).

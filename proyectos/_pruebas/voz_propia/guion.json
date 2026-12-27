@@ -1,0 +1,44 @@
+{
+  "perfil": "stupy_doo",
+  "estilo": "laboratorio2d",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1.08,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/voz_propia.wav",
+    "referenciaJson": "libreria/audio/voces/voz_propia.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "voz_propia",
+    "nivelarRitmoPorBeat": false
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "Prueba",
+      "texto": "Tu refrigerador nunca se apaga del todo. Lleva años trabajando de noche, mientras tú duermes.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": []
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "Prueba",
+      "texto": "¿Y sabes quién paga ese turno? Tú. Cada mes, sin darte cuenta.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": []
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "Prueba",
+      "texto": "Pero hay un truco que tu abuela ya conocía. Una moneda, un vaso con agua y una noche de espera.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": []
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "perfil": "stupy_doo",
+  "estilo": "estudio3d",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_buzon_v1",
+    "archivo": "libreria/audio/musica/fondo_buzon_v1.wav",
+    "loop": true,
+    "volumenDb": -16,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "DORMIR BIEN",
+      "texto": "Este señor duerme mal, y su cuello lo sabe.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/golpe_seco_01",
+          "enSeg": 0.05,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "DORMIR BIEN",
+      "texto": "Postura uno: boca abajo. Para respirar gira la cabeza horas enteras, y sufren cuello y espalda baja. Reprobado.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.45,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/zoom_aire_01",
+          "enSeg": 0,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "DORMIR BIEN",
+      "texto": "Postura dos: boca arriba. La espalda descansa, sobre todo con una almohada bajo las rodillas.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.15,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/ropa_mover_01",
+          "enSeg": 0,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "DORMIR BIEN",
+      "texto": "Pero si roncas, cuidado: así los ronquidos y la apnea suelen empeorar.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/bocina_01",
+          "enSeg": 0.05,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "DORMIR BIEN",
+      "texto": "Postura tres: de lado. Suele ser la mejor para quien ronca.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/ropa_mover_02",
+          "enSeg": 0,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "DORMIR BIEN",
+      "texto": "Pero todo depende de la almohada.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.15,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/zoom_aire_02",
+          "enSeg": 0,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "DORMIR BIEN",
+      "texto": "Muy alta, el cuello se dobla hacia arriba. Muy baja, se cae.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.15,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/error_negado_01",
+          "enSeg": 0.3,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "DORMIR BIEN",
+      "texto": "La correcta llena el hueco entre la cabeza y el colchón. La columna queda derecha.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/aprobado_01",
+          "enSeg": 0.05,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "DORMIR BIEN",
+      "texto": "Y pon otra almohada delgada entre las rodillas.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/ropa_mover_03",
+          "enSeg": 0.3,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "DORMIR BIEN",
+      "texto": "¿Te sube el ácido de noche? En un estudio con cincuenta y siete pacientes, el lado izquierdo le ganó al derecho y a dormir boca arriba.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/trago_01",
+          "enSeg": 0.2,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "DORMIR BIEN",
+      "texto": "Y la postura no reemplaza las horas: un adulto necesita al menos siete.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/alarma_01",
+          "enSeg": 0,
+          "volumenDb": -18,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "DORMIR BIEN",
+      "texto": "Si hay dolor o ronquidos fuertes, ve al médico. Y tú, ¿cómo amaneces: de lado, boca arriba o boca abajo?",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.9,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/campana_mostrador_01",
+          "enSeg": 0.05,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    }
+  ]
+}

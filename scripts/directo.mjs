@@ -6,6 +6,8 @@
 //   npm run directo -- --proyecto=<id> --paso=piezas --buscar=cama,cocina   buscar algo suelto, 3D o 2D, con foto y medidas
 //   npm run directo -- --proyecto=<id> --paso=piezas --usar=<video>/<archivo>[,...]   las copia al video y da su import
 //                                                       (--familia=mesa: todas sus variantes · --todas: también las defectuosas)
+//   npm run directo -- --proyecto=<id> --paso=lecciones --sobre=tela    reglas cortas antes de dibujar algo nuevo (y --paso=leccion: directo_lecciones.mjs)
+//   npm run directo -- --proyecto=<id> --paso=banco [--pieza=<archivo.js>#<crearAlgo>,...]   hoja de prueba de las piezas nuevas de ese video, de cualquier modo
 //   npm run directo -- --proyecto=<id> --paso=guardar                  suma al catálogo las piezas nuevas o cambiadas de ese video (de cualquier modo)
 //   npm run directo -- --proyecto=<id> --paso=aprobar --confirmado-en-chat   el dueño aprobó el video: sus piezas pasan a recomendadas
 //   npm run directo -- --proyecto=<id> --paso=marcar --pieza=<video>/<archivo>#<nombre> [--motivo="..."]   defectuosa; sin motivo, se le quita
@@ -23,16 +25,22 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { avisosPausas, leerPausas } from './pausas_voz.mjs';
 import { RAIZ_REPO as RAIZ, leerJsonEstricto, leerJsonOpcional, vozDeProyecto } from './nucleo_proyectos.mjs';
 import { inventario, reutilizar } from './modo_rapido.mjs';
+import { musicaDirecto, sonidosDirecto } from './directo_musica.mjs';
+import { PISTA_MISTERIO } from './musica_misterio.mjs';
 import { CARPETA, aprobar, buscar, claveDe, deFamilia, escalas, escribirCatalogo, leerCatalogo, marcar, porGuardar, sinTildes, sumar, sumar2d } from './directo_catalogo.mjs';
+import { ARCHIVO, anotar, deLaSkill, elegir, escribir, leer, texto } from './directo_lecciones.mjs';
 import { corto, deLibreria, informe, ponerImport, proponer } from './directo_inventario.mjs';
 import { leerConsumo, costo } from './informe_gasto.mjs';
 import { enColab } from './equipo_local.mjs';
+import { decirAlDia } from './datos_al_dia.mjs';
+import { PEDIR_ENCAJE, decidirEncaje, decirReceta, elegirReceta, guiaEncaje, textoReceta } from './recetas_gancho.mjs';
 
 const op = Object.fromEntries(process.argv.slice(2).map((a) => { const [k, ...v] = a.replace(/^--/, '').split('='); return [k, v.join('=') || true]; }));
 const id = String(op.proyecto || '');
-if (!/^[\w-]+$/.test(id) || !op.paso) { console.error('Uso: npm run directo -- --proyecto=<id> --paso=nuevo|inventario|piezas|voz|revisar|fotos|video|guardar|aprobar|marcar|medir'); process.exit(1); }
+if (!/^[\w-]+$/.test(id) || !op.paso) { console.error('Uso: npm run directo -- --proyecto=<id> --paso=nuevo|inventario|piezas|lecciones|banco|leccion|voz|revisar|fotos|video|guardar|aprobar|marcar|medir'); process.exit(1); }
 const carpeta = path.join(RAIZ, 'proyectos', id);
 const salida = path.join(RAIZ, 'salida', id);
 const BASE = path.join(RAIZ, '.agents', 'skills', 'vc-directo', 'base');
@@ -57,8 +65,8 @@ const enLaPc = () => Boolean(op['en-pc']);
 function escribirGuion() {
   const d = leerJsonEstricto(path.join(carpeta, 'directo.json'), 'directo.json');
   if (!Array.isArray(d.partes) || !d.partes.length) throw new Error('directo.json necesita "partes": [{ "texto", "pausa", "sfx" }]');
+  d.partes = d.partes.map((p) => ({ ...p, ...leerPausas(p.texto) }));
   const previo = leerJsonOpcional(path.join(carpeta, 'guion.json'));
-  const pista = d.musica || 'fondo_casita_v1';
   const perfilVoz = d.voz || vozDeProyecto(previo);
   const voz = `libreria/audio/voces/${perfilVoz}`;
   const cortas = d.partes.flatMap((p, i) => String(p.texto).split(/[.!?…]+/).map((f) => f.trim()).filter((f) => f && f.split(/\s+/).length < 7).map((f) => `parte ${i + 1}: «${f}»`));
@@ -66,13 +74,16 @@ function escribirGuion() {
   const guion = {
     perfil: 'stupy_doo', estilo: 'estudio3d',
     voz: { motor: 'qwen3tts', sintetizarPorFrase: false, recortarSilencio: true, semilla: 'auto', velocidadVoz: 1, modelo: 'Qwen/Qwen3-TTS-12Hz-0.6B-Base', referenciaWav: `${voz}.wav`, referenciaJson: `${voz}.json`, textoReferencia: null, idioma: 'es', perfil: perfilVoz, nivelarRitmoPorBeat: false },
-    musica: { pista, archivo: `libreria/audio/musica/${pista}.wav`, loop: true, volumenDb: -16, ducking: { threshold: 0.035, ratio: 4.5, attack: 15, release: 220 }, fadeInSeg: 0.25, fadeOutSeg: 0.45 },
+    musica: musicaDirecto(d, previo),
     beats: d.partes.map((p, i) => ({
-      id: `beat_${String(i + 1).padStart(2, '0')}`, titularSugerido: d.titulo || id, texto: p.texto, pausaPreSeg: 0, pausaPostSeg: p.pausa ?? 0.15,
+      id: `beat_${String(i + 1).padStart(2, '0')}`, titularSugerido: d.titulo || id, texto: p.texto, ...(p.pausas ? { pausas: p.pausas } : {}), pausaPreSeg: 0, pausaPostSeg: p.pausa ?? 0.15,
       sfx: (p.sfx || []).map(([nombre, enSeg, volumenDb = -14]) => ({ nombre, enSeg, volumenDb, clase: 'ui', sinRotar: true })),
     })),
   };
+  for (const a of avisosPausas(guion.beats)) console.log(`Aviso · pausas: ${a}`);
   fs.writeFileSync(path.join(carpeta, 'guion.json'), `${JSON.stringify(guion, null, 2)}\n`);
+  const rutaSonidos = path.join(carpeta, 'sonidos.json');
+  fs.writeFileSync(rutaSonidos, `${JSON.stringify(sonidosDirecto(d, leerJsonOpcional(rutaSonidos)), null, 2)}\n`);
   return guion;
 }
 
@@ -137,7 +148,7 @@ function hojaInventario(lista, archivo) {
 const rutaInventario = path.join(carpeta, 'inventario.json');
 function hacerInventario() {
   const d = leerJsonEstricto(path.join(carpeta, 'directo.json'), 'directo.json');
-  const r = proponer({ texto: (d.partes || []).map((p) => p.texto).join(' \n '), necesita: d.necesita || [], catalogo: leerCatalogo() });
+  const r = proponer({ texto: (d.partes || []).map((p) => leerPausas(p.texto).texto).join(' \n '), necesita: d.necesita || [], catalogo: leerCatalogo() });
   const antes = fs.existsSync(rutaInventario) ? leerJsonEstricto(rutaInventario, 'inventario.json').elegidas : [];
   fs.writeFileSync(rutaInventario, `${JSON.stringify({ numeros: Object.fromEntries(r.lista.map((e) => [e.n, e.clave])), elegidas: antes }, null, 1)}\n`);
   fs.mkdirSync(salida, { recursive: true });
@@ -188,13 +199,8 @@ function usarPiezas(texto) {
   console.log('[piezas] Pega esas líneas arriba de escenas.js.');
 }
 
-/**
- * Suma al catálogo las piezas nuevas o cambiadas de un video (o vuelve a retratar las de todos). Se construyen en un proyecto
- * de paso, copiadas como las copiaría otro video: si ahí salen, son reutilizables. No quita ninguna entrada.
- */
-function guardarPiezas(video) {
-  const { piezas, omitidas, perdidas } = porGuardar({ video, catalogo: leerCatalogo(), todas: !video });
-  const banco = `directo_banco_${video || 'todos'}`;
+/** Copia esas piezas a un proyecto de paso, como las copiaría otro video, y las retrata en Colab con esa página. */
+function retratarPiezas(banco, piezas, pagina, solo = []) {
   const lugares = [path.join(RAIZ, 'proyectos', banco), path.join(RAIZ, 'salida', banco)];
   const limpiar = () => { for (const d of lugares) fs.rmSync(d, { recursive: true, force: true }); };
   limpiar(); process.on('exit', limpiar);
@@ -207,12 +213,61 @@ function guardarPiezas(video) {
   if (copiadas.length) {
     fs.writeFileSync(path.join(lugares[0], 'utileria', 'anclasPalabras.js'), "const nada = { duracion: 9, palabras: [{ txt: 'x', t0: 0, t1: 1 }] };\nexport const ANCLAS = new Proxy({}, { get: () => nada });\n");
     fs.writeFileSync(path.join(lugares[0], 'piezas_banco.json'), JSON.stringify(copiadas));
-    for (const f of ['pagina.js', 'generar.mjs']) fs.copyFileSync(path.join(CARPETA, f), path.join(web, f));
-    fs.writeFileSync(path.join(web, 'index.html'), '<!doctype html><meta charset="utf-8"><script type="module" src="./pagina.js"></script>');
+    for (const f of [pagina, 'generar.mjs']) fs.copyFileSync(path.join(CARPETA, f), path.join(web, f));
+    fs.writeFileSync(path.join(web, 'solo.js'), `export const SOLO = ${JSON.stringify(solo)};\n`);
+    fs.writeFileSync(path.join(web, 'index.html'), `<!doctype html><meta charset="utf-8"><script type="module" src="./${pagina}"></script>`);
     correr('en_colab.mjs', `--proyecto=${banco}`, ...cola, '--', 'node', `proyectos/${banco}/motor/catalogo/generar.mjs`, banco);
     nuevas = JSON.parse(fs.readFileSync(path.join(fotos, 'catalogo.json'), 'utf8'));
     fallos.push(...JSON.parse(fs.readFileSync(path.join(fotos, 'fallos.json'), 'utf8')));
   }
+  return { copiadas, nuevas, fallos, fotos };
+}
+
+/** Banco de prueba: una hoja por pieza nueva o cambiada (o la de --pieza), antes de usarla en el video. */
+function probarPiezas() {
+  const pedidas = typeof op.pieza === 'string' ? op.pieza.split(',').map((x) => x.trim().replace(`${id}/`, '').split('#')) : [];
+  const solo = pedidas.every((x) => x[1]) ? pedidas.map((x) => x[1]) : [];
+  const piezas = pedidas.length ? inventario({ estilo: '3d', todos: true }).filter((p) => pedidas.some(([a]) => p.pieza === `${id}/${a}`)) : porGuardar({ video: id, catalogo: leerCatalogo() }).piezas;
+  if (!piezas.length) throw new Error(pedidas.length ? `No existe en proyectos/${id}/utileria, o no es una pieza 3D: ${op.pieza}` : 'No hay piezas nuevas ni cambiadas. Una en concreto: --pieza=<archivo.js>#<crearAlgo>');
+  const { nuevas, fallos, fotos } = retratarPiezas(`directo_prueba_${id}`, piezas, 'banco.js', solo);
+  const destino = path.join(salida, 'banco'); fs.mkdirSync(destino, { recursive: true });
+  for (const e of nuevas) {
+    fs.copyFileSync(path.join(fotos, 'fotos', e.foto), path.join(destino, e.foto));
+    console.log(`${e.nombre} · ${e.mide.join(' × ')} m${e.mueve ? ' · se mueve' : ''} · salida/${id}/banco/${e.foto}`);
+    for (const a of e.avisos) console.log(`  ⚠ ${a}`);
+  }
+  for (const f of fallos) console.log(`  ✗ ${f.nombre || f.pieza}: ${f.motivo}`);
+  console.log('[banco] Abre cada hoja y di qué parece sin leer su nombre. Corrige la falla mayor y repite: tres vueltas como mucho.');
+}
+
+/** Imagen de una lección, reducida: de una foto o de un segundo de un video. */
+function fotoLeccion(origen, destino) {
+  const [, f, seg] = String(origen).match(/^(.*?)(?:@([\d.]+))?$/); const abs = path.resolve(RAIZ, f);
+  if (!fs.existsSync(abs)) throw new Error(`No existe ${f}`);
+  const r = spawnSync('ffmpeg', ['-v', 'error', '-y', ...(seg ? ['-ss', seg] : []), '-i', abs, '-frames:v', '1', '-vf', "scale='min(480,iw)':-2", '-update', '1', path.join(path.dirname(ARCHIVO), destino)], { stdio: 'inherit' });
+  if (r.status !== 0) throw new Error('No se pudo guardar la foto de la lección.');
+  return destino;
+}
+function guardarLeccion() {
+  let lista = leer(); const n = Number(op.numero), hay = lista.find((l) => l.numero === n);
+  if (op.numero && !hay) throw new Error(`No hay una lección ${op.numero}.`);
+  if (hay && op.quitar) { lista = lista.filter((l) => l !== hay); for (const f of [hay.mal, hay.bien]) if (f) fs.rmSync(path.join(path.dirname(ARCHIVO), f), { force: true }); escribir(lista); console.log(`[leccion] Quitada la ${n}. Quedan ${lista.length}.`); return; }
+  let l = hay;
+  if (!l) ({ lista, leccion: l } = anotar(lista, { dice: op.dice, regla: op.regla, temas: op.temas, video: id, fecha: new Date().toLocaleDateString('sv') }));
+  const con = { ...l };
+  if (typeof op.foto === 'string') con.mal = fotoLeccion(op.foto, `dueno_${l.numero}_mal.jpg`);
+  if (typeof op.bien === 'string') con.bien = fotoLeccion(op.bien, `dueno_${l.numero}_bien.jpg`);
+  escribir(lista.map((x) => (x === l ? con : x)));
+  console.log(`[leccion] ${con.numero}. ${con.regla}${con.veces > 1 ? ` (ya van ${con.veces} veces)` : ''}`);
+}
+
+/**
+ * Suma al catálogo las piezas nuevas o cambiadas de un video (o vuelve a retratar las de todos). Se construyen en un proyecto
+ * de paso, copiadas como las copiaría otro video: si ahí salen, son reutilizables. No quita ninguna entrada.
+ */
+function guardarPiezas(video) {
+  const { piezas, omitidas, perdidas } = porGuardar({ video, catalogo: leerCatalogo(), todas: !video });
+  const { copiadas, nuevas, fallos, fotos } = retratarPiezas(`directo_banco_${video || 'todos'}`, piezas, 'pagina.js');
   const hoy = new Date(); const fecha = [hoy.getFullYear(), hoy.getMonth() + 1, hoy.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
   // Se vuelve a leer: otro chat pudo sumar las suyas mientras Colab trabajaba.
   const r = sumar({ catalogo: leerCatalogo(), piezas: copiadas, nuevas, fallos, perdidas, fecha });
@@ -253,14 +308,23 @@ async function catalogo2d() {
 
 if (op.paso === 'nuevo') {
   if (fs.existsSync(path.join(carpeta, 'motor'))) throw new Error(`proyectos/${id}/motor ya existe: usa otro nombre`);
+  const pedida = typeof op.receta === 'string' ? op.receta : '';
+  if (!pedida && typeof op.encaja !== 'string') { console.error(`[receta] ${PEDIR_ENCAJE}\n${guiaEncaje()}`); process.exit(1); }
+  if (pedida && pedida !== 'azar' && !op['confirmado-en-chat']) throw new Error('Una receta concreta solo la elige el dueño: si la nombró él, añade --confirmado-en-chat. Si no, usa --encaja.');
+  const orden = decirAlDia();
+  const elegida = elegirReceta(id, pedida || await decidirEncaje(op.encaja));
   fs.cpSync(BASE, path.join(carpeta, 'motor'), { recursive: true });
   console.log(`[directo] Escribe proyectos/${id}/directo.json y reescribe proyectos/${id}/motor/escenas.js`);
+  console.log(`${decirReceta(id, elegida)}\nCada «beat» es aquí una parte.\n${textoReceta(elegida.receta)}${orden ? `\nLo que más necesita mejorar el canal ahora: ${orden}` : ''}`);
 } else if (op.paso === 'piezas') {
   if (typeof op.usar === 'string') usarPiezas(op.usar); else verPiezas();
 } else if (op.paso === 'inventario') {
   if (typeof op.usar === 'string') usarNumeros(op.usar); else hacerInventario();
 } else if (op.paso === 'catalogo') guardarPiezas('');
 else if (op.paso === 'catalogo2d') await catalogo2d();
+else if (op.paso === 'banco') probarPiezas();
+else if (op.paso === 'lecciones') console.log(texto(elegir(leer(), deLaSkill(), typeof op.sobre === 'string' ? op.sobre : '')));
+else if (op.paso === 'leccion') guardarLeccion();
 else if (op.paso === 'guardar') {
   if (!fs.existsSync(carpeta)) throw new Error(`No existe proyectos/${id}`);
   guardarPiezas(id);
@@ -278,6 +342,8 @@ else if (op.paso === 'guardar') {
   const p = `--proyecto=${id}`;
   correr('generar_audio.mjs', p, ...cola, ...(op.forzar ? ['--forzar'] : []));
   correr('generar_anclas_palabras.mjs', p, ...cola);
+  // «Misterio» necesita saber cuándo se dice cada palabra: se compone ahora y sustituye a la mezcla provisional.
+  if (guion.musica.pista === PISTA_MISTERIO && !guion.beats.some((b) => b.pausas)) correr('mezcla_pro.mjs', p, `--salida=salida/${id}/mezcla.wav`, ...cola);
 } else if (op.paso === 'fotos') {
   if (enLaPc() || enColab()) correr('../proyectos/' + id + '/motor/preparar.mjs'); else propio('preparar.mjs');
   const fotos = typeof op.fotos === 'string' ? op.fotos : (() => {

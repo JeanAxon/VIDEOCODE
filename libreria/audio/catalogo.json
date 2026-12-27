@@ -1,6 +1,7 @@
 {
   "version": "catalogo_audio/1",
-  "vozPorDefecto": "narrador_principal",
+  "vozPorDefecto": "voz_propia",
+  "vozVideosNuevos": "voz_propia",
   "musicaPorDefecto": "fondo_adictivo_v1",
   "voces": {
     "narrador_principal": {
@@ -26,6 +27,14 @@
       "referenciaWav": "libreria/audio/voces/lexluthor.wav",
       "referenciaJson": "libreria/audio/voces/lexluthor.json",
       "notas": "Extraída de referencias/lexluthor.mp4 con Demucs htdemucs_ft + denoise suave; similitud de hablante ECAPA 0.956 vs original, 24 kHz, -20 LUFS, 12 s."
+    },
+    "voz_propia": {
+      "nombre": "Voz propia (del dueño, español)",
+      "idioma": "es",
+      "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+      "referenciaWav": "libreria/audio/voces/voz_propia.wav",
+      "referenciaJson": "libreria/audio/voces/voz_propia.json",
+      "notas": "Voz del dueño, actuada (~130 Hz, ~10 st por frase), 24 kHz, -20 LUFS. Se usa con voz_referencia: voz_propia."
     }
   },
   "musica": {
@@ -115,6 +124,14 @@
       "loop": true,
       "volumenDb": -8,
       "notas": "Pista original en libreria/audio/musica/fondo_sobre_v1.wav."
+    },
+    "misterio": {
+      "nombre": "Misterio · música adaptable del canal",
+      "archivo": "libreria/audio/musica/misterio.wav",
+      "bpm": 120,
+      "loop": true,
+      "volumenDb": -10,
+      "notas": "Música de los videos nuevos: acordes menores que flotan y boom grande, sin melodía. Original del canal. El WAV es una muestra: mezcla:pro la compone a la medida del guion, con golpes en las palabras clave (scripts/musica_misterio.mjs)."
     },
     "salto_intriga": {
       "nombre": "Firma sonora · Intriga",

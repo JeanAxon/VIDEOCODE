@@ -10,8 +10,10 @@ import { TIPOS_FILA } from '../libreria/laboratorio2d/escena.js';
 import { auditarNarrativaBorrador, compilarBorradorAGuion, parsearBorradorMarkdown } from './compilar_guion.mjs';
 import { validarEscenasDirector } from './esquema_laboratorio.mjs';
 import { cifrasHabladas } from './juez_direccion.mjs';
+import { SE_OYE } from './efectos_sonido.mjs';
 import { cargarCatalogoSfx } from './limites_duros.mjs';
 import { CAUSAS } from './lazo.mjs';
+import { vozDeProyecto } from './nucleo_proyectos.mjs';
 import { estimarAnclas } from './muestras_estilo.mjs';
 
 export const ARQUETIPOS = ['emergencia_familiar', 'error_irreversible_24h', 'trampa_buena_fe', 'incentivos', 'cifra_oculta', 'error_comun', 'riesgo_evitable', 'documento', 'dos_personas', 'regla_pais'];
@@ -81,7 +83,7 @@ export const EJEMPLO = {
 const linea = (notas, nombres) => nombres.map((n) => (notas[n] ? `${n} (${notas[n]})` : n)).join(', ');
 
 /** El único texto que se pega para empezar el video. */
-export function textoInicial({ tema, orden = '', datos = '', reparto = '' }) {
+export function textoInicial({ tema, orden = '', datos = '', reparto = '', receta = '' }) {
   return `Eres guionista y director de un canal de videos verticales en español sobre dinero, trámites y familia. La mayoría del público tiene más de 55 años y vive en varios países. Haz el video completo sobre este tema:
 
 TEMA: ${tema}
@@ -90,17 +92,18 @@ Responde con UN SOLO bloque JSON, sin explicaciones antes ni después. Un progra
 
 # 1. El guion (campo "texto" de cada beat)
 
-- De 12 a 15 beats. Cada beat tiene 2 frases y de 14 a 24 palabras. Cada frase tiene 14 palabras o menos; el promedio, entre 11 y 13.
+- De 12 a 15 beats. Cada beat tiene 2 frases y de 14 a 24 palabras. Cada frase tiene de 7 a 14 palabras; el promedio, entre 11 y 13. Nada de frases de 1 a 6 palabras: la voz las dice planas.
 - En el texto hablado el ÚNICO signo permitido es el punto. Sin comas, dos puntos, guiones, comillas, interrogaciones ni exclamaciones. No juntes dos ideas para evitar la coma: sepáralas con un punto.
 - Los números se escriben con letras (quinientos). En la pantalla van con cifras (500).
 - Habla de tú, como quien le cuenta algo útil a un conocido. Nada de tono de manual.
 - Beat 1: una escena que le puede pasar a cualquiera, el error y lo que se pierde. Primera frase de 16 palabras o menos. La pérdida se entiende antes de 3 segundos.
-- Beats 2 y 3: llega algo nuevo (una consecuencia o un giro). Nada de palabras legales ni técnicas, y ningún país ni institución.
+${receta ? `- ${receta}\n` : ''}- En el beat 2 (segundos 4 a 10) pasa algo nuevo a la vista, en el mismo lugar que el beat 1; la historia y las cifras, después del 3. En los beats 2 y 3, nada de palabras legales ni técnicas, y ningún país ni institución.
 - No nombres países en la voz: las diferencias por país van en "descripcion".
 - Un giro cada 3 o 4 beats. Usa "pero" o "entonces" de 3 a 6 veces en todo el guion.
 - Entre los beats 5 y 11, uno que dé ganas de comentar y que diga literalmente alguna de estas expresiones: haz la prueba, hay dos tipos, en tu casa, tus padres, qué harías, te ha pasado, cambia por país. Nunca pidas comentarios.
 - El último beat da un motivo concreto para enviárselo a alguien y usa la palabra "mándaselo", "familia", "pareja" o "padres". Sin despedida, sin "felicidades", sin "ya puedes" y sin avisos legales.
 - "respiro" es el número del beat con la revelación más fuerte (ni el primero ni el último): después de él la voz hace una pausa.
+- Las pausas se escriben dentro del texto, justo después de una palabra, y no se leen: [pausa larga] antes de la sorpresa o después de la revelación (2 o 3 en todo el video, nunca en el beat 1), [pausa] para que se entienda un dato y [seguido] tras un punto, cuando hay prisa o discusión. Donde no marques nada, la voz respira normal.
 - Prohibido: "casi nadie", "lo que nadie te dice", "pero ojo", "en este video", "se recomienda" y repetir el mismo molde en todos los beats.
 ${orden ? `- Lo que más necesita mejorar el canal ahora mismo: ${orden}\n` : ''}
 # 2. Lo que se ve (campos "actores" y "acciones")
@@ -229,7 +232,7 @@ const enLinea = (t) => limpiarTexto(t).replace(/\|/g, '/');
 
 export function hacerBorrador(datos) {
   const beats = (datos.beats || []).map((b) => `## Beat ${String(b.n).padStart(2, '0')} | ${enLinea(b.titular).toUpperCase()}\n${limpiarTexto(b.texto)}\n`);
-  return `---\nperfil: stupy_doo\nestilo: laboratorio2d\nvoz_perfil: reel_qwen3_natural\nvoz_referencia: narrador_principal\nmusica_volumen_db: -10\n---\n\n${beats.join('\n')}`;
+  return `---\nperfil: stupy_doo\nestilo: laboratorio2d\nvoz_perfil: reel_qwen3_natural\nvoz_referencia: ${datos.voz || vozDeProyecto()}\nmusica_volumen_db: -10\n---\n\n${beats.join('\n')}`;
 }
 
 /** Compila el guion y deja respirar la revelación que marcó el chat: el control final exige al menos una pausa larga. */
@@ -238,7 +241,7 @@ export function hacerGuion(datos) {
   const n = guion.beats.length;
   const elegido = Number(datos.respiro) - 1;
   const largo = guion.beats[elegido > 0 && elegido < n - 1 ? elegido : Math.round((n - 1) * 0.7)];
-  if (n > 2) Object.assign(largo, { pausaPreSeg: 0.12, pausaPostSeg: 0.78 });
+  if (n > 2 && !guion.beats.some((b) => b.pausas?.some((p) => p.tipo === 'larga'))) Object.assign(largo, { pausaPreSeg: 0.12, pausaPostSeg: 0.78 });
   return guion;
 }
 
@@ -279,7 +282,7 @@ export function frasesConAcciones(beat, acciones, ancla) {
 
 const CAMPOS = ['titulo', 'descripcion', 'ideaCentral', 'lecturaEnFrio', 'disparadorComentarios', 'razonCompartir', 'promesa', 'avisoLegal', 'comentarioFijado'];
 // Avisos del compilador que aquí no gastan un mensaje: el control final no frena por ellos, o ya los mide con otra regla.
-const NO_FRENAN = new Set(['reenganches_arco', 'disparador_comentarios_medio', 'promedio_palabras_por_frase']);
+const NO_FRENAN = new Set(['reenganches_arco', 'disparador_comentarios_medio', 'promedio_palabras_por_frase', 'frase_corta_plana']);
 
 export function numerosEnPantalla(escenas) {
   const vistos = new Set();
@@ -316,6 +319,7 @@ export function revisar(datos, { anclas = null } = {}) {
   const auditoria = auditarNarrativaBorrador(parsearBorradorMarkdown(hacerBorrador(datos)));
   auditoria.errores.forEach((m) => falla(m));
   for (const a of auditoria.avisos_narrativos) {
+    if (a.regla === 'pausas_con_intencion') continue; // un consejo no vale otro mensaje; sin señas, "respiro" da la pausa larga
     if (NO_FRENAN.has(a.regla)) { avisos.push(a.mensaje); continue; }
     falla(a.mensaje.replace(/^beat_\d+\s+/, ''), /beat_\d+/.exec(a.mensaje)?.[0] || null);
   }
@@ -474,6 +478,11 @@ export function ponerEfectos(guion, escenas, anclas) {
   };
   // Primero lo que abre cada beat (o el cambio de escena, si solo se va algo); después, lo más importante de cada uno hasta llegar a la densidad del canal.
   for (const x of porBeat) { const c = x.candidatas.find((q) => q.t <= 0.25); poner(x, c?.t ?? 0.05, c ? sonidosDe(c.a) : ARRANQUE); x.candidatas = x.candidatas.filter((q) => q !== c).sort((p, q) => (PESO[q.a.hacer] || 1) - (PESO[p.a.hacer] || 1)); }
+  // Un animal o un chorro de vapor que se nombra se oye justo después de su palabra: nadie tiene que pedirlo.
+  for (const x of porBeat) {
+    const ancla = (anclas[x.b.id]?.palabras || []).map((p) => ({ p, suena: SE_OYE.find(([, dicho, , pone]) => pone && dicho.test(String(p.txt).toLowerCase()))?.[3] })).find((q) => q.suena && indiceCatalogo.has(`${A}${q.suena}`));
+    if (ancla) poner(x, ancla.p.t1 ?? ancla.p.t0 + 0.3, [`${A}${ancla.suena}`]);
+  }
   const segundos = guion.beats.reduce((s, b) => s + (Number(anclas[b.id]?.duracion) || 0), 0);
   const meta = Math.min(n * 3, Math.max(n, Math.round((segundos / 60) * POR_MINUTO)));
   let total = porBeat.reduce((s, x) => s + x.puestos.length, 0);

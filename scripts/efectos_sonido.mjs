@@ -29,6 +29,10 @@ function tomasDe(nombre) {
   const corto = nombre.replace(/^banco_ampliado\//, '');
   const base = corto.replace(/_\d\d$/, '');
   const tomas = [...cargarCatalogoSfx().aliasDisco].filter(([a, r]) => r === `banco_ampliado/${a}` && a.replace(/_\d\d$/, '') === base && a !== base).map(([a]) => a).sort();
+  // Quien pide un sonido libre no recibe por sorpresa una toma que obliga a dar créditos.
+  const { indiceCatalogo } = cargarCatalogoSfx(), pideCreditos = (t) => /BY/.test(indiceCatalogo.get(`banco_ampliado/${t}`)?.licencia || '');
+  const libres = tomas.filter((t) => !pideCreditos(t));
+  if (libres.length && !(tomas.includes(corto) && pideCreditos(corto))) tomas.splice(0, tomas.length, ...libres);
   const i = Math.max(0, tomas.indexOf(corto));
   return [...tomas.slice(i), ...tomas.slice(0, i)];
 }
@@ -109,8 +113,9 @@ export function reunirEfectos({ guion, tiempos, dirProyecto }) {
     for (const s of porId.get(t.id)?.sfx || []) anotar(s, t.id, t.inicioSeg, t.duracionSeg);
   }
   const amb = reunirAmbientes({ tiempos, dirProyecto });
+  const historia = ['misterio', 'historia'].includes(guion?.musica?.pista) && dirProyecto ? leerJsonOpcional(path.join(dirProyecto, 'musica.json')) : null;
   // Solo con la firma sonora: así las mezclas de los demás videos conservan su huella.
-  const musica = esFirma(guion?.musica?.pista) ? [guion.musica.pista, (dirProyecto && leerJsonOpcional(path.join(dirProyecto, 'sonidos.json'))?.musica) || null] : null;
+  const musica = esFirma(guion?.musica?.pista) ? [guion.musica.pista, (dirProyecto && leerJsonOpcional(path.join(dirProyecto, 'sonidos.json'))?.musica) || null, ...(historia ? [historia] : [])] : null;
   return { efectos, ambientes: amb.ambientes, musica, faltantes: [...faltantes, ...amb.faltantes] };
 }
 
@@ -193,6 +198,21 @@ export function gananciaNivelado(L, R, sr = 48000, objetivoDb = -14) {
 export const nombreInforme = (reducido = false) => `efectos_mezcla${reducido ? '_movimiento_reducido' : ''}.json`;
 export const sha256Archivo = (ruta) => crypto.createHash('sha256').update(fs.readFileSync(ruta)).digest('hex');
 
+export const SE_OYE = [ // lo que se nombra en la voz y el público espera oír: [qué es, palabras, efectos que lo cumplen, el que pone solo el programa]
+  ['un caballo', /\bcaballos?\b/, /caballo/, 'caballo_relincho_01'], ['un perro', /\bperr[oa]s?\b/, /perro/, 'perro_ladrido_01'], ['un gato', /\bgat[oa]s?\b(?! hidr)/, /gato/, 'gato_maullido_01'], ['una gallina o un gallo', /\bgall(inas?|os?)\b/, /gall/, 'gallina_cacareo_01'],
+  ['una vaca', /\bvacas?\b/, /vaca/, 'vaca_mugido_01'], ['una oveja', /\bovejas?\b/, /oveja/, 'oveja_balido_01'], ['un burro', /\bburros?\b/, /burro/, 'burro_rebuzno_01'], ['un pájaro', /\bp[áa]jaros?\b/, /pajaro|cuervo/, 'pajaro_trino_01'],
+  ['un golpe o una caída', /\b(te cae|se cae|te caes|tropiezas?|te golpeas?|se golpea|te pega|te lastimas)\b/, /quejido|grito|golpe|caida/], ['vapor', /\bvapor\b/, /vapor/, 'vapor_escape_01'],
+  ['agua', /\b(lluvia|r[íi]o|arroyo|salpica|chorro|hierve)\b/, /agua|lluvia|mar|arroyo|gota|burbuja/], ['pasos', /\b(caminas?|corres?|corre|pasos)\b/, /paso|correr/],
+];
+/** Lo que se dice y no suena en todo el video. Es un aviso: puede que no se vea en pantalla. */
+export function sonidosQueFaltan({ guion, efectos, ambientes = [] }) {
+  const suena = [...efectos, ...ambientes].map((e) => e.nombre).join(' ');
+  return SE_OYE.flatMap(([que, palabras, vale]) => {
+    const b = (guion?.beats || []).find((x) => palabras.test(String(x.texto || x.narracion || '').toLowerCase()));
+    return b && !vale.test(suena) ? [`${b.id} nombra ${que} y no se oye: si se ve, ponle su sonido.`] : [];
+  });
+}
+
 /** Juzga el informe que deja la mezcla. No confía en él si la mezcla o los efectos cambiaron después. */
 export function revisarEfectos({ proyecto = null, guion, tiempos, dirProyecto, dirSalida, limites = {}, reducido = false }) {
   if (proyecto && usaMezclaAnterior(proyecto)) {
@@ -205,9 +225,10 @@ export function revisarEfectos({ proyecto = null, guion, tiempos, dirProyecto, d
   const res = { total: reunidos.efectos.length + reunidos.faltantes.length, tapados: [], excesivos: [], avisos: [], errores: [] };
   if (reunidos.faltantes.length) res.errores.push(`${reunidos.faltantes.length} efecto(s) sin archivo: ${reunidos.faltantes.slice(0, 6).join(', ')}`);
   const sinTiempo = reunidos.efectos.filter((e) => e.sinTiempo);
+  res.avisos.push(...sonidosQueFaltan({ guion, ...reunidos }));
   if (sinTiempo.length) res.avisos.push(`${sinTiempo.length} efecto(s) sin momento indicado: suenan al inicio de su beat.`);
   if (proyecto && !proyecto.startsWith('_pruebas') && !leerJsonOpcional(path.join(dirProyecto, 'sonidos.json'))) {
-    res.errores.push('Falta sonidos.json: haz el diseño de sonido con la skill vc-audio y corre npm run efectos:cubrir');
+    res.errores.push('Falta sonidos.json: haz el diseño de sonido con la skill vc-sonidos y corre npm run efectos:cubrir');
     return { ...res, ok: false };
   }
   if (!res.total && !reunidos.ambientes.length) return { ...res, ok: true };
@@ -218,6 +239,8 @@ export function revisarEfectos({ proyecto = null, guion, tiempos, dirProyecto, d
     res.errores.push('La mezcla final falta o no corresponde a los efectos actuales. Ejecuta: npm run mezcla:pro');
     return { ...res, ok: false };
   }
+  if (informe.vozPalabrasDb < 15) res.avisos.push(`La música distrae de la voz: en la zona de las palabras solo sobresale ${informe.vozPalabrasDb} dB (mínimo 15). Quita cambios, instrumentos o fuerza en musica.json.`);
+  for (const c of informe.musica?.choques || []) res.avisos.push(`Choque con la música: ${c}`);
   if (!reducido) { // la variante accesible baja los efectos a propósito
     const decir = (e) => `${e.beatId} ${e.nombre} a los ${e.tAbs.toFixed(1)} s`;
     res.tapados = informe.efectos.filter((e) => e.audible < audibleMin).map(decir);

@@ -657,7 +657,7 @@ function revisarGuion(proyecto) {
       fallos.push({
         regla: 'guion_musica_no_permitida',
         archivo: relGuion,
-        error: `musica.pista="${musica.pista}" no está en la lista permitida de reglas/limites_duros.json (${[...pistasOk].join(', ')}). Usa "${limites?.musica?.pistaRecomendada || 'salto_intriga'}".`,
+        error: `musica.pista="${musica.pista}" no está en la lista permitida de reglas/limites_duros.json (${[...pistasOk].join(', ')}). Usa "${limites?.musica?.pistaRecomendada || 'misterio'}".`,
       });
     }
     if (musica.archivo && archivosOk.size > 0) {
@@ -666,7 +666,7 @@ function revisarGuion(proyecto) {
         fallos.push({
           regla: 'guion_musica_archivo_no_permitido',
           archivo: relGuion,
-          error: `musica.archivo="${musica.archivo}" no está autorizado en reglas/limites_duros.json. Usa una pista oficial en libreria/audio/musica/ (p. ej. salto_intriga.wav).`,
+          error: `musica.archivo="${musica.archivo}" no está autorizado en reglas/limites_duros.json. Usa una pista oficial en libreria/audio/musica/ (p. ej. misterio.wav).`,
         });
       }
     }

@@ -233,7 +233,7 @@ export function construirPizarron(id, { raiz = RAIZ } = {}) {
       estacion: 'guion',
       modelo: 'Opus / Pro (creativo)',
       skill: tieneInv ? 'vc-guion (+ voz-canal)' : 'vc-investigar → vc-guion (+ voz-canal)',
-      accion: motivoPrediccion(r.id, raiz) ? 'Leer `RENDIMIENTO.md` y registrar la predicción con `npm run lazo -- --predecir …`; después, investigar y escribir el guion' : tieneInv ? 'Redactar y compilar `guion.json` con `pre:vuelo` en verde' : 'Investigar fuentes verificadas (`investigacion.md`) y compilar `guion.json`',
+      accion: motivoPrediccion(r.id, raiz) ? 'Leer `RENDIMIENTO.md` y fijar la receta del gancho (`npm run receta`), registrar la predicción con `npm run lazo -- --predecir …`; después, investigar y escribir el guion' : tieneInv ? 'Redactar y compilar `guion.json` con `pre:vuelo` en verde' : 'Investigar fuentes verificadas (`investigacion.md`) y compilar `guion.json`',
       leer: [pizarronRel, 'RENDIMIENTO.md', 'APRENDIZAJES.md', ...(tieneInv ? [`proyectos/${r.id}/investigacion.md`] : []), ...(existe(path.join(pDir, 'borrador_guion.md')) ? [`proyectos/${r.id}/borrador_guion.md`] : [])],
     };
   } else if (!okEstilo) {
@@ -284,7 +284,7 @@ export function construirPizarron(id, { raiz = RAIZ } = {}) {
     paso = {
       estacion: 'escenas',
       modelo: 'Sonnet / Flash (mecánico)',
-      skill: 'vc-audio',
+      skill: 'vc-sonidos',
       accion: 'Conectar efectos de `sonidos.json` en `guion.json` (`efectos:cubrir`) y verificar mezcla',
       leer: [pizarronRel, `proyectos/${r.id}/sonidos.json`, `proyectos/${r.id}/guion.json`],
     };

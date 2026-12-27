@@ -18,7 +18,7 @@ export const planos = [
 ];
 const ASCO = { ...GESTOS.dolor, boca: -0.8, abreBoca: 0.055, ladeo: 0.3, ancho: 0.125, abre: 1.0, abreI: 0.85, abreD: 1.10, ceja: 0.55, enojo: 0.25, pena: 0.9, mira: [0.50, -0.24] };
 let fras; let suyo; let mio; let baba; let gotas; let pegado;
-export default { id: ID, duracion: FIN, perezoso: true, preparar() { const a = aseo(); a.e.lugar('dentro', crearFrascoPorDentro); const { c } = a; if (fras) return; fras = c.poner(crearFrasco()); suyo = c.poner(crearCepillo(SUEGRA, '#f6ecd0', 0.8)); mio = c.poner(crearCepillo()); baba = c.poner(crearTubo(toon('#d4f0dc'), { seg: 40, lados: 14 })); gotas = [0, 1, 2].map(() => c.poner(bola(0.0095, toon(PASTA)))); pegado = crearCrema(0.024, 0.9); pegado.rotation.x = Math.PI / 2; pegado.position.set(0, 0.162, 0.034); suyo.add(pegado); c.traerSuegra(); },
+export default { id: ID, duracion: FIN, perezoso: true, preparar() { const a = aseo(); a.e.lugar('dentro', crearFrascoPorDentro); const { c } = a; if (fras) return; fras = c.poner(crearFrasco()); suyo = c.poner(crearCepillo(SUEGRA)); mio = c.poner(crearCepillo()); baba = c.poner(crearTubo(toon('#d4f0dc'), { seg: 40, lados: 14 })); gotas = [0, 1, 2].map(() => c.poner(bola(0.0095, toon(PASTA)))); pegado = crearCrema(0.024, 0.9); pegado.rotation.x = Math.PI / 2; pegado.position.set(0, 0.162, 0.034); suyo.add(pegado); c.traerSuegra(); },
 actualizar(ctx, t) {
   const a = aseo(); const { m, p, e, c } = a; const cam = m.base.camara; let k = 0; while (k < 2 && t >= planos[k + 1].t) k += 1;
   if (k === 0) {

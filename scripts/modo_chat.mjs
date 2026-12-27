@@ -14,6 +14,7 @@
 //
 // Las revisiones automáticas son las mismas de los demás modos. Lo que en ellos aprueba el dueño (datos y lectura en frío,
 // fotogramas), en pocos mensajes también. En automático no aprueba nada antes: queda anotado como «delegado», no como leído por él.
+import { vozDeProyecto } from './nucleo_proyectos.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
@@ -23,6 +24,8 @@ import {
 } from './chat_contenido.mjs';
 import { arreglar, arreglarCamara, arreglarRitmo, ordenarNumeros } from './chat_arreglos.mjs';
 import { anotarEstilo, anotarModo } from './guardian_reparto.mjs';
+import { decirAlDia } from './datos_al_dia.mjs';
+import { PEDIR_ENCAJE, comprobarActiva, decidirEncaje, decirReceta, elegirReceta, guiaEncaje, leerEncaje, leerReceta, textoReceta } from './recetas_gancho.mjs';
 import { calcularLazo, cupoLazo, motivoPrediccion, predecir } from './lazo.mjs';
 import { esAuto, esChat, estilosDisponibles } from './modo_rapido.mjs';
 import { abrirVentana, elegir, preguntar, quienPide } from './permiso_dueno.mjs';
@@ -61,16 +64,17 @@ function repartoLibre(raiz) {
   return `"tipo" debe ser ${libres.map((t) => `"${t}"`).join(' o ')} (formula = repite lo que funciona; cambio = prueba una sola cosa nueva; exploratorio = tema nuevo).`;
 }
 
-export function preparar({ id, tema, datos = '', raiz = RAIZ, via = 'terminal', modo = 'chat' }) {
+export function preparar({ id, tema, datos = '', raiz = RAIZ, via = 'terminal', modo = 'chat', receta = 'azar' }) {
   const r = rutas(id, raiz);
   if (fs.existsSync(path.join(r.base, 'guion.json'))) throw new Error(`«${id}» ya tiene guion. Usa otro nombre con --proyecto=.`);
+  const elegida = elegirReceta(id, receta, { raiz }).receta;
   let orden = '';
   let reparto = '';
   try { orden = calcularLazo(raiz).pid.orden; reparto = repartoLibre(raiz); } catch { /* sin mediciones todavía */ }
   fs.mkdirSync(r.chat, { recursive: true });
   anotarModo(id, modo, via, raiz);
   anotarEstilo(id, estilosDisponibles(raiz).find((e) => e.id === 'laboratorio_2d'), via, raiz);
-  fs.writeFileSync(r.pegar, `${textoInicial({ tema, orden, datos, reparto })}\n`);
+  fs.writeFileSync(r.pegar, `${textoInicial({ tema, orden, datos, reparto, receta: textoReceta(elegida) })}\n`);
   return r.pegar;
 }
 
@@ -99,6 +103,7 @@ export function escribirProyecto(id, datos, { raiz = RAIZ, anclas = null } = {})
   const poner = (f, t) => fs.writeFileSync(path.join(r.base, f), t);
   const antes = leerJson(path.join(r.base, 'proyecto.json'));
   const guionAntes = leerJson(path.join(r.base, 'guion.json'));
+  if (guionAntes) datos = { ...datos, voz: vozDeProyecto(guionAntes) };
   const guion = hacerGuion(datos);
   const nuevo = hacerProyecto(id, datos);
   const igual = guionAntes?.beats?.map((b) => b.texto).join() === guion.beats.map((b) => b.texto).join() && antes?.lecturaEnFrio === nuevo.lecturaEnFrio && leerJson(r.estado)?.fuentes === JSON.stringify(datos.fuentes);
@@ -120,7 +125,7 @@ async function anclasDeLaVoz(id, raiz = RAIZ) {
   if (!fs.existsSync(f) || !guion || leerJson(r.estado)?.voz !== textos(guion)) return null;
   return (await import(`${pathToFileURL(f).href}?t=${fs.statSync(f).mtimeMs}`)).ANCLAS;
 }
-const textos = (guion) => guion.beats.map((b) => b.texto).join('\n');
+const textos = (guion) => guion.beats.map((b) => b.texto + (b.pausas ? JSON.stringify(b.pausas) : '')).join('\n');
 
 /** Lo que diría el QA del guion, sin esperar a la voz. */
 async function fallosDeQa(id) {
@@ -387,8 +392,9 @@ function decirCorreccion(id, errores) {
 /** Lo que el agente escribe de una vez. Con varios temas, las reglas se dicen una sola vez. */
 export function textoAuto(videos, { orden = '', datos = '', reparto = '' } = {}) {
   const uno = videos.length === 1;
+  const receta = uno ? textoReceta(videos[0].receta) : `Cada video lleva su propia receta del arranque:\n${videos.map((v) => `${v.id} → ${textoReceta(v.receta)}`).join('\n')}`;
   const tema = uno ? videos[0].tema : `son ${videos.length} videos distintos, uno por archivo:\n${videos.map((v) => `- ${v.id}: ${v.tema}`).join('\n')}`;
-  return `${textoInicial({ tema, orden, datos, reparto })}
+  return `${textoInicial({ tema, orden, datos, reparto, receta })}
 
 DÓNDE SE ESCRIBE
 ${videos.map((v) => `- proyectos/${v.id}/chat/respuesta.json`).join('\n')}
@@ -405,7 +411,11 @@ async function encenderColab() {
   spawn(process.execPath, [path.join('scripts', 'calentar_colab.mjs')], { cwd: RAIZ, detached: true, stdio: ['ignore', registro, registro] }).unref();
 }
 
-export function prepararAuto(temas, { proyecto = '', datos = '', raiz = RAIZ, via = 'terminal' } = {}) {
+export async function prepararAuto(temas, { proyecto = '', datos = '', raiz = RAIZ, via = 'terminal', recetas = ['azar'], encaje = [] } = {}) {
+  if (encaje.length && encaje.length !== temas.length) throw new Error('Pon un --encaja="..." por cada --tema, en el mismo orden.');
+  encaje.forEach(leerEncaje); // se comprueban todos antes de crear nada
+  if (![1, temas.length].includes(recetas.length)) throw new Error('--receta lleva una sola receta para todos o una por tema, en el mismo orden y separadas por comas.');
+  for (const x of recetas) if (x !== 'azar') comprobarActiva(x);
   if (proyecto && temas.length > 1) throw new Error('Con varios temas, el nombre de cada video se pone solo: quita --proyecto.');
   const { libres, faltan } = cupoLazo(raiz);
   if (temas.length > libres) throw new Error(`Caben ${libres} video(s) nuevo(s) y pediste ${temas.length}: antes hay que medir los publicados (${faltan.join(', ')}). El dueño deja sus capturas de Día 7 en proyectos/<id>/rendimiento/ y se corre npm run rendimiento.`);
@@ -417,8 +427,10 @@ export function prepararAuto(temas, { proyecto = '', datos = '', raiz = RAIZ, vi
     usados.add(id);
     return { id, tema: tema.trim() };
   });
-  for (const v of videos) {
+  for (const [i, v] of videos.entries()) {
+    v.receta = encaje.length ? await decidirEncaje(encaje[i], raiz) : recetas[recetas.length === 1 ? 0 : i];
     preparar({ ...v, datos, raiz, via, modo: 'auto' });
+    v.receta = leerReceta(v.id, raiz).receta; // la que quedó anotada
     const { estado } = rutas(v.id, raiz);
     fs.writeFileSync(estado, json({ ...leerJson(estado), tema: v.tema, pedido: new Date().toISOString() }));
   }
@@ -487,6 +499,17 @@ async function auto(ids, { mantenerColab = false } = {}) {
 
 const anotarEnPizarron = (id) => { try { actualizarPizarron(id, { raiz: RAIZ, silencioso: true }); } catch { /* informativo */ } };
 
+/** Una concreta solo vale si la nombró el dueño. Un agente dice con --encaja cuáles van con el tema; desde su terminal, el dueño no tiene que saberlo: se sortea. */
+function recetasPedidas(op, resto) {
+  if (!op.receta && quienPide() !== 'Una orden de tu terminal') throw new Error(`${PEDIR_ENCAJE}\n${guiaEncaje()}`);
+  const recetas = (op.receta || 'azar').split(',').map((x) => x.trim()).filter(Boolean);
+  if (recetas.some((x) => x !== 'azar') && !resto.includes('--confirmado-en-chat')) throw new Error('Una receta concreta solo la elige el dueño: si la nombró él en el chat, añade --confirmado-en-chat. Si no, usa --encaja.');
+  return recetas;
+}
+const decirRecetas = (ids) => { for (const id of ids) console.log(decirReceta(id, leerReceta(id))); };
+/** Los --encaja de la orden, uno por tema y en el mismo orden. */
+const encajes = (resto) => resto.filter((x) => x.startsWith('--encaja=')).map((x) => x.slice(9));
+
 async function principal() {
   const [accion, ...resto] = process.argv.slice(2);
   const op = Object.fromEntries(resto.filter((x) => x.startsWith('--')).map((x) => { const [k, ...v] = x.slice(2).split('='); return [k, v.join('=')]; }));
@@ -494,10 +517,14 @@ async function principal() {
     if (!op.tema?.trim()) throw new Error('Falta el tema: npm run chat:preparar -- --tema="qué hacer si..."');
     const id = op.proyecto || idDeTema(op.tema);
     rutas(id);
+    const [encaje] = encajes(resto);
+    if (encaje || op.receta || quienPide() === 'Una orden de tu terminal') decirAlDia();
+    const receta = encaje ? await decidirEncaje(encaje) : recetasPedidas(op, resto)[0];
     const programa = quienPide();
     const deAgente = programa !== 'Una orden de tu terminal';
-    const archivo = preparar({ id, tema: op.tema.trim(), datos: op.datos ? fs.readFileSync(op.datos, 'utf8') : '', via: deAgente ? 'chat' : 'terminal' });
+    const archivo = preparar({ id, tema: op.tema.trim(), datos: op.datos ? fs.readFileSync(op.datos, 'utf8') : '', via: deAgente ? 'chat' : 'terminal', receta });
     anotarEnPizarron(id);
+    decirRecetas([id]);
     console.log(`[chat] Listo. Copia todo el texto de proyectos/${id}/chat/1_pegar.txt en un chat nuevo de Claude, con la búsqueda web activada.\n[chat] Cuando responda: npm run chat:recibir -- --proyecto=${id} --archivo=<ruta>`);
   } else if (accion === 'recibir') {
     const r = rutas(op.proyecto);
@@ -519,8 +546,12 @@ async function principal() {
   } else if (accion === 'auto') {
     const temas = resto.filter((x) => x.startsWith('--tema=')).map((x) => x.slice(7).trim()).filter(Boolean);
     if (temas.length) {
-      const { videos, texto } = prepararAuto(temas, { proyecto: op.proyecto, datos: op.datos ? fs.readFileSync(op.datos, 'utf8') : '', via: quienPide() === 'Una orden de tu terminal' ? 'terminal' : 'chat' });
+      const encaje = encajes(resto);
+      const recetas = encaje.length ? ['azar'] : recetasPedidas(op, resto);
+      decirAlDia();
+      const { videos, texto } = await prepararAuto(temas, { proyecto: op.proyecto, datos: op.datos ? fs.readFileSync(op.datos, 'utf8') : '', via: quienPide() === 'Una orden de tu terminal' ? 'terminal' : 'chat', recetas, encaje });
       for (const v of videos) anotarEnPizarron(v.id);
+      decirRecetas(videos.map((v) => v.id));
       await encenderColab();
       console.log(`[auto] Lee entero ${path.relative(RAIZ, rutas(videos[0].id).pegar)} (es lo único que necesitas) y escribe:\n${videos.map((v) => `  proyectos/${v.id}/chat/respuesta.json`).join('\n')}\n[auto] Después: npm run auto -- --proyecto=${videos.map((v) => v.id).join(',')}`);
     } else if (op.proyecto) await auto([...new Set(op.proyecto.split(',').map((x) => x.trim()).filter(Boolean))], { mantenerColab: resto.includes('--mantener-colab') });

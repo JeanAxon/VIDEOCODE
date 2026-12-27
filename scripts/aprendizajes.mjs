@@ -231,6 +231,7 @@ export function listarRendimiento(raiz = RAIZ, { enlazados = true } = {}) {
   const corregidas = leerJson(path.join(raiz, 'reglas', 'publicaciones_proyecto.json'))?.publicaciones || {};
   // Lo que el dueño enlaza a mano en la interfaz manda sobre cualquier otra asignación.
   if (enlazados) Object.assign(corregidas, leerJson(path.join(raiz, 'salida', '_rendimientos_enlaces.json'))?.publicaciones);
+  const confirmados = new Set(Object.values(corregidas).filter(Boolean));
   const filas = [];
   for (const fila of crudas) {
     const titulo = fila.titulo || '';
@@ -276,6 +277,12 @@ export function listarRendimiento(raiz = RAIZ, { enlazados = true } = {}) {
       }
     }
 
+    const decidida = fila.identificador_de_la_publicacion in corregidas;
+    const parecido = mejor && mejorPuntaje >= 0.32 ? mejor : null;
+    // El dueño también publica videos hechos fuera, a menudo del mismo tema: el parecido del texto no basta. Sin confirmar, solo vale
+    // si dura lo mismo y ese proyecto no tiene ya su reel. La interfaz (`enlazados: false`) sí quiere la sugerencia: allí la confirma él.
+    const seguro = !enlazados || (parecido && !confirmados.has(parecido.proyecto) && parecido.duracionSeg !== null && Math.abs(parecido.duracionSeg - duracionSeg) <= 2);
+
     filas.push({
       idPublicacion: fila.identificador_de_la_publicacion || '',
       titulo,
@@ -286,7 +293,9 @@ export function listarRendimiento(raiz = RAIZ, { enlazados = true } = {}) {
       retencion: duracionSeg > 0 ? segundosMedios / duracionSeg : 0,
       archivo: fila._archivo || null,
       // En null: el dueño dijo que no es de ningún proyecto.
-      proyecto: fila.identificador_de_la_publicacion in corregidas ? corregidas[fila.identificador_de_la_publicacion] : mejor && mejorPuntaje >= 0.32 ? mejor.proyecto : null,
+      proyecto: decidida ? corregidas[fila.identificador_de_la_publicacion] : parecido && seguro ? parecido.proyecto : null,
+      porConfirmar: !decidida && !(parecido && seguro),
+      sugerido: parecido?.proyecto ?? null,
       coincidencia: Number(Math.max(0, mejorPuntaje).toFixed(2)),
       ingresosUsd: Number(fila.ingresos_aproximados_usd) || 0,
       compartidos: Number(fila.veces_que_se_compartio) || 0,

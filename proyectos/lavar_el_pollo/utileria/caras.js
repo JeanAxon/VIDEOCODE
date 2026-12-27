@@ -1,12 +1,12 @@
 // Expresiones de las dos (y de la científica, que solo usa ojos y cejas): estados con nombre que se mezclan entre sí.
 // Uso: persona.expresar(cara('orgullo')) · cara('furia', { mira: [0.5, 0] }) · entre('burla', 'golpe', k) · caeSonrisa(k) para la parte 09.
 // Cada estado trae `cabeza` (inclinación que lo acompaña); posar({ cabeza: CARAS.orgullo.cabeza, cara: cara('orgullo') }).
-const BASE = { ceja: 0, pena: 0, enojo: 0, cejaI: 0, cejaD: 0, abre: 1, abajo: 0, boca: 0, ancho: 0.06, abreBoca: 0, arriba: 0.5, ladeo: 0, linea: 0, dientes: 0, mira: [0, 0], luz: 0.2, pomulo: 0, inflar: 0, rubor: 0, arruga: 0 };
+const BASE = { ceja: 0, pena: 0, enojo: 0, cejaI: 0, cejaD: 0, abre: 1, abajo: 0, boca: 0, ancho: 0.06, abreBoca: 0, arriba: 0.5, ladeo: 0, linea: 0, dientes: 0, mira: [0, 0], luz: 0.2, pomulo: 0, inflar: 0, rubor: 0, arruga: 0, nariz: 0, lengua: 0 };
 export const CARAS = {
   neutra: { linea: 1, boca: 0.15 },
   furia: { enojo: 1.05, ceja: -0.75, abre: 0.80, abajo: 0.40, boca: -0.75, ancho: 0.092, abreBoca: 0.105, arriba: 0.42, dientes: 1.35, arruga: 0.7, rubor: 0.55, cabeza: [0.06, 0, 0] },
   orgullo: { ceja: 0.55, abre: 0.46, abajo: 0.30, boca: 0.80, ancho: 0.082, linea: 1, pomulo: 0.8, mira: [0, -0.10], cabeza: [-0.20, 0, 0.05] },
-  asco: { enojo: 0.60, ceja: -0.55, cejaI: 0.75, abre: 0.58, abajo: 0.85, boca: -1.35, ladeo: 1.3, ancho: 0.078, abreBoca: 0.052, arriba: 0.70, dientes: 1.2, arruga: 1.1, pomulo: 0.45, cabeza: [-0.10, 0.10, -0.10] },
+  asco: { enojo: 0.10, pena: 0.80, ceja: -0.15, cejaI: 0.40, abre: 0.43, abajo: 1.05, boca: -1.30, ladeo: 0.9, ancho: 0.098, abreBoca: 0.115, arriba: 0.60, dientes: 1.1, arruga: 1.9, nariz: 1, lengua: 1, pomulo: 1, cabeza: [-0.24, 0.10, -0.20] },
   burla: { ceja: 0.10, cejaI: 0.85, enojo: 0.35, abre: 0.60, abajo: 0.50, boca: 0.85, ladeo: 1.5, ancho: 0.092, linea: 1, pomulo: 0.9, mira: [0.35, 0], cabeza: [0.02, 0, 0.12] },
   maldad: { ceja: -0.05, enojo: 0.70, abre: 0.66, abajo: 0.62, boca: 1.10, ancho: 0.112, abreBoca: 0.040, arriba: 0.25, dientes: 2.3, pomulo: 1, cabeza: [0.14, 0, 0] },
   risa: { ceja: 0.50, abre: 0.24, abajo: 1.15, boca: 1.10, ancho: 0.112, abreBoca: 0.085, arriba: 0.12, dientes: 1, pomulo: 1.1, rubor: 0.3, cabeza: [-0.10, 0, 0.06] },

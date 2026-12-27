@@ -15,13 +15,15 @@ npm run auto -- --tema="<lo que escribió el dueño, entero y con sus palabras>"
 
 - Varios videos: un `--tema="..."` por cada uno, en la misma orden. Las reglas salen una sola vez.
 - Con datos ya comprobados: `--datos=<archivo>`. Con nombre propio (un solo video): `--proyecto=<id>`.
-- Enciende Colab mientras escribes y te dice qué archivo leer. Léelo entero: es lo único que necesitas. **No abras otras skills, guías ni scripts.**
+- Receta del gancho: la orden te pide cuáles encajan (`--encaja="..."`, uno por tema) y escoge. Si el dueño nombró una, `--receta=<esa> --confirmado-en-chat`. Dile cuál salió al entregar.
+- Enciende Colab mientras escribes y te dice qué archivo leer. Léelo entero: es lo único que necesitas. **No abras otras guías ni scripts, ni más skill que `vc-musica`.**
 
 ## 2. Escribir
 
 1. Busca en internet los datos que vayas a afirmar, con todas las búsquedas en un solo mensaje, y **abre la página** antes de citarla. Nadie va a comprobarlas antes de hacer el video: si una fuente no dice exactamente eso, el dato no entra.
 2. Escribe el JSON entero en `proyectos/<id>/chat/respuesta.json`, de una vez. El esfuerzo va al gancho y a que haya **una sola historia**: cada parte nace de la anterior.
-3. Mira el tema y la idea visual de los últimos videos solo si el dueño lo pide; las instrucciones ya traen lo que el canal necesita mejorar.
+3. Escribe también `proyectos/<id>/musica.json` con la skill `vc-musica` (los beats son `beat_01`, `beat_02`… en el orden de las partes): la música cuenta la historia y la mezcla la toma sola. Sin ese archivo suena «Misterio».
+4. Mira el tema y la idea visual de los últimos videos solo si el dueño lo pide; las instrucciones ya traen lo que el canal necesita mejorar.
 
 ## 3. Producir
 

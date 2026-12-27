@@ -480,7 +480,7 @@ export async function auditarProyecto(opciones = {}) {
     const plMax = Number.isFinite(Number(pausaLim.pausaLargaMaxSeg)) ? Number(pausaLim.pausaLargaMaxSeg) : 1.2;
     const beatsPausaLarga = tieneGuion
       ? beatsGuion
-          .map((b, idx) => ({ id: String(b.id), total: Number(pausasPorBeat[idx] || 0) }))
+          .map((b, idx) => ({ id: String(b.id), total: b.pausas?.some((p) => p.tipo === 'larga') ? plMin : Number(pausasPorBeat[idx] || 0) }))
           .filter((x) => x.total >= plMin && x.total <= plMax)
       : [];
     const okPausasLargas = !tieneGuion ? null : beatsPausaLarga.length >= pausasLargasMin;

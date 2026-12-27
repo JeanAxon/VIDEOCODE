@@ -78,6 +78,7 @@ fs.mkdirSync(dirDestino, { recursive: true });
 const plantilla = path.join(dirDestino, "video.%(ext)s");
 const flags = [
   "--no-playlist",
+  "--js-runtimes", "node", // sin motor de JavaScript, YouTube responde 403
   "--write-info-json",
   "--write-thumbnail",
   "--convert-thumbnails", "jpg",

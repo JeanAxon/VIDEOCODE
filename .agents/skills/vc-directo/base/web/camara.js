@@ -54,17 +54,50 @@ function actuar(c, t, u, claves) {
 }
 
 const SOLIDOS = [];
-/** Marca un objeto para que el control avise si una cabeza o una mano se mete dentro. */
-const solido = (o, nombre) => { o.userData.solido = nombre; SOLIDOS.push(o); return o; };
+/** Marca un objeto para que el control avise si una cabeza, una mano u otro sólido se mete dentro. */
+const solido = (p, nombre) => { const o = raizDe(p); o.userData.solido = nombre; SOLIDOS.push(o); return p; };
 
-window.revisar = () => {
+/** Contacto, alcance y cruces de un fotograma en metros. Avisa desde 2 cm. */
+function medirContacto(M, hay, avisa) {
+  const MANO = { I: 'izquierda', D: 'derecha' }, BRAZO = { I: 'izquierdo', D: 'derecho' }, cm = (h) => h * 100, tocan = new Set();
+  for (const { p, lado, obj, nombre, margen } of TOQUES) {
+    if (!hay.includes(p)) continue; const mano = p.brazos[lado === 'I' ? 1 : 0].mano, { hueco, hundido } = M.contacto(mano, obj), dice = (que, mide = 0) => avisa(`mano {} de ${p.nombre} ${que}`, mide, MANO[lado]);
+    if (hueco === null) { dice(`en ${nombre}, que no se ve`); continue; } if (cm(hueco) >= margen) { dice(`sin tocar ${nombre}: hueco de`, cm(hueco)); continue; }
+    tocan.add(mano); if (cm(hundido) >= margen) dice(`hundida en ${nombre}`, cm(hundido));
+  }
+  const solidos = SOLIDOS.filter((o) => { for (let q = o; q; q = q.parent) if (!q.visible) return false; return true; });
+  for (const p of hay) {
+    for (const l of ['I', 'D']) if (p.falta?.[l] >= 2 && !tocan.has(p.brazos[l === 'I' ? 1 : 0].mano)) avisa(`brazo {} de ${p.nombre} no llega al punto pedido: faltan`, p.falta[l], BRAZO[l]); // si aun así toca lo que sujeta, no se nota
+    for (const { quien, prenda, h } of M.enSuRopa(p)) if (cm(h) >= 2) avisa(`${quien.replace(/ \S+$/, ' {}')} de ${p.nombre} atraviesa ${prenda}`, cm(h), quien.split(' ').at(-1));
+    const c = p.cabeza.getWorldPosition(v3(0, 0, 0));
+    for (const o of solidos) {
+      const nombre = o.userData.solido, h = M.metido([c, ...[[.07, 0, 0], [-.07, 0, 0], [0, .07, 0], [0, 0, .07], [0, 0, -.07]].map((d) => c.clone().add(v3(...d)))], o); if (cm(h) >= 2) avisa(`la cabeza de ${p.nombre} se mete en ${nombre}`, cm(h));
+      for (const l of ['I', 'D']) if (!TOQUES.some((q) => q.p === p && q.lado === l && raizDe(q.obj) === o)) { const k = M.metido(M.piel(p.brazos[l === 'I' ? 1 : 0].mano), o); if (cm(k) >= 2) avisa(`mano {} de ${p.nombre} se mete en ${nombre}`, cm(k), MANO[l]); }
+    }
+  }
+  solidos.forEach((a, i) => { for (const b of solidos.slice(i + 1)) if (!JUNTOS.has([a.id, b.id].sort().join('-'))) { const h = M.cruce(a, b); if (cm(h) >= 2) avisa(`${a.userData.solido} y ${b.userData.solido} se cruzan`, cm(h)); } });
+}
+
+/** Dos de cada tres fotogramas solo miran dónde están cabezas y manos: sin rehacer piel, mangas ni cara, tardan mucho menos. */
+function aligerar() {
+  const l = []; const quita = (o, k) => { if (typeof o[k] === 'function') l.push([o, k, Object.hasOwn(o, k), o[k]]); };
+  for (const p of GENTE) { p.grupo.traverse((o) => { quita(o, 'poner'); quita(o, 'unir'); }); quita(p, 'expresar'); }
+  return (si) => { for (const [o, k, propia, f] of l) if (si) o[k] = () => o; else if (propia) o[k] = f; else delete o[k]; };
+}
+
+window.revisar = async () => {
+  const reloj = performance.now(), M = crearMedidor(await import(/* @vite-ignore */ '/node_modules/three-mesh-bvh/build/index.module.js')); let cuenta = 0;
+  for (const p of GENTE) { p.posar(); p.marco.updateMatrixWorld(true); M.vestir(p); }
+  const ligero = aligerar(), contar = contarGestos();
   const paso = 1 / 15, avisos = new Map(), firmas = [];
   const visto = (o) => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
-  const anotar = (t, que) => { const r = avisos.get(que) || []; const u = r[r.length - 1]; if (u && t - u[1] < .5) u[1] = t; else r.push([t, t]); avisos.set(que, r); };
+  let enPlano = 0; // un aviso por fallo y plano, con lo peor que llegó a medir
+  const anotar = (t, que, cm = 0, lado = '') => { const r = avisos.get(que) || []; const u = r[r.length - 1]; if (u && u[2] === enPlano) { u[1] = t; u[3] = Math.max(u[3], cm); u[4].add(lado); } else r.push([t, t, enPlano, cm, new Set([lado])]); avisos.set(que, r); };
   let antes = null, camAntes = null, plano = -1, svgAntes = null, svgDesde = 0;
   for (let t = 0; t < VO.dur; t += paso) {
     let n = 0; shots.forEach((s, i) => { if (t >= s[0] - 1e-4) n = i; });
-    reset(); AL.f = null; shots[n][1](t, t - shots[n][0]);
+    const medir = n !== plano || cuenta++ % 3 === 0; ligero(!medir);
+    reset(); AL.f = null; shots[n][1](t, t - shots[n][0]); enPlano = n;
     if (MUNDO?.svg) { // 2D: solo se comprueba que no se quede quieto
       if (MUNDO.svg !== svgAntes) { svgAntes = MUNDO.svg; svgDesde = t; } else if (t - svgDesde > 2) anotar(t, 'dibujo 2D congelado 2 s');
       if (/NaN|undefined|Infinity/.test(MUNDO.svg)) anotar(t, 'dibujo 2D con números rotos');
@@ -74,7 +107,10 @@ window.revisar = () => {
       S2.updateMatrixWorld(true); const C = CA(), hay = GENTE.filter((p) => visto(p.marco));
       const puntos = hay.map((p) => ({ p, cabeza: p.cabeza.getWorldPosition(v3(0, 0, 0)), manos: p.brazos.map((b) => b.mano.getWorldPosition(v3(0, 0, 0))) }));
       puntos.forEach((a, i) => { for (const b of puntos.slice(i + 1)) if (a.cabeza.distanceTo(b.cabeza) < .34) anotar(t, `las cabezas de ${a.p.nombre} y ${b.p.nombre} se cruzan`); for (const q of puntos) if (a.manos.some((x) => x.distanceTo(q.cabeza) < .11)) anotar(t, `mano de ${a.p.nombre} dentro de la cabeza de ${q.p.nombre}`); });
-      for (const o of SOLIDOS.filter(visto)) { const caja = new T.Box3().setFromObject(o).expandByScalar(-.03); for (const a of puntos) if ([a.cabeza, ...a.manos].some((x) => caja.containsPoint(x))) anotar(t, `${a.p.nombre} se mete en ${o.userData.solido}`); }
+      { const usos = USOS.filter((q, i) => USOS.findIndex((x) => x.p === q.p && x.gesto === q.gesto) === i);
+        for (const { p } of puntos) if (!usos.some((q) => q.p === p.nombre) && !TOQUES.some((q) => q.p === p) && dosManosAbiertas(p.hecho, (l) => p.grupo.worldToLocal(p.brazos[l === 'manoI' ? 1 : 0].mano.getWorldPosition(v3(0, 0, 0))).y)) usos.push({ p: p.nombre, gesto: 'las dos manos abiertas' });
+        for (const { gesto, vez } of contar(t, usos)) anotar(t, `«${gesto}» sale ya ${vez} veces en el video: cambia el gesto`); }
+      if (medir) medirContacto(M, hay, (...que) => anotar(t, ...que)); // 5 veces por segundo
       for (const a of puntos) { const f = a.cabeza.clone().project((C.updateMatrixWorld(), C)); if (Math.abs(f.x) > 1.5 || Math.abs(f.y) > 1.5) anotar(t, `${a.p.nombre} está encendido pero fuera de cuadro`); }
       const firma = puntos.flatMap((a) => [a.cabeza, ...a.manos]);
       if (n === plano && antes && antes.length === firma.length && firma.some((x, i) => x.distanceTo(antes[i]) > .24)) anotar(t, 'salto brusco de la animación');
@@ -121,6 +157,8 @@ window.revisar = () => {
       camAntes = cam; plano = n;
     }
   }
-  const lineas = [...avisos].flatMap(([que, r]) => r.map(([a, z]) => ({ a, texto: `${a.toFixed(1)}–${z.toFixed(1)} s · ${que}` })));
-  return lineas.length ? lineas.sort((x, y) => x.a - y.a).slice(0, 40).map((l) => l.texto).join('\n') : 'sin avisos';
+  ligero(false);
+  const lineas = [...avisos].flatMap(([que, r]) => r.map(([a, z, , cm, lados]) => ({ a, texto: `${a.toFixed(1)}–${z.toFixed(1)} s · ${que.replace('{}', [...lados].sort().reverse().join(' y '))}${cm ? ` ${cm.toFixed(0)} cm` : ''}` })));
+  const tardo = `\n(${VO.dur.toFixed(0)} s de video revisados en ${((performance.now() - reloj) / 1000).toFixed(0)} s)`;
+  return lineas.length ? lineas.sort((x, y) => x.a - y.a).slice(0, 40).map((l) => l.texto).join('\n') + (lineas.length > 40 ? `\n… y ${lineas.length - 40} avisos más` : '') + tardo : `sin avisos${tardo}`;
 };
