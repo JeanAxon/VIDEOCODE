@@ -3,6 +3,7 @@
 > **Estado vivo automático (0 tokens).** Punto único de entrada para retomar el proyecto con cualquier modelo. No edites este archivo a mano (`npm run pizarron -- --proyecto=transferencia_desconocida_trampa`).
 
 - **Título:** Te cae dinero por error y devolverlo puede meterte en un problema
+- **De prueba:** fuera del plan del canal y no se publica. Si al dueño le gusta: `npm run prueba -- --proyecto=transferencia_desconocida_trampa --oficial --confirmado-en-chat`
 - **Modo:** pesado
 - **Estado:** **EN CURSO · escenas** · 11 beats (63.6 s) · **Estilo:** Los dos lados de la llamada · **Skill visual:** `vc-laboratorio2d`
 

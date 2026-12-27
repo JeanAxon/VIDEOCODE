@@ -26,7 +26,7 @@ function escenario() {
   desliza = pieza(deslizar(madera(.2, .12, .16), { de: [-.6, 0, -.25], hacia: [1, 0], v: 2.6, sobre: 'cemento', nombre: 'la caja que desliza' }));
   choque = pieza(chocar(madera(.14, .14, .14, '#c8905a'), madera(.26, .26, .26, '#8a5a30'), { de: [-.7, 0, .15], en: [.05, 0, .15], v: 3.4, nombre: 'la cajita' }));
   gente1 = persona('novio', { crear: crearPersona, ropa: 'camisa' });
-  carro = empujar(gente1, madera(.4, 1.25, .5, '#9a6a3a'), { deB: [.62, 0, -.1], hacia: [1, 0], impulso: 110, masaA: 75, masaB: 60, sobre: 'vidrio', nombre: 'el cajón' }); pieza(carro);
+  carro = empujar(gente1, madera(.4, 1.08, .42, '#9a6a3a'), { deB: [.62, 0, -.1], hacia: [1, 0], impulso: 110, masaA: 75, masaB: 60, sobre: 'vidrio', nombre: 'el cajón' }); pieza(carro);
   viga = pieza(madera(1.1, .07, .1, '#5a3d26'), [0, 1.5, 0]);
   muelle = pieza(resorte(goma(.08, '#50a060'), { ancla: [-.3, 1.5, 0], largo: .45, estira: .28, amortigua: .5 }));
   pend = pieza(pendulo(crearRoca({ tam: .14 }), { punto: [.25, 1.5, 0], largo: .7, angulo: 42, material: 'roca' }));
@@ -49,7 +49,7 @@ function planos({ add }) {
   add(7, (t, u) => { ve([tiro, muro], [0, .6, 0], 4.4, -6); tiro.poner(t, { desde: 7.2 }); rot(u, 'LANZAR'); });
   add(10, (t, u) => { ve([rueda, desliza, muro], [-.05, .15, 0], 4.6, -16, 30); rueda.poner(t, { desde: 10.3 }); desliza.poner(t, { desde: 10.3 }); rot(u, 'RODAR Y DESLIZAR'); });
   add(13, (t, u) => { ve([choque], [-.05, .15, .15], 3.4, 0, 18); choque.poner(t, { desde: 13.4 }); rot(u, 'CHOCAR: PESA DISTINTO'); });
-  add(15.5, (t, u) => { ve([gente1, carro], [.55, .85, 0], 7.6, 14); carro.poner(t, { desde: 16.1 }); empujon(gente1, t, carro); rot(u, 'EMPUJAR'); });
+  add(15.5, (t, u) => { ve([gente1, carro], [.5, .85, 0], 7.2, -12, 12); carro.poner(t, { desde: 16.1 }); empujon(gente1, t, carro); rot(u, 'EMPUJAR'); });
   add(18.5, (t, u) => { ve([viga, muelle, pend], [.05, .95, 0], 4.8, 6, 4); muelle.poner(t, { desde: 18.8 }); pend.poner(t, { desde: 18.8 }); rot(u, 'RESORTE Y PÉNDULO'); });
   add(21.5, (t, u) => { ve([tanque, corcho, tabla, piedra], [0, .42, 0], 3.3, 4, 12); for (const c of [corcho, tabla, piedra]) c.poner(t, { desde: 21.7 }); agua.poner(t, { golpes: corcho.golpes.concat(tabla.golpes, piedra.golpes).map((g, i) => [[-.3, 0, .3][i], 0, g.t, 1.6]) }); salpica.poner(t, { en: [.3, .45, 0], desde: piedra.golpes[0].t, fuerza: .8 }); rot(u, 'FLOTAR O HUNDIRSE'); });
   add(24.3, (t, u) => { ve([gas], [0, .9, 0], 5.4, 0, 2); gas.poner(t, { desde: 24.3, hasta: 27.4 }); rot(u, 'GAS QUE LLENA'); });

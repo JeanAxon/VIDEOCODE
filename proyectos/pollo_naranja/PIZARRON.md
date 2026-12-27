@@ -3,6 +3,7 @@
 > **Estado vivo automático (0 tokens).** Punto único de entrada para retomar el proyecto con cualquier modelo. No edites este archivo a mano (`npm run pizarron -- --proyecto=pollo_naranja`).
 
 - **Título:** Pollo a la naranja crujiente como el de restaurante chino
+- **De prueba:** fuera del plan del canal y no se publica. Si al dueño le gusta: `npm run prueba -- --proyecto=pollo_naranja --oficial --confirmado-en-chat`
 - **Modo:** pesado
 - **Quién hace y quién revisa:** guion: lo hace un agente, lo revisa el dueño · imagenes: lo hace un agente, lo revisa el dueño · voz: lo hace un agente, lo revisa el dueño · publicacion: lo hace el dueño, lo revisa el dueño
 - **Estado:** **MP4 LISTO · Falta publicación** · 21 beats (153.9 s) · **Estilo:** 3D procedural · **Skill visual:** `video-3d-procedural-remotion`

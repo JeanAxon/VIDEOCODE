@@ -1,6 +1,7 @@
 // Parte 2: la moneda junto al recibo de cien; el cargador vuelve a la pared sin celular en la punta y su hilo cuesta centavos.
 import { parte } from '../utileria/montaje.js';
 import { crearSala, crearCargadorSuelto, crearGuia, PISO_CARGADOR, SITIO_MONEDA, PUNTA } from '../utileria/sala.js';
+import { INCLINA } from '../utileria/recibo.js';
 import { crearMano3 } from '../utileria/mano.js';
 import { va, llega, mez, camino, golpe, toma } from '../utileria/ritmo.js';
 
@@ -14,7 +15,7 @@ export default parte('beat_02', (m) => {
     if (n === 0) {
       const cayo = w('ponle') + 0.06; const k = va(t, -0.1, 1.05); const b = va(t, 1.2, cayo); const p = mez(mez([-1.99, 0.70, 0.66], [SITIO_MONEDA[0], 0.60, SITIO_MONEDA[2] + 0.01], k), SITIO_MONEDA, b); s.moneda.position.set(...p); s.moneda.rotation.set(0, 0.5, 0);
       const ab = va(t, cayo + 0.03, cayo + 0.22); const ido = va(t, cayo + 0.14, cayo + 0.75); guia.ir([p[0] - 0.40 * ido, p[1] + 0.03 * ab + 0.24 * ido, p[2] + 0.42 * ido], [0, 0, 0]); mano.agarrar(guia, 'moneda', { abre: ab, gira: Math.PI, inclina: -0.5, codo: [p[0] - 0.55, p[1] + 0.25, p[2] + 0.22] });
-      s.recibo.rotation.x = -0.2 + 0.035 * Math.sin((t - 0.6) * 11) * golpe(t, 0.6, 0.7);
+      s.recibo.rotation.x = INCLINA + 0.035 * Math.sin((t - 0.6) * 11) * golpe(t, 0.6, 0.7);
       camino(m, t, [[0, [-1.70, 1.00, 1.66], [-1.83, 0.62, 0.45], 37], [0.8, [-1.72, 0.96, 1.62], [-1.755, 0.60, 0.36], 37], [2.3, [-1.74, 0.92, 1.58], [-1.755, 0.595, 0.36], 37], [3.15, [-1.80, 0.760, 1.40], [-1.708, 0.600, 0.35], 38], [c1, [-1.80, 0.745, 1.33], [-1.708, 0.600, 0.35], 38]]);
       m.luz.enfocar([-1.76, 0.62, 0.36], 0.34); s.recibo.marcarTotal(va(t, w('cien'), w('cien') + 0.3));
     } else if (n === 1) {

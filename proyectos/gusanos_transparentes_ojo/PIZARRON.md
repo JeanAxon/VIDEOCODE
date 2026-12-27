@@ -3,6 +3,7 @@
 > **Estado vivo automático (0 tokens).** Punto único de entrada para retomar el proyecto con cualquier modelo. No edites este archivo a mano (`npm run pizarron -- --proyecto=gusanos_transparentes_ojo`).
 
 - **Título:** Por qué ves gusanos transparentes al mirar el cielo
+- **De prueba:** fuera del plan del canal y no se publica. Si al dueño le gusta: `npm run prueba -- --proyecto=gusanos_transparentes_ojo --oficial --confirmado-en-chat`
 - **Modo:** pesado
 - **Quién hace y quién revisa:** imagenes: lo hace un agente, lo revisa el dueño · voz: lo hace un agente, lo revisa un control automático
 - **Estado:** **EN CURSO · coordinador (cierre)** · 12 beats (92.0 s) · **Estilo:** Estudio 3D + POV · **Skill visual:** `vc-estudio3d`

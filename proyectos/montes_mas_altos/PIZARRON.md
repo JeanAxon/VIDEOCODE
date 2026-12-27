@@ -3,6 +3,7 @@
 > **Estado vivo automático (0 tokens).** Punto único de entrada para retomar el proyecto con cualquier modelo. No edites este archivo a mano (`npm run pizarron -- --proyecto=montes_mas_altos`).
 
 - **Título:** La montaña más alta del mundo depende de desde dónde midas
+- **De prueba:** fuera del plan del canal y no se publica. Si al dueño le gusta: `npm run prueba -- --proyecto=montes_mas_altos --oficial --confirmado-en-chat`
 - **Modo:** pesado
 - **Quién hace y quién revisa:** guion: lo hace un agente, lo revisa el dueño · imagenes: lo hace un agente, lo revisa el dueño
 - **Estado:** **EN CURSO · dueño (revisión)** · 17 beats · **Estilo:** Sin elegir · **Skill visual:** `vc-estilo`

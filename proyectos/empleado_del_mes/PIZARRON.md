@@ -3,6 +3,7 @@
 > **Estado vivo automático (0 tokens).** Punto único de entrada para retomar el proyecto con cualquier modelo. No edites este archivo a mano (`npm run pizarron -- --proyecto=empleado_del_mes`).
 
 - **Título:** El empleado del mes
+- **De prueba:** fuera del plan del canal y no se publica. Si al dueño le gusta: `npm run prueba -- --proyecto=empleado_del_mes --oficial --confirmado-en-chat`
 - **Modo:** pesado
 - **Quién hace y quién revisa:** guion: lo hace un agente, lo revisa el dueño · imagenes: lo hace un agente, lo revisa el dueño · voz: lo hace un agente, lo revisa el dueño · publicacion: lo hace un agente, lo revisa el dueño
 - **Estado:** **EN CURSO · coordinador (cierre)** · 23 beats (171.2 s) · **Estilo:** Comedia de oficina 2D · **Skill visual:** `vc-laboratorio2d`

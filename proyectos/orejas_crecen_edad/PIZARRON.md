@@ -3,6 +3,7 @@
 > **Estado vivo automático (0 tokens).** Punto único de entrada para retomar el proyecto con cualquier modelo. No edites este archivo a mano (`npm run pizarron -- --proyecto=orejas_crecen_edad`).
 
 - **Título:** Tu oreja ya no mide lo mismo que a tus veinte
+- **De prueba:** fuera del plan del canal y no se publica. Si al dueño le gusta: `npm run prueba -- --proyecto=orejas_crecen_edad --oficial --confirmado-en-chat`
 - **Estado:** **EN CURSO · escenas** · 20 beats (153.7 s) · **Estilo:** La oreja de cerca en 3D · **Skill visual:** `video-3d-procedural-remotion`
 
 ## Estaciones

@@ -1,10 +1,10 @@
 // Aire de pared: 0,85 × 0,29 × 0,20. Origen: centro de su espalda, tocando la pared (SITIOS.aire); mira a +Z.
-// .abrir(k) baja la lama · .soplar(t, k) cintas de aire frío (llámalo cada fotograma) · .piloto(k) · .entrada = ancla del cable, costado derecho.
+// .abrir(k) baja la lama · .soplar(t, k) soplo de aire frío (llámalo cada fotograma) · .piloto(k) · .entrada = ancla del cable, costado derecho.
 // rutaAire(clavija.salida, aire.entrada): cable corto con una caída suave, pegado a la pared (enchufe E). Sirve para cable y flujo.
 import * as THREE from 'three';
-import { MAT, PALETA, cajaR, cil, pieza, grupo, ancla, enMundo } from './materiales.js';
+import { MAT, cajaR, cil, pieza, grupo, ancla, enMundo } from './materiales.js';
 import { crearPiloto, girada } from './formas2a.js';
-import { crearCintas } from './cintas.js';
+import { crearSoplo } from './cintas.js';
 import { ruta, RADIO } from './cable.js';
 
 const perfil = (muesca) => { // plano (fondo, alto)
@@ -27,7 +27,7 @@ export function crearAire() {
   // Junta del frente y rejilla de arriba
   g.add(cajaR(W - 0.05, 0.0022, 0.003, gris, 0, 0.062, 0.2005, 0.0008)); for (let i = 0; i < 9; i += 1) g.add(cajaR(W - 0.09, 0.004, 0.0065, MAT.hueco, 0, 0.1455, 0.022 + i * 0.013, 0.001));
   const p = crearPiloto(0.0045); p.position.set(0.355, -0.020, 0.2030); g.add(p); g.piloto = (k = 1) => { p.poner(k); return g; };
-  const frio = crearCintas({ n: 12, ancho: 0.66, largo: 0.95, grosor: 0.060, color: PALETA.frio, onda: 0.030, opacidad: 0.85, abre: 0.18, dobla: [0.11, 0.16, 0.35, 1.25] }); frio.position.set(0, -0.078, 0.135); frio.rotation.x = Math.PI / 2; // sale entre las aletas, pasa sobre la lama y cae desde su borde
+  const frio = crearSoplo({ ancho: 0.78, largo: 0.95, color: '#DCEFFF', opacidad: 0.62, abre: 0.30, veta: 10, dobla: [0.11, 0.16, 0.35, 1.25] }); frio.position.set(0, -0.078, 0.135); frio.rotation.x = Math.PI / 2; // sale entre las aletas, pasa sobre la lama y cae desde su borde
   g.add(frio); g.soplar = (t, k = 1) => { frio.actualizar(t, k); return g; };
   g.add(cajaR(0.010, 0.020, 0.020, MAT.hueco, W / 2 + 0.002, -0.095, 0.035, 0.003)); g.entrada = girada(ancla(g, W / 2 + 0.007, -0.095, 0.035), 0, Math.PI / 2); return g.abrir(0).piloto(0);
 }

@@ -153,9 +153,9 @@ function empuja(p, u, obj, { de, a, t0 = .7, t1 = 3.5, fondo = .3, alto = .8, an
 function empujon(p, u, cosa, { ancho = .34, cara: c = { ...CARA.enojo, abre: .5, abajo: .7 } } = {}) {
   const q = cosa.contacto(), F = [q.dir[0], 0, q.dir[1]], g = Math.atan2(F[0], F[2]), L = girada([1, 0, 0], g), e = p.grupo.scale.y, E = pz.escalaDe(p);
   const vuelve = 1 - ss(q.dura + .25, q.dura + .7, q.u), va = ss(-.45, -.02, q.u) * vuelve, fuerza = ss(-.1, q.dura * .8, q.u) * vuelve, avance = q.avance * vuelve;
-  const x = q.cara[0] - F[0] * (q.avance + .44 * e) + q.atras[0], z = q.cara[2] - F[2] * (q.avance + .44 * e) + q.atras[1], y = p.alto * e - .03 - .07 * fuerza, meter = avance * .5;
+  const x = q.cara[0] - F[0] * (q.avance + .60 * e) + q.atras[0], z = q.cara[2] - F[2] * (q.avance + .60 * e) + q.atras[1], y = p.alto * e - .03 - .07 * fuerza, meter = avance * .5;
   const mano = (l) => { const k = ladoDe(l), dd = girada([-k * .10, .93, .30], g), h = girada([0, -.30, .95], g), h0 = pz.centroPuño({ en: [0, 0, 0], dedos: dd, palma: h, escala: E, lado: -k }, [0, -.046, .06]);
-    const toque = [q.cara[0] + L[0] * k * ancho / 2 - h0.x, q.alto - h0.y, q.cara[2] + L[2] * k * ancho / 2 - h0.z], reposo = [x + L[0] * k * .22 + F[0] * .12, .92 * e, z + L[2] * k * .22 + F[2] * .12];
+    const toque = [q.cara[0] + L[0] * k * ancho / 2 - h0.x, q.alto - h0.y, q.cara[2] + L[2] * k * ancho / 2 - h0.z], reposo = [x + L[0] * k * .24 + F[0] * .22, 1.0 * e, z + L[2] * k * .24 + F[2] * .22];
     return { en: reposo.map((v, i) => v + (toque[i] - v) * va), dedos: dd, palma: h, pose: va > .9 ? 'apoyada' : 'relajada', codo: girada([k * .8, -.55, -.2], g) }; };
   const pies = [-1, 1].map((l) => [x + L[0] * l * .13 * e + F[0] * l * .14, p.ficha.tobillo * e, z + L[2] * l * .13 * e + F[2] * l * .14, g + l * .1, 0]); // un pie adelante: firme
   gente(p, u, [{ en: [x, z], giro: g, pos: [x + F[0] * meter, y, z + F[2] * meter], piso: .004 + y - y / e, pies, inclina: .08 + .3 * fuerza, cabeza: [-.15 * fuerza, 0, 0], manoI: mano('I'), manoD: mano('D'), cara: c }]);

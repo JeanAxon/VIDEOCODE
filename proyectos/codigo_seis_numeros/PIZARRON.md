@@ -3,6 +3,7 @@
 > **Estado vivo automático (0 tokens).** Punto único de entrada para retomar el proyecto con cualquier modelo. No edites este archivo a mano (`npm run pizarron -- --proyecto=codigo_seis_numeros`).
 
 - **Título:** El código de seis números
+- **De prueba:** fuera del plan del canal y no se publica. Si al dueño le gusta: `npm run prueba -- --proyecto=codigo_seis_numeros --oficial --confirmado-en-chat`
 - **Modo:** rápido (solo piezas que ya existen)
 - **Quién hace y quién revisa:** guion: lo hace un agente, lo revisa el dueño · imagenes: lo hace un agente, lo revisa el dueño · voz: lo hace un agente, lo revisa el dueño
 - **Estado:** **MP4 LISTO · Falta publicación** · 8 beats (59.5 s) · **Estilo:** Personajes 2D · **Skill visual:** `vc-laboratorio2d`

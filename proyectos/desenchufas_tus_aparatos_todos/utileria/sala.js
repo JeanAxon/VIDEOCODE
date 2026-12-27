@@ -9,13 +9,13 @@ import { crearConsola } from './consola.js';
 import { crearClavija, crearCargador, crearPunta, enchufar } from './enchufe.js';
 import { crearCable, ruta, RADIO } from './cable.js';
 import { crearFlujo } from './flujo.js';
-import { crearRecibo } from './recibo.js';
+import { crearRecibo, INCLINA } from './recibo.js';
 import { crearReloj } from './reloj.js';
 import { crearMoneda, GRUESO_MONEDA } from './dinero.js';
 import { MESA_ALTO } from './mesita.js';
 import { enMundo } from './materiales.js';
 
-export const SITIO_RECIBO = [-1.655, MESA_ALTO + 0.001, 0.362]; export const SITIO_MONEDA = [-1.86, MESA_ALTO + GRUESO_MONEDA / 2, 0.352];
+export const SITIO_RECIBO = [-1.655, MESA_ALTO + 0.001, 0.305]; export const SITIO_MONEDA = [-1.86, MESA_ALTO + GRUESO_MONEDA / 2, 0.352];
 export const SITIO_RELOJ = [0.34, 0.4502, 0.375]; export const SITIO_BILLETE = [-0.43, 0.4506, 0.372]; export const PISO_CLAVIJA = [-0.90, 0.0127, 0.26]; export const PISO_CARGADOR = [-2.20, 0.0292, 0.24]; export const PUNTA = [-2.26, 0.0042, 0.58];
 
 /** El cable sale y se curva enseguida hacia la izquierda, para rodear la mano en vez de atravesar la palma. */
@@ -24,7 +24,7 @@ const rizo = (a, y, alto) => [[-0.020, 0.004, 0.012], [-0.058, 0.002, 0.034], [-
 export function crearSala(m) {
   const g = m.grupo; const mueble = crearMueble(); mueble.position.set(...m.SITIOS.mueble); const tv = crearTelevisor(); const deco = crearDecodificador(); const consola = crearConsola();
   mueble.sitios.televisor.add(tv); mueble.sitios.decodificador.add(deco); mueble.sitios.consola.add(consola); g.add(mueble);
-  const recibo = crearRecibo(); recibo.position.set(...SITIO_RECIBO); recibo.rotation.x = -0.2; const moneda = crearMoneda(); moneda.position.set(...SITIO_MONEDA); moneda.visible = false; const reloj = crearReloj({ mesa: true, diametro: 0.14 }); reloj.position.set(...SITIO_RELOJ); reloj.rotation.y = -0.12; reloj.hora(9, 41); g.add(recibo, moneda, reloj);
+  const recibo = crearRecibo(); recibo.position.set(...SITIO_RECIBO); recibo.rotation.x = INCLINA; const moneda = crearMoneda(); moneda.position.set(...SITIO_MONEDA); moneda.visible = false; const reloj = crearReloj({ mesa: true, diametro: 0.14 }); reloj.position.set(...SITIO_RELOJ); reloj.rotation.y = -0.12; reloj.hora(9, 41); g.add(recibo, moneda, reloj);
   const B = m.casa.enchufes.B; const clavijaTv = crearClavija(); const clavijaDeco = crearClavija(); const cableTv = crearCable({ color: 'oscuro', radio: RADIO.fino }); const cableDeco = crearCable({ color: 'oscuro', radio: RADIO.normal }); const hilo = crearFlujo('hilo'); const chorro = crearFlujo('chorro');
   g.add(clavijaTv, clavijaDeco, cableTv, cableDeco, hilo, chorro); m.casa.updateMatrixWorld(true); g.updateMatrixWorld(true);
   enchufar(clavijaDeco, B, 1, 0); const rd = rutaMueble(clavijaDeco.salida, deco.entrada, { radio: RADIO.normal, fondo: 0.028 }); cableDeco.poner(rd); chorro.poner(rd);

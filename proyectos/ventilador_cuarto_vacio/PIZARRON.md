@@ -3,7 +3,7 @@
 > **Estado vivo automático (0 tokens).** Punto único de entrada para retomar el proyecto con cualquier modelo. No edites este archivo a mano (`npm run pizarron -- --proyecto=ventilador_cuarto_vacio`).
 
 - **Título:** ventilador_cuarto_vacio
-- **Estado:** **EN CURSO · estilo** · 8 beats · **Estilo:** Sin elegir · **Skill visual:** `vc-estilo`
+- **Estado:** **EN CURSO · estilo** · 8 beats (55.1 s) · **Estilo:** Sin elegir · **Skill visual:** `vc-estilo`
 
 ## Estaciones
 | Estación | Estado | Detalle |
@@ -11,7 +11,7 @@
 | 1. Guion | ✅ | `guion.json` (8 beats, 0 SFX) |
 | 1b. Estilo | ⏳ | Sin estilo elegido por el dueño |
 | 2. Dirección | ⬜ | Faltan `storyboard.md` y `direccion.md` |
-| 3. Audio | ⬜ | Falta sintetizar voz (`audio_tiempos.json`) |
+| 3. Audio | ✅ | 55.1 s · QA audio: sin informe · `sonidos.json` ✓ |
 | 4. Escenas | ⬜ | 0/8 beats (sin escenas) · faltan: beat_01, beat_02, beat_03, beat_04, beat_05… |
 | 5. Cierre | ⬜ | Aún no se ha corrido `npm run cerrar` |
 | 6. Publicación | ⬜ | Pendiente (`publicacion.md`) |

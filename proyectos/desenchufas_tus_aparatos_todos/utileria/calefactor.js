@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { MAT, PALETA, cajaR, placaR, cil, pieza, grupo, ancla, propio } from './materiales.js';
 import { crearPiloto, girada } from './formas2a.js';
-import { crearCintas } from './cintas.js';
+import { crearSoplo } from './cintas.js';
 import { sombraContacto } from './sombra.js';
 
 export function crearCalefactor() {
@@ -22,7 +22,7 @@ export function crearCalefactor() {
   for (const s of [-1, 1]) g.add(cajaR(0.016, 0.034, 0.030, gris, s * 0.075 + 0.055, y0 + H + 0.006, 0, 0.005)); g.add(cajaR(0.18, 0.014, 0.034, gris, 0.055, y0 + H + 0.024, 0, 0.006));
   for (const x of [-0.150, 0.185]) { g.add(cajaR(0.030, 0.016, 0.210, gris, x, 0.062, 0, 0.006), cajaR(0.022, 0.040, 0.026, gris, x, 0.075, 0, 0.004)); for (const z of [-0.088, 0.088]) { const r = cil(0.026, 0.026, 0.020, MAT.hueco, x, 0.026, z, 40); r.rotation.z = Math.PI / 2; const t = cil(0.012, 0.012, 0.0215, MAT.metal, x, 0.026, z, 28); t.rotation.z = Math.PI / 2; g.add(r, t, cajaR(0.026, 0.036, 0.012, gris, x, 0.046, z, 0.004), sombraContacto(0.032, 0.036, { dx: x, dz: z, fuerza: 0.6, y: 0.0016 })); } }
   g.add(sombraContacto(0.29, 0.13, { fuerza: 0.42, y: 0.0012 }));
-  const aire = crearCintas({ n: 9, ancho: 0.34, largo: 0.62, grosor: 0.050, color: PALETA.ambar, onda: 0.028, opacidad: 0.8, abre: 0.15 }); aire.position.set(0.055, y0 + H + 0.02, 0.01); g.add(aire); const luz = new THREE.PointLight('#FF9A45', 0, 1.8, 1.6); luz.position.set(0.05, 0.40, 0.32); g.add(luz);
+  const aire = crearSoplo({ ancho: 0.48, largo: 0.62, color: '#FFC98A', opacidad: 0.60, abre: 0.25, veta: 6, rapidez: 0.7 }); aire.position.set(0.055, y0 + H - 0.03, 0.01); g.add(aire); const luz = new THREE.PointLight('#FF9A45', 0, 1.8, 1.6); luz.position.set(0.05, 0.40, 0.32); g.add(luz);
   g.calentar = (t = 0, k = 0) => { crema.emissiveIntensity = 0.16 * k; luz.intensity = 0.35 * k; p.poner(k, PALETA.ambar); aire.actualizar(t, k); return g; };
   g.add(cajaR(0.010, 0.022, 0.022, MAT.hueco, cx - 0.052, 0.110, 0, 0.003)); g.entrada = girada(ancla(g, cx - 0.057, 0.110, 0), 0, -Math.PI / 2); return g.calentar(0, 0).girar(0);
 }

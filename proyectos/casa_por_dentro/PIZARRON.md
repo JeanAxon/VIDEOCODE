@@ -3,6 +3,7 @@
 > **Estado vivo automático (0 tokens).** Punto único de entrada para retomar el proyecto con cualquier modelo. No edites este archivo a mano (`npm run pizarron -- --proyecto=casa_por_dentro`).
 
 - **Título:** La casa por dentro: quién dejó entrar el agua
+- **De prueba:** fuera del plan del canal y no se publica. Si al dueño le gusta: `npm run prueba -- --proyecto=casa_por_dentro --oficial --confirmado-en-chat`
 - **Quién hace y quién revisa:** guion: lo hace un agente, lo revisa el dueño · imagenes: lo hace un agente, lo revisa el dueño · voz: lo hace un agente, lo revisa el dueño
 - **Estado:** **EN CURSO · escenas** · 14 beats (91.3 s) · **Estilo:** Estudio 3D con rótulos · **Skill visual:** `vc-estudio3d`
 
