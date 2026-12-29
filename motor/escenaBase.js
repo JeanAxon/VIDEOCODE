@@ -1052,6 +1052,7 @@ export function crearEscenaBase(opciones = {}) {
   function registrarBucle(fnActualizar, opcionesBucle = {}) {
     const { diferirListo = false } = opcionesBucle || {};
     callbackActualizar = fnActualizar;
+    if (typeof window !== 'undefined') window.__VIDEOCODE_ESCENA__ = { escena, camara }; // para motor/marcaEnObjetos.js
 
     window.irAFrame = (frame, fps = 30) => {
       const cfgGlobal =

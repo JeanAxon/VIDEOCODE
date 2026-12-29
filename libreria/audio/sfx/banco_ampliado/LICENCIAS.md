@@ -252,3 +252,10 @@ Generado por `scripts/buscar_efectos.mjs`. Todo es de dominio público, CC0 o pr
 | clavija_meter_regleta.wav | Fabricado: golpe | VIDEOCODE | Propio | scripts/fabricar_sonido.mjs |
 | celular_conectar.wav | Fabricado: golpe | VIDEOCODE | Propio | scripts/fabricar_sonido.mjs |
 | moneda_topar.wav | Fabricado: metal | VIDEOCODE | Propio | scripts/fabricar_sonido.mjs |
+| tecla_telefono_tono.wav | Fabricado: pitido | VIDEOCODE | Propio | scripts/fabricar_sonido.mjs |
+| buzon_pitido.wav | Fabricado: pitido | VIDEOCODE | Propio | scripts/fabricar_sonido.mjs |
+| escudo_activar.wav | Fabricado: acierto | VIDEOCODE | Propio | scripts/fabricar_sonido.mjs |
+| llave_girar_cerradura_01.wav | Fabricado: metal | VIDEOCODE | Propio | scripts/fabricar_sonido.mjs |
+| llave_girar_cerradura_02.wav | Fabricado: metal | VIDEOCODE | Propio | scripts/fabricar_sonido.mjs |
+| celular_vibrar_01.wav | Fabricado: zumbido | VIDEOCODE | Propio | scripts/fabricar_sonido.mjs |
+| celular_vibrar_02.wav | Fabricado: zumbido | VIDEOCODE | Propio | scripts/fabricar_sonido.mjs |

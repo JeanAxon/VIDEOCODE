@@ -1,0 +1,862 @@
+{
+ "nombra": {
+  "peluquero": [
+   "barbero"
+  ],
+  "orejas": [
+   "julio",
+   "oreja",
+   "senora"
+  ],
+  "estiran": "-es la acusación",
+  "años": "-tiempo",
+  "prueba": [
+   "regla"
+  ],
+  "médico": [
+   "medico"
+  ],
+  "tenían": "-verbo",
+  "mayores": [
+   "senora",
+   "oreja"
+  ],
+  "grueso": "-medida",
+  "lápiz": [
+   "lapiz"
+  ],
+  "nadie": "-protesta",
+  "muchacho": "-recuerdo",
+  "lóbulo": [
+   "oreja",
+   "julio"
+  ],
+  "aretes": [
+   "oreja"
+  ],
+  "cartílago": [
+   "oreja"
+  ],
+  "resorte": [
+   "oreja"
+  ],
+  "orejotas": [
+   "julio"
+  ],
+  "disimule": "-pide un corte",
+  "calva": [
+   "julio"
+  ],
+  "milagro": "-remate"
+ },
+ "planos": [
+  {
+   "en": [
+    1
+   ],
+   "se_ve": "el peluquero tira de la oreja",
+   "lugar": "barbería",
+   "encuadre": "medio",
+   "personas": {
+    "julio": {
+     "ropa": "sueter",
+     "donde": "sillón",
+     "hace": "se asusta"
+    },
+    "barbero": {
+     "ropa": "camisa",
+     "donde": "junto al sillón",
+     "hace": "tira de la oreja"
+    }
+   },
+   "objetos": [
+    "sillon"
+   ],
+   "causa": "arranque"
+  },
+  {
+   "en": [
+    1,
+    "estirado"
+   ],
+   "se_ve": "la oreja se estira",
+   "lugar": "barbería",
+   "encuadre": "primer",
+   "personas": {
+    "julio": {
+     "ropa": "sueter",
+     "donde": "sillón",
+     "hace": "se asusta"
+    },
+    "barbero": {
+     "ropa": "camisa",
+     "donde": "junto al sillón",
+     "hace": "sigue tirando"
+    }
+   },
+   "objetos": [],
+   "causa": "el tirón",
+   "cara": false
+  },
+  {
+   "en": [
+    1,
+    "puros"
+   ],
+   "se_ve": "tirones",
+   "lugar": "barbería",
+   "encuadre": "medio",
+   "personas": {
+    "julio": {
+     "ropa": "sueter",
+     "donde": "sillón",
+     "hace": "aguanta"
+    },
+    "barbero": {
+     "ropa": "camisa",
+     "donde": "junto al sillón",
+     "hace": "da tirones"
+    }
+   },
+   "objetos": [],
+   "causa": "sigue el tirón"
+  },
+  {
+   "en": [
+    2
+   ],
+   "se_ve": "el peluquero se defiende con las tijeras",
+   "lugar": "barbería",
+   "encuadre": "medio",
+   "personas": {
+    "julio": {
+     "ropa": "sueter",
+     "donde": "sillón",
+     "hace": "lo mira enojado"
+    },
+    "barbero": {
+     "ropa": "camisa",
+     "donde": "junto al sillón",
+     "hace": "se defiende"
+    }
+   },
+   "objetos": [
+    "tijeras"
+   ],
+   "causa": "le echan la culpa"
+  },
+  {
+   "en": [
+    2,
+    "solo"
+   ],
+   "se_ve": "corta sobre la calva",
+   "lugar": "barbería",
+   "encuadre": "medio",
+   "personas": {
+    "julio": {
+     "ropa": "sueter",
+     "donde": "sillón",
+     "hace": "duda"
+    },
+    "barbero": {
+     "ropa": "camisa",
+     "donde": "junto al sillón",
+     "hace": "corta en el aire"
+    }
+   },
+   "objetos": [
+    "tijeras"
+   ],
+   "causa": "dice que solo corta pelo"
+  },
+  {
+   "en": [
+    2,
+    "orejas"
+   ],
+   "se_ve": "señala la oreja",
+   "lugar": "barbería",
+   "encuadre": "medio",
+   "personas": {
+    "julio": {
+     "ropa": "sueter",
+     "donde": "sillón",
+     "hace": "se asusta"
+    },
+    "barbero": {
+     "ropa": "camisa",
+     "donde": "junto al sillón",
+     "hace": "señala la oreja"
+    }
+   },
+   "objetos": [],
+   "causa": "culpa a los años"
+  },
+  {
+   "en": [
+    3
+   ],
+   "se_ve": "saca una regla",
+   "lugar": "barbería",
+   "encuadre": "medio",
+   "personas": {
+    "julio": {
+     "ropa": "sueter",
+     "donde": "sillón",
+     "hace": "duda"
+    },
+    "barbero": {
+     "ropa": "camisa",
+     "donde": "junto al sillón",
+     "hace": "enseña la regla"
+    }
+   },
+   "objetos": [
+    "regla"
+   ],
+   "causa": "quiere probarlo"
+  },
+  {
+   "en": [
+    3,
+    "médico"
+   ],
+   "se_ve": "médico mide a una paciente",
+   "lugar": "consultorio",
+   "encuadre": "medio",
+   "personas": {
+    "medico": {
+     "ropa": "bata",
+     "donde": "consultorio",
+     "hace": "mide la oreja"
+    },
+    "senora": {
+     "ropa": "sueter",
+     "donde": "silla",
+     "hace": "se deja medir"
+    }
+   },
+   "objetos": [
+    "regla"
+   ],
+   "causa": "la prueba es esa medición",
+   "une": "el peluquero cuenta la prueba",
+   "lamina": true
+  },
+  {
+   "en": [
+    3,
+    "regla"
+   ],
+   "se_ve": "la regla junto a la oreja",
+   "lugar": "consultorio",
+   "encuadre": "detalle",
+   "personas": {
+    "medico": {
+     "ropa": "bata",
+     "donde": "consultorio",
+     "hace": "mide"
+    },
+    "senora": {
+     "ropa": "sueter",
+     "donde": "silla",
+     "hace": "espera"
+    }
+   },
+   "objetos": [
+    "regla",
+    "senora"
+   ],
+   "causa": "acerca la regla",
+   "cara": false
+  },
+  {
+   "en": [
+    3,
+    "doscientas"
+   ],
+   "se_ve": "contador de pacientes",
+   "lugar": "consultorio",
+   "encuadre": "amplio",
+   "personas": {
+    "medico": {
+     "ropa": "bata",
+     "donde": "consultorio",
+     "hace": "mide"
+    },
+    "senora": {
+     "ropa": "sueter",
+     "donde": "silla",
+     "hace": "espera"
+    }
+   },
+   "objetos": [
+    "regla"
+   ],
+   "causa": "midió a muchos"
+  },
+  {
+   "en": [
+    4
+   ],
+   "se_ve": "dos orejas en pizarras, 30 y 93 años",
+   "lugar": "consultorio",
+   "encuadre": "amplio",
+   "personas": {},
+   "objetos": [
+    "oreja",
+    "caba"
+   ],
+   "causa": "se comparan los medidos"
+  },
+  {
+   "en": [
+    4,
+    "mayores"
+   ],
+   "se_ve": "la de 93 es más larga",
+   "lugar": "consultorio",
+   "encuadre": "medio",
+   "personas": {},
+   "objetos": [
+    "oreja",
+    "caba"
+   ],
+   "causa": "crece la segunda"
+  },
+  {
+   "en": [
+    5
+   ],
+   "se_ve": "la regla en detalle",
+   "lugar": "consultorio",
+   "encuadre": "detalle",
+   "personas": {
+    "medico": {
+     "ropa": "bata",
+     "donde": "consultorio",
+     "hace": "mide"
+    },
+    "senora": {
+     "ropa": "sueter",
+     "donde": "silla",
+     "hace": "espera"
+    }
+   },
+   "objetos": [
+    "regla",
+    "senora"
+   ],
+   "causa": "de ahí sale la cuenta",
+   "cara": false
+  },
+  {
+   "en": [
+    5,
+    "cada"
+   ],
+   "se_ve": "el peluquero cuenta con los dedos",
+   "lugar": "barbería",
+   "encuadre": "medio",
+   "personas": {
+    "julio": {
+     "ropa": "sueter",
+     "donde": "sillón",
+     "hace": "escucha"
+    },
+    "barbero": {
+     "ropa": "camisa",
+     "donde": "junto al sillón",
+     "hace": "cuenta"
+    }
+   },
+   "objetos": [
+    "sillon"
+   ],
+   "causa": "sigue contando",
+   "une": "la misma voz del peluquero"
+  },
+  {
+   "en": [
+    6
+   ],
+   "se_ve": "pone un lápiz junto a la oreja",
+   "lugar": "barbería",
+   "encuadre": "medio",
+   "personas": {
+    "julio": {
+     "ropa": "sueter",
+     "donde": "sillón",
+     "hace": "escucha"
+    },
+    "barbero": {
+     "ropa": "camisa",
+     "donde": "junto al sillón",
+     "hace": "sostiene el lápiz"
+    }
+   },
+   "objetos": [
+    "lapiz"
+   ],
+   "causa": "suma los años"
+  },
+  {
+   "en": [
+    6,
+    "grueso"
+   ],
+   "se_ve": "el lápiz junto a la oreja",
+   "lugar": "barbería",
+   "encuadre": "detalle",
+   "personas": {
+    "julio": {
+     "ropa": "sueter",
+     "donde": "sillón",
+     "hace": "mira"
+    },
+    "barbero": {
+     "ropa": "camisa",
+     "donde": "junto al sillón",
+     "hace": "sostiene el lápiz"
+    }
+   },
+   "objetos": [
+    "lapiz"
+   ],
+   "causa": "compara el tamaño",
+   "cara": false
+  },
+  {
+   "en": [
+    6,
+    "dice"
+   ],
+   "se_ve": "cara del peluquero",
+   "lugar": "barbería",
+   "encuadre": "primer",
+   "personas": {
+    "julio": {
+     "ropa": "sueter",
+     "donde": "sillón",
+     "hace": "mira"
+    },
+    "barbero": {
+     "ropa": "camisa",
+     "donde": "junto al sillón",
+     "hace": "habla serio"
+    }
+   },
+   "objetos": [
+    "lapiz"
+   ],
+   "causa": "remata la cuenta"
+  },
+  {
+   "en": [
+    7
+   ],
+   "se_ve": "don Julio protesta",
+   "lugar": "barbería",
+   "encuadre": "primer",
+   "personas": {
+    "julio": {
+     "ropa": "sueter",
+     "donde": "sillón",
+     "hace": "protesta"
+    }
+   },
+   "objetos": [
+    "sillon"
+   ],
+   "causa": "no le convence"
+  },
+  {
+   "en": [
+    7,
+    "nadie"
+   ],
+   "se_ve": "levanta un dedo",
+   "lugar": "barbería",
+   "encuadre": "medio",
+   "personas": {
+    "julio": {
+     "ropa": "sueter",
+     "donde": "sillón",
+     "hace": "levanta un dedo"
+    }
+   },
+   "objetos": [
+    "sillon"
+   ],
+   "causa": "explica su queja"
+  },
+  {
+   "en": [
+    8
+   ],
+   "se_ve": "el peluquero asiente",
+   "lugar": "barbería",
+   "encuadre": "primer",
+   "personas": {
+    "julio": {
+     "ropa": "sueter",
+     "donde": "sillón",
+     "hace": "sonríe"
+    },
+    "barbero": {
+     "ropa": "camisa",
+     "donde": "junto al sillón",
+     "hace": "asiente"
+    }
+   },
+   "objetos": [
+    "sillon"
+   ],
+   "causa": "le da la razón"
+  },
+  {
+   "en": [
+    8,
+    "compararon"
+   ],
+   "se_ve": "en la banca, un joven y una señora",
+   "lugar": "barbería",
+   "encuadre": "medio",
+   "personas": {
+    "joven": {
+     "ropa": "camisa",
+     "donde": "banca",
+     "hace": "espera turno"
+    },
+    "senora": {
+     "ropa": "sueter",
+     "donde": "banca",
+     "hace": "espera turno"
+    }
+   },
+   "objetos": [
+    "banca"
+   ],
+   "causa": "ejemplo: personas distintas"
+  },
+  {
+   "en": [
+    8,
+    "mismas"
+   ],
+   "se_ve": "las dos personas de cerca",
+   "lugar": "barbería",
+   "encuadre": "medio",
+   "personas": {
+    "joven": {
+     "ropa": "camisa",
+     "donde": "banca",
+     "hace": "espera turno"
+    },
+    "senora": {
+     "ropa": "sueter",
+     "donde": "banca",
+     "hace": "espera turno"
+    }
+   },
+   "objetos": [
+    "banca"
+   ],
+   "causa": "se miran"
+  },
+  {
+   "en": [
+    9
+   ],
+   "se_ve": "barras de tres estudios",
+   "lugar": "consultorio",
+   "encuadre": "medio",
+   "personas": {},
+   "objetos": [
+    "barras",
+    "caba"
+   ],
+   "causa": "otros midieron también",
+   "une": "la voz sigue con los estudios"
+  },
+  {
+   "en": [
+    9,
+    "todos"
+   ],
+   "se_ve": "dos orejas: la del mayor es más larga",
+   "lugar": "consultorio",
+   "encuadre": "amplio",
+   "personas": {},
+   "objetos": [
+    "oreja",
+    "caba"
+   ],
+   "causa": "se comparan"
+  },
+  {
+   "en": [
+    10
+   ],
+   "se_ve": "el lóbulo se alarga",
+   "lugar": "consultorio",
+   "encuadre": "medio",
+   "personas": {},
+   "objetos": [
+    "oreja",
+    "caba"
+   ],
+   "causa": "dónde crece más"
+  },
+  {
+   "en": [
+    10,
+    "donde"
+   ],
+   "se_ve": "el arete en el lóbulo",
+   "lugar": "consultorio",
+   "encuadre": "primer",
+   "personas": {},
+   "objetos": [
+    "oreja",
+    "caba"
+   ],
+   "causa": "ahí va el arete"
+  },
+  {
+   "en": [
+    11
+   ],
+   "se_ve": "resorte dentro de la oreja",
+   "lugar": "consultorio",
+   "encuadre": "primer",
+   "personas": {},
+   "objetos": [
+    "oreja"
+   ],
+   "causa": "ahora la parte de arriba"
+  },
+  {
+   "en": [
+    11,
+    "resorte"
+   ],
+   "se_ve": "el resorte rebota",
+   "lugar": "consultorio",
+   "encuadre": "primer",
+   "personas": {},
+   "objetos": [
+    "oreja"
+   ],
+   "causa": "pierde resorte"
+  },
+  {
+   "en": [
+    11,
+    "gravedad"
+   ],
+   "se_ve": "la oreja cede",
+   "lugar": "consultorio",
+   "encuadre": "medio",
+   "personas": {},
+   "objetos": [
+    "oreja"
+   ],
+   "causa": "la gravedad tira"
+  },
+  {
+   "en": [
+    12
+   ],
+   "se_ve": "don Julio celebra",
+   "lugar": "barbería",
+   "encuadre": "medio",
+   "personas": {
+    "julio": {
+     "ropa": "sueter",
+     "donde": "sillón",
+     "hace": "celebra"
+    },
+    "barbero": {
+     "ropa": "camisa",
+     "donde": "junto al sillón",
+     "hace": "se asusta"
+    }
+   },
+   "objetos": [],
+   "causa": "saca su conclusión",
+   "une": "don Julio responde a lo que oyó"
+  },
+  {
+   "en": [
+    12,
+    "vivir"
+   ],
+   "se_ve": "sueña con cien años",
+   "lugar": "barbería",
+   "encuadre": "primer",
+   "personas": {
+    "julio": {
+     "ropa": "sueter",
+     "donde": "sillón",
+     "hace": "celebra"
+    }
+   },
+   "objetos": [],
+   "causa": "se entusiasma"
+  },
+  {
+   "en": [
+    13
+   ],
+   "se_ve": "el peluquero niega",
+   "lugar": "barbería",
+   "encuadre": "primer",
+   "personas": {
+    "julio": {
+     "ropa": "sueter",
+     "donde": "sillón",
+     "hace": "duda"
+    },
+    "barbero": {
+     "ropa": "camisa",
+     "donde": "junto al sillón",
+     "hace": "niega con la cabeza"
+    }
+   },
+   "objetos": [
+    "sillon"
+   ],
+   "causa": "lo corrige"
+  },
+  {
+   "en": [
+    13,
+    "lóbulo"
+   ],
+   "se_ve": "la oreja de cerca",
+   "lugar": "barbería",
+   "encuadre": "detalle",
+   "personas": {
+    "julio": {
+     "ropa": "sueter",
+     "donde": "sillón",
+     "hace": "se desanima"
+    }
+   },
+   "objetos": [],
+   "causa": "el lóbulo no predice",
+   "cara": false
+  },
+  {
+   "en": [
+    14
+   ],
+   "se_ve": "don Julio se toca las orejas",
+   "lugar": "barbería",
+   "encuadre": "medio",
+   "personas": {
+    "julio": {
+     "ropa": "sueter",
+     "donde": "sillón",
+     "hace": "enseña las orejas"
+    },
+    "barbero": {
+     "ropa": "camisa",
+     "donde": "junto al sillón",
+     "hace": "escucha"
+    }
+   },
+   "objetos": [],
+   "causa": "se resigna"
+  },
+  {
+   "en": [
+    14,
+    "corte"
+   ],
+   "se_ve": "pide un corte",
+   "lugar": "barbería",
+   "encuadre": "primer",
+   "personas": {
+    "julio": {
+     "ropa": "sueter",
+     "donde": "sillón",
+     "hace": "pide un corte"
+    }
+   },
+   "objetos": [
+    "sillon"
+   ],
+   "causa": "pide ayuda"
+  },
+  {
+   "en": [
+    15
+   ],
+   "se_ve": "el peluquero mira la calva",
+   "lugar": "barbería",
+   "encuadre": "medio",
+   "personas": {
+    "julio": {
+     "ropa": "sueter",
+     "donde": "sillón",
+     "hace": "agacha la cabeza"
+    },
+    "barbero": {
+     "ropa": "camisa",
+     "donde": "junto al sillón",
+     "hace": "mira la calva"
+    }
+   },
+   "objetos": [
+    "sillon"
+   ],
+   "causa": "le piden disimular"
+  },
+  {
+   "en": [
+    15,
+    "con"
+   ],
+   "se_ve": "se encoge de hombros",
+   "lugar": "barbería",
+   "encuadre": "medio",
+   "personas": {
+    "julio": {
+     "ropa": "sueter",
+     "donde": "sillón",
+     "hace": "se asusta"
+    },
+    "barbero": {
+     "ropa": "camisa",
+     "donde": "junto al sillón",
+     "hace": "se encoge de hombros"
+    }
+   },
+   "objetos": [
+    "sillon"
+   ],
+   "causa": "no hay pelo"
+  },
+  {
+   "en": [
+    15,
+    "milagro"
+   ],
+   "se_ve": "cara de don Julio",
+   "lugar": "barbería",
+   "encuadre": "primer",
+   "personas": {
+    "julio": {
+     "ropa": "sueter",
+     "donde": "sillón",
+     "hace": "se enoja"
+    }
+   },
+   "objetos": [],
+   "causa": "el remate"
+  }
+ ]
+}

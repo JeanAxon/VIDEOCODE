@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { RAIZ_REPO, leerJsonOpcional, resolverRutasProyecto } from './nucleo_proyectos.mjs';
-import { abrirNavegador } from './equipo_local.mjs';
+import { abrirNavegador, encontrarChromiumOpcional } from './equipo_local.mjs';
 import { aplicaRitmo, auditarRitmo, motivosRitmo } from './auditoria_ritmo.mjs';
 import { aplicaAuditoriaVisual, auditarVisual, motivosVisual } from './auditoria_visual.mjs';
 import { auditarContraste } from './auditoria_contraste.mjs';
@@ -38,38 +38,6 @@ function resumirLineasError(texto) {
   return [...new Set(claves.length ? claves : lineas.slice(-6))]
     .slice(0, MAX_LINEAS_ERROR)
     .map((l) => (l.length > 240 ? `${l.slice(0, 239)}…` : l));
-}
-
-function encontrarChromiumOpcional(chromium) {
-  try {
-    const canonica = chromium.executablePath();
-    if (canonica && fs.existsSync(canonica)) return canonica;
-  } catch {
-    /* continuar con búsqueda local */
-  }
-  const esWin = process.platform === 'win32';
-  const esMac = process.platform === 'darwin';
-  const bases = esWin
-    ? [path.join(process.env.LOCALAPPDATA || '', 'ms-playwright')]
-    : esMac
-      ? [path.join(process.env.HOME || '', 'Library', 'Caches', 'ms-playwright')]
-      : [path.join(process.env.XDG_CACHE_HOME || path.join(process.env.HOME || '', '.cache'), 'ms-playwright')];
-  const relativos = esWin
-    ? ['chrome-win64/chrome.exe', 'chrome-win/chrome.exe']
-    : esMac
-      ? ['chrome-mac/Chromium.app/Contents/MacOS/Chromium', 'chrome-mac-arm64/Chromium.app/Contents/MacOS/Chromium']
-      : ['chrome-linux64/chrome', 'chrome-linux/chrome'];
-  for (const base of bases) {
-    if (!base || !fs.existsSync(base)) continue;
-    const carpetas = fs.readdirSync(base).filter((n) => /^chromium-\d+$/.test(n)).sort().reverse();
-    for (const c of carpetas) {
-      for (const rel of relativos) {
-        const candidato = path.join(base, c, ...rel.split('/'));
-        if (fs.existsSync(candidato)) return candidato;
-      }
-    }
-  }
-  return undefined;
 }
 
 /**

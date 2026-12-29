@@ -1,12 +1,12 @@
-// Verificar: comprobar qué video es cada reel de Facebook, y ordenar los proyectos (cola, archivo, papelera).
+// Verificar: comprobar qué video es cada reel de Facebook, y ordenar los proyectos (secciones, cola y papelera).
 import { $, avisar, diaCorto, fechaCorta, html, num, pedir, peso, preguntar, reloj, sinAcentos } from './util.js';
-import { administrarVarios, eliminar } from './acciones.js';
+import { eliminar } from './acciones.js';
+import { SECCION, abrirMenu, botonMas, mover, pestanas } from './secciones.js';
 import { capturasHtml, prepararCapturas, subiendo } from './capturas.js';
 
 const CERCA_SEG = 12;
-const FASE = { produccion: 'En producción', cola: 'En la cola', por_publicar: 'Por publicar', publicado: 'Publicado', archivado: 'Archivado' };
 /** Lo que el dueño tenía abierto o elegido: sobrevive a los refrescos. */
-const estado = { reel: null, desde: null, propuesta: undefined, saltados: new Set(), ver: 'pendientes', proyectos: 'sin_publicar', elegidos: new Set(), pegadas: [], lista: false };
+const estado = { reel: null, desde: null, propuesta: undefined, saltados: new Set(), ver: 'pendientes', proyectos: 'por_publicar', elegidos: new Set(), pegadas: [], lista: false };
 
 const base = (id) => id.replace(/_(v\d+|original|definitivo|p\d+|en)$/i, '');
 const refrescar = () => dispatchEvent(new Event('refrescar'));
@@ -193,37 +193,33 @@ async function dibujarProyectos(vista, proyectos) {
   const lugar = location.hash;
   const [{ papelera, espacio }, { reels }] = await Promise.all([pedir('papelera'), pedir('rendimiento')]);
   if (location.hash !== lugar) return;
-  const grupos = {
-    sin_publicar: ['Sin publicar', proyectos.filter((p) => !['publicado', 'archivado'].includes(p.fase))],
-    publicados: ['Publicados', proyectos.filter((p) => p.fase === 'publicado')],
-    archivados: ['Archivados', proyectos.filter((p) => p.fase === 'archivado')],
-    papelera: ['Papelera', papelera],
-  };
   const enPapelera = estado.proyectos === 'papelera';
   const claveDe = (v) => v.clave || v.id;
   const bytesDe = (v) => v.bytes ?? espacio[v.id] ?? 0;
   const suma = (l) => l.reduce((t, v) => t + bytesDe(v), 0);
   // Por nombre interno: así las versiones de un mismo video quedan juntas.
-  const visibles = enPapelera ? papelera : [...grupos[estado.proyectos][1]].sort((a, b) => base(a.id).localeCompare(base(b.id)) || a.id.localeCompare(b.id));
+  const visibles = enPapelera ? papelera : proyectos.filter((p) => p.fase === estado.proyectos).sort((a, b) => base(a.id).localeCompare(base(b.id)) || a.id.localeCompare(b.id));
   const claves = new Set(visibles.map(claveDe));
   for (const c of estado.elegidos) if (!claves.has(c)) estado.elegidos.delete(c);
   const verificados = new Set(reels.filter((r) => r.manual).map((r) => r.proyecto));
   const nota = (p) => {
     if (enPapelera) return `Eliminado el ${fechaCorta(p.eliminado)}`;
     if (p.fase === 'archivado') return '';
-    if (p.fase !== 'publicado') return FASE[p.fase];
+    if (p.fase === 'prueba') return p.video ? 'Tiene video' : 'Aún sin video';
+    if (p.fase !== 'publicado') return SECCION[p.fase];
     return p.reel ? `${num(p.reel.visualizaciones)} vistas${verificados.has(p.id) ? '' : ' · por verificar'}` : 'Sin datos de Facebook';
   };
 
   vista.innerHTML = html`${cabecera('proyectos', reels.filter((r) => !r.manual).length)}<h1 class="oculto">Ordenar videos</h1>
-    <div class="barra-lista"><div class="filtros" role="group" aria-label="Qué proyectos ver">${Object.entries(grupos).map(([k, [t, l]]) => html`<button type="button" data-ver="${k}" aria-pressed="${estado.proyectos === k}">${t} <span class="numero">${l.length}</span></button>`)}</div>
+    ${pestanas(proyectos, estado.proyectos, { sin: ['idea'], extra: { papelera: ['Papelera', papelera.length] } })}
+    <div class="barra-lista"><h2>${enPapelera ? 'Papelera' : SECCION[estado.proyectos]}</h2>
       ${visibles.length > 0 && html`<label class="todos"><input type="checkbox" id="todos"> Elegir todos</label>`}</div>
-    ${visibles.length ? html`<ul class="proyectos">${visibles.map((v) => html`<li><label><input type="checkbox" value="${claveDe(v)}" ${estado.elegidos.has(claveDe(v)) ? html`checked` : ''}><span class="oculto">Elegir ${v.titulo}</span></label>
+    ${visibles.length ? html`<ul class="proyectos">${visibles.map((v) => html`<li ${enPapelera ? '' : html`data-tarjeta="${v.id}"`}><label><input type="checkbox" value="${claveDe(v)}" ${estado.elegidos.has(claveDe(v)) ? html`checked` : ''}><span class="oculto">Elegir ${v.titulo}</span></label>
         <div class="portada">${v.portada && html`<img src="${v.portada}" alt="" loading="lazy">`}</div>
         <div><h3>${enPapelera ? v.titulo : html`<a href="#/video/${encodeURIComponent(v.id)}">${v.titulo}</a>`}</h3>${v.inicio && html`<p class="inicio">${v.inicio}</p>`}${nota(v) && html`<p class="tenue">${nota(v)}</p>`}</div>
-        <p class="numero medida">${v.duracionSeg > 0 && html`${reloj(v.duracionSeg)}<br>`}${peso(bytesDe(v))}</p></li>`)}</ul>` : html`<p class="vacio">${enPapelera ? 'La papelera está vacía.' : 'Aquí no hay videos.'}</p>`}
+        <p class="numero medida">${v.duracionSeg > 0 && html`${reloj(v.duracionSeg)}<br>`}${peso(bytesDe(v))}</p>${!enPapelera && botonMas(v)}</li>`)}</ul>` : html`<p class="vacio">${enPapelera ? 'La papelera está vacía.' : 'Aquí no hay videos.'}</p>`}
     <div class="guardar" id="elegidos" hidden><span></span>${enPapelera ? html`<button type="button" class="boton" data-lote="recuperar">Recuperar</button><button type="button" class="boton" data-lote="borrar">Borrar para siempre</button>`
-      : html`${['sin_publicar', 'archivados'].includes(estado.proyectos) && html`<button type="button" class="boton" data-lote="cola">Poner en la cola</button>`}${estado.proyectos === 'archivados' ? html`<button type="button" class="boton" data-lote="sacar">Sacar del archivo</button>` : html`<button type="button" class="boton" data-lote="archivar">Archivar</button>`}<button type="button" class="boton" data-lote="eliminar">Eliminar</button>`}</div>`;
+      : html`${!['prueba', 'publicado'].includes(estado.proyectos) && html`<button type="button" class="boton" data-lote="publicados">Marcar como publicados</button>`}<button type="button" class="boton" data-lote="mover" aria-haspopup="menu">Mover a…</button><button type="button" class="boton" data-lote="eliminar">Eliminar</button>`}</div>`;
 
   const elegidos = () => visibles.filter((v) => estado.elegidos.has(claveDe(v)));
   const contar = () => {
@@ -241,16 +237,14 @@ async function dibujarProyectos(vista, proyectos) {
     contar();
   };
 
-  const enLote = (l, cambios, uno, varios) => { estado.elegidos.clear(); return administrarVarios(l, cambios, l.length === 1 ? uno : `${l.length} videos ${varios}.`); };
   const enPapel = async (accion, cuerpos, aviso) => {
     try { for (const c of cuerpos) await pedir(`papelera/${accion}`, c); avisar(aviso); } catch (e) { avisar(e.message); }
     estado.elegidos.clear();
     refrescar();
   };
   const LOTE = {
-    cola: (l) => enLote(l, { cola: true }, 'En la cola.', 'en la cola'),
-    archivar: (l) => enLote(l, { archivado: true }, 'Archivado.', 'archivados'),
-    sacar: (l) => enLote(l, { archivado: false }, 'Fuera del archivo.', 'fuera del archivo'),
+    publicados: (l) => mover(l, 'publicado'),
+    mover(l, boton) { const r = boton.getBoundingClientRect(); abrirMenu(l, { x: r.left, sobre: r.top }, boton); },
     eliminar: (l) => eliminar(l, suma(l)),
     recuperar: (l) => enPapel('recuperar', l.map((v) => ({ clave: v.clave })), 'Recuperado.'),
     async borrar(l) {
@@ -260,6 +254,6 @@ async function dibujarProyectos(vista, proyectos) {
   };
   vista.onclick = (e) => {
     const b = e.target.closest('button');
-    if (b?.dataset.ver) { estado.proyectos = b.dataset.ver; estado.elegidos.clear(); dibujarProyectos(vista, proyectos); } else if (b?.dataset.lote) LOTE[b.dataset.lote](elegidos());
+    if (b?.dataset.ver) { estado.proyectos = b.dataset.ver; estado.elegidos.clear(); dibujarProyectos(vista, proyectos); } else if (b?.dataset.lote) LOTE[b.dataset.lote](elegidos(), b);
   };
 }

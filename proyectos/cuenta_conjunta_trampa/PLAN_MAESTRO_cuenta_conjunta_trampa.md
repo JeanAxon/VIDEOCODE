@@ -7,10 +7,10 @@
 > **Aviso editorial obligatorio:** Contenido informativo y educativo; no constituye asesoría legal ni financiera.
 
 <!-- AUTO:ESTADO_PLAN:INICIO -->
-## Estado vivo automático *(0 tokens · actualizado: 3/12/2026, 19:57:43)*
-> **No edites este bloque a mano.** Refresca con `node scripts/estado_plan.mjs --proyecto=cuenta_conjunta_trampa` · Marca tandas revisadas con visión con `--visto=1-6`, `--visto=7-12`, `--visto=13-18`, `--visto=19-22`, `--visto=mp4`.
+## Estado vivo automático *(0 tokens · actualizado: 28/12/2026, 15:01:23)*
+> **No edites este bloque a mano.** Refresca con `node scripts/estado_plan.mjs --proyecto=cuenta_conjunta_trampa` · Marca tandas revisadas con visión con `--visto=1-6`, `--visto=7-12`, `--visto=mp4`.
 
-**Progreso:** **0/9 pasos listos** · **Gasto:** sin medición aún (`npm run tokens:runs` al cerrar cada fase)
+**Progreso:** **1/7 pasos listos** · **Gasto:** sin medición aún (`npm run tokens:runs` al cerrar cada fase)
 
 ### ▶ SIGUIENTE PASO: `C1.1` — Guion y manifiesto (`proyecto.json` + `guion.json`)
 ```bash
@@ -20,13 +20,11 @@ Ver Prompt Compuerta 1 (Fase 1A) en este plan
 | Hecho | ID | Paso | Evidencia real en disco |
 |---|---|---|---|
 | [ ] | C1.1 | Guion y manifiesto (`proyecto.json` + `guion.json`) | falta crear |
-| [ ] | C1.2 | Voz TTS + alineación (`audio` + `anclas:palabras`) | sin audio · sin anclas |
+| [x] | C1.2 | Voz TTS + alineación (`audio` + `anclas:palabras`) | audio OK · anclas OK |
 | [ ] | C1.3 | Compuerta 1 QA (`--solo-guion-audio`) | sin ejecutar |
-| [ ] | C2.0 | Base visual + esqueletos (`--modo=papel2d`) + utilería SVG | index:no · proyecto.js:no · utilería:0 · beats:0/22 |
+| [ ] | C2.0 | Base visual + esqueletos (`--modo=estudio3d`) + utilería | modo:estudio3d · index:no · proyecto.js:no · utilería:1 · beats:0/12 |
 | [ ] | C2.1 | Tanda visual beats 1..6 + visión | 0/6 beats en disco |
 | [ ] | C2.2 | Tanda visual beats 7..12 + visión | 0/6 beats en disco |
-| [ ] | C2.3 | Tanda visual beats 13..18 + visión | 0/6 beats en disco |
-| [ ] | C2.4 | Tanda visual beats 19..22 + visión | 0/4 beats en disco |
 | [ ] | C2.5 | QA completo + mezcla pro (`−14 LUFS`) + render MP4 | qa:no · mezcla_pro:no · mp4:no |
 <!-- AUTO:ESTADO_PLAN:FIN -->
 

@@ -74,11 +74,26 @@ const muestras = (p) => [0, .25, .5, .75, 1].map((k) => Math.round(p.desde + k *
 const medio = (p) => Math.floor((p.desde + p.hasta) / 2);
 const guardarFicha = () => fs.writeFileSync(rutaFicha, JSON.stringify(ficha));
 
+// La tarjeta no dibuja siempre igual: el mismo instante, repetido, mueve hasta 9 de 255 y unos 400 valores en más de 4 (medido; un cambio de color tenue, 600).
+// Ese ruido coincide en algún intento; un cambio de verdad, en ninguno.
+// Un cambio muy tenue no llega a 4 en ningún punto, pero mueve el color medio de una zona entera: medido, .49 o más; el ruido, .35 o menos en su mejor intento.
+const zona = (a, b, ancho) => {
+  const suma = new Map();
+  for (let j = 0; j < a.length; j += 1) { const p = Math.floor(j / 3); const k = (Math.floor(Math.floor(p / ancho) / 15) * 100 + Math.floor((p % ancho) / 15)) * 3 + j % 3; const z = suma.get(k) || [0, 0]; z[0] += a[j] - b[j]; z[1] += 1; suma.set(k, z); }
+  return Math.max(...[...suma.values()].map(([s, n]) => Math.abs(s / n)));
+};
+const seVeIgual = async (pagina, f, antes, lado, vale) => {
+  for (let i = 0; i < 8; i += 1) {
+    const ahora = Buffer.from(await pagina.evaluate(async ([t, l]) => { await window.frame(t, 0); return window.testigo(...l); }, [f / 30, lado]), 'base64');
+    let movidos = 0; let max = 0;
+    for (let j = 0; j < ahora.length; j += 1) { const d = Math.abs(ahora[j] - antes[j]); if (d > 4) movidos += 1; if (d > max) max = d; }
+    if (ahora.length === antes.length && vale(movidos, max, () => zona(ahora, antes, lado[0]))) return true;
+  }
+  return false;
+};
 // Un fotograma de cada plano guardado se compara con el de entonces: descubre lo que un plano deja cambiado a otro.
 await repartir(planos.filter((p) => !rehacer.has(p)), 25, async (pagina, p) => {
-  const ahora = Buffer.from(await pagina.evaluate(async (t) => { await window.frame(t, 0); return window.testigo(); }, medio(p) / 30), 'base64');
-  const antes = Buffer.from(ficha.testigos[p.huella], 'base64');
-  if (ahora.length !== antes.length || ahora.some((v, j) => Math.abs(v - antes[j]) > 4)) { rehacer.add(p); console.log(`plano ${p.n}: su código no cambió, pero se ve distinto; se rehace`); }
+  if (!await seVeIgual(pagina, medio(p), Buffer.from(ficha.testigos[p.huella], 'base64'), [54, 96], (movidos) => !movidos)) { rehacer.add(p); console.log(`plano ${p.n}: su código no cambió, pero se ve distinto; se rehace`); }
 });
 // Cambió algo compartido: si el código del plano es el mismo y cinco fotogramas salen iguales, vale lo ya dibujado.
 const libres = new Map(Object.entries(ficha.clips).filter(([h]) => !planos.some((p) => p.huella === h) && fs.existsSync(path.join(dir, `${h}.mp4`)) && fs.existsSync(path.join(dir, `${h}.json`))));
@@ -90,10 +105,7 @@ const posibles = todo || tardioCambiado ? [] : planos.filter((p) => rehacer.has(
 });
 await repartir(posibles, 6, async (pagina, { p, h, c }) => {
   for (const [i, f] of muestras(p).entries()) {
-    const ahora = Buffer.from(await pagina.evaluate(async (t) => { await window.frame(t, 0); return window.testigo(135, 240); }, f / 30), 'base64');
-    const antes = Buffer.from(c.cuadros[i], 'base64'); // medido: la tarjeta sola mueve algún borde hasta 10 de 255 y menos de 300 valores en más de 4; un cambio de color tenue mueve 600
-    let movidos = 0;
-    if (ahora.length !== antes.length || ahora.some((v, j) => { const d = Math.abs(v - antes[j]); if (d > 4) movidos += 1; return d > 12; }) || movidos > 300) return;
+    if (!await seVeIgual(pagina, f, Buffer.from(c.cuadros[i], 'base64'), [135, 240], (movidos, max, media) => movidos <= 450 && max <= 12 && media() <= .4)) return;
   }
   fs.renameSync(path.join(dir, `${h}.json`), path.join(dir, `${p.huella}.json`));
   fs.renameSync(path.join(dir, `${h}.mp4`), p.archivo);
@@ -163,16 +175,21 @@ if (pendientes.length < planos.length) for (const f of Object.keys(ficha.tardios
 ficha.tardios = Object.fromEntries([...tardios].map((f) => [f, huellaArchivo(f)]));
 guardarFicha();
 
-// Hojas a 2 fotogramas por segundo: así se ve el movimiento sin abrir el video.
+// Hojas para el revisor, de 8 fotogramas grandes: h_* (uno por segundo), cortes_* (cómo acaba un plano | cómo empieza el siguiente) y, tras corregir, cambios_*.
 const hojas = path.join(salida, 'hojas');
 fs.rmSync(hojas, { recursive: true, force: true });
 fs.mkdirSync(hojas, { recursive: true });
-const hora = (color, extra = '') => `drawtext=text='%{pts\\:hms}':x=4:y=4:fontsize=16:fontcolor=${color}:box=1:boxcolor=black${extra}`;
-execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', final, '-vf', `fps=2,scale=216:-1,${hora('yellow')},tile=8x4`, '-q:v', '3', path.join(hojas, 'h_%d.jpg')], { stdio: 'inherit' });
-// Tras una corrección: los planos rehechos (hora en amarillo) y su vecino de cada lado (en blanco), a 4 por segundo.
+const hora = (color, extra = '') => `drawtext=text='%{pts\\:hms}':x=6:y=6:fontsize=26:fontcolor=${color}:box=1:boxcolor=black${extra}`;
+const hoja = (nombre, filtro) => execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', final, '-vf', filtro, '-fps_mode', 'vfr', '-q:v', '3', path.join(hojas, `${nombre}_%d.jpg`)], { stdio: 'inherit' });
+const GRANDE = 'scale=400:-1';
+hoja('h', `select='not(mod(n-15,30))',${GRANDE},${hora('yellow')},tile=4x2`);
+const deCorte = planos.slice(1).flatMap((p) => [p.desde - 1, p.desde]);
+if (deCorte.length) hoja('cortes', `select='${deCorte.map((f) => `eq(n,${f})`).join('+')}',${GRANDE},${hora('yellow')},tile=2x1,tile=2x2:margin=10:padding=26:color=white`);
+// Los planos rehechos (hora en amarillo) y su vecino de cada lado (en blanco), a 2 por segundo.
 if (pendientes.length && pendientes.length < planos.length) {
   const entre = (l) => l.map((p) => `between(t,${(p.desde / 30 - .001).toFixed(3)},${(p.hasta / 30 - .01).toFixed(3)})`).join('+');
   const cerca = planos.filter((p, i) => [planos[i - 1], p, planos[i + 1]].some((x) => rehacer.has(x)));
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', final, '-vf', `fps=4,select='${entre(cerca)}',scale=216:-1,${hora('white')},${hora('yellow', `:enable='${entre(pendientes)}'`)},tile=8x4`, '-fps_mode', 'vfr', '-q:v', '3', path.join(hojas, 'cambios_%d.jpg')], { stdio: 'inherit' });
+  hoja('cambios', `fps=2,select='${entre(cerca)}',${GRANDE},${hora('white')},${hora('yellow', `:enable='${entre(pendientes)}'`)},tile=4x2`);
 }
+fs.writeFileSync(path.join(hojas, 'guion.txt'), `${info.voz.subtitulos.map((g) => `${g.palabras[0][1].toFixed(1)} s · ${g.palabras.map((p) => p[0]).join(' ')}`).join('\n')}\n`);
 console.log(`video listo en ${seg()} (dibujado a los ${dibujado}): ${pendientes.length} de ${planos.length} planos rehechos`);

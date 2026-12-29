@@ -22,6 +22,8 @@ const PARTE = 12 * 1024 * 1024; // una subida grande se corta con facilidad; por
 const SUBIDAS_A_LA_VEZ = 4;
 const CABE_EN_LLAMADA = 600 * 1024; // hasta aquí los cambios viajan dentro de la orden, sin subir archivos aparte
 const NUCLEO = ['.agentmesh', '.agents/skills/vc-directo', 'interfaz', 'package.json', 'package-lock.json', 'vite.config.mjs', 'motor', 'scripts', 'reglas', 'libreria'];
+// Biblioteca común del modo directo: la importan pruebas de scripts/, y el pre-vuelo exige que todo import exista.
+const BIBLIOTECA_DIRECTO = 'proyectos/piezas_directo'; // entera: la ropa de época importa ../motor/web/formas.js
 export const PAQUETES_WHISPER = ['faster-whisper==1.2.1', 'av==18.1.0', 'ctranslate2==4.8.5'];
 const FUERA = new Set(['node_modules', '__pycache__', '.snapshots', '.git', 'rendimiento']); // rendimiento/: capturas privadas del dueño
 // De salida/<id> solo sube lo que leen los scripts: styleframes, secuencias y copias pueden pesar cientos de MB.
@@ -77,7 +79,7 @@ export function archivosNecesarios(ids, extras = []) {
     const p = listar(`proyectos/${id}`);
     return [...p, ...archivosSalida(id), ...citados(id, p)];
   });
-  return [...new Set([...NUCLEO.flatMap((n) => listar(n)).filter((f) => !pesaDeMas(f)), ...ficha, ...propios, ...extras.flatMap((x) => listar(x))])];
+  return [...new Set([...NUCLEO.flatMap((n) => listar(n)).filter((f) => !pesaDeMas(f)), ...listar(BIBLIOTECA_DIRECTO), ...ficha, ...propios, ...extras.flatMap((x) => listar(x))])];
 }
 
 function leerCacheHuellas(rutaCache) {
@@ -325,7 +327,7 @@ async function sincronizar(sesion, ids, extras, sinAudio, intentosGpu, { soloNuc
   const rutasLocales = filtrarArchivosSincronizacion(candidatos, ids, sinAudio);
   const local = calcularHuellasLocales(rutasLocales);
   const fichas = soloNucleo ? [] : Object.keys(local).filter((f) => /^proyectos\/[^/]+\/(guion|proyecto)\.json$/.test(f));
-  const zonas = [...NUCLEO, ...fichas, ...ids.flatMap((id) => [`proyectos/${id}`, `salida/${id}`]), ...Object.keys(local).filter((f) => f.startsWith('referencias/')), ...extras];
+  const zonas = [...NUCLEO, ...(soloNucleo ? [] : [BIBLIOTECA_DIRECTO]), ...fichas, ...ids.flatMap((id) => [`proyectos/${id}`, `salida/${id}`]), ...Object.keys(local).filter((f) => f.startsWith('referencias/')), ...extras];
   const rutas = [...new Set(zonas)];
   let archivos;
   try { // lo normal es que la máquina ya esté encendida: una sola llamada

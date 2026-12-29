@@ -15,7 +15,7 @@ Sigue a `PLAN_MEJORAS.md` (tareas 1 a 6, herramientas). Sale de mirar `directo_r
 | 13 | Tela que se vea y se mueva como tela (va antes de la 12) | 9, 10 | hecha |
 | 14 | Banco de prueba y lecciones para piezas nuevas | 9 | hecha |
 | 15 | Materiales: metal, tierra, cemento, roca (va antes de la 16) | 13, 14 | hecha |
-| 16 | Física: caer, rebotar, rodar, empujar, flotar (va antes de la 12) | 8, 9, 15 | pendiente |
+| 16 | Física: caer, rebotar, rodar, empujar, flotar (va antes de la 12) | 8, 9, 15 | hecha |
 
 ## Reglas comunes
 
@@ -165,7 +165,10 @@ Sigue a `PLAN_MEJORAS.md` (tareas 1 a 6, herramientas). Sale de mirar `directo_r
 
 **Hecho cuando:** el dueño vio la comparación y decidió.
 
-**Entregado:** —
+**Entregado (2026-12-27, sin commit; falta que el dueño decida):**
+- `directo_ropa` con motor y piezas nuevas; 36 planos, `revisar` sin graves (13 leves). `salida/directo_ropa/`: `antes.mp4`, `directo_ropa.mp4`, `comparacion.mp4`. Respaldo: `.snapshots/…antes_calidad/` (con `motor_antes`).
+- Revisor nuevo, una ronda: corregidos mancha que volvía sin causa, sandalias al pisar, calzones ilegibles, motor y entradas de golpe. Queda: correa del motor mal unida, y en 16,9 s la túnica sale de la tina de golpe.
+- Nombres de escenas que chocan con el motor nuevo (`asir`) hay que renombrarlos al poner al día un video viejo. `permiso:local --colab-ocupado` sirve también cuando `revisar` se detiene por cola.
 
 ---
 
@@ -248,4 +251,6 @@ Sigue a `PLAN_MEJORAS.md` (tareas 1 a 6, herramientas). Sale de mirar `directo_r
 
 **Hecho cuando:** pasa todo lo anterior, el dueño aprueba en movimiento un video corto con todos los casos y la skill lo enseña en 4 líneas o menos, resumiendo otra cosa. Sin skill nueva: con `skill-creator` se comprueba al final que un agente nuevo aplica bien esas líneas.
 
-**Entregado:** —
+**Entregado:** (2026-12-27, video aprobado) `piezas_directo/utileria/fisica.js`, `base/web/movimiento.js` (avisos en `revisar`) y `empujon` en `gestos.js`; se traen con `--usar=piezas_directo/fisica.js`. La persona que empuja toca y se queda firme (por el dueño); sale hacia atrás solo con `resbala: true`.
+Cruces: solo se miran en lo que mueve la física (mirar todo marcaba montajes a propósito y tardaba minutos). No apila cosas; los golpes (♪) quedan para los sonidos.
+Pendiente aparte: punto oscuro en la cadera del personaje al agacharse (`persona.js`); en `directo_ropa` un jabón cae más lento que la gravedad (Tarea 12).

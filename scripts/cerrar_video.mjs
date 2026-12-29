@@ -35,7 +35,7 @@ import { motivosEstetica, puntuarStyleframesProyecto } from './medidor_estetico.
 import { motivosEstilo, motivosReparto } from './guardian_reparto.mjs';
 import { esRapido, motivosModo } from './modo_rapido.mjs';
 import { revisarEfectos } from './efectos_sonido.mjs';
-import { cargarLimitesDuros, resolverPerfilProyecto } from './limites_duros.mjs';
+import { cargarLimitesDuros, resolverPerfilProyecto, revisarMusicaAjena } from './limites_duros.mjs';
 import { informeGasto, lineasInforme } from './informe_gasto.mjs';
 import { verificarCompuertasPublicacion } from './estado_plan.mjs';
 import { actualizarPizarron } from './pizarron.mjs';
@@ -437,6 +437,8 @@ async function cerrarAqui(args) {
     const [mezcla, preview, pasoQa] = pasosEnOrden.slice(1);
     const rehacerQa = [pasoVerBeats, mezcla, preview].some((x) => !estado.aprobados[x.id]);
     const alertasTempranas = [];
+    const { aviso: avisoMusica } = revisarMusicaAjena(guion.musica);
+    if (avisoMusica) { alertasTempranas.push(`musica_ajena: ${avisoMusica}`); linea('⚠', 'musica_ajena', avisoMusica); }
     let esteticaPreviaEvaluada = false;
     const evaluarEsteticaPrevia = () => {
       if (juzgaElDueno || esteticaPreviaEvaluada || !estado.aprobados.ver_beats) return;
@@ -454,8 +456,11 @@ async function cerrarAqui(args) {
           alertasTempranas.push(`estetica_previa: ${detalle}`);
           linea('⚠', 'estetica_previa', detalle);
         }
-      } catch {
-        // Si no existe reglas/modelo_estetico.json o faltan capturas, no interrumpe el cierre previo.
+      } catch (e) {
+        // No interrumpe el cierre previo (la compuerta es la estética del MP4), pero no medir se dice: no es un 0 ni un aprobado.
+        const detalle = `no se pudo medir: ${e.message.split('\n')[0]}`;
+        alertasTempranas.push(`estetica_previa: ${detalle}`);
+        linea('⚠', 'estetica_previa', detalle);
       }
     };
     const [preVuelo, ...resto] = medicionesPrevias;

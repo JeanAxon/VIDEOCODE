@@ -130,6 +130,69 @@ export function definirTramas(svg, { color = '#000000', opacidad = 0.38 } = {}) 
   return { defs, trama: `url(#${idTrama})`, tramaClara: `url(#${idTramaFina})` };
 }
 
+/**
+ * Registra una sola vez por SVG los patrones halftone estilo Stupy Doo 2D
+ * (sombra elíptica de piso en semitono + trama de sombreado).
+ */
+export function asegurarDefsStupy(svg) {
+  if (!svg) return { suelo: 'none', sombra: 'none' };
+  if (svg.querySelector('[data-vc-defs="stupy-halftone"]')) {
+    return { suelo: 'url(#labStupySuelo)', sombra: 'url(#labStupySombra)' };
+  }
+  const defs = svgEl('defs', { 'data-vc-defs': 'stupy-halftone' }, svg);
+  const pSuelo = svgEl('pattern', { id: 'labStupySuelo', width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defs);
+  svgEl('circle', { cx: 3, cy: 3, r: 1.55, fill: '#9CA3B8', 'fill-opacity': '0.42' }, pSuelo);
+  const pSombra = svgEl('pattern', { id: 'labStupySombra', width: 5.5, height: 5.5, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defs);
+  svgEl('circle', { cx: 2.75, cy: 2.75, r: 1.45, fill: '#000000', 'fill-opacity': '0.36' }, pSombra);
+  return { suelo: 'url(#labStupySuelo)', sombra: 'url(#labStupySombra)' };
+}
+
+/** Platillo de sombra elíptica halftone bajo un objeto héroe (como el contador de Stupy Doo). */
+export function crearSombraHalftone(padre, { rx = 140, ry = 26, y = 165 } = {}) {
+  const defs = asegurarDefsStupy(padre.ownerSVGElement);
+  const g = svgEl('g', { 'data-vc-apoyo': 'sombra-halftone' }, padre);
+  svgEl('ellipse', { cx: 0, cy: y, rx: rx.toFixed(1), ry: ry.toFixed(1), fill: defs.suelo }, g);
+  svgEl('ellipse', { cx: 0, cy: y, rx: (rx * 0.62).toFixed(1), ry: (ry * 0.52).toFixed(1), fill: '#05060A', opacity: '0.62' }, g);
+  return g;
+}
+
+/** Destello de rayitos radiales estilo Stupy Doo al accionar un objeto. */
+export function crearChispasStupy(padre, { x = 0, y = -160, r = 34, color = LAB.lima } = {}) {
+  const g = svgEl('g', { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})`, opacity: '0', 'data-vc-ambiente': 'chispas' }, padre);
+  const N = 7;
+  const rayos = [];
+  for (let i = 0; i < N; i += 1) {
+    const a = (-155 + (i / (N - 1)) * 130) * (Math.PI / 180);
+    const l = svgEl('line', {
+      x1: (Math.cos(a) * (r * 0.55)).toFixed(1),
+      y1: (Math.sin(a) * (r * 0.55)).toFixed(1),
+      x2: (Math.cos(a) * r).toFixed(1),
+      y2: (Math.sin(a) * r).toFixed(1),
+      stroke: color,
+      'stroke-width': '4.5',
+      'stroke-linecap': 'round',
+    }, g);
+    rayos.push({ l, a });
+  }
+  return {
+    g,
+    actualizar(p) {
+      if (p <= 0 || p >= 1) { g.setAttribute('opacity', '0'); return; }
+      const op = p < 0.25 ? p / 0.25 : 1 - (p - 0.25) / 0.75;
+      const k = 0.7 + 0.55 * ease.out(p);
+      g.setAttribute('opacity', lim(op).toFixed(3));
+      for (const { l, a } of rayos) {
+        const r0 = r * (0.45 + 0.35 * p) * k;
+        const r1 = r * (0.9 + 0.35 * p) * k;
+        l.setAttribute('x1', (Math.cos(a) * r0).toFixed(1));
+        l.setAttribute('y1', (Math.sin(a) * r0).toFixed(1));
+        l.setAttribute('x2', (Math.cos(a) * r1).toFixed(1));
+        l.setAttribute('y2', (Math.sin(a) * r1).toFixed(1));
+      }
+    },
+  };
+}
+
 /** Texto SVG con la tipografía del laboratorio. */
 export function texto(padre, contenido, {
   x = 0,

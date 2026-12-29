@@ -266,3 +266,15 @@ export function crearGas({ de = [0, .2, 0], caja = { x: [-1, 1], y: [0, 2], z: [
   poner(3); grupo.userData.efecto = { min: [caja.x[0], y0, caja.z[0]], max: [caja.x[1], y1, caja.z[1]] }; for (const o of grupo.children) o.userData.sinContorno = true;
   return { grupo, poner };
 }
+
+// Física rígida sin traspasos (Rapier3D pre-simulado con CCD) y apoyo/separación por cajas compuestas (@libreria/fisica3d.js).
+export {
+  MATERIALES_FISICA,
+  extraerCajasCompuestas,
+  asentarSobre,
+  separarSinTraspasar,
+  auditarTraspasos,
+  iniciarFisica3D,
+  crearMundoFisico,
+  simularEscenaFisica,
+} from '@libreria/fisica3d.js';

@@ -1,0 +1,1 @@
+{ "id": "_pruebas/casa_3d", "titulo": "Casa habitable en 3D: cuartos, muebles y personas usándolos", "fps": 30, "resolucion": { "ancho": 1080, "alto": 1920 }, "beats": [{ "id": "beat_01", "titulo": "Banco de la casa", "duracion": 30, "archivo": "banco/banco.js" }] }

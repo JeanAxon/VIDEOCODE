@@ -1,0 +1,325 @@
+{
+  "perfil": "stupy_doo",
+  "estilo": "estudio3d",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "stupy_doo_audio_1_original",
+    "archivo": "libreria/audio/musica/stupy_doo_audio_1_original.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45,
+    "autorizadaPorDueno": true,
+    "duckingVozDb": -5.5,
+    "duckingPausaDb": -1.5
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "LA LLAVE",
+      "texto": "Este papá cree que dejó asegurada a su hija de ocho años, pero ella no podrá cobrar ni una sola moneda.",
+      "pausas": [
+        {
+          "tras": 12,
+          "tipo": "pausa"
+        }
+      ],
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.15,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/sello_estampar_01",
+          "enSeg": 0.3,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/candado_cerrar_01",
+          "enSeg": 3.6,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "LA LLAVE",
+      "texto": "En el banco le preguntaron para quién sería su dinero, y él escribió con mucho orgullo el nombre de Sofía.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.15,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/papel_01",
+          "enSeg": 0.2,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/campana_mostrador_01",
+          "enSeg": 0.6,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "LA LLAVE",
+      "texto": "La hoja se la aceptaron sin ningún problema, porque en muchos casos sí se puede anotar a un menor.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.15,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/sello_estampar_01",
+          "enSeg": 0.9,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_cc0/pagina_pasar_01",
+          "enSeg": 3,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "LA LLAVE",
+      "texto": "Lo difícil llega el día en que él falta, y Sofía se para frente a la ventanilla con esa hoja en la mano.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/pagina_pasar_01",
+          "enSeg": 0.1,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/paso_madera_01",
+          "enSeg": 2,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "LA LLAVE",
+      "texto": "Una niña no puede recibir ese dinero directamente, así que alguien mayor tiene que administrarlo hasta que ella crezca.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.15,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/candado_cerrar_01",
+          "enSeg": 1.6,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/monedas_caer_01",
+          "enSeg": 3.4,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "LA LLAVE",
+      "texto": "Llega su mamá con el acta de nacimiento, pero a veces eso no basta para manejar todo ese dinero.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.15,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/paso_madera_01",
+          "enSeg": 0.2,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_cc0/papel_01",
+          "enSeg": 1,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/error_negado_01",
+          "enSeg": 3,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "LA LLAVE",
+      "texto": "Entonces puede tocarle a un juez nombrar quién lo cuide, y ese trámite puede tardar meses y costar dinero.",
+      "pausas": [
+        {
+          "tras": 10,
+          "tipo": "pausa"
+        }
+      ],
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.15,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/martillo_juez_01",
+          "enSeg": 1.4,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_cc0/pagina_pasar_01",
+          "enSeg": 3.8,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_cc0/pagina_pasar_01",
+          "enSeg": 4.5,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "LA LLAVE",
+      "texto": "Mientras tanto la escuela, la comida y la casa no esperan, y el dinero sigue guardado detrás del vidrio.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/papel_arrugar_01",
+          "enSeg": 1,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/candado_cerrar_01",
+          "enSeg": 4,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "LA LLAVE",
+      "texto": "Él pudo evitarlo desde antes, dejando escrito qué adulto de su confianza iba a cuidar el dinero de su hija.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.15,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/papel_01",
+          "enSeg": 0.4,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/llaves_tintinear_01",
+          "enSeg": 3.2,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "LA LLAVE",
+      "texto": "Una opción que recomiendan es el fideicomiso, donde una institución guarda el dinero y lo entrega como tú indiques.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.15,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/llave_girar_cerradura_01",
+          "enSeg": 1.8,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/monedas_caer_01",
+          "enSeg": 4,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "LA LLAVE",
+      "texto": "Pregunta en tu banco y en tu aseguradora qué necesitan, porque las reglas cambian de un lugar a otro.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/campana_mostrador_01",
+          "enSeg": 0.2,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "LA LLAVE",
+      "texto": "Y tú, ¿a quién le darías la llave del dinero de tus hijos, a tu pareja, a tu hermano o a otra persona?",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.6,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/llaves_tintinear_01",
+          "enSeg": 1.2,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    }
+  ]
+}

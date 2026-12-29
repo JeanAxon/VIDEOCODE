@@ -16,7 +16,7 @@
 | 3. Audio | ✅ | 63.6 s · QA audio: aprobado |
 | 4. Escenas | ✅ | 16/11 beats (beats/*.js) |
 | 5. Cierre | ⬜ | Aún no se ha corrido `npm run cerrar` |
-| 6. Publicación | ✅ | `publicacion.md` ✓ · faltan exportes MP4 |
+| 6. Publicación | ⬜ | De prueba: no se publica |
 
 ## Bloqueos y fallos activos
 - [direccion] Falta completar "## Crítica visual" en `direccion.md` (0/3 observaciones mirando fotogramas).

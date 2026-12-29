@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
+import { conMarca } from './marca.mjs';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
 import { chromium } from 'playwright-core';
@@ -113,6 +114,8 @@ async function main() {
     '-c:v', 'libx264',
     '-preset', 'medium',
     '-crf', '16',
+    '-vf', conMarca('scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', proyecto),
+    '-colorspace', 'bt709',
     '-pix_fmt', 'yuv420p',
     '-movflags', '+faststart',
     mp4Path

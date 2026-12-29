@@ -125,6 +125,18 @@ test('historia: con imagen el remate cae donde se ve, y avisa de los efectos que
   assert.match(revisarHistoria({ ...historia, tema: undefined }).join(' '), /falta "tema"/);
 });
 
+test('historia: motor ia admite prompt sin paleta y esFirma reconoce ia', () => {
+  const tiempos = { proyecto: 'x', duracionTotalSeg: 12, beats: [{ id: 'a', inicioSeg: 0, finSeg: 12 }] };
+  const hIa = { motor: 'ia', prompt: 'warm jazz trio with upright bass and brush drums', pulso: 100, tramos: [{ beat: 'a', siente: 'intriga nocturna', emocion: 'intriga' }] };
+  assert.equal(revisarHistoria(hIa).length, 0);
+  const m = mapaHistoria({ historia: hIa, tiempos, cacheDir: '/tmp/cache_test' });
+  assert.equal(m.motor, 'ia');
+  assert.equal(m.prompt, hIa.prompt);
+  assert.equal(m.cache_dir, '/tmp/cache_test');
+  assert.equal(esFirma('ia'), true);
+  assert.match(revisarHistoria({ ...hIa, motor: 'magico' }).join(' '), /motor/);
+});
+
 test('modo directo: video nuevo con Misterio, el empezado conserva la suya y los golpes van a su beat', () => {
   assert.deepEqual([musicaDirecto({}).pista, musicaDirecto({}).volumenDb, musicaDirecto({}).duckingVozDb], ['misterio', -10, -5.5]);
   assert.equal(musicaDirecto({}, { musica: { pista: 'fondo_casita_v1' } }).pista, 'fondo_casita_v1');

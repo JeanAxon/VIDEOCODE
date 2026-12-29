@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { CARPETA, aprobar, buscar, claveDe, deFamilia, familiaDe, leerCatalogo, marcar, porGuardar, sumar, sumar2d } from './directo_catalogo.mjs';
+import { CARPETA, aprobar, aprobarTodo, buscar, claveDe, deFamilia, familiaDe, leerCatalogo, marcar, porGuardar, sumar, sumar2d } from './directo_catalogo.mjs';
+import { DESTINO as ACTUACION, fabricar as fabricarActuacion } from './generar_actuacion3d.mjs';
 import { informe, leerSinonimos, ponerImport, proponer } from './directo_inventario.mjs';
 import { dibujar2d, lista2d } from '../.agents/skills/vc-directo/catalogo/lista2d.mjs';
 import { MAXIMO, anotar, deLaSkill, elegir, leer, texto } from './directo_lecciones.mjs';
@@ -130,6 +131,16 @@ test('buscar: recomendadas primero, una por familia con sus variantes, y las def
   assert.equal(aprobar(roto, 'otro').catalogo.find((e) => e.nombre === 'crearMesaRota').estado, 'defectuosa');
   assert.throws(() => marcar(c, 'otro/x.js#nada', 'x'), /No está/);
   assert.equal(buscar([...c, { ...vieja, nombre: 'mesa', dimension: '2d' }], ['mesa']).length, 2);
+});
+test('aprobar todo: pasa lo sin revisar, no toca lo defectuoso, y lo visto por el dueño sigue primero', () => {
+  const c = [{ ...vieja, preferida: true, fecha: '2020-01-01' }, { ...vieja, nombre: 'crearMesaNueva', estado: 'sin_revisar' }, { ...vieja, nombre: 'crearMesaRota', estado: 'defectuosa', motivo: 'coja' }];
+  const r = aprobarTodo(c);
+  assert.deepEqual(r.catalogo.map((e) => e.estado), ['recomendada', 'recomendada', 'defectuosa']);
+  assert.equal(r.aprobadas.length, 1);
+  assert.equal(buscar(r.catalogo, ['mesa'])[0].nombre, 'crearMesa');
+});
+test('los movimientos para los demás modos están al día con la base de Flash', () => {
+  assert.equal(fs.readFileSync(ACTUACION, 'utf8'), fabricarActuacion(), 'Corre npm run actuacion:generar');
 });
 test('el catálogo real está completo: ninguna ficha sin foto ni datos', () => {
   const c = leerCatalogo();
@@ -308,6 +319,8 @@ test('graves: sin revisión al día o con un grave no hay video; los leves no fr
   assert.match(freno({ aceptados: true }), /cambió después/);
 });
 
+// Fuera del navegador nadie traduce «@libreria/…»: sin esto, la importación fallaba y las pruebas de física no corrían.
+(await import('node:module')).registerHooks({ resolve: (nombre, contexto, sigue) => sigue(nombre.startsWith('@libreria/') ? new URL(`../libreria/${nombre.slice(10)}`, import.meta.url).href : nombre, contexto) });
 const fisica = await import('../proyectos/piezas_directo/utileria/fisica.js');
 const { aceleracion } = await import('../.agents/skills/vc-directo/base/web/movimiento.js');
 const bloque = (material = 'madera') => { const g = new T.Group(), m = new T.MeshStandardMaterial(); m.userData.material = material; g.add(new T.Mesh(new T.BoxGeometry(0.2, 0.2, 0.2).translate(0, 0.1, 0), m)); return g; };

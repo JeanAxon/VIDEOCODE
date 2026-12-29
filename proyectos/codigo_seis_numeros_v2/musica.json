@@ -1,0 +1,141 @@
+{
+  "idea": "Un extraño te roba el WhatsApp con tu propio código y su red familiar, mientras tú luchas a contrarreloj en la noche hasta descubrir que tu chip ya lo expulsó y blindas a tus papás",
+  "pulso": 96,
+  "arranque": "seco",
+  "cierre": "suave",
+  "instrumentos": {
+    "bajo": "bajo_sint",
+    "arpegio": "pulso",
+    "acordes": "piano",
+    "manto": "nube",
+    "comentario": "vibrafono",
+    "percusion": "reloj"
+  },
+  "tema": {
+    "notas": [0, 4, 3, 1, 0],
+    "tiempos": [0.5, 0.5, 0.5, 0.5, 1.5]
+  },
+  "tramos": [
+    {
+      "beat": "beat_01",
+      "siente": "alarma fría: en un minuto ya te quitaron la cuenta",
+      "emocion": "tension",
+      "crece": true,
+      "fuerza": 0.9
+    },
+    {
+      "beat": "beat_02",
+      "siente": "impotencia: tu hijo pide ayuda y la app te deja fuera",
+      "emocion": "miedo",
+      "tema": "roto",
+      "fuerza": 0.92
+    },
+    {
+      "beat": "beat_03",
+      "siente": "sospecha: entraron usando la careta real de tu hermana",
+      "emocion": "intriga",
+      "fuerza": 0.84
+    },
+    {
+      "beat": "beat_05",
+      "siente": "respiro breve por tus chats e inquietud por tu foto y grupos",
+      "emocion": "curiosidad",
+      "fuerza": 0.78
+    },
+    {
+      "beat": "beat_06",
+      "siente": "vulnerabilidad silenciosa de madrugada mientras duermes",
+      "emocion": "miedo",
+      "instrumentos": {
+        "percusion": "corazon",
+        "manto": "cello"
+      },
+      "fuerza": 0.7
+    },
+    {
+      "beat": "beat_06",
+      "palabra": "avisarte",
+      "calla": "buzón",
+      "siente": "vacío inquietante cuando la llamada cae al buzón sin aviso",
+      "emocion": "silencio",
+      "remate": "nada"
+    },
+    {
+      "beat": "beat_07",
+      "siente": "alerta tensa: una clave de fábrica basta para oír tus números",
+      "emocion": "tension",
+      "crece": true,
+      "instrumentos": {
+        "percusion": "reloj",
+        "manto": "nube"
+      },
+      "fuerza": 0.9
+    },
+    {
+      "beat": "beat_08",
+      "siente": "urgencia mientras el robo corre en cadena hasta tu primo",
+      "emocion": "prisa",
+      "fuerza": 0.96
+    },
+    {
+      "beat": "beat_09",
+      "siente": "desánimo frío: escribes a una bandeja que nadie lee",
+      "emocion": "solemne",
+      "instrumentos": {
+        "percusion": "nada"
+      },
+      "fuerza": 0.5
+    },
+    {
+      "beat": "beat_10",
+      "siente": "determinación activa: recuperas tu cuenta con tu chip",
+      "emocion": "esfuerzo",
+      "tema": "entero",
+      "instrumentos": {
+        "percusion": "moderna"
+      },
+      "fuerza": 0.95
+    },
+    {
+      "beat": "beat_11",
+      "palabra": "nuevo",
+      "calla": "ya",
+      "siente": "revelación y alivio: él ya quedó fuera con tu código nuevo",
+      "emocion": "asombro",
+      "remate": "brillo",
+      "fuerza": 1.05
+    },
+    {
+      "beat": "beat_12",
+      "siente": "advertencia seria: no le regales siete días quieto",
+      "emocion": "tension",
+      "instrumentos": {
+        "percusion": "reloj"
+      },
+      "fuerza": 0.82
+    },
+    {
+      "beat": "beat_13",
+      "siente": "firmeza práctica al poner tu propio candado de dos pasos",
+      "emocion": "esfuerzo",
+      "fuerza": 0.86
+    },
+    {
+      "beat": "beat_14",
+      "siente": "alivio al cerrar la segunda puerta y llamar a tu hermana",
+      "emocion": "alivio",
+      "instrumentos": {
+        "manto": "cuerdas",
+        "percusion": "nada"
+      },
+      "fuerza": 0.76
+    },
+    {
+      "beat": "beat_15",
+      "siente": "calidez y resguardo: avísales hoy a tus papás",
+      "emocion": "ternura",
+      "tema": "lento",
+      "fuerza": 0.72
+    }
+  ]
+}

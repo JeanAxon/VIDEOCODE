@@ -3,7 +3,7 @@
 > **Estado vivo automático (0 tokens).** Punto único de entrada para retomar el proyecto con cualquier modelo. No edites este archivo a mano (`npm run pizarron -- --proyecto=comer_rapido_saciedad`).
 
 - **Título:** Comes en siete minutos y tu cerebro aún no sabe que ya comiste
-- **Estado:** **EN CURSO · coordinador (cierre)** · 16 beats (120.7 s) · **Estilo:** 3D / Imperativo · **Skill visual:** `video-3d-procedural-remotion`
+- **Estado:** **ANTIGUO · fuera del plan** · 16 beats (120.7 s) · **Estilo:** 3D / Imperativo · **Skill visual:** `video-3d-procedural-remotion`
 
 ## Estaciones
 | Estación | Estado | Detalle |
@@ -20,8 +20,8 @@
 - Ningún fallo registrado en las compuertas corridas hasta ahora.
 
 ## Siguiente paso (contexto mínimo obligatorio)
-- **Estación:** `coordinador (cierre)` · **Modelo recomendado:** `Sonnet / Flash (sin subagente)`
-- **Skill única a cargar:** `ninguna (`npm run cerrar`)`
-- **Acción exacta:** Ejecutar `npm run cerrar -- --proyecto=comer_rapido_saciedad --solo-previo` en segundo plano para auditar todas las compuertas
-- **Lee SOLO:** `proyectos/comer_rapido_saciedad/PIZARRON.md`
+- **Estación:** `antiguo` · **Modelo recomendado:** `ninguno: no se lanzan agentes`
+- **Skill única a cargar:** `ninguna`
+- **Acción exacta:** No hay nada pendiente: solo se retoma si el dueño lo pide. Entonces, la tabla de estaciones dice por dónde iba
+- **Lee SOLO:** `proyectos/comer_rapido_saciedad/PIZARRON.md`, `proyectos/comer_rapido_saciedad/guion.json`
 - **PROHIBIDO leer (ahorro de contexto):** `AVANCE.md` completo, `qa_resultados.json` completo, `utileria/anclasPalabras.js`, `libreria/*.js` enteros, respaldos (`.snapshots/`, `piezas_previas/`), beats ya aprobados que no vayas a tocar ni skills de otras estaciones.

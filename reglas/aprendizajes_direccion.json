@@ -6,13 +6,13 @@
     "topePorSkill": 8,
     "maxTexto": 160
   },
-  "proyectosEvaluados": 22,
+  "proyectosEvaluados": 24,
   "ultimos": [
-    "estatura_hijos_pareja",
-    "panza_25",
     "prueba_modo_auto",
     "historia_pasta_dientes",
-    "lavar_el_pollo"
+    "lavar_el_pollo",
+    "desenchufas_tus_aparatos_todos",
+    "codigo_seis_numeros_v2"
   ],
   "codigos": {
     "ritmo_sin_novedad": {
@@ -21,11 +21,12 @@
       "pista": "la partitura debe rechazar el hueco antes del render",
       "proyectos": [
         "comer_rapido_saciedad",
-        "broma_concepto_transferencia"
+        "broma_concepto_transferencia",
+        "codigo_seis_numeros_v2"
       ],
-      "enUltimos": "0/5",
-      "candidato": false,
-      "ejemplo": "beat_04: sin novedad desde 27.6 s (máximo 3 s)"
+      "enUltimos": "1/5",
+      "candidato": true,
+      "ejemplo": "beat_05: sin novedad desde 29.0 s (máximo 3 s)"
     },
     "ritmo_arranque": {
       "descripcion": "Menos de 2 cambios en los primeros 3 s",
@@ -185,6 +186,23 @@
       "fecha": 1798401236595.837,
       "prueba": false,
       "codigos": {}
+    },
+    {
+      "id": "desenchufas_tus_aparatos_todos",
+      "fecha": 1798421229853.5613,
+      "prueba": false,
+      "codigos": {}
+    },
+    {
+      "id": "codigo_seis_numeros_v2",
+      "fecha": 1798425430558.8442,
+      "prueba": false,
+      "codigos": {
+        "ritmo_sin_novedad": {
+          "n": 11,
+          "ejemplo": "beat_05: sin novedad desde 29.0 s (máximo 3 s)"
+        }
+      }
     }
   ]
 }

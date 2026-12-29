@@ -4,7 +4,7 @@
 
 - **Título:** «No te cases con ese bajito»
 - **Quién hace y quién revisa:** publicacion: lo hace un agente, lo revisa el dueño
-- **Estado:** **TERMINADO** · 20 beats (155.7 s) · **Estilo:** La cena en 3D · **Skill visual:** `vc-estudio3d`
+- **Estado:** **ANTIGUO · fuera del plan** · 20 beats (155.7 s) · **Estilo:** La cena en 3D · **Skill visual:** `vc-estudio3d`
 - **Gasto acumulado:** 20.8 M tokens (~11.1 USD API)
 
 ## Estaciones
@@ -26,8 +26,8 @@
 - **Encargo del dueño (2026-12-24, sus palabras):** Estoy seguro que la gente es cada vez mas grande, almenos en latinoameria, los jovenes son mas grandes en cada generacion, y es porque existe una reg…
 
 ## Siguiente paso (contexto mínimo obligatorio)
-- **Estación:** `dueño (revisión)` · **Modelo recomendado:** `ninguno: no se lanzan agentes`
+- **Estación:** `antiguo` · **Modelo recomendado:** `ninguno: no se lanzan agentes`
 - **Skill única a cargar:** `ninguna`
-- **Acción exacta:** El dueño revisa «publicacion» (los lees, los corriges y los apruebas): `npm run revisar -- --proyecto=estatura_hijos_pareja --paso=publicacion`
-- **Lee SOLO:** `proyectos/estatura_hijos_pareja/PIZARRON.md`
+- **Acción exacta:** No hay nada pendiente: solo se retoma si el dueño lo pide. Entonces, la tabla de estaciones dice por dónde iba
+- **Lee SOLO:** `proyectos/estatura_hijos_pareja/PIZARRON.md`, `proyectos/estatura_hijos_pareja/guion.json`
 - **PROHIBIDO leer (ahorro de contexto):** `AVANCE.md` completo, `qa_resultados.json` completo, `utileria/anclasPalabras.js`, `libreria/*.js` enteros, respaldos (`.snapshots/`, `piezas_previas/`), beats ya aprobados que no vayas a tocar ni skills de otras estaciones.

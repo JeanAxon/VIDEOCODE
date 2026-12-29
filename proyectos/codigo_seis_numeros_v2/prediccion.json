@@ -1,0 +1,10 @@
+{
+  "version": "prediccion/1",
+  "proyecto": "codigo_seis_numeros_v2",
+  "lote": 3,
+  "tipo": "formula",
+  "retencionPct": 30,
+  "causa": "gancho",
+  "cambio": "Estructura de cuenta_congelada (La perdida de golpe) en 3D modo pesado: perdida inmediata en beat 1, bloqueo/intento familiar en beat 2, giro del buzon de voz y regla de los 7 dias",
+  "registradaEn": "2026-12-27T23:45:36.252Z"
+}

@@ -1,0 +1,21 @@
+{
+ "numeros": {
+  "1": "piezas_directo/persona.js#persona hija",
+  "2": "piezas_directo/persona.js#persona novio",
+  "3": "piezas_directo/persona.js#persona hijo",
+  "4": "cuenta_congelada_definitivo/papeles.js#crearPapel",
+  "5": "llamada_voz_clonada/bolso.js#tarjeta",
+  "6": "llamada_voz_clonada/golpe_dos.js#billete",
+  "7": "libreria/2d_persona#mujer",
+  "8": "libreria/2d_cerca#hoja",
+  "9": "libreria/2d_persona#hombre",
+  "10": "libreria/2d_cerca#tarjeta",
+  "11": "libreria/2d_cerca#billete"
+ },
+ "elegidas": [
+  "piezas_directo/persona.js#persona hijo",
+  "cuenta_congelada_definitivo/papeles.js#crearPapel",
+  "llamada_voz_clonada/bolso.js#tarjeta",
+  "llamada_voz_clonada/golpe_dos.js#billete"
+ ]
+}

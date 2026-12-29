@@ -4,7 +4,7 @@
 // El vocabulario visual sale de libreria/laboratorio2d/catalogo.js: una pieza nueva sin explicación aquí hace fallar
 // probar_chat.mjs, así el texto nunca se queda atrás de la librería.
 import {
-  ACENTOS_NOMBRES_LAB, ACTORES_DIRECTOR, FORMAS_PUNTOS, OBJETOS_LAB, RELACIONES_DIRECTOR, TAMANOS_DIRECTOR, VERBOS_DIRECTOR,
+  ACENTOS_NOMBRES_LAB, ACTORES_DIRECTOR, FORMAS_PUNTOS, OBJETOS_LAB, RELACIONES_DIRECTOR, TAMANOS_DIRECTOR, VALORES_BIBLIOTECA, VERBOS_DIRECTOR,
 } from '../libreria/laboratorio2d/catalogo.js';
 import { TIPOS_FILA } from '../libreria/laboratorio2d/escena.js';
 import { auditarNarrativaBorrador, compilarBorradorAGuion, parsearBorradorMarkdown } from './compilar_guion.mjs';
@@ -15,6 +15,7 @@ import { cargarCatalogoSfx } from './limites_duros.mjs';
 import { CAUSAS } from './lazo.mjs';
 import { vozDeProyecto } from './nucleo_proyectos.mjs';
 import { estimarAnclas } from './muestras_estilo.mjs';
+import { hacerFuentes, revisarFuentes, revisarPlan } from './plan_flash.mjs';
 
 export const ARQUETIPOS = ['emergencia_familiar', 'error_irreversible_24h', 'trampa_buena_fe', 'incentivos', 'cifra_oculta', 'error_comun', 'riesgo_evitable', 'documento', 'dos_personas', 'regla_pais'];
 const TIPOS_PREDICCION = ['formula', 'cambio', 'exploratorio'];
@@ -34,6 +35,9 @@ export const NOTA_ACTOR = {
   linea_tiempo: 'una línea que se dibuja: {desde, hasta, paso?, unidad?}',
   barra: 'una barra que se llena: {valor, maximo, prefijo?, etiqueta?, figura?:"billetes"}',
   deslizador: 'un control entre dos extremos: {izquierda, derecha, etiqueta?, valor de 0 a 1}',
+  personaje: `una persona o animal que actúa: {quien, hace?, gesto?, al_accionar?: gesto o postura por defecto al accionar, plano?: "cara" = retrato de cerca, mira?: frente|izquierda|derecha, peinado?, lentes?: true|false}. quien: ${VALORES_BIBLIOTECA.personaje.quien.join(' ')}. hace: ${VALORES_BIBLIOTECA.personaje.hace.join(' ')}. gesto: ${VALORES_BIBLIOTECA.personaje.gesto.join(' ')}`,
+  lugar: `un sitio, siempre detrás; los personajes (hasta 3) aparecen con sobre=<lugar> y quedan de pie en su suelo: {lugar, hora?, clima?, marco?: "tarjeta"|"lleno" (lleno ocupa el cuadro amplio sin borde)}. lugar: ${VALORES_BIBLIOTECA.lugar.lugar.join(' ')}. hora: ${VALORES_BIBLIOTECA.lugar.hora.join(' ')}. clima: ${VALORES_BIBLIOTECA.lugar.clima.join(' ')}`,
+  cosa: `una cosa cotidiana: {cosa}. cosa: ${VALORES_BIBLIOTECA.cosa.cosa.join(' ')}`,
 };
 
 export const NOTA_OBJETO = {
@@ -48,7 +52,7 @@ export const NOTA_VERBO = {
   aparecer: 'entra; lleva UNA relación con algo que ya está (el primero de todos va sin relación)', salir: 'se va', mover: 'cambia de sitio; lleva una relación',
   transformar: 'se convierte en otro actor en el mismo lugar: a=<actor>', contar: 'cifra o barra llega a valor=<n>', valor: 'deslizador o barra a valor=<n>',
   marcar: 'colorea cantidad=<n> puntos', sumar: 'entran cantidad=<n> puntos', restar: 'salen cantidad=<n> puntos', reorganizar: `los puntos forman forma=<${FORMAS_PUNTOS.join('/')}>`,
-  viajar: 'cantidad=<n> puntos vuelan hasta a=<actor>', resaltar: 'pulso y anillo', tachar: 'raya encima; admite fila=', accionar: 'la acción propia de un objeto (se abre, gira, se llena)',
+  viajar: 'cantidad=<n> puntos vuelan hasta a=<actor>', resaltar: 'pulso y anillo', tachar: 'raya encima; admite fila=', accionar: 'acción propia de un objeto, o cambio de gesto/postura en un personaje (admite gesto=<...> y hace=<...> en la misma acción)',
   dibujar: 'la linea_tiempo avanza hasta valor=<n>', conectar: 'flecha hasta a=<actor>, con texto=<18 letras o menos>', crecer: 'factor=1.4', encoger: 'factor=0.7', sacudir: 'temblor de alarma',
   tocar: 'la cámara va a una fila boton, que pasa a su confirmacion: fila=<id>', cambiar: 'una fila pasa a otro valor: fila=<id>, valor=<v>', subrayar: 'la cámara se acerca a leer una fila: fila=<id>', mostrar: 'aparece una fila con oculta:true: fila=<id>',
 };
@@ -127,7 +131,7 @@ Cada acción es un texto con esta forma: "palabra | verbo | actor | opciones"
 
 VERBOS
 ${VERBOS_DIRECTOR.map((v) => `- ${v}: ${NOTA_VERBO[v]}`).join('\n')}
-Los verbos de puntos (marcar, sumar, restar, reorganizar, viajar) solo valen para "puntos". accionar solo vale para "objeto". tocar, cambiar, subrayar y mostrar solo valen para pantalla, cajero y documento.
+Los verbos de puntos (marcar, sumar, restar, reorganizar, viajar) solo valen para "puntos". accionar solo vale para "objeto" y "personaje". tocar, cambiar, subrayar y mostrar solo valen para pantalla, cajero y documento.
 
 ACTORES (nombre en minúsculas: {"tipo": ..., datos})
 ${Object.keys(ACTORES_DIRECTOR).map((t) => `- ${t}: ${NOTA_ACTOR[t]}`).join('\n')}
@@ -297,7 +301,7 @@ export function numerosEnPantalla(escenas) {
 }
 
 /** Todo lo que se puede saber sin voz ni imagen. Con `anclas` reales, repite la revisión con los tiempos de la voz. */
-export function revisar(datos, { anclas = null } = {}) {
+export function revisar(datos, { anclas = null, conPlan = false } = {}) {
   const errores = [];
   const falla = (mensaje, beat = null) => errores.push({ beat, mensaje });
   for (const c of CAMPOS) if (typeof datos[c] !== 'string' || !datos[c].trim()) falla(`Falta "${c}".`);
@@ -306,8 +310,7 @@ export function revisar(datos, { anclas = null } = {}) {
   if (!Array.isArray(datos.operacionMental) || !datos.operacionMental.length || datos.operacionMental.length > 2) falla('"operacionMental" debe ser una lista de 1 o 2 textos.');
   const p = datos.prediccion || {};
   if (!TIPOS_PREDICCION.includes(p.tipo) || !CAUSAS.includes(p.causa) || !(Number(p.retencionPct) > 0 && Number(p.retencionPct) <= 100) || !String(p.cambio || '').trim()) falla(`"prediccion" necesita tipo (${TIPOS_PREDICCION.join(', ')}), retencionPct, causa (${CAUSAS.join(', ')}) y cambio.`);
-  if (!Array.isArray(datos.fuentes) || !datos.fuentes.length) falla('Falta "fuentes": al menos un dato con la dirección donde se comprueba.');
-  else for (const f of datos.fuentes) if (!f?.dato || !/^https?:\/\/[^\s/]+\.[^\s]+$/.test(f?.url || '')) falla(`Fuente incompleta: «${f?.dato || f?.url || '?'}». Cada una lleva "dato" y una "url" real.`);
+  revisarFuentes(datos.fuentes).forEach((m) => falla(m));
 
   const beats = Array.isArray(datos.beats) ? datos.beats : [];
   if (beats.length < BEATS.min || beats.length > BEATS.max) falla(`Hay ${beats.length} beats; deben ser de 12 a 15.`);
@@ -324,6 +327,7 @@ export function revisar(datos, { anclas = null } = {}) {
     falla(a.mensaje.replace(/^beat_\d+\s+/, ''), /beat_\d+/.exec(a.mensaje)?.[0] || null);
   }
   const guion = hacerGuion(datos);
+  if (conPlan) errores.push(...revisarPlan(datos.plan, guion.beats.map((b) => b.texto)));
   for (const b of guion.beats) if (/\bcasi nadie\b/i.test(b.texto)) falla('El texto dice «casi nadie»: quítalo y da el dato directamente.', b.id);
 
   const escenas = hacerEscenas(datos);
@@ -362,13 +366,13 @@ export function hacerStoryboard(datos, anclas = null) {
   const filas = guion.beats.flatMap((b, i) => frasesConAcciones(b, escenas.beats[i].acciones, tiempos[b.id]).filter((f) => f.acciones.length).map((f) => {
     const actuan = f.acciones.filter((a) => a.hacer !== 'salir');
     const piezas = [...new Set(actuan.map((a) => (a.hacer === 'transformar' ? a.a : a.fila && a.hacer !== 'aparecer' ? `${a.actor}.${a.fila}` : a.actor)))];
-    return `| ${i + 1} | "${f.frase}" | ${enLinea(f.acciones.map(contar).join('; '))} | Ocurre en la palabra que lo nombra. | ${piezas.map((x) => `\`${x}\``).join(' ')} |`;
+    return `| ${i + 1} | "${f.frase}" | ${enLinea(f.acciones.map(contar).join('; '))} | ${enLinea(datos.plan?.mapa?.[i]?.imagen) || 'Ocurre en la palabra que lo nombra.'} | ${piezas.map((x) => `\`${x}\``).join(' ')} |`;
   }));
   return `# Storyboard\n\n> Lo escribe npm run chat:recibir a partir de escenas.json.\n\n| Beat | Frase | Qué se ve | Por qué explica | Piezas |\n|---|---|---|---|---|\n${filas.join('\n')}\n`;
 }
 
 export function hacerInvestigacion(datos) {
-  return `# Datos y fuentes\n\n> Los aportó el chat. El dueño los comprueba al aprobar el guion.\n\n${datos.fuentes.map((f) => `- ${f.dato} (beats ${[].concat(f.beats || '?').join(', ')})\n  ${f.url}`).join('\n')}\n`;
+  return hacerFuentes(datos.fuentes, datos.plan ? undefined : 'Los aportó el chat. El dueño los comprueba al aprobar el guion.');
 }
 
 export function hacerProyecto(id, datos) {

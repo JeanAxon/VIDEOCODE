@@ -32,7 +32,7 @@ export const PLANOS = { beat_01: [
 ## Puesta en escena (todo en `index.js`)
 | Para | Funciones |
 |---|---|
-| Personas | `cuerpo(persona, pose, { x, y, e, t, fase, sombra })` punto bajo apoyado en (x, y) con sombra (auto-ajustada en poses horizontales; `sombra: false` para cama) · `primerPlano(persona, gesto, { x, y, e, giro })` · poses `caido(l)` `alaCabeza(l)` `cruzados` `alOido(l, movil())` · `amenaza(sonrie)` |
+| Personas | `cuerpo(persona, pose, { x, y, e, t, fase, sombra })` punto bajo apoyado en (x, y) con sombra (auto-ajustada en poses horizontales; `sombra: false` para cama) · `primerPlano(persona, gesto, { x, y, e, giro })` · poses `caido(l)` `alaCabeza(l)` `cruzados` `alOido(l, movil())` `senala(l)` `explica(t)` `duda(l)` `celebra(t)` `rechaza(l)` `aplaude(t)` · `amenaza(sonrie)` |
 | Manos en detalle | `dedo(persona, x, y)` la yema toca (x, y) · `manoEscribe(persona, x, y, t)` la punta escribe en (x, y) · `sostiene(persona, objeto, { x, y, medio })` agarra los bordes |
 | Fondos | `calleNoche(h)` · `pared` · `fondoFijo(ficha, velo)` cualquier lugar de `../escenarios2d/GUIA.md` |
 | Luz y cámara | `cam(svg, zoom, x, y)` · `borroso(svg, 2, 6 o 14)` · `farol` `brillo` `calido` `silueta` |

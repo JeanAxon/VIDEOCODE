@@ -2,7 +2,7 @@
 // Solo toca lo que no cambia el sentido: escritura de nombres, signos, orden de aparición y huecos cortos de imagen.
 // Datos, fuentes, comas, frases largas, rótulos y predicción vuelven siempre al chat.
 import {
-  ACENTOS_NOMBRES_LAB, ACTORES_DIRECTOR, CAMARAS_DIRECTOR, FORMAS_PUNTOS, OBJETOS_LAB, RELACIONES_DIRECTOR, TAMANOS_DIRECTOR, VERBOS_DIRECTOR,
+  ACENTOS_NOMBRES_LAB, ACTORES_DIRECTOR, CAMARAS_DIRECTOR, FORMAS_PUNTOS, OBJETOS_LAB, RELACIONES_DIRECTOR, TAMANOS_DIRECTOR, VALORES_BIBLIOTECA, VERBOS_DIRECTOR,
 } from '../libreria/laboratorio2d/catalogo.js';
 import { TIPOS_FILA } from '../libreria/laboratorio2d/escena.js';
 import { anclasEstimadas, frasesConAcciones, hacerEscenas, hacerGuion, leerAccion, momento, numerosEnPantalla, revisar } from './chat_contenido.mjs';
@@ -200,6 +200,7 @@ function escritura(datos, anotar) {
     if (!permitidos) continue;
     for (const k of Object.keys(def)) if (k !== 'tipo' && !permitidos.includes(k)) { delete def[k]; anotar(null, `Se quitó «${k}» de ${nombre}: no existe`); }
     cambiar(def, 'objeto', OBJETOS_LAB, nombre);
+    for (const [k, validos] of Object.entries(VALORES_BIBLIOTECA[def.tipo] || {})) cambiar(def, k, validos, nombre);
     cambiar(def, 'acento', ACENTOS_NOMBRES_LAB, nombre, null, { quitar: true });
     cambiar(def, 'tamano', Object.keys(TAMANOS_DIRECTOR), nombre, null, { quitar: true });
     if (def.tipo === 'puntos') cambiar(def, 'forma', FORMAS_PUNTOS, nombre, null, { quitar: true });
@@ -230,6 +231,10 @@ function escritura(datos, anotar) {
       cambiar(a, 'camara', CAMARAS_DIRECTOR, 'una acción', b.n, { quitar: true });
       if (a.hacer === 'reorganizar') cambiar(a, 'forma', FORMAS_PUNTOS, 'una acción', b.n);
       if (a.hacer === 'conectar') cambiar(a, 'acento', ACENTOS_NOMBRES_LAB, 'una acción', b.n, { quitar: true });
+      if (a.hacer === 'accionar' && datos.actores[a.actor]?.tipo === 'personaje') {
+        if (a.gesto !== undefined) cambiar(a, 'gesto', VALORES_BIBLIOTECA.personaje.gesto, a.actor, b.n, { quitar: true });
+        if (a.hace !== undefined) cambiar(a, 'hace', VALORES_BIBLIOTECA.personaje.hace, a.actor, b.n, { quitar: true });
+      }
       if (CON_DESTINO.includes(a.hacer)) cambiar(a, 'a', actores, 'una acción', b.n);
       const rels = RELACIONES_DIRECTOR.filter((r) => a[r] !== undefined);
       for (const r of rels) cambiar(a, r, actores, 'una acción', b.n);

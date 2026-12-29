@@ -100,7 +100,7 @@ export function sumar({ catalogo, piezas, nuevas, fallos = [], perdidas = [], fe
       const igual = antes?.huella === p.huella;
       lista.set(claveDe(e), {
         ...e, dimension: '3d', descripcion: nota || e.descripcion, video: videoDe(p.pieza),
-        fecha: igual ? antes.fecha : fecha, estado: igual ? antes.estado : 'sin_revisar', ...(igual && antes.motivo ? { motivo: antes.motivo } : {}),
+        fecha: igual ? antes.fecha : fecha, estado: igual ? antes.estado : 'sin_revisar', ...(igual && antes.motivo ? { motivo: antes.motivo } : {}), ...(igual && antes.preferida ? { preferida: true } : {}),
         familia: (!/\bfamilia:/i.test(nota) && antes?.familia) || familiaDe(e.nombre, nota), huella: p.huella,
       });
       if (!antes) cambios.nuevas.push(claveDe(e)); else if (!igual) cambios.cambiadas.push(claveDe(e));
@@ -118,15 +118,20 @@ export function sumar({ catalogo, piezas, nuevas, fallos = [], perdidas = [], fe
 }
 
 /** El dueño aprobó el video: sus piezas propias pasan a recomendadas. Las defectuosas no. */
-export function aprobar(catalogo, video) {
+export function aprobar(catalogo, video, archivo = '') {
   const aprobadas = [];
-  return { catalogo: catalogo.map((e) => { if (e.video !== video || e.estado === 'defectuosa') return e; aprobadas.push(claveDe(e)); return { ...e, estado: 'recomendada' }; }), aprobadas };
+  return { catalogo: catalogo.map((e) => { if (e.video !== video || e.estado === 'defectuosa' || (archivo && !claveDe(e).startsWith(`${video}/${archivo}#`))) return e; aprobadas.push(claveDe(e)); return { ...e, estado: 'recomendada', preferida: true }; }), aprobadas };
+}
+/** El dueño aprobó toda la biblioteca de una vez. Las defectuosas siguen fuera; las que ya había aprobado viendo su video quedan `preferida` y salen primero. */
+export function aprobarTodo(catalogo) {
+  const aprobadas = [];
+  return { catalogo: catalogo.map((e) => { if (e.estado !== 'sin_revisar') return e; aprobadas.push(claveDe(e)); return { ...e, estado: 'recomendada' }; }), aprobadas };
 }
 /** Marca una pieza (<video>/<archivo.js>#<nombre>) como defectuosa; sin motivo, vuelve a sin_revisar. */
 export function marcar(catalogo, clave, motivo = '') {
   const e = catalogo.find((x) => claveDe(x) === clave || claveDe(x) === clave.replace('#', '#persona '));
   if (!e) throw new Error(`No está «${clave}» en el catálogo. Se escribe <video>/<archivo.js>#<nombre>, como sale en --buscar.`);
-  return catalogo.map((x) => { if (x !== e) return x; const { motivo: _, ...r } = x; return motivo ? { ...r, estado: 'defectuosa', motivo } : { ...r, estado: 'sin_revisar' }; });
+  return catalogo.map((x) => { if (x !== e) return x; const { motivo: _, preferida: __, ...r } = x; return motivo ? { ...r, estado: 'defectuosa', motivo } : { ...r, estado: 'sin_revisar' }; });
 }
 
 /* ---------- lo 2D de la librería y las escalas */
@@ -135,7 +140,7 @@ export function sumar2d(catalogo, nuevas, fecha) {
   const antes = new Map(catalogo.map((e) => [claveDe(e), e]));
   const fichas = nuevas.map((e) => {
     const a = antes.get(claveDe(e));
-    return { ...e, video: 'libreria', fecha: a?.fecha || fecha, estado: a?.estado || 'sin_revisar', ...(a?.motivo ? { motivo: a.motivo } : {}), familia: familiaDe(e.nombre.replace(/^pose(?=[A-Z])/, '')) };
+    return { ...e, video: 'libreria', fecha: a?.fecha || fecha, estado: a?.estado || 'sin_revisar', ...(a?.motivo ? { motivo: a.motivo } : {}), ...(a?.preferida ? { preferida: true } : {}), familia: familiaDe(e.nombre.replace(/^pose(?=[A-Z])/, '')) };
   });
   return [...catalogo.filter((e) => e.dimension !== '2d').map((e) => ({ ...e, dimension: '3d' })), ...fichas].sort((a, b) => (a.pieza + a.nombre).localeCompare(b.pieza + b.nombre));
 }
@@ -160,7 +165,7 @@ export function buscar(catalogo, claves, { todas = false } = {}) {
   const unas = [...vistas.values()];
   return [...unas.filter((e) => e.nota > 2), ...unas.filter((e) => e.nota < 3).slice(0, 8)]; // de lo que solo coincide de lado, poco
 }
-const ordenar = (l) => l.sort((a, b) => (b.nota > 2) - (a.nota > 2) || (b.estado === 'recomendada') - (a.estado === 'recomendada') || (a.estado === 'defectuosa') - (b.estado === 'defectuosa') || b.nota - a.nota || b.fecha.localeCompare(a.fecha));
+const ordenar = (l) => l.sort((a, b) => (b.nota > 2) - (a.nota > 2) || Boolean(b.preferida) - Boolean(a.preferida) || (b.estado === 'recomendada') - (a.estado === 'recomendada') || (a.estado === 'defectuosa') - (b.estado === 'defectuosa') || b.nota - a.nota || b.fecha.localeCompare(a.fecha));
 export function deFamilia(catalogo, familia, { todas = false } = {}) {
   const f = singular(sinTildes(familia));
   return ordenar(catalogo.filter((e) => e.familia === f && (todas || e.estado !== 'defectuosa')).map((e) => ({ ...e, nota: 4 })));

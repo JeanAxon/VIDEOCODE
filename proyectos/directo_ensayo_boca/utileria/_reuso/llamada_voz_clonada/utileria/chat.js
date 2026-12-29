@@ -1,0 +1,21 @@
+// El grupo de la familia en el celular (22). La palabra clave nunca se escribe entera: solo «LA PALABRA ES…», que se borra.
+import { lienzo, mez, lim } from './malla.js';
+const video = (c, x, y, w, h) => { c.save(); c.beginPath(); c.roundRect(x, y, w, h, 26); c.clip(); c.fillStyle = '#b9d3dc'; c.fillRect(x, y, w, h); c.fillStyle = '#f7f2e6'; c.fillRect(x + w * 0.50, y + h * 0.08, w * 0.42, h); c.fillStyle = '#e3a32c'; c.fillRect(x + w * 0.54, y + h * 0.15, w * 0.34, h); c.fillStyle = '#cd8c1e'; for (const q of [0.58, 0.73]) for (const r of [0.22, 0.62]) c.fillRect(x + w * q, y + h * r, w * 0.11, h * 0.32); c.fillStyle = '#c98d68'; c.beginPath(); c.arc(x + w * 0.27, y + h * 0.46, h * 0.19, 0, 7); c.fill(); c.fillStyle = '#a59b94'; c.beginPath(); c.arc(x + w * 0.27, y + h * 0.42, h * 0.22, Math.PI * 0.92, Math.PI * 2.08); c.fill(); c.fillStyle = '#2f5fa3'; c.beginPath(); c.ellipse(x + w * 0.27, y + h * 1.02, h * 0.30, h * 0.34, 0, 0, 7); c.fill(); c.fillStyle = 'rgba(15,25,35,.62)'; c.beginPath(); c.arc(x + w / 2, y + h / 2, 62, 0, 7); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.moveTo(x + w / 2 - 20, y + h / 2 - 34); c.lineTo(x + w / 2 + 38, y + h / 2); c.lineTo(x + w / 2 - 20, y + h / 2 + 34); c.fill(); c.restore(); };
+const corazon = (c, x, y, r) => { c.fillStyle = '#e2483a'; c.beginPath(); c.moveTo(x, y + r); c.bezierCurveTo(x - r * 1.9, y - r * 0.2, x - r * 0.9, y - r * 1.5, x, y - r * 0.5); c.bezierCurveTo(x + r * 0.9, y - r * 1.5, x + r * 1.9, y - r * 0.2, x, y + r); c.fill(); };
+export const ENVIAR = [0.36, 0.5 - 900 / 1040];
+/** `.poner({ envio, toca, visto, texto })`: envio 0..1 sube el video al grupo; visto 0..3 corazones; texto en la barra de escribir. */
+export function pantallaChat(foto) {
+  const pintar = (c, W, H, { envio = 0, toca = 0, visto = 0, texto = null } = {}) => {
+    c.fillStyle = '#e8efe6'; c.fillRect(0, 0, W, H); c.fillStyle = '#1f6f63'; c.fillRect(0, 0, W, 176); c.save(); c.beginPath(); c.arc(82, 90, 54, 0, 7); c.clip(); c.drawImage(foto, 24, 32, 116, 116); c.restore(); c.fillStyle = '#fff'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.font = '800 74px SoraVideo, sans-serif'; c.fillText('FAMILIA', 152, 94);
+    if (texto === null) {
+      const y = mez(500, 216, envio); if (envio > 0.02) { c.fillStyle = '#c9ecc3'; c.beginPath(); c.roundRect(48, y - 14, 440, 366, 30); c.fill(); } else { c.fillStyle = '#ffffff'; c.beginPath(); c.roundRect(24, 474, 464, 536, 34); c.fill(); }
+      video(c, 62, y, 412, 290); if (envio > 0.9) { c.strokeStyle = '#2b8fd6'; c.lineWidth = 9; c.lineCap = c.lineJoin = 'round'; for (const d of [0, 24]) { c.beginPath(); c.moveTo(400 + d, y + 320); c.lineTo(413 + d, y + 333); c.lineTo(438 + d, y + 304); c.stroke(); } }
+      if (envio < 0.5) { c.fillStyle = toca > 0.5 ? '#157a4c' : '#23a566'; c.beginPath(); c.roundRect(60, 838, 420, 124, 62); c.fill(); c.fillStyle = '#fff'; c.textAlign = 'center'; c.font = '800 64px SoraVideo, sans-serif'; c.fillText('ENVIAR', 218, 903); }
+      for (let i = 0; i < 3; i += 1) { const k = lim(visto - i); if (k > 0) { c.fillStyle = '#ffffff'; c.beginPath(); c.roundRect(40 + i * 146, 650, 128, 112, 34); c.fill(); corazon(c, 104 + i * 146, 706, 32 * k); } }
+    } else {
+      c.fillStyle = '#c9ecc3'; c.beginPath(); c.roundRect(48, 208, 440, 330, 30); c.fill(); video(c, 62, 222, 412, 270); c.fillStyle = '#ffffff'; c.beginPath(); c.roundRect(20, 590, W - 40, 190, 40); c.fill(); c.fillStyle = '#1b2430'; c.font = '800 62px SoraVideo, sans-serif'; const L = [texto.slice(0, 10).trimEnd(), texto.slice(10).trimStart()]; c.fillText(L[0], 48, 646); c.fillText(L[1], 48, 726); const f = L[1] ? 1 : 0; c.fillStyle = '#23a566'; c.fillRect(54 + c.measureText(L[f]).width, f ? 692 : 612, 7, 66);
+      c.fillStyle = '#cfd6d2'; c.fillRect(0, 806, W, H - 806); for (let j = 0; j < 3; j += 1) for (let i = 0; i < 8; i += 1) { c.fillStyle = '#ffffff'; c.beginPath(); c.roundRect(14 + i * 61, 826 + j * 70, 52, 58, 10); c.fill(); }
+    }
+  };
+  const tx = lienzo(512, 1040, (c, W, H) => pintar(c, W, H)); let ult = ''; tx.poner = (o) => { const q = JSON.stringify(o, (k, v) => (typeof v === 'number' ? Math.round(v * 40) : v)); if (q !== ult) { ult = q; tx.repintar((c, W, H) => pintar(c, W, H, o)); } }; return tx;
+}

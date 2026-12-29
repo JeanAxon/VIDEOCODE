@@ -9,7 +9,7 @@ const GRUPOS = ['personas', 'lugares', 'objetos'];
 export const deLibreria = (e) => e.pieza.startsWith('libreria/');
 const DE_LIBRERIA = 'libreria/piezas3d';
 const CON_GENTE = ['piezas_directo/persona.js', 'piezas_directo/persona_cocina.js', 'llamada_voz_clonada/persona.js', 'lavar_el_pollo/persona.js']; // los que actúan con gente(), los corregidos primero
-const VESTUARIO = 'piezas_directo/ropa_epoca.js'; // visten a una persona: van con persona(), no con pieza()
+const VESTUARIO = new Set(['ropa_epoca', 'abrigo', 'pliegues'].map((n) => `piezas_directo/${n}.js`)); // visten a una persona: van con persona(), no con pieza()
 /** Los cuatro de la librería son más realistas: si el guion pide a alguien más, los reemplaza uno de los otros. */
 const DOBLES = { ella: ['hija', 'nuera', 'cientifica'], el: ['novio', 'hermano', 'hijo'], amiga: ['nuera', 'hija', 'cientifica'], vecino: ['hermano', 'hijo', 'novio'] };
 const ANTES = new Set('el la los las un una unos unas tu tus su sus mi mis este esta ese esa aquel aquella al del'.split(' '));
@@ -57,7 +57,7 @@ export function leerGuion(texto, sin, familias) {
   return { halla: [...halla.values()].sort((a, b) => b.veces - a.veces), raras: [...raras], acciones, conceptos, de };
 }
 
-const mejor = (l) => [...l].sort((a, b) => deLibreria(b) - deLibreria(a) || (b.estado === 'recomendada') - (a.estado === 'recomendada') || b.fecha.localeCompare(a.fecha))[0];
+const mejor = (l) => [...l].sort((a, b) => deLibreria(b) - deLibreria(a) || Boolean(b.preferida) - Boolean(a.preferida) || (b.estado === 'recomendada') - (a.estado === 'recomendada') || b.fecha.localeCompare(a.fecha))[0];
 
 const mejorPersona = (l) => [...l].sort((a, b) => CON_GENTE.indexOf(a.pieza) - CON_GENTE.indexOf(b.pieza))[0];
 
@@ -87,7 +87,7 @@ export function proponer({ texto, necesita = [], catalogo, sinonimos = leerSinon
     const dos = nombres.map((n) => de2d(n).find((e) => e.nombre === n)).find(Boolean) || nombres.map((n) => de2d(n)[0]).find(Boolean);
     if (c.pedida && !tres.length && !dos) tres.push(...buscar(catalogo, [sinTildes(c.texto)]).filter((e) => e.nota > 2).slice(0, 2));
     if (!tres.length) (dos ? solo2d : nada).push(nombre);
-    const nuevas = [...tres.map((e) => ({ ...e, para: nombre, seccion: e.dimension === '2d' ? '2d' : e.pieza === VESTUARIO ? 'personas' : c.grupo })), ...(dos ? [{ ...dos, para: nombre, seccion: '2d' }] : [])].filter((e) => !elegidas.has(claveDe(e)));
+    const nuevas = [...tres.map((e) => ({ ...e, para: nombre, seccion: e.dimension === '2d' ? '2d' : VESTUARIO.has(e.pieza) ? 'personas' : c.grupo })), ...(dos ? [{ ...dos, para: nombre, seccion: '2d' }] : [])].filter((e) => !elegidas.has(claveDe(e)));
     if (elegidas.size + nuevas.length > MAXIMO) { fuera.push(nombre); continue; }
     for (const e of nuevas) elegidas.set(claveDe(e), e);
   }
@@ -106,8 +106,8 @@ export function informe({ lista, nada, solo2d, fuera, raras, acciones }, id) {
     const suyas = lista.filter((e) => e.seccion === s);
     if (suyas.length) l.push(TITULOS[s]);
     for (const e of suyas) {
-      const datos = e.dimension === '2d' ? `${e.grupo}` : e.nombre.startsWith('persona ') ? 'persona' : e.pieza === VESTUARIO ? 'ropa para una persona adulta' : `${e.mide.map((x) => Number((x * (e.escala || 1)).toFixed(2))).join(' × ')} m${e.escala ? ` con escala ${e.escala}` : ' (escala sin saber: compárala)'}`;
-      l.push(`${e.n}. ${e.estado === 'recomendada' ? '★ ' : ''}${corto(e)}${sinTildes(e.para) === sinTildes(corto(e)) ? '' : ` (para «${e.para}»)`} · ${datos}${e.variantes ? ` · ${e.variantes} más: --familia=${e.familia}` : ''}`);
+      const datos = e.dimension === '2d' ? `${e.grupo}` : e.nombre.startsWith('persona ') ? 'persona' : VESTUARIO.has(e.pieza) ? 'ropa para una persona adulta' : `${e.mide.map((x) => Number((x * (e.escala || 1)).toFixed(2))).join(' × ')} m${e.escala ? ` con escala ${e.escala}` : ' (escala sin saber: compárala)'}`;
+      l.push(`${e.n}. ${e.preferida ? '★ ' : ''}${corto(e)}${sinTildes(e.para) === sinTildes(corto(e)) ? '' : ` (para «${e.para}»)`} · ${datos}${e.variantes ? ` · ${e.variantes} más: --familia=${e.familia}` : ''}`);
     }
   }
   const conPose = acciones.filter((a) => a.en3d || a.en2d);
@@ -143,7 +143,7 @@ export function ponerImport(codigo, elegidas, { talleres = [], ocupados = [] } =
       if (deLibreria(e)) { uso.push(`//   ${quien}: persona('${quien}')`); continue; }
       uso.push(`//   ${quien}: persona('${quien}', { crear: ${importar(rutaDe(e), 'crearPersona')}${ropa ? `, ropa: '${ropa}'` : ''} })`); continue;
     }
-    if (e.pieza === VESTUARIO) { uso.push(`//   persona('novio', { crear: ${importar(rutaDe(e), e.nombre)} })  // o hija, hijo, madre, hermano`); continue; }
+    if (VESTUARIO.has(e.pieza)) { uso.push(`//   persona('novio', { crear: ${importar(rutaDe(e), e.nombre)} })  // o hija, hijo, madre, hermano`); continue; }
     const [, funcion, dentro, cola] = e.llamada.match(/^([\w$]+)\((.*)\)(\.\w+)?$/s) || [];
     if (!funcion || !NOMBRE.test(funcion)) throw new Error(`No sé importar «${e.clave}»: usa --paso=piezas --usar=${e.pieza}`);
     const f = importar(rutaDe(e), funcion); const lugar = e.escala && e.escala !== 1 ? `, [0, 0, 0], 0, ${e.escala}` : '';

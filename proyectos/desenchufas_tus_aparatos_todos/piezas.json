@@ -30,7 +30,7 @@
         "pantalla"
       ],
       "beat": "beat_04",
-      "seg": 1.2
+      "seg": 1.55
     },
     {
       "id": "decodificador",
@@ -41,7 +41,7 @@
         "caja de televisión"
       ],
       "beat": "beat_05",
-      "seg": 4.3
+      "seg": 3.9
     },
     {
       "id": "aire",

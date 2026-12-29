@@ -1,5 +1,8 @@
 // Catálogo sin DOM del Laboratorio 2D (@libreria/laboratorio2d/catalogo.js).
 // Lo importan tanto la librería como los scripts de Node (esquema, ritmo).
+import { FICHAS } from '../personajes2d/index.js';
+import { LUGARES, OBJETOS } from '../escenarios2d/index.js';
+
 export const PLANTILLAS_LAB = Object.freeze(['objeto', 'dato', 'ficha', 'comparacion', 'mecanismo', 'particulas']);
 
 /** Planos que compone cada plantilla (corte seco A→B y, si cabe, reencuadre C). */
@@ -49,6 +52,20 @@ export const FIGURAS_LAB = Object.freeze(['circulo', 'casa', 'dolar', 'corazon',
  * ---------------------------------------------------------------------------------------- */
 export const VERSION_ESCENAS_DIRECTOR = 'escenas/2';
 
+/** La biblioteca 2D (personajes2d, escenarios2d) por su nombre: lo nuevo que entre allí se puede pedir aquí sin tocar nada. */
+export const PERSONAJE = Object.freeze({
+  quien: Object.keys(FICHAS),
+  hace: ['parado', 'camina', 'telefono', 'brazos_cruzados', 'manos_a_la_cabeza', 'senalar', 'explicar', 'dudar', 'celebrar', 'rechazar', 'aplaudir', 'sentado', 'estira', 'sentadilla', 'lagartija', 'abdominal', 'acostado', 'gatea'],
+  gesto: ['calma', 'alegre', 'triste', 'enojo', 'susto', 'habla', 'duda', 'sorpresa', 'pensativo', 'picaro', 'cansado'],
+  plano: ['cuerpo', 'cara'],
+  mira: ['frente', 'izquierda', 'derecha'],
+});
+export const LUGAR = Object.freeze({ lugar: Object.keys(LUGARES), hora: ['amanecer', 'dia', 'atardecer', 'noche'], clima: ['despejado', 'nublado', 'lluvia', 'tormenta', 'nieve', 'niebla'], marco: ['tarjeta', 'lleno'] });
+export const COSA = Object.freeze({ cosa: [...Object.keys(OBJETOS), 'billete', 'fajo', 'boligrafo', 'cinta_metrica'] });
+/** Valores admitidos por campo en los actores de la biblioteca. */
+export const VALORES_BIBLIOTECA = Object.freeze({ personaje: { ...PERSONAJE, al_accionar: [...PERSONAJE.gesto, ...PERSONAJE.hace] }, lugar: LUGAR, cosa: COSA });
+export const OBLIGATORIO_BIBLIOTECA = Object.freeze({ personaje: 'quien', lugar: 'lugar', cosa: 'cosa' });
+
 /** Tipos de actor y sus campos de datos permitidos. */
 export const ACTORES_DIRECTOR = Object.freeze({
   objeto: ['objeto', 'texto', 'subtexto', 'valor', 'hasta', 'app', 'acento', 'acento2', 'tamano', 'mayor'],
@@ -62,6 +79,9 @@ export const ACTORES_DIRECTOR = Object.freeze({
   linea_tiempo: ['desde', 'hasta', 'paso', 'unidad', 'acento', 'tamano'],
   barra: ['valor', 'desde', 'maximo', 'prefijo', 'sufijo', 'etiqueta', 'figura', 'acento', 'tamano'],
   deslizador: ['izquierda', 'derecha', 'valor', 'etiqueta', 'acento', 'tamano'],
+  personaje: ['quien', 'hace', 'gesto', 'al_accionar', 'plano', 'mira', 'peinado', 'lentes', 'acento', 'tamano'],
+  lugar: ['lugar', 'hora', 'clima', 'marco', 'tamano'],
+  cosa: ['cosa', 'tamano'],
 });
 export const TIPOS_ACTOR_DIRECTOR = Object.freeze(Object.keys(ACTORES_DIRECTOR));
 

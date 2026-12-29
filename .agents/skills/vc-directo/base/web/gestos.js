@@ -30,14 +30,14 @@ const GESTOS = {
   },
   'taparse la nariz': (p, s, { M }) => {
     const n = enPiel(p, 'nariz', [0, p.ficha.nariz?.y ?? -.1, 1.2], [0, p.ficha.nariz?.y ?? -.1, 0]), punto = [n[0], n[1] - .012, n[2] - .012];
-    return { antes: { cabeza: [-.10, 0, 0], hombros: .015 }, llega: { [M(s)]: enCabeza(p, s, punto, [.050, -.0275, .128], { dedos: [-s * .30, .72, -.62], palma: [-s * .95, -.1, .28], pose: pz.PINZA_CERRADA, codo: [s * .45, -1, .1] }), cabeza: [-.10, -s * .16, s * .05], inclina: -.07, hombros: .03, cara: ASCO, d: .72 }, sigue: [[.45, { cabeza: [-.06, s * .10, -s * .03] }, .4], [.75, { cabeza: [-.10, -s * .12, s * .05] }, .4]] };
+    return { antes: { cabeza: [-.10, 0, 0], hombros: .015 }, llega: { [M(s)]: enCabeza(p, s, punto, [.050, -.0275, .128], { dedos: [-s * .30, .72, -.62], palma: [-s * .95, -.1, .28], pose: pz.PINZA_CERRADA, codo: [s * .45, -1, .1] }), cabeza: [-.10, -s * .16, s * .05], inclina: -.07, hombros: .03, cara: ASCO, d: .50 }, sigue: [[.45, { cabeza: [-.06, s * .10, -s * .03] }, .4], [.75, { cabeza: [-.10, -s * .12, s * .05] }, .4]] };
   },
   'manos a la cabeza': (p) => {
     const m = (l) => enCabeza(p, l, enPiel(p, `sien${l}`, [l * 1.2, .52, .10], [0, .10, .0]), [0, -.044, .10], { dedos: [-l * .50, .72, -.42], palma: [-l * .80, -.52, .05], pose: 'copa', codo: [l * 1, -.25, .25] });
-    return { antes: { baja: .02, cabeza: [.08, 0, 0] }, llega: { manoI: m(1), manoD: m(-1), cabeza: [-.05, 0, 0], inclina: -.04, hombros: .02, cara: CARA.susto, d: .72 }, sigue: [[.40, { cabeza: [.03, .16, .03], inclina: .02 }, .4], [.70, { cabeza: [.03, -.16, -.03] }, .45]] };
+    return { antes: { baja: .02, cabeza: [.08, 0, 0] }, llega: { manoI: m(1), manoD: m(-1), cabeza: [-.05, 0, 0], inclina: -.04, hombros: .02, cara: CARA.susto, d: .46 }, sigue: [[.40, { cabeza: [.03, .16, .03], inclina: .02 }, .4], [.70, { cabeza: [.03, -.16, -.03] }, .45]] };
   },
   'brazos cruzados': (p, s, { h, M }) => {
-    const y = h - .20, z = (p.vestido?.radio || p.rTorso || (() => .31))(y) * p.ficha.hondo, a = p.ficha.rManga[0], x = p.ficha.hombro[0] * .56;
+    const y = h - .20, z = (p.vestido?.radio || p.rTorso || (() => .31))(y) * p.ficha.hondo + (p.frente?.(y) || 0), a = p.ficha.rManga[0], x = p.ficha.hombro[0] * .56;
     return { antes: { inclina: .03 }, llega: { [M(-s)]: libre([s * x, y - .045, z + a * 1.25], [s * .88, .32, -.34], [0, -.2, -1], 'apoyada', [-s * .9, -.5, .35]), [M(s)]: libre([-s * x, y + .035, z + a * 2.6], [-s * .86, .22, -.46], [0, -.2, -1], 'apoyada', [s * .9, -.5, .42]), inclina: -.05, peso: s * .55, cabeza: [-.05, s * .12, s * .07], hombros: .012, cara: CARA.enojo }, sigue: [[.55, { cabeza: [-.02, -s * .08, -s * .05], peso: s * .3 }, .5]] };
   },
   'contar con los dedos': (p, s, { h, M, o, pausa }) => {
@@ -54,24 +54,44 @@ const GESTOS = {
   },
   celebrar: (p, s, { h, L }) => {
     const m = (l, y, z = .10) => libre([l * .54, h + y, z], [-l * .12, 1, .05], [-l * .6, 0, .6], 'puño', [l * 1, -.2, .2]), pecho = (l) => libre([l * .38, h - .14, .24], [-l * .1, .8, .4], [-l * .8, 0, .3], 'puño', [l * .8, -.8, 0]);
-    return { sale: .95, antes: { manoI: pecho(1), manoD: pecho(-1), baja: .045, inclina: .10, d: .40 }, llega: { manoI: m(1, L * .74), manoD: m(-1, L * .74), baja: 0, salta: .08, inclina: -.07, cabeza: [-.18, 0, 0], cara: CARA.risa, d: .50 }, sigue: [[0, { salta: 0, d: .20 }, .20], [.30, { baja: .025, manoI: m(1, L * .62, .12), manoD: m(-1, L * .62, .12), cabeza: [-.04, .06, .04] }, .24], [.80, { baja: 0, manoI: m(1, L * .72), manoD: m(-1, L * .72), cabeza: [-.12, -.08, -.05] }, .26]] };
+    return { sale: .70, antes: { manoI: pecho(1), manoD: pecho(-1), baja: .045, inclina: .10, d: .30 }, llega: { manoI: m(1, L * .74), manoD: m(-1, L * .74), baja: 0, salta: .08, inclina: -.07, cabeza: [-.18, 0, 0], cara: CARA.risa, d: .34 }, sigue: [[0, { salta: 0, d: .20 }, .20], [.30, { baja: .025, manoI: m(1, L * .62, .12), manoD: m(-1, L * .62, .12), cabeza: [-.04, .06, .04] }, .24], [.80, { baja: 0, manoI: m(1, L * .72), manoD: m(-1, L * .72), cabeza: [-.12, -.08, -.05] }, .26]] };
   },
   pensar: (p, s, { h, M }) => {
-    const y = -p.ficha.R * (p.ficha.cara?.alto ?? 1.1) * .84, q = enPiel(p, 'menton', [s * .05, y, 1.2], [s * .05, y, 0]), z = (p.vestido?.radio || p.rTorso || (() => .31))(h - .34) * p.ficha.hondo;
+    const y = -p.ficha.R * (p.ficha.cara?.alto ?? 1.1) * .84, q = enPiel(p, 'menton', [s * .05, y, 1.2], [s * .05, y, 0]), z = (p.vestido?.radio || p.rTorso || (() => .31))(h - .34) * p.ficha.hondo + (p.frente?.(h - .34) || 0);
     const m = (dy) => enCabeza(p, s, [q[0], q[1] - dy, q[2] + dy], [.0365, -.012, .180], { dedos: [-s * .22, .86, -.46], palma: [-s * .55, -.45, -.62], pose: 'uno', codo: [s * .28, -1, .30] });
-    return { antes: { cabeza: [.05, 0, 0] }, llega: { [M(s)]: m(0), [M(-s)]: libre([s * .08, h - .40, z + .19], [s * .92, .08, .02], [0, .75, -.65], 'copa', [-s * 1, -.3, .35]), cabeza: [-.05, s * .20, s * .10], peso: -s * .5, cara: { ...CARA.duda, mira: [s * .30, .38] }, d: .72 }, sigue: [[.30, { [M(s)]: m(.035) }, .13], [.40, { [M(s)]: m(0) }, .13], [.55, { cabeza: [-.03, -s * .10, s * .05], cara: { ...CARA.duda, mira: [-s * .28, .34] } }, .45]] };
+    return { antes: { cabeza: [.05, 0, 0] }, llega: { [M(s)]: m(0), [M(-s)]: libre([s * .08, h - .40, z + .19], [s * .92, .08, .02], [0, .75, -.65], 'copa', [-s * 1, -.3, .35]), cabeza: [-.05, s * .20, s * .10], peso: -s * .5, cara: { ...CARA.duda, mira: [s * .30, .38] }, d: .54 }, sigue: [[.30, { [M(s)]: m(.035) }, .13], [.40, { [M(s)]: m(0) }, .13], [.55, { cabeza: [-.03, -s * .10, s * .05], cara: { ...CARA.duda, mira: [-s * .28, .34] } }, .45]] };
   },
   'limpiarse la frente': (p, s, { h, M }) => {
-    const y = p.ficha.R * .66, q = (x) => enPiel(p, `frente${x}`, [x, y, 1.2], [x, y, 0]), m = (x) => enCabeza(p, s, q(x), [0, .044, .075], { dedos: [-s * .96, .10, -.12 + s * x * .6], palma: [0, -.22, 1], pose: 'relajada', codo: [s * .9, .25, .35] });
-    return { antes: { hombros: .02, cabeza: [.12, 0, 0] }, llega: { [M(s)]: m(-s * .10), cabeza: [.06, -s * .10, 0], cara: { ...CARA.triste, abre: .62, mira: [0, -.1] }, d: .82 }, sigue: [[0, { [M(s)]: m(s * .16), cabeza: [.02, s * .14, -s * .06] }, .36], [.46, { [M(s)]: libre([s * .48, h - .24, .36], [s * .35, -.7, .6], [0, -.6, -.7], 'relajada'), hombros: -.02, baja: .015, cabeza: [.10, s * .18, 0] }, .46]] };
+    const corto = p.ficha.infantil, y = p.ficha.R * (corto ? .30 : .66), q = (x0) => { const x = corto ? s * .30 + x0 * .3 : x0; return enPiel(p, `frente${x}`, [x, y, 1.2], [x, y, 0]); }, m = (x) => enCabeza(p, s, q(x), [0, .044, .075], { dedos: [-s * .96, .10, -.12 + s * x * .6], palma: [0, -.22, 1], pose: 'relajada', codo: [s * .9, .25, .35] });
+    return { antes: { hombros: .02, cabeza: [.12, 0, 0] }, llega: { [M(s)]: m(-s * .10), cabeza: [.06, -s * .10, 0], cara: { ...CARA.triste, abre: .62, mira: [0, -.1] }, d: .56 }, sigue: [[0, { [M(s)]: m(s * .16), cabeza: [.02, s * .14, -s * .06] }, .36], [.46, { [M(s)]: libre([s * .48, h - .24, .36], [s * .35, -.7, .6], [0, -.6, -.7], 'relajada'), hombros: -.02, baja: .015, cabeza: [.10, s * .18, 0] }, .46]] };
   },
+  saludar: (p, s, { h, M, pausa }) => {
+    const m = (x) => libre([s * (.38 + .05 * x), h + .13, .20], [s * .42 * x, 1, .10], [0, -.05, 1], 'abierta', [s * .8, -1, -.15]), n = Math.max(2, Math.round(pausa / .24));
+    return { antes: null, llega: { [M(s)]: m(-1), cabeza: [-.03, s * .06, s * .08], cara: CARA.feliz, peso: s * .25 }, sigue: Array.from({ length: n }, (_, i) => [i / n, { [M(s)]: m(i % 2 ? -1 : 1) }, .23]) };
+  },
+  aplaudir: (p, s, { h, pausa }) => {
+    const m = (l, a) => libre([l * (.052 + a), h - .20 + .03 * a, .36], [-l * .22, .75, .62], [-l, .05, .05], 'abierta', [l, -.7, -.2]), n = Math.max(2, Math.round(pausa / .15) & ~1), k = (a) => ({ manoI: m(1, a), manoD: m(-1, a) });
+    return { antes: null, llega: { ...k(.13), inclina: .04, cara: CARA.risa }, sigue: Array.from({ length: n }, (_, i) => [i / n, i % 2 ? { ...k(.12), cabeza: [-.02, 0, .02] } : { ...k(0), cabeza: [.03, 0, 0] }, .14]) };
+  },
+  explicar: (p, s, { h, M, pausa }) => { // lo que hacen las manos al conversar: una lleva la frase, la otra acompaña más tarde y más bajo
+    const n = Math.max(2, Math.round(pausa / .55)), A = [[.30, -.24, .40, .5], [.42, -.18, .34, .9], [.20, -.20, .44, .1], [.36, -.30, .42, .7]], B = [[.24, -.38, .30, .3], [.30, -.33, .32, .7], [.22, -.40, .30, .2], [.34, -.34, .30, .8]];
+    const m = (l, [x, y, z, a]) => libre([l * x, h + y, z], [-l * (.35 - .6 * a), .30, .9], [-l * (1 - a), a * .9, .25], a > .6 ? 'abierta' : 'relajada', [l * .6, -1, -.3]);
+    return { antes: null, llega: { [M(s)]: m(s, A[0]), [M(-s)]: m(-s, B[0]), inclina: .04, cabeza: [.02, s * .06, 0] }, sigue: Array.from({ length: n }, (_, i) => { const j = (i + 1) % 4, f = i / n; return [[f, { [M(s)]: m(s, A[j]), cabeza: [j % 2 ? .06 : -.02, s * (j - 1.5) * .06, s * (j % 2 ? .05 : -.03)], tuerce: s * (j - 1.5) * .05, peso: (j - 1.5) * .25 }, .32], [f + .13 / Math.max(.6, pausa), { [M(-s)]: m(-s, B[j]) }, .36]]; }).flat() };
+  },
+  asentir: (p, s, { pausa }) => { const n = Math.max(2, Math.round(pausa / .22)); return { antes: null, llega: { cabeza: [-.05, 0, 0] }, sigue: Array.from({ length: n }, (_, i) => [i / n, { cabeza: [i % 2 ? -.03 : .17 * (1 - .5 * i / n), 0, s * .02] }, .20]) }; },
+  negar: (p, s, { pausa }) => { const n = Math.max(3, Math.round(pausa / .24)); return { antes: null, llega: { cabeza: [.03, s * .28, 0], cara: CARA.triste }, sigue: Array.from({ length: n }, (_, i) => [i / n, { cabeza: [.03, (i % 2 ? s : -s) * .30 * (1 - .45 * i / n), 0] }, .23]) }; },
+  carcajada: (p, s, { h, M, pausa }) => { // se dobla, se agarra la barriga y los hombros dan sacudidas
+    const z = (p.rTorso || (() => .31))(.18) * p.ficha.hondo + (p.frente?.(.18) || 0), n = Math.max(3, Math.round(pausa / .17)), v = libre([s * .02, .20, z + .10], [-s, .1, .15], [0, 0, -1], 'apoyada', [s, -.2, .2]);
+    return { antes: { inclina: -.10, cabeza: [-.16, 0, 0], hombros: .02 }, llega: { [M(s)]: v, inclina: .20, cabeza: [-.02, s * .10, s * .08], baja: .03, cara: CARA.risa }, sigue: Array.from({ length: n }, (_, i) => [i / n, { inclina: i % 2 ? .16 : .25, hombros: i % 2 ? .004 : .034, cabeza: [i % 2 ? -.10 : .05, s * .10, s * .08] }, .16]) };
+  },
+  'mirar la hora': (p, s, { h, M }) => { const m = libre([-s * .06, h - .22, .36], [-s * .95, .12, .10], [0, -.55, -.85], 'puño', [s, -.35, -.05]); return { antes: null, llega: { [M(s)]: m, cabeza: [.34, s * .02, 0], inclina: .05, cara: { ...CARA.duda, mira: [0, -.35] } }, sigue: [[.6, { cabeza: [.02, 0, 0], cara: CARA.susto }, .26]] }; },
   asomarse: (p, s, { h, M }) => { const otra = caido(p, -s); otra.en[1] += .09; return {
     antes: { peso: -s * .25, cabeza: [.05, 0, 0] },
     llega: { [M(-s)]: otra, peso: s * .95, lado: -s * .30, inclina: .10, cabeza: [0, -s * .10, -s * .06], [M(s)]: libre([s * .20, h - .10, .40], [-s * .15, .75, .55], [-s * .2, -.5, .85], 'apoyada'), cara: { ...CARA.susto, abreBoca: 0, dientes: 0, mira: [s * .25, .05] }, d: .55 },
     sigue: [[.35, { cabeza: [0, s * .34, -s * .06], cara: { ...CARA.susto, abreBoca: 0, dientes: 0, mira: [s * .40, 0] } }, .30], [.68, { cabeza: [.02, -s * .24, -s * .02], cara: { ...CARA.susto, abreBoca: 0, dientes: 0, mira: [-s * .35, 0] } }, .28]],
   }; },
 };
-const ASCO = { ceja: -.35, enojo: .75, pena: .25, boca: -.7, ancho: .065, linea: 1, abre: .55, abajo: .55, nariz: 1, mira: [.1, -.15] };
+const ASCO = { ...CARA.asco, mira: [.1, -.15] };
 const AL_SALIR = { inclina: 0, lado: 0, tuerce: 0, cabeza: [0, 0, 0], hombros: 0, baja: 0, salta: 0, peso: 0, manoI: null, manoD: null, cara: CARA.calma };
 /** Cambia cada momento con `gesto` por los suyos; al salir vuelve a lo que la persona hacía antes. */
 function desplegar(p, u, claves) {
@@ -79,10 +99,10 @@ function desplegar(p, u, claves) {
   for (const c of claves) {
     if (!c.gesto) { previa = { ...previa, ...c }; r.push(c); continue; }
     const { gesto, t = 0, dura = 2, lado = 'D', queda, cara: suya, hacia, a, hasta, dos: ambas, ...resto } = c, hacer = GESTOS[gesto]; if (!hacer) throw new Error(`gesto «${gesto}»: hay ${Object.keys(GESTOS).join(', ')}`);
-    previa = { ...previa, ...resto }; const s = ladoDe(lado), F = p.ficha, [x, z] = previa.en || [0, 0], entra = .54, sale = .58, pausa = Math.max(.2, dura - entra - .24 - (queda ? 0 : sale));
+    previa = { ...previa, ...resto }; const s = ladoDe(lado), F = p.ficha, [x, z] = previa.en || [0, 0], entra = .38, sale = .42, pausa = Math.max(.2, dura - entra - .18 - (queda ? 0 : sale));
     const g = hacer(p, s, { h: F.hombro[1], L: F.brazo[0] + F.brazo[1], S: v3(s * F.hombro[0], F.hombro[1], 0), M: (l) => (l > 0 ? 'manoI' : 'manoD'), pausa, o: { hacia, a, hasta, dos: ambas, x, z, giro: previa.giro || 0 } });
     const fuera = queda ? 0 : g.sale || sale, resta = Math.max(.2, pausa - (queda ? 0 : fuera - sale)); const pon = (t1, d, k) => { const m = { t: t1, d, ...resto, ...k }; if (suya !== undefined) m.cara = suya; else if (!m.cara) delete m.cara; r.push(m); }, tocado = new Set(), nota = (k) => Object.keys(k).forEach((q) => tocado.add(q));
-    if (g.antes) { pon(t, .34, g.antes); nota(g.antes); } const T1 = t + (g.antes ? g.antes.d || .24 : 0); pon(T1, entra, g.llega); nota(g.llega);
+    if (g.antes) { pon(t, .26, g.antes); nota(g.antes); } const T1 = t + (g.antes ? g.antes.d || .17 : 0); pon(T1, entra, g.llega); nota(g.llega);
     const T2 = T1 + (g.llega.d || entra); for (const [f, k, d] of g.sigue || []) { pon(T2 + f * resta, d, k); nota(k); }
     if (!queda) { const fin = { t: T2 + resta, d: fuera }; for (const k of tocado) if (k in AL_SALIR) fin[k] = previa[k] ?? AL_SALIR[k]; if (suya !== undefined) fin.cara = suya; r.push(fin); }
     if (u >= t && u <= t + dura) USOS.push({ p: p.nombre, gesto });
@@ -134,7 +154,7 @@ function carga(p, u, obj, { de, a, t0 = 0, t1 = 3, altura = .82, ancho = .4, fon
   const e = p.grupo.scale.y, y = p.alto * e, paso = e * (1 - .32 * pesa), r = pz.caminar(u, { de, a, t0, t1, alto: y, tobillo: p.ficha.tobillo * e, paso, separa: .13 * e, F: p.ficha }), g = r.giro, D = Math.hypot(a[0] - de[0], a[1] - de[1]), an = Math.hypot(r.pos[0] - de[0], r.pos[2] - de[1]), vivo = Math.min(1, an / .15, (D - an) / .15) || 0;
   const f = an / paso * Math.PI * 2, W = -Math.sin(f) * vivo * pesa, bote = Math.max(0, Math.cos(f * 2 - .9)) * vivo * pesa, L = girada([1, 0, 0], g), F = girada([0, 0, 1], g), pos = [r.pos[0] + L[0] * .035 * W, r.pos[1] - .035 * pesa - .018 * bote, r.pos[2] + L[2] * .035 * W];
   const C = [pos[0] + F[0] * (fondo / 2 + .20), altura - .022 * Math.max(0, Math.cos(f * 2 - 1.5)) * vivo * pesa, pos[2] + F[2] * (fondo / 2 + .20)];
-  p.posar({ ...r, pos, piso: .004 + pos[1] - pos[1] / e, inclina: -.10 * pesa + .03 * bote, lado: -.07 * W, tuerce: .05 * W, cabeza: [cabeza[0] + .05 * bote, cabeza[1], cabeza[2] + .05 * W], ...palmas(p, C, ancho, g), cara: { ...c } });
+  p.posar({ ...r, pos, piso: .004, inclina: -.10 * pesa + .03 * bote, lado: -.07 * W, tuerce: .05 * W, cabeza: [cabeza[0] + .05 * bote, cabeza[1], cabeza[2] + .05 * W], ...palmas(p, C, ancho, g), cara: { ...c } });
   return sostener(p, obj, alto, nombre);
 }
 /** Empuja algo pesado por el suelo: apoya las manos, se inclina, primero no cede y luego avanza a tirones. de y a: [x, z] del origen del objeto; fondo: de su origen a la cara que se empuja; alto: altura de las manos. */
@@ -146,7 +166,7 @@ function empuja(p, u, obj, { de, a, t0 = .7, t1 = 3.5, fondo = .3, alto = .8, an
   const E = pz.escalaDe(p), M = (l) => { const k = ladoDe(l), dd = girada([-k * .10, .93, .30], g), h = girada([0, -.30, .95], g), q = pz.centroPuño({ en: [0, 0, 0], dedos: dd, palma: h, escala: E, lado: -k }, [0, -.046, .06]); return { en: [O[0] - F[0] * fondo + L[0] * k * ancho / 2 - q.x, alto - q.y, O[1] - F[2] * fondo + L[2] * k * ancho / 2 - q.z], dedos: dd, palma: h, pose: 'apoyada', codo: girada([k * .8, -.55, -.2], g) }; };
   const pos = [r.pos[0] + L[0] * .028 * W - F[0] * .10 * fuerza, y - .05 - .10 * fuerza - .012 * Math.max(0, Math.cos(f * 2)) * vivo + tiembla, r.pos[2] + L[2] * .028 * W - F[2] * .10 * fuerza];
   const pies = r.pies.map((q, i) => { const d = (i ? .10 : -.16) * (1 - vivo) - .16; return [q[0] + F[0] * d, q[1], q[2] + F[2] * d, q[3], q[4]]; });
-  p.posar({ ...r, pos, pies, giro: g, piso: .004 + pos[1] - pos[1] / e, inclina: .30 + .34 * fuerza + .05 * Math.sin(f * 2) * vivo, lado: -.06 * W, tuerce: .06 * W, hombros: .02 * fuerza, cabeza: [-.22 + .16 * Math.max(0, Math.sin(f * 2)) * vivo, 0, .04 * W], manoI: M('I'), manoD: M('D'), cara: { ...c } });
+  p.posar({ ...r, pos, pies, giro: g, piso: .004, inclina: .30 + .34 * fuerza + .05 * Math.sin(f * 2) * vivo, lado: -.06 * W, tuerce: .06 * W, hombros: .02 * fuerza, cabeza: [-.22 + .16 * Math.max(0, Math.sin(f * 2)) * vivo, 0, .04 * W], manoI: M('I'), manoD: M('D'), cara: { ...c } });
   toca(p, 'I', obj, nombre); toca(p, 'D', obj, nombre); return obj;
 }
 /** Un empujón de `empujar()` (fisica.js): lleva las manos a la cara del objeto, acompaña el arranque sin mover los pies y las retira. Antes: cosa.poner(t, …). */
@@ -155,9 +175,9 @@ function empujon(p, u, cosa, { ancho = .34, cara: c = { ...CARA.enojo, abre: .5,
   const vuelve = 1 - ss(q.dura + .25, q.dura + .7, q.u), va = ss(-.45, -.02, q.u) * vuelve, fuerza = ss(-.1, q.dura * .8, q.u) * vuelve, avance = q.avance * vuelve;
   const x = q.cara[0] - F[0] * (q.avance + .60 * e) + q.atras[0], z = q.cara[2] - F[2] * (q.avance + .60 * e) + q.atras[1], y = p.alto * e - .03 - .07 * fuerza, meter = avance * .5;
   const mano = (l) => { const k = ladoDe(l), dd = girada([-k * .10, .93, .30], g), h = girada([0, -.30, .95], g), h0 = pz.centroPuño({ en: [0, 0, 0], dedos: dd, palma: h, escala: E, lado: -k }, [0, -.046, .06]);
-    const toque = [q.cara[0] + L[0] * k * ancho / 2 - h0.x, q.alto - h0.y, q.cara[2] + L[2] * k * ancho / 2 - h0.z], reposo = [x + L[0] * k * .24 + F[0] * .22, 1.0 * e, z + L[2] * k * .24 + F[2] * .22];
+    const toque = [q.cara[0] + L[0] * k * ancho / 2 - h0.x, q.alto - h0.y, q.cara[2] + L[2] * k * ancho / 2 - h0.z], reposo = [x + L[0] * k * .24 + F[0] * .19, 1.23 * e, z + L[2] * k * .24 + F[2] * .19];
     return { en: reposo.map((v, i) => v + (toque[i] - v) * va), dedos: dd, palma: h, pose: va > .9 ? 'apoyada' : 'relajada', codo: girada([k * .8, -.55, -.2], g) }; };
   const pies = [-1, 1].map((l) => [x + L[0] * l * .13 * e + F[0] * l * .14, p.ficha.tobillo * e, z + L[2] * l * .13 * e + F[2] * l * .14, g + l * .1, 0]); // un pie adelante: firme
-  gente(p, u, [{ en: [x, z], giro: g, pos: [x + F[0] * meter, y, z + F[2] * meter], piso: .004 + y - y / e, pies, inclina: .08 + .3 * fuerza, cabeza: [-.15 * fuerza, 0, 0], manoI: mano('I'), manoD: mano('D'), cara: c }]);
+  gente(p, u, [{ en: [x, z], giro: g, pos: [x + F[0] * meter, y, z + F[2] * meter], piso: .004, pies, inclina: .08 + .3 * fuerza, cabeza: [-.15 * fuerza, 0, 0], manoI: mano('I'), manoD: mano('D'), cara: c }]);
   if (q.u >= 0 && q.u <= q.dura) { toca(p, 'I', q.obj, q.nombre); toca(p, 'D', q.obj, q.nombre); }
 }

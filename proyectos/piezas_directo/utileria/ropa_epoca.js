@@ -13,6 +13,7 @@ const YC = .15; // altura de la cintura sobre la cadera
 const cueroDe = (color) => mat({ color, roughness: .65 });
 /** Cada pose hace caer la tela. Varias prendas en la misma persona se suman. */
 function alPosar(p, vivas) {
+  p.moldear?.(); // busto y barriga, también en esta prenda
   const antes = p.posar.bind(p), v = new T.Vector3();
   p.posar = (o = {}) => { const r = antes(o), pies = p.piernas.map((m) => m.pie.getWorldPosition(v).toArray()); for (const x of vivas) x.caer(pies, null, o.piso ?? null, o.rodillas, ahora(), o.asiento ?? null); return r; };
   p.posar(); medirTelas(p.grupo); return p;
@@ -40,7 +41,7 @@ function sayo(p, { color, franja, largo, sobra, adorno, cinto, tipo }) {
   for (let i = 0; i < b.count; i++) { const x = b.getX(i), y = b.getY(i), z = b.getZ(i), t = Math.atan2(x, z), cae = sua((YC - y) / .5), o = 1 - (1 - F.hondo) * (1 - .35 * cae) * Math.cos(t) ** 2, r = Math.hypot(x, z) * o + (.004 + .013 * cae) * (Math.sin(t * 14 + .8 * Math.sin(t * 3)) + .4 * Math.sin(t * 25 + 1)); b.setXYZ(i, Math.sin(t) * r, y, Math.cos(t) * r); }
   const caida = mesh(h, paño, null, p.grupo); caida.userData.falda = true; orillar(caida, (i) => { const j = i % filas, d = Math.max(0, 1 - j / 29) * (L + YC); return [d, adorno(b.getX(i - j + 4) / k, -1, d)]; }); falda.visible = false; falda.geometry = new T.BufferGeometry();
   p.vestido = { k, radio: (y) => { let r = R(Math.min(y, F.cuello * .95)); for (let i = 1; i < perfil.length; i++) if (y >= perfil[i - 1][1] && y <= perfil[i][1]) r = perfil[i - 1][0] + (perfil[i][0] - perfil[i - 1][0]) * (y - perfil[i - 1][1]) / (perfil[i][1] - perfil[i - 1][1]); return Math.max(r, k * .3) + .006; }, bajo: (y) => k * (.286 + .034) + .022 };
-  return { cuero, k, F, viva: crearFaldaViva(p, { largo: 1, vuelo: 1, tela: caida, torso: p.torso }) };
+  p.moldear?.(caida, p.grupo); return { cuero, k, F, viva: crearFaldaViva(p, { largo: 1, vuelo: 1, tela: caida, torso: p.torso }) };
 }
 const nudo = (p, cuero, k, F) => { const g = new T.Group(); g.position.set(.05, YC - .022, .318 * k * F.hondo); p.torso.add(g); mesh(new T.SphereGeometry(.026, 20, 16), cuero, [0, 0, 0], g).scale.set(1.1, 1, .6); for (const [x, l, q] of [[-.012, .15, -.1], [.016, .12, .14]]) { const c = mesh(new T.CapsuleGeometry(.0105, l, 6, 12), cuero, [x + q * l * .5, -l / 2, .004], g); c.rotation.z = q; c.scale.z = .5; } };
 /** La manga cuelga del brazo: por debajo queda más tela que por encima. */
@@ -122,7 +123,7 @@ export function ponerMandil(p, { color = '#e9dfc8', ribete = '#b5522f', largo = 
     x.fillStyle = color; x.fillRect(0, 0, w, h); marco(.011, ribete, .022); marco(.026, 'rgba(40,24,10,.45)', .002, true);
     if (bolsillo) { const a = .22 * m, y = .16 * m, q = .15 * m; x.fillStyle = 'rgba(60,40,20,.10)'; x.fillRect(w / 2 - a / 2 - 3, y + 6, a + 6, q + 4); x.fillStyle = color; x.fillRect(w / 2 - a / 2, y, a, q); x.setLineDash([]); x.strokeStyle = ribete; x.lineWidth = .007 * m; x.strokeRect(w / 2 - a / 2, y, a, q); x.fillStyle = ribete; x.fillRect(w / 2 - a / 2, y, a, .018 * m); x.strokeStyle = 'rgba(40,24,10,.5)'; x.lineWidth = .002 * m; x.setLineDash([.0065 * m, .004 * m]); x.strokeRect(w / 2 - a / 2 + .009 * m, y - 9, a - .018 * m, q); x.beginPath(); x.moveTo(w / 2, y + .018 * m); x.lineTo(w / 2, y + q); x.stroke(); }
   }), paño2 = tela('#ffffff', { claro: 1.19, blanco: 0, side: T.DoubleSide, map: dibujo });
-  const delante = mesh(g, paño2, null, p.grupo); delante.userData.mandil = true;
+  const delante = mesh(g, paño2, null, p.grupo); delante.userData.mandil = true; p.moldear?.(delante, p.grupo);
   return alPosar(p, [crearFaldaViva(p, { largo: 1, vuelo: 1, tela: delante, torso: p.torso, holgura: p.vestido || faldaPropia(p) ? .056 : .024 })]);
 }
 const faldaPropia = (p) => { let hay = false; p.grupo.traverse((o) => { if (o.geometry?.type === 'LatheGeometry' && o.geometry.boundingBox?.min.y < -.45) hay = true; }); return hay; };

@@ -75,6 +75,42 @@ export function esEscena3D(carpeta) {
 }
 
 /**
+ * Chromium completo, el mismo del render. Sin `executablePath`, Playwright abre sin ventana otro programa
+ * (chrome-headless-shell): quien compare capturas entre pasos debe usar siempre este.
+ */
+export function encontrarChromiumOpcional(chromium) {
+  try {
+    const canonica = chromium.executablePath();
+    if (canonica && fs.existsSync(canonica)) return canonica;
+  } catch {
+    /* continuar con búsqueda local */
+  }
+  const esWin = process.platform === 'win32';
+  const esMac = process.platform === 'darwin';
+  const bases = esWin
+    ? [path.join(process.env.LOCALAPPDATA || '', 'ms-playwright')]
+    : esMac
+      ? [path.join(process.env.HOME || '', 'Library', 'Caches', 'ms-playwright')]
+      : [path.join(process.env.XDG_CACHE_HOME || path.join(process.env.HOME || '', '.cache'), 'ms-playwright')];
+  const relativos = esWin
+    ? ['chrome-win64/chrome.exe', 'chrome-win/chrome.exe']
+    : esMac
+      ? ['chrome-mac/Chromium.app/Contents/MacOS/Chromium', 'chrome-mac-arm64/Chromium.app/Contents/MacOS/Chromium']
+      : ['chrome-linux64/chrome', 'chrome-linux/chrome'];
+  for (const base of bases) {
+    if (!base || !fs.existsSync(base)) continue;
+    const carpetas = fs.readdirSync(base).filter((n) => /^chromium-\d+$/.test(n)).sort().reverse();
+    for (const c of carpetas) {
+      for (const rel of relativos) {
+        const candidato = path.join(base, c, ...rel.split('/'));
+        if (fs.existsSync(candidato)) return candidato;
+      }
+    }
+  }
+  return undefined;
+}
+
+/**
  * Único lugar que abre Chrome. `carpeta` (la del proyecto) o `gpu` deciden si hay 3D: entonces WebGL va en la tarjeta
  * gráfica. El 2D se pinta por software, que da siempre los mismos píxeles. `--use-angle=d3d11` solo existe en Windows: en Linux Chrome lo ignora y dibuja con la CPU.
  */

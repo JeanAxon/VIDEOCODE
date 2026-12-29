@@ -14,7 +14,7 @@ export function crearMesita() {
 const SUBE = 0.09; // la pantalla queda por encima del recibo, que se apoya en el cuerpo azul
 export function crearLampara() {
   const g = grupo(); const azul = new THREE.MeshPhysicalMaterial({ color: '#4E6F95', roughness: 0.22, clearcoat: 0.8, clearcoatRoughness: 0.15 });
-  g.add(torno([[0.0001, 0], [0.066, 0], [0.068, 0.006], [0.064, 0.014], [0.030, 0.018], [0.0001, 0.018]], MAT.laton), torno(curvaPerfil([[0.024, 0.016], [0.036, 0.028], [0.060, 0.062], [0.066, 0.092], [0.056, 0.126], [0.031, 0.160], [0.018, 0.184], [0.0165, 0.200]]), azul), cil(0.0075, 0.0075, 0.15, MAT.laton, 0, 0.265, 0, 24));
+  g.add(torno([[0.0001, 0], [0.066, 0], [0.068, 0.006], [0.064, 0.014], [0.030, 0.018], [0.0001, 0.018]], MAT.laton), torno(curvaPerfil([[0.024, 0.016], [0.036, 0.028], [0.060, 0.062], [0.066, 0.092], [0.056, 0.126], [0.031, 0.160], [0.018, 0.184], [0.0165, 0.200]]), azul), cil(0.0075, 0.0075, 0.18, MAT.laton, 0, 0.280, 0, 24));
   const luzMapa = lienzo(64, 256, (c) => { const d = c.createLinearGradient(0, 0, 0, 256); d.addColorStop(0, '#8A5A2C'); d.addColorStop(0.42, '#E9A85A'); d.addColorStop(0.72, '#FFD08A'); d.addColorStop(1, '#C98744'); c.fillStyle = d; c.fillRect(0, 0, 64, 256); });
   const tela = new THREE.MeshStandardMaterial({ color: '#D9B98A', roughness: 0.95, emissive: '#ffffff', emissiveMap: luzMapa, emissiveIntensity: 0.6, side: THREE.DoubleSide });
   const n = 48; const geo = new THREE.CylinderGeometry(0.082, 0.128, 0.170, n * 4, 6, true); const p = geo.attributes.position; for (let i = 0; i < p.count; i += 1) { const a = Math.atan2(p.getZ(i), p.getX(i)); const k = 1 + 0.010 * Math.cos(a * n); p.setX(i, p.getX(i) * k); p.setZ(i, p.getZ(i) * k); } geo.computeVertexNormals();

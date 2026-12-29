@@ -9,7 +9,7 @@
 |---|---|---|
 | Video en modo **Pesado**: calidad primero, con piezas y estilos nuevos | `vc-producir-video` | Orquesta las estaciones en orden |
 | Terminar un video **ya empezado** en el antiguo modo rápido (no se ofrece en videos nuevos) | `vc-rapido` | Video completo con piezas que ya existen |
-| Video en modo **Flash 2D**; uno o varios a la vez, sin preguntas tras empezar | `vc-auto` | Video completo con un solo agente y una orden (`npm run auto`) |
+| Video en modo **Flash 2D**; uno o varios a la vez, sin preguntas tras empezar | `vc-auto` | Video completo con un solo agente, un revisor final y una orden (`npm run auto`) |
 | Video en modo **Flash 3D**: un solo agente en un chat nuevo, sin preguntas tras empezar («modo directo»); no pasa por `cerrar` | `vc-directo` | Guion, código propio del video y MP4 (`npm run directo`) |
 | Video sin agentes desde un chat normal, solo si el dueño lo pide por su nombre (Laboratorio 2D) | `vc-chat` | Video completo; el dueño pega el texto y las respuestas |
 | Pasos que hace el dueño: preguntar quién hace y quién revisa cada paso (`Manual` o `Automático`) y ayudarle con su texto, voz, fotos o revisión | `vc-manual` | Lo que él hizo y aprobó, sin agentes ni controles de calidad |
@@ -21,10 +21,11 @@
 | Sonidos de cada escena: banco, fabricar o descargar | `vc-sonidos` | `sonidos.json` + `sfx` en el guion |
 | Visual 3D procedural (PBR, IBL, IK) | `video-3d-procedural-remotion` | Escena 3D 9:16 determinista *(o skills `threejs-*`)* |
 | Visual Estudio 3D estilizado / híbrido | `vc-estudio3d` | Escenas 3D en `@libreria/estudio3d/*` (looks, planos, personajes) |
+| Mecánica en 3D: motor por dentro, humo, cambiar llanta, pintar un carro, herramientas, taller | `libreria/mecanica3d/GUIA.md` | Carro que se repara por pasos; basta leer su `GUIA.md`, sin abrir el código |
 | Construir o corregir una pieza 3D que se reconozca (lecciones con imágenes) | `vc-piezas3d` | Pieza vista a tamaño completo y corregida en 3 vueltas o menos |
 | Dirección creativa (metáforas, storyboard por palabra, ritmo) | `vc-direccion` | `direccion.md` + `npm run partitura` sin huecos |
 | Visual 2D (Laboratorio 2D: plano secuencia, objetos como héroe) | `vc-laboratorio2d` | `escenas.json` `escenas/2` (director de `@libreria/laboratorio2d`, sin `beats/`) |
-| Crear personas o animales que actúen (cualquier edad, perro, gato, pájaro) | `vc-personajes` | Ficha de 2 o 3 líneas sobre un esqueleto ya hecho; basta leer su `GUIA.md`, sin abrir el motor |
+| Crear personas o animales que actúen (cualquier edad, perro, gato, pájaro) | `vc-personajes`; en 3D, `libreria/personajes3d/GUIA.md` | Ficha de 2 o 3 líneas sobre un esqueleto ya hecho; basta leer su `GUIA.md`, sin abrir el motor |
 | Crear fondos y lugares (cielos, clima, edificios, casas, árboles, objetos cotidianos, interiores) | `vc-escenarios` | Ficha de lugar, hora y clima en metros; basta leer su `GUIA.md`, sin abrir el motor |
 | Revisión visual, QA y render MP4 | `vc-render-qa` | Styleframes + `ver:beats` + `qa_resultados.json` + `<id>.mp4` |
 | Copys multired, portada y exportes FFmpeg | `distribucion-multired` + `ffmpeg-postrender` | `proyectos/<id>/publicacion.md` + `salida/<id>/exportes/` |
@@ -40,7 +41,7 @@
 1. **Idioma obligatorio:** todo código, rutas, variables, eventos JSON y comentarios en **español**.
 2. **Contexto mínimo (solo lo justo y necesario, cero archivos basura):**
    - **Punto único de entrada para retomar proyectos:** lee primero `proyectos/<id>/PIZARRON.md` (`npm run pizarron -- --proyecto=<id>`, o `npm run pizarron -- --inconclusos` para ver todos los videos a medias, 0 tokens). Se actualiza solo en cada paso y prescribe exactamente qué estación toca y la lista `Lee SOLO`.
-   - **Antes de empezar un video nuevo:** `npm run cola` (0 tokens). Dile al dueño en una frase lo que toca (medir, publicar o terminar) y pregúntale si lo hace primero; él decide (con un video de prueba, sáltate esto). Cuando diga que publicó uno: `npm run cola -- --publicado=<id>`.
+   - **Antes de empezar un video nuevo:** `npm run cola` (0 tokens). Dile al dueño en una frase lo que toca (medir, publicar o terminar) y pregúntale si lo hace primero; él decide (con un video de prueba, sáltate esto). Cuando diga que publicó uno: `npm run cola -- --publicado=<id>`. Es la única cola, la misma que él ve y ordena en la interfaz: respeta su orden y cámbiala solo si lo pide (`--poner=<id> [--puesto=n]`, `--quitar=<id>`).
    - Consulta [APRENDIZAJES.md](APRENDIZAJES.md) y solo el archivo pertinente de [mapa/INDICE.md](mapa/INDICE.md). **Nunca** arrastres `AVANCE.md` entero, `qa_resultados.json` entero, respaldos (`.snapshots/`, `piezas_previas/`, `_ver_beats_tmp/`), `utileria/anclasPalabras.js` ni `libreria/*.js` completos; usa `node scripts/contexto_beat.mjs <id> <beat>` y `reglas/API_LIBRERIA.md`.
 3. **Fuente única de límites:** [reglas/limites_duros.json](reglas/limites_duros.json) manda si cualquier documento difiere.
 4. **Compuerta de Styleframes (Pesado):** antes de animar una escena nueva, muestra siempre los frames iniciales al usuario para aprobación.
@@ -59,6 +60,7 @@
    - El mismo guardián vigila todos los programas: `.claude/settings.json`, `.gemini/settings.json`, `.agents/hooks.json` y `.opencode/plugins/`. Si frena algo, lee el motivo y sigue esa vía; no lo desconectes ni lo rodees. Tras cambiarlo, `npm run probar:candado`.
    - **La CPU es el cuello de botella, no la T4** (dibuja un fotograma 3D en 30 ms y espera 200-350 ms a la CPU). Por eso se pide la máquina ampliada (8 núcleos) y las revisiones reparten los beats entre páginas con `scripts/paginas_paralelas.mjs`: un script nuevo que recorra fotogramas usa `abrirProyecto()` y `repartir()`, nunca un bucle con una sola página.
    - **Nada espera sin límite:** las fotos y la cola de Colab se cortan solas con un mensaje, y en Claude Code `scripts/vigia.mjs` despierta al coordinador si un agente u orden deja de moverse (`npm run probar:vigia`). Si te despierta, míralo en el momento.
+   - Única copia local ya autorizada (2026-12-28): el bot de Telegram (`npm run telegram`) comprime con la gráfica NVIDIA el video que pasa de 50 MB, solo para enviarlo al teléfono; no vale para exportes ni para otras órdenes.
    - Al terminar, `npm run colab:apagar`. No apagues sesiones de Colab con otro nombre: son de otros proyectos.
 
 
@@ -82,7 +84,7 @@
 
 El modo lo elige el dueño en el chat. Si pide un video y no lo nombra, pregúntaselo una sola vez con estas tres opciones; no lo cambies después por tu cuenta.
 
-- **Flash** (velocidad): única pregunta, si no lo dijo: **¿3D o 2D?** Recomienda 3D, el más trabajado. 3D → `vc-directo` en un chat nuevo; 2D → `vc-auto`. Después, ninguna pregunta: todo automático hasta el video.
+- **Flash** (velocidad): única pregunta, si no lo dijo: **¿3D o 2D?** Recomienda 3D, el más trabajado. 3D → `vc-directo` en un chat nuevo; 2D → `vc-auto`. Después, ninguna pregunta: todo automático hasta el video. Los dos llevan archivo de fuentes, corrección completa del guion (tres ganchos, mapa de retención, auditoría), dirección creativa, bocetos antes de animar (se enseñan al dueño sin esperar respuesta) y un revisor final.
 - **Pesado** (calidad): `vc-producir-video`, con todo lo que dice este archivo. Crea piezas y estilos nuevos para la biblioteca; es el que mejora VIDEOCODE.
 - **Automático**: elige tú el que mejor convenga a **ese** video, sin favorito, y dile en una frase cuál y por qué antes de empezar. No preguntes nada más para decidir.
   - Pesado si pesa más alguna de estas: pide un estilo que no existe; el tema depende de personajes, lugares u objetos principales que no están (`npm run piezas:inventario -- --buscar=<x>`) y servirán para más videos; la historia necesita actuación o detalle que Flash no logra; un error de contenido haría daño (salud, leyes, dinero).
@@ -93,6 +95,7 @@ El modo lo elige el dueño en el chat. Si pide un video y no lo nombra, pregúnt
   - En 3D los avisos graves no frenan una prueba: enséñale el video y dile cuáles tiene. No gastes vueltas en pulirla si no lo pide.
   - Un video del plan que lleva 3 días sin publicarse ni cambiar pasa solo a pruebas (`npm run cola` lo hace y lo dice). Si el dueño quiere apartar otro: `npm run cola -- --a-pruebas=<id> --confirmado-en-chat`. Uno ya publicado nunca pasa a pruebas: sin capturas sale como «datos incompletos».
   - Solo cuando **él** diga que le gusta: `npm run prueba -- --proyecto=<id> --oficial --confirmado-en-chat`. Ahí sí se exige el mínimo de calidad; corrige lo que diga la orden. Después, textos (`distribucion-multired`) y a la cola de publicar. Si no le gusta, se queda donde está; no la borres sin que lo pida.
+- **Marca del dueño:** el motor talla o pinta solo su cara o su nombre en un objeto 3D al fabricar el MP4 (`scripts/marca.mjs`); no la dibujes ni la preguntes. Si él pide marca de agua (única opción en 2D) o ninguna: `npm run marca -- --proyecto=<id> --modo=<objetos|agua|ambas|ninguna>`. Si el registro dice que no halló objeto, díselo al entregar.
 - En Pesado, quién hace y quién revisa cada paso se pregunta como dice la sección anterior; en Flash, no.
 - Los videos ya empezados terminan en su modo (`npm run pizarron`). `npm run modo:elegir -- --proyecto=<id> --modo=<pesado|rapido|chat> [--estilo="<nombre>"]` solo anota Pesado o esos modos antiguos: Flash queda anotado al empezar.
 

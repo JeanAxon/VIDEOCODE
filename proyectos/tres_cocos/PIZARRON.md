@@ -6,7 +6,7 @@
 - **De prueba:** fuera del plan del canal y no se publica. Si al dueño le gusta: `npm run prueba -- --proyecto=tres_cocos --oficial --confirmado-en-chat`
 - **Modo:** pesado
 - **Quién hace y quién revisa:** guion: lo hace un agente, lo revisa el dueño · imagenes: lo hace un agente, lo revisa el dueño · voz: lo hace un agente, lo revisa el dueño · publicacion: lo hace un agente, lo revisa un control automático
-- **Estado:** **TERMINADO** · 11 beats (52.6 s) · **Estilo:** Laboratorio 2D · **Skill visual:** `vc-laboratorio2d`
+- **Estado:** **PRUEBA CON VIDEO · no se publica** · 11 beats (52.6 s) · **Estilo:** Laboratorio 2D · **Skill visual:** `vc-laboratorio2d`
 - **Gasto acumulado:** 47.7 M tokens (~29.4 USD API) · recargado 0.5 M
 
 ## Estaciones
@@ -18,14 +18,14 @@
 | 3. Audio | ✅ | 52.6 s · QA audio: aprobado · `sonidos.json` ✓ |
 | 4. Escenas | ✅ | 11/11 beats (escenas.json (escenas/2)) · `FICHA_ESCENAS.md` ✓ |
 | 5. Cierre | ✅ | MP4 cerrado (`salida/tres_cocos/tres_cocos.mp4`) |
-| 6. Publicación | ✅ | `publicacion.md` ✓ · `exportes/` ✓ |
+| 6. Publicación | ⬜ | De prueba: no se publica |
 
 ## Bloqueos y fallos activos
 - Ningún fallo registrado en las compuertas corridas hasta ahora.
 
 ## Siguiente paso (contexto mínimo obligatorio)
-- **Estación:** `terminado (aprendizaje post-publicación)` · **Modelo recomendado:** `Sonnet / Flash`
-- **Skill única a cargar:** `vc-aprender`
-- **Acción exacta:** Video cerrado. Cuando el video deje de crecer, el dueño deja sus capturas en `rendimiento/` y con eso queda medido; luego una sola pasada para todos los videos: `npm run rendimiento`
-- **Lee SOLO:** `proyectos/tres_cocos/PIZARRON.md`, `RENDIMIENTO.md`
+- **Estación:** `terminado (prueba)` · **Modelo recomendado:** `ninguno: decide el dueño`
+- **Skill única a cargar:** `ninguna`
+- **Acción exacta:** Video de prueba hecho: no hay nada pendiente. Solo si el dueño dice que le gusta se pasa a oficial
+- **Lee SOLO:** `proyectos/tres_cocos/PIZARRON.md`
 - **PROHIBIDO leer (ahorro de contexto):** `AVANCE.md` completo, `qa_resultados.json` completo, `utileria/anclasPalabras.js`, `libreria/*.js` enteros, respaldos (`.snapshots/`, `piezas_previas/`), beats ya aprobados que no vayas a tocar ni skills de otras estaciones.

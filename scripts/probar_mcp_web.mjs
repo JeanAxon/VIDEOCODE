@@ -215,6 +215,7 @@ test('una entrega vacía, doble o que falla no rompe nada ni enseña rutas de la
 test('la cola se ve y se anota desde el chat', async () => {
   assert.match((await llamar('ver_cola')).texto, /^AHORA TOCA: /);
   assert.match((await llamar('anotar_en_cola', { nombre: 'viejo', que: 'primero' })).texto, /Anotado/);
+  for (const que of ['quitar', 'poner']) assert.match((await llamar('anotar_en_cola', { nombre: 'viejo', que })).texto, /Anotado/);
   for (const malo of [{ nombre: '../x', que: 'primero' }, { nombre: 'viejo', que: 'borrar' }, { nombre: 'viejo', que: 'publicado', fecha: '2999-01-01' }]) assert.ok((await llamar('anotar_en_cola', malo)).error);
 });
 

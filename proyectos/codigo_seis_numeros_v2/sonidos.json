@@ -1,0 +1,92 @@
+{
+  "necesidades": [
+    {
+      "nombre": "celular_vibrar",
+      "descripcion": "Vibración discreta de celular sobre mesa o buró de madera",
+      "categoria": "ui",
+      "buscar": "phone vibrate",
+      "variantes": 2,
+      "fabricar": {
+        "tipo": "zumbido",
+        "tono": "grave",
+        "forma": "igual",
+        "seg": 0.9
+      }
+    },
+    {
+      "nombre": "llave_girar_cerradura",
+      "descripcion": "Llave metálica girando y encajando en una cerradura",
+      "categoria": "metal",
+      "buscar": "key lock turn",
+      "variantes": 2,
+      "fabricar": {
+        "tipo": "metal",
+        "tono": "medio",
+        "forma": "sube",
+        "seg": 0.45
+      }
+    },
+    {
+      "nombre": "tecla_telefono_tono",
+      "descripcion": "Tono corto al pulsar teclas numéricas de un buzón telefónico",
+      "fabricar": {
+        "tipo": "pitido",
+        "tono": "medio",
+        "forma": "igual",
+        "seg": 0.35
+      }
+    },
+    {
+      "nombre": "buzon_pitido",
+      "descripcion": "Pitido breve de desvío hacia contestador o buzón de voz",
+      "fabricar": {
+        "tipo": "pitido",
+        "tono": "agudo",
+        "forma": "igual",
+        "seg": 0.55
+      }
+    },
+    {
+      "nombre": "escudo_activar",
+      "descripcion": "Confirmación limpia de blindaje o verificación en dos pasos activa",
+      "fabricar": {
+        "tipo": "acierto",
+        "tono": "medio",
+        "forma": "sube",
+        "seg": 0.5
+      }
+    }
+  ],
+  "ambientes": [
+    {
+      "nombre": "ambiente_cuarto_noche",
+      "desde": "beat_01",
+      "hasta": "beat_04",
+      "volumenDb": -4
+    },
+    {
+      "nombre": "ambiente_cuarto_noche",
+      "desde": "beat_06",
+      "hasta": "beat_06",
+      "volumenDb": -2
+    },
+    {
+      "nombre": "ambiente_cuarto_noche",
+      "desde": "beat_08",
+      "hasta": "beat_08",
+      "volumenDb": -4
+    },
+    {
+      "nombre": "ambiente_cuarto_noche",
+      "desde": "beat_10",
+      "hasta": "beat_10",
+      "volumenDb": -5
+    },
+    {
+      "nombre": "ambiente_cuarto_noche",
+      "desde": "beat_14",
+      "hasta": "beat_15",
+      "volumenDb": -4
+    }
+  ]
+}

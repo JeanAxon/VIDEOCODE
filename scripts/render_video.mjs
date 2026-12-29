@@ -33,6 +33,7 @@ import {
   resolverRutasProyecto,
   rutaRelativaRepo as rutaRelativa,
 } from './nucleo_proyectos.mjs';
+import { conMarca, contarMarca, enObjetos, huellaMarca, opcionesObjetos } from './marca.mjs';
 import { calcularHashBeatDeclarativo } from './esquema_escenas.mjs';
 import { cargarEnvLocal } from './proveedores_voz/registro.mjs';
 
@@ -393,12 +394,12 @@ export function filtroEntrega(escalaCaptura = ESCALA_CAPTURA_DEFECTO) {
   ].join(',');
 }
 
-function argsCodificador(codificador, rutaSegmento, escalaCaptura = ESCALA_CAPTURA_DEFECTO) {
+function argsCodificador(codificador, rutaSegmento, escalaCaptura, proyecto) {
   // Parámetros comunes de entrega: mismo perfil y color para todos los codificadores,
   // porque los segmentos se concatenan con `-c copy` y deben ser compatibles.
   const entrega = [
     '-vf',
-    filtroEntrega(escalaCaptura),
+    conMarca(filtroEntrega(escalaCaptura), proyecto),
     '-profile:v',
     'high',
     '-colorspace',
@@ -697,6 +698,7 @@ async function codificarBloque({
   formato,
   escalaCaptura = ESCALA_CAPTURA_DEFECTO,
   rutaSegmento,
+  proyecto,
   codificador,
   procesosActivos,
   onProgreso,
@@ -720,7 +722,7 @@ async function codificarBloque({
       String(FPS),
       '-i',
       '-',
-      ...argsCodificador(codificador, rutaSegmento, escalaCaptura),
+      ...argsCodificador(codificador, rutaSegmento, escalaCaptura, proyecto),
     ],
     { stdio: ['pipe', 'ignore', 'pipe'] }
   );
@@ -1436,12 +1438,12 @@ export function resolverDependenciasBeat({ raiz = RAIZ, carpetaProyecto, idBeat 
   };
 }
 
-export function calcularHashComunProyecto(rutas, formato, encoderResuelto, fpsEfectivo, escalaCaptura = ESCALA_CAPTURA_DEFECTO) {
+export function calcularHashComunProyecto(rutas, formato, encoderResuelto, fpsEfectivo, escalaCaptura = ESCALA_CAPTURA_DEFECTO, marca = []) {
   const raizEfectiva = path.resolve(rutas.raiz || RAIZ);
   const carpetaProyectoAbs = path.resolve(rutas.carpetaProyecto);
   const hash = crypto.createHash('sha256');
   hash.update(
-    `v3|captura=${escalaCaptura}|entrada=${ANCHO}x${ALTO}|salida=${ANCHO_SALIDA}x${ALTO_SALIDA}|${fpsEfectivo}|${formato}|${encoderResuelto}`
+    `v3|captura=${escalaCaptura}|entrada=${ANCHO}x${ALTO}|salida=${ANCHO_SALIDA}x${ALTO_SALIDA}|${fpsEfectivo}|${formato}|${encoderResuelto}|marca=${huellaMarca(path.basename(carpetaProyectoAbs), marca || [])}`
   );
   // Un cambio en la librería o el motor también invalida los segmentos cacheados del render incremental.
   for (const dir of ['motor', 'libreria']) {
@@ -1912,6 +1914,24 @@ export async function renderizarVideo(opciones = {}) {
       fps: fpsEfectivo,
     });
 
+    // La marca del dueño en objetos 3D: se elige en la primera página y se repite igual en las demás.
+    let marca = null;
+    if (enObjetos(path.basename(rutas.carpetaProyecto)) && timelineInfo) {
+      const dura = timelineInfo.duracionTotal;
+      const cuantos = Math.min(70, Math.max(1, Math.floor(dura / 1.1)));
+      const momentos = Array.from({ length: cuantos }, (_, i) => (i + 0.5) * dura / cuantos);
+      marca = await paginaInicial.evaluate(async ([m, o, fps]) => {
+        if (!window.__VIDEOCODE_ESCENA__) return []; // Flash 2D: no hay objetos 3D
+        return (await import(/* @vite-ignore */ '/motor/marcaEnObjetos.js')).estampadorDelMotor(o, fps).elegir(m);
+      }, [momentos, opcionesObjetos(path.basename(rutas.carpetaProyecto)), fpsEfectivo]);
+    }
+    const ponerMarca = async (pagina) => {
+      if (marca?.length) await pagina.evaluate(async ([e, o, fps]) => { await (await import(/* @vite-ignore */ '/motor/marcaEnObjetos.js')).estampadorDelMotor(o, fps).poner(e); }, [marca, opcionesObjetos(path.basename(rutas.carpetaProyecto)), fpsEfectivo]);
+      return pagina;
+    };
+    await ponerMarca(paginaInicial);
+    salida.log(contarMarca(path.basename(rutas.carpetaProyecto), marca));
+
     let frameInicio = 0;
     let frameFin = Math.round(DURACION_LEGACY * fpsEfectivo);
     let beatSeleccionado = null;
@@ -1952,7 +1972,7 @@ export async function renderizarVideo(opciones = {}) {
         }
       }
 
-      const hashComun = calcularHashComunProyecto(rutas, formato, encoderResuelto, fpsEfectivo, escalaCaptura);
+      const hashComun = calcularHashComunProyecto(rutas, formato, encoderResuelto, fpsEfectivo, escalaCaptura, marca);
       const tareasPendientes = [];
       const nuevosHashes = {};
       let framesARenderizar = 0;
@@ -2012,7 +2032,7 @@ export async function renderizarVideo(opciones = {}) {
                     tiemposAudioInyectar,
                     modoReducido,
                     opcionesPaginaWorker
-                  )
+                  ).then(ponerMarca)
                 )
               )
             : [];
@@ -2045,6 +2065,7 @@ export async function renderizarVideo(opciones = {}) {
               formato,
               escalaCaptura,
               rutaSegmento: tarea.rutaSegmento,
+              proyecto: path.basename(rutas.carpetaProyecto),
               codificador: cod,
               procesosActivos,
               onProgreso,
@@ -2100,7 +2121,7 @@ export async function renderizarVideo(opciones = {}) {
                   tiemposAudioInyectar,
                   modoReducido,
                   opcionesPaginaWorker
-                )
+                ).then(ponerMarca)
               )
             )
           : [];
@@ -2152,6 +2173,7 @@ export async function renderizarVideo(opciones = {}) {
               formato,
               escalaCaptura,
               rutaSegmento: rutasSegmentos[bloque.indice],
+              proyecto: path.basename(rutas.carpetaProyecto),
               codificador: codificadoresIniciales[idx],
               procesosActivos,
               onProgreso,

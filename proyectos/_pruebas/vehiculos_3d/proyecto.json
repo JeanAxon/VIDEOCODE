@@ -1,0 +1,7 @@
+{
+  "id": "_pruebas/vehiculos_3d",
+  "titulo": "Muestra: carros, aviones y helicóptero de la librería",
+  "fps": 30,
+  "resolucion": { "ancho": 720, "alto": 1280 },
+  "beats": [{ "id": "beat_01", "titulo": "Vehículos", "duracion": 40, "archivo": "proyecto.js" }]
+}

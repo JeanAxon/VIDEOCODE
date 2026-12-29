@@ -1,0 +1,301 @@
+{
+  "perfil": "stupy_doo",
+  "estilo": "estudio3d",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "stupy_doo_audio_1_original",
+    "archivo": "libreria/audio/musica/stupy_doo_audio_1_original.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45,
+    "autorizadaPorDueno": true,
+    "duckingVozDb": -5.5,
+    "duckingPausaDb": -1.5
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "OREJAS",
+      "texto": "Don Julio jura que su peluquero le ha estirado las orejas a puros tirones.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/elastico_estirar",
+          "enSeg": 0.4,
+          "volumenDb": -10,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "OREJAS",
+      "texto": "El peluquero se defiende muy ofendido: yo solo corto pelo y las orejas las estiran los años.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/tijeras_cortar_01",
+          "enSeg": 0.1,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "OREJAS",
+      "texto": "Y saca la prueba: un médico midió con una regla las orejas de doscientas seis personas.",
+      "pausas": [
+        {
+          "tras": 4,
+          "tipo": "pausa"
+        }
+      ],
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.15,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/pagina_pasar_01",
+          "enSeg": 0.1,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "OREJAS",
+      "texto": "Tenían entre treinta y noventa y tres años, y los mayores las tenían más largas.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/pop_01",
+          "enSeg": 0.3,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "OREJAS",
+      "texto": "Salía a unas dos décimas de milímetro más por cada año que habían cumplido.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.15,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/pop_entrada_01",
+          "enSeg": 0.2,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "OREJAS",
+      "texto": "En treinta años eso suma casi el grueso de un lápiz, dice muy serio el peluquero.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/impacto_madera_01",
+          "enSeg": 1.6,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "OREJAS",
+      "texto": "Don Julio protesta: a mí nadie me midió las orejas cuando era muchacho.",
+      "pausas": [
+        {
+          "tras": 3,
+          "tipo": "pausa"
+        }
+      ],
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/quejido_uf_01",
+          "enSeg": 0.1,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "OREJAS",
+      "texto": "Y hace bien en dudar, porque compararon personas de distinta edad, no las mismas con los años.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/pop_gota_01",
+          "enSeg": 0.2,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "OREJAS",
+      "texto": "Otros estudios encontraron menos crecimiento, aunque en todos ganaban las orejas de los mayores.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/pagina_pasar_01",
+          "enSeg": 0.1,
+          "volumenDb": -13,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "OREJAS",
+      "texto": "Lo que más se alarga es el lóbulo, esa parte blandita donde se cuelgan los aretes.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/baboso_estirar",
+          "enSeg": 0.3,
+          "volumenDb": -13,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "OREJAS",
+      "texto": "Arriba, el cartílago va perdiendo elastina y eso es como perder el resorte, así que la gravedad hace lo suyo, según se cree.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/resorte_salto",
+          "enSeg": 0.9,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "OREJAS",
+      "texto": "Don Julio se anima: entonces con estas orejotas voy a vivir más de cien años.",
+      "pausas": [
+        {
+          "tras": 4,
+          "tipo": "pausa"
+        }
+      ],
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/campana_mostrador_01",
+          "enSeg": 0.2,
+          "volumenDb": -13,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "OREJAS",
+      "texto": "El peluquero niega con la cabeza: ya lo estudiaron, y el lóbulo largo no anuncia una vida larga.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/tijeras_cortar_01",
+          "enSeg": 0.1,
+          "volumenDb": -13,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "OREJAS",
+      "texto": "Don Julio pregunta si al menos le puede dejar un corte que las disimule.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/silla_arrastrar_01",
+          "enSeg": 0.1,
+          "volumenDb": -13,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "OREJAS",
+      "texto": "El peluquero mira su calva y contesta: con ese pelo, don Julio, ni un milagro.",
+      "pausas": [
+        {
+          "tras": 7,
+          "tipo": "larga"
+        }
+      ],
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.6,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/quejido_gracioso_01",
+          "enSeg": 3.3,
+          "volumenDb": -11,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    }
+  ]
+}

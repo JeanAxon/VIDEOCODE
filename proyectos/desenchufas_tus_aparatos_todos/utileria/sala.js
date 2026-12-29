@@ -15,7 +15,7 @@ import { crearMoneda, GRUESO_MONEDA } from './dinero.js';
 import { MESA_ALTO } from './mesita.js';
 import { enMundo } from './materiales.js';
 
-export const SITIO_RECIBO = [-1.655, MESA_ALTO + 0.001, 0.305]; export const SITIO_MONEDA = [-1.86, MESA_ALTO + GRUESO_MONEDA / 2, 0.352];
+export const SITIO_RECIBO = [-1.655, MESA_ALTO + 0.001, 0.320]; export const SITIO_MONEDA = [-1.86, MESA_ALTO + GRUESO_MONEDA / 2, 0.352];
 export const SITIO_RELOJ = [0.34, 0.4502, 0.375]; export const SITIO_BILLETE = [-0.43, 0.4506, 0.372]; export const PISO_CLAVIJA = [-0.90, 0.0127, 0.26]; export const PISO_CARGADOR = [-2.20, 0.0292, 0.24]; export const PUNTA = [-2.26, 0.0042, 0.58];
 
 /** El cable sale y se curva enseguida hacia la izquierda, para rodear la mano en vez de atravesar la palma. */

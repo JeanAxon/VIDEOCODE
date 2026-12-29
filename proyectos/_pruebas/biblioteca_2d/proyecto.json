@@ -1,0 +1,28 @@
+{
+ "id": "_pruebas/biblioteca_2d",
+ "titulo": "Muestra: la biblioteca en Flash 2D",
+ "perfil": "stupy_doo",
+ "capturaSegura": true,
+ "resolucion": {
+  "ancho": 720,
+  "alto": 1280
+ },
+ "fps": 30,
+ "beats": [
+  {
+   "id": "beat_01",
+   "titulo": "beat_01",
+   "duracion": 6
+  },
+  {
+   "id": "beat_02",
+   "titulo": "beat_02",
+   "duracion": 6
+  },
+  {
+   "id": "beat_03",
+   "titulo": "beat_03",
+   "duracion": 6
+  }
+ ]
+}

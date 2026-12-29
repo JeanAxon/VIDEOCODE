@@ -3,7 +3,7 @@
 > **Estado vivo automático (0 tokens).** Punto único de entrada para retomar el proyecto con cualquier modelo. No edites este archivo a mano (`npm run pizarron -- --proyecto=policoria_dos_pupilas`).
 
 - **Título:** Le encontraron dos pupilas en el mismo ojo
-- **Estado:** **TERMINADO** · 14 beats (105.5 s) · **Estilo:** El niño en 3D · **Skill visual:** `vc-estudio3d`
+- **Estado:** **PUBLICADO el 2026-12-23** · 14 beats (105.5 s) · **Estilo:** El niño en 3D · **Skill visual:** `vc-estudio3d`
 - **Gasto acumulado:** 68.3 M tokens (~57.4 USD API) · recargado 2.7 M
 
 ## Estaciones
@@ -26,8 +26,8 @@
 - **Arreglos aprobados de las escenas animadas:** 14: papá reflejado reconocible (no silueta); chat con contenido en «Mándale esto»; el subtítulo no pisa la boca.
 
 ## Siguiente paso (contexto mínimo obligatorio)
-- **Estación:** `terminado (aprendizaje post-publicación)` · **Modelo recomendado:** `Sonnet / Flash`
-- **Skill única a cargar:** `vc-aprender`
-- **Acción exacta:** Video cerrado. Cuando el video deje de crecer, el dueño deja sus capturas en `rendimiento/` y con eso queda medido; luego una sola pasada para todos los videos: `npm run rendimiento`
-- **Lee SOLO:** `proyectos/policoria_dos_pupilas/PIZARRON.md`, `RENDIMIENTO.md`
+- **Estación:** `publicado` · **Modelo recomendado:** `ninguno: no se lanzan agentes`
+- **Skill única a cargar:** `vc-aprender (solo si hay capturas sin leer)`
+- **Acción exacta:** No hay nada que producir. Cuando el video deje de crecer, el dueño deja sus capturas en `rendimiento/` y se corre `npm run rendimiento`
+- **Lee SOLO:** `proyectos/policoria_dos_pupilas/PIZARRON.md`, `proyectos/policoria_dos_pupilas/guion.json`
 - **PROHIBIDO leer (ahorro de contexto):** `AVANCE.md` completo, `qa_resultados.json` completo, `utileria/anclasPalabras.js`, `libreria/*.js` enteros, respaldos (`.snapshots/`, `piezas_previas/`), beats ya aprobados que no vayas a tocar ni skills de otras estaciones.

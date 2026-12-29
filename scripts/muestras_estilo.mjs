@@ -136,7 +136,7 @@ const beats = sincronizarBeatsConProyecto(construirBeatsLaboratorio(escenas, anc
 crearTimeline(base, crearHUD({ contenedor }), beats, { fpsPorDefecto: 30, manifiesto, postproceso: 'ninguno' });
 `,
   estudio3d: `// Muestra en Estudio 3D: cambia el escenario, el personaje y la cámara por los del gancho.
-${CABECERA}import { componerEscena3D, crearPersonajeEstudio3D } from '@libreria/estudio3d/index.js';
+${CABECERA}import { componerEscena3D, crearActor } from '@libreria/estudio3d/index.js';
 import manifiesto from './proyecto.json';
 import anclas from './anclas.json'; // anclas[id].palabras: { txt, t0, t1 }
 
@@ -151,7 +151,7 @@ const gancho = componerEscena3D({
   atmosfera: 'dia_soleado',
   escenario: { preset: 'parque_dia' },
   construir(ctx, { grupo }) {
-    const persona = crearPersonajeEstudio3D({ modo: '3d_completo', vestuario: 'traje', gorro: 'copete', altura: 2.6 });
+    const persona = crearActor({ base: 'hombre', ropa: 'traje' }, { altura: 2.6 }) /* ficha y elenco: libreria/personajes3d/GUIA.md */;
     persona.grupo.position.set(0, 0, 4);
     grupo.add(persona.grupo);
     return { persona };
@@ -160,7 +160,7 @@ const gancho = componerEscena3D({
     { t0: 0, t1: duracion, tipo: 'deslizar', desdePos: [-1.6, 2.4, 9.5], hastaPos: [0.8, 2.3, 7.4], desdeObj: [0, 1.6, 4], hastaObj: [0, 1.9, 4], fovDesde: 44, fovHasta: 38 },
   ],
   actualizar(ctx, t, p, { elementos }) {
-    elementos.persona.actualizar({ animacion: 'saludando', expresion: 'feliz', t, progreso: p, camara: ctx.camara });
+    elementos.persona.actualizar({ animacion: 'saludando', expresion: 'feliz', t });
   },
 });
 

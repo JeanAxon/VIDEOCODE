@@ -8,16 +8,17 @@
     "semilla": "auto",
     "velocidadVoz": 1,
     "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
-    "referenciaWav": "libreria/audio/voces/voz_propia.wav",
-    "referenciaJson": "libreria/audio/voces/voz_propia.json",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
     "textoReferencia": null,
     "idioma": "es",
-    "perfil": "voz_propia",
+    "perfil": "narrador_principal",
     "nivelarRitmoPorBeat": false
   },
   "musica": {
-    "pista": "misterio",
-    "archivo": "libreria/audio/musica/misterio.wav",
+    "pista": "stupy_doo_audio_1_original",
+    "archivo": "libreria/audio/musica/stupy_doo_audio_1_original.wav",
+    "autorizadaPorDueno": true,
     "loop": true,
     "volumenDb": -10,
     "ducking": {
@@ -42,17 +43,17 @@
         {
           "nombre": "cargador_arrancar",
           "enSeg": 0.24,
-          "volumenDb": -8
+          "volumenDb": -3
         },
         {
           "nombre": "tela_tiron",
           "enSeg": 3.5,
-          "volumenDb": -14
+          "volumenDb": -9
         },
         {
           "nombre": "monedas_caer_01",
           "enSeg": 5.1,
-          "volumenDb": -11
+          "volumenDb": -2
         }
       ]
     },
@@ -66,22 +67,22 @@
         {
           "nombre": "ropa_mover_01",
           "enSeg": 0.05,
-          "volumenDb": -12
+          "volumenDb": -7
         },
         {
           "nombre": "papel_01",
           "enSeg": 0.65,
-          "volumenDb": -12
+          "volumenDb": -7
         },
         {
           "nombre": "moneda_girar",
           "enSeg": 2.1,
-          "volumenDb": -12
+          "volumenDb": -7
         },
         {
           "nombre": "enchufe_meter",
           "enSeg": 4.2,
-          "volumenDb": -10
+          "volumenDb": -2
         }
       ]
     },
@@ -95,17 +96,17 @@
         {
           "nombre": "cargador_arrancar",
           "enSeg": 0.16,
-          "volumenDb": -8
+          "volumenDb": -3
         },
         {
           "nombre": "medidor_girando",
-          "enSeg": 2,
-          "volumenDb": -11
+          "enSeg": 1.9,
+          "volumenDb": -6
         },
         {
           "nombre": "monedas_caer_01",
-          "enSeg": 4.36,
-          "volumenDb": -7
+          "enSeg": 3.98,
+          "volumenDb": -2
         }
       ]
     },
@@ -119,17 +120,17 @@
         {
           "nombre": "moneda_topar",
           "enSeg": 0.22,
-          "volumenDb": -10
+          "volumenDb": -2
         },
         {
           "nombre": "pantalla_apagar",
-          "enSeg": 1.4,
-          "volumenDb": -12
+          "enSeg": 1.55,
+          "volumenDb": -7
         },
         {
           "nombre": "cargador_arrancar",
-          "enSeg": 4.12,
-          "volumenDb": -8
+          "enSeg": 4.42,
+          "volumenDb": -3
         }
       ]
     },
@@ -142,18 +143,18 @@
       "sfx": [
         {
           "nombre": "enchufe_meter",
-          "enSeg": 0.46,
-          "volumenDb": -10
+          "enSeg": 0.48,
+          "volumenDb": -4
         },
         {
           "nombre": "zumbido_corriente",
           "enSeg": 2.35,
-          "volumenDb": -11
+          "volumenDb": -6
         },
         {
           "nombre": "click_suave_01",
-          "enSeg": 6.65,
-          "volumenDb": -9
+          "enSeg": 6.45,
+          "volumenDb": -4
         }
       ]
     },
@@ -166,13 +167,13 @@
       "sfx": [
         {
           "nombre": "reloj_tictac_rapido",
-          "enSeg": 2.6,
-          "volumenDb": -11
+          "enSeg": 2.55,
+          "volumenDb": -2
         },
         {
           "nombre": "billetes_contar",
-          "enSeg": 6.45,
-          "volumenDb": -10
+          "enSeg": 6.51,
+          "volumenDb": -5
         }
       ]
     },
@@ -186,22 +187,22 @@
         {
           "nombre": "whoosh_corto_01",
           "enSeg": 0.02,
-          "volumenDb": -12
+          "volumenDb": -7
         },
         {
           "nombre": "billetes_contar",
-          "enSeg": 1.75,
-          "volumenDb": -10
+          "enSeg": 1.86,
+          "volumenDb": -5
         },
         {
           "nombre": "whoosh_aire_01",
-          "enSeg": 3.9,
-          "volumenDb": -10
+          "enSeg": 3.5,
+          "volumenDb": -5
         },
         {
           "nombre": "medidor_girando",
-          "enSeg": 5.6,
-          "volumenDb": -10
+          "enSeg": 6.17,
+          "volumenDb": -5
         }
       ]
     },
@@ -221,22 +222,22 @@
         {
           "nombre": "aire_acondicionado_soplo",
           "enSeg": 0.15,
-          "volumenDb": -11
+          "volumenDb": -6
         },
         {
           "nombre": "interruptor_01",
-          "enSeg": 1.44,
-          "volumenDb": -11
+          "enSeg": 1.43,
+          "volumenDb": -6
         },
         {
           "nombre": "agua_hervir_01",
-          "enSeg": 2.32,
-          "volumenDb": -16
+          "enSeg": 2.24,
+          "volumenDb": -5
         },
         {
           "nombre": "billetes_mover_01",
-          "enSeg": 6.75,
-          "volumenDb": -11
+          "enSeg": 6.32,
+          "volumenDb": -6
         }
       ]
     },
@@ -249,18 +250,18 @@
       "sfx": [
         {
           "nombre": "tela_tiron",
-          "enSeg": 0.1,
-          "volumenDb": -13
+          "enSeg": 0,
+          "volumenDb": -2
         },
         {
           "nombre": "plastico_crujido",
-          "enSeg": 2.15,
-          "volumenDb": -9
+          "enSeg": 2.4,
+          "volumenDb": -4
         },
         {
           "nombre": "contacto_chisporroteo",
-          "enSeg": 5.15,
-          "volumenDb": -10
+          "enSeg": 5.16,
+          "volumenDb": -5
         }
       ]
     },
@@ -274,27 +275,27 @@
         {
           "nombre": "paso_madera_01",
           "enSeg": 0.1,
-          "volumenDb": -12
+          "volumenDb": -7
         },
         {
           "nombre": "maleta_apoyar",
-          "enSeg": 3.5,
-          "volumenDb": -10
+          "enSeg": 3.64,
+          "volumenDb": -2
         },
         {
           "nombre": "clavija_sacar",
-          "enSeg": 4.2,
-          "volumenDb": -10
+          "enSeg": 4.51,
+          "volumenDb": -2
         },
         {
           "nombre": "clavija_sacar",
-          "enSeg": 4.86,
-          "volumenDb": -12
+          "enSeg": 5.17,
+          "volumenDb": -2
         },
         {
           "nombre": "trueno_01",
-          "enSeg": 8,
-          "volumenDb": -15
+          "enSeg": 8.37,
+          "volumenDb": -10
         }
       ]
     },
@@ -308,27 +309,27 @@
         {
           "nombre": "pop_gota_01",
           "enSeg": 0.1,
-          "volumenDb": -13
-        },
-        {
-          "nombre": "interruptor_01",
-          "enSeg": 1.7,
           "volumenDb": -8
         },
         {
           "nombre": "interruptor_01",
-          "enSeg": 4.4,
-          "volumenDb": -10
-        },
-        {
-          "nombre": "clavija_meter_regleta",
-          "enSeg": 6.35,
-          "volumenDb": -7
+          "enSeg": 1.56,
+          "volumenDb": -3
         },
         {
           "nombre": "interruptor_01",
-          "enSeg": 7.05,
-          "volumenDb": -10
+          "enSeg": 4.11,
+          "volumenDb": -2
+        },
+        {
+          "nombre": "clavija_meter_regleta",
+          "enSeg": 6.12,
+          "volumenDb": -2
+        },
+        {
+          "nombre": "interruptor_01",
+          "enSeg": 6.77,
+          "volumenDb": -2
         }
       ]
     },
@@ -352,17 +353,17 @@
         {
           "nombre": "papel_01",
           "enSeg": 0.1,
-          "volumenDb": -12
+          "volumenDb": -2
         },
         {
           "nombre": "refrigerador_motor",
-          "enSeg": 2.4,
-          "volumenDb": -13
+          "enSeg": 2.3,
+          "volumenDb": -3
         },
         {
           "nombre": "puerta_abrir_01",
-          "enSeg": 4.15,
-          "volumenDb": -12
+          "enSeg": 4.18,
+          "volumenDb": -2
         }
       ]
     },
@@ -376,17 +377,17 @@
         {
           "nombre": "ropa_mover_01",
           "enSeg": 0.05,
-          "volumenDb": -13
+          "volumenDb": -3
         },
         {
           "nombre": "celular_conectar",
-          "enSeg": 3.62,
-          "volumenDb": -11
+          "enSeg": 4.36,
+          "volumenDb": -2
         },
         {
           "nombre": "celular_mensaje",
-          "enSeg": 6.2,
-          "volumenDb": -9
+          "enSeg": 6.12,
+          "volumenDb": -4
         }
       ]
     }

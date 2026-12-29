@@ -1,0 +1,1 @@
+{ "id": "_pruebas/ciudad_viva", "titulo": "Muestra: personas, animales y carros en la ciudad 3D", "fps": 30, "resolucion": { "ancho": 1080, "alto": 1920 }, "beats": [{ "id": "beat_01", "titulo": "Ella cruza con su perro y él la espera", "duracion": 10, "archivo": "proyecto.js" }] }

@@ -98,9 +98,10 @@ export function dimensionesVideo(ruta) {
 }
 
 /** Devuelve frames RGB (Uint8Array ANCHO*ALTO*3) a 1 fps, recortados a 9:16 por el centro. */
-export function extraerFrames(ruta, { fps = 1 } = {}) {
-  const filtro = `fps=${fps},scale=${ANCHO}:${ALTO}:force_original_aspect_ratio=increase,crop=${ANCHO}:${ALTO}`;
-  const r = spawnSync('ffmpeg', ['-v', 'error', '-i', ruta, '-vf', filtro, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], {
+export function extraerFrames(ruta, { fps = 1, imagen = false } = {}) {
+  // Una imagen suelta va sin `fps`: el ffmpeg 6.1 de Colab descarta ahí su único fotograma y no se puntuaba nada.
+  const filtro = `${imagen ? '' : `fps=${fps},`}scale=${ANCHO}:${ALTO}:force_original_aspect_ratio=increase,crop=${ANCHO}:${ALTO}`;
+  const r = spawnSync('ffmpeg', ['-v', 'error', '-i', ruta, '-vf', filtro, ...(imagen ? ['-frames:v', '1'] : []), '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], {
     maxBuffer: 1024 * 1024 * 1024,
   });
   if (r.status !== 0) throw new Error(`ffmpeg falló con ${ruta}: ${String(r.stderr || '').slice(0, 300)}`);
@@ -591,7 +592,7 @@ export function motivosEstetica(proyecto) {
 function extraerFramesImagenesLote(rutas, tamanoLote = 24) {
   if (!Array.isArray(rutas) || rutas.length === 0) return [];
   if (rutas.length === 1) {
-    const [rgb] = extraerFrames(rutas[0]);
+    const [rgb] = extraerFrames(rutas[0], { imagen: true });
     return [rgb || null];
   }
   const tam = ANCHO * ALTO * 3;
@@ -599,7 +600,7 @@ function extraerFramesImagenesLote(rutas, tamanoLote = 24) {
   for (let inicio = 0; inicio < rutas.length; inicio += tamanoLote) {
     const lote = rutas.slice(inicio, inicio + tamanoLote);
     if (lote.length === 1) {
-      const [rgb] = extraerFrames(lote[0]);
+      const [rgb] = extraerFrames(lote[0], { imagen: true });
       salida.push(rgb || null);
       continue;
     }
@@ -612,7 +613,7 @@ function extraerFramesImagenesLote(rutas, tamanoLote = 24) {
             `[${i}:v]scale=${ANCHO}:${ALTO}:force_original_aspect_ratio=increase,crop=${ANCHO}:${ALTO},format=rgb24,setsar=1[v${i}]`
         )
         .join(';');
-      const union = `${lote.map((_, i) => `[v${i}]`).join('')}concat=n=${lote.length}:v=1:a=0`;
+      const union = `${lote.map((_, i) => `[v${i}]`).join('')}concat=n=${lote.length}:v=1:a=0,setpts=N/25/TB`;
       const r = spawnSync(
         'ffmpeg',
         ['-v', 'error', ...entradas, '-filter_complex', `${ramas};${union}`, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'],
@@ -627,7 +628,7 @@ function extraerFramesImagenesLote(rutas, tamanoLote = 24) {
     }
     if (!decodificadoEnLote) {
       for (const ruta of lote) {
-        const [rgb] = extraerFrames(ruta);
+        const [rgb] = extraerFrames(ruta, { imagen: true });
         salida.push(rgb || null);
       }
     }
@@ -689,9 +690,8 @@ export function puntuarStyleframesProyecto({ proyecto, guardar = true } = {}) {
     motivos: evaluados[idx].motivos,
   }));
   const conPuntaje = beats.filter((b) => b.puntaje != null);
-  const puntaje = conPuntaje.length
-    ? +(conPuntaje.reduce((acum, b) => acum + b.puntaje, 0) / conPuntaje.length).toFixed(1)
-    : 0;
+  if (conPuntaje.length === 0) throw new Error(`ffmpeg no pudo leer ninguna de las ${beats.length} capturas de ${path.relative(RAIZ, dirTmp)}.`);
+  const puntaje = +(conPuntaje.reduce((acum, b) => acum + b.puntaje, 0) / conPuntaje.length).toFixed(1);
   const informe = {
     version: 'auditoria_estetica_previa/1',
     proyecto,

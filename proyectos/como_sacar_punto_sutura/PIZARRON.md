@@ -3,7 +3,7 @@
 > **Estado vivo automático (0 tokens).** Punto único de entrada para retomar el proyecto con cualquier modelo. No edites este archivo a mano (`npm run pizarron -- --proyecto=como_sacar_punto_sutura`).
 
 - **Título:** Por qué un corte mal puesto al sacar un punto puede infectar tu rodilla
-- **Estado:** **EN CURSO · escenas** · 13 beats (99.7 s) · **Estilo:** 3D anatómico con rótulos · **Skill visual:** `video-3d-procedural-remotion`
+- **Estado:** **ANTIGUO · fuera del plan** · 13 beats (99.7 s) · **Estilo:** 3D anatómico con rótulos · **Skill visual:** `video-3d-procedural-remotion`
 
 ## Estaciones
 | Estación | Estado | Detalle |
@@ -25,8 +25,8 @@
 - **Decisiones del dueño:** **2026-12-23 · Estación A (Guion):** Solicitó extender el guion original con pura información clínica útil hasta superar 1:30. **Aprobado** el guion de 13 beats (~104.8 s, 2…
 
 ## Siguiente paso (contexto mínimo obligatorio)
-- **Estación:** `escenas` · **Modelo recomendado:** `Opus / Pro (creativo/visual)`
-- **Skill única a cargar:** `video-3d-procedural-remotion`
-- **Acción exacta:** Corregir únicamente piezas y relanzar `npm run cerrar -- --proyecto=como_sacar_punto_sutura`
-- **Lee SOLO:** `proyectos/como_sacar_punto_sutura/PIZARRON.md`, `salida/como_sacar_punto_sutura/preview.png`, `proyectos/como_sacar_punto_sutura/escenas/planoSecuencia.js`
+- **Estación:** `antiguo` · **Modelo recomendado:** `ninguno: no se lanzan agentes`
+- **Skill única a cargar:** `ninguna`
+- **Acción exacta:** No hay nada pendiente: solo se retoma si el dueño lo pide. Entonces, la tabla de estaciones dice por dónde iba
+- **Lee SOLO:** `proyectos/como_sacar_punto_sutura/PIZARRON.md`, `proyectos/como_sacar_punto_sutura/guion.json`
 - **PROHIBIDO leer (ahorro de contexto):** `AVANCE.md` completo, `qa_resultados.json` completo, `utileria/anclasPalabras.js`, `libreria/*.js` enteros, respaldos (`.snapshots/`, `piezas_previas/`), beats ya aprobados que no vayas a tocar ni skills de otras estaciones.

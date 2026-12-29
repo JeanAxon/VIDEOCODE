@@ -5,7 +5,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { actualizarPizarron, construirPizarron, extraerDecisionesRecientes, listarInconclusos } from './pizarron.mjs';
-import { anotarEstilo, atenderHook } from './guardian_reparto.mjs';
+import { huellaVideo } from './directo_graves.mjs';
+import { anotarEstilo, anotarRevisa, atenderHook } from './guardian_reparto.mjs';
+import { marcarPrueba } from './pruebas.mjs';
 import { atenderLecturas } from './guardian_lecturas.mjs';
 import { calcularHashBeatDeclarativo } from './esquema_escenas.mjs';
 
@@ -129,6 +131,97 @@ test('guía paso a paso las estaciones y prescribe solo los archivos mínimos en
   escribir('proyectos/video_x/publicacion.md', '# Publicación');
   escribir('salida/video_x/exportes/facebook.mp4', 'mp4');
   assert.equal(listarInconclusos({ raiz }).length, 0);
+});
+
+test('Flash 3D: sigue sus propios pasos, no pregunta estilo ni quién hace, y con el MP4 al día queda hecho', () => {
+  const { raiz, escribir } = crearTaller();
+  escribir('reglas/reparto.json', { exentos: [], preguntarPasos: true });
+  const ver = () => construirPizarron('v3d', { raiz });
+  const limpio = (p) => { assert.equal(p.directo, true); assert.equal(p.skillActiva, 'vc-directo'); assert.doesNotMatch(p.markdown, /preg[uú]ntale|vc-estilo/); };
+  escribir('proyectos/v3d/motor/escenas.js', 'export const VIDEO = {};');
+  let p = ver();
+  limpio(p);
+  assert.equal(p.estacionActiva, 'guion');
+
+  escribir('proyectos/v3d/directo.json', { partes: [{ texto: 'Hola.' }] });
+  escribir('proyectos/v3d/plan.json', {});
+  assert.match(ver().accion, /--paso=plan/);
+  escribir('proyectos/v3d/direccion_flash.md', '# Dirección');
+  escribir('proyectos/v3d/guion.json', { titulo: 'V3D', beats: [{ id: 'beat_01', texto: 'Hola.' }] });
+  assert.match(ver().accion, /--paso=voz/);
+  escribir('salida/v3d/audio_tiempos.json', { beats: [{ id: 'beat_01', inicioSeg: 0, duracionSeg: 5 }] });
+  assert.match(ver().accion, /--paso=historia/);
+  escribir('proyectos/v3d/historia.json', []);
+  assert.match(ver().accion, /--paso=bocetos/);
+  fs.mkdirSync(path.join(raiz, 'salida/v3d/fotos/bocetos'), { recursive: true });
+  assert.match(ver().accion, /--paso=revisar/);
+
+  const huella = huellaVideo('v3d', raiz);
+  escribir('salida/v3d/revision_graves.json', { huella, graves: ['1.0–2.0 s · la silla flota'], leves: [] });
+  p = ver();
+  limpio(p);
+  assert.match(p.accion, /Corregir los avisos graves/);
+  assert.match(p.bloqueos.join(), /la silla flota/);
+  escribir('salida/v3d/revision_graves.json', { huella, graves: [], leves: [] });
+  assert.match(ver().accion, /--paso=video/);
+
+  escribir('salida/v3d/revision_graves.json', { huella, graves: [], leves: [], video: huella });
+  escribir('salida/v3d/v3d.mp4', 'mp4');
+  p = ver();
+  assert.equal(p.mp4Listo, true);
+  assert.equal(p.estacionActiva, 'publicacion');
+  assert.match(p.estadoGlobal, /^VIDEO LISTO · falta: textos y copias/);
+  assert.doesNotMatch(p.markdown, /preg[uú]ntale/);
+
+  escribir('proyectos/v3d/motor/escenas.js', 'export const VIDEO = { otro: 1 };');
+  p = ver();
+  assert.equal(p.mp4Listo, false, 'un MP4 de otra versión no vale');
+  assert.match(p.markdown, /versión anterior/);
+});
+
+test('publicados, archivados, antiguos y ensayos no salen a medias; uno que se rehace, sí', () => {
+  const { raiz, escribir } = crearTaller();
+  for (const id of ['pub', 'csv', 'arch', 'viejo', 'directo_x', 'vivo', 'rehecho']) escribir(`proyectos/${id}/AVANCE.md`, '# Avance');
+  escribir('reglas/lazo.json', { exentos: ['viejo', 'csv'] });
+  escribir('reglas/cola.json', { publicados: { pub: '2026-12-20', rehecho: '2026-12-01' }, archivados: { arch: true } });
+  escribir('salida/csv/rendimiento.json', { publicaciones: [{ fecha: '2026-12-05', vistas: 10 }] });
+  escribir('proyectos/rehecho/guion.json', { titulo: 'R', beats: [{ id: 'beat_01', texto: 'Texto nuevo.' }] });
+  anotarRevisa('rehecho', 'guion', 'manual', 'chat', raiz);
+  const estado = (id) => construirPizarron(id, { raiz }).estadoGlobal;
+  assert.equal(estado('pub'), 'PUBLICADO el 2026-12-20');
+  assert.equal(estado('csv'), 'PUBLICADO el 2026-12-05');
+  assert.match(estado('arch'), /^ARCHIVADO/);
+  assert.match(estado('viejo'), /^ANTIGUO/);
+  assert.match(estado('directo_x'), /^ENSAYO/);
+  escribir('reglas/cola.json', { empezados: { viejo: '2026-12-28T00:00:00.000Z' } });
+  assert.match(estado('viejo'), /^EN CURSO/);
+  escribir('reglas/cola.json', { publicados: { pub: '2026-12-20', rehecho: '2026-12-01' }, archivados: { arch: true } });
+  assert.match(estado('rehecho'), /^NUEVA VERSIÓN EN CURSO/);
+  assert.deepEqual(listarInconclusos({ raiz }).map((p) => p.id).sort(), ['rehecho', 'vivo']);
+  assert.doesNotMatch(construirPizarron('pub', { raiz }).markdown, /vc-guion/);
+});
+
+test('TERMINADO solo sin nada pendiente; una prueba con video no pide publicación', () => {
+  const { raiz, escribir } = crearTaller();
+  for (const id of ['v', 'pr']) {
+    escribir(`proyectos/${id}/guion.json`, { titulo: id, beats: [{ id: 'beat_01', texto: 'Hola.' }] });
+    escribir(`salida/${id}/${id}.mp4`, 'mp4');
+    escribir(`salida/${id}/cierre.json`, { fase: 'terminado', ok: true, aprobados: {}, fallos: [] });
+  }
+  const v = () => construirPizarron('v', { raiz });
+  assert.equal(v().estadoGlobal, 'VIDEO LISTO · falta: textos y copias para cada red');
+  escribir('proyectos/v/publicacion.md', '# Textos');
+  assert.equal(v().estadoGlobal, 'VIDEO LISTO · falta: copias para cada red');
+  assert.equal(v().terminado, false);
+  assert.equal(v().conTextos, true);
+  escribir('salida/v/exportes/facebook.mp4', 'mp4');
+  assert.equal(v().estadoGlobal, 'TERMINADO');
+  anotarRevisa('v', 'publicacion', 'manual', 'chat', raiz);
+  assert.match(v().estadoGlobal, /falta: revisión de los textos/);
+  marcarPrueba('pr', { raiz });
+  const pr = construirPizarron('pr', { raiz });
+  assert.match(pr.estadoGlobal, /^PRUEBA CON VIDEO/);
+  assert.equal(pr.terminado, true);
 });
 
 test('guardian_reparto protege PIZARRON.md de edición manual y lo actualiza solo tras cada paso', () => {

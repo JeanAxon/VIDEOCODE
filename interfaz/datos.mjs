@@ -4,7 +4,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { leerJsonOpcional, resolverRutasProyecto } from '../scripts/nucleo_proyectos.mjs';
 import { construirPizarron } from '../scripts/pizarron.mjs';
-import { esPrueba } from '../scripts/pruebas.mjs';
+import { esPrueba, vuelveIgual } from '../scripts/pruebas.mjs';
+import { SIN_DIA } from '../scripts/registro_canal.mjs';
+import { calcularCola, quePide } from '../scripts/cola.mjs';
+import { destinosDe, faseDe } from './secciones.mjs';
 import { leerTextos } from './textos_publicacion.mjs';
 
 const fsp = fs.promises;
@@ -71,7 +74,6 @@ const ETAPAS = {
   Audio: ['Voz', 'Preparando la voz y los sonidos'], Escenas: ['Escenas', 'Dibujando las escenas'], Cierre: ['Revisión', 'En la revisión final'],
   Publicación: ['Textos', 'Preparando los textos'],
 };
-const FASES = { idea: 'idea', listo: 'por_publicar', en_curso: 'produccion', archivo: 'archivado' };
 const NOMBRE_RED = [[/facebook/i, 'Facebook'], [/tiktok/i, 'TikTok'], [/youtube|shorts/i, 'YouTube'], [/instagram/i, 'Instagram'], [/whatsapp/i, 'WhatsApp']];
 
 /** Resume el avance sin detalles técnicos: en qué etapa va, si le toca al dueño y si solo falta terminarlo. */
@@ -84,7 +86,8 @@ function resumirAvance(pizarron) {
     haciendo: ETAPAS[actual?.clave]?.[1] || 'En pausa',
     correcciones: pendientes > 0,
     eligeEstilo: actual?.clave === 'Estilo',
-    puedeTerminar: actual?.clave === 'Cierre' && !pendientes && !/^corregir/i.test(pizarron.accion),
+    // Flash 3D no pasa por `cerrar`, que es lo que lanza ese botón.
+    puedeTerminar: !pizarron?.directo && !pizarron?.situacion && actual?.clave === 'Cierre' && !pendientes && !/^corregir/i.test(pizarron.accion),
   };
 }
 
@@ -137,11 +140,13 @@ export function crearDatos({ raiz, rendimiento, administracion }) {
       titulo: `${guion?.titulo || manifiesto.titulo || idea?.titulo || id.replace(/_/g, ' ')}${esPrueba(id, raiz) ? ' (prueba)' : ''}`,
       // Un MP4 con el cierre en rojo es un intento anterior: el video sigue en curso.
       esIdea: Boolean(idea),
+      prueba: esPrueba(id, raiz),
       resumen: idea?.resumen || '',
-      estado: idea ? 'idea' : esPrueba(id, raiz) ? 'en_curso' : video && !(cierre && !cierre.ok) ? 'listo' : flujoActual ? 'en_curso' : video ? 'listo' : 'archivo',
+      estado: idea ? 'idea' : video && !(cierre && !cierre.ok) ? 'listo' : flujoActual ? 'en_curso' : video ? 'listo' : 'archivo',
       partes: beats,
       duracionSeg: tiempos?.duracionTotalSeg || manifiesto.duracionSeg || (guion?.beats || []).reduce((t, b) => t + (b.duracionMinSeg || 0), 0),
       video: video ? url('salida', path.relative(dirSalida, video)) : null,
+      vuelve: vuelveIgual(id, video ? fs.statSync(video).mtimeMs : 0, raiz),
       videoMs: video ? fs.statSync(video).mtimeMs : 0,
       inicio: String(guion?.beats?.[0]?.texto || '').slice(0, 160),
       rutaPortada: portada,
@@ -178,14 +183,14 @@ export function crearDatos({ raiz, rendimiento, administracion }) {
     }));
     const proyectos = lista.filter(Boolean);
     const { porProyecto } = rendimiento.calcular(proyectos.filter((p) => !p.esIdea));
-    const decisiones = administracion.todos();
-    const cola = administracion.cola().filter((id) => proyectos.some((p) => p.id === id));
-    return proyectos.map(({ estado, videoMs, ...base }) => {
+    const decisiones = administracion.leer();
+    const cola = new Map(calcularCola(raiz).lista.map((x, i) => [x.id, { puesto: i + 1, tarea: x.tarea, pide: quePide({ ...x, fecha: null }), espera: x.espera }]));
+    return proyectos.map(({ estado, videoMs, vuelve, ...base }) => {
       const r = porProyecto.get(base.id);
-      const d = decisiones[base.id] || {};
-      // Manda lo que decidió el dueño; después, los reportes de Meta; al final, lo que hay en el disco.
-      const fase = d.archivado ? 'archivado' : d.publicado || (r && estado !== 'en_curso') ? 'publicado' : cola.includes(base.id) ? 'cola' : d.empezado && videoMs <= Date.parse(d.empezado) ? 'produccion' : estado === 'archivo' && d.archivado === false ? 'produccion' : FASES[estado];
-      return { ...base, fase, puesto: fase === 'cola' ? cola.indexOf(base.id) + 1 : null, fecha: d.fecha || null, publicado: d.publicado || r?.fecha || null, marcado: Boolean(d.publicado), reel: r ? { visualizaciones: r.visualizaciones, dinero: r.dinero, enlace: r.enlace, fecha: r.fecha, segPromedio: r.segPromedio, duracionSeg: r.duracionSeg, compartidos: r.compartidos } : null };
+      const d = decisiones(base.id);
+      const hechos = { estado, videoMs, vuelve, prueba: base.prueba, conVideo: Boolean(base.video), enFacebook: Boolean(r) };
+      const fase = faseDe({ ...hechos, d });
+      return { ...base, hechos, fase, destinos: destinosDe(hechos), cola: cola.get(base.id) || null, fecha: d.fecha || null, publicado: (d.publicado !== SIN_DIA && d.publicado) || r?.fecha || null, marcado: Boolean(d.publicado), reel: r ? { visualizaciones: r.visualizaciones, dinero: r.dinero, enlace: r.enlace, fecha: r.fecha, segPromedio: r.segPromedio, duracionSeg: r.duracionSeg, compartidos: r.compartidos } : null };
     }).sort((a, b) => b.actualizado - a.actualizado);
   }
 

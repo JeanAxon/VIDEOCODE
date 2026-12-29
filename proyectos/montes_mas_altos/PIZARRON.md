@@ -17,7 +17,7 @@
 | 3. Audio | ⬜ | Falta sintetizar voz (`audio_tiempos.json`) |
 | 4. Escenas | ⬜ | 0/17 beats (sin escenas) · faltan: beat_01, beat_02, beat_03, beat_04, beat_05… |
 | 5. Cierre | ⬜ | Aún no se ha corrido `npm run cerrar` |
-| 6. Publicación | ⬜ | Pendiente (`publicacion.md`) |
+| 6. Publicación | ⬜ | De prueba: no se publica |
 
 ## Bloqueos y fallos activos
 - Ningún fallo registrado en las compuertas corridas hasta ahora.

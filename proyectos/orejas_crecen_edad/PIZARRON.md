@@ -15,7 +15,7 @@
 | 3. Audio | ✅ | 153.7 s · QA audio: aprobado |
 | 4. Escenas | ⏳ | 0/20 beats (sin escenas) · `FICHA_ESCENAS.md` ✓ · faltan: beat_01, beat_02, beat_03, beat_04, beat_05… |
 | 5. Cierre | ⬜ | Aún no se ha corrido `npm run cerrar` |
-| 6. Publicación | ⬜ | Pendiente (`publicacion.md`) |
+| 6. Publicación | ⬜ | De prueba: no se publica |
 
 ## Bloqueos y fallos activos
 - [qa] `pausas_largas_revelacion`: Solo 0 pausa(s) larga(s) de 0.8–1.2 s (mínimo 1). Deja respirar las revelaciones clave en vez de llenar con SFX.

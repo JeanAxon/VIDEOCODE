@@ -285,7 +285,7 @@ npm run juez:sin-audio -- --proyecto=<id>                    # hoja ciega sin su
 
 | Comando | Para qué |
 |---|---|
-| `npm run cola` | Cola editorial: qué medir, publicar o terminar (`--publicado=<id>`, `--a-pruebas=<id>`) |
+| `npm run cola` | Cola editorial: qué medir, publicar o terminar (`--publicado=<id>`, `--poner=<id> --puesto=n`, `--quitar=<id>`, `--a-pruebas=<id>`) |
 | `npm run directo -- --proyecto=<id>` | Modo Flash 3D: video 3D a medida por planos con catálogo de piezas (`vc-directo`) |
 | `npm run auto -- --tema="..."` | Modo Flash 2D: del tema al MP4 con un solo agente (`vc-auto`) |
 | `npm run prueba -- --proyecto=<id>` | Marca un video como prueba o lo pasa a oficial (`--oficial --confirmado-en-chat`) |

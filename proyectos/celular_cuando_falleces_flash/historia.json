@@ -1,0 +1,768 @@
+{
+ "nombra": {
+  "teléfono": "tel",
+  "fotos": "tel",
+  "certificado": "cert",
+  "código": [
+   "tel"
+  ],
+  "perro": "perro",
+  "suscripciones": "tel",
+  "llave": [
+   "tel",
+   "sobre"
+  ],
+  "contraseñas": [
+   "tel",
+   "candado"
+  ],
+  "tarjetas": [
+   "tel",
+   "tarj"
+  ],
+  "banco": "carpeta",
+  "mensajes": "tel",
+  "notas": "tel",
+  "nube": "tel",
+  "cuenta": [
+   "tel",
+   "calen"
+  ],
+  "iphone": "tel",
+  "android": "tel",
+  "tienda": "mostrador",
+  "hija": [
+   "hija",
+   "tel"
+  ],
+  "ella": [
+   "hija",
+   "tel"
+  ],
+  "cumpleaños": "tel",
+  "contacto": "tel",
+  "administrador": "tel",
+  "marques": [
+   "calen",
+   "tel"
+  ],
+  "datos": "tel",
+  "recuerdos": "tel"
+ },
+ "planos": [
+  {
+   "en": [
+    1
+   ],
+   "se_ve": "hija ante el teléfono",
+   "lugar": "sala",
+   "encuadre": "medio 6 0",
+   "personas": {
+    "hija": {
+     "ropa": "sueter",
+     "donde": "junto a la mesa",
+     "hace": "lo mira"
+    }
+   },
+   "objetos": [
+    "tel",
+    "mesa",
+    "marco1"
+   ],
+   "causa": "inicio"
+  },
+  {
+   "en": [
+    1,
+    "mirando"
+   ],
+   "se_ve": "pantalla bloqueada",
+   "lugar": "sala",
+   "encuadre": "detalle 0 3",
+   "personas": {},
+   "objetos": [
+    "tel"
+   ],
+   "causa": "ella mira el teléfono"
+  },
+  {
+   "en": [
+    1,
+    "ahí"
+   ],
+   "se_ve": "fotos dentro",
+   "lugar": "sala",
+   "encuadre": "primer 0 3",
+   "personas": {},
+   "objetos": [
+    "tel"
+   ],
+   "causa": "lo que hay adentro"
+  },
+  {
+   "en": [
+    1,
+    "infancia"
+   ],
+   "se_ve": "hija mira las fotos",
+   "lugar": "sala",
+   "encuadre": "medio -10 0",
+   "personas": {
+    "hija": {
+     "ropa": "sueter",
+     "donde": "junto a la mesa",
+     "hace": "mira"
+    }
+   },
+   "objetos": [
+    "tel",
+    "marco1"
+   ],
+   "causa": "ve sus fotos"
+  },
+  {
+   "en": [
+    2,
+    "ella"
+   ],
+   "se_ve": "teclea el código",
+   "lugar": "sala",
+   "encuadre": "detalle 0 3",
+   "personas": {},
+   "objetos": [
+    "tel"
+   ],
+   "causa": "intenta abrirlo"
+  },
+  {
+   "en": [
+    2,
+    "luego"
+   ],
+   "se_ve": "el perro a su lado",
+   "lugar": "sala",
+   "encuadre": "medio 0 10",
+   "personas": {
+    "hija": {
+     "ropa": "sueter",
+     "donde": "junto a la mesa",
+     "hace": "mira al perro"
+    }
+   },
+   "objetos": [
+    "tel",
+    "perro"
+   ],
+   "causa": "prueba otro dato"
+  },
+  {
+   "en": [
+    2,
+    "error"
+   ],
+   "se_ve": "código erróneo",
+   "lugar": "sala",
+   "encuadre": "primer 0 3",
+   "personas": {},
+   "objetos": [
+    "tel"
+   ],
+   "causa": "el dato falla"
+  },
+  {
+   "en": [
+    2,
+    "bloquea"
+   ],
+   "se_ve": "cuenta de espera",
+   "lugar": "sala",
+   "encuadre": "detalle 8 3",
+   "personas": {},
+   "objetos": [
+    "tel"
+   ],
+   "causa": "muchos errores"
+  },
+  {
+   "en": [
+    3,
+    "entonces"
+   ],
+   "se_ve": "entrega el certificado",
+   "lugar": "tienda",
+   "encuadre": "medio 4 0",
+   "personas": {
+    "hija": {
+     "ropa": "sueter",
+     "donde": "ante el mostrador",
+     "hace": "ofrece el papel"
+    },
+    "empleado": {
+     "ropa": "camisa",
+     "donde": "tras el mostrador",
+     "hace": "escucha"
+    }
+   },
+   "objetos": [
+    "mostrador",
+    "cert"
+   ],
+   "causa": "no puede abrirlo sola",
+   "une": "voz que sigue la historia"
+  },
+  {
+   "en": [
+    3,
+    "certificado"
+   ],
+   "se_ve": "el certificado",
+   "lugar": "tienda",
+   "encuadre": "detalle 0 0",
+   "personas": {},
+   "objetos": [
+    "cert",
+    "mostrador"
+   ],
+   "causa": "lo que entrega"
+  },
+  {
+   "en": [
+    3,
+    "pensando"
+   ],
+   "se_ve": "ella espera el código",
+   "lugar": "tienda",
+   "encuadre": "primer 22 0",
+   "personas": {
+    "hija": {
+     "ropa": "sueter",
+     "donde": "ante el mostrador",
+     "hace": "espera"
+    },
+    "empleado": {
+     "ropa": "camisa",
+     "donde": "tras el mostrador",
+     "hace": "escucha"
+    }
+   },
+   "objetos": [
+    "mostrador",
+    "cert"
+   ],
+   "causa": "ya entregó el papel"
+  },
+  {
+   "en": [
+    3,
+    "nadie"
+   ],
+   "se_ve": "el empleado niega",
+   "lugar": "tienda",
+   "encuadre": "primer -6 0",
+   "personas": {
+    "empleado": {
+     "ropa": "camisa",
+     "donde": "tras el mostrador",
+     "hace": "niega"
+    },
+    "hija": {
+     "ropa": "sueter",
+     "donde": "ante el mostrador",
+     "hace": "se asusta"
+    }
+   },
+   "objetos": [
+    "mostrador"
+   ],
+   "causa": "le pidieron el código"
+  },
+  {
+   "en": [
+    3,
+    "porque"
+   ],
+   "se_ve": "los dos sin salida",
+   "lugar": "tienda",
+   "encuadre": "amplio -10 0",
+   "personas": {
+    "hija": {
+     "ropa": "sueter",
+     "donde": "ante el mostrador",
+     "hace": "baja la cabeza"
+    },
+    "empleado": {
+     "ropa": "camisa",
+     "donde": "tras el mostrador",
+     "hace": "la mira"
+    }
+   },
+   "objetos": [
+    "mostrador"
+   ],
+   "causa": "nadie tiene el código"
+  },
+  {
+   "en": [
+    4,
+    "y"
+   ],
+   "se_ve": "cobros en la pantalla",
+   "lugar": "sala",
+   "encuadre": "detalle 0 3",
+   "personas": {},
+   "objetos": [
+    "tel"
+   ],
+   "causa": "mientras tanto sin abrirlo",
+   "une": "voz que sigue la historia"
+  },
+  {
+   "en": [
+    4,
+    "cada"
+   ],
+   "se_ve": "monedas que se apilan",
+   "lugar": "sala",
+   "encuadre": "detalle 0 14",
+   "personas": {},
+   "objetos": [
+    "tel"
+   ],
+   "causa": "cada cobro suma"
+  },
+  {
+   "en": [
+    4,
+    "aunque"
+   ],
+   "se_ve": "tú ves los cobros",
+   "lugar": "sala",
+   "encuadre": "medio 0 0",
+   "personas": {
+    "mama": {
+     "ropa": "camisa",
+     "donde": "detrás de la mesa",
+     "hace": "se toma la cabeza"
+    }
+   },
+   "objetos": [
+    "tel"
+   ],
+   "causa": "nadie cancela",
+   "cambia": {
+    "hija": "la voz la lleva allí",
+    "mama": "la voz habla ahora de ti"
+   }
+  },
+  {
+   "en": [
+    5,
+    "todo"
+   ],
+   "se_ve": "propone arreglarlo",
+   "lugar": "sala",
+   "encuadre": "medio 0 0",
+   "personas": {
+    "mama": {
+     "ropa": "camisa",
+     "donde": "detrás de la mesa",
+     "hace": "levanta un dedo"
+    }
+   },
+   "objetos": [
+    "tel"
+   ],
+   "causa": "por eso se arregla hoy"
+  },
+  {
+   "en": [
+    5,
+    "sin"
+   ],
+   "se_ve": "candado cerrado",
+   "lugar": "sala",
+   "encuadre": "medio -10 0",
+   "personas": {
+    "mama": {
+     "ropa": "camisa",
+     "donde": "detrás de la mesa",
+     "hace": "niega con la mano"
+    }
+   },
+   "objetos": [
+    "tel",
+    "candado"
+   ],
+   "causa": "sin dar la clave"
+  },
+  {
+   "en": [
+    6,
+    "si"
+   ],
+   "se_ve": "ajustes del iPhone",
+   "lugar": "sala",
+   "encuadre": "detalle 0 3",
+   "personas": {},
+   "objetos": [
+    "tel"
+   ],
+   "causa": "primer paso"
+  },
+  {
+   "en": [
+    6,
+    "toca"
+   ],
+   "se_ve": "tu nombre",
+   "lugar": "sala",
+   "encuadre": "primer -8 3",
+   "personas": {},
+   "objetos": [
+    "tel"
+   ],
+   "causa": "dentro de ajustes"
+  },
+  {
+   "en": [
+    6,
+    "agrega"
+   ],
+   "se_ve": "contacto para legado",
+   "lugar": "sala",
+   "encuadre": "detalle 8 3",
+   "personas": {},
+   "objetos": [
+    "tel"
+   ],
+   "causa": "tras tu nombre"
+  },
+  {
+   "en": [
+    6,
+    "que"
+   ],
+   "se_ve": "la llave",
+   "lugar": "sala",
+   "encuadre": "primer 0 3",
+   "personas": {},
+   "objetos": [
+    "tel"
+   ],
+   "causa": "al agregar contacto"
+  },
+  {
+   "en": [
+    7,
+    "con"
+   ],
+   "se_ve": "llave y certificado",
+   "lugar": "sala",
+   "encuadre": "detalle 0 6",
+   "personas": {},
+   "objetos": [
+    "sobre",
+    "cert",
+    "mesa"
+   ],
+   "causa": "con eso se pide"
+  },
+  {
+   "en": [
+    7,
+    "ella"
+   ],
+   "se_ve": "la hija ve la nube",
+   "lugar": "sala",
+   "encuadre": "medio -8 0",
+   "personas": {
+    "hija": {
+     "ropa": "sueter",
+     "donde": "junto a la mesa",
+     "hace": "mira contenta"
+    }
+   },
+   "objetos": [
+    "tel"
+   ],
+   "causa": "ya tiene la llave",
+   "cambia": {
+    "hija": "la voz la lleva allí",
+    "mama": "la voz habla ahora de ti"
+   }
+  },
+  {
+   "en": [
+    7,
+    "fotos"
+   ],
+   "se_ve": "lo que recibe",
+   "lugar": "sala",
+   "encuadre": "primer 0 3",
+   "personas": {},
+   "objetos": [
+    "tel"
+   ],
+   "causa": "lista de la nube"
+  },
+  {
+   "en": [
+    8,
+    "eso"
+   ],
+   "se_ve": "aviso",
+   "lugar": "sala",
+   "encuadre": "detalle 0 3",
+   "personas": {},
+   "objetos": [
+    "tel"
+   ],
+   "causa": "lo que no entra"
+  },
+  {
+   "en": [
+    8,
+    "contraseñas"
+   ],
+   "se_ve": "tarjeta y candado",
+   "lugar": "sala",
+   "encuadre": "detalle 0 10",
+   "personas": {},
+   "objetos": [
+    "tel",
+    "tarj",
+    "candado"
+   ],
+   "causa": "ejemplos de lo excluido"
+  },
+  {
+   "en": [
+    8,
+    "banco"
+   ],
+   "se_ve": "carpeta del banco",
+   "lugar": "sala",
+   "encuadre": "detalle 0 6",
+   "personas": {},
+   "objetos": [
+    "tel",
+    "carpeta"
+   ],
+   "causa": "las tarjetas son del banco"
+  },
+  {
+   "en": [
+    9,
+    "si"
+   ],
+   "se_ve": "Android",
+   "lugar": "sala",
+   "encuadre": "medio 8 0",
+   "personas": {
+    "mama": {
+     "ropa": "camisa",
+     "donde": "detrás de la mesa",
+     "hace": "señala el teléfono"
+    }
+   },
+   "objetos": [
+    "tel"
+   ],
+   "causa": "la otra marca",
+   "cambia": {
+    "hija": "la voz la lleva allí",
+    "mama": "la voz habla ahora de ti"
+   }
+  },
+  {
+   "en": [
+    9,
+    "administrador"
+   ],
+   "se_ve": "cuentas inactivas",
+   "lugar": "sala",
+   "encuadre": "detalle 0 3",
+   "personas": {},
+   "objetos": [
+    "tel"
+   ],
+   "causa": "lo que se busca"
+  },
+  {
+   "en": [
+    9,
+    "elige"
+   ],
+   "se_ve": "diez contactos",
+   "lugar": "sala",
+   "encuadre": "primer -9 3",
+   "personas": {},
+   "objetos": [
+    "tel"
+   ],
+   "causa": "se eligen personas"
+  },
+  {
+   "en": [
+    10,
+    "cuando"
+   ],
+   "se_ve": "el plazo",
+   "lugar": "sala",
+   "encuadre": "detalle 0 8",
+   "personas": {},
+   "objetos": [
+    "tel",
+    "calen"
+   ],
+   "causa": "falta el plazo"
+  },
+  {
+   "en": [
+    10,
+    "esas"
+   ],
+   "se_ve": "reciben datos",
+   "lugar": "sala",
+   "encuadre": "primer 0 3",
+   "personas": {},
+   "objetos": [
+    "tel"
+   ],
+   "causa": "al cumplirse el plazo"
+  },
+  {
+   "en": [
+    11,
+    "y"
+   ],
+   "se_ve": "pasan dos años",
+   "lugar": "sala",
+   "encuadre": "detalle -8 8",
+   "personas": {},
+   "objetos": [
+    "tel",
+    "calen"
+   ],
+   "causa": "si no hay plan"
+  },
+  {
+   "en": [
+    11,
+    "google"
+   ],
+   "se_ve": "tú lo piensas",
+   "lugar": "sala",
+   "encuadre": "medio 0 0",
+   "personas": {
+    "mama": {
+     "ropa": "camisa",
+     "donde": "detrás de la mesa",
+     "hace": "mira triste"
+    }
+   },
+   "objetos": [
+    "tel"
+   ],
+   "causa": "pueden borrarla"
+  },
+  {
+   "en": [
+    11,
+    "con"
+   ],
+   "se_ve": "fotos que se van",
+   "lugar": "sala",
+   "encuadre": "detalle 0 3",
+   "personas": {},
+   "objetos": [
+    "tel"
+   ],
+   "causa": "con la cuenta"
+  },
+  {
+   "en": [
+    12,
+    "así"
+   ],
+   "se_ve": "decide hacerlo",
+   "lugar": "sala",
+   "encuadre": "medio 0 0",
+   "personas": {
+    "mama": {
+     "ropa": "camisa",
+     "donde": "detrás de la mesa",
+     "hace": "piensa"
+    }
+   },
+   "objetos": [
+    "tel"
+   ],
+   "causa": "para evitarlo"
+  },
+  {
+   "en": [
+    12,
+    "dile"
+   ],
+   "se_ve": "entrega el sobre",
+   "lugar": "sala",
+   "encuadre": "medio 0 0",
+   "personas": {
+    "mama": {
+     "ropa": "camisa",
+     "donde": "frente a su hija",
+     "hace": "da el sobre"
+    },
+    "hija": {
+     "ropa": "sueter",
+     "donde": "frente a su madre",
+     "hace": "sonríe"
+    }
+   },
+   "objetos": [
+    "sobre"
+   ],
+   "causa": "ya activó la llave",
+   "cambia": {
+    "mama": "se acerca a su hija",
+    "hija": "vuelve con su madre"
+   }
+  },
+  {
+   "en": [
+    12,
+    "dónde"
+   ],
+   "se_ve": "el sobre guardado",
+   "lugar": "sala",
+   "encuadre": "detalle 0 12",
+   "personas": {},
+   "objetos": [
+    "sobre",
+    "mesa"
+   ],
+   "causa": "dónde queda"
+  },
+  {
+   "en": [
+    12,
+    "tus"
+   ],
+   "se_ve": "la hija con las fotos",
+   "lugar": "sala",
+   "encuadre": "amplio 0 0",
+   "personas": {
+    "hija": {
+     "ropa": "sueter",
+     "donde": "junto a la mesa",
+     "hace": "ríe"
+    }
+   },
+   "objetos": [
+    "tel"
+   ],
+   "causa": "tiene sus recuerdos"
+  }
+ ]
+}

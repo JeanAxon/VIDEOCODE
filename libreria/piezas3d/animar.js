@@ -1,6 +1,7 @@
 // Movimiento determinista: todo depende solo del tiempo del beat, así cualquier fotograma se puede pedir suelto.
 import { POSES_MANO } from './mano.js';
 import { lim, mez } from './malla.js';
+import { pasar, vida } from './andar.js';
 
 /** Crea un buscador de tiempos a partir de `ANCLAS` del proyecto: `const w = palabras(ANCLAS, 'beat_01'); w('ojo')`. */
 export const palabras = (anclas, beat) => {
@@ -41,7 +42,7 @@ function completar(p, previa, F, escala = 1) {
   const { abre: _1, ...resto } = c; for (const k of ['abreI', 'abreD']) if (resto[k] === null) delete resto[k]; r.cara = { ...CARA, ...(previa?.cara || {}), ...abre, ...resto };
   for (const [k, s] of [['manoI', 1], ['manoD', -1]]) {
     const q = p[k]; if (q === undefined && previa) { r[k] = previa[k]; continue; }
-    const base = { loc: true, en: [s * (F.hombro[0] + 0.12), F.hombro[1] - (F.brazo[0] + F.brazo[1]) * 0.93, 0.07], dedos: [0, -1, 0.12], palma: [-s, 0, 0.1], codo: [s * 0.55, -0.6, -0.55], estira: 1 }; const m = { ...base, ...(q || {}), pose: posMano(q?.pose) };
+    const base = { loc: true, en: [s * (F.hombro[0] + 0.12), F.hombro[1] - (F.brazo[0] + F.brazo[1]) * 0.93, 0.07], dedos: [0, -1, 0.12], palma: [-s, 0, 0.1], codo: [s * 0.55, -0.6, -0.55], estira: 1, fija: q && !q.loc ? 1 : 0 }; const m = { ...base, ...(q || {}), pose: posMano(q?.pose) };
     if (q && !q.loc) { m.en = girarY([q.en[0] - r.pos[0], q.en[1] - r.pos[1], q.en[2] - r.pos[2]].map((v) => v / escala), -r.giro); for (const d of ['dedos', 'palma', 'codo']) if (q[d]) m[d] = girarY(q[d], -r.giro); m.loc = true; } r[k] = m;
   }
   if (r.pies) r.pies = r.pies.map((f, i) => [f[0], f[1], f[2], f[3] ?? r.giro + (i ? 0.08 : -0.08), f[4] || 0]); return r;
@@ -50,13 +51,15 @@ function completar(p, previa, F, escala = 1) {
 /**
  * claves: [{ …pose }, { t, d, …cambios }, …]. Cada clave hereda la anterior: solo se escribe lo que cambia.
  * parpadea: segundos en que cierra los ojos un instante.
+ * natural: true mueve el cuerpo por partes (ojos, cabeza, tronco, manos en arco) y le da vida al estar quieto; sin él, todo va a la vez, como en los videos anteriores.
  */
-export function actuar(persona, t, claves, { parpadea = [], fase = 0, respira = 1, luego = null } = {}) {
+export function actuar(persona, t, claves, { parpadea = [], fase = 0, respira = 1, luego = null, natural = false } = {}) {
   const F = persona.ficha; const esc = persona.grupo.scale.y; let ult = completar(claves[0], null, F, esc);
   let r = ult;
-  for (const c of claves.slice(1)) { const { t: t0, d = 0.45, seco = false, ...p } = c; ult = completar(p, ult, F, esc); r = mezclar(r, ult, seco ? sube(t, t0, d) : gesto(t, t0, d, 0.5)); }
-  const s = onda(t, 3.3, fase); r = { ...r, inclina: r.inclina + 0.010 * s * respira, cabeza: [r.cabeza[0] - 0.012 * s * respira, r.cabeza[1] + 0.014 * onda(t, 4.7, fase + 0.3) * respira, r.cabeza[2] + 0.010 * onda(t, 5.3, fase) * respira] };
-  const p = parpadea.reduce((m, a) => Math.max(m, pulso(t, a, 0.2)), 0); if (p > 0) r.cara = { ...r.cara, abreI: r.cara.abreI * (1 - p), abreD: r.cara.abreD * (1 - p) };
+  for (const c of claves.slice(1)) { const { t: t0, d = 0.45, seco = false, ...p } = c; ult = completar(p, ult, F, esc); r = seco ? mezclar(r, ult, sube(t, t0, d)) : natural ? pasar(r, ult, lim((t - t0) / d), mezclar) : mezclar(r, ult, gesto(t, t0, d, 0.5)); }
+  if (natural) r = vida(r, t, { semilla: fase, fuerza: respira, escala: esc });
+  else { const s = onda(t, 3.3, fase); r = { ...r, inclina: r.inclina + 0.010 * s * respira, cabeza: [r.cabeza[0] - 0.012 * s * respira, r.cabeza[1] + 0.014 * onda(t, 4.7, fase + 0.3) * respira, r.cabeza[2] + 0.010 * onda(t, 5.3, fase) * respira] }; }
+  const p = parpadea.reduce((m, a) => Math.max(m, pulso(t, a, natural ? 0.17 : 0.2)), 0); if (p > 0) r.cara = { ...r.cara, abreI: r.cara.abreI * (1 - p), abreD: r.cara.abreD * (1 - p) };
   if (luego) r = luego(r) || r; persona.posar(r); return r;
 }
 

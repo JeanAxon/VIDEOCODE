@@ -13,8 +13,9 @@ import {
 import { arreglar, arreglarCamara, arreglarRitmo, arreglarTexto, enLetras, ordenarNumeros, palabraDicha, parecido } from './chat_arreglos.mjs';
 import { decidir, motivosEstilo, motivosReparto } from './guardian_reparto.mjs';
 import { auditarSfxGuion, cargarCatalogoSfx, cargarLimitesDuros } from './limites_duros.mjs';
-import { agotado, anotarAprobacion, comprobarEnlaces, idDeTema, motivosDelJuez, preparar, prepararAuto, recibir, recibirAuto } from './modo_chat.mjs';
+import { agotado, anotarAprobacion, idDeTema, motivosDelJuez, preparar, prepararAuto, recibir, recibirAuto } from './modo_chat.mjs';
 import { cupoLazo, predecir } from './lazo.mjs';
+import { comprobarEnlaces, planDePrueba } from './plan_flash.mjs';
 import { esAuto, esChat, esRapido, motivosModo } from './modo_rapido.mjs';
 import { faltaPreguntar } from './pasos.mjs';
 
@@ -367,7 +368,7 @@ test('automático: el agente escribe un archivo, corrige solo lo que falla y nad
   fs.writeFileSync(en('chat/respuesta.json'), '{"a": [1');
   await assert.rejects(recibirAuto('video', pruebas), /cortada|No encuentro/);
   assert.ok(fs.existsSync(en('chat/respuesta.json')), 'mal escrito, se queda para arreglarlo');
-  const mala = respuesta();
+  const mala = { ...respuesta(), plan: planDePrueba(respuesta().beats.map((b) => b.texto)) };
   mala.beats[1].acciones[3] = 'metal | resaltar | nave';
   fs.writeFileSync(en('chat/respuesta.json'), JSON.stringify(mala));
   const [ok, dicho] = await escuchar(() => recibirAuto('video', pruebas));
@@ -376,6 +377,7 @@ test('automático: el agente escribe un archivo, corrige solo lo que falla y nad
   await assert.rejects(recibirAuto('video', pruebas), /Falta la corrección/);
   fs.writeFileSync(en('chat/respuesta.json'), JSON.stringify({ beats: [respuesta().beats[1]] }));
   assert.equal(await recibirAuto('video', pruebas), true);
+  assert.match(fs.readFileSync(en('direccion_flash.md'), 'utf8'), /← elegido/, 'la planeación queda escrita');
   assert.equal(await recibirAuto('video', pruebas), true, 'si se interrumpe, se repite la orden y sigue');
   assert.deepEqual([motivosEstilo('video', raiz), motivosReparto('video', raiz), motivosModo('video', raiz)], [[], [], []]);
   anotarAprobacion('video', respuesta(), raiz, { delegado: true });

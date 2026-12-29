@@ -16,6 +16,7 @@ import { mezclarPro as mezclarAnterior } from './mezcla_pro_anterior.mjs';
 import {
   usaMezclaAnterior, creditosDe, compararConFondo, gananciaNivelado, huellaEfectos, medirBandas, nombreInforme, resolverEfecto, reunirEfectos, variantesDe,
 } from './efectos_sonido.mjs';
+import { revisarMusicaAjena } from './limites_duros.mjs';
 import { componerFirma, esFirma, musicaDelProyecto } from './firma_sonora.mjs';
 import { DUCKING_MISTERIO, PISTA_MISTERIO } from './musica_misterio.mjs';
 import { DUCKING_HISTORIA, PISTA_HISTORIA } from './musica_historia.mjs';
@@ -331,7 +332,11 @@ export async function mezclarPro({ proyecto, publicar = false, forzar = false, m
   // La firma sonora se compone a la medida del guion; las demás pistas se repiten desde su archivo.
   const firma = await musicaDelProyecto({ guion, tiempos, dirProyecto: rutas.carpetaProyecto, voz: busVozL, ...(musica ? { pista: musica } : {}) });
   const rutaMus = firma ? null : tiempos.musica?.archivo ? path.join(RAIZ_REPO, tiempos.musica.archivo) : null;
-  if (/stupy_doo/.test(rutaMus || '')) throw new Error('[mezcla_pro] Esa música es de otro canal y puede quitarte la monetización: pon "misterio" en musica.pista de guion.json.');
+  const musicaAjena = revisarMusicaAjena(guion.musica, rutaMus);
+  if (/stupy_doo/.test(rutaMus || '') && !musicaAjena.autorizada) throw new Error('[mezcla_pro] Esa música es de otro canal y puede quitarte la monetización: pon "misterio" en musica.pista de guion.json. Solo si el dueño la pide para este video: musica.autorizadaPorDueno = true, con esa pista y su archivo en guion.json.');
+  // Autorizada en el guion, pero la voz se generó con otra pista: sin esto sonaría la anterior sin decir nada.
+  if (!firma && musicaAjena.ajena && !/stupy_doo/.test(rutaMus || '')) throw new Error('[mezcla_pro] guion.json pide una pista que audio_tiempos.json no tiene. Ejecuta antes: npm run audio -- --proyecto=' + proyecto);
+  if (rutaMus && musicaAjena.aviso) console.warn(`[mezcla_pro] ⚠ ${musicaAjena.aviso}`);
   const tieneMusica = Boolean(firma || (rutaMus && fs.existsSync(rutaMus)));
   const rutasSfxUnicas = new Set();
   const contPrevio = new Map();

@@ -14,6 +14,7 @@ import {
   calcularHashBeatRender,
 } from './render_video.mjs';
 import {
+  archivosNecesarios,
   calcularHuellasLocales,
   diferencias,
   filtrarArchivosSincronizacion,
@@ -411,4 +412,15 @@ print("OK_PY")
   const res = spawnSync('python3', ['-c', scriptPruebaPy], { encoding: 'utf8' });
   assert.equal(res.status, 0, res.stderr || res.stdout);
   assert.match(res.stdout, /OK_PY/);
+});
+
+test('Colab recibe todo lo que importan los scripts: si falta, el pre-vuelo falla allí y no en la PC', () => {
+  const lista = new Set(archivosNecesarios([]));
+  const raiz = path.join(__dirname, '..');
+  for (const f of fs.readdirSync(__dirname).filter((n) => n.endsWith('.mjs'))) {
+    for (const [, ruta] of fs.readFileSync(path.join(__dirname, f), 'utf8').matchAll(/(?:from|import\()\s*'(\.\.\/proyectos\/[^'`$]+)'/g)) {
+      const rel = path.relative(raiz, path.join(__dirname, ruta)).split(path.sep).join('/');
+      assert.ok(lista.has(rel), `${f} importa ${rel}`);
+    }
+  }
 });

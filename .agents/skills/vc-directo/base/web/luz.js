@@ -6,17 +6,18 @@ import { LightProbeGenerator } from 'three/examples/jsm/lights/LightProbeGenerat
 
 const VERT = 'varying vec2 vU; void main() { vU = uv; gl_Position = vec4(position.xy, 0., 1.); }';
 const FONDO = `varying vec2 vU; uniform sampler2D uProf; uniform float uCerca, uLejos;
-float lejos(vec2 p) { float d = texture2D(uProf, p).r; return uCerca * uLejos / (uLejos - d * (uLejos - uCerca)); }`;
+float lejos(vec2 p) { float d = texture2D(uProf, p).r; return uCerca * uLejos / (uCerca + (1. - d) * (uLejos - uCerca)); }`; // restar primero 1 - d: al revés se pierden decimales y salen franjas en las paredes
 /** Sombra de contacto: solo cuenta lo que está cerca en metros, así no deja halo alrededor de las personas. */
 const CONTACTO = `${FONDO} uniform vec2 uPx, uTan; uniform float uRadio, uAlto;
-vec3 punto(vec2 p) { float z = lejos(p); return vec3((p * 2. - 1.) * uTan * z, -z); }
+vec2 centro(vec2 p) { return (floor(p / uPx) + .5) * uPx; } // justo en un píxel de la profundidad: entre dos, la pared sale con franjas
+vec3 punto(vec2 p) { p = centro(p); float z = lejos(p); return vec3((p * 2. - 1.) * uTan * z, -z); }
 void main() {
   if (texture2D(uProf, vU).r > .99999) { gl_FragColor = vec4(1., 1e3, 0., 1.); return; }
-  vec3 P = punto(vU), a = punto(vU + vec2(uPx.x, 0.)) - P, b = P - punto(vU - vec2(uPx.x, 0.)), c = punto(vU + vec2(0., uPx.y)) - P, d = P - punto(vU - vec2(0., uPx.y));
+  vec2 u = centro(vU + uPx * .25); vec3 P = punto(u), a = punto(u + vec2(uPx.x, 0.)) - P, b = P - punto(u - vec2(uPx.x, 0.)), c = punto(u + vec2(0., uPx.y)) - P, d = P - punto(u - vec2(0., uPx.y));
   vec3 N = normalize(cross(abs(a.z) < abs(b.z) ? a : b, abs(c.z) < abs(d.z) ? c : d));
   float z = -P.z, r = min(uRadio * uAlto / z, .16), giro = 6.2832 * fract(52.9829 * fract(dot(floor(gl_FragCoord.xy), vec2(.06711, .00584)))), suma = 0., r2 = uRadio * uRadio;
   for (int i = 0; i < 24; i++) {
-    float k = (float(i) + .5) / 24., g = giro + float(i) * 2.39996; vec2 q = vU + vec2(cos(g) * uTan.y / uTan.x, sin(g)) * k * r;
+    float k = (float(i) + .5) / 24., g = giro + float(i) * 2.39996; vec2 q = u + vec2(cos(g) * uTan.y / uTan.x, sin(g)) * k * r;
     if (q.x < 0. || q.x > 1. || q.y < 0. || q.y > 1.) continue;
     vec3 v = punto(q) - P; float vv = dot(v, v), f = max(r2 - vv, 0.) / r2; suma += f * f * max(dot(v, N) - .004 * z, 0.) / sqrt(vv + 1e-6);
   }
@@ -74,7 +75,7 @@ function ablandar(sol, separa) {
   const eje = new T.Vector3(), a = new T.Vector3(), b = new T.Vector3();
   return () => {
     const total = sol.intensity; eje.copy(sol.position).sub(sol.target.position).normalize(); a.set(0, 1, 0).cross(eje).normalize(); b.copy(eje).cross(a);
-    copias.forEach((c, i) => { c.visible = sol.visible; c.color.copy(sol.color); c.intensity = total * .25; c.target.position.copy(sol.target.position); c.position.copy(sol.position).addScaledVector(a, Math.cos(giros[i]) * separa).addScaledVector(b, Math.sin(giros[i]) * separa); });
+    copias.forEach((c, i) => { const p = c.shadow.camera, q = sol.shadow.camera; if (p.right !== q.right || p.top !== q.top || p.far !== q.far) { for (const n of ['left', 'right', 'top', 'bottom', 'near', 'far']) p[n] = q[n]; p.updateProjectionMatrix(); c.shadow.bias = sol.shadow.bias; c.shadow.normalBias = sol.shadow.normalBias; } c.visible = sol.visible; c.color.copy(sol.color); c.intensity = total * .25; c.target.position.copy(sol.target.position); c.position.copy(sol.position).addScaledVector(a, Math.cos(giros[i]) * separa).addScaledVector(b, Math.sin(giros[i]) * separa); });
     sol.intensity = total * .25; return () => { sol.intensity = total; for (const c of copias) c.visible = false; };
   };
 }

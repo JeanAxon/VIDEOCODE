@@ -1,6 +1,7 @@
 // Parte común de todos los videos directos: arranque, luces, reloj de la voz y ayudas de plano.
 // Se monta como base.js + comun.js + escenas.js. escenas.js define VIDEO, escenario(), ocultar() y planos().
 import { crearAcabado } from './luz.js';
+import { crearEstampador, sellosEn } from '@motor/marcaEnObjetos.js';
 const AL = {};
 const EXTRAS = [];
 /** Objeto propio del video: se oculta al empezar cada plano y el plano que lo usa lo enciende. */
@@ -73,6 +74,18 @@ async function pintar(c) {
   const actores = [w, m].filter((q) => q.g.visible), clave = `dos ${room.visible} ${S.background.isTexture ? S.background.uuid : S.background.getHex()} ${key.position.toArray()} ${key.intensity}`;
   await ACABADO.dibujar(S, c, { sol: key, hemi, separa: .3, radio: 1.1, rebote: .55, lugar: { clave, centro: [0, 0, 3], soloLugar: () => esconder(S.children.filter((o) => !o.isLight && o !== room)) }, desde: actores.length ? Math.max(...actores.map((q) => hondo(c, q.g))) + 2.5 : 1e3, tramo: 22 });
 }
+
+/** La marca del dueño en objetos del video: la elige una página y todas la ponen (dibujar.mjs). Planos 2D: no hay dónde. */
+const estampador = (opciones) => {
+  const gente = new Set([...GENTE.map((p) => p.marco), w.g, m.g]);
+  return crearEstampador({ escena: () => (MUNDO === 'm' ? S2 : S), camara: () => CA(), sellos: sellosEn(), excluir: (o) => gente.has(o), irA: (t) => conPasado(planoEn(t), shots[planoEn(t)], t), ...opciones });
+};
+window.elegirMarca = (opciones) => {
+  const momentos = shots.flatMap(([ini], i) => { const fin = Math.min(shots[i + 1]?.[0] ?? VO.dur, VO.dur); return fin - ini < .2 ? [] : [.12, .5, .9].map((k) => ini + (fin - ini) * k); })
+    .filter((t) => { conPasado(planoEn(t), shots[planoEn(t)], t); return !MUNDO?.svg; });
+  return estampador(opciones).elegir(momentos);
+};
+window.ponerMarca = (elegidos, opciones) => estampador(opciones).poner(elegidos);
 
 const planoEn = (t) => { let n = 0; shots.forEach((s, i) => { if (t >= s[0] - 1e-4) n = i; }); return n; };
 /** Para dibujar.mjs: fotogramas exactos y código de cada plano, y la voz que usan los subtítulos y las bocas. */

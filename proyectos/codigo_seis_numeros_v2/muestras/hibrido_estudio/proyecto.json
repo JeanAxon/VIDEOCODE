@@ -1,0 +1,13 @@
+{
+  "id": "codigo_seis_numeros_v2/muestras/hibrido_estudio",
+  "titulo": "Muestra: Estudio 3D + mecanismo",
+  "fps": 30,
+  "ancho": 720,
+  "alto": 1280,
+  "beats": [
+    {
+      "id": "beat_01",
+      "duracion": 8.05
+    }
+  ]
+}

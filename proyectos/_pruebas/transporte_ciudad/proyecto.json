@@ -1,0 +1,1 @@
+{ "id": "_pruebas/transporte_ciudad", "titulo": "Muestra: autobús y bicicletas en la ciudad 3D", "fps": 30, "resolucion": { "ancho": 1080, "alto": 1920 }, "beats": [{ "id": "beat_01", "titulo": "Ella arranca en bicicleta y él aborda el autobús", "duracion": 16.4, "archivo": "proyecto.js" }] }

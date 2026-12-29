@@ -11,8 +11,9 @@
 - Cadencia: hubo hasta 4 publicaciones el mismo día (11 día(s) con lote). Límite operativo: 1 Reel/día; espacia las publicaciones para medir retención y comentarios sin canibalizarse.
 - 3 proyecto(s) acumulan más de 2 rondas de corrección (el mayor: `trampa_cuenta_conjunta`, 9 rondas, 1,326,371 tokens). Define "hecho" y valida con QA antes de la primera ronda.
 - 100% del gasto registrado es estimado. Importa el uso real con `npm run tokens:runs` antes de optimizar.
-- QA: la regla `palabras_por_frase` (Palabras por frase) falla o alerta en 27 proyecto(s). Revisa `salida/<id>/qa_resultados.json` antes del render.
+- QA: la regla `palabras_por_frase` (Palabras por frase) falla o alerta en 29 proyecto(s). Revisa `salida/<id>/qa_resultados.json` antes del render.
 - 9 proyecto(s) se rehicieron sin rondas de corrección (el mayor: `pollo_naranja`, 599,517 tokens). Usa `npm run contexto` + `npm run render:rapido` en lugar de reescribir.
+- Dirección: `ritmo_sin_novedad` (más de lo permitido sin nada nuevo en pantalla) falló en 3 proyectos. Resolverlo en validador: la partitura debe rechazar el hueco antes del render. Luego `npm run aprender:direccion -- --promover=ritmo_sin_novedad`.
 
 ## Datos reales acumulados
 
@@ -22,17 +23,17 @@
 | Tokens de agente | 0 |
 | Tokens perdidos en fallos/timeouts | 0 (0%) |
 | Tokens leídos de caché (no sumados) | 0 |
-| Gasto por proyecto (26 con registro) | 12,609,147 |
-| Medición exacta vs estimada | 0 exactos · 12,609,147 estimados |
-| Proyectos con informe QA | 27 |
+| Gasto por proyecto (27 con registro) | 13,422,177 |
+| Medición exacta vs estimada | 0 exactos · 13,422,177 estimados |
+| Proyectos con informe QA | 29 |
 
 **Reglas QA que más fallan:**
 
-- `palabras_por_frase` — Palabras por frase · calificada en 27 proyecto(s)
-- `conectores_giro` — Conectores de giro (%) · calificada en 27 proyecto(s)
-- `formula_modo_visual` — Fórmula: Modo visual (pastel/verde vs oscuro) · calificada en 27 proyecto(s)
-- `formula_curva_sfx_crescendo` — Fórmula: Curva de SFX decreciente · calificada en 27 proyecto(s)
-- `formula_cantidad_frases` — Fórmula: Cantidad de frases · calificada en 27 proyecto(s)
+- `palabras_por_frase` — Palabras por frase · calificada en 29 proyecto(s)
+- `conectores_giro` — Conectores de giro (%) · calificada en 29 proyecto(s)
+- `formula_modo_visual` — Fórmula: Modo visual (pastel/verde vs oscuro) · calificada en 29 proyecto(s)
+- `formula_curva_sfx_crescendo` — Fórmula: Curva de SFX decreciente · calificada en 29 proyecto(s)
+- `formula_cantidad_frases` — Fórmula: Cantidad de frases · calificada en 29 proyecto(s)
 
 **Rendimiento real (Facebook):** 44 video(s), retención media 19.6 % · 44 mapeado(s) a proyecto (0 sin mapa).
 
@@ -49,6 +50,9 @@
 ## Bitácora automática (últimas sesiones)
 
 <!-- bitacora:inicio -->
+- 2026-12-28 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (29)<!-- firma:cadb1d0f2610 -->
+- 2026-12-28 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (28)<!-- firma:48f653d3bdf0 -->
+- 2026-12-28 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (28)<!-- firma:f76df96e4a1b -->
 - 2026-12-27 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (27)<!-- firma:8cfaa69df98f -->
 - 2026-12-27 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (27)<!-- firma:02c4c47564d4 -->
 - 2026-12-27 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (27)<!-- firma:29445e9cfcab -->
@@ -66,9 +70,6 @@
 - 2026-12-26 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (24)<!-- firma:48ec5e1b5f77 -->
 - 2026-12-25 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (24)<!-- firma:9f686475f3ed -->
 - 2026-12-25 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (24)<!-- firma:83fdab206fec -->
-- 2026-12-25 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (25)<!-- firma:3dca39e94505 -->
-- 2026-12-25 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (24)<!-- firma:500ce43e76e3 -->
-- 2026-12-24 · ⚠ FORZADO `mezcla:pro --publicar` en `cajero_billete_falso` saltó 1 compuerta(s): Estética 24.6/100 por debajo del umbral 43.1 (calibrado con referencias buenas vs videos propios). Peores beats: beat_11
 <!-- bitacora:fin -->
 
 <!-- manual:inicio -->

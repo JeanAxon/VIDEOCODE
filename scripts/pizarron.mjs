@@ -11,8 +11,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { RAIZ_REPO as RAIZ, leerJsonOpcional, resolverRutasProyecto } from './nucleo_proyectos.mjs';
-import { motivoPrediccion } from './lazo.mjs';
-import { esPrueba } from './pruebas.mjs';
+import { diaTexto, fechaMs, leerConfig, leerJson, motivoPrediccion, publicacionPrincipal } from './lazo.mjs';
+import { esPrueba, estadoPrueba } from './pruebas.mjs';
+import { huellaVideo, motivoFreno } from './directo_graves.mjs';
+import { SIN_DIA, apartado, leerRegistro as leerRegistroCanal } from './registro_canal.mjs';
 import { aplicaReparto, leerRegistro, motivosEstilo, motivosReparto } from './guardian_reparto.mjs';
 import { esAuto, esChat, esRapido } from './modo_rapido.mjs';
 import { PASOS, REVISIONES, esManual, esperaRevision, faltaPreguntar, faltaPreguntarRevision, huellaTexto, ordenRevisar, pasoDe, revisaDueno, textoPregunta, textoRevision } from './pasos.mjs';
@@ -134,6 +136,23 @@ function beatsCitadosEnTexto(texto) {
   return [...encontrados].sort();
 }
 
+/** Flash 3D (vc-directo): tiene sus propios pasos y no pasa por `cerrar`. */
+const esDirecto3d = (pDir) => existe(path.join(pDir, 'directo.json')) || existe(path.join(pDir, 'motor', 'escenas.js'));
+
+/** Lo que ya no hay que producir: { clave, texto }, o null si el video sigue vivo. */
+function situacionDe(id, raiz, directo) {
+  const registro = leerRegistroCanal(raiz);
+  const anotado = registro.publicados[id];
+  const ms = fechaMs(anotado) ?? fechaMs(publicacionPrincipal(id, raiz)?.fecha) ?? fechaMs(leerJson(path.join(raiz, 'proyectos', id, 'rendimiento', 'datos.json'))?.publicado);
+  if (anotado || ms !== null) return { clave: 'publicado', texto: `PUBLICADO${anotado !== SIN_DIA && ms !== null ? ` el ${diaTexto(ms)}` : ''}` };
+  if (apartado(registro, id)) return { clave: 'archivado', texto: 'ARCHIVADO por el dueño' };
+  if (registro.empezados[id]) return null; // el dueño lo puso en producción
+  if (/^(directo_|piezas_directo)/.test(id) && estadoPrueba(id, raiz) !== 'oficial') return { clave: 'ensayo', texto: 'ENSAYO · no se publica' };
+  // Flash 3D nació con el plan: un nombre antiguo rehecho así es un video nuevo.
+  if (!directo && !registro.orden.includes(id) && leerConfig(raiz)?.exentos?.includes(id)) return { clave: 'antiguo', texto: 'ANTIGUO · fuera del plan' };
+  return null;
+}
+
 /** Construye los datos estructurados y el Markdown compacto del pizarrón de un proyecto. */
 export function construirPizarron(id, { raiz = RAIZ } = {}) {
   const r = resolverRutasProyecto(id, raiz);
@@ -182,12 +201,18 @@ export function construirPizarron(id, { raiz = RAIZ } = {}) {
   const tieneExportes = existe(path.join(sDir, 'exportes')) && fs.readdirSync(path.join(sDir, 'exportes')).some((f) => f.endsWith('.mp4'));
 
   // 1. Estados por estación
+  const directo = esDirecto3d(pDir);
+  const prueba = esPrueba(r.id, raiz);
+  const situacionBase = situacionDe(r.id, raiz, directo);
+  // Publicado o antiguo, pero con un texto o una voz nuevos esperando al dueño: se está rehaciendo y sigue vivo.
+  const rehaciendo = ['publicado', 'antiguo'].includes(situacionBase?.clave) && ['guion', 'voz'].some((p) => esperaRevision(r.id, p, raiz));
+  const situacion = rehaciendo ? null : situacionBase;
   const okGuion = Boolean(guion && idsGuion.length > 0);
   // Con el estilo elegido y sin escenas todavía, no hay motor que comparar. Al cerrar, el guardián lo comprueba igual.
-  const faltasEstilo = reparto?.estilo && !infoEscenas.hechos.length ? [] : conReparto ? motivosEstilo(r.id, raiz) : [];
+  const faltasEstilo = directo || reparto?.estilo && !infoEscenas.hechos.length ? [] : conReparto ? motivosEstilo(r.id, raiz) : [];
   const manual = (p) => esManual(r.id, p, raiz);
   const revisa = (p) => revisaDueno(r.id, p, raiz);
-  const okEstilo = manual('imagenes') || (conReparto ? Boolean(reparto?.estilo) && faltasEstilo.length === 0 : Boolean(reparto?.estilo || estiloJson || infoEscenas.hechos.length));
+  const okEstilo = directo || manual('imagenes') || (conReparto ? Boolean(reparto?.estilo) && faltasEstilo.length === 0 : Boolean(reparto?.estilo || estiloJson || infoEscenas.hechos.length));
   const rapido = esRapido(r.id, raiz);
   const deChat = esChat(r.id, raiz);
   const okDireccionPrevia = rapido || revisa('imagenes') ? tieneStoryboard : tieneStoryboard && dirInfo.existe && dirInfo.enfoque && dirInfo.alternativas >= 3;
@@ -197,8 +222,20 @@ export function construirPizarron(id, { raiz = RAIZ } = {}) {
   const okAudio = Boolean(tiempos?.beats?.length) && (manual('voz') ? huellaTexto(tiempos) === huellaTexto(guion) : !qaAudio || estadoQaAudio === 'aprobado' || !qaAudio?.resumen?.reglas_fallo);
   const escenasCompletas = manual('imagenes') ? cierre?.fase === 'terminado' : totalBeats > 0 && infoEscenas.hechos.length >= totalBeats && infoEscenas.faltan.length === 0;
   const okEscenas = escenasCompletas && ( !conReparto || !dirInfo.existe || okCriticaVisual );
-  const okCierre = cierre?.fase === 'terminado' && cierre?.ok === true && tieneMp4;
+  const planListo = !existe(path.join(pDir, 'plan.json')) || prueba || existe(path.join(pDir, 'direccion_flash.md'));
+  const bocetosListos = !existe(path.join(pDir, 'plan.json')) || prueba || existe(path.join(sDir, 'fotos', 'bocetos'));
+  const tieneHistoria = existe(path.join(pDir, 'historia.json'));
+  const graves = directo ? leerJsonOpcional(path.join(sDir, 'revision_graves.json')) : null;
+  // Los videos hechos antes de existir ese registro no dicen de qué versión son: se dan por buenos.
+  const mp4AlDia = directo && tieneMp4 && (!graves?.video || graves.video === huellaVideo(r.id, raiz));
+  const okCierre = directo ? mp4AlDia : cierre?.fase === 'terminado' && cierre?.ok === true && tieneMp4;
   const okPublicacion = tienePublicacion;
+  // Lo que falta para poder publicar, con el video ya hecho. Una prueba no se publica: con el video está completa.
+  const faltaPublicar = prueba ? [] : [
+    ...(okPublicacion ? [] : ['textos']),
+    ...(okPublicacion && esperaRevision(r.id, 'publicacion', raiz) ? ['revisión de los textos'] : []),
+    ...(tieneExportes ? [] : ['copias para cada red']),
+  ];
 
   // 2. Fallos y bloqueos activos
   const bloqueos = [];
@@ -219,17 +256,43 @@ export function construirPizarron(id, { raiz = RAIZ } = {}) {
       bloqueos.push(`[qa] \`${reg.id_regla}\`: ${reg.mensaje || 'fallo de QA'}`);
     }
   }
-  if (!okCriticaVisual && dirInfo.existe && escenasCompletas && !okCierre) {
+  if (directo && !okCierre && graves?.graves?.length) {
+    for (const g of graves.graves.slice(0, MAX_FALLOS)) bloqueos.push(`[grave] ${g}`);
+  }
+  if (!directo && !okCriticaVisual && dirInfo.existe && escenasCompletas && !okCierre) {
     bloqueos.push(`[direccion] Falta completar "## Crítica visual" en \`direccion.md\` (${dirInfo.criticas}/3 observaciones mirando fotogramas).`);
   }
-  const faltasRep = conReparto && escenasCompletas && !okCierre ? motivosReparto(r.id, raiz).filter((x) => !x.startsWith('Rehazlo')) : [];
+  const faltasRep = !directo && conReparto && escenasCompletas && !okCierre ? motivosReparto(r.id, raiz).filter((x) => !x.startsWith('Rehazlo')) : [];
   for (const m of faltasRep.slice(0, 3)) bloqueos.push(`[reparto] ${m}`);
 
   // 3. Receta determinista de siguiente paso (contexto mínimo estricto)
   let paso = null;
   const pizarronRel = `proyectos/${r.id}/PIZARRON.md`;
 
-  if (!okGuion) {
+  if (directo && !okCierre) {
+    const orden = (p) => `\`npm run directo -- --proyecto=${r.id} --paso=${p}\``;
+    const archivo = (f) => (existe(path.join(pDir, f)) ? [`proyectos/${r.id}/${f}`] : []);
+    const escribir = [...archivo('directo.json'), ...archivo('plan.json')];
+    const dibujar = [...archivo('historia.json'), ...archivo('motor/escenas.js')];
+    const freno = motivoFreno(r.id, { raiz });
+    const [estacion, accion, leer] = !existe(path.join(pDir, 'directo.json')) && !okGuion ? ['guion', 'Escribir `directo.json` (guion por partes)', escribir]
+      : !planListo ? ['guion', `Corregir \`directo.json\` y \`plan.json\` con ${orden('plan')} hasta que no pida nada`, escribir]
+        : !tiempos?.beats?.length ? ['audio', `Grabar la voz: ${orden('voz')}`, escribir]
+          : !tieneHistoria ? ['direccion', `Escribir \`historia.json\` y comprobarlo con ${orden('historia')}`, [...escribir, ...dibujar]]
+            : !bocetosListos ? ['escenas', `Colocar la escena sin animar y sacar los bocetos: ${orden('bocetos')}`, dibujar]
+              : !freno || (prueba && graves?.huella === huellaVideo(r.id, raiz)) ? ['cierre', `Hacer el video: ${orden('video')}`, dibujar]
+                : graves?.graves?.length ? ['escenas', `Corregir los avisos graves y repetir ${orden('revisar')}`, dibujar]
+                  : ['escenas', `Terminar las escenas y revisarlas: ${orden('revisar')}; después, ${orden('video')}`, dibujar];
+    paso = { estacion, modelo: 'Opus / Pro (un solo agente)', skill: 'vc-directo', accion, leer: [pizarronRel, ...leer] };
+  } else if (prueba && okCierre) {
+    paso = {
+      estacion: 'terminado (prueba)',
+      modelo: 'ninguno: decide el dueño',
+      skill: 'ninguna',
+      accion: 'Video de prueba hecho: no hay nada pendiente. Solo si el dueño dice que le gusta se pasa a oficial',
+      leer: [pizarronRel],
+    };
+  } else if (!directo && !okGuion) {
     paso = {
       estacion: 'guion',
       modelo: 'Opus / Pro (creativo)',
@@ -245,7 +308,7 @@ export function construirPizarron(id, { raiz = RAIZ } = {}) {
       accion: faltasEstilo.length ? faltasEstilo[0] : 'Generar muestras del gancho (`comparacion.png`) y preguntar estilo al dueño',
       leer: [pizarronRel, `proyectos/${r.id}/guion.json`, 'reglas/CATALOGO_ESTILOS.md'],
     };
-  } else if (!okAudio) {
+  } else if (!directo && !okAudio) {
     paso = {
       estacion: 'audio',
       modelo: 'Sonnet / Flash (mecánico)',
@@ -253,7 +316,7 @@ export function construirPizarron(id, { raiz = RAIZ } = {}) {
       accion: tiempos?.beats?.length ? 'Corregir fallos de `qa_guion_audio.json` y regenerar tramos afectados' : 'Sintetizar voz en Colab, generar anclas y aprobar `qa_guion_audio.json`',
       leer: [pizarronRel, `proyectos/${r.id}/guion.json`],
     };
-  } else if (!okDireccionPrevia && !escenasCompletas) {
+  } else if (!directo && !okDireccionPrevia && !escenasCompletas) {
     paso = {
       estacion: 'direccion',
       modelo: 'Opus / Pro (creativo)',
@@ -261,7 +324,7 @@ export function construirPizarron(id, { raiz = RAIZ } = {}) {
       accion: 'Completar `storyboard.md` y `direccion.md` (Enfoque propio + ≥3 Alternativas) antes de animar',
       leer: [pizarronRel, `proyectos/${r.id}/guion.json`, ...(tieneInv ? [`proyectos/${r.id}/investigacion.md`] : []), ...(tieneStoryboard ? [`proyectos/${r.id}/storyboard.md`] : []), ...(dirInfo.existe ? [`proyectos/${r.id}/direccion.md`] : [])],
     };
-  } else if (!escenasCompletas) {
+  } else if (!directo && !escenasCompletas) {
     const tanda = infoEscenas.faltan.slice(0, TANDA_BEATS);
     const rango = tanda.length ? `${tanda[0]}..${tanda.at(-1)}` : 'siguiente tanda';
     const ultimoHecho = infoEscenas.beatsJs.at(-1);
@@ -281,7 +344,7 @@ export function construirPizarron(id, { raiz = RAIZ } = {}) {
         ...(existe(path.join(sDir, 'ver_beats.png')) ? [`salida/${r.id}/ver_beats.png`] : []),
       ],
     };
-  } else if (totalSfxGuion === 0 && sonidos) {
+  } else if (!directo && totalSfxGuion === 0 && sonidos) {
     paso = {
       estacion: 'escenas',
       modelo: 'Sonnet / Flash (mecánico)',
@@ -377,7 +440,7 @@ export function construirPizarron(id, { raiz = RAIZ } = {}) {
     };
   }
 
-  if (esAuto(r.id, raiz) && !(okCierre && okPublicacion)) {
+  if (!directo && esAuto(r.id, raiz) && !(okCierre && (okPublicacion || prueba))) {
     const chat = (f) => existe(path.join(pDir, 'chat', f));
     const porCorregir = chat('2_corregir.txt');
     const escrito = chat('respuesta.json') || (chat('3_leer_antes_de_aprobar.txt') && !porCorregir);
@@ -390,7 +453,7 @@ export function construirPizarron(id, { raiz = RAIZ } = {}) {
       accion: escrito ? `Correr ${orden}: sigue donde iba, hasta el video terminado` : `Escribir en \`proyectos/${r.id}/chat/respuesta.json\` lo que pide \`${instrucciones}\` y correr ${orden}`,
       leer: escrito ? [pizarronRel] : [pizarronRel, instrucciones],
     };
-  } else if (deChat && !(okCierre && okPublicacion)) {
+  } else if (deChat && !(okCierre && (okPublicacion || prueba))) {
     const pendiente = existe(path.join(pDir, 'chat', '2_corregir.txt')) ? `pegar \`proyectos/${r.id}/chat/2_corregir.txt\` en la misma conversación y usar \`npm run chat:recibir -- --proyecto=${r.id}\`` : existe(path.join(pDir, 'chat', '3_leer_antes_de_aprobar.txt')) ? `leer \`proyectos/${r.id}/chat/3_leer_antes_de_aprobar.txt\` y usar \`npm run chat:producir -- --proyecto=${r.id}\`` : `pegar \`proyectos/${r.id}/chat/1_pegar.txt\` en un chat y usar \`npm run chat:recibir -- --proyecto=${r.id}\``;
     paso = { estacion: 'dueño (pocos mensajes)', modelo: 'ninguno: no se lanzan agentes', skill: 'vc-chat', accion: `El dueño debe ${pendiente}`, leer: [pizarronRel] };
   } else if (rapido && !okCierre) {
@@ -404,7 +467,7 @@ export function construirPizarron(id, { raiz = RAIZ } = {}) {
   // Quién hace el paso que toca: si falta preguntarlo, eso es lo primero; si es del dueño, no se lanza ningún agente.
   const pasoActual = pasoDe(paso.estacion) || (/^coordinador \(cierre\)/.test(paso.estacion) ? 'imagenes' : null);
   const porRevisar = ['guion', 'voz', 'publicacion'].find((p) => esperaRevision(r.id, p, raiz));
-  if (pasoActual && !deChat) {
+  if (pasoActual && !deChat && !directo) {
     if (porRevisar && !(porRevisar === 'publicacion' && !okCierre)) {
       paso = { estacion: 'dueño (revisión)', modelo: 'ninguno: no se lanzan agentes', skill: 'ninguna', accion: `El dueño revisa «${porRevisar}» (${REVISIONES[porRevisar].manual}): \`${ordenRevisar(r.id, porRevisar)}\``, leer: [pizarronRel] };
     } else if (faltaPreguntar(r.id, pasoActual, raiz) || faltaPreguntarRevision(r.id, pasoActual, raiz)) {
@@ -416,11 +479,25 @@ export function construirPizarron(id, { raiz = RAIZ } = {}) {
 
   if (/^coordinador \(cierre\)/.test(paso.estacion) && revisa('imagenes')) paso.accion = `Lanzar \`npm run cerrar -- --proyecto=${r.id}\` en segundo plano: sin controles de calidad, el dueño aprueba los fotogramas y el video en el chat`;
 
-  const estadoGlobal = okCierre && okPublicacion
-    ? 'TERMINADO'
-    : okCierre
-      ? 'MP4 LISTO · Falta publicación'
-      : `EN CURSO · ${paso.estacion}`;
+  const terminado = okCierre && !faltaPublicar.length;
+  const estadoGlobal = situacion?.texto
+    ?? (terminado ? (prueba ? 'PRUEBA CON VIDEO · no se publica' : 'TERMINADO')
+      : okCierre ? `VIDEO LISTO · falta: ${faltaPublicar.join(' y ')}`
+        : `${rehaciendo ? `NUEVA VERSIÓN EN CURSO (${situacionBase.texto.toLowerCase()})` : 'EN CURSO'} · ${paso.estacion}`);
+  // `estacionActiva` conserva la estación real: un publicado puede estar rehaciéndose y Telegram lo cuenta.
+  const estacionActiva = paso.estacion;
+  if (situacion) {
+    const guionRel = okGuion ? [`proyectos/${r.id}/guion.json`] : [];
+    paso = {
+      estacion: situacion.clave,
+      modelo: 'ninguno: no se lanzan agentes',
+      skill: situacion.clave === 'publicado' ? 'vc-aprender (solo si hay capturas sin leer)' : 'ninguna',
+      accion: situacion.clave === 'publicado'
+        ? 'No hay nada que producir. Cuando el video deje de crecer, el dueño deja sus capturas en `rendimiento/` y se corre `npm run rendimiento`'
+        : `No hay nada pendiente: solo se retoma si el dueño lo pide${directo || situacion.clave === 'ensayo' ? '' : '. Entonces, la tabla de estaciones dice por dónde iba'}`,
+      leer: [pizarronRel, ...guionRel],
+    };
+  }
 
   const marca = (ok, enCurso = false) => (ok ? '✅' : enCurso ? '⏳' : '⬜');
   const aprobadosCierre = Object.keys(cierre?.aprobados || {}).filter((k) => cierre.aprobados[k]);
@@ -436,6 +513,18 @@ export function construirPizarron(id, { raiz = RAIZ } = {}) {
     ['6. Publicación', marca(okPublicacion, paso.estacion === 'publicacion'), okPublicacion ? `\`publicacion.md\` ✓${tieneExportes ? ' · `exportes/` ✓' : ' · faltan exportes MP4'}` : 'Pendiente (`publicacion.md`)'],
   ];
 
+  if (directo) {
+    const fila = (n, ok, detalle) => { filasEstaciones[n] = [filasEstaciones[n][0], ok, detalle]; };
+    const si = (x) => (x ? '✓' : '✗');
+    fila(0, marca(okGuion && planListo, estacionActiva === 'guion'), `${okGuion ? `\`guion.json\` (${totalBeats} partes, ${totalSfxGuion} SFX)` : 'Falta el guion'}${planListo ? '' : ' · falta aprobar `plan.json`'}`);
+    fila(1, '✅', 'Flash 3D: no se pregunta');
+    fila(2, marca(tieneHistoria || okCierre, estacionActiva === 'direccion'), `\`historia.json\` ${si(tieneHistoria)}`);
+    fila(3, marca(Boolean(tiempos?.beats?.length), estacionActiva === 'audio'), tiempos?.beats?.length ? `${duracionSeg.toFixed(1)} s` : 'Falta grabar la voz');
+    fila(4, marca(okCierre || (Boolean(graves?.huella) && !motivoFreno(r.id, { raiz })), estacionActiva === 'escenas'), `\`motor/escenas.js\`${graves?.graves ? ` · última revisión: ${graves.graves.length} graves, ${graves.leves?.length || 0} leves` : ' · sin revisión anotada'}`);
+    fila(5, marca(okCierre, estacionActiva === 'cierre'), okCierre ? `MP4 hecho (\`salida/${r.id}/${path.basename(r.id)}.mp4\`)` : tieneMp4 ? 'El MP4 es de una versión anterior' : 'Falta hacer el video');
+  }
+  if (prueba) filasEstaciones[6] = ['6. Publicación', '⬜', 'De prueba: no se publica'];
+
   const decisiones = extraerDecisionesRecientes(leerTexto(path.join(pDir, 'AVANCE.md')));
   const titulo = guion?.titulo || proyectoJson?.titulo || r.id;
   const lineaGasto = gasto?.tokens
@@ -449,9 +538,9 @@ export function construirPizarron(id, { raiz = RAIZ } = {}) {
     '',
     `- **Título:** ${titulo}`,
     ...(esPrueba(r.id, raiz) ? ['- **De prueba:** fuera del plan del canal y no se publica. Si al dueño le gusta: `npm run prueba -- --proyecto=' + r.id + ' --oficial --confirmado-en-chat`'] : []),
-    ...(reparto?.modo ? [`- **Modo:** ${esAuto(r.id, raiz) ? 'Flash 2D (el dueño solo ve el video terminado)' : deChat ? 'pocos mensajes (sin agentes)' : rapido ? 'rápido (solo piezas que ya existen)' : 'pesado'}`] : []),
-    ...(reparto?.pasos ? [`- **Quién hace y quién revisa:** ${Object.keys(PASOS).filter((p) => reparto.pasos[p]).map((p) => `${p}: lo hace ${manual(p) ? 'el dueño' : 'un agente'}, lo revisa ${revisa(p) ? 'el dueño' : 'un control automático'}`).join(' · ')}`] : []),
-    `- **Estado:** **${estadoGlobal}** · ${totalBeats} beats${duracionSeg ? ` (${duracionSeg.toFixed(1)} s)` : ''} · **Estilo:** ${visual.nombre} · **Skill visual:** \`${visual.skill}\`${lineaGasto}`,
+    ...(directo ? ['- **Modo:** Flash 3D (un solo agente, sin preguntas; no pasa por `npm run cerrar`)'] : reparto?.modo ? [`- **Modo:** ${esAuto(r.id, raiz) ? 'Flash 2D (el dueño solo ve el video terminado)' : deChat ? 'pocos mensajes (sin agentes)' : rapido ? 'rápido (solo piezas que ya existen)' : 'pesado'}`] : []),
+    ...(reparto?.pasos && !directo ? [`- **Quién hace y quién revisa:** ${Object.keys(PASOS).filter((p) => reparto.pasos[p]).map((p) => `${p}: lo hace ${manual(p) ? 'el dueño' : 'un agente'}, lo revisa ${revisa(p) ? 'el dueño' : 'un control automático'}`).join(' · ')}`] : []),
+    `- **Estado:** **${estadoGlobal}** · ${totalBeats} beats${duracionSeg ? ` (${duracionSeg.toFixed(1)} s)` : ''} · **Estilo:** ${directo ? 'Flash 3D' : visual.nombre} · **Skill visual:** \`${directo ? 'vc-directo' : visual.skill}\`${lineaGasto}`,
     '',
     '## Estaciones',
     '| Estación | Estado | Detalle |',
@@ -475,9 +564,12 @@ export function construirPizarron(id, { raiz = RAIZ } = {}) {
     id: r.id,
     titulo,
     estadoGlobal,
-    terminado: okCierre && okPublicacion,
+    situacion: situacion?.clave || null,
+    directo,
+    terminado,
+    conTextos: okPublicacion,
     mp4Listo: okCierre,
-    estacionActiva: paso.estacion,
+    estacionActiva,
     modeloRecomendado: paso.modelo,
     skillActiva: paso.skill,
     accion: paso.accion,
@@ -519,7 +611,7 @@ export function listarInconclusos({ raiz = RAIZ } = {}) {
       || existe(path.join(sDir, 'cierre.json'));
     if (!esFlujoVivo) continue;
     const datos = actualizarPizarron(id, { raiz, silencioso: true });
-    if (datos && !datos.terminado) salida.push(datos);
+    if (datos && !datos.terminado && !datos.situacion) salida.push(datos);
   }
   return salida;
 }

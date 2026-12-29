@@ -18,10 +18,21 @@ Contesta por dentro, en este orden:
 1. **¿Qué historia es, en una frase?** Quién quiere qué, y cómo termina.
 2. **¿Qué sabe el público que el personaje no sabe?** Ahí está el humor o la angustia. La música se pone del lado del público o del lado del personaje, y eso lo cambia todo: un tonto que se cree genial es más gracioso con música de héroe que con música de payaso.
 3. **¿Qué debe sentir el público en cada parte?** Escríbelo como sensación («le da pena reírse»), no como tema («habla de dinero»).
-4. **¿Dónde cambia lo que siente?** Solo ahí cambia la música. Suelen ser de 5 a 9 cambios por minuto; si nada cambia, déjala quieta.
+4. **¿Dónde cambia lo que siente?** Solo ahí cambia la música. Lo ideal son **3 a 5 cambios por minuto** (arcos claros: gancho → desarrollo → giro → cierre). Si nada cambia de verdad, déjala quieta: cambiar de emoción cada 5 segundos hace que suene a collage nervioso.
 5. **¿Cuál es EL momento?** Uno por video. Lo demás se guarda para que ese pese.
 
-## 2. Tradúcelo con asociaciones que la gente ya tiene
+## 2. Elige una paleta que suene real
+
+En `libreria/audio/instrumentos/` hay **instrumentos grabados de estudio** (suenan mucho mejor que los sintetizados): `piano`, `cuerdas`, `cello`, `contrabajo`, `pizzicato`, `arpa`, `marimba`, `xilofono`, `caja_musica`, `flauta`, `clarinete`, `oboe`, `fagot`, `trompa`, `trompeta`, `trombon`, `tuba`, `violin`, `organo`, y la percusión `orquesta`, `medieval`, `casera`, `tambores`, `timbales`, `marcha`, `tropical`, `oriental`, `navidad`, `metal`, `bateria`. Además, `nube`, `colchon_sint`, `bajo_sint`, `pulso`, `punteo_sint`, `vibrafono` y la percusión `moderna`/`electronica` usan el sintetizador cálido del canal.
+
+**Regla de oro:** usa **al menos 4 papeles con instrumentos grabados o el sintetizador cálido**. Evita llenar la paleta con instrumentos sin grabación (`laud`, `guitarra`, `ukelele`, `banjo`, `acordeon`, `coro`, `theremin`) salvo que el tema lo exija.
+
+### Paletas probadas (punto de partida rápido)
+
+- **Fraudes, dinero, tecnología, alerta:** `bajo: bajo_sint`, `arpegio: pulso`, `acordes: piano`, `manto: nube`, `comentario: vibrafono`, `percusion: moderna` (pulso 96–112).
+- **Casa, comedia, anécdota, oficios:** `bajo: contrabajo` o `pizzicato`, `arpegio: marimba`, `acordes: piano`, `manto: cuerdas`, `comentario: clarinete`, `percusion: casera` (pulso 104–116).
+- **Salud, ciencia, explicación clara:** `bajo: cello`, `arpegio: pizzicato` o `marimba`, `acordes: piano`, `manto: nube`, `comentario: flauta`, `percusion: moderna` (pulso 96–108).
+- **Drama, historia, épica, familia:** `bajo: contrabajo`, `arpegio: arpa`, `acordes: piano`, `manto: cuerdas`, `comentario: cello` o `trompa`, `percusion: orquesta` o `timbales` (pulso 74–96).
 
 Usa lo que el público reconoce sin pensarlo. **Una sola asociación clara por video** da el lugar o la época; las emociones se mueven dentro de ella.
 
@@ -85,7 +96,7 @@ Un remate cae cuando `palabra` termina de sonar; la música calla desde esa pala
 
 - **Si el golpe se ve, manda la imagen.** `"imagen"` pone el remate en el instante de un efecto de ese beat (`"imagen": "explosion_lejana_01"`) o en los segundos desde que empieza (`"imagen": 1.6`). Úsalo cuando algo cae, choca, se rompe o se abre; `palabra`, cuando el golpe está en lo que se dice.
 - Con `palabra`, el remate va en la **última palabra** de la frase que remata, nunca en medio.
-- **Pocos cambios:** 9 por minuto y 5 remates por minuto como mucho; `mezcla:pro` rechaza más. Una música que comenta cada frase distrae de la voz. Marca solo donde de verdad cambia lo que se siente.
+- **Pocos cambios:** apunta a **3–5 cambios por minuto** y **1–3 remates por minuto** (el tope duro de `mezcla:pro` es 9 y 5, pero acercarse al tope vuelve la pista nerviosa). Una música que comenta cada frase distrae de la voz. Marca solo donde de verdad cambia lo que se siente.
 - Cuando alguien se golpea o grita, usa `"remate": "nada"` con `"imagen"`: la música se corta y se oyen el golpe y el quejido.
 - Remates separados 4 s o más; los `boom`, 8 s o más.
 - En un hecho triste y real no va remate gracioso ni antes ni encima.
@@ -95,6 +106,8 @@ Un remate cae cuando `palabra` termina de sonar; la música calla desde esa pala
 
 ```json
 {
+  "motor": "ia",
+  "prompt": "Warm cinematic documentary score with fingerpicked acoustic guitar, expressive cello, light organic percussion and subtle piano",
   "idea": "Un cobarde razonable se arruina solo; la música se lo toma tan en serio como él",
   "pulso": 108, "arranque": "seco", "cierre": "boom",
   "instrumentos": { "bajo": "fagot", "arpegio": "laud", "acordes": "laud", "manto": "cuerdas", "comentario": "flauta", "percusion": "medieval" },
@@ -105,6 +118,7 @@ Un remate cae cuando `palabra` termina de sonar; la música calla desde esa pala
 }
 ```
 
+- **Motor IA recomendado (`"motor": "ia"`):** genera música instrumental original de estudio en Google Colab T4 (MusicGen Stereo) usando `prompt` (o armándolo desde `instrumentos` + `emocion`), y aplica encima los silencios exactos, los remates y el bolsillo vocal del canal. Se guarda en caché (`salida/<id>/cache_audio/`) para no regenerarse si no cambia `musica.json`. Describe el `prompt` en inglés, siempre instrumental (sin voces ni canto), con género e instrumentos concretos. Sin `"motor": "ia"`, usa el sintetizador local (`"motor": "sintesis"`).
 - **La voz manda.** El compositor escucha a quien habla y afina la música con su tono, deja los acordes por encima y el bajo por debajo, y toca menos notas mientras habla. Sale distinto para cada voz, sin que escribas nada. `tonica` (do, do#, re…) es opcional: no la pongas salvo que haya una razón.
 - `pulso`: 60-75 pena o respeto · 80-100 contar · 104-125 acción y humor · 126-145 prisa.
 - `instrumentos`: la paleta de todo el video. Los papeles son `bajo`, `arpegio` (movimiento), `acordes`, `manto` (fondo), `comentario` (contesta en las pausas de la voz) y `percusion`. Los nombres válidos están en `reglas/musica_emociones.json`, campo `instrumentos`.

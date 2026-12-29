@@ -1,0 +1,7 @@
+// ¿Se ve la lengua de frente? Compara su punto más alto con el filo de abajo y con la pared de la garganta.
+const ctx = new Proxy({}, { get: (t, k) => k === 'createLinearGradient' ? () => ({ addColorStop() {} }) : k === 'createImageData' ? (w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }) : t[k] ?? (() => {}), set: (t, k, v) => (t[k] = v, true) });
+globalThis.document = { createElement: () => ({ getContext: () => ctx, width: 0, height: 0 }), createElementNS: () => ({}) };
+const { crearCabezaCine } = await import('../../libreria/piezas3d/cabeza_cine.js');
+for (const forma of ['corazon', 'larga', 'cuadrada', 'peque']) for (const [ab, arriba] of [[.115, .5], [.13, .4]]) { const c = crearCabezaCine({ forma, peinado: null }); c.expresar({ boca: .1, ancho: .095, abreBoca: ab, arriba, dientes: 1, detalle: 1 });
+  const i = c.g.children.findIndex((o) => o.isGroup && o.children[0]?.isGroup && o.children[0].children.length === 5); const G = c.g.children[i].children[0]; const caja = (m) => { m.geometry.computeBoundingBox(); return m.geometry.boundingBox; }; const L = caja(G.children[4]); const D = caja(G.children[2]); const S = c.g.children[i - 1].geometry.attributes.position; const f = (x) => x.toFixed(3);
+  console.log(forma, ab, 'lengua z', f(L.min.z), f(L.max.z), 'y', f(L.min.y), f(L.max.y), '· dientes abajo z', f(D.min.z), f(D.max.z), 'y máx', f(D.max.y), '· garganta z', f(S.getZ(5 * 96 + 24)), f(S.getZ(6 * 96))); }

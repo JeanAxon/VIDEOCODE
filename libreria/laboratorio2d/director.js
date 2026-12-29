@@ -25,9 +25,12 @@ import {
   formatearNumero,
   normalizar,
   nuevoId,
+  crearSombraHalftone,
+  crearChispasStupy,
 } from './estilo.js';
 import { crearObjetoLab } from './objetos.js';
 import { actorPantalla, actorCajero, actorDocumento, VERBOS_FILA } from './escena.js';
+import { actorCosa, actorLugar, actorPersonaje } from './biblioteca2d.js';
 import { crearFondoLab } from './fondos.js';
 import { crearSubtitulosLab } from './subtitulos.js';
 import {
@@ -188,13 +191,22 @@ function progresoEntrada(t, t0, dur = 0.5) {
 }
 
 function actorObjeto(g, def, R) {
-  const obj = crearObjetoLab(g, def.objeto, { ...def, acento: def.acento, sinSombra: true });
-  for (const el of g.querySelectorAll('text')) R.add(el, Number(el.getAttribute('font-size')) || 30);
+  const capaSombra = svgEl('g', {}, g);
+  const capaObj = svgEl('g', {}, g);
+  const obj = crearObjetoLab(capaObj, def.objeto, { ...def, acento: def.acento, sinSombra: true });
+  obj.actualizar(0, 0);
+  for (const el of capaObj.querySelectorAll('text')) R.add(el, Number(el.getAttribute('font-size')) || 30);
+  const b = cajaDe(capaObj);
+  const rx = Math.max(70, Math.min(180, b.w * 0.44));
+  const ySombra = b.y + b.h + 24;
+  crearSombraHalftone(capaSombra, { rx, ry: Math.max(16, rx * 0.16), y: ySombra });
+  const chispas = crearChispasStupy(g, { x: b.x + b.w / 2, y: b.y - 14, r: 34, color: acento(def.acento || 'lima').base });
   let pAccion = 0;
   const acciones = [];
   const entradas = [];
   return {
     obj,
+    caja: b,
     estable: false, // `tamanoEstable`: al reaparecer, su acción empieza de cero (la tapa vuelve a estar puesta)
     entrar(t) {
       entradas.push(t);
@@ -204,8 +216,16 @@ function actorObjeto(g, def, R) {
     },
     actualizar(t) {
       pAccion = 0;
+      let pChispa = 0;
       const desde = this.estable ? Math.max(-Infinity, ...entradas.filter((e) => e <= t)) : -Infinity;
-      for (const a of acciones) if (t >= a.t && a.t >= desde) pAccion = Math.max(pAccion, lim((t - a.t) / a.dur));
+      for (const a of acciones) {
+        if (t >= a.t && a.t >= desde) {
+          pAccion = Math.max(pAccion, lim((t - a.t) / a.dur));
+          const q = (t - a.t) / 0.48;
+          if (q > 0 && q < 1) pChispa = Math.max(pChispa, q);
+        }
+      }
+      chispas.actualizar(pChispa);
       obj.actualizar(pAccion, t); // firma de los objetos: (progreso de su acción, tiempo)
     },
   };
@@ -588,6 +608,9 @@ const CONSTRUCTORES = {
   pantalla: (g, def, R) => actorPantalla(g, def, R, { textoSvg, crearPista }),
   cajero: (g, def, R) => actorCajero(g, def, R, { textoSvg, crearPista }),
   documento: (g, def, R) => actorDocumento(g, def, R, { textoSvg, crearPista }),
+  personaje: actorPersonaje,
+  lugar: actorLugar,
+  cosa: actorCosa,
 };
 
 /* ------------------------------------------------------------------ tiempos de palabras */
@@ -642,6 +665,7 @@ function crearMundo(escenas, anclas, beatsInfo) {
   const camaraG = svgEl('g', { 'data-vc-camara': '1' }, svg);
   // Campo de referencia en el mundo: hace legible el movimiento de cámara (profundidad).
   const campo = svgEl('g', { 'data-vc-ambiente': 'campo' }, camaraG);
+  const capaFondos = svgEl('g', {}, camaraG);
   const capaConexiones = svgEl('g', {}, camaraG);
   const R = crearRegistroTextos();
 
@@ -660,7 +684,8 @@ function crearMundo(escenas, anclas, beatsInfo) {
     const api = CONSTRUCTORES[def.tipo](interno, def, R);
     if (escenas.tamanoEstable && def.tipo === 'objeto') api.estable = true;
     if (api.actualizar) api.actualizar(0, { aLocal: () => [0, 0] });
-    const caja = cajaDe(interno);
+    if (api.alFondo) capaFondos.appendChild(g); // los lugares van detrás de los personajes, pero cada lugar nuevo pinta encima del anterior
+    const caja = api.caja || cajaDe(interno);
     // Centrar el contenido en el origen del actor.
     const ox = -(caja.x + caja.w / 2);
     const oy = -(caja.y + caja.h / 2);
@@ -721,7 +746,7 @@ function crearMundo(escenas, anclas, beatsInfo) {
       const rh = (ref.h * pr.s) / 2;
       const w = (a.w * s) / 2;
       const h = (a.h * s) / 2;
-      const HUECO = ev.pegado ? 6 : HUECO_BASE; // `pegado`: se tocan (billetes contra la tapa)
+      const HUECO = ev.pegado ? 6 : (a.api.alFondo && ref.api.alFondo ? 420 : HUECO_BASE); // `pegado`: se tocan; dos lugares a pantalla completa se separan sin solaparse
       const r = rel || 'debajo_de';
       if (r === 'junto_a') [x, y] = [pr.x + rw + HUECO + w, pr.y];
       else if (r === 'a_la_izquierda_de') [x, y] = [pr.x - rw - HUECO - w, pr.y];
@@ -731,6 +756,13 @@ function crearMundo(escenas, anclas, beatsInfo) {
       // `sobre` + `fila`: encima de una fila concreta (la tapa sobre la ranura del cajero).
       const cf = r === 'sobre' && ev.fila && ref.api.cajaFila ? ref.api.cajaFila(ev.fila) : null;
       if (cf) [x, y] = [pr.x + ((cf.x0 + cf.x1) / 2 + ref.ox) * pr.s, pr.y + ((cf.y0 + cf.y1) / 2 + ref.oy) * pr.s];
+      // Sobre un lugar: pies en su suelo y cada quien en su sitio (centro, derecha, izquierda).
+      if (r === 'sobre' && ref.api.alFondo) {
+        ref.sitios = (ref.sitios || []).filter((n) => n && n !== a.nombre && pos(n, t).o > 0.5);
+        const libre = [0, 210, -210].find((d) => !ref.sitios.some((n) => Math.abs(pos(n, t).x - pr.x - d * pr.s) < 100 * pr.s)) ?? 0;
+        [x, y] = [pr.x + libre * pr.s, pr.y + 255 * pr.s - h];
+        ref.sitios.push(a.nombre);
+      }
     } else refNombre = null;
     return { x, y, ref: refNombre };
   }
@@ -866,8 +898,8 @@ function crearMundo(escenas, anclas, beatsInfo) {
       }
       a.tachas.push(t);
     } else if (verbo === 'accionar') {
-      exigir(a.api.accionar, `${ev.beat}: "accionar" solo vale para objetos.`);
-      a.api.accionar(t, dur || 1.2);
+      exigir(a.api.accionar, `${ev.beat}: "accionar" solo vale para objetos y personajes.`);
+      a.api.accionar(t, dur || 1.2, ev);
     } else if (verbo === 'dibujar') {
       exigir(a.api.dibujar, `${ev.beat}: "dibujar" solo vale para linea_tiempo.`);
       // La punta nunca corre más rápido de lo que el ojo sigue (≤ VEL_PAN px/s en pantalla).
@@ -1141,6 +1173,9 @@ function crearMundo(escenas, anclas, beatsInfo) {
         a.g.setAttribute('opacity', lim(p.o).toFixed(3));
         if (a.api.actualizar) {
           a.api.actualizar(tg, {
+            anclas,
+            idBeat,
+            tLocal,
             aLocal: (dest) => {
               // Destino en coordenadas locales del contenido de `a` (incluye el centrado interno).
               const pd = actores[dest].pista.en(tg);

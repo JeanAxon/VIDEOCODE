@@ -1,0 +1,20 @@
+{
+  "titulo": "TU CELULAR",
+  "voz": "narrador_principal",
+  "musica": "stupy_doo_audio_1_original",
+  "autorizadaPorDueno": true,
+  "partes": [
+    { "texto": "Si mañana faltas, tu hija va a quedarse mirando tu teléfono bloqueado. [pausa] Ahí adentro están todas las fotos de su infancia.", "pausa": 0.25, "sfx": [["banco_ampliado/celular_vibrar_01", 0.05]] },
+    { "texto": "Ella prueba con tu cumpleaños, luego con el nombre del perro, y con cada error el teléfono se bloquea más tiempo.", "pausa": 0.2, "sfx": [["banco_cc0/click_suave_01", 0.6], ["banco_ampliado/error_negado_01", 2.4]] },
+    { "texto": "Entonces lleva tu certificado de defunción a la tienda, pensando que ahí le van a dar tu código. [pausa larga] Nadie se lo puede dar, porque ellos tampoco lo tienen.", "pausa": 0.2, "sfx": [["banco_ampliado/campana_mostrador_01", 0.3], ["banco_ampliado/papel_arrugar_01", 1.2]] },
+    { "texto": "Y mientras tanto tus suscripciones pueden seguir cobrando cada mes, aunque tú ya no estés para cancelarlas.", "pausa": 0.2, "sfx": [["banco_ampliado/caja_registradora_01", 1.4], ["banco_ampliado/monedas_caer_01", 2.6]] },
+    { "texto": "Todo esto se arregla hoy en pocos minutos, y sin decirle tu código a nadie de tu familia.", "pausa": 0.2, "sfx": [["banco_cc0/brillo_cristal_01", 0.1]] },
+    { "texto": "Si tienes iPhone, entra en ajustes, toca tu nombre y agrega un contacto para legado, que recibe una llave especial.", "pausa": 0.2, "sfx": [["banco_cc0/ui_abrir_01", 0.8], ["banco_cc0/ui_confirmar_01", 4.0], ["banco_ampliado/llaves_tintinear_01", 5.0]] },
+    { "texto": "Con esa llave y tu certificado, ella puede pedir las fotos, los mensajes y las notas que guardaste en la nube.", "pausa": 0.2, "sfx": [["banco_ampliado/llave_girar_cerradura_01", 0.3], ["banco_cc0/pop_entrada_01", 2.6]] },
+    { "texto": "Eso sí, la llave no le entrega tus contraseñas ni tus tarjetas, y el banco lleva su propio trámite aparte.", "pausa": 0.2, "sfx": [["banco_ampliado/candado_cerrar_01", 1.2], ["banco_ampliado/sello_estampar_01", 3.8]] },
+    { "texto": "Si usas Android, busca en tu cuenta de Google el administrador de cuentas inactivas, y elige hasta diez personas.", "pausa": 0.2, "sfx": [["banco_cc0/ui_activar_01", 1.4], ["banco_cc0/pop_01", 4.0]] },
+    { "texto": "Cuando pase el tiempo que tú marques sin usar tu cuenta, esas personas reciben los datos que hayas elegido.", "pausa": 0.2, "sfx": [["banco_cc0/tick_cuenta_01", 0.3], ["banco_cc0/remate_exito_01", 3.2]] },
+    { "texto": "Y si no dejas ningún plan, Google puede borrar una cuenta que lleve dos años sin usarse, con sus fotos adentro.", "pausa": 0.25, "sfx": [["banco_cc0/impacto_madera_01", 3.0]] },
+    { "texto": "Así que hoy, antes de dormir, actívalo y dile a tu hija dónde guardaste la llave. [pausa] Tus recuerdos no merecen quedarse detrás de un código.", "pausa": 0.5, "sfx": [["banco_ampliado/papel_arrugar_02", 2.0]] }
+  ]
+}

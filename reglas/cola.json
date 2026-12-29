@@ -1,8 +1,15 @@
 {
-  "version": "cola/1",
+  "version": "cola/2",
   "primeros": [],
+  "porProducir": [],
   "publicados": {
     "lavar_el_pollo": "2026-12-27",
-    "mujeres_al_volante": "2026-12-27"
-  }
+    "mujeres_al_volante": "2026-12-25",
+    "pollo_naranja": "2026-12-27"
+  },
+  "archivados": {
+    "cajero_no_entrego_dinero": true
+  },
+  "fechas": {},
+  "empezados": {}
 }

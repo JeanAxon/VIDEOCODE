@@ -11,8 +11,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { PISTA_MISTERIO, componerMisterio, mapaMisterio } from './musica_misterio.mjs';
-import { PISTA_HISTORIA, choquesHistoria, componerHistoria, mapaHistoria } from './musica_historia.mjs';
-import { leerJsonOpcional } from './nucleo_proyectos.mjs';
+import { PISTA_HISTORIA, PISTA_IA, choquesHistoria, componerHistoria, mapaHistoria } from './musica_historia.mjs';
+import { RAIZ_REPO, leerJsonOpcional } from './nucleo_proyectos.mjs';
 
 const SR = 48000;
 const TAU = Math.PI * 2;
@@ -25,7 +25,7 @@ const SILENCIO_SEG = 0.46; // hueco antes de cada respuesta
 const TRAMO_MIN_SEG = 3.2;
 
 /** Pistas que se componen a la medida del guion en vez de repetirse desde un archivo. */
-export const esFirma = (pista) => pista === PISTA_MISTERIO || pista === PISTA_HISTORIA || Object.hasOwn(PULSOS, String(pista || ''));
+export const esFirma = (pista) => pista === PISTA_MISTERIO || pista === PISTA_HISTORIA || pista === PISTA_IA || Object.hasOwn(PULSOS, String(pista || ''));
 const plano = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const soloLetras = (s) => plano(s).replace(/[^a-z0-9$%]/g, '');
 
@@ -107,12 +107,13 @@ export async function musicaDelProyecto({ guion, tiempos, dirProyecto, pista = g
   if (!esFirma(pista)) return null;
   const rutaAnclas = path.join(dirProyecto, 'utileria', 'anclasPalabras.js');
   const anclas = fs.existsSync(rutaAnclas) ? (await import(`${pathToFileURL(rutaAnclas).href}?v=${fs.statSync(rutaAnclas).mtimeMs}`)).ANCLAS : null;
-  // Con musica.json escrito, la música cuenta la historia; sin él, «Misterio» queda de reserva.
-  const historia = [PISTA_HISTORIA, PISTA_MISTERIO].includes(pista) ? leerJsonOpcional(path.join(dirProyecto, 'musica.json')) : null;
-  if (historia || pista === PISTA_HISTORIA) {
+  // Con musica.json escrito, la música cuenta la historia (síntesis o IA); sin él, «Misterio» queda de reserva.
+  const historia = [PISTA_HISTORIA, PISTA_IA, PISTA_MISTERIO].includes(pista) ? leerJsonOpcional(path.join(dirProyecto, 'musica.json')) : null;
+  if (historia || pista === PISTA_HISTORIA || pista === PISTA_IA) {
     if (!historia) throw new Error('[historia] Falta proyectos/<id>/musica.json: lo escribe la skill vc-musica.');
     const { efectos } = (await import('./efectos_sonido.mjs')).reunirEfectos({ guion, tiempos, dirProyecto });
-    const mapa = mapaHistoria({ historia, tiempos, anclas, voz, efectos });
+    const cacheDir = path.join(RAIZ_REPO, 'salida', path.basename(dirProyecto), 'cache_audio');
+    const mapa = mapaHistoria({ historia, tiempos, anclas, voz, efectos, cacheDir, ...(pista === PISTA_IA ? { motorForzado: 'ia' } : {}) });
     return { ...mapa, choques: choquesHistoria({ tramos: mapa.tramos, efectos }) };
   }
   const escritos = leerJsonOpcional(path.join(dirProyecto, 'sonidos.json'))?.musica || null;

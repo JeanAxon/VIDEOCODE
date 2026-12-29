@@ -33,7 +33,7 @@ flujo.actualizar(t, { fuerza, corte, llega, latido });   // corte 0..1 vacía de
 - `enchufar(clavija, enchufe, toma 0 | 1, fuera)`: `fuera` 0 = metida, 0.02 = patas libres. Enchufe: `.aflojar(k)`, `.quemar(k)`; clavija y cargador: `.calentar(k)`.
 ## Dinero, papel y mesa
 - `crearMoneda()`: acostada, y = `GRUESO_MONEDA / 2`. `crearBilletes(n)`: una malla con copias; `.sitio(i)` da su lugar en la pila, `.colocar(i, {...})`, `.mostrar(k)`, `.listo()`.
-- `crearRecibo()` (en una puerta, `{ pegado: true }`): hoja con dobleces y sombra propia; origen en el borde de abajo; recostado `rotation.x = -0.2`; `.teñir(k)`, `.marcarTotal(k)`.
+- `crearRecibo()` (en una puerta, `{ pegado: true }`): hoja vencida, apoyada en el cuerpo de la lámpara con `INCLINA`; la pantalla va 9 cm más alta; origen en el borde de abajo; recostado `rotation.x = INCLINA`; `.teñir(k)`, `.marcarTotal(k)`.
 - Tablero de la mesita: y = `MESA_ALTO` (0,52). Sombra de apoyo: `sombraContacto(rx, rz)` de `utileria/sombra.js`, hija de la pieza.
 ## Aparatos (la cabecera de cada archivo dice medidas y uso; todos con `.entrada`)
 - Sala: `televisor.js` (mueble con `.sitios`, `rutaMueble` para sus cables), `decodificador.js`, `consola.js`, `regleta.js`, `reloj.js`. Montaje de ejemplo: `conjunto()` en `banco/vistas/piezas2a.js`.
@@ -56,11 +56,15 @@ flujo.actualizar(t, { fuerza, corte, llega, latido });   // corte 0..1 vacía de
 `npm run fotos -- --proyecto=desenchufas_tus_aparatos_todos --pagina=banco --fotos="v:b_aire,v:..."`
 ## Tomas, rótulo y flujo (pasada de corrección)
 - `toma(t, [{ tipo: 'PD', hasta: s }, ..., { tipo }])` de `utileria/ritmo.js` decide qué toma se ve. Toma = tramo entre dos cortes secos; de 2 a 4 por parte. Los viajes sin corte no cuentan.
-- El rótulo entra opaco desde el borde de arriba. El chorro es translúcido (`uDenso`) salvo con `escala` ≥ 2; `tapa: [desde, hasta]` oculta el tramo que cubre un puño.
+- El rótulo entra opaco desde el borde de arriba. El flujo son gotas de luz sobre la funda opaca del cable, con halo estrecho (no un tubo encendido); con `escala` ≥ 4 queda además un tono de fondo (`uBase`); `tapa: [desde, hasta]` oculta el tramo que cubre un puño.
 - El reloj está en `sala.js` (`s.reloj`): sale en todas las partes.
 ## Estado
 - Las 13 partes están animadas y corregidas. Ritmo, auditoría visual y pre-vuelo en verde. `npm run piezas`: capturas nuevas, falta un juez nuevo.
-- Cortes cambiados. Nuevos: parte 7 en 5,58 s; parte 8 en 1,44 y 2,30 s. Quitados: parte 10 en 1,50 y 2,83 s; parte 13 en 6,88 s.
+- Voz nueva (106,8 s): las partes 3 a 13 siguen a las palabras con `w(...)`, casi sin segundos fijos. En `camino`, las paradas van siempre en orden: si un segundo fijo queda detrás de uno de `w()`, la cámara salta (así desapareció el celular de la 13).
+- La mano de la 11 cruza por delante de la cámara: aparece solo con la cámara ya en la regleta y se va antes del viaje siguiente.
+- Aire y calefactor usan `crearSoplo` (velo difuso) de `cintas.js`.
 - Corregido tras el juez: aletas y aire (`dobla` en `crearCintas`), cobre y termostato del calentador (ya no echa vapor), tirador, cable del televisor y cables de la regleta.
 - `ver_beats.png` saca negro el primer cuadro (01 al 8 %), que en `fotos` sale bien: fallo de captura. Revisar el arranque en el MP4.
 - Estética previa «0/100»: falla el cálculo en Colab (sale sin puntaje). Las mismas imágenes con `--imagenes` en la PC dan 75 de media; las más flojas, 08 y 09 (40 a 42).
+- Parte 4: el viaje de la moneda al televisor dura de 0,26 a 1,42 s; más rápido, la pantalla azul barre el cuadro y suma destellos.
+- Parte 10, clavijas: cámara a ras del piso (la 4 lo ve desde arriba; no volver a igualarlas). Agarre visto desde abajo: `gira: 1.7`, `en: [0, -0.004, 0]`, `abre` desde -0.4; con 1.9 se ve un hueco. `ver:beats` sin `--beats=1..13` solo mira las partes 1 a 5.

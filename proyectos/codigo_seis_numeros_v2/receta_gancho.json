@@ -1,0 +1,24 @@
+{
+  "version": "receta_gancho/1",
+  "receta": "perdida_inmediata",
+  "elegidaPor": "encaje",
+  "motivo": "al mandar el código de seis números pierdes tu WhatsApp ese mismo día y el ladrón entra por ti",
+  "candidatas": [
+    {
+      "receta": "perdida_inmediata",
+      "motivo": "al mandar el código de seis números pierdes tu WhatsApp ese mismo día y el ladrón entra por ti",
+      "puntos": 4.8
+    },
+    {
+      "receta": "amenaza",
+      "motivo": "un ladrón usa la cuenta ya robada de un familiar para venir por la tuya y pedir dinero a tus contactos",
+      "puntos": 3.2
+    },
+    {
+      "receta": "fallo_a_la_vista",
+      "motivo": "intentas volver a entrar con tu número para sacarlo y te bloquea la clave de siete días que él puso",
+      "puntos": 1.6
+    }
+  ],
+  "fecha": "2026-12-27T23:45:06.307Z"
+}

@@ -7,6 +7,7 @@ import { createServer } from 'vite';
 import { chromium } from 'playwright-core';
 import { abrirNavegador } from '../../../scripts/equipo_local.mjs';
 import { abrirProyecto, procesosDeRender } from '../../../scripts/paginas_paralelas.mjs';
+import { conMarca, contarMarca, enObjetos, huellaMarca, opcionesObjetos } from '../../../scripts/marca.mjs';
 import { RAIZ_REPO as RAIZ } from '../../../scripts/nucleo_proyectos.mjs';
 import { huellaDe, huellas } from './planos.mjs';
 
@@ -38,13 +39,20 @@ const anotar = (url) => {
   if (/^\/@(?!fs)/.test(r) || abs.includes('/node_modules/') || /\/motor\/web\/(main\.js|voz\.json)$/.test(r) || r === '/favicon.ico') return;
   cargados.add(path.relative(RAIZ, abs));
 };
-const abrir = () => abrirProyecto(navegador, {
+let marca = null; // dónde va estampada la marca del dueño: se elige una vez y se repite en cada página
+const abrir = async () => { const p = await abrirPagina(); if (marca?.length) await p.evaluate(([e, o]) => window.ponerMarca(e, o), [marca, opcionesObjetos(video)]); return p; };
+const abrirPagina = () => abrirProyecto(navegador, {
   url: `${origen}/proyectos/${video}/motor/web/index.html`,
   preparar: (p) => { p.on('pageerror', (e) => console.log('ERR', e.message)); p.on('request', (q) => anotar(q.url())); },
 });
 const huellaArchivo = (rel) => { const f = path.join(RAIZ, rel); return fs.existsSync(f) ? huellaDe(fs.readFileSync(f, 'base64')) : 'falta'; };
 const paginas = [await abrir()];
 const info = await paginas[0].evaluate(() => window.planosDelVideo());
+if (enObjetos(video)) {
+  marca = await paginas[0].evaluate((o) => window.elegirMarca(o), opcionesObjetos(video));
+  if (marca.length) await paginas[0].evaluate(([e, o]) => window.ponerMarca(e, o), [marca, opcionesObjetos(video)]);
+}
+console.log(`${contarMarca(video, marca)} · ${seg()}`);
 
 /* ---------- qué cambió */
 const codigo = fs.readFileSync(path.join(aqui, 'escenas.js'), 'utf8');
@@ -53,9 +61,9 @@ if (!montado.includes(codigo)) throw new Error('main.js no lleva el escenas.js a
 const iniciales = [...cargados].sort();
 const tardioCambiado = Object.entries(ficha.tardios).some(([f, h]) => huellaArchivo(f) !== h);
 const comun = [iniciales.map((f) => [f, huellaArchivo(f)]), montado.replace(codigo, () => ''),
-  ['dibujar.mjs', 'planos.mjs'].map((f) => fs.readFileSync(path.join(aqui, f), 'utf8')), huellaArchivo('package-lock.json'), navegador.version(), info.grafica];
+  ['dibujar.mjs', 'planos.mjs'].map((f) => fs.readFileSync(path.join(aqui, f), 'utf8')), huellaArchivo('package-lock.json'), navegador.version(), info.grafica, huellaMarca(video, marca || [])];
 const marcas = huellas({ codigo, info, comun });
-const propias = huellas({ codigo, info, propia: true });
+const propias = huellas({ codigo, info, propia: true }).map((h) => huellaDe(h, huellaMarca(video, marca || []))); // otra marca: ningún plano guardado vale
 const planos = info.planos.map((p, i) => ({ ...p, n: i + 1, huella: marcas[i], propia: propias[i], archivo: path.join(dir, `${marcas[i]}.mp4`) })).filter((p) => p.hasta > p.desde);
 for (const n of forzados) if (!planos.some((p) => p.n === n)) throw new Error(`--planos: no hay plano ${n} (van de 1 a ${info.planos.length})`);
 const total = planos.at(-1).hasta;
@@ -119,7 +127,7 @@ console.log(pendientes.length ? `Rehago ${pendientes.length} de ${planos.length}
 
 /* ---------- dibujo: bloques cortos repartidos; cada plano se codifica en orden */
 const BLOQUE = 6;
-const CODIFICAR = ['-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-crf', '19', '-preset', 'veryfast', '-video_track_timescale', '15360'];
+const CODIFICAR = ['-vf', conMarca('scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', video), '-c:v', 'libx264', '-crf', '19', '-preset', 'veryfast', '-video_track_timescale', '15360'];
 function abrirPlano(p) {
   const tmp = path.join(dir, `_${p.huella}.mp4`);
   const cod = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', '30', '-i', '-', ...CODIFICAR, tmp], { stdio: ['pipe', 'inherit', 'inherit'] });

@@ -1,0 +1,1 @@
+{ "id": "_pruebas/biblioteca_3d", "titulo": "Prueba: la biblioteca en una escena de Pesado", "fps": 30, "resolucion": { "ancho": 1080, "alto": 1920 }, "beats": [{ "id": "beat_01", "titulo": "Prueba", "duracion": 9, "archivo": "proyecto.js" }] }

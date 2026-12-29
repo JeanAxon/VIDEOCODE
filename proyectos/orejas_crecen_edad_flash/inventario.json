@@ -1,0 +1,14 @@
+{
+ "numeros": {
+  "1": "piezas_directo/persona.js#persona medico",
+  "2": "piezas_directo/persona.js#persona hijo",
+  "3": "cuenta_congelada_definitivo/lugares.js#crearSilla",
+  "4": "estatura_hijos_pareja/cuenta.js#crearPluma",
+  "5": "libreria/2d_objeto#silla",
+  "6": "libreria/2d_cerca#boligrafo"
+ },
+ "elegidas": [
+  "piezas_directo/persona.js#persona hijo",
+  "cuenta_congelada_definitivo/lugares.js#crearSilla"
+ ]
+}

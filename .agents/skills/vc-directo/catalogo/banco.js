@@ -10,7 +10,7 @@ const L = 360, R = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer:
 R.setSize(L, L); R.toneMapping = T.ACESFilmicToneMapping; R.shadowMap.enabled = true; R.localClippingEnabled = true;
 const entorno = new T.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture;
 const objeto = (r) => (r?.isObject3D ? r : ['grupo', 'g', 'raiz', 'group', 'obj', 'mesh'].map((k) => r?.[k]).find((o) => o?.isObject3D));
-const FUERA = new Set(['Mesh', 'Line', 'Points', 'Sprite']);
+const FUERA = new Set(['Mesh', 'SkinnedMesh', 'Line', 'Points', 'Sprite']);
 const MEDIO = 0xb9c4cc, CLARO = 0xf1efe9, OSCURO = 0x161d26;
 const v = (...a) => new T.Vector3(...a);
 
@@ -18,7 +18,7 @@ function visibles(o) { const l = []; o.traverse((x) => { let ve = FUERA.has(x.ty
 function cajaDe(o) {
   o.updateMatrixWorld(true); const c = new T.Box3(), e = o.userData.efecto;
   if (e) return c.set(v(...e.min), v(...e.max)).applyMatrix4(o.matrixWorld);
-  for (const m of visibles(o)) c.expandByObject(m);
+  for (const m of visibles(o)) { if (m.isSkinnedMesh) { if (m.geometry.isInstancedBufferGeometry) continue; m.skeleton.update(); m.computeBoundingBox(); } c.expandByObject(m); } // un cuerpo con huesos mide según su postura
   return c;
 }
 /** Persona de cartón de 1,75 m, o una tarjeta de banco si la pieza es pequeña. */

@@ -1,0 +1,33 @@
+{
+  "titulo": "BENEFICIARIO",
+  "voz": "narrador_principal",
+  "musica": "stupy_doo_audio_1_original",
+  "autorizadaPorDueno": true,
+  "necesita": ["sala"],
+  "partes": [
+    { "texto": "Ocho años juntos, y ella llegó al banco segura de que ese dinero era suyo.", "pausa": 0.25,
+      "sfx": [["banco_ampliado/puerta_entrada_abrir", 0.05], ["banco_ampliado/campana_mostrador_01", 1.6]] },
+    { "texto": "Él ya no estaba, y ella había pagado con él esa casa durante años.", "pausa": 0.25,
+      "sfx": [["banco_cc0/whoosh_aire_01", 0.02], ["banco_ampliado/monedas_caer_01", 2.2]] },
+    { "texto": "La cajera abrió el contrato, buscó una sola línea [pausa larga] y leyó el nombre de la mamá de él.", "pausa": 0.4,
+      "sfx": [["banco_cc0/pagina_pasar_01", 0.5], ["banco_ampliado/tension_subir_01", 2.4], ["banco_ampliado/sello_estampar_01", 4.6]],
+      "musica": [{ "energia": "maximo", "palabra": "mamá", "golpe": true, "calla": "línea" }] },
+    { "texto": "Él la había escrito a los veinte años, el día que abrió la cuenta, y nunca volvió a mirarla.", "pausa": 0.25,
+      "sfx": [["banco_cc0/whoosh_aire_02", 0.02], ["banco_ampliado/lapiz_escribir_01", 1.0]] },
+    { "texto": "Porque el banco no le entrega tu dinero a quien más quieres, sino a quien quedó anotado como beneficiario.", "pausa": 0.35,
+      "sfx": [["banco_cc0/pop_01", 0.1], ["banco_ampliado/error_negado_01", 2.4], ["banco_ampliado/sello_estampar_02", 4.4]],
+      "musica": [{ "energia": "maximo", "palabra": "anotado", "golpe": true }] },
+    { "texto": "Él además tenía un hijo de seis años, y anotar a un menor tampoco es tan sencillo.", "pausa": 0.2,
+      "sfx": [["banco_cc0/pop_entrada_01", 0.6], ["banco_cc0/whoosh_corto_01", 0.02]] },
+    { "texto": "El niño no puede manejar ese dinero solo, así que otra persona lo cuida hasta que crezca, y puede ser su mamá, la ex.", "pausa": 0.35,
+      "sfx": [["banco_ampliado/monedas_caer_02", 1.0], ["banco_cc0/impacto_madera_01", 5.2]] },
+    { "texto": "¿Y qué pasa si deja ese espacio en blanco? Entonces un juez decide quiénes heredan, y sin boda ella quizá tenga que demostrar que vivían juntos.", "pausa": 0.35,
+      "sfx": [["banco_cc0/papel_01", 0.3], ["banco_ampliado/martillo_juez_01", 2.8], ["banco_cc0/pagina_pasar_01", 6.0]] },
+    { "texto": "Así que abre la aplicación de tu banco y busca la palabra beneficiarios, o pregunta en la sucursal.", "pausa": 0.2,
+      "sfx": [["banco_ampliado/celular_mensaje", 0.5], ["banco_cc0/ui_abrir_01", 1.4], ["banco_cc0/click_suave_01", 3.0]] },
+    { "texto": "Puedes anotar a más de una persona, repartir en porcentajes y cambiarlo cuando tu vida cambie.", "pausa": 0.25,
+      "sfx": [["banco_cc0/pop_01", 0.5], ["banco_cc0/pop_gota_01", 1.8], ["banco_cc0/ui_confirmar_01", 3.4]] },
+    { "texto": "Porque aquella mamá no hizo ninguna trampa, solo seguía escrita en un papel. [pausa] ¿A quién tienes anotado tú en el tuyo?", "pausa": 0.5,
+      "sfx": [["banco_cc0/remate_gong_01", 4.6]] }
+  ]
+}

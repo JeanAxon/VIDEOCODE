@@ -1,0 +1,32 @@
+{
+  "titulo": "LA LLAVE",
+  "voz": "narrador_principal",
+  "musica": "stupy_doo_audio_1_original",
+  "autorizadaPorDueno": true,
+  "partes": [
+    { "texto": "Este papá cree que dejó asegurada a su hija de ocho años, [pausa] pero ella no podrá cobrar ni una sola moneda.", "pausa": 0.15,
+      "sfx": [["banco_ampliado/sello_estampar_01", 0.3], ["banco_ampliado/candado_cerrar_01", 3.6]] },
+    { "texto": "En el banco le preguntaron para quién sería su dinero, y él escribió con mucho orgullo el nombre de Sofía.", "pausa": 0.15,
+      "sfx": [["banco_cc0/papel_01", 0.2], ["banco_ampliado/campana_mostrador_01", 0.6]] },
+    { "texto": "La hoja se la aceptaron sin ningún problema, porque en muchos casos sí se puede anotar a un menor.", "pausa": 0.15,
+      "sfx": [["banco_ampliado/sello_estampar_01", 0.9], ["banco_cc0/pagina_pasar_01", 3.0]] },
+    { "texto": "Lo difícil llega el día en que él falta, y Sofía se para frente a la ventanilla con esa hoja en la mano.", "pausa": 0.2,
+      "sfx": [["banco_cc0/pagina_pasar_01", 0.1], ["banco_ampliado/paso_madera_01", 2.0]] },
+    { "texto": "Una niña no puede recibir ese dinero directamente, así que alguien mayor tiene que administrarlo hasta que ella crezca.", "pausa": 0.15,
+      "sfx": [["banco_ampliado/candado_cerrar_01", 1.6], ["banco_ampliado/monedas_caer_01", 3.4]] },
+    { "texto": "Llega su mamá con el acta de nacimiento, pero a veces eso no basta para manejar todo ese dinero.", "pausa": 0.15,
+      "sfx": [["banco_ampliado/paso_madera_01", 0.2], ["banco_cc0/papel_01", 1.0], ["banco_ampliado/error_negado_01", 3.0]] },
+    { "texto": "Entonces puede tocarle a un juez nombrar quién lo cuide, [pausa] y ese trámite puede tardar meses y costar dinero.", "pausa": 0.15,
+      "sfx": [["banco_ampliado/martillo_juez_01", 1.4], ["banco_cc0/pagina_pasar_01", 3.8], ["banco_cc0/pagina_pasar_01", 4.5]] },
+    { "texto": "Mientras tanto la escuela, la comida y la casa no esperan, y el dinero sigue guardado detrás del vidrio.", "pausa": 0.2,
+      "sfx": [["banco_ampliado/papel_arrugar_01", 1.0], ["banco_ampliado/candado_cerrar_01", 4.0]] },
+    { "texto": "Él pudo evitarlo desde antes, dejando escrito qué adulto de su confianza iba a cuidar el dinero de su hija.", "pausa": 0.15,
+      "sfx": [["banco_cc0/papel_01", 0.4], ["banco_ampliado/llaves_tintinear_01", 3.2]] },
+    { "texto": "Una opción que recomiendan es el fideicomiso, donde una institución guarda el dinero y lo entrega como tú indiques.", "pausa": 0.15,
+      "sfx": [["banco_ampliado/llave_girar_cerradura_01", 1.8], ["banco_ampliado/monedas_caer_01", 4.0]] },
+    { "texto": "Pregunta en tu banco y en tu aseguradora qué necesitan, porque las reglas cambian de un lugar a otro.", "pausa": 0.2,
+      "sfx": [["banco_ampliado/campana_mostrador_01", 0.2]] },
+    { "texto": "Y tú, ¿a quién le darías la llave del dinero de tus hijos, a tu pareja, a tu hermano o a otra persona?", "pausa": 0.6,
+      "sfx": [["banco_ampliado/llaves_tintinear_01", 1.2]] }
+  ]
+}

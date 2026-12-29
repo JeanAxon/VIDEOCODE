@@ -1,0 +1,735 @@
+{
+ "nombra": {
+  "banco": [
+   "banco",
+   "mostrador",
+   "celular"
+  ],
+  "dinero": "-se habla del saldo, se ve el banco",
+  "casa": [
+   "casa"
+  ],
+  "cajera": [
+   "cajera"
+  ],
+  "contrato": [
+   "atril"
+  ],
+  "línea": [
+   "atril"
+  ],
+  "mamá": [
+   "mama",
+   "atril",
+   "ex"
+  ],
+  "cuenta": [
+   "atril",
+   "mostrador"
+  ],
+  "hijo": [
+   "nene"
+  ],
+  "menor": [
+   "nene"
+  ],
+  "niño": [
+   "nene"
+  ],
+  "ex": [
+   "ex",
+   "ella"
+  ],
+  "juez": [
+   "juez"
+  ],
+  "aplicación": [
+   "celular"
+  ],
+  "sucursal": [
+   "banco"
+  ],
+  "papel": [
+   "atril"
+  ],
+  "persona": [
+   "ella",
+   "ex"
+  ],
+  "espacio": [
+   "atril"
+  ],
+  "ella": "-va implícito",
+  "había": "-va implícito",
+  "sola": "-va implícito",
+  "veinte": "-va implícito"
+ },
+ "planos": [
+  {
+   "en": [
+    1
+   ],
+   "se_ve": "ella llega al banco",
+   "lugar": "banco",
+   "encuadre": "amplio 0 7",
+   "personas": {
+    "ella": {
+     "ropa": "camisa",
+     "donde": "banco",
+     "hace": "llega"
+    },
+    "cajera": {
+     "ropa": "sueter",
+     "donde": "banco",
+     "hace": "la recibe"
+    }
+   },
+   "objetos": [
+    "banco"
+   ],
+   "causa": "arranque"
+  },
+  {
+   "en": [
+    1,
+    "segura"
+   ],
+   "se_ve": "ella se cruza de brazos",
+   "lugar": "banco",
+   "encuadre": "primer 0 0",
+   "personas": {
+    "ella": {
+     "ropa": "camisa",
+     "donde": "banco",
+     "hace": "presume"
+    }
+   },
+   "objetos": [
+    "banco"
+   ],
+   "causa": "ya llegó"
+  },
+  {
+   "en": [
+    2,
+    "él"
+   ],
+   "se_ve": "ellos en su casa",
+   "lugar": "casa",
+   "encuadre": "amplio -20 7",
+   "personas": {
+    "el": {
+     "ropa": "camisa",
+     "donde": "casa",
+     "hace": "ríe con ella"
+    },
+    "ella": {
+     "ropa": "camisa",
+     "donde": "casa",
+     "hace": "ríe con él"
+    }
+   },
+   "objetos": [
+    "casa"
+   ],
+   "causa": "recuerda por qué es suyo",
+   "une": "la voz vuelve a él"
+  },
+  {
+   "en": [
+    2,
+    "ella"
+   ],
+   "se_ve": "ella cuenta lo que pagó",
+   "lugar": "casa",
+   "encuadre": "medio -14 0",
+   "personas": {
+    "ella": {
+     "ropa": "camisa",
+     "donde": "casa",
+     "hace": "cuenta con los dedos"
+    }
+   },
+   "objetos": [
+    "casa"
+   ],
+   "causa": "en esa casa"
+  },
+  {
+   "en": [
+    3,
+    "la"
+   ],
+   "se_ve": "la cajera señala el contrato",
+   "lugar": "banco",
+   "encuadre": "amplio 22 7",
+   "personas": {
+    "cajera": {
+     "ropa": "sueter",
+     "donde": "banco",
+     "hace": "señala el contrato"
+    },
+    "ella": {
+     "ropa": "camisa",
+     "donde": "banco",
+     "hace": "espera"
+    }
+   },
+   "objetos": [
+    "atril",
+    "banco"
+   ],
+   "causa": "fue al banco",
+   "une": "la voz vuelve al banco"
+  },
+  {
+   "en": [
+    3,
+    "buscó"
+   ],
+   "se_ve": "el contrato con la línea",
+   "lugar": "banco",
+   "encuadre": "medio -6 0",
+   "personas": {},
+   "objetos": [
+    "atril"
+   ],
+   "causa": "la cajera lo abrió"
+  },
+  {
+   "en": [
+    3,
+    "nombre"
+   ],
+   "se_ve": "aparece el nombre de la mamá",
+   "lugar": "banco",
+   "encuadre": "medio 14 0",
+   "personas": {},
+   "objetos": [
+    "atril"
+   ],
+   "causa": "leyó la línea"
+  },
+  {
+   "en": [
+    3,
+    "él"
+   ],
+   "se_ve": "ella se asusta",
+   "lugar": "banco",
+   "encuadre": "primer 9 0",
+   "personas": {
+    "ella": {
+     "ropa": "camisa",
+     "donde": "banco",
+     "hace": "se agarra la cabeza"
+    }
+   },
+   "objetos": [
+    "banco"
+   ],
+   "causa": "leyó el nombre"
+  },
+  {
+   "en": [
+    4,
+    "él"
+   ],
+   "se_ve": "él firma a los veinte",
+   "lugar": "banco",
+   "encuadre": "amplio 12 7",
+   "personas": {
+    "el": {
+     "ropa": "camisa",
+     "donde": "banco",
+     "hace": "firma"
+    },
+    "cajera": {
+     "ropa": "sueter",
+     "donde": "banco",
+     "hace": "atiende"
+    }
+   },
+   "objetos": [
+    "mostrador"
+   ],
+   "causa": "de dónde salió el nombre"
+  },
+  {
+   "en": [
+    4,
+    "nunca"
+   ],
+   "se_ve": "él se va y el papel queda",
+   "lugar": "banco",
+   "encuadre": "amplio -13 7",
+   "personas": {
+    "el": {
+     "ropa": "camisa",
+     "donde": "banco",
+     "hace": "se va"
+    }
+   },
+   "objetos": [
+    "atril"
+   ],
+   "causa": "ya firmó"
+  },
+  {
+   "en": [
+    5,
+    "porque"
+   ],
+   "se_ve": "la cajera explica",
+   "lugar": "banco",
+   "encuadre": "amplio 30 7",
+   "personas": {
+    "cajera": {
+     "ropa": "sueter",
+     "donde": "banco",
+     "hace": "explica"
+    },
+    "ella": {
+     "ropa": "camisa",
+     "donde": "banco",
+     "hace": "escucha"
+    }
+   },
+   "objetos": [
+    "atril",
+    "banco"
+   ],
+   "causa": "por eso no le dan nada"
+  },
+  {
+   "en": [
+    5,
+    "sino"
+   ],
+   "se_ve": "llega la mamá",
+   "lugar": "banco",
+   "encuadre": "amplio -30 7",
+   "personas": {
+    "mama": {
+     "ropa": "camisa",
+     "donde": "banco",
+     "hace": "llega a cobrar"
+    }
+   },
+   "objetos": [
+    "atril",
+    "mama"
+   ],
+   "causa": "ella está anotada"
+  },
+  {
+   "en": [
+    5,
+    "anotado"
+   ],
+   "se_ve": "el papel con el nombre",
+   "lugar": "banco",
+   "encuadre": "medio 22 0",
+   "personas": {},
+   "objetos": [
+    "atril"
+   ],
+   "causa": "ella celebra el papel"
+  },
+  {
+   "en": [
+    6,
+    "él"
+   ],
+   "se_ve": "él juega con su hijo",
+   "lugar": "casa",
+   "encuadre": "amplio 18 7",
+   "personas": {
+    "el": {
+     "ropa": "camisa",
+     "donde": "casa",
+     "hace": "juega"
+    },
+    "nene": {
+     "ropa": "camisa",
+     "donde": "casa",
+     "hace": "salta"
+    }
+   },
+   "objetos": [
+    "casa"
+   ],
+   "causa": "él tenía otra opción",
+   "une": "la voz pasa al hijo"
+  },
+  {
+   "en": [
+    6,
+    "anotar"
+   ],
+   "se_ve": "el niño duda",
+   "lugar": "casa",
+   "encuadre": "primer -18 0",
+   "personas": {
+    "nene": {
+     "ropa": "camisa",
+     "donde": "casa",
+     "hace": "se encoge de hombros"
+    }
+   },
+   "objetos": [
+    "casa"
+   ],
+   "causa": "podía anotarlo"
+  },
+  {
+   "en": [
+    7,
+    "el"
+   ],
+   "se_ve": "el niño en el banco",
+   "lugar": "banco",
+   "encuadre": "amplio -25 7",
+   "personas": {
+    "nene": {
+     "ropa": "camisa",
+     "donde": "banco",
+     "hace": "duda"
+    },
+    "cajera": {
+     "ropa": "sueter",
+     "donde": "banco",
+     "hace": "lo mira"
+    }
+   },
+   "objetos": [
+    "mostrador"
+   ],
+   "causa": "si lo hubiera anotado",
+   "une": "lo imaginamos cobrando"
+  },
+  {
+   "en": [
+    7,
+    "así"
+   ],
+   "se_ve": "llega otra persona",
+   "lugar": "banco",
+   "encuadre": "amplio 8 7",
+   "personas": {
+    "ex": {
+     "ropa": "sueter",
+     "donde": "banco",
+     "hace": "llega con el niño"
+    },
+    "nene": {
+     "ropa": "camisa",
+     "donde": "banco",
+     "hace": "la espera"
+    }
+   },
+   "objetos": [
+    "banco"
+   ],
+   "causa": "no puede solo"
+  },
+  {
+   "en": [
+    7,
+    "puede",
+    2
+   ],
+   "se_ve": "la ex sonríe",
+   "lugar": "banco",
+   "encuadre": "primer 18 0",
+   "personas": {
+    "ex": {
+     "ropa": "sueter",
+     "donde": "banco",
+     "hace": "se cruza de brazos"
+    }
+   },
+   "objetos": [
+    "banco"
+   ],
+   "causa": "ella lo cuida"
+  },
+  {
+   "en": [
+    7,
+    "ex"
+   ],
+   "se_ve": "ella se enoja",
+   "lugar": "banco",
+   "encuadre": "primer -9 0",
+   "personas": {
+    "ella": {
+     "ropa": "camisa",
+     "donde": "banco",
+     "hace": "se enoja"
+    }
+   },
+   "objetos": [
+    "banco"
+   ],
+   "causa": "se entera de la ex"
+  },
+  {
+   "en": [
+    8,
+    "y"
+   ],
+   "se_ve": "el contrato en blanco",
+   "lugar": "banco",
+   "encuadre": "medio -22 0",
+   "personas": {},
+   "objetos": [
+    "atril"
+   ],
+   "causa": "y si no anota a nadie"
+  },
+  {
+   "en": [
+    8,
+    "entonces"
+   ],
+   "se_ve": "el juez piensa",
+   "lugar": "banco",
+   "encuadre": "medio 30 0",
+   "personas": {
+    "juez": {
+     "ropa": "sueter",
+     "donde": "banco",
+     "hace": "piensa"
+    }
+   },
+   "objetos": [
+    "mazo"
+   ],
+   "causa": "sin nombre decide un juez"
+  },
+  {
+   "en": [
+    8,
+    "sin"
+   ],
+   "se_ve": "ella ante el juez",
+   "lugar": "banco",
+   "encuadre": "amplio -8 7",
+   "personas": {
+    "ella": {
+     "ropa": "camisa",
+     "donde": "banco",
+     "hace": "le muestra las manos"
+    },
+    "juez": {
+     "ropa": "sueter",
+     "donde": "banco",
+     "hace": "duda"
+    }
+   },
+   "objetos": [
+    "mazo"
+   ],
+   "causa": "el juez decide por ella"
+  },
+  {
+   "en": [
+    8,
+    "vivían"
+   ],
+   "se_ve": "ella recuerda la casa",
+   "lugar": "casa",
+   "encuadre": "amplio 26 7",
+   "personas": {
+    "ella": {
+     "ropa": "camisa",
+     "donde": "casa",
+     "hace": "lo señala"
+    },
+    "el": {
+     "ropa": "camisa",
+     "donde": "casa",
+     "hace": "sonríe"
+    }
+   },
+   "objetos": [
+    "casa"
+   ],
+   "causa": "tiene que probarlo",
+   "une": "la prueba es su vida juntos"
+  },
+  {
+   "en": [
+    9,
+    "así"
+   ],
+   "se_ve": "ella mira el celular",
+   "lugar": "casa",
+   "encuadre": "amplio -17 7",
+   "personas": {
+    "ella": {
+     "ropa": "camisa",
+     "donde": "casa",
+     "hace": "señala el celular"
+    }
+   },
+   "objetos": [
+    "celular"
+   ],
+   "causa": "para que no pase"
+  },
+  {
+   "en": [
+    9,
+    "busca"
+   ],
+   "se_ve": "el celular busca",
+   "lugar": "casa",
+   "encuadre": "medio 0 0",
+   "personas": {},
+   "objetos": [
+    "celular"
+   ],
+   "causa": "abre la aplicación"
+  },
+  {
+   "en": [
+    9,
+    "o"
+   ],
+   "se_ve": "ella pregunta en sucursal",
+   "lugar": "banco",
+   "encuadre": "amplio 15 7",
+   "personas": {
+    "ella": {
+     "ropa": "camisa",
+     "donde": "banco",
+     "hace": "pregunta"
+    },
+    "cajera": {
+     "ropa": "sueter",
+     "donde": "banco",
+     "hace": "contesta"
+    }
+   },
+   "objetos": [
+    "banco",
+    "banco"
+   ],
+   "causa": "otra forma de buscar",
+   "une": "la otra opción es ir"
+  },
+  {
+   "en": [
+    10,
+    "puedes"
+   ],
+   "se_ve": "ella cuenta dos",
+   "lugar": "banco",
+   "encuadre": "amplio -22 7",
+   "personas": {
+    "ella": {
+     "ropa": "camisa",
+     "donde": "banco",
+     "hace": "cuenta dos"
+    }
+   },
+   "objetos": [
+    "atril"
+   ],
+   "causa": "al preguntar descubre opciones"
+  },
+  {
+   "en": [
+    10,
+    "repartir"
+   ],
+   "se_ve": "los porcentajes",
+   "lugar": "banco",
+   "encuadre": "medio -14 0",
+   "personas": {},
+   "objetos": [
+    "atril"
+   ],
+   "causa": "se reparte"
+  },
+  {
+   "en": [
+    10,
+    "cambiarlo"
+   ],
+   "se_ve": "ella cambia el nombre",
+   "lugar": "casa",
+   "encuadre": "amplio 5 7",
+   "personas": {
+    "ella": {
+     "ropa": "camisa",
+     "donde": "casa",
+     "hace": "toca el celular"
+    }
+   },
+   "objetos": [
+    "celular"
+   ],
+   "causa": "puede cambiarlo",
+   "une": "lo hace desde casa"
+  },
+  {
+   "en": [
+    11,
+    "porque"
+   ],
+   "se_ve": "la mamá junto al papel",
+   "lugar": "banco",
+   "encuadre": "amplio -11 7",
+   "personas": {
+    "mama": {
+     "ropa": "camisa",
+     "donde": "banco",
+     "hace": "se encoge de hombros"
+    }
+   },
+   "objetos": [
+    "atril",
+    "banco"
+   ],
+   "causa": "volvemos a quien ganó",
+   "une": "la voz vuelve a la mamá"
+  },
+  {
+   "en": [
+    11,
+    "a"
+   ],
+   "se_ve": "la línea en blanco",
+   "lugar": "banco",
+   "encuadre": "medio -6 0",
+   "personas": {},
+   "objetos": [
+    "atril"
+   ],
+   "causa": "ahora te toca"
+  },
+  {
+   "en": [
+    11,
+    "tuyo"
+   ],
+   "se_ve": "ella te señala",
+   "lugar": "banco",
+   "encuadre": "primer 0 0",
+   "personas": {
+    "ella": {
+     "ropa": "camisa",
+     "donde": "banco",
+     "hace": "te señala"
+    }
+   },
+   "objetos": [
+    "banco"
+   ],
+   "causa": "la pregunta es para ti"
+  }
+ ]
+}

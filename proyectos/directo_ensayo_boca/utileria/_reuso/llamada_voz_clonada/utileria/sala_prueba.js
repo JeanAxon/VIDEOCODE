@@ -1,0 +1,113 @@
+// La sala del experimento (04 y 05): unas 300 personas con audífonos, una por mosaico; una de ellas de cerca; diez pares de suéteres.
+import * as THREE from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { V3, lim, mez, malla, cilindro, mate, lienzo, tubo } from './malla.js';
+import { crear, posarConTelefono } from './elenco.js';
+import { ladoGris, mesaGris } from './lado_gris.js';
+import { mosaico } from './entrada.js';
+import { sueterSuelto } from './sueter_suelto.js';
+
+const LOSA = 1.15; export const FILAS = 25; export const COLUMNAS = 12; const azar = (i) => { const s = Math.sin(i * 91.7 + 4.3) * 43758.5453; return s - Math.floor(s); };
+/** Audífonos de diadema con almohadillas, para una cabeza de medio ancho `r` (origen en su centro). */
+export function audifonos(r = 0.44, alto = 0.50, color = '#22262e', acento = '#ffc83d') {
+  const g = new THREE.Group(); const m = mate(color, { roughness: 0.5 }); const a = mate(acento, { roughness: 0.55 }); g.add(tubo(Array.from({ length: 17 }, (_, i) => { const t = (i / 16) * Math.PI; return V3(-Math.cos(t) * (r + 0.015), Math.sin(t) * alto, 0); }), [0.024, 0.032, 0.024], m, 60, 12));
+  for (const s of [-1, 1]) { const c = cilindro(0.115, 0.125, 0.075, m, s * (r + 0.035), -0.03, 0); c.rotation.z = Math.PI / 2; const d = cilindro(0.072, 0.072, 0.012, a, s * (r + 0.078), -0.03, 0); d.rotation.z = Math.PI / 2; const q = cilindro(0.120, 0.105, 0.045, mate('#4a4f59', { roughness: 0.9 }), s * (r - 0.018), -0.03, 0); q.rotation.z = Math.PI / 2; g.add(c, d, q); } return g;
+}
+/** Junta lo de un grupo en una sola malla (solo formas de un color). */
+const fundir = (objs) => mergeGeometries(objs.map((o) => { o.updateMatrixWorld(true); const q = o.geometry.clone().applyMatrix4(o.matrixWorld); const s = q.index ? q.toNonIndexed() : q; for (const k of Object.keys(s.attributes)) if (!['position', 'normal'].includes(k)) s.deleteAttribute(k); return s; }));
+const piezas = (g) => { const r = []; g.updateMatrixWorld(true); g.traverse((o) => { if (o.isMesh) r.push(o); }); return r; };
+/**
+ * Vecinos de cerca: personas de verdad (mismo molde de cara, ojos, pelo y ropa que la oyente). Se posan UNA vez, se funden por material y
+ * cada variante reutiliza esa geometría con otros colores: por fotograma solo se coloca su grupo.
+ */
+const MOLDES = {
+  hombre: ['hijo', 'sueter', { giro: 0, cabeza: [0.03, 0.10, 0.02], cara: { boca: 0.10, linea: 1, ceja: 0.10, abre: 0.95, mira: [0.25, -0.05] } }],
+  camisa: ['hijo', 'camisa', { giro: 0, cabeza: [0.10, -0.12, -0.03], cara: { boca: -0.10, linea: 1, ceja: 0.35, abre: 0.85, mira: [-0.20, -0.20] } }],
+  señora: ['madre', 'camisa', { giro: 0, cabeza: [0.04, -0.12, -0.03], cara: { boca: 0.15, linea: 1, ceja: 0.30, abre: 0.95, mira: [-0.25, 0] } }],
+  mujer: ['oyente', 'camisa', { giro: 0, cabeza: [0.08, 0.10, 0.03], cara: { boca: 0.10, linea: 1, ceja: 0.20, abre: 0.9, mira: [0.20, -0.10] } }],
+};
+/** [columna, fila respecto a la oyente (negativo = detrás), molde, piel, pelo, ropa, ancho y alto de cabeza, lentes] */
+const VECINOS = [
+  [-1, -1, 'hombre', '#8f5a3c', '#1c1512', '#4f7f9c', 0.97, 1.03, false], [1, -1, 'señora', '#dba583', '#a5502a', '#3f9a86', 1.0, 0.98, true],
+  [-1, -2, 'mujer', '#e0a585', '#b98a4a', '#c8606c', 0.98, 1.0, false], [1, -2, 'camisa', '#c98d68', '#5a3a24', '#d9d4c6', 1.04, 0.97, false], [0, -1, 'mujer', '#d59b78', '#3a2418', '#7a5aa0', 0.96, 0.95, false],
+  [-1, -3, 'camisa', '#b87650', '#2a1a14', '#d99a38', 0.98, 1.02, true], [1, -3, 'mujer', '#8f5a3c', '#1c1512', '#4a78b0', 1.0, 1.0, false],
+];
+const cerca = (a, b) => Math.hypot(a.r - b.r, a.g - b.g, a.b - b.b); const srgb = (c) => c.clone().convertLinearToSRGB(); const brilloDe = (c) => 0.3 * c.r + 0.6 * c.g + 0.1 * c.b;
+function molde([quien, ropa, pose]) {
+  const p = crear(quien, ropa); posarConTelefono(p, 0, { pos: [0, 0], ...pose }, { respira: 0 }); p.grupo.updateMatrixWorld(true); const grupos = new Map();
+  const visible = (o) => { for (let a = o; a; a = a.parent) if (!a.visible) return false; return true; }; const enCabeza = (o) => { for (let a = o; a; a = a.parent) if (a === p.cabeza) return true; return false; };
+  p.grupo.traverse((o) => { if (!o.isMesh || !visible(o)) return; const cab = enCabeza(o); const M = (cab ? p.cabeza : p.grupo).matrixWorld.clone().invert().multiply(o.matrixWorld); const m = o.material;
+    const junta = !Array.isArray(m) && !m.isShaderMaterial && !m.map && !Object.hasOwn(m, 'onBeforeCompile') && M.determinant() > 0 && !o.isInstancedMesh && !o.isSkinnedMesh && !Object.keys(o.geometry.morphAttributes).length;
+    const k = junta ? [cab, m.type, m.color.getHexString(), m.roughness, m.side, m.transparent, m.opacity, m.vertexColors, m.bumpMap?.uuid, m.normalMap?.uuid, m.roughnessMap?.uuid, o.castShadow, Object.keys(o.geometry.attributes).sort(), !!o.geometry.index].join() : o.uuid; if (!grupos.has(k)) grupos.set(k, { cab, m, o, junta, l: [] }); grupos.get(k).l.push([o, M]); });
+  const partes = [...grupos.values()].map(({ cab, m, o, junta, l }) => { const unida = junta && l.length > 1 ? mergeGeometries(l.map(([q, M]) => q.geometry.clone().applyMatrix4(M))) : null; return { cab, m, o, geo: unida || o.geometry, M: unida ? new THREE.Matrix4() : l[0][1] }; });
+  const prenda = partes.find((q) => !q.cab && q.m.map)?.m.color; p.cabeza.updateMatrix(); return { p, partes, prenda, cabeza: p.grupo.matrixWorld.clone().invert().multiply(p.cabeza.matrixWorld), escala: p.grupo.scale.x, y: p.grupo.position.y };
+}
+function vecino(b, [, , , piel, pelo, ropa, an, al, gafas]) {
+  const F = b.p.ficha; const g = new THREE.Group(); const cuerpo = new THREE.Group(); cuerpo.scale.setScalar(b.escala); cuerpo.position.y = b.y; const cab = new THREE.Group(); b.cabeza.decompose(cab.position, cab.quaternion, cab.scale); cab.scale.multiply(V3(an, al, 1)); cuerpo.add(cab); g.add(cuerpo);
+  const C = (h) => new THREE.Color(h); const P0 = srgb(C(F.pelo)); const P1 = srgb(C(F.canas || F.pelo)); const nPiel = C(piel); const nPelo = C(pelo); const nRopa = C(ropa); const hechos = new Map();
+  const esPelo = (c) => { const s = srgb(c); let d = 9; for (let i = 0; i <= 10; i += 1) d = Math.min(d, cerca(s, P0.clone().lerp(P1, i / 10))); return d < 0.10; };
+  const pinta = (m, dentro) => { if (Array.isArray(m) || !m.color || m.isShaderMaterial) return m; if (hechos.has(m)) return hechos.get(m); let c = null;
+    if (!m.map && (cerca(m.color, C(F.piel)) < 0.02 || cerca(m.color, C(F.nar || F.piel)) < 0.02)) c = nPiel; else if (dentro && !m.map && esPelo(m.color)) c = nPelo.clone().multiplyScalar(Math.min(1.5, Math.max(0.7, brilloDe(m.color) / brilloDe(C(F.pelo))))); else if (!dentro && m.map && b.prenda && cerca(srgb(m.color).multiplyScalar(1 / brilloDe(srgb(m.color))), srgb(b.prenda).multiplyScalar(1 / brilloDe(srgb(b.prenda)))) < 0.15) c = nRopa.clone().multiplyScalar(brilloDe(m.color) / brilloDe(b.prenda) * 1.15);
+    let n = m; if (c) { n = m.clone(); n.onBeforeCompile = m.onBeforeCompile; n.customProgramCacheKey = m.customProgramCacheKey; n.color.copy(c); } hechos.set(m, n); return n; };
+  /** La melena lleva el color en los vértices: se conserva su claroscuro y se cambia el tinte. */
+  const melena = (geo) => { const a = geo.attributes.color; const n = new THREE.BufferGeometry(); for (const k of Object.keys(geo.attributes)) n.setAttribute(k, geo.attributes[k]); n.setIndex(geo.index); const v = new Float32Array(a.count * 3); let s = 0; const lum = (i) => 0.3 * a.getX(i) + 0.6 * a.getY(i) + 0.1 * a.getZ(i); for (let i = 0; i < a.count; i += 1) s += lum(i) / a.count; for (let i = 0; i < a.count; i += 1) { const k = Math.min(1.8, lum(i) / s); v[i * 3] = nPelo.r * k; v[i * 3 + 1] = nPelo.g * k; v[i * 3 + 2] = nPelo.b * k; } n.setAttribute('color', new THREE.BufferAttribute(v, 3)); return n; };
+  for (const q of b.partes) { const esMelena = q.cab && q.m.vertexColors && q.geo.attributes.color?.itemSize >= 3 && q.m.color?.getHexString() === 'ffffff'; const o = new THREE.Mesh(esMelena ? melena(q.geo) : q.geo, esMelena ? q.m : pinta(q.m, q.cab)); o.matrixAutoUpdate = false; o.matrix.copy(q.M); o.castShadow = q.o.castShadow; o.receiveShadow = q.o.receiveShadow; o.renderOrder = q.o.renderOrder; o.onBeforeRender = q.o.onBeforeRender; (q.cab ? cab : cuerpo).add(o); }
+  const au = audifonos(F.R * 1.10, F.R * 1.29); au.position.set(0, -0.02, -0.01); cab.add(au);
+  if (gafas) { const m = mate('#3a2a22', { roughness: 0.4 }); const z = F.R * F.cara.fondo + 0.045; for (const s of [-1, 1]) { const aro = malla(new THREE.TorusGeometry(0.112, 0.010, 10, 40), m, s * F.ojo.x, F.ojo.y, z); aro.rotation.y = s * 0.16; cab.add(aro, tubo([V3(s * (F.ojo.x + 0.110), 0.02, z - 0.02), V3(s * F.R * 0.99, 0.03, 0.18), V3(s * F.R * 1.0, 0.02, 0.02)], [0.009, 0.009], m, 20, 8)); } cab.add(tubo([V3(-0.034, 0.02, z + 0.012), V3(0, 0.032, z + 0.022), V3(0.034, 0.02, z + 0.012)], [0.009, 0.009], m, 12, 8)); }
+  return g;
+}
+function vecinos() { const moldes = {}; const g = new THREE.Group(); g.lista = VECINOS.map((v) => { moldes[v[2]] ||= molde(MOLDES[v[2]]); const o = vecino(moldes[v[2]], v); g.add(o); return { o, dc: v[0], df: v[1] }; }); return g; }
+function gente() {
+  const b = mate('#fff'); const esf = (r, x, y, z, ex, ey, ez) => { const m = malla(new THREE.SphereGeometry(r, 28, 20), b, x, y, z); m.scale.set(ex, ey, ez); return m; }; const t = (p, r) => tubo(p, r, b, 14, 12);
+  const zC = (x, y) => 0.015 + 0.95 * Math.sqrt(Math.max(0, 0.1089 - (y / 1.08) ** 2 - (x / 0.94) ** 2)); // piel de la cara
+  /** Mano sencilla con cuatro dedos algo doblados y su pulgar, colgando de la manga. */
+  const manita = (s) => { const m = new THREE.Group(); m.position.set(s * 0.33, 1.035, 0.135); m.rotation.set(-0.22, s * -0.95, s * -0.06); m.scale.setScalar(1.22); m.add(esf(0.05, 0, -0.045, 0, 0.62, 1.25, 1.05)); const dedo = (r, l, y, z, rx, x = 0) => { const d = malla(new THREE.CapsuleGeometry(r, l, 3, 8), b, x, y, z); d.rotation.set(rx, 0, s * -0.22); m.add(d); }; [-0.036, -0.012, 0.012, 0.036].forEach((z, i) => dedo(0.0138, [0.040, 0.052, 0.056, 0.048][i], -0.118 - [0, 0.006, 0.008, 0.004][i], z, -z * 3, s * -0.010)); dedo(0.0150, 0.042, -0.055, 0.060, -0.55, s * -0.014); return piezas(m); };
+  const Y = 2.28; const cuerpo = fundir([malla(new THREE.LatheGeometry([[0.0, 1.0], [0.27, 1.0], [0.29, 1.2], [0.28, 1.5], [0.25, 1.72], [0.14, 1.83], [0, 1.85]].map(([x, y]) => new THREE.Vector2(x, y)), 28), b), ...[-1, 1].map((s) => t([V3(s * 0.21, 1.72, 0), V3(s * 0.34, 1.62, 0.0), V3(s * 0.37, 1.32, 0.04), V3(s * 0.33, 1.06, 0.13)], [0.085, 0.095, 0.075, 0.06]))]);
+  const piernas = fundir([-1, 1].map((s) => t([V3(s * 0.12, 1.05, 0), V3(s * 0.12, 0.5, 0.01), V3(s * 0.12, 0.05, 0.02)], [0.125, 0.095, 0.08])));
+  const piel = fundir([esf(0.33, 0, Y, 0.015, 0.94, 1.08, 0.95), esf(0.045, 0, Y - 0.05, 0.335, 1, 0.9, 1), t([V3(0, 1.78, 0), V3(0, 2.0, 0)], [0.09, 0.09]), ...[-1, 1].flatMap(manita)]);
+  const pelo = fundir([esf(0.345, 0, Y + 0.105, -0.085, 1.0, 1.0, 0.94), esf(0.30, 0, Y - 0.06, -0.12, 1.06, 1.0, 0.85), ...[-1, 1].map((s) => t([0.070, 0.112, 0.154].map((x, i) => V3(s * x, Y + [0.078, 0.090, 0.076][i], zC(x, 0.085) + 0.002)), [0.009, 0.011, 0.007]))]); const boca = fundir([t([-0.058, -0.030, 0, 0.030, 0.058].map((x) => V3(x, Y - 0.158 + 4.2 * x * x, zC(x, -0.158 + 4.2 * x * x) + 0.002)), [0.006, 0.010, 0.006])]); const zapatos = fundir([-1, 1].flatMap((s) => [esf(0.105, s * 0.12, 0.045, 0.075, 0.78, 0.72, 1.45), esf(0.105, s * 0.12, 0.014, 0.078, 0.84, 0.16, 1.52)])); const au = audifonos(0.345, 0.47); au.position.set(0, Y - 0.01, 0); const todo = piezas(au); const ojo = (s) => esf(0.041, s * 0.113, Y - 0.003, 0.338, 1, 1.05, 0.45); const blanco = fundir([-1, 1].map((s) => esf(0.075, s * 0.115, Y, 0.285, 1, 0.92, 0.75))); const negro = fundir([ojo(-1), ojo(1), todo[0], todo[1], todo[3], todo[4], todo[6]]); const amarillo = fundir([todo[2], todo[5]]);
+  const n = FILAS * COLUMNAS; const g = new THREE.Group(); const capa = (geo, colores) => { const m = new THREE.InstancedMesh(geo, mate('#ffffff', { roughness: 0.8 }), n); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; const c = new THREE.Color(); for (let i = 0; i < n; i += 1) m.setColorAt(i, c.set(colores[Math.floor(azar(i * 3 + colores.length) * colores.length)])); g.add(m); return m; };
+  const capas = [capa(cuerpo, ['#3f78a8', '#2f8f7c', '#e0a23a', '#c9d3d8', '#7a5aa0', '#d98a94', '#5b6b7d', '#efe6d2']), capa(piernas, ['#2f3648', '#4d4853', '#3b3e45']), capa(piel, ['#c98d68', '#b87650', '#e0a585', '#8f5a3c']), capa(pelo, ['#2a1a14', '#3a2114', '#6f625c', '#1c1512', '#8a5a34', '#b9b4bb']), capa(negro, ['#22262e']), capa(amarillo, ['#ffc83d']), capa(blanco, ['#f6f1e8']), capa(boca, ['#7c3230', '#8f4038']), capa(zapatos, ['#2b2b30', '#6b4226', '#e6e2d8', '#7a3b35'])];
+  const M = new THREE.Matrix4(); const Q = new THREE.Quaternion(); const sitio = (i) => [((i % COLUMNAS) - (COLUMNAS - 1) / 2) * LOSA, (Math.floor(i / COLUMNAS) - (FILAS - 1) / 2) * LOSA];
+  const cercanos = vecinos(); g.add(cercanos);
+  /** hay(distancia al centro, i): 0..1 qué tanto ha aparecido cada persona. falta: índice sin dibujar. Si el mosaico de la oyente está vacío y hay gente detrás, a su espalda van los vecinos detallados. */
+  g.poner = (hay, falta = -1) => { const suyo = falta >= 0 ? falta : 6 + 12 * COLUMNAS; /* mosaico de la oyente */ const e = (i) => { const [x, z] = sitio(i); return hay(Math.hypot(x, z * 0.62), i); }; const conElla = falta >= 0 || (e(suyo) < 0.01 && e(suyo - COLUMNAS) > 0.5); const ocupa = new Map(); for (const v of cercanos.lista) { const c = (suyo % COLUMNAS) + v.dc; const f = Math.floor(suyo / COLUMNAS) + v.df; v.o.visible = conElla && c >= 0 && c < COLUMNAS && f >= 0 && f < FILAS; if (v.o.visible) ocupa.set(f * COLUMNAS + c, v.o); } for (let i = 0; i < n; i += 1) { const [x, z] = sitio(i); const hk = Math.max(0.0001, hay(Math.hypot(x, z * 0.62), i)); const det = ocupa.get(i); const k = i === falta || det ? 0 : hk; Q.setFromAxisAngle(V3(0, 1, 0), 0.10 * (azar(i + 9) - 0.5)); if (det) { det.position.set(x, 0, z); det.quaternion.copy(Q); det.scale.setScalar(hk); det.visible = hk > 0.01; } M.compose(V3(x, 0.35 * Math.sin(Math.PI * lim(k)) * 0.4, z), Q, V3(k, k, k)); for (const c of capas) c.setMatrixAt(i, M); } for (const c of capas) c.instanceMatrix.needsUpdate = true; }; g.sitio = sitio; return g;
+}
+/** Etiqueta de cartón con cordel. Origen donde se ata. */
+export function etiqueta(texto, { ancho = 0.62, alto = 0.34, fondo = '#fff6df', tinta = '#23180a', px = 96 } = {}) {
+  const W = 640; const H = Math.round((W * alto) / ancho); const lin = texto.split('|'); const t = lienzo(W, H, (c) => { c.fillStyle = fondo; c.beginPath(); c.roundRect(5, 5, W - 10, H - 10, 44); c.fill(); c.strokeStyle = 'rgba(35,24,10,.35)'; c.lineWidth = 7; c.stroke(); c.fillStyle = tinta; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `800 ${px}px SoraVideo, sans-serif`; lin.forEach((l, i) => c.fillText(l, W / 2, H / 2 + 6 + (i - (lin.length - 1) / 2) * px * 1.06)); });
+  const g = new THREE.Group(); const m = new THREE.Mesh(new THREE.PlaneGeometry(ancho, alto), new THREE.MeshBasicMaterial({ map: t, transparent: true, side: THREE.DoubleSide, toneMapped: false })); m.position.y = -alto / 2 - 0.05; g.add(m); for (const s of [-1, 1]) { const h = tubo([V3(0, 0.02, 0), V3(s * 0.03, -0.055, 0)], [0.005, 0.005], mate('#8a6a45'), 6, 6); h.castShadow = false; g.add(h); } return g;
+}
+/** Hoja con cinco renglones de dos casillas: la oyente marca una por renglón. .marcar(k): avance de la marca del tercer renglón. */
+const CRUZ = (x, y) => [[x + 18, y + 10], [x + 80, y + 72], [x + 80, y + 10], [x + 18, y + 72]];
+function hoja() {
+  const W = 700; const H = 900; const pinta = (c, k) => { c.fillStyle = '#fbf8ef'; c.fillRect(0, 0, W, H); for (let i = 0; i < 5; i += 1) { const y = 120 + i * 160; c.fillStyle = '#3f78a8'; for (let q = 0; q < 9; q += 1) { const a = 10 + 34 * Math.abs(Math.sin(q * 1.9 + i)); c.fillRect(56 + q * 21, y + 40 - a, 10, a * 2); } for (const [j, x] of [340, 520].entries()) { c.strokeStyle = '#23303c'; c.lineWidth = 9; c.strokeRect(x, y - 8, 98, 98); const cual = [0, 0, 0, 1, 0][i]; const v = i < 2 ? 1 : i === 2 ? k : 0; if (j === cual && v > 0) { c.strokeStyle = '#2b2b30'; c.lineWidth = 13; c.lineCap = c.lineJoin = 'round'; /* una cruz se lee igual desde los dos lados de la mesa; la palomita se veía al revés */ const P = CRUZ(x, y); const a = lim(v / 0.42); const q = lim((v - 0.58) / 0.42); c.beginPath(); c.moveTo(...P[0]); c.lineTo(mez(P[0][0], P[1][0], a), mez(P[0][1], P[1][1], a)); if (q > 0) { c.moveTo(...P[2]); c.lineTo(mez(P[2][0], P[3][0], q), mez(P[2][1], P[3][1], q)); } c.stroke(); } } } };
+  const t = lienzo(W, H, (c) => pinta(c, 0)); const A = 0.56; const m = malla(new THREE.PlaneGeometry(A, (A * H) / W), mate('#ffffff', { map: t, roughness: 0.95 })); m.castShadow = false; let ult = -1;
+  m.marcar = (k) => { if (k !== ult) { ult = k; t.repintar((c) => pinta(c, k)); } const x = 340; const y = 120 + 320; const P = CRUZ(x, y); const [A0, B0, u] = k < 0.42 ? [P[0], P[1], k / 0.42] : k < 0.58 ? [P[1], P[2], (k - 0.42) / 0.16] : [P[2], P[3], (k - 0.58) / 0.42]; const q = [mez(A0[0], B0[0], lim(u)), mez(A0[1], B0[1], lim(u))]; m.updateWorldMatrix(true, false); return m.localToWorld(V3((q[0] / W - 0.5) * A, (0.5 - q[1] / H) * ((A * H) / W), 0.001)); }; return m;
+}
+/** Lápiz: .poner(punta, haciaLaCola). */
+function lapiz() { const g = new THREE.Group(); const c = (r1, r2, h, col, z) => { const m = cilindro(r1, r2, h, mate(col, { roughness: 0.5 }), 0, 0, z); m.rotation.x = Math.PI / 2; g.add(m); }; c(0.013, 0.001, 0.035, '#e8c79a', 0.0175); c(0.0045, 0.0005, 0.012, '#2b2b30', 0.006); c(0.013, 0.013, 0.24, '#e0a23a', 0.155); c(0.0135, 0.0135, 0.022, '#c9ced4', 0.286); c(0.013, 0.013, 0.028, '#d98a94', 0.311); g.largo = 0.325; /* la cola se ladea hacia el pulgar: así pasa por la horquilla y no a través del índice */ g.poner = (p, d) => { g.position.copy(p); g.quaternion.setFromUnitVectors(V3(0, 0, 1), d.clone().normalize().add(V3(0.36, 0, 0)).normalize()); g.updateMatrixWorld(true); }; return g; }
+
+const PARES = ['#d2402f', '#3f78a8', '#e0a23a', '#2f8f7c', '#7a5aa0', '#d9707c', '#4f8f45', '#5b6b7d', '#c96f45', '#2f6d86'];
+export const TUBOS = [4, 4, 2]; export const PASO = 0.635;
+/** Diez pares en tres tubos: ocho reciben etiqueta y dos no. Son veces, no personas. */
+function perchero() {
+  const g = new THREE.Group(); const me = new THREE.MeshStandardMaterial({ color: '#aab2bb', metalness: 0.8, roughness: 0.35 }); g.pares = []; let n = 0;
+  TUBOS.forEach((c, f) => { const y = 3.80 - f * 0.86; const b = cilindro(0.017, 0.017, 2.80, me, 0, y, 0); b.rotation.z = Math.PI / 2; g.add(b); for (let i = 0; i < c; i += 1) { const x = (i - (c - 1) / 2) * PASO; const s = sueterSuelto(PARES[n]); const par = new THREE.Group(); par.dos = []; par.position.set(x, y + 0.012, 0); for (const q of [-1, 1]) { const u = q < 0 ? s : s.clone(true); u.scale.setScalar(0.52); u.position.set(q * 0.135, 0, q * 0.055); u.rotation.y = q * 0.10; par.add(u); par.dos.push(u); } g.add(par); const e = n < 8 ? etiqueta('MISMA|PERSONA', { ancho: 0.615, alto: 0.285, px: 118 }) : null; if (e) { e.position.set(x, y - 0.36, 0.20); g.add(e); } g.pares.push({ par, etiqueta: e, y: y - 0.36, x }); n += 1; } });
+  for (const s of [-1, 1]) { g.add(cilindro(0.024, 0.026, 3.85, me, s * 1.40, 1.925, 0), malla(new THREE.SphereGeometry(0.031, 20, 14), me, s * 1.40, 3.855, 0)); for (const f of TUBOS.keys()) g.add(cilindro(0.034, 0.034, 0.075, me, s * 1.40, 3.80 - f * 0.86, 0)); } // los postes pasan de la barra alta y cada unión lleva su abrazadera
+  /** k: 0 separados, 1 los dos del par juntan manga con manga. */ g.juntar = (n, k) => g.pares[n].par.dos.forEach((u, i) => { const q = i ? 1 : -1; u.position.x = q * mez(0.150, 0.118, k); u.rotation.z = q * 0.10 * k; u.rotation.y = q * mez(0.10, 0.26, k); });
+  return g;
+}
+export function salaPrueba() {
+  const grupo = new THREE.Group(); const s = { grupo, gente: gente(), oyente: crear('oyente', 'camisa'), perchero: perchero(), hoja: hoja(), lapiz: lapiz(), mesa: mesaGris(1.7, 0.9) };
+  const F = s.oyente.ficha; const au = audifonos(0.440, 0.515); au.position.set(0, -0.02, -0.01); s.oyente.cabeza.add(au); s.audifonos = au;
+  const tx = mosaico(); tx.repeat.set(40, 40); tx.offset.set(0, 0.5); const piso = malla(new THREE.PlaneGeometry(40 * LOSA, 40 * LOSA), mate('#ffffff', { map: tx, roughness: 0.7 })); piso.rotation.x = -Math.PI / 2; piso.castShadow = false; s.piso = piso; s.fondo = ladoGris('#a9c4cf'); s.telon = new THREE.Mesh(new THREE.PlaneGeometry(120, 60), new THREE.MeshBasicMaterial({ color: '#c3d6dd' })); s.telon.position.set(0, 20, -17);
+  s.par = [sueterSuelto(), sueterSuelto()]; s.rotulo = [etiqueta('VOZ REAL', { ancho: 0.60, alto: 0.21, px: 104 }), etiqueta('COPIA', { ancho: 0.60, alto: 0.21, px: 112 })]; s.duda = [0, 1].map(() => etiqueta('¿?', { ancho: 0.60, alto: 0.21, px: 128, fondo: '#ffc83d' }));
+  const me = new THREE.MeshStandardMaterial({ color: '#aab2bb', metalness: 0.8, roughness: 0.35 }); s.barra = cilindro(0.022, 0.022, 4.4, me, 0, 0, 0); s.barra.rotation.z = Math.PI / 2;
+  grupo.add(s.gente, s.oyente.grupo, s.perchero, s.hoja, s.lapiz, s.mesa, s.piso, s.fondo, s.telon, ...s.par, ...s.rotulo, ...s.duda, s.barra);
+  const sol = new THREE.DirectionalLight('#fff4e2', 2.0); sol.castShadow = true; sol.shadow.mapSize.set(4096, 4096); sol.shadow.bias = -0.0006; sol.shadow.normalBias = 0.02; sol.shadow.radius = 5; const relleno = new THREE.DirectionalLight('#a9d4f0', 0.8); relleno.position.set(5, 4, 4); grupo.add(sol, sol.target, relleno, relleno.target, new THREE.HemisphereLight('#f4f8ff', '#b99a78', 0.95));
+  /** Enciende solo lo que pide el plano. area: medio lado que cubre la sombra; centro: a dónde mira el sol. */
+  s.ver = (nombres, { area = 3, centro = [0, 1.4, 0] } = {}) => { for (const [k, o] of Object.entries({ gente: s.gente, oyente: s.oyente.grupo, perchero: s.perchero, hoja: s.hoja, lapiz: s.lapiz, mesa: s.mesa, piso: s.piso, fondo: s.fondo, telon: s.telon, barra: s.barra })) o.visible = nombres.includes(k); for (const o of [...s.par, ...s.rotulo, ...s.duda]) o.visible = nombres.includes('par'); if (nombres.includes('par')) s.duda.forEach((o) => { o.visible = false; });
+    sol.position.set(centro[0] - 0.55 * area - 1.5, centro[1] + 1.6 * area + 2.5, centro[2] + 1.0 * area + 2); sol.target.position.set(...centro); Object.assign(sol.shadow.camera, { left: -area, right: area, top: area, bottom: -area, near: 0.3, far: 5 * area + 14 }); sol.shadow.camera.updateProjectionMatrix(); };
+  return s;
+}

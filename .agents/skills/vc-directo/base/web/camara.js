@@ -17,10 +17,13 @@ function enc(quien, tam = 'medio', o = {}) {
 function camara(s) {
   const r = Math.PI / 180, [x, y, z] = s.mira, C = CA();
   C.position.set(x + s.d * Math.sin(s.az * r) * Math.cos(s.el * r), y + s.d * Math.sin(s.el * r), z + s.d * Math.cos(s.az * r) * Math.cos(s.el * r));
-  C.up.set(Math.sin(s.rollo * r), Math.cos(s.rollo * r), 0); C.fov = s.fov; C.lookAt(x, y, z); C.updateProjectionMatrix();
+  C.up.set(Math.sin(s.rollo * r), Math.cos(s.rollo * r), 0); C.fov = s.fov; C.lookAt(x, y, z); C.updateProjectionMatrix(); alPublico();
 }
+/** Ángulo del plano para la luz: uno solo por plano, así las sombras no se mueven cuando se mueve la cámara. */
+let AZ_LUZ = 0;
 /** De un encuadre a otro. Nunca queda quieta del todo. */
 function toma(u, a, b = a, dur = 1.5, curva = 'suave') {
+  AZ_LUZ = dur < .6 ? b.az : (a.az + b.az) / 2;
   const k = CURVA[curva](cl(u / dur));
   const s = {};
   for (const n of ['d', 'az', 'el', 'rollo', 'fov']) s[n] = lerp(a[n], b[n], k);

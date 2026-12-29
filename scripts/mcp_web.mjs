@@ -22,7 +22,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { anotarPublicado, calcularCola, ponerPrimero, siguientePaso, textoCola } from './cola.mjs';
+import { anotarPublicado, calcularCola, ponerEnCola, ponerPrimero, quitarDeCola, siguientePaso, textoCola } from './cola.mjs';
 import { calcularLazo, cupoLazo } from './lazo.mjs';
 import { idDeTema, rutas } from './modo_chat.mjs';
 import { esAuto, esChat } from './modo_rapido.mjs';
@@ -114,19 +114,19 @@ const ACCIONES = [
   {
     name: 'ver_cola',
     title: 'Ver la cola del canal',
-    description: 'Dice qué toca hacer ahora y qué videos hay para publicar, terminar y medir. Úsala cuando el dueño pregunte qué sigue o qué tiene pendiente.',
+    description: 'Dice qué toca hacer ahora y enseña la cola en orden: la misma lista que el dueño ve y cambia en su interfaz. Úsala cuando el dueño pregunte qué sigue o qué tiene pendiente.',
     inputSchema: SIN_PARAMETROS,
     annotations: SOLO_LECTURA,
   },
   {
     name: 'anotar_en_cola',
     title: 'Anotar en la cola',
-    description: 'Apunta lo que dijo el dueño: que ya publicó un video, o que quiere uno antes que los demás. No publica nada.',
+    description: 'Apunta lo que dijo el dueño: que ya publicó un video, o que quiere añadir uno a la cola, ponerlo el primero o quitarlo. No publica nada.',
     inputSchema: {
       type: 'object',
       properties: {
         nombre: { type: 'string', description: 'El nombre del video tal como sale en ver_cola.' },
-        que: { type: 'string', enum: ['publicado', 'primero'] },
+        que: { type: 'string', enum: ['publicado', 'primero', 'poner', 'quitar'], description: 'publicado: ya está en las redes. primero: pasa al puesto 1. poner: se añade al final. quitar: sale de la cola.' },
         fecha: { type: 'string', description: 'Solo con publicado: el día en que lo publicó, AAAA-MM-DD. Sin fecha, hoy.' },
       },
       required: ['nombre', 'que'],
@@ -330,7 +330,9 @@ ${guionParaLeer()}`;
     try {
       if (que === 'publicado') anotarPublicado(nombre, fecha || undefined, raiz);
       else if (que === 'primero') ponerPrimero(nombre, raiz);
-      else throw new Error('«que» debe ser publicado o primero.');
+      else if (que === 'poner') ponerEnCola([nombre], { raiz });
+      else if (que === 'quitar') quitarDeCola([nombre], raiz);
+      else throw new Error('«que» debe ser publicado, primero, poner o quitar.');
     } catch (error) {
       return { error: true, texto: error.message };
     }

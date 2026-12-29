@@ -1,0 +1,36 @@
+{
+  "necesidades": [],
+  "ambientes": [],
+  "musica": [
+    {
+      "energia": "fuerte",
+      "palabra": "pasar",
+      "golpe": true,
+      "beat": "beat_01"
+    },
+    {
+      "energia": "maximo",
+      "palabra": "detenidos",
+      "golpe": true,
+      "beat": "beat_03"
+    },
+    {
+      "energia": "maximo",
+      "palabra": "frena",
+      "golpe": true,
+      "beat": "beat_06"
+    },
+    {
+      "energia": "maximo",
+      "palabra": "centavo",
+      "golpe": true,
+      "beat": "beat_08"
+    },
+    {
+      "energia": "maximo",
+      "palabra": "socio",
+      "golpe": true,
+      "beat": "beat_12"
+    }
+  ]
+}

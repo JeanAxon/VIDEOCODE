@@ -1,0 +1,17 @@
+{
+  "id": "_pruebas/ciudad_3d",
+  "titulo": "Muestra: recorrido por la ciudad 3D",
+  "fps": 30,
+  "resolucion": {
+    "ancho": 1080,
+    "alto": 1920
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titulo": "Del río al centro, por el puente",
+      "duracion": 6,
+      "archivo": "proyecto.js"
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 
 - **Título:** Cómo se construye y se arruina una casa: 3 errores fatales de obra
 - **Quién hace y quién revisa:** guion: lo hace un agente, lo revisa el dueño · imagenes: lo hace un agente, lo revisa el dueño
-- **Estado:** **EN CURSO · dueño (revisión)** · 14 beats · **Estilo:** 3D / Imperativo · **Skill visual:** `video-3d-procedural-remotion`
+- **Estado:** **NUEVA VERSIÓN EN CURSO (publicado el 2026-12-13) · dueño (revisión)** · 14 beats · **Estilo:** 3D / Imperativo · **Skill visual:** `video-3d-procedural-remotion`
 
 ## Estaciones
 | Estación | Estado | Detalle |

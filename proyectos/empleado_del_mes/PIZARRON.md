@@ -17,7 +17,7 @@
 | 3. Audio | ✅ | 171.2 s · QA audio: aprobado |
 | 4. Escenas | ✅ | 23/23 beats (escenas.json (escenas/2)) |
 | 5. Cierre | ⬜ | Aún no se ha corrido `npm run cerrar` |
-| 6. Publicación | ⬜ | Pendiente (`publicacion.md`) |
+| 6. Publicación | ⬜ | De prueba: no se publica |
 
 ## Bloqueos y fallos activos
 - Ningún fallo registrado en las compuertas corridas hasta ahora.

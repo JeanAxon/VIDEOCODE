@@ -46,4 +46,4 @@ svg += escenario({ lugar: 'parque', hora: 'atardecer', mas: [{ tipo: 'bicicleta'
 5. Tras tocar el molde: `npm run probar:escenarios` debe dar 0 fallos.
 
 ## Límites actuales
-Muebles, vehículos y árboles se ven siempre de frente o de lado: se acercan y se tapan bien, pero no giran. Edificios, casas, suelo y cuartos sí tienen volumen. Para sentar una persona usa `sentar({ guinada, brazos: 'mesa'|'regazo' })` de `@libreria/personajes2d`. En `sala` y `oficina` la lámpara `colgante` puede quedar a la altura de las cabezas: quítala de `cosas`. En un video se usa dentro de un plano (ver «Usarlos en un video» en `../personajes2d/GUIA.md`).
+Muebles, vehículos y árboles se ven siempre de frente o de lado: se acercan y se tapan bien, pero no giran. Edificios, casas, suelo y cuartos sí tienen volumen. Para sentar una persona usa `sentar({ guinada, brazos: 'mesa'|'regazo' })` de `@libreria/personajes2d`. En un video se usa dentro de un plano (ver «Usarlos en un video» en `../personajes2d/GUIA.md`).

@@ -1,0 +1,545 @@
+{
+ "nombra": {
+  "tarjeta": [
+   "plastico",
+   "lector"
+  ],
+  "farmacia": [
+   "mostrador",
+   "estante"
+  ],
+  "ahorros": "frasco",
+  "cuenta": "-no es un objeto: se ve como frasco, llaves o contrato",
+  "dinero": [
+   "frasco",
+   "rotuloElla"
+  ],
+  "juez": "mazo",
+  "recibos": "-no se dice",
+  "pastillas": "medicinas"
+ },
+ "planos": [
+  {
+   "en": [
+    1
+   ],
+   "se_ve": "la tarjeta en el lector",
+   "lugar": "farmacia",
+   "encuadre": "detalle 8 8",
+   "personas": {},
+   "objetos": [
+    "plastico",
+    "lector"
+   ],
+   "causa": "arranque"
+  },
+  {
+   "en": [
+    1,
+    "deuda"
+   ],
+   "se_ve": "la boticaria niega y Lupe se asusta",
+   "lugar": "farmacia",
+   "encuadre": "amplio -6 5",
+   "personas": {
+    "lupe": {
+     "ropa": "sueter",
+     "donde": "frente al mostrador",
+     "hace": "acerca la tarjeta"
+    },
+    "boti": {
+     "ropa": "laboratorio",
+     "donde": "detrás del mostrador",
+     "hace": "niega"
+    }
+   },
+   "objetos": [
+    "plastico",
+    "lector"
+   ],
+   "causa": "el lector acaba de rechazar",
+   "estado": {
+    "lector": "rechazada"
+   }
+  },
+  {
+   "en": [
+    2,
+    "a"
+   ],
+   "se_ve": "Lupe compra en la farmacia",
+   "lugar": "farmacia",
+   "encuadre": "amplio 10 7",
+   "personas": {
+    "lupe": {
+     "ropa": "sueter",
+     "donde": "frente al mostrador",
+     "hace": "va a pagar"
+    },
+    "boti": {
+     "ropa": "laboratorio",
+     "donde": "detrás del mostrador",
+     "hace": "explica"
+    }
+   },
+   "objetos": [
+    "medicinas",
+    "lector"
+   ],
+   "causa": "se presenta a quién le pasó",
+   "cambia": {
+    "lector": "se vuelve a intentar"
+   },
+   "estado": {
+    "lector": "listo"
+   }
+  },
+  {
+   "en": [
+    2,
+    "acerca"
+   ],
+   "se_ve": "acerca dos veces la tarjeta",
+   "lugar": "farmacia",
+   "encuadre": "detalle -12 12",
+   "personas": {},
+   "objetos": [
+    "plastico",
+    "lector"
+   ],
+   "causa": "va a pagar la compra"
+  },
+  {
+   "en": [
+    3,
+    "y"
+   ],
+   "se_ve": "sus ahorros en un frasco",
+   "lugar": "rincon de ahorros",
+   "encuadre": "medio -5 9",
+   "personas": {
+    "lupe": {
+     "ropa": "sueter",
+     "donde": "junto a la mesa",
+     "hace": "mira sus ahorros"
+    }
+   },
+   "objetos": [
+    "frasco"
+   ],
+   "causa": "pregunta por su dinero",
+   "une": "la voz pregunta por los ahorros"
+  },
+  {
+   "en": [
+    3,
+    "ahí"
+   ],
+   "se_ve": "una cadena atrapa el frasco",
+   "lugar": "rincon de ahorros",
+   "encuadre": "detalle -8 9",
+   "personas": {},
+   "objetos": [
+    "frasco",
+    "cadena"
+   ],
+   "causa": "los ahorros que acaba de mirar"
+  },
+  {
+   "en": [
+    3,
+    "por"
+   ],
+   "se_ve": "Beto con la hoja de deuda",
+   "lugar": "casa",
+   "encuadre": "medio 9 0",
+   "personas": {
+    "beto": {
+     "ropa": "camisa",
+     "donde": "en su casa",
+     "hace": "mira la deuda"
+    }
+   },
+   "objetos": [
+    "deuda"
+   ],
+   "causa": "la cadena es por la deuda de él",
+   "une": "la voz nombra a Beto"
+  },
+  {
+   "en": [
+    4,
+    "ella"
+   ],
+   "se_ve": "Lupe le da la llave",
+   "lugar": "casa",
+   "encuadre": "amplio 3 6",
+   "personas": {
+    "lupe": {
+     "ropa": "sueter",
+     "donde": "derecha",
+     "hace": "le da la llave"
+    },
+    "beto": {
+     "ropa": "camisa",
+     "donde": "izquierda",
+     "hace": "la recibe"
+    }
+   },
+   "objetos": [
+    "llave"
+   ],
+   "causa": "cómo quedó Beto en la cuenta",
+   "une": "la voz dice que ella misma lo puso",
+   "cambia": {
+    "beto": "un año antes"
+   }
+  },
+  {
+   "en": [
+    4,
+    "por"
+   ],
+   "se_ve": "Lupe enferma, con medicinas",
+   "lugar": "casa",
+   "encuadre": "medio -11 9",
+   "personas": {
+    "lupe": {
+     "ropa": "sueter",
+     "donde": "junto a la mesa",
+     "hace": "se toca la frente"
+    }
+   },
+   "objetos": [
+    "medicinas"
+   ],
+   "causa": "la razón por la que le dio la llave",
+   "cambia": {
+    "lupe": "ya en otro momento, se sienta a la mesa"
+   }
+  },
+  {
+   "en": [
+    5,
+    "pero"
+   ],
+   "se_ve": "el contrato con dos titulares",
+   "lugar": "banco",
+   "encuadre": "detalle 4 4",
+   "personas": {},
+   "objetos": [
+    "contrato"
+   ],
+   "causa": "lo que de verdad firmaron",
+   "une": "del motivo al papel firmado"
+  },
+  {
+   "en": [
+    5,
+    "sino"
+   ],
+   "se_ve": "la llave se vuelve dos",
+   "lugar": "banco",
+   "encuadre": "detalle 10 12",
+   "personas": {},
+   "objetos": [
+    "llave",
+    "llave2"
+   ],
+   "causa": "el papel da los mismos permisos"
+  },
+  {
+   "en": [
+    6,
+    "por"
+   ],
+   "se_ve": "mazo del juez y la orden",
+   "lugar": "rincon de ahorros",
+   "encuadre": "detalle -30 14",
+   "personas": {},
+   "objetos": [
+    "mazo",
+    "orden"
+   ],
+   "causa": "con dos dueños, la deuda alcanza la cuenta",
+   "une": "la voz nombra al juez"
+  },
+  {
+   "en": [
+    6,
+    "en"
+   ],
+   "se_ve": "la cuenta entera encadenada",
+   "lugar": "rincon de ahorros",
+   "encuadre": "detalle 0 12",
+   "personas": {},
+   "objetos": [
+    "frasco",
+    "cadena"
+   ],
+   "causa": "la orden del juez"
+  },
+  {
+   "en": [
+    7,
+    "en"
+   ],
+   "se_ve": "dos frascos, uno encadenado",
+   "lugar": "rincon de ahorros",
+   "encuadre": "medio 0 12",
+   "personas": {},
+   "objetos": [
+    "frascoBeto",
+    "cadenaBeto",
+    "frasco"
+   ],
+   "causa": "la otra forma de repartir"
+  },
+  {
+   "en": [
+    7,
+    "y"
+   ],
+   "se_ve": "Lupe junta recibos",
+   "lugar": "banco",
+   "encuadre": "medio 22 13",
+   "personas": {
+    "lupe": {
+     "ropa": "sueter",
+     "donde": "detrás del escritorio",
+     "hace": "mira recibos"
+    }
+   },
+   "objetos": [
+    "recibo1",
+    "recibo2"
+   ],
+   "causa": "tiene que probar su parte",
+   "une": "la voz dice que le toca probar"
+  },
+  {
+   "en": [
+    8,
+    "y"
+   ],
+   "se_ve": "el contrato con una sola firma",
+   "lugar": "banco",
+   "encuadre": "detalle 12 5",
+   "personas": {},
+   "objetos": [
+    "firma"
+   ],
+   "causa": "mientras revisa papeles descubre más"
+  },
+  {
+   "en": [
+    8,
+    "beto"
+   ],
+   "se_ve": "Beto se lleva los billetes",
+   "lugar": "casa",
+   "encuadre": "medio -28 4",
+   "personas": {
+    "beto": {
+     "ropa": "camisa",
+     "donde": "junto a la mesa",
+     "hace": "saca los billetes"
+    }
+   },
+   "objetos": [
+    "frasco"
+   ],
+   "causa": "lo que una sola firma permite",
+   "une": "la voz nombra a Beto y el dinero"
+  },
+  {
+   "en": [
+    9,
+    "lo"
+   ],
+   "se_ve": "documento de firma autorizada",
+   "lugar": "banco",
+   "encuadre": "detalle -26 7",
+   "personas": {},
+   "objetos": [
+    "autorizada"
+   ],
+   "causa": "la alternativa a darle todo",
+   "une": "la voz pasa a lo que ella quería"
+  },
+  {
+   "en": [
+    9,
+    "él"
+   ],
+   "se_ve": "Beto paga en la farmacia",
+   "lugar": "farmacia",
+   "encuadre": "amplio 12 8",
+   "personas": {
+    "beto": {
+     "ropa": "camisa",
+     "donde": "frente al mostrador",
+     "hace": "paga"
+    },
+    "boti": {
+     "ropa": "laboratorio",
+     "donde": "detrás del mostrador",
+     "hace": "asiente"
+    }
+   },
+   "objetos": [
+    "lector",
+    "plastico"
+   ],
+   "causa": "con la firma él puede pagar",
+   "une": "paga sus cosas en la farmacia",
+   "cambia": {
+    "beto": "paga por ella",
+    "lector": "la tarjeta ahora sí pasa"
+   },
+   "estado": {
+    "lector": "aceptada"
+   }
+  },
+  {
+   "en": [
+    9,
+    "pero"
+   ],
+   "se_ve": "Lupe con su frasco libre",
+   "lugar": "rincon de ahorros",
+   "encuadre": "medio 8 9",
+   "personas": {
+    "lupe": {
+     "ropa": "sueter",
+     "donde": "junto a la mesa",
+     "hace": "asiente"
+    }
+   },
+   "objetos": [
+    "frasco",
+    "rotuloElla"
+   ],
+   "causa": "el dinero sigue en su frasco",
+   "une": "la voz dice que el dinero es de ella"
+  },
+  {
+   "en": [
+    10,
+    "y"
+   ],
+   "se_ve": "documento de beneficiario",
+   "lugar": "banco",
+   "encuadre": "detalle 26 2",
+   "personas": {},
+   "objetos": [
+    "beneficiario"
+   ],
+   "causa": "falta qué pasa cuando ella no esté",
+   "une": "la voz pasa a la herencia"
+  },
+  {
+   "en": [
+    10,
+    "mientras"
+   ],
+   "se_ve": "Beto espera, ella niega",
+   "lugar": "casa",
+   "encuadre": "amplio -9 6",
+   "personas": {
+    "lupe": {
+     "ropa": "sueter",
+     "donde": "derecha",
+     "hace": "niega"
+    },
+    "beto": {
+     "ropa": "camisa",
+     "donde": "izquierda",
+     "hace": "se encoge de hombros"
+    }
+   },
+   "objetos": [],
+   "causa": "mientras viva no toca nada",
+   "une": "mientras ella viva"
+  },
+  {
+   "en": [
+    11,
+    "cada"
+   ],
+   "se_ve": "el contrato para revisar",
+   "lugar": "banco",
+   "encuadre": "detalle 26 12",
+   "personas": {},
+   "objetos": [
+    "firmaUna"
+   ],
+   "causa": "todo depende de lo que diga el contrato",
+   "une": "la voz pide revisar el contrato"
+  },
+  {
+   "en": [
+    12,
+    "doña"
+   ],
+   "se_ve": "Beto le trae las pastillas",
+   "lugar": "casa",
+   "encuadre": "amplio 26 6",
+   "personas": {
+    "beto": {
+     "ropa": "camisa",
+     "donde": "izquierda",
+     "hace": "le da las pastillas"
+    },
+    "lupe": {
+     "ropa": "sueter",
+     "donde": "derecha",
+     "hace": "las recibe"
+    }
+   },
+   "objetos": [
+    "medicinas"
+   ],
+   "causa": "solo buscaba ayuda",
+   "une": "vuelve a las pastillas"
+  },
+  {
+   "en": [
+    12,
+    "y"
+   ],
+   "se_ve": "dos llaves iguales",
+   "lugar": "banco",
+   "encuadre": "detalle -28 22",
+   "personas": {},
+   "objetos": [
+    "llave",
+    "llave2"
+   ],
+   "causa": "la ayuda terminó en sociedad",
+   "une": "la palabra socio"
+  },
+  {
+   "en": [
+    12,
+    "quién",
+    2
+   ],
+   "se_ve": "Lupe pregunta con la tarjeta",
+   "lugar": "farmacia",
+   "encuadre": "medio 2 4",
+   "personas": {
+    "lupe": {
+     "ropa": "sueter",
+     "donde": "frente al mostrador",
+     "hace": "enseña la tarjeta"
+    }
+   },
+   "objetos": [
+    "plastico"
+   ],
+   "causa": "cierra donde empezó",
+   "une": "vuelve a la tarjeta del principio"
+  }
+ ]
+}

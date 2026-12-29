@@ -3,7 +3,7 @@
 > **Estado vivo automático (0 tokens).** Punto único de entrada para retomar el proyecto con cualquier modelo. No edites este archivo a mano (`npm run pizarron -- --proyecto=cajero_billete_falso`).
 
 - **Título:** El cajero te dio un billete falso: qué hacer antes de entregarlo
-- **Estado:** **EN CURSO · escenas** · 13 beats (84.1 s) · **Estilo:** Dibujo 2D del cajero · **Skill visual:** `vc-laboratorio2d`
+- **Estado:** **PUBLICADO el 2026-12-24** · 13 beats (84.1 s) · **Estilo:** Dibujo 2D del cajero · **Skill visual:** `vc-laboratorio2d`
 - **Gasto acumulado:** 46.4 M tokens (~33.3 USD API) · recargado 0.8 M
 
 ## Estaciones
@@ -24,8 +24,8 @@
 - **Decisiones del dueño:** 2026-12-23: aceptó hacer un video hermano de `cajero_no_entrego_dinero` con el tema «El cajero te dio un billete falso»: «Empieza el guion».
 
 ## Siguiente paso (contexto mínimo obligatorio)
-- **Estación:** `escenas` · **Modelo recomendado:** `Opus / Pro (creativo/visual)`
-- **Skill única a cargar:** `vc-laboratorio2d`
-- **Acción exacta:** Corregir únicamente estetica (beat_04, beat_11, beat_12) y relanzar `npm run cerrar -- --proyecto=cajero_billete_falso`
-- **Lee SOLO:** `proyectos/cajero_billete_falso/PIZARRON.md`, `proyectos/cajero_billete_falso/FICHA_ESCENAS.md`, `salida/cajero_billete_falso/estetica_peores.png`, `proyectos/cajero_billete_falso/escenas.json`
+- **Estación:** `publicado` · **Modelo recomendado:** `ninguno: no se lanzan agentes`
+- **Skill única a cargar:** `vc-aprender (solo si hay capturas sin leer)`
+- **Acción exacta:** No hay nada que producir. Cuando el video deje de crecer, el dueño deja sus capturas en `rendimiento/` y se corre `npm run rendimiento`
+- **Lee SOLO:** `proyectos/cajero_billete_falso/PIZARRON.md`, `proyectos/cajero_billete_falso/guion.json`
 - **PROHIBIDO leer (ahorro de contexto):** `AVANCE.md` completo, `qa_resultados.json` completo, `utileria/anclasPalabras.js`, `libreria/*.js` enteros, respaldos (`.snapshots/`, `piezas_previas/`), beats ya aprobados que no vayas a tocar ni skills de otras estaciones.

@@ -26,7 +26,7 @@ import { RAIZ_REPO as RAIZ, leerJsonOpcional, resolverRutasProyecto } from './nu
 import { esRapido } from './modo_rapido.mjs';
 import { aplicaRitmo } from './auditoria_ritmo.mjs';
 import { esEscena3D } from './auditoria_visual.mjs';
-import { abrirNavegador } from './equipo_local.mjs';
+import { abrirNavegador, encontrarChromiumOpcional } from './equipo_local.mjs';
 
 export const MIN_PIEZAS = 4;
 // Aprobado por el dueño antes de que existiera la regla (2026-12-23). No añadas videos nuevos.
@@ -236,7 +236,9 @@ export async function capturarPiezas(id, solo = null, { entornoCompartido = null
       const { chromium } = await import('playwright-core');
       servidor = await createServer({ configFile: path.join(RAIZ, 'vite.config.mjs'), server: { host: '127.0.0.1', port: 0 }, logLevel: 'silent' });
       await servidor.listen();
-      navegador = await abrirNavegador(chromium, { carpeta: r.carpetaProyecto });
+      // El mismo Chromium que usa `cerrar`: con otro, la misma pieza sale distinta y se pierde el juicio.
+      const ejecutable = encontrarChromiumOpcional(chromium);
+      navegador = await abrirNavegador(chromium, { ...(ejecutable ? { executablePath: ejecutable } : {}), carpeta: r.carpetaProyecto });
       url = `http://127.0.0.1:${servidor.httpServer.address().port}/proyectos/${r.id}/index.html`;
     }
     pagina = await navegador.newPage({ viewport: { width: 720, height: 1280 } });

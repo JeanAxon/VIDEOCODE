@@ -15,6 +15,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { estadoPrueba, listarPruebas } from './pruebas.mjs';
+import { apartado, leerRegistro } from './registro_canal.mjs';
 import { avisosRecetas, leerReceta, mensajeFalta, resultados } from './recetas_gancho.mjs';
 
 export const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -206,10 +207,12 @@ export function calcularLazo(raiz = RAIZ) {
     .sort((a, b) => (a.publicadoMs ?? 0) - (b.publicadoMs ?? 0));
   const estables = videos.filter((v) => v.medido && v.retencionPct !== null);
   const lotes = new Map();
+  const registro = leerRegistro(raiz);
   for (const id of ids) {
     const p = leerPrediccion(id, raiz);
-    if (!p || p.retirado || !Number.isInteger(p.lote)) continue;
+    if (!p || p.retirado || !Number.isInteger(p.lote) || estadoPrueba(id, raiz) === 'prueba') continue;
     const video = videos.find((v) => v.id === id) || null;
+    if (!video && apartado(registro, id)) continue; // el dueño lo archivó sin publicarlo: deja libre su sitio
     if (!lotes.has(p.lote)) lotes.set(p.lote, { numero: p.lote, miembros: [] });
     lotes.get(p.lote).miembros.push({ id, prediccion: p, video, medido: Boolean(video?.medido) });
   }

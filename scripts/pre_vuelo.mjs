@@ -20,6 +20,7 @@ import {
   normalizarNombrePerfil,
   estimarDuracionGuion,
   auditarSfxGuion,
+  revisarMusicaAjena,
   esProyectoLegado,
 } from './limites_duros.mjs';
 import { cargarActuaciones, validarSegmentosBeat } from './actuaciones.mjs';
@@ -649,11 +650,12 @@ function revisarGuion(proyecto) {
   // 2) Música permitida
   const musica = guion?.musica;
   if (musica) {
+    const { autorizada } = revisarMusicaAjena(musica); // solo por video y con aviso; el resto de la lista no cambia
     const pistasOk = new Set(limites?.musica?.pistasPermitidas || []);
     const archivosOk = new Set(
       (limites?.musica?.archivosPermitidos || []).map((a) => a.replace(/\\/g, '/').toLowerCase())
     );
-    if (musica.pista && pistasOk.size > 0 && !pistasOk.has(musica.pista)) {
+    if (musica.pista && pistasOk.size > 0 && !pistasOk.has(musica.pista) && !autorizada) {
       fallos.push({
         regla: 'guion_musica_no_permitida',
         archivo: relGuion,
@@ -662,7 +664,7 @@ function revisarGuion(proyecto) {
     }
     if (musica.archivo && archivosOk.size > 0) {
       const normArch = String(musica.archivo).replace(/\\/g, '/').toLowerCase();
-      if (!archivosOk.has(normArch)) {
+      if (!archivosOk.has(normArch) && !(autorizada && /^libreria\/audio\/musica\/[^/]+\.wav$/.test(normArch))) {
         fallos.push({
           regla: 'guion_musica_archivo_no_permitido',
           archivo: relGuion,
@@ -902,6 +904,8 @@ export function revisarAvisosGuionProyecto(proyecto) {
   const limitesBase = cargarLimitesDuros();
   const { nombrePerfil, perfil } = resolverPerfilProyecto({ guion, proyectoJson, limites: limitesBase, proyectoId: proyecto });
   const aud = auditarSfxGuion({ guion, perfil, dirProyecto });
+  const { aviso: avisoMusica } = revisarMusicaAjena(guion.musica);
+  if (avisoMusica) avisos.push(`[musica_ajena] ${avisoMusica}`);
 
   if (aud.repetidos.length > 0) {
     const muestra = aud.repetidos

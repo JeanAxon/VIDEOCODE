@@ -1,0 +1,22 @@
+{ "titulo": "OREJAS",
+  "voz": "narrador_principal",
+  "musica": "stupy_doo_audio_1_original",
+  "autorizadaPorDueno": true,
+  "necesita": ["silla", "-casa"],
+  "partes": [
+    { "texto": "Don Julio jura que su peluquero le ha estirado las orejas a puros tirones.", "pausa": 0.25, "sfx": [["banco_ampliado/elastico_estirar", 0.4, -10]] },
+    { "texto": "El peluquero se defiende muy ofendido: yo solo corto pelo y las orejas las estiran los años.", "pausa": 0.2, "sfx": [["banco_ampliado/tijeras_cortar_01", 0.1, -12]] },
+    { "texto": "Y saca la prueba: [pausa] un médico midió con una regla las orejas de doscientas seis personas.", "pausa": 0.15, "sfx": [["banco_cc0/pagina_pasar_01", 0.1, -12]] },
+    { "texto": "Tenían entre treinta y noventa y tres años, y los mayores las tenían más largas.", "pausa": 0.2, "sfx": [["banco_cc0/pop_01", 0.3, -14]] },
+    { "texto": "Salía a unas dos décimas de milímetro más por cada año que habían cumplido.", "pausa": 0.15, "sfx": [["banco_cc0/pop_entrada_01", 0.2, -14]] },
+    { "texto": "En treinta años eso suma casi el grueso de un lápiz, dice muy serio el peluquero.", "pausa": 0.3, "sfx": [["banco_cc0/impacto_madera_01", 1.6, -12]] },
+    { "texto": "Don Julio protesta: [pausa] a mí nadie me midió las orejas cuando era muchacho.", "pausa": 0.2, "sfx": [["banco_ampliado/quejido_uf_01", 0.1, -12]] },
+    { "texto": "Y hace bien en dudar, porque compararon personas de distinta edad, no las mismas con los años.", "pausa": 0.2, "sfx": [["banco_cc0/pop_gota_01", 0.2, -14]] },
+    { "texto": "Otros estudios encontraron menos crecimiento, aunque en todos ganaban las orejas de los mayores.", "pausa": 0.25, "sfx": [["banco_cc0/pagina_pasar_01", 0.1, -13]] },
+    { "texto": "Lo que más se alarga es el lóbulo, esa parte blandita donde se cuelgan los aretes.", "pausa": 0.2, "sfx": [["banco_ampliado/baboso_estirar", 0.3, -13]] },
+    { "texto": "Arriba, el cartílago va perdiendo elastina y eso es como perder el resorte, así que la gravedad hace lo suyo, según se cree.", "pausa": 0.25, "sfx": [["banco_ampliado/resorte_salto", 0.9, -12]] },
+    { "texto": "Don Julio se anima: [pausa] entonces con estas orejotas voy a vivir más de cien años.", "pausa": 0.25, "sfx": [["banco_ampliado/campana_mostrador_01", 0.2, -13]] },
+    { "texto": "El peluquero niega con la cabeza: ya lo estudiaron, y el lóbulo largo no anuncia una vida larga.", "pausa": 0.3, "sfx": [["banco_ampliado/tijeras_cortar_01", 0.1, -13]] },
+    { "texto": "Don Julio pregunta si al menos le puede dejar un corte que las disimule.", "pausa": 0.2, "sfx": [["banco_ampliado/silla_arrastrar_01", 0.1, -13]] },
+    { "texto": "El peluquero mira su calva y contesta: [pausa larga] con ese pelo, don Julio, ni un milagro.", "pausa": 0.6, "sfx": [["banco_ampliado/quejido_gracioso_01", 3.3, -11]] }
+  ] }

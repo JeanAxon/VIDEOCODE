@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ponerEnCola, quitarDeCola } from '../scripts/cola.mjs';
 import { sesionOcupadaLocal } from '../scripts/en_colab.mjs';
 import { crearSnapshot } from '../scripts/snapshots.mjs';
 import { crearAdministracion } from './administracion.mjs';
@@ -13,6 +14,7 @@ import { crearCapturas } from './capturas.mjs';
 import { crearDatos } from './datos.mjs';
 import { crearMiniaturas } from './miniaturas.mjs';
 import { crearPapelera } from './papelera.mjs';
+import { mover as moverDeSeccion } from './secciones.mjs';
 import { crearRendimiento } from './rendimiento.mjs';
 import { crearTrabajos } from './trabajos.mjs';
 
@@ -103,6 +105,7 @@ export async function crearServidorInterfaz({ puerto = 3456, host = '127.0.0.1',
   const trabajos = crearTrabajos({ raiz, alTerminar: () => datos.olvidar() });
   const dirSalida = path.join(raiz, 'salida');
   const oyentes = new Set();
+  const visible = ({ rutaPortada, hechos, ...p }) => p; // lo interno no sale a la pantalla
 
   const enviarMiniatura = async (req, res, origen, ancho) => {
     const lista = await miniatura(origen, ancho);
@@ -124,7 +127,7 @@ export async function crearServidorInterfaz({ puerto = 3456, host = '127.0.0.1',
     const lee = req.method === 'GET';
     if (!lee && req.method !== 'POST') throw error('Método no permitido.', 405);
     if (lee && recurso === 'avisos') return avisos(req, res);
-    if (lee && recurso === 'biblioteca') return responderJson(req, res, { proyectos: (await datos.biblioteca()).map(({ rutaPortada, ...p }) => p) });
+    if (lee && recurso === 'biblioteca') return responderJson(req, res, { proyectos: (await datos.biblioteca()).map(visible) });
     if (lee && recurso === 'colab') return responderJson(req, res, { ocupado: sesionOcupadaLocal() });
     if (lee && recurso === 'rendimiento') {
       const proyectos = (await datos.biblioteca()).filter((p) => !p.esIdea);
@@ -133,7 +136,7 @@ export async function crearServidorInterfaz({ puerto = 3456, host = '127.0.0.1',
     }
     if (lee && recurso === 'papelera') return responderJson(req, res, { papelera: papelera.lista(), espacio: await papelera.espacio((await datos.biblioteca()).map((p) => p.id)) });
     if (lee && recurso === 'proyecto' && id && !accion) {
-      const d = await datos.detalle(id); const { rutaPortada, ...ficha } = d.ficha; return responderJson(req, res, { ...d, ficha, capturas: capturas.listar(ficha.id) });
+      const d = await datos.detalle(id); const ficha = visible(d.ficha); return responderJson(req, res, { ...d, ficha, capturas: capturas.listar(ficha.id) });
     }
     if (!lee && recurso === 'proyecto' && accion === 'capturas') {
       const video = datos.rutas(id).id;
@@ -147,13 +150,34 @@ export async function crearServidorInterfaz({ puerto = 3456, host = '127.0.0.1',
         if (trabajos.enMarcha() && trabajos.actual().proyecto === id) throw error('Hay un trabajo en marcha con este video. Guarda cuando termine.', 409);
         return responderJson(req, res, { guion: datos.guardarGuion(id, cuerpo, respaldar) });
       }
-      if (recurso === 'proyecto' && accion === 'administrar') {
-        administracion.guardar(datos.rutas(id).id, cuerpo);
+      if (recurso === 'proyecto' && accion === 'fecha') {
+        administracion.ponerFecha(datos.rutas(id).id, cuerpo.fecha ?? null);
         datos.olvidar();
         return responderJson(req, res, { ok: true });
       }
-      if (recurso === 'proyecto' && accion === 'mover') {
-        administracion.mover(datos.rutas(id).id, cuerpo.paso, (await datos.biblioteca()).filter((p) => p.fase === 'cola').map((p) => p.id));
+      // Única puerta para cambiar videos de sección: { ids, destino, dia }. Los que no pueden se quedan y se dice por qué.
+      if (recurso === 'secciones' && id === 'mover') {
+        datos.olvidar();
+        const pedidos = new Set(Array.isArray(cuerpo.ids) ? cuerpo.ids : []);
+        const videos = (await datos.biblioteca()).filter((p) => pedidos.has(p.id));
+        if (!videos.length || videos.length !== pedidos.size) throw error('Alguno de esos videos ya no existe. Recarga la página.', 400);
+        const movidos = [];
+        const rechazados = [];
+        try {
+          for (const v of videos) {
+            try {
+              if (trabajos.enMarcha() && trabajos.actual().proyecto === v.id) throw error('Se está terminando ahora. Espera o detenlo.', 409);
+              if (await moverDeSeccion({ ...v.hechos, id: v.id, fase: v.fase, destinos: v.destinos }, cuerpo.destino, { dia: cuerpo.dia, raiz })) movidos.push(v.id);
+            } catch (e) { rechazados.push({ id: v.id, titulo: v.titulo, motivo: e.codigoHttp ? e.message : 'No se pudo mover.' }); if (!e.codigoHttp) console.error(`[interfaz] ${v.id}:`, e); }
+          }
+        } finally { datos.olvidar(); }
+        return responderJson(req, res, { movidos, rechazados });
+      }
+      // La cola: { ids, puesto } la ordena o añade; { ids } la quita. Es la misma que usan los agentes.
+      if (recurso === 'cola' && ['poner', 'quitar'].includes(id)) {
+        const ids = (Array.isArray(cuerpo.ids) ? cuerpo.ids : []).map((x) => datos.rutas(x).id);
+        if (!ids.length) throw error('No hay ningún video elegido.', 400);
+        try { if (id === 'poner') ponerEnCola(ids, { puesto: cuerpo.puesto ?? null, raiz }); else quitarDeCola(ids, raiz); } catch (e) { throw error(e.message, 400); }
         datos.olvidar();
         return responderJson(req, res, { ok: true });
       }

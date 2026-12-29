@@ -1,0 +1,6 @@
+// Peso de la cara sin navegador: node peso.mjs
+const ctx = new Proxy({}, { get: (t, k) => k === 'createLinearGradient' ? () => ({ addColorStop() {} }) : k === 'createImageData' ? (w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }) : t[k] ?? (() => {}), set: (t, k, v) => (t[k] = v, true) });
+globalThis.document = { createElement: () => ({ getContext: () => ctx, width: 0, height: 0 }), createElementNS: () => ({}) };
+const { crearCabezaCine } = await import(process.argv[2] || '../../libreria/piezas3d/cabeza_cine.js');
+const tri = (g) => { let n = 0; const f = (o) => { if (!o.visible) return; if (o.isMesh) n += (o.geometry.index?.count ?? o.geometry.attributes.position.count) / 3 * (o.count ?? 1); o.children.forEach(f); }; f(g); return n; };
+for (const detalle of [0, 1]) { let t = performance.now(); const c = crearCabezaCine({ forma: 'corazon', peinado: 'melena' }); const crear = performance.now() - t; const R = (b) => ({ boca: 1, ancho: .115, abreBoca: b, dientes: 1, detalle }); c.expresar(R(.06)); const total = tri(c.g); t = performance.now(); for (let i = 0; i < 20; i += 1) c.expresar(R(.05 + i * .0005)); console.log(detalle ? 'acercamiento' : 'normal', '· triángulos', Math.round(total), '· crear', crear | 0, 'ms · cada gesto', ((performance.now() - t) / 20).toFixed(1), 'ms'); }

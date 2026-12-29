@@ -5,7 +5,7 @@
 //   chat (pocos mensajes, modo_chat.mjs): un rápido sin agentes; el guion y las escenas se escriben en un chat normal.
 //   auto (npm run auto, también modo_chat.mjs): lo mismo, pero lo escribe el agente y nadie aprueba nada hasta el video terminado.
 //
-//   npm run piezas:inventario -- [--buscar=cajero] [--estilo=2d|3d] [--todos]   qué hay para reutilizar
+//   npm run piezas:inventario -- [--buscar=cajero] [--estilo=2d|3d] [--todos]   qué hay para reutilizar, en cualquier modo (con --buscar: ficha, medida y foto)
 //   npm run piezas:reutilizar -- --proyecto=<id> --pieza=<video>/<archivo>[,...]  copia piezas con todo lo que necesitan
 //   npm run modo:elegir       -- --proyecto=<id>   ventana donde el dueño elige el modo (y el estilo, si es rápido)
 //
@@ -25,6 +25,8 @@ const COMPOSICION = /^(?:anclasPalabras|planos\w*|montaje|animar|marcas|poses|ro
 // El dueño no los quiere como modelo.
 // Piezas hechas para reutilizarse: no son un video, así que nunca tendrán MP4 y siempre se enseñan.
 const BIBLIOTECA = 'piezas_directo';
+/** Fichas con foto, medida y aprobación de cada pieza: la misma biblioteca para todos los modos. */
+const CATALOGO = '.agents/skills/vc-directo/catalogo/catalogo.json';
 const NO_REUTILIZAR = ['tres_comidas_al_dia', 'como_sacar_punto_sutura', 'babilonia_hombre_rico'];
 
 const leerJson = (f, defecto = null) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return defecto; } };
@@ -83,17 +85,19 @@ export function inventario({ raiz = RAIZ, buscar = '', estilo = '', todos = fals
   const dir = path.join(raiz, 'proyectos');
   const normal = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const piezas = [];
+  // Lo aprobado en el catálogo sale siempre, aunque su video no tenga MP4.
+  const aprobadas = new Set((leerJson(path.join(raiz, CATALOGO)) || []).filter((e) => e.estado === 'recomendada').map((e) => e.pieza));
   for (const id of fs.readdirSync(dir).sort()) {
     if (id.startsWith('_') || NO_REUTILIZAR.includes(id)) continue;
     const fase = leerJson(path.join(raiz, 'salida', id, 'cierre.json'))?.fase;
     const tieneMp4 = fs.existsSync(path.join(raiz, 'salida', id, `${id}.mp4`));
-    if (!todos && id !== BIBLIOTECA && !['final', 'terminado'].includes(fase) && !tieneMp4) continue;
+    const cerrado = todos || id === BIBLIOTECA || ['final', 'terminado'].includes(fase) || tieneMp4;
     const imagen = ['hoja_contacto.png', 'ver_beats.png'].map((f) => `salida/${id}/${f}`).find((f) => fs.existsSync(path.join(raiz, f))) || null;
     const utileria = path.join(dir, id, 'utileria');
     for (const archivo of archivosJs(utileria)) {
-      if (RESERVADO(archivo) || archivo.startsWith(`${CARPETA_REUSO}/`)) continue;
+      if (RESERVADO(archivo) || archivo.startsWith(`${CARPETA_REUSO}/`) || (!cerrado && !aprobadas.has(`${id}/${archivo}`))) continue;
       const texto = leer(path.join(utileria, archivo));
-      const dimension = /from 'three'|@libreria\/(?:estudio3d|piezas3d)|\/motor\/web\/formas\.js'/.test(texto) ? '3d' : '2d';
+      const dimension = /from 'three'|@libreria\/\w+3d|\/motor\/web\/formas\.js'/.test(texto) ? '3d' : '2d';
       const exporta = [...texto.matchAll(/^export (?:async )?(?:function|const|class) ([\wñáéíóúÑ]+)/gm)].map((m) => m[1]);
       if (!exporta.length || (estilo && dimension !== estilo)) continue;
       const pieza = { pieza: `${id}/${archivo}`, tipo: tipoDe(archivo), dimension, descripcion: descripcion(texto), exporta, imagen };
@@ -184,10 +188,28 @@ export function motivosModo(id, raiz = RAIZ) {
 
 /* ------------------------------------------------------------------ CLI */
 
+/** Lo que hay en la biblioteca con ese nombre, con su foto y cómo traerlo a cualquier modo. */
+async function buscarEnCatalogo(claves, estilo) {
+  const { CARPETA, buscar, deFamilia, escalas, leerCatalogo } = await import('./directo_catalogo.mjs');
+  const catalogo = leerCatalogo(), escala = escalas(catalogo);
+  const lista = buscar(catalogo.filter((e) => (!estilo || e.dimension === estilo) && !NO_REUTILIZAR.includes(e.video)), claves.split(/[\s,]+/).filter(Boolean)).slice(0, 14);
+  for (const e of lista) {
+    const k = escala(e), otras = e.variantes ? deFamilia(catalogo, e.familia).filter((x) => x.dimension === e.dimension && x.foto !== e.foto).map((x) => `${x.nombre} (${x.pieza})`) : [];
+    console.log(`${e.preferida ? '★ ' : ''}${e.nombre} [${e.dimension}] ${e.descripcion.slice(0, 140)}`);
+    console.log(`    ${e.dimension === '2d' ? `usa: ${e.llamada}` : `mide ${e.mide.join(' × ')}${k && k !== 1 ? ` · para metros, escala ${k}` : ''} · usa: ${e.llamada} de ${e.pieza}`}${otras.length ? `\n    también: ${otras.slice(0, 12).join(', ')}` : ''}\n    foto: ${path.relative(RAIZ, path.join(CARPETA, 'fotos', e.foto))}`);
+  }
+  console.log(lista.length ? '\n[inventario] 3D de un video: npm run piezas:reutilizar -- --proyecto=<id> --pieza=<video>/<archivo.js>. Lo de libreria/ se importa con @libreria/... Movimientos, gestos y agarres: libreria/actuacion3d/GUIA.md. Por archivos: añade --archivos.' : `[inventario] Nada con «${claves}». Prueba otra palabra, o la lista entera sin --buscar.`);
+}
+
 async function principal() {
   const [accion, ...resto] = process.argv.slice(2);
   const op = Object.fromEntries(resto.filter((x) => x.startsWith('--')).map((x) => { const [k, ...v] = x.slice(2).split('='); return [k, v.join('=') || true]; }));
   const texto = (k) => (typeof op[k] === 'string' ? op[k] : '');
+  if (['inventario', 'reutilizar'].includes(accion)) { // los movimientos de Flash 3D, al día para los demás modos
+    const { ponerAlDia } = await import('./generar_actuacion3d.mjs');
+    try { if (ponerAlDia()) console.log('[actuacion] libreria/actuacion3d puesta al día.'); } catch (e) { console.error(e.message); }
+  }
+  if (accion === 'inventario' && op.buscar && !op.archivos) { await buscarEnCatalogo(texto('buscar'), texto('estilo').toLowerCase()); return; }
   if (accion === 'inventario') {
     const lista = inventario({ buscar: texto('buscar'), estilo: texto('estilo').toLowerCase(), todos: Boolean(op.todos) });
     let video = '';

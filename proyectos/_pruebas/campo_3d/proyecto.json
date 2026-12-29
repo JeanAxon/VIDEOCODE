@@ -1,0 +1,1 @@
+{ "id": "_pruebas/campo_3d", "titulo": "Muestra: el maíz crece, de la semilla a la mazorca", "fps": 30, "resolucion": { "ancho": 1080, "alto": 1920 }, "beats": [{ "id": "beat_01", "titulo": "De la semilla a la mazorca", "duracion": 9, "archivo": "proyecto.js" }] }

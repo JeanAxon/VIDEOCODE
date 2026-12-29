@@ -15,8 +15,8 @@ export function crearFondoLab(capa, { variante = 'noche', semilla = 1, tinte = n
   const svg = lienzo(capa, 'fondo');
   const defs = svgEl('defs', {}, svg);
   const claro = variante === 'papel';
-  const base = claro ? LAB.papel : variante === 'profundo' ? '#0A0C1C' : LAB.noche;
-  const centro = claro ? '#F6F3EC' : tinte || (variante === 'profundo' ? '#141B44' : '#17171F');
+  const base = claro ? LAB.papel : variante === 'profundo' ? '#0A0C1C' : '#0B0C10';
+  const centro = claro ? '#F6F3EC' : tinte || (variante === 'profundo' ? '#141B44' : '#14151C');
 
   const idVi = nuevoId('vineta');
   const rad = svgEl('radialGradient', { id: idVi, cx: '50%', cy: '44%', r: '75%' }, defs);
@@ -68,11 +68,11 @@ export function crearFondoLab(capa, { variante = 'noche', semilla = 1, tinte = n
     svgEl('rect', { x: 0, y: suelo, width: 720, height: 1280 - suelo, fill: `url(#${idSuelo})`, 'data-vc-superficie': 'suelo' }, grupoSuelo);
     svgEl('line', { x1: 0, y1: suelo, x2: 720, y2: suelo, stroke: claro ? '#C9C3B5' : '#262636', 'stroke-width': 2 }, grupoSuelo);
     const N = 16;
-    const colorPunto = claro ? '#B9B2A2' : '#4056F5';
+    const colorPunto = claro ? '#B9B2A2' : '#4C526B';
     for (let j = 0; j < N; j += 1) {
       const fila = svgEl('g', {}, grupoSuelo);
       for (let k = -22; k <= 22; k += 1) {
-        svgEl('circle', { cx: k + (j % 2 ? 0.5 : 0), cy: 0, r: 0.105, fill: colorPunto }, fila);
+        svgEl('circle', { cx: k + (j % 2 ? 0.5 : 0), cy: 0, r: 0.068, fill: colorPunto }, fila);
       }
       filas.push(fila);
     }
@@ -87,7 +87,7 @@ export function crearFondoLab(capa, { variante = 'noche', semilla = 1, tinte = n
       const y = suelo + (1280 - suelo + 80) * Math.pow(z, 1.9);
       const esc = 14 + 120 * Math.pow(z, 1.6);
       fila.setAttribute('transform', `translate(360 ${y.toFixed(1)}) scale(${esc.toFixed(2)})`);
-      fila.setAttribute('opacity', (Math.min(1, z * 3) * (claro ? 0.5 : 0.78)).toFixed(3));
+      fila.setAttribute('opacity', (Math.min(1, z * 3) * (claro ? 0.38 : 0.22)).toFixed(3));
     });
   }
 

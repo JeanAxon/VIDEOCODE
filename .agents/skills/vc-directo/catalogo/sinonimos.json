@@ -24,12 +24,13 @@
     "policía": [], "rey": [], "reina": [], "soldado": [], "caballero": [], "cavernícola": [], "juez": [], "maestra": ["maestro", "profesor", "profesora"], "mesero": ["mesera"], "cajera": ["empleada", "funcionario"], "albañil": [], "bombero": [], "sacerdote": []
   },
   "lugares": {
+    "banco": ["sucursal", "ventanilla", "sucursal bancaria"], "bóveda": [], "bolsa de valores": ["bolsavalores", "mercado de valores", "casa de bolsa"],
     "cocina": [],
     "dormitorio": ["recámara", "habitación", "cuarto de dormir", "alcoba"],
     "sala": ["salón", "living"],
     "baño": ["cuarto de baño", "aseo"],
     "comedor": [],
-    "casa": ["hogar", "vivienda", "choza", "barrio"],
+    "casa": ["hogar", "vivienda", "choza", "barrio", "departamento"],
     "calle": ["avenida", "acera", "banqueta"],
     "barrio": ["vecindario", "colonia"],
     "parque": ["jardín"],
@@ -42,7 +43,7 @@
     "carretera": ["autopista", "ruta"],
     "bosque": ["selva"],
     "tienda": ["supermercado", "mercado", "negocio"],
-    "fábrica": [], "sótano": [], "cueva": ["caverna"], "castillo": ["fortaleza"], "iglesia": [], "escuela": ["colegio"], "restaurante": [], "ciudad": [], "pueblo": [], "taller": [], "montaña": ["cerro"], "colina": [], "río": ["lago"], "gimnasio": []
+    "fábrica": [], "sótano": [], "cueva": ["caverna"], "castillo": ["fortaleza"], "iglesia": [], "escuela": ["colegio"], "restaurante": [], "ciudad": [], "pueblo": [], "taller": ["mecánico", "taller mecánico"], "montaña": ["cerro"], "colina": [], "río": ["lago"], "gimnasio": []
   },
   "objetos": {
     "romano": ["romana", "roma", "gladiador"], "medieval": ["edad media", "campesino"], "mandil": ["delantal"],
@@ -51,12 +52,13 @@
     "plato": ["plato_vacio", "vajilla", "loza", "traste"], "vaso": [], "taza": [], "olla": ["cazuela", "cacerola"], "sartén": [], "cuchara": ["cucharón"], "tenedor": ["cubierto"], "cuchillo": [], "cuenco": ["tazón"], "botella": [], "frasco": [], "jarra": [], "tabla": [], "trapo": ["servilleta"], "esponja": ["fibra"], "jabón": ["detergente"], "espuma": [],
     "fregadero": ["lavaplatos", "lavatrastos", "lavabo"], "llave de agua": ["grifo"], "refri": ["refrigerador", "nevera", "frigorífico"], "estufa": ["hornilla", "fogón"], "horno": [], "basura": ["basurero", "papelera", "bote de basura"],
     "huevo": [], "pan": [], "pollo": [], "arroz": [], "carne": [], "leche": [], "café": ["taza_cafe_negro", "cafetería"], "limón": [], "naranja": [], "ajo": [], "chile": [], "ensalada": [], "pastel": [], "queso": [], "manzana": [], "azúcar": [], "sal": [], "agua": ["vaso_agua_hielo"],
-    "dinero": ["billete", "plata", "efectivo", "fajo", "pesos", "dólares"], "moneda": [], "tarjeta": [], "cartera": ["billetera"], "caja": [], "cajero": ["cajero automático"], "recibo": ["ticket", "factura"], "sobre de papel": ["carta"], "papel": ["hoja", "documento"], "libro": ["cuaderno"], "pluma": ["bolígrafo", "lápiz", "lapicero"], "calendario": [], "periódico": ["diario impreso"], "candado": [], "bolsa": [],
+    "dinero": ["billete", "plata", "efectivo", "fajo", "pesos", "dólares"], "moneda": [], "tarjeta": [], "cartera": ["billetera"], "caja": [], "cajero": ["cajero automático"], "caja fuerte": ["cajafuerte"], "registradora": ["caja registradora"], "terminal": ["terminal de pago", "datáfono", "punto de venta"], "alcancía": ["hucha", "cerdito", "ahorro"], "lingote": ["lingote de oro", "barra de oro"], "maletín": [], "bolsa de dinero": ["bolsadinero", "saco de dinero"], "gráfica": ["inflación", "interés", "ganancia"], "recibo": ["ticket", "factura"], "sobre de papel": ["carta"], "papel": ["hoja", "documento"], "libro": ["cuaderno"], "pluma": ["bolígrafo", "lápiz", "lapicero"], "calendario": [], "periódico": ["diario impreso"], "candado": [], "bolsa": [],
     "celular": ["móvil", "smartphone"], "teléfono": ["celular"], "computadora": ["ordenador", "monitor", "laptop"], "televisor": ["televisión", "tele"], "audífonos": ["auriculares"], "cámara": [],
-    "auto": ["carro", "coche", "automóvil"], "bicicleta": [], "autobús": ["bus", "camión"], "tren": [], "avión": [], "barco": [], "rueda": ["llanta"],
+    "auto": ["carro", "coche", "automóvil"], "bicicleta": [], "autobús": ["bus", "camión"], "tren": [], "avión": ["aeronave", "jet"], "helicóptero": [], "camioneta": ["suv"], "barco": [], "rueda": ["llanta", "neumático"], "motor": ["pistón", "cilindro", "válvula"], "tablero del carro": ["testigo", "luz de advertencia"], "bujía": [], "batería": [], "cables de batería": ["pasar corriente"], "aceite de motor": ["cambio de aceite"], "refrigerante": ["anticongelante", "radiador"], "fuga": ["gotera"], "gato mecánico": ["gato hidráulico"], "llave de cruz": [], "herramienta": ["caja de herramientas", "llave inglesa", "matraca", "destornillador", "alicate"], "extintor": [], "compresor": [], "manómetro": ["presión de las llantas"], "pistola de pintura": ["pintar el carro", "aerosol"], "lija": [], "masilla": ["espátula"], "elevador de autos": [], "llantas": [],
     "cepillo": ["cepillo de dientes"], "pasta de dientes": ["tubo", "dentífrico"], "diente": ["muela", "dentadura"], "ojo": [], "cerebro": [], "corazón": [], "estómago": [],
     "tijeras": [], "martillo": ["mazo"], "clavo": [], "cuerda": ["soga"], "escalera": ["escalera_elevador"], "pala": [], "ladrillo": [], "madera": [], "tronco": ["leño"], "piedra": ["roca"], "hacha": [], "rueda de carreta": [], "palanca": [], "catapulta": [], "espada": [], "escudo": [], "corona": [], "bandera": [], "globo": [],
     "perro": ["perra"], "gato": ["gata"], "pájaro": ["ave", "paloma"], "gallina": ["gallo"], "caballo": [], "vaca": [], "cerdo": [], "ratón": ["rata"], "pez": ["pescado"],
+    "hormiga": ["hormiguero"], "cucaracha": [], "mariquita": ["catarina", "vaquita de san antonio"], "escarabajo": [], "araña": ["tarántula", "telaraña"], "mariposa": [], "abeja": ["abejorro", "panal"], "mosca": [], "mosquito": ["zancudo", "dengue"], "gusano": ["lombriz"], "oruga": [],
     "árbol": [], "flor": [], "nube": [], "sol": [], "luna": [], "fuego": ["hoguera", "fogata"], "humo": [], "zapato": [], "sombrero": [], "vestido": [], "camisa": [], "lentes": ["gafas"], "anillo": [], "peluca": []
   },
   "acciones": {

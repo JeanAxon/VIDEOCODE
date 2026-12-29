@@ -273,3 +273,15 @@ export function crearObjetoRompible3D({
     },
   };
 }
+
+// Re-exporta el motor rígido determinista (Rapier3D pre-simulado con CCD) y la colocación por cajas compuestas.
+export {
+  MATERIALES_FISICA,
+  extraerCajasCompuestas,
+  asentarSobre,
+  separarSinTraspasar,
+  auditarTraspasos,
+  iniciarFisica3D,
+  crearMundoFisico,
+  simularEscenaFisica,
+} from '../fisica3d.js';

@@ -1,0 +1,65 @@
+{
+  "referencia": null,
+  "piezas": [
+    {
+      "id": "escenario_sala_nocturna",
+      "acepta": ["sala", "habitacion", "cuarto", "living", "ventana", "sofa", "lampara"],
+      "beat": "beat_08",
+      "seg": 1.9
+    },
+    {
+      "id": "boveda_chats_cifrados",
+      "acepta": ["boveda", "caja fuerte", "safe", "caja de seguridad", "cofre", "fuerte"],
+      "beat": "beat_05",
+      "seg": 2.6
+    },
+    {
+      "id": "marco_foto_perfil",
+      "acepta": ["marco", "portarretrato", "foto", "retrato", "cuadro", "perfil"],
+      "beat": "beat_05",
+      "seg": 6.6
+    },
+    {
+      "id": "escenario_cuarto_madrugada",
+      "acepta": ["cama", "dormitorio", "recamara", "cuarto", "buro", "despertador", "mesita"],
+      "beat": "beat_06",
+      "seg": 1.5
+    },
+    {
+      "id": "contestador_buzon_voz",
+      "acepta": ["contestador", "buzon", "telefono", "consola", "grabadora", "teclado", "intercomunicador", "aparato"],
+      "beat": "beat_07",
+      "seg": 3.2
+    },
+    {
+      "id": "red_cadena_nodos",
+      "acepta": ["red", "cadena", "nodos", "pedestales", "retratos", "conexiones", "arcos", "maqueta"],
+      "beat": "beat_08",
+      "seg": 2.5
+    },
+    {
+      "id": "bandeja_correo_muerta",
+      "acepta": ["bandeja", "sobres", "cartas", "correo", "correspondencia", "charola", "buzon"],
+      "beat": "beat_09",
+      "seg": 5.4
+    },
+    {
+      "id": "chip_sim_con_bandeja",
+      "acepta": ["sim", "chip", "tarjeta sim", "nano sim", "bandeja sim", "microchip"],
+      "beat": "beat_10",
+      "seg": 3.5
+    },
+    {
+      "id": "calendario_siete_dias",
+      "acepta": ["calendario", "dia", "almanaque", "tarjetas", "flip"],
+      "beat": "beat_11",
+      "seg": 1.2
+    },
+    {
+      "id": "llave_dos_pasos_escudo",
+      "acepta": ["escudo", "candado", "placa", "seguridad", "insignia", "emblema", "llave"],
+      "beat": "beat_13",
+      "seg": 7.0
+    }
+  ]
+}

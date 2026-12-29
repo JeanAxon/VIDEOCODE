@@ -1,8 +1,10 @@
 // Arranque, navegación, trabajos en marcha y refresco de datos.
 import { $, avisar, copiar, escapar, html, pedir, preguntar, reloj } from './util.js';
 import { dibujarBiblioteca } from './biblioteca.js';
+import { dibujarCola } from './cola.js';
 import { dibujarProyecto, hayBorrador, olvidarBorrador } from './proyecto.js';
 import { dibujarRendimiento } from './rendimiento.js';
+import { prepararMenu } from './secciones.js';
 import { dibujarVerificar } from './verificar.js';
 import { mensajeContinuar, mensajeNuevo } from './mensajes.js';
 
@@ -22,11 +24,12 @@ const partes = () => location.hash.replace(/^#\/?/, '').split('/').map(decodeURI
 async function dibujar({ nueva = false } = {}) {
   const este = ++turno;
   const [seccion, id] = partes();
-  document.querySelectorAll('[data-seccion]').forEach((a) => { if (a.dataset.seccion === (['rendimiento', 'verificar'].includes(seccion) ? seccion : 'videos')) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  if (seccion !== 'video') { delete vista.dataset.video; document.title = { rendimiento: 'Rendimiento · VIDEOCODE', verificar: 'Verificar · VIDEOCODE' }[seccion] || 'VIDEOCODE'; }
+  document.querySelectorAll('[data-seccion]').forEach((a) => { if (a.dataset.seccion === (['cola', 'rendimiento', 'verificar'].includes(seccion) ? seccion : 'videos')) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (seccion !== 'video') { delete vista.dataset.video; document.title = { cola: 'Cola · VIDEOCODE', rendimiento: 'Rendimiento · VIDEOCODE', verificar: 'Verificar · VIDEOCODE' }[seccion] || 'VIDEOCODE'; }
   if (nueva) { vista.onclick = null; vista.onchange = null; } // cada pantalla pone los suyos
   try {
     if (seccion === 'video' && id) await dibujarProyecto(vista, id, datos.proyectos);
+    else if (seccion === 'cola') dibujarCola(vista, datos);
     else if (seccion === 'rendimiento') await dibujarRendimiento(vista, producidos());
     else if (seccion === 'verificar') await dibujarVerificar(vista, id, producidos());
     else dibujarBiblioteca(vista, datos, buscador.value);
@@ -61,6 +64,7 @@ async function refrescar({ forzar = false } = {}) {
   if (h === huella && !forzar) return;
   huella = h;
   datos = nuevos;
+  $('#cuantos-cola').textContent = datos.proyectos.filter((p) => p.cola).length || '';
   const escribiendo = hayBorrador() || (vista.contains(document.activeElement) && document.activeElement.matches('input, textarea, select')) || document.querySelector('dialog[open]');
   if (!escribiendo) await dibujar();
 }
@@ -160,7 +164,8 @@ $('#nuevo').addEventListener('click', async () => {
   if (tema?.trim()) copiar(mensajeNuevo(tema), 'Mensaje copiado. Pégalo en una sesión nueva de Claude.');
 });
 // Una miniatura que no se pudo crear deja el título en su lugar.
-document.addEventListener('error', (e) => { if (e.target.matches?.('.portada img')) e.target.outerHTML = '<span class="sin-imagen">' + escapar(e.target.closest('a')?.textContent.trim().slice(0, 80) || 'Sin imagen') + '</span>'; }, true);
+document.addEventListener('error', (e) => { if (e.target.matches?.('.portada img')) e.target.outerHTML = '<span class="sin-imagen">' + escapar(e.target.closest('.cola') ? '' : e.target.closest('a')?.querySelector('h3')?.textContent.trim().slice(0, 80) || 'Sin imagen') + '</span>'; }, true);
 
+prepararMenu(() => datos.proyectos);
 await refrescar();
 conectarAvisos();

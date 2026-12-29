@@ -1,0 +1,282 @@
+{
+  "perfil": "stupy_doo",
+  "estilo": "estudio3d",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/voz_propia.wav",
+    "referenciaJson": "libreria/audio/voces/voz_propia.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "voz_propia",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "misterio",
+    "archivo": "libreria/audio/musica/misterio.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45,
+    "duckingVozDb": -5.5,
+    "duckingPausaDb": -1.5
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "DOS NOMBRES",
+      "texto": "Tu tarjeta puede dejar de pasar mañana mismo por una deuda que no es tuya.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/error_negado_01",
+          "enSeg": 1.3,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "DOS NOMBRES",
+      "texto": "A doña Lupe le pasa en la farmacia: la acerca dos veces y no hay manera.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/error_negado_01",
+          "enSeg": 3.4,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "DOS NOMBRES",
+      "texto": "¿Y los ahorros de sus treinta años? Ahí siguen, pero detenidos por la deuda de su hijo Beto.",
+      "pausas": [
+        {
+          "tras": 7,
+          "tipo": "pausa"
+        }
+      ],
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/candado_cerrar_01",
+          "enSeg": 3.32,
+          "volumenDb": -10,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "DOS NOMBRES",
+      "texto": "Ella misma lo puso en su cuenta, por si algún día se enfermaba.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/llaves_tintinear_01",
+          "enSeg": 0.68,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "DOS NOMBRES",
+      "texto": "Pero el papel no lo anotó como ayudante, sino como dueño, igual que ella.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/papel_arrugar_01",
+          "enSeg": 0.05,
+          "volumenDb": -18,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/llaves_tintinear_02",
+          "enSeg": 2.86,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "DOS NOMBRES",
+      "texto": "Por eso, si un juez cobra lo que Beto debe, en muchos lugares frena la cuenta entera.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/martillo_juez_01",
+          "enSeg": 1.36,
+          "volumenDb": -10,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/candado_cerrar_02",
+          "enSeg": 3.52,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "DOS NOMBRES",
+      "texto": "En otros solo apartan la parte de él, y a ella le toca probar cuál es la suya.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/papel_arrugar_02",
+          "enSeg": 2.96,
+          "volumenDb": -16,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "DOS NOMBRES",
+      "texto": "Y hay algo peor: si basta una sola firma, Beto podía llevarse hasta el último centavo.",
+      "pausas": [
+        {
+          "tras": 4,
+          "tipo": "larga"
+        }
+      ],
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/sello_estampar_01",
+          "enSeg": 2.44,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/billetes_mover_01",
+          "enSeg": 3.58,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/monedas_caer_01",
+          "enSeg": 4.56,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "DOS NOMBRES",
+      "texto": "Lo que ella quería se llama firma autorizada: él paga sus cosas, pero el dinero sigue siendo de ella.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/sello_estampar_02",
+          "enSeg": 1.72,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/caja_registradora_01",
+          "enSeg": 3,
+          "volumenDb": -16,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "DOS NOMBRES",
+      "texto": "Y para heredarlo lo nombra beneficiario: mientras ella viva, por ese papel no puede tocar nada.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "pagina_voltea",
+          "enSeg": 0.05,
+          "volumenDb": -16,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "DOS NOMBRES",
+      "texto": "Cada banco y cada país cambian las reglas, así que revisa bien tu contrato.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "pagina_voltea",
+          "enSeg": 0.05,
+          "volumenDb": -18,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "DOS NOMBRES",
+      "texto": "Doña Lupe buscaba quién le trajera sus pastillas y consiguió un socio: ¿quién más aparece en tu cuenta?",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.5,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/campana_mostrador_01",
+          "enSeg": 0.05,
+          "volumenDb": -18,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/llaves_tintinear_03",
+          "enSeg": 3.38,
+          "volumenDb": -10,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,17 +1,28 @@
 // Lo que se puede hacer con uno o varios videos desde distintas pantallas.
-import { avisar, html, pedir, peso, preguntar } from './util.js';
+import { $, avisar, hoy, html, pedir, peso, preguntar } from './util.js';
 
 const refrescar = () => dispatchEvent(new Event('refrescar'));
 
-export async function administrarVarios(videos, cambios, aviso) {
-  try { for (const v of videos) await pedir(`proyecto/${encodeURIComponent(v.id)}/administrar`, cambios); avisar(aviso); } catch (e) { avisar(e.message); }
-  refrescar();
+/** Pregunta qué día se publicaron. Devuelve el día, «no-se-sabe» o null si se cancela. */
+export async function preguntarDia(videos) {
+  const uno = videos.length === 1;
+  const respuesta = preguntar({
+    titulo: uno ? '¿Qué día lo publicaste?' : `¿Qué día publicaste estos ${videos.length} videos?`,
+    texto: uno ? '' : 'Se guardará el mismo día para todos. Si fueron días distintos, elige «No recuerdo el día».',
+    si: uno ? 'Marcar como publicado' : 'Marcar como publicados',
+    cuerpo: html`<label><span class="oculto">Día</span><input type="date" class="campo" name="valor" value="${hoy()}" max="${hoy()}" required></label>
+      <label class="todos"><input type="checkbox" id="sin-dia"> No recuerdo el día</label>${!uno && html`<ul class="nombres">${videos.map((v) => html`<li>${v.titulo}</li>`)}</ul>`}`,
+  });
+  const campo = $('#dialogo [name=valor]');
+  $('#sin-dia').onchange = (e) => { campo.disabled = e.target.checked; };
+  const dia = await respuesta;
+  return dia !== null && campo.disabled ? 'no-se-sabe' : dia;
 }
 
 /** Pasa videos a la papelera, después de preguntar. Devuelve los que se quitaron. */
 export async function eliminar(videos, bytes = 0) {
   const uno = videos.length === 1;
-  const activos = videos.filter((v) => ['produccion', 'cola', 'por_publicar'].includes(v.fase)).length;
+  const activos = videos.filter((v) => ['produccion', 'por_publicar'].includes(v.fase)).length;
   const texto = `${bytes ? `Ocupa${uno ? '' : 'n'} ${peso(bytes)}. ` : ''}Irá${uno ? '' : 'n'} a la papelera, en «Verificar», y desde ahí se puede${uno ? '' : 'n'} recuperar.${activos ? ` Atención: ${uno ? 'todavía no está publicado' : `${activos} sin publicar`}.` : ''}`;
   if (!await preguntar({ titulo: uno ? '¿Eliminar este video?' : `¿Eliminar ${videos.length} videos?`, texto, si: 'Eliminar', cuerpo: html`<ul class="nombres">${videos.map((v) => html`<li>${v.titulo}</li>`)}</ul>` })) return [];
   let r;

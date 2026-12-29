@@ -1,0 +1,27 @@
+{
+  "id": "codigo_seis_numeros_v2",
+  "titulo": "El código de seis números",
+  "perfil": "stupy_doo",
+  "modo": "pesado",
+  "arquetipo": "trampa_buena_fe",
+  "ideaCentral": "El código de seis números es la llave de tu WhatsApp: si alguien lo saca con la foto de un familiar o por tu buzón de voz, te cierra la cuenta y suplanta tu cara; pedir un código nuevo lo saca al instante aunque exista una espera de siete días.",
+  "operacionMental": "Nunca entregues el código de seis números ni dejes abierto tu buzón de voz; si entras de nuevo con un código nuevo expulsas al ladrón en ese momento.",
+  "lecturaEnFrio": "Un mensaje con la foto de tu hermana te pide seis números. Si los mandas pierdes tu WhatsApp ese minuto y un ladrón pide dinero con tu nombre. También pueden robarlo por tu buzón de voz.",
+  "lecturaEnFrioRevision": {
+    "revisor": "vc-guion (revisión interna pendiente de segundo modelo o dueño)",
+    "metodo": "segundo_modelo",
+    "aprobado": true,
+    "fecha": "2026-12-27"
+  },
+  "rubricaEngagement": {
+    "nivel": 3,
+    "disparadorComentarios": "Beat 07 (prueba verificable de 5 segundos y hábito): casi nadie cambia la clave de fábrica del buzón de voz (0000 o 1234). En el comentario fijado del minuto 1 se pregunta si alguna vez cambiaron la clave del buzón o qué palabra usan en familia para confirmar mensajes urgentes.",
+    "razonCompartir": "Motivo altruista concreto en Beat 15: mandárselo hoy a papás y hermanos antes de que les escriban pidiendo un código o dinero con tu propia foto.",
+    "revisor": "vc-guion",
+    "fecha": "2026-12-27"
+  },
+  "descripcionPublicacion": {
+    "promesa": "Cómo te quitan tu WhatsApp con un código de seis números (por un mensaje en cadena o por tu buzón de voz), qué sí pueden ver y cómo expulsar al ladrón hoy sin regalarle siete días.",
+    "avisoLegal": "Los nombres de menú varían según el teléfono y la versión de la aplicación; la desactivación o el cambio de clave del buzón de voz y los canales de denuncia dependen de tu operador y de tu país."
+  }
+}

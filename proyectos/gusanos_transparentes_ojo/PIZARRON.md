@@ -17,7 +17,7 @@
 | 3. Audio | ✅ | 92.0 s · QA audio: aprobado · `sonidos.json` ✓ |
 | 4. Escenas | ✅ | 12/12 beats (beats/*.js) · `FICHA_ESCENAS.md` ✓ |
 | 5. Cierre | ⏳ | Fase `revision` · OK (3): pre_vuelo, ver_beats, mezcla |
-| 6. Publicación | ⬜ | Pendiente (`publicacion.md`) |
+| 6. Publicación | ⬜ | De prueba: no se publica |
 
 ## Bloqueos y fallos activos
 - Ningún fallo registrado en las compuertas corridas hasta ahora.

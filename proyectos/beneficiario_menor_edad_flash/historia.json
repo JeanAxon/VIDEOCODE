@@ -1,0 +1,821 @@
+{
+ "nombra": {
+  "dinero": [
+   "cofre",
+   "hoja",
+   "b1"
+  ],
+  "hoja": "hoja",
+  "acta": "hoja",
+  "juez": "estrado",
+  "escuela": "cena",
+  "comida": "cena",
+  "casa": "-la cocina ya es la casa",
+  "vidrio": "cofre",
+  "llave": "llave",
+  "nombre": "hoja",
+  "mamá": "mama",
+  "banco": "-el local entero es el banco",
+  "ventanilla": "mostr",
+  "hija": "nina"
+ },
+ "planos": [
+  {
+   "en": [
+    1,
+    "este"
+   ],
+   "se_ve": "papá enseña la hoja con el nombre",
+   "lugar": "sucursal",
+   "encuadre": "amplio 0 4",
+   "personas": {
+    "papa": {
+     "ropa": "camisa",
+     "donde": "frente",
+     "hace": "muestra la hoja"
+    },
+    "nina": {
+     "ropa": "sueter",
+     "donde": "a su lado",
+     "hace": "lo mira"
+    }
+   },
+   "objetos": [
+    "hoja"
+   ]
+  },
+  {
+   "en": [
+    1,
+    "asegurada"
+   ],
+   "se_ve": "la hoja de cerca",
+   "lugar": "sucursal",
+   "encuadre": "medio 8 0",
+   "personas": {
+    "papa": {
+     "ropa": "camisa",
+     "donde": "frente",
+     "hace": "sonríe con la hoja"
+    }
+   },
+   "objetos": [
+    "hoja"
+   ],
+   "causa": "presume la hoja"
+  },
+  {
+   "en": [
+    1,
+    "pero"
+   ],
+   "se_ve": "cofre con candado y la niña",
+   "lugar": "sucursal",
+   "encuadre": "medio -6 10",
+   "personas": {
+    "nina": {
+     "ropa": "sueter",
+     "donde": "junto al cofre",
+     "hace": "mira el cofre"
+    }
+   },
+   "objetos": [
+    "cofre"
+   ],
+   "causa": "el pero de la voz",
+   "cambia": {
+    "nina": "la voz salta al problema"
+   }
+  },
+  {
+   "en": [
+    2,
+    "en"
+   ],
+   "se_ve": "el papá ante la ventanilla",
+   "lugar": "ventanilla",
+   "encuadre": "medio -4 6",
+   "personas": {
+    "papa": {
+     "ropa": "camisa",
+     "donde": "ante el mostrador",
+     "hace": "escucha"
+    },
+    "cajero": {
+     "ropa": "camisa",
+     "donde": "tras el mostrador",
+     "hace": "ofrece"
+    }
+   },
+   "objetos": [
+    "mostr"
+   ],
+   "causa": "cómo nombró a su hija",
+   "une": "la voz cuenta el día de la firma",
+   "cambia": {
+    "papa": "otro momento: el de la firma"
+   }
+  },
+  {
+   "en": [
+    2,
+    "escribió"
+   ],
+   "se_ve": "escribe el nombre",
+   "lugar": "ventanilla",
+   "encuadre": "detalle -10 50",
+   "personas": {
+    "papa": {
+     "ropa": "camisa",
+     "donde": "ante el mostrador",
+     "hace": "escribe"
+    }
+   },
+   "objetos": [
+    "hoja",
+    "mostr"
+   ],
+   "causa": "le preguntaron"
+  },
+  {
+   "en": [
+    2,
+    "orgullo"
+   ],
+   "se_ve": "levanta la hoja orgulloso",
+   "lugar": "ventanilla",
+   "encuadre": "medio 14 0",
+   "personas": {
+    "papa": {
+     "ropa": "camisa",
+     "donde": "ante el mostrador",
+     "hace": "levanta la hoja"
+    }
+   },
+   "objetos": [
+    "hoja"
+   ],
+   "causa": "terminó de escribir"
+  },
+  {
+   "en": [
+    3,
+    "la"
+   ],
+   "se_ve": "sello de aceptado",
+   "lugar": "ventanilla",
+   "encuadre": "detalle -4 62",
+   "personas": {
+    "cajero": {
+     "ropa": "camisa",
+     "donde": "tras el mostrador",
+     "hace": "sella"
+    }
+   },
+   "objetos": [
+    "hoja",
+    "mostr"
+   ],
+   "causa": "entregó la hoja"
+  },
+  {
+   "en": [
+    3,
+    "porque"
+   ],
+   "se_ve": "el cajero explica",
+   "lugar": "ventanilla",
+   "encuadre": "amplio 8 8",
+   "personas": {
+    "papa": {
+     "ropa": "camisa",
+     "donde": "ante el mostrador",
+     "hace": "sonríe"
+    },
+    "nina": {
+     "ropa": "sueter",
+     "donde": "a su lado",
+     "hace": "mira"
+    },
+    "cajero": {
+     "ropa": "camisa",
+     "donde": "tras el mostrador",
+     "hace": "señala"
+    }
+   },
+   "objetos": [
+    "mostr"
+   ],
+   "causa": "la hoja fue aceptada",
+   "cambia": {
+    "papa": "vuelve a su lado",
+    "nina": "acompaña al papá"
+   }
+  },
+  {
+   "en": [
+    4,
+    "lo"
+   ],
+   "se_ve": "las hojas del calendario vuelan",
+   "lugar": "pared",
+   "encuadre": "medio 6 0",
+   "personas": {},
+   "objetos": [
+    "cal"
+   ],
+   "causa": "pasa el tiempo",
+   "une": "voz: llega el día"
+  },
+  {
+   "en": [
+    4,
+    "y"
+   ],
+   "se_ve": "la niña camina sola con la hoja",
+   "lugar": "ventanilla",
+   "encuadre": "medio 0 8",
+   "personas": {
+    "nina": {
+     "ropa": "sueter",
+     "donde": "hacia el mostrador",
+     "hace": "camina con la hoja"
+    },
+    "cajero": {
+     "ropa": "camisa",
+     "donde": "tras el mostrador",
+     "hace": "la ve"
+    }
+   },
+   "objetos": [
+    "hoja",
+    "mostr"
+   ],
+   "causa": "ya no está su papá",
+   "une": "la voz la nombra",
+   "cambia": {
+    "nina": "llega sola"
+   }
+  },
+  {
+   "en": [
+    4,
+    "ventanilla"
+   ],
+   "se_ve": "cara de la niña ante el mostrador",
+   "lugar": "ventanilla",
+   "encuadre": "medio -18 6",
+   "personas": {
+    "nina": {
+     "ropa": "sueter",
+     "donde": "ante el mostrador",
+     "hace": "mira arriba"
+    },
+    "cajero": {
+     "ropa": "camisa",
+     "donde": "tras el mostrador",
+     "hace": "se inclina"
+    }
+   },
+   "objetos": [
+    "mostr"
+   ],
+   "causa": "llegó al mostrador"
+  },
+  {
+   "en": [
+    5,
+    "una"
+   ],
+   "se_ve": "el cajero niega",
+   "lugar": "ventanilla",
+   "encuadre": "amplio 10 4",
+   "personas": {
+    "nina": {
+     "ropa": "sueter",
+     "donde": "ante el mostrador",
+     "hace": "espera triste"
+    },
+    "cajero": {
+     "ropa": "camisa",
+     "donde": "tras el mostrador",
+     "hace": "niega"
+    }
+   },
+   "objetos": [
+    "mostr"
+   ],
+   "causa": "la niña pide el dinero"
+  },
+  {
+   "en": [
+    5,
+    "así"
+   ],
+   "se_ve": "cofre, niña y mamá",
+   "lugar": "sucursal",
+   "encuadre": "medio 0 10",
+   "personas": {
+    "nina": {
+     "ropa": "sueter",
+     "donde": "junto al cofre",
+     "hace": "mira el dinero"
+    },
+    "mama": {
+     "ropa": "sueter",
+     "donde": "al otro lado",
+     "hace": "piensa"
+    }
+   },
+   "objetos": [
+    "cofre"
+   ],
+   "causa": "no se lo dan",
+   "une": "el dinero queda guardado"
+  },
+  {
+   "en": [
+    6,
+    "llega"
+   ],
+   "se_ve": "la mamá llega con el acta",
+   "lugar": "ventanilla",
+   "encuadre": "medio 0 5",
+   "personas": {
+    "nina": {
+     "ropa": "sueter",
+     "donde": "ante el mostrador",
+     "hace": "la mira"
+    },
+    "mama": {
+     "ropa": "sueter",
+     "donde": "hacia el mostrador",
+     "hace": "trae el acta"
+    }
+   },
+   "objetos": [
+    "hoja",
+    "mostr"
+   ],
+   "causa": "hace falta un adulto",
+   "une": "la voz trae a la mamá",
+   "cambia": {
+    "nina": "espera a su mamá",
+    "mama": "acaba de llegar"
+   }
+  },
+  {
+   "en": [
+    6,
+    "pero"
+   ],
+   "se_ve": "el cajero rechaza",
+   "lugar": "ventanilla",
+   "encuadre": "medio -8 0",
+   "personas": {
+    "mama": {
+     "ropa": "sueter",
+     "donde": "ante el mostrador",
+     "hace": "se lleva las manos a la cabeza"
+    },
+    "cajero": {
+     "ropa": "camisa",
+     "donde": "tras el mostrador",
+     "hace": "niega"
+    }
+   },
+   "objetos": [
+    "mostr"
+   ],
+   "causa": "entregó el acta",
+   "cambia": {
+    "mama": "avanza al mostrador"
+   }
+  },
+  {
+   "en": [
+    7,
+    "entonces"
+   ],
+   "se_ve": "juez en estrado",
+   "lugar": "juzgado",
+   "encuadre": "amplio 0 14",
+   "personas": {
+    "juez": {
+     "ropa": "sueter",
+     "donde": "tras el estrado",
+     "hace": "golpea el mazo"
+    },
+    "mama": {
+     "ropa": "sueter",
+     "donde": "frente al estrado",
+     "hace": "duda"
+    },
+    "nina": {
+     "ropa": "sueter",
+     "donde": "frente al estrado",
+     "hace": "espera"
+    }
+   },
+   "objetos": [
+    "estrado"
+   ],
+   "causa": "el banco no basta",
+   "une": "voz: le toca a un juez",
+   "cambia": {
+    "mama": "ahora en el juzgado",
+    "nina": "acompaña"
+   }
+  },
+  {
+   "en": [
+    7,
+    "tardar"
+   ],
+   "se_ve": "calendario pasa meses",
+   "lugar": "pared",
+   "encuadre": "medio 8 0",
+   "personas": {
+    "mama": {
+     "ropa": "sueter",
+     "donde": "junto al calendario",
+     "hace": "se seca la frente"
+    }
+   },
+   "objetos": [
+    "cal"
+   ],
+   "causa": "el trámite empieza",
+   "une": "voz: tarda meses",
+   "cambia": {
+    "mama": "pasa el tiempo"
+   }
+  },
+  {
+   "en": [
+    7,
+    "costar"
+   ],
+   "se_ve": "billetes se van de la mamá",
+   "lugar": "sucursal",
+   "encuadre": "primer 0 0",
+   "personas": {
+    "mama": {
+     "ropa": "sueter",
+     "donde": "de frente",
+     "hace": "mira triste"
+    }
+   },
+   "objetos": [
+    "b1",
+    "b2"
+   ],
+   "causa": "los meses cuestan",
+   "une": "sigue la voz",
+   "cambia": {
+    "mama": "cambia de lugar al pagar"
+   }
+  },
+  {
+   "en": [
+    8,
+    "mientras"
+   ],
+   "se_ve": "cocina con platos vacíos",
+   "lugar": "cocina",
+   "encuadre": "amplio 0 16",
+   "personas": {
+    "mama": {
+     "ropa": "sueter",
+     "donde": "tras la mesa",
+     "hace": "se preocupa"
+    },
+    "nina": {
+     "ropa": "sueter",
+     "donde": "tras la mesa",
+     "hace": "la mira"
+    }
+   },
+   "objetos": [
+    "cena"
+   ],
+   "causa": "el dinero no llega",
+   "une": "la voz pasa a la casa",
+   "cambia": {
+    "mama": "en casa",
+    "nina": "en casa"
+   }
+  },
+  {
+   "en": [
+    8,
+    "y",
+    2
+   ],
+   "se_ve": "el dinero tras el vidrio",
+   "lugar": "sucursal",
+   "encuadre": "medio -12 10",
+   "personas": {
+    "nina": {
+     "ropa": "sueter",
+     "donde": "junto al cofre",
+     "hace": "toca el cristal"
+    },
+    "mama": {
+     "ropa": "sueter",
+     "donde": "al otro lado",
+     "hace": "mira"
+    }
+   },
+   "objetos": [
+    "cofre"
+   ],
+   "causa": "mientras tanto el dinero sigue",
+   "une": "voz: detrás del vidrio",
+   "cambia": {
+    "mama": "vuelve a mirar el cofre",
+    "nina": "vuelve a mirar el cofre"
+   }
+  },
+  {
+   "en": [
+    9,
+    "él"
+   ],
+   "se_ve": "el papá antes, pensando",
+   "lugar": "ventanilla",
+   "encuadre": "amplio 6 3",
+   "personas": {
+    "papa": {
+     "ropa": "camisa",
+     "donde": "ante el mostrador",
+     "hace": "piensa"
+    },
+    "cajero": {
+     "ropa": "camisa",
+     "donde": "tras el mostrador",
+     "hace": "escucha"
+    }
+   },
+   "objetos": [
+    "mostr"
+   ],
+   "causa": "cómo se evitaba",
+   "une": "voz: desde antes"
+  },
+  {
+   "en": [
+    9,
+    "escrito"
+   ],
+   "se_ve": "escribe quién administra",
+   "lugar": "ventanilla",
+   "encuadre": "detalle 8 58",
+   "personas": {
+    "papa": {
+     "ropa": "camisa",
+     "donde": "ante el mostrador",
+     "hace": "escribe"
+    }
+   },
+   "objetos": [
+    "hoja",
+    "mostr"
+   ],
+   "causa": "decide dejarlo escrito",
+   "cambia": {
+    "papa": "se acerca a escribir"
+   }
+  },
+  {
+   "en": [
+    9,
+    "confianza"
+   ],
+   "se_ve": "entrega la llave a su hermano",
+   "lugar": "sucursal",
+   "encuadre": "medio -6 0",
+   "personas": {
+    "papa": {
+     "ropa": "camisa",
+     "donde": "izquierda",
+     "hace": "entrega la llave"
+    },
+    "tio": {
+     "ropa": "sudadera",
+     "donde": "derecha",
+     "hace": "sonríe"
+    }
+   },
+   "objetos": [
+    "llave"
+   ],
+   "causa": "escribió el nombre",
+   "une": "voz: un adulto de confianza",
+   "cambia": {
+    "papa": "se vuelve a su hermano"
+   }
+  },
+  {
+   "en": [
+    10,
+    "una"
+   ],
+   "se_ve": "el cajero explica el cofre",
+   "lugar": "sucursal",
+   "encuadre": "medio 0 8",
+   "personas": {
+    "cajero": {
+     "ropa": "camisa",
+     "donde": "junto al cofre",
+     "hace": "señala"
+    }
+   },
+   "objetos": [
+    "cofre"
+   ],
+   "causa": "otra opción",
+   "une": "voz: fideicomiso",
+   "cambia": {
+    "cajero": "explica al lado"
+   }
+  },
+  {
+   "en": [
+    10,
+    "entrega"
+   ],
+   "se_ve": "el cajero ofrece a la niña",
+   "lugar": "ventanilla",
+   "encuadre": "amplio -8 8",
+   "personas": {
+    "cajero": {
+     "ropa": "camisa",
+     "donde": "tras el mostrador",
+     "hace": "ofrece"
+    },
+    "mama": {
+     "ropa": "sueter",
+     "donde": "ante el mostrador",
+     "hace": "sonríe"
+    },
+    "nina": {
+     "ropa": "sueter",
+     "donde": "ante el mostrador",
+     "hace": "salta"
+    }
+   },
+   "objetos": [
+    "mostr"
+   ],
+   "causa": "el fideicomiso entrega",
+   "une": "voz: lo entrega",
+   "cambia": {
+    "mama": "recibe",
+    "nina": "recibe",
+    "cajero": "vuelve al mostrador"
+   }
+  },
+  {
+   "en": [
+    11,
+    "pregunta"
+   ],
+   "se_ve": "el papá pregunta",
+   "lugar": "ventanilla",
+   "encuadre": "medio 12 5",
+   "personas": {
+    "papa": {
+     "ropa": "camisa",
+     "donde": "ante el mostrador",
+     "hace": "encoge los hombros"
+    },
+    "cajero": {
+     "ropa": "camisa",
+     "donde": "tras el mostrador",
+     "hace": "cuenta"
+    }
+   },
+   "objetos": [
+    "mostr"
+   ],
+   "causa": "consejo final",
+   "cambia": {
+    "papa": "volvemos a hoy",
+    "cajero": "atiende"
+   }
+  },
+  {
+   "en": [
+    12,
+    "y"
+   ],
+   "se_ve": "el papá con la llave y tres personas",
+   "lugar": "sucursal",
+   "encuadre": "amplio 0 6",
+   "personas": {
+    "papa": {
+     "ropa": "camisa",
+     "donde": "delante",
+     "hace": "sostiene la llave"
+    },
+    "mama": {
+     "ropa": "sueter",
+     "donde": "atrás izquierda",
+     "hace": "espera"
+    },
+    "tio": {
+     "ropa": "sudadera",
+     "donde": "atrás centro",
+     "hace": "espera"
+    },
+    "otro": {
+     "ropa": "camisa",
+     "donde": "atrás derecha",
+     "hace": "espera"
+    }
+   },
+   "objetos": [
+    "llave"
+   ],
+   "causa": "la última pregunta",
+   "une": "voz: y tú",
+   "cambia": {
+    "papa": "vuelve delante",
+    "mama": "se forma",
+    "tio": "se forma"
+   }
+  },
+  {
+   "en": [
+    12,
+    "pareja"
+   ],
+   "se_ve": "la pareja",
+   "lugar": "sucursal",
+   "encuadre": "primer 10 0",
+   "personas": {
+    "mama": {
+     "ropa": "sueter",
+     "donde": "atrás izquierda",
+     "hace": "sonríe"
+    }
+   },
+   "objetos": [],
+   "causa": "nombra a la pareja"
+  },
+  {
+   "en": [
+    12,
+    "hermano"
+   ],
+   "se_ve": "el hermano",
+   "lugar": "sucursal",
+   "encuadre": "primer -4 0",
+   "personas": {
+    "tio": {
+     "ropa": "sudadera",
+     "donde": "atrás centro",
+     "hace": "mira pícaro"
+    }
+   },
+   "objetos": [],
+   "causa": "nombra al hermano"
+  },
+  {
+   "en": [
+    12,
+    "otra"
+   ],
+   "se_ve": "los tres y la llave",
+   "lugar": "sucursal",
+   "encuadre": "amplio 4 10",
+   "personas": {
+    "papa": {
+     "ropa": "camisa",
+     "donde": "delante",
+     "hace": "sostiene la llave"
+    },
+    "mama": {
+     "ropa": "sueter",
+     "donde": "atrás izquierda",
+     "hace": "espera"
+    },
+    "tio": {
+     "ropa": "sudadera",
+     "donde": "atrás centro",
+     "hace": "espera"
+    },
+    "otro": {
+     "ropa": "camisa",
+     "donde": "atrás derecha",
+     "hace": "sonríe"
+    }
+   },
+   "objetos": [
+    "llave"
+   ],
+   "causa": "nombra a otra persona"
+  }
+ ]
+}

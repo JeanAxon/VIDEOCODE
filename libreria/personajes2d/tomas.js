@@ -67,6 +67,40 @@ export const cruzados = [{ meta: [44, -132, 88], polo: [-1, 0.55, 0.1], mano: { 
 export const alOido = (l, aparato) => ({ meta: [l * 112, -300, 44], polo: [l * 0.9, 0.9, -0.1], mano: { dir: [-l * 0.12, -1, 0.05], pulgar: [-l * 0.2, 0, 1], cierre: 0.5, abre: 0.1 }, objeto: { svg: g(0, -8, 1.3, aparato), agarre: 'puno', plano: 'camara', rot: -l * 8 } });
 /** Gesto de amenaza para `cabeza`; `sonrie` 0..1. */
 export const amenaza = (sonrie = 0, mas = {}) => ({ ojo: 0.8, parpado: 0.8, ceja: -1, luz: 0.15, boca: ['media', 'sonrisa', sonrie], ...mas });
+/** Brazo que señala hacia delante/afuera con el índice. `l` = lado −1 / +1. */
+export const senala = (l = 1) => ({ meta: [l * 158, -195, 118], polo: [l * 0.7, 0.5, -0.3], mano: { dir: [l * 0.65, -0.15, 0.75], pulgar: [0, -1, 0], cierre: 0.85, abre: 0.1, senala: 1 } });
+/** Ambas manos gesticulando abiertas al explicar un punto; `t` les da cadencia natural. */
+export const explica = (t = 0) => {
+  const s = Math.sin(t * 3.6), c = Math.cos(t * 2.4);
+  return [
+    { meta: [-112 - s * 16, -158 + c * 14, 96], polo: [-0.85, 0.55, -0.25], mano: { dir: [-0.2, -0.25, 0.95], pulgar: [0.2, -1, 0.1], cierre: 0.15, abre: 0.65 } },
+    { meta: [112 + c * 16, -162 - s * 14, 98], polo: [0.85, 0.55, -0.25], mano: { dir: [0.2, -0.25, 0.95], pulgar: [-0.2, -1, 0.1], cierre: 0.15, abre: 0.65 } },
+  ];
+};
+/** Mano al mentón en gesto pensativo o de duda; la otra mano queda abierta a media altura. */
+export const duda = (l = 1) => {
+  const otra = { meta: [-l * 96, -118, 66], polo: [-l * 0.8, 0.45, -0.3], mano: { dir: [-l * 0.1, 0.3, 0.9], pulgar: [l * 0.2, -0.9, 0.1], cierre: 0.25, abre: 0.4 } };
+  const menton = { meta: [l * 24, -242, 86], polo: [l * 0.85, 0.6, 0.25], mano: { dir: [-l * 0.35, -0.85, -0.25], pulgar: [l * 0.6, -0.3, 0.6], cierre: 0.55, abre: 0.15 } };
+  return l > 0 ? [otra, menton] : [menton, otra];
+};
+/** Brazos arriba celebrando; `t` añade pulso festivo. */
+export const celebra = (t = 0) => {
+  const b = Math.sin(t * 7) * 14;
+  return [
+    { meta: [-136, -372 + b, 34], polo: [-0.9, 0.3, 0.2], mano: { dir: [-0.2, -0.95, 0.15], pulgar: [0.8, -0.2, 0.3], cierre: 0.1, abre: 0.85 } },
+    { meta: [136, -372 - b, 34], polo: [0.9, 0.3, 0.2], mano: { dir: [0.2, -0.95, 0.15], pulgar: [-0.8, -0.2, 0.3], cierre: 0.1, abre: 0.85 } },
+  ];
+};
+/** Mano al frente en señal de alto o rechazo. */
+export const rechaza = (l = 1) => ({ meta: [l * 78, -205, 134], polo: [l * 0.75, 0.6, -0.2], mano: { dir: [0, -0.95, 0.15], pulgar: [-l * 0.85, -0.1, 0.2], cierre: 0.05, abre: 0.75 } });
+/** Ambas manos aplaudiendo delante del pecho. */
+export const aplaude = (t = 0) => {
+  const sep = 14 + Math.abs(Math.sin(t * 8.5)) * 34;
+  return [
+    { meta: [-sep, -175, 108], polo: [-0.85, 0.55, 0.1], mano: { dir: [0.25, -0.88, 0.35], pulgar: [0.1, -0.4, 0.9], cierre: 0.12, abre: 0.35 } },
+    { meta: [sep, -175, 108], polo: [0.85, 0.55, 0.1], mano: { dir: [-0.25, -0.88, 0.35], pulgar: [-0.1, -0.4, 0.9], cierre: 0.12, abre: 0.35 } },
+  ];
+};
 
 /* ---------------------------------------------------------------- manos en detalle */
 

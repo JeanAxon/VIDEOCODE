@@ -1,0 +1,145 @@
+{
+ "version": "escenas/2",
+ "motor": "laboratorio2d",
+ "fondo": "noche",
+ "subtitulos": "ninguno",
+ "portada": true,
+ "actores": {
+  "casa": {
+   "tipo": "lugar",
+   "lugar": "sala",
+   "hora": "dia"
+  },
+  "ana": {
+   "tipo": "personaje",
+   "quien": "mujer",
+   "hace": "telefono",
+   "gesto": "habla",
+   "al_accionar": "susto",
+   "acento": "azul"
+  },
+  "cara": {
+   "tipo": "personaje",
+   "quien": "abuelo",
+   "plano": "cara",
+   "gesto": "alegre",
+   "al_accionar": "enojo",
+   "acento": "naranja"
+  },
+  "calle": {
+   "tipo": "lugar",
+   "lugar": "calle",
+   "hora": "noche",
+   "clima": "lluvia"
+  },
+  "leo": {
+   "tipo": "personaje",
+   "quien": "hombre",
+   "hace": "camina",
+   "acento": "verde"
+  },
+  "perro": {
+   "tipo": "personaje",
+   "quien": "perro",
+   "hace": "camina",
+   "tamano": "chico"
+  },
+  "tele": {
+   "tipo": "cosa",
+   "cosa": "televisor"
+  },
+  "hora": {
+   "tipo": "cosa",
+   "cosa": "reloj"
+  },
+  "plata": {
+   "tipo": "cosa",
+   "cosa": "fajo"
+  }
+ },
+ "beats": [
+  {
+   "id": "beat_01",
+   "acciones": [
+    {
+     "en": "inicio",
+     "hacer": "aparecer",
+     "actor": "casa"
+    },
+    {
+     "en": "dos",
+     "hacer": "aparecer",
+     "actor": "ana",
+     "sobre": "casa"
+    },
+    {
+     "en": "cinco",
+     "hacer": "accionar",
+     "actor": "ana"
+    },
+    {
+     "en": "siete",
+     "hacer": "aparecer",
+     "actor": "cara",
+     "debajo_de": "casa"
+    },
+    {
+     "en": "diez",
+     "hacer": "accionar",
+     "actor": "cara"
+    }
+   ]
+  },
+  {
+   "id": "beat_02",
+   "acciones": [
+    {
+     "en": "inicio",
+     "hacer": "aparecer",
+     "actor": "calle",
+     "junto_a": "casa"
+    },
+    {
+     "en": "dos",
+     "hacer": "aparecer",
+     "actor": "leo",
+     "sobre": "calle"
+    },
+    {
+     "en": "cinco",
+     "hacer": "aparecer",
+     "actor": "perro",
+     "sobre": "calle"
+    },
+    {
+     "en": "ocho",
+     "hacer": "resaltar",
+     "actor": "leo"
+    }
+   ]
+  },
+  {
+   "id": "beat_03",
+   "acciones": [
+    {
+     "en": "inicio",
+     "hacer": "aparecer",
+     "actor": "tele",
+     "junto_a": "calle"
+    },
+    {
+     "en": "tres",
+     "hacer": "aparecer",
+     "actor": "hora",
+     "debajo_de": "tele"
+    },
+    {
+     "en": "seis",
+     "hacer": "aparecer",
+     "actor": "plata",
+     "junto_a": "hora"
+    }
+   ]
+  }
+ ]
+}

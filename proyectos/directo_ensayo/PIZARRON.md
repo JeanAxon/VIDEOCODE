@@ -3,25 +3,26 @@
 > **Estado vivo automático (0 tokens).** Punto único de entrada para retomar el proyecto con cualquier modelo. No edites este archivo a mano (`npm run pizarron -- --proyecto=directo_ensayo`).
 
 - **Título:** directo_ensayo
-- **Estado:** **EN CURSO · estilo** · 2 beats (6.9 s) · **Estilo:** Sin elegir · **Skill visual:** `vc-estilo`
+- **Modo:** Flash 3D (un solo agente, sin preguntas; no pasa por `npm run cerrar`)
+- **Estado:** **ENSAYO · no se publica** · 2 beats (6.9 s) · **Estilo:** Flash 3D · **Skill visual:** `vc-directo`
 
 ## Estaciones
 | Estación | Estado | Detalle |
 |---|---|---|
-| 1. Guion | ✅ | `guion.json` (2 beats, 1 SFX) |
-| 1b. Estilo | ⏳ | Sin estilo elegido por el dueño |
-| 2. Dirección | ⬜ | Faltan `storyboard.md` y `direccion.md` |
-| 3. Audio | ✅ | 6.9 s · QA audio: sin informe |
-| 4. Escenas | ⬜ | 0/2 beats (sin escenas) · faltan: beat_01, beat_02 |
-| 5. Cierre | ⬜ | Aún no se ha corrido `npm run cerrar` |
+| 1. Guion | ✅ | `guion.json` (2 partes, 1 SFX) |
+| 1b. Estilo | ✅ | Flash 3D: no se pregunta |
+| 2. Dirección | ✅ | `historia.json` ✗ |
+| 3. Audio | ✅ | 6.9 s |
+| 4. Escenas | ✅ | `motor/escenas.js` · sin revisión anotada |
+| 5. Cierre | ✅ | MP4 hecho (`salida/directo_ensayo/directo_ensayo.mp4`) |
 | 6. Publicación | ⬜ | Pendiente (`publicacion.md`) |
 
 ## Bloqueos y fallos activos
 - Ningún fallo registrado en las compuertas corridas hasta ahora.
 
 ## Siguiente paso (contexto mínimo obligatorio)
-- **Estación:** `estilo` · **Modelo recomendado:** `ninguno: es una decisión del dueño en el chat`
+- **Estación:** `ensayo` · **Modelo recomendado:** `ninguno: no se lanzan agentes`
 - **Skill única a cargar:** `ninguna`
-- **Acción exacta:** Si el dueño aún no lo indicó en el chat, pregúntale quién lo hace y quién lo revisa («Paso · directo_ensayo · imagenes: ¿quién pone las imágenes?» (Manual: pones tus fotos o clips en una carpeta y el programa los monta con la voz y los subtítulos) y «Revisión · directo_ensayo · imagenes: ¿quién revisa la imagen?» (Manual: miras los fotogramas antes del render y el video al final)) y regístralo con `npm run paso:elegir -- --proyecto=directo_ensayo --paso=imagenes --quien=<auto|manual> --revisa=<auto|manual>`. Si ya lo dijo en el chat, regístralo directo sin volver a preguntar
-- **Lee SOLO:** `proyectos/directo_ensayo/PIZARRON.md`
+- **Acción exacta:** No hay nada pendiente: solo se retoma si el dueño lo pide
+- **Lee SOLO:** `proyectos/directo_ensayo/PIZARRON.md`, `proyectos/directo_ensayo/guion.json`
 - **PROHIBIDO leer (ahorro de contexto):** `AVANCE.md` completo, `qa_resultados.json` completo, `utileria/anclasPalabras.js`, `libreria/*.js` enteros, respaldos (`.snapshots/`, `piezas_previas/`), beats ya aprobados que no vayas a tocar ni skills de otras estaciones.

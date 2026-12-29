@@ -11,10 +11,11 @@
 
 ## Lote
 
-Lote 3: 2/5 videos, 0 medidos. Base: 23.5 %.
+Lote 3: 3/5 videos, 0 medidos. Base: 23.5 %.
 
 | Video | Tipo | Cambio probado | Predicho | Real | Decisión |
 |---|---|---|---:|---:|---|
+| `codigo_seis_numeros_v2` | formula | Estructura de cuenta_congelada (La perdida de golpe) en 3D modo pesado: perdida inmediata en beat 1, bloqueo/intento familiar en beat 2, giro del buzon de voz y regla de los 7 dias | 30 % | — | — |
 | `desenchufas_tus_aparatos_todos` | formula | Gancho que niega la creencia antes de los 3 segundos y muestra la cifra comparativa en el beat 2 | 32 % | — | — |
 | `lavar_el_pollo` | exploratorio | Gancho de dos bandos (suegra y tu) con experimento real y giro en el que pierden los dos | 30 % | — | — |
 
@@ -25,12 +26,12 @@ Se eligen con `npm run receta`: el dueño, la más apropiada para el tema o el s
 | Receta | Videos | Medidos | Ret % mediana |
 |---|---:|---:|---:|
 | El remedio falla | 0 | 0 | — |
-| La pérdida de golpe | 0 | 0 | — |
+| La pérdida de golpe | 1 | 0 | — |
 | Llega la amenaza | 0 | 0 | — |
 | Le pasó a alguien | 0 | 0 | — |
 | Lo que creías está al revés | 1 | 0 | — |
 | Eso no está de adorno | 0 | 0 | — |
-| Dos bandos | 0 | 0 | — |
+| Dos bandos | 1 | 0 | — |
 
 ## Videos (del más nuevo al más antiguo)
 
@@ -85,6 +86,6 @@ Lectura: las capturas del dueño, que son finales; sin ellas, la primera desde e
 
 **Datos incompletos** (publicados, «*»): `cuenta_congelada_definitivo`, `cajero_billete_falso`, `mujeres_al_volante`. No cuentan en las conclusiones hasta tener sus capturas.
 
-**En pruebas** (sin publicar, fuera del plan hasta pasarlos a oficial): `beneficiario_hijo_o_pareja`, `beneficiario_menor_edad`, `casa_por_dentro` (sin video), `celular_cuando_falleces`, `codigo_seis_numeros`, `empleado_del_mes` (sin video), `gusanos_transparentes_ojo`, `montes_mas_altos` (sin video), `orejas_crecen_edad` (sin video), `panza_25`, `pollo_naranja`, `prueba_modo_auto`, `transferencia_desconocida_trampa` (sin video), `tres_cocos`.
+**En pruebas** (sin publicar, fuera del plan hasta pasarlos a oficial): `beneficiario_hijo_o_pareja`, `beneficiario_menor_edad`, `casa_por_dentro` (sin video), `celular_cuando_falleces`, `codigo_seis_numeros`, `empleado_del_mes` (sin video), `gusanos_transparentes_ojo`, `montes_mas_altos` (sin video), `orejas_crecen_edad` (sin video), `panza_25`, `prueba_modo_auto`, `transferencia_desconocida_trampa` (sin video), `tres_cocos`.
 
 _Actualizado: 2026-12-27_

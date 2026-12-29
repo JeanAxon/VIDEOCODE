@@ -10,6 +10,8 @@ import fs from 'node:fs';
 import { componerCon, mapaMisterio } from './musica_misterio.mjs';
 
 export const PISTA_HISTORIA = 'historia';
+export const PISTA_IA = 'ia';
+export const MOTORES = ['sintesis', 'ia'];
 /** Más constante que «Misterio»: apenas sube en las pausas, para no tirar de la atención entre frase y frase. */
 export const DUCKING_HISTORIA = { duckingVozDb: -6, duckingPausaDb: -2 };
 const CAMBIOS_MIN = 9, REMATES_MIN = 5;
@@ -25,9 +27,12 @@ export function revisarHistoria(h) {
     uno(TABLA.papeles, papel, `${donde} · papel`);
     if (i && i !== 'nada') uno(papel === 'percusion' ? TABLA.instrumentos.percusion : TABLA.instrumentos.melodicos, i, `${donde} · ${papel}`);
   });
+  if (h.motor) uno(MOTORES, h.motor, 'motor');
+  if (h.prompt !== undefined && (typeof h.prompt !== 'string' || !h.prompt.trim())) fallos.push('prompt: debe ser una descripción musical de texto no vacía');
   if (h.tonica) uno(Object.keys(NOTAS), h.tonica, 'tonica');
   if (!(h.pulso >= 56 && h.pulso <= 150)) fallos.push('pulso: un número de 56 (muy lento) a 150 (muy rápido)');
-  if (!Object.keys(h.instrumentos || {}).length) fallos.push('instrumentos: falta la paleta del video');
+  const usaIaConPrompt = h.motor === 'ia' && typeof h.prompt === 'string' && h.prompt.trim().length > 0;
+  if (!usaIaConPrompt && !Object.keys(h.instrumentos || {}).length) fallos.push('instrumentos: falta la paleta del video');
   instrumentos(h.instrumentos, 'instrumentos');
   if (!h.tramos?.length) fallos.push('tramos: falta la historia');
   if (h.tema && !(h.tema.notas?.length >= 3 && h.tema.notas.length <= 6 && h.tema.tiempos?.length === h.tema.notas.length)) fallos.push('tema: de 3 a 6 "notas" y otros tantos "tiempos"');
@@ -45,8 +50,9 @@ export function revisarHistoria(h) {
 }
 
 /** Pone la historia en segundos con las palabras de la voz. */
-export function mapaHistoria({ historia, tiempos, anclas = null, voz = null, efectos = [] }) {
-  const fallos = revisarHistoria(historia);
+export function mapaHistoria({ historia, tiempos, anclas = null, voz = null, efectos = [], cacheDir = null, motorForzado = null }) {
+  const efectiva = motorForzado ? { ...historia, motor: motorForzado } : historia;
+  const fallos = revisarHistoria(efectiva);
   if (fallos.length) throw new Error(`[historia] musica.json\n- ${fallos.join('\n- ')}`);
   const enImagen = (t) => {
     if (t.imagen === undefined) return undefined;
@@ -56,21 +62,27 @@ export function mapaHistoria({ historia, tiempos, anclas = null, voz = null, efe
     if (!e) throw new Error(`[historia] musica.json · en ${t.beat} no suena el efecto «${t.imagen}». Usa uno de ese beat o los segundos desde que empieza.`);
     return e.tAbs;
   };
-  const minutos = Math.max(0.5, tiempos.beats.reduce((x, b) => Math.max(x, (b.inicioSeg || 0) + (b.duracionSeg || 0)), 0) / 60), remates = historia.tramos.filter((t) => t.remate && t.remate !== 'nada').length;
+  const minutos = Math.max(0.5, tiempos.beats.reduce((x, b) => Math.max(x, (b.inicioSeg || 0) + (b.duracionSeg || 0)), 0) / 60), remates = efectiva.tramos.filter((t) => t.remate && t.remate !== 'nada').length;
   const topeCambios = Math.ceil(CAMBIOS_MIN * minutos), topeRemates = Math.ceil(REMATES_MIN * minutos);
-  if (historia.tramos.length > topeCambios || remates > topeRemates) {
-    throw new Error(`[historia] musica.json distrae de lo que se dice: ${historia.tramos.length} cambios y ${remates} remates en ${minutos.toFixed(1)} min; tope ${topeCambios} y ${topeRemates}. Quédate con los que de verdad cambian lo que se siente.`);
+  if (efectiva.tramos.length > topeCambios || remates > topeRemates) {
+    throw new Error(`[historia] musica.json distrae de lo que se dice: ${efectiva.tramos.length} cambios y ${remates} remates en ${minutos.toFixed(1)} min; tope ${topeCambios} y ${topeRemates}. Quédate con los que de verdad cambian lo que se siente.`);
   }
-  const escritos = historia.tramos.map((t, guia) => ({ energia: t.emocion, beat: t.beat, palabra: t.palabra, calla: t.calla, golpe: Boolean(t.remate), en: enImagen(t), guia }));
-  const m = mapaMisterio({ tiempos, anclas, escritos, voz, validas: EMOCIONES, pulsoSeg: 60 / historia.pulso, aplazar: true });
-  const puestos = new Set(m.tramos.map((t) => t.guia)), perdidos = historia.tramos.filter((_, i) => !puestos.has(i)); // nada se pierde en silencio
+  const escritos = efectiva.tramos.map((t, guia) => ({ energia: t.emocion, beat: t.beat, palabra: t.palabra, calla: t.calla, golpe: Boolean(t.remate), en: enImagen(t), guia }));
+  const m = mapaMisterio({ tiempos, anclas, escritos, voz, validas: EMOCIONES, pulsoSeg: 60 / efectiva.pulso, aplazar: true });
+  const puestos = new Set(m.tramos.map((t) => t.guia)), perdidos = efectiva.tramos.filter((_, i) => !puestos.has(i)); // nada se pierde en silencio
   if (perdidos.length) console.warn(`[historia] Sin sitio, a menos de 1 s de otro: ${perdidos.map((t) => `${t.emocion} en ${t.beat}`).join(', ')}`);
-  const semilla = [...String(tiempos.proyecto || historia.idea || '')].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 99991, 7); // cada video, sus propias variaciones
+  const semilla = [...String(tiempos.proyecto || efectiva.idea || '')].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 99991, 7); // cada video, sus propias variaciones
+  const motor = efectiva.motor || 'sintesis';
   return {
-    version: PISTA_HISTORIA, total: m.total, final: m.final, ...(historia.tonica ? { tonica: NOTAS[historia.tonica] } : {}), pulso: historia.pulso, semilla, instrumentos: historia.instrumentos, ...(historia.tema ? { tema: historia.tema } : {}), cierre: historia.cierre || 'boom',
+    version: PISTA_HISTORIA,
+    motor,
+    ...(efectiva.prompt ? { prompt: efectiva.prompt } : {}),
+    ...(efectiva.modelo_ia ? { modelo_ia: efectiva.modelo_ia } : {}),
+    ...(cacheDir ? { cache_dir: cacheDir } : {}),
+    total: m.total, final: m.final, ...(efectiva.tonica ? { tonica: NOTAS[efectiva.tonica] } : {}), pulso: efectiva.pulso, semilla, instrumentos: efectiva.instrumentos || {}, ...(efectiva.tema ? { tema: efectiva.tema } : {}), cierre: efectiva.cierre || 'boom',
     tramos: m.tramos.map(({ energia: _e, guia = 0, ...t }) => {
-      const { emocion, siente, fuerza, crece, instrumentos, remate, tema, imagen } = historia.tramos[guia];
-      return { ...t, emocion, siente, ...(fuerza ? { fuerza } : {}), ...(crece ? { crece } : {}), ...(tema ? { tema } : {}), ...(imagen !== undefined ? { imagen } : {}), ...(instrumentos ? { instrumentos } : {}), ...(remate ? { remate } : t.ini === 0 ? { remate: historia.arranque || 'boom' } : {}) };
+      const { emocion, siente, fuerza, crece, instrumentos, remate, tema, imagen } = efectiva.tramos[guia];
+      return { ...t, emocion, siente, ...(fuerza ? { fuerza } : {}), ...(crece ? { crece } : {}), ...(tema ? { tema } : {}), ...(imagen !== undefined ? { imagen } : {}), ...(instrumentos ? { instrumentos } : {}), ...(remate ? { remate } : t.ini === 0 ? { remate: efectiva.arranque || 'boom' } : {}) };
     }),
   };
 }
@@ -92,4 +104,4 @@ export function choquesHistoria({ tramos, efectos }) {
   return avisos;
 }
 
-export const componerHistoria = ({ muestras, voz = null, version: _v, ...mapa }) => componerCon('musica_historia.py', mapa, { muestras, voz });
+export const componerHistoria = ({ muestras, voz = null, version: _v, ...mapa }) => componerCon(mapa.motor === 'ia' ? 'musica_ia.py' : 'musica_historia.py', mapa, { muestras, voz });

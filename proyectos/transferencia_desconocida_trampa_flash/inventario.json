@@ -1,0 +1,23 @@
+{
+ "numeros": {
+  "1": "piezas_directo/persona.js#persona hijo",
+  "2": "piezas_directo/persona.js#persona madre",
+  "3": "piezas_directo/persona.js#persona novio",
+  "4": "casa_por_dentro/casa.js#crearCasa",
+  "5": "llamada_voz_clonada/golpe_dos.js#billete",
+  "6": "piloto_skills_transferencia/entornoBanco.js#crearEntornoBanco",
+  "7": "estatura_hijos_pareja/prop_b20.js#crearCelular",
+  "8": "libreria/2d_cerca#billete",
+  "9": "libreria/2d_objeto#puesto",
+  "10": "libreria/2d_cerca#celular",
+  "11": "libreria/2d_persona#hombre",
+  "12": "libreria/2d_lugar#barrio"
+ },
+ "elegidas": [
+  "piezas_directo/persona.js#persona hijo",
+  "piezas_directo/persona.js#persona madre",
+  "piezas_directo/persona.js#persona novio",
+  "llamada_voz_clonada/golpe_dos.js#billete",
+  "estatura_hijos_pareja/prop_b20.js#crearCelular"
+ ]
+}

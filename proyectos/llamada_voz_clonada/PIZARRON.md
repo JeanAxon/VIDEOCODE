@@ -3,7 +3,7 @@
 > **Estado vivo automático (0 tokens).** Punto único de entrada para retomar el proyecto con cualquier modelo. No edites este archivo a mano (`npm run pizarron -- --proyecto=llamada_voz_clonada`).
 
 - **Título:** Tu hijo llora al teléfono, pero acaba de entrar por la puerta
-- **Estado:** **EN CURSO · escenas** · 22 beats (162.6 s) · **Estilo:** La puerta en 3D · **Skill visual:** `vc-estudio3d`
+- **Estado:** **ANTIGUO · fuera del plan** · 22 beats (162.6 s) · **Estilo:** La puerta en 3D · **Skill visual:** `vc-estudio3d`
 
 ## Estaciones
 | Estación | Estado | Detalle |
@@ -24,8 +24,8 @@
 - **Encargo del dueño (2026-12-24, sus palabras):** haz un nuevo video viral con videocode
 
 ## Siguiente paso (contexto mínimo obligatorio)
-- **Estación:** `escenas` · **Modelo recomendado:** `Opus / Pro (creativo/visual)`
-- **Skill única a cargar:** `vc-estudio3d`
-- **Acción exacta:** Corregir únicamente piezas y relanzar `npm run cerrar -- --proyecto=llamada_voz_clonada`
-- **Lee SOLO:** `proyectos/llamada_voz_clonada/PIZARRON.md`, `proyectos/llamada_voz_clonada/FICHA_ESCENAS.md`, `salida/llamada_voz_clonada/preview.png`
+- **Estación:** `antiguo` · **Modelo recomendado:** `ninguno: no se lanzan agentes`
+- **Skill única a cargar:** `ninguna`
+- **Acción exacta:** No hay nada pendiente: solo se retoma si el dueño lo pide. Entonces, la tabla de estaciones dice por dónde iba
+- **Lee SOLO:** `proyectos/llamada_voz_clonada/PIZARRON.md`, `proyectos/llamada_voz_clonada/guion.json`
 - **PROHIBIDO leer (ahorro de contexto):** `AVANCE.md` completo, `qa_resultados.json` completo, `utileria/anclasPalabras.js`, `libreria/*.js` enteros, respaldos (`.snapshots/`, `piezas_previas/`), beats ya aprobados que no vayas a tocar ni skills de otras estaciones.

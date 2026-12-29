@@ -1,6 +1,6 @@
 ---
 name: vc-estudio3d
-description: Estación 3C de VIDEOCODE: diseña y anima escenas 3D estilizadas con @libreria/estudio3d/index.js (personajes articulados con 16 expresiones y 13 animaciones, escenarios cotidianos y de feria, 4 looks de iluminación 3 puntos + rim light, 8 planos cinematográficos 3D y VFX volumétricos). Úsala cuando el video sea en estilo Estudio 3D / Pixar estilizado o híbrido 2D↔3D.
+description: Estación 3C de VIDEOCODE: diseña y anima escenas 3D estilizadas con @libreria/estudio3d/index.js (personajes articulados con 23 emociones de cara y cuerpo y 13 animaciones, escenarios cotidianos y de feria, 4 looks de iluminación 3 puntos + rim light, 8 planos cinematográficos 3D y VFX volumétricos). Úsala cuando el video sea en estilo Estudio 3D / Pixar estilizado o híbrido 2D↔3D.
 ---
 
 # Estación 3C: Estudio 3D Animado — VIDEOCODE
@@ -19,7 +19,7 @@ Construye escenas 3D estilizadas y cinematográficas usando `@libreria/estudio3d
 0. **Piezas antes que escenas (compuerta `npm run piezas`).** Declara en `proyectos/<id>/piezas.json` las 4 a 8 cosas que más tiempo están en pantalla (formato en la cabecera de `scripts/piezas.mjs`) y llévalas a buen nivel **antes** de animar:
    - Lee antes la skill `vc-piezas3d`: es corta y trae pares de imágenes mal/bien de fallas reales.
    - Mírala cerca, a tamaño completo y sin rótulos. Pregunta: *¿qué diría que es alguien que no conoce el guion?* Si duda, está mal.
-   - **Antes de modelar, reutiliza código (sin pedir fotos de otros videos propios).** Primero importa la base de `@libreria/piezas3d/index.js` (lee solo `libreria/piezas3d/GUIA.md`: `malla`, `mano`, `mano_fina`, `cabeza`, `ojo`, `oreja`, `agarres`, `zapato`, `espejo`). Para personajes, lugares, luces u objetos ya hechos en videos anteriores, consulta `npm run piezas:inventario -- --estilo=3d` y tráelos con `npm run piezas:reutilizar -- --proyecto=<id> --pieza=<video>/<archivo>` (copia el módulo y todo lo que importa). Nunca abras imágenes de otros proyectos propios para imitar su estilo o modelado a ojo; modela de cero solo lo que no exista.
+   - **Antes de modelar, reutiliza código (sin pedir fotos de otros videos propios).** Primero importa la base de `@libreria/piezas3d/index.js` (lee solo `libreria/piezas3d/GUIA.md`: `malla`, `mano`, `mano_fina`, `cabeza`, `ojo`, `oreja`, `agarres`, `zapato`, `espejo`). Personas, lugares, objetos y efectos ya aprobados: `npm run piezas:inventario -- --buscar=<x> --estilo=3d` (dice medida y foto; la foto de una ficha del catálogo sí se abre). Que caminen, señalen, agarren o carguen: `libreria/actuacion3d/GUIA.md`. Trae las piezas con `npm run piezas:reutilizar -- --proyecto=<id> --pieza=<video>/<archivo>` (copia el módulo y todo lo que importa). Nunca abras imágenes de otros proyectos propios para imitar su estilo o modelado a ojo; modela de cero solo lo que no exista.
    - **Una pieza por vez:** `npm run piezas -- --proyecto=<id> --pieza=<pieza>`. Abre solo su par (o su imagen, sin referencia), nombra en una línea la diferencia **más grande** y corrige solo esa.
    - **Máximo 3 vueltas por pieza.** Si no sale, no insistas ni añadas detalle: simplifica la forma, cambia el plano para que esa pieza no sea la protagonista, o detente y dile al dueño qué pieza falta.
    - Cambia la **forma** antes que la textura. Añadir detalles (líneas, poros, grumos) sobre una forma mala la empeora.
@@ -44,7 +44,7 @@ Construye escenas 3D estilizadas y cinematográficas usando `@libreria/estudio3d
    - **Prohibido personas gigantes:** respeta altura real de muebles (`escritorio 0.78 u`, `sofá 0.95 u`), farolas (`4.4 u`) y vehículos frente al personaje (`1.75 u`).
 3. **Variedad real de planos 3D (`construirPlanoCine3D`):**
    - Nunca mantengas cámara frontal estática. Alterna entre `PG_ESTABLECIMIENTO`, `PM_ACCION`, `PP_EMOCION`, `OTS_CONFRONTACION`, `CONTRAPICADO_HEROE`, `HOLANDES_TENSION`, `ORBITA_REVELACION` y `DOLLY_ZOOM_SHOCK`.
-4. **Personajes con actuación viva y mezcla suave:** usa `crearPersonajeEstudio3D` con `animacion` / `animacionAnterior` / `mezclaAnimacion` y `expresion` / `expresionAnterior` / `mezclaExpresion`; pies siempre apoyados en `y = 0` (`sueloY`).
+4. **Personajes con actuación viva y mezcla suave:** `crearActor(ficha, { altura })`, de la base única (lee solo `libreria/personajes3d/GUIA.md`; una persona nueva es una ficha), con `animacion` / `animacionAnterior` / `mezclaAnimacion` y `expresion` / `expresionAnterior` / `mezclaExpresion`; pies siempre apoyados en `y = 0` (`sueloY`).
 5. **Continuidad, plano secuencia y regla de los 180°:** conserva vestuario, posición de props y orientación de miradas entre beats de la misma locación; usa `enlazado: true` / `transicionSeg` en `camaraCine` para planos secuencia sin cortes bruscos.
 6. **Mundo vivo, cinemática física y fauna 3D (`@libreria/estudio3d/mundoVivo3d.js`):**
    - **Vehículos sin patinaje:** usa siempre `animarVehiculoConRuedas(vehiculo, { desde, hasta, progreso, radioRueda })` para girar las 4 llantas exactamente `distancia / radioRueda` con suspensión real (nunca arrastres un carro moviendo solo `.position.x`).

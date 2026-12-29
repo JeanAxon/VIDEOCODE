@@ -18,7 +18,18 @@ import {
 import { aplicarAtmosfera, coreografiaCamara3D, ATMOSFERAS_3D } from '@libreria/camara3d.js';
 import { crearFXPantalla } from '@libreria/fxPantalla.js';
 import { crearCapa2D } from '@libreria/capas2d.js';
-import { crearPersonajeCartoon3D, POSES, COLORES_PIEL, COLORES_ROPA } from '@libreria/personaje_cartoon_3d.js';
+import { crearActor } from '@libreria/personajes3d/actor.js';
+
+const COLORES_PIEL = { claro: '#ffe2c2' };
+const COLORES_ROPA = { chaqueta: '#357650' };
+const color = (c) => (c === undefined ? undefined : `#${new THREE.Color(c).getHexString()}`);
+const CARAS = { shock: 'panico', grin: 'risa', smile: 'feliz' };
+const POSES = { neutral: 'respirar', caminar: 'caminar', hablar: 'hablar', sorpresa: 'asustarse', sentarse: 'sentado' };
+/** Persona de la base única con las órdenes de este puente: posar(nombre) y cambiarExpresion(nombre). */
+function crearPersonajePuente({ nombre, escala = 1, altura, colorPiel, colorRopa, base = /^(ana|maria|mama|hija)/i.test(nombre) ? 'mujer' : 'hombre' }) {
+  const a = crearActor({ base, piel: color(colorPiel), colores: { ropa: color(colorRopa) } }, { altura }); a.grupo.scale.setScalar(escala); let t = 0; const cambiar = a.cambiarExpresion;
+  return Object.assign(a, { reloj(x) { t = x; }, posar: (n) => a.actualizar({ animacion: POSES[n] || n, t }), cambiarExpresion: (n) => cambiar(CARAS[n] || n), actualizarRostro() {} });
+}
 import { camaraPorPlanos } from '@motor/camaraPlanos.js';
 import { PLANOS_3D, MOVIMIENTOS_3D, construirPlanosCamara } from '@libreria/presets_camara_3d.js';
 
@@ -135,7 +146,7 @@ export function crearEsqueletoGuion(hechos) {
  * actualizar(ctx, tLocal, progreso), destruir(ctx) }) usando el estilo
  * "2D en mundo 3D" en modo hibrido:
  *   - Escena 3D activa (atmosfera, sol congelado por shot, niebla = color horizonte)
- *   - Personajes 3D con contorno negro + rostro 2D (crearPersonajeCartoon3D)
+ *   - Personajes 3D con contorno negro + rostro 2D (libreria/personajes3d)
  *   - Camara 3D por planos (camaraPorPlanos de motor/camaraPlanos.js)
  *   - Capa 2D encima (capas2d): titulares HUD y subtitulos
  *
@@ -219,9 +230,8 @@ export function crearBeatCartoon3D2D(opciones) {
 
       // ---- Personajes 3D (contorno negro + rostro 2D) ----
       for (const p of personajes) {
-        const inst = crearPersonajeCartoon3D({
+        const inst = crearPersonajePuente({
           nombre: p.nombre || `personaje_${numero}`,
-          semilla: p.semilla ?? numero,
           escala: p.escala ?? 1,
           colorPiel: p.colorPiel ?? COLORES_PIEL.claro,
           colorRopa: p.colorRopa ?? COLORES_ROPA.chaqueta,
@@ -302,7 +312,7 @@ export function crearBeatCartoon3D2D(opciones) {
         if (nombre.startsWith('__')) continue;
         const inst = personajesInst[nombre];
         // Pose por defecto: neutral (el beat puede sobrescribir via render3D)
-        inst.posar(POSES.neutral, p);
+        inst.reloj(tLocal); inst.posar('neutral');
         inst.actualizarRostro();
       }
 

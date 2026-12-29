@@ -1,0 +1,38 @@
+{
+ "numeros": {
+  "1": "piezas_directo/persona_cocina.js#persona nuera",
+  "2": "piezas_directo/persona.js#persona novio",
+  "3": "piezas_directo/persona.js#persona hija",
+  "4": "piezas_directo/persona.js#persona papa",
+  "5": "piezas_directo/persona.js#persona nina",
+  "6": "piezas_directo/persona.js#persona madre",
+  "7": "piezas_directo/persona.js#persona hijo",
+  "8": "piezas_directo/persona.js#persona hermano",
+  "9": "cuenta_congelada_definitivo/lugares.js#crearVentanilla",
+  "10": "cuenta_congelada_definitivo/lugares.js#crearFachada",
+  "11": "casa_por_dentro/casa.js#crearCasa",
+  "12": "llamada_voz_clonada/golpe_dos.js#billete",
+  "13": "piloto_skills_transferencia/entornoBanco.js#crearEntornoBanco",
+  "14": "cuenta_congelada_definitivo/papeles.js#crearHoja",
+  "15": "cuenta_congelada_definitivo/papeles.js#crearActa",
+  "16": "casa_por_dentro/manguera.js#crearLlave",
+  "17": "libreria/2d_cerca#billete",
+  "18": "libreria/2d_persona#mujer",
+  "19": "libreria/2d_persona#hombre",
+  "20": "libreria/2d_cerca#hoja",
+  "21": "libreria/2d_persona#nina",
+  "22": "libreria/2d_lugar#barrio"
+ },
+ "elegidas": [
+  "piezas_directo/persona.js#persona papa",
+  "piezas_directo/persona.js#persona nina",
+  "piezas_directo/persona.js#persona hija",
+  "piezas_directo/persona.js#persona novio",
+  "piezas_directo/persona.js#persona hermano",
+  "cuenta_congelada_definitivo/papeles.js#crearHoja",
+  "cuenta_congelada_definitivo/papeles.js#crearActa",
+  "llamada_voz_clonada/golpe_dos.js#billete",
+  "piezas_directo/persona.js#persona madre",
+  "piezas_directo/persona.js#persona hijo"
+ ]
+}

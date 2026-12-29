@@ -1,0 +1,19 @@
+{
+  "necesidades": [],
+  "ambientes": [],
+  "musica": [
+    {
+      "energia": "maximo",
+      "palabra": "mamá",
+      "golpe": true,
+      "calla": "línea",
+      "beat": "beat_03"
+    },
+    {
+      "energia": "maximo",
+      "palabra": "anotado",
+      "golpe": true,
+      "beat": "beat_05"
+    }
+  ]
+}

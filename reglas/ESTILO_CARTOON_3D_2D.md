@@ -35,7 +35,7 @@ Se usa **opción 1**: las skills/prompts y la lógica visual de los repos extern
 | Archivo | Responsabilidad |
 |---|---|
 | `libreria/puente_cartoon_3d_2d.js` | `crearBeatCartoon3D2D()` → beat híbrido para `@motor/timeline`; `mapearFormulaAGuion()` / `crearEsqueletoGuion()`; `ESTILO_CARTOON_3D_2D` (preset de look). |
-| `libreria/personaje_cartoon_3d.js` | `crearPersonajeCartoon3D()` → personaje 3D (cabeza+tuerpo+c contorno negro via `EdgesGeometry`) + rostro 2D (canvas texture, expresiones deterministas). `POSES`: `neutral`, `caminar`, `hablar`, `sorpresa`, `sentarse`. |
+| `libreria/personajes3d/` | Las personas salen de la base única (`GUIA.md`). En este puente: `personajes.<nombre>.posar('neutral' \| 'caminar' \| 'hablar' \| 'sorpresa' \| 'sentarse')` y `cambiarExpresion(nombre)`. |
 | `libreria/presets_camara_3d.js` | `PLANOS_3D` (planoGeneral, planoMedio, contraplanoIzq/Der, zoomImpacto, etc.) y `MOVIMIENTOS_3D` compatibles con `camaraPorPlanos` de `@motor/camaraPlanos.js`. `construirPlanosCamara()` / `aplicarPlanosCamara()`. |
 
 ---
@@ -81,7 +81,6 @@ Se usa **opción 1**: las skills/prompts y la lógica visual de los repos extern
 ```js
 import { crearBeatCartoon3D2D } from '@libreria/puente_cartoon_3d_2d.js';
 import { PLANOS_3D, MOVIMIENTOS_3D } from '@libreria/presets_camara_3d.js';
-import { crearPersonajeCartoon3D, POSES } from '@libreria/personaje_cartoon_3d.js';
 
 const ANCLAS = await import('../utileria/anclasPalabras.js'); // o según ruta del proyecto
 
@@ -97,7 +96,7 @@ export const beat01 = crearBeatCartoon3D2D({
     { t: 4.5, sujeto: 'ana', preset: PLANOS_3D.contraplanoDer },
   ],
   render3D(personajes, tLocal, { tBomba }) {
-    personajes.ana.posar(POSES.hablar, tLocal / 6.1);
+    personajes.ana.posar('hablar');
   },
   render2D(capa2d, progreso) {
     // animaciones 2D propias sobre la capa (subtitulos, insignias, flechas)
@@ -112,7 +111,7 @@ export const beat01 = crearBeatCartoon3D2D({
 Tomadas de `references/STYLE_BIBLE.md` y `references/reports/` del repo principal:
 
 - **Formato:** 720×1280, 30 fps, vertical 9:16. Voz inicia en el frame 1-4 (sin intro, logo, outro, CTA).
-- **Personajes:** cabeza de frijol (ancho/alto ~0.93), miembros de palo ~0.055 del ancho de cabeza, manos punto de tinta, sin sonrojo, parpadeos cada 0.5-2.3 s (4 frames).
+- **Personajes:** los de la base única (`libreria/personajes3d/GUIA.md`).
 - **Tinta:** mundo ~3 px (1080 eq), cerca-negro `#0b0a0c`; personajes plum `#201628`, más grueso en lado sombra. Personajes en capa `NOINK` (llevan su propia tinta).
 - **Cámara:** cortes fuertes solo en saltos grandes; glides smootherstep 18-40 f; push-in 0.15-0.35 %/f en holds; rolls 4-5°; sin hand-held float; sacudidas de impacto invierten signo cada frame y decaen en 7 f.
 - **DOF:** cInf 10-16 px en CU/MS/insertos; establishing y wides nítidos. Nieba = color de horizonte, 25→420 m de día.

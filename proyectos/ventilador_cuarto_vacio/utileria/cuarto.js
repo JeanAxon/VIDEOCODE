@@ -25,10 +25,18 @@ export function crearCuartoCalor() {
   // puerta a la izquierda
   const madera = mat({ color: '#7b4a2b', roughness: .6 });
   mesh(new T.BoxGeometry(.98, 2.12, .05), marco, [-1.2, 1.06, -1.585], g);
-  mesh(new T.BoxGeometry(.86, 2.04, .05), madera, [-1.2, 1.02, -1.57], g);
-  for (const y of [.55, 1.45]) mesh(new T.BoxGeometry(.6, .66, .02), mat({ color: '#8d5833', roughness: .6 }), [-1.2, y, -1.54], g);
-  mesh(new T.SphereGeometry(.04, 20, 16), mat({ color: '#e3b54b', metalness: .8, roughness: .3 }), [-.87, 1.02, -1.5], g);
-  return { grupo: g, vidrio };
+  // la hoja gira sobre sus bisagras (borde izquierdo); abrir(k) de 0 a 1
+  const bisagra = new T.Group(); bisagra.position.set(-1.63, 0, -1.55); g.add(bisagra);
+  mesh(new T.BoxGeometry(.86, 2.04, .05), madera, [.43, 1.02, 0], bisagra);
+  for (const y of [.55, 1.45]) mesh(new T.BoxGeometry(.6, .66, .02), mat({ color: '#8d5833', roughness: .6 }), [.43, y, .03], bisagra);
+  mesh(new T.SphereGeometry(.04, 20, 16), mat({ color: '#e3b54b', metalness: .8, roughness: .3 }), [.76, 1.02, .07], bisagra);
+  const hueco = mesh(new T.PlaneGeometry(.86, 2.04), new T.MeshBasicMaterial({ color: '#3a2a20' }), [-1.2, 1.02, -1.552], g, false);
+  const fresco = cvt(256, 256, (x) => { const d = x.createLinearGradient(0, 0, 0, 256); d.addColorStop(0, '#1d2a55'); d.addColorStop(1, '#6a5f9e'); x.fillStyle = d; x.fillRect(0, 0, 256, 256); x.fillStyle = '#f2f4ff'; x.beginPath(); x.arc(70, 66, 26, 0, TAU); x.fill(); for (let i = 0; i < 14; i++) x.fillRect((i * 67) % 250, (i * 41) % 150, 4, 4); x.fillStyle = '#22402f'; for (let i = 0; i < 6; i++) { x.beginPath(); x.arc(i * 52, 260, 46, 0, TAU); x.fill(); } });
+  const sol = vidrio.material.map;
+  /** de = true: afuera ya refrescó (cielo de noche). */
+  const afuera = (noche) => { vidrio.material.map = noche ? fresco : sol; };
+  const abrirPuerta = (k) => { bisagra.rotation.y = -1.5 * k; hueco.visible = k > .02; };
+  return { grupo: g, vidrio, afuera, abrirPuerta };
 }
 
 /** Mesa baja de madera, tablero a 0.75 m. (familia: mesa) */
@@ -107,4 +115,16 @@ export function crearCalorQueSeVa() {
     ondas.push(mesh(new T.TubeGeometry(c, 40, .011, 8), m, null, g, false));
   }
   return { grupo: g, poner: (u) => ondas.forEach((o, i) => { const k = (u * .8 + i / 3) % 1; o.position.set(k * .45, (i - 1) * .1 + k * .08, 0); o.material.opacity = Math.min(1, (1 - k) * 2); }) };
+}
+
+/** Aire caliente que sale: flechas grandes que entran al ventilador y se van por la ventana. poner(u). (familia: aire) */
+export function crearAireQueSale() {
+  const g = new T.Group(), arriba = new T.Vector3(0, 1, 0);
+  const camino = new T.CatmullRomCurve3([[-.05, 1.72, -.75], [.45, 1.5, -1.05], [.85, 1.45, -1.2], [1.05, 1.75, -1.4], [1.2, 2.02, -1.5]].map((p) => new T.Vector3(...p)));
+  const flechas = Array.from({ length: 4 }, () => {
+    const f = new T.Group(), m = new T.MeshBasicMaterial({ color: '#ff7a1a', transparent: true, depthWrite: false });
+    mesh(new T.CylinderGeometry(.028, .028, .17, 10), m, [0, -.07, 0], f, false); mesh(new T.ConeGeometry(.078, .14, 16), m, [0, .08, 0], f, false);
+    g.add(f); return { f, m };
+  });
+  return { grupo: g, poner: (u) => flechas.forEach(({ f, m }, i) => { const k = (u * .55 + i / 4) % 1; f.position.copy(camino.getPointAt(k)); f.quaternion.setFromUnitVectors(arriba, camino.getTangentAt(k)); m.opacity = Math.min(1, k * 6, (1 - k) * 5); }) };
 }

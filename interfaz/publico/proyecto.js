@@ -1,9 +1,11 @@
 // Página de un video: verlo a la izquierda y, a la derecha, lo que el dueño puede decidir según su fase.
-import { $, abrirVisor, avisar, copiar, diaCorto, dolares, hoy, html, num, pedir, preguntar, reloj } from './util.js';
+import { $, abrirVisor, avisar, copiar, diaCorto, dolares, html, num, pedir, reloj } from './util.js';
 import { avance, situacion } from './biblioteca.js';
 import { capturasHtml, prepararCapturas } from './capturas.js';
 import { eliminar } from './acciones.js';
-import { mensajeContinuar, mensajeEmpezar, mensajeTextos } from './mensajes.js';
+import { ponerEnCola, quitarDeCola } from './cola.js';
+import { abrirMenu, mover } from './secciones.js';
+import { mensajeContinuar, mensajeEmpezar, mensajeOficial, mensajeTextos } from './mensajes.js';
 
 /** Cambios del guion sin guardar: sobreviven a los refrescos. */
 const borrador = { id: null, version: 0, cambios: new Map() };
@@ -51,7 +53,7 @@ function paraPublicar({ ficha: p, textos, videos, portadas }) {
 }
 
 const resultados = ({ ficha: p }) => html`<section class="bloque">${p.reel ? html`<dl class="cifras"><div><dt>Vistas</dt><dd>${num(p.reel.visualizaciones)}</dd></div><div><dt>Ingresos</dt><dd>${dolares(p.reel.dinero)}</dd></div><div><dt>Veces compartido</dt><dd>${num(p.reel.compartidos)}</dd></div>${p.reel.duracionSeg > 0 && p.reel.segPromedio > 0 && html`<div><dt>Parte que se ve, de media</dt><dd>${Math.min(100, Math.round((p.reel.segPromedio / p.reel.duracionSeg) * 100))}<small> %</small></dd></div>`}</dl>` : html`<p class="tenue">Sus vistas aparecerán cuando descargues el próximo reporte de Meta.</p>`}
-  <div class="botones">${p.reel?.enlace && html`<a class="boton" href="${p.reel.enlace}" target="_blank" rel="noopener">Ver en Facebook</a>`}${p.marcado && html`<button type="button" class="boton llano" data-hacer="no-publicado">No está publicado todavía</button>`}</div></section>`;
+  <div class="botones">${p.reel?.enlace && html`<a class="boton" href="${p.reel.enlace}" target="_blank" rel="noopener">Ver en Facebook</a>`}</div></section>`;
 
 const textoIdea = ({ idea }) => (idea.resumen ? html`<p class="resumen-idea">${idea.resumen}</p>` : html`<p class="tenue">Esta idea todavía no tiene resumen.</p>`);
 const guionIdea = ({ idea }) => idea.texto.length > 0 && html`<section class="bloque borrador"><h2>Lo que diría el video</h2><p class="tenue">Es un borrador. Los datos se comprueban antes de producirlo.</p>${idea.texto.map((t) => html`<p class="leido">${t}</p>`)}</section>`;
@@ -60,7 +62,7 @@ const guionIdea = ({ idea }) => idea.texto.length > 0 && html`<section class="bl
 
 function guionHtml({ guion, ficha: p }) {
   if (!guion?.beats.length) return '';
-  const editable = ['produccion', 'cola', 'por_publicar'].includes(p.fase);
+  const editable = ['produccion', 'por_publicar', 'prueba'].includes(p.fase);
   const valor = (b, campo) => borrador.cambios.get(b.id)?.[campo] ?? b[campo];
   return html`<details id="guion" ${abierto.guion ? html`open` : ''}><summary>Lo que dice el video</summary>${editable && html`<p class="tenue">Haz clic en un texto para corregirlo.</p>`}
     ${guion.beats.map((b, i) => html`<article class="beat" data-beat="${b.id}"><div class="lado"><b>${i + 1}</b>${b.voz && html`<button type="button" class="escuchar" data-voz="${b.voz}" aria-pressed="false" aria-label="Escuchar la parte ${i + 1}">Escuchar</button>`}</div>
@@ -120,16 +122,16 @@ export async function dibujarProyecto(vista, id, proyectos) {
     mando.innerHTML = html`<h1>${p.titulo}</h1>
       ${p.fase === 'idea' && html`<p class="situacion">${situacion(p)}</p>`}
       ${datos.idea && textoIdea(datos)}
-      ${p.fase === 'idea' && html`<div class="bloque botones"><button type="button" class="boton principal" data-hacer="cola">Poner en la cola</button></div>`}
+      ${p.cola && html`<p class="tenue"><a href="#/cola">En la cola, puesto ${p.cola.puesto}</a>: ${p.cola.pide.toLowerCase()}.</p>`}
+      ${p.fase === 'idea' && nota('Producir este video', 'Empezar ahora', 'principal', 'Indicaciones para Claude (opcional)', 'empezar')}
       ${p.fase === 'produccion' && enProduccion(datos)}
-      ${p.fase === 'cola' && html`<p class="situacion">${situacion(p)}</p>${nota('Producir este video', 'Empezar ahora', 'principal', 'Indicaciones para Claude (opcional)', 'empezar')}`}
+      ${p.fase === 'prueba' && html`<section class="bloque"><p class="situacion">Es un video de prueba: no se publica.</p>${p.video && html`<div class="botones"><button type="button" class="boton principal" data-hacer="oficial">Me gusta, quiero publicarlo</button></div><p class="tenue">Se copia un mensaje para que Claude lo revise y lo deje listo para publicar.</p>`}</section>${nota(p.video ? '¿Quieres cambiar algo?' : 'Seguir con este video', p.video ? 'Pedir el cambio' : 'Continuar el video', p.video ? '' : 'principal', 'Indicaciones para Claude (opcional)')}`}
       ${p.fase === 'por_publicar' && html`<p class="situacion">Listo para publicar</p>${fechaPublicar(datos, proyectos)}${paraPublicar(datos)}${nota('¿Quieres cambiar algo?', 'Pedir el cambio', '', 'Por ejemplo: la música está muy alta')}`}
       ${p.fase === 'publicado' && html`<p class="situacion">Publicado${p.publicado && ` el ${diaCorto(p.publicado)}`}</p>${resultados(datos)}${capturasHtml(datos.capturas)}${(datos.textos.length > 0 || p.video) && paraPublicar(datos)}`}
       ${p.fase === 'archivado' && html`<p class="situacion">Archivado</p>`}
       ${datos.idea && guionIdea(datos)}
       ${guionHtml(datos)}
-      <div class="final">${p.fase === 'archivado' ? html`<button type="button" class="boton" data-hacer="recuperar">Recuperar ${cosa}</button>` : html`<button type="button" class="boton llano" data-hacer="archivar">Archivar ${cosa}</button>`}
-        ${p.fase === 'cola' ? html`<button type="button" class="boton llano" data-hacer="sacar">Sacar de la cola</button>` : !['publicado', 'idea'].includes(p.fase) && html`<button type="button" class="boton llano" data-hacer="cola">Poner en la cola</button>`}
+      <div class="final"><button type="button" class="boton" data-hacer="mover" aria-haspopup="menu">Mover a…</button>${p.cola ? html`<button type="button" class="boton llano" data-hacer="sacar">Quitar de la cola</button>` : !['publicado', 'archivado'].includes(p.fase) && html`<button type="button" class="boton llano" data-hacer="cola">Añadir a la cola</button>`}
         <button type="button" class="boton llano" data-hacer="eliminar">Eliminar ${cosa}</button></div>`;
     prepararGuion(mando, datos);
     prepararCapturas(mando, datos, direccion);
@@ -137,26 +139,22 @@ export async function dibujarProyecto(vista, id, proyectos) {
   pintar();
 
   const administrar = async (cambios, aviso) => {
-    try { await pedir(`${direccion}/administrar`, cambios); document.activeElement?.blur(); avisar(aviso); dispatchEvent(new Event('refrescar')); } catch (e) { avisar(e.message); }
+    try { await pedir(`${direccion}/fecha`, cambios); document.activeElement?.blur(); avisar(aviso); dispatchEvent(new Event('refrescar')); } catch (e) { avisar(e.message); }
   };
   const sinVoz = () => (datos.guion?.beats || []).filter((b) => b.vozVieja).map((b) => b.id);
 
   const HACER = {
     continuar: () => copiar(mensajeContinuar(p, abierto.nota, sinVoz()), PEGAR),
-    async empezar() { await copiar(mensajeEmpezar(p, abierto.nota), PEGAR); administrar({ empezar: true }, 'Ahora está en producción.'); },
-    cola: () => administrar({ cola: true }, 'En la cola.'),
-    sacar: () => administrar({ cola: false }, p.esIdea ? 'Vuelve a estar en «Ideas».' : 'Fuera de la cola.'),
+    async empezar() { await copiar(mensajeEmpezar(p, abierto.nota), PEGAR); mover([p], 'produccion'); },
+    cola: () => ponerEnCola([p]),
+    sacar: () => quitarDeCola([p]),
+    mover(b) { const r = b.getBoundingClientRect(); abrirMenu([p], { x: r.left, sobre: r.top }, b); },
     async eliminar() { if ((await eliminar([p])).length) location.hash = '#/'; },
     textos: () => copiar(mensajeTextos(p), PEGAR),
     ampliar: () => abrirVisor([{ nombre: 'Muestras de estilo', url: datos.muestras }], 0),
     'quitar-fecha': () => administrar({ fecha: null }, 'Fecha quitada.'),
-    'no-publicado': () => administrar({ publicado: null }, 'Vuelve a estar por publicar.'),
-    archivar: () => administrar({ archivado: true }, 'Archivado. Puedes recuperarlo cuando quieras.'),
-    recuperar: () => administrar({ archivado: false }, 'Recuperado.'),
-    async publicado() {
-      const dia = await preguntar({ titulo: '¿Qué día lo publicaste?', si: 'Guardar', cuerpo: html`<label><span class="oculto">Día</span><input type="date" class="campo" name="valor" value="${hoy()}" max="${hoy()}" required></label>` });
-      if (dia) administrar({ publicado: dia, fecha: null }, 'Marcado como publicado.');
-    },
+    publicado: () => mover([p], 'publicado'),
+    oficial: () => copiar(mensajeOficial(p), PEGAR),
     descartar: () => { olvidarBorrador(); pintar(); },
     async guardar(b) {
       b.disabled = true;

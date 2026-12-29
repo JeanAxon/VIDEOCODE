@@ -1,0 +1,7 @@
+{
+  "id": "_pruebas/casa_usa_3d",
+  "titulo": "Muestra: Casa típica de EE. UU. modular (despiece 3D)",
+  "fps": 30,
+  "resolucion": { "ancho": 1080, "alto": 1350 },
+  "beats": [{ "id": "beat_01", "titulo": "Armado y despiece de casa USA", "duracion": 12, "archivo": "proyecto.js" }]
+}

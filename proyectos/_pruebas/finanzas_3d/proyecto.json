@@ -1,0 +1,17 @@
+{
+  "id": "_pruebas/finanzas_3d",
+  "titulo": "Muestra: dinero, bancos y bolsa",
+  "fps": 30,
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titulo": "Finanzas",
+      "duracion": 14,
+      "archivo": "proyecto.js"
+    }
+  ]
+}

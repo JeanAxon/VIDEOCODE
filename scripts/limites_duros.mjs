@@ -36,6 +36,23 @@ const ALIAS_PERFILES = {
 };
 
 /**
+ * Música de otro canal (pistas `stupy_doo_*`): bloqueada por defecto. Solo pasa en el video cuyo guion.json lleve
+ * `musica.autorizadaPorDueno: true`, y solo para la pista que ese guion nombra. Lo pone el dueño o quien lo registre porque él lo pidió.
+ */
+export function revisarMusicaAjena(musica, archivo = musica?.archivo) {
+  const nombreDe = (x) => path.posix.basename(String(x || '').replace(/\\/g, '/'), '.wav').toLowerCase();
+  const nombre = nombreDe(archivo || musica?.pista);
+  const nombrados = [musica?.pista, musica?.archivo].filter(Boolean).map(nombreDe);
+  const ajena = [nombre, ...nombrados].some((n) => n.includes('stupy_doo'));
+  const autorizada = ajena && musica?.autorizadaPorDueno === true && /^stupy_doo_[\w-]+$/.test(nombre) && nombrados.length > 0 && nombrados.every((n) => n === nombre);
+  return {
+    ajena,
+    autorizada,
+    aviso: autorizada ? `RIESGO DE MONETIZACIÓN: la música «${nombre}» es de otro canal; suena porque el dueño la autorizó para este video. Puede traer una reclamación o quitarle los ingresos.` : null,
+  };
+}
+
+/**
  * Lee y valida `reglas/limites_duros.json` como fuente única de límites duros del motor.
  */
 export function cargarLimitesDuros({ recargar = false } = {}) {

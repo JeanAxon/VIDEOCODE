@@ -5,7 +5,7 @@ description: Crea fondos y escenarios 2D con perspectiva real para VIDEOCODE med
 
 # Escenarios por ficha
 
-**Lee solo** `libreria/escenarios2d/GUIA.md`. No abras el motor: no hace falta para componer.
+**En 3D** (ciudad, edificios, rascacielos, puentes): lee solo `libreria/ciudad3d/GUIA.md`; bancos, cajeros, bóveda y bolsa de valores ya están en `npm run piezas:inventario -- --buscar=banco --estilo=3d`. **Casa 3D con cuartos y muebles que se usan:** `libreria/casa3d/GUIA.md`. **Taller mecánico 3D:** `libreria/mecanica3d/GUIA.md`. **Campo 3D** (tierra arada, parcelas, lomas, piedras, río, canales de riego): lee solo `libreria/campo3d/GUIA.md`. **En 2D, lee solo** `libreria/escenarios2d/GUIA.md`. No abras el motor: no hace falta para componer.
 
 ## Pasos
 1. Decide qué debe sentir el plano y elige `lugar`, `hora` y `clima` según eso.

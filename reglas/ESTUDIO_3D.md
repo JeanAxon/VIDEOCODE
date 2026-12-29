@@ -11,7 +11,7 @@
 |---|---|---|
 | `nucleo.js` | `crearRng`, `lim`, `mezcla`, `tramo`, `curvas`, `squashStretch`, `oscilar`, `interpolarVec3` | Matemáticas deterministas, curvas elásticas/resorte y preservación de volumen. |
 | `materiales3d.js` | `PALETAS_3D`, `crearTexturaPintada`, `agregarTinta`, `crearMaterialEstilizado` | 10 texturas pintadas Canvas 2D (512×512), contornos *inverted-hull* (`silueta`) y `aristas`. |
-| `personaje3d.js` | `crearPersonajeEstudio3D`, `EXPRESIONES_3D`, `ANIMACIONES_PERSONAJE`, `ASPECTO_DEFECTO` | Rig jerárquico 3D completo + modo `hibrido_2d3d` (suelas exactas en `y=0`, paridad de altura), 16 expresiones con boca emocional y mezcla (`expresionAnterior`/`mezclaExpresion`), 13 animaciones con mezcla determinista (`animacionAnterior`/`mezclaAnimacion`). |
+| `../personajes3d/actor.js` | `crearActor`, `EXPRESIONES_3D`, `ANIMACIONES_PERSONAJE` | La base única de personajes: ficha, 16 expresiones y 13 actuaciones por nombre, con mezcla. Guía: `libreria/personajes3d/GUIA.md`. `crearPersonajeEstudio3D` es el mismo actor con los nombres de opciones de antes. |
 | `camaraCine.js` | `crearCamaraCine`, `sacudidaImpacto`, `crearTransicionCine`, `encuadrarSeguro9x16`, `convertirCamara2Da3D`, `convertirCamara3Da2D`, `sincronizarCapa2D` | Secuenciador de planos (`fijo`, `deslizar`, `orbita`, `grua`, `perseguir`, `pov`, `plano2d`, `camara_2d`, `transicion_2d_3d`, `transicion_3d_2d`), proyección 3D→2D sin lag (`proyectar2D`), `transicionSeg`/`enlazado`, y puente dolly-zoom 2D↔3D. |
 | `escenarios3d.js` | `aplicarIluminacionCine`, `crearDomoCielo3D`, `crearTerrenoOndulado`, `crearArbolEstilizado`, `crearNoria3D`, `crearCarpaFeria3D`, `crearEscenario3D` | Iluminación 3 puntos, cielos pintados día/noche/atardecer, terreno orgánico y arquitectura de feria. |
 | `escenariosCotidianos3d.js` | `LOOKS_CINE_3D`, `aplicarLookCine3D`, `PLANOS_CINE_3D`, `construirPlanoCine3D`, `crearEscenarioCalleUrbana3D`, `crearEscenarioOficina3D`, `crearEscenarioSalaHogar3D`, `crearEfectosAtmosfera3D`, `crearSombraContacto3D` | 4 looks de iluminación 3 puntos + rim light, 8 planos 3D, texturas PBR + bump, efectos volumétricos y 3 escenarios cotidianos. |
@@ -30,7 +30,7 @@
 ```js
 import {
   componerEscena3D,
-  crearPersonajeEstudio3D,
+  crearActor,
   crearVehiculo3D,
   crearExplosionHongo3D,
 } from '@libreria/estudio3d/index.js';
@@ -41,9 +41,7 @@ export const beat01 = componerEscena3D({
   atmosfera: 'dia_soleado',
   escenario: { preset: 'feria_dia' },
   construir(ctx, { grupo }) {
-    const heroe = crearPersonajeEstudio3D({
-      modo: '3d_completo', vestuario: 'overol', gorro: 'gorra', accesorio: 'mazo',
-    });
+    const heroe = crearActor({ base: 'hombre', ropa: 'overol', gorro: { tipo: 'gorra', color: '#d9482b' } });
     heroe.grupo.position.set(0, 0, 3.5);
     grupo.add(heroe.grupo);
     return { heroe };
@@ -52,7 +50,7 @@ export const beat01 = componerEscena3D({
     { t0: 0, t1: 5.0, tipo: 'deslizar', desdePos: [-2, 2.6, 10], hastaPos: [1.5, 2.8, 8.5], desdeObj: [0, 2, 2], hastaObj: [0, 2, 2] },
   ],
   actualizar(ctx, t, p, { elementos }) {
-    elementos.heroe.actualizar({ animacion: 'martillar', expresion: 'feliz', t, progreso: p, camara: ctx.camara });
+    elementos.heroe.actualizar({ animacion: 'martillar', expresion: 'feliz', t });
   },
 });
 ```
@@ -61,11 +59,11 @@ export const beat01 = componerEscena3D({
 
 ## 3. Puente de cámara 2D ↔ 3D y garantías deterministas
 
-- **0 frames de desfase:** `camaraCine` actualiza siempre `cam.updateMatrixWorld(true)` y normaliza `cam.zoom` antes de devolver estado; `componerEscena3D` ejecuta `camaraCine` **antes** de `actualizar()`, de modo que `proyectar2D`, los billboards `hibrido_2d3d` y las capas 2D leen siempre la cámara del frame vigente.
+- **0 frames de desfase:** `camaraCine` actualiza siempre `cam.updateMatrixWorld(true)` y normaliza `cam.zoom` antes de devolver estado; `componerEscena3D` ejecuta `camaraCine` **antes** de `actualizar()`, de modo que `proyectar2D` y las capas 2D leen siempre la cámara del frame vigente.
 - **Equivalencia 2D ↔ 3D sin saltos:** `convertirCamara2Da3D({ x, y, zoom })` y `convertirCamara3Da2D({ pos, objetivo, fov })` mapean encuadres 2D (720×1280) y 3D en ambas direcciones; `transicion2Da3D` ejecuta un dolly-zoom compensado (`d = altoVisible / (2 · tan(fov/2))`) sincronizando `elementoCapa2D` (`sincronizarCapa2D`).
-- **Mezcla pura de poses y expresiones:** `personaje.actualizar({ animacion, animacionAnterior, mezclaAnimacion, expresion, expresionAnterior, mezclaExpresion, t })` cuantiza el caché facial a `1/60` antes de pintar, garantizando 100 % determinismo ante scrub aleatorio.
+- **Mezcla pura de poses y expresiones:** `personaje.actualizar({ animacion, animacionAnterior, mezclaAnimacion, expresion, expresionAnterior, mezclaExpresion, t })` depende solo de `t`: el mismo instante da siempre la misma pose.
 
 ## 4. Proyectos de verificación
 
 - Demo funcional en WebGL: `proyectos/_pruebas/demo_estudio3d/` (`npm run preview -- --proyecto=_pruebas/demo_estudio3d`).
-- Auditoría de paridad híbrida y 16 expresiones: `proyectos/_pruebas/auditoria_estudio3d/` (`npm run preview -- --proyecto=_pruebas/auditoria_estudio3d`).
+- Las 16 expresiones: `proyectos/_pruebas/auditoria_estudio3d/` (`npm run preview -- --proyecto=_pruebas/auditoria_estudio3d`).

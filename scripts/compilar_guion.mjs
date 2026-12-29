@@ -939,6 +939,7 @@ export function compilarGuionProyecto({
     if (guionPrevio && !borrador.meta?.voz_referencia) borrador.meta = { ...borrador.meta, voz_referencia: vozDeProyecto(guionPrevio) };
     if (pistaPrevia && !borrador.meta?.musica_pista) borrador.meta = { ...borrador.meta, musica_pista: pistaPrevia };
     guion = compilarBorradorAGuion(borrador, limites);
+    if (guionPrevio?.musica?.autorizadaPorDueno === true && guion.musica.pista === pistaPrevia) guion.musica.autorizadaPorDueno = true;
     fs.mkdirSync(path.dirname(rutaSalida), { recursive: true });
     fs.writeFileSync(rutaSalida, `${JSON.stringify(guion, null, 2)}\n`, 'utf8');
     escrito = true;

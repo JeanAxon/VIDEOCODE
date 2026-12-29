@@ -1,0 +1,32 @@
+{
+  "pedido_por_dueno": "En 3d modo pesado, la libreria ya es muy rica pero faltan objetos por hacer en 3d y ya que este tema es muy comun en mi canal, creo que vale la pena usar este modo",
+  "recomendada": "drama_persona",
+  "propuestas": [
+    {
+      "id": "drama_persona",
+      "nombre": "Estudio 3D con rótulos",
+      "estilo": "estudio_3d",
+      "combinacion": "3d_con_rotulos_2d",
+      "por_que": "Muestra la emoción humana al perder la cuenta (de confianza a susto) y usa rótulos 2D limpios para el código de 6 números y el bloqueo",
+      "costo": "alto: se programa cada escena",
+      "riesgo": "caras, manos y encuadre del teléfono"
+    },
+    {
+      "id": "mecanismo_llave",
+      "nombre": "3D procedural de mecanismo",
+      "estilo": "3d_procedural",
+      "por_que": "Cuenta el robo como maqueta física PBR: dos teléfonos, la llave de 6 números saltando y el candado cerrándose; piezas muy reutilizables en el canal",
+      "costo": "alto: cada objeto se modela en detalle",
+      "riesgo": "menos emoción humana; riesgo de sentirse frío o técnico"
+    },
+    {
+      "id": "hibrido_estudio",
+      "nombre": "Estudio 3D + mecanismo",
+      "estilo": "estudio_3d",
+      "combinacion": "estudio_con_mecanica",
+      "por_que": "Une al personaje reaccionando en su cuarto con la maqueta física detallada de los dos teléfonos y la llave de 6 números en el mismo plano",
+      "costo": "alto: igualar luz, materiales y escala de ambos mundos",
+      "riesgo": "por probar: puede chocar el acabado estilizado con el metal PBR"
+    }
+  ]
+}

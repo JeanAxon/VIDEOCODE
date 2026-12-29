@@ -1,0 +1,1014 @@
+{
+ "nombra": {
+  "túnica": "tunica",
+  "piedra": "bulto",
+  "río": "rio",
+  "polvo": "polvo",
+  "agua": [
+   "chorroA",
+   "rio",
+   "madera",
+   "gota1",
+   "tina"
+  ],
+  "tina": [
+   "tina",
+   "tinaL"
+  ],
+  "orina": [
+   "chorro",
+   "anfora",
+   "tina"
+  ],
+  "ceniza": [
+   "ceniza",
+   "escamas",
+   "caldero",
+   "madera"
+  ],
+  "jabón": "jabon",
+  "botón": "lavadora",
+  "calzones": [
+   "calzones",
+   "calz2"
+  ],
+  "trapos": "trapo",
+  "ropa": [
+   "monte",
+   "bulto"
+  ],
+  "amoníaco": [
+   "olor"
+  ],
+  "mancha": [
+   "tunica"
+  ],
+  "lavandería": "roma",
+  "romana": "roma",
+  "hombre": "romano",
+  "baño": "-es un olor",
+  "cocina": "trapo",
+  "casa": "-es la pregunta final",
+  "grasa": [
+   "tunica",
+   "sebo",
+   "aceite",
+   "mancha",
+   "caldero"
+  ]
+ },
+ "planos": [
+  {
+   "en": [
+    1
+   ],
+   "se_ve": "la mancha saluda desde tu túnica",
+   "lugar": "río",
+   "encuadre": "detalle 8 0",
+   "personas": {
+    "tu": {
+     "ropa": "túnica verde romana",
+     "donde": "junto a la piedra",
+     "hace": "sostiene la túnica",
+     "gesto": ""
+    }
+   },
+   "objetos": [
+    "tunica",
+    "rio"
+   ],
+   "estado": {
+    "mancha": "en la túnica"
+   },
+   "causa": "abre el video"
+  },
+  {
+   "en": [
+    1,
+    "vivo"
+   ],
+   "se_ve": "la túnica es tuya",
+   "lugar": "río",
+   "encuadre": "medio -10 2",
+   "personas": {
+    "tu": {
+     "ropa": "túnica verde romana",
+     "donde": "junto a la piedra",
+     "hace": "baja la túnica",
+     "gesto": ""
+    }
+   },
+   "objetos": [
+    "tunica"
+   ],
+   "estado": {
+    "mancha": "en la túnica"
+   },
+   "causa": "la mancha dice dónde vive"
+  },
+  {
+   "en": [
+    2
+   ],
+   "se_ve": "golpeas la ropa en la piedra",
+   "lugar": "río",
+   "encuadre": "medio 26 9",
+   "personas": {
+    "tu": {
+     "ropa": "túnica verde romana",
+     "donde": "junto a la piedra",
+     "hace": "golpea el bulto",
+     "gesto": ""
+    }
+   },
+   "objetos": [
+    "bulto",
+    "rio"
+   ],
+   "estado": {
+    "mancha": "en la túnica"
+   },
+   "causa": "baja la túnica hecha bulto"
+  },
+  {
+   "en": [
+    2,
+    "piedra"
+   ],
+   "se_ve": "el golpe de cerca",
+   "lugar": "río",
+   "encuadre": "detalle -14 15",
+   "personas": {
+    "tu": {
+     "ropa": "túnica verde romana",
+     "donde": "junto a la piedra",
+     "hace": "golpea el bulto",
+     "gesto": ""
+    }
+   },
+   "objetos": [
+    "bulto",
+    "rio"
+   ],
+   "estado": {
+    "mancha": "en la túnica"
+   },
+   "causa": "sigue golpeando"
+  },
+  {
+   "en": [
+    2,
+    "polvo"
+   ],
+   "se_ve": "sacudes y vuela polvo",
+   "lugar": "río",
+   "encuadre": "amplio -10 9",
+   "personas": {
+    "tu": {
+     "ropa": "túnica verde romana",
+     "donde": "junto a la piedra",
+     "hace": "sacude la túnica",
+     "gesto": ""
+    }
+   },
+   "objetos": [
+    "tunica",
+    "polvo"
+   ],
+   "estado": {
+    "mancha": "en la túnica"
+   },
+   "causa": "abre la túnica golpeada"
+  },
+  {
+   "en": [
+    2,
+    "yo"
+   ],
+   "se_ve": "la mancha sigue ahí",
+   "lugar": "río",
+   "encuadre": "medio 12 3",
+   "personas": {
+    "tu": {
+     "ropa": "túnica verde romana",
+     "donde": "junto a la piedra",
+     "hace": "mira la mancha",
+     "gesto": ""
+    }
+   },
+   "objetos": [
+    "tunica"
+   ],
+   "estado": {
+    "mancha": "en la túnica"
+   },
+   "causa": "se fue el polvo y ella no"
+  },
+  {
+   "en": [
+    2,
+    "agua"
+   ],
+   "se_ve": "el agua resbala sobre la mancha",
+   "lugar": "río",
+   "encuadre": "medio -24 8",
+   "personas": {
+    "tu": {
+     "ropa": "túnica verde romana",
+     "donde": "junto a la piedra",
+     "hace": "moja la túnica",
+     "gesto": ""
+    }
+   },
+   "objetos": [
+    "tunica",
+    "chorroA"
+   ],
+   "estado": {
+    "mancha": "en la túnica"
+   },
+   "causa": "le echas agua"
+  },
+  {
+   "en": [
+    3
+   ],
+   "se_ve": "llegas a la lavandería romana y la dejas en la tina",
+   "lugar": "lavandería romana",
+   "encuadre": "amplio 4 8",
+   "personas": {
+    "tu": {
+     "ropa": "túnica verde romana",
+     "donde": "junto a la tina",
+     "hace": "deja la ropa en la tina",
+     "gesto": ""
+    },
+    "romano": {
+     "ropa": "túnica blanca",
+     "donde": "en la tina",
+     "hace": "recibe la ropa"
+    }
+   },
+   "objetos": [
+    "tina",
+    "bulto",
+    "anfora",
+    "roma"
+   ],
+   "estado": {
+    "mancha": "en la tina"
+   },
+   "causa": "como el agua no pudo, la llevas a lavar",
+   "une": "la misma túnica manchada va a la tina",
+   "cambia": {
+    "mancha": "la dejas en la tina"
+   }
+  },
+  {
+   "en": [
+    3,
+    "pisa"
+   ],
+   "se_ve": "sus pies sobre la mancha",
+   "lugar": "lavandería romana",
+   "encuadre": "detalle -16 37",
+   "personas": {
+    "romano": {
+     "ropa": "túnica blanca",
+     "donde": "en la tina",
+     "hace": "pisa la ropa"
+    }
+   },
+   "objetos": [
+    "tina",
+    "bulto"
+   ],
+   "estado": {
+    "mancha": "en la tina"
+   },
+   "causa": "empieza a pisar"
+  },
+  {
+   "en": [
+    3,
+    "tina"
+   ],
+   "se_ve": "vuelcan orina en la tina",
+   "lugar": "lavandería romana",
+   "encuadre": "medio -4 6",
+   "personas": {
+    "romano": {
+     "ropa": "túnica blanca",
+     "donde": "en la tina",
+     "hace": "pisa la ropa"
+    },
+    "aguador": {
+     "ropa": "túnica ocre",
+     "donde": "junto a la tina",
+     "hace": "vuelca el ánfora"
+    }
+   },
+   "objetos": [
+    "tina",
+    "anfora",
+    "chorro"
+   ],
+   "estado": {
+    "mancha": "en la tina"
+   },
+   "causa": "mientras pisa llega el líquido"
+  },
+  {
+   "en": [
+    4
+   ],
+   "se_ve": "pones cara de asco",
+   "lugar": "lavandería romana",
+   "encuadre": "primer -10 3",
+   "personas": {
+    "tu": {
+     "ropa": "túnica verde romana",
+     "donde": "junto a la tina",
+     "hace": "se aparta",
+     "gesto": "rechazar"
+    },
+    "romano": {
+     "ropa": "túnica blanca",
+     "donde": "en la tina",
+     "hace": "pisa la ropa"
+    }
+   },
+   "objetos": [
+    "tina",
+    "anfora"
+   ],
+   "estado": {
+    "mancha": "en la tina"
+   },
+   "causa": "acabas de ver la orina"
+  },
+  {
+   "en": [
+    4,
+    "funciona"
+   ],
+   "se_ve": "la mancha se deshace con amoníaco",
+   "lugar": "lavandería romana",
+   "encuadre": "medio 22 4",
+   "personas": {
+    "tu": {
+     "ropa": "túnica verde romana",
+     "donde": "frente a la tina",
+     "hace": "levanta la túnica",
+     "gesto": ""
+    }
+   },
+   "objetos": [
+    "tunica",
+    "olor"
+   ],
+   "estado": {
+    "mancha": "deshecha"
+   },
+   "causa": "sacas la túnica de la tina",
+   "cambia": {
+    "mancha": "el amoníaco la deshace",
+    "tu": "saca la túnica"
+   }
+  },
+  {
+   "en": [
+    4,
+    "pero"
+   ],
+   "se_ve": "hueles la túnica",
+   "lugar": "lavandería romana",
+   "encuadre": "medio -20 4",
+   "personas": {
+    "tu": {
+     "ropa": "túnica verde romana",
+     "donde": "frente a la tina",
+     "hace": "huele la túnica",
+     "gesto": ""
+    }
+   },
+   "objetos": [
+    "tunica",
+    "olor"
+   ],
+   "estado": {
+    "mancha": "deshecha"
+   },
+   "causa": "ya limpia, la acercas"
+  },
+  {
+   "en": [
+    4,
+    "huele"
+   ],
+   "se_ve": "las vecinas se tapan la nariz",
+   "lugar": "lavandería romana",
+   "encuadre": "amplio 5 3",
+   "personas": {
+    "tu": {
+     "ropa": "túnica verde romana",
+     "donde": "en medio",
+     "hace": "enseña la túnica",
+     "gesto": ""
+    },
+    "vecina": {
+     "ropa": "vestido amarillo",
+     "donde": "a un lado",
+     "hace": "se tapa la nariz",
+     "gesto": "taparse la nariz"
+    },
+    "abuela": {
+     "ropa": "vestido morado",
+     "donde": "al otro lado",
+     "hace": "se tapa la nariz",
+     "gesto": "taparse la nariz"
+    }
+   },
+   "objetos": [
+    "tunica",
+    "olor"
+   ],
+   "estado": {
+    "mancha": "deshecha"
+   },
+   "causa": "el olor llega a las vecinas",
+   "cambia": {
+    "tu": "se acercan las vecinas"
+   }
+  },
+  {
+   "en": [
+    5
+   ],
+   "se_ve": "siglos después echas ceniza sobre la ropa manchada",
+   "lugar": "patio antiguo",
+   "encuadre": "medio 26 10",
+   "personas": {
+    "med": {
+     "ropa": "sayo de campesino",
+     "donde": "junto a la tina de madera",
+     "hace": "vierte ceniza",
+     "gesto": ""
+    }
+   },
+   "objetos": [
+    "madera",
+    "cubo",
+    "bulto",
+    "ceniza"
+   ],
+   "estado": {
+    "mancha": "en la ropa"
+   },
+   "causa": "le cae otra gota de grasa a tu ropa y la remojas",
+   "une": "la voz dice «siglos después» y sale el rótulo",
+   "cambia": {
+    "mancha": "es otra mancha en otra época",
+    "med": "otra época"
+   }
+  },
+  {
+   "en": [
+    5,
+    "remojas"
+   ],
+   "se_ve": "la ropa en agua con ceniza",
+   "lugar": "patio antiguo",
+   "encuadre": "detalle -18 34",
+   "personas": {},
+   "objetos": [
+    "madera",
+    "bulto",
+    "escamas"
+   ],
+   "estado": {
+    "mancha": "en la ropa"
+   },
+   "causa": "la ceniza cayó dentro"
+  },
+  {
+   "en": [
+    6
+   ],
+   "se_ve": "la mancha se debilita",
+   "lugar": "patio antiguo",
+   "encuadre": "detalle 20 36",
+   "personas": {},
+   "objetos": [
+    "madera",
+    "bulto",
+    "humos"
+   ],
+   "estado": {
+    "mancha": "débil"
+   },
+   "causa": "el remojo hace efecto",
+   "cambia": {
+    "mancha": "la ceniza la debilita"
+   }
+  },
+  {
+   "en": [
+    6,
+    "juntas"
+   ],
+   "se_ve": "crece el monte de ropa",
+   "lugar": "patio antiguo",
+   "encuadre": "amplio 14 16",
+   "personas": {
+    "med": {
+     "ropa": "sayo de campesino",
+     "donde": "junto al monte",
+     "hace": "echa ropa al monte",
+     "gesto": ""
+    }
+   },
+   "objetos": [
+    "monte",
+    "bulto2"
+   ],
+   "estado": {
+    "mancha": "débil"
+   },
+   "causa": "como cuesta tanto, la ropa se acumula",
+   "cambia": {
+    "med": "deja la tina"
+   }
+  },
+  {
+   "en": [
+    6,
+    "semanas",
+    2
+   ],
+   "se_ve": "te llevas las manos a la cabeza",
+   "lugar": "patio antiguo",
+   "encuadre": "primer 20 -4",
+   "personas": {
+    "med": {
+     "ropa": "sayo de campesino",
+     "donde": "frente al monte",
+     "hace": "mira asustado",
+     "gesto": "manos a la cabeza"
+    }
+   },
+   "objetos": [
+    "monte"
+   ],
+   "estado": {
+    "mancha": "débil"
+   },
+   "causa": "ves cuánto se juntó",
+   "cambia": {
+    "med": "se vuelve a la cámara"
+   }
+  },
+  {
+   "en": [
+    6,
+    "yo"
+   ],
+   "se_ve": "la mancha reina en la cima",
+   "lugar": "patio antiguo",
+   "encuadre": "medio -12 4",
+   "personas": {},
+   "objetos": [
+    "monte",
+    "cima",
+    "corona"
+   ],
+   "estado": {
+    "mancha": "feliz"
+   },
+   "causa": "el monte le conviene",
+   "cambia": {
+    "mancha": "con semanas de espera está feliz"
+   }
+  },
+  {
+   "en": [
+    7
+   ],
+   "se_ve": "remueves ceniza en el caldero",
+   "lugar": "patio antiguo",
+   "encuadre": "medio -34 12",
+   "personas": {
+    "med": {
+     "ropa": "sayo de campesino",
+     "donde": "junto al caldero",
+     "hace": "remueve",
+     "gesto": ""
+    }
+   },
+   "objetos": [
+    "caldero",
+    "palo",
+    "humos"
+   ],
+   "estado": {
+    "mancha": "feliz"
+   },
+   "causa": "vas a por una solución"
+  },
+  {
+   "en": [
+    7,
+    "grasa"
+   ],
+   "se_ve": "cae grasa en el caldero",
+   "lugar": "patio antiguo",
+   "encuadre": "detalle 14 32",
+   "personas": {},
+   "objetos": [
+    "caldero",
+    "sebo",
+    "aceite"
+   ],
+   "estado": {
+    "mancha": "feliz"
+   },
+   "causa": "mientras remueves echas grasa"
+  },
+  {
+   "en": [
+    7,
+    "jabón"
+   ],
+   "se_ve": "sale jabón",
+   "lugar": "patio antiguo",
+   "encuadre": "detalle -14 8",
+   "personas": {},
+   "objetos": [
+    "caldero",
+    "jabon",
+    "espuma"
+   ],
+   "estado": {
+    "mancha": "feliz"
+   },
+   "causa": "de la mezcla sale el jabón"
+  },
+  {
+   "en": [
+    8
+   ],
+   "se_ve": "un trocito de jabón toma el agua",
+   "lugar": "mesa del patio",
+   "encuadre": "detalle 4 24",
+   "personas": {},
+   "objetos": [
+    "jabon",
+    "mancha",
+    "tendida",
+    "trocito",
+    "gota1"
+   ],
+   "estado": {
+    "mancha": "en la tela"
+   },
+   "causa": "el jabón cae sobre la tela manchada",
+   "une": "la pastilla que salió del caldero cae en la tela",
+   "cambia": {
+    "mancha": "vuelve a la tela para explicarse"
+   }
+  },
+  {
+   "en": [
+    8,
+    "y"
+   ],
+   "se_ve": "la arrancan de la tela",
+   "lugar": "mesa del patio",
+   "encuadre": "detalle -15 17",
+   "personas": {},
+   "objetos": [
+    "mancha",
+    "tendida",
+    "trocito",
+    "gota1"
+   ],
+   "estado": {
+    "mancha": "arrancada"
+   },
+   "causa": "los trocitos tiran",
+   "cambia": {
+    "mancha": "la arrancan"
+   }
+  },
+  {
+   "en": [
+    8,
+    "me",
+    3
+   ],
+   "se_ve": "la mancha presa en una burbuja",
+   "lugar": "patio antiguo",
+   "encuadre": "primer 6 -3",
+   "personas": {
+    "med": {
+     "ropa": "sayo de campesino",
+     "donde": "junto a la mancha",
+     "hace": "enseña la túnica limpia",
+     "gesto": ""
+    }
+   },
+   "objetos": [
+    "burbuja",
+    "mancha",
+    "tunica"
+   ],
+   "estado": {
+    "mancha": "en burbuja"
+   },
+   "causa": "la llevaron en la burbuja",
+   "une": "la mancha arrancada",
+   "cambia": {
+    "mancha": "encerrada",
+    "med": "vuelve a cuadro"
+   }
+  },
+  {
+   "en": [
+    9
+   ],
+   "se_ve": "tallas en la tabla",
+   "lugar": "patio antiguo",
+   "encuadre": "medio -34 14",
+   "personas": {
+    "med": {
+     "ropa": "sayo de campesino",
+     "donde": "frente a la tina de lámina",
+     "hace": "talla",
+     "gesto": ""
+    }
+   },
+   "objetos": [
+    "tinaL",
+    "tabla",
+    "bulto"
+   ],
+   "estado": {
+    "mancha": "en la ropa"
+   },
+   "causa": "aun con jabón, otra gota cae y hay que tallar",
+   "cambia": {
+    "mancha": "otra mancha, otro lavado",
+    "med": "va a la tina"
+   }
+  },
+  {
+   "en": [
+    9,
+    "tallar",
+    2
+   ],
+   "se_ve": "tallas más fuerte",
+   "lugar": "patio antiguo",
+   "encuadre": "primer -30 26",
+   "personas": {
+    "med": {
+     "ropa": "sayo de campesino",
+     "donde": "frente a la tina de lámina",
+     "hace": "talla",
+     "gesto": ""
+    }
+   },
+   "objetos": [
+    "tinaL",
+    "tabla",
+    "bulto"
+   ],
+   "estado": {
+    "mancha": "en la ropa"
+   },
+   "causa": "sigue tallando"
+  },
+  {
+   "en": [
+    9,
+    "tallar",
+    3
+   ],
+   "se_ve": "ya estás sudando",
+   "lugar": "patio antiguo",
+   "encuadre": "medio -48 10",
+   "personas": {
+    "med": {
+     "ropa": "sayo de campesino",
+     "donde": "frente a la tina de lámina",
+     "hace": "talla",
+     "gesto": ""
+    }
+   },
+   "objetos": [
+    "tinaL",
+    "tabla",
+    "bulto"
+   ],
+   "estado": {
+    "mancha": "en la ropa"
+   },
+   "causa": "el cansancio"
+  },
+  {
+   "en": [
+    10
+   ],
+   "se_ve": "la tina ya tiene motor",
+   "lugar": "patio antiguo",
+   "encuadre": "detalle 24 12",
+   "personas": {
+    "med": {
+     "ropa": "sayo de campesino",
+     "donde": "detrás de la tina",
+     "hace": "celebra",
+     "gesto": "celebrar"
+    }
+   },
+   "objetos": [
+    "tinaL"
+   ],
+   "estado": {
+    "mancha": "en la ropa"
+   },
+   "causa": "alguien resuelve el tallado",
+   "cambia": {
+    "med": "deja de tallar y se aparta"
+   }
+  },
+  {
+   "en": [
+    10,
+    "aprietas"
+   ],
+   "se_ve": "aprietas un botón",
+   "lugar": "cuarto de lavado de hoy",
+   "encuadre": "medio -34 8",
+   "personas": {
+    "hoy": {
+     "ropa": "camisa verde de hoy",
+     "donde": "junto a la lavadora",
+     "hace": "aprieta el botón",
+     "gesto": "",
+     "cara": false
+    }
+   },
+   "objetos": [
+    "lavadora",
+    "bulto"
+   ],
+   "estado": {
+    "mancha": "en la ropa"
+   },
+   "causa": "el motor llega a las casas",
+   "une": "la tina con motor se convierte en lavadora",
+   "cambia": {
+    "hoy": "ya es el presente"
+   }
+  },
+  {
+   "en": [
+    10,
+    "y"
+   ],
+   "se_ve": "te vas y ella sola lava",
+   "lugar": "cuarto de lavado de hoy",
+   "encuadre": "amplio -6 4",
+   "personas": {
+    "hoy": {
+     "ropa": "camisa verde de hoy",
+     "donde": "junto a la lavadora",
+     "hace": "se va",
+     "gesto": "",
+     "cara": false
+    }
+   },
+   "objetos": [
+    "lavadora",
+    "bulto"
+   ],
+   "estado": {
+    "mancha": "en la ropa"
+   },
+   "causa": "ya apretaste el botón"
+  },
+  {
+   "en": [
+    11
+   ],
+   "se_ve": "vuelves satisfecho",
+   "lugar": "cuarto de lavado de hoy",
+   "encuadre": "medio -30 6",
+   "personas": {
+    "hoy": {
+     "ropa": "camisa verde de hoy",
+     "donde": "junto a la canasta",
+     "hace": "encoge los hombros",
+     "gesto": "encoger hombros"
+    }
+   },
+   "objetos": [
+    "lavadora",
+    "canasta"
+   ],
+   "estado": {
+    "mancha": "fuera"
+   },
+   "causa": "lavar ya es fácil",
+   "cambia": {
+    "hoy": "regresa",
+    "mancha": "el ciclo terminó"
+   }
+  },
+  {
+   "en": [
+    11,
+    "calzones"
+   ],
+   "se_ve": "levantas los calzones",
+   "lugar": "cuarto de lavado de hoy",
+   "encuadre": "primer 24 12",
+   "personas": {
+    "hoy": {
+     "ropa": "camisa verde de hoy",
+     "donde": "junto a la canasta",
+     "hace": "levanta los calzones",
+     "gesto": ""
+    }
+   },
+   "objetos": [
+    "calzones"
+   ],
+   "estado": {
+    "mancha": "fuera"
+   },
+   "causa": "los sacas de la canasta"
+  },
+  {
+   "en": [
+    11,
+    "trapos"
+   ],
+   "se_ve": "calzones y trapo manchado",
+   "lugar": "cuarto de lavado de hoy",
+   "encuadre": "detalle -22 8",
+   "personas": {
+    "hoy": {
+     "ropa": "camisa verde de hoy",
+     "donde": "junto a la canasta",
+     "hace": "enseña las dos prendas",
+     "gesto": ""
+    }
+   },
+   "objetos": [
+    "calz2",
+    "trapo"
+   ],
+   "estado": {
+    "mancha": "en el trapo"
+   },
+   "causa": "coges el trapo de cocina",
+   "cambia": {
+    "mancha": "vive en el trapo",
+    "hoy": "da un paso"
+   }
+  },
+  {
+   "en": [
+    12
+   ],
+   "se_ve": "ella pregunta si van juntos o aparte",
+   "lugar": "cuarto de lavado de hoy",
+   "encuadre": "amplio 14 2",
+   "personas": {
+    "hoy": {
+     "ropa": "camisa verde de hoy",
+     "donde": "junto a la canasta",
+     "hace": "duda con las prendas",
+     "gesto": ""
+    },
+    "hija": {
+     "ropa": "camisa amarilla",
+     "donde": "a su lado",
+     "hace": "se opone"
+    }
+   },
+   "objetos": [
+    "calz2",
+    "trapo"
+   ],
+   "estado": {
+    "mancha": "en el trapo"
+   },
+   "causa": "alguien te ve juntarlos",
+   "cambia": {
+    "hoy": "queda de frente a ella"
+   }
+  }
+ ]
+}

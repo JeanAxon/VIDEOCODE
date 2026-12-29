@@ -5,7 +5,7 @@
 - **Título:** La prueba gratis que te cobra cada mes
 - **De prueba:** fuera del plan del canal y no se publica. Si al dueño le gusta: `npm run prueba -- --proyecto=prueba_modo_auto --oficial --confirmado-en-chat`
 - **Modo:** Flash 2D (el dueño solo ve el video terminado)
-- **Estado:** **TERMINADO** · 12 beats (80.2 s) · **Estilo:** Laboratorio 2D · **Skill visual:** `vc-laboratorio2d`
+- **Estado:** **PRUEBA CON VIDEO · no se publica** · 12 beats (80.2 s) · **Estilo:** Laboratorio 2D · **Skill visual:** `vc-laboratorio2d`
 
 ## Estaciones
 | Estación | Estado | Detalle |
@@ -16,14 +16,14 @@
 | 3. Audio | ✅ | 80.2 s · QA audio: aprobado · `sonidos.json` ✓ |
 | 4. Escenas | ✅ | 12/12 beats (escenas.json (escenas/2)) |
 | 5. Cierre | ✅ | MP4 cerrado (`salida/prueba_modo_auto/prueba_modo_auto.mp4`) |
-| 6. Publicación | ✅ | `publicacion.md` ✓ · `exportes/` ✓ |
+| 6. Publicación | ⬜ | De prueba: no se publica |
 
 ## Bloqueos y fallos activos
 - Ningún fallo registrado en las compuertas corridas hasta ahora.
 
 ## Siguiente paso (contexto mínimo obligatorio)
-- **Estación:** `terminado (aprendizaje post-publicación)` · **Modelo recomendado:** `Sonnet / Flash`
-- **Skill única a cargar:** `vc-aprender`
-- **Acción exacta:** Video cerrado. Cuando el video deje de crecer, el dueño deja sus capturas en `rendimiento/` y con eso queda medido; luego una sola pasada para todos los videos: `npm run rendimiento`
-- **Lee SOLO:** `proyectos/prueba_modo_auto/PIZARRON.md`, `RENDIMIENTO.md`
+- **Estación:** `terminado (prueba)` · **Modelo recomendado:** `ninguno: decide el dueño`
+- **Skill única a cargar:** `ninguna`
+- **Acción exacta:** Video de prueba hecho: no hay nada pendiente. Solo si el dueño dice que le gusta se pasa a oficial
+- **Lee SOLO:** `proyectos/prueba_modo_auto/PIZARRON.md`
 - **PROHIBIDO leer (ahorro de contexto):** `AVANCE.md` completo, `qa_resultados.json` completo, `utileria/anclasPalabras.js`, `libreria/*.js` enteros, respaldos (`.snapshots/`, `piezas_previas/`), beats ya aprobados que no vayas a tocar ni skills de otras estaciones.

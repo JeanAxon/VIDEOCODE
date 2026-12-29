@@ -96,7 +96,12 @@ main { max-width: 1448px; margin: 0 auto; padding: 28px 24px 120px; outline: non
 
 /* ---------- biblioteca */
 .barra-lista { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 0 0 26px; }
-.barra-lista .filtros { margin-right: auto; }
+.barra-lista > :is(h1, h2) { margin: 0 auto 0 0; }
+/* Dos niveles: grupo (título pequeño) y sus secciones, con una línea entre grupos */
+.niveles { display: flex; flex-wrap: wrap; gap: 14px 0; margin: 0 0 30px; }
+.niveles > div + div { margin-left: 18px; padding-left: 18px; border-left: 1px solid var(--linea); }
+.niveles p { margin: 0 0 4px; padding: 0 12px; font-size: 13px; color: var(--tenue); }
+.niveles button.nada:not([aria-pressed=true]) { opacity: .6; }
 .tramo { margin-bottom: 48px; }
 .tramo > h2 { margin-bottom: 16px; }
 .filtros { display: flex; flex-wrap: wrap; gap: 4px; }
@@ -236,7 +241,18 @@ dialog .campo { width: 100%; }
 
 /* ---------- cola */
 .cola { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.cola li { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 12px 10px 18px; background: var(--hoja); border-radius: 12px; }
+.cola li { display: grid; grid-template-columns: 32px 46px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 10px 12px 10px 18px; background: var(--hoja); border-radius: 12px; cursor: grab; }
+.cola li.ahora { outline: 2px solid var(--marca); outline-offset: -2px; }
+.cola li.llevo { opacity: .45; }
+.cola li.antes { box-shadow: 0 -5px 0 -1px var(--marca); }
+.cola li.despues { box-shadow: 0 5px 0 -1px var(--marca); }
+.cola .portada { border-radius: 5px; }
+.cola p { font-size: 14px; }
+.cola .mas { min-width: 36px; }
+.explica { max-width: 70ch; margin: -12px 0 22px; }
+.en-cola { display: inline-block; padding: 1px 8px; border-radius: 5px; background: var(--marca); color: var(--sobre-marca); font-size: 13px; font-weight: 700; white-space: nowrap; }
+.botones .en-cola { align-self: center; }
+.ficha .en-cola { position: absolute; left: 7px; top: 7px; }
 .cola b { font: 700 20px var(--titulo); }
 .cola a { text-decoration: none; }
 .cola a:hover { text-decoration: underline; }
@@ -287,7 +303,7 @@ progress::-moz-progress-bar { background: var(--bien); }
 .todos { display: flex; align-items: center; gap: 8px; min-height: 40px; }
 input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--marca); }
 .proyectos { margin: 0; padding: 0; list-style: none; }
-.proyectos li { display: grid; grid-template-columns: 40px 46px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--linea); }
+.proyectos li { display: grid; grid-template-columns: 40px 46px minmax(0, 1fr) auto auto; gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--linea); }
 .proyectos label { display: grid; place-items: center; align-self: stretch; cursor: pointer; }
 .proyectos .portada { border-radius: 5px; }
 .proyectos a { text-decoration: none; }
@@ -334,6 +350,10 @@ dialog.elegir { max-width: min(860px, calc(100vw - 32px)); }
   .buscar { flex: 1 1 140px; order: 2; margin: 0; }
   .buscar input { font-size: 16px; }
   main { padding: 20px 16px 120px; }
+  .cola li { grid-template-columns: 22px 40px minmax(0, 1fr); gap: 10px; padding-left: 12px; }
+  .cola .botones { grid-column: 3; }
+  .niveles { flex-direction: column; gap: 10px; }
+  .niveles > div + div { margin-left: 0; padding-left: 0; padding-top: 10px; border-left: 0; border-top: 1px solid var(--linea); }
   .video, .video.solo-texto { grid-template-columns: minmax(0, 1fr); }
   .video aside { position: static; }
   .cabecera nav a { padding-inline: 8px; }
@@ -342,7 +362,7 @@ dialog.elegir { max-width: min(860px, calc(100vw - 32px)); }
   .decidir { padding: 12px; }
   .decidir .boton { flex: 1 1 40%; padding: 0 10px; }
   .lista-reels button { grid-template-columns: minmax(0, 1fr); gap: 2px; }
-  .proyectos li { grid-template-columns: 32px 40px minmax(0, 1fr) auto; gap: 10px; }
+  .proyectos li { grid-template-columns: 32px 40px minmax(0, 1fr) auto auto; gap: 10px; }
   .proyectos .inicio { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
   .recorrido:not(.corto) { grid-auto-flow: row; gap: 0; }
   .recorrido:not(.corto) li { border-top: 0; border-left: 6px solid var(--linea); padding: 3px 0 3px 12px; border-radius: 0; }
@@ -361,3 +381,26 @@ dialog.elegir { max-width: min(860px, calc(100vw - 32px)); }
   .con-trabajo .guardar { bottom: 128px; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Menú para cambiar de sección */
+.tarjeta { position: relative; display: grid; align-content: start; }
+.mas { width: 36px; height: 36px; border: 0; border-radius: 8px; background: none; color: var(--tenue); font-size: 20px; line-height: 1; cursor: pointer; }
+.mas:hover { background: var(--hundido); color: var(--tinta); }
+.tarjeta > .mas { position: absolute; top: 7px; right: 7px; }
+.tarjeta > .ficha + .mas { background: rgb(0 0 0 / .6); color: #fff; }
+.tarjeta > .ficha + .mas:hover { background: rgb(0 0 0 / .85); }
+.tarjeta > .fila { padding-right: 48px; }
+.menu { position: fixed; z-index: 40; width: min(290px, calc(100vw - 16px)); max-height: calc(100vh - 16px); overflow-y: auto; padding: 6px; background: var(--hoja); color: var(--tinta); border: 1px solid var(--linea); border-radius: 12px; box-shadow: 0 12px 32px rgb(0 0 0 / .3); }
+.menu p { margin: 0; padding: 6px 10px; }
+.menu-titulo { font-weight: 700; font-size: 14px; line-height: 1.5; max-height: 3em; box-sizing: content-box; padding-bottom: 0 !important; margin-bottom: 8px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.menu .menu-grupo { padding-bottom: 2px; font-size: 13px; color: var(--tenue); }
+.menu [role=group] { border-top: 1px solid var(--linea); padding: 5px 0; }
+.menu [role=group]:last-child { padding-bottom: 0; }
+.menu button { width: 100%; padding: 7px 10px; border: 0; border-radius: 7px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; display: grid; gap: 1px; }
+.menu button b { font-weight: 600; }
+.menu button small { color: var(--tenue); font-size: 13px; }
+.menu button:hover, .menu button:focus-visible { background: var(--hundido); }
+.menu button[aria-disabled] { cursor: default; }
+.menu button[aria-disabled] b { opacity: .5; }
+.menu button.aqui b { opacity: 1; }
+.menu button.aqui b::after { content: ' ✓'; }

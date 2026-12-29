@@ -66,14 +66,29 @@
         "direccion",
         "escenas"
       ]
+    },
+    "a6d7ba48620e69f45": {
+      "estaciones": [
+        "publicacion"
+      ]
+    },
+    "a949895f1acd46b22": {
+      "estaciones": [
+        "audio"
+      ]
+    },
+    "acd45a16072d0f46b": {
+      "estaciones": [
+        "audio"
+      ]
     }
   },
   "archivos": {
     "publicacion.md": {
-      "autor": "coordinador",
-      "limpio": false,
-      "fecha": "2026-12-27T19:36:01.973Z",
-      "huella": null
+      "autor": "a6d7ba48620e69f45",
+      "limpio": true,
+      "fecha": "2026-12-28T00:26:11.367Z",
+      "huella": "25f22a5dba587452ec45f0ea"
     },
     "investigacion.md": {
       "autor": "af1fad57d79b0a602",
@@ -94,10 +109,10 @@
       "huella": "132c7955943c3878c42d0660"
     },
     "guion.json": {
-      "autor": "coordinador",
-      "limpio": false,
-      "fecha": "2026-12-27T23:02:54.076Z",
-      "huella": "98cb6ec2db1cda74cfeaabc8"
+      "autor": "acd45a16072d0f46b",
+      "limpio": true,
+      "fecha": "2026-12-28T01:09:36.600Z",
+      "huella": "b11c8771d64fcc5bbd11fec1"
     },
     "estilo.json": {
       "autor": "a32f89440b0366504",
@@ -125,9 +140,9 @@
       "fecha": "2026-12-27T20:55:22.820Z"
     },
     "audio": {
-      "autor": "a17fd40569ac5b744",
+      "autor": "acd45a16072d0f46b",
       "limpio": true,
-      "fecha": "2026-12-27T20:59:24.669Z"
+      "fecha": "2026-12-28T01:07:11.504Z"
     }
   },
   "permisos": [

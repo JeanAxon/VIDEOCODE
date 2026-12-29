@@ -1,0 +1,22 @@
+{
+ "numeros": {
+  "1": "piezas_directo/persona.js#persona hija",
+  "2": "piezas_directo/persona_cocina.js#persona nuera",
+  "3": "buffett_rose_blumkin/mundoTienda.js#crearMundoTienda",
+  "4": "casa_por_dentro/manguera.js#crearLlave",
+  "5": "gusanos_transparentes_ojo/tanda3Extras.js#crearTelefonoCompartido",
+  "6": "llamada_voz_clonada/perra.js#perra",
+  "7": "lavar_el_pollo/nube_idea.js#crearNubeIdea",
+  "8": "llamada_voz_clonada/bolso.js#tarjeta",
+  "9": "piloto_skills_transferencia/entornoBanco.js#crearEntornoBanco",
+  "10": "libreria/2d_cerca#celular",
+  "11": "libreria/2d_persona#mujer",
+  "12": "libreria/2d_animal#perro",
+  "13": "libreria/2d_cerca#tarjeta"
+ },
+ "elegidas": [
+  "piezas_directo/persona.js#persona hija",
+  "llamada_voz_clonada/perra.js#perra",
+  "llamada_voz_clonada/bolso.js#tarjeta"
+ ]
+}

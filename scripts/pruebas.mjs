@@ -5,10 +5,11 @@
 //   npm run prueba                                                   lista las pruebas
 //   npm run prueba -- --proyecto=<id> --oficial --confirmado-en-chat el dueño lo quiere publicar: comprueba el video y lo pasa
 //
-// Solo usa módulos de Node arriba: lo carga el guardián en cada acción.
+// Arriba solo carga módulos de Node y registro_canal.mjs, que tampoco usa otros: lo carga el guardián en cada acción.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { cambiarRegistro, leerRegistro } from './registro_canal.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const ARCHIVO_PRUEBA = 'prueba.json';
@@ -34,7 +35,30 @@ export function marcarPrueba(id, { idea = '', motivo, raiz = RAIZ } = {}) {
   if (estadoPrueba(id, raiz) === 'oficial') throw new Error(`«${id}» ya es oficial: para probar otra versión usa otro nombre.`);
   const prediccion = leer(path.join(dir, 'prediccion.json'));
   if ((prediccion && !prediccion.retirado) || leer(path.join(raiz, 'reglas', 'cola.json'))?.publicados?.[id]) throw new Error(`«${id}» es un video oficial: no se convierte en prueba. Usa otro nombre.`);
-  if (!esPrueba(id, raiz)) guardar(id, { version: 'prueba/1', idea, ...(motivo && { motivo }), creada: new Date().toISOString() }, raiz);
+  if (esPrueba(id, raiz)) return;
+  guardar(id, { version: 'prueba/1', idea, ...(motivo && { motivo }), creada: new Date().toISOString() }, raiz);
+  if (leerRegistro(raiz).orden.includes(id)) cambiarRegistro(raiz, (r) => { r.orden = r.orden.filter((x) => x !== id); }); // sale de la cola; se puede volver a poner
+}
+
+/* El dueño pasa videos a «De prueba» y los devuelve desde la interfaz. `antes` guarda lo que eran: si el video no ha cambiado,
+   al volver recuperan su estado. Si cambió, siguen el camino de cualquier prueba (pasarAOficial). */
+export const leerPrueba = (id, raiz = RAIZ) => leer(ruta(id, raiz));
+export const vuelveIgual = (id, videoMs, raiz = RAIZ) => { const p = leerPrueba(id, raiz); return Boolean(p?.antes) && !p.oficial && p.antes.videoMs === videoMs; };
+/** Deja la marca como estaba (null: sin marca). */
+export function reponerPrueba(id, marca, raiz = RAIZ) { if (marca) guardar(id, marca, raiz); else fs.rmSync(ruta(id, raiz), { force: true }); }
+
+export function apartarComoPrueba(id, { videoMs, raiz = RAIZ }) {
+  if (esPrueba(id, raiz)) return;
+  const { oficial = null, ...p } = leerPrueba(id, raiz) || { version: 'prueba/1', idea: '', creada: new Date().toISOString() };
+  guardar(id, { ...p, antes: { videoMs, oficial } }, raiz);
+}
+
+/** true si el video volvió a ser lo que era. */
+export function deshacerPrueba(id, { videoMs, raiz = RAIZ }) {
+  if (!vuelveIgual(id, videoMs, raiz)) return false;
+  const { antes, ...p } = leerPrueba(id, raiz);
+  reponerPrueba(id, antes.oficial ? { ...p, oficial: antes.oficial } : null, raiz);
+  return true;
 }
 
 /** Qué le falta a una prueba para publicarse. Vacío si está lista. `conGraves`: el dueño vio esos avisos y los aceptó. */
@@ -56,7 +80,9 @@ export async function pasarAOficial(id, opciones = {}) {
   const { raiz = RAIZ } = opciones;
   const faltas = await faltasOficial(id, opciones);
   if (faltas.length) throw new Error(`«${id}» aún no puede ser oficial.\n${faltas.join('\n')}`);
-  guardar(id, { ...leer(ruta(id, raiz)), oficial: new Date().toISOString() }, raiz);
+  const { antes, ...p } = leerPrueba(id, raiz);
+  guardar(id, { ...p, oficial: new Date().toISOString() }, raiz);
+  if (leerRegistro(raiz).empezados[id]) cambiarRegistro(raiz, (r) => { delete r.empezados[id]; }); // ya no está en producción
 }
 
 export function listarPruebas(raiz = RAIZ) {

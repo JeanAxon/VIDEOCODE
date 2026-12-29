@@ -1,0 +1,24 @@
+{
+  "version": "receta_gancho/1",
+  "receta": "perdida_inmediata",
+  "elegidaPor": "encaje",
+  "motivo": "la tarjeta deja de pasar y la madre pierde el acceso a su dinero ese mismo día",
+  "candidatas": [
+    {
+      "receta": "perdida_inmediata",
+      "motivo": "la tarjeta deja de pasar y la madre pierde el acceso a su dinero ese mismo día",
+      "puntos": 3
+    },
+    {
+      "receta": "creencia_rota",
+      "motivo": "poner al hijo en la cuenta parece proteger y en realidad la expone",
+      "puntos": 2
+    },
+    {
+      "receta": "objeto_misterioso",
+      "motivo": "la tarjeta con dos nombres es un objeto que todos conocen",
+      "puntos": 1.6
+    }
+  ],
+  "fecha": "2026-12-28T14:33:58.028Z"
+}

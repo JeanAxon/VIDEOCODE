@@ -10,7 +10,9 @@
 // Modo automático (skill vc-auto): el dueño solo escribe el tema en el chat del agente y el agente escribe el JSON de una vez.
 //   1. npm run auto -- --tema="..." [--tema="..."]   crea los videos, enciende Colab y dice qué leer y dónde escribir
 //   2. npm run auto -- --proyecto=<id>[,<id>]        lo revisa y lo hace entero, sin parar a preguntar. Si algo falla en el texto o
-//      en las acciones, dice qué: se corrige en el mismo archivo y se repite la orden.
+//      en las acciones, dice qué: se corrige en el mismo archivo y se repite la orden. Se detiene dos veces más, sin preguntar nada:
+//      con los bocetos, antes de animar, y con las hojas del video para un revisor nuevo. Se repite la misma orden y sigue.
+//      (Ni una prueba ni un video pedido desde un chat web pasan por ahí: plan_flash.mjs.)
 //
 // Las revisiones automáticas son las mismas de los demás modos. Lo que en ellos aprueba el dueño (datos y lectura en frío,
 // fotogramas), en pocos mensajes también. En automático no aprueba nada antes: queda anotado como «delegado», no como leído por él.
@@ -32,9 +34,9 @@ import { esPrueba, marcarPrueba } from './pruebas.mjs';
 import { NO_APLICA, abrirVentana, elegir, preguntar, quienPide } from './permiso_dueno.mjs';
 import { colabOcupado } from './en_colab.mjs';
 import { actualizarPizarron } from './pizarron.mjs';
+import { EJEMPLO_PLAN, comprobarEnlaces, elegirMomentos, hacerDireccion, hacerHojas, reglasPlan, ultimasIdeas } from './plan_flash.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const ESPERA_ENLACE_MS = 8000;
 const MAX_RESPUESTAS = 8; // en automático: a partir de aquí, corregir otra vez sale más caro que explicárselo al dueño
 const DE_RED = /Timeout|ECONN|ETIMEDOUT|EAI_AGAIN|se reinici|GPU|\bcolab\b|socket/i;
 // Pasos del cierre que se arreglan cambiando el texto o las acciones. Los demás son técnicos.
@@ -82,23 +84,6 @@ export function preparar({ id, tema, datos = '', raiz = RAIZ, via = 'terminal', 
 
 /* ------------------------------------------------------------------ 2. recibir */
 
-/** Direcciones que no existen. Un sitio que solo rechaza programas no se da por falso. */
-export async function comprobarEnlaces(fuentes, pedir = fetch) {
-  const rotos = {};
-  const avisos = {};
-  await Promise.all([...new Set(fuentes.map((f) => f.url))].map(async (url) => {
-    try {
-      const { status } = await pedir(url, { redirect: 'follow', signal: AbortSignal.timeout(ESPERA_ENLACE_MS), headers: { 'user-agent': 'Mozilla/5.0' } });
-      if (status === 404 || status === 410) rotos[url] = `esa página no existe (${status})`;
-      else if (status >= 400) avisos[url] = 'no pude abrirla desde el programa; ábrela tú';
-    } catch (e) {
-      if (e?.cause?.code === 'ENOTFOUND') rotos[url] = 'ese sitio no existe';
-      else avisos[url] = 'no pude abrirla desde el programa; ábrela tú';
-    }
-  }));
-  return { rotos, avisos };
-}
-
 /** Escribe los archivos del video. Si cambió lo que el dueño ya aprobó, hay que aprobarlo de nuevo. */
 export function escribirProyecto(id, datos, { raiz = RAIZ, anclas = null } = {}) {
   const r = rutas(id, raiz);
@@ -115,6 +100,7 @@ export function escribirProyecto(id, datos, { raiz = RAIZ, anclas = null } = {})
   poner('escenas.json', json(hacerEscenas(datos)));
   poner('storyboard.md', hacerStoryboard(datos, anclas));
   poner('investigacion.md', hacerInvestigacion(datos));
+  if (datos.plan) poner('direccion_flash.md', hacerDireccion(datos.plan));
   poner('proyecto.json', json(nuevo));
   fs.writeFileSync(r.estado, json({ ...leerJson(r.estado), fuentes: JSON.stringify(datos.fuentes) }));
 }
@@ -186,7 +172,7 @@ export async function recibir({ id, crudo, raiz = RAIZ, pedir = fetch, qa = fall
   const respuesta = ordenarNumeros(leerRespuesta(crudo), !previo);
   const datos = arreglarYAnotar(r, unir(previo, respuesta), { respuesta });
   fs.writeFileSync(r.datos, json(datos)); // aunque tenga fallos: la corrección solo trae lo que cambia
-  const { errores } = revisar(datos);
+  const { errores } = revisar(datos, { conPlan: Boolean(leerJson(r.estado)?.conPlan) });
   const enlaces = Array.isArray(datos.fuentes) ? await comprobarEnlaces(datos.fuentes.filter((f) => /^https?:/.test(f?.url || '')), pedir) : { rotos: {}, avisos: {} };
   for (const [url, motivo] of Object.entries(enlaces.rotos)) errores.push({ beat: null, mensaje: `Fuente ${url}: ${motivo}. Busca una real que lo confirme y devuelve la lista "fuentes" completa; si no la hay, quita ese dato del guion y de la lista.` });
   if (errores.length) return dejarCorreccion(r, errores);
@@ -210,7 +196,7 @@ export async function recibir({ id, crudo, raiz = RAIZ, pedir = fetch, qa = fall
 /* ------------------------------------------------------------------ 3. producir */
 
 // «audio» no está: no hace cola, y en la PC saldría con el modelo pequeño.
-const HACEN_COLA = new Set(['anclas:palabras', 'cerrar', 'exportar:redes']);
+const HACEN_COLA = new Set(['anclas:palabras', 'cerrar', 'exportar:redes', 'fotos']);
 let sinEsperar = false; // en automático, si otro trabajo tiene Colab, la orden va a la PC (permiso permanente del dueño)
 
 function correr(script, ...args) {
@@ -292,8 +278,22 @@ function encuadrarSolo(r, datos, anclas) {
   return true;
 }
 
-/** Devuelve 'terminado', 'corregir' (hay algo que reescribir) o 'espera' (falta que el dueño apruebe). */
-async function producir(id, { aprobarGuion = false, aprobarFotogramas = false, auto = false, apagar = true, rondas = 0 } = {}) {
+/** Fotos de los momentos clave, una por beat elegido, antes de hacer el video. Devuelve false si no salieron. */
+function sacarBocetos(id, datos) {
+  const tiempos = leerJson(path.join(rutas(id).salida, 'audio_tiempos.json'))?.beats || [];
+  const momentos = elegirMomentos(tiempos.map((b, i) => ({ foto: `${b.id.slice(5)}:${(b.duracionSeg * 0.6).toFixed(2)}`, importa: ['giro', 'cierre'].includes(datos.plan.mapa[i]?.tipo) })));
+  return momentos.length > 0 && correr('fotos', `--proyecto=${id}`, `--fotos=${momentos.map((m) => m.foto).join(',')}`, '--carpeta=bocetos');
+}
+
+/** El guion con su segundo, como lo lee el revisor. */
+const guionConHora = (id) => {
+  const r = rutas(id);
+  const tiempos = leerJson(path.join(r.salida, 'audio_tiempos.json')).beats;
+  return leerJson(path.join(r.base, 'guion.json')).beats.map((b, i) => ({ seg: tiempos[i].inicioSeg, texto: b.texto }));
+};
+
+/** Devuelve 'terminado', 'corregir' (hay algo que reescribir), 'espera' (falta que el dueño apruebe) o, en Flash 2D, 'bocetos' y 'revisor'. */
+async function producir(id, { aprobarGuion = false, aprobarFotogramas = false, auto = false, apagar = true, rondas = 0, mirar = false } = {}) {
   const r = rutas(id);
   const p = `--proyecto=${id}`;
   let datos = leerJson(r.datos);
@@ -330,7 +330,7 @@ async function producir(id, { aprobarGuion = false, aprobarFotogramas = false, a
     // Con la voz real cambian los tiempos: se repite la revisión antes de gastar en imagen. El texto ya aprobado no se toca.
     datos = arreglarYAnotar(r, datos, { anclas });
     fs.writeFileSync(r.datos, json(datos));
-    const { errores } = revisar(datos, { anclas });
+    const { errores } = revisar(datos, { anclas, conPlan: Boolean(leerJson(r.estado)?.conPlan) });
     if (errores.length) return parar(errores);
     escribirProyecto(id, datos, { anclas });
     const final = leerJson(path.join(r.base, 'guion.json'));
@@ -343,6 +343,15 @@ async function producir(id, { aprobarGuion = false, aprobarFotogramas = false, a
       const texto = reglas.filter((x) => REGLAS_DE_TEXTO.has(x.id_regla));
       if (texto.length && texto.length === reglas.length) return parar(texto.map((x) => ({ beat: /beat_\d+/.exec(x.alcance || '')?.[0] || null, mensaje: x.mensaje })));
       throw new Error(`La voz no pasó la revisión: ${reglas.map((x) => x.mensaje).join(' | ') || 'sin informe'}`);
+    }
+
+    const conPlan = auto && mirar && Boolean(leerJson(r.estado)?.conPlan);
+    if (conPlan && !leerJson(r.estado).bocetos) {
+      encendido = true;
+      const salieron = sacarBocetos(id, datos);
+      fs.writeFileSync(r.estado, json({ ...leerJson(r.estado), bocetos: salieron ? 'hechos' : 'fallaron' }));
+      if (salieron) return 'bocetos';
+      console.log('[auto] Los bocetos no salieron (motivo arriba); sigo con el video. Dilo al entregar.');
     }
 
     // Colab queda encendido hasta el final: las copias para cada red también se hacen allí.
@@ -369,8 +378,13 @@ async function producir(id, { aprobarGuion = false, aprobarFotogramas = false, a
       fs.writeFileSync(r.estado, json({ ...leerJson(r.estado), fotogramas: huella }));
     }
     const cerrado = cerrar();
-    if (cerrado === null) return await producir(id, { auto, apagar, rondas: rondas + 1 });
+    if (cerrado === null) return await producir(id, { auto, apagar, mirar, rondas: rondas + 1 });
     if (!cerrado) return 'corregir';
+    if (conPlan && !leerJson(r.estado).revisor) {
+      hacerHojas(id, guionConHora(id));
+      fs.writeFileSync(r.estado, json({ ...leerJson(r.estado), revisor: 'pedido' }));
+      return 'revisor';
+    }
     if (esPrueba(id)) {
       console.log(`[prueba] Video terminado: salida/${id}/${id}.mp4. Los textos y las copias para redes se hacen al pasarlo a oficial.`);
       return 'terminado';
@@ -404,11 +418,19 @@ function decirCorreccion(id, errores) {
 }
 
 /** Lo que el agente escribe de una vez. Con varios temas, las reglas se dicen una sola vez. */
-export function textoAuto(videos, { orden = '', datos = '', reparto = '' } = {}) {
+export function textoAuto(videos, { orden = '', datos = '', reparto = '', conPlan = true, ideas = [] } = {}) {
   const uno = videos.length === 1;
   const receta = videos.some((v) => !v.receta) ? '' : uno ? textoReceta(videos[0].receta) : `Cada video lleva su propia receta del arranque:\n${videos.map((v) => `${v.id} → ${textoReceta(v.receta)}`).join('\n')}`;
   const tema = uno ? videos[0].tema : `son ${videos.length} videos distintos, uno por archivo:\n${videos.map((v) => `- ${v.id}: ${v.tema}`).join('\n')}`;
-  return `${textoInicial({ tema, orden, datos, reparto, receta })}
+  const plan = conPlan ? `
+
+# 4. La planeación (campo "plan", junto a los demás)
+
+${reglasPlan()}
+${ideas.length ? `- Ideas visuales de los últimos videos, para no repetirlas: ${ideas.join(' · ')}\n` : ''}
+"plan": ${JSON.stringify(EJEMPLO_PLAN)}
+Si corriges un texto y el plan deja de coincidir, devuelve también "plan" entero.` : '';
+  return `${textoInicial({ tema, orden, datos, reparto, receta })}${plan}
 
 DÓNDE SE ESCRIBE
 ${videos.map((v) => `- proyectos/${v.id}/chat/respuesta.json`).join('\n')}
@@ -447,13 +469,13 @@ export async function prepararAuto(temas, { proyecto = '', datos = '', raiz = RA
     preparar({ ...v, datos, raiz, via, modo: 'auto' });
     v.receta = leerReceta(v.id, raiz)?.receta; // la que quedó anotada
     const { estado } = rutas(v.id, raiz);
-    fs.writeFileSync(estado, json({ ...leerJson(estado), tema: v.tema, pedido: new Date().toISOString() }));
+    fs.writeFileSync(estado, json({ ...leerJson(estado), tema: v.tema, pedido: new Date().toISOString(), conPlan: !prueba }));
   }
   let orden = '';
   let reparto = '';
   try { orden = calcularLazo(raiz).pid.orden; reparto = repartoLibre(raiz); } catch { /* sin mediciones todavía */ }
   // En un archivo y no en pantalla: las salidas largas de una orden se recortan y se perderían reglas.
-  const texto = textoAuto(videos, { orden, datos, reparto });
+  const texto = textoAuto(videos, { orden, datos, reparto, conPlan: !prueba, ideas: ultimasIdeas(raiz, videos.map((v) => v.id)) });
   for (const v of videos) fs.writeFileSync(rutas(v.id, raiz).pegar, `${texto}\n`);
   return { videos, texto };
 }
@@ -480,6 +502,12 @@ export async function recibirAuto(id, { raiz = RAIZ, ...pruebas } = {}) {
   return res.ok;
 }
 
+/** Paradas que no son fallos: se mira algo y se repite la misma orden, sin preguntar al dueño. */
+const SIGUE = {
+  bocetos: (ids) => `[auto] BOCETOS, antes de animar. Abre ${ids.map((id) => `salida/${id}/fotos/bocetos/hoja.jpg`).join(' y ')}, enséñasela al dueño en el chat y NO esperes respuesta. Si algo no se reconoce, está vacío o tapa un texto, corrige esas partes en chat/respuesta.json. Después repite: npm run auto -- --proyecto=${ids.join(',')}`,
+  revisor: (ids) => `[auto] REVISOR. Por cada video, un agente nuevo (general-purpose, sonnet): «Sigue .agents/skills/vc-directo/base/revisor.md con las hojas de salida/<id>/hojas/». Videos: ${ids.join(', ')}. Corrige en chat/respuesta.json, en una sola ronda, lo que se vea roto o no se entienda; con o sin cambios, repite: npm run auto -- --proyecto=${ids.join(',')}`,
+};
+
 /** `apagarSiempre`: lo pidió un chat web, que puede tardar horas en corregir: la máquina no se queda encendida esperándolo. */
 async function auto(ids, { mantenerColab = false, apagarSiempre = false } = {}) {
   // Nadie está mirando: con Colab ocupado se usa la gráfica de la PC y, si tampoco está libre, se espera turno.
@@ -493,7 +521,7 @@ async function auto(ids, { mantenerColab = false, apagarSiempre = false } = {}) 
   }
   for (const id of ids.filter((x) => fin[x] === 'listo')) {
     console.log(`[auto] «${id}» · voz, imagen y video`);
-    try { fin[id] = await producir(id, { auto: true, apagar: false }); } catch (e) { fin[id] = 'detenido'; console.error(`[auto] «${id}»: ${e.message}`); }
+    try { fin[id] = await producir(id, { auto: true, apagar: false, mirar: !apagarSiempre }); } catch (e) { fin[id] = 'detenido'; console.error(`[auto] «${id}»: ${e.message}`); }
     const { estado } = rutas(id);
     if (fin[id] === 'terminado') {
       const e = leerJson(estado) || {};
@@ -502,14 +530,18 @@ async function auto(ids, { mantenerColab = false, apagarSiempre = false } = {}) 
     anotarEnPizarron(id);
   }
   // Si queda algo por corregir, la máquina sigue encendida: la corrección llega en un minuto.
-  if (!mantenerColab && (apagarSiempre || !Object.values(fin).includes('corregir'))) await apagarColab();
+  if (!mantenerColab && (apagarSiempre || !Object.values(fin).some((x) => SIGUE[x] || x === 'corregir'))) await apagarColab();
   console.log(`\n[auto] ${Math.round((Date.now() - inicio) / 60000)} min`);
   for (const id of ids) {
     const e = leerJson(rutas(id).estado) || {};
     const total = e.terminado && e.pedido ? ` · ${Math.round((Date.parse(e.terminado) - Date.parse(e.pedido)) / 60000)} min desde que se pidió` : '';
-    console.log(fin[id] === 'terminado' ? `  ✓ ${id}: salida/${id}/${id}.mp4${total} · mira salida/${id}/hoja_contacto.png${esPrueba(id) ? ' · es una prueba: no se publica' : ` · textos en proyectos/${id}/publicacion.md`}` : `  ✗ ${id}: ${fin[id] === 'corregir' ? 'falta corregir lo de arriba' : 'se detuvo; el motivo está arriba'}`);
+    console.log(fin[id] === 'terminado' ? `  ✓ ${id}: salida/${id}/${id}.mp4${total} · mira salida/${id}/hoja_contacto.png${esPrueba(id) ? ' · es una prueba: no se publica' : ` · textos en proyectos/${id}/publicacion.md`}` : SIGUE[fin[id]] ? `  … ${id}: ${fin[id] === 'bocetos' ? 'voz y bocetos listos' : `video hecho, salida/${id}/${id}.mp4; falta el revisor`}` : `  ✗ ${id}: ${fin[id] === 'corregir' ? 'falta corregir lo de arriba' : 'se detuvo; el motivo está arriba'}`);
   }
-  process.exitCode = Object.values(fin).every((x) => x === 'terminado') ? 0 : 1;
+  for (const [paso, decir] of Object.entries(SIGUE)) {
+    const suyos = ids.filter((id) => fin[id] === paso);
+    if (suyos.length) console.log(`\n${decir(suyos)}`);
+  }
+  process.exitCode = Object.values(fin).every((x) => x === 'terminado' || SIGUE[x]) ? 0 : 1;
 }
 
 /* ------------------------------------------------------------------ CLI */

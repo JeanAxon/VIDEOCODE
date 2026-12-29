@@ -1,0 +1,202 @@
+{
+ "titulo": "DOS NOMBRES",
+ "partes": [
+  {
+   "texto": "Tu tarjeta puede dejar de pasar mañana mismo por una deuda que no es tuya.",
+   "pausa": 0.2,
+   "sfx": [
+    [
+     "banco_ampliado/error_negado_01",
+     1.3,
+     -12
+    ]
+   ],
+   "musica": [
+    {
+     "energia": "fuerte",
+     "palabra": "pasar",
+     "golpe": true
+    }
+   ]
+  },
+  {
+   "texto": "A doña Lupe le pasa en la farmacia: la acerca dos veces y no hay manera.",
+   "pausa": 0.2,
+   "sfx": [
+    [
+     "banco_ampliado/error_negado_01",
+     3.4,
+     -14
+    ]
+   ]
+  },
+  {
+   "texto": "¿Y los ahorros de sus treinta años? [pausa] Ahí siguen, pero detenidos por la deuda de su hijo Beto.",
+   "pausa": 0.3,
+   "sfx": [
+    [
+     "banco_ampliado/candado_cerrar_01",
+     3.32,
+     -10
+    ]
+   ],
+   "musica": [
+    {
+     "energia": "maximo",
+     "palabra": "detenidos",
+     "golpe": true
+    }
+   ]
+  },
+  {
+   "texto": "Ella misma lo puso en su cuenta, por si algún día se enfermaba.",
+   "pausa": 0.2,
+   "sfx": [
+    [
+     "banco_ampliado/llaves_tintinear_01",
+     0.68,
+     -12
+    ]
+   ]
+  },
+  {
+   "texto": "Pero el papel no lo anotó como ayudante, sino como dueño, igual que ella.",
+   "pausa": 0.3,
+   "sfx": [
+    [
+     "banco_ampliado/papel_arrugar_01",
+     0.05,
+     -18
+    ],
+    [
+     "banco_ampliado/llaves_tintinear_02",
+     2.86,
+     -12
+    ]
+   ]
+  },
+  {
+   "texto": "Por eso, si un juez cobra lo que Beto debe, en muchos lugares frena la cuenta entera.",
+   "pausa": 0.2,
+   "sfx": [
+    [
+     "banco_ampliado/martillo_juez_01",
+     1.36,
+     -10
+    ],
+    [
+     "banco_ampliado/candado_cerrar_02",
+     3.52,
+     -12
+    ]
+   ],
+   "musica": [
+    {
+     "energia": "maximo",
+     "palabra": "frena",
+     "golpe": true
+    }
+   ]
+  },
+  {
+   "texto": "En otros solo apartan la parte de él, y a ella le toca probar cuál es la suya.",
+   "pausa": 0.3,
+   "sfx": [
+    [
+     "banco_ampliado/papel_arrugar_02",
+     2.96,
+     -16
+    ]
+   ]
+  },
+  {
+   "texto": "Y hay algo peor: [pausa larga] si basta una sola firma, Beto podía llevarse hasta el último centavo.",
+   "pausa": 0.3,
+   "sfx": [
+    [
+     "banco_ampliado/sello_estampar_01",
+     2.44,
+     -14
+    ],
+    [
+     "banco_ampliado/billetes_mover_01",
+     3.58,
+     -12
+    ],
+    [
+     "banco_ampliado/monedas_caer_01",
+     4.56,
+     -14
+    ]
+   ],
+   "musica": [
+    {
+     "energia": "maximo",
+     "palabra": "centavo",
+     "golpe": true
+    }
+   ]
+  },
+  {
+   "texto": "Lo que ella quería se llama firma autorizada: él paga sus cosas, pero el dinero sigue siendo de ella.",
+   "pausa": 0.2,
+   "sfx": [
+    [
+     "banco_ampliado/sello_estampar_02",
+     1.72,
+     -14
+    ],
+    [
+     "banco_ampliado/caja_registradora_01",
+     3.0,
+     -16
+    ]
+   ]
+  },
+  {
+   "texto": "Y para heredarlo lo nombra beneficiario: mientras ella viva, por ese papel no puede tocar nada.",
+   "pausa": 0.3,
+   "sfx": [
+    [
+     "pagina_voltea",
+     0.05,
+     -16
+    ]
+   ]
+  },
+  {
+   "texto": "Cada banco y cada país cambian las reglas, así que revisa bien tu contrato.",
+   "pausa": 0.3,
+   "sfx": [
+    [
+     "pagina_voltea",
+     0.05,
+     -18
+    ]
+   ]
+  },
+  {
+   "texto": "Doña Lupe buscaba quién le trajera sus pastillas y consiguió un socio: ¿quién más aparece en tu cuenta?",
+   "pausa": 0.5,
+   "sfx": [
+    [
+     "banco_ampliado/campana_mostrador_01",
+     0.05,
+     -18
+    ],
+    [
+     "banco_ampliado/llaves_tintinear_03",
+     3.38,
+     -10
+    ]
+   ],
+   "musica": [
+    {
+     "energia": "maximo",
+     "palabra": "socio",
+     "golpe": true
+    }
+   ]
+  }
+ ]
+}

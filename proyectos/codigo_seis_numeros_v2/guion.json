@@ -1,0 +1,238 @@
+{
+  "perfil": "stupy_doo",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "misterio",
+    "archivo": "libreria/audio/musica/misterio.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45,
+    "duckingVozDb": -5.5,
+    "duckingPausaDb": -1.5
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "Seis números, una llave",
+      "texto": "Mandas ese código de seis números y tu WhatsApp se cierra ese minuto. En otro teléfono un extraño ya usa tu nombre.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        { "nombre": "pop_entrada_01", "enSeg": 0.05, "volumenDb": -14 },
+        { "nombre": "celular_mensaje", "enSeg": 1.9, "volumenDb": -12 },
+        { "nombre": "ui_cerrar_01", "enSeg": 3.6, "volumenDb": -10 },
+        { "nombre": "candado_cerrar_01", "enSeg": 5.5, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "Tu hijo recibe el golpe",
+      "texto": "Tu hijo te escribe asustado porque le acabas de pedir dinero urgente. Intentas abrir tu aplicación para frenarlo y te deja fuera al instante.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        { "nombre": "whoosh_corto_01", "enSeg": 0.05, "volumenDb": -14 },
+        { "nombre": "celular_vibrar", "enSeg": 1.4, "volumenDb": -12 },
+        { "nombre": "click_suave_01", "enSeg": 4.2, "volumenDb": -13 },
+        { "nombre": "error_negado_01", "enSeg": 6.1, "volumenDb": -10 }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "La careta de tu hermana",
+      "texto": "Te preguntas cómo entraron usando el número real de tu propia hermana. Porque a ella le robaron la cuenta minutos antes con este mismo truco.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        { "nombre": "whoosh_aire_01", "enSeg": 0.05, "volumenDb": -14 },
+        { "nombre": "pop_01", "enSeg": 2.5, "volumenDb": -13 },
+        { "nombre": "llave_girar_cerradura", "enSeg": 5.6, "volumenDb": -10 }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "La excusa del error",
+      "texto": "El mensaje dice que ella puso tu número por error al cambiar teléfono. Pero ese código es la llave oficial que abre tu cuenta nueva.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        { "nombre": "ui_abrir_01", "enSeg": 0.05, "volumenDb": -14 },
+        { "nombre": "llaves_tintinear_01", "enSeg": 4.2, "volumenDb": -11 },
+        { "nombre": "puerta_abrir_01", "enSeg": 6.6, "volumenDb": -10 }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "Qué sí roba y qué no",
+      "texto": "El ladrón no puede leer tus conversaciones viejas porque siguen guardadas contigo. Pero casi nadie sabe que sí roba tu foto y tus grupos familiares.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        { "nombre": "whoosh_rapido_01", "enSeg": 0.05, "volumenDb": -14 },
+        { "nombre": "caja_fuerte_01", "enSeg": 2.1, "volumenDb": -10 },
+        { "nombre": "metal_golpe_01", "enSeg": 4.7, "volumenDb": -11 },
+        { "nombre": "pantallas_encender", "enSeg": 6.4, "volumenDb": -12 }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "El golpe de madrugada",
+      "texto": "Y ni siquiera hace falta contestarle un mensaje para caer en esto. La llamada llega de madrugada y cae directo a tu buzón sin avisarte.",
+      "pausas": [
+        {
+          "tras": 17,
+          "tipo": "larga"
+        }
+      ],
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        { "nombre": "reloj_tictac_rapido", "enSeg": 0.05, "volumenDb": -15 },
+        { "nombre": "timbre_telefono_fijo", "enSeg": 4.3, "volumenDb": -13 },
+        { "nombre": "buzon_pitido", "enSeg": 6.5, "volumenDb": -11 }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "La clave de fábrica",
+      "texto": "Nadie revisa la clave de fábrica que trae su buzón de voz. Cuatro ceros o uno dos tres cuatro bastan para oír tus números.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        { "nombre": "zoom_aire_01", "enSeg": 0.05, "volumenDb": -14 },
+        { "nombre": "tecla_telefono_tono", "enSeg": 3.6, "volumenDb": -12 },
+        { "nombre": "cajon_metal_01", "enSeg": 5.9, "volumenDb": -10 }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "Así corre la cadena",
+      "texto": "Entonces toma tus grupos y repite el mismo truco con cada contacto cercano. Tu primo ve tu cara pidiendo ayuda y paga antes de llamarte.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        { "nombre": "interruptor_01", "enSeg": 0.05, "volumenDb": -14 },
+        { "nombre": "burbuja_02", "enSeg": 3.2, "volumenDb": -13 },
+        { "nombre": "billetes_mover_01", "enSeg": 6.3, "volumenDb": -10 }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "El correo que nadie lee",
+      "texto": "Mucha gente pierde horas mandando correos desesperados al soporte oficial. Pero casi nadie sabe que esa bandeja ya no atiende solicitudes.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        { "nombre": "teclado_escribir_01", "enSeg": 1.5, "volumenDb": -14 },
+        { "nombre": "papel_01", "enSeg": 4.6, "volumenDb": -13 },
+        { "nombre": "sello_estampar_01", "enSeg": 6.5, "volumenDb": -10 }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "Expúlsalo ahora mismo",
+      "texto": "Entra otra vez a WhatsApp con tu número mientras conserves tu chip. Pide un código nuevo y al escribirlo lo expulsas de tu cuenta.",
+      "pausas": [
+        {
+          "tras": 16,
+          "tipo": "pausa"
+        }
+      ],
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        { "nombre": "whoosh_corto_01", "enSeg": 0.05, "volumenDb": -14 },
+        { "nombre": "celular_conectar", "enSeg": 2.6, "volumenDb": -12 },
+        { "nombre": "pantalla_apagar", "enSeg": 5.5, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "La trampa de los siete días",
+      "texto": "La pantalla te pide esperar siete días cuando él puso clave nueva. Pero casi nadie sabe que él ya salió con tu código nuevo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        { "nombre": "ui_abrir_01", "enSeg": 0.05, "volumenDb": -14 },
+        { "nombre": "tick_01", "enSeg": 2.8, "volumenDb": -13 },
+        { "nombre": "puerta_cerrar_01", "enSeg": 5.3, "volumenDb": -10 }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "El error de quedarse quieto",
+      "texto": "El error grave es esperar siete días sin pedir antes tu código nuevo. Entonces le regalas toda la semana usando tu foto con tu familia.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        { "nombre": "error_negado_01", "enSeg": 1.3, "volumenDb": -11 },
+        { "nombre": "pagina_pasar_01", "enSeg": 4.2, "volumenDb": -13 },
+        { "nombre": "mesa_golpe_01", "enSeg": 6.2, "volumenDb": -10 }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "El candado real hoy",
+      "texto": "Antes de que pase entra a cuenta en ajustes y busca dos pasos. Pon la verificación con contraseña segura y deja escrito tu propio correo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        { "nombre": "clic_raton_01", "enSeg": 0.05, "volumenDb": -14 },
+        { "nombre": "teclado_escribir_01", "enSeg": 2.5, "volumenDb": -13 },
+        { "nombre": "escudo_activar", "enSeg": 4.8, "volumenDb": -10 },
+        { "nombre": "candado_cerrar_01", "enSeg": 6.6, "volumenDb": -9 }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "Cierra la segunda puerta",
+      "texto": "Cambia la clave de tu buzón o pide a tu operador quitarlo. Llama directo a tu hermana entonces antes de mandar un solo código.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        { "nombre": "interruptor_01", "enSeg": 0.05, "volumenDb": -14 },
+        { "nombre": "ui_confirmar_01", "enSeg": 2.2, "volumenDb": -11 },
+        { "nombre": "timbre_telefono_fijo", "enSeg": 4.3, "volumenDb": -12 }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "Mándalo antes del golpe",
+      "texto": "Ningún familiar necesita tu código de seis números para arreglar su teléfono. Mándaselo hoy a tus papás antes de que les escriban con tu cara.",
+      "pausas": [
+        {
+          "tras": 17,
+          "tipo": "larga"
+        }
+      ],
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        { "nombre": "whoosh_aire_01", "enSeg": 0.05, "volumenDb": -14 },
+        { "nombre": "click_suave_01", "enSeg": 2.4, "volumenDb": -13 },
+        { "nombre": "celular_mensaje", "enSeg": 4.9, "volumenDb": -12 },
+        { "nombre": "remate_exito_01", "enSeg": 7.0, "volumenDb": -10 }
+      ]
+    }
+  ]
+}

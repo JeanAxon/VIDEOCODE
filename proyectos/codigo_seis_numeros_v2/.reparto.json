@@ -1,0 +1,202 @@
+{
+  "version": "reparto/1",
+  "agentes": {
+    "cf72e30d-8607-4458-b819-4a0da2538d4f": {
+      "estaciones": [
+        "guion"
+      ]
+    },
+    "c9fc98f6-a971-4bcc-8699-bbd9c349c792": {
+      "estaciones": [
+        "estilo"
+      ]
+    },
+    "02acd154-09c6-41f5-9f63-53bd9869b780": {
+      "estaciones": [
+        "audio"
+      ]
+    },
+    "b34324cc-89bc-49fb-8e42-9106fe25e29a": {
+      "estaciones": [
+        "direccion"
+      ]
+    },
+    "8c3db569-147b-45c0-8bc8-9baf89fe43ad": {
+      "estaciones": [
+        "guion",
+        "audio",
+        "escenas"
+      ]
+    },
+    "9f04fd95-9b78-4567-aa0c-80b05ac7d9bf": {
+      "estaciones": [
+        "escenas"
+      ]
+    },
+    "d8cc5bda-0313-442c-8e21-0a2d0ced95af": {
+      "estaciones": [
+        "escenas"
+      ]
+    },
+    "01785360-4c74-4212-9f8e-f9e3ff7a795e": {
+      "estaciones": [
+        "escenas"
+      ]
+    },
+    "69850928-6386-44f5-842d-b3060b18fa03": {
+      "estaciones": [
+        "escenas"
+      ]
+    },
+    "d5ee7eab-f09a-48b1-af8a-a7bd84c0f420": {
+      "estaciones": [
+        "escenas"
+      ]
+    },
+    "e2b3f70e-a78e-4294-9d1c-68a5897d6b64": {
+      "estaciones": [
+        "guion",
+        "audio",
+        "escenas"
+      ]
+    },
+    "8683261c-f856-4d5e-92c8-f2da06e9fb99": {
+      "estaciones": [
+        "escenas"
+      ]
+    },
+    "0e561177-92fc-498e-9127-fbc6de8401a0": {
+      "estaciones": [
+        "escenas"
+      ]
+    },
+    "943b932c-bc74-497f-a2f9-d2261a111db1": {
+      "estaciones": [
+        "escenas"
+      ]
+    },
+    "2b58a290-cd86-4f6b-ad20-a2904ba9bd90": {
+      "estaciones": [
+        "escenas"
+      ]
+    },
+    "4818e3e1-0b83-4573-8811-30731fa82bdd": {
+      "estaciones": [
+        "escenas"
+      ]
+    }
+  },
+  "archivos": {
+    "investigacion.md": {
+      "autor": "cf72e30d-8607-4458-b819-4a0da2538d4f",
+      "limpio": true,
+      "fecha": "2026-12-27T23:46:19.111Z",
+      "huella": "d8989c87311b8a570aff5e44"
+    },
+    "borrador_guion.md": {
+      "autor": "cf72e30d-8607-4458-b819-4a0da2538d4f",
+      "limpio": true,
+      "fecha": "2026-12-28T00:06:31.292Z",
+      "huella": "b0d689b45b832df8c74957b2"
+    },
+    "guion.json": {
+      "autor": "e2b3f70e-a78e-4294-9d1c-68a5897d6b64",
+      "limpio": true,
+      "fecha": "2026-12-28T01:33:13.260Z",
+      "huella": "a329ec7008d286abb910ff0f"
+    },
+    "estilo.json": {
+      "autor": "c9fc98f6-a971-4bcc-8699-bbd9c349c792",
+      "limpio": true,
+      "fecha": "2026-12-27T23:48:42.904Z",
+      "huella": "307efb216dfa0d8be9e46eff"
+    },
+    "direccion.md": {
+      "autor": "d5ee7eab-f09a-48b1-af8a-a7bd84c0f420",
+      "limpio": true,
+      "fecha": "2026-12-28T01:28:20.141Z",
+      "huella": "1f620cada963c27f0582afaf"
+    },
+    "storyboard.md": {
+      "autor": "b34324cc-89bc-49fb-8e42-9106fe25e29a",
+      "limpio": true,
+      "fecha": "2026-12-28T00:02:27.492Z",
+      "huella": "11d2f41f5de7190edd1ac1d1"
+    }
+  },
+  "acciones": {
+    "estilo": {
+      "autor": "c9fc98f6-a971-4bcc-8699-bbd9c349c792",
+      "limpio": true,
+      "fecha": "2026-12-27T23:54:32.400Z"
+    },
+    "audio": {
+      "autor": "02acd154-09c6-41f5-9f63-53bd9869b780",
+      "limpio": true,
+      "fecha": "2026-12-28T00:09:15.053Z"
+    },
+    "escenas": {
+      "autor": "4818e3e1-0b83-4573-8811-30731fa82bdd",
+      "limpio": true,
+      "fecha": "2026-12-28T02:44:40.204Z"
+    }
+  },
+  "permisos": [],
+  "modo": {
+    "modo": "pesado",
+    "via": "chat",
+    "fecha": "2026-12-27T23:44:16.049Z"
+  },
+  "pasos": {
+    "guion": {
+      "quien": "auto",
+      "via": "chat",
+      "fecha": "2026-12-27T23:44:16.305Z"
+    },
+    "imagenes": {
+      "quien": "auto",
+      "via": "chat",
+      "fecha": "2026-12-27T23:44:16.581Z"
+    },
+    "voz": {
+      "quien": "auto",
+      "via": "chat",
+      "fecha": "2026-12-27T23:59:42.538Z"
+    },
+    "publicacion": {
+      "quien": "auto",
+      "via": "chat",
+      "fecha": "2026-12-27T23:59:42.815Z"
+    }
+  },
+  "revisiones": {
+    "guion": {
+      "quien": "auto",
+      "via": "chat",
+      "fecha": "2026-12-27T23:44:16.306Z"
+    },
+    "imagenes": {
+      "quien": "auto",
+      "via": "chat",
+      "fecha": "2026-12-27T23:44:16.582Z"
+    },
+    "voz": {
+      "quien": "auto",
+      "via": "chat",
+      "fecha": "2026-12-27T23:59:42.539Z"
+    },
+    "publicacion": {
+      "quien": "auto",
+      "via": "chat",
+      "fecha": "2026-12-27T23:59:42.816Z"
+    }
+  },
+  "estilo": {
+    "propuesta": "drama_persona",
+    "nombre": "Estudio 3D con rótulos",
+    "estilo": "estudio_3d",
+    "combinacion": "3d_con_rotulos_2d",
+    "via": "chat",
+    "fecha": "2026-12-27T23:59:42.279Z"
+  }
+}

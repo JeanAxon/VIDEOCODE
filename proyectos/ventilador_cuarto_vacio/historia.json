@@ -24,12 +24,14 @@
   ],
   "aire": [
    "aire",
-   "calor"
+   "calor",
+   "sale"
   ],
   "calor": [
    "calor",
    "aire",
-   "termo"
+   "termo",
+   "sale"
   ],
   "viento": [
    "calor"
@@ -57,8 +59,7 @@
     }
    },
    "objetos": [
-    "venti",
-    "termo"
+    "venti"
    ],
    "causa": "arranque",
    "estado": {
@@ -77,7 +78,8 @@
     "el": {
      "ropa": "camisa",
      "donde": "a la derecha",
-     "hace": "se sorprende"
+     "hace": "se sorprende",
+     "cara": false
     },
     "ella": {
      "ropa": "camisa",
@@ -87,10 +89,10 @@
    },
    "objetos": [
     "venti",
-    "termo",
     "cuarto"
    ],
-   "causa": "él lo tiene prendido y van a salir"
+   "causa": "él lo tiene prendido y van a salir",
+   "cara": false
   },
   {
    "en": [
@@ -108,8 +110,7 @@
     }
    },
    "objetos": [
-    "venti",
-    "termo"
+    "venti"
    ],
    "causa": "ella lo apagó"
   },
@@ -129,8 +130,7 @@
     }
    },
    "objetos": [
-    "venti",
-    "termo"
+    "venti"
    ],
    "causa": "defiende su idea"
   },
@@ -155,8 +155,7 @@
     }
    },
    "objetos": [
-    "venti",
-    "termo"
+    "venti"
    ],
    "causa": "él presumió"
   },
@@ -170,8 +169,7 @@
    "encuadre": "amplio 0 12",
    "personas": {},
    "objetos": [
-    "venti",
-    "termo"
+    "venti"
    ],
    "causa": "lo que ella dice: refrescar a nadie"
   },
@@ -212,7 +210,18 @@
    "se_ve": "el ventilador solo una hora",
    "lugar": "cuarto",
    "encuadre": "amplio 0 16",
-   "personas": {},
+   "personas": {
+    "el": {
+     "ropa": "camisa",
+     "donde": "a la derecha",
+     "hace": "sale por la puerta"
+    },
+    "ella": {
+     "ropa": "camisa",
+     "donde": "a la izquierda",
+     "hace": "sale por la puerta"
+    }
+   },
    "objetos": [
     "venti",
     "termo"
@@ -380,7 +389,7 @@
    },
    "objetos": [
     "venti",
-    "termo"
+    "cuarto"
    ],
    "causa": "la condición es afuera"
   },

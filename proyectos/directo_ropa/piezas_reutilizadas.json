@@ -17,6 +17,24 @@
     "utileria/_reuso/llamada_voz_clonada/utileria/pelo.js": "proyectos/llamada_voz_clonada/utileria/pelo.js",
     "utileria/_reuso/llamada_voz_clonada/utileria/ropa.js": "proyectos/llamada_voz_clonada/utileria/ropa.js",
     "utileria/_reuso/llamada_voz_clonada/utileria/mano.js": "proyectos/llamada_voz_clonada/utileria/mano.js",
-    "utileria/_reuso/llamada_voz_clonada/utileria/ojo.js": "proyectos/llamada_voz_clonada/utileria/ojo.js"
+    "utileria/_reuso/llamada_voz_clonada/utileria/ojo.js": "proyectos/llamada_voz_clonada/utileria/ojo.js",
+    "utileria/_reuso/piezas_directo/utileria/persona.js": "proyectos/piezas_directo/utileria/persona.js",
+    "utileria/_reuso/piezas_directo/utileria/tejidos.js": "proyectos/piezas_directo/utileria/tejidos.js",
+    "utileria/_reuso/piezas_directo/utileria/malla.js": "proyectos/piezas_directo/utileria/malla.js",
+    "utileria/_reuso/piezas_directo/utileria/caida.js": "proyectos/piezas_directo/utileria/caida.js",
+    "utileria/_reuso/piezas_directo/utileria/pelo.js": "proyectos/piezas_directo/utileria/pelo.js",
+    "utileria/_reuso/piezas_directo/utileria/ropa.js": "proyectos/piezas_directo/utileria/ropa.js",
+    "utileria/_reuso/piezas_directo/utileria/falda_viva.js": "proyectos/piezas_directo/utileria/falda_viva.js",
+    "utileria/_reuso/piezas_directo/utileria/mano.js": "proyectos/piezas_directo/utileria/mano.js",
+    "utileria/_reuso/piezas_directo/utileria/ojo.js": "proyectos/piezas_directo/utileria/ojo.js",
+    "utileria/_reuso/piezas_directo/utileria/ropa_epoca.js": "proyectos/piezas_directo/utileria/ropa_epoca.js",
+    "utileria/_reuso/piezas_directo/motor/web/formas.js": "proyectos/piezas_directo/motor/web/formas.js",
+    "utileria/_reuso/piezas_directo/utileria/escenarios.js": "proyectos/piezas_directo/utileria/escenarios.js",
+    "utileria/_reuso/piezas_directo/motor/web/detalle.js": "proyectos/piezas_directo/motor/web/detalle.js",
+    "utileria/_reuso/piezas_directo/utileria/efectos.js": "proyectos/piezas_directo/utileria/efectos.js",
+    "utileria/_reuso/piezas_directo/utileria/telas.js": "proyectos/piezas_directo/utileria/telas.js",
+    "utileria/_reuso/piezas_directo/utileria/telas_bultos.js": "proyectos/piezas_directo/utileria/telas_bultos.js",
+    "utileria/_reuso/piezas_directo/utileria/materiales.js": "proyectos/piezas_directo/utileria/materiales.js",
+    "utileria/_reuso/piezas_directo/utileria/fisica.js": "proyectos/piezas_directo/utileria/fisica.js"
   }
 }

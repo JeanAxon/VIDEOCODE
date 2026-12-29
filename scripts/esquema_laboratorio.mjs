@@ -10,6 +10,8 @@ import {
   ACENTOS_NOMBRES_LAB,
   FIGURAS_LAB,
   ACTORES_DIRECTOR,
+  OBLIGATORIO_BIBLIOTECA,
+  VALORES_BIBLIOTECA,
   VERBOS_DIRECTOR,
   RELACIONES_DIRECTOR,
   FORMAS_PUNTOS,
@@ -224,6 +226,9 @@ export function validarEscenasDirector(escenas, { guionJson = null, anclas = nul
     if (def.acento !== undefined && !ACENTOS_NOMBRES_LAB.includes(def.acento)) err('acento_invalido', `${ruta}.acento "${def.acento}" inválido. Usa: ${ACENTOS_NOMBRES_LAB.join(', ')}.`);
     if (def.tamano !== undefined && !TAMANOS_DIRECTOR[def.tamano]) err('tamano_invalido', `${ruta}.tamano "${def.tamano}" inválido. Usa: ${Object.keys(TAMANOS_DIRECTOR).join(', ')}.`);
     if (def.tipo === 'objeto' && !OBJETOS_LAB.includes(def.objeto)) err('objeto_invalido', `${ruta}.objeto "${def.objeto}" inválido. Usa: ${OBJETOS_LAB.join(', ')}.`);
+    for (const [k, validos] of Object.entries(VALORES_BIBLIOTECA[def.tipo] || {})) {
+      if (def[k] === undefined ? OBLIGATORIO_BIBLIOTECA[def.tipo] === k : !validos.includes(def[k])) err('biblioteca_invalida', `${ruta}.${k} "${def[k] ?? ''}" inválido. Usa: ${validos.join(', ')}.`);
+    }
     if ((def.tipo === 'etiqueta' || def.tipo === 'titular') && (typeof def.texto !== 'string' || !def.texto.trim())) err('texto_falta', `${ruta}.texto obligatorio.`);
     if (MAX_TEXTO_ACTOR[def.tipo] && String(def.texto || '').length > MAX_TEXTO_ACTOR[def.tipo]) warn('texto_largo', `${ruta}.texto tiene ${def.texto.length} caracteres (máximo ${MAX_TEXTO_ACTOR[def.tipo]}).`);
     if (def.tipo === 'puntos') {
@@ -322,7 +327,13 @@ export function validarEscenasDirector(escenas, { guionJson = null, anclas = nul
       }
       if (VERBOS_PUNTOS.includes(a.hacer) && def.tipo !== 'puntos') err('verbo_tipo', `${ruta}: "${a.hacer}" solo vale para puntos.`, etiqueta);
       if (VERBOS_CONTAR[a.hacer] && !VERBOS_CONTAR[a.hacer].includes(def.tipo)) err('verbo_tipo', `${ruta}: "${a.hacer}" solo vale para ${VERBOS_CONTAR[a.hacer].join(', ')}.`, etiqueta);
-      if (a.hacer === 'accionar' && def.tipo !== 'objeto') err('verbo_tipo', `${ruta}: "accionar" solo vale para objetos.`, etiqueta);
+      if (a.hacer === 'accionar') {
+        if (!['objeto', 'personaje'].includes(def.tipo)) err('verbo_tipo', `${ruta}: "accionar" solo vale para objetos y personajes.`, etiqueta);
+        if (def.tipo === 'personaje') {
+          if (a.gesto !== undefined && !VALORES_BIBLIOTECA.personaje.gesto.includes(a.gesto)) err('biblioteca_invalida', `${ruta}.gesto "${a.gesto}" inválido. Usa: ${VALORES_BIBLIOTECA.personaje.gesto.join(', ')}.`, etiqueta);
+          if (a.hace !== undefined && !VALORES_BIBLIOTECA.personaje.hace.includes(a.hace)) err('biblioteca_invalida', `${ruta}.hace "${a.hace}" inválido. Usa: ${VALORES_BIBLIOTECA.personaje.hace.join(', ')}.`, etiqueta);
+        }
+      }
       if (a.hacer === 'dibujar' && def.tipo !== 'linea_tiempo') err('verbo_tipo', `${ruta}: "dibujar" solo vale para linea_tiempo.`, etiqueta);
       if (a.hacer === 'reorganizar' && !FORMAS_PUNTOS.includes(a.forma)) err('forma_invalida', `${ruta}.forma obligatoria: ${FORMAS_PUNTOS.join(', ')}.`, etiqueta);
       if ((a.hacer === 'contar' || a.hacer === 'valor') && !Number.isFinite(Number(a.valor))) err('valor_falta', `${ruta}.valor numérico obligatorio.`, etiqueta);

@@ -10,6 +10,7 @@ import {
   usaMezclaAnterior, compararConFondo, gananciaNivelado, huellaEfectos, medirBandas, nombreInforme, normalizarEfecto, resolverEfecto,
   reunirEfectos, revisarEfectos, sonidosQueFaltan, sha256Archivo, variantesDe,
 } from './efectos_sonido.mjs';
+import { revisarMusicaAjena } from './limites_duros.mjs';
 
 const SR = 48000;
 const tono = (hz, seg, amp) => Float32Array.from({ length: Math.round(SR * seg) }, (_, i) => amp * Math.sin((2 * Math.PI * hz * i) / SR));
@@ -137,4 +138,15 @@ test('el banco contesta en pocas líneas', () => {
   const l = hay(['gallinas', 'xyzxyz']);
   assert.match(l[0], /gallina_cacareo_01 \(2 tomas\)/);
   assert.equal(l[1], 'xyzxyz: nada');
+});
+
+test('la música de otro canal sigue bloqueada salvo la que el dueño autoriza en ese guion, y siempre con aviso', () => {
+  const pista = 'stupy_doo_audio_1_original', archivo = `libreria/audio/musica/${pista}.wav`;
+  assert.equal(revisarMusicaAjena({ pista, archivo }).autorizada, false);
+  assert.equal(revisarMusicaAjena({ pista, archivo, autorizadaPorDueno: 'true' }).autorizada, false);
+  const si = revisarMusicaAjena({ pista, archivo, autorizadaPorDueno: true });
+  assert.equal(si.autorizada, true); assert.match(si.aviso, /MONETIZACIÓN/);
+  assert.equal(revisarMusicaAjena({ pista, archivo, autorizadaPorDueno: true }, 'libreria/audio/musica/stupy_doo_audio_2_original.wav').autorizada, false);
+  assert.equal(revisarMusicaAjena({ pista: 'otra_cancion', autorizadaPorDueno: true }).autorizada, false);
+  assert.equal(revisarMusicaAjena({ pista: 'misterio' }).ajena, false);
 });

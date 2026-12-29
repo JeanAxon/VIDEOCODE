@@ -8,11 +8,11 @@
     "semilla": "auto",
     "velocidadVoz": 1,
     "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
-    "referenciaWav": "libreria/audio/voces/voz_propia.wav",
-    "referenciaJson": "libreria/audio/voces/voz_propia.json",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
     "textoReferencia": null,
     "idioma": "es",
-    "perfil": "voz_propia",
+    "perfil": "narrador_principal",
     "nivelarRitmoPorBeat": false
   },
   "musica": {
@@ -44,7 +44,15 @@
       ],
       "pausaPreSeg": 0,
       "pausaPostSeg": 0.25,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "banco_cc0/interruptor_01",
+          "enSeg": 1,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
     },
     {
       "id": "beat_02",
@@ -60,7 +68,15 @@
       "texto": "Así que lo ponen a prueba con un termómetro sobre la mesa. Lo dejan prendido una hora, cierran la puerta y esperan afuera.",
       "pausaPreSeg": 0,
       "pausaPostSeg": 0.4,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/puerta_cerrar_01",
+          "enSeg": 4,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
     },
     {
       "id": "beat_04",
@@ -74,7 +90,29 @@
       ],
       "pausaPreSeg": 0,
       "pausaPostSeg": 0.4,
-      "sfx": []
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/puerta_abrir_01",
+          "enSeg": 0.05,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/paso_madera_01",
+          "enSeg": 0.6,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/paso_madera_01",
+          "enSeg": 1.1,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
     },
     {
       "id": "beat_05",
