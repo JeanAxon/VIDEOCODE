@@ -1,0 +1,78 @@
+{
+  "version": "escenas/2", "motor": "laboratorio2d", "fondo": "noche", "subtitulos": "completos",
+  "actores": {
+    "rayo": {"tipo": "objeto", "objeto": "foto"},
+    "ella": {"tipo": "objeto", "objeto": "persona"},
+    "segundos": {"tipo": "cifra", "valor": 6, "desde": 1},
+    "perro": {"tipo": "objeto", "objeto": "persona"},
+    "sonido": {"tipo": "objeto", "objeto": "cronometro"},
+    "kilometro": {"tipo": "etiqueta", "texto": "1 KM"},
+    "distancia": {"tipo": "etiqueta", "texto": "2 KM"},
+    "vecino": {"tipo": "objeto", "objeto": "persona", "mayor": true},
+    "quince": {"tipo": "etiqueta", "texto": "15 KM"},
+    "nube": {"tipo": "objeto", "objeto": "foto"},
+    "arbol": {"tipo": "objeto", "objeto": "foto"},
+    "casa": {"tipo": "objeto", "objeto": "casa"},
+    "reloj": {"tipo": "objeto", "objeto": "cronometro"},
+    "media_hora": {"tipo": "etiqueta", "texto": "30 MIN"},
+    "celular": {"tipo": "objeto", "objeto": "celular"}
+  },
+  "beats": [
+    { "id": "beat_01", "enfasis": ["rayo", "segundos", "trueno"], "acciones": [
+      {"en": "inicio", "hacer": "aparecer", "actor": "rayo"},
+      {"en": "tú", "hacer": "aparecer", "actor": "ella", "junto_a": "rayo"},
+      {"en": "esperas", "hacer": "aparecer", "actor": "segundos", "encima_de": "ella", "camara": "fija"},
+      {"en": "árbol", "hacer": "aparecer", "actor": "perro", "junto_a": "ella"},
+      {"en": "Cuenta", "hacer": "resaltar", "actor": "ella"},
+      {"en": "segundos", "hacer": "resaltar", "actor": "segundos"},
+      {"en": "trueno", "hacer": "sacudir", "actor": "ella"}
+    ] },
+    { "id": "beat_02", "enfasis": ["seis", "tres", "kilómetro", "dos"], "acciones": [
+      {"en": "seis", "hacer": "encoger", "actor": "segundos"},
+      {"en": "segundos", "hacer": "sacudir", "actor": "perro"},
+      {"en": "sonido", "hacer": "aparecer", "actor": "sonido", "junto_a": "rayo"},
+      {"en": "recorrer", "hacer": "accionar", "actor": "sonido"},
+      {"en": "kilómetro", "hacer": "aparecer", "actor": "kilometro", "debajo_de": "sonido"},
+      {"en": "rayo", "hacer": "resaltar", "actor": "rayo"},
+      {"en": "dos", "hacer": "aparecer", "actor": "distancia", "junto_a": "kilometro"},
+      {"en": "ti", "hacer": "resaltar", "actor": "ella"}
+    ] },
+    { "id": "beat_03", "enfasis": ["oyes", "alcance"], "acciones": [
+      {"en": "lejos", "hacer": "resaltar", "actor": "ella"},
+      {"en": "oyes", "hacer": "accionar", "actor": "sonido"},
+      {"en": "trueno", "hacer": "sacudir", "actor": "ella"},
+      {"en": "alcance", "hacer": "crecer", "actor": "sonido"},
+      {"en": "rayos", "hacer": "resaltar", "actor": "ella"}
+    ] },
+    { "id": "beat_04", "enfasis": ["quince", "azul"], "acciones": [
+      {"en": "Un", "hacer": "aparecer", "actor": "vecino", "junto_a": "ella"},
+      {"en": "caer", "hacer": "resaltar", "actor": "rayo"},
+      {"en": "quince", "hacer": "aparecer", "actor": "quince", "junto_a": "rayo"},
+      {"en": "llueve", "hacer": "aparecer", "actor": "nube", "junto_a": "quince"},
+      {"en": "veas", "hacer": "resaltar", "actor": "vecino"},
+      {"en": "azul", "hacer": "accionar", "actor": "vecino"}
+    ] },
+    { "id": "beat_05", "enfasis": ["afuera", "árbol", "casa"], "acciones": [
+      {"en": "No", "hacer": "resaltar", "actor": "ella"},
+      {"en": "cuenta", "hacer": "tachar", "actor": "segundos"},
+      {"en": "afuera", "hacer": "accionar", "actor": "perro"},
+      {"en": "árbol", "hacer": "aparecer", "actor": "arbol", "junto_a": "ella"},
+      {"en": "techo", "hacer": "sacudir", "actor": "arbol"},
+      {"en": "trueno", "hacer": "resaltar", "actor": "sonido"},
+      {"en": "entra", "hacer": "accionar", "actor": "ella"},
+      {"en": "casa", "hacer": "aparecer", "actor": "casa", "junto_a": "arbol"},
+      {"en": "perro", "hacer": "resaltar", "actor": "perro"}
+    ] },
+    { "id": "beat_06", "enfasis": ["media", "hora", "último"], "acciones": [
+      {"en": "adentro", "hacer": "resaltar", "actor": "ella"},
+      {"en": "media", "hacer": "aparecer", "actor": "reloj", "junto_a": "casa"},
+      {"en": "hora", "hacer": "aparecer", "actor": "media_hora", "debajo_de": "reloj"},
+      {"en": "último", "hacer": "resaltar", "actor": "sonido"},
+      {"en": "trueno", "hacer": "accionar", "actor": "reloj"},
+      {"en": "Mándaselo", "hacer": "aparecer", "actor": "celular", "junto_a": "reloj"},
+      {"en": "sale", "hacer": "resaltar", "actor": "vecino"},
+      {"en": "apenas", "hacer": "accionar", "actor": "vecino"},
+      {"en": "llover", "hacer": "resaltar", "actor": "vecino"}
+    ] }
+  ]
+}

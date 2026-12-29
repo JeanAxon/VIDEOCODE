@@ -1,0 +1,1150 @@
+{
+  "perfil": "stupy_doo",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "IBA A MEDIR 1.60",
+      "texto": "Tu hijo es el más bajito del equipo y crees que no llegará. Messi iba a medir como mucho uno sesenta.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "ropa_mover",
+          "enSeg": 0.3,
+          "volumenDb": -12
+        },
+        {
+          "nombre": "cimientos_subir",
+          "enSeg": 0.88,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "ropa_mover",
+          "enSeg": 2.56,
+          "volumenDb": -12
+        },
+        {
+          "nombre": "cinta_adhesiva",
+          "enSeg": 3.98,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "cinta_adhesiva",
+          "enSeg": 4.44,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "whoosh_aire_01",
+          "enSeg": 4.98,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 5.56,
+          "volumenDb": -10
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "1.30 A LOS ONCE",
+      "texto": "Eso habría medido de adulto sin tratamiento según su propio médico. A los once años medía uno treinta. Parecía un niño de ocho o nueve.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "cinta_adhesiva",
+          "enSeg": 0.1,
+          "volumenDb": -12
+        },
+        {
+          "nombre": "encaje_pvc",
+          "enSeg": 0.66,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "ropa_mover",
+          "enSeg": 3.34,
+          "volumenDb": -12
+        },
+        {
+          "nombre": "cinta_adhesiva",
+          "enSeg": 5.38,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "encaje_pvc",
+          "enSeg": 5.86,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "paso_madera",
+          "enSeg": 7.62,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "paso_madera",
+          "enSeg": 8.06,
+          "volumenDb": -12
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "UNA INYECCIÓN CADA NOCHE",
+      "texto": "Su cuerpo no fabricaba suficiente hormona de crecimiento. Entonces le tocaba una inyección cada noche y aprendió a ponérsela él mismo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "lapiz_escribir",
+          "enSeg": 0.28,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "lapiz_escribir",
+          "enSeg": 1.2,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "lapiz_escribir",
+          "enSeg": 1.58,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "mesa_golpe",
+          "enSeg": 3.78,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "whoosh_aire_02",
+          "enSeg": 4.82,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "ropa_mover",
+          "enSeg": 6.1,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "click_suave_01",
+          "enSeg": 6.56,
+          "volumenDb": -10
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "MÁS ALTO QUE MARADONA",
+      "texto": "Su médico le hacía una broma durante el tratamiento. No sé si serás mejor que Maradona pero vas a ser más alto.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "cinta_adhesiva",
+          "enSeg": 0.1,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "ropa_mover",
+          "enSeg": 1.12,
+          "volumenDb": -12
+        },
+        {
+          "nombre": "paso_madera",
+          "enSeg": 3.4,
+          "volumenDb": -12
+        },
+        {
+          "nombre": "whoosh_aire_01",
+          "enSeg": 4.32,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "cinta_adhesiva",
+          "enSeg": 5.06,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "pop_01",
+          "enSeg": 5.64,
+          "volumenDb": -11
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "LA MAMÁ QUE BUSCABA EL DINERO",
+      "texto": "Según la prensa el tratamiento costaba más de novecientos dólares al mes. Su mamá salía a buscar esa ayuda y a veces volvía sin nada.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "billetes_mover",
+          "enSeg": 0.74,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "billetes_mover",
+          "enSeg": 1.64,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "billetes_mover",
+          "enSeg": 2.5,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "papel_rasgar",
+          "enSeg": 3.63,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 3.78,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "paso_cemento",
+          "enSeg": 4.52,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "whoosh_aire_02",
+          "enSeg": 5.92,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "papel_01",
+          "enSeg": 7.2,
+          "volumenDb": -9
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "EL MÁS BAJITO DE LA CANCHA",
+      "texto": "Con trece años viajó a España para probarse en el Barcelona. Medía cerca de uno cuarenta y era el más bajito de la cancha.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "paso_cemento",
+          "enSeg": 0.32,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "mesa_golpe",
+          "enSeg": 2.64,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "correr_pasos",
+          "enSeg": 2.92,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "odometro_rodar",
+          "enSeg": 4.39,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 4.66,
+          "volumenDb": -11
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "DIEZ MINUTOS",
+      "texto": "En el club algunos no querían arriesgarse por un niño de trece años. Pero al directivo Carles Rexach le bastó con verlo diez minutos.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "papel_01",
+          "enSeg": 0.42,
+          "volumenDb": -12
+        },
+        {
+          "nombre": "libro_cerrar",
+          "enSeg": 2.04,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "ropa_mover",
+          "enSeg": 4.5,
+          "volumenDb": -12
+        },
+        {
+          "nombre": "click_suave_01",
+          "enSeg": 5.68,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "correr_pasos",
+          "enSeg": 6.5,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "interruptor_01",
+          "enSeg": 7.38,
+          "volumenDb": -5
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "LA SERVILLETA",
+      "texto": "En diciembre del dos mil Rexach firmó en una servilleta el compromiso de ficharlo. Después el Barcelona se hizo cargo de todo el tratamiento.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "mesa_golpe",
+          "enSeg": 0.48,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "barrido_papel",
+          "enSeg": 0.8,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "click_suave_01",
+          "enSeg": 1.44,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "lapiz_escribir",
+          "enSeg": 2.72,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "pluma_firma",
+          "enSeg": 3.16,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "papel_01",
+          "enSeg": 6.2,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "billetes_mover",
+          "enSeg": 6.42,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "billetes_mover",
+          "enSeg": 6.86,
+          "volumenDb": -9
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "LO QUE LA HORMONA NO HIZO",
+      "texto": "Esa hormona no le regaló el talento porque solo repuso la que le faltaba. Otros niños reciben el mismo tratamiento y ninguno juega como él.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "cinta_adhesiva",
+          "enSeg": 2.84,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "encaje_pvc",
+          "enSeg": 3.84,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "ui_abrir_01",
+          "enSeg": 4.8,
+          "volumenDb": -12
+        },
+        {
+          "nombre": "golpe_seco",
+          "enSeg": 6.98,
+          "volumenDb": -14
+        },
+        {
+          "nombre": "correr_pasos",
+          "enSeg": 7.4,
+          "volumenDb": -9
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "1.69",
+      "texto": "Messi terminó midiendo uno sesenta y nueve y le sacó provecho. Él mismo contó que por ser más chico también era más ágil.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "paso_madera",
+          "enSeg": 0.1,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 0.86,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "brillo_cristal_01",
+          "enSeg": 1.58,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "whoosh_aire_01",
+          "enSeg": 6,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "correr_pasos",
+          "enSeg": 7.24,
+          "volumenDb": -9
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "PRUÉBALO EN TU CASA",
+      "texto": "Corre en tu casa con pasos cortos y gira de golpe hacia un lado. Ahora hazlo con zancadas largas y verás que te cuesta más frenar.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "paso_madera",
+          "enSeg": 0.05,
+          "volumenDb": -13
+        },
+        {
+          "nombre": "paso_madera",
+          "enSeg": 0.3,
+          "volumenDb": -13
+        },
+        {
+          "nombre": "paso_madera",
+          "enSeg": 0.54,
+          "volumenDb": -13
+        },
+        {
+          "nombre": "paso_madera",
+          "enSeg": 0.79,
+          "volumenDb": -13
+        },
+        {
+          "nombre": "paso_madera",
+          "enSeg": 1.03,
+          "volumenDb": -13
+        },
+        {
+          "nombre": "paso_madera",
+          "enSeg": 1.28,
+          "volumenDb": -13
+        },
+        {
+          "nombre": "paso_madera",
+          "enSeg": 1.53,
+          "volumenDb": -13
+        },
+        {
+          "nombre": "paso_madera",
+          "enSeg": 1.77,
+          "volumenDb": -13
+        },
+        {
+          "nombre": "paso_madera",
+          "enSeg": 2,
+          "volumenDb": -13
+        },
+        {
+          "nombre": "ropa_mover",
+          "enSeg": 2.2,
+          "volumenDb": -12
+        },
+        {
+          "nombre": "paso_madera",
+          "enSeg": 2.5,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 3.1,
+          "volumenDb": -12
+        },
+        {
+          "nombre": "paso_madera",
+          "enSeg": 4.89,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "paso_madera",
+          "enSeg": 5.5,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "paso_madera",
+          "enSeg": 6.06,
+          "volumenDb": -6
+        },
+        {
+          "nombre": "paso_madera",
+          "enSeg": 6.42,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "golpe_seco",
+          "enSeg": 6.7,
+          "volumenDb": -7
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "TU PRIMO EL BAJITO",
+      "texto": "Pero si bastara con ser bajito tu primo tendría ocho Balones de Oro. Su otra ventaja aparece sin la pelota y casi nadie la ve.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.7,
+      "sfx": [
+        {
+          "nombre": "anillo_tintineo",
+          "enSeg": 0.2,
+          "volumenDb": -12
+        },
+        {
+          "nombre": "brillo_cristal_01",
+          "enSeg": 1.36,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "burbuja_02",
+          "enSeg": 2.88,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "burbuja_02",
+          "enSeg": 3.02,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "burbuja_02",
+          "enSeg": 3.17,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "burbuja_02",
+          "enSeg": 3.31,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "burbuja_02",
+          "enSeg": 3.46,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "burbuja_02",
+          "enSeg": 3.6,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "burbuja_02",
+          "enSeg": 3.75,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "burbuja_02",
+          "enSeg": 3.89,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "ui_activar_01",
+          "enSeg": 5.67,
+          "volumenDb": -12
+        },
+        {
+          "nombre": "correr_pasos",
+          "enSeg": 5.8,
+          "volumenDb": -13
+        },
+        {
+          "nombre": "whoosh_aire_01",
+          "enSeg": 6.6,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "correr_pasos",
+          "enSeg": 7.1,
+          "volumenDb": -11
+        }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "ÉL CAMINA",
+      "texto": "Mientras los demás corren él empieza muchos partidos caminando. Valverde fue su entrenador en el Barcelona y contó que así estudia al rival.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "correr_pasos",
+          "enSeg": 0.05,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 0.75,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "correr_pasos",
+          "enSeg": 2.1,
+          "volumenDb": -15
+        },
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 4.2,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "tick_01",
+          "enSeg": 5.92,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "tick_01",
+          "enSeg": 6.2,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "tick_01",
+          "enSeg": 6.46,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "cinta_adhesiva",
+          "enSeg": 6.84,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "brillo_cristal_01",
+          "enSeg": 7.9,
+          "volumenDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "YA SABE POR DÓNDE",
+      "texto": "Entonces la pelota le llega cuando ya sabe por dónde hacer daño. Pon cualquier partido suyo y míralo solo a él los primeros minutos.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "whoosh_aire_01",
+          "enSeg": 0.1,
+          "volumenDb": -13
+        },
+        {
+          "nombre": "golpe_seco",
+          "enSeg": 2.78,
+          "volumenDb": -5
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 2.86,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "ui_activar_01",
+          "enSeg": 3.76,
+          "volumenDb": -13
+        },
+        {
+          "nombre": "ropa_mover",
+          "enSeg": 4.8,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "vidrio_toque",
+          "enSeg": 5.82,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "vidrio_toque",
+          "enSeg": 6.2,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "ropa_mover",
+          "enSeg": 6.72,
+          "volumenDb": -11
+        }
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "QUINCE CENTÍMETROS MÁS",
+      "texto": "Cristiano mide unos quince centímetros más y convirtió su cuerpo en un arma. Al cabecear parece que se queda colgado en el aire.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "ropa_mover",
+          "enSeg": 0.52,
+          "volumenDb": -12
+        },
+        {
+          "nombre": "encaje_pvc",
+          "enSeg": 1.06,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 1.14,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 2.36,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "correr_pasos",
+          "enSeg": 3.06,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "whoosh_aire_01",
+          "enSeg": 4.42,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "brillo_cristal_01",
+          "enSeg": 5.92,
+          "volumenDb": -13
+        }
+      ]
+    },
+    {
+      "id": "beat_16",
+      "titularSugerido": "LO QUE LE DIO SU ALTURA",
+      "texto": "Esa altura le ayudó a ganar por arriba y a aguantar los choques. Y hoy suma más goles totales y más Champions que Messi.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "golpe_seco",
+          "enSeg": 0.15,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 0.22,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "whoosh_aire_01",
+          "enSeg": 1.24,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "golpe_seco",
+          "enSeg": 2.22,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "impacto_suave",
+          "enSeg": 3.2,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "mesa_golpe",
+          "enSeg": 4.68,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "brillo_cristal_01",
+          "enSeg": 6.08,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "whoosh_aire_02",
+          "enSeg": 6.86,
+          "volumenDb": -10
+        }
+      ]
+    },
+    {
+      "id": "beat_17",
+      "titularSugerido": "LA FACTURA",
+      "texto": "Pero un cuerpo tan grande pesa y los años le pasaron factura. Hoy se le ve menos ágil y más tosco al moverse.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "impacto_suave",
+          "enSeg": 0.17,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "correr_pasos",
+          "enSeg": 1.11,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "correr_pasos",
+          "enSeg": 2.37,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "golpe_seco",
+          "enSeg": 3.21,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 4.21,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "golpe_seco",
+          "enSeg": 5.95,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "ropa_mover",
+          "enSeg": 6.45,
+          "volumenDb": -12
+        }
+      ]
+    },
+    {
+      "id": "beat_18",
+      "titularSugerido": "MESSI SIGUE GIRANDO",
+      "texto": "En cambio Messi parece conservar casi la misma agilidad de siempre. Con treinta y nueve años completó más regates que nadie en el último Mundial.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "correr_pasos",
+          "enSeg": 0.12,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "ropa_mover",
+          "enSeg": 1.62,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 1.96,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 5.78,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "correr_pasos",
+          "enSeg": 5.98,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "ropa_mover",
+          "enSeg": 6.3,
+          "volumenDb": -12
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 7.1,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "golpe_seco",
+          "enSeg": 7.5,
+          "volumenDb": -12
+        }
+      ]
+    },
+    {
+      "id": "beat_19",
+      "titularSugerido": "CINCO A CINCO",
+      "texto": "Durante diez años seguidos solo ellos dos ganaron el Balón de Oro. En el dos mil diecisiete iban empatados cinco a cinco.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "golpe_seco",
+          "enSeg": 0.84,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "whoosh_aire_01",
+          "enSeg": 0.92,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "cimientos_subir",
+          "enSeg": 1.96,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "brillo_cristal_01",
+          "enSeg": 2.24,
+          "volumenDb": -12
+        },
+        {
+          "nombre": "golpe_seco",
+          "enSeg": 3,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "golpe_seco",
+          "enSeg": 3.54,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "golpe_seco",
+          "enSeg": 4.5,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "cimientos_subir",
+          "enSeg": 5.12,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "cinta_adhesiva",
+          "enSeg": 6.34,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 6.32,
+          "volumenDb": -11
+        }
+      ]
+    },
+    {
+      "id": "beat_20",
+      "titularSugerido": "OCHO A CINCO",
+      "texto": "Pero Messi ganó tres más y Cristiano se quedó en cinco. También levantó el Mundial que a Cristiano todavía le falta.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "golpe_seco",
+          "enSeg": 0.37,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "cimientos_subir",
+          "enSeg": 0.44,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "golpe_seco",
+          "enSeg": 1.15,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "golpe_seco",
+          "enSeg": 1.61,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 1.76,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "fanfarria",
+          "enSeg": 4.14,
+          "volumenDb": -13
+        },
+        {
+          "nombre": "confeti_pop",
+          "enSeg": 4.3,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "papel_01",
+          "enSeg": 6.24,
+          "volumenDb": -9
+        }
+      ]
+    },
+    {
+      "id": "beat_21",
+      "titularSugerido": "JUEGA PARA LOS DEMÁS",
+      "texto": "Además Messi ha dado unos ciento cincuenta pases de gol más que él. No solo termina las jugadas porque también las inventa para otros.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "whoosh_aire_02",
+          "enSeg": 0.92,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "impacto_suave",
+          "enSeg": 2.07,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "brillo_cristal_01",
+          "enSeg": 2.16,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "pop_titulo",
+          "enSeg": 2.46,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "correr_pasos",
+          "enSeg": 4.84,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "ropa_mover",
+          "enSeg": 5.48,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "golpe_seco",
+          "enSeg": 6.98,
+          "volumenDb": -8
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 7.04,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "impacto_suave",
+          "enSeg": 7.94,
+          "volumenDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_22",
+      "titularSugerido": "CÓMO LO LOGRÓ",
+      "texto": "El tratamiento le dio centímetros y el Barcelona le dio una oportunidad. Pero ver el partido antes que los demás lo puso él.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "cinta_adhesiva",
+          "enSeg": 0.08,
+          "volumenDb": -12
+        },
+        {
+          "nombre": "ui_activar_01",
+          "enSeg": 1.46,
+          "volumenDb": -9
+        },
+        {
+          "nombre": "barrido_papel",
+          "enSeg": 2.6,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "martillo_clavo",
+          "enSeg": 3.2,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "puerta_abrir",
+          "enSeg": 5.42,
+          "volumenDb": -7
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 5.92,
+          "volumenDb": -10
+        }
+      ]
+    },
+    {
+      "id": "beat_23",
+      "titularSugerido": "MÁNDASELO",
+      "texto": "Mándaselo a ese papá que quiere sacar a su hijo por bajito. Dile que primero lo mire jugar y después lo mida.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {
+          "nombre": "cinta_adhesiva",
+          "enSeg": 0.05,
+          "volumenDb": -12
+        },
+        {
+          "nombre": "ropa_mover",
+          "enSeg": 1.66,
+          "volumenDb": -12
+        },
+        {
+          "nombre": "impacto_suave",
+          "enSeg": 4.02,
+          "volumenDb": -12
+        },
+        {
+          "nombre": "correr_pasos",
+          "enSeg": 4.34,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "whoosh_corto",
+          "enSeg": 5.44,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "ropa_mover",
+          "enSeg": 5.7,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "cierre_feliz",
+          "enSeg": 6.02,
+          "volumenDb": -12
+        }
+      ]
+    }
+  ]
+}

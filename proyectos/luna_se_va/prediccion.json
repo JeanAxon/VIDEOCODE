@@ -1,0 +1,10 @@
+{
+  "version": "prediccion/1",
+  "proyecto": "luna_se_va",
+  "lote": 3,
+  "tipo": "exploratorio",
+  "retencionPct": 20,
+  "causa": "gancho",
+  "cambio": "Estilo nuevo Planetas 3D (planetas con cara que dialogan) en un tema de astronomia",
+  "registradaEn": "2026-12-26T13:11:55.579Z"
+}

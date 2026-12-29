@@ -1,0 +1,26 @@
+{
+  "trabajando": {
+    "a295f26953fbe2d40": {
+      "quien": "Agente visual-escenas",
+      "inicio": 1798169261595,
+      "ultimo": 1798170325430,
+      "archivo": "muestras/comun/rasgos.js"
+    }
+  },
+  "informes": [
+    {
+      "clave": "af8e3f6391471267c",
+      "quien": "Agente guion-textos",
+      "fecha": 1798168943186,
+      "texto": "1. **Historia:** la Tierra cree que la Luna «le pidió espacio» y le ruega que se quede. Giro 1: la empuja la propia Tierra con sus mareas («No soy yo. Eres tú.»). Giro 2: ese empujón no le alcanza para escaparse, y el Sol muere antes del final teórico. Cierra con la Luna alejándose sin darle nunca …\n2. **Guion:** 14 beats, 309 palabras, unos 103 s estimados. Elegí el perfil `corto_dinamico` por ser un cómic ágil; pasa de su máximo orientativo de 95 s, que no bloquea. Si lo quieres más corto, quita primero el beat 11 (el eje).\n3. **Datos:** 13 hechos con fuente abierta (de algunos artículos, solo el resumen), separados en medido, estimado y simulado. Medido: 3,83 cm/año y +1,8 ms por siglo. Estimado: día de 23,5 h hace 70 millones de años y último eclipse total en unos 600 millones. Simulado y discutido: el eje, por eso …\n4. **Matiz del giro 2:** que las mareas no la hacen escapar lo deduzco de NASA y OpenStax; ninguna lo dice así. Tras la muerte del Sol su órbita sí podría desestabilizarse, por eso el guion no dice que jamás se irá.\n…"
+    }
+  ],
+  "decisiones": [],
+  "cierre": {
+    "sesion": "41248fee-ccb5-4101-890a-0848edb89058",
+    "fecha": 1798169249429,
+    "texto": "Lo que sigue en «luna_se_va» es la estación de estilo. El guion ya estaba listo (14 beats), así que el siguiente paso son las muestras de estilo.\nHice esto:\n- **Repartí la estación de estilo a un agente** (`visual-escenas`, con la skill `vc-estilo`). Las reglas del proyecto no me dejan escribir `estilo.json` yo mismo.\n- **Le pedí dos propuestas distintas**: planetas 2D planos con personajes articulados, y planetas 3D con luz y sombra. Ambas usan el acabado de SolarBalls (planetas redondos, contorno grueso, ojos blancos) sin copiar personajes, logotipo, nombres ni frases.\n- **El agente construirá el primer gancho en cada una** y dibujará `salida/luna_se_va/muestras/comparacion.png`. Cuando termine te lo traigo para que elijas.\nAún no hay muestras ni estilo elegido. El storyboard, el audio y el render vienen después. La voz y el render se hacen en Colab, porque la PC local está fuera de la política del proyecto.\n<br>\nCuando el agente termine, te enseño la comparación y eliges entre planetas 2D o 3D.",
+    "pregunta": null,
+    "respuesta": null
+  }
+}

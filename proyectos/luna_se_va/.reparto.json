@@ -1,0 +1,146 @@
+{
+  "version": "reparto/1",
+  "agentes": {
+    "af8e3f6391471267c": {
+      "estaciones": [
+        "guion"
+      ]
+    },
+    "a295f26953fbe2d40": {
+      "estaciones": [
+        "estilo"
+      ]
+    },
+    "a6613a7799c950d8b": {
+      "estaciones": [
+        "estilo"
+      ]
+    },
+    "a2172734876680486": {
+      "estaciones": [
+        "direccion"
+      ]
+    },
+    "a3253cc589935a93e": {
+      "estaciones": [
+        "audio"
+      ]
+    },
+    "a01b91855319448b2": {
+      "estaciones": [
+        "guion",
+        "audio",
+        "escenas"
+      ]
+    },
+    "a3d8ae5d30538949d": {
+      "estaciones": [
+        "escenas"
+      ]
+    }
+  },
+  "archivos": {
+    "investigacion.md": {
+      "autor": "af8e3f6391471267c",
+      "limpio": true,
+      "fecha": "2026-12-25T03:21:08.283Z",
+      "huella": "305880b5240cc09bf888ea76"
+    },
+    "borrador_guion.md": {
+      "autor": "af8e3f6391471267c",
+      "limpio": true,
+      "fecha": "2026-12-25T03:22:05.350Z",
+      "huella": "497e538f44ffdeca94014bfb"
+    },
+    "guion.json": {
+      "autor": "a01b91855319448b2",
+      "limpio": true,
+      "fecha": "2026-12-26T03:35:53.733Z",
+      "huella": "a5439c7bfb526e8f28b957d6"
+    },
+    "estilo.json": {
+      "autor": "a295f26953fbe2d40",
+      "limpio": true,
+      "fecha": "2026-12-25T03:27:41.611Z",
+      "huella": "ec2e6a113389fb05f81c4946"
+    },
+    "storyboard.md": {
+      "autor": "a2172734876680486",
+      "limpio": true,
+      "fecha": "2026-12-26T02:18:24.974Z",
+      "huella": "ad24234222f6daf40127c472"
+    },
+    "direccion.md": {
+      "autor": "a2172734876680486",
+      "limpio": true,
+      "fecha": "2026-12-26T02:18:45.958Z",
+      "huella": "97d27835aabf4302c04ac445"
+    }
+  },
+  "acciones": {
+    "estilo": {
+      "autor": "a6613a7799c950d8b",
+      "limpio": true,
+      "fecha": "2026-12-26T00:45:25.432Z"
+    },
+    "audio": {
+      "autor": "a3253cc589935a93e",
+      "limpio": true,
+      "fecha": "2026-12-26T02:19:55.649Z"
+    },
+    "escenas": {
+      "autor": "a3d8ae5d30538949d",
+      "limpio": true,
+      "fecha": "2026-12-26T13:15:06.585Z"
+    }
+  },
+  "permisos": [],
+  "estilo": {
+    "propuesta": "espacio3d",
+    "nombre": "Planetas 3D",
+    "estilo": "estudio_3d",
+    "combinacion": "3d_con_rotulos_2d",
+    "via": "pregunta",
+    "fecha": "2026-12-26T02:16:11.071Z"
+  },
+  "pasos": {
+    "imagenes": {
+      "quien": "auto",
+      "via": "pregunta",
+      "fecha": "2026-12-26T02:16:26.985Z"
+    },
+    "voz": {
+      "quien": "auto",
+      "via": "pregunta",
+      "fecha": "2026-12-26T02:16:27.000Z"
+    }
+  },
+  "revisiones": {
+    "imagenes": {
+      "quien": "manual",
+      "via": "pregunta",
+      "fecha": "2026-12-26T02:16:26.994Z"
+    },
+    "voz": {
+      "quien": "manual",
+      "via": "pregunta",
+      "fecha": "2026-12-26T02:16:27.007Z"
+    }
+  },
+  "modo": {
+    "modo": "pesado",
+    "via": "pregunta",
+    "fecha": "2026-12-26T02:16:31.935Z"
+  },
+  "porAprobar": {
+    "que": "voz",
+    "huella": "41dddb7b4a03f43fd3bf4ccc"
+  },
+  "aprobado": {
+    "voz": {
+      "huella": "41dddb7b4a03f43fd3bf4ccc",
+      "via": "chat",
+      "fecha": "2026-12-26T02:39:45.523Z"
+    }
+  }
+}

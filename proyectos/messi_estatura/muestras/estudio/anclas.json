@@ -1,0 +1,136 @@
+{
+  "beat_01": {
+    "duracion": 7.18,
+    "vozIni": 0,
+    "vozFin": 6.88,
+    "titular": "IBA A MEDIR 1.60",
+    "palabras": [
+      {
+        "txt": "Tu",
+        "t0": 0,
+        "t1": 0.19,
+        "clave": null
+      },
+      {
+        "txt": "hijo",
+        "t0": 0.19,
+        "t1": 0.5,
+        "clave": null
+      },
+      {
+        "txt": "es",
+        "t0": 0.5,
+        "t1": 0.69,
+        "clave": null
+      },
+      {
+        "txt": "el",
+        "t0": 0.69,
+        "t1": 0.88,
+        "clave": null
+      },
+      {
+        "txt": "más",
+        "t0": 0.88,
+        "t1": 1.13,
+        "clave": null
+      },
+      {
+        "txt": "bajito",
+        "t0": 1.13,
+        "t1": 1.56,
+        "clave": null
+      },
+      {
+        "txt": "del",
+        "t0": 1.56,
+        "t1": 1.81,
+        "clave": null
+      },
+      {
+        "txt": "equipo",
+        "t0": 1.81,
+        "t1": 2.25,
+        "clave": null
+      },
+      {
+        "txt": "y",
+        "t0": 2.25,
+        "t1": 2.38,
+        "clave": null
+      },
+      {
+        "txt": "crees",
+        "t0": 2.38,
+        "t1": 2.75,
+        "clave": null
+      },
+      {
+        "txt": "que",
+        "t0": 2.75,
+        "t1": 3,
+        "clave": null
+      },
+      {
+        "txt": "no",
+        "t0": 3,
+        "t1": 3.19,
+        "clave": null
+      },
+      {
+        "txt": "llegará.",
+        "t0": 3.19,
+        "t1": 4,
+        "clave": null
+      },
+      {
+        "txt": "Messi",
+        "t0": 4,
+        "t1": 4.38,
+        "clave": null
+      },
+      {
+        "txt": "iba",
+        "t0": 4.38,
+        "t1": 4.63,
+        "clave": null
+      },
+      {
+        "txt": "a",
+        "t0": 4.63,
+        "t1": 4.75,
+        "clave": null
+      },
+      {
+        "txt": "medir",
+        "t0": 4.75,
+        "t1": 5.13,
+        "clave": null
+      },
+      {
+        "txt": "como",
+        "t0": 5.13,
+        "t1": 5.44,
+        "clave": null
+      },
+      {
+        "txt": "mucho",
+        "t0": 5.44,
+        "t1": 5.81,
+        "clave": null
+      },
+      {
+        "txt": "uno",
+        "t0": 5.81,
+        "t1": 6.06,
+        "clave": null
+      },
+      {
+        "txt": "sesenta.",
+        "t0": 6.06,
+        "t1": 6.88,
+        "clave": null
+      }
+    ]
+  }
+}

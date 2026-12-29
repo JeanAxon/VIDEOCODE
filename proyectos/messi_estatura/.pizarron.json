@@ -1,0 +1,131 @@
+{
+  "trabajando": {
+    "af9f7c00c4245b2fd": {
+      "quien": "Agente visual-escenas",
+      "inicio": 1798166337799,
+      "ultimo": 1798166337799,
+      "archivo": "FICHA_ESCENAS.md"
+    },
+    "a3d1ebf609902bbc6": {
+      "quien": "Agente visual-escenas",
+      "inicio": 1798167015396,
+      "ultimo": 1798167015396,
+      "archivo": "_foto_11_14.mjs"
+    },
+    "a8e024fc206ef13eb": {
+      "quien": "Agente visual-escenas",
+      "inicio": 1798167333183,
+      "ultimo": 1798168798451,
+      "archivo": "_tira_15_18.sh"
+    },
+    "a7aecb30c4b902a8e": {
+      "quien": "Agente visual-escenas",
+      "inicio": 1798167570884,
+      "ultimo": 1798168850883,
+      "archivo": "_tira_11_14.mjs#python"
+    },
+    "a1c4827fd4df54d76": {
+      "quien": "Agente visual-escenas",
+      "inicio": 1798167645964,
+      "ultimo": 1798168776785,
+      "archivo": "ver_beats.png"
+    },
+    "a2e4a0ab146555643": {
+      "quien": "Agente visual-escenas",
+      "inicio": 1798167774362,
+      "ultimo": 1798168783601,
+      "archivo": "_sonidos_19_23.mjs"
+    }
+  },
+  "informes": [
+    {
+      "clave": "a41d722a4e3ba189b",
+      "quien": "Agente visual-escenas",
+      "fecha": 1798160601956,
+      "texto": "1. **Peor defecto que queda:** en el beat 10 («ágil»), los defensas casi se tapan, pero no se nota que se estorban al girar. También: en el 09 (estuches) la pluma apenas asoma, en el 10 el Messi adulto rebasa el 1,60 por poco y el público del estadio parece de fichas.\n2. **06:** botines y maleta; silueta en el túnel, suelta la maleta y corre; tres chicos lo miran desde arriba; él junto a la regla, 1,40. **07:** tres directivos con la carpeta; «13 AÑOS»; él sentado en la pelota; Rexach con el cronómetro; regate detrás; 10 MIN.\n3. **08:** taza y servilleta desde arriba; Rexach destapa el bolígrafo; firma ilegible; la mamá mete la servilleta en el sobre; sobre lleno; ojos cerrados. **09:** cinta con hueco; pelota quieta; se rellena y él sube; tres niños con estuches y pelotas; juegan y él cruza. **10:** niño y adulto tras …\n…"
+    },
+    {
+      "clave": "a3c84b807304c75f0",
+      "quien": "Agente juez-piezas",
+      "fecha": 1798160754034,
+      "texto": "Juzgué 45 de 45 imágenes; 8 son graves. El juicio está en C:\\Users\\Jean Ruiz\\Desktop\\VIDEOCODE\\salida\\messi_estatura\\piezas\\juicio.json; ya había uno, lo sustituí entero sin abrirlo.\nObjetos que se atraviesan: ciega_ee0601e3ec (la maleta se hunde en el suelo, el asa está pegada a la cara y el calcetín atraviesa el zapato) y ciega_64e95c12f8 (el meñique atraviesa el aro del cronómetro).\nSobre: ciega_8bc37134f6 (billetes y nota flotan delante del sobre, no dentro) y ciega_bb2b7fb7f8 (mano como pinza de dos dedos que no sujeta; la nota flota ante la abertura).\nMaterial o forma: ciega_63cb2d30ea (césped de conos de plástico sueltos; parches del balón irregulares y dentados); ciega_372e938758, ciega_c52006a491 y ciega_f9b5efcb10 (el público parece bolos sin cara ni brazos y ocupa un tercio del cuadro).\nDefecto repetido que no marqué grave por sí solo: el calcetín atraviesa el zapato negro también en ciega_136372dcc6, ciega_29fbebf727 y ciega_b6c92d374b."
+    },
+    {
+      "clave": "abb65f20d9aa76c9f",
+      "quien": "Agente visual-escenas",
+      "fecha": 1798162202466,
+      "texto": "**Peor defecto que queda:** en `cronometro` los dedos ya no atraviesan el reloj ni tapan números, pero siguen gruesos y lisos, y la manga roza el aro. En `defensas` (beat 10, «Él») los dos rivales aún se solapan; no estaba en el encargo.\n1, 2 y 3. Sobre nuevo en manos de ella: billetes y nota dentro, tapados por delante, y nota pellizcada con índice y pulgar. Maleta rehecha: no se hunde, el asa sale de arriba y las ruedas van con soporte y eje. La media entra en el zapato en toda la tanda 2.\n4 y 5. Reloj: dedos sobre el aro, aguja hasta la escala, números por fuera. Balón nuevo de pentágonos regulares, sombra de contacto y hierba fina, curva y tupida.\n6 y 7. Público con hombros, pelo y brazos (algunos en alto), oscuro y desenfocado solo en su dibujo, tras un muro más alto. En «ágil», un defensa vencido y otro girando tarde; el pie ya no entra en el balón (también en beats 7 y 9).\n8, 9 y 10. Coronilla y borde de la cinta en 1,69, sin números tras el subtítulo; rótulo del túnel con fondo; hueco con cortes y madera a la vista; carpeta de cartulina con pestaña y hojas.\n…"
+    },
+    {
+      "clave": "ac66ce0dcf1eb5bc9",
+      "quien": "Agente juez-piezas",
+      "fecha": 1798162354702,
+      "texto": "Juzgué 45 de 45 imágenes, cada una abierta una vez. Marqué 2 como graves. Juicio: C:\\Users\\Jean Ruiz\\Desktop\\VIDEOCODE\\salida\\messi_estatura\\piezas\\juicio.json\nGRAVE ciega_313d55cdd6.png: una línea de corte cruza la rodilla del niño, como articulación de maniquí; además, la maleta parece no pisar el suelo.\nGRAVE ciega_7dae50e7be.png: la mano levantada del niño de celeste sale de la manga sin antebrazo legible; el balón se mete en su pie.\nDudosas, no graves: ciega_e335e510c9 (rotulador y tapa parecen salir de un dedo, sin pulgares), ciega_53174bd8e1 (marcas dibujadas sobre la madera donde falta cinta), ciega_a3c3d01730 (maleta despegada de su sombra, niño con una sola pierna visible), ciega_b272dfeb88 (la tira de botones sobresale b…\nErrata mía en el JSON: en ciega_e543ced516, `que_es` dice \"Cinco niños menos uno: cuatro niños\"; son cuatro niños. No afecta al veredicto."
+    },
+    {
+      "clave": "a909fbf86a6431348",
+      "quien": "Agente visual-escenas",
+      "fecha": 1798163360208,
+      "texto": "1. **Peor defecto que queda:** el juicio anterior ya bloqueaba `cronometro` (beat 07, «dedos como salichichas»); no estaba en el encargo y no lo toqué. De lo nuevo, en `defensas` los torsos ya no se solapan, pero la mano del rubio aún cruza el brazo del otro rival.\n2. **Messi adulto** (`persona('messi')`, cara `messi_adulto` en `elenco2.js`): 7,3 cabezas de alto, mandíbula marcada, barba corta, cejas gruesas, pelo de lado sin flequillo, hombros anchos y músculo. La coronilla sigue en 1,69. Capturas: cuerpo entero `ciega_8f3cef1740.png` (pieza nueva `messi_adu…\n3. **Graves:** en `entre_dos` (`ciega_26eaff4a49.png`) se leen hombro, codo, antebrazo y mano, y el balón queda separado del pie. En `maleta` (`ciega_c42e2bd4c8.png`) ya no hay corte en la rodilla y las ruedas pisan con sombra de contacto; en el túnel (`ciega_e442376a72.png`) se ven las dos piernas…\n4. **Punto 5, los tres corregidos:** el bolígrafo y la tapa se sujetan con índice y pulgar a la vista, el hueco de la cinta va sin rayas y la tira de botones ya no asoma.\n…"
+    },
+    {
+      "clave": "a6d4e3c29feb60621",
+      "quien": "Agente juez-piezas",
+      "fecha": 1798163497049,
+      "texto": "Juzgué 46 imágenes, una por una; 1 es grave. El juicio está en C:\\Users\\Jean Ruiz\\Desktop\\VIDEOCODE\\salida\\messi_estatura\\piezas\\juicio.json (ya había uno: lo sustituí sin abrirlo).\nGRAVE: ciega_fb8d88299d.png (hombre canoso que destapa un rotulador). El rotulador pasa por delante de casi todos los dedos y nadie lo sujeta; la tapa se mete en los dedos de la otra mano, que parecen bolitas en fila.\nDudosas de agarre, no graves: ciega_f5c22b5709 (un solo dedo toca la nota, sin pinza), ciega_c06cbfaae2 (dedos amontonados en el asa del botiquín), ciega_c6a1e74876 y ciega_e4c89b0b04 (cronómetro como pegado a la palma).\nDudosas de contacto o forma, no graves: ciega_c6a1e74876 (dos zapatos encimados), ciega_793c2e7910 (la puntera parece meterse en la base del tallímetro), ciega_c42e2bd4c8 (dos barras negras al aire en la maleta)."
+    },
+    {
+      "clave": "a83546e1eb9350f1f",
+      "quien": "Agente visual-escenas",
+      "fecha": 1798164585769,
+      "texto": "1. Peor defecto que queda: en `llega_servilleta` el índice queda casi oculto tras la nota; se ven el pulgar delante y otros dedos que se pierden detrás del borde de arriba (el meñique queda suelto sobre la solapa). En `destapa_boligrafo`, los dedos siguen algo gruesos y con nudillos poco marcados.\n2. `destapa_boligrafo`: un puño por pieza con el dorso a la vista. Los cuatro dedos cruzan por delante; el bolígrafo asoma a ambos lados y de la tapa solo la boca. El pulgar cierra por debajo, no encima: así de grueso no llega al frente. Captura: `C:\\Users\\Jean Ruiz\\Desktop\\VIDEOCODE\\salida\\messi_e…\n3. `llega_servilleta`: la mano toma la esquina de la nota, ya metida en el sobre, y dejó de señalar. Captura: `C:\\Users\\Jean Ruiz\\Desktop\\VIDEOCODE\\salida\\messi_estatura\\piezas\\ciega_e7b4584735.png`. Las dos, vistas a tamaño completo.\n…"
+    },
+    {
+      "clave": "ac082438ae0f9f6c7",
+      "quien": "Agente juez-piezas",
+      "fecha": 1798164738296,
+      "texto": "Juzgué las 46 imágenes, cada una por separado. Marqué 2 como graves y guardé el juicio en C:\\Users\\Jean Ruiz\\Desktop\\VIDEOCODE\\salida\\messi_estatura\\piezas\\juicio.json (sustituye al que ya había, sin abrirlo).\nGRAVE ciega_828a2f9cc4.png (hombre que destapa el rotulador): las manos parecen patas colgantes, con las muñecas forzadas; el pulgar cuelga suelto y no sujeta el rotulador, y la tapa asoma sin pinza de los dedos.\nGRAVE ciega_37d16d92e0.png (tres hombres con carpeta): la carpeta parece un cartón partido con un pico doblado abajo, y la mano apenas la toca con el pulgar.\nNo graves, pero dudosas: ciega_5c53652240 (bulto azul entre las piernas del niño sobre el balón), ciega_793c2e7910 (el zapato parece atravesar la base del medidor), ciega_0b306bebe8 (dedo cortado por la servilleta), ciega_c42e2bd4c8 (dos barras negras sin sentido en la maleta).\nDefecto repetido: cronómetros y cartas que parecen pegados a los dedos (ciega_c6a1e74876, ciega_e4c89b0b04, ciega_40546bed20)."
+    },
+    {
+      "clave": "a8056459605fc0992",
+      "quien": "Agente visual-escenas",
+      "fecha": 1798169752581,
+      "texto": "Efectos y lista de piezas terminados en `messi_estatura`. No toqué `beats/` ni `utileria/`.\n1. `C:\\Users\\Jean Ruiz\\Desktop\\VIDEOCODE\\proyectos\\messi_estatura\\sonidos.json`: ejecuté el script de los beats 19 a 23 y escribí los de 1 a 5 y 15 a 18, colocados según las palabras y tiempos del código. Son 182 efectos en 23 beats y todos existen en el banco.\n2. `C:\\Users\\Jean Ruiz\\Desktop\\VIDEOCODE\\proyectos\\messi_estatura\\guion.json`: los 182 están copiados en `sfx` de cada beat. Comprobé que el resto del guion queda idéntico, y los efectos no entran en el hash de la voz: no hay que regrabar.\n3. `C:\\Users\\Jean Ruiz\\Desktop\\VIDEOCODE\\proyectos\\messi_estatura\\piezas.json`: 42 piezas nuevas para los beats 11 a 23 (88 en total), 3 o 4 por beat, todas en segundos de fotogramas que miré en hojas a mitad de tamaño. En `acepta` evité «pie» y «oro», que coincidirían por error con «de pie» o «cor…\n4. También corregí en `FICHA_ESCENAS.md` la nota que decía que faltaban estos efectos.\n…"
+    },
+    {
+      "clave": "a66c4bae06af53f3c",
+      "quien": "Agente guion-textos",
+      "fecha": 1798170158856,
+      "texto": "1. **Datos (24-12-2026): nada falso ni cambiado, el guion no necesita corrección.** Beat 16: Cristiano 991 goles a 937 y 5 Champions a 4. Beat 18: Messi tiene 39 años y lideró los regates del Mundial 2026 con 28 (Yamal, 27).\n2. Beats 19 y 20: 5 a 5 en 2017 y hoy 8 a 5 (el de 2026 fue para Kane); España ganó el Mundial 2026, así que a Cristiano le sigue faltando. Beat 21: 419 a 269 = 150 pases de gol más; otra web, con definición más amplia, da 159.\n3. **`publicacion.md` no existe todavía.** `paquete:publicacion` lo bloquea porque falta `salida/messi_estatura/qa_resultados.json`; no usé `--forzar-qa`.\n4. Dejé los textos de las 4 redes, comentarios fijados, post y carrusel en `C:\\Users\\Jean Ruiz\\Desktop\\VIDEOCODE\\proyectos\\messi_estatura\\publicacion_borrador.md`. Con el QA aprobado, hay que correr el comando y pasarlos.\n5. **`investigacion.md` sin anotar.** El guardián de reparto bloqueó mi escritura porque es de la estación `guion`. La tabla con URLs está en el apartado 7 del borrador; que la copie un agente de `guion`.\n…"
+    }
+  ],
+  "decisiones": [
+    {
+      "fecha": 1798159260730,
+      "pregunta": "¿Aceptas el cambio de planos del beat 4?",
+      "respuesta": "Acepto el cambio"
+    },
+    {
+      "fecha": 1798163534685,
+      "pregunta": "¿Apruebas estos fotogramas, con esas diferencias, para animar los beats 6 a 10?",
+      "respuesta": "Apruebo, anima"
+    },
+    {
+      "fecha": 1798167391931,
+      "pregunta": "El video de Messi ya está otra vez en marcha: se había cortado por el límite de uso. Quedó una pregunta sin responder: ¿animo los beats 11 a 23 sin parar a que apruebes antes los fotogramas?",
+      "respuesta": "Anima sin parar (Recomendado)"
+    },
+    {
+      "fecha": 1798169408789,
+      "pregunta": "¿Sigo desde el paso 1?",
+      "respuesta": "continua hasta terminr quiero el video para ayer"
+    }
+  ],
+  "cierre": {
+    "sesion": "cd504d3a-20ff-4adb-961b-2a9be365d0da",
+    "fecha": 1798173957108,
+    "texto": "El pre-vuelo ya quedó resuelto: alguien corrigió ese script de prueba mientras tanto. Quedan solo los cuatro pies y el juicio, y ambos están en marcha. El resto de las revisiones sigue en Colab; cuando terminen, relanzo el cierre hacia el render.",
+    "pregunta": null,
+    "respuesta": null
+  }
+}

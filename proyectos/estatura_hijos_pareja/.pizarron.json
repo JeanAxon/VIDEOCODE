@@ -1,0 +1,18 @@
+{
+  "trabajando": {},
+  "informes": [],
+  "decisiones": [
+    {
+      "fecha": 1798155688151,
+      "pregunta": "¿Rehago la voz de los dos videos en Google Colab?",
+      "respuesta": "no, continuare con el video de messi, solo dime si ya tiene pizarron, para que un agente pueda seguir sin gastar tokens de mas"
+    }
+  ],
+  "cierre": {
+    "sesion": "eb05f8dc-617b-49f4-a6ba-869dc3bc62c1",
+    "fecha": 1798153419389,
+    "texto": "Entonces esas dos carpetas `salida/` hay que darlas por perdidas, pero **los dos videos se pueden terminar**. Busqué por nombre en los cinco discos y en la papelera, y no hay copia.\n**Por qué faltan:** la carpeta VIDEOCODE de esta PC se descargó de GitHub hoy a las 10:51, y `salida/` nunca se sube a GitHub. Los videos se empezaron en otra instalación; las rutas del proyecto apuntan a un Linux (`/home/jean`). Si ese Linux era otro equipo o un disco que ya no está conectado, ahí…\n**La voz debería salir igual o muy parecida**, porque el proyecto usa la misma voz, el mismo modelo y una semilla fija. En `mujeres_al_volante` los movimientos siguen a las palabras. Compararía los tiempos nuevos con los guardados y revisaría los beats 01 a 08 si algo se movió. Las capturas que apr…\nLo dejé anotado en el `AVANCE.md` de los dos videos para que ningún agente vuelva a buscarlo.\n…",
+    "pregunta": "¿Rehago la voz de los dos videos en Google Colab?",
+    "respuesta": "no, continuare con el video de messi, solo dime si ya tiene pizarron, para que un agente pueda seguir sin gastar tokens de mas"
+  }
+}

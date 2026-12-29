@@ -1,0 +1,78 @@
+{
+  "necesidades": [],
+  "ambientes": [],
+  "efectos": {
+    "beat_01": [
+      {"nombre":"odometro_rodar","enSeg":1.04,"volumenDb":-9},
+      {"nombre":"siu_celebracion","enSeg":2.05,"volumenDb":-9},
+      {"nombre":"whoosh_entrada","enSeg":2.6,"volumenDb":-9},
+      {"nombre":"brillo_cristal_01","enSeg":4.74,"volumenDb":-10}
+    ],
+    "beat_02": [
+      {"nombre":"impacto_suave","enSeg":0.04,"volumenDb":-10},
+      {"nombre":"whoosh_corto","enSeg":1.6,"volumenDb":-11},
+      {"nombre":"ui_activar_01","enSeg":3.74,"volumenDb":-8}
+    ],
+    "beat_03": [
+      {"nombre":"pop_titulo","enSeg":1.71,"volumenDb":-10},
+      {"nombre":"paso_cemento","enSeg":3.1,"volumenDb":-10},
+      {"nombre":"whoosh_corto","enSeg":4.58,"volumenDb":-11}
+    ],
+    "beat_04": [
+      {"nombre":"sello_estampar","enSeg":0.05,"volumenDb":-6},
+      {"nombre":"sello_estampar","enSeg":2.75,"volumenDb":-7},
+      {"nombre":"barrido_papel","enSeg":3.45,"volumenDb":-9}
+    ],
+    "beat_05": [
+      {"nombre":"interruptor_01","enSeg":0.12,"volumenDb":-9},
+      {"nombre":"tick_cuenta_01","enSeg":2.05,"volumenDb":-10},
+      {"nombre":"whoosh_aire_02","enSeg":3.56,"volumenDb":-9}
+    ],
+    "beat_06": [
+      {"nombre":"zoom_aire_01","enSeg":0.04,"volumenDb":-12},
+      {"nombre":"brillo_cristal_01","enSeg":1.42,"volumenDb":-10},
+      {"nombre":"brillo_cristal_01","enSeg":3.14,"volumenDb":-11}
+    ],
+    "beat_07": [
+      {"nombre":"paso_cemento","enSeg":0.38,"volumenDb":-10},
+      {"nombre":"pop_titulo","enSeg":1.69,"volumenDb":-11},
+      {"nombre":"ropa_mover_03","enSeg":5.92,"volumenDb":-7}
+    ],
+    "beat_08": [
+      {"nombre":"impacto_suave","enSeg":0.48,"volumenDb":-6},
+      {"nombre":"odometro_rodar","enSeg":4.76,"volumenDb":-10},
+      {"nombre":"confeti_pop","enSeg":6.22,"volumenDb":-13}
+    ],
+    "beat_09": [
+      {"nombre":"ropa_mover_03","enSeg":0.25,"volumenDb":-7},
+      {"nombre":"whoosh_aire_02","enSeg":1.1,"volumenDb":-11},
+      {"nombre":"brillo_cristal_01","enSeg":2.92,"volumenDb":-11}
+    ],
+    "beat_10": [
+      {"nombre":"zoom_aire_02","enSeg":0.04,"volumenDb":-12},
+      {"nombre":"impacto_suave","enSeg":1.48,"volumenDb":-8},
+      {"nombre":"whoosh_entrada","enSeg":4.4,"volumenDb":-11}
+    ],
+    "beat_11": [
+      {"nombre":"whoosh_aire_01","enSeg":2.19,"volumenDb":-12},
+      {"nombre":"whoosh_corto","enSeg":5.05,"volumenDb":-13},
+      {"nombre":"interruptor_01","enSeg":6.69,"volumenDb":-7}
+    ],
+    "beat_12": [
+      {"nombre":"zoom_aire_03","enSeg":0.04,"volumenDb":-13},
+      {"nombre":"ropa_mover_03","enSeg":0.54,"volumenDb":-9},
+      {"nombre":"click_suave_01","enSeg":2.58,"volumenDb":-10}
+    ],
+    "beat_13": [
+      {"nombre":"interruptor_01","enSeg":0.23,"volumenDb":-15}
+    ],
+    "beat_14": [
+      {"nombre":"pagina_voltea","enSeg":0.08,"volumenDb":-14}
+    ],
+    "beat_15": [
+      {"nombre":"zoom_aire_04","enSeg":0.06,"volumenDb":-13},
+      {"nombre":"click_suave_01","enSeg":3.05,"volumenDb":-11},
+      {"nombre":"whoosh_entrada","enSeg":6.26,"volumenDb":-11}
+    ]
+  }
+}

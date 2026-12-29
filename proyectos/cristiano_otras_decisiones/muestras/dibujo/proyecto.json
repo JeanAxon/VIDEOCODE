@@ -1,0 +1,13 @@
+{
+  "id": "cristiano_otras_decisiones/muestras/dibujo",
+  "titulo": "Muestra: Cómic 2D",
+  "fps": 30,
+  "ancho": 720,
+  "alto": 1280,
+  "beats": [
+    {
+      "id": "beat_01",
+      "duracion": 6.68
+    }
+  ]
+}

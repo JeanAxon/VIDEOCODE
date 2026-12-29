@@ -1,0 +1,15 @@
+{
+  "pedido_por_dueno": "elijo el estilo 2d · Apruebo la cara",
+  "recomendada": "comic_cara_aprobada",
+  "propuestas": [
+    {
+      "id": "comic_cara_aprobada",
+      "nombre": "Cómic 2D · cara aprobada",
+      "estilo": "laboratorio_2d",
+      "combinacion": "laboratorio_con_personajes",
+      "por_que": "La cara que aprobaste, con cuerpo atlético y la camiseta del equipo del que se habla, dentro de un estadio.",
+      "costo": "medio: los planos con personas se arman uno por uno",
+      "riesgo": "la cara es siempre casi de frente: no hay perfil ni tres cuartos"
+    }
+  ]
+}

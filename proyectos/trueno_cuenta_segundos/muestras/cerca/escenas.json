@@ -1,0 +1,15 @@
+{
+  "version": "escenas/2", "motor": "laboratorio2d", "fondo": "noche", "subtitulos": "completos",
+  "actores": {
+    "ella": { "tipo": "objeto", "objeto": "persona" },
+    "segundos": { "tipo": "cifra", "valor": 6, "desde": 1 }
+  },
+  "beats": [
+    { "id": "beat_01", "enfasis": ["rayo", "segundos", "trueno"], "acciones": [
+      { "en": "tú", "hacer": "aparecer", "actor": "ella" },
+      { "en": "árbol", "hacer": "resaltar", "actor": "ella" },
+      { "en": "Cuenta", "hacer": "aparecer", "actor": "segundos", "en_lugar_de": "ella" },
+      { "en": "trueno", "hacer": "resaltar", "actor": "segundos" }
+    ] }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "version": "escenas/2",
+  "motor": "laboratorio2d",
+  "fondo": "noche",
+  "subtitulos": "completos",
+  "actores": {
+    "ella": { "tipo": "objeto", "objeto": "persona" },
+    "el": { "tipo": "objeto", "objeto": "persona" },
+    "latas": { "tipo": "etiqueta", "texto": "MEZCLA A · MEZCLA B" }
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "enfasis": ["verdes", "mismo", "distintos", "razón"],
+      "acciones": [
+        { "en": "Miras", "hacer": "aparecer", "actor": "ella" },
+        { "en": "mismo", "hacer": "resaltar", "actor": "ella" },
+        { "en": "daltónico", "hacer": "aparecer", "actor": "el", "en_lugar_de": "ella" },
+        { "en": "distintos", "hacer": "resaltar", "actor": "el" },
+        { "en": "tener", "hacer": "aparecer", "actor": "latas", "en_lugar_de": "el" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "trueno_cuenta_segundos/muestras/cerca",
+  "titulo": "Muestra: Ella y su perro, de cerca",
+  "fps": 30,
+  "ancho": 720,
+  "alto": 1280,
+  "beats": [
+    {
+      "id": "beat_01",
+      "duracion": 7.55
+    }
+  ]
+}

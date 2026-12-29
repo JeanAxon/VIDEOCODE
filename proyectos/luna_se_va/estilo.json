@@ -1,0 +1,24 @@
+{
+  "pedido_por_dueno": "continua el video al estilo de solarballs, en formato short",
+  "recomendada": "comic2d",
+  "propuestas": [
+    {
+      "id": "comic2d",
+      "nombre": "Cómic 2D",
+      "estilo": "laboratorio_2d",
+      "combinacion": "laboratorio_con_personajes",
+      "por_que": "Es lo más cercano a lo que pidió el dueño: discusión de pareja en viñetas, con planetas dibujados, contorno negro y globos. La emoción se lee en cejas, párpados y boca.",
+      "costo": "medio: los planetas propios se dibujan una vez y se reutilizan en los 14 beats",
+      "riesgo": "si los gestos y planos se repiten, se siente plano; hay que variar encuadres"
+    },
+    {
+      "id": "espacio3d",
+      "nombre": "Planetas 3D",
+      "estilo": "estudio_3d",
+      "combinacion": "3d_con_rotulos_2d",
+      "por_que": "La ruptura se cuenta con distancia real: la cámara viaja y la Luna se hace pequeña en el espacio, con luz y sombra de verdad.",
+      "costo": "alto: cada escena se programa y el render tarda más",
+      "riesgo": "se aleja del dibujo que pidió el dueño y la cara puede verse pegada sobre la esfera"
+    }
+  ]
+}

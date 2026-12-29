@@ -1,0 +1,37 @@
+{
+  "id": "daltonicos_color_real",
+  "titulo": "¿Los daltónicos ven el color real?",
+  "descripcion": "Reel vertical: por qué nadie ve el color completo y qué pueden distinguir algunas personas daltónicas que la visión común no nota.",
+  "perfil": "stupy_doo",
+  "resolucion": { "ancho": 720, "alto": 1280 },
+  "fps": 30,
+  "estado": "en_guion",
+  "arquetipo": "dos_personas",
+  "ideaCentral": "Nadie ve el color completo: una persona daltónica pierde unas diferencias y puede notar otras que la visión común no ve.",
+  "operacionMental": [
+    "entender que dos luces distintas pueden verse del mismo color",
+    "comparar qué diferencias pierde cada tipo de ojo"
+  ],
+  "lecturaEnFrio": "Miras dos verdes y crees que son iguales. Una persona daltónica puede ver que son distintos, y tiene razón. Crees que tu ojo ve el color real, pero también se pierde cosas.",
+  "lecturaEnFrioRevision": {
+    "revisor": "Revisor independiente VIDEOCODE (agente distinto del que escribió; Claude Opus 5.6)",
+    "metodo": "segundo_modelo",
+    "aprobado": true,
+    "fecha": "2026-12-24",
+    "observaciones": [
+      "Primera lectura: no aprobada, porque los beats 08 y 10 se entendían mal al oírlos.",
+      "El dueño aceptó los dos cambios («Aplica los dos»); aplicados y releídos en frío los beats 07 a 11, sin nada más que obligue a cambiar."
+    ]
+  },
+  "rubricaEngagement": {
+    "nivel": 2,
+    "disparadorComentarios": "Prueba del amarillo en el celular en cinco segundos (beat 05) y el mito de que los daltónicos descubren mejor lo camuflado (beat 11).",
+    "razonCompartir": "Enviárselo al amigo daltónico al que todos le preguntan de qué color es cada cosa.",
+    "revisor": "Agente VIDEOCODE (estación guion)",
+    "fecha": "2026-12-24"
+  },
+  "descripcionPublicacion": {
+    "promesa": "Por qué nadie ve el color completo y qué verdes pueden distinguir algunas personas daltónicas aunque a ti te parezcan iguales.",
+    "avisoLegal": "Información general: el daltonismo cambia según el tipo y la persona, y el experimento citado fue pequeño. Si confundes colores, solo un examen de la vista puede confirmarlo."
+  }
+}

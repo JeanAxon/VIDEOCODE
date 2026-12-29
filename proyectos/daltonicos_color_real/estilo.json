@@ -1,0 +1,23 @@
+{
+  "recomendada": "amigos",
+  "propuestas": [
+    {
+      "id": "amigos",
+      "nombre": "Dos amigos en 2D",
+      "estilo": "laboratorio_2d",
+      "combinacion": "laboratorio_con_personajes",
+      "por_que": "La sorpresa se ve entre dos personas: ella ve un solo verde, él señala dos y las latas le dan la razón",
+      "costo": "medio: los personajes se programan toma por toma",
+      "riesgo": "manos y gestos; que él no parezca el raro"
+    },
+    {
+      "id": "pintura",
+      "nombre": "Pintura en 3D",
+      "estilo": "estudio_3d",
+      "combinacion": "3d_con_rotulos_2d",
+      "por_que": "La prueba está en el objeto: dos discos que se ven iguales giran y por detrás cada uno lleva otra mezcla",
+      "costo": "alto: cada escena se programa",
+      "riesgo": "emociona menos, casi sin personas"
+    }
+  ]
+}

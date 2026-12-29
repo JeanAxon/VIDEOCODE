@@ -1,0 +1,14 @@
+{
+  "version": "escenas/2", "motor": "laboratorio2d", "fondo": "noche", "subtitulos": "completos",
+  "actores": {
+    "cristiano": { "tipo": "objeto", "objeto": "persona", "valor": 40, "acento": "naranja" },
+    "meta": { "tipo": "cifra", "valor": 1000, "etiqueta": "goles" }
+  },
+  "beats": [
+    { "id": "beat_01", "enfasis": ["mil", "grande"], "acciones": [
+      { "en": "inicio", "hacer": "aparecer", "actor": "cristiano" },
+      { "en": "mil", "hacer": "aparecer", "actor": "meta", "encima_de": "cristiano" },
+      { "en": "grande", "hacer": "crecer", "actor": "cristiano", "factor": 1.2 }
+    ] }
+  ]
+}

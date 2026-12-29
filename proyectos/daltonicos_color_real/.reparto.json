@@ -1,0 +1,85 @@
+{
+  "version": "reparto/1",
+  "agentes": {
+    "ae8af75646e0f962b": {
+      "estaciones": [
+        "guion"
+      ]
+    },
+    "a090c1899c1e7a687": {
+      "estaciones": [
+        "guion",
+        "audio",
+        "escenas"
+      ]
+    },
+    "a3b8988acb9bba8c1": {
+      "estaciones": [
+        "estilo"
+      ]
+    },
+    "a154cb4c29223e042": {
+      "estaciones": [
+        "guion"
+      ]
+    },
+    "a7ec9bd9a43433194": {
+      "estaciones": [
+        "audio"
+      ]
+    }
+  },
+  "archivos": {
+    "investigacion.md": {
+      "autor": "ae8af75646e0f962b",
+      "limpio": true,
+      "fecha": "2026-12-25T03:01:55.878Z",
+      "huella": "05a661fa42c47e3888e4d1db"
+    },
+    "borrador_guion.md": {
+      "autor": "a154cb4c29223e042",
+      "limpio": true,
+      "fecha": "2026-12-25T03:07:41.471Z",
+      "huella": "499d173bf85d0b429859d18e"
+    },
+    "guion.json": {
+      "autor": "a7ec9bd9a43433194",
+      "limpio": true,
+      "fecha": "2026-12-25T03:18:46.288Z",
+      "huella": "ff1f527824cfd6bf6648744d"
+    },
+    "estilo.json": {
+      "autor": "a3b8988acb9bba8c1",
+      "limpio": true,
+      "fecha": "2026-12-25T03:06:40.245Z",
+      "huella": "bec3cd3bc0f6d4870b4aab44"
+    },
+    "escenas.json": {
+      "autor": "coordinador",
+      "limpio": false,
+      "fecha": "2026-12-25T03:09:45.774Z",
+      "huella": null
+    }
+  },
+  "acciones": {
+    "estilo": {
+      "autor": "a3b8988acb9bba8c1",
+      "limpio": true,
+      "fecha": "2026-12-25T03:17:00.618Z"
+    },
+    "audio": {
+      "autor": "a7ec9bd9a43433194",
+      "limpio": true,
+      "fecha": "2026-12-25T03:18:46.297Z"
+    }
+  },
+  "permisos": [],
+  "estilo": {
+    "propuesta": "amigos",
+    "nombre": "Dos amigos en 2D",
+    "estilo": "laboratorio_2d",
+    "combinacion": "laboratorio_con_personajes",
+    "via": "pregunta",
+    "fecha": "2026-12-25T03:20:34.100Z"
+  }
+}

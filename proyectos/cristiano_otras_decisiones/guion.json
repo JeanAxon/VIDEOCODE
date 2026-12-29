@@ -1,0 +1,210 @@
+{
+  "perfil": "stupy_doo",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "A UN PASO DE LOS MIL",
+      "texto": "Cristiano está a un paso de los mil goles. Pero quizá su carrera pudo ser todavía más grande.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {"nombre":"odometro_rodar","enSeg":1.04,"volumenDb":-9},
+        {"nombre":"siu_celebracion","enSeg":2.05,"volumenDb":-9},
+        {"nombre":"whoosh_entrada","enSeg":2.6,"volumenDb":-9},
+        {"nombre":"brillo_cristal_01","enSeg":4.74,"volumenDb":-10}
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "5 CHAMPIONS Y 5 BALONES DE ORO",
+      "texto": "Tiene cinco Champions y cinco Balones de Oro en una carrera ya grandiosa.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.18,
+      "sfx": [
+        {"nombre":"impacto_suave","enSeg":0.04,"volumenDb":-10},
+        {"nombre":"whoosh_corto","enSeg":1.6,"volumenDb":-11},
+        {"nombre":"ui_activar_01","enSeg":3.74,"volumenDb":-8}
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "2018: DEJA EL MADRID",
+      "texto": "Su primera decisión llegó en dos mil dieciocho cuando dejó el Real Madrid. Ese año Modric ganó el Balón de Oro y Cristiano quedó segundo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {"nombre":"pop_titulo","enSeg":1.71,"volumenDb":-10},
+        {"nombre":"paso_cemento","enSeg":3.1,"volumenDb":-10},
+        {"nombre":"whoosh_corto","enSeg":4.58,"volumenDb":-11}
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "RUMOR SIN PRUEBAS",
+      "texto": "Ojo porque lo que sigue es solo un rumor y nunca se ha probado. Un diario italiano acusó a Florentino Pérez de influir para perjudicarlo.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {"nombre":"sello_estampar","enSeg":0.05,"volumenDb":-6},
+        {"nombre":"sello_estampar","enSeg":2.75,"volumenDb":-7},
+        {"nombre":"barrido_papel","enSeg":3.45,"volumenDb":-9}
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "¿Y SI SE QUEDABA?",
+      "texto": "Ahora imagina qué pasa si se queda hasta dos mil veintidós. Ese año el Madrid volvió a ganar la Champions.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {"nombre":"interruptor_01","enSeg":0.12,"volumenDb":-9},
+        {"nombre":"tick_cuenta_01","enSeg":2.05,"volumenDb":-10},
+        {"nombre":"whoosh_aire_02","enSeg":3.56,"volumenDb":-9}
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "QUIZÁ SEIS CHAMPIONS",
+      "texto": "Quizá hoy Cristiano tendría seis Champions y quizá también otro Balón de Oro.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.18,
+      "sfx": [
+        {"nombre":"zoom_aire_01","enSeg":0.04,"volumenDb":-12},
+        {"nombre":"brillo_cristal_01","enSeg":1.42,"volumenDb":-10},
+        {"nombre":"brillo_cristal_01","enSeg":3.14,"volumenDb":-11}
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "2021: VUELVE AL UNITED",
+      "texto": "Su segunda decisión fue en dos mil veintiuno. Él contó que estuvo cerca del Manchester City pero volvió al United.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {"nombre":"paso_cemento","enSeg":0.38,"volumenDb":-10},
+        {"nombre":"pop_titulo","enSeg":1.69,"volumenDb":-11},
+        {"nombre":"ropa_mover_03","enSeg":5.92,"volumenDb":-7}
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "18 GOLES CONTRA 23",
+      "texto": "Allí metió dieciocho goles en la Premier de esa temporada. La Bota de Oro se ganó con veintitrés y el campeón fue el City.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {"nombre":"impacto_suave","enSeg":0.48,"volumenDb":-6},
+        {"nombre":"odometro_rodar","enSeg":4.76,"volumenDb":-10},
+        {"nombre":"confeti_pop","enSeg":6.22,"volumenDb":-13}
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "IMAGÍNALO EN EL CITY",
+      "texto": "Imagínalo ahí con quizá otra Premier y quizá esa Bota de Oro.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.18,
+      "sfx": [
+        {"nombre":"ropa_mover_03","enSeg":0.25,"volumenDb":-7},
+        {"nombre":"whoosh_aire_02","enSeg":1.1,"volumenDb":-11},
+        {"nombre":"brillo_cristal_01","enSeg":2.92,"volumenDb":-11}
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "JUNTO A HAALAND",
+      "texto": "Un año después quizá jugaba junto a Haaland y peleaba la Champions. Esa Champions la ganó el City en dos mil veintitrés.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {"nombre":"zoom_aire_02","enSeg":0.04,"volumenDb":-12},
+        {"nombre":"impacto_suave","enSeg":1.48,"volumenDb":-8},
+        {"nombre":"whoosh_entrada","enSeg":4.4,"volumenDb":-11}
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "NO SE SENTÍA VALORADO",
+      "texto": "Pero esto explica mucho porque Cristiano no se sentía valorado. Del Madrid dijo que el presidente ya no lo veía indispensable.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {"nombre":"whoosh_aire_01","enSeg":2.19,"volumenDb":-12},
+        {"nombre":"whoosh_corto","enSeg":5.05,"volumenDb":-13},
+        {"nombre":"interruptor_01","enSeg":6.69,"volumenDb":-7}
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "PONTE EN SU LUGAR",
+      "texto": "Ponte en su lugar y piensa qué harías si ya no te valoran.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.18,
+      "sfx": [
+        {"nombre":"zoom_aire_03","enSeg":0.04,"volumenDb":-13},
+        {"nombre":"ropa_mover_03","enSeg":0.54,"volumenDb":-9},
+        {"nombre":"click_suave_01","enSeg":2.58,"volumenDb":-10}
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "SU AÑO MÁS DURO",
+      "texto": "En el United vivió un año durísimo y perdió a su hijo recién nacido.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.75,
+      "sfx": [
+        {"nombre":"interruptor_01","enSeg":0.23,"volumenDb":-15}
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "DUDARON DE SU PALABRA",
+      "texto": "Meses después su hija recién nacida estuvo una semana en el hospital. Él contó que en el club dudaron de su palabra.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": [
+        {"nombre":"pagina_voltea","enSeg":0.08,"volumenDb":-14}
+      ]
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "GRANDIOSA, QUIZÁ MAYOR",
+      "texto": "Mándaselo a quien creció viéndolo jugar. Su carrera fue grandiosa y eso nadie se lo quita. Pero con otras decisiones quizá hablaríamos de una todavía mayor.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.28,
+      "sfx": [
+        {"nombre":"zoom_aire_04","enSeg":0.06,"volumenDb":-13},
+        {"nombre":"click_suave_01","enSeg":3.05,"volumenDb":-11},
+        {"nombre":"whoosh_entrada","enSeg":6.26,"volumenDb":-11}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+// Orquestador. Las escenas viven en beats/ y las piezas en utileria/. Un beat sin escena propia muestra una pantalla «pendiente».
+import { crearEscenaBase } from '@motor/escenaBase.js';
+import { crearHUD } from '@motor/hud.js';
+import { crearTimeline, sincronizarBeatsConProyecto } from '@motor/timeline.js';
+import { ANCLAS } from './utileria/anclasPalabras.js';
+import { armarBeat, prepararBase } from './utileria/montaje.js';
+import { cargarLetra } from './utileria/rotulos.js';
+import manifiesto from './proyecto.json';
+import { beat01 } from './beats/beat_01.js';
+import { beat02 } from './beats/beat_02.js';
+import { beat03 } from './beats/beat_03.js';
+import { beat04 } from './beats/beat_04.js';
+import { beat05 } from './beats/beat_05.js';
+import { beat06 } from './beats/beat_06.js';
+import { beat07 } from './beats/beat_07.js';
+import { beat08 } from './beats/beat_08.js';
+import { beat09 } from './beats/beat_09.js';
+import { beat10 } from './beats/beat_10.js';
+import { beat11 } from './beats/beat_11.js';
+import { beat12 } from './beats/beat_12.js';
+import { beat13 } from './beats/beat_13.js';
+import { beat14 } from './beats/beat_14.js';
+import { beat15 } from './beats/beat_15.js';
+import { beat16 } from './beats/beat_16.js';
+import { beat17 } from './beats/beat_17.js';
+import { beat18 } from './beats/beat_18.js';
+import { beat19 } from './beats/beat_19.js';
+import { beat20 } from './beats/beat_20.js';
+import { beat21 } from './beats/beat_21.js';
+import { beat22 } from './beats/beat_22.js';
+import { beat23 } from './beats/beat_23.js';
+
+const REALES = { beat_01: beat01, beat_02: beat02, beat_03: beat03, beat_04: beat04, beat_05: beat05, beat_06: beat06, beat_07: beat07, beat_08: beat08, beat_09: beat09, beat_10: beat10, beat_11: beat11, beat_12: beat12, beat_13: beat13, beat_14: beat14, beat_15: beat15, beat_16: beat16, beat_17: beat17, beat_18: beat18, beat_19: beat19, beat_20: beat20, beat_21: beat21, beat_22: beat22, beat_23: beat23 };
+const pendiente = (id) => armarBeat({ id, construir: () => ({}), planos: [{ tipo: 'PG', en: ANCLAS[id].palabras[0].txt.replace(/[.,]/g, ''), montar: (e, camara) => camara([0, 0, 5], [0, 0, 0]) }], rotulos: [{ texto: 'ESCENA|PENDIENTE', y: 560, px: 72 }] });
+
+await cargarLetra();
+const contenedor = document.getElementById('app');
+const base = crearEscenaBase({ contenedor, colorFondo: 0x20303a, tipoCamara: 'perspectiva', fov: 34, grosorContorno: 0 });
+prepararBase(base);
+const beats = Object.keys(ANCLAS).map((id) => REALES[id] || pendiente(id));
+const linea = crearTimeline(base, crearHUD({ contenedor }), sincronizarBeatsConProyecto(beats, manifiesto), { idProyecto: manifiesto.id, fpsPorDefecto: manifiesto.fps || 30 });
+window.__VIDEOCODE_CTX__ = linea?.ctx;

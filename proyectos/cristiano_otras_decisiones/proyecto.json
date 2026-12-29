@@ -1,0 +1,99 @@
+{
+  "modoCine": true,
+  "capturaSegura": true,
+  "id": "cristiano_otras_decisiones",
+  "titulo": "Cristiano: ¿y si hubiera tomado otras decisiones?",
+  "descripcion": "Reel vertical sobre dos decisiones de Cristiano Ronaldo, dejar el Real Madrid en 2018 y volver al United en 2021, y cómo quizá su carrera grandiosa pudo ser todavía mayor.",
+  "perfil": "stupy_doo",
+  "resolucion": {
+    "ancho": 720,
+    "alto": 1280
+  },
+  "fps": 30,
+  "estado": "en_guion",
+  "arquetipo": "incentivos",
+  "ideaCentral": "La carrera de Cristiano fue grandiosa, pero con otras dos decisiones quizá habría sido todavía mayor.",
+  "operacionMental": [
+    "comparar lo que pasó con lo que quizá habría pasado si tomaba otra decisión"
+  ],
+  "lecturaEnFrio": "Cristiano roza los mil goles. Dejó el Madrid en 2018 y volvió al United en 2021. Con otras decisiones quizá habría ganado otra Champions y otra Premier.",
+  "lecturaEnFrioRevision": {
+    "revisor": "Sonnet 5.6 (lector en frío, sin contexto)",
+    "metodo": "segundo_modelo",
+    "aprobado": true,
+    "fecha": "2026-12-24"
+  },
+  "rubricaEngagement": {
+    "nivel": 2,
+    "disparadorComentarios": "Beat 12: el espectador se pone en el lugar de Cristiano y piensa qué haría si ya no lo valoran.",
+    "razonCompartir": "Enviarlo al amigo o familiar que creció viendo jugar a Cristiano y comparar opiniones.",
+    "revisor": "Agente vc-guion (autoevaluación, sin revisión humana)",
+    "fecha": "2026-12-24"
+  },
+  "descripcionPublicacion": {
+    "promesa": "Dos decisiones de Cristiano Ronaldo y por qué, con otras, su carrera grandiosa quizá habría sido todavía mayor.",
+    "avisoLegal": "Los escenarios alternativos son especulación. Lo que se cuenta de Florentino Pérez y el Balón de Oro 2018 es un rumor sin pruebas. El Manchester City negó que el fichaje de 2021 estuviera cerca."
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titulo": "A UN PASO DE LOS MIL"
+    },
+    {
+      "id": "beat_02",
+      "titulo": "5 CHAMPIONS Y 5 BALONES DE ORO"
+    },
+    {
+      "id": "beat_03",
+      "titulo": "2018: DEJA EL MADRID"
+    },
+    {
+      "id": "beat_04",
+      "titulo": "RUMOR SIN PRUEBAS"
+    },
+    {
+      "id": "beat_05",
+      "titulo": "¿Y SI SE QUEDABA?"
+    },
+    {
+      "id": "beat_06",
+      "titulo": "QUIZÁ SEIS CHAMPIONS"
+    },
+    {
+      "id": "beat_07",
+      "titulo": "2021: VUELVE AL UNITED"
+    },
+    {
+      "id": "beat_08",
+      "titulo": "18 GOLES CONTRA 23"
+    },
+    {
+      "id": "beat_09",
+      "titulo": "IMAGÍNALO EN EL CITY"
+    },
+    {
+      "id": "beat_10",
+      "titulo": "JUNTO A HAALAND"
+    },
+    {
+      "id": "beat_11",
+      "titulo": "NO SE SENTÍA VALORADO"
+    },
+    {
+      "id": "beat_12",
+      "titulo": "PONTE EN SU LUGAR"
+    },
+    {
+      "id": "beat_13",
+      "titulo": "SU AÑO MÁS DURO"
+    },
+    {
+      "id": "beat_14",
+      "titulo": "DUDARON DE SU PALABRA"
+    },
+    {
+      "id": "beat_15",
+      "titulo": "GRANDIOSA, QUIZÁ MAYOR"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "recomendada": "dibujos",
+  "propuestas": [
+    {
+      "id": "dibujos",
+      "nombre": "Dibujos animados 2D",
+      "estilo": "laboratorio_2d",
+      "combinacion": "laboratorio_con_personajes",
+      "por_que": "El gancho se cuenta comparando cuerpos: el hijo más bajito entre sus compañeros y luego la marca de 1.60 en la pared",
+      "costo": "medio: personajes y lugares ya existen, se programan las tomas",
+      "riesgo": "menos volumen y espectáculo que el 3D"
+    },
+    {
+      "id": "estudio",
+      "nombre": "Estudio 3D",
+      "estilo": "estudio_3d",
+      "combinacion": "3d_con_rotulos_2d",
+      "por_que": "El gancho se cuenta desde la emoción: la cámara baja a la altura del niño y los demás se ven enormes",
+      "costo": "alto: cada escena se programa",
+      "riesgo": "caras, manos y acabado de muñeco"
+    }
+  ]
+}

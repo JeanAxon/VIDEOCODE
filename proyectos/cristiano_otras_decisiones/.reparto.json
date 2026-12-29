@@ -1,0 +1,142 @@
+{
+  "version": "reparto/1",
+  "agentes": {
+    "aee66c388cae4bd09": {
+      "estaciones": [
+        "guion"
+      ]
+    },
+    "af7b18e588e65c573": {
+      "estaciones": [
+        "estilo"
+      ]
+    },
+    "a0e1405c69af09517": {
+      "estaciones": [
+        "escenas"
+      ]
+    },
+    "adc33789a043a9a28": {
+      "estaciones": [
+        "estilo"
+      ]
+    },
+    "ae2bf291094642e46": {
+      "estaciones": [
+        "direccion"
+      ]
+    },
+    "a2c3be78a3df467f8": {
+      "estaciones": [
+        "audio"
+      ]
+    },
+    "a275e140b3c89ea5d": {
+      "estaciones": [
+        "escenas"
+      ]
+    },
+    "aeafe34695ce7f44e": {
+      "estaciones": [
+        "estilo"
+      ]
+    },
+    "ae3f5962725b4a79e": {
+      "estaciones": [
+        "escenas"
+      ]
+    },
+    "a06e7b78baa0c2820": {
+      "estaciones": [
+        "escenas"
+      ]
+    },
+    "ae4b592c29d12164f": {
+      "estaciones": [
+        "audio"
+      ]
+    },
+    "abcab9c2d5fc2c5e6": {
+      "estaciones": [
+        "escenas"
+      ]
+    },
+    "a29795717e0ed940b": {
+      "estaciones": [
+        "direccion"
+      ]
+    },
+    "aca134595c45d2979": {
+      "estaciones": [
+        "guion",
+        "audio",
+        "escenas"
+      ]
+    }
+  },
+  "archivos": {
+    "investigacion.md": {
+      "autor": "aee66c388cae4bd09",
+      "limpio": true,
+      "fecha": "2026-12-24T16:34:06.079Z",
+      "huella": "b3b5ff78a3d9049c8ffadc4a"
+    },
+    "borrador_guion.md": {
+      "autor": "aee66c388cae4bd09",
+      "limpio": true,
+      "fecha": "2026-12-24T16:34:06.081Z",
+      "huella": "beb2ec16d1bb187072ef07d6"
+    },
+    "guion.json": {
+      "autor": "aca134595c45d2979",
+      "limpio": true,
+      "fecha": "2026-12-25T23:33:04.971Z",
+      "huella": "d0f7a49deb5819bbd08592e6"
+    },
+    "estilo.json": {
+      "autor": "adc33789a043a9a28",
+      "limpio": true,
+      "fecha": "2026-12-24T18:02:20.432Z",
+      "huella": "e68fd7f711bb25ce1b83ac6a"
+    },
+    "escenas.json": {
+      "autor": "abcab9c2d5fc2c5e6",
+      "limpio": true,
+      "fecha": "2026-12-24T22:10:32.805Z",
+      "huella": "eb4d27ad06f6d6b1db0c6f0a"
+    },
+    "storyboard.md": {
+      "autor": "a29795717e0ed940b",
+      "limpio": true,
+      "fecha": "2026-12-24T22:18:42.216Z",
+      "huella": "a54bcf07e50291d627f3bf0e"
+    },
+    "direccion.md": {
+      "autor": "abcab9c2d5fc2c5e6",
+      "limpio": true,
+      "fecha": "2026-12-24T22:24:45.874Z",
+      "huella": "c5531b884d98855d3f093175"
+    }
+  },
+  "acciones": {
+    "estilo": {
+      "autor": "aeafe34695ce7f44e",
+      "limpio": true,
+      "fecha": "2026-12-24T21:21:36.165Z"
+    },
+    "audio": {
+      "autor": "ae4b592c29d12164f",
+      "limpio": true,
+      "fecha": "2026-12-24T21:51:38.317Z"
+    }
+  },
+  "permisos": [],
+  "estilo": {
+    "propuesta": "comic_cara_aprobada",
+    "nombre": "Cómic 2D · cara aprobada",
+    "estilo": "laboratorio_2d",
+    "combinacion": "laboratorio_con_personajes",
+    "via": "pregunta",
+    "fecha": "2026-12-24T18:18:50.997Z"
+  }
+}

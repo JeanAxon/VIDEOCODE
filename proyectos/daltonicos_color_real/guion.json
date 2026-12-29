@@ -1,0 +1,153 @@
+{
+  "perfil": "stupy_doo",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "fondo_adictivo_v1",
+    "archivo": "libreria/audio/musica/fondo_adictivo_v1.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "DOS VERDES IGUALES",
+      "texto": "Miras dos verdes y jurarías que son el mismo. Un daltónico puede verlos distintos y tener razón.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "¿VEN EL COLOR REAL?",
+      "texto": "Quizá has oído que los daltónicos ven el color real. Pero ningún ojo capta el color completo y el tuyo tampoco.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "EL ROJO DEL TOMATE",
+      "texto": "El rojo que ves no viene pegado en el tomate. El tomate solo devuelve una parte de la luz que recibe.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "TRES SENSORES",
+      "texto": "Casi todos tenemos en el ojo tres tipos de sensores para el color. Tu cerebro junta esas tres señales y entonces aparece el rojo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "BUSCA UN AMARILLO",
+      "texto": "Haz la prueba y busca un amarillo en tu celular. Ahí no hay luz amarilla sino luz roja y verde mezclada.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "TU OJO CAE",
+      "texto": "Tu ojo no nota el truco y tú ves un amarillo perfecto. Dos luces muy distintas pueden parecerte exactamente el mismo color.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "UN SENSOR DISTINTO",
+      "texto": "En el daltonismo más común uno de esos sensores capta la luz distinto. Por eso a esa persona le cuesta separar algunos rojos y verdes.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "SÍ VEN COLORES",
+      "texto": "Pero casi ningún daltónico ve en blanco y negro. Eso le pasa más o menos a una persona de cada treinta mil.",
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "DOS PINTURAS",
+      "texto": "Un equipo de Cambridge pintó discos verdes con dos mezclas de amarillo y azul. Siete personas de visión común no lograron separar las dos mezclas.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "ELLOS SÍ LAS SEPARARON",
+      "texto": "Tres personas con el daltonismo más común sí separaron las dos mezclas. Fue una prueba pequeña pero la diferencia estaba ahí en la pintura.",
+      "pausaPreSeg": 0.65,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "¿VEN LO CAMUFLADO?",
+      "texto": "También se cuenta que los daltónicos descubren mejor lo camuflado. Los estudios se contradicen y uno reciente encontró justo lo contrario.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "LO QUE VE LA ABEJA",
+      "texto": "Muchas flores tienen dibujos que la abeja ve y tú no. Pero la abeja se pierde el rojo que tú sí ves.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "NADIE LO VE COMPLETO",
+      "texto": "Entonces nadie se queda con el color real. Un daltónico pierde diferencias que tú ves y puede notar otras que tú pierdes.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "PONLE UNA PALABRA",
+      "texto": "No marques las cosas solo con rojo y verde. Ponles también una palabra y nadie tendrá que adivinar.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    },
+    {
+      "id": "beat_15",
+      "titularSugerido": "MÁNDASELO",
+      "texto": "Mándaselo a ese amigo al que todos le preguntan de qué color es algo. Su mundo no es falso y el tuyo tampoco está completo.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.22,
+      "sfx": []
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "version": "prediccion/1",
+  "proyecto": "messi_estatura",
+  "lote": 2,
+  "tipo": "formula",
+  "retencionPct": 22,
+  "causa": "mitad",
+  "cambio": "Formula de cuenta_congelada: perdida antes de 3 s (tu hijo no llegara) y dato nuevo entre s 4 y 11 (Messi iba a medir 1,60)",
+  "registradaEn": "2026-12-25T23:51:15.491Z"
+}

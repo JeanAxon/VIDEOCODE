@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="data:," />
+    <title>¿A qué distancia cayó ese rayo?</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body, #app { position: relative; width: 720px; height: 1280px; overflow: hidden; background: #0c0c10; }
+      /* La franja oscura del pie se aligera: abajo hay suelo, charcos y pies que deben verse. El subtítulo lleva su propio borde. */
+      #p2Pie stop:nth-child(2) { stop-opacity: .4; }
+      #p2Pie stop:nth-child(3) { stop-opacity: .5; }
+      #p2Vineta stop:nth-child(2) { stop-opacity: .5; }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="./proyecto.js"></script>
+  </body>
+</html>

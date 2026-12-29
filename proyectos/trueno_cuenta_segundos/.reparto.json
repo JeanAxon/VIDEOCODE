@@ -1,0 +1,121 @@
+{
+  "version": "reparto/1",
+  "agentes": {
+    "ab6976264ada2f9ff": {
+      "estaciones": [
+        "guion"
+      ]
+    },
+    "a5a0cc3039aaf5e9d": {
+      "estaciones": [
+        "estilo"
+      ]
+    },
+    "acbefc8ef8137fd02": {
+      "estaciones": [
+        "audio"
+      ]
+    },
+    "a0b2d6547d43ee862": {
+      "estaciones": [
+        "direccion"
+      ]
+    },
+    "ac2adb9dc8a3b5d00": {
+      "estaciones": [
+        "escenas"
+      ]
+    },
+    "a66af6cfb22a240bd": {
+      "estaciones": [
+        "audio"
+      ]
+    },
+    "a0e807f811c859e7b": {
+      "estaciones": [
+        "direccion"
+      ]
+    },
+    "a96d4c98ba3a5069a": {
+      "estaciones": [
+        "escenas"
+      ]
+    },
+    "a6ae4b91ab86688bc": {
+      "estaciones": [
+        "publicacion"
+      ]
+    }
+  },
+  "archivos": {
+    "investigacion.md": {
+      "autor": "ab6976264ada2f9ff",
+      "limpio": true,
+      "fecha": "2026-12-24T21:57:17.930Z",
+      "huella": "07f1104c6bd53d7330b7a2ad"
+    },
+    "borrador_guion.md": {
+      "autor": "ab6976264ada2f9ff",
+      "limpio": true,
+      "fecha": "2026-12-24T21:59:20.128Z",
+      "huella": "f26857774e58db6ef8a5f225"
+    },
+    "guion.json": {
+      "autor": "a96d4c98ba3a5069a",
+      "limpio": true,
+      "fecha": "2026-12-24T23:00:37.519Z",
+      "huella": "05e2aee5ef8fe7c01dd68d9c"
+    },
+    "estilo.json": {
+      "autor": "a5a0cc3039aaf5e9d",
+      "limpio": true,
+      "fecha": "2026-12-24T22:01:08.821Z",
+      "huella": "cbe82dba653fb628de58f067"
+    },
+    "storyboard.md": {
+      "autor": "a0e807f811c859e7b",
+      "limpio": true,
+      "fecha": "2026-12-24T22:49:03.342Z",
+      "huella": "adefbea2e8f8a1293475d27e"
+    },
+    "escenas.json": {
+      "autor": "ac2adb9dc8a3b5d00",
+      "limpio": true,
+      "fecha": "2026-12-24T22:16:59.098Z",
+      "huella": "4f7a37a9bb922d159c4e8913"
+    },
+    "direccion.md": {
+      "autor": "a96d4c98ba3a5069a",
+      "limpio": true,
+      "fecha": "2026-12-24T23:00:23.774Z",
+      "huella": "5784149a3ac552eb4bc5462b"
+    },
+    "publicacion.md": {
+      "autor": "a6ae4b91ab86688bc",
+      "limpio": true,
+      "fecha": "2026-12-24T23:43:00.717Z",
+      "huella": "bd1bee37830ee9a67e61cb97"
+    }
+  },
+  "acciones": {
+    "estilo": {
+      "autor": "a5a0cc3039aaf5e9d",
+      "limpio": true,
+      "fecha": "2026-12-24T22:07:51.528Z"
+    },
+    "audio": {
+      "autor": "a66af6cfb22a240bd",
+      "limpio": true,
+      "fecha": "2026-12-24T22:42:10.993Z"
+    }
+  },
+  "permisos": [],
+  "estilo": {
+    "propuesta": "cerca",
+    "nombre": "Ella y su perro, de cerca",
+    "estilo": "laboratorio_2d",
+    "combinacion": "laboratorio_con_personajes",
+    "via": "pregunta",
+    "fecha": "2026-12-24T22:08:38.270Z"
+  }
+}
