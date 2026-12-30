@@ -1,5 +1,5 @@
-<!-- huella:5c2232a1943c4793 -->
-<!-- actualizado:2026-12-30T08:03:58.923Z -->
+<!-- huella:90e0a9cfbe1e1818 -->
+<!-- actualizado:2026-12-30T12:46:53.504Z -->
 # MAPA DEL PROYECTO — VIDEOCODE
 
 > **Documento maestro autogenerado** para que cualquier agente IA comprenda la arquitectura, APIs, proyectos activos y contratos JSON en una sola lectura sin recorrer el repositorio.
@@ -250,7 +250,7 @@
 | `libreria/casa3d/planta.js` | 120 | `sitio(nombre)`, `ruta(de, a)`, `ALTO`, `FUERA`, `CUARTOS`, `cuartoEn`, `MUROS`, `MUEBLES`, `USOS`, `aCasa`, `SACA`, `NODOS` | Plano de la casa, en metros: cuartos, muros, huecos, muebles, sitios donde alguien hace algo y caminos entre ellos. |
 | `libreria/casa3d/taller.js` | 26 | `pantallaTv()`, `crearTaller({ id, G, c, M, mats = M, moviles, agarres, vivos, alPintar = ()` | Taller de muebles y objetos: lo que recibe cada dibujo para hacerse. Lo usan la casa (casa.js) y los objetos sueltos (`@libreria/objetos3d`). |
 | `libreria/cesped.js` | 116 | `crearCesped(opciones = {})` | — |
-| `libreria/cielo3d/index.js` | 118 | `crearCieloNoche({ contaminacion = 0, via = 1, estrellas: fuerza = 1, rumbo = 0, nubes = 0.12, fugaces = 0, gira = 0.05, alto = '#050a1e', bajo = '#1d2b55', acabado = false, semilla = 7 } = {})` | Cielo nocturno 3D como se ve sin contaminación: Vía Láctea con polvo, miles de estrellas con su color y brillo, y resplandor del horizonte. |
+| `libreria/cielo3d/index.js` | 120 | `crearCieloNoche({ contaminacion = 0, via = 1, estrellas: fuerza = 1, rumbo = 0, nubes = 0.12, fugaces = 0, gira = 0.05, alto = '#050a1e', bajo = '#17223f', acabado = false, semilla = 7 } = {})` | Cielo nocturno 3D como se ve sin contaminación: Vía Láctea con polvo, miles de estrellas con su color y brillo, y resplandor del horizonte. |
 | `libreria/ciudad3d/ambiente.js` | 63 | `crearAmbienteCiudad(escena, R, { hora = 'dia', acabado = false, sombra = 4096, horas = HORAS, franja = true, noche = {} } = {})`, `HORAS` | Cielo, sol, bruma y reflejos de la ciudad según la hora. La sombra sigue a la cámara para verse nítida donde se mira. |
 | `libreria/ciudad3d/barrio.js` | 18 | `casaVecina(L, az, arbol)`, `barrio(L, az, arbol, libre = -1)`, `ANCHO` | Manzana de casas bajas con jardín, reja y techo. Son de fondo: la que se habita es `crearCasa` (@libreria/casa3d), que cabe en el solar que se deja libre. |
 | `libreria/ciudad3d/ciudad.js` | 152 | `auto(L, x, z, giro, color)`, `crearCiudad({ manzanas = [6, 6], rio = true, anchoRio = 120, centro = 0.6, alrededores = 9, tipoPuente = 'colgante', semilla = 1, realce = true, libre = [], casas = false } = {})`, `crearEdificio`, `crearRascacielos`, `crearPuente` | Ciudad por manzanas: se construye y se dibuja solo lo que sale en cámara (y lo que da sombra dentro del cuadro). |
@@ -503,7 +503,7 @@
 | `scripts/directo_catalogo.mjs` | 173 | Exports: `escribirCatalogo(lista, dir = CARPETA)`, `singular(p)`, `familiaDe(nombre, nota = '')`, `comentarioDe(texto, nombre)`, `huellaPieza(pieza, raiz = RAIZ_REPO)`, `porGuardar({ video = '', catalogo, raiz = RAIZ_REPO, todas = false })`, `sumar({ catalogo, piezas, nuevas, fallos = [], perdidas = [], fecha, raiz = RAIZ_REPO })`, `aprobar(catalogo, video, archivo = '')`, `aprobarTodo(catalogo)`, `marcar(catalogo, clave, motivo = '')`, `sumar2d(catalogo, nuevas, fecha)`, `escalas(catalogo)`, `buscar(catalogo, claves, { todas = false } = {})`, `deFamilia(catalogo, familia, { todas = false } = {})`, `CARPETA`, `claveDe`, `videoDe`, `sinTildes`, `leerCatalogo` | Catálogo de piezas 3D y 2D del modo directo: fichas, familias, qué falta guardar y búsqueda. Sin navegador: las fotos las hace catalogo/generar.mjs. |
 | `scripts/directo_cortes.mjs` | 54 | Exports: `acomodarCortes(planos, voz, nombra = {})`, `suavizarSalto(antes, ahora, { solo, tope, limpio, otro, sigue = null })`, `variarMovimiento(mov, anteriores, { dur, puede })`, `MIN_PLANO`, `abarca`, `pareceSalto` | Reglas de montaje de Flash 3D (0 tokens): las aplica directo_montar.mjs sobre planos.json, sin que nadie las pida. |
 | `scripts/directo_escenas.mjs` | 45 | Exports: `comprobarEscenas(carpeta)` | Comprobación en la PC, en décimas de segundo y sin navegador, de lo que haría fallar la página: antes de mandar fotos, revisión o |
-| `scripts/directo_graves.mjs` | 70 | Exports: `separarAvisos(texto)`, `huellaVideo(id, raiz = RAIZ)`, `anotarRevision(id, texto, huella, raiz = RAIZ)`, `anotarVideo(id, huella, raiz = RAIZ)`, `motivoFreno(id, { aceptados = false, raiz = RAIZ } = {})`, `CM_GRAVE`, `videoAlDia` · Flags: `--paso` | Freno de Flash 3D: `--paso=video` no dibuja si la revisión de ESTA versión no existe o dejó avisos graves. Los leves solo se enseñan. |
+| `scripts/directo_graves.mjs` | 71 | Exports: `separarAvisos(texto)`, `huellaVideo(id, raiz = RAIZ)`, `anotarRevision(id, texto, huella, raiz = RAIZ)`, `anotarVideo(id, huella, raiz = RAIZ)`, `motivoFreno(id, { aceptados = false, raiz = RAIZ } = {})`, `CM_GRAVE`, `videoAlDia` · Flags: `--paso` | Freno de Flash 3D: `--paso=video` no dibuja si la revisión de ESTA versión no existe o dejó avisos graves. Los leves solo se enseñan. |
 | `scripts/directo_historia.mjs` | 50 | Exports: `leerVoz(id, raiz = RAIZ)`, `cosasDelGuion(texto, catalogo = leerCatalogo()`, `pasoHistoria(id)`, `ordenesDe(id, textos)`, `ANCLAS` | Control de historia del modo directo, sin tokens ni navegador: proyectos/<id>/historia.json contra la voz y el guion. |
 | `scripts/directo_inventario.mjs` | 157 | Exports: `leerGuion(texto, sin, familias)`, `proponer({ texto, necesita = [], catalogo, sinonimos = leerSinonimos()`, `informe({ lista, nada, solo2d, fuera, raras, acciones }, id)`, `ponerImport(codigo, elegidas, { talleres = [], ocupados = [] } = {})`, `MAXIMO`, `deLibreria`, `leerSinonimos`, `corto` | Inventario del modo directo: del guion a las piezas que ya existen, sin modelos ni internet. Las palabras se editan en catalogo/sinonimos.json. |
 | `scripts/directo_lecciones.mjs` | 43 | Exports: `elegir(suyas, skill, sobre = '')`, `texto({ suyas, skill })`, `anotar(lista, { dice, regla, temas, fecha, video })`, `SKILL`, `ARCHIVO`, `MAXIMO`, `leer`, `deLaSkill`, `escribir` · Flags: `--bien`, `--dice`, `--foto`, `--numero`, `--paso`, `--proyecto`, `--quitar`, `--regla`, `--sobre`, `--temas` | Lecciones para dibujar piezas y escenas: las reglas de la skill vc-piezas3d y lo que el dueño ha corregido. Solo se imprime la regla: leerlas cuesta unos cientos de tokens. |
@@ -692,6 +692,7 @@
 | `_pruebas/cielo_3d` | 0 | — | No | — | — |
 | `_pruebas/ciudad_3d` | 1 | — | No | — | `ciudad_3d.mp4` |
 | `_pruebas/ciudad_viva` | 1 | — | No | — | `ciudad_viva.mp4` |
+| `_pruebas/cuerpos_3d` | 1 | — | No | — | — |
 | `_pruebas/demo_cartaron_3d_2d` | 3 | — | No | — | — |
 | `_pruebas/demo_cartoon_3d_2d` | 3 | 12.00 s (proyecto.json) | No | — | — |
 | `_pruebas/demo_editorial2d` | 3 | — | No | — | — |
@@ -789,6 +790,8 @@
 | `directo_ensayo` | 2 | 6.90 s (audio_tiempos.json) | Sí | `anclasPalabras.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio`, `directo_ensayo.mp4` |
 | `directo_ensayo_camara_antes` | 6 | 28.63 s (audio_tiempos.json) | Sí | `anclasPalabras.js`, `escenarios.js` | `mezcla.wav`, `audio_tiempos.json`, `directo_ensayo_camara_antes.mp4` |
 | `directo_ensayo_camara_despues` | 6 | 28.63 s (audio_tiempos.json) | Sí | `anclasPalabras.js`, `escenarios.js` | `mezcla.wav`, `audio_tiempos.json`, `directo_ensayo_camara_despues.mp4` |
+| `directo_ensayo_control_perro` | 9 | 70.10 s (audio_tiempos.json) | Sí | `anclasPalabras.js`, `escenarios.js` | `mezcla.wav`, `audio_tiempos.json` |
+| `directo_ensayo_control_seguro` | 12 | 62.63 s (audio_tiempos.json) | Sí | `anclasPalabras.js`, `escenarios.js` | `mezcla.wav`, `audio_tiempos.json` |
 | `directo_ensayo_deportes` | 8 | 39.97 s (audio_tiempos.json) | Sí | `anclasPalabras.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio`, `directo_ensayo_deportes.mp4` |
 | `directo_ensayo_foto` | 4 | — | Sí | `anclasPalabras.js` | `mezcla.wav`, `directo_ensayo_foto.mp4` |
 | `directo_ensayo_foto2` | 6 | 28.63 s (audio_tiempos.json) | Sí | `anclasPalabras.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio` |
@@ -799,6 +802,9 @@
 | `directo_ensayo_lugares` | 6 | 28.63 s (audio_tiempos.json) | Sí | `anclasPalabras.js`, `lugares.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio`, `directo_ensayo_lugares.mp4` |
 | `directo_ensayo_mar` | 6 | 28.63 s (audio_tiempos.json) | Sí | `anclasPalabras.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio` |
 | `directo_ensayo_ordenes` | 6 | 28.63 s (audio_tiempos.json) | Sí | `anclasPalabras.js`, `escenarios.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio`, `directo_ensayo_ordenes.mp4` |
+| `directo_ensayo_saltos_calefon` | 12 | 69.70 s (audio_tiempos.json) | Sí | `anclasPalabras.js`, `escenarios.js` | `mezcla.wav`, `audio_tiempos.json` |
+| `directo_ensayo_saltos_perro` | 9 | 70.10 s (audio_tiempos.json) | Sí | `anclasPalabras.js`, `escenarios.js` | `mezcla.wav`, `audio_tiempos.json` |
+| `directo_ensayo_saltos_seguro` | 12 | 62.63 s (audio_tiempos.json) | Sí | `anclasPalabras.js`, `escenarios.js` | `mezcla.wav`, `audio_tiempos.json` |
 | `directo_ensayo_secuencia` | 4 | 14.73 s (audio_tiempos.json) | Sí | `anclasPalabras.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio`, `directo_ensayo_secuencia.mp4` |
 | `directo_ensayo_vivo` | 6 | 28.63 s (audio_tiempos.json) | Sí | `anclasPalabras.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio` |
 | `directo_platos` | 16 | 67.57 s (audio_tiempos.json) | Sí | `anclasPalabras.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio`, `directo_platos.mp4` |

@@ -4,17 +4,18 @@
 
 - **Título:** directo_ensayo_expresion
 - **De prueba:** fuera del plan del canal y no se publica. Si al dueño le gusta: `npm run prueba -- --proyecto=directo_ensayo_expresion --oficial --confirmado-en-chat`
-- **Estado:** **ENSAYO · no se publica** · 0 beats · **Estilo:** Sin elegir · **Skill visual:** `vc-estilo`
+- **Modo:** Flash 3D (un solo agente, sin preguntas; no pasa por `npm run cerrar`)
+- **Estado:** **ENSAYO · no se publica** · 0 beats · **Estilo:** Flash 3D · **Skill visual:** `vc-directo`
 
 ## Estaciones
 | Estación | Estado | Detalle |
 |---|---|---|
-| 1. Guion | ⬜ | Falta compilar `guion.json` |
-| 1b. Estilo | ⬜ | Sin estilo elegido por el dueño |
-| 2. Dirección | ⬜ | Faltan `storyboard.md` y `direccion.md` |
-| 3. Audio | ⬜ | Falta sintetizar voz (`audio_tiempos.json`) |
-| 4. Escenas | ⬜ | 0/? beats (sin escenas) |
-| 5. Cierre | ⬜ | Aún no se ha corrido `npm run cerrar` |
+| 1. Guion | ⏳ | Falta el guion |
+| 1b. Estilo | ✅ | Flash 3D: no se pregunta |
+| 2. Dirección | ⬜ | `historia.json` ✗ |
+| 3. Audio | ⬜ | Falta grabar la voz |
+| 4. Escenas | ⬜ | `motor/escenas.js` · sin revisión anotada |
+| 5. Cierre | ⬜ | Falta hacer el video |
 | 6. Publicación | ⬜ | De prueba: no se publica |
 
 ## Bloqueos y fallos activos

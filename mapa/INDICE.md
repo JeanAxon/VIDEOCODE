@@ -1,6 +1,6 @@
 # Índice del mapa — VIDEOCODE
 
-> Actualizado: `2026-12-30T08:03:58.923Z` (huella `5c2232a1943c4793`).
+> Actualizado: `2026-12-30T12:46:53.504Z` (huella `90e0a9cfbe1e1818`).
 > Lee solo el archivo del área que vas a modificar; no cargues el mapa completo.
 
 | Archivo | Contenido | Líneas | ~Tokens |
@@ -10,5 +10,5 @@
 | `mapa/03_motor.md` | 3. Núcleo `@motor/*` (`motor/`) | 16 | ~886 |
 | `mapa/04_libreria.md` | 4. Primitivas `@libreria/*` y SFX base (`libreria/`) | 236 | ~27201 |
 | `mapa/05_scripts.md` | 5. Scripts CLI y utilidades (`scripts/`) | 219 | ~17277 |
-| `mapa/06_proyectos.md` | 6. Proyectos actuales y estado de `salida/` | 198 | ~9086 |
+| `mapa/06_proyectos.md` | 6. Proyectos actuales y estado de `salida/` | 204 | ~9298 |
 | `mapa/07_contratos.md` | 7. Contratos JSON y puente web (base de la GUI) | 47 | ~954 |

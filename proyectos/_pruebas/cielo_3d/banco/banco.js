@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { crearCieloNoche } from '@libreria/cielo3d/index.js';
 import { crearAmbienteCampo, crearCampo } from '@libreria/campo3d/index.js';
 import { crearAmbienteCiudad, crearCiudad } from '@libreria/ciudad3d/index.js';
+import { crearCasa } from '@libreria/casa3d/index.js';
 import { crearAcabado } from '../../../../.agents/skills/vc-directo/base/web/luz.js';
 import { crearMuelle, crearPlaya } from '../../../piezas_directo/utileria/mar.js';
 import { crearPrado } from '../../../piezas_directo/utileria/escenarios.js';
@@ -18,12 +19,13 @@ const ciudad = (pos, mira, fov, alcance, o = {}) => ({ pos, mira, fov, hacer() {
 const VISTAS = {
   puro: solo({ nubes: 0 }), espalda: solo({ nubes: 0 }, [0, 0.42, 1]), lado: solo({ nubes: 0 }, [1, 0.42, 0]), cenit: solo({ nubes: 0 }, [0, 1, -0.4]), sucio: solo({ nubes: 0, contaminacion: 0.85 }), medio: solo({ nubes: 0, contaminacion: 0.45 }), fugaz: solo({ nubes: 0, fugaces: 14 }), nublado: solo({ nubes: 0.45 }),
   campo: campo('camino', 45, {}, 6), lomas: campo('lomas', 140, {}, 20), ciudad: ciudad([-190, 95, 260], [70, 70, -40], 55, 330), calle: ciudad([133.4, 1.8, 54], [137, 22, -60], 62, 90),
+  ventana: { ...suelto(() => { const g = new THREE.Group(), c = crearCasa(), q = crearCieloNoche({ nubes: 0.05 }); g.add(c.grupo, q.grupo); const poner = ({ t }) => { c.poner({ hora: 'noche', t }); q.poner({ t }); }; return { grupo: g, poner }; }, [2.3, 1.25, -3.2], [2.6, 1.75, -6], 55) },
   playa: suelto(() => crearPlaya({ hora: 'noche' }), [0, 1.5, 5], [0, 2.1, 0]), muelle: suelto(() => crearMuelle({ hora: 'noche' }), [0.6, 1.6, 6], [0, 2.4, 0]), prado: suelto(() => crearPrado({ hora: 'noche' }), [0, 1.4, 5], [0, 2.2, 0]),
 };
 const nombres = Object.keys(VISTAS); window.__VISTAS__ = Object.fromEntries(nombres.map((n, i) => [n, { seg: i }]));
 window.irAFrame = async (f, fps) => {
   const s = f / fps + 1e-6, n = nombres[Math.min(nombres.length - 1, Math.floor(s))], V = VISTAS[n]; if (M?.n !== n) M = { n, ...V.hacer() };
-  cam.fov = V.fov; cam.updateProjectionMatrix(); cam.position.set(...V.pos); cam.lookAt(...V.mira); cam.updateMatrixWorld(); M.mover(s);
+  cam.near = n === 'ciudad' || n === 'calle' ? 0.5 : 0.05; cam.fov = V.fov; cam.updateProjectionMatrix(); cam.position.set(...V.pos); cam.lookAt(...V.mira); cam.updateMatrixWorld(); M.mover(n === 'fugaz' ? s + 1.05 : s);
   A ??= crearAcabado(R, 720 * k, 1280 * k); await A.dibujar(M.e, cam, { sol: M.sol, hemi: M.hemi, foto: window.__FOTO__ ?? undefined, lugar: { clave: n, centro: V.pos, soloLugar: () => () => {} }, radio: M.radio || 0.5, contactoK: 0.9, desde: 8, tramo: 20, borroso: 3, separa: 1.2, rebote: 0.45 });
 };
 window.__VIDEOCODE_LISTO__ = true;

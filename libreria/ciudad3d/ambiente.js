@@ -6,7 +6,7 @@ import { sorteo } from './lote.js';
 export const HORAS = {
   dia: { alto: '#3f7ab4', bajo: '#b4cfe3', sol: [0.55, 0.72, 0.5], color: '#ffe9c4', fuerza: 4.3, cielo: '#c4d2de', suelo: '#9a8468', relleno: 0.45, entorno: 0.8, bruma: 0.00062, nube: '#ffffff', nubes: 0.44, luces: 0, expo: 0.95 },
   atardecer: { alto: '#3c5ca8', bajo: '#eeb083', sol: [-0.72, 0.3, 0.55], color: '#ffa560', fuerza: 2.9, cielo: '#9aa4e0', suelo: '#8a6650', relleno: 0.7, entorno: 0.85, bruma: 0.0011, nube: '#e8987c', nubes: 0.42, luces: 0.2, expo: 0.95 },
-  noche: { alto: '#070d26', bajo: '#26345e', sol: [0.45, 0.7, -0.5], color: '#9db8ff', fuerza: 0.8, cielo: '#5b74b8', suelo: '#8a5c34', relleno: 1.5, entorno: 1.3, bruma: 0.0011, nube: '#2a3557', nubes: 0.35, luces: 1, expo: 1.1 },
+  noche: { alto: '#070d26', bajo: '#1f2b4a', sol: [0.45, 0.7, -0.5], color: '#9db8ff', fuerza: 0.8, cielo: '#5b74b8', suelo: '#8a5c34', relleno: 1.5, entorno: 1.3, bruma: 0.0011, nube: '#2a3557', nubes: 0.35, luces: 1, expo: 1.1 },
 };
 
 const VERT = 'varying vec3 vD; void main() { vD = position; vec4 p = projectionMatrix * mat4(mat3(modelViewMatrix)) * vec4(position, 1.); gl_Position = p.xyww; }';

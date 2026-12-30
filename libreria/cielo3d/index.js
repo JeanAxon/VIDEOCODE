@@ -31,21 +31,22 @@ vec3 via(vec3 g) {
   float b = dot(g, uPolo), l = atan(dot(g, uBanda), dot(g, uCentro)); if (abs(b) > .75) return vec3(0.);
   float cerca = exp(-l * l * .9), w = fb(g * 2.6 + 5.) - .5, bb = b + w * .07, ancho = mix(.062, .115, cerca);
   float n = fb(g * 6.5 + w * 1.5), f = fb(g * 24. + n * 2.), m = fb(g * 60.), banda = exp(-bb * bb / (ancho * ancho)), halo = exp(-abs(bb) / (ancho * 1.5));
-  float luz = (banda * .75 + halo * .30) * (.55 + .75 * smoothstep(.3, .72, n)) * (.72 + .56 * f) * (.85 + .3 * m);
+  float luz = (banda * .75 + halo * .20) * (.55 + .75 * smoothstep(.3, .72, n)) * (.72 + .56 * f) * (.85 + .3 * m);
   float bulbo = exp(-(l * l / .11 + bb * bb / .010)) * (.75 + .5 * f);
-  vec3 c = luz * mix(vec3(.46, .60, 1.), vec3(1., .84, .74), cerca * .8) * mix(.6, 1., cerca) + bulbo * vec3(1., .76, .52) * .95;
+  vec3 c = luz * mix(vec3(.34, .52, 1.), vec3(1., .78, .62), smoothstep(.0, 1., banda * cerca) * .9) * mix(.6, 1., cerca) + bulbo * vec3(1., .70, .42) * .95;
   float eje = b + .006 + (fb(g * 4.2 + 11.) - .5) * .13 + (f - .5) * .035, r = 1. - abs(2. * fb(g * 10. + w * 2.5 + 3.) - 1.), z = fb(g * 30. + n * 2. + 8.); // grieta central deshilachada y ramas finas
   float polvo = exp(-eje * eje / .0011) * (.5 + 1.3 * smoothstep(.35, .7, z)) + banda * smoothstep(.80, .99, r) * (.3 + z) * .75;
   c *= exp(-polvo * mix(.6, 1., cerca) * vec3(1.35, 1.65, 1.95) * 1.35);
   float rosa = smoothstep(.62, .80, fb(g * 14. + 17.)) * exp(-bb * bb / .005) * smoothstep(.4, .65, n); c += rosa * vec3(1., .24, .42) * .5;
-  return c + exp(-b * b / .085) * vec3(.16, .22, .46) * .14;
+  return c + exp(-b * b / .085) * vec3(.10, .20, .52) * .10;
 }
 /** Estrella fugaz: un trazo corto por turno, siempre por la zona del centro de la Vía Láctea. */
 float fugaz(vec3 d) {
   float s = 0.; for (int i = 0; i < 3; i++) { float q = uT * uFugaces / 30. + float(i) / 3. + .21, k = floor(q) * 3. + float(i), f = fract(q) * 30. / uFugaces / .75; if (f > 1.) continue;
     float a = uRumbo + (az2(vec2(k, 1.)) - .5) * .75, e = .38 + az2(vec2(k, 2.)) * .5, v = (az2(vec2(k, 3.)) < .5 ? -1. : 1.) * (.25 + .2 * az2(vec2(k, 4.)));
-    vec3 A = vec3(sin(a) * cos(e), sin(e), -cos(a) * cos(e)), B = normalize(A + vec3(cos(a) * v, -.22, sin(a) * v)), P = mix(A, B, f), C = mix(A, B, max(0., f - .45)), m = P - C; float h = clamp(dot(d - C, m) / max(dot(m, m), 1e-6), 0., 1.);
-    float o = length(d - C - m * h); s += (exp(-o * o * 9e5) + .25 * exp(-o * 420.)) * h * h * sin(3.1416 * f) * 1.6; } return s;
+    vec3 A = vec3(sin(a) * cos(e), sin(e), -cos(a) * cos(e)), B = normalize(A + vec3(cos(a) * v, -.22, sin(a) * v)), P = normalize(mix(A, B, f + .01)), C = normalize(mix(A, B, max(0., f - .45))), m = P - C; float x = dot(d - C, m) / dot(m, m), h = clamp(x, 0., 1.);
+    float o = length(vec2(dot(d, normalize(cross(C, P))), (x - h) * length(m))); // distancia al arco, medida sobre la bóveda
+    s += (exp(-o * o * 3e5) + .22 * exp(-o * 300.)) * h * h * sin(3.1416 * f) * 2.6; } return s;
 }
 void main() {
   vec3 d = normalize(vD); float h = max(d.y, 0.), aire = smoothstep(-.01, .26, d.y);
@@ -53,6 +54,7 @@ void main() {
   ${acabado ? 'c = ACESFilmicToneMapping(c);' : `#ifdef TONE_MAPPING
   c = toneMapping(c);
   #endif`}
+  { float b = dot(d * uGiro, uPolo), l = dot(d * uGiro, uCentro); c *= 1. - .55 * exp(-b * b / .006) * smoothstep(.2, .9, l) * aire * (1. - uSucio); } // el polvo también tapa el azul del aire
   float limpio = pow(1. - uSucio, 2.2), n = tapa(d);
   c += (via(d * uGiro) * .52 * uVia * mix(vec3(1., .72, .5), vec3(1.), aire) * aire + vec3(.010, .030, .020) * exp(-pow((d.y - .13) / .09, 2.))) * limpio * (1. - n * .92);
   c = mix(c, uBajo * .55 + uAlto * .3, n * .55 * (1. - uSucio)); if (uFugaces > 0.) c += fugaz(d) * vec3(.85, .95, 1.) * (1. - n) * (1. - uSucio);
@@ -97,7 +99,7 @@ function estrellas(semilla) {
  * nubes 0 a 1 · fugaces: estrellas fugaces cada 10 s · gira: grados por segundo (0.05 apenas se nota; 6, cámara rápida) · alto y bajo: color del cenit y del horizonte
  * acabado: true si el horizonte debe casar con una niebla que pasa por `crearAcabado` (ciudad y campo).
  */
-export function crearCieloNoche({ contaminacion = 0, via = 1, estrellas: fuerza = 1, rumbo = 0, nubes = 0.12, fugaces = 0, gira = 0.05, alto = '#050a1e', bajo = '#1d2b55', acabado = false, semilla = 7 } = {}) {
+export function crearCieloNoche({ contaminacion = 0, via = 1, estrellas: fuerza = 1, rumbo = 0, nubes = 0.12, fugaces = 0, gira = 0.05, alto = '#050a1e', bajo = '#17223f', acabado = false, semilla = 7 } = {}) {
   const v = (value) => ({ value }), base = new THREE.Matrix4().makeRotationY(-rumbo * G), giro = new THREE.Matrix4(), eje = EJE.clone().applyMatrix4(base);
   const u = { uAlto: v(new THREE.Color(alto)), uBajo: v(new THREE.Color(bajo)), uCentro: v(CENTRO), uBanda: v(BANDA), uPolo: v(POLO), uGiro: v(new THREE.Matrix3()), uSucio: v(contaminacion), uVia: v(via), uEstrellas: v(fuerza), uFugaces: v(fugaces), uRumbo: v(rumbo * G), uNubes: v(nubes), uT: v(0), uPx: v(1), ...(acabado && { toneMappingExposure: v(1) }) };
   const cupula = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG(acabado), uniforms: u, side: THREE.BackSide, depthWrite: false, fog: false }));

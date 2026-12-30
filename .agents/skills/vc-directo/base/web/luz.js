@@ -56,6 +56,7 @@ float az(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.3
 float gris(vec3 c) { return sqrt(dot(c, vec3(.299, .587, .114))); }
 /** Borde sin dientes: promedia a lo largo del canto, nunca a través. */
 vec3 liso(vec3 c) {
+  if (uNitido > 0. && min(min(texture2D(uProf, vU + uPx * vec2(1.5, 0.)).r, texture2D(uProf, vU - uPx * vec2(1.5, 0.)).r), min(texture2D(uProf, vU + uPx * vec2(0., 1.5)).r, texture2D(uProf, vU - uPx * vec2(0., 1.5)).r)) > .99999) return c; // una estrella no es un borde
   float m = gris(c), a = gris(texture2D(uT, vU + vec2(-uPx.x, uPx.y)).rgb), b = gris(texture2D(uT, vU + uPx).rgb), d = gris(texture2D(uT, vU - uPx).rgb), e = gris(texture2D(uT, vU + vec2(uPx.x, -uPx.y)).rgb);
   float lo = min(m, min(min(a, b), min(d, e))), hi = max(m, max(max(a, b), max(d, e))); if (hi - lo < max(.04, hi * .1)) return c;
   vec2 g = vec2(-((a + b) - (d + e)), (a + d) - (b + e)); g = clamp(g / (min(abs(g.x), abs(g.y)) + max((a + b + d + e) * .03125, .0078)), -8., 8.) * uPx;

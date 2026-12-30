@@ -263,7 +263,7 @@ window.revisar = async (solo = null) => {
       vigia.fotograma(t, n);
       for (const a of puntos) { if (!a.p.cabeza.visible) continue; /* primera persona */ const f = a.cabeza.clone().project((C.updateMatrixWorld(), C)); if (Math.abs(f.x) > 1.5 || Math.abs(f.y) > 1.5) anotar(t, `${a.p.nombre} está encendido pero fuera de cuadro`); }
       const firma = puntos.flatMap((a) => [a.cabeza, ...a.manos]);
-      if (n === plano && antes && antes.length === firma.length && firma.some((x, i) => x.distanceTo(antes[i]) - (i % 3 ? Math.min(.35, firma[i - i % 3].distanceTo(antes[i - i % 3])) : 0) > (rapido ? 1.3 : i % 3 ? .24 : .36))) /* la mano, sin contar lo que avanza el cuerpo: correr no es un salto */ anotar(t, 'salto brusco de la animación');
+      if (n === plano && antes && antes.length === firma.length) { const i = firma.findIndex((x, i) => x.distanceTo(antes[i]) - (i % 3 ? Math.min(.35, firma[i - i % 3].distanceTo(antes[i - i % 3])) : 0) > (rapido ? 1.3 : i % 3 ? .24 : .36)); /* la mano, sin contar lo que avanza el cuerpo: correr no es un salto */ if (i >= 0) anotar(t, `salto brusco de ${i % 3 ? 'la mano' : 'la cabeza'} de ${puntos[Math.floor(i / 3)].p.nombre}`); }
       antes = firma; firmas.push([t, firma.map((x) => x.clone())]);
       const viejo = firmas[firmas.length - 31];
       if (viejo && firma.length && !REAL && firmas.slice(-31).every(([, f]) => f.length === firma.length && f.every((x, i) => x.distanceTo(viejo[1][i]) < .05))) anotar(t, 'personajes congelados 2 s');

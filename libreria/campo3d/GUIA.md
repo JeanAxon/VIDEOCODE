@@ -15,6 +15,7 @@ amb.seguir(cam, { alcance: 30, t }); campo.poner(t, 1);         // metros de som
 ```
 
 - **`foco` es obligatorio en la práctica:** el detalle (surcos, terrones, pasto) se construye alrededor. Pasa los lugares o puntos `[x, z]` por donde irá la cámara; lejos de ellos el suelo es sencillo.
+- **De noche** sale la Vía Láctea; se ajusta con `{ noche: { rumbo, contaminacion, fugaces } }`: `libreria/cielo3d/GUIA.md`.
 - **Cámara:** `near` 0.1, `far` 12000. No añadas otro cielo, sol ni niebla. Úsalo con el acabado de cámara (`crearAcabado`), como en `proyectos/_pruebas/campo_3d/banco/banco.js`.
 - **`alcance` de la sombra:** detalle 8, a pie 30–45, lomas 140, aérea 170.
 
