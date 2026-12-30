@@ -1,0 +1,459 @@
+{
+ "historia": "Lucía quiere salvar el pan cortando la manchita verde; al mirar una rebanada gigante por dentro descubre que las raíces ya llenaron todo el pan y que junto a ellas viajan bacterias y toxinas, así que aprende a tirar el pan entero, a no olerlo y a lavar el panero.",
+ "planos": [
+  {
+   "en": [
+    1
+   ],
+   "cuenta": "La manchita verde de la orilla ya tiene raíces blancas por todo el pan",
+   "intencion": "revelar",
+   "hora": "dia",
+   "revela": "la rebanada gigante en corte con hilos blancos debajo de la mancha",
+   "pasa": [
+    {
+     "quien": "rebanada",
+     "hace": "se abre en corte y deja ver los hilos blancos",
+     "t": "verde",
+     "hasta": "moho"
+    },
+    {
+     "quien": "rebanada",
+     "hace": "los hilos bajan por la miga hasta el fondo",
+     "t": "Debajo"
+    },
+    {
+     "quien": "rebanada",
+     "hace": "los hilos llegan hasta la ultima orilla del pan",
+     "t": "raíces",
+     "hasta": "pan"
+    }
+   ],
+   "cuarto": "cocina"
+  },
+  {
+   "en": [
+    2
+   ],
+   "cuenta": "Lucía ya tiene la bolsa abierta y el cuchillo listo sobre la mesa",
+   "intencion": "situar",
+   "causa": "el pan con moho amaneció en la mesa",
+   "pasa": [
+    {
+     "quien": "lucia",
+     "hace": "abre la bolsa y levanta el cuchillo hacia la mancha",
+     "t": "cuchillo"
+    }
+   ]
+  },
+  {
+   "en": [
+    3
+   ],
+   "cuenta": "Cree que un corte deja el resto limpio porque así se hace en su casa",
+   "intencion": "actuar",
+   "causa": "quiere aprovechar el pan que se ve bueno",
+   "pasa": [
+    {
+     "quien": "lucia",
+     "hace": "acerca el cuchillo a la mancha y asiente tranquila",
+     "t": "Piensas",
+     "hasta": "corte"
+    },
+    {
+     "quien": "lucia",
+     "hace": "señala el resto del pan como si ya estuviera limpio",
+     "t": "Así"
+    }
+   ]
+  },
+  {
+   "en": [
+    4
+   ],
+   "cuenta": "Corta la mancha y deja la rebanada brillante en el plato",
+   "intencion": "actuar",
+   "causa": "cree que ya quitó todo el moho",
+   "pasa": [
+    {
+     "quien": "lucia",
+     "hace": "corta la mancha de un tajo y la aparta",
+     "t": "Cortas"
+    },
+    {
+     "quien": "lucia",
+     "hace": "pasa la rebanada limpia al plato",
+     "t": "guardas"
+    }
+   ]
+  },
+  {
+   "en": [
+    5
+   ],
+   "cuenta": "La rebanada gigante enseña que bajo la orilla limpia baja una red de hilos blancos",
+   "intencion": "revelar",
+   "causa": "la rebanada que parecía limpia se mira por dentro",
+   "revela": "la red blanca escondida bajo la parte que se veía buena",
+   "pasa": [
+    {
+     "quien": "rebanada",
+     "hace": "se abre en corte y deja ver los hilos blancos",
+     "t": "mira",
+     "hasta": "dentro"
+    },
+    {
+     "quien": "rebanada",
+     "hace": "gira en corte y la red de hilos blancos baja por toda la miga",
+     "t": "orilla",
+     "hasta": "blancos"
+    }
+   ]
+  },
+  {
+   "en": [
+    6
+   ],
+   "cuenta": "El cuchillo raspa la pelusa verde pero unos hilos blancos la sujetan desde dentro",
+   "intencion": "detallar",
+   "causa": "la mancha verde no explica los hilos de adentro",
+   "pasa": [
+    {
+     "quien": "lucia",
+     "hace": "raspa la pelusa verde de la corteza con el cuchillo",
+     "t": "moho",
+     "hasta": "verde"
+    },
+    {
+     "quien": "rebanada",
+     "hace": "sujeta la pelusa desde dentro con hilos blancos y no la suelta",
+     "t": "corteza",
+     "hasta": "corteza"
+    }
+   ]
+  },
+  {
+   "en": [
+    7
+   ],
+   "cuenta": "El moho es un hongo con raíces finísimas que se hunden hasta donde no se ven",
+   "intencion": "explicar",
+   "causa": "la pelusa verde nace de una red que crece hacia adentro",
+   "pasa": [
+    {
+     "quien": "rebanada",
+     "hace": "alarga sus ramas blancas y las hunde cada vez más profundo",
+     "t": "hilos",
+     "hasta": "profundo"
+    }
+   ]
+  },
+  {
+   "en": [
+    8
+   ],
+   "cuenta": "Los poros del pan son túneles perfectos para que los hilos viajen lejos",
+   "intencion": "explicar",
+   "causa": "el pan es esponjoso y deja pasar las raíces",
+   "pasa": [
+    {
+     "quien": "rebanada",
+     "hace": "entra por un hueco del pan y lo cruza como túnel",
+     "t": "pan",
+     "hasta": "poro"
+    },
+    {
+     "quien": "rebanada",
+     "hace": "empieza a recorrer el tunel del pan",
+     "t": "Esos",
+     "hasta": "perfectos"
+    },
+    {
+     "quien": "rebanada",
+     "hace": "sale por el otro extremo del poro y sigue avanzando",
+     "t": "hilos",
+     "hasta": "lejos"
+    },
+    {
+     "quien": "rebanada",
+     "hace": "sale por la orilla opuesta del pan",
+     "t": "lejos",
+     "hasta": "lejos"
+    }
+   ]
+  },
+  {
+   "en": [
+    9
+   ],
+   "cuenta": "Junto al moho aparecen bacterias invisibles que nadie ve",
+   "intencion": "revelar",
+   "causa": "el pan húmedo también deja crecer bacterias",
+   "revela": "puntos diminutos que brotan entre los hilos blancos",
+   "pasa": [
+    {
+     "quien": "rebanada",
+     "hace": "brotan entre las raíces del moho",
+     "t": "viene",
+     "hasta": "mires"
+    },
+    {
+     "quien": "rebanada",
+     "hace": "se multiplican por toda la miga",
+     "t": "Junto",
+     "hasta": "invisibles"
+    }
+   ]
+  },
+  {
+   "en": [
+    10
+   ],
+   "cuenta": "Algunos mohos sueltan toxinas que se esparcen por la parte que se ve limpia",
+   "intencion": "asustar",
+   "causa": "las bacterias ya viven dentro de la rebanada",
+   "pasa": [
+    {
+     "quien": "rebanada",
+     "hace": "brotan como gotas amarillas entre los hilos",
+     "t": "algunos",
+     "hasta": "toxinas"
+    },
+    {
+     "quien": "rebanada",
+     "hace": "se esparcen por toda la miga que se veía limpia",
+     "t": "aunque",
+     "hasta": "pan"
+    }
+   ]
+  },
+  {
+   "en": [
+    11
+   ],
+   "cuenta": "La regla no es cortar lo verde: Lucía retira el pan entero de la tabla aunque solo una rebanada tenga la mancha",
+   "intencion": "actuar",
+   "causa": "el hongo y las toxinas ya están por todo el pan",
+   "pasa": [
+    {
+     "quien": "lucia",
+     "hace": "deja el cuchillo sobre la tabla",
+     "t": "Por",
+     "hasta": "pan"
+    },
+    {
+     "quien": "lucia",
+     "hace": "empuja el pan entero lejos del cuchillo",
+     "t": "cortar",
+     "hasta": "verde"
+    },
+    {
+     "quien": "lucia",
+     "hace": "levanta el pan entero de la tabla con las dos manos",
+     "t": "entero",
+     "hasta": "mancha"
+    }
+   ]
+  },
+  {
+   "en": [
+    12
+   ],
+   "cuenta": "Lucía se acerca a olerlo y las esporas le suben a la cara",
+   "intencion": "asustar",
+   "causa": "quiere comprobar si todavía sirve",
+   "pasa": [
+    {
+     "quien": "lucia",
+     "hace": "se inclina hacia el pan para olerlo de cerca",
+     "t": "ocurra",
+     "hasta": "sirve"
+    },
+    {
+     "quien": "esporas",
+     "hace": "salen del pan y suben hacia la nariz de Lucía",
+     "t": "olerlo",
+     "hasta": "pulmones"
+    },
+    {
+     "quien": "lucia",
+     "hace": "se echa hacia atrás tosiendo y se tapa la cara",
+     "t": "pulmones"
+    }
+   ]
+  },
+  {
+   "en": [
+    13
+   ],
+   "cuenta": "El queso duro y la zanahoria aguantan la presión mientras la rebanada de pan se hunde",
+   "intencion": "situar",
+   "causa": "no todos los alimentos con moho se tiran",
+   "pasa": [
+    {
+     "quien": "lucia",
+     "hace": "presiona el queso duro con el pulgar y queda firme",
+     "t": "excepción",
+     "hasta": "salva"
+    },
+    {
+     "quien": "lucia",
+     "hace": "presiona la zanahoria con el pulgar y también queda firme",
+     "t": "costumbre"
+    },
+    {
+     "quien": "rebanada",
+     "hace": "se hunde bajo el dedo de Lucía",
+     "t": "aguantan",
+     "hasta": "más"
+    }
+   ]
+  },
+  {
+   "en": [
+    14
+   ],
+   "cuenta": "A esos se les corta alrededor y por debajo de la mancha",
+   "intencion": "detallar",
+   "causa": "son firmes y el hongo no pasa tan profundo",
+   "pasa": [
+    {
+     "quien": "lucia",
+     "hace": "corta un anillo alrededor de la mancha del queso",
+     "t": "esos",
+     "hasta": "alrededor"
+    },
+    {
+     "quien": "lucia",
+     "hace": "saca la parte de abajo con la mancha",
+     "t": "debajo"
+    }
+   ]
+  },
+  {
+   "en": [
+    15
+   ],
+   "cuenta": "Lucía cierra la bolsa y tira el pan entero a la basura",
+   "intencion": "actuar",
+   "causa": "ya sabe que la manchita contamina todo el pan",
+   "pasa": [
+    {
+     "quien": "lucia",
+     "hace": "toma la bolsa del pan con las dos manos",
+     "t": "veas",
+     "hasta": "bolsa"
+    },
+    {
+     "quien": "lucia",
+     "hace": "cierra la bolsa con el pan adentro",
+     "t": "bolsa"
+    },
+    {
+     "quien": "lucia",
+     "hace": "suelta el pan completo dentro de la basura",
+     "t": "completo"
+    }
+   ]
+  },
+  {
+   "en": [
+    16
+   ],
+   "cuenta": "Lucía saca el panero de la encimera, lo lleva al fregadero y lo lava con agua y jabón",
+   "intencion": "detallar",
+   "causa": "en el panero quedaron esporas del pan viejo",
+   "pasa": [
+    {
+     "quien": "lucia",
+     "hace": "saca el panero de la encimera y lo lleva al fregadero",
+     "t": "Luego",
+     "hasta": "panero"
+    },
+    {
+     "quien": "lucia",
+     "hace": "lo lava con agua tibia y jabón",
+     "t": "agua",
+     "hasta": "jabón"
+    },
+    {
+     "quien": "lucia",
+     "hace": "lo deja escurrir al aire antes de guardarlo",
+     "t": "Déjalo",
+     "hasta": "pan"
+    }
+   ]
+  },
+  {
+   "en": [
+    17
+   ],
+   "cuenta": "Lucía lleva el plato con la rebanada que creía limpia y la tira a la basura",
+   "intencion": "actuar",
+   "causa": "el pan entero ya salió de la mesa",
+   "pasa": [
+    {
+     "quien": "lucia",
+     "hace": "lleva el plato con la rebanada limpia hacia la basura",
+     "t": "ahorras",
+     "hasta": "rebanada"
+    },
+    {
+     "quien": "lucia",
+     "hace": "tira la rebanada a la basura",
+     "t": "compensa",
+     "hasta": "casa"
+    }
+   ]
+  },
+  {
+   "en": [
+    18
+   ],
+   "cuenta": "El plato del pan queda vacío: una manchita bastó para sacar el pan entero",
+   "intencion": "detallar",
+   "causa": "la regla ya se cumplió",
+   "pasa": [
+    {
+     "quien": "lucia",
+     "hace": "deja el plato vacío sobre la mesa",
+     "t": "manchita",
+     "hasta": "avisando"
+    },
+    {
+     "quien": "lucia",
+     "hace": "cierra la tapa de la basura con el pie",
+     "t": "entero",
+     "hasta": "mesa"
+    }
+   ]
+  },
+  {
+   "en": [
+    19
+   ],
+   "cuenta": "Lucía deja el cuchillo, señala la basura cerrada y cruza los brazos mirando a cámara",
+   "intencion": "actuar",
+   "causa": "quiere saber qué hace quien mira en su casa",
+   "pasa": [
+    {
+     "quien": "lucia",
+     "hace": "deja el cuchillo sobre la mesa",
+     "t": "digas",
+     "hasta": "haces"
+    },
+    {
+     "quien": "lucia",
+     "hace": "señala la basura cerrada con la mano",
+     "t": "cortas",
+     "hasta": "verde"
+    },
+    {
+     "quien": "lucia",
+     "hace": "cruza los brazos y mira de frente a la cámara",
+     "t": "entero",
+     "hasta": "entero"
+    }
+   ]
+  }
+ ]
+}

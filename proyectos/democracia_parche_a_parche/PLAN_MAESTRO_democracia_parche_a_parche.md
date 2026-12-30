@@ -1,10 +1,10 @@
 # PLAN MAESTRO VIRAL EN 2 FASES — `democracia_parche_a_parche`
 
 > **Documento director completo de producción en VIDEOCODE** (Guion · Dirección visual plano a plano · Estilo nuevo «Colcha de Parches» · Ingeniería de audio · Ejecución en 2 compuertas · Publicación).
-> Proyecto piloto del estilo nuevo definido en [`reglas/ESTILO_COLCHA_DE_PARCHES.md`](../../reglas/ESTILO_COLCHA_DE_PARCHES.md). Tema: **cómo funciona y cómo evolucionó la democracia**, contado como una cadena **problema → solución → nuevo problema → nueva solución**, sin fechas, hasta la actualidad.
+> Proyecto piloto del estilo nuevo definido en [`proyectos/democracia_parche_a_parche/ESTILO_COLCHA_DE_PARCHES.md`](ESTILO_COLCHA_DE_PARCHES.md). Tema: **cómo funciona y cómo evolucionó la democracia**, contado como una cadena **problema → solución → nuevo problema → nueva solución**, sin fechas, hasta la actualidad.
 >
 > **Reglas operativas obligatorias para el agente ejecutor (NO NEGOCIABLES):**
-> 1. **Lectura permitida (y solo esta):** este plan · [`reglas/ESTILO_COLCHA_DE_PARCHES.md`](../../reglas/ESTILO_COLCHA_DE_PARCHES.md) · [`reglas/API_LIBRERIA.md`](../../reglas/API_LIBRERIA.md) · [`reglas/limites_duros.json`](../../reglas/limites_duros.json) · `APRENDIZAJES.md`. **Prohibido** leer `libreria/*.js` o la `utileria/` de otros proyectos. **Única excepción:** copiar como plantilla de arranque `proyectos/rentar_vs_comprar_casa/index.html` y `proyecto.js` (≈60 líneas en total), cambiando id, título, fondo `#F8EFDD` y los 20 imports de beats.
+> 1. **Lectura permitida (y solo esta):** este plan · [`proyectos/democracia_parche_a_parche/ESTILO_COLCHA_DE_PARCHES.md`](ESTILO_COLCHA_DE_PARCHES.md) · [`reglas/API_LIBRERIA.md`](../../reglas/API_LIBRERIA.md) · [`reglas/limites_duros.json`](../../reglas/limites_duros.json) · `APRENDIZAJES.md`. **Prohibido** leer `libreria/*.js` o la `utileria/` de otros proyectos. **Única excepción:** copiar como plantilla de arranque `proyectos/rentar_vs_comprar_casa/index.html` y `proyecto.js` (≈60 líneas en total), cambiando id, título, fondo `#F8EFDD` y los 20 imports de beats.
 > 2. **Fuente única de límites:** si algo de este plan difiere de `reglas/limites_duros.json` o de lo que exige `pre:vuelo`/`auditoria_qa`, **manda el motor**; ajusta el guion, no el límite. Las cifras de esta ficha son calibraciones, no copias del JSON.
 > 3. **Compuerta 1 en verde antes de tocar un solo archivo visual (0 tokens visuales):** `guion.json` → `audio` → `anclas:palabras` → `auditoria_qa --solo-guion-audio` con `estado_general === "aprobado"`. No existe `utileria/` ni `beats/` hasta entonces. **Sin scripts generadores de música** (`generar_musica*.py`, `generar_fondo_*.py`): se usa la pista oficial.
 > 4. **Sin atajos ni beats estáticos:** cada beat tiene **4 capas activas** (`fondo`, `medio`, `heroe`, `frente`) y **3 fases reales en segundos** (A planteamiento vivo → B golpe en `tBomba` + `crearFXPantalla` → C vida continua hasta `duracion`). Determinismo puro (`hash01`; cero `Math.random`/`Date.now`/`performance.now`/`requestAnimationFrame`/CSS `transition`/emojis Unicode/`X5`).
@@ -122,7 +122,7 @@ Cada fila es un **ciclo**: un problema real de cualquier sistema de decisión co
 
 ## 2. Dirección visual: el estilo «Colcha de Parches»
 
-> Especificación completa y reglas duras en [`reglas/ESTILO_COLCHA_DE_PARCHES.md`](../../reglas/ESTILO_COLCHA_DE_PARCHES.md). Aquí se fija lo que **este video** necesita.
+> Especificación completa y reglas duras en [`proyectos/democracia_parche_a_parche/ESTILO_COLCHA_DE_PARCHES.md`](ESTILO_COLCHA_DE_PARCHES.md). Aquí se fija lo que **este video** necesita.
 
 ### 2.1 Paleta (`C` en `utileria/colcha.js`)
 
@@ -176,7 +176,7 @@ Frontera **S→P en `hiloRojo`**, **P→S en `hiloVerde`**. Definir `TRANSICIONE
 > **Cómo leer cada beat.** `tBomba` = instante de la palabra bomba en `ANCLAS` (no es fijo). Las acciones se anclan a **palabras** (`S.palabra('…')`), no a segundos. «Progreso» en los SFX es una **estimación** a partir de la posición de la palabra; tras `anclas:palabras` **recalcula** cada `enProgreso` para que el golpe caiga en `[−0.10 s, +0.03 s]` del evento visual. Los SFX son archivos reales de `libreria/audio/sfx/`.
 > **Pausas en `guion.json`:** `pausaPreSeg: 0.08`, `pausaPostSeg: 0.32` en todos los beats (media 0.40 s); en B20 `pausaPostSeg: 0.36`. Confirma contra `pre:vuelo` (media y máximo).
 > **Convención de bombas:** problema → `fondo: C.hiloRojo, color: #FFFFFF`; solución → `fondo: C.hiloVerde, color: #FFFFFF`; gancho y cierre → `fondo: C.dorado, color: C.tinta`; B19 → `fondo: C.azulPueblo, color: #FFFFFF`.
-> **Plantilla de cada beat de ciclo** (ver `reglas/ESTILO_COLCHA_DE_PARCHES.md` §2): sello `PERO`/`ENTONCES` en la palabra correspondiente → escena → golpe en `tBomba` (grieta en P / puntada final en S + `flash`) → vida continua.
+> **Plantilla de cada beat de ciclo** (ver `proyectos/democracia_parche_a_parche/ESTILO_COLCHA_DE_PARCHES.md` §2): sello `PERO`/`ENTONCES` en la palabra correspondiente → escena → golpe en `tBomba` (grieta en P / puntada final en S + `flash`) → vida continua.
 
 ---
 
@@ -649,7 +649,7 @@ Frontera **S→P en `hiloRojo`**, **P→S en `hiloVerde`**. Definir `TRANSICIONE
 ### FASE 2 / COMPUERTA 2 — Esqueletos, utilería de la colcha y tandas de 5 beats (misma sesión)
 
 1. **2A — Lectura única, esqueletos y utilería:**
-   - Lee **únicamente**: este plan (§0, §2, §3, §5), `reglas/ESTILO_COLCHA_DE_PARCHES.md`, `reglas/API_LIBRERIA.md`.
+   - Lee **únicamente**: este plan (§0, §2, §3, §5), `proyectos/democracia_parche_a_parche/ESTILO_COLCHA_DE_PARCHES.md`, `reglas/API_LIBRERIA.md`.
    - Genera esqueletos (0 tokens): `npm run esqueleto:beat -- --proyecto=democracia_parche_a_parche --modo=papel2d --todos`
    - Copia como plantilla `index.html` y `proyecto.js` de `proyectos/rentar_vs_comprar_casa/` (cambia id, título, fondo `#F8EFDD` y `urlAudioMezcla`).
    - Crea la utilería del §2.6 (`colcha.js`, `ciudadanos.js`, `ilustraciones.js`) con SVG vectorial (`objeto(padre, html, w, h)`), trazos 5–6 px tinta, bordes dentados con `hash01`, **cero emojis, cero `Math.random`**. Inserta en `proyecto.js` `await precargarFuentes()`.
@@ -674,12 +674,12 @@ Frontera **S→P en `hiloRojo`**, **P→S en `hiloVerde`**. Definir `TRANSICIONE
    ```bash
    npm run aprendizajes && npm run mapa
    ```
-   - Si el piloto aprueba el checklist de `reglas/ESTILO_COLCHA_DE_PARCHES.md` §10, propón extraer `crearGrieta/crearParche/crearCostura/crearAguja` a `libreria/papel2d/` (decisión del usuario).
+   - Si el piloto aprueba el checklist de `proyectos/democracia_parche_a_parche/ESTILO_COLCHA_DE_PARCHES.md` §10, propón extraer `crearGrieta/crearParche/crearCostura/crearAguja` a `libreria/papel2d/` (decisión del usuario).
 
 ### 5.1 Prompts listos para pegar al agente ejecutor
 
 - **Prompt Compuerta 1:** *«Lee `proyectos/democracia_parche_a_parche/PLAN_MAESTRO_democracia_parche_a_parche.md` (bloque AUTO, §0, §3, §4, §5 Compuerta 1), `reglas/limites_duros.json` y `APRENDIZAJES.md`. PROHIBIDO leer `libreria/*.js` o utilería de otros proyectos, PROHIBIDO crear scripts de música (usa `fondo_adictivo_v1` a `volumenDb: -10`) y PROHIBIDO crear archivos visuales todavía. Crea `guion.json` con los 20 beats literales del §3 (plantilla §4.6), corre `pre:vuelo`, genera voz + `anclas:palabras` + `auditoria_qa --solo-guion-audio` hasta quedar en verde, y cierra con `node scripts/estado_plan.mjs --proyecto=democracia_parche_a_parche && npm run tokens:runs`.»*
-- **Prompt Compuerta 2 (por tanda, misma sesión, con puerta anti-PowerPoint):** *«Lee ÚNICAMENTE este plan (§2, §3 de los beats X..Y), `reglas/ESTILO_COLCHA_DE_PARCHES.md` y `reglas/API_LIBRERIA.md`. Confirma que `qa_guion_audio.json` está aprobado. Genera esqueletos con `npm run esqueleto:beat -- --proyecto=democracia_parche_a_parche --modo=papel2d --todos` si no existen y programa SOLO los beats X..Y respetando: (a) cero cajas-con-texto, solo escenas de papel con sub-piezas animables a 520–600 px; (b) 4 capas `fondo/medio/heroe/frente` + colcha de fondo con el estado de celdas del §2.2 + `crearFXPantalla`; (c) `t` en SEGUNDOS, acciones ancladas a palabras con `S.palabra()`, 3 fases A/B(`tBomba`)/C vivas hasta `dur`; (d) sello PERO/ENTONCES en su palabra. Corre `pre:vuelo --solo-sintaxis` + `ver:beats --beats=X..Y`, ABRE `ver_beats.png` con visión y RECHAZA/re-anima cualquier beat congelado o tipo letrero. Al aprobar: `node scripts/estado_plan.mjs --proyecto=democracia_parche_a_parche --visto=X-Y && npm run tokens:runs`.»*
+- **Prompt Compuerta 2 (por tanda, misma sesión, con puerta anti-PowerPoint):** *«Lee ÚNICAMENTE este plan (§2, §3 de los beats X..Y), `proyectos/democracia_parche_a_parche/ESTILO_COLCHA_DE_PARCHES.md` y `reglas/API_LIBRERIA.md`. Confirma que `qa_guion_audio.json` está aprobado. Genera esqueletos con `npm run esqueleto:beat -- --proyecto=democracia_parche_a_parche --modo=papel2d --todos` si no existen y programa SOLO los beats X..Y respetando: (a) cero cajas-con-texto, solo escenas de papel con sub-piezas animables a 520–600 px; (b) 4 capas `fondo/medio/heroe/frente` + colcha de fondo con el estado de celdas del §2.2 + `crearFXPantalla`; (c) `t` en SEGUNDOS, acciones ancladas a palabras con `S.palabra()`, 3 fases A/B(`tBomba`)/C vivas hasta `dur`; (d) sello PERO/ENTONCES en su palabra. Corre `pre:vuelo --solo-sintaxis` + `ver:beats --beats=X..Y`, ABRE `ver_beats.png` con visión y RECHAZA/re-anima cualquier beat congelado o tipo letrero. Al aprobar: `node scripts/estado_plan.mjs --proyecto=democracia_parche_a_parche --visto=X-Y && npm run tokens:runs`.»*
 
 ---
 

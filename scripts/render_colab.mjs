@@ -9,7 +9,7 @@ import { motivosRitmo } from './auditoria_ritmo.mjs';
 import { motivosVisual } from './auditoria_visual.mjs';
 import { motivosPiezas } from './piezas.mjs';
 import { motivosJuezDireccion } from './juez_direccion.mjs';
-import { ejecutarEnColab } from './en_colab.mjs';
+import { ejecutarEnColab, sesionOcupadaLocal } from './en_colab.mjs';
 import { RAIZ_REPO as RAIZ, resolverRutasProyecto } from './nucleo_proyectos.mjs';
 
 /** Recibe las mismas opciones que render_video.mjs y devuelve su código de salida. */
@@ -23,7 +23,8 @@ export async function ejecutarRenderColab(argv) {
   if (bloqueo.length) throw new Error(`[compuertas] render bloqueado:\n- ${bloqueo.join('\n- ')}`);
   const args = argv.filter((a) => a !== '--apagar-colab' && a !== '--incluir-modelos-3d');
   const { codigo } = await ejecutarEnColab({ ids: [id], comando: ['node', 'scripts/render_video.mjs', ...args] });
-  if (argv.includes('--apagar-colab') || process.env.VIDEOCODE_COLAB_AUTO_STOP === '1') spawnSync('npm', ['run', '-s', 'colab:apagar'], { cwd: RAIZ });
+  // Si el render pasó a la PC, Colab la tiene otro video: no se le apaga.
+  if ((argv.includes('--apagar-colab') || process.env.VIDEOCODE_COLAB_AUTO_STOP === '1') && !sesionOcupadaLocal()) spawnSync('npm', ['run', '-s', 'colab:apagar'], { cwd: RAIZ });
   return codigo;
 }
 

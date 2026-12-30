@@ -541,7 +541,7 @@ export function calcularHashUtileria(dirProyecto) {
 }
 
 /**
- * `--forzar` es solo para el dueño. Los agentes (Claude, Codex, agentmesh…) ejecutan comandos sin
+ * `--forzar` es solo para el dueño. Los agentes (Claude, Codex, Gemini…) ejecutan comandos sin
  * terminal interactiva, así que se bloquean aquí; una persona en su terminal debe teclear el id del
  * proyecto para confirmar. Lanza un error si no se confirma.
  */

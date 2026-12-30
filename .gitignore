@@ -45,8 +45,7 @@ Reportes de rendimiento/*.csv
 proyectos/*/rendimiento/*
 !proyectos/*/rendimiento/datos.json
 
-# === Copias retiradas y salidas sueltas de otros programas ===
-_retirado/
+# === Salidas sueltas de otros programas ===
 /result.json
 
 # === Modo directo: se regeneran solos ===

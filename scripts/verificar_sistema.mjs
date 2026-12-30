@@ -100,10 +100,24 @@ for (const dir of dirsCodigo) {
     }
   }
 }
-const registrados = new Set(Object.values(scriptsNpm).map((c) => String(c).match(/\b(scripts\/[^\s"']+\.mjs)\b/)?.[1]).filter(Boolean));
+const registrados = new Set(
+  Object.values(scriptsNpm).flatMap((c) => [...String(c).matchAll(/\b(scripts\/[^\s"']+\.mjs)\b/g)].map((m) => m[1]))
+);
+// Detectar claves duplicadas dentro del bloque "scripts" de package.json.
+{
+  const rawPkg = readFileSync('package.json', 'utf8');
+  const bloqueScripts = rawPkg.match(/"scripts"\s*:\s*\{([\s\S]*?)\}/);
+  if (bloqueScripts) {
+    const vistos = new Set();
+    for (const m of bloqueScripts[1].matchAll(/"([^"]+)"\s*:/g)) {
+      if (vistos.has(m[1])) errores.push(`package.json: script npm duplicado "${m[1]}"`);
+      vistos.add(m[1]);
+    }
+  }
+}
 for (const p of todosMjs) {
   if (registrados.has(p)) continue;
-  if (p.startsWith('scripts/archivo/')) continue; // archivo deliberado: no es huérfano accidental
+  if (/^scripts\/probar_/.test(p) && contenidos.get(p).includes('node:test')) continue; // las descubre probar_todo.mjs (`npm test`)
   const base = path.basename(p);
   const importado = [...contenidos.entries()].some(([otra, texto]) => otra !== p && (texto.includes(`'./${base}'`) || texto.includes(`'../scripts/${base}'`) || texto.includes(`/${base}'`)))
     || textosCodigo.some((texto) => texto.includes(`/${base}'`) || texto.includes(`/${base}"`));

@@ -59,7 +59,8 @@ export function puntuarGanchos(ganchos) {
 }
 
 /** Fallos del plan contra el guion: [{ beat: 'beat_03' | null, mensaje }]. `textos`: lo que se dice en cada parte, en orden. */
-export function revisarPlan(plan, textos, { parte = 'beat', puntuar = puntuarGanchos } = {}) {
+/** `imagen: false`: el video lleva storyboard, que ya dice qué se ve en cada plano. */
+export function revisarPlan(plan, textos, { parte = 'beat', imagen = true, puntuar = puntuarGanchos } = {}) {
   const errores = [];
   const falla = (mensaje, n = null) => errores.push({ beat: n && `beat_${String(n).padStart(2, '0')}`, mensaje });
   if (!plan || typeof plan !== 'object') return [{ beat: null, mensaje: 'Falta "plan": ganchos, mapa y dirección.' }];
@@ -89,7 +90,7 @@ export function revisarPlan(plan, textos, { parte = 'beat', puntuar = puntuarGan
   else {
     mapa.forEach((m, i) => {
       if (!TIPOS_MAPA.includes(m.tipo)) falla(`En el mapa, "tipo" debe ser: ${TIPOS_MAPA.join(', ')}.`, m.n);
-      if (vacio(m.entrega) || vacio(m.imagen)) falla('En el mapa falta "entrega" o "imagen".', m.n);
+      if (vacio(m.entrega) || (imagen && vacio(m.imagen))) falla(`En el mapa falta "entrega"${imagen ? ' o "imagen"' : ''}.`, m.n);
       if (i < mapa.length - 1 && vacio(m.deja)) falla('En el mapa falta "deja": la duda que hace seguir viendo.', m.n);
       if (i && iguales(m.entrega, mapa[i - 1].entrega)) falla(`Entrega lo mismo que la parte anterior: une las dos o da algo nuevo.`, m.n);
     });

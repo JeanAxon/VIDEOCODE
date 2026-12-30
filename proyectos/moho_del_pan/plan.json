@@ -1,0 +1,219 @@
+{
+ "puntos": [
+  {
+   "punto": "El moho tiene ramas y raíces finísimas que se meten muy profundo en el pan poroso, así que cortar solo la mancha verde no elimina el hongo que ya está adentro.",
+   "partes": [
+    1,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "punto": "Junto al moho pueden crecer bacterias invisibles y algunos mohos sueltan toxinas; por eso el pan con moho se tira entero y no se huele para revisarlo.",
+   "partes": [
+    9,
+    10,
+    11,
+    12,
+    17
+   ]
+  },
+  {
+   "punto": "La excepción son los quesos duros y las verduras firmes como la zanahoria: a esos sí se les corta alrededor y por debajo de la mancha.",
+   "partes": [
+    13,
+    14
+   ]
+  },
+  {
+   "punto": "Qué hacer en casa: cerrar la bolsa, tirar el pan completo y lavar el panero con agua tibia y jabón.",
+   "partes": [
+    15,
+    16
+   ]
+  }
+ ],
+ "ganchos": [
+  "Cortar la parte verde del pan no te salva del moho. Debajo de esa manchita ya hay raíces por todo el pan.",
+  "Ese pan que cortaste por la orilla sigue lleno de moho por dentro aunque se vea limpio.",
+  "Le quitas la manchita verde al pan y te lo comes. Sin saberlo ya te comiste las raíces del hongo."
+ ],
+ "elegido": 1,
+ "porque": "Se ve la escena cotidiana del pan y el cuchillo, el error de creer que lo verde es todo y lo que se pierde: comer hongo y toxinas escondidas en la parte que parecía limpia.",
+ "pregunta": "¿Qué tan lejos llega el moho por dentro del pan y qué se hace con el resto?",
+ "mapa": [
+  {
+   "n": 1,
+   "tipo": "gancho",
+   "entrega": "La mancha verde no es todo el moho: ya hay raíces dentro del pan.",
+   "deja": "¿Qué tan profundo pueden llegar esas raíces?"
+  },
+  {
+   "n": 2,
+   "tipo": "mecanismo",
+   "entrega": "La escena cotidiana: la bolsa abierta, el cuchillo y la mano a punto de cortar.",
+   "deja": "¿Qué cree que va a lograr con ese corte?"
+  },
+  {
+   "n": 3,
+   "tipo": "mecanismo",
+   "entrega": "La costumbre de muchas casas: cortar lo verde y comer el resto limpio.",
+   "deja": "¿De verdad el corte deja limpio lo demás?"
+  },
+  {
+   "n": 4,
+   "tipo": "mecanismo",
+   "entrega": "La mano corta la mancha y guarda la rebanada que se ve brillante.",
+   "deja": "¿Qué hay debajo de esa orilla limpia?"
+  },
+  {
+   "n": 5,
+   "tipo": "prueba",
+   "entrega": "La rebanada gigante en corte muestra la red de hilos blancos bajo la orilla que parecía limpia.",
+   "deja": "¿Por qué el hilo puede bajar tanto?"
+  },
+  {
+   "n": 6,
+   "tipo": "mecanismo",
+   "entrega": "El moho no es solo la pelusa verde de la corteza.",
+   "deja": "¿Qué es entonces lo que se ve verde?"
+  },
+  {
+   "n": 7,
+   "tipo": "mecanismo",
+   "entrega": "El moho es un hongo con ramas y raíces finísimas como hilos que casi no se notan.",
+   "deja": "¿Qué encuentra el hongo en el pan para viajar tan lejos?"
+  },
+  {
+   "n": 8,
+   "tipo": "mecanismo",
+   "entrega": "El pan es puro poro y esos huecos son túneles perfectos para los hilos.",
+   "deja": "¿Qué otra cosa puede viajar con el moho?"
+  },
+  {
+   "n": 9,
+   "tipo": "giro",
+   "entrega": "Junto al moho pueden crecer bacterias invisibles.",
+   "deja": "¿Y qué más puede dejar el hongo aunque no se vea?"
+  },
+  {
+   "n": 10,
+   "tipo": "giro",
+   "entrega": "Algunos mohos sueltan toxinas que te pueden enfermar aunque no los veas.",
+   "deja": "Si no se ve, ¿cómo se maneja el pan en casa?"
+  },
+  {
+   "n": 11,
+   "tipo": "accion",
+   "entrega": "La regla con el pan es tirarlo entero aunque solo una rebanada tenga la mancha.",
+   "deja": "¿Se puede oler para comprobar si sirve?"
+  },
+  {
+   "n": 12,
+   "tipo": "accion",
+   "entrega": "No olerlo: las esporas del moho pueden irritar tus pulmones.",
+   "deja": "¿Entonces ningún alimento con moho se puede salvar?"
+  },
+  {
+   "n": 13,
+   "tipo": "mecanismo",
+   "entrega": "Excepción: queso duro y zanahoria aguantan más.",
+   "deja": "¿Cómo se corta para que sí quede bueno?"
+  },
+  {
+   "n": 14,
+   "tipo": "accion",
+   "entrega": "A esos se les corta alrededor y por debajo de la mancha.",
+   "deja": "¿Y qué se hace con el panero que guardó el pan?"
+  },
+  {
+   "n": 15,
+   "tipo": "accion",
+   "entrega": "Cerrar la bolsa y tirar el pan o pastel completo.",
+   "deja": "¿Basta con tirar el pan?"
+  },
+  {
+   "n": 16,
+   "tipo": "accion",
+   "entrega": "Lavar el panero con agua tibia y jabón y dejarlo secar.",
+   "deja": "¿Vale la pena arriesgarse por una rebanada?"
+  },
+  {
+   "n": 17,
+   "tipo": "prueba",
+   "entrega": "Lo que te ahorras con una rebanada no compensa una intoxicación en tu casa.",
+   "deja": "¿Qué tan grave puede ser esa manchita?"
+  },
+  {
+   "n": 18,
+   "tipo": "prueba",
+   "entrega": "Una sola manchita verde avisa que el pan entero salió de la mesa.",
+   "deja": "¿Cortas lo verde o tiras el pan entero?"
+  },
+  {
+   "n": 19,
+   "tipo": "cierre",
+   "entrega": "Pregunta directa al espectador para que cuente qué hace en su casa.",
+   "deja": ""
+  }
+ ],
+ "direccion": {
+  "metafora": "Una rebanada gigante como edificio poroso: la mancha verde es la fachada y las raíces blancas son tuberías que ya bajaron por todos los pisos.",
+  "distinto": "Los videos anteriores abrían un aparato o un carro para enseñar mecánica; aquí el corte es de comida cotidiana y la amenaza no es una máquina sino una invasión silenciosa que se ve desde la mano del cuchillo.",
+  "siente": {
+   "gancho": "Sorpresa y culpa en primer plano de la mano con el cuchillo y la manchita verde.",
+   "giro": "Revelación en el corte gigante: los hilos blancos bajan bajo la parte limpia y aparecen las bacterias y toxinas invisibles.",
+   "cierre": "Alivio con una regla simple y ganas de responder qué hace cada uno con el pan."
+  },
+  "alternativas": [
+   {
+    "frase": "Cortar la parte verde del pan no te salva del moho.",
+    "ideas": [
+     "Un cuchillo a punto de cortar la mancha verde en la tabla.",
+     "La rebanada gigante con la mancha verde arriba y los hilos blancos bajando en corte.",
+     "La mano que corta la orilla y deja la rebanada brillante sobre el plato."
+    ],
+    "elegida": 2,
+    "porque": "La rebanada en corte abre el misterio de una vez: lo que parece superficial ya está por dentro."
+   },
+   {
+    "frase": "Cortas la mancha con cuidado y guardas la rebanada que se ve brillante.",
+    "ideas": [
+     "La mano corta la mancha y el resto cae a un plato limpio.",
+     "El cuchillo tapa la mancha verde y al levantarlo aparece la red blanca debajo.",
+     "La rebanada gigante gira y enseña los túneles del poro llenos de hilos."
+    ],
+    "elegida": 2,
+    "porque": "El cuchillo que levanta la ilusión hace visible el fallo del remedio en el mismo movimiento."
+   },
+   {
+    "frase": "Por eso la regla con el pan no es cortar lo verde.",
+    "ideas": [
+     "Un sello rojo cae sobre la mancha con la orden de tirar todo.",
+     "Lucía deja el cuchillo sobre la tabla y retira el pan entero con las dos manos.",
+     "La mano empuja el pan entero a la basura y el plato queda vacío."
+    ],
+    "elegida": 2,
+    "porque": "Lucía retira el pan entero de la tabla: el gesto convierte la explicación en una orden que se ve y se recuerda."
+   },
+   {
+    "frase": "¿Le cortas la parte verde al pan o lo tiras entero?",
+    "ideas": [
+     "La mano duda entre el cuchillo y la basura.",
+     "Dos platos frente a frente: uno con la mancha cortada y otro con el pan entero en la basura.",
+     "La mano cierra la bolsa y se queda mirando la mancha."
+    ],
+    "elegida": 2,
+    "porque": "Los dos platos hacen visible la duda que se pregunta al final y dejan la respuesta en manos del público."
+   }
+  ]
+ },
+ "prediccion": {
+  "tipo": "cambio",
+  "retencionPct": 26,
+  "causa": "mitad",
+  "cambio": "Adelantar el giro antes de la mitad: la rebanada en corte muestra las raíces en el parte 5 y los partes 9 y 10 abren la pregunta de las bacterias y toxinas antes de dar la regla, en vez de guardar toda la explicación para el final."
+ }
+}

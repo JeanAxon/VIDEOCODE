@@ -1,7 +1,7 @@
 # APRENDIZAJES — VIDEOCODE
 
 > **Memoria corta del repo.** Léela al empezar (≈40 líneas) en vez de reconstruir el historial.
-> Autogenerada por `npm run aprendizajes` desde `.agentmesh/runs/`, `salida/*/gasto_tokens.json`, `salida/*/qa_resultados.json` y `Reportes de rendimiento/*.csv`.
+> Autogenerada por `npm run aprendizajes` desde `salida/*/gasto_tokens.json`, `salida/*/qa_resultados.json` y `Reportes de rendimiento/*.csv`.
 
 ## Reglas activas (leer solo esto)
 
@@ -9,30 +9,24 @@
 - El video con más vistas fue «Una transferencia de un desconocido puede ser una trampa» (`transferencia_desconocida_trampa_flash`): 261,759 vistas y 54.2 % de retención. Copia su gancho y estructura, no solo el tema.
 - Cadencia: hubo hasta 6 publicaciones el mismo día (15 día(s) con lote). Límite operativo: 1 Reel/día; espacia las publicaciones para medir retención y comentarios sin canibalizarse.
 - 3 proyecto(s) acumulan más de 2 rondas de corrección (el mayor: `trampa_cuenta_conjunta`, 9 rondas, 1,326,371 tokens). Define "hecho" y valida con QA antes de la primera ronda.
-- 100% del gasto registrado es estimado. Importa el uso real con `npm run tokens:runs` antes de optimizar.
-- QA: la regla `palabras_por_frase` (Palabras por frase) falla o alerta en 30 proyecto(s). Revisa `salida/<id>/qa_resultados.json` antes del render.
-- 9 proyecto(s) se rehicieron sin rondas de corrección (el mayor: `pollo_naranja`, 599,517 tokens). Usa `npm run contexto` + `npm run render:rapido` en lugar de reescribir.
-- Dirección: `ritmo_sin_novedad` (más de lo permitido sin nada nuevo en pantalla) falló en 3 proyectos. Resolverlo en validador: la partitura debe rechazar el hueco antes del render. Luego `npm run aprender:direccion -- --promover=ritmo_sin_novedad`.
+- QA: la regla `beat_sfx_inicio` (SFX al corte del beat) falla o alerta en 14 proyecto(s). Revisa `salida/<id>/qa_resultados.json` antes del render.
+- 10 proyecto(s) se rehicieron sin rondas de corrección (el mayor: `codigo_seis_numeros`, 22,353,291 tokens). Usa `npm run contexto` + `npm run render:rapido` en lugar de reescribir.
 
 ## Datos reales acumulados
 
 | Métrica | Valor |
 |---|---:|
-| Corridas de agente | 0 (0 OK · 0 fallidas) |
-| Tokens de agente | 0 |
-| Tokens perdidos en fallos/timeouts | 0 (0%) |
-| Tokens leídos de caché (no sumados) | 0 |
-| Gasto por proyecto (28 con registro) | 14,381,930 |
-| Medición exacta vs estimada | 0 exactos · 14,381,930 estimados |
+| Gasto por proyecto (32 con registro) | 511,933,012 |
+| Medición exacta vs estimada | 504,290,491 exactos · 7,642,521 estimados |
 | Proyectos con informe QA | 30 |
 
 **Reglas QA que más fallan:**
 
-- `palabras_por_frase` — Palabras por frase · calificada en 30 proyecto(s)
-- `conectores_giro` — Conectores de giro (%) · calificada en 30 proyecto(s)
-- `formula_modo_visual` — Fórmula: Modo visual (pastel/verde vs oscuro) · calificada en 30 proyecto(s)
-- `formula_curva_sfx_crescendo` — Fórmula: Curva de SFX decreciente · calificada en 30 proyecto(s)
-- `formula_cantidad_frases` — Fórmula: Cantidad de frases · calificada en 30 proyecto(s)
+- `beat_sfx_inicio` — SFX al corte del beat · alerta en 14 proyecto(s)
+- `saturacion_visual` — Saturación visual (0–1) · fallo en 8 proyecto(s)
+- `contraste_visual` — Contraste visual (0–1) · fallo en 7 proyecto(s)
+- `beat_densidad_sfx` — Cantidad de SFX en beat · alerta en 7 proyecto(s)
+- `brillo_visual` — Brillo visual (0–1) · fallo en 5 proyecto(s)
 
 **Rendimiento real (Facebook):** 60 video(s), retención media 22.8 % · 54 mapeado(s) a proyecto (6 sin mapa).
 
@@ -49,6 +43,9 @@
 ## Bitácora automática (últimas sesiones)
 
 <!-- bitacora:inicio -->
+- 2026-12-30 · 511,933,012 tokens en 32 proyecto(s) · QA débil: beat_sfx_inicio (14)<!-- firma:a37fee92b832 -->
+- 2026-12-30 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: beat_sfx_inicio (14)<!-- firma:9bc7aeb8a0c0 -->
+- 2026-12-30 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: beat_sfx_inicio (14)<!-- firma:c5e6fb961955 -->
 - 2026-12-30 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (30)<!-- firma:fc88398f6e45 -->
 - 2026-12-30 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (30)<!-- firma:21b7fe80bd43 -->
 - 2026-12-29 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (29)<!-- firma:fc80b11f5814 -->
@@ -66,9 +63,6 @@
 - 2026-12-26 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (26)<!-- firma:b7df90327d59 -->
 - 2026-12-26 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (25)<!-- firma:fbab8b328d13 -->
 - 2026-12-26 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (25)<!-- firma:471ae87a6f6b -->
-- 2026-12-26 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (26)<!-- firma:d8644bbcf99e -->
-- 2026-12-26 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (26)<!-- firma:82f06f951063 -->
-- 2026-12-26 · 0 corridas (0 OK) · 0 tokens de agente · 0 perdidos · 0 timeout(s) · 0 límite(s) · QA débil: palabras_por_frase (26)<!-- firma:e8131faa37bc -->
 <!-- bitacora:fin -->
 
 <!-- manual:inicio -->

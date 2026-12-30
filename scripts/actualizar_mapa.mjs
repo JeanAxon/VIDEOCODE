@@ -1,4 +1,4 @@
-// Generador y vigilante automático de MAPA_PROYECTO.md para VIDEOCODE.
+// Generador y vigilante automático de mapa/ para VIDEOCODE.
 // Escanea motor/, libreria/, scripts/, interfaz/, proyectos/, salida/ y reglas/
 // para mantener un documento maestro compacto que ahorra tokens a cualquier agente IA.
 //
@@ -17,15 +17,12 @@ import generarCatalogoEstilos from './generar_catalogo_estilos.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.resolve(__dirname, '..');
-const RUTA_MAPA = path.join(RAIZ, 'MAPA_PROYECTO.md');
 const CARPETA_MAPA = path.join(RAIZ, 'mapa');
 const RUTA_INDICE_MAPA = path.join(CARPETA_MAPA, 'INDICE.md');
-const RUTA_ARQUITECTURA = path.join(RAIZ, 'ARQUITECTURA_ACTUAL.md');
 
 const CARPETAS_IGNORADAS = new Set([
   'node_modules',
   '.git',
-  '.agentmesh',
   '.snapshots',
   '__pycache__',
   'referencias',
@@ -281,7 +278,7 @@ function escaparCelda(texto) {
   return String(texto || '—').replace(/\|/g, '\\|').replace(/\r?\n/g, ' ').trim() || '—';
 }
 
-/** Genera el contenido completo de MAPA_PROYECTO.md y su huella SHA-256 (sin timestamp). */
+/** Genera el contenido completo del mapa y su huella SHA-256 (sin timestamp). */
 export function construirContenidoMapa() {
   const pkg = leerJsonOpcional(path.join(RAIZ, 'package.json')) || {};
   const modulosMotor = recopilarModulos('motor');
@@ -304,7 +301,7 @@ export function construirContenidoMapa() {
     '> **Actualización automática:** mantenido por `scripts/actualizar_mapa.mjs` (se refresca al ejecutar scripts CLI, al arrancar/editar con Vite o en modo continuo con `npm run mapa:vigilar`).'
   );
   lineas.push(
-    '> **Lectura selectiva (ahorra tokens):** usa `mapa/INDICE.md` y lee solo el archivo del área que vas a tocar. Este documento completo queda como referencia.'
+    '> **Lectura selectiva (ahorra tokens):** usa `mapa/INDICE.md` y lee solo el archivo del área que vas a tocar.'
   );
   lineas.push('');
 
@@ -332,11 +329,11 @@ export function construirContenidoMapa() {
   lineas.push('| `salida/<id>/` | Artefactos generados: `cache_audio/`, `audio_tiempos.json`, `mezcla.wav`, `preview.png`, `qa_resultados.json`, `<id>.mp4`, métricas. |');
   lineas.push(`| \`interfaz/\` | Espacio de la interfaz web local (${archivosInterfaz.length} archivo(s): ${archivosInterfaz.map((f) => `\`${rutaRelativa(f)}\``).join(', ') || 'vacío'}). |`);
   lineas.push('| `reglas/` | Contratos y biblia visual (' + (archivosReglas.map((f) => `\`${rutaRelativa(f)}\``).join(', ') || '—') + '). |');
-  lineas.push('| `mapa/` | Vista dividida de este mapa por área (`INDICE.md` + `01_reglas.md` … `07_contratos.md`) para lectura selectiva. |');
+  lineas.push('| `mapa/` | Este mapa, dividido por área (`INDICE.md` + `01_reglas.md` … `07_contratos.md`) para lectura selectiva. |');
   lineas.push('| `archivo/` | Proyectos duplicados retirados con su código y salidas intactos (`archivo/CONSOLIDACION.md`). |');
   lineas.push('');
   lineas.push(
-    '**Documentos raíz:** `AGENTS.md` (guía), `APRENDIZAJES.md` (memoria), `MAPA_PROYECTO.md` y `ARQUITECTURA_ACTUAL.md` (autogenerados).'
+    '**Documentos raíz:** `AGENTS.md` (guía), `APRENDIZAJES.md` (memoria, autogenerada), `RENDIMIENTO.md` y `README.md`.'
   );
   lineas.push('');
 
@@ -478,204 +475,8 @@ export function construirContenidoMapa() {
 }
 
 function leerHuellaActual() {
-  const actual = leerTextoOpcional(RUTA_MAPA);
-  if (!actual) return null;
-  const match = actual.match(/^<!--\s*huella:([a-f0-9]+)\s*-->/);
+  const match = leerTextoOpcional(RUTA_INDICE_MAPA)?.match(/\(huella `([a-f0-9]+)`\)/);
   return match ? match[1] : null;
-}
-
-function leerHuellaDe(ruta) {
-  const actual = leerTextoOpcional(ruta);
-  if (!actual) return null;
-  const match = actual.match(/^<!--\s*huella:([a-f0-9]+)\s*-->/);
-  return match ? match[1] : null;
-}
-
-function listarArchivados() {
-  const carpeta = path.join(RAIZ, 'archivo', 'proyectos');
-  if (!fs.existsSync(carpeta)) return [];
-  return fs
-    .readdirSync(carpeta, { withFileTypes: true })
-    .filter((e) => e.isDirectory() && !CARPETAS_IGNORADAS.has(e.name))
-    .map((e) => e.name)
-    .sort();
-}
-
-/**
- * Genera `ARQUITECTURA_ACTUAL.md` a partir del mismo inventario que el mapa.
- * Todo dato numérico se calcula en cada ejecución: el documento nunca queda obsoleto.
- */
-function construirContenidoArquitectura(marcaTiempo) {
-  const pkg = leerJsonOpcional(path.join(RAIZ, 'package.json')) || {};
-  const modulosMotor = recopilarModulos('motor');
-  const modulosLibreria = recopilarModulos('libreria', { incluirSubcarpetas: true });
-  const modulosScripts = recopilarModulos('scripts');
-  const proyectos = descubrirProyectos();
-  const activos = proyectos.filter((p) => !p.id.startsWith('_'));
-  const pruebas = proyectos.filter((p) => p.id.startsWith('_'));
-  const archivados = listarArchivados();
-  const archivosInterfaz = listarArchivosRecursivo(path.join(RAIZ, 'interfaz'));
-  const archivosReglas = listarArchivosRecursivo(path.join(RAIZ, 'reglas'));
-  const totalBeats = activos.reduce((acc, p) => acc + p.numBeats, 0);
-  const carpetaLibreria = path.join(RAIZ, 'libreria');
-  const subcarpetasLibreria = fs.existsSync(carpetaLibreria)
-    ? fs
-        .readdirSync(carpetaLibreria, { withFileTypes: true })
-        .filter((e) => e.isDirectory() && !CARPETAS_IGNORADAS.has(e.name)).length
-    : 0;
-
-  const lineas = [];
-  lineas.push('# Arquitectura actual — VIDEOCODE');
-  lineas.push('');
-  lineas.push(
-    '> **Documento autogenerado.** Lo escribe `scripts/actualizar_mapa.mjs` en cada `npm run mapa` (y tras cada render). No editar a mano.'
-  );
-  lineas.push(
-    '> Para leer solo lo necesario usa [`mapa/INDICE.md`](mapa/INDICE.md); el inventario completo está en [`MAPA_PROYECTO.md`](MAPA_PROYECTO.md).'
-  );
-  lineas.push('');
-
-  lineas.push('## 1. Resumen ejecutivo');
-  lineas.push('');
-  lineas.push('| Métrica | Valor |');
-  lineas.push('|---|---:|');
-  lineas.push(`| Módulos en \`motor/\` | ${modulosMotor.length} |`);
-  lineas.push(`| Módulos en la raíz de \`libreria/\` | ${modulosLibreria.length} (${subcarpetasLibreria} subcarpeta(s) más) |`);
-  lineas.push(`| Scripts y utilidades en \`scripts/\` | ${modulosScripts.length} |`);
-  lineas.push(`| Documentos de reglas | ${archivosReglas.length} |`);
-  lineas.push(`| Archivos de interfaz | ${archivosInterfaz.length} |`);
-  lineas.push(`| Proyectos activos | ${activos.length} |`);
-  lineas.push(`| Beats en proyectos activos | ${totalBeats} |`);
-  lineas.push(`| Pruebas y demos (\`proyectos/_pruebas/\`) | ${pruebas.length} |`);
-  lineas.push(`| Proyectos archivados en \`archivo/\` | ${archivados.length} |`);
-  lineas.push(`| Integridad | ${archivados.length === 0 ? 'Sin proyectos retirados' : `Ver \`archivo/CONSOLIDACION.md\``} |`);
-  lineas.push('');
-
-  lineas.push('## 2. Capas y dirección de las dependencias');
-  lineas.push('');
-  lineas.push('```text');
-  lineas.push('interfaz/  →  contratos web (postMessage, --json, @@PROGRESO@@)');
-  lineas.push('scripts/   →  orquesta: audio, QA, preview, render, mapa, tokens, snapshots');
-  lineas.push('proyectos/<id>/  →  beats + utilería local + guion.json');
-  lineas.push('libreria/  →  primitivas 3D reutilizables y SFX base');
-  lineas.push('motor/     →  WebGL determinista, materiales toon, HUD, timeline');
-  lineas.push('```');
-  lineas.push('');
-  lineas.push('- `motor/` no importa de `libreria/` ni de `proyectos/`: es la base sin dependencias internas.');
-  lineas.push('- `libreria/` importa de `motor/` (materiales y utilidades de escena) y, en casos puntuales, de otras primitivas.');
-  lineas.push('- `proyectos/<id>/` importa de `motor/`, de `libreria/` y de su propia `utileria/`.');
-  lineas.push('- `scripts/` habla con todo por CLI y sistema de archivos, nunca por import de beats.');
-  lineas.push('- `interfaz/` consume los contratos de §5; no conoce detalles de los beats.');
-  lineas.push('');
-
-  lineas.push('## 3. Inventario de módulos');
-  lineas.push('');
-  for (const [titulo, modulos] of [
-    ['3.1 `motor/`', modulosMotor],
-    ['3.2 `libreria/`', modulosLibreria],
-  ]) {
-    lineas.push(`### ${titulo}`);
-    lineas.push('');
-    lineas.push('| Archivo | Líneas | Exportaciones públicas | Rol |');
-    lineas.push('|---|---:|---|---|');
-    for (const mod of modulos) {
-      const exp = mod.exports.length ? mod.exports.map((e) => `\`${e}\``).join(', ') : '—';
-      lineas.push(`| \`${mod.ruta}\` | ${mod.lineas} | ${escaparCelda(exp)} | ${escaparCelda(mod.descripcion)} |`);
-    }
-    lineas.push('');
-  }
-
-  lineas.push('### 3.3 `scripts/`');
-  lineas.push('');
-  lineas.push('| Archivo | Líneas | Flags CLI | Función |');
-  lineas.push('|---|---:|---|---|');
-  for (const mod of modulosScripts) {
-    const flags = mod.flags.length ? mod.flags.map((f) => `\`${f}\``).join(', ') : '—';
-    lineas.push(`| \`${mod.ruta}\` | ${mod.lineas} | ${escaparCelda(flags)} | ${escaparCelda(mod.descripcion)} |`);
-  }
-  lineas.push('');
-
-  lineas.push('## 4. Proyectos y estado de sus salidas');
-  lineas.push('');
-
-  const tablaProyectos = (lista) => {
-    lineas.push('| Proyecto | Beats | Duración (fuente) | Guion | MP4 | QA |');
-    lineas.push('|---|---:|---|---|---|---|');
-    for (const p of lista) {
-      const dur = p.duracionSeg ? `${p.duracionSeg.toFixed(2)} s (${p.fuenteDuracion})` : '—';
-      const mp4 = p.salidas.some((s) => s.endsWith('.mp4')) ? 'Sí' : 'No';
-      const qa = p.salidas.find((s) => s.startsWith('qa(')) || (p.salidas.includes('qa_resultados.json') ? 'Sí' : 'No');
-      lineas.push(`| \`${p.id}\` | ${p.numBeats} | ${escaparCelda(dur)} | ${p.tieneGuion ? 'Sí' : 'No'} | ${mp4} | ${escaparCelda(qa)} |`);
-    }
-    lineas.push('');
-  };
-
-  tablaProyectos(activos);
-
-  let numeroSub = 1;
-  if (pruebas.length > 0) {
-    lineas.push(`### 4.${numeroSub} Pruebas y demos (\`proyectos/_pruebas/\`)`);
-    lineas.push('');
-    tablaProyectos(pruebas);
-    numeroSub += 1;
-  }
-
-  if (archivados.length > 0) {
-    lineas.push(`### 4.${numeroSub} Proyectos archivados`);
-    lineas.push('');
-    lineas.push(
-      `Retirados del flujo activo sin borrar código ni artefactos. Registro: \`archivo/CONSOLIDACION.md\` · restaurar: \`node scripts/consolidar_duplicados.mjs --restaurar=<id>\`.`
-    );
-    lineas.push('');
-    lineas.push(`| Proyecto archivado |`);
-    lineas.push('|---|');
-    for (const id of archivados) lineas.push(`| \`${id}\` |`);
-    lineas.push('');
-  }
-
-  lineas.push('## 5. Contratos que no se pueden romper');
-  lineas.push('');
-  lineas.push('- **Render determinista:** `window.irAFrame(frame, fps)` y `window.__VIDEOCODE_LISTO__` / `window.__TIMELINE_INFO__`. Playwright depende de ellos.');
-  lineas.push('- **CLI con `--json`:** un objeto JSON por línea en `stdout`; los logs humanos van a `stderr`.');
-  lineas.push('- **Progreso parseable:** líneas `@@PROGRESO@@ {"fase":"...","actual":N,"total":M,"porcentaje":P}`.');
-  lineas.push('- **Rutas de salida:** `salida/<id>/{audio_tiempos.json, qa_resultados.json, gasto_tokens.json, preview.png, <id>.mp4}`.');
-  lineas.push('- **Manifiesto editable:** `proyectos/<id>/proyecto.json` nunca lo sobrescribe el audio; las duraciones reales viven en `salida/<id>/audio_tiempos.json`.');
-  lineas.push('- **Idioma:** código, rutas, variables, eventos JSON y documentación en español.');
-  lineas.push('');
-
-  lineas.push('## 6. Estado y deuda visible (calculado)');
-  lineas.push('');
-  const sinGuion = activos.filter((p) => !p.tieneGuion);
-  const sinAudio = activos.filter((p) => !p.salidas.includes('audio_tiempos.json'));
-  const sinQa = activos.filter((p) => !p.salidas.some((s) => s.startsWith('qa')));
-  const sinVideo = activos.filter((p) => !p.salidas.some((s) => s.endsWith('.mp4')));
-  const lista = (arr) => (arr.length ? arr.map((p) => `\`${p.id}\``).join(', ') : 'ninguno');
-  lineas.push(`- **Sin \`guion.json\`:** ${lista(sinGuion)}.`);
-  lineas.push(`- **Sin \`audio_tiempos.json\`:** ${lista(sinAudio)}.`);
-  lineas.push(`- **Sin auditoría QA:** ${lista(sinQa)}.`);
-  lineas.push(`- **Sin MP4 final:** ${lista(sinVideo)}.`);
-  lineas.push('- **Duplicados:** los detecta `npm run pre:vuelo`; se archivan con `node scripts/consolidar_duplicados.mjs --aplicar`.');
-  lineas.push(`- **Pruebas y demos:** ${pruebas.length} proyecto(s) en \`proyectos/_pruebas/\` (listados en §4, fuera del cómputo de deuda).`);
-  lineas.push('- **Reglas de estilo:** `reglas/ESTILO.md`, `reglas/API_MOTOR.md`, `reglas/DIRECCION_2D_EDITORIAL.md`, `reglas/ESTUDIO_PAPEL2D.md`.');
-  lineas.push('');
-
-  lineas.push('## 7. Cómo se mantiene actualizado');
-  lineas.push('');
-  lineas.push('```bash');
-  lineas.push('npm run mapa          # regenera MAPA_PROYECTO.md, mapa/INDICE.md y este documento');
-  lineas.push('npm run mapa:vigilar  # modo continuo mientras trabaja el agente');
-  lineas.push('npm run pre:vuelo     # verifica sintaxis, imports, JSON y salud del repo');
-  lineas.push('```');
-  lineas.push('');
-
-  const cuerpo = lineas.join('\n');
-  const huella = crypto.createHash('sha256').update(cuerpo, 'utf8').digest('hex').slice(0, 16);
-  const contenidoFinal =
-    `<!-- huella:${huella} -->\n` +
-    `<!-- actualizado:${marcaTiempo} -->\n` +
-    cuerpo +
-    `\n_Generado: ${marcaTiempo}_\n`;
-  return { contenidoFinal, huella };
 }
 
 function nombreArchivoSeccion(titulo, indice) {
@@ -705,8 +506,7 @@ function nombreArchivoSeccion(titulo, indice) {
 }
 
 /**
- * Divide MAPA_PROYECTO.md en `mapa/<NN>_<area>.md` + `mapa/INDICE.md`.
- * Mantiene el mapa completo por retrocompatibilidad, pero permite lectura selectiva.
+ * Escribe el mapa en `mapa/<NN>_<area>.md` + `mapa/INDICE.md`, para lectura selectiva.
  */
 function escribirMapaDividido(contenidoFinal, huella, marcaTiempo) {
   const lineas = contenidoFinal.split('\n');
@@ -772,53 +572,17 @@ function escribirMapaDividido(contenidoFinal, huella, marcaTiempo) {
   return [...vigentes];
 }
 
-function escribirAtomico(ruta, contenido) {
-  const temporal = `${ruta}.tmp_${process.pid}_${Date.now()}`;
-  try {
-    fs.writeFileSync(temporal, contenido, 'utf8');
-    fs.renameSync(temporal, ruta);
-  } finally {
-    if (fs.existsSync(temporal)) fs.rmSync(temporal, { force: true });
-  }
-}
-
 /**
- * Actualiza MAPA_PROYECTO.md, `mapa/*` y ARQUITECTURA_ACTUAL.md solo si cambió algo
- * relevante (o si `forzar: true`). Usa escritura atómica para evitar archivos truncados.
+ * Actualiza `mapa/` solo si cambió algo relevante (o si `forzar: true`).
  */
 export function actualizarMapa({ forzar = false, silencioso = false } = {}) {
   const { contenidoFinal, huella, marcaTiempo } = construirContenidoMapa();
-  const huellaPrevia = leerHuellaActual();
-  const faltaSplit = !fs.existsSync(RUTA_INDICE_MAPA);
-  const mapaAlDia = !forzar && huellaPrevia === huella && !faltaSplit;
-
-  const arquitectura = construirContenidoArquitectura(marcaTiempo);
-  const arquitecturaAlDia =
-    !forzar &&
-    fs.existsSync(RUTA_ARQUITECTURA) &&
-    leerHuellaDe(RUTA_ARQUITECTURA) === arquitectura.huella;
-
-  if (mapaAlDia && arquitecturaAlDia) {
-    if (!silencioso) {
-      console.error(`[mapa] Sin cambios (huella ${huella}): MAPA_PROYECTO.md y ARQUITECTURA_ACTUAL.md ya están al día.`);
-    }
-    return {
-      actualizado: false,
-      huella,
-      ruta: RUTA_MAPA,
-      secciones: [],
-      arquitectura: { actualizado: false, huella: arquitectura.huella, ruta: RUTA_ARQUITECTURA },
-    };
+  if (!forzar && leerHuellaActual() === huella) {
+    if (!silencioso) console.error(`[mapa] Sin cambios (huella ${huella}): mapa/ ya está al día.`);
+    return { actualizado: false, huella, ruta: RUTA_INDICE_MAPA, secciones: [] };
   }
 
-  let secciones = [];
-  if (!mapaAlDia) {
-    escribirAtomico(RUTA_MAPA, contenidoFinal);
-    secciones = escribirMapaDividido(contenidoFinal, huella, marcaTiempo);
-  }
-  if (!arquitecturaAlDia) {
-    escribirAtomico(RUTA_ARQUITECTURA, arquitectura.contenidoFinal);
-  }
+  const secciones = escribirMapaDividido(contenidoFinal, huella, marcaTiempo);
 
   // Generar catálogo de estilos automáticamente (T8 del PLAN_TRASLADO_STICKMAN.md)
   let catalogoResultado = { actualizado: false, ruta: null };
@@ -832,25 +596,12 @@ export function actualizarMapa({ forzar = false, silencioso = false } = {}) {
   }
 
   if (!silencioso) {
-    if (!mapaAlDia) {
-      console.error(`[mapa] MAPA_PROYECTO.md actualizado (huella ${huella}).`);
-      console.error(`[mapa] Lectura selectiva lista: mapa/INDICE.md + ${secciones.length} archivo(s) de área.`);
-    }
-    if (!arquitecturaAlDia) {
-      console.error(`[mapa] ARQUITECTURA_ACTUAL.md regenerado (huella ${arquitectura.huella}).`);
-    }
+    console.error(`[mapa] mapa/INDICE.md + ${secciones.length} archivo(s) de área actualizados (huella ${huella}).`);
     if (catalogoResultado.actualizado) {
       console.error(`[mapa] reglas/CATALOGO_ESTILOS.md actualizado automáticamente.`);
     }
   }
-  return {
-    actualizado: !mapaAlDia,
-    huella,
-    ruta: RUTA_MAPA,
-    secciones,
-    arquitectura: { actualizado: !arquitecturaAlDia, huella: arquitectura.huella, ruta: RUTA_ARQUITECTURA },
-    catalogo: catalogoResultado,
-  };
+  return { actualizado: true, huella, ruta: RUTA_INDICE_MAPA, secciones, catalogo: catalogoResultado };
 }
 
 /**
@@ -861,12 +612,12 @@ export function actualizarMapaSilencioso() {
     limpiarTemporalesSilencioso();
     return actualizarMapa({ forzar: false, silencioso: true });
   } catch {
-    return { actualizado: false, huella: null, ruta: RUTA_MAPA };
+    return { actualizado: false, huella: null, ruta: RUTA_INDICE_MAPA };
   }
 }
 
 /**
- * Modo vigilante continuo (`--vigilar`): observa cambios en el repositorio y actualiza MAPA_PROYECTO.md
+ * Modo vigilante continuo (`--vigilar`): observa cambios en el repositorio y actualiza mapa/
  * automáticamente con debounce de 350 ms.
  */
 export function vigilarYActualizar({ debounceMs = 350 } = {}) {
@@ -889,7 +640,7 @@ export function vigilarYActualizar({ debounceMs = 350 } = {}) {
     temporizador = setTimeout(() => {
       try {
         const res = actualizarMapa({ forzar: false, silencioso: true });
-        if (res.actualizado || res.arquitectura?.actualizado) {
+        if (res.actualizado) {
           console.error(`[mapa][vigilar] Documentación actualizada por cambio en ${origen} (huella ${res.huella}).`);
         }
       } catch (error) {
@@ -909,8 +660,7 @@ export function vigilarYActualizar({ debounceMs = 350 } = {}) {
         if (
           texto.includes('.snapshots/') ||
           texto.includes('node_modules/') ||
-          texto.includes('.tmp_') ||
-          texto.endsWith('MAPA_PROYECTO.md')
+          texto.includes('.tmp_')
         ) {
           return;
         }

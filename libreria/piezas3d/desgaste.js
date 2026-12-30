@@ -43,9 +43,9 @@ export function gastar(raiz, { nivel = 1 } = {}) {
   let n = 0;
   for (const m of lista) {
     if (!admite(m, vivo)) continue;
-    const tela = Boolean(m.userData.tela) || vivo || (m.roughness > .85 && !m.metalness && Boolean(m.map)), antes = m.onBeforeCompile, k = clave(m); m.userData.gastado = nivel; n += 1;
+    const tela = Boolean(m.userData.tela) || vivo || (m.roughness > .85 && !m.metalness && Boolean(m.map)), antes = m.onBeforeCompile, k = clave(m); m.userData.gastado = nivel; n += 1; const cuanto = nivel * (m.userData.desgaste ?? 1); /* una pieza puede pedir menos: la pintura de un carro no se mancha como una pared */
     m.onBeforeCompile = (s, R) => {
-      antes.call(m, s, R); Object.assign(s.uniforms, { uGasR: { value: dibujoRuido() }, uGasF: FUERZA, uGasK: { value: nivel } });
+      antes.call(m, s, R); Object.assign(s.uniforms, { uGasR: { value: dibujoRuido() }, uGasF: FUERZA, uGasK: { value: cuanto } });
       s.vertexShader = `varying vec3 vGasP, vGasN; varying float vGasY;\n${s.vertexShader}`.replace('#include <begin_vertex>', '#include <begin_vertex>\nvGasP = position * length(modelMatrix[0].xyz); vGasN = normal; vGasY = normalize(mat3(modelMatrix) * normal).y;');
       s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n${CABEZA}`).replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>\n${CUERPO(tela)}`)
         .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n#ifdef USE_CLEARCOAT\nmaterial.clearcoatRoughness = clamp(material.clearcoatRoughness + max(gGasPul, 0.) * .8, .0525, 1.);\n#endif');

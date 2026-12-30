@@ -1,0 +1,18 @@
+{
+  "version": "piezas_reutilizadas/1",
+  "archivos": {
+    "utileria/_reuso/mujeres_al_volante/utileria/carro.js": "proyectos/mujeres_al_volante/utileria/carro.js",
+    "utileria/_reuso/mujeres_al_volante/utileria/malla.js": "proyectos/mujeres_al_volante/utileria/malla.js",
+    "utileria/_reuso/piezas_directo/utileria/mecanica.js": "proyectos/piezas_directo/utileria/mecanica.js",
+    "utileria/_reuso/cuenta_congelada_definitivo/utileria/lugares.js": "proyectos/cuenta_congelada_definitivo/utileria/lugares.js",
+    "utileria/_reuso/cuenta_congelada_definitivo/utileria/fotos.js": "proyectos/cuenta_congelada_definitivo/utileria/fotos.js",
+    "utileria/_reuso/cuenta_congelada_definitivo/utileria/montaje.js": "proyectos/cuenta_congelada_definitivo/utileria/montaje.js",
+    "utileria/_reuso/cuenta_congelada_definitivo/utileria/marcas.js": "proyectos/cuenta_congelada_definitivo/utileria/marcas.js",
+    "utileria/_reuso/cuenta_congelada_definitivo/utileria/malla.js": "proyectos/cuenta_congelada_definitivo/utileria/malla.js",
+    "utileria/_reuso/cuenta_congelada_definitivo/utileria/rotulos.js": "proyectos/cuenta_congelada_definitivo/utileria/rotulos.js",
+    "utileria/_reuso/cuenta_congelada_definitivo/utileria/animar.js": "proyectos/cuenta_congelada_definitivo/utileria/animar.js",
+    "utileria/_reuso/cuenta_congelada_definitivo/utileria/anclasPalabras.js": "puente",
+    "utileria/_reuso/cuenta_congelada_definitivo/utileria/persona.js": "proyectos/cuenta_congelada_definitivo/utileria/persona.js",
+    "utileria/_reuso/cuenta_congelada_definitivo/utileria/mano.js": "proyectos/cuenta_congelada_definitivo/utileria/mano.js"
+  }
+}

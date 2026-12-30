@@ -1,0 +1,717 @@
+{
+ "historia": "Don Beto quiere cuidar su carro calentándolo cada mañana; se congela mientras su vecina va y vuelve, la costumbre casi enferma a su nieta, y acaba tomando café y viendo a otro repetir su error",
+ "planos": [
+  {
+   "en": [
+    1
+   ],
+   "cuenta": "Don Beto cuida su carro como si fuera una mascota",
+   "intencion": "actuar",
+   "lugar": "calle",
+   "hora": "dia",
+   "pasa": [
+    {
+     "quien": "beto",
+     "hace": "acaricia el cofre como a una mascota, temblando de frío",
+     "a": "autoB"
+    },
+    {
+     "quien": "autoB",
+     "hace": "tiembla y suelta humo",
+     "t": "diez"
+    }
+   ]
+  },
+  {
+   "en": [
+    1,
+    "no"
+   ],
+   "cuenta": "El cariño le sale mal: se ahoga en humo",
+   "intencion": "asustar",
+   "causa": "el carro lleva rato prendido",
+   "pasa": [
+    {
+     "quien": "autoB",
+     "hace": "lo envuelve en una bocanada de humo"
+    },
+    {
+     "quien": "beto",
+     "hace": "salta hacia atrás tosiendo",
+     "t": "cuida"
+    }
+   ]
+  },
+  {
+   "en": [
+    1,
+    "Solo"
+   ],
+   "cuenta": "Y ni así se calienta: la aguja apenas despega",
+   "intencion": "detallar",
+   "causa": "Beto revisa si sirvió de algo",
+   "pasa": [
+    {
+     "quien": "medB",
+     "hace": "sube una sola rayita y se atora",
+     "hasta": "más"
+    }
+   ]
+  },
+  {
+   "en": [
+    2
+   ],
+   "cuenta": "Enfrente hay un carro gemelo, y su dueña sale por el pan",
+   "intencion": "situar",
+   "causa": "el carro de él no avanza",
+   "revela": "los dos carros iguales, cada uno en su puerta",
+   "pasa": [
+    {
+     "quien": "lupe",
+     "hace": "cruza hacia su carro con la bolsa del pan vacía",
+     "t": "dos"
+    }
+   ]
+  },
+  {
+   "en": [
+    2,
+    "don"
+   ],
+   "cuenta": "Él se queda cuidándolo aunque se congela",
+   "intencion": "tensar",
+   "causa": "no piensa apagarlo todavía",
+   "pasa": [
+    {
+     "quien": "autoB",
+     "hace": "se sacude encendido sin moverse"
+    },
+    {
+     "quien": "beto",
+     "hace": "da saltitos abrazándose para entrar en calor",
+     "t": "temblando"
+    }
+   ]
+  },
+  {
+   "en": [
+    2,
+    "su"
+   ],
+   "cuenta": "Ella prende y se va, sin esperar",
+   "intencion": "perseguir",
+   "causa": "a ella se le hace tarde",
+   "pasa": [
+    {
+     "quien": "lupe",
+     "hace": "sale manejando despacio y deja atrás a Beto",
+     "a": "autoL",
+     "hasta": "suave"
+    }
+   ]
+  },
+  {
+   "en": [
+    2,
+    "El",
+    2
+   ],
+   "cuenta": "El motor que anda se calienta; el parado no",
+   "intencion": "comparar",
+   "causa": "uno rueda y el otro no",
+   "pasa": [
+    {
+     "quien": "medL",
+     "hace": "sube de golpe hasta lo caliente: es el medidor de ella, en pantalla partida",
+     "hasta": "antes"
+    },
+    {
+     "quien": "medB",
+     "hace": "avanza otra rayita y vuelve a caer",
+     "t": "antes"
+    }
+   ]
+  },
+  {
+   "en": [
+    3
+   ],
+   "cuenta": "Esperar es quemar dinero",
+   "intencion": "actuar",
+   "causa": "el motor sigue tragando gasolina",
+   "pasa": [
+    {
+     "quien": "billete",
+     "hace": "sale volando por el escape"
+    },
+    {
+     "quien": "beto",
+     "hace": "corre detrás para atraparlo",
+     "t": "espera"
+    }
+   ]
+  },
+  {
+   "en": [
+    3,
+    "avanzar"
+   ],
+   "cuenta": "Hasta un perro avanza más que él",
+   "intencion": "perseguir",
+   "causa": "el billete se le escapó y el carro sigue ahí",
+   "pasa": [
+    {
+     "quien": "perro",
+     "hace": "pasa trotando junto al carro parado y lo deja atrás"
+    }
+   ]
+  },
+  {
+   "en": [
+    3,
+    "llantas"
+   ],
+   "cuenta": "El resto del carro sigue helado",
+   "intencion": "explicar",
+   "causa": "sin rodar nada más se calienta",
+   "pasa": [
+    {
+     "quien": "escarcha",
+     "hace": "trepa por la llanta hasta taparla",
+     "hasta": "siguen"
+    }
+   ]
+  },
+  {
+   "en": [
+    4
+   ],
+   "cuenta": "Tiene un motivo: una foto de hace años",
+   "intencion": "sentir",
+   "causa": "le da pena haber quedado en ridículo",
+   "pasa": [
+    {
+     "quien": "beto",
+     "hace": "saca de la chamarra la foto de su primer carro",
+     "a": "foto",
+     "t": "Beto"
+    }
+   ]
+  },
+  {
+   "en": [
+    4,
+    "los"
+   ],
+   "cuenta": "De joven, su carro andaba a tirones",
+   "intencion": "llegar",
+   "causa": "la foto le trae el recuerdo",
+   "revela": "la calle de hace cincuenta años",
+   "une": "la foto cobra vida",
+   "lugar": "calleV",
+   "pasa": [
+    {
+     "quien": "autoV",
+     "hace": "avanza a tirones por una calle antigua",
+     "hasta": "carburador"
+    }
+   ]
+  },
+  {
+   "en": [
+    4,
+    "si"
+   ],
+   "cuenta": "En frío, el carro se le moría",
+   "intencion": "asustar",
+   "causa": "salió sin haberlo calentado",
+   "pasa": [
+    {
+     "quien": "autoV",
+     "hace": "se sacude y se apaga de golpe",
+     "t": "calentabas"
+    }
+   ]
+  },
+  {
+   "en": [
+    4,
+    "apagarse"
+   ],
+   "cuenta": "Y le tocaba empujarlo entre los demás",
+   "intencion": "actuar",
+   "causa": "se quedó a media calle",
+   "pasa": [
+    {
+     "quien": "betoJoven",
+     "hace": "empuja el carro apagado",
+     "a": "autoV",
+     "hasta": "calle"
+    }
+   ]
+  },
+  {
+   "en": [
+    5
+   ],
+   "cuenta": "Los de hoy sienten el frío ellos solos",
+   "intencion": "explicar",
+   "causa": "aquel carro no sabía medirlo",
+   "lugar": "taller",
+   "une": "el cofre viejo se cierra y se abre uno de hoy",
+   "pasa": [
+    {
+     "quien": "motor",
+     "hace": "enciende su sensor al sentir el frío",
+     "t": "computadora"
+    }
+   ]
+  },
+  {
+   "en": [
+    5,
+    "y"
+   ],
+   "cuenta": "Y se dan solos la gasolina que les falta",
+   "intencion": "detallar",
+   "causa": "el sensor avisó del frío",
+   "pasa": [
+    {
+     "quien": "motor",
+     "hace": "inyecta un chorro doble de gasolina",
+     "t": "le",
+     "hasta": "gasolina"
+    }
+   ]
+  },
+  {
+   "en": [
+    5,
+    "así"
+   ],
+   "cuenta": "Ella ya fue y volvió; él no se ha movido",
+   "intencion": "llegar",
+   "causa": "su carro no necesitó esperar",
+   "lugar": "calle",
+   "revela": "a Beto todavía junto a su carro",
+   "une": "el mismo frío, afuera, en la calle",
+   "pasa": [
+    {
+     "quien": "autoL",
+     "hace": "llega de regreso y frena junto a Beto",
+     "hasta": "salir"
+    }
+   ]
+  },
+  {
+   "en": [
+    5,
+    "casi"
+   ],
+   "cuenta": "Trae el pan recién comprado; a él se le cae la foto",
+   "intencion": "actuar",
+   "causa": "acaba de llegar",
+   "pasa": [
+    {
+     "quien": "lupe",
+     "hace": "enseña la bolsa llena de pan",
+     "a": "bolsa"
+    },
+    {
+     "quien": "beto",
+     "hace": "deja caer la foto",
+     "t": "enseguida"
+    }
+   ]
+  },
+  {
+   "en": [
+    5,
+    "Pero"
+   ],
+   "cuenta": "Algo se escapa dentro del motor de Beto",
+   "intencion": "amenazar",
+   "causa": "el suyo lleva más rato tragando",
+   "lugar": "taller",
+   "une": "la foto cae y se entra al motor de él",
+   "pasa": [
+    {
+     "quien": "motor",
+     "hace": "deja resbalar gasolina por la pared del cilindro",
+     "hasta": "problema"
+    }
+   ]
+  },
+  {
+   "en": [
+    6
+   ],
+   "cuenta": "La gasolina que sobra cae en el aceite",
+   "intencion": "explicar",
+   "causa": "el motor frío no la quema toda",
+   "pasa": [
+    {
+     "quien": "motor",
+     "hace": "baja el pistón y deja caer las gotas en el aceite",
+     "t": "parte"
+    }
+   ]
+  },
+  {
+   "en": [
+    6,
+    "si"
+   ],
+   "cuenta": "Lupe le enseña que su aceite está aguado",
+   "intencion": "actuar",
+   "causa": "la gasolina ya se mezcló abajo",
+   "lugar": "calle",
+   "une": "del aceite de adentro a la varilla que lo mide",
+   "pasa": [
+    {
+     "quien": "lupe",
+     "hace": "saca la varilla del motor de Beto",
+     "a": "varilla"
+    },
+    {
+     "quien": "varilla",
+     "hace": "gotea aceite aguado",
+     "t": "parado"
+    },
+    {
+     "quien": "beto",
+     "hace": "se agarra la cabeza",
+     "t": [
+      6,
+      "aceite",
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "en": [
+    7
+   ],
+   "cuenta": "Otra mañana, con lluvia helada, mete el carro a la cochera",
+   "intencion": "perseguir",
+   "causa": "la lluvia lo empapa mientras espera afuera",
+   "lugar": "casaBeto",
+   "une": "la misma mañana, bajo la lluvia",
+   "pasa": [
+    {
+     "quien": "lluvia",
+     "hace": "cae helada sobre Beto y su carro"
+    },
+    {
+     "quien": "beto",
+     "hace": "mete el carro prendido a la cochera",
+     "a": "autoB",
+     "t": "algo",
+     "hasta": "cochera"
+    }
+   ]
+  },
+  {
+   "en": [
+    7,
+    "pegada"
+   ],
+   "cuenta": "Del otro lado de la pared desayuna su nieta",
+   "intencion": "revelar",
+   "causa": "la cochera está pegada a la casa",
+   "revela": "la cocina al otro lado de la pared, con la nieta desayunando",
+   "pasa": [
+    {
+     "quien": "nieta",
+     "hace": "desayuna tranquila junto a la puerta"
+    }
+   ]
+  },
+  {
+   "en": [
+    7,
+    "El"
+   ],
+   "cuenta": "El humo llega hasta ella y nadie lo nota",
+   "intencion": "amenazar",
+   "causa": "la puerta no cierra bien",
+   "pasa": [
+    {
+     "quien": "humo",
+     "hace": "entra a la cocina por debajo de la puerta",
+     "hasta": "olor"
+    },
+    {
+     "quien": "nieta",
+     "hace": "deja de comer y se marea",
+     "t": "puede"
+    }
+   ]
+  },
+  {
+   "en": [
+    7,
+    "aunque"
+   ],
+   "cuenta": "Abrir el portón no alcanza",
+   "intencion": "tensar",
+   "causa": "se oye caer la cuchara",
+   "pasa": [
+    {
+     "quien": "beto",
+     "hace": "aprieta el botón del portón junto a la puerta de la cocina"
+    },
+    {
+     "quien": "cochera",
+     "hace": "sube el portón y deja ver el humo que sigue adentro",
+     "t": "portón"
+    },
+    {
+     "quien": "humoG",
+     "hace": "sigue llenando la cochera aunque esté abierta",
+     "t": "abierto"
+    }
+   ]
+  },
+  {
+   "en": [
+    8
+   ],
+   "cuenta": "Lo primero: apagar y sacarla de ahí",
+   "intencion": "perseguir",
+   "causa": "abrir no bastó",
+   "pasa": [
+    {
+     "quien": "autoB",
+     "hace": "se apaga: se van las luces y el humo"
+    },
+    {
+     "quien": "beto",
+     "hace": "corre a la calle con su nieta por delante"
+    },
+    {
+     "quien": "nieta",
+     "hace": "sale corriendo al aire libre"
+    }
+   ]
+  },
+  {
+   "en": [
+    8,
+    "prende"
+   ],
+   "cuenta": "Otra mañana, ya en la calle, lo hace bien",
+   "intencion": "actuar",
+   "causa": "el susto le quitó la costumbre",
+   "lugar": "calle",
+   "une": "otra mañana, ahora al aire libre",
+   "pasa": [
+    {
+     "quien": "beto",
+     "hace": "se pone al volante",
+     "a": "autoB"
+    },
+    {
+     "quien": "autoB",
+     "hace": "prende y enciende sus luces"
+    }
+   ]
+  },
+  {
+   "en": [
+    8,
+    "ponte"
+   ],
+   "cuenta": "Se abrocha antes de moverse",
+   "intencion": "detallar",
+   "causa": "el motor ya está prendido",
+   "pasa": [
+    {
+     "quien": "hebilla",
+     "hace": "entra en su broche con un clic",
+     "t": "cinturón"
+    }
+   ]
+  },
+  {
+   "en": [
+    8,
+    "espera"
+   ],
+   "cuenta": "Basta con esperar medio minuto",
+   "intencion": "explicar",
+   "causa": "ya está listo para salir",
+   "pasa": [
+    {
+     "quien": "cronometro",
+     "hace": "llega a treinta en el tablero",
+     "hasta": "segundos"
+    }
+   ]
+  },
+  {
+   "en": [
+    8,
+    "sal"
+   ],
+   "cuenta": "Sale tan suave que no derrama ni el café",
+   "intencion": "perseguir",
+   "causa": "se cumplió el medio minuto",
+   "pasa": [
+    {
+     "quien": "autoB",
+     "hace": "avanza despacio por la calle",
+     "hasta": "acelerones"
+    },
+    {
+     "quien": "taza",
+     "hace": "se mece en el portavasos sin derramar",
+     "t": "suave"
+    }
+   ]
+  },
+  {
+   "en": [
+    9
+   ],
+   "cuenta": "Otra mañana: carro estacionado y no se ve nada",
+   "intencion": "asustar",
+   "causa": "heló toda la noche",
+   "pasa": [
+    {
+     "quien": "autoB",
+     "hace": "tiembla prendido con don Beto adentro, sin poder salir"
+    },
+    {
+     "quien": "hieloP",
+     "hace": "tapa el vidrio de lado a lado y lo esconde",
+     "t": "vidrios",
+     "hasta": "hielo"
+    }
+   ]
+  },
+  {
+   "en": [
+    9,
+    "límpialos"
+   ],
+   "cuenta": "Se baja y limpia antes de moverse",
+   "intencion": "actuar",
+   "causa": "así no puede salir",
+   "pasa": [
+    {
+     "quien": "beto",
+     "hace": "raspa el hielo del parabrisas",
+     "a": "autoB",
+     "hasta": "moverte"
+    }
+   ]
+  },
+  {
+   "en": [
+    9,
+    "porque"
+   ],
+   "cuenta": "Por el hueco limpio aparece su nieta, justo delante del carro",
+   "intencion": "descubrir",
+   "causa": "ya se ve la calle",
+   "revela": "lo que el hielo le tapaba",
+   "pasa": [
+    {
+     "quien": "nieta",
+     "hace": "cruza corriendo tras su pelota"
+    },
+    {
+     "quien": "beto",
+     "hace": "se lleva las manos a la cabeza al verla",
+     "a": "nieta",
+     "t": "sí"
+    }
+   ]
+  },
+  {
+   "en": [
+    9,
+    "Y"
+   ],
+   "cuenta": "Por fin abre lo que nunca leyó",
+   "intencion": "actuar",
+   "causa": "quiere saber qué más hacía mal",
+   "pasa": [
+    {
+     "quien": "beto",
+     "hace": "levanta el manual, todavía en su plástico",
+     "a": "manual"
+    },
+    {
+     "quien": "polvo",
+     "hace": "salta del manual que nadie abría",
+     "t": "manual"
+    }
+   ]
+  },
+  {
+   "en": [
+    10
+   ],
+   "cuenta": "Mañana fría, mesa puesta y ninguna prisa",
+   "intencion": "situar",
+   "causa": "ya no tiene que cuidarlo",
+   "revela": "la mesa puesta en la acera, con la vecina esperándolo",
+   "pasa": [
+    {
+     "quien": "beto",
+     "hace": "deja su taza en la mesa",
+     "a": "taza",
+     "t": "usa"
+    }
+   ]
+  },
+  {
+   "en": [
+    10,
+    "para"
+   ],
+   "cuenta": "Sus diez minutos ahora son para un café",
+   "intencion": "actuar",
+   "causa": "le sobra el tiempo",
+   "pasa": [
+    {
+     "quien": "beto",
+     "hace": "toma un trago de café",
+     "a": "taza",
+     "t": "tomarse"
+    },
+    {
+     "quien": "lupe",
+     "hace": "levanta su taza y brinda",
+     "t": "café"
+    }
+   ]
+  },
+  {
+   "en": [
+    10,
+    "Y"
+   ],
+   "cuenta": "Enfrente, otro vecino repite su error",
+   "intencion": "descubrir",
+   "causa": "una tos lo hace voltear",
+   "revela": "a otro vecino haciendo lo mismo que él",
+   "pasa": [
+    {
+     "quien": "otro",
+     "hace": "acaricia el cofre de su carro, temblando",
+     "a": "autoO"
+    },
+    {
+     "quien": "beto",
+     "hace": "se levanta a avisarle",
+     "t": "calientan"
+    }
+   ]
+  }
+ ]
+}

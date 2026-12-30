@@ -1,0 +1,282 @@
+{
+ "titulo": "EL MOHO",
+ "partes": [
+  {
+   "texto": "Cortar la parte verde del pan no te salva del moho. [pausa] Debajo de esa manchita ya hay raíces por todo el pan.",
+   "pausa": 0.3,
+   "sfx": [
+    [
+     "banco_ampliado/cajon_madera_01",
+     0.1,
+     -18
+    ],
+    [
+     "banco_cc0/impacto_madera_01",
+     2.4,
+     -12
+    ]
+   ]
+  },
+  {
+   "texto": "Estás en tu cocina con la bolsa de pan abierta y el cuchillo en la mano.",
+   "pausa": 0.25,
+   "sfx": [
+    [
+     "banco_ampliado/papel_arrugar_01",
+     0.2,
+     -16
+    ]
+   ]
+  },
+  {
+   "texto": "Piensas que lo verde se va con un corte y el resto queda limpiecito. [pausa] Así se acostumbra en muchas casas.",
+   "pausa": 0.25,
+   "sfx": [
+    [
+     "banco_ampliado/tijeras_cortar_01",
+     1.6,
+     -16
+    ]
+   ]
+  },
+  {
+   "texto": "Cortas la mancha con cuidado y guardas la rebanada que se ve brillante.",
+   "pausa": 0.3,
+   "sfx": [
+    [
+     "banco_ampliado/tijeras_cortar_01",
+     0.4,
+     -12
+    ]
+   ]
+  },
+  {
+   "texto": "Pero mira esa rebanada gigante por dentro. [pausa] Bajo la orilla limpia baja una red de hilos blancos.",
+   "pausa": 0.3,
+   "sfx": [
+    [
+     "banco_ampliado/tension_subir_01",
+     0.6,
+     -18
+    ],
+    [
+     "banco_cc0/whoosh_aire_01",
+     2.4,
+     -14
+    ]
+   ]
+  },
+  {
+   "texto": "El moho no es solo esa pelusa verde que ves por fuera en la corteza.",
+   "pausa": 0.25,
+   "sfx": [
+    [
+     "banco_cc0/brillo_cristal_01",
+     0.3,
+     -18
+    ]
+   ]
+  },
+  {
+   "texto": "Es un hongo con ramas y raíces finísimas como hilos. [pausa] Se meten muy profundo y casi no se notan.",
+   "pausa": 0.3,
+   "sfx": [
+    [
+     "banco_cc0/whoosh_corto_01",
+     2.2,
+     -15
+    ]
+   ]
+  },
+  {
+   "texto": "Y el pan es puro poro. [pausa] Esos huequitos son túneles perfectos para que los hilos viajen mucho más lejos.",
+   "pausa": 0.25,
+   "sfx": [
+    [
+     "banco_cc0/pop_gota_01",
+     0.5,
+     -16
+    ],
+    [
+     "banco_ampliado/vapor_nube_crece",
+     2,
+     -18
+    ]
+   ]
+  },
+  {
+   "texto": "Y ahí viene lo que casi no se ve por más que mires el pan. [pausa] Junto al moho pueden crecer bacterias invisibles.",
+   "pausa": 0.3,
+   "sfx": [
+    [
+     "banco_ampliado/tension_subir_01",
+     0.2,
+     -16
+    ]
+   ]
+  },
+  {
+   "texto": "Y algunos mohos sueltan toxinas que te pueden enfermar aunque no los veas en el pan.",
+   "pausa": 0.35,
+   "sfx": [
+    [
+     "banco_cc0/boom_profundo_01",
+     3.2,
+     -14
+    ]
+   ]
+  },
+  {
+   "texto": "Por eso la regla con el pan no es cortar lo verde. [pausa] La regla es tirar el pan entero aunque solo una rebanada tenga la mancha.",
+   "pausa": 0.35,
+   "sfx": [
+    [
+     "banco_ampliado/sello_estampar_01",
+     2.4,
+     -12
+    ]
+   ]
+  },
+  {
+   "texto": "Y ni se te ocurra olerlo para ver si sirve. [pausa] Las esporas del moho pueden irritar tus pulmones.",
+   "pausa": 0.3,
+   "sfx": [
+    [
+     "banco_ampliado/golpe_seco_01",
+     0.4,
+     -15
+    ],
+    [
+     "banco_cc0/whoosh_aire_02",
+     2.4,
+     -16
+    ]
+   ]
+  },
+  {
+   "texto": "Hay una excepción que sí se salva y en muchas casas se tira por costumbre. [pausa] Un queso duro o una zanahoria aguantan más.",
+   "pausa": 0.25,
+   "sfx": [
+    [
+     "banco_ampliado/cajon_madera_01",
+     0.2,
+     -18
+    ]
+   ]
+  },
+  {
+   "texto": "A esos les cortas un dedo alrededor y otro poco por debajo de la mancha.",
+   "pausa": 0.3,
+   "sfx": [
+    [
+     "banco_ampliado/tijeras_cortar_01",
+     2.4,
+     -14
+    ]
+   ]
+  },
+  {
+   "texto": "Así que cuando veas una manchita en el pan o en un pastel cierra la bolsa y tíralo completo.",
+   "pausa": 0.3,
+   "sfx": [
+    [
+     "banco_ampliado/papel_arrugar_02",
+     0.3,
+     -15
+    ],
+    [
+     "banco_ampliado/golpe_seco_02",
+     3,
+     -14
+    ]
+   ]
+  },
+  {
+   "texto": "Luego lava el panero con agua tibia y jabón. [pausa] Déjalo secar bien al aire antes de guardar el pan.",
+   "pausa": 0.3,
+   "sfx": [
+    [
+     "banco_ampliado/agua_verter_01",
+     0.4,
+     -18
+    ]
+   ]
+  },
+  {
+   "texto": "Lo que te ahorras con una rebanada de pan no compensa una intoxicación en tu casa.",
+   "pausa": 0.35,
+   "sfx": [
+    [
+     "banco_ampliado/monedas_caer_01",
+     0.2,
+     -18
+    ]
+   ]
+  },
+  {
+   "texto": "Una sola manchita verde ya te está avisando que el pan entero salió de la mesa.",
+   "pausa": 0.4,
+   "sfx": [
+    [
+     "banco_cc0/remate_gong_01",
+     2.6,
+     -16
+    ]
+   ]
+  },
+  {
+   "texto": "Ahora quiero que me digas qué haces tú en tu casa. [pausa] ¿Le cortas la parte verde al pan o lo tiras entero?",
+   "pausa": 0.4,
+   "sfx": [
+    [
+     "banco_cc0/pop_01",
+     0.3,
+     -16
+    ],
+    [
+     "banco_cc0/pop_entrada_01",
+     1.6,
+     -16
+    ]
+   ]
+  }
+ ],
+ "fuentes": [
+  {
+   "dato": "El pan y los productos horneados se descartan completos si tienen moho: son porosos y pueden estar contaminados debajo de la superficie",
+   "url": "https://www.fsis.usda.gov/sites/default/files/media_file/2021-02/Molds_on_Food.pdf",
+   "partes": [
+    1,
+    5,
+    8,
+    11
+   ]
+  },
+  {
+   "dato": "Los mohos tienen ramas y raíces como hilos muy finos, pueden ser muy profundos y a veces son difíciles de ver; algunos producen micotoxinas y los alimentos con moho pueden tener bacterias invisibles",
+   "url": "https://www.fsis.usda.gov/sites/default/files/media_file/2021-02/Molds_on_Food.pdf",
+   "partes": [
+    6,
+    7,
+    9,
+    10
+   ]
+  },
+  {
+   "dato": "No oler la comida con moho: puede causar problemas respiratorios; lavar con agua tibia y jabón el recipiente que la contuvo",
+   "url": "https://www.fsis.usda.gov/sites/default/files/media_file/2021-02/Molds_on_Food.pdf",
+   "partes": [
+    12,
+    16
+   ]
+  },
+  {
+   "dato": "Excepción con quesos duros y verduras firmes: cortar al menos una pulgada alrededor y por debajo de la mancha; descartar pan, quesos suaves, jamones y embutidos cocidos",
+   "url": "https://ask.usda.gov/s/article/If-food-has-mold-is-it-safe-to-eat",
+   "partes": [
+    13,
+    14
+   ]
+  }
+ ]
+}

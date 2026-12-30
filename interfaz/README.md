@@ -39,5 +39,3 @@ Es para **administrar** videos, no para producirlos: el dueño no debe ver estac
 - Un reel está verificado cuando su clave está en `publicaciones` de `salida/_rendimientos_enlaces.json`; `scripts/aprendizajes.mjs` lo respeta.
 - El estado sale de `scripts/pizarron.mjs`; no lo calcules otra vez aquí.
 - Cerrar la interfaz detiene el trabajo que se haya lanzado desde ella.
-
-Las interfaces anteriores (`/panel`, `/estudio` y `npm run panel`) están en `_retirado/interfaz_2026-12-25/`.

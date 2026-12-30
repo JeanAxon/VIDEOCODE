@@ -39,7 +39,7 @@ El dueño deja sus capturas en `proyectos/<id>/rendimiento/`, con cualquier nomb
 1. **Datos frescos (0 tokens):**
    ```bash
    npm run aprendizajes        # regenera APRENDIZAJES.md + salida/<id>/rendimiento.json por proyecto
-   npm run tokens:runs         # gasto real vs estimado (si hay runs importados)
+   npm run gasto -- --proyecto=<id>   # gasto real de las sesiones
    npm run congelar:rasgos -- --todos   # congela los rasgos del guion y añade la lectura de hoy a proyectos/<id>/rasgos.json (historial Día 2 → Día 7)
    ```
    Entrada opcional: CSV de rendimiento de Facebook en `Reportes de rendimiento/` (export del canal). `npm run aprendizajes` empareja publicación ↔ proyecto y escribe `salida/<id>/rendimiento.json`. Si un vídeo no empareja, dilo: no inventes el mapeo. Las correcciones van en `reglas/publicaciones_proyecto.json` o las enlaza el dueño en la interfaz.

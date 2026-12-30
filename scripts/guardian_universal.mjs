@@ -63,8 +63,12 @@ export function consultar(programa, evento, raiz = RAIZ) {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   let motivo = null;
   try {
-    ponerCandado(); // si Playwright actualizó su Chromium, vuelve a cerrarlo
-    motivo = consultar(process.argv[2], JSON.parse(fs.readFileSync(0, 'utf8')));
+    const programa = process.argv[2];
+    const evento = JSON.parse(fs.readFileSync(0, 'utf8'));
+    const info = PROGRAMAS[programa]?.(evento);
+    // Solo verifica el candado de Chromium antes de ejecutar shell (evita lecturas en disco en Edit/Write/PostToolUse).
+    if (info?.antes && /^(run_shell_command|run_command|bash|shell)$/.test(String(info.nombre || ''))) ponerCandado();
+    motivo = consultar(programa, evento);
   } catch (e) { motivo = `[guardián] No se pudo comprobar la acción (${e.message}), así que no se ejecuta. Avisa al dueño.`; }
   process.stdout.write(JSON.stringify(motivo ? { decision: 'deny', reason: motivo } : {}));
 }

@@ -1,0 +1,366 @@
+{
+ "nombra": {
+  "moho": "rebanada",
+  "hongo": "rebanada",
+  "raíces": "rebanada",
+  "hilos": "rebanada",
+  "bacterias": "rebanada",
+  "toxinas": "rebanada",
+  "esporas": "esporas",
+  "queso": "queso",
+  "zanahoria": "zanahoria",
+  "panero": "panero",
+  "cuchillo": "cuchillo"
+ },
+ "planos": [
+  {
+   "en": [
+    1
+   ],
+   "se_ve": "rebanada",
+   "lugar": "cocina",
+   "encuadre": "primer 15 8",
+   "personas": {},
+   "objetos": [
+    "rebanada"
+   ]
+  },
+  {
+   "en": [
+    2
+   ],
+   "se_ve": "lucia sostiene cuchillo",
+   "lugar": "cocina",
+   "encuadre": "medio 54 4",
+   "personas": {
+    "lucia": {
+     "ropa": "sueter",
+     "donde": "encimera",
+     "hace": "sostiene cuchillo",
+     "gesto": "asentir"
+    }
+   },
+   "objetos": [
+    "rebanada",
+    "cuchillo"
+   ],
+   "causa": "el pan con moho amaneció en la mesa"
+  },
+  {
+   "en": [
+    3
+   ],
+   "se_ve": "lucia sostiene cuchillo",
+   "lugar": "cocina",
+   "encuadre": "medio 55 4",
+   "personas": {
+    "lucia": {
+     "ropa": "sueter",
+     "donde": "encimera",
+     "hace": "sostiene cuchillo",
+     "gesto": "explicar"
+    }
+   },
+   "objetos": [
+    "rebanada",
+    "cuchillo"
+   ],
+   "causa": "quiere aprovechar el pan que se ve bueno"
+  },
+  {
+   "en": [
+    4
+   ],
+   "se_ve": "lucia sostiene cuchillo",
+   "lugar": "cocina",
+   "encuadre": "medio 56 4",
+   "personas": {
+    "lucia": {
+     "ropa": "sueter",
+     "donde": "encimera",
+     "hace": "sostiene cuchillo",
+     "gesto": "explicar"
+    }
+   },
+   "objetos": [
+    "rebanada",
+    "cuchillo"
+   ],
+   "causa": "cree que ya quitó todo el moho"
+  },
+  {
+   "en": [
+    5
+   ],
+   "se_ve": "rebanada",
+   "lugar": "cocina",
+   "encuadre": "medio 4 4",
+   "personas": {},
+   "objetos": [
+    "rebanada"
+   ],
+   "causa": "la rebanada que parecía limpia se mira por dentro"
+  },
+  {
+   "en": [
+    6
+   ],
+   "se_ve": "lucia pensar",
+   "lugar": "cocina",
+   "encuadre": "medio 55 4",
+   "personas": {
+    "lucia": {
+     "ropa": "sueter",
+     "donde": "encimera",
+     "hace": "pensar",
+     "gesto": "pensar"
+    }
+   },
+   "objetos": [
+    "rebanada"
+   ],
+   "causa": "la mancha verde no explica los hilos de adentro"
+  },
+  {
+   "en": [
+    7
+   ],
+   "se_ve": "rebanada",
+   "lugar": "cocina",
+   "encuadre": "medio -4 4",
+   "personas": {},
+   "objetos": [
+    "rebanada"
+   ],
+   "causa": "la pelusa verde nace de una red que crece hacia adentro"
+  },
+  {
+   "en": [
+    8
+   ],
+   "se_ve": "rebanada",
+   "lugar": "cocina",
+   "encuadre": "primer 3 4",
+   "personas": {},
+   "objetos": [
+    "rebanada"
+   ],
+   "causa": "el pan es esponjoso y deja pasar las raíces"
+  },
+  {
+   "en": [
+    9
+   ],
+   "se_ve": "rebanada",
+   "lugar": "cocina",
+   "encuadre": "medio 8 4",
+   "personas": {},
+   "objetos": [
+    "rebanada"
+   ],
+   "causa": "el pan húmedo también deja crecer bacterias"
+  },
+  {
+   "en": [
+    10
+   ],
+   "se_ve": "rebanada",
+   "lugar": "cocina",
+   "encuadre": "primer -5 4",
+   "personas": {},
+   "objetos": [
+    "rebanada"
+   ],
+   "causa": "las bacterias ya viven dentro de la rebanada"
+  },
+  {
+   "en": [
+    11
+   ],
+   "se_ve": "lucia explicar",
+   "lugar": "cocina",
+   "encuadre": "medio 54 4",
+   "personas": {
+    "lucia": {
+     "ropa": "sueter",
+     "donde": "encimera",
+     "hace": "explicar",
+     "gesto": "explicar"
+    }
+   },
+   "objetos": [
+    "rebanada"
+   ],
+   "causa": "el hongo y las toxinas ya están por todo el pan"
+  },
+  {
+   "en": [
+    12
+   ],
+   "se_ve": "lucia pensar",
+   "lugar": "cocina",
+   "encuadre": "medio 54 4",
+   "personas": {
+    "lucia": {
+     "ropa": "sueter",
+     "donde": "encimera",
+     "hace": "pensar",
+     "gesto": "pensar"
+    }
+   },
+   "objetos": [
+    "rebanada",
+    "esporas"
+   ],
+   "causa": "quiere comprobar si todavía sirve"
+  },
+  {
+   "en": [
+    13
+   ],
+   "se_ve": "lucia asentir",
+   "lugar": "cocina",
+   "encuadre": "medio 55 4",
+   "personas": {
+    "lucia": {
+     "ropa": "sueter",
+     "donde": "encimera",
+     "hace": "asentir",
+     "gesto": "asentir"
+    }
+   },
+   "objetos": [
+    "queso",
+    "zanahoria"
+   ],
+   "causa": "no todos los alimentos con moho se tiran"
+  },
+  {
+   "en": [
+    14
+   ],
+   "se_ve": "lucia asentir",
+   "lugar": "cocina",
+   "encuadre": "medio 55 4",
+   "personas": {
+    "lucia": {
+     "ropa": "sueter",
+     "donde": "encimera",
+     "hace": "asentir",
+     "gesto": "asentir"
+    }
+   },
+   "objetos": [
+    "queso"
+   ],
+   "causa": "son firmes y el hongo no pasa tan profundo"
+  },
+  {
+   "en": [
+    15
+   ],
+   "se_ve": "lucia asentir",
+   "lugar": "cocina",
+   "encuadre": "medio 41 4",
+   "personas": {
+    "lucia": {
+     "ropa": "sueter",
+     "donde": "encimera",
+     "hace": "asentir",
+     "gesto": "asentir"
+    }
+   },
+   "objetos": [
+    "bolsa",
+    "basura"
+   ],
+   "causa": "ya sabe que la manchita contamina todo el pan"
+  },
+  {
+   "en": [
+    16
+   ],
+   "se_ve": "lucia usa agua",
+   "lugar": "cocina",
+   "encuadre": "medio 46 4",
+   "personas": {
+    "lucia": {
+     "ropa": "sueter",
+     "donde": "fregadero",
+     "hace": "usa agua",
+     "gesto": "asentir"
+    }
+   },
+   "objetos": [
+    "panero"
+   ],
+   "causa": "en el panero quedaron esporas del pan viejo",
+   "cambia": {
+    "lucia": "fue al fregadero a lavar el panero"
+   }
+  },
+  {
+   "en": [
+    17
+   ],
+   "se_ve": "lucia pensar",
+   "lugar": "cocina",
+   "encuadre": "medio 36 4",
+   "personas": {
+    "lucia": {
+     "ropa": "sueter",
+     "donde": "encimera",
+     "hace": "pensar",
+     "gesto": "pensar"
+    }
+   },
+   "objetos": [
+    "plato",
+    "basura"
+   ],
+   "causa": "el pan entero ya salió de la mesa",
+   "cambia": {
+    "lucia": "volvió a la encimera con el plato"
+   }
+  },
+  {
+   "en": [
+    18
+   ],
+   "se_ve": "lucia asentir",
+   "lugar": "cocina",
+   "encuadre": "medio 36 4",
+   "personas": {
+    "lucia": {
+     "ropa": "sueter",
+     "donde": "encimera",
+     "hace": "asentir",
+     "gesto": "asentir"
+    }
+   },
+   "objetos": [
+    "plato",
+    "basura"
+   ],
+   "causa": "la regla ya se cumplió"
+  },
+  {
+   "en": [
+    19
+   ],
+   "se_ve": "lucia explicar",
+   "lugar": "cocina",
+   "encuadre": "medio 53 4",
+   "personas": {
+    "lucia": {
+     "ropa": "sueter",
+     "donde": "encimera",
+     "hace": "explicar",
+     "gesto": "explicar"
+    }
+   },
+   "objetos": [],
+   "causa": "quiere saber qué hace quien mira en su casa"
+  }
+ ]
+}

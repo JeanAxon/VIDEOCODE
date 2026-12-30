@@ -22,6 +22,7 @@ import { puntuarImagenes, cargarModelo } from './medidor_estetico.mjs';
 import { OPCION_APROBAR, anotarRespuesta, gastarPermiso, huellaCapturas, huellaLibreria, prepararPregunta } from './permiso_regresion.mjs';
 import { NO_INSISTAS, preguntar } from './permiso_dueno.mjs';
 import { abrirNavegador } from './equipo_local.mjs';
+import { queAfectan } from './regresion_alcance.mjs';
 
 const DIR_DORADO = path.join(RAIZ, 'reglas', 'regresion_visual');
 const RUTA_MANIFIESTO = path.join(DIR_DORADO, 'manifiesto.json');
@@ -237,11 +238,16 @@ async function aprobar({ confirmadoEnChat = false } = {}) {
   return manifiesto;
 }
 
-/** Pre-commit: si el commit toca libreria/ o motor/, exige un informe verde de la librería actual. */
+/** Pre-commit: si el commit toca algo de libreria/ o motor/ que usan las imágenes del set, exige un informe verde. */
 function verificarHook() {
-  const r = spawnSync('git', ['diff', '--cached', '--name-only'], { cwd: RAIZ, encoding: 'utf8' });
-  const tocados = (r.stdout || '').split('\n').filter((f) => /^(libreria|motor)\//.test(f));
+  const r = spawnSync('git', ['diff', '--cached', '--name-only', '--no-renames', '-z'], { cwd: RAIZ, encoding: 'utf8' });
+  const tocados = (r.stdout || '').split('\0').filter((f) => /^(libreria|motor)\//.test(f));
   if (!tocados.length) return 0;
+  const afectan = queAfectan(tocados, SET_DORADO.map((g) => g.proyecto), RAIZ);
+  if (!afectan.length) {
+    console.error(`[regresion] No hace falta: ninguno de los ${tocados.length} archivo(s) cambiados de libreria/ o motor/ interviene en las imágenes de la revisión.`);
+    return 0;
+  }
   const huella = huellaLibreria();
   const informe = fs.existsSync(RUTA_INFORME) ? JSON.parse(fs.readFileSync(RUTA_INFORME, 'utf8')) : null;
   const dorado = fs.existsSync(RUTA_MANIFIESTO) ? JSON.parse(fs.readFileSync(RUTA_MANIFIESTO, 'utf8')) : null;
@@ -249,7 +255,7 @@ function verificarHook() {
   if (dorado?.huellaLibreria === huella) return 0;
   if (informe?.ok && informe.huellaLibreria === huella) return 0;
   console.error(
-    `\n[regresion] Este commit cambia ${tocados.length} archivo(s) de libreria/ o motor/ y no hay regresión visual en verde para esta versión.\n` +
+    `\n[regresion] Este commit cambia ${afectan.length} archivo(s) que usan las imágenes de la revisión (${afectan.slice(0, 5).join(', ')}${afectan.length > 5 ? '…' : ''}) y no hay regresión visual en verde para esta versión.\n` +
       (informe && informe.huellaLibreria === huella && !informe.ok
         ? `  Último resultado: ${informe.totales.distintos} fotograma(s) distintos → ${informe.hojaDiferencias}\n` +
           '  Si el cambio es intencional, enséñale la imagen al dueño en el chat y, cuando apruebe, corre npm run regresion:aprobar -- --confirmado-en-chat\n'

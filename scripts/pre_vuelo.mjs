@@ -10,6 +10,7 @@
 import { errorDeFoto } from '../motor/fotografias.js';
 import fs from 'node:fs';
 import path from 'node:path';
+import vm from 'node:vm';
 import crypto from 'node:crypto';
 import os from 'node:os';
 import { execFile } from 'node:child_process';
@@ -39,13 +40,12 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.resolve(__dirname, '..');
 const CARPETA_CACHE = path.join(RAIZ, 'salida', '_pre_vuelo');
 const RUTA_CACHE = path.join(CARPETA_CACHE, 'cache_sintaxis.json');
-const VERSION_CACHE = 1;
+const VERSION_CACHE = 2;
 
 const CARPETAS_IGNORADAS = new Set([
   'node_modules',
   '.git',
   '.snapshots',
-  '.agentmesh',
   'salida',
   'dist',
   '__pycache__',
@@ -60,8 +60,6 @@ const ALIAS = {
 };
 const DOCS_BASE = new Set([
   'AGENTS.md',
-  'MAPA_PROYECTO.md',
-  'ARQUITECTURA_ACTUAL.md',
   'README.md',
   'APRENDIZAJES.md',
   'RENDIMIENTO.md',
@@ -120,6 +118,8 @@ function listarArchivos(carpeta, extensiones) {
       const abs = path.join(dir, entrada.name);
       if (entrada.isDirectory()) {
         recorrer(abs);
+      } else if (entrada.name === 'main.js' && abs.endsWith(path.join('motor', 'web', 'main.js'))) {
+        continue; // lo genera el montaje de Flash 3D: se revisa su origen, escenas.js
       } else if (extensiones.has(path.extname(entrada.name).toLowerCase())) {
         lista.push(abs);
       }
@@ -176,6 +176,13 @@ async function verificarSintaxis(abs) {
     return { ok: true, error: null };
   } catch (error) {
     const salida = String(error.stderr || error.message || '').trim();
+    // Fragmentos que se inyectan en la página (`fotos --codigo=`): son el cuerpo de una función, con `return` suelto.
+    if (salida.includes('Illegal return statement')) {
+      try {
+        new vm.Script(`(async () => {${fs.readFileSync(abs, 'utf8')}\n})`);
+        return { ok: true, error: null };
+      } catch { /* además del return hay otro error: se informa el original */ }
+    }
     const lineas = salida.split(/\r?\n/).filter(Boolean).slice(0, 5);
     return { ok: false, error: lineas.join(' ') || 'Error de sintaxis desconocido.' };
   }
@@ -278,6 +285,13 @@ function resolverImport(especificador, archivoOrigen) {
   }
   if (!base) return { ok: true, tipo: 'paquete' };
 
+  // Flash 3D: escenas.js se monta dentro de motor/web/main.js, así que sus rutas parten de motor/web/.
+  if (limpio.startsWith('.') && /^escenas\w*\.js$/.test(path.basename(archivoOrigen))) {
+    const carpeta = path.dirname(archivoOrigen);
+    const web = [path.join(carpeta, 'web'), path.join(carpeta, 'motor', 'web')].find((d) => fs.existsSync(d));
+    if (web && existeArchivo(path.resolve(web, limpio))) return { ok: true, tipo: 'archivo' };
+  }
+
   if (existeArchivo(base)) return { ok: true, tipo: 'archivo' };
   for (const ext of ['.js', '.mjs', '.json', '.css', '.html']) {
     if (existeArchivo(`${base}${ext}`)) return { ok: true, tipo: 'archivo' };
@@ -333,7 +347,6 @@ function revisarImports(archivos) {
 function revisarJson() {
   const rutas = [
     path.join(RAIZ, 'package.json'),
-    path.join(RAIZ, '.agentmesh', 'config.json'),
   ];
   const proyectos = path.join(RAIZ, 'proyectos');
   if (fs.existsSync(proyectos)) {
@@ -450,7 +463,7 @@ function revisarHigiene() {
       if (!entrada.isDirectory() || entrada.name.startsWith('_')) continue;
       if (artefactosSueltos.has(entrada.name)) continue;
       if (!idsSet.has(entrada.name)) {
-        avisos.push(`Salida huérfana sin proyecto: salida/${entrada.name}/ (¿borrar con npm run limpiar?).`);
+        avisos.push(`Salida huérfana sin proyecto: salida/${entrada.name}/ (se borra con npm run limpiar -- --huerfanos).`);
       }
     }
   }

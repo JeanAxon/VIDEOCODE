@@ -1,0 +1,1155 @@
+{
+ "importa": [
+  "import { crearRebanadaGigante, crearQueso, crearZanahoria, crearEsporas, crearPlato, crearBasura, crearPanero, crearCuchillo, crearBolsaPan } from '../../utileria/comida.js';"
+ ],
+ "casa": {
+  "tema": "moderna"
+ },
+ "foto": "hogar",
+ "reparto": {
+  "lucia": [
+   "madre",
+   {
+    "ropa": "sueter"
+   }
+  ]
+ },
+ "cosas": {
+  "rebanada": {
+   "js": "crearRebanadaGigante()"
+  },
+  "queso": {
+   "js": "crearQueso()"
+  },
+  "zanahoria": {
+   "js": "crearZanahoria()"
+  },
+  "esporas": {
+   "js": "crearEsporas()"
+  },
+  "plato": {
+   "js": "crearPlato()"
+  },
+  "basura": {
+   "js": "crearBasura()"
+  },
+  "panero": {
+   "js": "crearPanero()"
+  },
+  "cuchillo": {
+   "js": "crearCuchillo()"
+  },
+  "bolsa": {
+   "js": "crearBolsaPan()"
+  }
+ },
+ "nombra": {
+  "moho": "rebanada",
+  "hongo": "rebanada",
+  "raíces": "rebanada",
+  "hilos": "rebanada",
+  "bacterias": "rebanada",
+  "toxinas": "rebanada",
+  "esporas": "esporas",
+  "queso": "queso",
+  "zanahoria": "zanahoria",
+  "panero": "panero",
+  "cuchillo": "cuchillo"
+ },
+ "planos": [
+  {
+   "cuarto": "cocina",
+   "con": [
+    "rebanada"
+   ],
+   "cosas": {
+    "rebanada": {
+     "sobre": "encimera",
+     "en": [
+      0,
+      0.95,
+      0
+     ]
+    },
+    "plato": {
+     "sobre": "encimera",
+     "x": 0.6,
+     "z": 0.1
+    },
+    "bolsa": {
+     "sobre": "encimera",
+     "x": -0.6,
+     "z": 0.05
+    },
+    "basura": {
+     "en": [
+      -2.9,
+      0,
+      -4.72
+     ]
+    }
+   },
+   "camara": "primer 15 8 quieta",
+   "a": "rebanada",
+   "js": [
+    "rebanada.scale.setScalar(0.8); rebanada.getObjectByName('bacterias').visible = false; rebanada.getObjectByName('toxinas').visible = false; rebanada.getObjectByName('raices').scale.y = 0.35 + 0.65 * u;"
+   ]
+  },
+  {
+   "cuarto": "cocina",
+   "con": [
+    "lucia",
+    "rebanada"
+   ],
+   "gente": {
+    "lucia": {
+     "en": "encimera",
+     "cara": "duda",
+     "tiene": "cuchillo",
+     "ve": "rebanada",
+     "luego": [
+      {
+       "t": 0.6,
+       "gesto": "asentir"
+      },
+      {
+       "t": 1.6,
+       "gesto": "explicar"
+      },
+      {
+       "t": 2.6,
+       "gesto": "pensar"
+      },
+      {
+       "t": 3.5,
+       "cara": "feliz",
+       "gesto": "asentir"
+      }
+     ]
+    }
+   },
+   "js": [
+    "rebanada.getObjectByName('bacterias').visible = false; rebanada.getObjectByName('toxinas').visible = false; rebanada.getObjectByName('raices').visible = false;"
+   ],
+   "camara": {
+    "desde": [
+     -2.3499999999999996,
+     1.5,
+     -4
+    ],
+    "hasta": [
+     -2.38,
+     1.49,
+     -4.03
+    ],
+    "mira": [
+     -3.68,
+     1.3,
+     -4.98
+    ],
+    "fov": 50
+   },
+   "a": [
+    "lucia",
+    "rebanada"
+   ]
+  },
+  {
+   "cuarto": "cocina",
+   "con": [
+    "lucia",
+    "rebanada"
+   ],
+   "gente": {
+    "lucia": {
+     "en": "encimera",
+     "cara": "feliz",
+     "tiene": "cuchillo",
+     "ve": "rebanada",
+     "luego": [
+      {
+       "t": 0.6,
+       "gesto": "explicar"
+      },
+      {
+       "t": 1.7,
+       "gesto": "asentir"
+      },
+      {
+       "t": 2.8,
+       "gesto": "explicar"
+      },
+      {
+       "t": 3.9,
+       "gesto": "pensar"
+      },
+      {
+       "t": 5,
+       "cara": "feliz",
+       "gesto": "asentir"
+      },
+      {
+       "t": 6,
+       "gesto": "explicar"
+      }
+     ]
+    }
+   },
+   "js": [
+    "rebanada.getObjectByName('bacterias').visible = false; rebanada.getObjectByName('toxinas').visible = false; rebanada.getObjectByName('raices').visible = false;"
+   ],
+   "camara": {
+    "desde": [
+     -2.3,
+     1.5,
+     -4
+    ],
+    "hasta": [
+     -2.33,
+     1.49,
+     -4.03
+    ],
+    "mira": [
+     -3.68,
+     1.3,
+     -4.98
+    ],
+    "fov": 50
+   },
+   "a": [
+    "lucia",
+    "rebanada"
+   ]
+  },
+  {
+   "cuarto": "cocina",
+   "con": [
+    "lucia",
+    "rebanada"
+   ],
+   "gente": {
+    "lucia": {
+     "en": "encimera",
+     "cara": "feliz",
+     "tiene": "cuchillo",
+     "ve": "rebanada",
+     "luego": [
+      {
+       "t": 0.5,
+       "gesto": "explicar"
+      },
+      {
+       "t": 1.4,
+       "gesto": "asentir"
+      },
+      {
+       "t": 2.3,
+       "gesto": "pensar"
+      },
+      {
+       "t": 3.2,
+       "gesto": "explicar"
+      },
+      {
+       "t": 4,
+       "gesto": "asentir"
+      }
+     ]
+    }
+   },
+   "js": [
+    "rebanada.getObjectByName('bacterias').visible = false; rebanada.getObjectByName('toxinas').visible = false; rebanada.getObjectByName('raices').visible = false;"
+   ],
+   "camara": {
+    "desde": [
+     -2.28,
+     1.5,
+     -4.02
+    ],
+    "hasta": [
+     -2.2899999999999996,
+     1.49,
+     -4.05
+    ],
+    "mira": [
+     -3.68,
+     1.3,
+     -4.98
+    ],
+    "fov": 50
+   },
+   "a": [
+    "lucia",
+    "rebanada"
+   ]
+  },
+  {
+   "cuarto": "cocina",
+   "con": [
+    "rebanada"
+   ],
+   "salen": [
+    "lucia"
+   ],
+   "js": [
+    "rebanada.getObjectByName('raices').visible = true; rebanada.getObjectByName('raices').scale.y = 0.2 + 0.8 * u; rebanada.getObjectByName('bacterias').visible = false; rebanada.getObjectByName('toxinas').visible = false; rebanada.rotation.y = (u - 0.5) * 0.4;"
+   ],
+   "camara": {
+    "desde": [
+     -3.52,
+     1.38,
+     -3.55
+    ],
+    "hasta": [
+     -3.53,
+     1.3699999999999999,
+     -3.5799999999999996
+    ],
+    "mira": [
+     -3.66,
+     1.36,
+     -5.39
+    ],
+    "fov": 38
+   },
+   "a": "rebanada"
+  },
+  {
+   "cuarto": "cocina",
+   "con": [
+    "lucia",
+    "rebanada"
+   ],
+   "gente": {
+    "lucia": {
+     "en": "encimera",
+     "cara": "duda",
+     "tiene": null,
+     "ve": "rebanada",
+     "luego": [
+      {
+       "t": 1,
+       "gesto": "pensar"
+      },
+      {
+       "t": 2.7,
+       "gesto": "asentir"
+      }
+     ]
+    }
+   },
+   "js": [
+    "rebanada.getObjectByName('raices').visible = true; rebanada.getObjectByName('bacterias').visible = false; rebanada.getObjectByName('toxinas').visible = false; rebanada.getObjectByName('moho').scale.setScalar(1 + 0.08 * Math.sin(t * 8)); if (lucia && lucia.rotation) lucia.rotation.z = 0.015 * Math.sin(u * 5);"
+   ],
+   "camara": {
+    "desde": [
+     -2.28,
+     1.5,
+     -4
+    ],
+    "hasta": [
+     -2.31,
+     1.49,
+     -4.03
+    ],
+    "mira": [
+     -3.68,
+     1.3,
+     -4.98
+    ],
+    "fov": 48
+   },
+   "a": [
+    "lucia",
+    "rebanada"
+   ]
+  },
+  {
+   "cuarto": "cocina",
+   "con": [
+    "rebanada"
+   ],
+   "salen": [
+    "lucia"
+   ],
+   "js": [
+    "rebanada.getObjectByName('raices').visible = true; rebanada.getObjectByName('raices').scale.y = 0.3 + 0.7 * u; rebanada.getObjectByName('bacterias').visible = false; rebanada.getObjectByName('toxinas').visible = false;"
+   ],
+   "camara": {
+    "desde": [
+     -3.78,
+     1.35,
+     -3.6
+    ],
+    "hasta": [
+     -3.7899999999999996,
+     1.34,
+     -3.63
+    ],
+    "mira": [
+     -3.66,
+     1.36,
+     -5.39
+    ],
+    "fov": 34
+   },
+   "a": "rebanada"
+  },
+  {
+   "cuarto": "cocina",
+   "con": [
+    "rebanada"
+   ],
+   "salen": [
+    "lucia"
+   ],
+   "js": [
+    "rebanada.getObjectByName('raices').visible = true; rebanada.getObjectByName('bacterias').visible = false; rebanada.getObjectByName('toxinas').visible = false; rebanada.getObjectByName('raices').rotation.z = 0.3 * Math.sin(u * 3);"
+   ],
+   "camara": {
+    "desde": [
+     -3.58,
+     1.52,
+     -3.68
+    ],
+    "hasta": [
+     -3.59,
+     1.51,
+     -3.71
+    ],
+    "mira": [
+     -3.66,
+     1.34,
+     -5.39
+    ],
+    "fov": 32
+   },
+   "a": "rebanada"
+  },
+  {
+   "cuarto": "cocina",
+   "con": [
+    "rebanada"
+   ],
+   "salen": [
+    "lucia"
+   ],
+   "js": [
+    "rebanada.getObjectByName('raices').visible = true; rebanada.getObjectByName('toxinas').visible = false; const b = rebanada.getObjectByName('bacterias'); b.visible = true; b.children.forEach((m, i) => { m.scale.setScalar(Math.max(0.05, Math.min(1, u * 2.2 - i / 26))); });"
+   ],
+   "camara": {
+    "desde": [
+     -3.4,
+     1.38,
+     -3.52
+    ],
+    "hasta": [
+     -3.4099999999999997,
+     1.3699999999999999,
+     -3.55
+    ],
+    "mira": [
+     -3.66,
+     1.38,
+     -5.39
+    ],
+    "fov": 35
+   },
+   "a": "rebanada"
+  },
+  {
+   "cuarto": "cocina",
+   "con": [
+    "rebanada"
+   ],
+   "salen": [
+    "lucia"
+   ],
+   "js": [
+    "rebanada.getObjectByName('raices').visible = true; const b = rebanada.getObjectByName('bacterias'); b.visible = true; b.children.forEach((m) => m.scale.setScalar(1)); const x = rebanada.getObjectByName('toxinas'); x.visible = true; x.children.forEach((m, i) => { m.scale.setScalar(Math.max(0.05, Math.min(1, u * 2.2 - i / 16))); });"
+   ],
+   "camara": {
+    "desde": [
+     -3.82,
+     1.34,
+     -3.62
+    ],
+    "hasta": [
+     -3.8299999999999996,
+     1.33,
+     -3.65
+    ],
+    "mira": [
+     -3.66,
+     1.36,
+     -5.39
+    ],
+    "fov": 34
+   },
+   "a": "rebanada"
+  },
+  {
+   "cuarto": "cocina",
+   "con": [
+    "lucia",
+    "rebanada"
+   ],
+   "gente": {
+    "lucia": {
+     "en": "encimera",
+     "cara": "determinado",
+     "tiene": null,
+     "ve": "rebanada",
+     "luego": [
+      {
+       "t": 1,
+       "gesto": "explicar"
+      },
+      {
+       "t": 4,
+       "gesto": "pensar"
+      },
+      {
+       "t": 6.6,
+       "gesto": "asentir"
+      }
+     ]
+    }
+   },
+   "js": [
+    "rebanada.getObjectByName('raices').visible = true; const b = rebanada.getObjectByName('bacterias'); b.visible = true; b.children.forEach((m) => m.scale.setScalar(1)); const x = rebanada.getObjectByName('toxinas'); x.visible = true; x.children.forEach((m, i) => { m.scale.setScalar(Math.max(0.05, Math.min(1, u * 2.2 - i / 16))); }); if (lucia && lucia.rotation) lucia.rotation.z = 0.02 * Math.sin(u * 6);"
+   ],
+   "camara": {
+    "desde": [
+     -2.3499999999999996,
+     1.5,
+     -4
+    ],
+    "hasta": [
+     -2.38,
+     1.49,
+     -4.03
+    ],
+    "mira": [
+     -3.68,
+     1.3,
+     -4.98
+    ],
+    "fov": 52
+   },
+   "a": [
+    "lucia",
+    "rebanada"
+   ]
+  },
+  {
+   "cuarto": "cocina",
+   "con": [
+    "lucia",
+    "rebanada",
+    "esporas"
+   ],
+   "cosas": {
+    "esporas": {
+     "en": [
+      -3.62,
+      1.45,
+      -5.3
+     ]
+    }
+   },
+   "gente": {
+    "lucia": {
+     "en": "encimera",
+     "cara": "susto",
+     "ve": "rebanada",
+     "luego": [
+      {
+       "t": 0.6,
+       "gesto": "pensar"
+      },
+      {
+       "t": 1.7,
+       "gesto": "asentir"
+      },
+      {
+       "t": 2.8,
+       "gesto": "pensar"
+      },
+      {
+       "t": "pulmones",
+       "cara": "susto",
+       "gesto": "manos a la cabeza",
+       "ve": "camara"
+      },
+      {
+       "t": 6.2,
+       "gesto": "asentir",
+       "ve": "rebanada"
+      }
+     ]
+    }
+   },
+   "js": [
+    "rebanada.getObjectByName(\"bacterias\").visible = false; rebanada.getObjectByName(\"toxinas\").visible = false; esporas.visible = true; esporas.rotation.y = u * 2.2; esporas.scale.setScalar(0.45 + 0.15 * u);"
+   ],
+   "camara": {
+    "desde": [
+     -2.3499999999999996,
+     1.5,
+     -4
+    ],
+    "hasta": [
+     -2.38,
+     1.49,
+     -4.03
+    ],
+    "mira": [
+     -3.68,
+     1.3,
+     -4.98
+    ],
+    "fov": 52
+   },
+   "a": [
+    "lucia",
+    "rebanada"
+   ]
+  },
+  {
+   "cuarto": "cocina",
+   "con": [
+    "lucia",
+    "queso",
+    "zanahoria"
+   ],
+   "cosas": {
+    "queso": {
+     "sobre": "encimera",
+     "x": 0.1,
+     "z": 0
+    },
+    "zanahoria": {
+     "sobre": "encimera",
+     "x": -0.32,
+     "z": 0
+    },
+    "esporas": null
+   },
+   "gente": {
+    "lucia": {
+     "en": "encimera",
+     "cara": "duda",
+     "ve": "queso",
+     "luego": [
+      {
+       "t": 0.2,
+       "gesto": "asentir"
+      },
+      {
+       "t": 1.5,
+       "gesto": "explicar"
+      },
+      {
+       "t": 2.9,
+       "gesto": "asentir"
+      },
+      {
+       "t": 4.3,
+       "gesto": "explicar"
+      },
+      {
+       "t": 5.7,
+       "gesto": "asentir"
+      },
+      {
+       "t": 7,
+       "gesto": "explicar"
+      }
+     ]
+    }
+   },
+   "js": [
+    "rebanada.visible = false; rebanada.scale.y = 0.8 * (1 - 0.08 * Math.min(1, Math.max(0, (u - 0.6) / 0.25))); queso.getObjectByName('moho').visible = true; queso.rotation.y = 0.03 * Math.sin(u * 9); zanahoria.rotation.y = 0.25 * Math.sin(u * 10);"
+   ],
+   "camara": {
+    "desde": [
+     -2.3,
+     1.5,
+     -4
+    ],
+    "hasta": [
+     -2.33,
+     1.49,
+     -4.03
+    ],
+    "mira": [
+     -3.68,
+     1.3,
+     -4.98
+    ],
+    "fov": 54
+   },
+   "a": [
+    "lucia",
+    "queso"
+   ]
+  },
+  {
+   "cuarto": "cocina",
+   "con": [
+    "lucia",
+    "queso"
+   ],
+   "gente": {
+    "lucia": {
+     "en": "encimera",
+     "cara": "determinado",
+     "tiene": null,
+     "ve": "queso",
+     "luego": [
+      {
+       "t": 0.4,
+       "gesto": "asentir"
+      },
+      {
+       "t": 1.3,
+       "gesto": "explicar"
+      },
+      {
+       "t": 2.2,
+       "gesto": "pensar"
+      },
+      {
+       "t": 3.1,
+       "gesto": "asentir"
+      },
+      {
+       "t": 3.9,
+       "gesto": "explicar"
+      }
+     ]
+    }
+   },
+   "js": [
+    "rebanada.visible = false; const m = queso.getObjectByName('moho'); m.visible = u < 0.65; if (lucia && lucia.rotation) lucia.rotation.z = 0.02 * Math.sin(u * 6);"
+   ],
+   "camara": {
+    "desde": [
+     -2.27,
+     1.5,
+     -4
+    ],
+    "hasta": [
+     -2.3000000000000003,
+     1.49,
+     -4.03
+    ],
+    "mira": [
+     -3.68,
+     1.3,
+     -4.98
+    ],
+    "fov": 48
+   },
+   "a": [
+    "lucia",
+    "queso"
+   ],
+   "cosas": {
+    "esporas": null
+   }
+  },
+  {
+   "cuarto": "cocina",
+   "con": [
+    "lucia",
+    "bolsa",
+    "basura"
+   ],
+   "cosas": {
+    "bolsa": {
+     "sobre": "encimera",
+     "x": 0,
+     "z": 0
+    },
+    "queso": null,
+    "zanahoria": null,
+    "esporas": null,
+    "basura": {
+     "en": [
+      -2.9,
+      0,
+      -4.72
+     ]
+    }
+   },
+   "gente": {
+    "lucia": {
+     "en": "encimera",
+     "cara": "determinado",
+     "tiene": null,
+     "ve": "basura",
+     "luego": [
+      {
+       "t": 0.6,
+       "gesto": "asentir"
+      },
+      {
+       "t": 1.6,
+       "gesto": "explicar"
+      },
+      {
+       "t": 2.6,
+       "gesto": "pensar"
+      },
+      {
+       "t": 3.6,
+       "gesto": "asentir"
+      },
+      {
+       "t": 4.6,
+       "gesto": "señalar",
+       "ve": "basura"
+      }
+     ]
+    }
+   },
+   "js": [
+    "rebanada.visible = false; if (lucia && lucia.rotation) lucia.rotation.z = 0.02 * Math.sin(u * 5); bolsa.rotation.z = 0.25 * Math.sin(u * Math.PI); basura.getObjectByName('tapa').rotation.z = -0.5 * Math.max(0, Math.min(1, (u - 0.55) / 0.3));"
+   ],
+   "camara": {
+    "desde": [
+     -2.2,
+     1.58,
+     -3.4
+    ],
+    "hasta": [
+     -2.22,
+     1.57,
+     -3.43
+    ],
+    "mira": [
+     -3.5,
+     1.05,
+     -4.9
+    ],
+    "fov": 68
+   },
+   "a": [
+    "lucia",
+    "basura"
+   ]
+  },
+  {
+   "cuarto": "cocina",
+   "con": [
+    "lucia",
+    "panero"
+   ],
+   "cambia": {
+    "lucia": "fue al fregadero a lavar el panero"
+   },
+   "cosas": {
+    "panero": {
+     "en": [
+      -3.35,
+      0.72,
+      -5.15
+     ]
+    }
+   },
+   "gente": {
+    "lucia": {
+     "en": "fregadero",
+     "cara": "calma",
+     "ve": "panero",
+     "luego": [
+      {
+       "t": 0.6,
+       "gesto": "asentir"
+      },
+      {
+       "t": 1.7,
+       "gesto": "explicar"
+      },
+      {
+       "t": 2.8,
+       "gesto": "asentir"
+      },
+      {
+       "t": 3.9,
+       "gesto": "pensar"
+      },
+      {
+       "t": 5,
+       "gesto": "asentir"
+      },
+      {
+       "t": 6,
+       "gesto": "explicar"
+      }
+     ]
+    }
+   },
+   "js": [
+    "panero.scale.setScalar(0.55); panero.rotation.y = 0.15 * Math.sin(t * 3);"
+   ],
+   "camara": {
+    "desde": [
+     -1.75,
+     1.5,
+     -4
+    ],
+    "hasta": [
+     -1.78,
+     1.49,
+     -4.03
+    ],
+    "mira": [
+     -2.75,
+     1.28,
+     -4.98
+    ],
+    "fov": 52
+   },
+   "a": [
+    "lucia",
+    "panero"
+   ]
+  },
+  {
+   "cuarto": "cocina",
+   "con": [
+    "lucia",
+    "plato",
+    "basura"
+   ],
+   "cambia": {
+    "lucia": "volvió a la encimera con el plato"
+   },
+   "cosas": {
+    "plato": {
+     "sobre": "encimera",
+     "x": 0.35,
+     "z": 0
+    },
+    "queso": null,
+    "zanahoria": null,
+    "basura": {
+     "en": [
+      -2.9,
+      0,
+      -4.72
+     ]
+    }
+   },
+   "gente": {
+    "lucia": {
+     "en": "encimera",
+     "cara": "triste",
+     "ve": "basura",
+     "luego": [
+      {
+       "t": 0.5,
+       "gesto": "pensar"
+      },
+      {
+       "t": 1.4,
+       "gesto": "asentir"
+      },
+      {
+       "t": 2.3,
+       "gesto": "explicar"
+      },
+      {
+       "t": 3.2,
+       "gesto": "asentir"
+      },
+      {
+       "t": 4.2,
+       "gesto": "pensar"
+      },
+      {
+       "t": 5,
+       "gesto": "asentir"
+      }
+     ]
+    }
+   },
+   "js": [
+    "rebanada.visible = true; rebanada.scale.setScalar(0.22); rebanada.rotation.set(0, 0, Math.PI / 2); rebanada.position.set(-3.31, 0.97, -5.39); rebanada.visible = u < 0.8; plato.rotation.y = 0.04 * Math.sin(u * 9);"
+   ],
+   "camara": {
+    "desde": [
+     -2.15,
+     1.58,
+     -3.15
+    ],
+    "hasta": [
+     -2.17,
+     1.57,
+     -3.18
+    ],
+    "mira": [
+     -3.4,
+     1.1,
+     -4.85
+    ],
+    "fov": 68
+   },
+   "a": [
+    "lucia",
+    "basura"
+   ]
+  },
+  {
+   "cuarto": "cocina",
+   "con": [
+    "lucia",
+    "plato",
+    "basura"
+   ],
+   "gente": {
+    "lucia": {
+     "en": "encimera",
+     "cara": "triste",
+     "ve": "plato",
+     "luego": [
+      {
+       "t": 0.5,
+       "gesto": "asentir"
+      },
+      {
+       "t": 1.4,
+       "gesto": "pensar"
+      },
+      {
+       "t": 2.3,
+       "gesto": "asentir"
+      },
+      {
+       "t": 3.2,
+       "gesto": "pensar",
+       "ve": "basura"
+      },
+      {
+       "t": 4.1,
+       "gesto": "asentir"
+      }
+     ]
+    }
+   },
+   "js": [
+    "rebanada.visible = false; const tp = basura.getObjectByName('tapa'); tp.rotation.z = -0.9 * (1 - Math.min(1, Math.max(0, u / 0.7)));"
+   ],
+   "camara": {
+    "desde": [
+     -2.15,
+     1.58,
+     -3.15
+    ],
+    "hasta": [
+     -2.17,
+     1.57,
+     -3.18
+    ],
+    "mira": [
+     -3.4,
+     1.1,
+     -4.85
+    ],
+    "fov": 68
+   },
+   "a": [
+    "lucia",
+    "basura"
+   ],
+   "cosas": {
+    "basura": {
+     "en": [
+      -2.9,
+      0,
+      -4.72
+     ]
+    }
+   }
+  },
+  {
+   "cuarto": "cocina",
+   "con": [
+    "lucia"
+   ],
+   "gente": {
+    "lucia": {
+     "en": "encimera",
+     "cara": "calma",
+     "ve": "camara",
+     "luego": [
+      {
+       "t": 0.6,
+       "gesto": "explicar",
+       "ve": "camara"
+      },
+      {
+       "t": 1.7,
+       "gesto": "asentir",
+       "ve": "camara"
+      },
+      {
+       "t": 2.8,
+       "gesto": "señalar",
+       "ve": "basura"
+      },
+      {
+       "t": 3.9,
+       "gesto": "brazos cruzados",
+       "ve": "camara"
+      },
+      {
+       "t": 5,
+       "gesto": "explicar",
+       "ve": "camara"
+      },
+      {
+       "t": 6.1,
+       "gesto": "asentir",
+       "ve": "camara"
+      }
+     ]
+    }
+   },
+   "js": [
+    "rebanada.visible = false; basura.getObjectByName('tapa').rotation.z = 0;"
+   ],
+   "camara": {
+    "desde": [
+     -2.42,
+     1.5,
+     -4.08
+    ],
+    "hasta": [
+     -2.4299999999999997,
+     1.49,
+     -4.11
+    ],
+    "mira": [
+     -3.58,
+     1.32,
+     -4.95
+    ],
+    "fov": 46
+   },
+   "a": "lucia",
+   "cosas": {
+    "basura": {
+     "en": [
+      -2.9,
+      0,
+      -4.72
+     ]
+    }
+   }
+  }
+ ]
+}

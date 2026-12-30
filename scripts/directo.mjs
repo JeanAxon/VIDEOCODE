@@ -2,6 +2,8 @@
 //
 //   npm run directo -- --proyecto=<id> --paso=nuevo                    carpeta, base de personajes y archivos a escribir
 //   npm run directo -- --proyecto=<id> --paso=plan                     guion, plan.json y fuentes: dice qué corregir y escribe direccion_flash.md e investigacion.md (lo repite --paso=voz)
+//   npm run directo -- --proyecto=<id> --paso=motor                    en otra versión de un video: pone el motor de hoy y su storyboard
+//   npm run directo -- --proyecto=<id> --paso=storyboard               storyboard.json: qué pasa en cada plano; lo revisa y escribe storyboard_flash.md (--revisado="<qué cambió el revisor>")
 //   npm run directo -- --proyecto=<id> --paso=montar                   planos.json (órdenes cortas) → escenas.js e historia.json, en la PC y sin navegador
 //   npm run directo -- --proyecto=<id> --paso=inventario               lo que ya existe para este guion, en una lista corta y una hoja numerada
 //   npm run directo -- --proyecto=<id> --paso=inventario --usar=3,7,12 copia esas y deja sus import en motor/escenas.js
@@ -53,16 +55,19 @@ import { decirAlDia } from './datos_al_dia.mjs';
 import { CAUSAS, calcularLazo, cupoLazo, motivoPrediccion, predecir, tiposLibres } from './lazo.mjs';
 import { textoLecciones } from './lecciones_guion.mjs';
 import { EJEMPLO_PLAN, auditarGuion3d, comprobarEnlaces, elegirMomentos, hacerDireccion, hacerFuentes, reglasPlan, revisarFuentes, revisarPlan, ultimasIdeas } from './plan_flash.mjs';
+import { leerVersion } from './versiones.mjs';
+import { ARCHIVO as STORYBOARD, EJEMPLO as EJEMPLO_STORYBOARD, REVISION, leerStoryboard, reglasStoryboard, revisarStoryboard, tablaStoryboard } from './directo_storyboard.mjs';
 import { filas } from '../.agents/skills/vc-directo/base/web/historia.js';
 import { PEDIR_ENCAJE, decidirEncaje, decirReceta, elegirReceta, guiaEncaje, textoReceta } from './recetas_gancho.mjs';
 
 const op = Object.fromEntries(process.argv.slice(2).map((a) => { const [k, ...v] = a.replace(/^--/, '').split('='); return [k, v.join('=') || true]; }));
 const id = String(op.proyecto || '');
-if (!/^[\w-]+$/.test(id) || !op.paso) { console.error('Uso: npm run directo -- --proyecto=<id> --paso=nuevo|plan|inventario|piezas|lecciones|banco|leccion|voz|historia|bocetos|revisar|fotos|video|guardar|aprobar|marcar|medir|pulir'); process.exit(1); }
+if (!/^[\w-]+$/.test(id) || !op.paso) { console.error('Uso: npm run directo -- --proyecto=<id> --paso=nuevo|motor|plan|storyboard|inventario|piezas|lecciones|banco|leccion|voz|historia|bocetos|revisar|fotos|video|guardar|aprobar|marcar|medir|pulir'); process.exit(1); }
 const carpeta = path.join(RAIZ, 'proyectos', id);
 const salida = path.join(RAIZ, 'salida', id);
 const BASE = path.join(RAIZ, '.agents', 'skills', 'vc-directo', 'base');
-const cola = op['esperar-cola'] ? ['--esperar-cola'] : [];
+// --donde-haya se conserva por las guías: cada orden de dibujo ya toma sola la primera gráfica libre (en_colab.mjs).
+const cola = op['esperar-cola'] || op['donde-haya'] ? ['--esperar-cola'] : [];
 
 function correr(script, ...args) {
   const r = spawnSync(process.execPath, [path.join('scripts', script), ...args], { cwd: RAIZ, stdio: 'inherit', env: op['en-pc'] ? entornoVozLocal() : process.env });
@@ -129,7 +134,7 @@ async function pasoPlan() {
   const guion = auditarGuion3d(textos);
   const malas = revisarFuentes(d.fuentes);
   const enlaces = malas.length ? { rotos: {}, avisos: {} } : await comprobarEnlaces(d.fuentes);
-  const errores = [...guion.errores, ...revisarPlan(plan, textos, { parte: 'parte' }), ...malas.map((mensaje) => ({ mensaje })),
+  const errores = [...guion.errores, ...revisarPlan(plan, textos, { parte: 'parte', imagen: !leerStoryboard(carpeta) }), ...malas.map((mensaje) => ({ mensaje })),
     ...Object.entries(enlaces.rotos).map(([url, motivo]) => ({ mensaje: `Fuente ${url}: ${motivo}. Busca una real o quita ese dato del guion.` }))];
   const decir = (e) => `  - ${e.beat ? `parte ${Number(e.beat.slice(5))}: ` : ''}${e.mensaje}`;
   if (guion.avisos.length) console.log(`[plan] Consejos (no frenan):\n${guion.avisos.map(decir).join('\n')}`);
@@ -142,6 +147,17 @@ async function pasoPlan() {
   console.log(`[plan] Guion, dirección y fuentes en orden: proyectos/${id}/direccion_flash.md e investigacion.md`);
   return true;
 }
+
+/** El storyboard, revisado antes de grabar o dibujar nada: true si está en orden. Los videos anteriores no lo llevan. */
+function pasoStoryboard() {
+  const sb = leerStoryboard(carpeta); if (!sb) return true;
+  const grabada = leerVoz(id), voz = grabada || vozEstimada(id), errores = revisarStoryboard(sb, { voz, plan: conPlan() ? leerJsonOpcional(rutaPlan) : null });
+  if (errores.length) { console.error(`[storyboard] ${errores.length} cosa(s) que corregir en ${STORYBOARD}:\n  ${errores.join('\n  ')}`); return false; }
+  fs.writeFileSync(path.join(carpeta, 'storyboard_flash.md'), tablaStoryboard(sb, voz, { titulo: leerJsonOpcional(path.join(carpeta, 'directo.json'))?.titulo, estimada: !grabada }));
+  console.log(`[storyboard] ${sb.planos.length} planos en orden: proyectos/${id}/storyboard_flash.md`); return true;
+}
+/** Un par de ojos nuevos lee el storyboard una vez, cuando corregir todavía no cuesta nada. */
+const faltaRevisor = () => Boolean(leerStoryboard(carpeta)) && !esPrueba(id) && !fs.existsSync(path.join(carpeta, REVISION));
 
 /** Una foto por plano clave, con la escena solo colocada: corregir ahora un encuadre no cuesta rehacer la animación. */
 function pasoBocetos() {
@@ -391,14 +407,8 @@ async function catalogo2d() {
 
 // Con planos.json, escenas.js e historia.json se rehacen solos antes de cada dibujo: nunca van atrasados.
 const montarSiHay = () => { if (fs.existsSync(path.join(carpeta, 'planos.json')) && pasoMontar(carpeta, leerVoz(id), vozEstimada(id))) process.exit(1); };
+if (['bocetos', 'video'].includes(op.paso) && !enColab() && faltaRevisor()) { console.error(`[storyboard] Falta su revisor: lanza un agente con «Sigue proyectos/${id}/motor/revisor_storyboard_flash.md», corrige y anótalo con --paso=storyboard --revisado="<qué cambiaste>".`); process.exit(1); }
 if (['bocetos', 'fotos', 'revisar', 'video'].includes(op.paso)) { if (!enColab()) montarSiHay(); frenarErrores(); }
-// --donde-haya: la gráfica de la PC si Colab está ocupado (permiso permanente del dueño, que comprueba permiso_dueno.mjs); si no, Colab con turno.
-if (op['donde-haya'] && !enColab()) {
-  const resto = process.argv.slice(2).filter((a) => !/^--(donde-haya|en-pc|esperar-cola)$/.test(a)), yo = ['scripts/directo.mjs', ...resto];
-  const lanzar = (args) => spawnSync(process.execPath, args, { cwd: RAIZ, stdio: 'inherit' }).status ?? 1;
-  const local = lanzar(['scripts/permiso_dueno.mjs', '--colab-ocupado', '--', 'node', ...yo, '--en-pc']);
-  process.exit(local === 75 ? lanzar([...yo, '--esperar-cola']) : local);
-}
 if (op.paso === 'nuevo') {
   if (fs.existsSync(path.join(carpeta, 'motor'))) throw new Error(`proyectos/${id}/motor ya existe: usa otro nombre`);
   if (op.prueba) marcarPrueba(id, { idea: typeof op.idea === 'string' ? op.idea : '' });
@@ -411,10 +421,12 @@ if (op.paso === 'nuevo') {
   fs.cpSync(BASE, path.join(carpeta, 'motor'), { recursive: true });
   console.log(`[directo] Escribe proyectos/${id}/directo.json y reescribe proyectos/${id}/motor/escenas.js`);
   if (!prueba) {
-    const ideas = ultimasIdeas(RAIZ, [id]);
+    fs.writeFileSync(path.join(carpeta, STORYBOARD), `${JSON.stringify(EJEMPLO_STORYBOARD, null, 1)}\n`);
+    const ideas = ultimasIdeas(RAIZ, [id]), sinImagen = { ...EJEMPLO_PLAN, mapa: EJEMPLO_PLAN.mapa.map(({ imagen: _, ...m }) => m) }; // qué se ve lo dice el storyboard
     const prediccion = cupoLazo().libres ? { prediccion: { tipo: tiposLibres().join('|'), retencionPct: 0, causa: CAUSAS.join('|'), cambio: 'lo único que prueba este video' } } : {};
-    fs.writeFileSync(rutaPlan, `${JSON.stringify({ ...EJEMPLO_PLAN, ...prediccion }, null, 2)}\n`);
+    fs.writeFileSync(rutaPlan, `${JSON.stringify({ ...sinImagen, ...prediccion }, null, 2)}\n`);
     console.log(`[plan] Rellena proyectos/${id}/plan.json (ahora es un ejemplo). ${reglasPlan('parte')}${ideas.length ? `\n- Ideas visuales de los últimos videos, para no repetirlas: ${ideas.join(' · ')}` : ''}`);
+    console.log(`[storyboard] Después, proyectos/${id}/${STORYBOARD} (ahora es un ejemplo). ${reglasStoryboard()}`);
   }
   if (!elegida) console.log(`[prueba] proyectos/${id}/${ARCHIVO_PRUEBA}: sin receta ni predicción, y fuera de la cola. Prueba lo que el dueño pidió.`);
   else console.log(`${decirReceta(id, elegida)}\nCada «beat» es aquí una parte.\n${textoReceta(elegida.receta)}${orden ? `\nLo que más necesita mejorar el canal ahora: ${orden}` : ''}\n\n${textoLecciones(RAIZ, calcularLazo().pid.formula)}`);
@@ -446,9 +458,19 @@ else if (op.paso === 'guardar') {
   console.log(`[marcar] ${op.pieza}: ${typeof op.motivo === 'string' ? `defectuosa (${op.motivo})` : 'sin_revisar'}`);
 } else if (op.paso === 'montar') { if (!fs.existsSync(path.join(carpeta, 'planos.json'))) throw new Error('Falta planos.json: formato en .agents/skills/vc-directo/ORDENES.md'); montarSiHay(); frenarErrores(); if (pasoHistoria(id)) process.exitCode = 2;
 } else if (op.paso === 'plan') { if (!(await pasoPlan())) process.exitCode = 2;
+} else if (op.paso === 'motor') { // una versión hereda el motor del video original: aquí toma el de hoy. El original no se toca
+  if (!leerVersion(id)) throw new Error('--paso=motor es solo para otra versión de un video (npm run version:nueva): el original se queda con el suyo.');
+  fs.cpSync(BASE, path.join(carpeta, 'motor'), { recursive: true, filter: (f) => path.relative(BASE, f) !== 'escenas.js' });
+  if (!esPrueba(id) && !fs.existsSync(path.join(carpeta, STORYBOARD))) fs.writeFileSync(path.join(carpeta, STORYBOARD), `${JSON.stringify(EJEMPLO_STORYBOARD, null, 1)}\n`);
+  console.log(`[directo] ${id} usa ya el motor de hoy, con storyboard. ${reglasStoryboard()}`);
+} else if (op.paso === 'storyboard') {
+  if (!leerStoryboard(carpeta)) throw new Error(`Falta proyectos/${id}/${STORYBOARD}. ${reglasStoryboard()}\nForma: ${JSON.stringify(EJEMPLO_STORYBOARD)}`);
+  if (!pasoStoryboard()) process.exit(2);
+  if (typeof op.revisado === 'string') { fs.writeFileSync(path.join(carpeta, REVISION), `${JSON.stringify({ revisadoEl: new Date().toISOString(), cambios: op.revisado }, null, 2)}\n`); console.log('[storyboard] Revisión anotada: ya se puede dibujar.'); }
 } else if (op.paso === 'bocetos') pasoBocetos();
 else if (op.paso === 'voz') {
   if (conPlan() && !(await pasoPlan())) process.exit(2);
+  if (!pasoStoryboard()) process.exit(2);
   const guion = escribirGuion();
   const p = `--proyecto=${id}`;
   correr('generar_audio.mjs', p, ...cola, ...(op.forzar ? ['--forzar'] : []));

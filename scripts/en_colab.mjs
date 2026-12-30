@@ -15,13 +15,13 @@ import { cargarEnvLocal } from './proveedores_voz/registro.mjs';
 import { registrarActividadColab } from './colab_vigilante.mjs';
 import { RAIZ_REPO as RAIZ, resolverRutasProyecto } from './nucleo_proyectos.mjs';
 import { enColab, estadoGpuLocal, exigirPermisoLocal, pcProtegida } from './equipo_local.mjs';
-import { tienePermiso } from './permiso_dueno.mjs';
+import { NO_APLICA, tienePermiso } from './permiso_dueno.mjs';
 
 const REMOTO = '/content/vc_remoto.py';
 const PARTE = 4 * 1024 * 1024; // por partes solo se repite la que falla; con 12 MB, una conexión de 1 MB/s pasaba del tiempo límite de cada subida
 const SUBIDAS_A_LA_VEZ = 4;
 const CABE_EN_LLAMADA = 600 * 1024; // hasta aquí los cambios viajan dentro de la orden, sin subir archivos aparte
-const NUCLEO = ['.agentmesh', '.agents/skills/vc-directo', 'interfaz', 'package.json', 'package-lock.json', 'vite.config.mjs', 'motor', 'scripts', 'reglas', 'libreria'];
+const NUCLEO = ['.agents/skills/vc-directo', 'package.json', 'package-lock.json', 'vite.config.mjs', 'motor', 'scripts', 'reglas', 'libreria'];
 // Biblioteca común del modo directo: la importan pruebas de scripts/, y el pre-vuelo exige que todo import exista.
 const BIBLIOTECA_DIRECTO = 'proyectos/piezas_directo'; // entera: la ropa de época importa ../motor/web/formas.js
 export const PAQUETES_WHISPER = ['faster-whisper==1.2.1', 'av==18.1.0', 'ctranslate2==4.8.5'];
@@ -31,7 +31,11 @@ const SALIDA_DIRS = new Set(['cache_audio', 'cache_render', '_ver_beats_tmp', 'p
 const SALIDA_ARCHIVOS = /\.(json|jsonl|md|txt)$|^mezcla.*\.wav$|^preview.*\.png$|^ver_beats\.png$/;
 const esAudio = (rel) => /\.(wav|mp3|mp4)$/.test(rel) && !rel.startsWith('referencias/');
 const esCacheRender = (rel, ids) => ids.some((id) => rel.startsWith(`salida/${id}/cache_render/`));
-const pesaDeMas = (rel) => rel.startsWith('libreria/audio/modelos/') || rel.startsWith('libreria/audio/musica/');
+const LIBRERIAS_RETIRADAS = ['libreria/papel2d/', 'libreria/editorial2d/'];
+const pesaDeMas = (rel) =>
+  rel.startsWith('libreria/audio/modelos/') ||
+  rel.startsWith('libreria/audio/musica/') ||
+  LIBRERIAS_RETIRADAS.some((p) => rel.startsWith(p));
 const RUTA_CACHE_HUELLAS = path.join(os.tmpdir(), 'videocode_colab_huellas.json');
 
 const esperar = (ms) => new Promise((s) => { setTimeout(s, ms); });
@@ -56,13 +60,16 @@ function archivosSalida(id) {
   return fs.readdirSync(dir).filter((n) => subeDeSalida(id, n)).flatMap((n) => listar(`salida/${id}/${n}`));
 }
 
-/** Música y videos de referencia que nombra el proyecto: el resto pesa mucho y no hace falta. */
+/** Música, videos de referencia y librerías retiradas que nombra el proyecto: el resto pesa mucho y no hace falta. */
 function citados(id, archivosProyecto) {
-  const texto = [...archivosProyecto.filter((f) => /\.(json|md)$/.test(f)), `salida/${id}/audio_tiempos.json`]
+  const texto = [...archivosProyecto.filter((f) => /\.(json|md|m?js)$/.test(f)), `salida/${id}/audio_tiempos.json`]
     .filter((f) => fs.existsSync(path.join(RAIZ, f))).map((f) => fs.readFileSync(path.join(RAIZ, f), 'utf8')).join('\n');
   const musica = listar('libreria/audio/musica').filter((f) => /\.(json|md)$/.test(f) || texto.includes(path.basename(f)));
   const referencias = [...new Set([...texto.matchAll(/[Rr]eferencias\/([\w.-]+)/g)].map((m) => `referencias/${m[1]}/video.mp4`))].filter((f) => fs.existsSync(path.join(RAIZ, f)));
-  return [...musica, ...referencias];
+  const retiradas = LIBRERIAS_RETIRADAS
+    .filter((pref) => texto.includes(pref.slice('libreria/'.length, -1)))
+    .flatMap((pref) => listar(pref.slice(0, -1)));
+  return [...musica, ...referencias, ...retiradas];
 }
 
 /** Solo archivos del núcleo del repo (sin `proyectos/*` ni audios/videos de proyectos), para calentar Colab sin proyecto. */
@@ -451,11 +458,67 @@ export function colabOcupado() {
 
 const entrecomillar = (a) => (/^[\w@%+=:,./-]+$/.test(a) ? a : `'${a.replace(/'/g, "'\\''")}'`);
 
+// Lo corto (fotos y preparar) pasa delante de los videos enteros; tras esperar esto, lo largo ya no cede el sitio.
+const PACIENCIA_MS = 15 * 60_000;
+export const esCorta = (comando) => /(^|[ /])(fotos|preparar)\.mjs( |$)/.test((comando || []).join(' '));
+
+/** Puede pasar sola a la PC una orden de Node que dibuja. No la voz (en la PC solo cabe un modelo peor), ni lo que devuelve
+ * texto, ni `cerrar`, que repetiría en la PC sus revisiones y registros: a esas se les sigue dando la línea para lanzarlas. */
+export const vaALaPc = ({ comando = null, silencioso = false, paquetes = null } = {}) => comando?.[0] === 'node' && !silencioso && !paquetes && !/generar_audio|generar_anclas|cerrar_video/.test(comando.join(' '));
+
+/* La gráfica de la PC también tiene turno: parecer libre en un instante no basta, porque un video 3D la usa a ratos y dos
+ * trabajos podían entrar a la vez. */
+const RUTA_TURNO_GPU = path.join(os.tmpdir(), 'videocode_gpu_local.turno');
+
+/** ¿Un trabajo vivo tiene ahora la gráfica de la PC? */
+export function gpuConTurno(ruta = RUTA_TURNO_GPU) {
+  try {
+    const pid = Number(fs.readFileSync(ruta, 'utf8'));
+    if (!(pid > 0)) return false;
+    process.kill(pid, 0);
+    return true;
+  } catch (e) { return e.code === 'EPERM'; }
+}
+
+/** Toma el turno de la gráfica. Devuelve cómo soltarlo, o null si lo tiene otro. */
+export function tomarGpu(ruta = RUTA_TURNO_GPU) {
+  for (let n = 0; n < 2; n += 1) {
+    try {
+      fs.writeFileSync(ruta, String(process.pid), { flag: 'wx' });
+      return () => fs.rmSync(ruta, { force: true });
+    } catch (e) {
+      if (e.code !== 'EEXIST') throw e;
+      if (gpuConTurno(ruta)) return null;
+      fs.rmSync(ruta, { force: true }); // quedó de un proceso muerto
+    }
+  }
+  return null;
+}
+
+/** Corre la orden en la gráfica de la PC con el permiso permanente del dueño, que permiso_dueno.mjs vuelve a comprobar.
+ * Devuelve su código, o null si no llegó a correr (la gráfica la tomó otro o Colab ya quedó libre). */
+async function correrEnPc(comando) {
+  const soltar = tomarGpu();
+  if (!soltar) return null;
+  try {
+    const codigo = await new Promise((ok, mal) => {
+      const p = spawn(process.execPath, [path.join(RAIZ, 'scripts/permiso_dueno.mjs'), '--colab-ocupado', '--', ...comando], { cwd: RAIZ, stdio: 'inherit' });
+      const senales = ['SIGINT', 'SIGTERM', 'SIGHUP'].map((n) => [n, () => p.kill(n)]);
+      for (const [n, f] of senales) process.on(n, f);
+      const limpiar = () => { for (const [n, f] of senales) process.off(n, f); };
+      p.on('error', (e) => { limpiar(); mal(e); });
+      p.on('close', (c) => { limpiar(); ok(c ?? 1); });
+    });
+    return codigo === NO_APLICA ? null : codigo;
+  } finally { soltar(); }
+}
+
 /** Saca un número y dice si es el siguiente: sin esto entraba el que tuviera suerte y otro podía esperar sin fin. */
-export function sacarNumero(dir, pid = process.pid) {
+export function sacarNumero(dir, pid = process.pid, { corta = false, desde = Date.now(), ahora = Date.now } = {}) {
   fs.mkdirSync(dir, { recursive: true });
-  const mio = `${String(Date.now()).padStart(15, '0')}_${pid}`;
+  const mio = `${corta ? 0 : 1}-${String(desde).padStart(15, '0')}_${pid}`;
   fs.writeFileSync(path.join(dir, mio), '');
+  const orden = (n) => `${n[0] === '0' || ahora() - Number(n.slice(2).split('_')[0]) > PACIENCIA_MS ? 0 : 1}${n.slice(1)}`;
   return {
     toca: () => {
       const vivos = fs.readdirSync(dir).filter((n) => {
@@ -464,27 +527,30 @@ export function sacarNumero(dir, pid = process.pid) {
         fs.rmSync(path.join(dir, n), { force: true }); // quien esperaba ya murió
         return false;
       });
-      return vivos.sort()[0] === mio;
+      return vivos.sort((a, b) => (orden(a) < orden(b) ? -1 : 1))[0] === mio;
     },
     soltar: () => fs.rmSync(path.join(dir, mio), { force: true }),
   };
 }
 
-/** Un trabajo por sesión de Colab a la vez: dos a la vez se quitan los núcleos y mezclarían versiones del código. */
+/** Un trabajo por sesión de Colab a la vez: dos a la vez se quitan los núcleos y mezclarían versiones del código. Devuelve
+ * cómo soltar el turno, o null si antes quedó libre la gráfica de la PC (solo con `opciones.pc`). */
 async function tomarTurno(sesion, etiqueta = '', opciones = {}) {
-  const numero = sacarNumero(`${rutaTurnoSesion(sesion)}.fila`);
+  // `.fila2`: los números de antes se ordenan distinto y, mezclados, dos podrían esperarse sin fin.
+  const numero = sacarNumero(`${rutaTurnoSesion(sesion)}.fila2`, process.pid, { corta: esCorta(opciones.comando), desde: opciones.desde });
   try { return await esperarTurno(sesion, etiqueta, opciones, numero); } finally { numero.soltar(); }
 }
 
 const ESPERA_MAX_MIN = Number(process.env.VIDEOCODE_COLA_MAX_MIN) || 90;
 
-async function esperarTurno(sesion, etiqueta, { esperarCola = false, comando = null }, numero) {
+async function esperarTurno(sesion, etiqueta, { esperarCola = false, comando = null, pc = false, desde = Date.now() }, numero) {
   const ruta = rutaTurnoSesion(sesion);
-  const inicio = Date.now();
   for (let avisado = false; ;) {
-    if (Date.now() - inicio > ESPERA_MAX_MIN * 60_000) throw new Error(`[colab] ${ESPERA_MAX_MIN} minutos en cola sin que toque el turno: no se sigue esperando. Mira qué ocupa la sesión «${sesion}» y avisa al dueño.`);
-    if (!numero.toca()) { avisado = avisado || (avisar(`Hay otros antes en la cola de «${sesion}»; espero mi turno.`), true); await esperar(3000); continue; }
-    try { fs.writeFileSync(ruta, `${process.pid}\n${etiqueta}\n`, { flag: 'wx' }); return () => fs.rmSync(ruta, { force: true }); } catch (e) { if (e.code !== 'EEXIST') throw e; }
+    if (Date.now() - desde > ESPERA_MAX_MIN * 60_000) throw new Error(`[colab] ${ESPERA_MAX_MIN} minutos en cola sin que toque el turno: no se sigue esperando. Mira qué ocupa la sesión «${sesion}» y avisa al dueño.`);
+    const toca = numero.toca();
+    if (toca) {
+      try { fs.writeFileSync(ruta, `${process.pid}\n${etiqueta}\n`, { flag: 'wx' }); return () => fs.rmSync(ruta, { force: true }); } catch (e) { if (e.code !== 'EEXIST') throw e; }
+    }
     let vivo = false;
     let dueno = '';
     try {
@@ -493,19 +559,26 @@ async function esperarTurno(sesion, etiqueta, { esperarCola = false, comando = n
       dueno = lineas[1] || '';
       vivo = true;
     } catch { /* quedó de un proceso muerto */ }
-    if (!vivo) { fs.rmSync(ruta, { force: true }); continue; }
+    if (!vivo) {
+      fs.rmSync(ruta, { force: true });
+      if (!toca) await esperar(3000);
+      continue;
+    }
+    // Se mira en cada vuelta, no solo al llegar: la primera gráfica que se libere se lleva el trabajo.
+    const debeEsperar = esperarCola || process.env.VIDEOCODE_ESPERAR_COLA === '1';
+    if (!debeEsperar && !comando?.length) throw new Error(`[colab] La sesión «${sesion}» ya está encendida y en uso${dueno ? ` con «${dueno}»` : ''}: no hace falta calentarla.`);
+    const gpu = dueno === 'calentar' || (debeEsperar && !pc) ? null : estadoGpuLocal();
+    const libre = Boolean(gpu?.libre) && !gpuConTurno();
+    if (libre && pc) return null;
+    if (libre && !debeEsperar) {
+      throw new Error(
+        `[colab] La sesión Colab «${sesion}» está ocupada${dueno ? ` con «${dueno}»` : ''} (habría que esperar en cola).\n` +
+        `[gpu-local] Gráfica local LIBRE: ${gpu.resumen}.\n` +
+        `[gpu-local] El dueño ya dio permiso para este caso, en todos los modos. No preguntes ni esperes; corre:\n` +
+        `  npm run permiso:local -- --colab-ocupado -- ${comando.map(entrecomillar).join(' ')}`
+      );
+    }
     if (!avisado) {
-      const debeEsperar = esperarCola || process.env.VIDEOCODE_ESPERAR_COLA === '1';
-      if (!debeEsperar && !comando?.length) throw new Error(`[colab] La sesión «${sesion}» ya está encendida y en uso${dueno ? ` con «${dueno}»` : ''}: no hace falta calentarla.`);
-      const gpu = debeEsperar || dueno === 'calentar' ? null : estadoGpuLocal();
-      if (gpu?.libre) {
-        throw new Error(
-          `[colab] La sesión Colab «${sesion}» está ocupada${dueno ? ` con «${dueno}»` : ''} (habría que esperar en cola).\n` +
-          `[gpu-local] Gráfica local LIBRE: ${gpu.resumen}.\n` +
-          `[gpu-local] El dueño ya dio permiso para este caso, en todos los modos. No preguntes ni esperes; corre:\n` +
-          `  npm run permiso:local -- --colab-ocupado -- ${comando.map(entrecomillar).join(' ')}`
-        );
-      }
       avisar(`La sesión Colab «${sesion}» está ocupada${dueno ? ` con «${dueno}»` : ''}${gpu?.disponible ? ` y la gráfica local también está ocupada (${gpu.resumen})` : ''}; espero mi turno en cola.`);
       avisado = true;
     }
@@ -527,7 +600,14 @@ export async function ejecutarEnColab({ ids, comando, extras = [], devolver = nu
   });
   const sesion = (process.env.VIDEOCODE_COLAB_SESSION || 'videocode').trim();
   const vuelve = devolver || proyectos.flatMap((id) => [`salida/${id}`, `proyectos/${id}`]);
-  const soltar = await tomarTurno(sesion, proyectos.join('+'), { esperarCola, comando });
+  const opciones = { esperarCola, comando, pc: vaALaPc({ comando, silencioso, paquetes }), desde: Date.now() }; // `desde` guarda el sitio en la cola
+  let soltar;
+  while (!(soltar = await tomarTurno(sesion, proyectos.join('+'), opciones))) {
+    avisar('Colab está ocupado y la gráfica de la PC quedó libre: esta orden corre en la PC.');
+    const codigo = await correrEnPc(comando);
+    if (codigo !== null) return { codigo, texto: '' };
+    await esperar(3000); // otro llegó antes
+  }
   const trabajo = `t${Date.now()}_${process.pid}`;
   let lanzado = false;
   const interrumpir = async () => {

@@ -278,7 +278,8 @@ export function construirPizarron(id, { raiz = RAIZ } = {}) {
     const freno = motivoFreno(r.id, { raiz });
     const [estacion, accion, leer] = !existe(path.join(pDir, 'directo.json')) && !okGuion ? ['guion', 'Escribir `directo.json` (guion por partes)', escribir]
       : !planListo ? ['guion', `Corregir \`directo.json\` y \`plan.json\` con ${orden('plan')} hasta que no pida nada`, escribir]
-        : !tiempos?.beats?.length ? ['audio', `Grabar la voz: ${orden('voz')}`, escribir]
+        : existe(path.join(pDir, 'storyboard.json')) && !(existe(path.join(pDir, 'storyboard_flash.md')) && existe(path.join(pDir, 'storyboard_revision.json'))) ? ['direccion', `Escribir \`storyboard.json\` (qué pasa en cada plano), pasar ${orden('storyboard')} y su revisor`, [...escribir, ...archivo('storyboard.json')]]
+          : !tiempos?.beats?.length ? ['audio', `Grabar la voz: ${orden('voz')}`, escribir]
           : !tieneHistoria ? ['direccion', `Escribir \`historia.json\` y comprobarlo con ${orden('historia')}`, [...escribir, ...dibujar]]
             : !bocetosListos ? ['escenas', `Colocar la escena sin animar y sacar los bocetos: ${orden('bocetos')}`, dibujar]
               : !freno || (prueba && graves?.huella === huellaVideo(r.id, raiz)) ? ['cierre', `Hacer el video: ${orden('video')}`, dibujar]

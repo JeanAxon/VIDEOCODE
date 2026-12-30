@@ -123,7 +123,7 @@ npm run cerrar -- --proyecto=<id>                 # con los styleframes aprobado
 2. **Compuerta de Styleframes (obligatoria con el usuario):** al iniciar la Estación 3, genera y muestra primero los **frames iniciales** de las escenas para aprobación estética/anatómica antes de animar fases o renderizar.
 3. **Un estilo base por proyecto, elegido por el dueño** (`npm run reparto` lo muestra): en la Estación 3 carga únicamente su skill. Las combinaciones posibles están en `reglas/CATALOGO_ESTILOS.md`.
 4. **Trabajo por tandas:** en Estación 3/4, valida y aprueba la tanda exacta que diga `estado_plan` (5 o 6 beats, `ver:beats`), nunca reescribas el proyecto entero.
-5. **Cierre con datos:** `npm run cerrar` ya ejecuta `tokens:runs` y `aprendizajes`. Tras publicar, la Estación 6 (`vc-aprender`, Día 2 y Día 7) convierte el rendimiento real en el Paso 0 del siguiente `vc-guion`; sin ella cada vídeo vuelve a adivinar el gancho.
+5. **Cierre con datos:** `npm run cerrar` ya mide el gasto real y ejecuta `aprendizajes`. Tras publicar, la Estación 6 (`vc-aprender`, Día 2 y Día 7) convierte el rendimiento real en el Paso 0 del siguiente `vc-guion`; sin ella cada vídeo vuelve a adivinar el gancho.
 6. **5 estaciones producen, la 6ª aprende:** no abras un proyecto nuevo sin leer `RENDIMIENTO.md` y registrar su predicción (`npm run lazo -- --predecir`), y no cambies `limites_duros.json` por un solo resultado (patrón con n ≥ 3 y decisión registrada en `APRENDIZAJES.md`).
 
 ## Atajos según lo que pida el usuario

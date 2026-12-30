@@ -524,7 +524,7 @@ export function actualizarEstadoPlan({ proyecto, visto = null, reiniciarVisual =
       nombre: 'QA completo + mezcla pro (`−14 LUFS`) + render MP4',
       hecho: Boolean(qaFull && tieneMezclaPro && tieneMp4 && mp4Visto),
       evidencia: `qa:${qaFull ? `puertas ${puertasFull || '?'} (${puntajeFull ?? '?'}/100)` : 'no'} · mezcla_pro:${tieneMezclaPro ? 'OK' : 'no'} · mp4:${tieneMp4 ? (mp4Visto ? 'OK y verificado' : 'generado, falta --visto=mp4') : 'no'}`,
-      cmd: `npm run qa -- --proyecto=${proyecto} && npm run mezcla:pro -- --proyecto=${proyecto} --publicar && npm run render:rapido -- --proyecto=${proyecto} && npm run tokens:runs`,
+      cmd: `npm run qa -- --proyecto=${proyecto} && npm run mezcla:pro -- --proyecto=${proyecto} --publicar && npm run render:rapido -- --proyecto=${proyecto}`,
     },
   ];
 
@@ -534,7 +534,7 @@ export function actualizarEstadoPlan({ proyecto, visto = null, reiniciarVisual =
 
   const lineaTokens = tokensTotal > 0
     ? `${tokensTotal.toLocaleString('en-US')} tokens (${tokensExactos > 0 ? `${tokensExactos.toLocaleString('en-US')} exactos` : 'estimados'}) · ${pctVsBase >= 0 ? `${pctVsBase}% menos` : `${Math.abs(pctVsBase)}% más`} vs. \`cuenta_congelada\` (545,827)`
-    : 'sin medición aún (`npm run tokens:runs` al cerrar cada fase)';
+    : 'sin medición aún (`npm run gasto` al cerrar cada fase)';
 
   const marcasVisto = infoTandas.map((t) => `\`--visto=${t.clave}\``).join(', ');
   const bloque = [

@@ -26,7 +26,7 @@ npm run ver:beats -- --proyecto=buffett_rose_blumkin --beats=7..12 && node scrip
 
 > **Para el agente IA ejecutor en VIDEOCODE.** Proyecto **nuevo e independiente**. Ubicación: `C:\Users\Jean\Desktop\VIDEOCODE\proyectos\buffett_rose_blumkin\PLAN_MAESTRO_buffett_rose_blumkin.md` (nombre exigido por `scripts/estado_plan.mjs`: solo acepta `PLAN_MAESTRO_<id>.md`, `PLAN_MAESTRO_VIRAL.md` o `PLAN_MAESTRO_LLM.md`).
 > **Este plan no hereda nada de ningún otro video del repo:** ni su estructura, ni su paleta, ni su utilería, ni su fórmula de "lista de lecciones". No leas, copies ni reutilices otros proyectos salvo para consultar la *forma* de los archivos (`proyecto.json`, `guion.json`).
-> Antes de tocar código lee `APRENDIZAJES.md`, `mapa/INDICE.md`, `reglas/limites_duros.json` (fuente única de límites; si este plan y el JSON chocan, **gana el JSON**), **`reglas/ESTILO_CARTOON_3D_2D.md`**, `reglas/ESTUDIO_3D.md` y `reglas/API_LIBRERIA.md`. Flujo de **2 compuertas**: guion + audio aprobados antes de animar un solo beat.
+> Antes de tocar código lee `APRENDIZAJES.md`, `mapa/INDICE.md`, `reglas/limites_duros.json` (fuente única de límites; si este plan y el JSON chocan, **gana el JSON**), **`proyectos/buffett_rose_blumkin/ESTILO_CARTOON_3D_2D.md`**, `reglas/ESTUDIO_3D.md` y `reglas/API_LIBRERIA.md`. Flujo de **2 compuertas**: guion + audio aprobados antes de animar un solo beat.
 >
 > **Reglas fijas del autor:** el **guion es el corazón**; voz = `narrador_principal` **sin crear variantes**; música = pista que ya existe en `libreria/audio/musica/` (no generar música); todo código, rutas, variables y comentarios en español; sin series; **animación 100 % original, sin fotos reales ni logotipos**; todo dato `[V]` se valida o se suaviza antes de cerrar `guion.json`.
 >
@@ -143,7 +143,7 @@ Fuentes consultadas: Wikipedia (Rose Blumkin, Nebraska Furniture Mart), Business
 | Dimensión | Decisión fija |
 |---|---|
 | **ID** | `buffett_rose_blumkin` |
-| **Estilo** | **«2D en mundo 3D»** (híbrido): personajes como cartulinas 2D con contorno de tinta ciruela sobre un **mundo 3D pintado** con tinta negra de silueta y niebla del color del horizonte. Referencia técnica: `reglas/ESTILO_CARTOON_3D_2D.md` y `reglas/ESTUDIO_3D.md`. Modo del esqueleto: `--modo=hibrido`. |
+| **Estilo** | **«2D en mundo 3D»** (híbrido): personajes como cartulinas 2D con contorno de tinta ciruela sobre un **mundo 3D pintado** con tinta negra de silueta y niebla del color del horizonte. Referencia técnica: `proyectos/buffett_rose_blumkin/ESTILO_CARTOON_3D_2D.md` y `reglas/ESTUDIO_3D.md`. Modo del esqueleto: `--modo=hibrido`. |
 | **Luz por acto** | **Día cálido** (actos A–C), **atardecer dorado** a contraluz en el quiebre y la tienda rival (beats 10–14), **atardecer tranquilo** en el cierre (beats 20–23). Usar el preset más cercano de `ATMOSFERAS_3D`; no inventar nombres. |
 | **Paleta del mundo** | Ladrillo apagado, crema, ocre y terracota para edificios; alfombras como **manchas de color saturado** (rojo granada, azul petróleo, verde botella) que son lo único muy saturado del cuadro; nunca amarillo limón ni caras lavanda. Rojo `#D2402E` solo para precios y el cartel de la tienda de Rose. |
 | **Personajes** | **Rose:** cabeza de frijol, moño blanco, vestido sobrio oscuro y bolso; luego scooter. **Warren:** traje gris, gafas, expresión de asombro educado. **Familia:** hijo y dos nietos (siluetas idénticas entre sí, solo cambia el color de la corbata). **Juez, rivales con traje** (reparto genérico). Todos **originales**, sin parecido fotográfico. |
@@ -445,7 +445,7 @@ Reglas: `pop_titulo` @0,04 s en cada beat; `bomba_riser_hit` en `tBomba − 0,02
 ## 8. Pipeline de ejecución (2 compuertas, desde `C:\Users\Jean\Desktop\VIDEOCODE`)
 
 ### Fase 0 — Preparación (0 tokens visuales)
-1. Leer `APRENDIZAJES.md`, `mapa/INDICE.md`, `reglas/limites_duros.json`, `reglas/ESTILO_CARTOON_3D_2D.md`, `reglas/ESTUDIO_3D.md`, `reglas/API_LIBRERIA.md`.
+1. Leer `APRENDIZAJES.md`, `mapa/INDICE.md`, `reglas/limites_duros.json`, `proyectos/buffett_rose_blumkin/ESTILO_CARTOON_3D_2D.md`, `reglas/ESTUDIO_3D.md`, `reglas/API_LIBRERIA.md`.
 2. **Verificar** los `[V]` de §3.1. Si no hay cuota para investigar, **usar el guion tal cual** y seguir.
 3. Probar la pronunciación del TTS de "Blumkin", "Buffett", "grizzly", "scooter" y "Rose".
 4. Crear la estructura base copiando la **forma** (no el contenido) de cualquier proyecto con `proyecto.json` y `guion.json`: `proyecto.json` (23 beats), `proyecto.js`, `index.html` (720×1280), `guion.json`, `beats/`, `utileria/` (`reparto.js`, `props.js`, `mundoCamino.js`, `mundoSotano.js`, `mundoTienda.js`, `mundoCalle.js`, `mundoRing.js`).

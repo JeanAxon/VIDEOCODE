@@ -117,7 +117,7 @@ npm run pre:vuelo -- --proyecto=<id_proyecto> && npm run ver:beats -- --proyecto
 ## 3. Cierre, Auditoría Completa, Mezcla Pro y Render Final
 
 ```bash
-npm run pre:vuelo -- --proyecto=<id_proyecto> && npm run qa -- --proyecto=<id_proyecto> && npm run auditar:audio -- --proyecto=<id_proyecto> && npm run mezcla:pro -- --proyecto=<id_proyecto> --publicar && npm run render:rapido -- --proyecto=<id_proyecto> && npm run tokens:runs && npm run aprendizajes
+npm run pre:vuelo -- --proyecto=<id_proyecto> && npm run qa -- --proyecto=<id_proyecto> && npm run auditar:audio -- --proyecto=<id_proyecto> && npm run mezcla:pro -- --proyecto=<id_proyecto> --publicar && npm run render:rapido -- --proyecto=<id_proyecto> && npm run aprendizajes
 ```
 
 ### Verificación final y escucha humana obligatoria previa a publicación

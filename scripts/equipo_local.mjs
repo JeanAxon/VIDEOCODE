@@ -175,7 +175,8 @@ export function ordenProhibida(orden, cwd = RAIZ, raiz = RAIZ) {
   if (cd) base = path.resolve(cwd, cd[1].replace(/^~/, process.env.HOME || '~'));
   for (const [, , resto] of orden.matchAll(EJECUTA)) {
     const enLinea = /(?:^|\s)(?:-e|--eval|-c|-p|--input-type\S*|-)(?=\s|$)|<</.test(resto);
-    if (enLinea && DIBUJA.test(orden)) return `[equipo-local] Ese código abre un navegador en la PC del dueño. ${pide}`;
+    const usaHeredoc = /<</.test(resto);
+    if (enLinea && DIBUJA.test(usaHeredoc ? orden : resto)) return `[equipo-local] Ese código abre un navegador en la PC del dueño. ${pide}`;
     const archivo = resto.split(/\s+/).map((x) => x.replace(/^["']|["']$/g, '')).find((x) => /\.(m?js|cjs|ts|py)$/.test(x));
     if (!archivo) continue;
     const ruta = path.resolve(base, archivo);

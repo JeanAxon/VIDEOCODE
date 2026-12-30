@@ -1,0 +1,20 @@
+{
+  "version": "reparto/1",
+  "agentes": {},
+  "archivos": {
+    "investigacion.md": {
+      "autor": "coordinador",
+      "limpio": false,
+      "fecha": "2026-12-30T23:31:06.930Z",
+      "huella": "da81696c04fa13723c2f333d"
+    },
+    "guion.json": {
+      "autor": "coordinador",
+      "limpio": false,
+      "fecha": "2026-12-30T23:31:13.277Z",
+      "huella": "404862d87a5bc82bf28a0365"
+    }
+  },
+  "acciones": {},
+  "permisos": []
+}

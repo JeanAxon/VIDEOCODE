@@ -8,22 +8,24 @@
 | `proyectos/<id>/` | Escenas por proyecto (`index.html`, `proyecto.js`, `proyecto.json`, `guion.json`, `beats/`, `utileria/`, `.snapshots/`). |
 | `salida/<id>/` | Artefactos generados: `cache_audio/`, `audio_tiempos.json`, `mezcla.wav`, `preview.png`, `qa_resultados.json`, `<id>.mp4`, métricas. |
 | `interfaz/` | Espacio de la interfaz web local (24 archivo(s): `interfaz/administracion.mjs`, `interfaz/capturas.mjs`, `interfaz/datos.mjs`, `interfaz/miniaturas.mjs`, `interfaz/papelera.mjs`, `interfaz/publico/acciones.js`, `interfaz/publico/app.js`, `interfaz/publico/biblioteca.js`, `interfaz/publico/capturas.js`, `interfaz/publico/cola.js`, `interfaz/publico/estilos.css`, `interfaz/publico/index.html`, `interfaz/publico/mensajes.js`, `interfaz/publico/proyecto.js`, `interfaz/publico/rendimiento.js`, `interfaz/publico/secciones.js`, `interfaz/publico/util.js`, `interfaz/publico/verificar.js`, `interfaz/README.md`, `interfaz/rendimiento.mjs`, `interfaz/secciones.mjs`, `interfaz/servidor.mjs`, `interfaz/textos_publicacion.mjs`, `interfaz/trabajos.mjs`). |
-| `reglas/` | Contratos y biblia visual (`reglas/API_LIBRERIA.md`, `reglas/API_MOTOR.md`, `reglas/aprendizajes_direccion.json`, `reglas/CATALOGO_ESTILOS.md`, `reglas/catalogo_video_skills.json`, `reglas/cola.json`, `reglas/COMPUERTAS.md`, `reglas/DIRECCION_2D_EDITORIAL.md`, `reglas/DIRECCION_CINEMATOGRAFICA.md`, `reglas/directo_dinamicas.md`, `reglas/ESTILO.md`, `reglas/estilos.json`, `reglas/ESTUDIO_3D.md`, `reglas/ESTUDIO_EDITORIAL2D.md`, `reglas/ESTUDIO_PAPEL2D.md`, `reglas/GUIA_BORRADOR_GUION.md`, `reglas/GUIA_MODO_FABRICA.md`, `reglas/lazo.json`, `reglas/lecciones_guion.md`, `reglas/limites_duros.json`, `reglas/marca/agua_cara.png`, `reglas/marca/agua_nombre.png`, `reglas/marca/cara_clara.png`, `reglas/marca/cara_oscura.png`, `reglas/marca/foto.png`, `reglas/marca/marca.json`, `reglas/marca/nombre.png`, `reglas/mezcla_anterior.json`, `reglas/modelo_estetico.json`, `reglas/musica_emociones.json`, `reglas/PLANTILLA_PLAN_MAESTRO.md`, `reglas/precios_modelos.json`, `reglas/publicaciones_proyecto.json`, `reglas/recetas_gancho.json`, `reglas/reglas_aprendidas.json`, `reglas/regresion_visual/_pruebas__demo_guion_2fases__beat_01_p50.png`, `reglas/regresion_visual/_pruebas__demo_guion_2fases__beat_04_p50.png`, `reglas/regresion_visual/_pruebas__fabrica_planos__beat_01_p25.png`, `reglas/regresion_visual/_pruebas__fabrica_planos__beat_01_p75.png`, `reglas/regresion_visual/_pruebas__fabrica_planos__beat_02_p25.png`, `reglas/regresion_visual/_pruebas__fabrica_planos__beat_02_p75.png`, `reglas/regresion_visual/_pruebas__fabrica_planos__beat_03_p25.png`, `reglas/regresion_visual/_pruebas__fabrica_planos__beat_03_p75.png`, `reglas/regresion_visual/_pruebas__fabrica_planos__beat_04_p25.png`, `reglas/regresion_visual/_pruebas__fabrica_planos__beat_04_p75.png`, `reglas/regresion_visual/_pruebas__fabrica_planos__beat_05_p25.png`, `reglas/regresion_visual/_pruebas__fabrica_planos__beat_05_p75.png`, `reglas/regresion_visual/_pruebas__fabrica_planos__beat_06_p25.png`, `reglas/regresion_visual/_pruebas__fabrica_planos__beat_06_p75.png`, `reglas/regresion_visual/_pruebas__piloto_cine_banco__beat_01_p30.png`, `reglas/regresion_visual/_pruebas__piloto_cine_banco__beat_01_p70.png`, `reglas/regresion_visual/_pruebas__planos_maestros__beat_02_p50.png`, `reglas/regresion_visual/_pruebas__planos_maestros__beat_06_p50.png`, `reglas/regresion_visual/_pruebas__planos_maestros__beat_07_p50.png`, `reglas/regresion_visual/_pruebas__planos_maestros__beat_08_p50.png`, `reglas/regresion_visual/manifiesto.json`, `reglas/regresion_visual/tiempos/_pruebas__demo_guion_2fases.json`, `reglas/regresion_visual/tiempos/_pruebas__fabrica_planos.json`, `reglas/regresion_visual/tiempos/_pruebas__piloto_cine_banco.json`, `reglas/regresion_visual/tiempos/_pruebas__planos_maestros.json`, `reglas/regresion_visual/tiempos/tres_comidas_al_dia.json`, `reglas/regresion_visual/tres_comidas_al_dia__beat_04_p50.png`, `reglas/regresion_visual/tres_comidas_al_dia__beat_12_p50.png`, `reglas/reparto.json`). |
-| `mapa/` | Vista dividida de este mapa por área (`INDICE.md` + `01_reglas.md` … `07_contratos.md`) para lectura selectiva. |
+| `reglas/` | Contratos y biblia visual (`reglas/API_LIBRERIA.md`, `reglas/API_MOTOR.md`, `reglas/aprendizajes_direccion.json`, `reglas/CATALOGO_ESTILOS.md`, `reglas/catalogo_video_skills.json`, `reglas/cola.json`, `reglas/COMPUERTAS.md`, `reglas/DIRECCION_CINEMATOGRAFICA.md`, `reglas/directo_dinamicas.md`, `reglas/ESTILO.md`, `reglas/estilos.json`, `reglas/ESTUDIO_3D.md`, `reglas/ESTUDIO_EDITORIAL2D.md`, `reglas/ESTUDIO_PAPEL2D.md`, `reglas/GUIA_BORRADOR_GUION.md`, `reglas/GUIA_MODO_FABRICA.md`, `reglas/lazo.json`, `reglas/lecciones_guion.md`, `reglas/limites_duros.json`, `reglas/marca/agua_cara.png`, `reglas/marca/agua_nombre.png`, `reglas/marca/cara_clara.png`, `reglas/marca/cara_oscura.png`, `reglas/marca/foto.png`, `reglas/marca/marca.json`, `reglas/marca/nombre.png`, `reglas/mezcla_anterior.json`, `reglas/modelo_estetico.json`, `reglas/musica_emociones.json`, `reglas/OPERACION_MODOS_COLAB.md`, `reglas/PLANTILLA_PLAN_MAESTRO.md`, `reglas/precios_modelos.json`, `reglas/publicaciones_proyecto.json`, `reglas/recetas_gancho.json`, `reglas/reglas_aprendidas.json`, `reglas/regresion_visual/_pruebas__demo_guion_2fases__beat_01_p50.png`, `reglas/regresion_visual/_pruebas__demo_guion_2fases__beat_04_p50.png`, `reglas/regresion_visual/_pruebas__fabrica_planos__beat_01_p25.png`, `reglas/regresion_visual/_pruebas__fabrica_planos__beat_01_p75.png`, `reglas/regresion_visual/_pruebas__fabrica_planos__beat_02_p25.png`, `reglas/regresion_visual/_pruebas__fabrica_planos__beat_02_p75.png`, `reglas/regresion_visual/_pruebas__fabrica_planos__beat_03_p25.png`, `reglas/regresion_visual/_pruebas__fabrica_planos__beat_03_p75.png`, `reglas/regresion_visual/_pruebas__fabrica_planos__beat_04_p25.png`, `reglas/regresion_visual/_pruebas__fabrica_planos__beat_04_p75.png`, `reglas/regresion_visual/_pruebas__fabrica_planos__beat_05_p25.png`, `reglas/regresion_visual/_pruebas__fabrica_planos__beat_05_p75.png`, `reglas/regresion_visual/_pruebas__fabrica_planos__beat_06_p25.png`, `reglas/regresion_visual/_pruebas__fabrica_planos__beat_06_p75.png`, `reglas/regresion_visual/_pruebas__piloto_cine_banco__beat_01_p30.png`, `reglas/regresion_visual/_pruebas__piloto_cine_banco__beat_01_p70.png`, `reglas/regresion_visual/_pruebas__planos_maestros__beat_02_p50.png`, `reglas/regresion_visual/_pruebas__planos_maestros__beat_06_p50.png`, `reglas/regresion_visual/_pruebas__planos_maestros__beat_07_p50.png`, `reglas/regresion_visual/_pruebas__planos_maestros__beat_08_p50.png`, `reglas/regresion_visual/manifiesto.json`, `reglas/regresion_visual/tiempos/_pruebas__demo_guion_2fases.json`, `reglas/regresion_visual/tiempos/_pruebas__fabrica_planos.json`, `reglas/regresion_visual/tiempos/_pruebas__piloto_cine_banco.json`, `reglas/regresion_visual/tiempos/_pruebas__planos_maestros.json`, `reglas/regresion_visual/tiempos/tres_comidas_al_dia.json`, `reglas/regresion_visual/tres_comidas_al_dia__beat_04_p50.png`, `reglas/regresion_visual/tres_comidas_al_dia__beat_12_p50.png`, `reglas/reparto.json`). |
+| `mapa/` | Este mapa, dividido por área (`INDICE.md` + `01_reglas.md` … `07_contratos.md`) para lectura selectiva. |
 | `archivo/` | Proyectos duplicados retirados con su código y salidas intactos (`archivo/CONSOLIDACION.md`). |
 
-**Documentos raíz:** `AGENTS.md` (guía), `APRENDIZAJES.md` (memoria), `MAPA_PROYECTO.md` y `ARQUITECTURA_ACTUAL.md` (autogenerados).
+**Documentos raíz:** `AGENTS.md` (guía), `APRENDIZAJES.md` (memoria, autogenerada), `RENDIMIENTO.md` y `README.md`.
 
 **Comandos `package.json`:**
 
 | Comando | Ejecuta |
 |---|---|
+| `npm run test` | `node scripts/probar_todo.mjs` |
 | `npm run preview` | `node scripts/render_preview.mjs` |
 | `npm run render` | `node scripts/render_video.mjs` |
 | `npm run estilo:preparar` | `node scripts/muestras_estilo.mjs preparar` |
 | `npm run estilo:muestras` | `node scripts/muestras_estilo.mjs dibujar` |
 | `npm run estilo:elegir` | `node scripts/muestras_estilo.mjs elegir` |
 | `npm run reparto` | `node scripts/guardian_reparto.mjs` |
+| `npm run guardian:claude` | `node scripts/guardian_claude.mjs` |
 | `npm run auto` | `node scripts/modo_chat.mjs auto` |
 | `npm run directo` | `node scripts/directo.mjs` |
 | `npm run chat:preparar` | `node scripts/modo_chat.mjs preparar` |
@@ -80,9 +82,9 @@
 | `npm run probar:recorrido` | `node --test scripts/probar_recorrido.mjs` |
 | `npm run probar:cuerpos` | `node --test scripts/probar_cuerpos.mjs` |
 | `npm run probar:pelo` | `node --test scripts/probar_pelo.mjs` |
-| `npm run probar:ejercicios` | `node --test scripts/probar_ejercicios.mjs` |
-| `npm run probar:deportes` | `node --test scripts/probar_deportes.mjs` |
-| `npm run probar:directo` | `node --test scripts/probar_directo.mjs scripts/probar_directo_escenas.mjs scripts/probar_directo_montar.mjs scripts/probar_directo_subtitulos.mjs scripts/probar_actuacion3d.mjs` |
+| `npm run probar:ejercicios` | `node scripts/probar_todo.mjs probar_ejercicios` |
+| `npm run probar:deportes` | `node scripts/probar_todo.mjs probar_deportes` |
+| `npm run probar:directo` | `node --test scripts/probar_directo.mjs scripts/probar_directo_escenas.mjs scripts/probar_directo_montar.mjs scripts/probar_directo_storyboard.mjs scripts/probar_directo_subtitulos.mjs scripts/probar_actuacion3d.mjs` |
 | `npm run probar:fisica3d` | `node --test scripts/probar_fisica3d.mjs` |
 | `npm run probar:fotos` | `node --test scripts/probar_fotos.mjs` |
 | `npm run probar:rayos` | `node --test scripts/probar_rayos.mjs` |
@@ -93,14 +95,13 @@
 | `npm run colab:apagar` | `colab stop -s videocode` |
 | `npm run reporte` | `node scripts/reporte_proyecto.mjs` |
 | `npm run tokens` | `node scripts/registrar_tokens.mjs` |
-| `npm run tokens:runs` | `node scripts/registrar_tokens.mjs --importar-runs` |
 | `npm run aprendizajes` | `node scripts/aprendizajes.mjs` |
 | `npm run pre:vuelo` | `node scripts/pre_vuelo.mjs` |
 | `npm run lint:beats` | `node scripts/lint_beats.mjs` |
 | `npm run auditar:audio` | `node scripts/auditar_audio.mjs` |
 | `npm run estado:plan` | `node scripts/estado_plan.mjs` |
 | `npm run esqueleto:beat` | `node scripts/generar_esqueleto_beat.mjs` |
-| `npm run ideas` | `node scripts/ideas.mjs` |
+| `npm run ideas:generar` | `node scripts/generar_ideas.mjs` |
 | `npm run compilar:guion` | `node scripts/compilar_guion.mjs` |
 | `npm run gancho` | `node scripts/puntuar_gancho.mjs` |
 | `npm run receta` | `node scripts/recetas_gancho.mjs` |
@@ -109,6 +110,7 @@
 | `npm run rendimiento` | `node scripts/rendimiento.mjs` |
 | `npm run lazo` | `node scripts/lazo.mjs` |
 | `npm run cola` | `node scripts/cola.mjs` |
+| `npm run ideas` | `node scripts/ideas.mjs` |
 | `npm run telegram` | `node scripts/telegram.mjs` |
 | `npm run probar:telegram` | `node --test scripts/probar_telegram.mjs` |
 | `npm run prueba` | `node scripts/pruebas.mjs` |
@@ -125,8 +127,6 @@
 | `npm run verificar:sistema` | `node scripts/verificar_sistema.mjs` |
 | `npm run probar:personajes` | `node scripts/probar_elenco2d.mjs` |
 | `npm run probar:escenarios` | `node scripts/probar_escenarios2d.mjs` |
-| `npm run auditar:diseno2d` | `node scripts/auditoria_diseno_2d.mjs` |
-| `npm run plan:mejoras` | `node scripts/plan_mejoras_estado.mjs` |
 | `npm run render:pixel3d` | `node scripts/render_pixel3d.mjs` |
 | `npm run auditar:pixel3d` | `node scripts/auditar_fisica_pixel3d.mjs` |
 | `npm run probar:revisor` | `node scripts/probar_revisor.mjs` |
@@ -157,6 +157,9 @@
 | `npm run catalogo:estilos` | `node scripts/generar_catalogo_estilos.mjs` |
 | `npm run limpiar` | `node scripts/limpiar_proyecto.mjs` |
 | `npm run limpiar:completo` | `node scripts/limpiar_proyecto.mjs --completo` |
+| `npm run limpiar:publicados` | `node scripts/limpiar_proyecto.mjs --publicados` |
+| `npm run limpiar:terminados` | `node scripts/limpiar_proyecto.mjs --terminados` |
+| `npm run limpiar:simular` | `node scripts/limpiar_proyecto.mjs --publicados --terminados --huerfanos --simular` |
 | `npm run interfaz` | `node interfaz/servidor.mjs` |
 | `npm run referencias:indice` | `node scripts/resumir_referencias.mjs` |
 | `npm run descargar:referencia` | `node scripts/descargar_referencia.mjs` |

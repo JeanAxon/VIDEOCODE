@@ -14,6 +14,8 @@ import { nombresOcupados } from './directo_escenas.mjs';
 import { controlar, filas, limpia, lista } from '../.agents/skills/vc-directo/base/web/historia.js';
 import { buscarPalabra, elegirDetras } from '../.agents/skills/vc-directo/base/web/frases.js';
 import { aLento } from '../.agents/skills/vc-directo/base/web/tiempo.js';
+import { tocarCarro, PUNTOS_CARRO } from '../libreria/piezas3d/carro_puntos.js';
+import { fusionar, leerStoryboard } from './directo_storyboard.mjs';
 import { abarca, acomodarCortes, pareceSalto, suavizarSalto, variarMovimiento } from './directo_cortes.mjs';
 
 const TAMANOS = ['detalle', 'primer', 'medio', 'amplio'], MOVS = ['acercar', 'alejar', 'orbitar', 'grua', 'quieta', 'golpe', 'seguir', 'hombro', 'barrido', 'ojos'], EXTRAS = ['pulso', 'abajo', 'temblor'];
@@ -22,7 +24,7 @@ const AGUA = { fregadero: 'llaveCocina', lavabo: 'llaveLavabo', pileta: 'llavePi
 const ABRE = ['puerta_entrada', 'puerta_patio', 'puerta_dormitorio', 'puerta_dormitorio2', 'puerta_bano', 'puerta_lavadero', 'puerta_reja', 'refri', 'congelador', 'alacena', 'cajon', 'horno', 'hornilla', 'llaveCocina', 'llaveLavabo', 'llaveDucha', 'mampara', 'inodoro',
   'lavadora', 'girando', 'llavePileta', 'closet', 'closet2', 'tocador', 'laptop', 'cobija', 'cobija2', 'tv', 'silla1', 'silla2', 'silla3', 'silla4', 'sillaEstudio', 'cortinas', 'lamparas'];
 const ALTOS = ['refri', 'encimeraLado', 'librero', 'librero2', 'closet', 'closet2', 'ducha', 'lamparaPie', 'planta', 'toallero']; // tapan a una persona
-const CLAVES = { plano: ['en', 'cuenta', 'con', 'partida', 'corte', 'linea', 'se_ve', 'cuarto', 'lugar', 'hora', 'luz', 'casa', 'gente', 'salen', 'cosas', 'camara', 'a', 'mov', 'titulo', 'fuente', 'causa', 'une', 'cambia', 'estado', 'js', 'fov', 'lejos', 'pon', 'foto', 'lenta', 'temblor', 'enfoque', 'astro'], persona: ['asiento', 'en', 'junto', 'giro', 'camina', 'ritmo', 'llega', 'hace', 'cara', 'habla', 've', 'gesto', 'lado', 'luego', 'tiene', 'usa', 'ropa', 'pose', 'postura', 'visible', 'lanza', 'patea', 'batea', 'cae', 'ejercicio', 'rayos'],
+const CLAVES = { plano: ['en', 'cuenta', 'con', 'partida', 'corte', 'linea', 'se_ve', 'cuarto', 'lugar', 'hora', 'luz', 'casa', 'gente', 'salen', 'cosas', 'camara', 'a', 'mov', 'titulo', 'fuente', 'causa', 'une', 'cambia', 'estado', 'js', 'fov', 'lejos', 'pon', 'foto', 'lenta', 'temblor', 'enfoque', 'astro'], persona: ['asiento', 'en', 'junto', 'giro', 'camina', 'ritmo', 'llega', 'hace', 'cara', 'habla', 've', 'gesto', 'lado', 'luego', 'tiene', 'usa', 'ropa', 'pose', 'postura', 'visible', 'lanza', 'patea', 'batea', 'cae', 'ejercicio', 'rayos', 'maneja', 'mano', 'bebe'],
   animal: ['en', 'junto', 'sobre', 'x', 'z', 'camina', 'ritmo', 'llega', 'hace', 'cara', 'habla', 've', 'giro', 't', 'poner'] };
 const PELUDOS = ['perro', 'gato', 'zorro', 'conejo', 'oso'], INSECTOS = ['hormiga', 'cucaracha', 'mariquita', 'escarabajo', 'arana', 'mariposa', 'abeja', 'mosca'], NATURALEZA = '../../../piezas_directo/utileria/naturaleza.js';
 export const ANIMALES = [...PELUDOS, ...INSECTOS];
@@ -67,6 +69,23 @@ export function astroDe(x, hora, { az = 0, el = 4, fov = 30 } = {}, lado = 1) {
 export const cineDe = (director) => (director.includes('function ralentizar(') ? (director.includes("j.que === 'ejercicio'") ? 3 : director.includes('function remate(') ? 2 : 1) : 0); // 2: además, barrido, ojos, pulso, abajo, temblor y enfoque; 3: además, ejercicios
 const LUGAR = ['listo', 'opciones', 'fondo', 'suelo', 'js', 'sitios', 'luz'];
 const RAD = Math.PI / 180, js = (codigo) => ({ __js: codigo }), dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), hacia = (a, b) => Math.atan2(b[0] - a[0], b[1] - a[1]);
+/** Hacia dónde mira un vehículo que va de un punto a otro (el carro mira a +X); marcha atrás, al revés. */
+const rumboDe = (q) => { const [[a, b], [c, d]] = q.rueda; return Math.atan2(-(d - b), c - a) + (q.atras ? Math.PI : 0); };
+/** De qué lado del carro está quien lo toca: 1 si es su +Z. */
+const ladoDelCarro = (p, v) => ((p[0] - v.en[0]) * Math.sin(v.giro) + (p[1] - v.en[1]) * Math.cos(v.giro) >= 0 ? 1 : -1);
+/** Cómo se mira un carro, a quien lo maneja y a quien lo toca: nunca desde dentro ni con un poste del techo delante de la cara. null: no hay carro. */
+function camaraDeCarro(n, tam, personas, sitio, cosas, p) {
+  const q = personas.find((x) => x.quien === n), alPublico = (l) => l.sort((x, y) => Math.cos(y * RAD) - Math.cos(x * RAD))[0], en180 = (g) => Math.round(((g + 540) % 360 + 360) % 360 - 180), pon = (az, el, d, fov) => ({ az: en180(az), el, fov: p.fov || fov, d: p.lejos || Number((d * Math.tan(fov * RAD / 2) / Math.tan((p.fov || fov) * RAD / 2)).toFixed(2)) });
+  const carro = q?.maneja || (!q && esCarro(cosas[n]) ? n : null), v = carro && sitio(carro);
+  if (v && (!q || tam === 'amplio')) { const F = 90 + v.giro / RAD, d = { detalle: 4.2, primer: 5, medio: 6.4, amplio: 8 }[tam]; return { a: [carro], ...pon(alPublico([F - 42, F + 42]), 9, d, 44) }; }
+  if (v) return pon(90 + v.giro / RAD + 5, 3, { detalle: 1.7, primer: 2.1, medio: 3 }[tam], 30); // por el parabrisas, desde el cofre
+  const m = q?.mano?.find((x) => esCarro(cosas[x.a]) && x.normal), c = m && sitio(m.a); if (!c) return null;
+  const cara = q.giro / RAD, F = 90 + c.giro / RAD, corto = ['detalle', 'primer'].includes(tam);
+  if (Math.abs(m.normal[2]) > .5) return pon([cara + 94, cara - 94].sort((x, y) => Math.cos((y - F) * RAD) - Math.cos((x - F) * RAD))[1], 9, tam === 'amplio' ? 4.6 : corto ? 2.6 : 3.4, 32); // puerta o ventana: de perfil y desde atrás del carro, que delante está el espejo
+  const hacia = m.punto[0] < -.6 ? F + 180 : F, falta = ((hacia - cara + 540) % 360 + 360) % 360 - 180; return pon(cara + Math.sign(falta) * Math.min(32, Math.abs(falta)), 20, tam === 'amplio' ? 5.2 : 4, corto ? 26 : 34); // él detrás del carro y la cámara al otro lado, por encima de la chapa
+}
+/** Sitio junto al carro: detrás de él si lo que toca queda arriba (así mira al público), del lado de la cámara si es la puerta. */
+function junto(m, v, c) { const k = tallaCarro(c), P = m.punto || 'cofre', atras = Math.cos(v.giro) >= 0 ? -1 : 1, lado = ['puerta', 'ventana', 'faro'].includes(P) ? -atras : atras, q = tocarCarro(P, { giro: v.giro, lado }); return { en: q.pie.map((x, i) => Number((v.en[i] + x * k).toFixed(3))), giro: q.giro }; }
 const redondo = (v) => (typeof v === 'number' ? Number(v.toFixed(3)) : v);
 /** Como JSON, pero los trozos de código van sin comillas. */
 export const escribir = (v) => (v && v.__js ? v.__js : Array.isArray(v) ? `[${v.map(escribir).join(', ')}]` : v && typeof v === 'object' ? `{ ${Object.entries(v).filter(([, x]) => x !== undefined).map(([k, x]) => `${/^[A-Za-z_$][\w$]*$/.test(k) ? k : `'${k}'`}: ${escribir(x)}`).join(', ')} }` : JSON.stringify(redondo(v)));
@@ -178,7 +197,7 @@ function conListos(o, conCasa, errores) {
 const compilar1De = (compilar, errores) => (p, i, mitad = '') => { const antes = errores.length; try { compilar(p, i, mitad); } catch (e) { if (errores.length === antes) errores.push(`plano ${i + 1}${mitad}: algo de este plano no tiene la forma esperada (${e.message}); compáralo con el ejemplo de ORDENES.md`); } };
 
 /** Convierte las órdenes. Devuelve { escenas, historia, errores, avisos }: todos los errores de una vez. */
-export function montar(ordenes, { voz = null, previo = '', gestos = null, pulidas = [], catalogo = [], id = '', fotos = {}, cine = false, astros = true, subtitulos = false, ocupados = null } = {}) {
+export function montar(ordenes, { voz = null, previo = '', gestos = null, pulidas = [], catalogo = [], id = '', fotos = {}, cine = false, astros = true, subtitulos = false, ocupados = null, conductor = true } = {}) {
   const errores = [], avisos = [], conCasa = Boolean(ordenes.casa), reparto = ordenes.reparto || {}, cosas = ordenes.cosas || {}, animales = Object.fromEntries(Object.entries(reparto).filter(([, f]) => f?.animal)), reusa = new Set(), traidas = new Map(), lugares = conListos(ordenes, conCasa, errores), o = { ...ordenes, lugares }, partes = new Map(); // partes: de qué parte de la voz son las palabras de un plano, aunque su corte se corra
   const propias = [...new Set(lista(ordenes.importa).filter((x) => /['"]\.\.\/\.\.\/utileria\//.test(x)).flatMap((x) => (/\{([^}]*)\}/.exec(x)?.[1] || '').split(',').map((q) => q.trim().split(/\s+as\s+/).pop()).filter(Boolean)))].filter((n) => !pulidas.includes(n));
   const esRapida = (codigo) => propias.some((n) => new RegExp(`\\b${n}\\s*\\(`).test(codigo || '')), horasDe = new Map();
@@ -190,7 +209,7 @@ export function montar(ordenes, { voz = null, previo = '', gestos = null, pulida
     if (video !== 'piezas_directo' && video !== id) reusa.add(ficha.pieza);
     traidas.set(alias, `import { ${ficha.nombre} as ${alias} } from '${video === 'piezas_directo' ? `../../../piezas_directo/utileria/${archivo}` : video === id ? `../../utileria/${archivo}` : `../../utileria/_reuso/${video}/utileria/${archivo}`}';`); return `${alias}(${q.opciones ? escribir(q.opciones) : arg})`;
   };
-  for (const [n, c] of Object.entries(cosas)) { const tipo = typeof c === 'string' ? c : c.objeto; if (c?.pieza) c.codigo = traer(c, `cosas.${n}`); else if (tipo && !['pelota', 'bate'].includes(tipo) && !hayObjeto(tipo)) errores.push(`cosas.${n}: no hay objeto «${tipo}». Hay: pelota bate ${OBJETOS.todos.join(' ')}. Si es una pieza del catálogo: { "pieza": "crear…" }`); if (tipo === 'bate' && c.para && (!reparto[c.para] || animales[c.para])) errores.push(`cosas.${n}: "para" es la persona que batea`); }
+  for (const [n, c] of Object.entries(cosas)) { const tipo = typeof c === 'string' ? c : c.objeto; if (c?.pieza) c.codigo = traer(c, `cosas.${n}`); else if (tipo && !['pelota', 'bate', 'carro'].includes(tipo) && !hayObjeto(tipo)) errores.push(`cosas.${n}: no hay objeto «${tipo}». Hay: carro pelota bate ${OBJETOS.todos.join(' ')}. Si es una pieza del catálogo: { "pieza": "crear…" }`); if (tipo === 'bate' && c.para && (!reparto[c.para] || animales[c.para])) errores.push(`cosas.${n}: "para" es la persona que batea`); }
   const delMotor = ocupados?.motor || new Set(), v1 = (n) => (delMotor.has(n) ? `ELENCO.${n}` : n), propio = (codigo) => (delMotor.size && typeof codigo === 'string' ? conElenco(codigo, delMotor) : codigo); // un nombre que ya usa el motor no se declara: vive en ELENCO
   for (const n of ocupados?.codigo || []) if (delMotor.has(n) || !new RegExp(`\\blet\\b[^;\\n]*(?<![\\w$])${n}(?![\\w$])`).test(lista(ordenes.codigo).join('\n'))) errores.push(`«${n}» está en "cosas" o "reparto" y otra vez en "codigo": quítalo de "codigo", ya existe con ese nombre`);
   for (const n of [...nombres, ...Object.keys(lugares)]) if (!/^[a-zñáéíóú][\wñáéíóú]*$/i.test(n) || (ocupados ? ['casa', 'at', 'add', 't', 'u'] : ['casa', 'pz', 'd2', 'w', 'm', 'cara', 'gente', 'persona', 'pieza', 'mundo', 'cam', 'dos']).includes(n)) errores.push(`«${n}» no sirve como nombre: una palabra, sin espacios, que no use el motor`);
@@ -240,6 +259,7 @@ export function montar(ordenes, { voz = null, previo = '', gestos = null, pulida
     for (const n of lista(p.salen)) { delete G[n]; donde.delete(n); }
     const a0 = lista(p.a), bichos = [], personas = [], tabla = {}, puntos = new Map(), cambia = { ...(p.cambia || {}) };
     const mirarA = (x, q) => { if (x === undefined || x === 'camara' || Array.isArray(x)) return x; if (x === null) return x; if (!nombres.includes(x) && !/^casa\./.test(x)) mal(`${q} mira a «${x}», que no está en reparto ni cosas`); return x; };
+    const enQueSitio = (c) => { const q = p.cosas?.[c] || {}, v = dondeCosas.get(c)?.lugar === lugar ? dondeCosas.get(c).v : {}, e = q.rueda?.[0] || q.en || v.en; return e && { en: e.length === 3 ? [e[0], e[2]] : e, giro: q.rueda ? rumboDe(q) : q.giro !== undefined ? q.giro * RAD : v.giro || 0 }; };
     const orden = Object.entries(G).sort(([, a], [, b]) => Boolean(a.junto) - Boolean(b.junto));
     for (const [n, q] of orden) {
       if (!reparto[n]) { mal(`«${n}» no está en "reparto"`); continue; }
@@ -266,6 +286,12 @@ export function montar(ordenes, { voz = null, previo = '', gestos = null, pulida
       } else if (animal && (q.sobre || (q.en === undefined && !q.junto && aqui?.sobre))) {
         const s = q.sobre || aqui.sobre, m = MUEBLES[s]; if (!enCasa || !m) { mal(`${n} va sobre «${s}», que no es un mueble de la casa; fuera, "en": [x, y, z]`); continue; }
         const [x, z] = q.sobre ? aCasa(s, q.x ?? 0, q.z ?? 0) : aqui.en; en = [x, z]; giro = q.sobre ? m.giro : aqui.giro ?? m.giro; Object.assign(r, { sobre: s, x, z });
+      } else if (q.maneja || (aqui?.maneja && !['en', 'junto', 'camina', 'mano', 'sobre'].some((k) => q[k] !== undefined) && q.maneja !== null && enQueSitio(aqui.maneja))) {
+        const c = q.maneja || aqui.maneja; if (!conductor) mal('este video se creó antes de "maneja", "mano", "bebe" y "rueda": quítalos'); if (!esCarro(cosas[c])) { mal(`${n} maneja «${c}», que no es un carro: en "cosas", { "objeto": "carro", "opciones": { "color": "#27508c" } }`); continue; }
+        const v = enQueSitio(c); if (!v) { mal(`${n} maneja «${c}», que no está en este plano: dale "en" o "rueda"`); continue; } for (const k of ['gesto', 'tiene', 'mano', 'bebe']) if (q[k]) mal(`${n} va con las dos manos al volante: quita "${k}"`); en = v.en; giro = v.giro + Math.PI / 2; r.maneja = c;
+      } else if (q.mano && q.en === undefined && !q.junto && esCarro(cosas[lista(q.mano)[0].a])) {
+        const m = lista(q.mano)[0], v = enQueSitio(m.a); if (!v) { mal(`${n} toca «${m.a}», que no está en este plano`); continue; } if (!PUNTOS_CARRO[m.punto || 'cofre']) { mal(`en un carro no hay «${m.punto}». Hay: ${Object.keys(PUNTOS_CARRO).join(' ')}`); continue; }
+        ({ en, giro } = junto(m, v, cosas[m.a]));
       } else if (q.junto) {
         const v = puntos.get(q.junto); if (!v) { mal(`${n} va junto a «${q.junto}», que no está en este plano`); continue; }
         const g0 = v.giro ?? 0, libre = [0, 35, -35, 65, -65, 90, -90, 120, -120, 150, 180].map((g) => { const a = g0 + g * RAD; return [v.en[0] + Math.sin(a) * .95, v.en[1] + Math.cos(a) * .95]; }).find((x) => (!enCasa || !CUARTOS[lugar] || (dentro(x, lugar) && !chocaMueble(x, .22))) && [...puntos.values()].every((y) => y === v || dist(x, y.en) > .6));
@@ -273,6 +299,11 @@ export function montar(ordenes, { voz = null, previo = '', gestos = null, pulida
       } else if (q.en !== undefined) situar(q.en);
       else if (aqui) { if (aqui.sitio) situar(aqui.sitio); else { en = aqui.en; giro = aqui.giro; } } else { mal(`${n}: falta "en" (sitio o [x, z]), "junto" o "camina"`); continue; }
       if (!en) continue; if (q.giro !== undefined) giro = q.giro * RAD;
+      if (q.mano) { if (!conductor) mal('este video se creó antes de "mano": quítalo'); if (r.camina) mal(`${n} camina: pon "mano" en el plano siguiente`); if (q.gesto) mal(`${n} tiene las manos ocupadas: quita "gesto"`);
+        r.mano = lista(q.mano).map((m) => { for (const k of Object.keys(m)) if (!['a', 'punto', 'como', 't', 'hasta', 'lado', 'con'].includes(k)) mal(`${n}: "mano" no lleva "${k}": a punto como t hasta lado con`); if (!cosas[m.a]) mal(`${n} toca «${m.a}», que no está en "cosas"`); if (m.con && !cosas[m.con]) mal(`${n} usa «${m.con}», que no está en "cosas"`); uno(m.como, COMO, `${n}: mano, como`);
+          const v = esCarro(cosas[m.a]) && !Array.isArray(m.punto) && enQueSitio(m.a), P = v && PUNTOS_CARRO[m.punto || 'cofre'], lado = P && ladoDelCarro(en, v); if (v && !P) mal(`en un carro no hay «${m.punto}». Hay: ${Object.keys(PUNTOS_CARRO).join(' ')}`);
+          return { a: m.a, t: tiempo(m.t ?? .35), ...(m.hasta !== undefined && { hasta: tiempo(m.hasta) }), ...(m.como && { como: m.como }), ...(m.lado && { lado: m.lado }), ...(m.con && { con: m.con }), ...(P ? { punto: P.en.map((x, j) => (j === 2 ? x * lado : x)), normal: P.n.map((x, j) => (j === 2 ? x * lado : x)) } : m.punto && { punto: m.punto }) }; }); }
+      if (q.bebe !== undefined) { if (!conductor) mal('este video se creó antes de "bebe": quítalo'); r.bebe = tiempo(typeof q.bebe === 'string' && !cosas[q.bebe] ? q.bebe : typeof q.bebe === 'number' ? q.bebe : .4); }
       puntos.set(n, { en, giro, r }); const uso = base && USOS[base];
       if (animal) { // sin manos ni ropa: sitio, camino, postura, gesto y mirada
         const tipo = PELUDOS.includes(animal) ? 'peludo' : 'insecto', previo2 = d?.animal || {}, anda1 = Boolean(r.camina), hace = q.hace || (anda1 || q.camina ? undefined : aqui ? previo2.hace : undefined), cara = q.cara || previo2.cara || 'neutro', alto = !r.sobre && Array.isArray(q.en) && q.en.length === 3 ? q.en[1] : q.en === undefined && !q.junto && !anda1 && !r.sobre ? aqui?.alto || 0 : 0;
@@ -281,7 +312,7 @@ export function montar(ordenes, { voz = null, previo = '', gestos = null, pulida
         bichos.push(Object.assign(r, { cosa: n, animal, en: [en[0], alto, en[1]], cara, ...(hace && { hace, ...(aqui && q.hace && q.hace !== previo2.hace && { entra: true }) }), ...(q.habla && { habla: true }), ...(q.ve !== undefined && { ve: mirarA(q.ve, n) }), ...(q.t !== undefined && { t: tiempo(q.t) }), ...(q.poner && { poner: q.poner }) }));
         donde.set(n, { lugar, en, giro, alto, sobre: r.sobre, animal: { hace: hace === 'salta' ? undefined : hace, cara } }); continue;
       }
-      if (!r.camina) {
+      if (!r.camina && !r.maneja) {
         if (uso) { r.sitio = base; if (uso.tipo === 'acostarse') { r.acostado = q.postura || 'arriba'; uno(r.acostado, ['arriba', 'abajo', 'lado'], 'postura'); } } else { r.en = en; const as = q.asiento ?? asiento ?? (q.en === undefined && !q.camina && !q.junto ? d?.asiento : undefined); if (as) r.asiento = as; }
         if (uso?.tipo === 'sentarse') { if (aqui?.sentara) r.seSienta = true; const s = uso.mueble; if (/^silla/.test(s) && !(s in (p.casa || {}))) estado[s] = estadoCasa[s] = aqui?.sentara ? 1 : .35; }
         if (uso?.tipo === 'pararse' && q.usa !== false) {
@@ -292,12 +323,13 @@ export function montar(ordenes, { voz = null, previo = '', gestos = null, pulida
       const heredada = d?.tiene, suya = heredada && String(heredada).split(' ')[0], lleva0 = q.tiene === undefined ? ((d?.lugar !== lugar && /oreja/.test(heredada || '')) || (suya && dueno.get(suya) !== n) || Object.entries(p.gente || {}).some(([m, x]) => m !== n && String(x?.tiene || '').split(' ')[0] === suya) ? undefined : heredada) : q.tiene; /* al cambiar de lugar la llamada ya terminó, y una cosa solo la tiene uno */ if (lleva0) dueno.set(String(lleva0).split(' ')[0], n); if (lleva0) delete r.seSienta; if (lleva0 && !r.acostado) { const [c, ...mas] = String(lleva0).split(' '), lado = mas.find((x) => /^[ID]$/.test(x)), enseña = mas.includes('enseña') || a0.includes(c), oreja = mas.includes('oreja'); if (!cosas[c]) mal(`${n} tiene «${c}», que no está en "cosas"`); else { r.tiene = { cosa: c, ...(lado && { lado }), ...(enseña && { enseña }), ...(oreja && { oreja }) }; dondeCosas.delete(c); } }
       const luego = lista(q.luego).map((x) => ({ ...x, t: tiempo(x.t ?? .6) })); if (q.gesto) luego.unshift({ t: .3, gesto: q.gesto, ...(q.lado && { lado: q.lado }) });
       for (const x of luego) { if (x.cara) uno(x.cara, Object.keys(EMOCIONES), `${n}: cara`); if (x.gesto) { if (gestos) uno(x.gesto, gestos, `${n}: gesto`); cuentaGestos.set(x.gesto, (cuentaGestos.get(x.gesto) || 0) + 1); if (r.camina || r.seSienta) mal(`${n} no puede hacer «${x.gesto}» mientras ${r.camina ? 'camina' : 'se sienta'}: ponlo en el plano siguiente`); if (r.tiene && ['celebrar', 'encoger hombros', 'manos a la cabeza', 'brazos cruzados', 'aplaudir'].includes(x.gesto)) mal(`${n} tiene algo en la mano: «${x.gesto}» usa las dos`); } if (x.ve !== undefined) x.ve = mirarA(x.ve, n); if (typeof x.a === 'string') mirarA(x.a, n); }
-      r.vivo = !r.camina && !r.seSienta && !r.acostado && !luego.length; if (luego.length) r.luego = luego; personas.push(r);
+      if (r.maneja) { r.en = en; delete r.tiene; } if (r.mano) { for (const m of r.mano) if (m.con) { dueno.set(m.con, n); dondeCosas.delete(m.con); } if (r.tiene) mal(`${n} tiene «${r.tiene.cosa}» en la mano: para usarlo sobre algo, "mano": { "con": "${r.tiene.cosa}" } y "tiene": null`); } if (r.bebe !== undefined && !r.tiene) mal(`${n} bebe, pero no tiene nada: "tiene": "taza"`);
+      r.vivo = !r.maneja && !r.mano && r.bebe === undefined && !r.camina && !r.seSienta && !r.acostado && !luego.length; if (luego.length) r.luego = luego; personas.push(r);
       const ultima = [...luego].reverse().find((x) => x.cara)?.cara || caraFin;
-      donde.set(n, { caido: aqui?.caido, entrena: aqui?.entrena, asiento: r.asiento, lugar, en, giro, sitio: base, cara: ultima, sentara: r.sentara, tiene: lleva0 || undefined });
+      donde.set(n, { maneja: r.maneja, caido: aqui?.caido, entrena: aqui?.entrena, asiento: r.asiento, lugar, en, giro, sitio: base, cara: ultima, sentara: r.sentara, tiene: r.maneja ? undefined : lleva0 || undefined });
       const ropa = q.ropa || lista(reparto[n])[1]?.ropa || lista(reparto[n])[0]?.ropa || 'la suya';
-      const dice = q.hace || (r.camina ? `camina ${typeof q.camina === 'string' ? q.camina : ''}`.trim() : r.toca ? `usa ${r.toca}` : r.tiene ? `sostiene ${r.tiene.cosa}` : luego.find((x) => x.gesto)?.gesto || `está ${uso?.tipo === 'sentarse' ? 'sentada' : uso?.tipo === 'acostarse' ? 'acostada' : 'de pie'} (${caraFin})`);
-      if (q.visible !== false) tabla[n] = { ropa, donde: base || (q.junto ? `junto a ${q.junto}` : `[${en.map((x) => x.toFixed(1))}]`), hace: dice, ...(luego.find((x) => x.gesto) && { gesto: luego.find((x) => x.gesto).gesto }) };
+      const dice = q.hace || (r.camina ? `camina ${typeof q.camina === 'string' ? q.camina : ''}`.trim() : r.maneja ? `maneja ${r.maneja}` : r.mano ? `${r.mano[0].como || 'toca'} ${r.mano[0].a}` : r.bebe !== undefined ? 'bebe' : r.toca ? `usa ${r.toca}` : r.tiene ? `sostiene ${r.tiene.cosa}` : luego.find((x) => x.gesto)?.gesto || `está ${uso?.tipo === 'sentarse' ? 'sentada' : uso?.tipo === 'acostarse' ? 'acostada' : 'de pie'} (${caraFin})`);
+      if (q.visible !== false) tabla[n] = { ropa, donde: r.maneja ? `al volante de ${r.maneja}` : base || (q.junto ? `junto a ${q.junto}` : `[${en.map((x) => x.toFixed(1))}]`), hace: dice, ...(luego.find((x) => x.gesto) && { gesto: luego.find((x) => x.gesto).gesto }) };
     }
     // sin giro dicho: hacia la otra persona; si está sola, hacia donde quede la cámara
     for (const [n, x] of puntos) { x.solo = false; if (x.giro === undefined) { const v = [...puntos].find(([k]) => k !== n)?.[1]; x.solo = !v; x.giro = v ? hacia(x.en, v.en) : 0; } if (x.r.en) x.r.giro = x.giro; const d = donde.get(n); if (d) d.giro = d.sitio || p.gente?.[n]?.giro !== undefined ? x.giro : undefined; } // quien llega a un punto se vuelve hacia los demás en el plano siguiente
@@ -336,7 +368,7 @@ export function montar(ordenes, { voz = null, previo = '', gestos = null, pulida
     }
     for (const x of personas) { const d = donde.get(x.quien), q = p.gente?.[x.quien] || {}; if (!x.juega && d.caido && q.en === undefined && !q.junto && !x.camina) { delete x.luego; juega(x, { que: 'cae', hacia: d.caido, t: -9 }); d.caido = d.caido; } else if (!x.juega) d.caido = undefined; }
 
-    const presentesEn = (m, c) => [...dondeCosas].filter(([k, d]) => k !== c && d.lugar === lugar && d.v.sobre === m).length, viajan = [], otros = Object.keys(p.partida?.gente || p.principal || {});
+    const ruedan = new Map(), presentesRuedan = [], presentesEn = (m, c) => [...dondeCosas].filter(([k, d]) => k !== c && d.lugar === lugar && d.v.sobre === m).length, viajan = [], otros = Object.keys(p.partida?.gente || p.principal || {});
     /* ---------- cosas: se quedan donde se dejaron */
     for (const [c, q] of Object.entries(p.cosas || {})) {
       if (!cosas[c]) { mal(`«${c}» no está en "cosas"`); continue; }
@@ -350,6 +382,11 @@ export function montar(ordenes, { voz = null, previo = '', gestos = null, pulida
         viajan.push({ cosa: c, viaja: l, t: t0, dura, ...(q.poner && { poner: q.poner }) });
         if (Array.isArray(fin)) dondeCosas.set(c, { lugar, v: { en: fin } }); else { dondeCosas.delete(c); if (d && !d.tiene) { d.tiene = `${c} enseña`; dueno.set(c, fin); } } continue;
       }
+      if (q.rueda) { // avanza por el suelo: [[x, z], [x, z]], o solo a dónde si ya estaba
+        if (!conductor) mal('este video se creó antes de "rueda": quítalo'); const l = q.rueda.length === 2 && Array.isArray(q.rueda[0]) ? q.rueda : null; if (!l || l.some((x) => !Array.isArray(x) || x.length !== 2 || x.some((y) => typeof y !== 'number'))) { mal(`${c}: "rueda" lleva [[x, z] de salida, [x, z] de llegada]`); continue; }
+        const t0 = tiempo(q.t ?? 0), g = rumboDe(q); presentesRuedan.push(c); const y = q.alto ?? (dondeCosas.get(c)?.lugar === lugar ? dondeCosas.get(c).v.en?.[1] : 0) ?? 0; dondeCosas.set(c, { lugar, v: { en: [l[1][0], y, l[1][1]], giro: g } });
+        ruedan.set(c, { en: [l[0][0], y, l[0][1]], giro: g, rueda: { a: l[1], t: t0, dura: js(`Math.max(.6, ${dur.toFixed(2)} - (${escribir(t0)}))`), ...(q.frena && { frena: true }), ...(q.lanzado && { lanzado: true }), ...(q.atras && { atras: true }) }, ...(q.poner && { poner: q.poner }) }); continue;
+      }
       if (!v.sobre && !v.en && q.poner && personas.some((x) => x.tiene?.cosa === c)) continue; // la lleva alguien: solo se mueve
       if (v.sobre) { if (!enCasa || !MUEBLES[v.sobre]) { mal(`${c} va sobre «${v.sobre}», que no es un mueble de la casa`); continue; } if (q.sobre || q.x !== undefined || q.z !== undefined) { const m = MUEBLES[v.sobre]; let [a, b] = [q.x ?? 0, q.z ?? .2];
         if (q.x === undefined && q.z === undefined) { const s = [...puntos.values()].filter((y) => y.giro !== undefined && dist(y.en, [m.x, m.z]) < 1.6)[0], n = presentesEn(v.sobre, c); if (s) { const l = n % 2 ? -.34 : .34, X = s.en[0] + Math.sin(s.giro) * .42 + Math.cos(s.giro) * l - m.x, Z = s.en[1] + Math.cos(s.giro) * .42 - Math.sin(s.giro) * l - m.z, cl = (h, k) => Math.max(-h / 2 + .12, Math.min(h / 2 - .12, k)); a = cl(m.w, X * Math.cos(m.giro) - Z * Math.sin(m.giro)); b = cl(m.d, X * Math.sin(m.giro) + Z * Math.cos(m.giro)); } } /* a un lado de quien está ahí, sin taparle la cara */ if (Math.abs(a) > m.w / 2 - .04 || Math.abs(b) > m.d / 2 - .04) mal(`${c} se sale de «${v.sobre}» (${m.w} × ${m.d} m)`); const [x, z] = aCasa(v.sobre, a, b); v.x = x; v.z = z; const cerca = [...puntos.values()].filter((y) => dist(y.en, [x, z]) < 1.4).sort((y, w) => dist(y.en, [x, z]) - dist(w.en, [x, z]))[0]; v.giro = q.giro !== undefined ? m.giro + q.giro * RAD : cerca ? Math.round(hacia([x, z], cerca.en) / (Math.PI / 2)) * Math.PI / 2 : m.giro; /* de frente a quien la usa */ } }
@@ -357,10 +394,11 @@ export function montar(ordenes, { voz = null, previo = '', gestos = null, pulida
       if (v.sobre && q.giro === undefined && ['billete', 'tarjeta', 'placa', 'carpeta', 'hoja', 'frasco'].includes(cosas[c]?.objeto || cosas[c]) && (q.sobre || q.x !== undefined)) v.giro += Math.PI; /* lo escrito mira al público, no a quien está sentado */
       dondeCosas.set(c, { lugar, v });
     }
-    const enMano = personas.filter((x) => x.tiene).map((x) => x.tiene.cosa), presentes = [...dondeCosas].filter(([c, d]) => d.lugar === lugar && !enJuego.has(c) && !enMano.includes(c)).map(([c, d]) => ({ cosa: c, ...d.v }));
+    const enMano = personas.flatMap((x) => [x.tiene?.cosa, ...(x.mano || []).map((m) => m.con)]).filter(Boolean), presentes = [...dondeCosas].filter(([c, d]) => d.lugar === lugar && !enJuego.has(c) && !enMano.includes(c)).map(([c, d]) => ({ cosa: c, ...(ruedan.get(c) || d.v) }));
 
     /* ---------- cámara */
-    const pedida = String(p.camara || '').trim().split(/\s+/).filter(Boolean), num = pedida.filter((x) => /^-?\d+(\.\d+)?$/.test(x)).map(Number), pal = pedida.filter((x) => Number.isNaN(Number(x))), anda = personas.find((x) => x.camina);
+    const libre = p.camara && typeof p.camara === 'object' ? p.camara : null; if (libre) { if (!conductor) mal('este video se creó antes de la cámara libre: usa palabras'); for (const k of Object.keys(libre)) if (!['desde', 'hasta', 'mira', 'miraHasta', 'fov', 'fovHasta', 'pulso'].includes(k)) mal(`la cámara libre no lleva "${k}": desde hasta mira miraHasta fov fovHasta pulso`); if (!Array.isArray(libre.desde) || !libre.mira) mal('la cámara libre lleva "desde": [x, y, z] y "mira": [x, y, z] o un nombre'); }
+    const pedida = String((libre ? '' : p.camara) || '').trim().split(/\s+/).filter(Boolean), num = pedida.filter((x) => /^-?\d+(\.\d+)?$/.test(x)).map(Number), pal = pedida.filter((x) => Number.isNaN(Number(x))), anda = personas.find((x) => x.camina);
     for (const x of pal) uno(x, [...TAMANOS, ...MOVS, ...EXTRAS, 'delante'], 'cámara');
     const cineNuevo = ['barrido', 'ojos', ...EXTRAS].filter((x) => pal.includes(x)).concat(['temblor', 'enfoque'].filter((x) => p[x] !== undefined)); if (cineNuevo.length && cine !== true && !(cine > 1)) mal(`este video se creó antes de «${cineNuevo[0]}»: quítalo`); if (cineNuevo.length && (mitad || p.partida)) mal(`«${cineNuevo[0]}» no va con pantalla partida`);
     let mov = pal.find((x) => MOVS.includes(x)) ; const a = p.a ? lista(p.a) : anda && mov === 'seguir' ? [anda.quien] : personas.length ? (mov === 'hombro' ? personas.map((x) => x.quien).slice(0, 2) : [personas.find((x) => x.habla)?.quien || Object.keys(p.gente || {}).find((n) => puntos.has(n)) || personas[0].quien]) : [...bichos, ...presentes].slice(0, 1).map((x) => x.cosa);
@@ -384,7 +422,8 @@ export function montar(ordenes, { voz = null, previo = '', gestos = null, pulida
       camara = { a, tam, ...((p.partida || mitad) && (muestra || viajan.length) && { baja: .13 }), az: Math.round(az), el, mov, dur: Number(Math.max(1, dur).toFixed(2)), ...((abierto !== 30 || p.partida || mitad) && { fov: Math.round((p.partida || mitad) && (muestra || viajan.length) ? abierto * 1.4 : abierto) }), ...(cabe && { cabe }), ...((cabe || dos || entero) && { d: Number(Math.min(hay, d30 * .268 / Math.tan(Math.round(abierto) * RAD / 2)).toFixed(2)) }), ...(p.lejos && { d: p.lejos, ...(a.some((n) => animales[n]) && { propia: true }) }), ...(a.some((n) => animales[n]) && Number.isFinite(hay) && { tope: Number(hay.toFixed(2)) }), ...(pal.includes('delante') && { delante: true }), ...(pal.includes('pulso') && { pulso: true }), ...(pal.includes('abajo') && { abajo: true }), ...((pal.includes('temblor') || p.temblor !== undefined) && { temblor: p.temblor === undefined || p.temblor === true ? 0 : tiempo(p.temblor, true) }), ...(p.enfoque !== undefined && { enfoque: p.enfoque === true ? Number((dur * .45).toFixed(2)) : tiempo(p.enfoque, true) }) };
       if (p.enfoque !== undefined && P.length > 1 && Math.abs((P[0][0] - P[1][0]) * Math.sin(az * RAD) + (P[0][1] - P[1][1]) * Math.cos(az * RAD)) < .4) avisos.push(`plano ${i + 1}: ${a.join(' y ')} quedan a la misma distancia de la cámara y el enfoque no se notará: quita el ángulo o gíralo a 55`);
       if (v?.r.camina && enCasa && !animales[a[0]] && mov !== 'seguir' && a.length === 1 && !num.length) { const cual = cuartoEn(...v.r.camina.a), puesto = cual && puestoDeCamara(v.r.camina, cual); if (puesto) Object.assign(camara, puesto, { hasta: v.r.camina.a, az: Math.round(hacia(v.r.camina.a, puesto.pos) / RAD) }); }
-      if (cine && !anda && !mitad && !p.partida) { // el corte: ni tirón ni siempre el mismo movimiento
+      if (libre) { const D = libre.desde || [0, 1, 4], sitio = Array.isArray(libre.mira) ? libre.mira : [foco[0], 1, foco[1]]; camara = { a, tam, az: Math.round(hacia([sitio[0], sitio[2]], [D[0], D[2]]) / RAD), el: 4, mov: 'libre', dur: camara.dur, ...(libre.pulso && { pulso: true }), ...(camara.temblor !== undefined && { temblor: camara.temblor }), libre: Object.fromEntries(Object.entries(libre).filter(([k]) => k !== 'pulso')) }; mov = 'libre'; }
+      if (cine && !anda && !mitad && !p.partida && !libre) { // el corte: ni tirón ni siempre el mismo movimiento
         camara.mov = mov = variarMovimiento(mov, movidas, { dur, puede: (x) => (x !== 'orbitar' || !enCasa) && (x !== 'grua' || a.length === 1) });
         const lente = camara.fov || 30, ahora = { lugar, quien: a.join(), az: camara.az, cabe: abarca(camara.d ?? d30 * .268 / Math.tan(lente * RAD / 2), lente) };
         if (cuadro && cuadro.i === i - 1 && cuadro.lugar === lugar && cuadro.quien === ahora.quien && !cayendo && !entero && !['hombro', 'seguir', 'ojos', 'barrido'].includes(mov) && !pal.includes('abajo') && p.enfoque === undefined && !a.some((n) => animales[n])) {
@@ -405,6 +444,7 @@ export function montar(ordenes, { voz = null, previo = '', gestos = null, pulida
         }
         cuadro = { ...ahora, i }; movidas.push(mov);
       } else { cuadro = null; movidas.length = 0; }
+      if (conductor && !libre && a.length === 1 && !num.length && !['hombro', 'seguir', 'ojos'].includes(mov) && !pal.includes('abajo')) Object.assign(camara, camaraDeCarro(a[0], tam, personas, enQueSitio, cosas, p) || {}); // con un carro de por medio, el ángulo lo pone él
       vistos.push({ tam, az: camara.az, el: camara.el }); azAntes = camara.az; tamAntes = tam; usados.push({ tam, az });
       if (a.length === 1 && v?.solo && v.r.en && !rutina) { v.r.giro = az * RAD; } // sola y sin giro: tres cuartos hacia la cámara
     }
@@ -452,7 +492,7 @@ export function montar(ordenes, { voz = null, previo = '', gestos = null, pulida
   if (conCasa) { uso('crearCasa', '@libreria/casa3d/index.js'); dentroDe.push(`ELENCO.casa = casa = pieza(crearCasa(${escribir({ tema: 'calida', ...o.casa, estudio: true })}));`); }
   for (const [n, { animal, ...op }] of Object.entries(animales)) { const f = `crear${mayus(animal)}`; uso(f, NATURALEZA); dentroDe.push(`ELENCO.${n} = ${v1(n) === n ? `${n} = ` : ''}pieza(${f}(${escribir(op)}));`); }
   for (const [n, f] of Object.entries(reparto)) if (!animales[n]) { const [a, b] = lista(f); dentroDe.push(`ELENCO.${n} = ${v1(n) === n ? `${n} = ` : ''}persona(${escribir(typeof a === 'object' ? { nombre: n, ...a } : a)}${b ? `, ${escribir(b)}` : ''});${typeof a === 'string' ? ` ELENCO.${n}.nombre = '${n}';` : ''}`); }
-  const deJuego = (c) => ({ pelota: () => `pz.crearPelota(${escribir(c.opciones || {})})`, bate: () => `pz.crearBate(${c.para ? `{ para: ${v1(c.para)} }` : ''})` }[typeof c === 'string' ? c : c.objeto]?.());
+  const deJuego = (c) => ({ pelota: () => `pz.crearPelota(${escribir(c.opciones || {})})`, carro: () => `(() => { const v = pz.crearCarro(${escribir({ cristales: .1, ...(c.opciones || {}) })}); v.grupo.scale.setScalar(${tallaCarro(c)}); return v; })()`, bate: () => `pz.crearBate(${c.para ? `{ para: ${v1(c.para)} }` : ''})` }[typeof c === 'string' ? c : c.objeto]?.());
   if (Object.values(cosas).some((c) => (typeof c === 'string' || c.objeto) && !deJuego(c))) uso('crearObjeto', '@libreria/objetos3d/index.js');
   for (const [n, c] of Object.entries(cosas)) dentroDe.push(`ELENCO.${n} = ${v1(n) === n ? `${n} = ` : ''}pieza(${esRapida(c.js) ? `rapida(${propio(c.js)})` : propio(c.js) || c.codigo || deJuego(c) || `crearObjeto('${typeof c === 'string' ? c : c.objeto}'${c.opciones ? `, ${escribir(c.opciones)}` : ''})`});`);
   const equipo = new Map(); for (const q of planos) for (const O of [q.orden, q.orden.partida?.otra]) for (const x of O?.personas || []) if (x.juega?.que === 'ejercicio') for (const k of equipoDe(x.quien, x.juega)) equipo.set(k, x.quien);
@@ -484,6 +524,8 @@ ${planos.map((p, i) => `  // ${i + 1}. ${historia[i].se_ve.replace(/\s+/g, ' ')}
   return { escenas, historia: { nombra: o.nombra || {}, planos: historia }, errores, avisos, reusa: [...reusa], nuevas: planos.some((q) => [q.orden, q.orden.partida?.otra].some((x) => x && (x.pon || x.cosas.some((c) => c.animal || c.enJuego) || x.personas.some((y) => y.juega || y.rayos) || lugares[x.lugar?.split('__')[0]]?.base?.lejos))) };
 }
 
+/** La gente del canal tiene la cabeza grande: el carro crece lo justo para que quepa sentada. */
+const tallaCarro = (c) => (c?.opciones?.tipo === 'suv' ? 1.08 : 1.15), esCarro = (c) => (typeof c === 'string' ? c : c?.objeto) === 'carro', COMO = ['apoya', 'acaricia', 'limpia', 'raspa', 'empuja', 'golpea', 'frota'];
 /** Objetos de quien entrena, con su nombre: salen solos. */
 function equipoDe(n, j) { return [...(j.con === 'mancuernas' ? ['mancuerna_i', 'mancuerna_d'] : j.con ? [j.con] : []), ...(j.estera ? ['colchoneta'] : [])].map((k) => `${n}_${k}`); }
 const EQUIPO = { mancuerna_i: () => 'pz.crearMancuerna()', mancuerna_d: () => 'pz.crearMancuerna()', barra: () => 'pz.crearBarra()', dominadas: (n) => `pz.crearBarraDominadas({ alto: pz.altoDeDominada(${n}) })`, colchoneta: () => 'pz.crearColchoneta()' };
@@ -511,12 +553,13 @@ export function pasoMontar(carpeta, voz, estimada = null) {
   const previo = fs.existsSync(escenas) ? fs.readFileSync(escenas, 'utf8') : '';
   const catalogo = new URL('../.agents/skills/vc-directo/catalogo/catalogo.json', import.meta.url), id = path.basename(carpeta), fichas = fs.existsSync(catalogo) ? JSON.parse(fs.readFileSync(catalogo, 'utf8')) : [], pulidas = fichas.filter((e) => e.video === id && e.estado === 'recomendada').map((e) => e.nombre);
   const web = path.join(carpeta, 'motor', 'web'), gestos = gestosDe(fs.readFileSync(path.join(web, 'gestos.js'), 'utf8')), fotos = fotosDe(fs.readFileSync(path.join(web, 'piezas.js'), 'utf8'));
+  const sb = leerStoryboard(carpeta); let promesas = []; if (sb) ({ ordenes, errores: promesas } = fusionar(ordenes, sb)); // el storyboard manda; aquí solo se cumple
   let arreglos = []; ({ ordenes, arreglos } = arreglar(ordenes, { gestos, lugares: LISTOS, fotos: Object.keys(fotos) }));
   if (arreglos.length) console.log(`[montar] Corregido solo, no hay que tocar nada: ${arreglos.join(' · ')}`);
   const ocupados = nombresOcupados(web, [...Object.keys(ordenes.reparto || {}), ...Object.keys(ordenes.cosas || {})], lista(ordenes.codigo).join('\n'));
-  const traidos = (s) => [...String(s || '').matchAll(/^import \{([^}]*)\}/gm)].flatMap((m) => m[1].split(',').map((x) => x.trim().split(/\s+as\s+/).pop())), hacer = () => montar(ordenes, { voz: voz || estimada, ocupados, previo, pulidas, id, catalogo: fichas, subtitulos: fs.existsSync(path.join(carpeta, 'motor', 'web', 'subtitulos.js')), astros: astrosDe(fs.readFileSync(path.join(carpeta, 'motor', 'web', 'director.js'), 'utf8')), cine: cineDe(fs.readFileSync(path.join(carpeta, 'motor', 'web', 'director.js'), 'utf8')), fotos, gestos });
+  const traidos = (s) => [...String(s || '').matchAll(/^import \{([^}]*)\}/gm)].flatMap((m) => m[1].split(',').map((x) => x.trim().split(/\s+as\s+/).pop())), hacer = () => montar(ordenes, { voz: voz || estimada, ocupados, previo, pulidas, id, catalogo: fichas, subtitulos: fs.existsSync(path.join(carpeta, 'motor', 'web', 'subtitulos.js')), conductor: fs.readFileSync(path.join(carpeta, 'motor', 'web', 'director.js'), 'utf8').includes('function alVolante('), astros: astrosDe(fs.readFileSync(path.join(carpeta, 'motor', 'web', 'director.js'), 'utf8')), cine: cineDe(fs.readFileSync(path.join(carpeta, 'motor', 'web', 'director.js'), 'utf8')), fotos, gestos });
   // una cosa que se llama como la pieza que se importa («carro» y carro()) también vive en ELENCO
-  let r = hacer(); const chocan = traidos(r.escenas).filter((n) => !ocupados.motor.has(n) && (n in (ordenes.cosas || {}) || n in (ordenes.reparto || {}))); if (chocan.length) { chocan.forEach((n) => ocupados.motor.add(n)); r = hacer(); }
+  let r = hacer(); r.errores.unshift(...promesas); const chocan = traidos(r.escenas).filter((n) => !ocupados.motor.has(n) && (n in (ordenes.cosas || {}) || n in (ordenes.reparto || {}))); if (chocan.length) { chocan.forEach((n) => ocupados.motor.add(n)); r = hacer(); r.errores.unshift(...promesas); }
   for (const a of r.avisos) console.log(`  aviso · ${a}`);
   if (r.errores.length) { console.error(`[montar] ${r.errores.length} cosa(s) que corregir en planos.json; no se escribió nada:\n  ${r.errores.join('\n  ')}${loDemas(r, voz || estimada)}`); return r.errores.length; }
   if (r.nuevas && !fs.readFileSync(path.join(carpeta, 'motor', 'web', 'director.js'), 'utf8').includes('function jugar(')) { console.error('[montar] Este video se creó antes de las órdenes de animales, deportes, rayos X y campo: escribe esos planos con "js" o hazlos en un video nuevo'); return 1; }

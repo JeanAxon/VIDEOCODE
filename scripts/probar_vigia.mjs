@@ -76,3 +76,34 @@ test('la cola de Colab respeta el orden de llegada y olvida a los que murieron',
   uno.soltar();
   assert.equal(dos.toca(), true);
 });
+
+test('en la cola de Colab lo corto pasa delante, salvo que lo largo lleve 15 minutos esperando', async (t) => {
+  const { esCorta, sacarNumero } = await import('./en_colab.mjs');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vc_fila_'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  let ahora = 1_000_000;
+  const largo = sacarNumero(dir, process.pid, { desde: ahora, ahora: () => ahora });
+  const corto = sacarNumero(dir, process.ppid, { corta: true, desde: ahora + 1, ahora: () => ahora });
+  assert.deepEqual([corto.toca(), largo.toca()], [true, false]);
+  ahora += 16 * 60_000;
+  assert.deepEqual([corto.toca(), largo.toca()], [false, true]);
+  assert.ok(esCorta(['node', 'scripts/fotos.mjs', '--proyecto=x']) && esCorta(['node', 'proyectos/x/motor/preparar.mjs']));
+  assert.ok(!esCorta(['node', 'proyectos/x/motor/dibujar.mjs']) && !esCorta(null));
+});
+
+test('la gráfica de la PC tiene un solo turno y solo cambia sola lo que dibuja', async (t) => {
+  const { gpuConTurno, tomarGpu, vaALaPc } = await import('./en_colab.mjs');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vc_gpu_'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const ruta = path.join(dir, 'turno');
+  const soltar = tomarGpu(ruta);
+  assert.ok(soltar && gpuConTurno(ruta));
+  assert.equal(tomarGpu(ruta), null);
+  soltar();
+  assert.equal(gpuConTurno(ruta), false);
+  fs.writeFileSync(ruta, '999999999'); // de un proceso muerto
+  assert.ok(tomarGpu(ruta));
+  assert.ok(vaALaPc({ comando: ['node', 'scripts/fotos.mjs'] }) && vaALaPc({ comando: ['node', 'proyectos/x/motor/dibujar.mjs'] }));
+  for (const nombre of ['generar_audio', 'generar_anclas_palabras', 'cerrar_video']) assert.ok(!vaALaPc({ comando: ['node', `scripts/${nombre}.mjs`] }), nombre);
+  assert.ok(!vaALaPc({ comando: ['node', 'x.mjs'], silencioso: true }) && !vaALaPc({ comando: null }));
+});

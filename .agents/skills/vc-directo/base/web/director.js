@@ -13,7 +13,7 @@ const ALTO_CABEZA = new WeakMap();
 const reposo = (p, alto, l) => { const m = enMuslo(p, alto, l); return { ...m, en: [m.en[0] + l * .07, m.en[1], m.en[2] + .05], codo: [l * 2.5, -.2, .2] }; };
 /** Dónde tendrá la cabeza alguien, aunque aún no se haya posado en este fotograma: así dos pueden mirarse. */
 function cabezaPrevista(o, casa) {
-  const p = ELENCO[o.quien]; if (o.camina || o.acostado) return cabezaDe(p).toArray();
+  const p = ELENCO[o.quien]; if (o.camina || o.acostado || o.maneja) return cabezaDe(p).toArray();
   if (!ALTO_CABEZA.has(p)) { gente(p, 0, [{ en: [0, 0] }]); ALTO_CABEZA.set(p, cabezaDe(p).y); }
   const s = o.sitio ? casa.sitio(o.sitio) : { en: enCasa(casa, o.en), alto: o.asiento }, y = ALTO_CABEZA.get(p); return [s.en[0], s.alto ? s.alto + .17 * p.grupo.scale.y + y - p.alto * p.grupo.scale.y : y, s.en[1]];
 }
@@ -27,6 +27,7 @@ function actuarPlano(t, u, o, plano, casa) {
   const mira = (v) => (v === undefined || v === null || v === 'camara' || Array.isArray(v) ? v : otro(v) ? cabezaPrevista(otro(v), casa) : enSuMano(v, plano, casa) || cabezaODentro(v));
   const paso = ({ t: a, cara: c, ve, ...r }) => ({ ...(a !== undefined && { t: a }), ...(c && { cara: cara(c, voz) }), ...(ve !== undefined && { ve: mira(ve) }), ...r, ...(r.a && { a: ((q) => [q[0], Math.max(q[1], 1.1), q[2]])(typeof r.a === 'string' ? mira(r.a) : r.a) }) }); /* se señala con el brazo cómodo, no hacia la rodilla */
   const luego = (o.luego || []).map((x) => { const r = paso(x); if (r.gesto === 'señalar' && r.a && !r.lado && !o.tiene) { const s = o.sitio ? casa.sitio(o.sitio) : { en: enCasa(casa, o.en), giro: o.giro }; r.lado = (r.a[0] - s.en[0]) * Math.cos(s.giro) - (r.a[2] - s.en[1]) * Math.sin(s.giro) > 0 ? 'I' : 'D'; } return r; }); /* señala con la mano de ese lado */
+  if (o.maneja) { alVolante(p, t, u, o, voz, mira); return; }
   if (o.camina) {
     const { de, a, por = [], giro1, ...r } = o.camina, q = (x) => enCasa(casa, x), caras = [[0, cara(o.cara, voz)], ...(o.luego || []).filter((x) => x.cara).map((x) => [x.t, cara(x.cara, voz)])];
     o.paso = camina(p, u, { ...r, de: q(de), a: q(a), por: por.map(q), ...(giro1 !== undefined && { giro1 }), ...(o.tiene && { [`mano${o.tiene.lado || 'D'}`]: llevando(p, o.tiene.lado || 'D') }) }, caras);
@@ -44,13 +45,50 @@ function actuarPlano(t, u, o, plano, casa) {
     if (o.suelta) mas.push({ t: o.suelta, [`mano${s.mano}`]: null, inclina: 0, baja: 0 });
   }
   const claves = [base, ...mas, ...luego].sort((a, b) => (a.t || 0) - (b.t || 0));
+  if (o.mano) { conManos(p, u, o, s, claves, casa); return; }
   if (!o.tiene) { if (o.recibe !== undefined) { const c = cabezaPrevista(o, casa), d = girada([-.17, 0, .29], s.giro); claves[0].manoD = { en: [c[0] + d[0], c[1] - .49, c[2] + d[2]], dedos: girada([.15, .1, 1], s.giro), palma: [0, 1, 0], pose: 'abierta' }; } /* la mano espera desde el corte: saliendo de la rodilla el brazo se estiraba de más */ gente(p, u, claves); return; }
   const cosa = ELENCO[o.tiene.cosa], r = raizDe(cosa), B = cajaDe(r), L = o.tiene.lado || 'D', cy = cabezaPrevista(o, casa)[1];
   const en = (x, y, z) => { const d = girada([x, 0, z], s.giro); return [s.en[0] + d[0], cy + y, s.en[1] + d[2]]; };
   if (o.tiene.oreja) { alOido(p, u, cosa, claves, { lado: L, nombre: o.tiene.cosa }); return; }
   if (Math.max(B.an, B.fo) > (o.tiene.enseña ? .36 : .3)) { r.rotation.set(0, s.giro, 0); lleva(p, u, cosa, en(0, o.tiene.enseña ? -.46 : -.52, .16 + B.fo / 2), B.an, claves, { alto: B.al / 2, nombre: o.tiene.cosa }); return; }
+  if (o.bebe !== undefined) { // la taza sube a la boca, se inclina y vuelve
+    const l = ladoDe(L), boca = asir(p, L, en(l * .02, -.155, .185), { giro: s.giro, dedos: [-l * .94, .05, .34], palma: [-l * .34, 0, -.94], codo: [l * 1, -.7, .1] }), pecho = asir(p, L, en(l * .08, -.36, .34), { giro: s.giro }), T0 = o.bebe, dura = 1.1;
+    gente(p, u, [...claves.map((c) => ({ ...c, [`mano${L}`]: pecho })), { t: T0, d: .5, [`mano${L}`]: boca, inclina: -.04 }, { t: T0 + .5 + dura, d: .5, [`mano${L}`]: pecho, inclina: 0 }].sort((a, b) => (a.t || 0) - (b.t || 0))); empuñar(p, o.tiene, new T.Quaternion().setFromAxisAngle(v3(0, 1, 0), s.giro)); return;
+  }
   const hasta = o.tiene.hasta ?? Infinity; if (hasta < 1e6) claves.push({ t: hasta }), claves.sort((a, b) => (a.t || 0) - (b.t || 0)); /* lo suelta cuando sale de viaje */
   gente(p, u, claves.map((c) => ({ ...c, [`mano${L}`]: (c.t || 0) >= hasta ? null : asir(p, L, o.tiene.enseña ? en(ladoDe(L) * .17, -.42, .38) : en(ladoDe(L) * .08, -.36, .34), { giro: s.giro }) }))); if (u < hasta) empuñar(p, o.tiene, new T.Quaternion().setFromAxisAngle(v3(0, 1, 0), s.giro));
+}
+/* ---------- manos sobre las cosas y gente al volante */
+const TALLA = new WeakMap();
+/** Al volante de un carro. El carro va un poco más grande que la gente: su talla no cambia al subirse. */
+function alVolante(p, t, u, o, voz, mira) {
+  const v = ELENCO[o.maneja], k = raizDe(v).scale.y; if (!v.chofer) throw new Error(`«${o.maneja}» no tiene volante: usa { "objeto": "carro" }`); if (!TALLA.has(p)) TALLA.set(p, p.grupo.scale.y);
+  const c = [...(o.luego || [])].reverse().find((x) => x.cara && (x.t || 0) <= u)?.cara || o.cara, f = mira && mira(o.ve); let gira = null;
+  if (f && f !== 'camara') { const C = cabezaDe(p), g = Math.atan2(f[0] - C.x, f[2] - C.z) - (raizDe(v).rotation.y + Math.PI / 2); gira = [cl(Math.atan2(Math.sin(g), Math.cos(g)), -.9, .9), 0]; } else if (f === 'camara') gira = [Math.sin(CA().position.x - cabezaDe(p).x) * .5, 0];
+  p.grupo.scale.setScalar(TALLA.get(p) / k); pz.conducir(p, v, t, { cara: cara(c, voz), mira: gira }); juntos(p, v);
+}
+const VAIVEN = { apoya: [0, 0, 0, 1], acaricia: [.11, 0, 0, .55], limpia: [.17, .05, 0, 1], raspa: [.05, .13, 0, 1.9], empuja: [0, 0, -.02, .5], golpea: [0, 0, .13, 1.7], frota: [.05, .05, 0, 1.6] }; // a lo ancho, a lo alto, separada de la superficie, veces por segundo
+const RAYO = new T.Raycaster();
+/** Punto real de la superficie que se toca y hacia dónde mira: el pedido solo dice por dónde. */
+function superficie(cosa, punto, n) {
+  const r = raizDe(ELENCO[cosa]); RAYO.set(v3(...punto).addScaledVector(n, .45), n.clone().negate()); RAYO.far = .9; r.updateWorldMatrix(true, true); const h = RAYO.intersectObject(r, true).find((x) => x.object.visible && x.object.isMesh); RAYO.far = Infinity;
+  if (!h) return { p: v3(...punto), n }; const m = h.face ? h.face.normal.clone().transformDirection(h.object.matrixWorld) : n; if (m.dot(n) < 0) m.negate(); return { p: h.point.clone(), n: m.dot(n) > .5 ? m : n };
+}
+/** La mano de ese momento sobre la cosa, ya con su vaivén. */
+function manoSobre(p, u, m, s, casa, cy) {
+  const L = m.lado || 'D', c = raizDe(ELENCO[m.a]), w = m.mundo ? (() => { const [x, z] = enCasa(casa, [m.mundo[0], m.mundo[2]]); return [x, m.mundo[1], z]; })() : Array.isArray(m.punto) ? (c.updateWorldMatrix(true, false), c.localToWorld(v3(...m.punto)).toArray()) : centroDe(m.a), adelante = v3(...girada([0, 0, 1], s.giro));
+  const n = m.normal ? v3(...girada(m.normal, c.rotation.y)).normalize() : Array.isArray(m.punto) || m.mundo ? v3(0, 1, 0) : adelante.clone().negate(), S = superficie(m.a, w, n), F = adelante.clone().addScaledVector(S.n, -adelante.dot(S.n)); if (F.lengthSq() < .15) F.set(0, 1, 0).addScaledVector(S.n, -S.n.y); F.normalize();
+  const X = F.clone().cross(S.n).normalize(), [a, b, d, veces] = VAIVEN[m.como || 'apoya'], q = Math.max(0, u - m.t) * veces * Math.PI * 2, P = S.p.clone().addScaledVector(X, a * Math.sin(q)).addScaledVector(F, b * Math.sin(q + (a ? Math.PI / 2 : 0))), alza = m.como === 'golpea' ? d * Math.max(0, Math.sin(q)) : d;
+  const T2 = superficie(m.a, P.toArray(), n); P.copy(T2.p).addScaledVector(S.n, alza + (m.con ? .05 : .012)); const dedos = F.toArray(), palma = S.n.clone().negate().toArray(), g = pz.centroPuño({ en: [0, 0, 0], dedos, palma, escala: pz.escalaDe(p), lado: -ladoDe(L) }, m.con ? HUECO : [0, -.03, .085]);
+  const en = [P.x - g.x, P.y - g.y, P.z - g.z], lejos = Math.hypot(en[0] - s.en[0], en[1] - (cy - .3), en[2] - s.en[1]);
+  return { mano: { en, dedos, palma, pose: m.con ? 'agarre' : 'apoyada', codo: girada([ladoDe(L) * .8, -.6, -.4], s.giro) }, inclina: cl((lejos - .44) * 1.5, 0, .5) + (m.como === 'empuja' ? .12 : 0), toca: alza < .03 };
+}
+/** De pie, con una o las dos manos trabajando sobre algo. */
+function conManos(p, u, o, s, claves, casa) {
+  const cy = cabezaPrevista(o, casa)[1], hechas = o.mano.map((m) => ({ ...m, ...manoSobre(p, u, m, s, casa, cy) })), l = [...claves];
+  for (const m of hechas) { const k = `mano${m.lado || 'D'}`; l.push({ t: m.t, d: .34, [k]: m.mano, inclina: m.inclina }); if (m.hasta !== undefined) l.push({ t: m.hasta, d: .4, [k]: null, inclina: 0 }); }
+  gente(p, u, l.sort((a, b) => (a.t || 0) - (b.t || 0)));
+  for (const m of hechas) { if (m.con) empuñar(p, { cosa: m.con, lado: m.lado || 'D' }, new T.Quaternion().setFromAxisAngle(v3(0, 1, 0), s.giro)); if (m.toca && u > m.t + .4 && (m.hasta === undefined || u < m.hasta)) toca(p, m.lado || 'D', m.con ? ELENCO[m.con] : ELENCO[m.a], m.con || m.a, 4); }
 }
 /** Mano delante del pecho mientras se camina. */
 function llevando(p, L) {
@@ -120,12 +158,16 @@ function camaraPlano(u, c, plano, casa) {
     const caras = plano.personas.map((q) => cabezaDe(ELENCO[q.quien])), caja = new T.Box3(), rayo = new T.Ray(), toque = v3(0, 0, 0);
     for (const x of ELENCO[`_${plano.lugar}`]?.ver || []) { x.ver?.(ojos); for (const o of x.sueltos || []) { caja.setFromObject(o).expandByScalar(.12); if (ojos.some((q) => { const P = v3(...q); return caja.containsPoint(P) || caras.some((c) => [0, .5, 1].some((baja) => [-.35, 0, .35].some((lado) => { const d = v3(c.x + lado, c.y - baja, c.z).sub(P), l = d.length(); rayo.set(P, d.normalize()); return rayo.intersectBox(caja, toque) && toque.distanceTo(P) < l - .3; }))); })) o.visible = false; } }
   };
+  if (c.libre) { // puesta a mano: de un punto a otro, mirando a algo que puede moverse
+    const L = c.libre, donde = (n) => { if (Array.isArray(n)) { const [x, z] = enCasa(casa, [n[0], n[2]]); return [x, n[1], z]; } return conPeso(n, ELENCO[n]?.cabeza ? cabezaDe(ELENCO[n]).toArray() : centroDe(n)); };
+    const e = (pos, mira, fov) => ({ ...pz.encuadreDe({ pos: donde(pos), mira: donde(mira), fov }) }), a = e(L.desde, L.mira, L.fov || 36), b = e(L.hasta || L.desde, L.miraHasta || L.mira, L.fovHasta || L.fov || 36); if (c.pulso) PULSO = { u, k: .55 }; toma(u, a, b, dur, 'cine'); PULSO = null; asomar([pz.posicionDe(a), pz.posicionDe(b)]); return;
+  }
   if (c.mov === 'seguir') { recorrido(u, [{ t: 0, ...seguir(quienes[0].paso, { detras: c.delante ? -2.3 : 1.7, lado: c.lado ?? .35, fov: c.fov || 50 }) }], { luz: c.az }); asomar([CA().position.toArray()]); return; }
   if (c.pos) { // quien camina: la cámara espera en un punto libre del cuarto y lo sigue con la mirada
     const P = conPeso(c.a[0], quienes[0].paso.pos), q = (x, y) => { const [a, b] = enCasa(casa, x); return [a, y, b]; }, s = pz.encuadreDe({ pos: q(c.pos, 1.45), mira: [P[0], 1.02, P[2]], fov: c.fov }); AZ_LUZ = c.az; camara(s); casa?.ver([q(c.pos, 1.45)], q(c.hasta, 1.02)); return;
   }
-  const entrena = (q) => q?.juega?.que === 'ejercicio' && ['medio', 'amplio'].includes(c.tam), centroDe = (q) => { const [x, z] = enCasa(casa, q.en), p = ELENCO[q.quien]; return [x, pz.DATOS_EJERCICIO[q.juega.cual].ve[0] * cl(p.alto * p.grupo.scale.y / .86, .5, 1.15), z]; }; // quien entrena se ve entero y la cámara no sube y baja con su cabeza
-  const cab = c.a.map((n, i) => conPeso(n, entrena(quienes[i]) ? centroDe(quienes[i]) : quienes[i] ? cabezaDe(ELENCO[n]).toArray() : cabezaODentro(n))), bicho = c.a.map((n) => (ELENCO[n]?.cabezaEn && !ELENCO[n].cabeza ? ELENCO[n] : null));
+  const entrena = (q) => q?.juega?.que === 'ejercicio' && ['medio', 'amplio'].includes(c.tam), centroGira = (q) => { const [x, z] = enCasa(casa, q.en), p = ELENCO[q.quien]; return [x, pz.DATOS_EJERCICIO[q.juega.cual].ve[0] * cl(p.alto * p.grupo.scale.y / .86, .5, 1.15), z]; }; // quien entrena se ve entero y la cámara no sube y baja con su cabeza
+  const cab = c.a.map((n, i) => conPeso(n, entrena(quienes[i]) ? centroGira(quienes[i]) : quienes[i] ? cabezaDe(ELENCO[n]).toArray() : cabezaODentro(n))), bicho = c.a.map((n) => (ELENCO[n]?.cabezaEn && !ELENCO[n].cabeza ? ELENCO[n] : null));
   if (c.mov === 'ojos') { // en los ojos del primero, mirando al segundo: sigue a su cabeza sin copiar cada cabeceo
     const s = ojos(ELENCO[c.a[0]], { mira: cab[1], fov: Math.hypot(...cab[1].map((v, i) => v - cab[0][i])) < .8 ? 42 : 58 }); recorrido(u, [{ t: 0, ...s, pos: conPeso('ojos', s.pos), mira: conPeso('mirada', s.mira) }], { mano: .35, luz: c.az }); asomar([CA().position.toArray()]); casa?.ver([CA().position.toArray()], quienes[1] ? ELENCO[c.a[1]] : cab[1]); return;
   }
@@ -136,9 +178,9 @@ function camaraPlano(u, c, plano, casa) {
   } else if (cab.length > 1 && bicho.some(Boolean)) { // persona y animal: caben la cabeza de una y el suelo del otro
     const ys = cab.map((q) => q[1]), alto = Math.max(...ys) + .24, bajo = Math.min(...ys) - .3, an = Math.max(...cab.map((q, i) => Math.hypot(q[0] - medio[0], q[2] - medio[2]) + (bicho[i]?.especie && !bicho[i].largo ? bicho[i].alto * .75 : 0))); s = enc([medio[0], (alto + bajo) / 2, medio[2]], c.tam, { d: Math.max((alto - bajo) / .47, (an + .3) / (.268 * W / H), TAM_M[c.tam]) * k }); c = { ...c, d: c.propia ? c.d : undefined };
   } else if (cab.length > 1) { const an = Math.max(...cab.map((q) => Math.hypot(q[0] - medio[0], q[2] - medio[2]))), d = Math.max(TAM_M[c.tam], Math.min(6.2, (an + .27) / (.268 * W / H))) * k; s = enc([medio[0], medio[1] + ALTO_M[c.tam], medio[2]], c.tam, { d }); }
-  else if (entrena(quienes[0])) s = enc(centroDe(quienes[0]), c.tam, { d: pz.DATOS_EJERCICIO[quienes[0].juega.cual].ve[1] * k });
+  else if (entrena(quienes[0])) s = enc(centroGira(quienes[0]), c.tam, { d: pz.DATOS_EJERCICIO[quienes[0].juega.cual].ve[1] * k });
   else if (quienes[0]?.juega?.que === 'cae') { const [x, z] = enCasa(casa, quienes[0].en); s = enc([x, .62, z], c.tam, { d: Math.max(4.6, TAM_M[c.tam]) * k }); } // la cámara espera el golpe: no baja con la cabeza
-  else if (quienes[0]) s = enc(ELENCO[c.a[0]], c.tam, { d: TAM_M[c.tam] * k }); else { const r = raizDe(porNombre(c.a[0])), b = new T.Box3().setFromObject(r).getSize(v3(0, 0, 0)); s = enc(cab[0], c.tam, { d: Math.max(b.x, b.y * .6, b.z, .12) * { detalle: 2.6, primer: 3.8, medio: 6, amplio: 9 }[c.tam] * k * 1.6 }); }
+  else if (quienes[0]) s = enc(ELENCO[c.a[0]], c.tam, { d: TAM_M[c.tam] * k }); else { const r = raizDe(porNombre(c.a[0])), b = new T.Box3().setFromObject(r).getSize(v3(0, 0, 0)); const m = Math.max(b.x, b.y * .6, b.z, .12); s = enc(cab[0], c.tam, { d: Math.min(m * { detalle: 2.6, primer: 3.8, medio: 6, amplio: 9 }[c.tam] * 1.6, Math.max(14, m * 3)) * k }); } /* algo grande no manda la cámara a la otra acera */
   if (bicho[0] && cab.length === 1) c = { ...c, d: c.propia ? c.d : undefined }; // la distancia de un animal sale de su tamaño
   if (bicho.some(Boolean) && c.tope && s.d > c.tope * .97) { const m = s.d * Math.tan((c.fov || 30) * Math.PI / 360); c = { ...c, fov: Math.min(66, 2 * Math.atan(m / (c.tope * .97)) * 180 / Math.PI) }; s.d = c.tope * .97; } // el cuarto no da para más: la lente se abre
   s = { ...s, az: c.az, el: c.el, fov: c.fov || 30, ...(c.d && { d: c.d }), ...(c.rollo && { rollo: c.rollo }) };
@@ -182,6 +224,11 @@ function viajar(u, c, o, casa) {
   const q = ss(0, 1, k), arco = parte ? .08 : .22; const lado = a[1] - b[1] > .5 ? (parte ? .42 : .24) : 0; /* al caer rodea la cara */ r.position.set(...a.map((v, i) => lerp(v, b[i], q) + D[i] * lado * Math.sin(Math.PI * q ** .7) + (i === 1 ? arco * Math.sin(Math.PI * q) - B.al / 2 : 0)));
   r.rotation.set(0, az + .28 * Math.sin(Math.PI * q) * Math.sin(u * 5), .10 * Math.sin(Math.PI * q) * Math.sin(u * 7)); r.visible = parte ? (c.viaja[0] !== 'arriba' && mio(c.viaja[0]) ? k < 1 : k > 0) : u >= c.t - .05; r.updateMatrixWorld(true);
 }
+/** Un vehículo que avanza por el suelo: arranca con peso, las ruedas giran lo que recorre y, si frena, se detiene sin golpe. */
+function rodarPor(t, u, c, q, r, casa, mas) {
+  const { a, t: t0 = 0, dura, frena, lanzado } = c.rueda, A = enCasa(casa, [c.en[0], c.en[2]]), B = enCasa(casa, a), k = cl((u - t0) / dura), s = frena && lanzado ? 1 - (1 - k) ** 2 : frena ? ss(0, 1, k) : lanzado ? k : k ** 1.7, largo = Math.hypot(B[0] - A[0], B[1] - A[1]);
+  r.position.x = lerp(A[0], B[0], s); r.position.z = lerp(A[1], B[1], s); if (q.poner) ponerPieza(q, t, { ...mas, avance: s * largo * (c.rueda.atras ? -1 : 1) / r.scale.x, ...(frena && k > .5 && k < 1 && { frenos: 1 }) });
+}
 /** Al empezar un plano con cámara lenta: devuelve el [t, u] de la acción. */
 function ralentizar(t, u, L) { REAL = { t, u, k: velocidad(u, L) }; const v = aLento(u, L); return [t - u + v, v]; }
 /** Un plano completo. `antesDeCamara` es el código propio del plano, si lo lleva. */
@@ -200,10 +247,10 @@ function escenaDe(t, u, o, antesDeCamara) {
   RAPIDO = Boolean(o.lugar && ELENCO[`_${o.lugar}`].rapido); const abrir = (a) => mundo({ luz: a ? { modo: o.luz, a } : o.luz, ...(fondo !== undefined && { fondo }), ver }); abrir();
   if (casa) casa.poner({ hora: o.casa.hora, t, ...estado(o.casa.estado) });
   if (o.lugar) for (const x of ELENCO[`_${o.lugar}`].ver) if (x.poner && (x.vivo || o.pon)) ponerPieza(x, t, estado(o.pon));
-  for (const c of o.cosas) if (!c.animal) { const q = ELENCO[c.cosa], r = raizDe(q); if (q.poner && !c.enJuego) ponerPieza(q, t, { ...(['laptop', 'celular', 'tableta', 'monitor', 'tv'].includes(q.tipo) && { encendido: 1 }), ...estado(c.poner) }); /* las pantallas salen encendidas */ if (c.sobre || c.en) { const [x, z] = c.sobre ? [c.x, c.z] : [c.en[0], c.en[2]], [a, b] = enCasa(casa, [x, z]); r.position.set(a, c.sobre ? alturaDe(casa, c.sobre, x, z) - cajaDe(r).y0 : c.en[1], b); r.rotation.y = c.giro || 0; r.updateMatrixWorld(true); } }
+  for (const c of o.cosas) if (!c.animal) { const q = ELENCO[c.cosa], r = raizDe(q); if (q.poner && !c.enJuego) ponerPieza(q, t, { ...(['laptop', 'celular', 'tableta', 'monitor', 'tv'].includes(q.tipo) && { encendido: 1 }), ...estado(c.poner) }); /* las pantallas salen encendidas */ if (c.sobre || c.en) { const [x, z] = c.sobre ? [c.x, c.z] : [c.en[0], c.en[2]], [a, b] = enCasa(casa, [x, z]); r.position.set(a, c.sobre ? alturaDe(casa, c.sobre, x, z) - cajaDe(r).y0 : c.en[1], b); r.rotation.y = c.giro || 0; if (c.rueda) rodarPor(t, u, c, q, r, casa, estado(c.poner)); r.updateMatrixWorld(true); } }
   for (const c of o.cosas) if (c.animal) animar(t, u, { ...c, poner: estado(c.poner) }, o, casa);
   if (o.cosas.some((c) => c.animal && o.cosas.some((q) => q.animal && q.cosa === c.ve))) for (const c of o.cosas) if (c.animal) animar(t, u, { ...c, poner: estado(c.poner) }, o, casa); // el que mira a otro animal, cuando ya están los dos en su sitio
-  for (const p of [...o.personas].sort((a, b) => Boolean(b.camina) - Boolean(a.camina))) if (!p.juega) actuarPlano(t, u, p, o, casa);
+  for (const p of [...o.personas].sort((a, b) => Boolean(b.camina || b.maneja) - Boolean(a.camina || a.maneja))) if (!p.juega) actuarPlano(t, u, p, o, casa);
   jugar(u, o, casa);
   for (const c of o.cosas) raizDe(ELENCO[c.cosa]).userData.aposta = Boolean(c.viaja || ELENCO[c.cosa].flota || c.hace === 'vuela'); // va por el aire a propósito
   for (const c of o.cosas) { const r = raizDe(ELENCO[c.cosa]); if (r.userData.lugar) { const b = o.camara?.a.includes(c.cosa) && new T.Box3().setFromObject(r).getSize(v3(0, 0, 0)); r.userData.enfocado = b ? Math.max(b.x, b.z) / 2 : 0; } } // un barco o un auto que se mira no es fondo: sale nítido

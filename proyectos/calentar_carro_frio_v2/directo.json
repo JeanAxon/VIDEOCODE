@@ -1,0 +1,259 @@
+{
+ "titulo": "¿CALENTAR EL CARRO?",
+ "partes": [
+  {
+   "texto": "Dejar el carro prendido diez minutos cada mañana no cuida tu motor. [pausa] Solo hace que tarde más en calentarse.",
+   "pausa": 0.2,
+   "sfx": [
+    [
+     "banco_ampliado/carro_ralenti",
+     0.05,
+     -17
+    ],
+    [
+     "banco_ampliado/tos_hombre_01",
+     3.0,
+     -12
+    ]
+   ]
+  },
+  {
+   "texto": "Míralo con dos carros iguales: don Beto deja el suyo temblando en la puerta, y su vecina arranca suave. [pausa] El motor de ella llega mucho antes a su temperatura.",
+   "pausa": 0.2,
+   "sfx": [
+    [
+     "banco_ampliado/carro_ralenti",
+     0.1,
+     -19
+    ],
+    [
+     "banco_ampliado/carro_se_aleja",
+     5.1,
+     -13
+    ]
+   ]
+  },
+  {
+   "texto": "Mientras espera, don Beto quema gasolina sin avanzar un solo metro, y sus llantas y su caja de cambios siguen igual de frías.",
+   "pausa": 0.3,
+   "sfx": [
+    [
+     "banco_ampliado/billetes_mover_01",
+     0.2,
+     -12
+    ],
+    [
+     "banco_ampliado/correr_pasos_01",
+     0.3,
+     -15
+    ],
+    [
+     "banco_ampliado/perro_pequeno_01",
+     3.2,
+     -17
+    ],
+    [
+     "banco_ampliado/ambiente_viento",
+     4.6,
+     -20
+    ]
+   ]
+  },
+  {
+   "texto": "Pero don Beto no está loco: [pausa] los carros de antes usaban carburador, y si no los calentabas, podían apagarse a media calle.",
+   "pausa": 0.25,
+   "sfx": [
+    [
+     "banco_ampliado/papel_arrugar_01",
+     0.4,
+     -20
+    ],
+    [
+     "banco_ampliado/carro_ralenti",
+     1.9,
+     -19
+    ],
+    [
+     "banco_ampliado/carro_se_apaga",
+     4.1,
+     -11
+    ]
+   ]
+  },
+  {
+   "texto": "Hoy una computadora mide el frío y le da al motor más gasolina, así que tu carro puede salir casi enseguida. [pausa] Pero esa gasolina de más esconde un problema.",
+   "pausa": 0.2,
+   "sfx": [
+    [
+     "banco_ampliado/buzon_pitido",
+     1.0,
+     -18
+    ],
+    [
+     "banco_ampliado/gota_agua_sola",
+     3.0,
+     -16
+    ],
+    [
+     "banco_ampliado/papel_arrugar_02",
+     5.5,
+     -17
+    ],
+    [
+     "banco_ampliado/gota_agua_sola",
+     7.6,
+     -14
+    ]
+   ]
+  },
+  {
+   "texto": "Con el motor frío, una parte puede colarse en el aceite, y si lo dejas mucho rato parado, ese aceite se puede aguar.",
+   "pausa": 0.35,
+   "sfx": [
+    [
+     "banco_ampliado/gota_agua_sola",
+     1.4,
+     -14
+    ],
+    [
+     "banco_ampliado/gota_agua_sola",
+     2.4,
+     -15
+    ],
+    [
+     "banco_ampliado/tapa_metal_deslizar",
+     4.0,
+     -19
+    ]
+   ]
+  },
+  {
+   "texto": "Y hay algo peor si lo calientas dentro de una cochera pegada a la casa. [pausa larga] El humo lleva un gas sin olor que puede matarte, aunque el portón esté abierto.",
+   "pausa": 0.4,
+   "sfx": [
+    [
+     "banco_ampliado/ambiente_lluvia",
+     0.0,
+     -17
+    ],
+    [
+     "banco_ampliado/carro_ralenti",
+     0.2,
+     -19
+    ],
+    [
+     "banco_ampliado/cubiertos_01",
+     3.3,
+     -19
+    ],
+    [
+     "banco_ampliado/puerta_chirriar_01",
+     7.5,
+     -14
+    ]
+   ]
+  },
+  {
+   "texto": "Entonces haz esto: prende el motor, ponte el cinturón, espera unos treinta segundos y sal manejando suave, sin acelerones.",
+   "pausa": 0.2,
+   "sfx": [
+    [
+     "banco_ampliado/correr_pasos_01",
+     0.1,
+     -14
+    ],
+    [
+     "banco_ampliado/carro_arranque",
+     1.5,
+     -13
+    ],
+    [
+     "banco_ampliado/clic_raton_01",
+     3.0,
+     -9
+    ],
+    [
+     "banco_ampliado/carro_se_aleja",
+     5.0,
+     -15
+    ]
+   ]
+  },
+  {
+   "texto": "Si los vidrios están empañados o con hielo, límpialos antes de moverte, porque eso sí no se negocia. Y revisa el manual de tu carro.",
+   "pausa": 0.2,
+   "sfx": [
+    [
+     "banco_ampliado/ambiente_viento",
+     0.2,
+     -20
+    ],
+    [
+     "banco_ampliado/papel_rasgar_01",
+     2.7,
+     -16
+    ],
+    [
+     "banco_ampliado/papel_rasgar_02",
+     3.5,
+     -16
+    ],
+    [
+     "banco_ampliado/papel_arrugar_01",
+     6.8,
+     -18
+    ]
+   ]
+  },
+  {
+   "texto": "Don Beto ahora usa sus diez minutos para tomarse un café. [pausa] ¿Y en tu casa todavía calientan el carro antes de salir?",
+   "pausa": 0.3,
+   "sfx": [
+    [
+     "banco_ampliado/pajaro_trino_01",
+     0.2,
+     -18
+    ],
+    [
+     "banco_ampliado/carro_ralenti",
+     3.7,
+     -17
+    ]
+   ]
+  }
+ ],
+ "fuentes": [
+  {
+   "dato": "En carros actuales, manejar calienta el motor más rápido que dejarlo en ralentí; muchos fabricantes recomiendan salir suave a los 30 segundos",
+   "url": "https://www.energy.gov/sites/default/files/2021-12/ES-ConsumerGuide-Vehicle-Idling-508.pdf",
+   "partes": [
+    1,
+    2,
+    8
+   ]
+  },
+  {
+   "dato": "Llantas, transmisión y baleros casi no se calientan hasta que se maneja; el ralentí gasta combustible sin avanzar",
+   "url": "https://oee.nrcan.gc.ca/transportation/idling/facts.cfm",
+   "partes": [
+    3
+   ]
+  },
+  {
+   "dato": "Los motores con carburador podían fallar o apagarse en frío; la inyección electrónica ajusta el combustible según la temperatura, y el ralentí en frío prolongado puede diluir el aceite",
+   "url": "https://www.motor1.com/features/814216/why-modern-cars-dont-need-to-warm-up-before-driving/",
+   "partes": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "dato": "Nunca dejar encendido un carro en una cochera pegada a la casa, ni con el portón abierto: monóxido de carbono, sin olor",
+   "url": "https://www.cdc.gov/carbon-monoxide/about/index.html",
+   "partes": [
+    7
+   ]
+  }
+ ]
+}

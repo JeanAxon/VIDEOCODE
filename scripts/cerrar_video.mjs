@@ -138,9 +138,31 @@ function recorrer(dir, omitir, salida = []) {
 function huellaFuentes(r) {
   const omitir = new Set(['cache_render', 'cache_audio', 'node_modules', 'audio', 'piezas.json']); // piezas.json solo sirve para revisar
   const h = crypto.createHash('sha256');
+  const propios = recorrer(r.carpetaProyecto, omitir);
+  const subLibrerias = new Set();
+  const dirLib = path.join(RAIZ, 'libreria');
+  for (const f of propios) {
+    if (!/\.(js|mjs|json)$/.test(f) || !fs.existsSync(f)) continue;
+    const txt = fs.readFileSync(f, 'utf8');
+    for (const m of txt.matchAll(/(?:@libreria|libreria)\/([a-z0-9_-]+)/gi)) subLibrerias.add(m[1]);
+    if (f.endsWith('escenas.json')) subLibrerias.add('laboratorio2d');
+  }
+  let archivosLib;
+  if (subLibrerias.size > 0 && fs.existsSync(dirLib)) {
+    const raizLib = fs.readdirSync(dirLib, { withFileTypes: true })
+      .filter((e) => !e.isDirectory() && EXT_FUENTE.test(e.name))
+      .map((e) => path.join(dirLib, e.name));
+    archivosLib = [
+      ...raizLib,
+      ...[...subLibrerias].sort().flatMap((sub) => recorrer(path.join(dirLib, sub), omitir)),
+    ];
+  } else {
+    const omitirLib = new Set([...omitir, 'papel2d', 'editorial2d']);
+    archivosLib = recorrer(dirLib, omitirLib);
+  }
   const archivos = [
-    ...recorrer(r.carpetaProyecto, omitir),
-    ...recorrer(path.join(RAIZ, 'libreria'), omitir),
+    ...propios,
+    ...archivosLib,
     ...recorrer(path.join(RAIZ, 'motor'), omitir),
     path.join(r.carpetaSalida, 'audio_tiempos.json'),
   ];
@@ -243,7 +265,7 @@ async function cerrarDesdeLaPc(args, r) {
   if (revisaElDueno && !yaAprobado && !aprobarVideo(id, huellaFuentes(r))) return { ok: false };
 
   // Registros: útiles, pero un fallo aquí no invalida el video.
-  for (const [nombre, cmd] of [['tokens', nodo('registrar_tokens.mjs', '--importar-runs')], ['aprendizajes', nodo('aprendizajes.mjs')]]) {
+  for (const [nombre, cmd] of [['aprendizajes', nodo('aprendizajes.mjs')]]) {
     const s = await correr(...cmd, path.join(dirLog, `${nombre}.txt`));
     if (s.codigo !== 0) console.log(`  ⚠ ${nombre} · no se actualizó; ver ${rel(path.join(dirLog, `${nombre}.txt`))}`);
   }

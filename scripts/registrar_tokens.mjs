@@ -7,8 +7,7 @@
 //   node scripts/registrar_tokens.mjs --proyecto=<id> --fase=creacion|correccion|guion|beat|qa [--presupuesto=produccion|exploracion]
 //        --modelo=<nombre> --tokens-in=<N> --tokens-out=<N> [--nota="..."]
 //   node scripts/registrar_tokens.mjs --proyecto=<id> --sincronizar
-//   node scripts/registrar_tokens.mjs --importar-runs            (real, desde .agentmesh/runs/)
-//   node scripts/registrar_tokens.mjs --proyecto=<id> --importar-runs
+//   (el gasto real por proyecto sale de `npm run gasto`)
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -42,12 +41,10 @@ function parsearArgs(argv) {
     tokensOut: 0,
     nota: '',
     sincronizar: false,
-    importarRuns: false,
     json: false,
   };
   for (const a of argv) {
     if (a === '--sincronizar') args.sincronizar = true;
-    else if (a === '--importar-runs') args.importarRuns = true;
     else if (a === '--json') args.json = true;
     else if (a.startsWith('--proyecto=')) args.proyecto = a.slice('--proyecto='.length).trim();
     else if (a.startsWith('--fase=')) args.fase = a.slice('--fase='.length).trim().toLowerCase();
@@ -264,8 +261,8 @@ function construirMarkdown(registro) {
     '_Para sumar gasto exacto tras una sesión o corrección:_',
     '```bash',
     `node scripts/registrar_tokens.mjs --proyecto=${registro.proyecto} --fase=correccion --presupuesto=produccion --modelo=<modelo> --tokens-in=<N> --tokens-out=<N> --nota="Ajuste beat_02"`,
-    '# O importa la medición real de las corridas de agentmesh:',
-    `node scripts/registrar_tokens.mjs --proyecto=${registro.proyecto} --importar-runs`,
+    '# O mide el gasto real de las sesiones:',
+    `npm run gasto -- --proyecto=${registro.proyecto}`,
     '```',
     ''
   );
@@ -333,133 +330,6 @@ export function registrarGastoTokens({
 }
 
 /**
- * Lee el uso REAL de los runs de agentmesh (.agentmesh/runs/*.json).
- * Es la fuente de verdad: input/output/caché/duración y si el run se perdió.
- */
-function leerRunsAgente(raiz) {
-  const carpeta = path.join(raiz, '.agentmesh', 'runs');
-  if (!fs.existsSync(carpeta)) return [];
-  const runs = [];
-  for (const archivo of fs.readdirSync(carpeta)) {
-    if (!archivo.endsWith('.json')) continue;
-    try {
-      const datos = JSON.parse(fs.readFileSync(path.join(carpeta, archivo), 'utf8'));
-      if (datos && datos.runId) runs.push(datos);
-    } catch {
-      // Ignorar runs corruptos puntuales.
-    }
-  }
-  return runs.sort((a, b) => String(a.startedAt || '').localeCompare(String(b.startedAt || '')));
-}
-
-/** Infiere a qué proyecto pertenece un run leyendo su prompt (si lo menciona). */
-function inferirProyectoDeRun(run) {
-  if (!run.promptPath || !fs.existsSync(run.promptPath)) return null;
-  try {
-    const texto = fs.readFileSync(run.promptPath, 'utf8');
-    const match = texto.match(/proyectos[\\/]([A-Za-z0-9_-]+)/);
-    return match ? match[1] : null;
-  } catch {
-    return null;
-  }
-}
-
-function tokensDeRun(run) {
-  return Number(run?.usageNormalized?.totalTokens ?? run?.usage?.total ?? 0) || 0;
-}
-
-function cacheDeRun(run) {
-  return Number(run?.usageNormalized?.cacheReadTokens ?? run?.usage?.cache?.read ?? 0) || 0;
-}
-
-/**
- * Importa la medición real de los runs de agentmesh a gasto_tokens.json.
- * - Sin `proyecto`: los runs sin proyecto se acumulan en `salida/_agente/`.
- * - Con `proyecto`: solo importa runs cuyo prompt menciona `proyectos/<id>`.
- * - Deduplica por `runId`, marca timeouts/fallos como gasto perdido.
- */
-export function importarGastoRuns({ proyecto = null, raiz = RAIZ } = {}) {
-  const runs = leerRunsAgente(raiz);
-  const porDestino = new Map();
-  let ignorados = 0;
-  let archivados = 0;
-
-  for (const run of runs) {
-    const tokens = tokensDeRun(run);
-    if (tokens <= 0) {
-      ignorados += 1; // Sin uso medible: no aporta al gasto.
-      continue;
-    }
-    const inferido = inferirProyectoDeRun(run);
-    if (proyecto) {
-      if (inferido !== proyecto) continue;
-    }
-    const destino = inferido || '_agente';
-    // Si el proyecto se archivó, su gasto real ya se heredó al proyecto vigente:
-    // reimportarlo recrearía `salida/<archivado>/` y duplicaría la medición.
-    if (destino !== '_agente' && !fs.existsSync(path.join(raiz, 'proyectos', destino))) {
-      if (fs.existsSync(path.join(raiz, 'archivo', 'proyectos', destino))) {
-        archivados += 1;
-        continue;
-      }
-    }
-    if (!porDestino.has(destino)) porDestino.set(destino, []);
-    porDestino.get(destino).push(run);
-  }
-
-  const detalle = {};
-  let totalImportados = 0;
-
-  for (const [destino, lista] of porDestino) {
-    const rutas = resolverRutasProyecto(destino, raiz);
-    const rutaJson = path.join(rutas.carpetaSalida, 'gasto_tokens.json');
-    const registro = leerRegistroExistente(rutaJson, rutas.id);
-    const yaImportados = new Set(registro.sesiones.map((s) => s.runId).filter(Boolean));
-    let importados = 0;
-
-    for (const run of lista) {
-      if (yaImportados.has(run.runId)) continue;
-      const estado = run.timedOut ? 'timeout' : run.ok ? 'ok' : String(run.status || 'fallido');
-      const nota = run.ok
-        ? `Run ${run.runId} · ${Math.round((Number(run.durationMs) || 0) / 1000)} s`
-        : `Run ${run.runId} fallido (${estado}): ${String(run.error || '').slice(0, 120)}`;
-      registro.sesiones.push({
-        fecha: run.finishedAt || run.startedAt || new Date().toISOString(),
-        fase: 'agente',
-        origen: 'run',
-        modelo: run.model || 'desconocido',
-        tokensIn: Number(run.usageNormalized?.inputTokens ?? run.usage?.input ?? 0) || 0,
-        tokensOut: Number(run.usageNormalized?.outputTokens ?? run.usage?.output ?? 0) || 0,
-        tokensTotal: 0,
-        tokensCache: cacheDeRun(run),
-        runId: run.runId,
-        estado,
-        perdido: !run.ok,
-        duracionMs: Number(run.durationMs) || 0,
-        nota,
-      });
-      importados += 1;
-    }
-
-    if (importados > 0) {
-      registro.sesiones.sort((a, b) => String(a.fecha || '').localeCompare(String(b.fecha || '')));
-      actualizarEstadoCodigo(registro, escanearArchivosProyecto(rutas.carpetaProyecto));
-      guardarRegistro(rutas, registro);
-    }
-    detalle[destino] = importados;
-    totalImportados += importados;
-  }
-
-  return {
-    importados: totalImportados,
-    ignorados,
-    archivados,
-    porProyecto: detalle,
-    runsLeidos: runs.length,
-  };
-}
-
-/**
  * Hereda el gasto REAL de un proyecto archivado al proyecto que lo reemplaza.
  *
  * Solo traslada sesiones medidas (`run` o `exacto`): las estimadas se recalculan desde
@@ -521,17 +391,10 @@ export function sincronizarGastoTokensEnRender({ proyecto, raiz = RAIZ } = {}) {
   if (!proyecto) return null;
   const rutas = resolverRutasProyecto(proyecto, raiz);
   const rutaJson = path.join(rutas.carpetaSalida, 'gasto_tokens.json');
-  const importacion = importarGastoRuns({ proyecto, raiz });
   const existia = fs.existsSync(rutaJson);
   const registro = leerRegistroExistente(rutaJson, rutas.id);
   const huellasPrevias = registro.estadoCodigo?.huellas || {};
   const huellasActuales = escanearArchivosProyecto(rutas.carpetaProyecto);
-
-  // Si hay medición real de runs, manda ella: no se estima nada en este render.
-  if (importacion.importados > 0) {
-    actualizarEstadoCodigo(registro, huellasActuales);
-    return guardarRegistro(rutas, registro);
-  }
 
   if (!existia && registro.sesiones.length === 0) {
     const totalChars = Object.values(huellasActuales).reduce((acc, e) => acc + e.chars, 0);
@@ -584,32 +447,12 @@ export function sincronizarGastoTokensEnRender({ proyecto, raiz = RAIZ } = {}) {
 
 function ejecutarCLI() {
   const args = parsearArgs(process.argv.slice(2));
-  if (!args.proyecto && !args.importarRuns) {
-    console.error('[tokens] Error: debes indicar --proyecto=<id> (o --importar-runs para el agregado).');
+  if (!args.proyecto) {
+    console.error('[tokens] Error: debes indicar --proyecto=<id>.');
     process.exitCode = 1;
     return;
   }
   try {
-    if (args.importarRuns) {
-      const res = importarGastoRuns({ proyecto: args.proyecto || null });
-      if (args.json) {
-        console.log(JSON.stringify(res, null, 2));
-      } else {
-        const detalle = Object.entries(res.porProyecto)
-          .map(([destino, n]) => `${destino}: ${n}`)
-          .join(', ');
-        console.log(
-          `[tokens] Runs leídos: ${res.runsLeidos} · importados: ${res.importados} · sin uso: ${res.ignorados}` +
-            (res.archivados ? ` · de proyectos archivados: ${res.archivados}` : '') +
-            (detalle ? ` (${detalle})` : ' (nada nuevo)')
-        );
-        if (res.importados > 0) {
-          console.log('[tokens] Siguiente: npm run aprendizajes  (actualiza las reglas con datos reales).');
-        }
-      }
-      return;
-    }
-
     const res = args.sincronizar
       ? sincronizarGastoTokensEnRender({ proyecto: args.proyecto })
       : registrarGastoTokens(args);

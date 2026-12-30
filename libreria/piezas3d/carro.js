@@ -1,5 +1,6 @@
 // Carros refinados y ligeros: sedán, camioneta (SUV) y deportivo. Miran hacia +X, en metros, con las ruedas apoyadas en y = 0.
 // Puertas, cofre, ruedas, dirección y luces se mueven con `poner({...})`. familia: auto
+import { PUNTOS_CARRO } from './carro_puntos.js';
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { gauss, lienzo, lim, mez, sombraApoyo, suave } from './malla.js';
@@ -100,7 +101,7 @@ function rueda(R, ancho, radios) {
  * Carro completo. `poner({ avance, direccion, puertas, puertasAtras, cofre, faros, frenos, intermitente, altura })` es absoluto:
  * avance en metros (gira las ruedas), direccion en radianes, lo demás de 0 a 1. `explotar(k)` lo despieza.
  * `motor: false` deja el vano vacío para el motor detallado de `libreria/mecanica3d`.
- * Devuelve { grupo, poner, explotar, materiales, medidas, peso, asientos }.
+ * Devuelve { grupo, poner, explotar, materiales, medidas, peso, asientos, chofer, puntos }. Alguien al volante: conducir(p, carro, t).
  */
 export function crearCarro({ tipo = 'sedan', color = tipo === 'suv' ? '#2c4a3e' : tipo === 'deportivo' ? '#c0161c' : '#27508c', entorno = 'dia', placa = '', interior = '#6a5442', cristales = 0.6, motor = true, pinzas = tipo === 'deportivo' ? '#e0b010' : '#8b1a1a', sombra = true } = {}) {
   if (!CARROS[tipo]) throw new Error(`crearCarro: no existe el tipo «${tipo}». Hay: ${Object.keys(CARROS).join(', ')}`);
@@ -234,6 +235,10 @@ export function crearCarro({ tipo = 'sedan', color = tipo === 'suv' ? '#2c4a3e' 
     A.grupoDe('puertaDer').rotation.y = 1.15 * p[0]; A.grupoDe('puertaIzq').rotation.y = -1.15 * p[1]; if (atras) { A.grupoDe('puertaAtrasDer').rotation.y = 1.1 * q[0]; A.grupoDe('puertaAtrasIzq').rotation.y = -1.1 * q[1]; }
     A.grupoDe('cofre').rotation.z = 0.95 * cofre; M.faro.emissiveIntensity = 3.2 * faros; M.diurna.emissiveIntensity = 0.25 + 1.6 * faros; M.piloto.emissiveIntensity = 0.22 + 0.35 * faros + 0.7 * frenos; M.ambar.emissiveIntensity = 2.6 * intermitente; return grupo;
   };
+  grupo.traverse((o) => { for (const m of [o.material].flat()) if (m) m.userData.desgaste = 0.15; });
+  // lo que necesita `conducir` (montar.js) para sentar a alguien al volante
+  const estado = { direccion: 0 }; const ponerBase = poner; const ponerCarro = (o = {}) => { estado.direccion = o.direccion || 0; return ponerBase(o); };
+  const chofer = { en: [asientoX[0] + 0.10, yA + 0.02, -0.38], piso: bajo + 0.10, volante: { en: [F.XF[0] - 0.62, hs - 0.06, -0.38], r: 0.175, eje: [-Math.cos(0.38), Math.sin(0.38), 0] } };
   poner();
-  return { grupo, poner, explotar(k = 0) { k0 = k; colocar(); return grupo; }, materiales: M, parte: (n) => A.grupoDe(n), ruedas: ejes.flatMap((x) => [1, -1].map((s) => ({ x, z: s * zR, R, ancho: an }))), suspension: { f: 1.4, z: 0.28, recorrido: tipo === 'suv' ? 0.10 : 0.06 }, suspender(l) { cae = l.map((q) => Math.max(-0.12, Math.min(0.12, q))); colocar(); }, medidas: { largo: L * 2, ancho: W * 2, alto: F.yTecho(-0.2) + 0.04, radioRueda: R }, peso: pesoDe(grupo), asientos: { conductor: [asientoX[0], yA + 0.08, -0.38], copiloto: [asientoX[0], yA + 0.08, 0.38] }, cambiarEntorno(m) { for (const x of Object.values(M)) if (x.envMap) { x.envMap = reflejos(m); x.needsUpdate = true; } } };
+  return { grupo, cuerpo: grupo, estado, chofer, puntos: PUNTOS_CARRO, poner: ponerCarro, explotar(k = 0) { k0 = k; colocar(); return grupo; }, materiales: M, parte: (n) => A.grupoDe(n), ruedas: ejes.flatMap((x) => [1, -1].map((s) => ({ x, z: s * zR, R, ancho: an }))), suspension: { f: 1.4, z: 0.28, recorrido: tipo === 'suv' ? 0.10 : 0.06 }, suspender(l) { cae = l.map((q) => Math.max(-0.12, Math.min(0.12, q))); colocar(); }, medidas: { largo: L * 2, ancho: W * 2, alto: F.yTecho(-0.2) + 0.04, radioRueda: R }, peso: pesoDe(grupo), asientos: { conductor: [asientoX[0], yA + 0.08, -0.38], copiloto: [asientoX[0], yA + 0.08, 0.38] }, cambiarEntorno(m) { for (const x of Object.values(M)) if (x.envMap) { x.envMap = reflejos(m); x.needsUpdate = true; } } };
 }

@@ -1,6 +1,6 @@
 # Compuertas de calidad
 
-Valen para lo que `npm run cerrar` fabrica (Pesado y los videos ya empezados) y, la última, para todo cambio de `libreria/` o `motor/`. Flash 3D lleva sus propios controles en `vc-directo` y no necesita leer esto.
+Valen para lo que `npm run cerrar` fabrica (Pesado y los videos ya empezados) y, la última, para los cambios de `libreria/` o `motor/` que afectan a sus imágenes. Flash 3D lleva sus propios controles en `vc-directo` y no necesita leer esto.
 
 ## Ritmo visual (compuerta obligatoria antes del render)
 
@@ -30,9 +30,9 @@ Valen para lo que `npm run cerrar` fabrica (Pesado y los videos ya empezados) y,
 - Nuevas referencias buenas: `npm run stupy:video -- <id>` o una carpeta en `referencias/`; luego `npm run calibrar:estetica`. Nunca edites `reglas/modelo_estetico.json` a mano.
 - `--forzar` es solo del dueño (terminal interactiva + id del proyecto). Los agentes no pueden saltarse compuertas.
 
-## Regresión visual (compuerta obligatoria para cambios de librería)
+## Regresión visual (compuerta para cambios que afectan a sus imágenes)
 
-- Todo commit que toque `libreria/` o `motor/` pasa por el hook `.githooks/pre-commit` (se instala con `npm run hooks:instalar`): exige `npm run regresion:visual` en verde para esa versión exacta de la librería.
+- El hook `.githooks/pre-commit` (se instala con `npm run hooks:instalar`) exige `npm run regresion:visual` en verde solo si el commit cambia algo de `libreria/` o `motor/` que usan las imágenes del set (lo calcula `scripts/regresion_alcance.mjs`; fuentes y estilos cuentan siempre). Lo demás, como las piezas 3D, no la pide: no la corras.
 - `regresion:visual` vuelve a dibujar el set dorado (20 fotogramas de demos: planos maestros, personaje, cine artesanal y fábrica clásica; ningún video del canal) y lo compara al píxel con `reglas/regresion_visual/`. El render es determinista: cualquier diferencia es un cambio real. También falla si el juez estético baja más de 3 puntos.
 - Si el cambio es intencional, el coordinador enseña al dueño la imagen que indica `regresion:visual` en el chat (dorado | actual | diferencia, o todos los fotogramas si aún no hay referencia). Solo si **él** aprueba en el chat, corre una vez `npm run regresion:aprobar -- --confirmado-en-chat`: el permiso vale para esos fotogramas y ninguno más. Los agentes no aprueban el set dorado por su cuenta, no lo editan a mano y nunca usan `git commit --no-verify`.
 - Reparto de trabajo: los modelos de producción solo llenan `escenas.json` con planos maestros (el esquema rechaza coordenadas, plantillas clásicas y `custom` sin aprobación). Los cambios a `libreria/` los hace un modelo fuerte y solo entran con la regresión en verde o aprobada por el dueño.

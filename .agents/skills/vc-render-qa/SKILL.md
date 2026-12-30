@@ -177,7 +177,7 @@ Si una auditoría falla: corrige la causa, vuelve a renderizar **solo lo necesar
 ## Flujo 5: cierre obligatorio
 
 ```bash
-npm run tokens:runs
+npm run gasto -- --proyecto=<id>
 npm run aprendizajes
 ```
 
@@ -216,14 +216,14 @@ Si se tocaron módulos o scripts, actualiza el mapa: `npm run mapa`.
 - [ ] `mezcla_pro.wav` publicado y escuchado por una persona.
 - [ ] `salida/<id>/<id>.mp4` generado.
 - [ ] `npm run auditar:estetica -- --proyecto=<id>` sobre el umbral calibrado (bloquea `mezcla:pro --publicar`). Si falla, abre `salida/<id>/estetica_peores.png`, corrige los beats peor puntuados según sus motivos, re-renderiza y vuelve a medir.
-- [ ] Si tocaste `libreria/` o `motor/`: `npm run regresion:visual` en verde, o el dueño aprobó el cambio en el chat tras ver la imagen que indica la revisión (`AGENTS.md`, «Regresión visual»).
+- [ ] Si el hook de commit pide la regresión: `npm run regresion:visual` en verde, o el dueño aprobó el cambio en el chat tras ver la imagen que indica la revisión (`reglas/COMPUERTAS.md`).
 - [ ] `auditoria_video.json` con `ok: true` en todas las auditorías ejecutadas.
-- [ ] `tokens:runs` y `aprendizajes` ejecutados.
+- [ ] `gasto` y `aprendizajes` ejecutados.
 - [ ] Si se tocó código del motor: `npm run mapa` actualizado.
 
 ## Reglas clave
 
 - **Nunca confíes solo en `pre:vuelo`:** no atrapa propiedades indefinidas en runtime (ej. `prop.grupo` inexistente); corre siempre `ver:beats` tras editar código.
-- **No confundas los dos planes:** `PLAN_MEJORAS.md` se actualiza con `plan_mejoras_estado.mjs`; `PLAN_MAESTRO_*.md` se sincroniza automáticamente con `estado_plan.mjs`.
+- **`PLAN_MAESTRO_*.md`** se sincroniza automáticamente con `estado_plan.mjs`.
 - **No borres ni regeneres `salida/<id>/` a ciegas:** es la evidencia de las compuertas; si hace falta limpiar temporales, usa `npm run limpiar -- --simular` para ver qué se borraría antes de ejecutarlo de verdad.
 - **Siguiente estación:** con el MP4 listo y la escucha humana de `mezcla_pro.wav` aprobada, pasa a `distribucion-multired` y `ffmpeg-postrender`.

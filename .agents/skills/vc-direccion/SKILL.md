@@ -31,7 +31,7 @@ Lo mecánico ya lo hace `npm run cerrar`. Lo que ahorra se invierte en tres trab
 - El id de al menos uno y **en qué se diferencia este**: punto de vista, tipo de plano, qué lleva la historia (una cara, una mano, un objeto, un lugar). Cambiar colores o textos no cuenta.
 - **Qué se siente** en el gancho, el giro y el cierre, y **qué plano lo cuenta**: primer plano de la cara, detalle de las manos, toma lejana con el cuerpo entero, algo que acecha al fondo.
 - **Fotografía** (`foto`, igual en todos los modos): una de `hogar intriga clinica epoca dinero campo taller revelacion` para el video y otra solo en el giro o el cierre. En Pesado y 2D ya viene elegida en `proyecto.json`: compruébala y cámbiala solo si no encaja.
-- **Piezas nuevas:** al menos una propia de este video. Decide primero la imagen y después mira si la librería la tiene; nunca al revés. Si no existe, descríbela para que el dueño la apruebe junto al storyboard. La construye un modelo fuerte en `libreria/`, con `npm run regresion:visual`.
+- **Piezas nuevas:** al menos una propia de este video. Decide primero la imagen y después mira si la librería la tiene; nunca al revés. Si no existe, descríbela para que el dueño la apruebe junto al storyboard. La construye un modelo fuerte en `libreria/`; `npm run regresion:visual`, solo si el hook de commit la pide.
 
 - **Personajes:** personas de cualquier edad, perros, gatos y pájaros ya existen como fichas (`vc-personajes`). Elige quién protagoniza este video y qué siente; no propongas dibujarlos desde cero.
 - **Escenarios:** calles, barrios, parques, playa, interiores, cielos y clima ya existen como fichas (`vc-escenarios`). Elige lugar, hora y clima según la emoción de cada plano y no repitas los del video anterior.

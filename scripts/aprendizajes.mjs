@@ -1,5 +1,5 @@
 // Genera y mantiene APRENDIZAJES.md: la memoria corta y accionable del repo.
-// Lee datos REALES (runs de agentmesh, gasto por proyecto y QA) y escribe reglas
+// Lee datos REALES (gasto por proyecto, QA y rendimiento) y escribe reglas
 // de 1 línea para que los agentes lean ~40 líneas en vez de todo el historial.
 //
 // Uso CLI:
@@ -57,28 +57,30 @@ function fmtPct(parte, total) {
   return `${((parte / total) * 100).toFixed(0)}%`;
 }
 
-function listarRuns() {
-  const carpeta = path.join(RAIZ, '.agentmesh', 'runs');
-  if (!fs.existsSync(carpeta)) return [];
-  const runs = [];
-  for (const archivo of fs.readdirSync(carpeta)) {
-    if (!archivo.endsWith('.json')) continue;
-    const datos = leerJson(path.join(carpeta, archivo));
-    if (!datos || !datos.runId) continue;
-    runs.push(datos);
-  }
-  return runs;
-}
-
 function listarGastos() {
   const carpeta = path.join(RAIZ, 'salida');
   if (!fs.existsSync(carpeta)) return [];
   const gastos = [];
   for (const entrada of fs.readdirSync(carpeta, { withFileTypes: true })) {
     if (!entrada.isDirectory() || entrada.name.startsWith('_')) continue;
+    const real = leerJson(path.join(carpeta, entrada.name, 'gasto_real.json'));
     const datos = leerJson(path.join(carpeta, entrada.name, 'gasto_tokens.json'));
-    if (!datos || !datos.totales) continue;
-    gastos.push({ proyecto: entrada.name, ...datos });
+    if (real && Number.isFinite(Number(real.tokens))) {
+      gastos.push({
+        proyecto: entrada.name,
+        ...(datos || {}),
+        totales: {
+          ...(datos?.totales || {}),
+          tokensTotal: Number(real.tokens) || 0,
+          tokensExactos: Number(real.tokens) || 0,
+          tokensEstimados: 0,
+          tokensPerdidos: Number(datos?.totales?.tokensPerdidos) || 0,
+          usdReal: Number(real.usd) || 0,
+        },
+      });
+    } else if (datos && datos.totales) {
+      gastos.push({ proyecto: entrada.name, ...datos });
+    }
   }
   return gastos;
 }
@@ -334,64 +336,9 @@ export function listarRendimiento(raiz = RAIZ, { enlazados = true } = {}) {
   return { filas, mapeadas, sinMapa: filas.length - mapeadas };
 }
 
-function clasificarError(run) {
-  const texto = String(run.error || '').toLowerCase();
-  if (run.timedOut || texto.includes('timeout')) return 'timeout';
-  if (texto.includes('usage limit') || texto.includes('cuota')) return 'limite';
-  if (texto.includes('content safety') || texto.includes('seguridad')) return 'seguridad';
-  if (texto.includes('limit') || texto.includes('rate')) return 'limite';
-  return 'otro';
-}
-
 function calcularMetricas() {
-  const runs = listarRuns();
   const gastos = listarGastos();
   const informesQa = listarQa();
-
-  const tokensDe = (run) => Number(run?.usageNormalized?.totalTokens ?? run?.usage?.total ?? 0) || 0;
-  const cacheDe = (run) => Number(run?.usageNormalized?.cacheReadTokens ?? run?.usage?.cache?.read ?? 0) || 0;
-
-  const metricasRuns = {
-    total: runs.length,
-    correctos: runs.filter((r) => r.ok).length,
-    fallidos: runs.filter((r) => !r.ok).length,
-    timeouts: runs.filter((r) => r.timedOut).length,
-    porTipo: { timeout: 0, limite: 0, seguridad: 0, otro: 0 },
-    tokens: 0,
-    tokensPerdidos: 0,
-    cacheLeida: 0,
-    duracionMs: 0,
-    modelos: {},
-    presupuestoEntrada: 150000,
-    sobrePresupuesto: 0,
-    entradaMedia: 0,
-  };
-
-  for (const run of runs) {
-    const tokens = tokensDe(run);
-    metricasRuns.tokens += tokens;
-    metricasRuns.cacheLeida += cacheDe(run);
-    metricasRuns.duracionMs += Number(run.durationMs) || 0;
-    const entrada = Number(run?.usageNormalized?.inputTokens ?? run?.usage?.input ?? 0) || 0;
-    metricasRuns.entradaMedia += entrada;
-    if (entrada > metricasRuns.presupuestoEntrada) metricasRuns.sobrePresupuesto += 1;
-    if (!run.ok) metricasRuns.tokensPerdidos += tokens;
-    if (!run.ok) metricasRuns.porTipo[clasificarError(run)] += 1;
-
-    const modelo = String(run.model || 'desconocido');
-    if (!metricasRuns.modelos[modelo]) {
-      metricasRuns.modelos[modelo] = { runs: 0, correctos: 0, tokens: 0, perdidos: 0 };
-    }
-    const registro = metricasRuns.modelos[modelo];
-    registro.runs += 1;
-    if (run.ok) registro.correctos += 1;
-    registro.tokens += tokens;
-    if (!run.ok) registro.perdidos += tokens;
-  }
-
-  metricasRuns.entradaMedia = runs.length
-    ? Math.round(metricasRuns.entradaMedia / runs.length)
-    : 0;
 
   const metricasGasto = {
     proyectos: gastos.length,
@@ -428,7 +375,7 @@ function calcularMetricas() {
   const reglasQa = {};
   for (const informe of informesQa) {
     for (const regla of informe.reglas) {
-      if (regla.estado === 'aprobado') continue;
+      if (regla.estado !== 'fallo' && regla.estado !== 'alerta') continue;
       const clave = String(regla.id_regla || regla.nombre || 'desconocida');
       if (!reglasQa[clave]) reglasQa[clave] = { proyectos: new Set(), estado: regla.estado, nombre: regla.nombre };
       reglasQa[clave].proyectos.add(informe.proyecto);
@@ -498,7 +445,6 @@ function calcularMetricas() {
 
   return {
     generadoEn: new Date().toISOString(),
-    runs: metricasRuns,
     gasto: metricasGasto,
     qa: { proyectosConInforme: informesQa.length, problematicas: qaProblematicas.slice(0, 8) },
     rendimiento,
@@ -507,7 +453,7 @@ function calcularMetricas() {
 
 function construirReglas(metricas) {
   const reglas = [];
-  const { runs, gasto, qa, rendimiento } = metricas;
+  const { gasto, qa, rendimiento } = metricas;
 
   reglas.push(
     'Antes de invocar a cualquier agente corre `npm run pre:vuelo`: sintaxis, imports y JSON cuestan 0 tokens.'
@@ -539,35 +485,6 @@ function construirReglas(metricas) {
     );
   }
 
-  if (runs.fallidos > 0) {
-    reglas.push(
-      `Las corridas fallidas quemaron ${fmtNum(runs.tokensPerdidos)} tokens (${fmtPct(
-        runs.tokensPerdidos,
-        runs.tokens
-      )} del gasto de agente). Cierra el bucle antes de reintentar: revisa el error en \`.agentmesh/runs/*.json\`.`
-    );
-  }
-
-  if (runs.porTipo.timeout > 0) {
-    reglas.push(
-      `${runs.porTipo.timeout} corrida(s) agotaron el timeout de 15 min. Divide tareas largas en subtareas de <8 min y usa render incremental.`
-    );
-  }
-
-  if (runs.porTipo.limite > 0) {
-    reglas.push(
-      `${runs.porTipo.limite} corrida(s) murieron por límite de uso gratuito. Consulta \`mesh_models\` antes de lanzar y evita reintentos ciegos.`
-    );
-  }
-
-  if (runs.sobrePresupuesto > 0) {
-    reglas.push(
-      `${runs.sobrePresupuesto} corrida(s) superaron el presupuesto de ${fmtNum(
-        runs.presupuestoEntrada
-      )} tokens de entrada (media ${fmtNum(runs.entradaMedia)}). Parte la tarea en subtareas de <8 min y usa \`npm run contexto\`.`
-    );
-  }
-
   if (gasto.rondasAltas.length > 0) {
     const top = gasto.rondasAltas[0];
     reglas.push(
@@ -579,7 +496,7 @@ function construirReglas(metricas) {
 
   if (gasto.tokens > 0 && gasto.estimados / gasto.tokens > 0.3) {
     reglas.push(
-      `${fmtPct(gasto.estimados, gasto.tokens)} del gasto registrado es estimado. Importa el uso real con \`npm run tokens:runs\` antes de optimizar.`
+      `${fmtPct(gasto.estimados, gasto.tokens)} del gasto registrado es estimado. Mide el uso real con \`npm run gasto\` antes de optimizar.`
     );
   }
 
@@ -599,28 +516,6 @@ function construirReglas(metricas) {
     );
   }
 
-  if (runs.cacheLeida > runs.tokens * 2 && runs.tokens > 0) {
-    reglas.push(
-      `La caché de contexto ahorra: ${fmtNum(runs.cacheLeida)} tokens leídos de caché. Continúa sesiones en vez de abrir una nueva por cada ajuste.`
-    );
-  }
-
-  const modelos = Object.entries(runs.modelos).sort((a, b) => b[1].runs - a[1].runs);
-  const mejor = modelos.find(([, m]) => m.correctos > 0);
-  if (mejor) {
-    reglas.push(
-      `Modelo con mejor historial: \`${mejor[0]}\` (${mejor[1].correctos}/${mejor[1].runs} corridas OK, ${fmtNum(
-        mejor[1].perdidos
-      )} tokens perdidos).`
-    );
-  }
-
-  // Fallos de dirección repetidos en varios proyectos (registro de los jueces).
-  try {
-    ejecutarAprendizaje();
-    reglas.push(...lineasParaAprendizajes().slice(0, 2));
-  } catch { /* el registro es ayuda: nunca rompe los aprendizajes */ }
-
   return reglas.slice(0, MAX_REGLAS);
 }
 
@@ -637,10 +532,6 @@ function construirBitacora(metricas, anterior) {
     .createHash('sha1')
     .update(
       JSON.stringify({
-        runs: metricas.runs.total,
-        ok: metricas.runs.correctos,
-        tokens: metricas.runs.tokens,
-        perdidos: metricas.runs.tokensPerdidos,
         gasto: metricas.gasto.tokens,
         qa: metricas.qa.problematicas,
         rendimiento: metricas.rendimiento
@@ -668,9 +559,7 @@ function construirBitacora(metricas, anterior) {
   const fecha = new Date().toISOString().slice(0, 10);
   const topQa = metricas.qa.problematicas[0];
   const nueva =
-    `- ${fecha} · ${metricas.runs.total} corridas (${metricas.runs.correctos} OK) · ` +
-    `${fmtNum(metricas.runs.tokens)} tokens de agente · ${fmtNum(metricas.runs.tokensPerdidos)} perdidos · ` +
-    `${metricas.runs.porTipo.timeout} timeout(s) · ${metricas.runs.porTipo.limite} límite(s)` +
+    `- ${fecha} · ${fmtNum(metricas.gasto.tokens)} tokens en ${metricas.gasto.proyectos} proyecto(s)` +
     (topQa ? ` · QA débil: ${topQa.id} (${topQa.proyectos})` : '') +
     `<!-- firma:${firma} -->`;
 
@@ -693,14 +582,13 @@ function construirContenido(metricas, anterior) {
   const bitacora = construirBitacora(metricas, anterior);
   const manual = extraerBloque(anterior || '', MARCA_INICIO, MARCA_FIN) || bloqueManualPorDefecto();
 
-  const { runs, gasto, qa } = metricas;
-  const modelos = Object.entries(runs.modelos).sort((a, b) => b[1].runs - a[1].runs);
+  const { gasto, qa } = metricas;
 
   const lineas = [
     '# APRENDIZAJES — VIDEOCODE',
     '',
     '> **Memoria corta del repo.** Léela al empezar (≈40 líneas) en vez de reconstruir el historial.',
-    '> Autogenerada por `npm run aprendizajes` desde `.agentmesh/runs/`, `salida/*/gasto_tokens.json`, `salida/*/qa_resultados.json` y `Reportes de rendimiento/*.csv`.',
+    '> Autogenerada por `npm run aprendizajes` desde `salida/*/gasto_tokens.json`, `salida/*/qa_resultados.json` y `Reportes de rendimiento/*.csv`.',
     '',
     '## Reglas activas (leer solo esto)',
     '',
@@ -710,24 +598,11 @@ function construirContenido(metricas, anterior) {
     '',
     '| Métrica | Valor |',
     '|---|---:|',
-    `| Corridas de agente | ${fmtNum(runs.total)} (${fmtNum(runs.correctos)} OK · ${fmtNum(runs.fallidos)} fallidas) |`,
-    `| Tokens de agente | ${fmtNum(runs.tokens)} |`,
-    `| Tokens perdidos en fallos/timeouts | ${fmtNum(runs.tokensPerdidos)} (${fmtPct(runs.tokensPerdidos, runs.tokens)}) |`,
-    `| Tokens leídos de caché (no sumados) | ${fmtNum(runs.cacheLeida)} |`,
     `| Gasto por proyecto (${gasto.proyectos} con registro) | ${fmtNum(gasto.tokens)} |`,
     `| Medición exacta vs estimada | ${fmtNum(gasto.exactos)} exactos · ${fmtNum(gasto.estimados)} estimados |`,
     `| Proyectos con informe QA | ${fmtNum(qa.proyectosConInforme)} |`,
     '',
   ];
-
-  if (modelos.length > 0) {
-    lineas.push('| Modelo | Corridas | OK | Tokens | Perdidos |');
-    lineas.push('|---|---:|---:|---:|---:|');
-    for (const [modelo, m] of modelos) {
-      lineas.push(`| \`${modelo}\` | ${m.runs} | ${m.correctos} | ${fmtNum(m.tokens)} | ${fmtNum(m.perdidos)} |`);
-    }
-    lineas.push('');
-  }
 
   if (qa.problematicas.length > 0) {
     lineas.push('**Reglas QA que más fallan:**');
@@ -892,8 +767,8 @@ export function actualizarAprendizajes({ raiz = RAIZ, silencioso = false } = {})
 
   if (!silencioso) {
     console.log(
-      `[aprendizajes] ${metricas.runs.total} corridas · ${fmtNum(metricas.runs.tokens)} tokens · ` +
-        `${fmtNum(metricas.runs.tokensPerdidos)} perdidos · ${metricas.qa.problematicas.length} regla(s) QA débiles -> APRENDIZAJES.md`
+      `[aprendizajes] ${fmtNum(metricas.gasto.tokens)} tokens en ${metricas.gasto.proyectos} proyecto(s) · ` +
+        `${metricas.qa.problematicas.length} regla(s) QA débiles -> APRENDIZAJES.md`
     );
   }
   return { ruta, metricas, rutasRendimiento };

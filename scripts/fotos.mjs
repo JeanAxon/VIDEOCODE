@@ -248,10 +248,8 @@ async function sacar(o, { r, tiempos, momentos, dir }) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
-    if (process.argv.includes('--donde-haya')) { // como en `directo`: la gráfica de la PC si Colab está ocupado; si no, Colab con turno
-      const { spawnSync } = await import('node:child_process'), yo = ['scripts/fotos.mjs', ...process.argv.slice(2).filter((a) => !/^--(donde-haya|esperar-cola)$/.test(a))], lanzar = (a) => spawnSync(process.execPath, a, { cwd: RAIZ, stdio: 'inherit' }).status ?? 1;
-      const local = lanzar(['scripts/permiso_dueno.mjs', '--colab-ocupado', '--', 'node', ...yo]); process.exit(local === 75 ? lanzar([...yo, '--esperar-cola']) : local);
-    }
+    // --donde-haya: en_colab toma la primera gráfica libre; si ninguna lo está, espera turno.
+    if (process.argv.includes('--donde-haya')) process.argv = [...process.argv.filter((a) => !/^--(donde-haya|esperar-cola)$/.test(a)), '--esperar-cola'];
     const o = leerOpciones(process.argv.slice(2));
     const plan = await preparar(o); // antes de enviar: un beat o una palabra mal escritos se avisan al instante y sin gastar Colab
     if (typeof o.codigo === 'string') {

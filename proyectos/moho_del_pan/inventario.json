@@ -1,0 +1,31 @@
+{
+ "numeros": {
+  "1": "piezas_directo/casa.js#crearCasaHabitable",
+  "2": "lavar_el_pollo/cocina_casa.js#crearCocina",
+  "3": "calefon_gas_por_dentro/escenarios.js#crearCuartoNoche",
+  "4": "estatura_hijos_pareja/prop_b17.js#medioPan",
+  "5": "directo_ropa/ropa_sucia.js#crearGotaGrasa",
+  "6": "llamada_voz_clonada/bolsa_pan.js#bolsaPan",
+  "7": "pollo_naranja/cocina.js#crearCuchillo",
+  "8": "pasta_dientes_como_se_hace/terraza_romana.js#crearCorteza",
+  "9": "llamada_voz_clonada/sueter.js#crearHilo",
+  "10": "piezas_directo/cuerpo.js#crearPulmones",
+  "11": "cpccs_verdad_oculta_2026/animacionesAvanzadas.js#crearPastelPresupuesto",
+  "12": "calefon_gas_por_dentro/escenarios.js#crearAguaRegadera",
+  "13": "lavar_el_pollo/jabon.js#crearJabon",
+  "14": "ventilador_cuarto_vacio/cuarto.js#crearAireEnCirculo",
+  "15": "ventilador_cuarto_vacio/cuarto.js#crearMesita",
+  "16": "piezas_directo/dormitorio.js#crearCama",
+  "17": "piezas_directo/dormitorio.js#crearAlmohada",
+  "18": "piezas_directo/cocina.js#crearOlla",
+  "19": "piezas_directo/hogar.js#crearFregadero",
+  "20": "libreria/2d_lugar#barrio",
+  "21": "libreria/2d_objeto#bolsa_botana",
+  "22": "libreria/2d_lugar#cocina",
+  "23": "libreria/2d_objeto#vaso_agua_hielo",
+  "24": "libreria/2d_objeto#mesa",
+  "25": "libreria/2d_objeto#cama",
+  "26": "libreria/2d_lugar#dormitorio"
+ },
+ "elegidas": []
+}

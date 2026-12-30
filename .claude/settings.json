@@ -30,54 +30,24 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Write|Edit|NotebookEdit|Bash|AskUserQuestion|mcp__filesystem__.*|mcp__desktop-commander__.*",
+        "matcher": "Read|Write|Edit|NotebookEdit|Bash|AskUserQuestion|mcp__filesystem__.*|mcp__desktop-commander__.*",
         "hooks": [
           {
             "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/guardian_reparto.mjs\" hook",
+            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/guardian_claude.mjs\"",
             "timeout": 15
-          }
-        ]
-      },
-      {
-        "matcher": "Read|Bash|mcp__filesystem__read_.*|mcp__desktop-commander__read_.*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/guardian_lecturas.mjs\"",
-            "timeout": 10
-          }
-        ]
-      },
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/vigia.mjs\" antes",
-            "timeout": 10
           }
         ]
       }
     ],
     "PostToolUse": [
       {
-        "matcher": "Write|Edit|NotebookEdit|Bash|AskUserQuestion|mcp__filesystem__.*|mcp__desktop-commander__.*",
+        "matcher": "Read|Write|Edit|NotebookEdit|Bash|AskUserQuestion|mcp__filesystem__.*|mcp__desktop-commander__.*",
         "hooks": [
           {
             "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/guardian_reparto.mjs\" hook",
+            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/guardian_claude.mjs\"",
             "timeout": 15
-          }
-        ]
-      },
-      {
-        "matcher": "Read|Bash|Write|Edit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/guardian_lecturas.mjs\"",
-            "timeout": 10
           }
         ]
       }
@@ -87,7 +57,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/guardian_lecturas.mjs\"",
+            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/guardian_claude.mjs\"",
             "timeout": 10
           }
         ]

@@ -26,6 +26,7 @@ export { crearCorazon, crearPulmones } from '../personajes3d/organos.js';
 export { crearCorazonAbierto } from '../personajes3d/corazon_abierto.js';
 export * from './metales.js';
 export * from './carro.js';
+export * from './carro_puntos.js';
 export * from './autobus.js';
 export * from './bicicleta.js';
 export * from './montar.js';

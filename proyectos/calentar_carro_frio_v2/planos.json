@@ -1,0 +1,2727 @@
+{
+ "foto": "hogar",
+ "importa": [
+  "import { crearRelojTablero, crearCilindroAbierto, crearCocheraCocina, crearHieloCarro, crearVestidoAntiguo, crearLluviaHelada, crearBolsaPan, crearFotoCarro, crearVarillaAceite, crearCucharaMetal, crearBroche, crearManualNuevo, crearTazon, crearTazaAlta, crearEntradaGris } from '../../utileria/piezas2.js';",
+  "import { crearHumoAveria } from '../../../piezas_directo/utileria/mecanica.js';",
+  "import { crearPolvareda, crearVaporCaliente } from '../../../piezas_directo/utileria/efectos.js';"
+ ],
+ "codigo": [
+  "function bajaAcera(p) { const r = raizDe(p); r.position.y -= .11 * ss(1.5, 1.72, r.position.z); r.updateMatrixWorld(true); }",
+  "function empujones(u, a, p) { const d = .1 * u + .05 * Math.sin(u * 5); for (const q of [a, p]) { const r = raizDe(q); r.position.x += d; r.updateMatrixWorld(true); } }",
+  "function come(p, u, k = 1) { p.cabeza.rotation.x += .2 * k * Math.max(0, Math.sin(u * 4.6)); p.cabeza.updateMatrixWorld(true); }",
+  "function sinHielo(a, b) { a.poner({}); b.poner({}); }",
+  "const enMundo = (a, p) => { const r = raizDe(a); r.updateMatrixWorld(true); return r.localToWorld(v3(...p)); };",
+  "function tiembla(a, t, k = 1) { const r = raizDe(a); r.position.y += .0045 * k * (Math.sin(t * 47) + .6 * Math.sin(t * 71)); r.position.z += .002 * k * Math.sin(t * 59); r.updateMatrixWorld(true); }",
+  "function escape(h, a, t, fuerza = 1, z = -.5) { const p = enMundo(a, [-2.4, .3, z]), q = enMundo(a, [-3.4, .5, z * .9]).sub(p).multiplyScalar(.85); h.poner(t, { en: p.toArray(), hacia: q.toArray(), fuerza }); }",
+  "function bocanada(t, u) { const c = cabezaDe(beto); humoG.poner(t, { en: [c.x - 1.5, .5, c.z + .55], hacia: [1.5, .75, -.25], desde: t - u - .5, fuerza: 1.2 }); }",
+  "function vuelaBillete(u) { const r = raizDe(billete), s = Math.max(0, u - .1); r.userData.aposta = true; r.position.set(-6.4 - 2.5 * s, .35 + 1.15 * ss(0, .7, s) + .16 * Math.sin(s * 6), 2.2 - .7 * ss(0, 1, s) + .22 * Math.sin(s * 3.5)); r.rotation.set(.5 * Math.sin(s * 7), s * 3.2, .4 + .5 * Math.sin(s * 5)); r.updateMatrixWorld(true); }",
+  "function cofreHumo(t, u) { const p = enMundo(autoV, [1.7, .95, 0]); humoN.poner(t, { en: p.toArray(), hacia: [.25, .9, .1], desde: t - u + .55 }); }",
+  "function caeFoto(u, t0) { const s = Math.max(0, u - t0), r = raizDe(foto); r.userData.aposta = true; const y = Math.max(-.1, 1.05 - 1.5 * s * s); r.position.set(.95 + .1 * Math.sin(s * 9), y, 2.75); r.rotation.set(-1.2 + .5 * Math.sin(s * 8), .4 + s, .5 * Math.cos(s * 8)); r.updateMatrixWorld(true); }",
+  "function bajoPuerta(t, u) { humo.poner(t, { en: [.12, .07, .42], hacia: [1.25, .4, -.85], desde: t - u - 1.4, fuerza: 1.5 }); }",
+  "function llena(t, k = 1, humoG = ELENCO.humoG) { humoG.poner(t, { en: [-6.6, .5, .5], hacia: [1.5, .5, .05], fuerza: 1.1 * k }); }",
+  "function enTablero(c, a, u) { const r = raizDe(c), p = enMundo(a, [.62, .99, .08]); r.position.copy(p); r.rotation.set(0, .6, .05 * Math.sin(u * 5)); r.updateMatrixWorld(true); }",
+  "function ruedaPelota(u) { const r = raizDe(pelota); r.userData.aposta = true; const z = 2.0 + .62 * u; r.position.set(3.3, .79 - 4.905 * (((u + .2) % .8566) - .4283) ** 2, z); r.rotation.set(z / .11, 0, 0); r.updateMatrixWorld(true); }",
+  "function soplaPolvo(t, u) { const c = raizDe(manual).getWorldPosition(v3(0, 0, 0)), r = raizDe(polvo); r.position.copy(c); polvo.poner(u, ss(.35, .6, u) * (1 - ss(1.1, 1.7, u))); r.updateMatrixWorld(true); }",
+  "function vecina(x, texto, color) { const a = crearAmbiente('calle', { hora: 'dia', texto, color }), g = new T.Group(), r = a.grupo || a; r.position.x = x; g.add(r); return { grupo: g }; }"
+ ],
+ "reparto": {
+  "beto": [
+   "vecino",
+   {
+    "edad": 68,
+    "canas": true
+   }
+  ],
+  "lupe": [
+   "madre",
+   {
+    "ropa": "sueter"
+   }
+  ],
+  "nieta": "nina",
+  "betoJoven": [
+   "vecino",
+   {}
+  ],
+  "otro": [
+   "hermano",
+   {}
+  ],
+  "perro": {
+   "animal": "perro"
+  }
+ },
+ "cosas": {
+  "autoB": {
+   "objeto": "carro",
+   "opciones": {
+    "color": "#27508c"
+   }
+  },
+  "autoL": {
+   "objeto": "carro",
+   "opciones": {
+    "color": "#b8382f"
+   }
+  },
+  "autoV": {
+   "objeto": "carro",
+   "opciones": {
+    "color": "#d9c79a"
+   }
+  },
+  "autoO": {
+   "objeto": "carro",
+   "opciones": {
+    "color": "#5c7f52"
+   }
+  },
+  "humoB": {
+   "js": "crearHumoAveria({ tipo: 'gris', tam: 0.6 })"
+  },
+  "humoL": {
+   "js": "crearHumoAveria({ tipo: 'vapor', tam: 0.2 })"
+  },
+  "humoG": {
+   "js": "crearHumoAveria({ tipo: 'gris', tam: 1.0 })"
+  },
+  "humoV": {
+   "js": "crearHumoAveria({ tipo: 'gris', tam: 0.4 })"
+  },
+  "humoN": {
+   "js": "crearHumoAveria({ tipo: 'blanco', tam: 0.6 })"
+  },
+  "humo": {
+   "js": "crearHumoAveria({ tipo: 'gris', tam: 0.8 })"
+  },
+  "medB": {
+   "js": "crearRelojTablero({ marco: '#27508c', nombre: 'DON BETO', tablero: true })"
+  },
+  "medL": {
+   "js": "crearRelojTablero({ marco: '#b8382f', nombre: 'VECINA', tablero: true })"
+  },
+  "cronometro": {
+   "js": "crearRelojTablero({ tipo: 'segundos', tablero: true })"
+  },
+  "viejo": {
+   "js": "crearVestidoAntiguo(autoV)"
+  },
+  "motor": {
+   "js": "crearCilindroAbierto()"
+  },
+  "escarcha": {
+   "js": "crearHieloCarro(autoB, { donde: 'llanta' })"
+  },
+  "hieloP": {
+   "js": "crearHieloCarro(autoB)"
+  },
+  "cochera": {
+   "js": "crearCocheraCocina()"
+  },
+  "lluvia": {
+   "js": "crearLluviaHelada()"
+  },
+  "bolsaV": {
+   "js": "crearBolsaPan({ pan: false })"
+  },
+  "bolsa": {
+   "js": "crearBolsaPan()"
+  },
+  "foto": {
+   "js": "crearFotoCarro()"
+  },
+  "varilla": {
+   "js": "crearVarillaAceite()"
+  },
+  "cuchara": {
+   "js": "crearCucharaMetal()"
+  },
+  "hebilla": {
+   "js": "crearBroche({ asiento: true })"
+  },
+  "manual": {
+   "js": "crearManualNuevo()"
+  },
+  "tazon": {
+   "js": "crearTazon()"
+  },
+  "polvo": {
+   "js": "crearPolvareda()"
+  },
+  "vapor": {
+   "js": "crearVaporCaliente({ ancho: .3, alto: .4 })"
+  },
+  "billete": {
+   "objeto": "billete",
+   "opciones": {
+    "texto": "$100"
+   }
+  },
+  "taza": {
+   "js": "crearTazaAlta()"
+  },
+  "taza2": {
+   "js": "crearTazaAlta({ color: '#c9583f' })"
+  },
+  "espatula": {
+   "pieza": "piezas_directo/crearEspatula"
+  },
+  "pelota": {
+   "objeto": "pelota",
+   "opciones": {
+    "tipo": "futbol"
+   }
+  },
+  "mesa": "mesa",
+  "mesaC": "mesaRedonda",
+  "silla": "silla",
+  "silla2": "silla",
+  "sillaN": "silla"
+ },
+ "lugares": {
+  "calle": {
+   "listo": "calle",
+   "js": [
+    "vecina(18, 'MERCERÍA', '#3f6f9a')",
+    "vecina(-18, 'ABARROTES', '#4f7a45')"
+   ]
+  },
+  "calleV": {
+   "listo": "calle",
+   "opciones": {
+    "texto": "BOTICA",
+    "color": "#7a4a2c"
+   },
+   "js": [
+    "vecina(18, 'SASTRE', '#5a4a3a')"
+   ]
+  },
+  "casaBeto": {
+   "fondo": "#8d9aa6",
+   "js": [
+    "crearEntradaGris()"
+   ]
+  }
+ },
+ "nombra": {
+  "vecina": "lupe",
+  "aceite": [
+   "motor",
+   "varilla"
+  ],
+  "vidrios": "autoB"
+ },
+ "subtitulos": {
+  "detras": [
+   [
+    2,
+    "temblando"
+   ],
+   [
+    4,
+    "loco"
+   ],
+   [
+    9,
+    "moverte"
+   ]
+  ]
+ },
+ "escenario": [
+  "for (const a of [autoB, autoL, autoV, autoO]) raizDe(a).scale.setScalar(1.25); raizDe(sillaN).scale.setScalar(.82); raizDe(mesa).scale.y = .88; /* con 1.15 la cabeza de don Beto toca el techo */"
+ ],
+ "planos": [
+  {
+   "hora": "dia",
+   "gente": {
+    "beto": {
+     "en": [
+      -1.48,
+      1.36
+     ],
+     "giro": 0,
+     "cara": "tierno",
+     "mano": [
+      {
+       "a": "autoB",
+       "punto": [
+        1.4,
+        0.95,
+        -0.84
+       ],
+       "como": "apoya",
+       "t": 0,
+       "hasta": 0.3
+      },
+      {
+       "a": "autoB",
+       "punto": [
+        1.4,
+        1.0,
+        -0.66
+       ],
+       "como": "acaricia",
+       "t": 0.3
+      }
+     ]
+    }
+   },
+   "cosas": {
+    "autoB": {
+     "en": [
+      -3.4,
+      -0.11,
+      2.75
+     ],
+     "giro": 0,
+     "poner": {
+      "cofre": 0,
+      "direccion": 0,
+      "faros": 1
+     }
+    },
+    "humoB": {
+     "en": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "js": [
+    "sinHielo(escarcha, hieloP, u)",
+    "tiembla(autoB, t); escape(humoB, autoB, t)"
+   ],
+   "a": "beto",
+   "camara": {
+    "desde": [
+     0.1,
+     2.15,
+     5.3
+    ],
+    "mira": [
+     -1.6,
+     1.12,
+     1.7
+    ],
+    "hasta": [
+     -0.35,
+     1.95,
+     4.7
+    ],
+    "fov": 38
+   }
+  },
+  {
+   "gente": {
+    "beto": {
+     "en": [
+      -2.0,
+      1.35
+     ],
+     "giro": 20,
+     "cara": "susto",
+     "luego": [
+      {
+       "t": 0.45,
+       "gesto": "taparse la nariz"
+      }
+     ]
+    }
+   },
+   "cambia": {
+    "beto": "se aparta del cofre"
+   },
+   "cosas": {
+    "humoG": {
+     "en": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "js": [
+    "sinHielo(escarcha, hieloP, u)",
+    "tiembla(autoB, t); escape(humoB, autoB, t)",
+    "bocanada(t, u)",
+    "raizDe(beto).position.z -= .22 * ss(.15, .5, u); raizDe(beto).position.y += .09 * Math.sin(Math.PI * cl((u - .15) / .35))"
+   ],
+   "a": "beto",
+   "camara": "medio golpe"
+  },
+  {
+   "salen": [
+    "beto"
+   ],
+   "cosas": {
+    "humoG": null,
+    "medB": {
+     "en": [
+      0,
+      0.9,
+      30
+     ]
+    }
+   },
+   "js": [
+    "sinHielo(escarcha, hieloP, u)",
+    "medB.poner({ k: .05 + .1 * ss(.25, .7, u), t })"
+   ],
+   "a": "medB",
+   "camara": {
+    "desde": [
+     0.25,
+     1.35,
+     32.3
+    ],
+    "mira": [
+     0,
+     1.21,
+     30
+    ],
+    "hasta": [
+     0.1,
+     1.25,
+     31.35
+    ],
+    "fov": 36
+   }
+  },
+  {
+   "gente": {
+    "lupe": {
+     "camina": [
+      [
+       4.4,
+       -1.5
+      ],
+      [
+       6.5,
+       0.5
+      ]
+     ],
+     "ritmo": "prisa",
+     "cara": "feliz",
+     "tiene": "bolsaV"
+    },
+    "beto": {
+     "en": [
+      -2.0,
+      1.4
+     ],
+     "giro": 40,
+     "cara": "duda",
+     "ve": "lupe"
+    }
+   },
+   "cosas": {
+    "medB": null,
+    "autoL": {
+     "en": [
+      3.4,
+      -0.11,
+      2.75
+     ],
+     "giro": 0,
+     "poner": {
+      "cofre": 0,
+      "direccion": 0,
+      "faros": 0
+     }
+    }
+   },
+   "cambia": {
+    "beto": "vuelve junto a su carro"
+   },
+   "js": [
+    "sinHielo(escarcha, hieloP, u)",
+    "tiembla(autoB, t); escape(humoB, autoB, t)"
+   ],
+   "a": "lupe",
+   "camara": {
+    "desde": [
+     13.2,
+     3.2,
+     6.9
+    ],
+    "mira": [
+     6.0,
+     0.9,
+     2.3
+    ],
+    "hasta": [
+     12.0,
+     2.1,
+     6.4
+    ],
+    "miraHasta": [
+     5.8,
+     1.0,
+     2.0
+    ],
+    "fov": 56
+   }
+  },
+  {
+   "salen": [
+    "lupe"
+   ],
+   "gente": {
+    "beto": {
+     "en": [
+      -1.5,
+      1.3
+     ],
+     "giro": 15,
+     "cara": "cansado",
+     "luego": [
+      {
+       "t": 0.1,
+       "gesto": "brazos cruzados"
+      },
+      {
+       "t": 1.3,
+       "gesto": "brazos cruzados"
+      }
+     ]
+    }
+   },
+   "cambia": {
+    "beto": "va y viene junto al carro"
+   },
+   "js": [
+    "sinHielo(escarcha, hieloP, u)",
+    "tiembla(autoB, t, 2.6); escape(humoB, autoB, t, 1.6)",
+    "raizDe(beto).position.y += .08 * Math.abs(Math.sin(u * 8.5)) * ss(.2, .5, u)"
+   ],
+   "a": "beto",
+   "camara": {
+    "desde": [
+     2.9,
+     1.85,
+     6.3
+    ],
+    "mira": [
+     -1.75,
+     0.92,
+     1.95
+    ],
+    "hasta": [
+     2.1,
+     1.75,
+     5.6
+    ],
+    "miraHasta": [
+     -1.65,
+     1.0,
+     1.8
+    ],
+    "fov": 40
+   }
+  },
+  {
+   "gente": {
+    "lupe": {
+     "maneja": "autoL",
+     "cara": "feliz"
+    },
+    "beto": {
+     "en": [
+      -1.9,
+      1.35
+     ],
+     "giro": 70,
+     "cara": "duda",
+     "ve": "lupe"
+    }
+   },
+   "cosas": {
+    "autoL": {
+     "rueda": [
+      [
+       3.4,
+       2.75
+      ],
+      [
+       8.9,
+       2.75
+      ]
+     ],
+     "poner": {
+      "cofre": 0,
+      "direccion": 0,
+      "faros": 1
+     }
+    }
+   },
+   "cambia": {
+    "beto": "la sigue con la mirada"
+   },
+   "js": [
+    "sinHielo(escarcha, hieloP, u)",
+    "tiembla(autoB, t); escape(humoB, autoB, t)",
+    "escape(humoL, autoL, t, .5)"
+   ],
+   "a": "autoL",
+   "camara": {
+    "desde": [
+     12.0,
+     1.6,
+     6.2
+    ],
+    "mira": "autoL",
+    "hasta": [
+     13.6,
+     1.7,
+     6.2
+    ],
+    "fov": 42
+   }
+  },
+  {
+   "salen": [
+    "beto",
+    "lupe"
+   ],
+   "cosas": {
+    "autoL": null,
+    "medL": {
+     "en": [
+      0,
+      0.9,
+      30
+     ],
+     "poner": {
+      "k": [
+       0.1,
+       0.62
+      ]
+     }
+    },
+    "humoB": null,
+    "autoB": null
+   },
+   "a": "medL",
+   "camara": {
+    "desde": [
+     0,
+     1.25,
+     32.1
+    ],
+    "mira": [
+     0,
+     1.21,
+     30
+    ],
+    "hasta": [
+     0,
+     1.22,
+     31.5
+    ],
+    "fov": 36
+   },
+   "js": [
+    "sinHielo(escarcha, hieloP, u)",
+    "medL.poner({ k: .1 + .55 * ss(.2, 1.3, u), t })"
+   ],
+   "partida": {
+    "lugar": "calle",
+    "cosas": {
+     "medB": {
+      "en": [
+       8,
+       0.9,
+       30
+      ],
+      "poner": {
+       "k": [
+        0.14,
+        0.2
+       ]
+      }
+     }
+    },
+    "a": "medB",
+    "camara": {
+     "desde": [
+      8,
+      1.25,
+      32.1
+     ],
+     "mira": [
+      8,
+      1.21,
+      30
+     ],
+     "hasta": [
+      8,
+      1.22,
+      31.5
+     ],
+     "fov": 36
+    }
+   }
+  },
+  {
+   "gente": {
+    "beto": {
+     "camina": [
+      [
+       -4.4,
+       1.2
+      ],
+      [
+       -12.4,
+       1.2
+      ]
+     ],
+     "ritmo": "trote",
+     "cara": "susto",
+     "ve": "billete"
+    }
+   },
+   "cosas": {
+    "medL": null,
+    "medB": null,
+    "autoB": {
+     "en": [
+      -3.4,
+      -0.11,
+      2.75
+     ],
+     "giro": 0,
+     "poner": {
+      "cofre": 0,
+      "direccion": 0,
+      "faros": 1
+     }
+    },
+    "humoB": {
+     "en": [
+      0,
+      0,
+      0
+     ]
+    },
+    "billete": {
+     "en": [
+      -6.2,
+      0.3,
+      2.2
+     ]
+    }
+   },
+   "js": [
+    "sinHielo(escarcha, hieloP, u)",
+    "tiembla(autoB, t); escape(humoB, autoB, t)",
+    "vuelaBillete(u, billete)"
+   ],
+   "a": "beto",
+   "camara": {
+    "desde": [
+     -9.6,
+     1.3,
+     5.6
+    ],
+    "mira": [
+     -5.2,
+     1.05,
+     1.7
+    ],
+    "hasta": [
+     -16.6,
+     1.35,
+     5.0
+    ],
+    "miraHasta": [
+     -12.6,
+     1.1,
+     1.5
+    ],
+    "fov": 42,
+    "pulso": true
+   }
+  },
+  {
+   "salen": [
+    "beto"
+   ],
+   "gente": {
+    "perro": {
+     "camina": [
+      [
+       -5.6,
+       5.2
+      ],
+      [
+       -1.6,
+       5.2
+      ]
+     ],
+     "ritmo": "trote",
+     "cara": "alegre"
+    }
+   },
+   "cosas": {
+    "billete": null
+   },
+   "js": [
+    "sinHielo(escarcha, hieloP, u)",
+    "tiembla(autoB, t); escape(humoB, autoB, t)"
+   ],
+   "a": "perro",
+   "camara": {
+    "desde": [
+     -3.6,
+     0.75,
+     8.8
+    ],
+    "mira": [
+     -4.2,
+     0.45,
+     4.2
+    ],
+    "hasta": [
+     -2.2,
+     0.7,
+     8.8
+    ],
+    "miraHasta": [
+     -2.6,
+     0.45,
+     4.2
+    ],
+    "fov": 40
+   }
+  },
+  {
+   "con": [
+    "autoB"
+   ],
+   "salen": [
+    "perro"
+   ],
+   "cosas": {
+    "escarcha": {
+     "en": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "js": [
+    "sinHielo(escarcha, hieloP, u)",
+    "tiembla(autoB, t); escape(humoB, autoB, t)",
+    "escarcha.poner({ cubre: .62 * ss(.1, 2.6, u) })"
+   ],
+   "a": "autoB",
+   "camara": {
+    "desde": [
+     -0.3,
+     0.95,
+     6.7
+    ],
+    "mira": [
+     -1.6,
+     0.42,
+     3.8
+    ],
+    "hasta": [
+     -1.0,
+     0.65,
+     5.8
+    ],
+    "miraHasta": [
+     -1.6,
+     0.34,
+     3.8
+    ],
+    "fov": 36
+   }
+  },
+  {
+   "gente": {
+    "beto": {
+     "en": [
+      -1.5,
+      1.35
+     ],
+     "giro": 10,
+     "cara": "tierno",
+     "tiene": "foto enseña",
+     "ve": "foto"
+    }
+   },
+   "cambia": {
+    "beto": "vuelve de correr tras el billete"
+   },
+   "cosas": {
+    "escarcha": null
+   },
+   "js": [
+    "sinHielo(escarcha, hieloP, u)",
+    "tiembla(autoB, t); escape(humoB, autoB, t)"
+   ],
+   "a": "beto",
+   "camara": "medio acercar"
+  },
+  {
+   "foto": "epoca",
+   "titulo": {
+    "texto": "HACE 50 AÑOS",
+    "y": 250
+   },
+   "salen": [
+    "beto"
+   ],
+   "gente": {
+    "betoJoven": {
+     "maneja": "autoV",
+     "cara": "preocupado"
+    }
+   },
+   "cosas": {
+    "autoV": {
+     "rueda": [
+      [
+       -6.2,
+       3.4
+      ],
+      [
+       -0.2,
+       3.4
+      ]
+     ],
+     "alto": -0.11,
+     "lanzado": true,
+     "poner": {
+      "cofre": 0,
+      "direccion": 0,
+      "faros": 0.4
+     }
+    },
+    "humoV": {
+     "en": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "js": [
+    "sinHielo(escarcha, hieloP, u)",
+    "tiembla(autoV, t, 2.2); escape(humoV, autoV, t, 1.2)"
+   ],
+   "a": "autoV",
+   "camara": {
+    "desde": [
+     1.9,
+     1.35,
+     7.4
+    ],
+    "mira": "autoV",
+    "hasta": [
+     3.6,
+     1.3,
+     6.6
+    ],
+    "fov": 44
+   }
+  },
+  {
+   "gente": {
+    "betoJoven": {
+     "maneja": "autoV",
+     "cara": "susto"
+    }
+   },
+   "cosas": {
+    "autoV": {
+     "rueda": [
+      [
+       -0.2,
+       3.4
+      ],
+      [
+       0.9,
+       3.4
+      ]
+     ],
+     "lanzado": true,
+     "frena": true,
+     "poner": {
+      "cofre": 0,
+      "direccion": 0,
+      "faros": [
+       0.5,
+       0
+      ]
+     }
+    },
+    "humoN": {
+     "en": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "js": [
+    "sinHielo(escarcha, hieloP, u)",
+    "tiembla(autoV, t, 4 * (1 - ss(.7, 1, u))); cofreHumo(t, u)"
+   ],
+   "a": "betoJoven",
+   "camara": {
+    "desde": [
+     4.4,
+     1.75,
+     4.5
+    ],
+    "mira": [
+     1.35,
+     1.0,
+     3.4
+    ],
+    "hasta": [
+     4.0,
+     1.65,
+     4.2
+    ],
+    "fov": 38,
+    "pulso": true
+   }
+  },
+  {
+   "gente": {
+    "betoJoven": {
+     "en": [
+      -2.5,
+      3.4
+     ],
+     "giro": 90,
+     "cara": "esfuerzo",
+     "mano": [
+      {
+       "a": "autoV",
+       "punto": [
+        -2.33,
+        0.95,
+        0.24
+       ],
+       "como": "apoya",
+       "lado": "D",
+       "t": 0,
+       "hasta": 0.3
+      },
+      {
+       "a": "autoV",
+       "punto": [
+        -2.33,
+        0.95,
+        -0.24
+       ],
+       "como": "apoya",
+       "lado": "I",
+       "t": 0,
+       "hasta": 0.3
+      },
+      {
+       "a": "autoV",
+       "punto": [
+        -2.2,
+        1.0,
+        0.24
+       ],
+       "como": "empuja",
+       "lado": "D",
+       "t": 0.3
+      },
+      {
+       "a": "autoV",
+       "punto": [
+        -2.2,
+        1.0,
+        -0.24
+       ],
+       "como": "empuja",
+       "lado": "I",
+       "t": 0.3
+      }
+     ]
+    }
+   },
+   "cosas": {
+    "autoV": {
+     "en": [
+      0.9,
+      -0.11,
+      3.4
+     ],
+     "giro": 0,
+     "poner": {
+      "cofre": 0,
+      "direccion": 0,
+      "faros": 0
+     }
+    },
+    "humoN": null,
+    "humoV": null
+   },
+   "cambia": {
+    "betoJoven": "se baja a empujar"
+   },
+   "js": [
+    "sinHielo(escarcha, hieloP, u)",
+    "bajaAcera(betoJoven); empujones(u, autoV, betoJoven)"
+   ],
+   "a": "betoJoven",
+   "camara": {
+    "desde": [
+     -4.9,
+     1.5,
+     7.6
+    ],
+    "mira": [
+     -2.1,
+     0.95,
+     3.4
+    ],
+    "hasta": [
+     -4.4,
+     1.4,
+     7.2
+    ],
+    "miraHasta": [
+     -1.8,
+     0.95,
+     3.4
+    ],
+    "fov": 46
+   }
+  },
+  {
+   "foto": "hogar",
+   "cosas": {
+    "motor": {
+     "en": [
+      0,
+      0,
+      0.6
+     ]
+    }
+   },
+   "js": [
+    "sinHielo(escarcha, hieloP, u)",
+    "motor.poner({ t, giro: t * 3, sensor: ss(.5, 1.2, u) })"
+   ],
+   "a": "motor",
+   "camara": {
+    "desde": [
+     1.5,
+     1.9,
+     3.9
+    ],
+    "mira": [
+     0.1,
+     1.45,
+     0.6
+    ],
+    "hasta": [
+     1.35,
+     1.55,
+     2.55
+    ],
+    "miraHasta": [
+     0.38,
+     1.5,
+     0.6
+    ],
+    "fov": 38
+   }
+  },
+  {
+   "js": [
+    "sinHielo(escarcha, hieloP, u)",
+    "motor.poner({ t, giro: t * 5, sensor: 1, chorro: .9 + 1.1 * ss(at(5, 'más') - at(5, 'y'), at(5, 'más') - at(5, 'y') + .35, u) })"
+   ],
+   "a": "motor",
+   "camara": {
+    "desde": [
+     -0.35,
+     1.75,
+     2.5
+    ],
+    "mira": [
+     0,
+     1.42,
+     0.6
+    ],
+    "hasta": [
+     -0.2,
+     1.6,
+     2.05
+    ],
+    "miraHasta": [
+     0,
+     1.36,
+     0.6
+    ],
+    "fov": 38
+   }
+  },
+  {
+   "salen": [
+    "betoJoven"
+   ],
+   "gente": {
+    "beto": {
+     "en": [
+      0.35,
+      3.0
+     ],
+     "giro": 35,
+     "cara": "duda",
+     "tiene": "foto",
+     "ve": "autoL"
+    },
+    "lupe": {
+     "maneja": "autoL",
+     "cara": "feliz"
+    }
+   },
+   "cosas": {
+    "autoV": null,
+    "autoB": {
+     "en": [
+      -3.4,
+      -0.11,
+      2.75
+     ],
+     "giro": 0,
+     "poner": {
+      "cofre": 0,
+      "direccion": 0,
+      "faros": 1
+     }
+    },
+    "humoB": {
+     "en": [
+      0,
+      0,
+      0
+     ]
+    },
+    "autoL": {
+     "rueda": [
+      [
+       -4.2,
+       5.7
+      ],
+      [
+       -1.6,
+       5.7
+      ]
+     ],
+     "alto": -0.11,
+     "lanzado": true,
+     "frena": true,
+     "poner": {
+      "cofre": 0,
+      "direccion": 0,
+      "faros": 1
+     }
+    }
+   },
+   "cambia": {
+    "beto": "ya espera delante de su carro"
+   },
+   "js": [
+    "sinHielo(escarcha, hieloP, u)",
+    "tiembla(autoB, t); escape(humoB, autoB, t)",
+    "bajaAcera(beto)"
+   ],
+   "a": "autoL",
+   "camara": {
+    "desde": [
+     6.0,
+     1.7,
+     4.7
+    ],
+    "mira": [
+     0,
+     1.0,
+     4.25
+    ],
+    "hasta": [
+     5.4,
+     1.6,
+     4.6
+    ],
+    "fov": 46
+   }
+  },
+  {
+   "gente": {
+    "lupe": {
+     "en": [
+      0.5,
+      3.55
+     ],
+     "giro": 95,
+     "cara": "feliz",
+     "tiene": "bolsa enseña"
+    },
+    "beto": {
+     "en": [
+      0.45,
+      2.5
+     ],
+     "giro": 85,
+     "cara": "sorpresa",
+     "tiene": null,
+     "ve": "bolsa",
+     "luego": [
+      {
+       "t": 0.45,
+       "gesto": "encoger hombros"
+      }
+     ]
+    }
+   },
+   "cambia": {
+    "lupe": "se baja con el pan",
+    "beto": "se acerca a verla"
+   },
+   "cosas": {
+    "foto": {
+     "en": [
+      0.95,
+      1.05,
+      2.75
+     ]
+    },
+    "autoL": {
+     "en": [
+      -1.6,
+      -0.11,
+      5.9
+     ],
+     "giro": 0,
+     "poner": {
+      "cofre": 0,
+      "direccion": 0,
+      "faros": 0
+     }
+    }
+   },
+   "js": [
+    "sinHielo(escarcha, hieloP, u)",
+    "tiembla(autoB, t); escape(humoB, autoB, t)",
+    "caeFoto(u, .12)",
+    "bajaAcera(lupe); bajaAcera(beto)"
+   ],
+   "a": [
+    "beto",
+    "lupe"
+   ],
+   "camara": {
+    "desde": [
+     4.6,
+     1.55,
+     3.1
+    ],
+    "mira": [
+     0.4,
+     1.05,
+     3.02
+    ],
+    "hasta": [
+     4.0,
+     1.5,
+     3.1
+    ],
+    "fov": 40
+   }
+  },
+  {
+   "salen": [
+    "beto",
+    "lupe"
+   ],
+   "js": [
+    "sinHielo(escarcha, hieloP, u)",
+    "motor.poner({ t, giro: 0.4 + u * .2, sensor: 1, resbala: .06 + .2 * u })"
+   ],
+   "a": "motor",
+   "camara": {
+    "desde": [
+     0.25,
+     1.6,
+     2.3
+    ],
+    "mira": [
+     0,
+     1.36,
+     0.4
+    ],
+    "hasta": [
+     0.12,
+     1.25,
+     1.95
+    ],
+    "miraHasta": [
+     0,
+     1.1,
+     0.4
+    ],
+    "fov": 36
+   }
+  },
+  {
+   "js": [
+    "sinHielo(escarcha, hieloP, u)",
+    "motor.poner({ t, giro: u * 2.2, sensor: 1, resbala: .5 + .25 * u, cae: ss(1.0, 1.7, u), mezcla: ss(1.9, 3.6, u) })"
+   ],
+   "a": "motor",
+   "camara": {
+    "desde": [
+     0.2,
+     1.45,
+     2.3
+    ],
+    "mira": [
+     0,
+     1.15,
+     0.5
+    ],
+    "hasta": [
+     0.35,
+     0.75,
+     2.1
+    ],
+    "miraHasta": [
+     0,
+     0.42,
+     0.5
+    ],
+    "fov": 38
+   }
+  },
+  {
+   "lugar": "calle",
+   "gente": {
+    "lupe": {
+     "en": [
+      0.5,
+      3.1
+     ],
+     "giro": 100,
+     "cara": "preocupado",
+     "tiene": "varilla enseña",
+     "ve": "varilla"
+    },
+    "beto": {
+     "en": [
+      0.45,
+      2.42
+     ],
+     "giro": 80,
+     "cara": "duda",
+     "tiene": null,
+     "ve": "varilla",
+     "luego": [
+      {
+       "t": [
+        6,
+        "aceite",
+        2
+       ],
+       "gesto": "manos a la cabeza",
+       "cara": "susto"
+      }
+     ]
+    }
+   },
+   "cosas": {
+    "autoL": null,
+    "foto": null,
+    "autoB": {
+     "en": [
+      -3.4,
+      -0.11,
+      2.75
+     ],
+     "giro": 0,
+     "poner": {
+      "cofre": 1,
+      "direccion": 0,
+      "faros": 1
+     }
+    }
+   },
+   "cambia": {
+    "lupe": "le abre el cofre",
+    "beto": "mira su motor"
+   },
+   "js": [
+    "sinHielo(escarcha, hieloP, u)",
+    "tiembla(autoB, t); escape(humoB, autoB, t)",
+    "varilla.poner({ gota: u * 1.7 })",
+    "bajaAcera(lupe); bajaAcera(beto)"
+   ],
+   "a": [
+    "beto",
+    "lupe"
+   ],
+   "camara": {
+    "desde": [
+     4.25,
+     1.35,
+     3.0
+    ],
+    "mira": [
+     0.45,
+     0.92,
+     2.86
+    ],
+    "hasta": [
+     3.85,
+     1.3,
+     2.82
+    ],
+    "miraHasta": [
+     0.4,
+     0.95,
+     2.8
+    ],
+    "fov": 42
+   }
+  },
+  {
+   "salen": [
+    "lupe"
+   ],
+   "hora": "dia",
+   "gente": {
+    "beto": {
+     "maneja": "autoB",
+     "cara": "preocupado"
+    }
+   },
+   "cosas": {
+    "cochera": {
+     "en": [
+      0,
+      0,
+      0
+     ],
+     "poner": {
+      "porton": 1
+     }
+    },
+    "lluvia": {
+     "en": [
+      -11.5,
+      0,
+      -0.4
+     ]
+    },
+    "humoB": {
+     "en": [
+      0,
+      0,
+      0
+     ]
+    },
+    "autoB": {
+     "rueda": [
+      [
+       -10.6,
+       -0.6
+      ],
+      [
+       -3.9,
+       -0.6
+      ]
+     ],
+     "t": 0,
+     "poner": {
+      "cofre": 0,
+      "direccion": 0,
+      "faros": 1
+     }
+    }
+   },
+   "cambia": {
+    "beto": "otra mañana"
+   },
+   "js": [
+    "sinHielo(escarcha, hieloP, u)",
+    "tiembla(autoB, t, .6); escape(humoB, autoB, t, 1.3); lluvia.poner(t)"
+   ],
+   "a": "autoB",
+   "camara": {
+    "desde": [
+     -8.2,
+     1.9,
+     7.4
+    ],
+    "mira": [
+     -9.2,
+     0.8,
+     -0.5
+    ],
+    "hasta": [
+     -5.4,
+     1.8,
+     7.6
+    ],
+    "miraHasta": [
+     -5.2,
+     0.9,
+     -0.6
+    ],
+    "fov": 46
+   }
+  },
+  {
+   "salen": [
+    "beto"
+   ],
+   "gente": {
+    "nieta": {
+     "en": [
+      1.5,
+      -0.92
+     ],
+     "giro": 0,
+     "cara": "feliz",
+     "mano": [
+      {
+       "a": "mesa",
+       "punto": [
+        -0.17,
+        0.75,
+        -0.36
+       ],
+       "como": "apoya",
+       "lado": "D",
+       "t": 0
+      },
+      {
+       "a": "mesa",
+       "punto": [
+        0.17,
+        0.75,
+        -0.36
+       ],
+       "como": "apoya",
+       "lado": "I",
+       "t": 0
+      }
+     ],
+     "luego": [
+      {
+       "t": 0.8,
+       "ve": "tazon"
+      },
+      {
+       "t": 1.5,
+       "ve": "camara"
+      }
+     ]
+    }
+   },
+   "cosas": {
+    "lluvia": null,
+    "cochera": {
+     "en": [
+      0,
+      0,
+      0
+     ],
+     "poner": {
+      "porton": [
+       1,
+       0
+      ]
+     }
+    },
+    "autoB": {
+     "en": [
+      -3.9,
+      0,
+      -0.6
+     ],
+     "giro": 0,
+     "poner": {
+      "cofre": 0,
+      "direccion": 0,
+      "faros": 1
+     }
+    },
+    "mesa": {
+     "en": [
+      1.5,
+      0,
+      -0.28
+     ]
+    },
+    "sillaN": {
+     "en": [
+      1.75,
+      0,
+      -1.62
+     ],
+     "giro": 0
+    },
+    "tazon": {
+     "en": [
+      1.5,
+      0.66,
+      -0.45
+     ]
+    },
+    "humo": {
+     "en": [
+      0,
+      0,
+      0
+     ]
+    },
+    "cuchara": {
+     "en": [
+      1.3,
+      0.666,
+      -0.42
+     ]
+    }
+   },
+   "js": [
+    "sinHielo(escarcha, hieloP, u)",
+    "escape(humoB, autoB, t, 1.5); humo.poner(t, { en: [.12, .07, .42], hacia: [.7, .25, -.5], desde: t - u + .5, fuerza: 1.1 })",
+    "come(nieta, u)"
+   ],
+   "a": "nieta",
+   "camara": {
+    "desde": [
+     0.2,
+     2.0,
+     7.6
+    ],
+    "mira": [
+     0.45,
+     1.0,
+     -0.6
+    ],
+    "hasta": [
+     0.75,
+     1.5,
+     6.0
+    ],
+    "miraHasta": [
+     0.75,
+     1.0,
+     -0.6
+    ],
+    "fov": 54
+   }
+  },
+  {
+   "cosas": {
+    "humo": {
+     "en": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "gente": {
+    "nieta": {
+     "cara": "feliz",
+     "mano": [
+      {
+       "a": "mesa",
+       "punto": [
+        -0.17,
+        0.75,
+        -0.36
+       ],
+       "como": "apoya",
+       "lado": "D",
+       "t": 0
+      },
+      {
+       "a": "mesa",
+       "punto": [
+        0.17,
+        0.75,
+        -0.36
+       ],
+       "como": "apoya",
+       "lado": "I",
+       "t": 0
+      }
+     ],
+     "luego": [
+      {
+       "t": "gas",
+       "cara": "duda",
+       "ve": "tazon"
+      },
+      {
+       "t": "puede",
+       "cara": "cansado"
+      }
+     ]
+    }
+   },
+   "js": [
+    "sinHielo(escarcha, hieloP, u)",
+    "bajoPuerta(t, u, humo); come(nieta, u, 1 - ss(.9, 1.3, u))"
+   ],
+   "a": "nieta",
+   "camara": {
+    "desde": [
+     3.7,
+     1.35,
+     3.4
+    ],
+    "mira": [
+     0.85,
+     0.8,
+     -0.2
+    ],
+    "hasta": [
+     3.35,
+     1.3,
+     2.9
+    ],
+    "miraHasta": [
+     1.05,
+     0.88,
+     -0.45
+    ],
+    "fov": 56
+   }
+  },
+  {
+   "salen": [
+    "nieta"
+   ],
+   "gente": {
+    "beto": {
+     "en": [
+      -0.6,
+      0.75
+     ],
+     "giro": -60,
+     "cara": "susto",
+     "luego": [
+      {
+       "t": "abierto",
+       "cara": "miedo"
+      }
+     ]
+    }
+   },
+   "cambia": {
+    "beto": "baja del carro"
+   },
+   "con": [
+    "beto",
+    "cochera"
+   ],
+   "cosas": {
+    "humo": null,
+    "humoG": {
+     "en": [
+      0,
+      0,
+      0
+     ]
+    },
+    "cochera": {
+     "en": [
+      0,
+      0,
+      0
+     ],
+     "poner": {
+      "porton": [
+       0,
+       1
+      ]
+     }
+    }
+   },
+   "js": [
+    "sinHielo(escarcha, hieloP, u)",
+    "cochera.poner({ porton: .45 + .55 * ss(0, .75, u) }); escape(humoB, autoB, t, 1.8, .5); llena(t, 1.2, humoG)"
+   ],
+   "a": "beto",
+   "camara": {
+    "desde": [
+     -12.6,
+     1.25,
+     1.35
+    ],
+    "mira": [
+     -4,
+     1.15,
+     0.1
+    ],
+    "hasta": [
+     -10.2,
+     1.35,
+     1.35
+    ],
+    "miraHasta": [
+     -1.5,
+     1.2,
+     0.45
+    ],
+    "fov": 38
+   }
+  },
+  {
+   "gente": {
+    "beto": {
+     "camina": [
+      [
+       -5.6,
+       0.85
+      ],
+      [
+       -9.3,
+       0.7
+      ]
+     ],
+     "ritmo": "trote",
+     "cara": "susto"
+    },
+    "nieta": {
+     "camina": [
+      [
+       -6.4,
+       1.3
+      ],
+      [
+       -10.2,
+       1.5
+      ]
+     ],
+     "ritmo": "trote",
+     "cara": "preocupado"
+    }
+   },
+   "cambia": {
+    "beto": "va por ella",
+    "nieta": "él la saca"
+   },
+   "cosas": {
+    "cochera": {
+     "en": [
+      0,
+      0,
+      0
+     ],
+     "poner": {
+      "porton": 1
+     }
+    },
+    "mesa": null,
+    "sillaN": null,
+    "tazon": null,
+    "autoB": {
+     "en": [
+      -3.9,
+      0,
+      -0.6
+     ],
+     "giro": 0,
+     "poner": {
+      "cofre": 0,
+      "direccion": 0,
+      "faros": [
+       1,
+       0
+      ]
+     }
+    },
+    "cuchara": null,
+    "humo": null
+   },
+   "js": [
+    "sinHielo(escarcha, hieloP, u)",
+    "escape(humoB, autoB, t, 1.8 * (1 - ss(.55, 1.0, u)), .5); llena(t, 1.2 - .7 * ss(.6, 1.4, u))"
+   ],
+   "a": [
+    "beto",
+    "nieta"
+   ],
+   "camara": {
+    "desde": [
+     -14.4,
+     1.15,
+     2.5
+    ],
+    "mira": [
+     -8.0,
+     0.95,
+     0.9
+    ],
+    "hasta": [
+     -15.2,
+     1.2,
+     2.6
+    ],
+    "miraHasta": [
+     -9.6,
+     1.0,
+     1.1
+    ],
+    "fov": 40,
+    "pulso": true
+   }
+  },
+  {
+   "salen": [
+    "nieta"
+   ],
+   "gente": {
+    "beto": {
+     "maneja": "autoB",
+     "cara": "feliz"
+    }
+   },
+   "cosas": {
+    "humoG": null,
+    "autoB": {
+     "en": [
+      -3.4,
+      -0.11,
+      2.75
+     ],
+     "giro": 0,
+     "poner": {
+      "cofre": 0,
+      "direccion": 0,
+      "faros": [
+       0,
+       1
+      ]
+     }
+    },
+    "humoB": {
+     "en": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "cambia": {
+    "beto": "otra mañana, al volante"
+   },
+   "js": [
+    "sinHielo(escarcha, hieloP, u)",
+    "tiembla(autoB, t, 2.5 * ss(.2, .35, u) * (1 - ss(.6, 1.1, u)) + .3 * ss(.2, .35, u)); escape(humoB, autoB, t, ss(.2, .6, u))"
+   ],
+   "a": "beto",
+   "camara": {
+    "desde": [
+     0.7,
+     1.55,
+     5.0
+    ],
+    "mira": [
+     -2.9,
+     0.95,
+     2.9
+    ],
+    "hasta": [
+     0.1,
+     1.4,
+     4.4
+    ],
+    "miraHasta": [
+     -3.0,
+     1.0,
+     2.9
+    ],
+    "fov": 38
+   }
+  },
+  {
+   "salen": [
+    "beto"
+   ],
+   "cosas": {
+    "hebilla": {
+     "en": [
+      0,
+      0.8,
+      30
+     ]
+    },
+    "autoB": null,
+    "humoB": null
+   },
+   "js": [
+    "sinHielo(escarcha, hieloP, u)",
+    "hebilla.poner({ entra: ss(.1, at(8, 'cinturón') - at(8, 'ponte') + .15, u) })"
+   ],
+   "a": "hebilla",
+   "camara": {
+    "desde": [
+     0.3,
+     1.25,
+     31.5
+    ],
+    "mira": [
+     0,
+     0.98,
+     30
+    ],
+    "hasta": [
+     0.12,
+     1.1,
+     31.0
+    ],
+    "miraHasta": [
+     0,
+     0.95,
+     30
+    ],
+    "fov": 34
+   }
+  },
+  {
+   "cosas": {
+    "hebilla": null,
+    "cronometro": {
+     "en": [
+      0,
+      0.9,
+      30
+     ]
+    }
+   },
+   "js": [
+    "sinHielo(escarcha, hieloP, u)",
+    "cronometro.poner({ k: ss(.05, at(8, 'segundos') - at(8, 'espera') + .1, u), t })"
+   ],
+   "a": "cronometro",
+   "camara": {
+    "desde": [
+     -0.3,
+     1.35,
+     32.2
+    ],
+    "mira": [
+     0,
+     1.21,
+     30
+    ],
+    "hasta": [
+     0,
+     1.24,
+     31.25
+    ],
+    "fov": 36
+   }
+  },
+  {
+   "gente": {
+    "beto": {
+     "maneja": "autoB",
+     "cara": "feliz"
+    }
+   },
+   "cosas": {
+    "cronometro": null,
+    "autoB": {
+     "rueda": [
+      [
+       -3.4,
+       2.75
+      ],
+      [
+       2.6,
+       3.4
+      ]
+     ],
+     "alto": -0.11,
+     "poner": {
+      "cofre": 0,
+      "direccion": 0,
+      "faros": 1
+     }
+    },
+    "taza": {
+     "en": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "cambia": {
+    "beto": "sale manejando"
+   },
+   "js": [
+    "sinHielo(escarcha, hieloP, u)",
+    "enTablero(taza, autoB, u)"
+   ],
+   "a": "autoB",
+   "camara": {
+    "desde": [
+     1.6,
+     1.6,
+     4.7
+    ],
+    "mira": "beto",
+    "hasta": [
+     5.8,
+     1.55,
+     5.1
+    ],
+    "fov": 40
+   }
+  },
+  {
+   "con": [
+    "autoB"
+   ],
+   "gente": {
+    "beto": {
+     "maneja": "autoB",
+     "cara": "duda",
+     "luego": [
+      {
+       "t": 0.7,
+       "cara": "susto",
+       "ve": "camara"
+      },
+      {
+       "t": 1.4,
+       "cara": "duda",
+       "ve": "autoB"
+      },
+      {
+       "t": "hielo",
+       "cara": "enojo",
+       "ve": "camara"
+      }
+     ]
+    }
+   },
+   "cosas": {
+    "taza": null,
+    "autoB": {
+     "en": [
+      -3.4,
+      -0.11,
+      2.75
+     ],
+     "giro": 0,
+     "poner": {
+      "cofre": 0,
+      "direccion": [
+       -0.4,
+       0.45
+      ],
+      "faros": 0
+     }
+    },
+    "hieloP": {
+     "en": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "cambia": {
+    "beto": "otra mañana"
+   },
+   "js": [
+    "sinHielo(escarcha, hieloP, u)",
+    "tiembla(autoB, t, .8); beto.cabeza.rotation.y += .34 * Math.sin(u * 4.2) * ss(.3, .6, u); beto.cabeza.updateMatrixWorld(true)",
+    "hieloP.poner({ cubre: .1 + .9 * cl(u / (at(9, 'límpialos') - at(9, 'si'))) ** 2.4 })"
+   ],
+   "a": "autoB",
+   "camara": {
+    "desde": [
+     0.9,
+     1.95,
+     3.3
+    ],
+    "mira": [
+     -2.6,
+     1.15,
+     2.75
+    ],
+    "hasta": [
+     0.2,
+     1.85,
+     3.0
+    ],
+    "miraHasta": [
+     -2.7,
+     1.12,
+     2.75
+    ],
+    "fov": 36
+   }
+  },
+  {
+   "gente": {
+    "beto": {
+     "cara": "enojo",
+     "en": [
+      -2.28,
+      1.36
+     ],
+     "giro": 0,
+     "mano": [
+      {
+       "a": "autoB",
+       "punto": [
+        0.74,
+        1.1,
+        -0.8
+       ],
+       "como": "apoya",
+       "con": "espatula",
+       "t": 0.1,
+       "hasta": 0.42
+      },
+      {
+       "a": "autoB",
+       "punto": [
+        0.74,
+        1.2,
+        -0.64
+       ],
+       "como": "raspa",
+       "con": "espatula",
+       "t": 0.42
+      }
+     ]
+    }
+   },
+   "cambia": {
+    "beto": "se baja a raspar"
+   },
+   "js": [
+    "sinHielo(escarcha, hieloP, u)",
+    "hieloP.poner({ cubre: 1, limpia: .13 + .2 * ss(.42, 1.9, u) })"
+   ],
+   "a": "beto",
+   "camara": {
+    "desde": [
+     -0.5,
+     2.45,
+     5.1
+    ],
+    "mira": [
+     -2.35,
+     1.3,
+     1.95
+    ],
+    "hasta": [
+     -0.8,
+     2.3,
+     4.7
+    ],
+    "fov": 38
+   }
+  },
+  {
+   "gente": {
+    "nieta": {
+     "camina": [
+      [
+       3.5,
+       1.25
+      ],
+      [
+       3.4,
+       2.45
+      ]
+     ],
+     "ritmo": "trote",
+     "cara": "feliz"
+    },
+    "beto": {
+     "en": [
+      3.05,
+      1.0
+     ],
+     "giro": 60,
+     "cara": "susto",
+     "ve": "nieta",
+     "luego": [
+      {
+       "t": "sí",
+       "gesto": "manos a la cabeza",
+       "ve": "nieta"
+      }
+     ]
+    }
+   },
+   "cosas": {
+    "pelota": {
+     "en": [
+      1.3,
+      0.1,
+      3
+     ]
+    }
+   },
+   "cambia": {
+    "beto": "ve por el hueco",
+    "nieta": "sale de su casa a jugar"
+   },
+   "js": [
+    "sinHielo(escarcha, hieloP, u)",
+    "hieloP.poner({ cubre: 1, limpia: .76 }); ruedaPelota(u); bajaAcera(nieta)"
+   ],
+   "a": "nieta",
+   "camara": {
+    "desde": [
+     -2.05,
+     1.4,
+     2.75
+    ],
+    "mira": [
+     2.95,
+     0.92,
+     1.95
+    ],
+    "hasta": [
+     -1.9,
+     1.38,
+     2.72
+    ],
+    "miraHasta": [
+     2.95,
+     0.9,
+     1.98
+    ],
+    "fov": 52
+   }
+  },
+  {
+   "salen": [
+    "nieta"
+   ],
+   "gente": {
+    "beto": {
+     "en": [
+      -1.9,
+      1.3
+     ],
+     "giro": 15,
+     "cara": "sorpresa",
+     "tiene": "manual enseña",
+     "ve": "manual"
+    }
+   },
+   "cambia": {
+    "beto": "vuelve a su carro"
+   },
+   "cosas": {
+    "pelota": null,
+    "hieloP": null,
+    "polvo": {
+     "en": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "js": [
+    "sinHielo(escarcha, hieloP, u)",
+    "soplaPolvo(t, u, polvo)"
+   ],
+   "a": "beto",
+   "camara": "medio acercar"
+  },
+  {
+   "gente": {
+    "beto": {
+     "en": [
+      -3.66,
+      0.1
+     ],
+     "giro": 90,
+     "asiento": 0.45,
+     "cara": "feliz",
+     "tiene": "taza enseña"
+    },
+    "lupe": {
+     "en": [
+      -2.14,
+      0.1
+     ],
+     "giro": -90,
+     "asiento": 0.45,
+     "cara": "feliz",
+     "tiene": "taza2 enseña"
+    }
+   },
+   "cambia": {
+    "beto": "otra mañana, sentado",
+    "lupe": "la invitó"
+   },
+   "cosas": {
+    "polvo": null,
+    "autoB": null,
+    "mesaC": {
+     "en": [
+      -2.9,
+      0,
+      0.1
+     ]
+    },
+    "silla": {
+     "en": [
+      -3.72,
+      0,
+      0.1
+     ],
+     "giro": 90
+    },
+    "silla2": {
+     "en": [
+      -2.08,
+      0,
+      0.1
+     ],
+     "giro": -90
+    }
+   },
+   "a": [
+    "beto",
+    "lupe"
+   ],
+   "camara": {
+    "desde": [
+     -7.0,
+     2.0,
+     5.0
+    ],
+    "mira": [
+     -2.3,
+     0.85,
+     0.5
+    ],
+    "hasta": [
+     -6.0,
+     1.55,
+     4.0
+    ],
+    "miraHasta": [
+     -2.8,
+     0.85,
+     0.1
+    ],
+    "fov": 46
+   },
+   "js": [
+    "sinHielo(escarcha, hieloP, u)"
+   ]
+  },
+  {
+   "gente": {
+    "beto": {
+     "asiento": 0.45,
+     "cara": "feliz",
+     "tiene": "taza enseña",
+     "bebe": 0.15
+    },
+    "lupe": {
+     "asiento": 0.45,
+     "cara": "feliz",
+     "tiene": "taza2 enseña",
+     "luego": [
+      {
+       "t": 0.4,
+       "gesto": "asentir"
+      }
+     ]
+    }
+   },
+   "js": [
+    "sinHielo(escarcha, hieloP, u)",
+    "vapor.poner(t, .8)"
+   ],
+   "a": [
+    "beto",
+    "lupe"
+   ],
+   "cosas": {
+    "vapor": {
+     "en": [
+      -2.9,
+      0.78,
+      0.1
+     ]
+    }
+   },
+   "camara": {
+    "desde": [
+     -3.7,
+     1.45,
+     4.9
+    ],
+    "mira": [
+     -2.92,
+     0.95,
+     0.1
+    ],
+    "hasta": [
+     -3.3,
+     1.35,
+     4.4
+    ],
+    "fov": 44
+   }
+  },
+  {
+   "gente": {
+    "otro": {
+     "en": [
+      2.92,
+      4.61
+     ],
+     "giro": 0,
+     "cara": "tierno",
+     "mano": [
+      {
+       "a": "autoO",
+       "punto": [
+        1.4,
+        0.95,
+        -0.84
+       ],
+       "como": "apoya",
+       "t": 0,
+       "hasta": 0.3
+      },
+      {
+       "a": "autoO",
+       "punto": [
+        1.4,
+        1.0,
+        -0.66
+       ],
+       "como": "acaricia",
+       "t": 0.3
+      }
+     ]
+    },
+    "beto": {
+     "asiento": null,
+     "camina": [
+      [
+       -2.0,
+       0.95
+      ],
+      [
+       -0.2,
+       1.3
+      ]
+     ],
+     "ritmo": "prisa",
+     "cara": "sorpresa",
+     "tiene": null,
+     "ve": "otro",
+     "luego": [
+      {
+       "t": "antes",
+       "cara": "preocupado",
+       "ve": "otro"
+      }
+     ]
+    },
+    "lupe": {
+     "asiento": 0.45,
+     "cara": "feliz",
+     "ve": "otro"
+    }
+   },
+   "cambia": {
+    "beto": "se levanta a avisarle"
+   },
+   "cosas": {
+    "vapor": null,
+    "taza": {
+     "en": [
+      -3.05,
+      0.76,
+      0.2
+     ]
+    },
+    "autoO": {
+     "en": [
+      1.0,
+      -0.11,
+      6.0
+     ],
+     "giro": 0,
+     "poner": {
+      "cofre": 0,
+      "direccion": 0,
+      "faros": 1
+     }
+    },
+    "humoB": {
+     "en": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "js": [
+    "sinHielo(escarcha, hieloP, u)",
+    "tiembla(autoO, t, 1.6); escape(humoB, autoO, t, 1.8); bajaAcera(otro)"
+   ],
+   "a": [
+    "otro",
+    "beto"
+   ],
+   "camara": {
+    "desde": [
+     5.6,
+     1.9,
+     8.6
+    ],
+    "mira": [
+     1.6,
+     1.0,
+     3.9
+    ],
+    "hasta": [
+     5.0,
+     1.8,
+     8.6
+    ],
+    "miraHasta": [
+     1.0,
+     1.0,
+     3.6
+    ],
+    "fov": 52
+   }
+  }
+ ]
+}

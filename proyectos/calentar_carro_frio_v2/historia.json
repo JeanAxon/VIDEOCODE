@@ -1,0 +1,787 @@
+{
+ "nombra": {
+  "vecina": "lupe",
+  "aceite": [
+   "motor",
+   "varilla"
+  ],
+  "vidrios": "autoB"
+ },
+ "planos": [
+  {
+   "en": [
+    1
+   ],
+   "se_ve": "beto apoya autoB",
+   "lugar": "calle",
+   "encuadre": "medio 25 4",
+   "personas": {
+    "beto": {
+     "ropa": "la suya",
+     "donde": "[-1.5,1.4]",
+     "hace": "apoya autoB"
+    }
+   },
+   "objetos": [
+    "autoB"
+   ]
+  },
+  {
+   "en": [
+    1,
+    "no"
+   ],
+   "se_ve": "beto taparse la nariz",
+   "lugar": "calle",
+   "encuadre": "medio 0 12",
+   "personas": {
+    "beto": {
+     "ropa": "la suya",
+     "donde": "[-2.0,1.4]",
+     "hace": "taparse la nariz",
+     "gesto": "taparse la nariz"
+    }
+   },
+   "objetos": [
+    "autoB"
+   ],
+   "causa": "el carro lleva rato prendido",
+   "cambia": {
+    "beto": "se aparta del cofre"
+   }
+  },
+  {
+   "en": [
+    1,
+    "Solo"
+   ],
+   "se_ve": "medB",
+   "lugar": "calle",
+   "encuadre": "medio 6 4",
+   "personas": {},
+   "objetos": [
+    "medB"
+   ],
+   "causa": "Beto revisa si sirvió de algo"
+  },
+  {
+   "en": [
+    2
+   ],
+   "se_ve": "lupe camina",
+   "lugar": "calle",
+   "encuadre": "amplio 57 4",
+   "personas": {
+    "lupe": {
+     "ropa": "sueter",
+     "donde": "[6.5,0.5]",
+     "hace": "camina"
+    }
+   },
+   "objetos": [
+    "bolsaV"
+   ],
+   "causa": "el carro de él no avanza",
+   "cambia": {
+    "beto": "vuelve junto a su carro",
+    "lupe": "camina"
+   }
+  },
+  {
+   "en": [
+    2,
+    "don"
+   ],
+   "se_ve": "beto brazos cruzados",
+   "lugar": "calle",
+   "encuadre": "medio 47 4",
+   "personas": {
+    "beto": {
+     "ropa": "la suya",
+     "donde": "[-1.5,1.3]",
+     "hace": "brazos cruzados",
+     "gesto": "brazos cruzados"
+    }
+   },
+   "objetos": [
+    "autoB"
+   ],
+   "causa": "no piensa apagarlo todavía",
+   "cambia": {
+    "beto": "va y viene junto al carro"
+   }
+  },
+  {
+   "en": [
+    2,
+    "su"
+   ],
+   "se_ve": "lupe maneja autoL",
+   "lugar": "calle",
+   "encuadre": "primer 68 4",
+   "personas": {
+    "lupe": {
+     "ropa": "sueter",
+     "donde": "al volante de autoL",
+     "hace": "maneja autoL"
+    }
+   },
+   "objetos": [
+    "autoL"
+   ],
+   "causa": "a ella se le hace tarde",
+   "cambia": {
+    "beto": "la sigue con la mirada"
+   }
+  },
+  {
+   "en": [
+    2,
+    "El",
+    2
+   ],
+   "se_ve": "medL | medB",
+   "lugar": "calle",
+   "encuadre": "medio 0 4 partida",
+   "personas": {},
+   "objetos": [
+    "medL",
+    "medB"
+   ],
+   "causa": "uno rueda y el otro no",
+   "cambia": {},
+   "tambien": "calle"
+  },
+  {
+   "en": [
+    3
+   ],
+   "se_ve": "beto camina",
+   "lugar": "calle",
+   "encuadre": "amplio -48 4",
+   "personas": {
+    "beto": {
+     "ropa": "la suya",
+     "donde": "[-12.4,1.2]",
+     "hace": "camina"
+    }
+   },
+   "objetos": [
+    "autoB",
+    "billete"
+   ],
+   "causa": "el motor sigue tragando gasolina",
+   "cambia": {
+    "beto": "camina"
+   }
+  },
+  {
+   "en": [
+    3,
+    "avanzar"
+   ],
+   "se_ve": "perro",
+   "lugar": "calle",
+   "encuadre": "medio 7 4",
+   "personas": {},
+   "objetos": [
+    "perro"
+   ],
+   "causa": "el billete se le escapó y el carro sigue ahí",
+   "cambia": {
+    "perro": "camina"
+   }
+  },
+  {
+   "en": [
+    3,
+    "llantas"
+   ],
+   "se_ve": "autoB",
+   "lugar": "calle",
+   "encuadre": "primer 24 4",
+   "personas": {},
+   "objetos": [
+    "autoB"
+   ],
+   "causa": "sin rodar nada más se calienta"
+  },
+  {
+   "en": [
+    4
+   ],
+   "se_ve": "beto sostiene foto",
+   "lugar": "calle",
+   "encuadre": "medio 45 6",
+   "personas": {
+    "beto": {
+     "ropa": "la suya",
+     "donde": "[-1.5,1.4]",
+     "hace": "sostiene foto"
+    }
+   },
+   "objetos": [
+    "foto"
+   ],
+   "causa": "le da pena haber quedado en ridículo",
+   "cambia": {
+    "beto": "vuelve de correr tras el billete"
+   }
+  },
+  {
+   "en": [
+    4,
+    "los"
+   ],
+   "se_ve": "autoV",
+   "lugar": "calleV",
+   "encuadre": "primer 64 4",
+   "personas": {},
+   "objetos": [
+    "autoV"
+   ],
+   "causa": "la foto le trae el recuerdo",
+   "une": "la foto cobra vida"
+  },
+  {
+   "en": [
+    4,
+    "si"
+   ],
+   "se_ve": "betoJoven maneja autoV",
+   "lugar": "calleV",
+   "encuadre": "medio 70 4",
+   "personas": {
+    "betoJoven": {
+     "ropa": "la suya",
+     "donde": "al volante de autoV",
+     "hace": "maneja autoV"
+    }
+   },
+   "objetos": [
+    "autoV"
+   ],
+   "causa": "salió sin haberlo calentado"
+  },
+  {
+   "en": [
+    4,
+    "apagarse"
+   ],
+   "se_ve": "betoJoven apoya autoV",
+   "lugar": "calleV",
+   "encuadre": "primer -34 4",
+   "personas": {
+    "betoJoven": {
+     "ropa": "la suya",
+     "donde": "[-2.5,3.4]",
+     "hace": "apoya autoV"
+    }
+   },
+   "objetos": [
+    "autoV"
+   ],
+   "causa": "se quedó a media calle",
+   "cambia": {
+    "betoJoven": "se baja a empujar"
+   }
+  },
+  {
+   "en": [
+    5
+   ],
+   "se_ve": "motor",
+   "lugar": "taller",
+   "encuadre": "medio 23 4",
+   "personas": {},
+   "objetos": [
+    "motor"
+   ],
+   "causa": "aquel carro no sabía medirlo",
+   "une": "el cofre viejo se cierra y se abre uno de hoy"
+  },
+  {
+   "en": [
+    5,
+    "y"
+   ],
+   "se_ve": "motor",
+   "lugar": "taller",
+   "encuadre": "primer -10 4",
+   "personas": {},
+   "objetos": [
+    "motor"
+   ],
+   "causa": "el sensor avisó del frío"
+  },
+  {
+   "en": [
+    5,
+    "así"
+   ],
+   "se_ve": "autoL",
+   "lugar": "calle",
+   "encuadre": "medio 86 4",
+   "personas": {},
+   "objetos": [
+    "autoB",
+    "autoL"
+   ],
+   "causa": "su carro no necesitó esperar",
+   "une": "el mismo frío, afuera, en la calle",
+   "cambia": {
+    "beto": "ya espera delante de su carro"
+   }
+  },
+  {
+   "en": [
+    5,
+    "casi"
+   ],
+   "se_ve": "lupe sostiene bolsa; beto encoger hombros",
+   "lugar": "calle",
+   "encuadre": "medio 89 4",
+   "personas": {
+    "lupe": {
+     "ropa": "sueter",
+     "donde": "[0.5,3.5]",
+     "hace": "sostiene bolsa"
+    },
+    "beto": {
+     "ropa": "la suya",
+     "donde": "[0.5,2.5]",
+     "hace": "encoger hombros",
+     "gesto": "encoger hombros"
+    }
+   },
+   "objetos": [
+    "bolsa"
+   ],
+   "causa": "acaba de llegar",
+   "cambia": {
+    "lupe": "se baja con el pan",
+    "beto": "se acerca a verla"
+   }
+  },
+  {
+   "en": [
+    5,
+    "Pero"
+   ],
+   "se_ve": "motor",
+   "lugar": "taller",
+   "encuadre": "medio 7 4",
+   "personas": {},
+   "objetos": [
+    "motor"
+   ],
+   "causa": "el suyo lleva más rato tragando",
+   "une": "la foto cae y se entra al motor de él"
+  },
+  {
+   "en": [
+    6
+   ],
+   "se_ve": "motor",
+   "lugar": "taller",
+   "encuadre": "primer 6 4",
+   "personas": {},
+   "objetos": [
+    "motor"
+   ],
+   "causa": "el motor frío no la quema toda"
+  },
+  {
+   "en": [
+    6,
+    "si"
+   ],
+   "se_ve": "lupe sostiene varilla; beto manos a la cabeza",
+   "lugar": "calle",
+   "encuadre": "medio 88 4",
+   "personas": {
+    "lupe": {
+     "ropa": "sueter",
+     "donde": "[0.5,3.1]",
+     "hace": "sostiene varilla"
+    },
+    "beto": {
+     "ropa": "la suya",
+     "donde": "[0.5,2.4]",
+     "hace": "manos a la cabeza",
+     "gesto": "manos a la cabeza"
+    }
+   },
+   "objetos": [
+    "autoB",
+    "varilla"
+   ],
+   "causa": "la gasolina ya se mezcló abajo",
+   "une": "del aceite de adentro a la varilla que lo mide",
+   "cambia": {
+    "lupe": "le abre el cofre",
+    "beto": "mira su motor"
+   }
+  },
+  {
+   "en": [
+    7
+   ],
+   "se_ve": "beto maneja autoB",
+   "lugar": "casaBeto",
+   "encuadre": "primer 7 4",
+   "personas": {
+    "beto": {
+     "ropa": "la suya",
+     "donde": "al volante de autoB",
+     "hace": "maneja autoB"
+    }
+   },
+   "objetos": [
+    "autoB",
+    "lluvia"
+   ],
+   "causa": "la lluvia lo empapa mientras espera afuera",
+   "une": "la misma mañana, bajo la lluvia",
+   "cambia": {
+    "beto": "otra mañana"
+   }
+  },
+  {
+   "en": [
+    7,
+    "pegada"
+   ],
+   "se_ve": "nieta apoya mesa",
+   "lugar": "casaBeto",
+   "encuadre": "medio -2 4",
+   "personas": {
+    "nieta": {
+     "ropa": "la suya",
+     "donde": "[1.5,-0.9]",
+     "hace": "apoya mesa"
+    }
+   },
+   "objetos": [
+    "autoB"
+   ],
+   "causa": "la cochera está pegada a la casa"
+  },
+  {
+   "en": [
+    7,
+    "El"
+   ],
+   "se_ve": "nieta apoya mesa",
+   "lugar": "casaBeto",
+   "encuadre": "primer 38 4",
+   "personas": {
+    "nieta": {
+     "ropa": "la suya",
+     "donde": "[1.5,-0.9]",
+     "hace": "apoya mesa"
+    }
+   },
+   "objetos": [
+    "humo"
+   ],
+   "causa": "la puerta no cierra bien"
+  },
+  {
+   "en": [
+    7,
+    "aunque"
+   ],
+   "se_ve": "beto está de pie (susto)",
+   "lugar": "casaBeto",
+   "encuadre": "medio -82 4",
+   "personas": {
+    "beto": {
+     "ropa": "la suya",
+     "donde": "[-0.6,0.8]",
+     "hace": "está de pie (susto)"
+    }
+   },
+   "objetos": [
+    "cochera"
+   ],
+   "causa": "se oye caer la cuchara",
+   "cambia": {
+    "beto": "baja del carro"
+   }
+  },
+  {
+   "en": [
+    8
+   ],
+   "se_ve": "beto camina; nieta camina",
+   "lugar": "casaBeto",
+   "encuadre": "amplio -76 4",
+   "personas": {
+    "beto": {
+     "ropa": "la suya",
+     "donde": "[-9.3,0.7]",
+     "hace": "camina"
+    },
+    "nieta": {
+     "ropa": "la suya",
+     "donde": "[-10.2,1.5]",
+     "hace": "camina"
+    }
+   },
+   "objetos": [
+    "autoB"
+   ],
+   "causa": "abrir no bastó",
+   "cambia": {
+    "beto": "va por ella",
+    "nieta": "él la saca"
+   }
+  },
+  {
+   "en": [
+    8,
+    "prende"
+   ],
+   "se_ve": "beto maneja autoB",
+   "lugar": "calle",
+   "encuadre": "medio 60 4",
+   "personas": {
+    "beto": {
+     "ropa": "la suya",
+     "donde": "al volante de autoB",
+     "hace": "maneja autoB"
+    }
+   },
+   "objetos": [
+    "autoB"
+   ],
+   "causa": "el susto le quitó la costumbre",
+   "une": "otra mañana, ahora al aire libre",
+   "cambia": {
+    "beto": "otra mañana, al volante"
+   }
+  },
+  {
+   "en": [
+    8,
+    "ponte"
+   ],
+   "se_ve": "hebilla",
+   "lugar": "calle",
+   "encuadre": "primer 11 4",
+   "personas": {},
+   "objetos": [
+    "hebilla"
+   ],
+   "causa": "el motor ya está prendido"
+  },
+  {
+   "en": [
+    8,
+    "espera"
+   ],
+   "se_ve": "cronometro",
+   "lugar": "calle",
+   "encuadre": "medio -8 4",
+   "personas": {},
+   "objetos": [
+    "cronometro"
+   ],
+   "causa": "ya está listo para salir"
+  },
+  {
+   "en": [
+    8,
+    "sal"
+   ],
+   "se_ve": "autoB",
+   "lugar": "calle",
+   "encuadre": "primer 69 4",
+   "personas": {},
+   "objetos": [
+    "autoB",
+    "taza"
+   ],
+   "causa": "se cumplió el medio minuto",
+   "cambia": {
+    "beto": "sale manejando"
+   }
+  },
+  {
+   "en": [
+    9
+   ],
+   "se_ve": "autoB",
+   "lugar": "calle",
+   "encuadre": "medio 81 4",
+   "personas": {},
+   "objetos": [
+    "autoB"
+   ],
+   "causa": "heló toda la noche",
+   "cambia": {
+    "beto": "otra mañana"
+   }
+  },
+  {
+   "en": [
+    9,
+    "límpialos"
+   ],
+   "se_ve": "beto apoya autoB",
+   "lugar": "calle",
+   "encuadre": "primer 30 4",
+   "personas": {
+    "beto": {
+     "ropa": "la suya",
+     "donde": "[-2.3,1.4]",
+     "hace": "apoya autoB"
+    }
+   },
+   "objetos": [
+    "autoB"
+   ],
+   "causa": "así no puede salir",
+   "cambia": {
+    "beto": "se baja a raspar"
+   }
+  },
+  {
+   "en": [
+    9,
+    "porque"
+   ],
+   "se_ve": "nieta camina; beto manos a la cabeza",
+   "lugar": "calle",
+   "encuadre": "amplio -81 4",
+   "personas": {
+    "nieta": {
+     "ropa": "la suya",
+     "donde": "[3.4,2.5]",
+     "hace": "camina"
+    },
+    "beto": {
+     "ropa": "la suya",
+     "donde": "[3.0,1.0]",
+     "hace": "manos a la cabeza",
+     "gesto": "manos a la cabeza"
+    }
+   },
+   "objetos": [],
+   "causa": "ya se ve la calle",
+   "cambia": {
+    "beto": "ve por el hueco",
+    "nieta": "sale de su casa a jugar"
+   }
+  },
+  {
+   "en": [
+    9,
+    "Y"
+   ],
+   "se_ve": "beto sostiene manual",
+   "lugar": "calle",
+   "encuadre": "medio 23 9",
+   "personas": {
+    "beto": {
+     "ropa": "la suya",
+     "donde": "[-1.9,1.3]",
+     "hace": "sostiene manual"
+    }
+   },
+   "objetos": [
+    "polvo",
+    "manual"
+   ],
+   "causa": "quiere saber qué más hacía mal",
+   "cambia": {
+    "beto": "vuelve a su carro"
+   }
+  },
+  {
+   "en": [
+    10
+   ],
+   "se_ve": "beto sostiene taza; lupe sostiene taza2",
+   "lugar": "calle",
+   "encuadre": "medio -46 4",
+   "personas": {
+    "beto": {
+     "ropa": "la suya",
+     "donde": "[-3.7,0.1]",
+     "hace": "sostiene taza"
+    },
+    "lupe": {
+     "ropa": "sueter",
+     "donde": "[-2.1,0.1]",
+     "hace": "sostiene taza2"
+    }
+   },
+   "objetos": [
+    "taza",
+    "taza2"
+   ],
+   "causa": "ya no tiene que cuidarlo",
+   "cambia": {
+    "beto": "otra mañana, sentado",
+    "lupe": "la invitó"
+   }
+  },
+  {
+   "en": [
+    10,
+    "para"
+   ],
+   "se_ve": "beto bebe; lupe sostiene taza2",
+   "lugar": "calle",
+   "encuadre": "medio -9 4",
+   "personas": {
+    "beto": {
+     "ropa": "la suya",
+     "donde": "[-3.7,0.1]",
+     "hace": "bebe"
+    },
+    "lupe": {
+     "ropa": "sueter",
+     "donde": "[-2.1,0.1]",
+     "hace": "sostiene taza2",
+     "gesto": "asentir"
+    }
+   },
+   "objetos": [
+    "taza",
+    "taza2"
+   ],
+   "causa": "le sobra el tiempo"
+  },
+  {
+   "en": [
+    10,
+    "Y"
+   ],
+   "se_ve": "otro apoya autoO; beto camina",
+   "lugar": "calle",
+   "encuadre": "medio 40 4",
+   "personas": {
+    "otro": {
+     "ropa": "la suya",
+     "donde": "[2.9,4.6]",
+     "hace": "apoya autoO"
+    },
+    "beto": {
+     "ropa": "la suya",
+     "donde": "[-0.2,1.3]",
+     "hace": "camina"
+    }
+   },
+   "objetos": [
+    "autoO"
+   ],
+   "causa": "una tos lo hace voltear",
+   "cambia": {
+    "beto": "se levanta a avisarle"
+   }
+  }
+ ]
+}

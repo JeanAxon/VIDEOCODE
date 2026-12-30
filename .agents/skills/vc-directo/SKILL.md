@@ -9,11 +9,11 @@ description: Modo Flash en 3D de VIDEOCODE (antes «modo directo»). Un solo age
 - Un video, un chat.
 - No preguntes modo, estilo, pasos ni aprobaciones.
 - Lee solo esta página, `ORDENES.md`, `reglas/directo_dinamicas.md`, la guía 2D de abajo si la usas. No abras `motor/`, `scripts/` ni el código de otros videos: leerlos es lo que más gasta, y `montar` ya dice qué nombres hay.
-- **`--donde-haya` en `bocetos`, `revisar`, `fotos` y `video`:** si Colab está ocupado usa la gráfica dedicada, y si tampoco está libre espera turno, sin preguntar. Dilo en la entrega. La voz, sin él: `--paso=voz`.
+- **`--donde-haya` en `bocetos`, `revisar`, `fotos` y `video`:** cada orden toma sola la primera gráfica libre, Colab o la dedicada, y si ninguna lo está espera turno, sin preguntar. Si alguna salió en la PC, dilo en la entrega. La voz, sin él: `--paso=voz`.
 - Si Colab **falla** sin estar ocupado, ese permiso no vale: es lo único que se pregunta (`AGENTS.md`, regla 7).
 - La voz local usa el modelo pequeño: dilo al entregar. Si solo una parte salió en Colab, repítela entera con `--paso=voz --en-pc --forzar`.
 - No cambies guardianes ni librería.
-- **De prueba** (`--paso=nuevo --prueba --idea="..."`): sin receta y sin mirar `directo_dinamicas.md`; haz lo que pidió el dueño. `revisar` se corre una vez y los graves no frenan: díselos al entregar. Con `historia.json`; sin `plan.json`, bocetos ni los pasos 7 y 8 salvo que los pida. A oficial, solo si él lo dice (`AGENTS.md`, «De prueba»).
+- **De prueba** (`--paso=nuevo --prueba --idea="..."`): sin receta y sin mirar `directo_dinamicas.md`; haz lo que pidió el dueño. `revisar` se corre una vez y los graves no frenan: díselos al entregar. Con `historia.json`; sin `plan.json`, storyboard, bocetos ni los pasos 7 y 8 salvo que los pida. A oficial, solo si él lo dice (`AGENTS.md`, «De prueba»).
 
 ## Recorrido
 
@@ -33,13 +33,21 @@ Escribe `proyectos/<id>/directo.json`:
     "musica": [{ "energia": "maximo", "palabra": "aceite", "golpe": true, "calla": "Entonces" }] } ] }
 ```
 
-Añade `"fuentes": [{ "dato": "...", "url": "https://...", "partes": [4] }]` y rellena `plan.json` (lo deja `nuevo`, con sus reglas): la predicción (`--paso=plan` la registra; si avisa de grupo lleno, díselo al dueño), lo que debe entenderse, tres ganchos, mapa de retención y dirección creativa. Corrige con `--paso=plan` hasta que no pida nada, sin preguntar; `--paso=voz` lo repite y no graba si falla. Las escenas dibujan la idea elegida en cada frase clave.
+Añade `"fuentes": [{ "dato": "...", "url": "https://...", "partes": [4] }]` y rellena `plan.json` (lo deja `nuevo`, con sus reglas): la predicción (`--paso=plan` la registra; si avisa de grupo lleno, díselo al dueño), lo que debe entenderse, tres ganchos, mapa de retención y dirección creativa. Corrige con `--paso=plan` hasta que no pida nada, sin preguntar; `--paso=voz` lo repite y no graba si falla. El storyboard dibuja la idea elegida en cada frase clave.
 
 Pausas: dentro de `"texto"`, tras una palabra: `[pausa larga]` antes de la sorpresa o tras la revelación (2 o 3), `[pausa]` para un dato, `[seguido]` tras un punto si hay prisa. No se leen. `"pausa"` es la normal del final de la parte.
 
 Sonidos: los de lo que se ve en cada plano, con la skill `vc-sonidos`: `"sfx": [[nombre, segundo desde el inicio de su parte, volumen en dB (−14 si falta)]]`; al cambiarlos, repite `--paso=voz` (no vuelve a grabar). Voz y fondo son los de Stupy Doo y salen solos. Solo si el dueño pide otra cosa: `"voz": "<perfil>"` o `"musica": "<pista>"` arriba del todo; con `"misterio"`, escribe `musica.json` con `vc-musica` (beats `beat_01`, `beat_02`… por parte).
 
-**2b. Qué ya está dibujado.** Mira la hoja y elige por número:
+**2b. Storyboard: aquí se decide TODO el video**, antes de la voz y sin dibujar nada. En `proyectos/<id>/storyboard.json` (lo deja `nuevo`, con sus reglas) dices, plano por plano, qué pasa, con qué intención se filma y qué lo provoca; el programa pone la técnica de cámara. En cada plano alguien o algo **cambia**: no pasan tres segundos sin nada nuevo, ni tres planos filmados igual, ni una acción prometida que luego nadie mueve.
+
+```bash
+npm run directo -- --proyecto=<id> --paso=storyboard
+```
+
+Cuando no pida nada, lanza **un** agente (`general-purpose`, `sonnet`): «Sigue `proyectos/<id>/motor/revisor_storyboard_flash.md`». Corrige una sola vez y anótalo con `--paso=storyboard --revisado="<qué cambiaste>"`; sin eso no hay bocetos ni video. Enséñale `storyboard_flash.md` al dueño sin esperar respuesta. Es donde más conviene pensar: lo que sigue es cumplirlo.
+
+**2c. Qué ya está dibujado.** Mira la hoja y elige por número:
 
 ```bash
 npm run directo -- --proyecto=<id> --paso=inventario
@@ -59,13 +67,13 @@ Pruébala: `--paso=banco --esperar-cola` avisa de lo que flota, se hunde o no se
 
 **3. Voz.** `npm run directo -- --proyecto=<id> --paso=voz` en segundo plano. Mientras, escribe las escenas.
 
-**4. Escenas por órdenes.** Lee `.agents/skills/vc-directo/ORDENES.md` y escribe `proyectos/<id>/planos.json`: primero, los lugares de los que habla el guion (casi todos están listos por su nombre); luego qué debe entender el público en cada plano (`cuenta`), y solo después con qué se ve (`con`), quién, dónde, qué hace, cara y cámara. `--paso=montar` dice de una vez todo lo que falla y escribe `motor/escenas.js` e `historia.json`. Escríbelo entero en un solo mensaje. Lo que las órdenes no cubran va en el `js` de **ese** plano, con lo que sigue en esta página. Solo un video 2D entero, o de los dos de medio cuerpo, se programa a mano (`escenas.js` e `historia.json`; ejemplo: `proyectos/directo_ensayo_jarra/`).
+**4. Escenas por órdenes.** Lee `.agents/skills/vc-directo/ORDENES.md` y escribe `proyectos/<id>/planos.json`: un plano por cada uno del storyboard, en el mismo orden, con **solo** lo que él no dice: sitio, cara, objetos y la orden que cumple cada acción. No repitas `en`, `cuenta`, `causa`, `con` ni `camara`: salen de él. `--paso=montar` dice de una vez todo lo que falla y escribe `motor/escenas.js` e `historia.json`. Escríbelo entero en un solo mensaje. Lo que las órdenes no cubran va en el `js` de **ese** plano, con lo que sigue en esta página. Solo un video 2D entero, o de los dos de medio cuerpo, se programa a mano (`escenas.js` e `historia.json`; ejemplo: `proyectos/directo_ensayo_jarra/`).
 
 **Para no gastar de más:** cada mensaje relee todo el chat. Junta en uno lo que no dependa entre sí, corrige todos los avisos de una vez, pide todas las fotos juntas y abre la hoja y solo las dudosas. Una medida sana: menos de 90 llamadas.
 
 Solo si un plano necesita `js`, abre `.agents/skills/vc-directo/CODIGO.md` por su sección (`grep -n '^\*\*\|^- \*\*' .agents/skills/vc-directo/CODIGO.md`): física, líquidos, telas, manos que agarran, plano secuencia, materiales, dibujo 2D y los dos de medio cuerpo.
 
-Plano cada 1–3 s (salvo en un plano secuencia), con gente que **hace cosas** y un chiste sin sonido. Nada tapa la cara ni los subtítulos.
+Un chiste sin sonido por video. Nada tapa la cara ni los subtítulos.
 
 **4b. Bocetos.** Con `planos.json` montado sin avisos, corre `--paso=bocetos` (hasta 8 fotos). Abre la hoja, enséñasela al dueño **sin esperar respuesta**, corrige lo que no se reconozca o quede vacío en una sola vuelta.
 

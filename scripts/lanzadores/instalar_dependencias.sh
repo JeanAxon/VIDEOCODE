@@ -185,7 +185,7 @@ echo "[5/5] Comprobaciones finales..."
 command -v ffmpeg >/dev/null && echo "  ffmpeg: OK" || echo "  [AVISO] ffmpeg no encontrado."
 
 echo
-echo "Listo. Ejecuta:  bash scripts/lanzadores/iniciar_videocode.sh"
+echo "Listo. Ejecuta:  bash iniciar_videocode.sh"
 if [ "$INSTALAR_VOZ_LOCAL" = "1" ]; then
   if [ "$DESCARGAR_MODELO_VOZ" != "1" ]; then
     echo "El modelo Qwen3-TTS se descargara la primera vez que sintetices en local (necesita internet),"

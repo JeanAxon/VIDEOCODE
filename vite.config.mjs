@@ -18,7 +18,7 @@ const PREFIJOS_OBSERVADOS = [
   'vite.config.mjs',
 ];
 
-/** Plugin ligero de Vite: mantiene MAPA_PROYECTO.md sincronizado al iniciar y al editar archivos. */
+/** Plugin ligero de Vite: mantiene mapa/ sincronizado al iniciar y al editar archivos. */
 function pluginActualizarMapa() {
   let temporizador = null;
   const programar = () => {
@@ -35,7 +35,6 @@ function pluginActualizarMapa() {
       const manejarCambio = (archivo) => {
         const rel = path.relative(raiz, archivo).split(path.sep).join('/');
         if (
-          rel === 'MAPA_PROYECTO.md' ||
           rel.includes('.snapshots/') ||
           rel.includes('.tmp_')
         ) {
@@ -52,9 +51,18 @@ function pluginActualizarMapa() {
   };
 }
 
+/**
+ * Solo actualiza el mapa en sesiones interactivas de Vite (`npx vite`) o si se fuerza con
+ * `VIDEOCODE_ACTUALIZAR_MAPA=1`. Evita ~500 ms de escaneo de disco y watchers en los ~20 scripts
+ * headless (render, fotos, ver:beats, auditorías) que levantan Vite programáticamente.
+ */
+const activarMapaEnVite =
+  process.env.VIDEOCODE_ACTUALIZAR_MAPA === '1' ||
+  (process.env.VIDEOCODE_SIN_MAPA !== '1' && /\bvite(\.m?js)?$/i.test(String(process.argv[1] || '')));
+
 export default {
   root: raiz,
-  plugins: [pluginActualizarMapa()],
+  plugins: activarMapaEnVite ? [pluginActualizarMapa()] : [],
   resolve: {
     alias: {
       '@motor': path.join(raiz, 'motor'),

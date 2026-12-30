@@ -1,0 +1,19 @@
+{
+  "version": "receta_gancho/1",
+  "receta": "fallo_a_la_vista",
+  "elegidaPor": "encaje",
+  "motivo": "cortar lo verde es el remedio que casi todos intentan y la rebanada en corte enseña cómo falla",
+  "candidatas": [
+    {
+      "receta": "fallo_a_la_vista",
+      "motivo": "cortar lo verde es el remedio que casi todos intentan y la rebanada en corte enseña cómo falla",
+      "puntos": 4.8
+    },
+    {
+      "receta": "creencia_rota",
+      "motivo": "todos creen que quitar la parte verde salva el pan y una prueba visible lo desmiente en segundos",
+      "puntos": 2
+    }
+  ],
+  "fecha": "2026-12-30T21:52:04.780Z"
+}

@@ -128,8 +128,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   try {
     const op = Object.fromEntries(process.argv.slice(2).map((a) => { const [k, ...v] = a.replace(/^--/, '').split('='); return [k, v.join('=') || true]; }));
     const nuevo = crearVersion(typeof op.proyecto === 'string' ? op.proyecto : '', { nota: typeof op.nota === 'string' ? op.nota : '' });
-    const { actualizarPizarron } = await import('./pizarron.mjs');
-    try { actualizarPizarron(nuevo, { silencioso: true }); } catch { /* informativo */ }
+    // sin await: pizarron.mjs importa este archivo y, esperándolo aquí, no terminaría ninguno de los dos
+    import('./pizarron.mjs').then(({ actualizarPizarron }) => actualizarPizarron(nuevo, { silencioso: true })).catch(() => { /* informativo */ });
     console.log(`[version] «${nuevo}» lista; «${op.proyecto}» no cambió. Empieza por su pizarrón, corrige solo lo pedido y vuelve a hacer el video.`);
   } catch (e) { console.error(`[version] ${e.message}`); process.exitCode = 1; }
 }
