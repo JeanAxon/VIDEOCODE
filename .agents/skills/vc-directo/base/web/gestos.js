@@ -33,7 +33,7 @@ const GESTOS = {
     return { antes: { cabeza: [-.10, 0, 0], hombros: .015 }, llega: { [M(s)]: enCabeza(p, s, punto, [.050, -.0275, .128], { dedos: [-s * .30, .72, -.62], palma: [-s * .95, -.1, .28], pose: pz.PINZA_CERRADA, codo: [s * .45, -1, .1] }), cabeza: [-.10, -s * .16, s * .05], inclina: -.07, hombros: .03, cara: ASCO, d: .50 }, sigue: [[.45, { cabeza: [-.06, s * .10, -s * .03] }, .4], [.75, { cabeza: [-.10, -s * .12, s * .05] }, .4]] };
   },
   'manos a la cabeza': (p) => {
-    const m = (l) => enCabeza(p, l, enPiel(p, `sien${l}`, [l * 1.2, .52, .10], [0, .10, .0]), [0, -.044, .10], { dedos: [-l * .50, .72, -.42], palma: [-l * .80, -.52, .05], pose: 'copa', codo: [l * 1, -.25, .25] });
+    const fuera = p.ficha.infantil ? .045 : 0, m = (l) => enCabeza(p, l, enPiel(p, `sien${l}`, [l * 1.2, .52, .10], [0, .10, .0]).map((v, i) => (i ? v : v + l * fuera)), /* cabeza grande y brazo corto: sin separarla, la manga rozaba la mejilla */ [0, -.044, .10], { dedos: [-l * .50, .72, -.42], palma: [-l * .80, -.52, .05], pose: 'copa', codo: [l * 1, -.25, .25] });
     return { antes: { baja: .02, cabeza: [.08, 0, 0] }, llega: { manoI: m(1), manoD: m(-1), cabeza: [-.05, 0, 0], inclina: -.04, hombros: .02, cara: CARA.susto, d: .46 }, sigue: [[.40, { cabeza: [.03, .16, .03], inclina: .02 }, .4], [.70, { cabeza: [.03, -.16, -.03] }, .45]] };
   },
   'brazos cruzados': (p, s, { h, M }) => {
@@ -193,3 +193,10 @@ const patea = (p, u, bola, o = {}) => pz.patea(p, u, bola, o);
 function batea(p, u, bate, bola, o = {}) { const r = pz.batea(p, u, bate, bola, o); for (const l of r.sujeta) toca(p, o.lado === 'I' ? (l === 'I' ? 'D' : 'I') : l, bate, 'el bate'); return r; }
 /** Se cae en `t` hacia 'atras', 'frente' o 'lado' y, con `levanta`, se pone de pie. Devuelve { golpes, enSuelo, dePie, fin }. */
 const cae = (p, u, o = {}) => pz.cae(p, u, o);
+/** Hace un ejercicio por nombre (pz.EJERCICIOS_HECHOS) con el cuerpo centrado en `en`. mancuernas: [izquierda, derecha] · barra · dominadas · estera: las coloca. Devuelve { rep, fase, k, fin, golpes }. */
+function ejercita(p, u, que, { en = [0, 0], giro = 0, piso = 0, estera = null, ...o } = {}) {
+  const q = pz.DATOS_EJERCICIO[pz.nombreDeEjercicio(que)], k = q.corre * cl(p.alto * p.grupo.scale.y / .86, .4, 1.2), desde = [en[0] - Math.sin(giro) * k, en[1] - Math.cos(giro) * k];
+  if (estera) { const m = raizDe(estera); m.position.set(en[0], piso, en[1]); m.rotation.y = giro; m.updateMatrixWorld(true); }
+  const r = pz.ejercicio(p, u, que, { ...o, en: desde, giro, piso: piso + (estera?.alto || 0) });
+  ['I', 'D'].forEach((l, i) => { if (o.mancuernas) toca(p, l, o.mancuernas[i], 'la mancuerna'); if (o.barra) toca(p, l, o.barra, 'la barra'); if (o.dominadas) toca(p, l, o.dominadas, 'la barra de dominadas'); }); return r;
+}

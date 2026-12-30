@@ -22,7 +22,20 @@ La noche como se ve sin contaminación: Vía Láctea con polvo y nebulosas, unas
 | `gira` | grados por segundo: 0.05 de serie; 6 para cámara rápida |
 | `alto`, `bajo` | color del cenit y del horizonte |
 
+## Luna y sol (solo si se piden)
+
+| Astro | Cómo se pide |
+|---|---|
+| Luna | `noche: { luna: { rumbo: 0, alto: 26, fase: 0.5 } }` en cualquier lugar de noche, o `crearCieloNoche({ luna })`. `fase`: 0 nueva, 0.25 creciente, 0.5 llena, 0.75 menguante |
+| Sol | `sol: { rumbo: 0, alto: 8 }` en `crearAmbienteCampo`, `crearAmbienteCiudad`, `crearPlaya`, `crearMuelle`, `crearMarAbierto` y `crearCieloNubes`; `sol: true` en ciudad y campo usa la dirección de su luz |
+
+- **Flash 3D:** no se escribe nada de esto; en el plano, `"astro": "luna"` o `"sol"` (ORDENES.md) y la luz de las personas ya viene de él.
+- `alto` bajo (4–10) los agranda y entibia solos; `tamano` en grados si quieres otro. No cambies `rumbo` ni `alto` entre planos de la misma escena.
+- En ciudad y campo, la luz y las sombras ya vienen del astro. En los demás lugares, coloca la luz principal en `lugar.astro.direccion`.
+- El mar hace su camino de luz. Con luna llena se apagan parte de las estrellas y de la Vía Láctea.
+- Para acercarse de verdad a la Luna (viaje, eclipse) hace falta una esfera: esto es solo el cielo. Imagen: NASA/Goddard Scientific Visualization Studio.
+
 - El acabado de cámara (`crearAcabado`) no desenfoca este cielo.
-- No ilumina la escena y el agua no refleja la Vía Láctea.
+- Sin luna, no ilumina la escena, y el agua no refleja la Vía Láctea.
 - Los fondos pintados de Flash 3D (`fondo: { lugar, hora }`) siguen con su cielo 2D.
 - Banco: `npm run fotos -- --proyecto=_pruebas/cielo_3d --pagina=banco --fotos="v:puro,v:espalda,v:sucio,v:medio,v:campo,v:ciudad,v:playa,v:fugaz"`.

@@ -23,12 +23,17 @@ const ORILLA = -2.1, fondoPlaya = (x, z) => { const o = ORILLA + .35 * Math.sin(
  * Agua del mar hasta el horizonte, con olas, brillo del cielo y espuma. y: nivel; ola: 0 a 1.5; playa: se aclara y rompe en la orilla de crearPlaya.
  * Sin playa rodea por completo a la cámara. poner(t).
  */
-function crearAgua({ hora = 'dia', y = 0, ola = .5, playa = false, largo = 230 } = {}) {
+function crearAgua({ hora = 'dia', y = 0, ola = .5, playa = false, largo = 230, astro = null } = {}) {
   const C = TONOS[hora], NX = 170, NZ = 190, p = [], ix = [];
   for (let j = 0; j <= NZ; j++) for (let i = 0; i <= NX; i++) { const u = i / NX * 2 - 1, w = 1 - j / NZ * 2, lejos = (k, a) => Math.sign(k) * (Math.abs(k) * a + Math.abs(k) ** 5 * 230); p.push(lejos(u, playa ? 14 : 24), 0, playa ? -(j / NZ) * 22 - (j / NZ) ** 6 * largo : lejos(w, 24)); if (i < NX && j < NZ) { const a = j * (NX + 1) + i; ix.push(a, a + 1, a + NX + 1, a + 1, a + NX + 2, a + NX + 1); } }
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(p.map((_, i) => (i % 3 === 1 ? 1 : 0)), 3)); g.setIndex(ix);
   if (playa) g.setAttribute('aHondo', new T.Float32BufferAttribute(Array.from({ length: p.length / 3 }, (_, i) => y - fondoPlaya(p[i * 3], p[i * 3 + 2])), 1));
-  const u = { uT: { value: 0 }, uOla: { value: ola }, uR: { value: ruidoAgua() }, uHondo: { value: new T.Color(C.hondo) }, uClaro: { value: new T.Color(C.claro) }, uCielo: { value: new T.Color(C.cielo) }, uLuzE: { value: hora === 'noche' ? .5 : 1 } };
+  const u = { uT: { value: 0 }, uOla: { value: ola }, uR: { value: ruidoAgua() }, uHondo: { value: new T.Color(C.hondo) }, uClaro: { value: new T.Color(C.claro) }, uCielo: { value: new T.Color(C.cielo) }, uLuzE: { value: hora === 'noche' ? .5 : 1 }, uAstro: { value: new T.Vector3(0, 1, 0) }, uAstroC: { value: new T.Color(0, 0, 0) }, uTarde: { value: 0 } };
+  /** El camino de luz de la luna o el sol; null lo quita y deja el agua de siempre. */
+  const ponerAstro = (a) => {
+    const oro = Boolean(a) && hora === 'atardecer'; u.uTarde.value = oro ? 1 : 0; u.uCielo.value.set(oro ? '#ffac52' : C.cielo); u.uHondo.value.set(oro ? '#5a4a78' : C.hondo); u.uClaro.value.set(oro ? '#d98a5a' : C.claro); u.uAstroC.value.setRGB(0, 0, 0);
+    if (a) { u.uAstro.value.copy(a.direccion); if (oro) u.uAstroC.value.set('#ffa03c').multiplyScalar(1.7); else u.uAstroC.value.copy(a.color).multiplyScalar(a.luz * (hora === 'noche' ? .55 : 1.5)); } // con el sol a la vista, el agua refleja oro y guarda violeta en las sombras
+  }; ponerAstro(astro);
   const m = new T.MeshStandardMaterial({ color: '#ffffff', roughness: .16, metalness: 0, envMapIntensity: .35, transparent: playa });
   const COMUN = `uniform float uT, uOla; uniform sampler2D uR; varying vec3 vP; varying float vH;
 const vec4 OL[5] = vec4[5](${OLAS.map((o) => `vec4(${o.map((n) => n.toFixed(3)).join(',')})`).join(',')});
@@ -39,7 +44,7 @@ float rompe(vec2 p, float h) { return h * 7. + uT * .95 + 1.1 * sin(p.x * .27) +
   float lejos = 1. - smoothstep(12., 60., length(position.xz)), calma = smoothstep(.05, 1.1, vH), y = 0.; for (int i = 0; i < 5; i++) y += OL[i].w * sin(dot(position.xz, OL[i].xy) + uT * OL[i].z);
   transformed.y += y * uOla * lejos * calma;
   ${playa ? 'float c = pow(.5 + .5 * sin(rompe(position.xz, vH)), 5.); transformed.y += c * .17 * smoothstep(.04, .22, vH) * (1. - smoothstep(.5, 1.0, vH)) + .028 * sin(uT * .95 + 1.1 * sin(position.x * .27) + .6) * (1. - smoothstep(0., .5, vH));' : ''}`)}`;
-    s.fragmentShader = `${COMUN}\nuniform vec3 uHondo, uClaro, uCielo; uniform float uLuzE;\n${s.fragmentShader.replace('#include <normal_fragment_maps>', `vec2 d = vec2(0.); float dist = length(vViewPosition), fina = 1. - smoothstep(8., 55., dist), calma = smoothstep(.05, 1.1, vH);
+    s.fragmentShader = `${COMUN}\nuniform vec3 uHondo, uClaro, uCielo, uAstro, uAstroC; uniform float uLuzE, uTarde;\n${s.fragmentShader.replace('#include <normal_fragment_maps>', `vec2 d = vec2(0.); float dist = length(vViewPosition), fina = 1. - smoothstep(8., 55., dist), calma = smoothstep(.05, 1.1, vH);
   for (int i = 0; i < 5; i++) d += OL[i].xy * OL[i].w * uOla * calma * cos(dot(vP.xz, OL[i].xy) + uT * OL[i].z);
   vec2 q = vP.xz; float e = .004; vec2 a1 = q * .11 + uT * vec2(.012, .016), a2 = q * .27 + uT * vec2(-.02, .011), a3 = q * .031 + uT * vec2(.003, .004);
   #define ALT(o) (texture2D(uR, a1 + o).r * .30 + texture2D(uR, a2 + o).g * .12)
@@ -50,11 +55,15 @@ float rompe(vec2 p, float h) { return h * 7. + uT * .95 + 1.1 * sin(p.x * .27) +
     ${playa ? `float fase = .5 + .5 * sin(rompe(vP.xz, vH)), cresta = smoothstep(.80, .97, fase) * smoothstep(.05, .2, vH) * (1. - smoothstep(.45, .8, vH)), rastro = smoothstep(.15, .8, fase) * (1. - smoothstep(.0, .42, vH)) * .75, borde = 1. - smoothstep(.0, .035 + .035 * n1, vH + .012 * (n2 - .5));
     float red = smoothstep(.10, .0, abs(n2 - .5)) * .7 + smoothstep(.45, .8, n3) * .5; espuma = clamp(cresta * (.55 + .8 * n3) + rastro * red + borde * (.45 + .7 * n3), 0., 1.);
     diffuseColor.a = clamp(.16 + smoothstep(.0, .55, vH) * .84 + espuma, 0., 1.) * smoothstep(-.012, .008, vH + .02);` : `espuma = smoothstep(.70, .86, n1 * .62 + n3 * .38) * smoothstep(.35, 1., uOla) * .55 * (1. - smoothstep(10., 60., length(vP.xz)));`}
-    diffuseColor.rgb = mix(c, vec3(.95, .98, 1.), espuma); vEsp = espuma; }`).replace('void main() {', 'float vEsp = 0.;\nvoid main() {').replace('#include <roughnessmap_fragment>', 'float roughnessFactor = mix(roughness, .9, vEsp);').replace('#include <opaque_fragment>', `{ float nv = clamp(dot(normal, normalize(vViewPosition)), 0., 1.), f = (.02 + .98 * pow(1. - nv, 5.)) * (1. - vEsp); outgoingLight = mix(outgoingLight, uCielo * uLuzE, f * .72); float hz = smoothstep(60., 230., length(vViewPosition)); outgoingLight = mix(outgoingLight, uCielo * uLuzE, hz * .55); }
+    diffuseColor.rgb = mix(c, vec3(.95, .98, 1.), espuma); vEsp = espuma; }`).replace('void main() {', 'float vEsp = 0.;\nvoid main() {').replace('#include <roughnessmap_fragment>', 'float roughnessFactor = mix(roughness, .9, vEsp);').replace('#include <opaque_fragment>', `float camino = 0.; vec3 refleja = uCielo * uLuzE; if (uAstroC.r > 0.) { vec2 va = normalize(vP.xz - (inverse(viewMatrix) * vec4(0., 0., 0., 1.)).xz); float D0 = length(vViewPosition), al = acos(clamp(dot(va, normalize(uAstro.xz)), -1., 1.)) * mix(1., 1.5, smoothstep(5., 60., D0)), c = exp(-al * al / .018); camino = c; refleja = mix(refleja, mix(vec3(.80, .37, .22), refleja, exp(-al * al / .30)), uTarde); outgoingLight -= reflectedLight.directSpecular * (1. - camino) * .92; }
+  { float nv = clamp(dot(normal, normalize(vViewPosition)), 0., 1.), f = (.02 + .98 * pow(1. - nv, 5.)) * (1. - vEsp); outgoingLight = mix(outgoingLight + uTarde * vec3(.085, .032, .060) * (1. - vEsp), refleja, f * .72); float hz = smoothstep(60., 230., length(vViewPosition)); outgoingLight = mix(outgoingLight, refleja, hz * .55); }
+  if (uAstroC.r > 0.) { // camino de luz de la luna o el sol: ancho en la orilla, roto en destellos por las olas
+    vec3 V = normalize(vViewPosition), A = (viewMatrix * vec4(uAstro, 0.)).xyz; float D = length(vViewPosition), h = max(dot(normal, normalize(V + A)), 0.), g1 = texture2D(uR, vP.xz * vec2(.35, .9) + uT * vec2(.03, .05)).r, g2 = texture2D(uR, vP.xz * vec2(1.3, 2.6) - uT * vec2(.05, .04)).g;
+    float brillo = pow(h, mix(260., 90., smoothstep(6., 70., D))) * (.25 + 2.2 * smoothstep(.50, .72, g1 * .55 + g2 * .45)); outgoingLight += uAstroC * brillo * camino * (1. - vEsp * .6); outgoingLight *= min(1., 1.3 / max(max(outgoingLight.r, outgoingLight.g), max(outgoingLight.b, .001))); } // con tope: un destello suelto muy fuerte hacía parpadear la exposición de todo el cuadro
 #include <opaque_fragment>`)}`;
   };
   m.customProgramCacheKey = () => `mar_${playa}`;
-  const o = new T.Mesh(g, m); o.position.y = y; o.receiveShadow = true; o.frustumCulled = false; o.renderOrder = 1; return { malla: o, poner: (t) => { u.uT.value = t; } };
+  const o = new T.Mesh(g, m); o.position.y = y; o.receiveShadow = true; o.frustumCulled = false; o.renderOrder = 1; return { malla: o, ponerAstro, poner: (t) => { u.uT.value = t; } };
 }
 /** Tierra lejana, difuminada por la distancia. */
 function costaLejos(padre, hora, sitios) { const m = new T.MeshBasicMaterial({ color: TONOS[hora].costa }); for (const [x, z, a, h] of sitios) { const s = superficie(60, 8, (u, v) => { const k = Math.sin(PI * u) ** .6, y = h * k * (.62 + .25 * Math.sin(u * 9 + x) + .13 * Math.sin(u * 23 + z)); return [x + (u - .5) * a, y * v - .5, z]; }); m.side = T.DoubleSide; const o = mesh(s, m, null, padre, false); o.castShadow = o.receiveShadow = false; } }
@@ -78,8 +87,8 @@ export function crearPalmera({ alto = 4.4, inclina = .9, semilla = 3 } = {}) {
 }
 
 /** Playa con arena mojada, olas que rompen, palmeras, sombrilla y rocas; el centro queda libre para actuar. hora: dia, atardecer, gris o noche. familia: playa */
-export function crearPlaya({ hora = 'dia', palmeras = true, sombrilla = true, nubes = .5, noche } = {}) {
-  const grupo = new T.Group(), cielo = crearCieloNubes({ hora, nubes, radio: 240, noche }), agua = crearAgua({ hora, y: -.10, ola: .42, playa: true }); grupo.add(cielo.grupo, agua.malla);
+export function crearPlaya({ hora = 'dia', palmeras = true, sombrilla = true, nubes = .5, noche, sol } = {}) {
+  const grupo = new T.Group(), cielo = crearCieloNubes({ hora, nubes, radio: 240, noche, sol }), agua = crearAgua({ hora, astro: cielo.astro, y: -.10, ola: .42, playa: true }); grupo.add(cielo.grupo, agua.malla);
   const arena = rugoso('#ecd6a6', '#cfae78', { veces: [26, 14], relieve: .018, base: 16, grano: .5, vertexColors: true });
   const NX = 220, NZ = 170, g = new T.PlaneGeometry(1, 1, NX, NZ), a = g.attributes.position, c = [];
   for (let i = 0; i < a.count; i++) {
@@ -103,7 +112,7 @@ export function crearPlaya({ hora = 'dia', palmeras = true, sombrilla = true, nu
     const toalla = cvt(256, 256, (x) => { ['#2f8fb0', '#fdf6e8', '#f4b740', '#fdf6e8'].forEach((k, i) => { for (let j = 0; j < 2; j++) { x.fillStyle = k; x.fillRect((i + j * 4) * 32, 0, 32, 256); } }); });
     mesh(superficie(30, 40, (u, v) => { const x = (u - .5) * .8, z = (v - .5) * 1.6; return [x, .028 + .008 * Math.sin(x * 9 + z * 5) + .006 * Math.sin(z * 11), z]; }, { reves: true }), mat({ map: toalla, roughness: .95, side: T.DoubleSide }), [2.35, 0, -.85], grupo).rotation.y = .25;
   }
-  const poner = ({ t = 0, viento = 1 } = {}) => { agua.poner(t); cielo.fluir(t); P.forEach((q, i) => q.poner({ t: t + i * 1.7, viento })); }; poner(); return { grupo, poner, vivo: true };
+  const poner = ({ t = 0, viento = 1 } = {}) => { agua.poner(t); cielo.fluir(t); P.forEach((q, i) => q.poner({ t: t + i * 1.7, viento })); }; poner(); return { grupo, poner, astro: cielo.astro, ponerAstro: (o) => { const a = cielo.ponerAstro(o); agua.ponerAstro(a); return a; }, vivo: true };
 }
 
 /** Barco pesquero de 7 m con casco curvo, cabina, mástil, llantas y salvavidas. La línea de agua es y = 0 y la proa va hacia +x. poner({ t, mece }). familia: barco */
@@ -141,8 +150,8 @@ export function crearBarcoPesquero({ color = '#1f6fa5', nombre = 'ESPERANZA' } =
 }
 
 /** Muelle de madera que entra en el mar, con pilotes, cabos, farol y un barco amarrado. hora: dia, atardecer, gris o noche. familia: muelle */
-export function crearMuelle({ hora = 'dia', barco = true, nombre, nubes = .55, noche } = {}) {
-  const grupo = new T.Group(), cielo = crearCieloNubes({ hora, nubes, radio: 240, noche }), agua = crearAgua({ hora, y: -.95, ola: .34 }), r = azar(5); grupo.add(cielo.grupo, agua.malla); costaLejos(grupo, hora, [[-90, -200, 170, 20], [110, -212, 150, 12]]);
+export function crearMuelle({ hora = 'dia', barco = true, nombre, nubes = .55, noche, sol } = {}) {
+  const grupo = new T.Group(), cielo = crearCieloNubes({ hora, nubes, radio: 240, noche, sol }), agua = crearAgua({ hora, astro: cielo.astro, y: -.95, ola: .34 }), r = azar(5); grupo.add(cielo.grupo, agua.malla); costaLejos(grupo, hora, [[-90, -200, 170, 20], [110, -212, 150, 12]]);
   const tonos = ['#a57c53', '#94704c', '#b08a62', '#8a6644'].map((c, i) => madera(c, { semilla: i + 2, relieve: .004 })), viejo = madera('#6f543a', { alta: true, relieve: .006 }), cabo = mat({ color: '#d2bd92', roughness: .95 }), fierro = mat({ color: '#2c3238', roughness: .45, metalness: .5 });
   for (let i = 0, z = 6; z > -4.6; i++, z -= .232) { const q = caja(4.6 + r() * .07, .07, .216, tonos[(r() * 4) | 0], [(r() - .5) * .05, -.035 - r() * .005, z], grupo, .012); q.rotation.y = (r() - .5) * .006; }
   for (const x of [-1.9, 0, 1.9]) caja(.16, .2, 10.6, viejo, [x, -.18, .75], grupo, .02);
@@ -154,11 +163,11 @@ export function crearMuelle({ hora = 'dia', barco = true, nombre, nubes = .55, n
   const F = new T.Group(); F.position.set(-2.05, 0, -1.9); grupo.add(F); cil(.045, 2.9, fierro, [0, 1.45, 0], F, .035); tubo([[0, 2.85, 0], [.1, 3.05, 0], [.36, 3.02, 0]], .022, fierro, F); const pantalla = cil(.15, .13, fierro, [.36, 2.92, 0], F, .05); pantalla.castShadow = false; const foco = bola(.07, new T.MeshBasicMaterial({ color: hora === 'noche' || hora === 'atardecer' ? '#ffe2a0' : '#f3efe2', toneMapped: false }), [.36, 2.84, 0], F); foco.castShadow = false;
   if (hora === 'noche') { const l = new T.PointLight('#ffcf87', 9, 9, 1.8); l.position.set(-1.6, 2.7, -1.7); grupo.add(l); }
   const B = barco && crearBarcoPesquero(nombre ? { nombre } : {}); if (B) { B.grupo.position.set(-.6, -.95, -6.6); B.grupo.rotation.y = .12; grupo.add(B.grupo); tubo([[-1.3, .22, -4.2], [-1.75, -.1, -4.9], [-2.2, -.02, -5.45]], .022, cabo, grupo); tubo([[1.3, .22, -4.2], [1.7, -.05, -4.9], [1.95, .15, -5.75]], .022, cabo, grupo); }
-  const poner = ({ t = 0, mece = 1 } = {}) => { agua.poner(t); cielo.fluir(t); B?.poner({ t, mece: mece * .6 }); }; poner(); return { grupo, poner, vivo: true };
+  const poner = ({ t = 0, mece = 1 } = {}) => { agua.poner(t); cielo.fluir(t); B?.poner({ t, mece: mece * .6 }); }; poner(); return { grupo, poner, astro: cielo.astro, ponerAstro: (o) => { const a = cielo.ponerAstro(o); agua.ponerAstro(a); return a; }, vivo: true };
 }
 
 /** Mar abierto hasta el horizonte, sin tierra: para un barco o algo que flote en y = 0. ola: 0 calma, 1.4 tormenta. hora: dia, atardecer, gris o noche. familia: mar */
-export function crearMarAbierto({ hora = 'dia', ola = .55, nubes = .6, noche } = {}) {
-  const grupo = new T.Group(), cielo = crearCieloNubes({ hora, nubes, radio: 240, noche }), agua = crearAgua({ hora, ola }); grupo.add(cielo.grupo, agua.malla);
-  const poner = ({ t = 0 } = {}) => { agua.poner(t); cielo.fluir(t); }; poner(); return { grupo, poner, vivo: true, altura: (x, z, t) => alturaOla(x, z, t, ola) };
+export function crearMarAbierto({ hora = 'dia', ola = .55, nubes = .6, noche, sol } = {}) {
+  const grupo = new T.Group(), cielo = crearCieloNubes({ hora, nubes, radio: 240, noche, sol }), agua = crearAgua({ hora, astro: cielo.astro, ola }); grupo.add(cielo.grupo, agua.malla);
+  const poner = ({ t = 0 } = {}) => { agua.poner(t); cielo.fluir(t); }; poner(); return { grupo, poner, astro: cielo.astro, ponerAstro: (o) => { const a = cielo.ponerAstro(o); agua.ponerAstro(a); return a; }, vivo: true, altura: (x, z, t) => alturaOla(x, z, t, ola) };
 }

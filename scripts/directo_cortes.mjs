@@ -47,7 +47,7 @@ export function suavizarSalto(antes, ahora, { solo, tope, limpio, otro, sigue = 
 }
 /** Tres veces seguidas el mismo movimiento cansa: a la tercera, otro. En un plano corto la cámara casi no se mueve. */
 export function variarMovimiento(mov, anteriores, { dur, puede }) {
-  if (['seguir', 'hombro', 'golpe'].includes(mov)) return mov; if (dur < 1.5) return 'quieta';
+  if (['seguir', 'hombro', 'golpe', 'barrido', 'ojos'].includes(mov)) return mov; if (dur < 1.5) return 'quieta';
   if (anteriores.length < 2 || anteriores.slice(-2).some((x) => x !== mov)) return mov;
   return ['alejar', 'orbitar', 'grua', 'acercar'].find((x) => x !== mov && puede(x)) || mov;
 }

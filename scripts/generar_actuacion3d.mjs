@@ -10,7 +10,7 @@ const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BASE = path.join(RAIZ, '.agents', 'skills', 'vc-directo', 'base', 'web');
 export const DESTINO = path.join(RAIZ, 'libreria', 'actuacion3d', 'index.js');
 const LETRA_FLASH = ['f', 'woff2'].join('.'); // la copia que va dentro de cada video de Flash; aquí se usa la de libreria/fuentes
-const PUBLICAS = `persona pieza prestar mundo restaurar cara CARA gente camina sienta acostado toca juntos asir empuña pellizca pende cuelga lleva aprieta
+const PUBLICAS = `persona pieza prestar mundo restaurar cara CARA gente camina sienta acostado toca juntos asir empuña alOido pellizca pende cuelga lleva aprieta
   pisa levanta carga empuja empujon lanza atrapa patea batea cae enc camara toma acercar alejar golpe orbitar grua travelling barrido temblor hombro contrapicado seguir ojos entraEnOjos saleDeOjos recorrido solido fondo2d lamina`.trim().split(/\s+/);
 
 const corta = (texto, desde, hasta, de) => {

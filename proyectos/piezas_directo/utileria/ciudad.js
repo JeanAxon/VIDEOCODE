@@ -15,5 +15,5 @@ export function crearAvenida({ hora = 'dia', centro = .8, semilla = 4, noche } =
   const ciudad = crearCiudad({ manzanas: [4, 4], rio: false, alrededores: 3, centro, semilla, libre: [[1, 26, 10, 52]] }), grupo = new T.Group(), dentro = new T.Group();
   dentro.add(ciudad.grupo); dentro.position.set(-7.4, -.16, -38.5); grupo.add(dentro); ciudad.luces(hora === 'noche' ? 1 : hora === 'atardecer' ? .3 : 0);
   const cielo = crearCieloNubes({ hora: ['atardecer', 'noche'].includes(hora) ? hora : 'dia', radio: 1500, noche }); grupo.add(cielo.grupo);
-  return { grupo, vivo: true, ciudad, poner: ({ t = 0 } = {}) => { ciudad.actualizar(t); cielo.fluir(t); }, ver: (ojos) => { ciudad.toma(ojos); }, ante: (camara, sol) => { ciudad.ver(camara, sol); } };
+  return { grupo, vivo: true, ciudad, ponerAstro: cielo.ponerAstro, poner: ({ t = 0 } = {}) => { ciudad.actualizar(t); cielo.fluir(t); }, ver: (ojos) => { ciudad.toma(ojos); }, ante: (camara, sol) => { ciudad.ver(camara, sol); } };
 }

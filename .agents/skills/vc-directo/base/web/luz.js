@@ -51,7 +51,7 @@ void main() {
   gl_FragColor = vec4(mix(ACESFilmicToneMapping(c * mix(k, vec3(1.), yo) + brillo), clamp(c + brillo * .4, 0., 1.), yo > .5 ? max(f, .5) : min(f, .5)), 1.);
 }`;
 /** Desenfoque de lo que queda detrás; lo nítido nunca se derrama sobre lo borroso. */
-const LEJANIA = `${FONDO} uniform sampler2D uT; uniform vec2 uPx; uniform float uNitido, uDesde, uTramo, uMax, uFoto, uSemilla, uSat, uCurva, uNegro, uVin; uniform vec3 uSombras, uLuces;
+const LEJANIA = `${FONDO} uniform sampler2D uT; uniform vec2 uPx; uniform vec2 uBarre; uniform float uFoco, uNitido, uDesde, uTramo, uMax, uFoto, uSemilla, uSat, uCurva, uNegro, uVin; uniform vec3 uSombras, uLuces;
 float az(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
 float gris(vec3 c) { return sqrt(dot(c, vec3(.299, .587, .114))); }
 /** Borde sin dientes: promedia a lo largo del canto, nunca a través. */
@@ -62,11 +62,12 @@ vec3 liso(vec3 c) {
   vec2 g = vec2(-((a + b) - (d + e)), (a + d) - (b + e)); g = clamp(g / (min(abs(g.x), abs(g.y)) + max((a + b + d + e) * .03125, .0078)), -8., 8.) * uPx;
   vec3 A = .5 * (texture2D(uT, vU - g / 6.).rgb + texture2D(uT, vU + g / 6.).rgb), B = A * .5 + .25 * (texture2D(uT, vU - g * .5).rgb + texture2D(uT, vU + g * .5).rgb); float l = gris(B); return l < lo || l > hi ? A : B;
 }
-float borra(vec2 p) { if (uNitido > 0. && texture2D(uProf, p).r > .99999) return 0.; return smoothstep(0., 1., (lejos(p) - uDesde) / uTramo) * uMax; }
+float borra(vec2 p) { if (uNitido > 0. && texture2D(uProf, p).r > .99999) return 0.; float z = lejos(p), r = smoothstep(0., 1., (z - uDesde) / uTramo) * uMax; return uFoco > 0. ? max(r, smoothstep(0., 1., (abs(z - uFoco) - .17) / .5) * uMax * 2.) : r; } // uFoco: a qué distancia está lo nítido; delante y detrás se borra
 void main() {
   vec3 c = texture2D(uT, vU).rgb; float r = borra(vU), p = 1.;
   if (r > .6) for (int i = 1; i < 40; i++) { float k = sqrt(float(i) / 40.) * r, a = float(i) * 2.39996; vec2 q = vU + vec2(cos(a), sin(a)) * k * uPx; float w = smoothstep(k - 1.5, k + .5, borra(q)); c += texture2D(uT, q).rgb * w; p += w; }
-  gl_FragColor = vec4(r > .6 ? c / p : liso(c), 1.);
+  c = r > .6 ? c / p : liso(c); if (abs(uBarre.x) > 1e-4) { c = vec3(0.); for (int i = 0; i < 24; i++) c += texture2D(uT, vU + uBarre * ((float(i) + az(gl_FragCoord.xy)) / 24. - .5)).rgb / 24.; } // la estela de un barrido
+  gl_FragColor = vec4(c, 1.);
   #include <colorspace_fragment>
   if (uFoto > 0.) { // color de película: menos saturado en lo claro, sombras algo frías, luces algo cálidas, negros sin cerrar y grano fino
     vec3 g = gl_FragColor.rgb; float l = dot(g, vec3(.2126, .7152, .0722)); g = mix(vec3(l), g, uSat - .16 * smoothstep(.6, 1., l)); g = mix(g, g * g * (3. - 2. * g), uCurva);
@@ -114,7 +115,7 @@ export function crearAcabado(R, W, H) {
   const contacto = paso(CONTACTO, { ...prof, uPx: u(px), uTan: u(new T.Vector2()), uAlto: u(1) }), suaviza = paso(SUAVIZA, { uT: u(null), uPaso: u(new T.Vector2()), uRadio: prof.uRadio });
   const claro = paso(CLARO, { uT: u(null), uProf: prof.uProf, uPaso: u(new T.Vector2()), uCorta: u(0) });
   const junta = paso(JUNTA, { ...prof, uT: u(cuadro.texture), uCon: u(con[0].texture), uCla: u(cla[0].texture), uPx: u(px), uFuerza: u(.8), uBrillo: u(.16), toneMappingExposure: u(1), uMide: u(medida.texture), uFoto: u(0), uFondoD: u(1e3), uFondoT: u(3), uApaga: u(.8), uSube: u(1.7), uExpo: u(1), uCielo: u(1), uBruma: u(new T.Vector4(1, 1, 1, 0)) }), mide = paso(MIDE, { uT: u(cuadro.texture), uProf: prof.uProf });
-  const lejania = paso(LEJANIA, { ...prof, uNitido: u(0), uT: u(junto.texture), uPx: u(px), uDesde: u(1e3), uTramo: u(1), uMax: u(0), uFoto: u(0), uSemilla: u(0), uSat: u(.9), uCurva: u(.28), uNegro: u(.008), uVin: u(0), uSombras: u(new T.Vector3()), uLuces: u(new T.Vector3()) });
+  const lejania = paso(LEJANIA, { ...prof, uBarre: u(new T.Vector2()), uFoco: u(0), uNitido: u(0), uT: u(junto.texture), uPx: u(px), uDesde: u(1e3), uTramo: u(1), uMax: u(0), uFoto: u(0), uSemilla: u(0), uSat: u(.9), uCurva: u(.28), uNegro: u(.008), uVin: u(0), uSombras: u(new T.Vector3()), uLuces: u(new T.Vector3()) });
   const soles = new Map(), sondas = new Map(), cubo = new T.CubeCamera(.05, 80, new T.WebGLCubeRenderTarget(32, { type: T.HalfFloatType }));
   /** Luz que devuelven el suelo, las paredes y el cielo del lugar. Se calcula una vez por lugar y luz, con solo lo grande a la vista. */
   async function sonda(S, { clave, centro, soloLugar }) {
@@ -131,9 +132,9 @@ export function crearAcabado(R, W, H) {
    * desde y tramo: a qué distancia de la cámara empieza el desenfoque y en cuánto llega al máximo · separa: tamaño del sol
    * foto: acabado de fotografía (lo traen los videos nuevos; sin él, luz de antes): true o { ventana: true, relleno: .6 }. Mide y corrige la exposición, baja los rellenos que
    * no hacen sombra, oscurece algo el fondo y da color y grano de película. ventana: el sol entra por una ventana (interiores). caras: cabezas al empezar
-   * el plano (Vector3): los barrotes no les caen encima. t: segundo, para el grano.
+   * el plano (Vector3): los barrotes no les caen encima. t: segundo, para el grano. foco: metros hasta lo único nítido · barre: estela de lado, en anchos de pantalla.
    */
-  return { preparar: (...mundos) => { for (const S of mundos) colorExacto(S, R.toneMappingExposure); }, async dibujar(S, C, { sol, hemi, lugar, radio = .3, desde = 1e3, tramo = 4, borroso = 7, apaga = .8, separa = .22, rebote = .6, contactoK = .8, foto = globalThis.FOTOGRAFIA || null, caras = [], t = 0 }) {
+  return { preparar: (...mundos) => { for (const S of mundos) colorExacto(S, R.toneMappingExposure); }, async dibujar(S, C, { sol, hemi, lugar, radio = .3, desde = 1e3, tramo = 4, borroso = 7, apaga = .8, separa = .22, rebote = .6, contactoK = .8, foto = globalThis.FOTOGRAFIA || null, caras = [], t = 0, foco = 0, barre = 0 }) {
     if (!soles.has(sol)) soles.set(sol, ablandar(sol, separa));
     let P = S.userData.sonda; if (!P) { P = S.userData.sonda = new T.LightProbe(); S.add(P); }
     P.intensity = 0; const { sh, tope } = await sonda(S, lugar), entorno = S.environmentIntensity, cielo = hemi.intensity, volver = soles.get(sol)(), F = foto ? { ventana: false, relleno: .6, ...(foto === true ? {} : foto) } : null, planas = [];
@@ -145,7 +146,7 @@ export function crearAcabado(R, W, H) {
     if (F) mide.a(medida); junta.u.uFoto.value = lejania.u.uFoto.value = F ? 1 : 0; junta.u.uFondoD.value = desde; junta.u.uApaga.value = apaga; junta.u.uSube.value = sol.intensity < 2.2 ? .84 : 1.7; // la noche sigue siendo noche
     { const L = F?.look || {}, j = junta.u, q = lejania.u; j.uExpo.value = L.expo ?? 1; j.uCielo.value = L.cieloK ?? 1; j.uBruma.value.set(...(L.bruma || [1, 1, 1, 0])); if (L.sube) j.uSube.value = L.sube; if (L.apaga) j.uApaga.value = Math.min(L.apaga, apaga / .8); // look: fotografía por nombre (piezas.js); sin ella, los valores de siempre
       q.uSat.value = L.sat ?? .9; q.uCurva.value = L.curva ?? .28; q.uNegro.value = L.negro ?? .008; q.uVin.value = L.vin ?? 0; q.uSombras.value.set(...(L.sombras || [-.008, 0, .012])); q.uLuces.value.set(...(L.luces || [.014, .004, -.016])); }
-    lejania.u.uSemilla.value = Math.round(t * 30);
+    lejania.u.uSemilla.value = Math.round(t * 30); lejania.u.uFoco.value = foco; lejania.u.uBarre.value.set(barre, 0);
     prof.uCerca.value = C.near; prof.uLejos.value = C.far; prof.uRadio.value = radio;
     const tan = Math.tan(C.fov * Math.PI / 360); contacto.u.uTan.value.set(tan * C.aspect, tan); contacto.u.uAlto.value = .5 / tan; contacto.a(con[0]);
     for (const [i, x, y] of [[0, 2 * px.x, 0], [1, 0, 2 * px.y]]) { suaviza.u.uT.value = con[i].texture; suaviza.u.uPaso.value.set(x, y); suaviza.a(con[1 - i]); }

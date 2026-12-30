@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { centroPuño, escalaDe } from '../piezas3d/agarres.js';
 import { parpadeosVivos } from '../piezas3d/andar.js';
 import { EMOCIONES, SIN_PORTE } from './emociones.js';
+import { crearDoblez } from './espalda.js';
 
 export const GRAVEDAD = 9.8;
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -44,34 +45,35 @@ function pista(claves, u) {
 
 /* ---------- del dibujo de una clave al cuerpo
    Canales (escritos para diestros; al zurdo se le reflejan):
-   cad [x, y, z] cadera, en largos de pierna desde el sitio (y: 0 de pie, -1 en el suelo) · giro · vuelco (+ hacia delante) · rueda (+ hacia su lado fuerte) · inclina, lado, tuerce, cab
+   cad [x, y, z] cadera, en largos de pierna desde el sitio (y: 0 de pie, -1 en el suelo) · giro · vuelco (+ hacia delante) · rueda (+ hacia su lado fuerte) · inclina, lado, tuerce, cab · curva [flexión, lado, giro]: la espalda (espalda.js)
    pf, pa [x, y, z, giro, punta] pie fuerte y pie de apoyo: x, z en largos de pierna; y, altura de la suela · rf, ra: hacia dónde dobla la rodilla
    mf, ma [x, y, z] mano fuerte y la otra, en largos de brazo desde su hombro y girando con el tronco (x hacia el otro brazo) · df, nf, da, na: dedos y palma · of, oa: codo
    wf, wa [x, y, z] punto fijo del lugar, en metros desde el sitio · kf, ka: 0 sigue al tronco, 1 clavada en ese punto · gf, hf, ga, ha: dedos y palma clavados */
 const CAIDO = { m: [-0.09, -0.955, 0.06], d: [0.05, -1, 0.16], n: [1, 0, -0.12], o: [-0.25, -0.2, -1] };
-const DE_PIE = { cad: [0, 0, 0], giro: 0, vuelco: 0, rueda: 0, inclina: 0, lado: 0, tuerce: 0, cab: [0, 0, 0], hombros: 0, pf: [-0.12, 0, 0.015, -0.1, 0], pa: [0.12, 0, 0.015, 0.1, 0], rf: [-0.12, 0.25, 1], ra: [0.12, 0.25, 1],
+const DE_PIE = { cad: [0, 0, 0], giro: 0, vuelco: 0, rueda: 0, inclina: 0, lado: 0, tuerce: 0, curva: [0, 0, 0], cab: [0, 0, 0], hombros: 0, pf: [-0.12, 0, 0.015, -0.1, 0], pa: [0.12, 0, 0.015, 0.1, 0], rf: [-0.12, 0.25, 1], ra: [0.12, 0.25, 1],
   mf: CAIDO.m, df: CAIDO.d, nf: CAIDO.n, of: CAIDO.o, ma: CAIDO.m, da: CAIDO.d, na: CAIDO.n, oa: CAIDO.o, kf: 0, ka: 0, gf: [0, -0.1, 1], hf: [0, -1, -0.1], ga: [0, -0.1, 1], ha: [0, -1, -0.1], posef: 'relajada', posea: 'relajada', emo: 'calma' };
 const LISA = { ceja: 0, pena: 0, enojo: 0, cejaI: 0, cejaD: 0, abre: 1, abajo: 0, boca: 0, ancho: 0.06, abreBoca: 0, ladeo: 0, linea: 0, dientes: 0, mira: [0, 0], nariz: 0, encias: 0, lengua: 0, detalle: 0, ...SIN_PORTE };
 const caraDe = (x) => { const c = typeof x === 'string' ? EMOCIONES[x] : x; if (!c) throw new Error(`deportes: cara «${x}»: hay ${Object.keys(EMOCIONES).join(', ')}`); return { ...LISA, ...c }; };
-const mezclaCara = (a, b, k) => { const r = {}; for (const c of Object.keys({ ...a, ...b })) { const x = a[c] ?? b[c]; const y = b[c] ?? x; r[c] = typeof x === 'number' && typeof y === 'number' ? mez(x, y, k) : Array.isArray(x) && Array.isArray(y) ? x.map((v, i) => mez(v, y[i], k)) : k < 0.5 ? x : y; } return r; };
+export const mezclaCara = (a, b, k) => { const r = {}; for (const c of Object.keys({ ...a, ...b })) { const x = a[c] ?? b[c]; const y = b[c] ?? x; r[c] = typeof x === 'number' && typeof y === 'number' ? mez(x, y, k) : Array.isArray(x) && Array.isArray(y) ? x.map((v, i) => mez(v, y[i], k)) : k < 0.5 ? x : y; } return r; };
 
 const ZAPATOS = new WeakMap();
 /** Caja del zapato desde el tobillo, en medidas del cuerpo: para que ni la punta ni el talón se metan en el suelo al inclinarlo. */
 function zapato(p) {
   let z = ZAPATOS.get(p); if (z) return z; const o = p.piernas[0].pie; const F = p.ficha; z = { b: -F.tobillo, a: 0.02, d: 0.26, t: -0.1 };
-  if (o.isGroup) { const q = o.quaternion.clone(); const x = o.position.clone(); const P = o.parent; P.remove(o); o.quaternion.identity(); o.position.set(0, 0, 0); o.updateMatrixWorld(true); const c = new THREE.Box3().setFromObject(o); P.add(o); o.quaternion.copy(q); o.position.copy(x); o.updateMatrixWorld(true); z = { b: Math.max(-F.tobillo * 1.35, c.min.y), a: Math.min(0.06, c.max.y), d: c.max.z, t: c.min.z }; }
+  if (o.isGroup) { const q = o.quaternion.clone(); const x = o.position.clone(); const P = o.parent; P.remove(o); o.quaternion.identity(); o.position.set(0, 0, 0); o.updateMatrixWorld(true); const c = new THREE.Box3().setFromObject(o); const l = []; const v = V3(); o.traverse((m) => { const q = m.isMesh && m.geometry.attributes.position; if (q) for (let i = 0; i < q.count; i += 3) { v.fromBufferAttribute(q, i).applyMatrix4(m.matrixWorld); l.push([v.y, v.z]); } }); P.add(o); o.quaternion.copy(q); o.position.copy(x); o.updateMatrixWorld(true); z = { b: Math.max(-F.tobillo * 1.35, c.min.y), a: Math.min(0.06, c.max.y), d: c.max.z, t: c.min.z, l }; }
   ZAPATOS.set(p, z); return z;
 }
 /** Altura del tobillo para que el zapato, con esa punta (radianes, + hacia abajo), quede justo encima del suelo. */
-const altoTobillo = (p, punta) => { const z = zapato(p); const c = Math.cos(punta); const s = Math.sin(punta); return -Math.min(...[[z.b, z.d], [z.b, z.t], [z.a, z.t], [z.a * 0.4, z.d * 0.9]].map(([y, x]) => y * c - x * s)); };
+const altoTobillo = (p, punta) => { const z = zapato(p); const c = Math.cos(punta); const s = Math.sin(punta); if (punta > 1.6 && z.l?.length) { let m = Infinity; for (const [y, x] of z.l) m = Math.min(m, y * c - x * s); return -m; } /* de rodillas, el empeine descansa: con la caja quedaba en el aire */ return -Math.min(...[[z.b, z.d], [z.b, z.t], [z.a, z.t], [z.a * 0.4, z.d * 0.9]].map(([y, x]) => y * c - x * s)); };
 
 /** Hacia dónde queda el tronco: qué tan abajo llega la cabeza o el cuerpo desde la cadera, en metros. */
-function hundido(p, Q, qT, cab) {
+function hundido(p, Q, qT, cab, D = null, cuello = false) {
+  const T = (x) => (D ? D.punto(x) : x);
   const F = p.ficha; const e = p.grupo.scale.y; let y = Infinity; const v = V3(); const w = V3();
-  const abajo = V3(0, -1, 0).applyQuaternion(Q.clone().multiply(qT).invert()); const R = p.vestido?.radio || p.rTorso; const hondo = F.hondo || 0.8;
-  for (const h of [-0.03, 0.08, 0.25, 0.42, 0.56, 0.66]) { const r = R(Math.min(h, F.cuello * 0.85)); const largo = Math.hypot(abajo.x * r, abajo.z * r * hondo) || 1; const frente = abajo.z > 0 ? (p.frente?.(h) || 0) * abajo.z : 0; v.set(0, h, 0); w.set((abajo.x * r * r) / largo, 0, (abajo.z * r * r * hondo * hondo) / largo + frente); y = Math.min(y, v.add(w).applyQuaternion(qT).applyQuaternion(Q).y); }
-  const c = V3(0, F.cabezaY, 0.02).add(V3(0, 0, 0)).applyQuaternion(qT).applyQuaternion(Q).y - F.R * (F.esc || 1) * 1.04 * (1 + 0.10 * Math.abs(Math.sin(cab[0]))); y = Math.min(y, c);
-  for (const s of [-1, 1]) { y = Math.min(y, V3(s * F.cadera, 0.01, 0).applyQuaternion(Q).y - F.rMuslo[1] * 0.98, V3(s * F.hombro[0], F.hombro[1], 0).applyQuaternion(qT).applyQuaternion(Q).y - F.rBrazo[1]); }
+  const abajo0 = V3(0, -1, 0).applyQuaternion(Q.clone().multiply(qT).invert()); const R = p.vestido?.radio || p.rTorso; const hondo = F.hondo || 0.8;
+  for (const h of [-0.03, 0.08, 0.25, 0.42, 0.56, 0.66]) { const r = R(Math.min(h, F.cuello * 0.85)); const abajo = D ? abajo0.clone().applyQuaternion(D.giroEn(h).invert()) : abajo0; const largo = Math.hypot(abajo.x * r, abajo.z * r * hondo) || 1; const frente = abajo.z > 0 ? (p.frente?.(h) || 0) * abajo.z : 0; v.set(0, h, 0); w.set((abajo.x * r * r) / largo, 0, (abajo.z * r * r * hondo * hondo) / largo + frente); y = Math.min(y, T(v.add(w)).applyQuaternion(qT).applyQuaternion(Q).y); }
+  const eje = V3(0, -F.R * 0.72, -0.03).multiplyScalar(F.esc || 1); const nuca = cuello ? eje.clone().sub(eje.clone().applyEuler(new THREE.Euler(cab[0], cab[1], cab[2] || 0, 'YXZ'))) : V3(); /* con `cuello`, la cabeza doblada deja apoyar la espalda */ const c = T(V3(0, F.cabezaY, 0.02).add(nuca)).applyQuaternion(qT).applyQuaternion(Q).y - F.R * (F.esc || 1) * 1.04 * (1 + 0.10 * Math.abs(Math.sin(cab[0]))); y = Math.min(y, c);
+  for (const s of [-1, 1]) { y = Math.min(y, V3(s * F.cadera, 0.01, 0).applyQuaternion(Q).y - F.rMuslo[1] * 0.98, T(V3(s * F.hombro[0], F.hombro[1], 0)).applyQuaternion(qT).applyQuaternion(Q).y - F.rBrazo[1]); }
   return y * e;
 }
 
@@ -94,29 +96,29 @@ function marcoDe(p) {
 function resolver(p, claves, u, { en = [0, 0], giro = 0, piso = 0, lado = 'D' } = {}) {
   const c = pista(claves, u); const F = p.ficha; const e = p.grupo.scale.y; const P = p.alto * e; const L = F.brazo[0] + F.brazo[1]; const z = lado === 'I' ? -1 : 1; // z: refleja al zurdo
   const X = (v) => [v[0] * z, ...v.slice(1)]; const mundo = ([x, y, w]) => { const q = girar([x, 0, w], giro); return [en[0] + q[0], piso + y, en[1] + q[2]]; };
-  const G = giro + c.giro * z; const Q = new THREE.Quaternion().setFromEuler(new THREE.Euler(c.vuelco, G, c.rueda * z, 'YXZ')); const qT = new THREE.Quaternion().setFromEuler(new THREE.Euler(c.inclina, c.tuerce * z, c.lado * z, 'YXZ'));
+  const G = giro + c.giro * z; const Q = new THREE.Quaternion().setFromEuler(new THREE.Euler(c.vuelco, G, c.rueda * z, 'YXZ')); const qT = new THREE.Quaternion().setFromEuler(new THREE.Euler(c.inclina, c.tuerce * z, c.lado * z, 'YXZ')); const curva = [c.curva[0], c.curva[1] * z, c.curva[2] * z]; const D = crearDoblez(F, curva); const qP = D ? qT.clone().multiply(D.giro) : qT; // qP: el pecho, de donde cuelgan los brazos
   const cab = [c.cab[0], c.cab[1] * z, c.cab[2] * z]; const cad = mundo([c.cad[0] * z * P, P * (1 + c.cad[1]), c.cad[2] * P]);
-  const falta = piso + 0.004 - (cad[1] + hundido(p, Q, qT, cab)); if (falta > 0) cad[1] += falta; // el cuerpo descansa en el suelo, no dentro
+  const falta = piso + 0.004 - (cad[1] + hundido(p, Q, qT, cab, D, c.cuello)); if (falta > 0 && !c.asienta) cad[1] += falta; // el cuerpo descansa en el suelo, no dentro
   const pie = (q, l) => { const [x, y, w, yaw, punta] = q; const s = mundo([x * z * P, 0, w * P]); return { en: [s[0], piso + Math.max(0, y * P) + altoTobillo(p, punta) * e, s[2]], giro: giro + yaw * z, punta, s: l }; };
   const pf = pie(c.pf, -z); const pa = pie(c.pa, z);
   const rod = (v, q, l) => articula(V3(l * F.cadera, 0.01, 0).multiplyScalar(e).applyQuaternion(Q).add(V3(...cad)), V3(...q.en), F.pierna[0] * e, F.pierna[1] * e, V3(...girar(X(v), giro)).normalize(), piso + F.rPierna[0] * e).polo.toArray();
   const mano = (k) => { // k: 'f' o 'a'
     const s = (k === 'f' ? -1 : 1) * z; const ref = k === 'f' ? z : -z; // x hacia el otro brazo
-    const S = V3(s * F.hombro[0], F.hombro[1] + c.hombros, 0).applyQuaternion(qT); const T = (v) => V3(v[0] * ref, v[1], v[2]).applyQuaternion(qT); const alMundo = (v) => v.applyQuaternion(Q);
+    const S = V3(s * F.hombro[0], F.hombro[1] + c.hombros, 0); if (D) D.punto(S); S.applyQuaternion(qT); const T = (v) => V3(v[0] * ref, v[1], v[2]).applyQuaternion(qP); const alMundo = (v) => v.applyQuaternion(Q);
     let q = alMundo(S.clone().add(T(c[`m${k}`]).multiplyScalar(L)).multiplyScalar(e)).add(V3(...cad)); let d = alMundo(T(c[`d${k}`]).normalize()); let n = alMundo(T(c[`n${k}`]).normalize()); const o = alMundo(T(c[`o${k}`]).normalize()); const kk = lim(c[`k${k}`]);
     if (kk > 0 && c[`w${k}`]) { const D = V3(...girar([c[`g${k}`][0] * z, c[`g${k}`][1], c[`g${k}`][2]], giro)).normalize(); const N = V3(...girar([c[`h${k}`][0] * z, c[`h${k}`][1], c[`h${k}`][2]], giro)).normalize(); q.lerp(V3(...mundo([c[`w${k}`][0] * z, c[`w${k}`][1], c[`w${k}`][2]])), kk); d.lerp(D, kk).normalize(); n.lerp(N, kk).normalize(); }
     n.addScaledVector(d, -n.dot(d)); if (n.lengthSq() < 1e-4) n.set(0, 1, 0).addScaledVector(d, -d.y); n.normalize();
     // ninguna mano se mete en el suelo
-    q.y = Math.max(q.y, piso + 0.045 * escalaDe(p)); const base = V3(...cad); const hombro = alMundo(S.clone().multiplyScalar(e)).add(base);
+    q.y = Math.max(q.y, piso + (c.llana && kk > 0.9 ? 0.034 : 0.045) * escalaDe(p)); const base = V3(...cad); const hombro = alMundo(S.clone().multiplyScalar(e)).add(base);
     // el codo no se hunde y la muñeca no dobla más de lo que puede (clavada en el suelo, un poco más; el bate la fija él)
     const J = articula(hombro, q, F.brazo[0] * e, F.brazo[1] * e, o, piso + F.rBrazo[2] * e); o.copy(J.polo); const f = q.clone().sub(J.E).normalize(); const tope = mez(1.13, 1.60, kk); const g = d.angleTo(f);
     if (g > tope && !(c.libre && kk > 0.5)) { const eje = d.clone().cross(f); if (eje.lengthSq() > 1e-8) { const G1 = new THREE.Quaternion().setFromAxisAngle(eje.normalize(), g - tope); d.applyQuaternion(G1); n.applyQuaternion(G1); } }
-    { const y = (piso + 0.030 * escalaDe(p) - q.y) / (0.15 * escalaDe(p)); if (d.y < y && !(c.libre && kk > 0.5)) { const h = Math.hypot(d.x, d.z) || 1; const k = Math.sqrt(Math.max(0, 1 - y * y)); d.set((d.x / h) * k, y, (d.z / h) * k); n.addScaledVector(d, -n.dot(d)).normalize(); } }
+    { const y = c.llana && kk > 0.9 ? 0.09 : (piso + 0.030 * escalaDe(p) - q.y) / (0.15 * escalaDe(p)); /* llana: la palma entera en el suelo, sin hundir los dedos */ if (d.y < y && !(c.libre && kk > 0.5)) { const h = Math.hypot(d.x, d.z) || 1; const k = Math.sqrt(Math.max(0, 1 - y * y)); d.set((d.x / h) * k, y, (d.z / h) * k); n.addScaledVector(d, -n.dot(d)).normalize(); } }
     const lejos = q.distanceTo(hombro); if (kk < 0.97 && lejos > L * e * 0.985) q.sub(hombro).multiplyScalar((L * e * 0.985) / lejos).add(hombro); // de camino, el brazo solo pide lo que alcanza
     return { s, en: q, clavada: kk, dedos: d, palma: n, codo: o, pose: c[`pose${k}`], hombro, falta: Math.max(0, q.distanceTo(hombro) - L * e * 0.998) };
   };
   const m = { f: mano('f'), a: mano('a') }; const izq = z > 0;
-  return { c, e, P, L, cad, Q, G, qT, cab, piso, pies: izq ? [pf, pa] : [pa, pf], rodillas: izq ? [rod(c.rf, pf, -1), rod(c.ra, pa, 1)] : [rod(c.ra, pa, -1), rod(c.rf, pf, 1)], manos: m, cara: c.emo.a ? mezclaCara(caraDe(c.emo.a), caraDe(c.emo.b), c.emo.k) : caraDe(c.emo), mundo, z };
+  return { c, e, P, L, cad, Q, G, qT, curva, cab, piso, pies: izq ? [pf, pa] : [pa, pf], rodillas: izq ? [rod(c.rf, pf, -1), rod(c.ra, pa, 1)] : [rod(c.ra, pa, -1), rod(c.rf, pf, 1)], manos: m, cara: c.emo.a ? mezclaCara(caraDe(c.emo.a), caraDe(c.emo.b), c.emo.k) : caraDe(c.emo), mundo, z };
 }
 
 /** Lleva la pose resuelta al cuerpo. */
@@ -130,7 +132,7 @@ function aplicar(p, r, u, rapido = false, golpe = u) { // golpe: segundo fuerte 
   const mano = (m) => ({ loc: true, en: V3(...m.en.toArray()).sub(V3(...r.cad)).applyQuaternion(Qi).divideScalar(r.e).toArray(), dedos: local(m.dedos), palma: local(m.palma), codo: local(m.codo), pose: m.pose });
   const { f, a } = r.manos; const [I, D] = f.s > 0 ? [f, a] : [a, f]; const respira = 0.008 * Math.sin((u / 3.1 + semilla) * Math.PI * 2); const vivo = suave((Math.abs(u - golpe) - 0.5) / 0.9) * (1 - lim((Math.abs(r.c.vuelco) + Math.abs(r.c.rueda) + Math.abs(r.c.inclina)) / 0.2)); const mece = (k, d) => vivo * d * Math.sin((u / k + semilla * 1.7) * Math.PI * 2); // de pie nunca queda congelado
   const cierra = parpadeosVivos(semilla, u + 1).reduce((k, t) => { const x = lim((u - t) / 0.17); return Math.max(k, Math.sin(Math.PI * x) ** 2); }, 0); const cara = { ...r.cara }; for (const k of ['abre', 'abreI', 'abreD']) if (cara[k] != null) cara[k] *= 1 - cierra;
-  p.posarDeporte({ pos: [0, alto, 0], giro: 0, inclina: r.c.inclina + respira + mece(5.3, 0.02), lado: r.c.lado * r.z + mece(4.1, 0.045), tuerce: r.c.tuerce * r.z, hombros: r.c.hombros, cabeza: [r.cab[0] + mece(2.9, 0.05), r.cab[1] + mece(4.3, 0.11), (r.cab[2] || 0) + mece(3.7, 0.03)], pies: r.pies.map((q) => [...q.en, 0, 0]), rodillas: r.rodillas.map((v) => local(V3(...v))), manoI: mano(I), manoD: mano(D), cara, piso: null, rapido, tumbado: Math.abs(r.c.vuelco) + Math.abs(r.c.rueda) > 0.15 });
+  p.posarDeporte({ pos: [0, alto, 0], giro: 0, inclina: r.c.inclina + respira + mece(5.3, 0.02), lado: r.c.lado * r.z + mece(4.1, 0.045), tuerce: r.c.tuerce * r.z, hombros: r.c.hombros, curva: r.curva, cola: r.cola || 0, cabeza: [r.cab[0] + mece(2.9, 0.05), r.cab[1] + mece(4.3, 0.11), (r.cab[2] || 0) + mece(3.7, 0.03)], pies: r.pies.map((q) => [...q.en, 0, 0]), rodillas: r.rodillas.map((v) => local(V3(...v))), manoI: mano(I), manoD: mano(D), cara, piso: null, rapido, tumbado: Math.abs(r.c.vuelco) + Math.abs(r.c.rueda) > 0.15 });
   // los pies miran hacia donde dice la clave, aunque el cuerpo esté tumbado
   const tumbado = Math.abs(r.c.vuelco) + Math.abs(r.c.rueda) > 0.15;
   p.piernas.forEach((m, i) => { const q = r.pies[i]; if (m.pie.isGroup) m.pie.quaternion.copy(Qi).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(q.punta, q.giro, 0, 'YXZ'))); if (m.sombra) { m.sombra.visible = !tumbado; if (!tumbado) m.sombra.position.y = (r.piso + 0.004 - r.cad[1]) / r.e; } });
@@ -417,4 +419,4 @@ export function cae(p, u, { en = [0, 0], giro = 0, piso = 0, hacia = 'atras', t 
   claves = completa(claves, p); if (cara) claves.forEach((c) => { c.emo = cara; }); aplicar(p, resolver(p, claves, u, { en, giro, piso, lado }), u, u > t && u < t + 1.1, t);
   const z = lado === 'I' ? -1 : 1; const f = girar([C.fin[0] * z * P, 0, C.fin[1] * P], giro); return { golpes: baja.filter((c) => c.golpe).map((c, i) => ({ t: c.t, que: ({ atras: ['cadera', 'espalda', 'cabeza'], frente: ['manos', 'pecho'], lado: ['cadera', 'hombro'] })[hacia][i] })), enSuelo, dePie, fin: [en[0] + f[0], en[1] + f[2]], rapido: u > t && u < t + 1.1 };
 }
-export { ver as mirarPose };
+export { ver as mirarPose, resolver, aplicar, completa, altoTobillo }; // lo demás, para ejercicios.js

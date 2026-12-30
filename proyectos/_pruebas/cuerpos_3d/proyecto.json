@@ -1,0 +1,1 @@
+{ "id": "_pruebas/cuerpos_3d", "titulo": "Cuerpos y caras de hombre y mujer, y trajes de baño", "fps": 30, "resolucion": { "ancho": 1080, "alto": 1920 }, "beats": [{ "id": "beat_01", "titulo": "Banco de cuerpos", "duracion": 40, "archivo": "banco/banco.js" }] }

@@ -1,6 +1,8 @@
 // Cielo nocturno 3D como se ve sin contaminación: Vía Láctea con polvo, miles de estrellas con su color y brillo, y resplandor del horizonte.
 // Lo comparten ciudad, campo, mar y las ventanas de noche. Lee solo GUIA.md. El mismo segundo da siempre la misma imagen.
 import * as THREE from 'three';
+import { GLSL_LUNA, GLSL_LUNA_DISCO, ponerLuna, uniformesLuna } from './astros.js';
+export { haciaCielo } from './astros.js';
 
 const G = Math.PI / 180;
 /** Marco de la Vía Láctea antes de girar: centro bajo en el cielo, delante (-z), y la banda sube inclinada hacia la derecha. */
@@ -22,6 +24,8 @@ const VERT = 'varying vec3 vD; void main() { vD = position; vec4 p = projectionM
 const FRAG = (acabado) => `varying vec3 vD; uniform vec3 uAlto, uBajo, uCentro, uBanda, uPolo; uniform mat3 uGiro; uniform float uSucio, uVia, uFugaces, uRumbo;
 ${acabado ? '#include <tonemapping_pars_fragment>' : ''}
 ${NUBES}
+${GLSL_LUNA}
+${GLSL_LUNA_DISCO}
 float az3(vec3 p) { p = fract(p * .1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
 float ru3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); vec2 e = vec2(0., 1.);
   return mix(mix(mix(az3(i), az3(i + e.yxx), f.x), mix(az3(i + e.xyx), az3(i + e.yyx), f.x), f.y), mix(mix(az3(i + e.xxy), az3(i + e.yxy), f.x), mix(az3(i + e.xyy), az3(i + 1.), f.x), f.y), f.z); }
@@ -55,18 +59,20 @@ void main() {
   c = toneMapping(c);
   #endif`}
   { float b = dot(d * uGiro, uPolo), l = dot(d * uGiro, uCentro); c *= 1. - .55 * exp(-b * b / .006) * smoothstep(.2, .9, l) * aire * (1. - uSucio); } // el polvo también tapa el azul del aire
-  float limpio = pow(1. - uSucio, 2.2), n = tapa(d);
+  float limpio = pow(1. - uSucio, 2.2) * (1. - .88 * uLunaLuz) * (uLunaR > 0. ? smoothstep(uLunaR, uLunaR * 7., acos(clamp(dot(d, uLuna), -1., 1.))) : 1.), n = tapa(d);
   c += (via(d * uGiro) * .52 * uVia * mix(vec3(1., .72, .5), vec3(1.), aire) * aire + vec3(.010, .030, .020) * exp(-pow((d.y - .13) / .09, 2.))) * limpio * (1. - n * .92);
   c = mix(c, uBajo * .55 + uAlto * .3, n * .55 * (1. - uSucio)); if (uFugaces > 0.) c += fugaz(d) * vec3(.85, .95, 1.) * (1. - n) * (1. - uSucio);
   c = mix(c, vec3(.105, .072, .056) * (.16 + 1.15 * exp(-h * 3.4)) * (1. + n * .9) + vec3(.010, .011, .018), uSucio * .95); // luz de ciudad devuelta por el aire
+  c = conLuna(c, d, n);
   gl_FragColor = vec4(c + (az2(gl_FragCoord.xy) - .5) * .0016, 1.);
   #include <colorspace_fragment>
 }`;
 
 const VERT_E = `attribute vec3 aColor; attribute vec2 aDato; uniform mat3 uGiro; uniform float uPx, uSucio, uEstrellas; varying vec3 vC; varying vec2 vR;
 ${NUBES}
+${GLSL_LUNA}
 void main() {
-  vec3 d = uGiro * position; float s = clamp(d.y, 0., 1.), bajo = 1. - smoothstep(.03, .5, s), F = aDato.x * uEstrellas * pow(1. - uSucio, 5.) * smoothstep(.0, .2, d.y) * (1. - tapa(d) * .96);
+  vec3 d = uGiro * position; float s = clamp(d.y, 0., 1.), bajo = 1. - smoothstep(.03, .5, s), F = aDato.x * uEstrellas * pow(1. - uSucio, 5.) * smoothstep(.0, .2, d.y) * (1. - tapa(d) * .96) * trasLuna(d);
   F *= 1. + (.10 + .28 * bajo) * (sin(uT * (3.1 + 4. * fract(aDato.y * 7.)) + aDato.y * 40.) * .6 + sin(uT * (7.3 + 3. * fract(aDato.y * 13.)) + aDato.y * 90.) * .4); // titila más cerca del horizonte
   float t = 1.9 + 1.15 * log2(max(F, 1.)); vC = mix(aColor * vec3(1., .82, .62), aColor, smoothstep(.0, .3, s)) * min(F, 1.); vR = vec2(max(1., t * 3. * uPx), t * uPx);
   vec4 p = projectionMatrix * mat4(mat3(modelViewMatrix)) * vec4(d, 1.); gl_Position = F < .02 ? vec4(2., 2., 2., 1.) : p.xyww; gl_PointSize = vR.x;
@@ -97,20 +103,22 @@ function estrellas(semilla) {
  * Cielo de noche entero. Rodea siempre a la cámara y queda detrás de todo; no da luz a la escena.
  * contaminacion 0 (desierto) a 1 (ciudad grande) · via y estrellas: fuerza, 1 = de serie · rumbo: grados hacia donde se ve el centro de la Vía Láctea (0 = -z, 90 = +x)
  * nubes 0 a 1 · fugaces: estrellas fugaces cada 10 s · gira: grados por segundo (0.05 apenas se nota; 6, cámara rápida) · alto y bajo: color del cenit y del horizonte
+ * luna: true o { fase, rumbo, alto, tamano } (astros.js); sin ella, noche sin luna. Apaga parte de las estrellas, como la de verdad. `luna` de la salida dice de dónde viene su luz.
  * acabado: true si el horizonte debe casar con una niebla que pasa por `crearAcabado` (ciudad y campo).
  */
-export function crearCieloNoche({ contaminacion = 0, via = 1, estrellas: fuerza = 1, rumbo = 0, nubes = 0.12, fugaces = 0, gira = 0.05, alto = '#050a1e', bajo = '#17223f', acabado = false, semilla = 7 } = {}) {
+export function crearCieloNoche({ contaminacion = 0, via = 1, estrellas: fuerza = 1, rumbo = 0, nubes = 0.12, fugaces = 0, gira = 0.05, alto = '#050a1e', bajo = '#17223f', acabado = false, semilla = 7, luna = null } = {}) {
   const v = (value) => ({ value }), base = new THREE.Matrix4().makeRotationY(-rumbo * G), giro = new THREE.Matrix4(), eje = EJE.clone().applyMatrix4(base);
-  const u = { uAlto: v(new THREE.Color(alto)), uBajo: v(new THREE.Color(bajo)), uCentro: v(CENTRO), uBanda: v(BANDA), uPolo: v(POLO), uGiro: v(new THREE.Matrix3()), uSucio: v(contaminacion), uVia: v(via), uEstrellas: v(fuerza), uFugaces: v(fugaces), uRumbo: v(rumbo * G), uNubes: v(nubes), uT: v(0), uPx: v(1), ...(acabado && { toneMappingExposure: v(1) }) };
+  const u = { uAlto: v(new THREE.Color(alto)), uBajo: v(new THREE.Color(bajo)), uCentro: v(CENTRO), uBanda: v(BANDA), uPolo: v(POLO), uGiro: v(new THREE.Matrix3()), uSucio: v(contaminacion), uVia: v(via), uEstrellas: v(fuerza), uFugaces: v(fugaces), uRumbo: v(rumbo * G), uNubes: v(nubes), uT: v(0), uPx: v(1), ...uniformesLuna(), ...(acabado && { toneMappingExposure: v(1) }) };
   const cupula = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG(acabado), uniforms: u, side: THREE.BackSide, depthWrite: false, fog: false }));
   const puntos = new THREE.Points(estrellas(semilla), new THREE.ShaderMaterial({ vertexShader: VERT_E, fragmentShader: FRAG_E, uniforms: u, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, toneMapped: false }));
   const grupo = new THREE.Group(), medida = new THREE.Vector2(); grupo.name = 'cielo_noche'; cupula.renderOrder = -10; puntos.renderOrder = -9; cupula.frustumCulled = puntos.frustumCulled = false; cupula.raycast = puntos.raycast = () => {}; grupo.add(cupula, puntos);
   // El tamaño de cada estrella va con el del cuadro; el acabado de cámara lee `cieloNitido` para no borrarlas con el desenfoque del fondo.
   puntos.onBeforeRender = (R, escena) => { const d = R.getRenderTarget(); u.uPx.value = (d ? d.height : R.getDrawingBufferSize(medida).y) / 1920; puntos.material.uniformsNeedUpdate = true; escena.userData.cieloNitido = true; };
   const api = {
-    grupo, uniformes: u,
+    grupo, uniformes: u, luna: ponerLuna(u, luna),
     /** t: segundo. También cambia en vivo contaminacion, via, estrellas y nubes. */
-    poner({ t = 0, contaminacion: c, via: b, estrellas: e, nubes: n } = {}) {
+    poner({ t = 0, contaminacion: c, via: b, estrellas: e, nubes: n, luna: l } = {}) {
+      if (l !== undefined) api.luna = ponerLuna(u, l);
       u.uT.value = t; if (c !== undefined) u.uSucio.value = c; if (b !== undefined) u.uVia.value = b; if (e !== undefined) u.uEstrellas.value = e; if (n !== undefined) u.uNubes.value = n;
       u.uGiro.value.setFromMatrix4(giro.makeRotationAxis(eje, -gira * t * G).multiply(base)); return api;
     },

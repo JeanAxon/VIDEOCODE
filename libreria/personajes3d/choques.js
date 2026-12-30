@@ -9,11 +9,11 @@ const AFUERA = 0.92; // la cápsula va un poco por dentro de la piel: rozar no e
 
 /** [{ parte, lado, a, b, r }] en metros del mundo. lado: 'I', 'D' o ''. */
 export function cuerpoDe(p) {
-  const F = p.ficha; const e = p.grupo.getWorldScale(V3()).y; const G = p.grupo.matrixWorld; const T = p.torso.matrixWorld; const l = []; const E = escalaDe(p);
+  const F = p.ficha; const e = p.grupo.getWorldScale(V3()).y; const G = p.grupo.matrixWorld; const T = p.torso.matrixWorld; const D = p.espalda?.doblez; const enT = (x, y) => { const v = V3(x, y, 0); if (D) D.punto(v); return v.applyMatrix4(T); }; const l = []; const E = escalaDe(p);
   const pon = (parte, lado, a, b, r) => l.push({ parte, lado, a, b, r: r * AFUERA }); const g = (v) => v.clone().applyMatrix4(G);
   const c = p.cabeza.getWorldPosition(V3()); pon('cabeza', '', c, c.clone(), F.R * (F.esc || 1) * e * 0.98);
   const R = p.vestido?.radio || p.rTorso; const hondo = F.hondo || 0.8;
-  for (const y of [0.14, 0.24, 0.36, 0.48, 0.60]) { const r = R(Math.min(y, F.cuello * 0.85)); const h = r * hondo; pon('tronco', '', V3(h - r, y, 0).applyMatrix4(T), V3(r - h, y, 0).applyMatrix4(T), h * e); }
+  for (const y of [0.14, 0.24, 0.36, 0.48, 0.60]) { const r = R(Math.min(y, F.cuello * 0.85)); const h = r * hondo; pon('tronco', '', enT(h - r, y), enT(r - h, y), h * e); }
   p.brazos.forEach((m, i) => { if (!m.nudos) return; const lado = i ? 'I' : 'D'; const { S, E: codo, W } = m.nudos; pon('brazo', lado, g(S), g(codo), F.rBrazo[1] * e); pon('antebrazo', lado, g(codo), g(W), F.rBrazo[2] * e);
     const d = V3(0, 0, 1).transformDirection((m.mano.interior || m.mano).matrixWorld); const w = g(W); pon('mano', lado, w.clone().addScaledVector(d, 0.03 * E), w.clone().addScaledVector(d, 0.10 * E), 0.032 * E); });
   p.piernas.forEach((m, i) => { if (!m.nudos) return; const lado = i ? 'I' : 'D'; const { S, E: rod, W } = m.nudos; pon('muslo', lado, g(S), g(rod), (F.rMuslo[2] ?? F.rMuslo[1]) * e); pon('canilla', lado, g(rod), g(W), F.rPierna[1] * e);

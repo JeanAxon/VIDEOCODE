@@ -33,9 +33,11 @@ export function fotografiaDe(f) {
 
 /**
  * Coloca las luces de `crearLuces` (libreria/piezas3d/luces.js) según la fotografía. az: ángulo de la cámara.
+ * f.astro: { direccion, luz, color, noche } de la luna o el sol que se ven en el cielo: la luz con sombra viene de ahí.
  * f.sol: dirección fija del sol en ese lugar, en grados, para que no salte entre planos; sin ella, va con la cámara.
  */
-export function iluminar(luces, escena, f, az = 0) {
+export function iluminar(luces, escena, f, az = 0) { colocarLuces(luces, escena, f, az); if (f?.astro && luces.sol) luzDelAstro(luces, f, az); }
+function colocarLuces(luces, escena, f, az) {
   const { sol, contra } = luces, L = fotografiaDe(f); escena.userData.fotoPuesta = Boolean(L && sol); if (!sol) return;
   sol.shadow.normalBias = L ? .036 : .012; if (!L) return; // luz muy de lado: sin este margen, la piel sale con una trama
   const r = Math.PI / 180, a = sol.target.position, l = az < -20 ? 1 : -1, de = f.sol ?? az + l * L.lado, s = Math.sin((de - az) * r) < 0 ? -1 : 1;
@@ -45,6 +47,16 @@ export function iluminar(luces, escena, f, az = 0) {
   if (propia) return;
   sol.color.set(L.sol); sol.intensity = L.si; contra.color.set(L.contra); contra.intensity = L.ci; if (frente) { frente.color.set(L.sol); frente.intensity = L.frente; }
   if (hemi) { hemi.color.set(L.cielo); hemi.groundColor.set(L.suelo); hemi.intensity = L.hi; } escena.environmentIntensity = L.amb;
+}
+
+/** Con el astro detrás, su luz recorta la figura y un relleno suave del lado de la cámara deja leer la cara; con el astro detrás de la cámara, alumbra de frente y sobra el relleno. */
+function luzDelAstro({ sol, contra }, { astro }, az) {
+  const r = Math.PI / 180, a = sol.target.position, d = astro.direccion, plano = Math.hypot(d.x, d.z) || 1, alto = Math.max(Math.asin(d.y) / r, 13), c = Math.cos(alto * r) / plano;
+  sol.position.set(a.x + 4.2 * d.x * c, a.y + 4.2 * Math.sin(alto * r), a.z + 4.2 * d.z * c);
+  const detras = Math.max(0, -(d.x * Math.sin(az * r) + d.z * Math.cos(az * r)) / plano), lado = d.x * Math.cos(az * r) - d.z * Math.sin(az * r) < 0 ? 1 : -1, luna = astro.noche;
+  sol.color.copy(astro.color); if (luna) sol.color.lerp(sol.color.clone().set('#a9c0ff'), .55); sol.intensity = luna ? .9 + 1.2 * astro.luz : 5.2; // por debajo de 2.2: más, y el acabado la toma por día
+  const g = (az + lado * 38) * r; contra.target.position.copy(a); contra.position.set(a.x + 4 * Math.sin(g) * .87, a.y + 2, a.z + 4 * Math.cos(g) * .87); // el relleno, tres cuartos hacia la cara
+  contra.color.set(luna ? '#8ea6e6' : '#ffd2ac'); contra.intensity = (luna ? .75 : 1.5) * detras;
 }
 
 /**

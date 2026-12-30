@@ -13,6 +13,7 @@
 | `_pruebas/cielo_3d` | 0 | — | No | — | — |
 | `_pruebas/ciudad_3d` | 1 | — | No | — | `ciudad_3d.mp4` |
 | `_pruebas/ciudad_viva` | 1 | — | No | — | `ciudad_viva.mp4` |
+| `_pruebas/clip_telefono` | 1 | — | No | — | `clip_telefono.mp4` |
 | `_pruebas/cuerpos_3d` | 1 | — | No | — | — |
 | `_pruebas/demo_cartaron_3d_2d` | 3 | — | No | — | — |
 | `_pruebas/demo_cartoon_3d_2d` | 3 | 12.00 s (proyecto.json) | No | — | — |
@@ -31,6 +32,7 @@
 | `_pruebas/demo_stupy_2d` | 4 | — | No | `anclasPalabras.js` | `demo_stupy_2d.mp4` |
 | `_pruebas/demo_temas_postproceso` | 6 | 12.00 s (proyecto.json) | No | `escenaDemo.js` | — |
 | `_pruebas/demo_voz_ab` | 3 | 26.73 s (audio_tiempos.json) | Sí | — | `mezcla.wav`, `audio_tiempos.json`, `cache_audio` |
+| `_pruebas/ejercicios_3d` | 1 | — | No | — | — |
 | `_pruebas/escritorio_fiesta` | 6 | 24.00 s (proyecto.json) | No | `escritorio.js`, `oficina.js`, `rodillo.js` | — |
 | `_pruebas/fabrica_planos` | 6 | 36.00 s (audio_tiempos.json) | Sí | `anclasPalabras.js` | `audio_tiempos.json` |
 | `_pruebas/finanzas_3d` | 1 | — | No | — | — |
@@ -111,9 +113,12 @@
 | `directo_ensayo` | 2 | 6.90 s (audio_tiempos.json) | Sí | `anclasPalabras.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio`, `directo_ensayo.mp4` |
 | `directo_ensayo_camara_antes` | 6 | 28.63 s (audio_tiempos.json) | Sí | `anclasPalabras.js`, `escenarios.js` | `mezcla.wav`, `audio_tiempos.json`, `directo_ensayo_camara_antes.mp4` |
 | `directo_ensayo_camara_despues` | 6 | 28.63 s (audio_tiempos.json) | Sí | `anclasPalabras.js`, `escenarios.js` | `mezcla.wav`, `audio_tiempos.json`, `directo_ensayo_camara_despues.mp4` |
+| `directo_ensayo_camara_despues_v2` | 6 | 28.63 s (audio_tiempos.json) | Sí | `anclasPalabras.js`, `escenarios.js` | `mezcla.wav`, `audio_tiempos.json`, `directo_ensayo_camara_despues_v2.mp4` |
+| `directo_ensayo_control_calefon` | 12 | 69.70 s (audio_tiempos.json) | Sí | `anclasPalabras.js`, `escenarios.js` | `mezcla.wav`, `audio_tiempos.json` |
 | `directo_ensayo_control_perro` | 9 | 70.10 s (audio_tiempos.json) | Sí | `anclasPalabras.js`, `escenarios.js` | `mezcla.wav`, `audio_tiempos.json` |
 | `directo_ensayo_control_seguro` | 12 | 62.63 s (audio_tiempos.json) | Sí | `anclasPalabras.js`, `escenarios.js` | `mezcla.wav`, `audio_tiempos.json` |
 | `directo_ensayo_deportes` | 8 | 39.97 s (audio_tiempos.json) | Sí | `anclasPalabras.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio`, `directo_ensayo_deportes.mp4` |
+| `directo_ensayo_ejercicios` | 4 | 22.23 s (audio_tiempos.json) | Sí | `anclasPalabras.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio`, `directo_ensayo_ejercicios.mp4` |
 | `directo_ensayo_foto` | 4 | — | Sí | `anclasPalabras.js` | `mezcla.wav`, `directo_ensayo_foto.mp4` |
 | `directo_ensayo_foto2` | 6 | 28.63 s (audio_tiempos.json) | Sí | `anclasPalabras.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio` |
 | `directo_ensayo_foto2_v2` | 6 | 28.63 s (audio_tiempos.json) | Sí | `anclasPalabras.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio`, `directo_ensayo_foto2_v2.mp4` |
@@ -122,8 +127,10 @@
 | `directo_ensayo_jarra` | 4 | 13.90 s (audio_tiempos.json) | Sí | `anclasPalabras.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio`, `directo_ensayo_jarra.mp4` |
 | `directo_ensayo_lugares` | 6 | 28.63 s (audio_tiempos.json) | Sí | `anclasPalabras.js`, `lugares.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio`, `directo_ensayo_lugares.mp4` |
 | `directo_ensayo_mar` | 6 | 28.63 s (audio_tiempos.json) | Sí | `anclasPalabras.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio` |
+| `directo_ensayo_mar_v2` | 6 | 28.63 s (audio_tiempos.json) | Sí | `anclasPalabras.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio`, `directo_ensayo_mar_v2.mp4` |
 | `directo_ensayo_ordenes` | 6 | 28.63 s (audio_tiempos.json) | Sí | `anclasPalabras.js`, `escenarios.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio`, `directo_ensayo_ordenes.mp4` |
 | `directo_ensayo_saltos_calefon` | 12 | 69.70 s (audio_tiempos.json) | Sí | `anclasPalabras.js`, `escenarios.js` | `mezcla.wav`, `audio_tiempos.json` |
+| `directo_ensayo_saltos_calefon_v2` | 12 | 69.70 s (audio_tiempos.json) | Sí | `anclasPalabras.js`, `escenarios.js` | `mezcla.wav`, `audio_tiempos.json`, `directo_ensayo_saltos_calefon_v2.mp4` |
 | `directo_ensayo_saltos_perro` | 9 | 70.10 s (audio_tiempos.json) | Sí | `anclasPalabras.js`, `escenarios.js` | `mezcla.wav`, `audio_tiempos.json` |
 | `directo_ensayo_saltos_seguro` | 12 | 62.63 s (audio_tiempos.json) | Sí | `anclasPalabras.js`, `escenarios.js` | `mezcla.wav`, `audio_tiempos.json` |
 | `directo_ensayo_secuencia` | 4 | 14.73 s (audio_tiempos.json) | Sí | `anclasPalabras.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio`, `directo_ensayo_secuencia.mp4` |
@@ -187,6 +194,7 @@
 | `titulo_de_adorno` | 21 | 150.00 s (proyecto.json) | Sí | `anclasPalabras.js`, `editorial.js` | — |
 | `trampa_cuenta_conjunta` | 20 | 152.37 s (audio_tiempos.json) | Sí | `anclasPalabras.js`, `escenaComicPro.js`, `mundoBancoEditorial.js`, `personajeComicArticulado.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio`, `qa(14/18)`, `trampa_cuenta_conjunta.mp4` |
 | `trampa_deuda_heredada` | 11 | 65.37 s (audio_tiempos.json) | Sí | `anclasPalabras.js`, `escenarios.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio`, `trampa_deuda_heredada.mp4` |
+| `trampa_deuda_heredada_v2` | 11 | 65.37 s (audio_tiempos.json) | Sí | `anclasPalabras.js`, `escenarios.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio`, `trampa_deuda_heredada_v2.mp4` |
 | `trampa_tarjeta_debito` | 18 | 132.00 s (proyecto.json) | Sí | `anclasPalabras.js`, `componentesDebito.js` | — |
 | `trampa_tarjeta_debito_v2` | 11 | 65.93 s (proyecto.json) | Sí | `anclasPalabras.js`, `componentesV2.js` | — |
 | `transferencia_desconocida_trampa` | 16 | 63.63 s (audio_tiempos.json) | Sí | `anclasPalabras.js`, `escenaTrampa.js` | `mezcla.wav`, `audio_tiempos.json`, `cache_audio` |

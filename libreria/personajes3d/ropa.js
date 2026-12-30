@@ -91,7 +91,7 @@ const curva = (ps, t) => { let i = 1; while (i < ps.length - 1 && ps[i][0] < t) 
  */
 export function crearZapato({ tobillo = 0.09, L = 1.4, tipo = 'cordones', color = '#3a2c26', piel = null, suela = null, cordon = null, grueso: gordo = 1 } = {}) {
   const g = new THREE.Group(); const k = L / 1.4; const h9 = tobillo / 0.09; const cuero = mate(color, { roughness: 0.5, clearcoat: 0.25, clearcoatRoughness: 0.45, side: THREE.DoubleSide }); const oscuro = new THREE.Color(color).multiplyScalar(0.45); const goma = mate(suela || (tipo === 'cordones' ? '#1d1512' : oscuro), { roughness: 0.85 }); const costura = mate(new THREE.Color(color).lerp(new THREE.Color('#e9c9a0'), 0.35), { roughness: 0.8 });
-  const fino = tipo === 'correa' ? 0.86 : 1; const taco = tipo === 'correa' ? 0.040 : 0.031;
+  const fino = tipo === 'correa' ? 0.86 : 1; const taco = tipo === 'correa' ? 0.040 : tipo === 'sandalia' ? 0.022 : 0.031;
   const zDe = (t) => k * mez(-0.082, 0.232, t); const redondo = (t) => (t < 0.13 ? Math.sqrt(Math.max(0, 1 - ((0.13 - t) / 0.13) ** 2)) : t > 0.76 ? Math.max(0, 1 - ((t - 0.76) / 0.24) ** 2.3) ** 0.5 : 1);
   const ancho = (t) => k * fino * redondo(t) * curva([[0, 0.046], [0.22, 0.047], [0.42, 0.045], [0.68, 0.062], [0.85, 0.058], [1, 0.05]], t); const planta = (t) => h9 * curva([[0, taco], [0.28, taco - 0.001], [0.58, 0.014], [0.85, 0.014], [1, 0.021]], t); const lomo = (t) => h9 * (curva([[0, 0.098], [0.32, 0.104], [0.50, 0.086], [0.66, 0.066], [0.80, 0.056], [1, 0.050]], t)) - planta(t);
   const S = (t, q, d = 0) => { const c = Math.cos(q); const s = Math.max(0, Math.sin(q)); const w = ancho(t); const e = t > 0.76 ? redondo(t) ** 0.75 : 1; const y = lomo(t) * e; return V3(Math.sign(c) * Math.abs(c) ** 0.72 * (w + d), -tobillo + planta(t) + s ** 0.85 * (y + d), zDe(t) + (t > 0.9 ? d : t < 0.06 ? -d : 0)); };
@@ -104,6 +104,10 @@ export function crearZapato({ tobillo = 0.09, L = 1.4, tipo = 'cordones', color 
   if (tipo === 'correa') {
     cascara(piel, 0, ts, () => 0, () => Math.PI); const tope = (t) => mez(Math.asin(lim(0.030 * h9 / lomo(t)) ** 1.18), Math.PI / 2, suave((t - 0.56) / 0.16)); cascara(cuero, 0.0045, ts, () => 0, tope, 14); cascara(cuero, 0.0045, ts, (t) => Math.PI - tope(t), () => Math.PI, 14);
     const b = [0.02, 0.1, 0.2, 0.32, 0.44, 0.54, 0.60, 0.65, 0.69]; sobre([...b.map((t) => [t, tope(t)]), [0.715, Math.PI / 2], ...b.slice().reverse().map((t) => [t, Math.PI - tope(t)])], 0.0032, cuero, 70, 0.0048); const co = [0.36, 0.40]; cascara(cuero, 0.006, [co[0], 0.37, 0.38, 0.39, co[1]], () => 0.25, () => Math.PI - 0.25, 24); return g;
+  }
+  if (tipo === 'sandalia') { // pie descalzo sobre la suela, con los dedos marcados y una banda ancha
+    cascara(piel, 0, ts, () => 0, () => Math.PI); const raya = mate(piel.color.clone().multiplyScalar(0.62), { roughness: 0.8 }); for (const q of [0.62, 1.08, 1.50, 1.92]) sobre([[0.86, q], [0.91, q], [0.95, q], [0.985, q]], 0.0016, raya, 14, 0.0004);
+    cascara(cuero, 0.0065, [0.54, 0.56, 0.60, 0.64, 0.68, 0.72, 0.74], () => 0.02, () => Math.PI - 0.02, 30); for (const t of [0.54, 0.74]) sobre(arco(t, 0.04), 0.0026, costura, 34, 0.0062); return g;
   }
   cascara(cuero, 0, ts, () => 0, () => Math.PI);
   sobre([[0.02, 0.10], [0.2, 0.10], [0.45, 0.10], [0.7, 0.10], [0.88, 0.12], [0.96, 0.4], [0.965, Math.PI / 2], [0.96, Math.PI - 0.4], [0.88, Math.PI - 0.12], [0.7, Math.PI - 0.10], [0.45, Math.PI - 0.10], [0.2, Math.PI - 0.10], [0.02, Math.PI - 0.10]], 0.0022, costura, 90, 0.0008);

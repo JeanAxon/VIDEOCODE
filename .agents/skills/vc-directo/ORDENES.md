@@ -43,8 +43,11 @@ Escribe de corrido el `cuenta` de **todos** los planos: leídos seguidos, sin vo
 - `en`: `[parte, "palabra", vez]`, cuando empieza. `cuarto`: `sala cocina dormitorio dormitorio2 bano lavadero pasillo` · o `lugar`: uno de `lugares`. `hora`: `dia atardecer noche`; `luz` si quieres otra (`banco sol oscuro`).
 - `foto`: la fotografía (luz, contraste, color y fondo juntos): `hogar intriga clinica epoca dinero campo taller revelacion`. Arriba del todo, `"foto": "intriga"` es la del video; en un plano, vale desde ahí. Cámbiala solo en los 2 o 3 giros de la historia (`intriga` al empezar el engaño, `revelacion` al resolverse). Sin ella sale la del lugar. La hora se respeta y el sol no salta entre planos.
 - `casa`: qué se abre o enciende, de 0 a 1 (`refri horno cajon alacena tv laptop closet lamparas cortinas llaveCocina…`). Se mueve en el plano; si alguien está en ese mueble, lo hace su mano. Puertas del camino, sillas, grifos y hornilla van solos.
+- `astro`: `"luna"` (o `"luna creciente"`, `media`, `menguante`) de noche, `"sol"` de día o al atardecer, en `playa muelle mar_abierto avenida prado rio`. Sale junto a la persona, alumbra desde ahí y se queda fijo en ese lugar y hora; `"no"` lo quita. Solo si la frase gana con él. En ese plano la cámara no orbita: lo taparía. Otro sitio: `{ "que": "luna", "rumbo": -10, "alto": 9 }`.
 - `causa` (obligatoria desde el segundo) y `une` si cambia el lugar: lo único que no se puede calcular. `cambia: { "ana": "motivo" }` si alguien salta de sitio en un corte sin caminar.
-- `salen: ["leo"]`: ya no está. `titulo`: texto, o `{ texto, y, tam, color, t }`. `fuente`. `se_ve` y `estado`: opcionales.
+- `salen: ["leo"]`: ya no está. `titulo`: texto, o `{ texto, y, tam, color, t }`. `fuente`. Los subtítulos salen solos (frase grande, palabra fuerte y sitio libre): no pongas en `titulo` lo que ya dice la voz. `se_ve` y `estado`: opcionales.
+
+**Palabras detrás del personaje**, arriba del todo: `"subtitulos": { "detras": [[2, "abono"], [5, "firmas"]] }`, de 3 a 5 por video: las que duelen o sorprenden, dichas en un plano `primer` o `medio` de una sola persona, sin `titulo`. Donde no quepa, sale grande en pantalla. Si no las escribes, las elige el montaje. `"fuertes"`, igual, cambia la palabra que manda en su frase.
 
 ## Persona
 - **Dónde:** `en` un sitio de la casa o del lugar, o `[x, z]` · `junto: "ana"` (busca hueco y se miran) · `camina: "porche>sofa"`, o solo el destino si ya estaba; `ritmo`: `paseo normal prisa trote corre`; `llega`: palabra. Tras caminar a un asiento, el plano siguiente se sienta solo.
@@ -55,6 +58,7 @@ Escribe de corrido el `cuenta` de **todos** los planos: leídos seguidos, sin vo
 - `ropa`, `hace`: para la historia, si lo que ve el público no se deduce.
 
 - **Deporte y caídas** (de pie, sin nada más en ese plano): `lanza: { "que": "bola", "a": "leo", "t": 1.5 }` y Leo la atrapa solo, o la batea si lleva `batea: "bate"` · `patea`, igual · `a` también es `[x, y, z]` · `cae: "atras"` (`frente lado`; `{ hacia, t, levanta }`), y sigue en el suelo hasta que lo muevas. Deja 3 m entre los dos y 2,5 s de plano.
+- **Ejercicio:** `ejercicio: "sentadilla"` o `{ "que": "press", "reps": 8, "ritmo": 1, "cansa": 0.6 }`. Hay: `sentadilla zancada tijera curl press peso_muerto plancha lagartija abdominal abdominal_corto puente gato_vaca dominada burpee`. Mancuernas, barra y colchoneta salen solas (en `sentadilla` y `zancada`, con `con: "mancuernas"`), y `en` es el centro del cuerpo. `cansa` (0 a 1) lo frena y le hace temblar hacia la última de sus `reps`. Sigue en los planos siguientes hasta que haga otra cosa o `ejercicio: null`. `medio` y `amplio` lo enseñan entero; `primer`, la cara. De estar de pie al suelo se pasa con un corte. En el suelo, con pantalón o traje de baño: un vestido se mete en la colchoneta.
 - **Por dentro:** `rayos: { "organos": true, "barrido": [0, 1] }` enseña esqueleto, corazón, pulmones y vasos (`organos: ["corazon"]`, `lpm`, `rpm`); mejor con `luz: "oscuro"`.
 
 ## Animal
@@ -68,6 +72,8 @@ En `reparto`: `"toby": { "animal": "perro", "raza": "negro" }`, y se dirige en `
 El montaje ya cuida lo demás, no lo escribas: ningún plano queda en un parpadeo, dos encuadres casi iguales se separan y el movimiento varía.
 
 **Cámara lenta:** `"lenta": "cae"` en un plano (desde esa palabra hasta el corte; `["cae", "suelo"]`, de una a otra; `true`, entero). Para una o dos caídas, golpes o sustos por video, en un plano de 2 s o más y sin nadie con `habla`; las telas sueltas no se frenan.
+
+**Recursos de cine**, uno o dos por video y solo si la frase lo pide. En `camara`: `barrido` (llega girando de golpe: cambio de lugar o de bando), `ojos` con `a: [quién, qué mira]` (se ve lo que ve), `pulso` (cámara al hombro: tensión, prisa), `abajo` (desde el suelo: poder, amenaza; mejor `medio` y una persona), `temblor` (golpe o susto). `pulso`, `abajo` y `temblor` se suman a otro movimiento: `"medio 10 abajo acercar"`. Aparte: `"temblor": "cae"`, en esa palabra; `"enfoque": "madre"` con `a: [primero, después]`, lo nítido pasa del uno al otro en esa palabra. No van con `partida`.
 
 ## Cosas y lugares
 - `cosas`: un nombre de `objetos3d` (`celular laptop tableta tv pc impresora microondas mesa silla foco lamparaMesa…`) con `opciones`, `{ "pieza": "crearBarco" }` del catálogo (la que dio `inventario` o `--buscar`: se copia sola), o `{ "js": "crearVaso()" }` tuya. Juego: `pelota` (`tipo: futbol beisbol tenis basquet`) y `{ "objeto": "bate", "para": "leo" }`. Cultivos: `crearMaiz crearTomate crearFrijol` (`poner: { "crece": [0, 1] }`); órganos: `crearCorazon crearCorazonAbierto` (`abre`) `crearPulmones`. En un plano: `sobre` un mueble (`x`, `z` desde su centro), `en: [x, y, z]`, `giro` en grados, `poner: { "encendido": 0 }`, o `null` para quitarla. Pantallas del celular: `llamada mensaje deposito`.

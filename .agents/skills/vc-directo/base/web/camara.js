@@ -32,12 +32,15 @@ function enc(quien, tam = 'medio', o = {}) {
   return { mira, d: TAM[tam], az: 0, el: 0, rollo: 0, fov: 30, ...o };
 }
 function camara(s) {
+  if (PULSO) { const { u, k } = PULSO, v = (n, f) => k * pz.vaiven(u * f, n); s = { ...s, az: (s.az || 0) + 1.3 * v(3, 1.1), el: (s.el || 0) + 1 * v(5, 1.3), rollo: (s.rollo || 0) + .7 * v(7, .8), mira: s.mira.map((q, i) => q + (i < 2 ? .012 * (s.d || 3) * v(11 + i * 6, 1.2) : 0)) }; }
   const r = Math.PI / 180, C = CA(), e = MUNDO === 'm' ? pz.encuadreDe(s) : { piso: null, ...s };
   C.position.set(...pz.posicionDe(e)); NITIDO = e.foco || 0;
   C.up.set(Math.sin(e.rollo * r), Math.cos(e.rollo * r), 0); C.fov = e.fov; C.lookAt(...e.mira); C.updateProjectionMatrix(); alPublico();
 }
 /** Metros de más que quedan nítidos detrás de quien actúa (clave `foco`). */
 let NITIDO = 0;
+/** Metros hasta lo único nítido (0: apagado) · estela del barrido, en anchos de pantalla · { u, k }: cámara al hombro. Los pone camaraPlano(). */
+let ENFOQUE = 0, BARRE = 0, PULSO = null;
 /** Ángulo del plano para la luz: uno solo por plano, así las sombras no se mueven cuando se mueve la cámara. */
 let AZ_LUZ = 0;
 /** De un encuadre a otro. Nunca queda quieta del todo. */
@@ -231,8 +234,8 @@ window.revisar = async (solo = null) => {
     nombre: (r, o) => o.userData.fisica?.nombre || o.userData.solido || GENTE.find((p) => p.marco === r)?.nombre || (tabla?.planos || []).flatMap((p) => p.objetos || []).find((n) => raizDe(porNombre(n) || {}) === r) || (() => { const c = new T.Box3().setFromObject(o).getCenter(v3(0, 0, 0)); return `la pieza en (${c.x.toFixed(1)}, ${c.y.toFixed(1)}, ${c.z.toFixed(1)})`; })() });
   const rayo = new T.Raycaster(); let ojo = null, giros = []; // la cámara tampoco atraviesa paredes ni salta dentro de un plano
   const mirarCamara = (t, mismo) => {
-    const D = CA().getWorldDirection(v3(0, 0, 0)); if (!mismo) giros = []; giros.push({ t, D, g: giros.length ? D.angleTo(giros.at(-1).D) * 57.3 : 0 }); // un giro suelto, mucho mayor que el de antes y el de después
-    if (giros.length > 3) { const [a, b, c] = giros.slice(-3); if (b.g > 1.5 * Math.max(a.g, c.g) + 1.2) anotar(b.t, 'tirón de cámara'); }
+    const D = CA().getWorldDirection(v3(0, 0, 0)); if (!mismo) giros = []; giros.push({ t, D, barre: BARRE !== 0, g: giros.length ? D.angleTo(giros.at(-1).D) * 57.3 : 0 }); // un giro suelto, mucho mayor que el de antes y el de después
+    if (giros.length > 3) { const [a, b, c] = giros.slice(-3); if (!b.barre && !c.barre && b.g > 1.5 * Math.max(a.g, c.g) + 1.2) anotar(b.t, 'tirón de cámara'); }
     const P = CA().position.clone(), A = ojo; ojo = P; if (!mismo || !A) return; const l = A.distanceTo(P); if (l > 1.5) { anotar(t, 'la cámara salta a mitad del plano'); return; } if (l < .01) return;
     rayo.set(A, P.clone().sub(A).normalize()); rayo.near = 0; rayo.far = l; rayo.camera = CA(); /* los halos de luz la necesitan */ const h = rayo.intersectObjects(PIEZAS.filter((o) => o.visible && !GENTE.some((p) => p.marco === o)), true).find((x) => { for (let q = x.object; q; q = q.parent) if (!q.visible) return false; return true; });
     if (h) { let r = h.object, n = r.name; while (r.parent && !r.parent.isScene) { r = r.parent; n ||= r.name; } anotar(t, `la cámara atraviesa ${n || r.userData.solido || 'una pieza'}`); }

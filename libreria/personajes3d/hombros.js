@@ -15,7 +15,7 @@ export function unirHombros(p, lat, sale = () => 0) {
   // con el hombro muy alto la costura puede no tener solución y mandar un punto a metros: ese se queda donde estaba
   const tope = 2 * G; const cuerda = (A, NA, B, NB, i) => { if (Math.hypot(B[i] - A[i], B[i + 1] - A[i + 1], B[i + 2] - A[i + 2]) < tope) return; for (let q = i; q < i + 3; q += 1) { B[q] = A[q]; NB[q] = NA[q]; } };
   return () => {
-    if (globalThis.RELOJ_TELA?.repaso != null) return; p.torso.updateMatrix(); const M = p.torso.matrix; const inv = M.clone().invert();
+    if (globalThis.RELOJ_TELA?.repaso != null) return; p.torso.updateMatrix(); const M = p.espalda?.doblez ? p.torso.matrix.clone().multiply(p.pecho.matrix) : p.torso.matrix; const inv = M.clone().invert();
     const ejes = p.brazos.map((b) => { const n = Math.ceil(b.manga.eje.length * 0.62); const u = (_, i) => i < n && i % 3 === 0; return { p: b.manga.eje.filter(u).map((q) => q.clone().applyMatrix4(inv)), r: b.manga.radios.filter(u) }; }); const dManga = ejes.map((e) => (x, y, z, g) => distCadena(e.p, e.r, x, y, z, g));
     ids.forEach((i, k) => { const s = P0[k * 3] < 0 ? 0 : 1; fundir(P0, N0, P1, N1, k * 3, dTorso, dManga[s], anchos[s]); cuerda(P0, N0, P1, N1, k * 3); P.setXYZ(i, P1[k * 3], P1[k * 3 + 1], P1[k * 3 + 2] / H); const n = v.set(N1[k * 3], N1[k * 3 + 1], N1[k * 3 + 2] * H).normalize(); N.setXYZ(i, n.x, n.y, n.z); }); P.needsUpdate = N.needsUpdate = true;
     p.brazos.forEach((b, s) => { const a = b.manga.geometry.attributes; const A = new Float32Array(3); const B = new Float32Array(3); const C = new Float32Array(3); const D = new Float32Array(3);

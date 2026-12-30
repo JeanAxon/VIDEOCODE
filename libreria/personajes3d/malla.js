@@ -60,7 +60,7 @@ export function crearTubo(mat, { seg = 36, lados = 22, tapa = 1, alLargo = false
     if (globalThis.RELOJ_TELA?.repaso != null) return m; // repaso del plano para las telas (caida.js): no se dibuja
     const c = new THREE.CatmullRomCurve3(puntos.map(aV3), false, 'centripetal'); const P = []; const T = [];
     for (let i = 0; i <= seg; i += 1) { P.push(c.getPoint(i / seg)); T.push(c.getTangent(i / seg)); }
-    let N = Math.abs(T[0].y) < 0.9 ? V3(0, 1, 0) : V3(1, 0, 0); N.addScaledVector(T[0], -N.dot(T[0])).normalize();
+    let N = m.lado0 ? m.lado0.clone() : Math.abs(T[0].y) < 0.9 ? V3(0, 1, 0) : V3(1, 0, 0); /* lado0: de dónde arranca la vuelta; fijo, un dibujo pintado no gira al doblar la pierna */ N.addScaledVector(T[0], -N.dot(T[0])).normalize();
     const R = (u) => { const k = u * (radios.length - 1); const a = Math.min(radios.length - 2, Math.floor(k)); return mez(radios[a], radios[a + 1], suave(k - a) * 0.5 + (k - a) * 0.5); };
     m.eje = P; m.radios = P.map((_, k) => R(k / seg));
     const largos = [0]; for (let i = 1; i <= seg; i += 1) largos.push(largos[i - 1] + P[i].distanceTo(P[i - 1])); const uDe = (i) => (alLargo ? largos[i] / largos[seg] : i / seg);

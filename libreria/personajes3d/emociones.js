@@ -19,7 +19,7 @@ const E = (cara, porte = [0, 0, 0, 0, 0, 0], temblor = [0, 0, 0, 0]) => {
 export const EMOCIONES = {
   calma: { linea: 1, ceja: 0.2, boca: 0.45, ancho: 0.092, abre: 1.03, porte: [0, 0, -0.01, 0, 0.02, 0], temblor: [0, 0, 0, 0] }, // la calma no se exagera: es el contraste
   feliz: E({ ceja: 0.6, boca: 1, ancho: 0.120, abre: 1.04, abajo: 0.25, abreBoca: 0.020, dientes: 1, rubor: 0.25 }, [-0.035, 0.012, -0.05, 0, 0.08, 0]),
-  risa: E({ ceja: 0.75, boca: 1, ancho: 0.122, abreBoca: 0.070, dientes: 1, abre: 0.62, abajo: 0.6, rubor: 0.4 }, [-0.07, 0.022, -0.15, 0, 0.09, 0.01], [1, 0, 0, 0]),
+  risa: E({ ceja: 0.75, boca: 1, ancho: 0.122, abreBoca: 0.070, dientes: 1, abre: 0.85, abajo: 0.45, rubor: 0.4 }, [-0.07, 0.022, -0.15, 0, 0.09, 0.01], [1, 0, 0, 0]),
   enojo: E({ enojo: 1, ceja: -0.75, boca: -0.8, ancho: 0.088, abre: 0.92, abajo: 0.35, nariz: 0.6, rubor: 0.4 }, [0.09, 0.030, 0.07, 0, 0, 0], [0, 0, 0, 1]),
   triste: E({ ceja: 0.5, pena: 1.2, boca: -0.9, ancho: 0.070, abre: 0.88, junta: 0.3, dientes: 0.1, mira: [0, -0.25] }, [0.10, -0.028, 0.20, 0, 0.09, 0.012], [0, 0.25, 0, 0]),
   susto: E({ ceja: 1.25, pena: 0.6, abre: 1.34, boca: -0.15, ancho: 0.066, abreBoca: 0.070, dientes: 0.4 }, [-0.10, 0.042, -0.04, 0, 0, 0.03], [0, 0, 1, 0]),

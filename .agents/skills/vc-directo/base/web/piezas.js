@@ -72,7 +72,7 @@ let FOTO_PLANO = null;
 
 // Todo vuelve a su sitio antes de cada fotograma: así cada uno se dibuja solo, en cualquier orden.
 function restaurar() {
-  MUNDO = null; AZ_LUZ = 0; FOTO_PLANO = null; NITIDO = 0; for (const o of SIN_CABEZA) o.visible = true; SIN_CABEZA.length = 0; TOQUES.length = 0; USOS.length = 0; MIRAN.length = 0; for (const p of GENTE) { p.hecho = null; p.rayos?.quitar(); }
+  MUNDO = null; AZ_LUZ = 0; FOTO_PLANO = null; NITIDO = ENFOQUE = BARRE = 0; PULSO = null; for (const o of SIN_CABEZA) o.visible = true; SIN_CABEZA.length = 0; TOQUES.length = 0; USOS.length = 0; MIRAN.length = 0; for (const p of GENTE) { p.hecho = null; p.rayos?.quitar(); }
   if (!PARTIDA) { PARTIDA = []; const guarda = (o) => PARTIDA.push([o, o.parent, o.visible, o.position.clone(), o.quaternion.clone(), o.scale.clone()]);
     const cuerpos = new Set(GENTE.map((p) => p.marco)); // el cuerpo se posa entero en cada plano; tocar sus partes le borraría dientes y párpados
     for (const r of PIEZAS) if (cuerpos.has(r)) guarda(r); else r.traverse(guarda); }
@@ -119,7 +119,9 @@ function caido(p, s, va = 0) {
  * La emoción de `cara` pone también el porte y los brazos libres; lo que se escribe manda. brazos: false los deja caídos.
  * peso: -1 a 1, sobre qué pierna carga (+: su izquierda) · baja: metros que dobla las rodillas · salta: metros que despega · abre: pies más separados · hombros: cuánto los sube.
  */
-function gente(p, u, claves, o = {}) {
+const gente = (p, u, claves, o = {}) => alFinal(p, () => genteDe(p, u, claves, o));
+const alFinal = (p, f) => (p.peinarAlFinal ? p.peinarAlFinal(f) : f());
+function genteDe(p, u, claves, o) {
   let v = { en: [0, 0], giro: 0, sienta: null, peso: 0, baja: 0, salta: 0, abre: 0, manoI: null, manoD: null, emo: null, brazos: true }; const cambios = [];
   const mano = (q, s) => (q === undefined ? undefined : { cab: 0, enCab: [0, 0, 0], ...(q || caido(p, s)) }); // cab: 1 si va pegada a la cabeza
   const lista = desplegar(p, u, claves).map((c, n) => {
@@ -144,15 +146,16 @@ function gente(p, u, claves, o = {}) {
 }
 /** Segundos que pide un cambio de pose para que la mano no salga disparada: cuanto más lejos va, más tarda. Lo que ya toca algo no cambia. */
 function sinTiron(p, lista) {
-  const F = p.ficha, e = p.grupo.scale.y, S = {}, donde = (m) => (m.cab > .5 ? [m.en[0], F.hombro[1] + .40, .20] : m.en), VEL = 3.4; // m/s
-  lista.forEach((c, n) => { let d = 0; for (const k of ['manoI', 'manoD']) { const m = c[k]; if (!m) continue; if (!m.loc) { S[k] = null; continue; } const q = donde(m); if (S[k]) d = Math.max(d, Math.hypot(...q.map((v, i) => v - S[k][i])) * e); S[k] = q; } if (n && !c.seco) c.d = Math.max(c.d ?? .36, d * 3.72 / VEL); }); return lista;
+  const F = p.ficha, e = p.grupo.scale.y, S = {}, donde = (m) => (m.cab > .5 ? [m.en[0], F.hombro[1] + .40, .20] : m.en), VEL = 3.4, ARCO = .64; // m/s · lo que añade el arco de `pegada` (.16 × 4) cuando la mano va a la cara o sale de ella
+  lista.forEach((c, n) => { let d = 0; for (const k of ['manoI', 'manoD']) { let m = c[k]; if (!m) continue; if (!m.loc) { S[k] = null; continue; } const q = donde(m), base = S[k]?.base; if (m.cab > .5 && base) m = c[k] = { ...m, en: base }; /* a la cara la lleva `pegada`: si además se mueve `en`, avanza el doble */ q.base = m.en; q.cara = m.cab > .5; if (S[k]) d = Math.max(d, Math.hypot(...q.map((v, i) => v - S[k][i]), q.cara !== S[k].cara ? ARCO : 0) * e); S[k] = q; } const a = lista[n - 1], suelta = (m) => !m || m.loc; if (n > 1 && a.largo && suelta(c.manoI) && suelta(c.manoD)) c.t = Math.max(c.t || 0, a.t + a.d * .55); /* el momento siguiente espera a que la mano casi llegue: si no, las dos prisas se suman */
+    if (n && !c.seco) { const pide = d * 3.72 / VEL; c.largo = pide > (c.d ?? .36); c.d = Math.max(c.d ?? .36, pide); } }); return lista;
 }
 /** Miradas de este fotograma. Las que van a la cámara se resuelven cuando la cámara ya está puesta. */
 const MIRAN = [];
 const PUNTO = (a) => (a === 'camara' ? CA().position : a.cabeza ? a.cabeza.getWorldPosition(v3(0, 0, 0)) : Array.isArray(a) ? v3(...a) : raizDe(a).getWorldPosition(v3(0, 0, 0)));
-function buscar({ p, pasos, cuello }) {
+function buscar({ p, pasos, cuello, luego }) {
   const [a, b] = pasos.length > 1 ? pasos : [null, pasos[0]], A = a?.a && PUNTO(a.a), B = b.a && PUNTO(b.a);
-  if (A && B) p.mirar(A.lerp ? A.clone().lerp(B, b.k) : B, { cuello }); else if (B) p.mirar(B, { k: b.k, cuello }); else if (A) p.mirar(A, { k: 1 - b.k, cuello });
+  if (A && B) p.mirar(A.lerp ? A.clone().lerp(B, b.k) : B, { cuello }); else if (B) p.mirar(B, { k: b.k, cuello }); else if (A) p.mirar(A, { k: 1 - b.k, cuello }); luego?.();
 }
 const alPublico = () => { if (MUNDO === 'm') for (const f of MIRAN) if (f.pasos.some((q) => q.a === 'camara')) buscar(f); };
 /**
@@ -195,7 +198,7 @@ function sienta(p, u, { en = [0, 0], giro = 0, alto = .45, t = .3, dura = 1.0, l
 /* ---------- manos que sujetan de verdad. lado: 'I' o 'D'. Cada una coloca y además declara el contacto, para que `revisar` lo mida */
 const TOQUES = [], JUNTOS = new Set();
 /** Esta mano toca este objeto en este fotograma. margen: centímetros que se perdonan (2; en ropa blanda, 6). */
-const toca = (p, lado, obj, nombre, margen = 2) => { TOQUES.push({ p, lado, obj, nombre: nombre || raizDe(obj).userData.solido || 'lo que sujeta', margen }); return obj; };
+const toca = (p, lado, obj, nombre, margen = 2) => { TOQUES.push({ p, lado, obj, nombre: nombre || raizDe(obj).userData.solido || 'lo que sujeta', margen }); p.peinar?.(raizDe(obj)); return obj; };
 /** Dos objetos marcados con solido() que van metidos uno en otro a propósito (tapa y frasco): no avisa. */
 const juntos = (a, b) => JUNTOS.add([raizDe(a).id, raizDe(b).id].sort().join('-'));
 const HUECO = [0, -.052, .08], BORDE = [.045, -.05, .094]; // dentro de la mano: rodeando algo y pellizcando un canto
@@ -219,6 +222,20 @@ function bultoDe(p) {
   if (R) for (const y of [.04, .2, .36, .52]) { const r = R(Math.min(y, F.cuello * .85)), h = r * (F.hondo || .8); une(p.torso.matrixWorld, v3(h - r, y, 0), v3(r - h, y, 0), h + .012); const f = p.frente?.(y) || 0; if (f > .02) une(p.torso.matrixWorld, v3((h - r) * .5, y, f), v3((r - h) * .5, y, f), h * .92); }
   p.piernas.forEach((q, i) => { const H = v3((i ? 1 : -1) * F.cadera, .01, 0), W = q.pie.position?.lengthSq() ? q.pie.position.clone() : v3(H.x, -F.pierna[0] - F.pierna[1], 0), K = p.rodillasDe?.[i]?.clone() || H.clone().lerp(W, .5), g = p.vestido ? .035 : .012; une(p.grupo.matrixWorld, H, K.clone(), F.rMuslo[1] + g); une(p.grupo.matrixWorld, K, W, F.rPierna[0] + g * .5); });
   return l;
+}
+/** Habla por teléfono: gente(p, u, claves) con `cel` apoyado en la oreja de ese lado. La mano y el aparato siguen a la cabeza, también cuando mira a alguien o al público, y el pelo se aplasta debajo. */
+function alOido(p, u, cel, claves = [{}], { lado = 'D', nombre = 'el teléfono' } = {}) {
+  return alFinal(p, () => {
+  gente(p, u, claves); const k = `mano${lado}`, o = raizDe(cel), B = medidas(o), f = MIRAN.findLast((q) => q.p === p);
+  const pegar = () => alFinal(p, () => { const a = pz.alOido(p, lado, B); p.posar({ ...p.hecho, [k]: a.mano }); if (f) { const { luego, ...q } = f; buscar(q); } const m = p.brazos[lado === 'I' ? 1 : 0].mano.getWorldPosition(v3(0, 0, 0)), falta = m.sub(v3(...a.mano.en)); /* si el brazo no llega, el aparato se queda en la mano */
+    o.quaternion.copy(a.giro); o.position.copy(a.centro).add(falta).sub(v3(B.cx, B.cy, B.cz).applyQuaternion(a.giro)); o.updateMatrixWorld(true); p.peinar?.(o); });
+  pegar(); toca(p, lado, cel, nombre); if (f) f.luego = pegar; return cel; });
+}
+const MEDIDAS = new WeakMap();
+/** Ancho, alto, grueso y centro propios de un objeto, sin su giro. */
+function medidas(r) {
+  if (MEDIDAS.has(r)) return MEDIDAS.get(r); const q = r.quaternion.clone(), p = r.position.clone(); r.quaternion.identity(); r.position.set(0, 0, 0); r.updateMatrixWorld(true); const b = new T.Box3().setFromObject(r); r.quaternion.copy(q); r.position.copy(p); r.updateMatrixWorld(true);
+  const c = { ancho: b.max.x - b.min.x, alto: b.max.y - b.min.y, grueso: b.max.z - b.min.z, cx: (b.max.x + b.min.x) / 2, cy: (b.max.y + b.min.y) / 2, cz: (b.max.z + b.min.z) / 2 }; MEDIDAS.set(r, c); return c;
 }
 /** Mano que pellizca una tela en `punto` [x, y, z]: va en manoI o manoD; después de gente(), pende(p, lado, tela). */
 const pellizca = (p, lado, punto, { giro = 0, dedos = [-ladoDe(lado) * .2, -.3, .93], palma = [0, -.95, -.3] } = {}) => pz.agarrarCanto(p, ladoDe(lado), punto, { dedos: girada(dedos, giro), palma: girada(palma, giro) });

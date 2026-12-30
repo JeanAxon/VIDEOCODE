@@ -19,6 +19,9 @@ const CUERPO = (tela) => `{ float gF = uGasF * uGasK; if (gF > 0.) {
   diffuseColor.rgb *= 1. + gF * ((a.r - .5) * .055 + (b.r - .5) * .025 + (b.b - .5) * .05 * cerca); // color nunca del todo parejo
   float sucio = smoothstep(.45, .85, a.g * .5 + b.a * .5) * uGasK * uGasK; // manchas: apenas en lo cuidado, claras desde nivel 1.6 diffuseColor.rgb *= mix(vec3(1.), vec3(.80, .765, .70), min(sucio * uGasF * .13, .8));
   float polvo = smoothstep(.75, .98, vGasY) * (.35 + .65 * smoothstep(.4, .62, a.a)) * gF; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.42, .39, .35), polvo * .05); roughnessFactor = mix(roughnessFactor, .85, polvo * .22);
+  #ifdef FLAT_SHADED
+  vec3 vNormal = cross(dFdx(vViewPosition), dFdy(vViewPosition)); // un material de caras planas no trae normal: sin esto no se dibuja
+  #endif
   vec3 P = -vViewPosition, N = normalize(vNormal), px = dFdx(P), py = dFdy(P); float curva = (dot(dFdx(N), px) + dot(dFdy(N), py)) / max(dot(px, px) + dot(py, py), 1e-9);
   float canto = smoothstep(30., 110., curva) * smoothstep(.47, .60, b.g * .6 + b.b * .4) * cerca * gF; // solo cantos hacia fuera, a trozos
   vec3 debajo = mix(diffuseColor.rgb * 1.25 + .05, vec3(dot(diffuseColor.rgb, vec3(.3, .55, .15))) * 1.1 + .06, .45); diffuseColor.rgb = mix(diffuseColor.rgb, debajo, canto * .4);`}

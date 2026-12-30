@@ -19,7 +19,7 @@ A.plano(3, 7.2, (t, u) => {
 }, t);
 ```
 
-- **Personas:** `persona gente camina sienta acostado cara`. **Peso:** `pisa levanta carga empuja empujon`. **Deportes y caídas:** `lanza atrapa patea batea cae` (cómo se usan: `../personajes3d/GUIA.md`). **Manos:** `asir empuña lleva cuelga pellizca pende aprieta toca`. **Cámara:** `enc toma acercar alejar golpe orbitar grua travelling barrido temblor hombro`; plano secuencia: `recorrido contrapicado seguir ojos entraEnOjos saleDeOjos`. **Fondos:** `fondo2d lamina` (espera `await A.listo()`).
+- **Personas:** `persona gente camina sienta acostado cara`. **Peso:** `pisa levanta carga empuja empujon`. **Deportes y caídas:** `lanza atrapa patea batea cae` (cómo se usan: `../personajes3d/GUIA.md`). **Manos:** `asir empuña alOido lleva cuelga pellizca pende aprieta toca`. **Cámara:** `enc toma acercar alejar golpe orbitar grua travelling barrido temblor hombro`; plano secuencia: `recorrido contrapicado seguir ojos entraEnOjos saleDeOjos`. **Fondos:** `fondo2d lamina` (espera `await A.listo()`).
 - Crea personas y piezas **antes** del primer `plano`: lo que se añade después no vuelve a su sitio entre fotogramas.
 - Las telas (`telas.js`, `falda_viva.js`) solo recuerdan su peso dentro de `A.plano`.
 - Si el video ya mide a sus personas en otra escala (3 unidades), no mezcles: usa las de aquí para toda la escena.

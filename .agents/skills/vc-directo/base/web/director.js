@@ -47,10 +47,7 @@ function actuarPlano(t, u, o, plano, casa) {
   if (!o.tiene) { if (o.recibe !== undefined) { const c = cabezaPrevista(o, casa), d = girada([-.17, 0, .29], s.giro); claves[0].manoD = { en: [c[0] + d[0], c[1] - .49, c[2] + d[2]], dedos: girada([.15, .1, 1], s.giro), palma: [0, 1, 0], pose: 'abierta' }; } /* la mano espera desde el corte: saliendo de la rodilla el brazo se estiraba de más */ gente(p, u, claves); return; }
   const cosa = ELENCO[o.tiene.cosa], r = raizDe(cosa), B = cajaDe(r), L = o.tiene.lado || 'D', cy = cabezaPrevista(o, casa)[1];
   const en = (x, y, z) => { const d = girada([x, 0, z], s.giro); return [s.en[0] + d[0], cy + y, s.en[1] + d[2]]; };
-  if (o.tiene.oreja) { // el teléfono, pegado a la oreja: la mano sigue a la cabeza ya posada
-    const l = ladoDe(L), e = p.grupo.scale.y, R = p.ficha.R * (p.ficha.esc || 1) * e; gente(p, u, claves); const c = cabezaDe(p), d = girada([l * (R * (p.ficha.calvo ? .84 : 1.08) + .015), -R * .36, R * .12], s.giro);
-    const m = asir(p, L, [c.x + d[0], c.y + d[1], c.z + d[2]], { giro: s.giro, dedos: [-l * .25, .75, .35], palma: [-l, .1, -.1] }); gente(p, u, claves.map((x) => ({ ...x, [`mano${L}`]: m }))); empuñar(p, o.tiene, new T.Quaternion().setFromAxisAngle(v3(0, 1, 0), s.giro + l * Math.PI / 2)); return;
-  }
+  if (o.tiene.oreja) { alOido(p, u, cosa, claves, { lado: L, nombre: o.tiene.cosa }); return; }
   if (Math.max(B.an, B.fo) > (o.tiene.enseña ? .36 : .3)) { r.rotation.set(0, s.giro, 0); lleva(p, u, cosa, en(0, o.tiene.enseña ? -.46 : -.52, .16 + B.fo / 2), B.an, claves, { alto: B.al / 2, nombre: o.tiene.cosa }); return; }
   const hasta = o.tiene.hasta ?? Infinity; if (hasta < 1e6) claves.push({ t: hasta }), claves.sort((a, b) => (a.t || 0) - (b.t || 0)); /* lo suelta cuando sale de viaje */
   gente(p, u, claves.map((c) => ({ ...c, [`mano${L}`]: (c.t || 0) >= hasta ? null : asir(p, L, o.tiene.enseña ? en(ladoDe(L) * .17, -.42, .38) : en(ladoDe(L) * .08, -.36, .34), { giro: s.giro }) }))); if (u < hasta) empuñar(p, o.tiene, new T.Quaternion().setFromAxisAngle(v3(0, 1, 0), s.giro));
@@ -110,6 +107,7 @@ function jugar(u, o, casa) {
     else if (j.que === 'patea') { const a = meta(), g = Math.atan2(a[0] - en[0], a[2] - en[1]), P = p.alto * p.grupo.scale.y * 1.3; juntos(bola, p); vuelos[j.cosa] = patea(p, u, bola, { pelota: j.pelota ? enCasa(casa, j.pelota) : [en[0] + Math.sin(g) * P, en[1] + Math.cos(g) * P], a, t: j.t }); }
     else if (j.que === 'atrapa') atrapa(p, u, bola, { en, giro: q.giro, viene: vuelos[j.cosa], nombre: j.cosa });
     else if (j.que === 'batea') batea(p, u, ELENCO[j.bate], bola, { en, lanzador: en2(suyo(j.de)), viene: vuelos[j.cosa], a: j.a ? pto(j.a) : (() => { const l = en2(suyo(j.de)); return [en[0] + (l[0] - en[0]) * 4, 5, en[1] + (l[1] - en[1]) * 4 - 3]; })(), ...(j.falla && { falla: true }) });
+    else if (j.que === 'ejercicio') { const de = (k) => ELENCO[`${q.quien}_${k}`]; ejercita(p, u, j.cual, { en, giro: q.giro, t: j.t, reps: j.reps ?? null, ...(j.ritmo && { ritmo: j.ritmo }), ...(j.cansa !== undefined && { cansa: j.cansa }), ...(q.cara !== 'calma' && { cara: q.cara }), ...(j.con === 'mancuernas' && { mancuernas: [de('mancuerna_i'), de('mancuerna_d')] }), ...(['barra', 'dominadas'].includes(j.con) && { [j.con]: de(j.con) }), ...(j.estera && { estera: de('colchoneta'), piso: j.piso || 0 }) }); }
     else if (j.que === 'cae') cae(p, u, { en, giro: q.giro, hacia: j.hacia, t: j.t, ...(j.levanta !== undefined && { levanta: j.levanta }), ...(q.cara !== 'calma' && { cara: q.cara }) });
   }
 }
@@ -126,7 +124,11 @@ function camaraPlano(u, c, plano, casa) {
   if (c.pos) { // quien camina: la cámara espera en un punto libre del cuarto y lo sigue con la mirada
     const P = conPeso(c.a[0], quienes[0].paso.pos), q = (x, y) => { const [a, b] = enCasa(casa, x); return [a, y, b]; }, s = pz.encuadreDe({ pos: q(c.pos, 1.45), mira: [P[0], 1.02, P[2]], fov: c.fov }); AZ_LUZ = c.az; camara(s); casa?.ver([q(c.pos, 1.45)], q(c.hasta, 1.02)); return;
   }
-  const cab = c.a.map((n, i) => conPeso(n, quienes[i] ? cabezaDe(ELENCO[n]).toArray() : cabezaODentro(n))), bicho = c.a.map((n) => (ELENCO[n]?.cabezaEn && !ELENCO[n].cabeza ? ELENCO[n] : null));
+  const entrena = (q) => q?.juega?.que === 'ejercicio' && ['medio', 'amplio'].includes(c.tam), centroDe = (q) => { const [x, z] = enCasa(casa, q.en), p = ELENCO[q.quien]; return [x, pz.DATOS_EJERCICIO[q.juega.cual].ve[0] * cl(p.alto * p.grupo.scale.y / .86, .5, 1.15), z]; }; // quien entrena se ve entero y la cámara no sube y baja con su cabeza
+  const cab = c.a.map((n, i) => conPeso(n, entrena(quienes[i]) ? centroDe(quienes[i]) : quienes[i] ? cabezaDe(ELENCO[n]).toArray() : cabezaODentro(n))), bicho = c.a.map((n) => (ELENCO[n]?.cabezaEn && !ELENCO[n].cabeza ? ELENCO[n] : null));
+  if (c.mov === 'ojos') { // en los ojos del primero, mirando al segundo: sigue a su cabeza sin copiar cada cabeceo
+    const s = ojos(ELENCO[c.a[0]], { mira: cab[1], fov: Math.hypot(...cab[1].map((v, i) => v - cab[0][i])) < .8 ? 42 : 58 }); recorrido(u, [{ t: 0, ...s, pos: conPeso('ojos', s.pos), mira: conPeso('mirada', s.mira) }], { mano: .35, luz: c.az }); asomar([CA().position.toArray()]); casa?.ver([CA().position.toArray()], quienes[1] ? ELENCO[c.a[1]] : cab[1]); return;
+  }
   if (c.mov === 'hombro') { hombro(u, ELENCO[c.a[0]], ELENCO[c.a[1]], dur); asomar([CA().position.toArray()]); casa?.ver([CA().position.toArray()], ELENCO[c.a[1]]); return; }
   const k = c.fov ? .268 / Math.tan(c.fov * Math.PI / 360) : 1, peso = (i) => (cab.length === 2 ? [.54, .46][i] : 1 / cab.length), medio = cab.reduce((s, q, n) => s.map((v, i) => v + q[i] * peso(n)), [0, 0, 0]); /* de dos, manda el primero */
   let s; if (cab.length === 1 && bicho[0]) { // un animal: su tamaño manda; de cerca, la cara, y si no, el cuerpo entero
@@ -134,19 +136,31 @@ function camaraPlano(u, c, plano, casa) {
   } else if (cab.length > 1 && bicho.some(Boolean)) { // persona y animal: caben la cabeza de una y el suelo del otro
     const ys = cab.map((q) => q[1]), alto = Math.max(...ys) + .24, bajo = Math.min(...ys) - .3, an = Math.max(...cab.map((q, i) => Math.hypot(q[0] - medio[0], q[2] - medio[2]) + (bicho[i]?.especie && !bicho[i].largo ? bicho[i].alto * .75 : 0))); s = enc([medio[0], (alto + bajo) / 2, medio[2]], c.tam, { d: Math.max((alto - bajo) / .47, (an + .3) / (.268 * W / H), TAM_M[c.tam]) * k }); c = { ...c, d: c.propia ? c.d : undefined };
   } else if (cab.length > 1) { const an = Math.max(...cab.map((q) => Math.hypot(q[0] - medio[0], q[2] - medio[2]))), d = Math.max(TAM_M[c.tam], Math.min(6.2, (an + .27) / (.268 * W / H))) * k; s = enc([medio[0], medio[1] + ALTO_M[c.tam], medio[2]], c.tam, { d }); }
+  else if (entrena(quienes[0])) s = enc(centroDe(quienes[0]), c.tam, { d: pz.DATOS_EJERCICIO[quienes[0].juega.cual].ve[1] * k });
   else if (quienes[0]?.juega?.que === 'cae') { const [x, z] = enCasa(casa, quienes[0].en); s = enc([x, .62, z], c.tam, { d: Math.max(4.6, TAM_M[c.tam]) * k }); } // la cámara espera el golpe: no baja con la cabeza
   else if (quienes[0]) s = enc(ELENCO[c.a[0]], c.tam, { d: TAM_M[c.tam] * k }); else { const r = raizDe(porNombre(c.a[0])), b = new T.Box3().setFromObject(r).getSize(v3(0, 0, 0)); s = enc(cab[0], c.tam, { d: Math.max(b.x, b.y * .6, b.z, .12) * { detalle: 2.6, primer: 3.8, medio: 6, amplio: 9 }[c.tam] * k * 1.6 }); }
   if (bicho[0] && cab.length === 1) c = { ...c, d: c.propia ? c.d : undefined }; // la distancia de un animal sale de su tamaño
   if (bicho.some(Boolean) && c.tope && s.d > c.tope * .97) { const m = s.d * Math.tan((c.fov || 30) * Math.PI / 360); c = { ...c, fov: Math.min(66, 2 * Math.atan(m / (c.tope * .97)) * 180 / Math.PI) }; s.d = c.tope * .97; } // el cuarto no da para más: la lente se abre
   s = { ...s, az: c.az, el: c.el, fov: c.fov || 30, ...(c.d && { d: c.d }), ...(c.rollo && { rollo: c.rollo }) };
+  if (c.abajo) s.el = Math.max(-20, Math.asin(cl((.3 - s.mira[1]) / s.d, -1, 0)) * 180 / Math.PI); // desde el suelo, hacia arriba
   if (casa) { const tope = (y) => Math.asin(cl((y - s.mira[1]) / s.d, -1, 1)) * 180 / Math.PI; s.el = Math.max(tope(.3), Math.min(tope(2.35), s.el)); if (c.mov === 'grua') s.el = Math.max(s.el, tope(.3) + 14); } // ni por encima del techo ni bajo el piso
-  const cerca = c.a.length > 1 ? .92 : .84; // con dos, acercarse más corta la cabeza de uno
+  const cerca = c.a.length > 1 ? .92 : entrena(quienes[0]) ? .95 : .84; // con dos, acercarse más corta la cabeza de uno
   const zoom = 1 + sinPrisa(cerca - 1, dur, .08), giro = sinPrisa(18, dur, 8), sube = sinPrisa(14, dur, 6); // en un plano corto la cámara recorre menos, no va más deprisa
-  const [a, b] = { acercar: [s, { ...s, d: s.d * zoom }], alejar: [{ ...s, d: s.d * zoom }, s], orbitar: [{ ...s, az: s.az - giro / 2 }, { ...s, az: s.az + giro / 2 }], grua: [{ ...s, el: s.el - sube }, s], quieta: [s, { ...s, d: s.d * (1 + sinPrisa(-.04, dur, .015)) }], golpe: [{ ...s, d: s.d * (c.cabe ? 1.08 : 1.16) }, s] }[c.mov];
-  if (c.mov === 'golpe') toma(u, a, b, .5, 'llega'); else toma(u, a, b, dur, 'cine'); asomar([pz.posicionDe(a), pz.posicionDe(b)]);
+  if (c.pulso) PULSO = { u, k: .55 };
+  const [a, b] = { barrido: [s, { ...s, d: s.d * zoom }], acercar: [s, { ...s, d: s.d * zoom }], alejar: [{ ...s, d: s.d * zoom }, s], orbitar: [{ ...s, az: s.az - giro / 2 }, { ...s, az: s.az + giro / 2 }], grua: [{ ...s, el: s.el - sube }, s], quieta: [s, { ...s, d: s.d * (1 + sinPrisa(-.04, dur, .015)) }], golpe: [{ ...s, d: s.d * (c.cabe ? 1.08 : 1.16) }, s] }[c.mov];
+  if (c.mov === 'golpe') toma(u, a, b, .5, 'llega'); else toma(u, a, b, dur, 'cine'); PULSO = null; asomar([pz.posicionDe(a), pz.posicionDe(b)]);
   casa?.ver([pz.posicionDe(a), pz.posicionDe(b)], quienes[0] && cab.length === 1 ? ELENCO[c.a[0]] : s.mira, { fijos: plano.cosas.map((q) => q.sobre).filter(Boolean) });
   if (casa) { const o = casa.grupo.getObjectByName('lampara_cocina'); if (o?.visible) { const caja = new T.Box3().setFromObject(o).expandByScalar(.2); caja.min.y -= .1; if ([a, b].some((q) => { const P = v3(...pz.posicionDe(q)); return caja.containsPoint(P) || quienes.filter(Boolean).some((p) => { const C = v3(...cabezaPrevista(p, casa)), r = new T.Ray(P, C.clone().sub(P).normalize()), h = r.intersectBox(caja, v3(0, 0, 0)); return caja.containsPoint(C) || (h && h.distanceTo(P) < C.distanceTo(P)); }); })) colgante(casa, true); } }
   if (casa) sillasFuera([a, b].map((q) => pz.posicionDe(q)), quienes.filter((q) => q && !q.camina), plano, casa);
+}
+/** Lo que va sobre cualquier encuadre: barrido (llega girando, con estela), temblor de un golpe y cambio de enfoque. */
+function remate(u, c) {
+  const K = CA(), DUR = .45, GIRO = 26;
+  if (c.mov === 'barrido' && u < DUR) { const k = u / DUR, s = c.az > 0 ? -1 : 1, ancho = 2 * Math.atan(Math.tan(K.fov * Math.PI / 360) * W / H) * 180 / Math.PI; K.rotateOnWorldAxis(v3(0, 1, 0), s * GIRO * (1 - k) ** 3 * Math.PI / 180); BARRE = 3 * GIRO * (1 - k) ** 2 / DUR / 60 / ancho; }
+  if (c.temblor !== undefined && u >= c.temblor) { const x = u - c.temblor, k = Math.exp(-x * 4.5); temblor(x, .1); K.rotateZ(.006 * k * Math.sin(x * 47)); K.rotateX(.0045 * k * Math.sin(x * 61)); }
+  if (c.enfoque !== undefined) { // solo se ve nítido uno de los dos; al llegar la palabra pasa al otro
+    K.updateMatrixWorld(true); const M = K.matrixWorld.clone().invert(), z = c.a.slice(0, 2).map((n) => -v3(...(ELENCO[n]?.cabeza ? cabezaDe(ELENCO[n]).toArray() : cabezaODentro(n))).applyMatrix4(M).z); ENFOQUE = Math.max(.1, lerp(z[0], z[1], ss(0, 1, cl((u - Math.min(c.enfoque, Math.max(.2, c.dur - .9))) / .55))));
+  }
 }
 /** La lámpara que cuelga sobre la mesa: fuera cuando taparía una cara. */
 function colgante(casa, fuera) { const o = casa?.grupo.getObjectByName('lampara_cocina'); if (o) o.visible = !fuera; }
@@ -196,8 +210,9 @@ function escenaDe(t, u, o, antesDeCamara) {
   for (const c of o.cosas) if (c.viaja) viajar(u, c, o, casa);
   const anda = o.personas.find((p) => p.paso); if (anda) { const P = ELENCO[anda.quien].grupo.getWorldPosition(v3(0, 0, 0)); abrir([P.x, 1.1, P.z]); }
   for (const p of o.personas) if (p.rayos) pz.rayosX(ELENCO[p.quien], { ...estado(typeof p.rayos === 'object' && !Array.isArray(p.rayos) ? Object.fromEntries(Object.entries(p.rayos).filter(([k]) => k === 'barrido')) : { barrido: p.rayos }), ...(typeof p.rayos === 'object' && !Array.isArray(p.rayos) && Object.fromEntries(Object.entries(p.rayos).filter(([k]) => k !== 'barrido'))), t });
-  antesDeCamara?.(); const reloj = REAL ? REAL.u : u; if (o.camara) camaraPlano(reloj, o.camara, o, casa);
+  antesDeCamara?.(); const reloj = REAL ? REAL.u : u; if (o.camara) { camaraPlano(reloj, o.camara, o, casa); remate(reloj, o.camara); }
   for (const c of o.cosas) if (c.animal && c.ve === 'camara') animar(t, u, { ...c, poner: estado(c.poner) }, o, casa, CA().position.toArray());
+  { let a = null; if (o.lugar) for (const x of ELENCO[`_${o.lugar}`].ver) a = x.ponerAstro?.(o.astro || null) || a; if (a) FOTO_PLANO = { ...FOTO_PLANO, hora: o.luz, astro: { ...a, noche: !o.astro.sol } }; } // la luna o el sol del plano: se ven en el cielo y alumbran
   if (o.lugar) for (const x of ELENCO[`_${o.lugar}`].ver) x.ante?.(CA(), luces2.sol); // una ciudad enciende solo lo que se ve
   if (o.camara) { const K = CA(); K.updateMatrixWorld(true); K.matrixWorldInverse.copy(K.matrixWorld).invert(); for (const p of o.personas) if (!o.camara.a.includes(p.quien)) { const f = cabezaDe(ELENCO[p.quien]).project(K); if (Math.abs(f.x) > 1.4 || Math.abs(f.y) > 1.4 || f.z > 1) ELENCO[p.quien].marco.visible = false; } } // sigue ahí, pero fuera de cuadro no se dibuja
   if (o.titulo || o.fuente) AL.f = () => { for (const q of o.titulo || []) titulo(reloj, q.texto, q.y ?? 260, q.tam ?? 92, q.color ?? '#ffd23f', q.t ?? .15); if (o.fuente) fuente(reloj, o.fuente); };

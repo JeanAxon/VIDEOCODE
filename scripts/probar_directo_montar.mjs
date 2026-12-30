@@ -173,10 +173,40 @@ test('cámara lenta: el tiempo nunca salta ni retrocede, frena al 30 % y vuelve'
   const L = { t: 1, hasta: 3 }; let a = 0; for (let u = .01; u < 5; u += .01) { const v = aLento(u, L); assert.ok(v > a && v - a < .0101); assert.ok(Math.abs((v - a) / .01 - velocidad(u - .005, L)) < .02); a = v; }
   assert.equal(aLento(.9, L), .9); assert.ok(Math.abs(velocidad(2, L) - .3) < 1e-9); assert.ok(Math.abs(aLento(5, L) - (5 - 2 * .7)) < 1e-9); assert.equal(aLento(2, null), 2);
 });
+test('recursos de cine: cada uno con su palabra; en un video anterior o mal pedidos, se explica', () => {
+  const pide = (x, cine = 2) => { const o = base(); Object.assign(o.planos[0], x); return montar(o, { voz, gestos, cine }); }, cam = (x) => { const r = pide(x); assert.deepEqual(r.errores, []); return orden(r, 1).camara; };
+  const una = { a: 'ana' };
+  assert.equal(cam({ ...una, camara: 'medio barrido' }).mov, 'barrido'); const c = cam({ ...una, camara: 'medio abajo pulso acercar' }); assert.ok(c.abajo && c.pulso && c.mov === 'acercar');
+  assert.equal(cam({ ...una, camara: 'medio temblor' }).temblor, 0); assert.match(pide({ ...una, temblor: 'dinero' }).escenas, /temblor: at\(1, 'dinero'\)/);
+  const deDos = (x) => { const o = base(); Object.assign(o.planos[3], x); const r = montar(o, { voz, gestos, cine: 2 }); assert.deepEqual(r.errores, []); return [orden(r, 4).camara, r.historia.planos[3]]; };
+  const [ve, h] = deDos({ camara: 'ojos', a: ['leo', 'ana'], con: ['ana'] }); assert.equal(ve.mov, 'ojos'); assert.ok(h.personas.ana && !h.personas.leo); // a quien mira no se le espera en el cuadro
+  const m = base(); m.planos[0].gente.ana.tiene = 'cel enseña'; Object.assign(m.planos[0], { camara: 'ojos', a: ['ana', 'cel'], con: ['cel'] }); const vista = montar(m, { voz, gestos, cine: 2 }); assert.deepEqual(vista.errores, []); assert.ok(!orden(vista, 1).personas[0].tiene.enseña);
+  const [f] = deDos({ enfoque: 'dinero' }); assert.equal(f.enfoque, 0); assert.deepEqual(f.a, ['ana', 'leo']); assert.ok(deDos({ enfoque: true })[0].enfoque > 0);
+  assert.ok(pide({ ...una, enfoque: 'dinero' }).errores.some((e) => e.includes('pasa de uno a otro'))); assert.ok(pide({ ...una, camara: 'ojos' }).errores.some((e) => e.includes('de quién son')));
+  assert.ok(pide({ ...una, camara: 'medio barrido' }, 1).errores.some((e) => e.includes('antes de «barrido»')));
+});
 test('"lenta" se pide con una palabra; con quien habla o en un video anterior, se explica', () => {
   const o = base(); o.planos[0].lenta = 'dinero'; const r = montar(o, { voz, gestos, cine: true }); assert.deepEqual(r.errores, []); assert.match(r.escenas, /const L = \{ t: at\(1, 'dinero'\) - \(t - u\) \}; \[t, u\] = ralentizar\(t, u, L\); escenaDe/);
   assert.ok(montar(o, { voz, gestos }).errores.some((e) => e.includes('antes de la cámara lenta'))); o.planos[0].gente.ana.habla = true; assert.ok(montar(o, { voz, gestos, cine: true }).errores.some((e) => e.includes('habla')));
 });
 test('los videos anteriores se montan igual que siempre', () => {
   const o = base(); o.planos.forEach((p) => { p.camara = 'medio 10 5 acercar'; }); const r = montar(o, { voz, gestos }); for (const n of [1, 2, 3, 4]) assert.equal(orden(r, n).camara.mov, 'acercar');
+});
+test('ejercicios: se piden por su nombre, traen sus objetos, siguen en el plano siguiente y lo imposible se explica', () => {
+  const pide = (gente, mas = {}, cine = 3) => montar(unPlano({ reparto: { ana: 'madre', leo: 'hijo' } }, gente, mas), { voz, gestos, cine });
+  const o = unPlano({ reparto: { ana: 'madre' } }, { ana: { en: [0, 0], ejercicio: { que: 'sentadillas', con: 'mancuernas', reps: 8 } } }); o.planos.push({ ...cuenta(['ana']), en: [2], causa: 'sigue', gente: {} }, { ...cuenta(['ana']), en: [3], causa: 'para', gente: { ana: { ejercicio: null } } });
+  const r = montar(o, { voz, gestos, cine: 3 }); assert.deepEqual(r.errores, []); const j = (n) => orden(r, n).personas[0].juega; assert.equal(j(1).cual, 'sentadilla'); assert.equal(j(2).cual, 'sentadilla'); assert.ok(j(2).t < j(1).t - 1); assert.equal(j(3), undefined); assert.equal(orden(r, 1).personas[0].giro, orden(r, 2).personas[0].giro);
+  assert.ok(orden(r, 1).cosas.some((c) => c.cosa === 'ana_mancuerna_i')); assert.match(r.escenas, /ELENCO\.ana_mancuerna_d = pieza\(pz\.crearMancuerna\(\)\)/); assert.ok(orden(r, 1).camara.d >= 5); assert.ok(!orden(r, 3).cosas.length);
+  assert.match(pide({ ana: { en: [0, 0], ejercicio: 'lagartijas' } }).escenas, /ana_colchoneta = pieza/);
+  const falla = (gente, dice, cine) => assert.ok(pide(gente, {}, cine).errores.some((e) => e.includes(dice)), dice);
+  falla({ ana: { en: [0, 0], ejercicio: 'natacion' } }, 'no hay ejercicio'); falla({ ana: { en: [0, 0], ejercicio: { que: 'plancha', con: 'barra' } } }, 'no se hace con'); falla({ ana: { en: [0, 0], ejercicio: { que: 'curl', reps: 0 } } }, '"reps"'); falla({ ana: { en: [0, 0], habla: true, ejercicio: 'curl' } }, 'boca'); falla({ ana: { en: [0, 0], ejercicio: 'curl' } }, 'antes de los ejercicios', 2);
+  const tapete = base(); tapete.planos = [{ ...cuenta(['ana']), en: [1], cuarto: 'sala', gente: { ana: { en: [-2.2, 3.2], ejercicio: 'abdominal' } } }]; assert.equal(orden(montar(tapete, { voz, gestos, cine: 3 }), 1).personas[0].juega.piso, .018); // la colchoneta, sobre la alfombra
+  const pared = base(); pared.planos = [{ ...cuenta(['ana']), en: [1], cuarto: 'dormitorio', gente: { ana: { en: [.5, 4.2], giro: 90, ejercicio: 'plancha' } } }]; assert.ok(montar(pared, { voz, gestos, cine: 3 }).errores.some((e) => e.includes('no tiene sitio')));
+  const s = base(); s.planos[0].gente = { ana: { en: 'sofa', ejercicio: 'lagartija' } }; assert.ok(montar(s, { voz, gestos, cine: 3 }).errores.some((e) => /de pie|sitio/.test(e)));
+});
+test('luna y sol: se piden por plano, no se mueven en el mismo lugar y hora, y los errores se explican', () => {
+  const con = (extra) => { const o = enLugar({ ana: { en: 'centro' } }, {}, 3); o.planos.forEach((p, i) => { p.lugar = 'playa'; p.hora = 'noche'; p.camara = `medio ${[10, 25, -20][i]} 3`; }); Object.assign(o.planos[0], extra); return o; };
+  const o = con({ astro: 'luna' }), r = montar(o, { voz, gestos }), a = [1, 2, 3].map((n) => orden(r, n).astro); assert.deepEqual(r.errores, []); assert.equal(a[0].fase, .5); assert.deepEqual(a[1], a[0]); assert.deepEqual(a[2], a[0]);
+  o.planos[1].astro = 'no'; assert.equal(orden(montar(o, { voz, gestos }), 3).astro, undefined); assert.equal(orden(montar(con({}), { voz, gestos }), 1).astro, undefined);
+  for (const [x, dice, op] of [[{ astro: 'sol' }, 'atardecer'], [{ astro: 'luna verde' }, 'creciente'], [{ astro: 'marte' }, 'marte'], [{ astro: 'luna', lugar: 'cafe' }, 'cielo de verdad'], [{ astro: 'luna' }, 'antes de la luna', { astros: false }]]) assert.ok(montar(con(x), { voz, gestos, ...op }).errores.some((e) => e.includes(dice)), JSON.stringify(x));
 });

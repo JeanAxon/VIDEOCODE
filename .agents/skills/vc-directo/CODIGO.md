@@ -72,7 +72,7 @@ Solo primera persona: `recorrido(u, [{ t: 0, ...ojos(ana, { mira: carta }) }])`.
 
 **Actuación:** `actuar(c, t, u, [[0, pose], [0.6, pose]])` cada 1,5 s; el otro reacciona.
 **Sujetar** (en metros; `'I'` o `'D'`):
-- Mango: `gente(p, u, [{ manoD: asir(p, 'D', [x, y, z], { giro }) }]); empuña(p, 'D', palo, { en, eje })`. Tela: `cuelga(p, u, tela, centro, ancho, momentos)`; de una mano, `manoD: pellizca(p, 'D', punto)` y luego `pende(p, 'D', tela)`. Caja u olla: `lleva(p, u, caja, centro, ancho, momentos)`.
+- Teléfono en la oreja: `alOido(p, u, cel, momentos, { lado: 'D' })`; el pelo se aparta solo. Mango: `gente(p, u, [{ manoD: asir(p, 'D', [x, y, z], { giro }) }]); empuña(p, 'D', palo, { en, eje })`. Tela: `cuelga(p, u, tela, centro, ancho, momentos)`; de una mano, `manoD: pellizca(p, 'D', punto)` y luego `pende(p, 'D', tela)`. Caja u olla: `lleva(p, u, caja, centro, ancho, momentos)`.
 - Botón: `manoD: aprieta(p, 'D', punto)` y, al llegar, `toca(p, 'D', boton)`. `toca` va en todo lo sujeto de otro modo (ropa blanda: `toca(p, 'D', bulto, 'el bulto', 6)`).
 - `solido(obj, 'la mesa')`: nada debe atravesarlo; `juntos(a, b)`: encajan a propósito.
 
@@ -80,7 +80,7 @@ Solo primera persona: `recorrido(u, [{ t: 0, ...ojos(ana, { mira: carta }) }])`.
 - Personajes `w` (ella) y `m` (él): `PO(c, t, { ...pose, op, lx, ly, yaw, pitch, roll, ar, al })`. Poses: `ANG SAD LAU SMK SHO FAKE`, `mx(a, b, k)`, `habla(t)` para la boca. Brazo: `{ p: muñeca, f: dedos, n: palma, e: codo, h: 'open|relax|grip|fist|point|pinch' }`.
 - Cámara: `cu(c, distancia, altura, dx)`, `dos(u)`, `cam(px,py,pz, tx,ty,tz)`, `loc(c, x,y,z)` para poner un objeto en su mano.
 - Ayudas de forma: `mesh(geo, mat({color}), pos, padre)`, `lathe(perfil, mat, pos, padre)`, `rr(ancho,alto,fondo,radio)`, `cvt(w,h,dibujar)` (textura), `glow(pos,color,tam,padre)`. `extra(obj)`: sale solo en los planos que lo encienden.
-- Texto: `titulo(u, texto, y, tam, color, t0)`, `fuente(u, texto)`, en `AL.f = () => {...}`. Subtítulos solos (y≈1412).
+- Texto: `titulo(u, texto, y, tam, color, t0)`, `fuente(u, texto)`, en `AL.f = () => {...}`. Subtítulos solos (`web/subtitulos.js`; esquivan caras, textos y objetos); en `VIDEO`, `subtitulos: { detras: [[2, 'abono']] }`.
 
 **Los dos de siempre** no tienen piernas ni perfil (`yaw` ±0.6, `pitch` ±0.35, `roll` ±0.25): sin una mesa que tape de y≈-3.5 abajo (z≈2.3), flotan.
 

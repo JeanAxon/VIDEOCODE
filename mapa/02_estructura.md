@@ -78,8 +78,11 @@
 | `npm run probar:vigia` | `node --test scripts/probar_vigia.mjs` |
 | `npm run probar:andar` | `node --test scripts/probar_andar.mjs` |
 | `npm run probar:recorrido` | `node --test scripts/probar_recorrido.mjs` |
+| `npm run probar:cuerpos` | `node --test scripts/probar_cuerpos.mjs` |
+| `npm run probar:pelo` | `node --test scripts/probar_pelo.mjs` |
+| `npm run probar:ejercicios` | `node --test scripts/probar_ejercicios.mjs` |
 | `npm run probar:deportes` | `node --test scripts/probar_deportes.mjs` |
-| `npm run probar:directo` | `node --test scripts/probar_directo.mjs scripts/probar_directo_escenas.mjs scripts/probar_directo_montar.mjs scripts/probar_actuacion3d.mjs` |
+| `npm run probar:directo` | `node --test scripts/probar_directo.mjs scripts/probar_directo_escenas.mjs scripts/probar_directo_montar.mjs scripts/probar_directo_subtitulos.mjs scripts/probar_actuacion3d.mjs` |
 | `npm run probar:fisica3d` | `node --test scripts/probar_fisica3d.mjs` |
 | `npm run probar:fotos` | `node --test scripts/probar_fotos.mjs` |
 | `npm run probar:rayos` | `node --test scripts/probar_rayos.mjs` |

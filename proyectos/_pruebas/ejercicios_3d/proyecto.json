@@ -1,0 +1,1 @@
+{ "id": "_pruebas/ejercicios_3d", "titulo": "Espalda flexible y rutinas de ejercicio", "fps": 30, "resolucion": { "ancho": 1080, "alto": 1920 }, "beats": [{ "id": "beat_01", "titulo": "Banco de ejercicios", "duracion": 40, "archivo": "banco/banco.js" }] }
