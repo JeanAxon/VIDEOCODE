@@ -9,14 +9,14 @@
 //   4) Tandas: al sexto beat editado recuerda cerrar la ficha. Solo es un aviso.
 //   5) Salidas: lo que el agente ya tiene delante y los registros largos llegan acortados (recortar_salidas.mjs).
 //   6) Fotos: antes de abrirlas una a una, la hoja que las reúne. Las piezas no pasan por aquí: se ven siempre completas.
-//   7) Acceso: un agente de estación solo abre lo de su tarea (acceso_lecturas.mjs). Es lo único que no pasa al repetir la orden.
+//   7) Acceso: un agente de estación, o el chat que hace un Flash 3D, solo abre lo de su tarea (acceso_lecturas.mjs). Es lo único que no pasa al repetir la orden.
 // No hay ningún límite de tokens. Un error aquí nunca detiene el trabajo.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { recortar } from './recortar_salidas.mjs';
-import { revisarAcceso } from './acceso_lecturas.mjs';
+import { revisarAcceso, revisarFlash } from './acceso_lecturas.mjs';
 
 const RAIZ_REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const REGISTROS = path.join(RAIZ_REPO, 'salida', '_agente', 'registros');
@@ -135,11 +135,16 @@ export function atenderLecturas(ev, dir = path.join(os.tmpdir(), 'videocode_lect
   const entrada = ev.tool_input || {};
 
   // Al compactar, el agente pierde lo leído: se olvida todo menos cuántos pasos lleva.
-  if (ev.hook_event_name === 'PreCompact') { const { pasos, beats, creados } = leerMemoria(ruta); guardarMemoria(ruta, { vistos: {}, avisados: {}, beats, pasos, creados }); return null; }
+  if (ev.hook_event_name === 'PreCompact') { const { pasos, beats, creados, flash } = leerMemoria(ruta); guardarMemoria(ruta, { vistos: {}, avisados: {}, beats, pasos, creados, flash }); return null; }
 
   if (ev.hook_event_name === 'PreToolUse') {
     const ajeno = revisarAcceso(ev, raiz, { creados: new Set(leerMemoria(ruta).creados || []) });
     if (ajeno) return negar(ajeno);
+    if (!ev.agent_id) {
+      const mf = leerMemoria(ruta), antes = JSON.stringify(mf.flash), freno = revisarFlash(ev, raiz, mf);
+      if (JSON.stringify(mf.flash) !== antes) guardarMemoria(ruta, mf);
+      if (freno) return negar(freno);
+    }
     if (ev.agent_id && ev.tool_name === 'Bash') {
       const orden = String(entrada.command || '');
       const largo = LARGOS.exec(orden);

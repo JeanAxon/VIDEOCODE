@@ -41,7 +41,6 @@ Colores que no se leen, botones pulsados, encuadres perdidos y tramos quietos lo
 - **«BOCETOS»** (una vez, con la voz hecha y antes de animar): abre la hoja, enséñasela al dueño **sin esperar respuesta**, corrige lo que no se reconozca y repite la orden.
 - **«REVISOR»** (una vez, con el video hecho): lanza el agente que dice la orden, corrige en **una sola ronda** lo roto o lo que no se entienda y repite la orden, que entonces prepara los textos y las copias.
 - **«se detuvo»:** es técnico. Lee el motivo y arregla el programa, no el contenido. No la repitas a ciegas.
-- **«Caben N video(s)»:** faltan mediciones de los publicados. Lo decide el dueño; no cambies `reglas/lazo.json`.
 
 ## 4. Entregar
 

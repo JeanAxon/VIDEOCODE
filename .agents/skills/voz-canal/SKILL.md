@@ -36,6 +36,11 @@ Fuente de verdad para que **guiones, titulares, descripciones, comentarios fijad
 
 ## 3. Ejemplos reales del canal (referencia calibrada)
 
+Las lecciones vigentes y el guion entero del video a copiar están al final de `RENDIMIENTO.md`; mandan sobre estos ejemplos.
+
+- **El mejor del canal (`transferencia_desconocida_trampa_flash`, 263.9k vistas · 54% retención):**
+  - *Beat 01:* «Para robarte no necesita tu contraseña, le basta con que seas una persona honrada.»
+  - *Por qué funciona:* contradice lo que se da por seguro y pone en riesgo una virtud del que escucha.
 - **Gancho de alto alcance (`cuenta_congelada`, 97.6k vistas · 32.1% retención):**
   - *Beat 01:* «Cuando alguien fallece su cuenta del banco se congela el mismo día y nadie te lo avisa.»
   - *Por qué funciona:* hecho inmediato, cotidiano, universal y con consecuencia directa sin jerga.

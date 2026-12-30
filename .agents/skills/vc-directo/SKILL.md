@@ -33,7 +33,7 @@ Escribe `proyectos/<id>/directo.json`:
     "musica": [{ "energia": "maximo", "palabra": "aceite", "golpe": true, "calla": "Entonces" }] } ] }
 ```
 
-Añade `"fuentes": [{ "dato": "...", "url": "https://...", "partes": [4] }]` y rellena `plan.json` (lo deja `nuevo`, con sus reglas): lo que debe entenderse, tres ganchos, mapa de retención y dirección creativa. Corrige con `--paso=plan` hasta que no pida nada, sin preguntar; `--paso=voz` lo repite y no graba si falla. Las escenas dibujan la idea elegida en cada frase clave.
+Añade `"fuentes": [{ "dato": "...", "url": "https://...", "partes": [4] }]` y rellena `plan.json` (lo deja `nuevo`, con sus reglas): la predicción (`--paso=plan` la registra; si avisa de grupo lleno, díselo al dueño), lo que debe entenderse, tres ganchos, mapa de retención y dirección creativa. Corrige con `--paso=plan` hasta que no pida nada, sin preguntar; `--paso=voz` lo repite y no graba si falla. Las escenas dibujan la idea elegida en cada frase clave.
 
 Pausas: dentro de `"texto"`, tras una palabra: `[pausa larga]` antes de la sorpresa o tras la revelación (2 o 3), `[pausa]` para un dato, `[seguido]` tras un punto si hay prisa. No se leen. `"pausa"` es la normal del final de la parte.
 

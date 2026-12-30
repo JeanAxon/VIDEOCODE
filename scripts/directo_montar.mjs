@@ -9,10 +9,12 @@ import { EMOCIONES } from '../libreria/personajes3d/emociones.js';
 import { CUERPOS, FICHAS } from '../libreria/personajes3d/fichas.js';
 import { DATOS_EJERCICIO, nombreDeEjercicio } from '../libreria/personajes3d/ejercicios_datos.js';
 import { reutilizar } from './modo_rapido.mjs';
-import { filas, limpia, lista } from '../.agents/skills/vc-directo/base/web/historia.js';
+import { arreglar, conElenco } from './directo_arreglar.mjs';
+import { nombresOcupados } from './directo_escenas.mjs';
+import { controlar, filas, limpia, lista } from '../.agents/skills/vc-directo/base/web/historia.js';
 import { buscarPalabra, elegirDetras } from '../.agents/skills/vc-directo/base/web/frases.js';
 import { aLento } from '../.agents/skills/vc-directo/base/web/tiempo.js';
-import { abarca, acomodarCortes, suavizarSalto, variarMovimiento } from './directo_cortes.mjs';
+import { abarca, acomodarCortes, pareceSalto, suavizarSalto, variarMovimiento } from './directo_cortes.mjs';
 
 const TAMANOS = ['detalle', 'primer', 'medio', 'amplio'], MOVS = ['acercar', 'alejar', 'orbitar', 'grua', 'quieta', 'golpe', 'seguir', 'hombro', 'barrido', 'ojos'], EXTRAS = ['pulso', 'abajo', 'temblor'];
 const LUCES = ['atardecer', 'manana', 'banco', 'sol', 'noche', 'oscuro'], CICLO = ['acercar', 'orbitar', 'alejar', 'acercar', 'grua'];
@@ -172,8 +174,11 @@ function conListos(o, conCasa, errores) {
   return l;
 }
 
+/** Una orden que el programa no esperaba se dice como las demás, con su plano, y no tapa el resto de errores. */
+const compilar1De = (compilar, errores) => (p, i, mitad = '') => { const antes = errores.length; try { compilar(p, i, mitad); } catch (e) { if (errores.length === antes) errores.push(`plano ${i + 1}${mitad}: algo de este plano no tiene la forma esperada (${e.message}); compáralo con el ejemplo de ORDENES.md`); } };
+
 /** Convierte las órdenes. Devuelve { escenas, historia, errores, avisos }: todos los errores de una vez. */
-export function montar(ordenes, { voz = null, previo = '', gestos = null, pulidas = [], catalogo = [], id = '', fotos = {}, cine = false, astros = true, subtitulos = false } = {}) {
+export function montar(ordenes, { voz = null, previo = '', gestos = null, pulidas = [], catalogo = [], id = '', fotos = {}, cine = false, astros = true, subtitulos = false, ocupados = null } = {}) {
   const errores = [], avisos = [], conCasa = Boolean(ordenes.casa), reparto = ordenes.reparto || {}, cosas = ordenes.cosas || {}, animales = Object.fromEntries(Object.entries(reparto).filter(([, f]) => f?.animal)), reusa = new Set(), traidas = new Map(), lugares = conListos(ordenes, conCasa, errores), o = { ...ordenes, lugares }, partes = new Map(); // partes: de qué parte de la voz son las palabras de un plano, aunque su corte se corra
   const propias = [...new Set(lista(ordenes.importa).filter((x) => /['"]\.\.\/\.\.\/utileria\//.test(x)).flatMap((x) => (/\{([^}]*)\}/.exec(x)?.[1] || '').split(',').map((q) => q.trim().split(/\s+as\s+/).pop()).filter(Boolean)))].filter((n) => !pulidas.includes(n));
   const esRapida = (codigo) => propias.some((n) => new RegExp(`\\b${n}\\s*\\(`).test(codigo || '')), horasDe = new Map();
@@ -186,7 +191,9 @@ export function montar(ordenes, { voz = null, previo = '', gestos = null, pulida
     traidas.set(alias, `import { ${ficha.nombre} as ${alias} } from '${video === 'piezas_directo' ? `../../../piezas_directo/utileria/${archivo}` : video === id ? `../../utileria/${archivo}` : `../../utileria/_reuso/${video}/utileria/${archivo}`}';`); return `${alias}(${q.opciones ? escribir(q.opciones) : arg})`;
   };
   for (const [n, c] of Object.entries(cosas)) { const tipo = typeof c === 'string' ? c : c.objeto; if (c?.pieza) c.codigo = traer(c, `cosas.${n}`); else if (tipo && !['pelota', 'bate'].includes(tipo) && !hayObjeto(tipo)) errores.push(`cosas.${n}: no hay objeto «${tipo}». Hay: pelota bate ${OBJETOS.todos.join(' ')}. Si es una pieza del catálogo: { "pieza": "crear…" }`); if (tipo === 'bate' && c.para && (!reparto[c.para] || animales[c.para])) errores.push(`cosas.${n}: "para" es la persona que batea`); }
-  for (const n of [...nombres, ...Object.keys(lugares)]) if (!/^[a-zñáéíóú][\wñáéíóú]*$/i.test(n) || ['casa', 'pz', 'd2', 'w', 'm', 'cara', 'gente', 'persona', 'pieza', 'mundo', 'cam', 'dos'].includes(n)) errores.push(`«${n}» no sirve como nombre: una palabra, sin espacios, que no use el motor`);
+  const delMotor = ocupados?.motor || new Set(), v1 = (n) => (delMotor.has(n) ? `ELENCO.${n}` : n), propio = (codigo) => (delMotor.size && typeof codigo === 'string' ? conElenco(codigo, delMotor) : codigo); // un nombre que ya usa el motor no se declara: vive en ELENCO
+  for (const n of ocupados?.codigo || []) if (delMotor.has(n) || !new RegExp(`\\blet\\b[^;\\n]*(?<![\\w$])${n}(?![\\w$])`).test(lista(ordenes.codigo).join('\n'))) errores.push(`«${n}» está en "cosas" o "reparto" y otra vez en "codigo": quítalo de "codigo", ya existe con ese nombre`);
+  for (const n of [...nombres, ...Object.keys(lugares)]) if (!/^[a-zñáéíóú][\wñáéíóú]*$/i.test(n) || (ocupados ? ['casa', 'at', 'add', 't', 'u'] : ['casa', 'pz', 'd2', 'w', 'm', 'cara', 'gente', 'persona', 'pieza', 'mundo', 'cam', 'dos']).includes(n)) errores.push(`«${n}» no sirve como nombre: una palabra, sin espacios, que no use el motor`);
   for (const [n, f] of Object.entries(animales)) { if (![...PELUDOS, ...INSECTOS].includes(f.animal)) errores.push(`reparto.${n}: no hay animal «${f.animal}». Hay: ${[...PELUDOS, ...INSECTOS].join(' ')}`); }
   for (const [n, f] of Object.entries(reparto)) if (!animales[n]) { const base = lista(f)[0]; if (typeof base === 'string' && !FICHAS[base]) errores.push(`reparto.${n}: no existe «${base}». Hay: ${Object.keys(FICHAS).join(' ')}`); else if (typeof base === 'object' && base.base && !CUERPOS[base.base] && !FICHAS[base.base]) errores.push(`reparto.${n}: base «${base.base}» no existe. Hay: ${Object.keys(CUERPOS).join(' ')}`); }
   if (!Array.isArray(o.planos) || !o.planos.length) return { errores: [...errores, 'faltan los "planos"'], avisos };
@@ -199,7 +206,7 @@ export function montar(ordenes, { voz = null, previo = '', gestos = null, pulida
   const F = (() => { try { return filas({ planos: o.planos }, voz); } catch (e) { errores.push(e.message.replace('historia.json', 'planos.json')); return null; } })();
   const donde = new Map(); // dónde quedó cada persona, por lugar: { lugar, sitio|en, giro, cara, ropa }
   if (o.foto !== undefined && !fotos[o.foto]) errores.push(`foto «${o.foto}» no existe. Hay: ${Object.keys(fotos).join(' ') || 'ninguna: este video se creó antes de las fotografías'}`);
-  const pones = new Map(), luzDe = new Map(), estadoCasa = {}, dondeCosas = new Map(); let lugar = null, hora = 'dia', luz = 'manana', azAntes = null, tamAntes = '', elegida = o.foto; const usados = [], soles = new Map(), cielos = new Map(), movidas = []; let cuadro = null;
+  const pones = new Map(), luzDe = new Map(), estadoCasa = {}, dondeCosas = new Map(); let lugar = null, hora = 'dia', luz = 'manana', azAntes = null, tamAntes = '', elegida = o.foto; const usados = [], soles = new Map(), cielos = new Map(), movidas = [], vistos = []; let cuadro = null;
   const dueno = new Map(); // quién tiene cada cosa ahora
   const planos = [], historia = [], cuentaGestos = new Map();
 
@@ -389,9 +396,16 @@ export function montar(ordenes, { voz = null, previo = '', gestos = null, pulida
           else if (r.cabe) { camara.d = Number((r.cabe / Math.tan(lente * RAD / 2)).toFixed(2)); tam = camara.tam = ['detalle', 'primer', 'medio', 'amplio'].reduce((m, x) => { const n = { detalle: 1.3, primer: 2, medio: 3.3, amplio: 5.4 }, e = (y) => Math.abs(Math.log(n[y] * .268 / r.cabe)); return e(x) < e(m) ? x : m; }); ahora.cabe = r.cabe; }
           else if (r.az !== undefined) ahora.az = camara.az = r.az;
         }
+        // el mismo encuadre por tercera vez en el video: se gira lo justo para que sea otro, si ese ángulo queda igual de limpio
+        const veces = (g) => vistos.filter((x) => x.tam === tam && Math.abs(((x.az - g + 540) % 360) - 180) <= 5 && Math.abs(x.el - camara.el) <= 5).length;
+        const suelta = a.length === 1 && puntos.has(a[0]) && !animales[a[0]] && !muestra; // un grupo solo se gira un poco; con un cartel u objeto que mirar, nada: girar lo saca del cuadro
+        if (veces(ahora.az) >= 2 && a.every((n) => o.reparto?.[n]) && !p.js?.length && !cayendo && !rutina && !['hombro', 'seguir', 'ojos', 'barrido'].includes(mov) && !pal.includes('abajo') && p.enfoque === undefined) {
+          const rel2 = (g) => ((g - frente / RAD + 540) % 360 + 360) % 360 - 180, libre = (suelta ? [22, -22, 34, -34] : [11, -11, 17, -17]).map((g) => Math.round(((ahora.az + g + 540) % 360 + 360) % 360 - 180)).find((g) => veces(g) < 2 && (!muestra || Math.abs(rel2(g)) <= 36) && nota(rel2(g)) <= Math.max(1.4, nota(rel2(ahora.az)) + .3) && !(cuadro && cuadro.i === i - 1 && cuadro.lugar === lugar && cuadro.quien === ahora.quien && pareceSalto(cuadro, { ...ahora, az: g })));
+          if (libre !== undefined) ahora.az = camara.az = libre;
+        }
         cuadro = { ...ahora, i }; movidas.push(mov);
       } else { cuadro = null; movidas.length = 0; }
-      azAntes = camara.az; tamAntes = tam; usados.push({ tam, az });
+      vistos.push({ tam, az: camara.az, el: camara.el }); azAntes = camara.az; tamAntes = tam; usados.push({ tam, az });
       if (a.length === 1 && v?.solo && v.r.en && !rutina) { v.r.giro = az * RAD; } // sola y sin giro: tres cuartos hacia la cámara
     }
     // el sol no salta: en un mismo lugar entra siempre del mismo lado, y solo se corrige lo justo si la cámara lo dejaría de frente o detrás
@@ -418,52 +432,53 @@ export function montar(ordenes, { voz = null, previo = '', gestos = null, pulida
     void mudos;
   };
   let ladoA = null, ladoB = null; const foto = () => ({ lugar, hora, luz, azAntes, tamAntes, elegida }), pone = (q) => { ({ lugar, hora, luz, azAntes, tamAntes, elegida } = q); };
+  const compilar1 = compilar1De(compilar, errores);
   o.planos.forEach((p, i) => {
-    compilar(p, i); if (!p.partida) { ladoB = null; return; }
-    const mal = (que) => errores.push(`plano ${i + 1}: ${que}`), corte = p.corte || 'filas', linea = p.linea ?? .5, x = p.partida; if (!['filas', 'columnas'].includes(corte)) mal(`"corte" es filas (uno arriba y otro abajo) o columnas, no «${corte}»`); if (lista(linea).some((q) => typeof q !== 'number' || q < .15 || q > .85)) mal('"linea" va de 0.15 a 0.85, o [desde, hasta] si se mueve');
-    if (typeof x !== 'object' || !x.gente) { mal('"partida" es la otra mitad: { "cuarto" o "lugar", "gente", "camara" }'); return; } for (const n of Object.keys(p.gente || {})) if (x.gente[n]) mal(`${n} sale en las dos mitades`);
+    compilar1(p, i); if (!p.partida) { ladoB = null; return; }
+    const mal = (que) => errores.push(`plano ${i + 1}: ${que}`), corte = p.corte || 'filas', linea = p.linea ?? .5, x = p.partida && typeof p.partida === 'object' ? { gente: {}, ...p.partida } : p.partida; if (!['filas', 'columnas'].includes(corte)) mal(`"corte" es filas (uno arriba y otro abajo) o columnas, no «${corte}»`); if (lista(linea).some((q) => typeof q !== 'number' || q < .15 || q > .85)) mal('"linea" va de 0.15 a 0.85, o [desde, hasta] si se mueve');
+    if (!x || typeof x !== 'object' || (!Object.keys(x.gente).length && !x.cosas && !lista(x.js).length)) { mal('"partida" es la otra mitad y lleva su propia gente o sus cosas: { "cuarto" o "lugar", "gente", "cosas", "camara" }'); return; } for (const n of Object.keys(p.gente || {})) if (x.gente[n]) mal(`${n} sale en las dos mitades`);
     ladoA = foto(); pone(ladoB || { lugar: null, hora: 'dia', luz: 'manana', azAntes: null, tamAntes: '', elegida: o.foto });
-    const viaja = Object.fromEntries(Object.entries(p.cosas || {}).filter(([, q]) => q?.viaja)); compilar({ corte, ...x, en: p.en, cosas: { ...(x.cosas || {}), ...viaja }, principal: p.gente || Object.fromEntries([...donde].filter(([, d]) => d.lugar === ladoA.lugar).map(([n]) => [n, {}])), con: lista(p.con).filter((n) => x.gente[n] || x.cosas?.[n]) }, i, ' (la otra mitad)');
+    const viaja = Object.fromEntries(Object.entries(p.cosas || {}).filter(([, q]) => q?.viaja)); compilar1({ corte, ...x, en: p.en, cosas: { ...(x.cosas || {}), ...viaja }, principal: p.gente || Object.fromEntries([...donde].filter(([, d]) => d.lugar === ladoA.lugar).map(([n]) => [n, {}])), con: lista(p.con).filter((n) => x.gente[n] || x.cosas?.[n]) }, i, ' (la otra mitad)');
     ladoB = foto(); pone(ladoA); if (planos.length < 2 || !planos.at(-2)?.orden) return; const b = planos.pop(), h = historia.pop(), q = planos.at(-1), f = historia.at(-1); q.orden.partida = { corte, linea, otra: b.orden };
     f.personas = { ...f.personas, ...h.personas }; f.objetos = [...new Set([...f.objetos, ...h.objetos])]; f.cambia = { ...f.cambia, ...h.cambia }; f.tambien = h.lugar; f.se_ve = `${f.se_ve} | ${h.se_ve}`; f.encuadre = `${f.encuadre} partida`;
   });
   contar(o, { voz, F, historia, nombres, reparto, mal: (q) => errores.push(q), avisa: (q) => avisos.push(q) });
   for (const [g, n] of cuentaGestos) if (n > 2) avisos.push(`gesto «${g}» ${n} veces: cambia alguno`);
   let detras = null; if (o.subtitulos && !subtitulos) errores.push('"subtitulos": este video se creó antes de los subtítulos nuevos: quítalo'); else if (subtitulos) detras = detrasDe(o, { voz, F, planos, cosas, mal: (q) => errores.push(q) });
-  if (errores.length) return { errores, avisos };
+  if (errores.length) return { errores, avisos, historia: { nombra: o.nombra || {}, planos: historia } };
 
   /* ---------- código */
   const importa = [], uso = (n, de) => importa.push(`import { ${n} } from '${de}';`), dentroDe = [], M = '../../../piezas_directo/utileria/materiales.js';
   if (conCasa) { uso('crearCasa', '@libreria/casa3d/index.js'); dentroDe.push(`ELENCO.casa = casa = pieza(crearCasa(${escribir({ tema: 'calida', ...o.casa, estudio: true })}));`); }
-  for (const [n, { animal, ...op }] of Object.entries(animales)) { const f = `crear${mayus(animal)}`; uso(f, NATURALEZA); dentroDe.push(`ELENCO.${n} = ${n} = pieza(${f}(${escribir(op)}));`); }
-  for (const [n, f] of Object.entries(reparto)) if (!animales[n]) { const [a, b] = lista(f); dentroDe.push(`ELENCO.${n} = ${n} = persona(${escribir(typeof a === 'object' ? { nombre: n, ...a } : a)}${b ? `, ${escribir(b)}` : ''});${typeof a === 'string' ? ` ${n}.nombre = '${n}';` : ''}`); }
-  const deJuego = (c) => ({ pelota: () => `pz.crearPelota(${escribir(c.opciones || {})})`, bate: () => `pz.crearBate(${c.para ? `{ para: ${c.para} }` : ''})` }[typeof c === 'string' ? c : c.objeto]?.());
+  for (const [n, { animal, ...op }] of Object.entries(animales)) { const f = `crear${mayus(animal)}`; uso(f, NATURALEZA); dentroDe.push(`ELENCO.${n} = ${v1(n) === n ? `${n} = ` : ''}pieza(${f}(${escribir(op)}));`); }
+  for (const [n, f] of Object.entries(reparto)) if (!animales[n]) { const [a, b] = lista(f); dentroDe.push(`ELENCO.${n} = ${v1(n) === n ? `${n} = ` : ''}persona(${escribir(typeof a === 'object' ? { nombre: n, ...a } : a)}${b ? `, ${escribir(b)}` : ''});${typeof a === 'string' ? ` ELENCO.${n}.nombre = '${n}';` : ''}`); }
+  const deJuego = (c) => ({ pelota: () => `pz.crearPelota(${escribir(c.opciones || {})})`, bate: () => `pz.crearBate(${c.para ? `{ para: ${v1(c.para)} }` : ''})` }[typeof c === 'string' ? c : c.objeto]?.());
   if (Object.values(cosas).some((c) => (typeof c === 'string' || c.objeto) && !deJuego(c))) uso('crearObjeto', '@libreria/objetos3d/index.js');
-  for (const [n, c] of Object.entries(cosas)) dentroDe.push(`ELENCO.${n} = ${n} = pieza(${esRapida(c.js) ? `rapida(${c.js})` : c.js || c.codigo || deJuego(c) || `crearObjeto('${typeof c === 'string' ? c : c.objeto}'${c.opciones ? `, ${escribir(c.opciones)}` : ''})`});`);
+  for (const [n, c] of Object.entries(cosas)) dentroDe.push(`ELENCO.${n} = ${v1(n) === n ? `${n} = ` : ''}pieza(${esRapida(c.js) ? `rapida(${propio(c.js)})` : propio(c.js) || c.codigo || deJuego(c) || `crearObjeto('${typeof c === 'string' ? c : c.objeto}'${c.opciones ? `, ${escribir(c.opciones)}` : ''})`});`);
   const equipo = new Map(); for (const q of planos) for (const O of [q.orden, q.orden.partida?.otra]) for (const x of O?.personas || []) if (x.juega?.que === 'ejercicio') for (const k of equipoDe(x.quien, x.juega)) equipo.set(k, x.quien);
-  for (const [k, n] of equipo) dentroDe.push(`ELENCO.${k} = pieza(${EQUIPO[k.slice(n.length + 1)](n)});`);
+  for (const [k, n] of equipo) dentroDe.push(`ELENCO.${k} = pieza(${EQUIPO[k.slice(n.length + 1)](v1(n))});`);
   if (Object.values(lugares).some((l) => l.suelo)) uso('material', M);
   for (const [n, l] of Object.entries(lugares)) for (const [i, h] of (l.base ? horasDe.get(n) || ['dia'] : ['dia']).entries()) { // un lugar listo que sale de día y de noche se hace dos veces: su ventana cambia
     const partes = [...(l.suelo ? [`pieza(Object.assign(new T.Mesh(new T.CircleGeometry(9, 64).rotateX(-Math.PI / 2), material('${l.suelo}')), { receiveShadow: true }))`] : [])], fondo = l.fondo && typeof l.fondo === 'object' ? { ...(l.base && { hora: h }), ...l.fondo } : l.fondo;
     if (l.base) { const [, f, arg] = /^(\w+)\((.*)\)$/.exec(l.base.js); uso(f, `../../../piezas_directo/utileria/${l.base.de}`); partes.push(`pieza(${f}(${[arg, ...(f === 'crearAmbiente' || l.base.hora || l.opciones ? [escribir({ ...((f === 'crearAmbiente' || l.base.hora) && { hora: h }), ...l.opciones })] : [])].filter(Boolean).join(', ')}))`); }
-    partes.push(...lista(l.js).map((x) => (x?.pieza ? `pieza(${traer(x, `lugar «${n}»`)}, ${escribir(x.en || [0, 0, 0])}, ${escribir((x.giro || 0) * RAD)}, ${x.escala || 1})` : `pieza(${esRapida(x) ? `rapida(${x})` : x})`))); const rapido = !l.base && lista(l.js).some(esRapida);
+    partes.push(...lista(l.js).map((x) => (x?.pieza ? `pieza(${traer(x, `lugar «${n}»`)}, ${escribir(x.en || [0, 0, 0])}, ${escribir((x.giro || 0) * RAD)}, ${x.escala || 1})` : `pieza(${esRapida(x) ? `rapida(${propio(x)})` : propio(x)})`))); const rapido = !l.base && lista(l.js).some(esRapida);
     dentroDe.push(`ELENCO._${n}${i ? `__${h}` : ''} = { ${rapido ? 'rapido: true, ' : ''}${l.base?.lejos ? `lejos: ${l.base.lejos}, ` : ''}fondo: ${fondo && typeof fondo === 'object' ? `fondo2d(${escribir(fondo)})` : escribir(fondo || '#cfe0ea')}, ver: [${partes.join(', ')}] };`);
   }
   if (errores.length) return { errores, avisos };
-  const bloque = /\/\/ <inventario>[\s\S]*?\/\/ <\/inventario>\n?/.exec(previo)?.[0] || '', variables = [...(conCasa ? ['casa'] : []), ...nombres];
+  const bloque = /\/\/ <inventario>[\s\S]*?\/\/ <\/inventario>\n?/.exec(previo)?.[0] || '', variables = [...(conCasa ? ['casa'] : []), ...nombres.filter((n) => !delMotor.has(n) && !ocupados?.codigo.has(n))];
   const clave = (en) => { const [q, w, vez] = lista(en); return `at(${q}${w === undefined ? '' : `, '${limpia(w)}'${vez > 1 ? `, ${vez}` : ''}`})`; };
   const escenas = `// GENERADO por --paso=montar desde proyectos/<id>/planos.json: corrige allí y repite el paso.
 ${bloque}${[...new Set([...importa, ...traidas.values()])].join('\n')}
 ${lista(o.importa).join('\n')}
 const VIDEO = ${escribir({ fondo: 0x9db4c4, ambiente: [0xaac8e8, 0x40261a], principal: 0xffd9b0, contraluz: [0x2cc4ff, 0xff9a3a], ella: {}, el: {}, foto: {}, ...(detras && { subtitulos: detras }), ...(o.video || {}) })};
-let ${variables.join(', ')};
-${propias.length ? "/** Pieza hecha deprisa para este video: el motor la remata (cantos, material, sombra) y `--paso=pulir` la apunta para otra sesión. */\nconst rapida = (p) => { (p.marco || p.grupo || p.g || p).userData.rapida = true; return p; };\n" : ''}${lista(o.codigo).join('\n')}
+${variables.length ? `let ${variables.join(', ')};` : ''}
+${propias.length ? "/** Pieza hecha deprisa para este video: el motor la remata (cantos, material, sombra) y `--paso=pulir` la apunta para otra sesión. */\nconst rapida = (p) => { (p.marco || p.grupo || p.g || p).userData.rapida = true; return p; };\n" : ''}${lista(o.codigo).map(propio).join('\n')}
 async function escenario() {
-  ${dentroDe.join('\n  ')}${lista(o.escenario).length ? `\n  ${lista(o.escenario).join('\n  ')}` : ''}
+  ${dentroDe.join('\n  ')}${lista(o.escenario).length ? `\n  ${lista(o.escenario).map(propio).join('\n  ')}` : ''}
 }
 function ocultar() {}
 function planos({ at, add }) {
-${planos.map((p, i) => `  // ${i + 1}. ${historia[i].se_ve.replace(/\s+/g, ' ')}\n  add(${clave(p.en)}, (t, u) => ${p.lenta ? `{ const L = ${escribir(p.lenta)}; [t, u] = ralentizar(t, u, L); ` : ''}escenaDe(t, u, ${escribir(p.orden)}${p.js.length ? `, () => { ${p.js.join('\n    ')} }` : ''})${p.lenta ? '; }' : ''});`).join('\n')}
+${planos.map((p, i) => `  // ${i + 1}. ${historia[i].se_ve.replace(/\s+/g, ' ')}\n  add(${clave(p.en)}, (t, u) => ${p.lenta ? `{ const L = ${escribir(p.lenta)}; [t, u] = ralentizar(t, u, L); ` : ''}escenaDe(t, u, ${escribir(p.orden)}${p.js.length ? `, () => { ${p.js.map(propio).join('\n    ')} }` : ''})${p.lenta ? '; }' : ''});`).join('\n')}
 }
 `;
   return { escenas, historia: { nombra: o.nombra || {}, planos: historia }, errores, avisos, reusa: [...reusa], nuevas: planos.some((q) => [q.orden, q.orden.partida?.otra].some((x) => x && (x.pon || x.cosas.some((c) => c.animal || c.enJuego) || x.personas.some((y) => y.juega || y.rayos) || lugares[x.lugar?.split('__')[0]]?.base?.lejos))) };
@@ -484,15 +499,26 @@ function detrasDe(o, { voz, F, planos, cosas, mal }) {
 }
 export function gestosDe(texto) { const tabla = /const GESTOS = \{([\s\S]*?)\n\};/.exec(texto)?.[1] || ''; return [...tabla.matchAll(/^ {2}(?:'([^']+)'|([\p{L}\w]+)):/gmu)].map((m) => m[1] || m[2]); }
 
+/** Con errores, lo que de todas formas habrá que completar después: así se corrige en la misma vuelta. */
+function loDemas(r, voz) {
+  if (!r.historia?.planos.length) return ''; let l = []; try { l = controlar(r.historia, voz).filter((x) => /falta "(?:une|causa)"/.test(x)); } catch { /* lo que falla ya está en la lista de arriba */ }
+  return l.length ? `\n  Y ya que estás, esto lo pedirá después:\n  ${l.join('\n  ')}` : '';
+}
 /** Escribe escenas.js e historia.json. Devuelve cuántos errores hay; con errores no escribe nada. */
-export function pasoMontar(carpeta, voz) {
+export function pasoMontar(carpeta, voz, estimada = null) {
   const ruta0 = path.join(carpeta, 'planos.json'), escenas = path.join(carpeta, 'motor', 'escenas.js'); if (!fs.existsSync(ruta0)) throw new Error('Falta planos.json: formato en .agents/skills/vc-directo/ORDENES.md');
   let ordenes; try { ordenes = JSON.parse(fs.readFileSync(ruta0, 'utf8')); } catch (e) { throw new Error(`planos.json no es JSON válido: ${e.message}`); }
   const previo = fs.existsSync(escenas) ? fs.readFileSync(escenas, 'utf8') : '';
   const catalogo = new URL('../.agents/skills/vc-directo/catalogo/catalogo.json', import.meta.url), id = path.basename(carpeta), fichas = fs.existsSync(catalogo) ? JSON.parse(fs.readFileSync(catalogo, 'utf8')) : [], pulidas = fichas.filter((e) => e.video === id && e.estado === 'recomendada').map((e) => e.nombre);
-  const r = montar(ordenes, { voz, previo, pulidas, id, catalogo: fichas, subtitulos: fs.existsSync(path.join(carpeta, 'motor', 'web', 'subtitulos.js')), astros: astrosDe(fs.readFileSync(path.join(carpeta, 'motor', 'web', 'director.js'), 'utf8')), cine: cineDe(fs.readFileSync(path.join(carpeta, 'motor', 'web', 'director.js'), 'utf8')), fotos: fotosDe(fs.readFileSync(path.join(carpeta, 'motor', 'web', 'piezas.js'), 'utf8')), gestos: gestosDe(fs.readFileSync(path.join(carpeta, 'motor', 'web', 'gestos.js'), 'utf8')) });
+  const web = path.join(carpeta, 'motor', 'web'), gestos = gestosDe(fs.readFileSync(path.join(web, 'gestos.js'), 'utf8')), fotos = fotosDe(fs.readFileSync(path.join(web, 'piezas.js'), 'utf8'));
+  let arreglos = []; ({ ordenes, arreglos } = arreglar(ordenes, { gestos, lugares: LISTOS, fotos: Object.keys(fotos) }));
+  if (arreglos.length) console.log(`[montar] Corregido solo, no hay que tocar nada: ${arreglos.join(' · ')}`);
+  const ocupados = nombresOcupados(web, [...Object.keys(ordenes.reparto || {}), ...Object.keys(ordenes.cosas || {})], lista(ordenes.codigo).join('\n'));
+  const traidos = (s) => [...String(s || '').matchAll(/^import \{([^}]*)\}/gm)].flatMap((m) => m[1].split(',').map((x) => x.trim().split(/\s+as\s+/).pop())), hacer = () => montar(ordenes, { voz: voz || estimada, ocupados, previo, pulidas, id, catalogo: fichas, subtitulos: fs.existsSync(path.join(carpeta, 'motor', 'web', 'subtitulos.js')), astros: astrosDe(fs.readFileSync(path.join(carpeta, 'motor', 'web', 'director.js'), 'utf8')), cine: cineDe(fs.readFileSync(path.join(carpeta, 'motor', 'web', 'director.js'), 'utf8')), fotos, gestos });
+  // una cosa que se llama como la pieza que se importa («carro» y carro()) también vive en ELENCO
+  let r = hacer(); const chocan = traidos(r.escenas).filter((n) => !ocupados.motor.has(n) && (n in (ordenes.cosas || {}) || n in (ordenes.reparto || {}))); if (chocan.length) { chocan.forEach((n) => ocupados.motor.add(n)); r = hacer(); }
   for (const a of r.avisos) console.log(`  aviso · ${a}`);
-  if (r.errores.length) { console.error(`[montar] ${r.errores.length} cosa(s) que corregir en planos.json; no se escribió nada:\n  ${r.errores.join('\n  ')}`); return r.errores.length; }
+  if (r.errores.length) { console.error(`[montar] ${r.errores.length} cosa(s) que corregir en planos.json; no se escribió nada:\n  ${r.errores.join('\n  ')}${loDemas(r, voz || estimada)}`); return r.errores.length; }
   if (r.nuevas && !fs.readFileSync(path.join(carpeta, 'motor', 'web', 'director.js'), 'utf8').includes('function jugar(')) { console.error('[montar] Este video se creó antes de las órdenes de animales, deportes, rayos X y campo: escribe esos planos con "js" o hazlos en un video nuevo'); return 1; }
   if (r.reusa.length) for (const x of reutilizar({ id, piezas: r.reusa })) console.log(`  copiada · ${x}`);
   fs.writeFileSync(escenas, r.escenas); fs.writeFileSync(path.join(carpeta, 'historia.json'), `${JSON.stringify(r.historia, null, 1)}\n`);

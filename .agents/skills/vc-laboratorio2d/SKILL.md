@@ -5,6 +5,8 @@ description: Estación 3 visual 2D de VIDEOCODE con el estilo Laboratorio 2D (ed
 
 # Estación 3 · Laboratorio 2D (director de plano secuencia)
 
+> Compuertas visuales obligatorias en Pesado: `reglas/COMPUERTAS.md`.
+
 Tu único trabajo es **escribir `proyectos/<id>/escenas.json`** con `"version": "escenas/2"`. No escribes `beats/*.js` ni das coordenadas, escalas ni posiciones (el esquema las rechaza).
 
 ## La idea (léela dos veces)

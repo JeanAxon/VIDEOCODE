@@ -408,7 +408,11 @@ test('automático: varios temas a la vez, sin pasar de los que se pueden medir',
   await assert.rejects(prepararAuto(['un tema', 'otro tema'], { raiz, proyecto: 'x' }), /quita --proyecto/);
 
   // La cuenta del cupo tiene que coincidir con lo que predecir() deja pasar de verdad.
-  const { tamanoLote, lotesEnMedicion } = JSON.parse(fs.readFileSync(path.join(raiz, 'reglas/lazo.json'), 'utf8'));
+  // El cupo se sigue respetando si el dueño vuelve a poner un número (hoy es null: sin límite).
+  const rutaLazo = path.join(raiz, 'reglas/lazo.json');
+  const config = { ...JSON.parse(fs.readFileSync(rutaLazo, 'utf8')), lotesEnMedicion: 0 };
+  fs.writeFileSync(rutaLazo, JSON.stringify(config));
+  const { tamanoLote, lotesEnMedicion } = config;
   const tipos = ['formula', 'formula', 'formula', 'cambio', 'exploratorio'];
   let hechos = 0;
   for (let entro = true; entro && hechos < 40;) {

@@ -11,14 +11,11 @@
 
 ## Lote
 
-Lote 3: 4/5 videos, 0 medidos. Base: 22 %.
+Lote 4: 1/5 videos, 0 medidos. Base: 22 %.
 
 | Video | Tipo | Cambio probado | Predicho | Real | Decisión |
 |---|---|---|---:|---:|---|
-| `codigo_seis_numeros_v2` | formula | Estructura de cuenta_congelada (La perdida de golpe) en 3D modo pesado: perdida inmediata en beat 1, bloqueo/intento familiar en beat 2, giro del buzon de voz y regla de los 7 dias | 30 % | — | — |
-| `desenchufas_tus_aparatos_todos` | formula | Gancho que niega la creencia antes de los 3 segundos y muestra la cifra comparativa en el beat 2 | 32 % | — | — |
-| `lavar_el_pollo` | exploratorio | Gancho de dos bandos (suegra y tu) con experimento real y giro en el que pierden los dos | 30 % | — | — |
-| `sarten_en_llamas` | cambio | receta recorrido (un sentimiento por frase) en un tema de casa, fuera del dinero y las estafas | 45 % | — | — |
+| `calentar_carro_frio` | cambio | Adelantar el giro y abrir una pregunta nueva antes de la caída | 30 % | — | — |
 
 ## Recetas del gancho
 
@@ -28,12 +25,25 @@ Se eligen con `npm run receta`: el dueño, la más apropiada para el tema o el s
 |---|---:|---:|---:|
 | El remedio falla | 0 | 0 | — |
 | La pérdida de golpe | 2 | 0 | — |
-| Llega la amenaza | 0 | 0 | — |
-| Le pasó a alguien | 0 | 0 | — |
-| Lo que creías está al revés | 1 | 0 | — |
-| Eso no está de adorno | 0 | 0 | — |
+| Llega la amenaza | 1 | 0 | — |
+| Le pasó a alguien | 1 | 0 | — |
+| Lo que creías está al revés | 3 | 0 | — |
+| Eso no está de adorno | 1 | 0 | — |
 | Dos bandos | 1 | 0 | — |
-| Recorrido de sentimientos | 1 | 0 | — |
+| Recorrido de sentimientos | 2 | 0 | — |
+
+## Por modo de producción
+
+**Flash 3D frente a Pesado:** todavía sin conclusión (Flash 3D: 1 medidos, Pesado: 0 medidos; hacen falta 3 en cada uno).
+
+Videos = publicados. Gasto = mediana por video de lo medido en `medicion.json` (también sin publicar; las estimaciones no entran).
+
+| Modo | Videos | Medidos | Ret % mediana | Comp/1k mediana | Gasto medido |
+|---|---:|---:|---:|---:|---|
+| Flash 3D | 3 | 1 | 54 | 7.3 | 17.3 M tokens · 3.8 USD (9 videos) |
+| Pesado | 4 | 0 | — | — | sin medir |
+| Rápido (retirado) | 1 | 1 | 23 | 0.7 | sin medir |
+| Sin dato del modo | 46 | 42 | 18.5 | 0.8 | sin medir |
 
 ## Videos (del más nuevo al más antiguo)
 
@@ -98,6 +108,30 @@ Lectura: las capturas del dueño, que son finales; sin ellas, la primera desde e
 
 **Datos incompletos** (publicados, «*»): `cuenta_congelada_definitivo`, `cajero_billete_falso`, `tres_cocos`, `pollo_naranja`, `despertar_3am_todas_las_noches`, `estatura_hijos_pareja`, `lavar_el_pollo`, `desenchufas_tus_aparatos_todos`, `ventilador_cuarto_vacio`, `beneficiario_menor_edad_flash`. No cuentan en las conclusiones hasta tener sus capturas.
 
-**En pruebas** (sin publicar, fuera del plan hasta pasarlos a oficial): `beneficiario_hijo_o_pareja`, `beneficiario_hijo_o_pareja_flash`, `beneficiario_menor_edad`, `beneficiario_menor_edad_flash`, `casa_por_dentro` (sin video), `celular_cuando_falleces`, `celular_cuando_falleces_flash`, `codigo_seis_numeros`, `directo_ensayo_abrigo`, `directo_ensayo_boca` (sin video), `directo_ensayo_cabezas`, `directo_ensayo_caras`, `directo_ensayo_deportes`, `directo_ensayo_expresion` (sin video), `directo_ensayo_foto`, `directo_ensayo_foto2` (sin video), `directo_ensayo_gato`, `directo_ensayo_gato2` (sin video), `directo_ensayo_jarra`, `directo_ensayo_ordenes`, `directo_ensayo_rayos` (sin video), `directo_ensayo_secuencia`, `empleado_del_mes` (sin video), `gusanos_transparentes_ojo`, `montes_mas_altos` (sin video), `orejas_crecen_edad` (sin video), `orejas_crecen_edad_flash`, `panza_25`, `prueba_modo_auto`, `transferencia_desconocida_trampa` (sin video), `transferencia_desconocida_trampa_flash`, `tres_cocos`.
+**En pruebas** (sin publicar, fuera del plan hasta pasarlos a oficial): `beneficiario_hijo_o_pareja`, `beneficiario_hijo_o_pareja_flash`, `beneficiario_menor_edad`, `beneficiario_menor_edad_flash`, `casa_por_dentro` (sin video), `celular_cuando_falleces`, `celular_cuando_falleces_flash`, `codigo_seis_numeros`, `directo_ensayo_abrigo`, `directo_ensayo_boca` (sin video), `directo_ensayo_cabezas`, `directo_ensayo_camara_antes`, `directo_ensayo_camara_despues`, `directo_ensayo_camara_despues_v2`, `directo_ensayo_caras`, `directo_ensayo_control_calefon` (sin video), `directo_ensayo_control_perro` (sin video), `directo_ensayo_control_seguro` (sin video), `directo_ensayo_deportes`, `directo_ensayo_ejercicios`, `directo_ensayo_expresion` (sin video), `directo_ensayo_foto`, `directo_ensayo_foto2` (sin video), `directo_ensayo_foto2_v2`, `directo_ensayo_gato`, `directo_ensayo_gato2` (sin video), `directo_ensayo_jarra`, `directo_ensayo_lugares`, `directo_ensayo_mar` (sin video), `directo_ensayo_mar_v2`, `directo_ensayo_ordenes`, `directo_ensayo_rayos` (sin video), `directo_ensayo_saltos_calefon` (sin video), `directo_ensayo_saltos_calefon_v2`, `directo_ensayo_saltos_perro` (sin video), `directo_ensayo_saltos_seguro` (sin video), `directo_ensayo_secuencia`, `directo_ensayo_vivo` (sin video), `empleado_del_mes` (sin video), `gusanos_transparentes_ojo`, `montes_mas_altos` (sin video), `orejas_crecen_edad` (sin video), `orejas_crecen_edad_flash`, `panza_25`, `prueba_modo_auto`, `trampa_deuda_heredada_v2`, `transferencia_desconocida_trampa` (sin video), `transferencia_desconocida_trampa_flash`, `transferencia_desconocida_trampa_flash_v2`, `tres_cocos`.
 
-_Actualizado: 2026-12-29_
+## Antes de escribir un guion
+
+Lecciones del canal (valen en todos los modos):
+- Público: 69 % tiene 55 años o más y 61 % está en México. No nombres países en la voz. En temas polémicos apunta a adultos jóvenes y de edad media, con un gancho que provoque.
+- Un solo hilo: una historia seguida desde un punto de vista; cada parte nace de la anterior.
+- Lo que retiene es cómo se cuenta (alguien que cree que va ganando y se equivoca), no el tema ni comparar dos cosas.
+- Habla de tú, con escenas, frases concretas y contrastes; sin «casi nadie» ni otras muletillas de secreto.
+- Comentarios: en casa y oficios, deja una práctica común que en otros lugares se hace distinto. No pidas comentarios ni quites precisión para provocarlos.
+
+Guion del video a copiar, `transferencia_desconocida_trampa_flash`. Copia su estructura (cómo abre, cuándo gira, cómo cierra), no su tema ni sus frases:
+1. Para robarte no necesita tu contraseña, le basta con que seas una persona honrada.
+2. Estás cerrando tu puesto de fruta y te caen novecientos dólares en el celular.
+3. Enseguida te llama un muchacho llorando y dice que era para operar a su mamá.
+4. Miras el saldo, ves que no es tuyo y le prometes que se lo vas a devolver.
+5. Entonces te pide que lo mandes a otra cuenta, porque la suya está bloqueada.
+6. Ahí está la trampa: ese dinero puede venir de alguien amenazado o de una cuenta robada.
+7. Si tú lo mandas, él cobra y el primer nombre que van a revisar puede ser el tuyo.
+8. Y si el banco retira aquel depósito, lo que enviaste habrá salido de tu bolsillo.
+9. Así que dejas el dinero quieto y le contestas al muchacho con toda la calma.
+10. Si de verdad te equivocaste, reclámalo en tu banco, que ellos saben cómo devolverlo.
+11. El llanto se le acaba de golpe, te insulta a gritos y cuelga sin despedirse.
+12. Tú llamas a tu banco, reportas el depósito y guardas el número de tu reporte.
+13. Mándale esto a esa persona de tu casa que habría dicho que sí sin pensarlo.
+
+_Actualizado: 2026-12-30_

@@ -2,8 +2,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { pendientes } from './directo_pulir.mjs';
 import { FOTO_DE, LISTOS, encuadreDeDos, fotosDe, montar, gestosDe } from './directo_montar.mjs';
+import { arreglar, parecida } from './directo_arreglar.mjs';
+import { comprobarEscenas, nombresOcupados } from './directo_escenas.mjs';
+import { vozEstimada } from './directo_historia.mjs';
 import { controlar } from '../.agents/skills/vc-directo/base/web/historia.js';
 
 const BASE = new URL('../.agents/skills/vc-directo/base/web/', import.meta.url), gestos = gestosDe(fs.readFileSync(new URL('gestos.js', BASE), 'utf8'));
@@ -209,4 +213,27 @@ test('luna y sol: se piden por plano, no se mueven en el mismo lugar y hora, y l
   const o = con({ astro: 'luna' }), r = montar(o, { voz, gestos }), a = [1, 2, 3].map((n) => orden(r, n).astro); assert.deepEqual(r.errores, []); assert.equal(a[0].fase, .5); assert.deepEqual(a[1], a[0]); assert.deepEqual(a[2], a[0]);
   o.planos[1].astro = 'no'; assert.equal(orden(montar(o, { voz, gestos }), 3).astro, undefined); assert.equal(orden(montar(con({}), { voz, gestos }), 1).astro, undefined);
   for (const [x, dice, op] of [[{ astro: 'sol' }, 'atardecer'], [{ astro: 'luna verde' }, 'creciente'], [{ astro: 'marte' }, 'marte'], [{ astro: 'luna', lugar: 'cafe' }, 'cielo de verdad'], [{ astro: 'luna' }, 'antes de la luna', { astros: false }]]) assert.ok(montar(con(x), { voz, gestos, ...op }).errores.some((e) => e.includes(dice)), JSON.stringify(x));
+});
+
+test('lo que solo puede querer decir una cosa se corrige solo; lo dudoso no se toca', () => {
+  const o = base(); o.reparto.ana = 'abuela'; Object.assign(o.planos[0].gente.ana, { cara: 'orgullo', gesto: 'señalar a cámara' }); o.planos[1].gente.leo.cara = 'serio';
+  const { ordenes, arreglos } = arreglar(o, { gestos, lugares: LISTOS }); assert.equal(ordenes.reparto.ana, 'suegra'); assert.equal(ordenes.planos[0].gente.ana.cara, 'orgulloso'); assert.equal(ordenes.planos[0].gente.ana.gesto, 'señalar'); assert.equal(arreglos.length, 4);
+  assert.equal(o.reparto.ana, 'abuela', 'las órdenes del agente no se tocan'); assert.deepEqual(montar(ordenes, { voz, gestos }).errores, []);
+  assert.equal(parecida('banco de parque', Object.keys(LISTOS)), null); assert.equal(parecida('nevera', ['refri', 'estufa']), null); for (const [de, a] of [['vecina', 'madre'], ['nieta', 'nina'], ['medica', undefined]]) { const x = base(); x.reparto.leo = de; assert.equal(arreglar(x, { gestos }).ordenes.reparto.leo, a || de, 'una mujer nunca pasa a hombre'); } assert.deepEqual(arreglar(base(), { gestos }).arreglos, []);
+});
+test('un nombre que ya usa el motor no obliga a cambiar nada, tampoco en el código del plano', () => {
+  const o = base(), web = fileURLToPath(BASE); o.cosas.caido = 'celular'; o.planos[2].con = ['caido']; o.planos[2].cosas = { caido: { en: [0, 1, 0] } }; o.planos[2].js = ['caido.scale.setScalar(2)'];
+  const ocupados = nombresOcupados(web, ['ana', 'leo', 'cel', 'caido']); assert.deepEqual([...ocupados.motor], ['caido']);
+  const r = montar(o, { voz, gestos, ocupados }); assert.deepEqual(r.errores, []); assert.match(r.escenas, /ELENCO\.caido\.scale/); assert.doesNotMatch(r.escenas, /let [^;]*caido/);
+  const dir = fs.mkdtempSync('/tmp/vc_montar_'); fs.mkdirSync(`${dir}/motor`); fs.symlinkSync(web, `${dir}/motor/web`); fs.writeFileSync(`${dir}/motor/escenas.js`, r.escenas); assert.deepEqual(comprobarEscenas(dir).filter((e) => /ya existe|sintaxis/.test(e)), []);
+  fs.writeFileSync(`${dir}/motor/escenas.js`, 'let caido = 1;\nlet ELENCO = 2;\n'); assert.equal(comprobarEscenas(dir).filter((e) => e.includes('ya existe')).length, 2, 'los repetidos salen juntos'); fs.rmSync(dir, { recursive: true });
+});
+test('el tercer encuadre igual se gira solo, y un paso de 20 cm no es un salto', () => {
+  const o = { reparto: { ana: 'madre' }, lugares: { parque: { listo: 'parque' } }, planos: [1, 2, 3].flatMap((n) => [{ ...cuenta(['ana']), en: [n], lugar: 'parque', camara: 'medio 20 8', causa: 'sigue', gente: { ana: { en: [n * .1, 0] } } }, { ...cuenta(['ana']), en: [n, 'dinero'], camara: 'primer -20 4', causa: 'sigue' }]) };
+  const r = montar(o, { voz, gestos, cine: true }); assert.deepEqual(r.errores, []); assert.equal(controlar(r.historia, voz).filter((x) => /encuadre|cambia de sitio/.test(x)).length, 0);
+});
+test('sin voz grabada, los tiempos se estiman con el guion', () => {
+  const raiz = fs.mkdtempSync('/tmp/vc_voz_'); fs.mkdirSync(`${raiz}/proyectos/x`, { recursive: true }); assert.equal(vozEstimada('x', raiz), null);
+  fs.writeFileSync(`${raiz}/proyectos/x/directo.json`, JSON.stringify({ partes: [{ texto: 'Este billete parece bueno.' }, { texto: 'Pero no lo es.' }] })); const v = vozEstimada('x', raiz);
+  assert.equal(v.lines.length, 2); assert.ok(v.dur > 1.5 && v.dur < 4); assert.equal(v.lines[1].id, 'beat_02'); fs.rmSync(raiz, { recursive: true });
 });

@@ -25,7 +25,7 @@ export function pendientes(videos, catalogo) {
   return l.sort((a, b) => b.planos - a.planos || sinTildes(a.nombre).localeCompare(sinTildes(b.nombre)));
 }
 export function decirPulir({ cuantas = 20 } = {}) {
-  const base = path.join(RAIZ, 'proyectos'), videos = fs.readdirSync(base).filter((id) => !/ensayo|banco|^piezas_directo$/.test(id)).map((id) => ({ id, ordenes: leer(path.join(base, id, 'planos.json')) })).filter((v) => v.ordenes);
+  const base = path.join(RAIZ, 'proyectos'), videos = fs.readdirSync(base).filter((id) => !/ensayo|^piezas_directo$/.test(id)).map((id) => ({ id, ordenes: leer(path.join(base, id, 'planos.json')) })).filter((v) => v.ordenes);
   const l = pendientes(videos, leer(path.join(RAIZ, '.agents/skills/vc-directo/catalogo/catalogo.json')) || []);
   console.log(`[pulir] ${l.length} pieza(s) hechas deprisa en ${new Set(l.map((x) => x.video)).size} video(s). Las que más se ven, primero:`);
   l.slice(0, cuantas).forEach((x, i) => console.log(`${i + 1}. ${x.nombre} · ${x.planos} planos de ${x.video}${x.descripcion ? ` · ${x.descripcion.slice(0, 90)}` : ''}${x.hecha ? ` · ya hay una buena: ${x.hecha}` : ''}`));

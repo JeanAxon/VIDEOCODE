@@ -1,0 +1,14 @@
+{
+  "medidoEl": "2026-12-30T18:50:04.724Z",
+  "sesion": "6fdceaaa-e718-4a9d-81e0-4dfc1f5e3ca3",
+  "ordenes": 76,
+  "minutos": 111,
+  "tokens": 12145914,
+  "usd": 3.43,
+  "llamadas": 68,
+  "chats": 1,
+  "otrosChats": [
+    "4381ad97-35c6-4cfa-8810-929647dde2cc",
+    "6d1b0eb7-1f2e-4640-9dab-b738997388db"
+  ]
+}

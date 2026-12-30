@@ -16,6 +16,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { estadoPrueba, listarPruebas } from './pruebas.mjs';
 import { leerVersion } from './versiones.mjs';
+import { textoLecciones } from './lecciones_guion.mjs';
 import { apartado, leerRegistro } from './registro_canal.mjs';
 import { avisosRecetas, leerReceta, mensajeFalta, resultados } from './recetas_gancho.mjs';
 
@@ -200,6 +201,52 @@ export function juzgarCambio(v, basePct, config) {
   return { dif, decision: 'no concluyente' };
 }
 
+const NOMBRE_MODO = { pesado: 'Pesado', auto: 'Flash 2D', rapido: 'Rápido (retirado)', chat: 'Chat' };
+export const SIN_MODO = 'Sin dato del modo';
+
+/**
+ * Con qué modo se hizo un video. Flash 3D se reconoce por directo.json; los demás, por lo anotado en el registro del reparto,
+ * modo.json o proyecto.json. En proyecto.json «modo» a veces guarda el estilo (papel2d, hibrido…): eso no dice el modo.
+ */
+export function modoDe(id, raiz = RAIZ) {
+  const de = (n) => leerJson(path.join(raiz, 'proyectos', id, n));
+  if (fs.existsSync(path.join(raiz, 'proyectos', id, 'directo.json'))) return 'Flash 3D';
+  const dicho = [de('.reparto.json')?.modo?.modo, de('modo.json')?.modo, de('proyecto.json')?.modo].find((m) => Object.hasOwn(NOMBRE_MODO, m));
+  return dicho ? NOMBRE_MODO[dicho] : SIN_MODO;
+}
+
+/** Una fila por modo. El gasto sale solo de medicion.json (medido); salida/<id>/gasto_tokens.json es una estimación y no entra. */
+export function porModo(videos, ids, raiz = RAIZ) {
+  const filas = new Map(), contadas = new Set();
+  const fila = (modo) => filas.get(modo) || filas.set(modo, { modo, videos: [], gastos: [] }).get(modo);
+  for (const v of videos) fila(modoDe(v.id, raiz)).videos.push(v);
+  for (const id of ids) {
+    const g = leerJson(path.join(raiz, 'proyectos', id, 'medicion.json'));
+    if (/ensayo/.test(id) || num(g?.tokens) === null || num(g?.usd) === null) continue;
+    const marca = `${g.sesion ?? id}:${g.tokens}`; // una versión hecha en el mismo chat repite la medida: se cuenta una vez
+    if (contadas.has(marca)) continue;
+    contadas.add(marca);
+    fila(modoDe(id, raiz)).gastos.push(g);
+  }
+  return [...filas.values()].map((f) => {
+    const medidos = f.videos.filter((v) => v.medido && v.retencionPct !== null);
+    return {
+      modo: f.modo, videos: f.videos.length, medidos: medidos.length,
+      retencion: mediana(medidos.map((v) => v.retencionPct)), comp1k: mediana(medidos.map((v) => v.comp1k)),
+      conGasto: f.gastos.length, tokensM: mediana(f.gastos.map((g) => g.tokens / 1e6)), usd: mediana(f.gastos.map((g) => num(g.usd))),
+    };
+  }).sort((a, b) => (a.modo === SIN_MODO) - (b.modo === SIN_MODO) || a.modo.localeCompare(b.modo));
+}
+
+/** La comparación que pidió el dueño; con menos de 3 medidos en un lado no se concluye nada. */
+export function compararModos(modos) {
+  const lados = ['Flash 3D', 'Pesado'].map((n) => modos.find((m) => m.modo === n) || { modo: n, medidos: 0 });
+  const cortos = lados.filter((m) => m.medidos < 3);
+  if (cortos.length) return `**Flash 3D frente a Pesado:** todavía sin conclusión (${cortos.map((m) => `${m.modo}: ${m.medidos} medidos`).join(', ')}; hacen falta 3 en cada uno).`;
+  const [f, p] = lados, dif = red(f.retencion - p.retencion);
+  return `**Flash 3D frente a Pesado:** Flash 3D ${dif === 0 ? 'retiene lo mismo que Pesado' : `retiene ${Math.abs(dif)} puntos ${dif > 0 ? 'más' : 'menos'} que Pesado`} y logra ${dato(f.comp1k)} compartidos por mil frente a ${dato(p.comp1k)} (medianas; los temas cambian, así que no prueba que sea por el modo).`;
+}
+
 export function calcularLazo(raiz = RAIZ) {
   const config = leerConfig(raiz);
   if (!config) throw new Error('Falta reglas/lazo.json');
@@ -226,14 +273,14 @@ export function calcularLazo(raiz = RAIZ) {
     for (const m of l.miembros) m.juicio = m.medido ? juzgarCambio(m.video, l.basePct, config) : null;
   }
   const ultimoCerrado = lista.filter((l) => l.cerrado).at(-1);
-  return { config, videos, estables, lotes: lista, recetas: resultados({ videos, estables }, raiz), pid: calcularPID(estables, config, ultimoCerrado?.miembros.map((m) => m.video)) };
+  return { config, videos, estables, lotes: lista, recetas: resultados({ videos, estables }, raiz), modos: porModo(videos, ids, raiz), pid: calcularPID(estables, config, ultimoCerrado?.miembros.map((m) => m.video)) };
 }
 
 // Lo escribe quien lee las capturas cuando Facebook muestra «--»: no falta nada por subir.
 const SIN_20S = /Facebook no da/i;
 const dato = (v, sufijo = '') => (v === null || v === undefined ? '—' : `${v}${sufijo}`);
 
-export function redactar({ config, videos, lotes, pid, recetas = [], avisos = [], pruebas = [] }, ahora = Date.now()) {
+export function redactar({ config, videos, lotes, pid, recetas = [], modos = [], avisos = [], pruebas = [], lecciones = '' }, ahora = Date.now()) {
   const { P, I, D } = pid;
   const signo = D.cambio > 0 ? '+' : '';
   const l = [
@@ -259,6 +306,12 @@ export function redactar({ config, videos, lotes, pid, recetas = [], avisos = []
       '| Receta | Videos | Medidos | Ret % mediana |', '|---|---:|---:|---:|');
     for (const r of recetas) l.push(`| ${r.nombre} | ${r.usos} | ${r.medidos} | ${dato(r.retencion)} |`);
   }
+  if (modos.length) {
+    l.push('', '## Por modo de producción', '', compararModos(modos), '',
+      'Videos = publicados. Gasto = mediana por video de lo medido en `medicion.json` (también sin publicar; las estimaciones no entran).', '',
+      '| Modo | Videos | Medidos | Ret % mediana | Comp/1k mediana | Gasto medido |', '|---|---:|---:|---:|---:|---|');
+    for (const m of modos) l.push(`| ${m.modo} | ${m.videos} | ${m.medidos} | ${dato(m.retencion)} | ${dato(m.comp1k)} | ${m.conGasto ? `${m.tokensM} M tokens · ${m.usd} USD (${m.conGasto} video${m.conGasto > 1 ? 's' : ''})` : 'sin medir'} |`);
+  }
   l.push('', '## Videos (del más nuevo al más antiguo)', '',
     `Lectura: las capturas del dueño, que son finales; sin ellas, la primera desde el Día ${config.diaEstable}; «*» = todavía sin medir. Causa con «?» = hipótesis, falta el % que llega a los 20 s (menos de ${config.meta.ret20sGanchoPct} % = gancho; más = mitad).`, '',
     '| Video | Publicado | Día | Vistas | Ret % | 3 s % | 20 s % | Caída s | Comp/1k | Com/1k | Guard/1k | Causa |', '|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|');
@@ -268,13 +321,14 @@ export function redactar({ config, videos, lotes, pid, recetas = [], avisos = []
   const sinCapturas = videos.filter((v) => !v.medido).map((v) => `\`${v.id}\``);
   if (sinCapturas.length) l.push('', `**Datos incompletos** (publicados, «*»): ${sinCapturas.join(', ')}. No cuentan en las conclusiones hasta tener sus capturas.`);
   if (pruebas.length) l.push('', `**En pruebas** (sin publicar, fuera del plan hasta pasarlos a oficial): ${pruebas.map((p) => `\`${p.id}\`${p.conVideo ? '' : ' (sin video)'}`).join(', ')}.`);
+  if (lecciones) l.push('', '## Antes de escribir un guion', '', lecciones);
   l.push('', `_Actualizado: ${diaTexto(ahora)}_`, '');
   return l.join('\n');
 }
 
 export function actualizarLazo(raiz = RAIZ) {
   const lazo = calcularLazo(raiz);
-  escribir(path.join(raiz, 'RENDIMIENTO.md'), redactar({ ...lazo, avisos: avisosRecetas(lazo, raiz), pruebas: listarPruebas(raiz) }));
+  escribir(path.join(raiz, 'RENDIMIENTO.md'), redactar({ ...lazo, avisos: avisosRecetas(lazo, raiz), pruebas: listarPruebas(raiz), lecciones: textoLecciones(raiz, lazo.pid.formula) }));
   return lazo;
 }
 
@@ -290,12 +344,21 @@ export function motivoPrediccion(id, raiz = RAIZ) {
 /** Cuántos videos nuevos caben antes de que falten mediciones: { libres, faltan }. */
 export function cupoLazo(raiz = RAIZ) {
   const { config, lotes } = calcularLazo(raiz);
+  if (config.lotesEnMedicion === null) return { libres: Infinity, faltan: [] }; // sin límite (dueño, 2026-12-30)
   const midiendo = lotes.filter((l) => !l.cerrado);
   const abierto = lotes.at(-1) && !lotes.at(-1).lleno ? config.tamanoLote - lotes.at(-1).miembros.length : 0;
   // Un lote abierto ya cuenta como «en medición»: es la misma cuenta que hace predecir() al llenarse.
   const nuevos = Math.max(0, config.lotesEnMedicion + 1 - midiendo.length) * config.tamanoLote;
   const faltan = midiendo.filter((l) => l.lleno).flatMap((l) => l.miembros.filter((m) => !m.medido).map((m) => m.id));
   return { libres: abierto + nuevos, faltan };
+}
+
+/** Los tipos que aún admite el lote actual. */
+export function tiposLibres(raiz = RAIZ) {
+  const { config, lotes } = calcularLazo(raiz);
+  if (config.lotesEnMedicion === null) return Object.keys(config.reparto);
+  const abierto = lotes.at(-1) && !lotes.at(-1).lleno ? lotes.at(-1) : null;
+  return Object.entries(config.reparto).filter(([tipo, max]) => (abierto?.miembros || []).filter((m) => m.prediccion.tipo === tipo).length < max).map(([t]) => t);
 }
 
 export function predecir({ id, tipo, retencionPct, causa, cambio }, raiz = RAIZ) {
@@ -312,7 +375,10 @@ export function predecir({ id, tipo, retencionPct, causa, cambio }, raiz = RAIZ)
   const ultimo = lotes.at(-1);
   let numero;
   if (previa && !previa.retirado) numero = previa.lote;
-  else if (ultimo && !ultimo.lleno) numero = ultimo.numero;
+  else if (config.lotesEnMedicion === null) { // sin límite: el primer grupo con sitio para ese tipo, o uno nuevo
+    const conSitio = lotes.find((l) => !l.lleno && l.miembros.filter((m) => m.prediccion.tipo === tipo).length < config.reparto[tipo]);
+    numero = conSitio?.numero ?? (ultimo?.numero ?? 0) + 1;
+  } else if (ultimo && !ultimo.lleno) numero = ultimo.numero;
   else {
     const midiendo = lotes.filter((l) => !l.cerrado);
     if (midiendo.length > config.lotesEnMedicion) {

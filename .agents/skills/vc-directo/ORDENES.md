@@ -1,6 +1,6 @@
 # `planos.json`: el video en órdenes cortas
 
-Tú decides quién, dónde, qué hace, con qué cara y cómo se ve. `--paso=montar` (medio segundo, sin navegador) calcula lo demás y escribe `motor/escenas.js` e `historia.json`: no los toques. `bocetos`, `fotos`, `revisar` y `video` lo repiten solos. **No leas** nada más: ni guías de casa, objetos o personajes, ni `motor/web/`, `scripts/` o las piezas de otros videos. Si un nombre no existe, `montar` te da la lista, y todos los errores juntos.
+Tú decides quién, dónde, qué hace, con qué cara y cómo se ve. `--paso=montar` (medio segundo, sin navegador) calcula lo demás y escribe `motor/escenas.js` e `historia.json`: no los toques. `bocetos`, `fotos`, `revisar` y `video` lo repiten solos. **No leas** nada más: un guardián frena `libreria/`, `scripts/`, `motor/web/` y las piezas de otros videos. `montar` corrige lo evidente y da juntos los demás errores, con lo que sí existe. Córrelo antes de grabar la voz.
 
 ```json
 {

@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { calcularLazo, calcularPID, diagnosticar, juzgarCambio, motivoPrediccion, predecir, retirar, leerConfig, actualizarLazo } from './lazo.mjs';
+import { calcularLazo, calcularPID, cupoLazo, diagnosticar, juzgarCambio, motivoPrediccion, predecir, retirar, leerConfig, actualizarLazo, compararModos, modoDe, redactar } from './lazo.mjs';
+import { anotarModo } from './guardian_reparto.mjs';
 import { crearCarpetas, diaCaptura, guardar, preparar, validar } from './rendimiento.mjs';
 
 const config = { ...leerConfig(), exentos: ['viejo'], lotesEnMedicion: 0 };
@@ -38,6 +39,15 @@ test('el lote respeta el reparto y no abre otro sin cerrar el anterior', () => {
   assert.throws(() => predecir(plan('f', 'formula'), raiz), /falta medir e\./);
   publicar('e', 20, 7);
   assert.equal(predecir(plan('f', 'formula'), raiz).lote, 2);
+});
+
+test('sin límite, lo que no cabe de un tipo pasa al grupo siguiente sin frenar', () => {
+  const { raiz, poner } = repo(['a', 'b', 'c', 'd', 'e']);
+  poner('reglas/lazo.json', { ...config, lotesEnMedicion: null });
+  for (const id of ['a', 'b', 'c']) assert.equal(predecir(plan(id, 'formula'), raiz).lote, 1);
+  assert.equal(predecir(plan('d', 'formula'), raiz).lote, 2);
+  assert.equal(predecir(plan('e', 'cambio'), raiz).lote, 1);
+  assert.equal(cupoLazo(raiz).libres, Infinity);
 });
 
 test('con un lote en medición se produce el siguiente, pero no un tercero', () => {
@@ -150,4 +160,28 @@ test('valida los datos leídos de la captura', () => {
   const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'cap_')), 'IMG-20261224-WA0003.jpg');
   fs.writeFileSync(f, '');
   assert.equal(diaCaptura(f), '2026-12-24');
+});
+
+test('el informe compara por modo, sin concluir con menos de 3 medidos ni mezclar gastos estimados', () => {
+  const ids = ['f1', 'f2', 'f3', 'p1', 'p2', 'x', 'sin_publicar', 'sin_publicar_v2'];
+  const { raiz, poner, publicar } = repo(ids);
+  for (const id of ['f1', 'f2', 'f3', 'sin_publicar', 'sin_publicar_v2']) poner(`proyectos/${id}/directo.json`, {});
+  anotarModo('p1', 'pesado', 'chat', raiz);
+  poner('proyectos/p2/proyecto.json', { modo: 'pesado' });
+  poner('proyectos/x/proyecto.json', { modo: 'papel2d' });
+  publicar('f1', 20); publicar('f2', 30); publicar('f3', 40); publicar('p1', 10); publicar('p2', 12); publicar('x', 15);
+  const medida = { sesion: 's1', tokens: 20e6, usd: 4 };
+  poner('proyectos/sin_publicar/medicion.json', medida);
+  poner('proyectos/sin_publicar_v2/medicion.json', medida);
+  poner('salida/p1/gasto_tokens.json', { tokens: 1, usd: 1 });
+  assert.equal(modoDe('x', raiz), 'Sin dato del modo');
+  let lazo = calcularLazo(raiz);
+  const flash = lazo.modos.find((m) => m.modo === 'Flash 3D'), pesado = lazo.modos.find((m) => m.modo === 'Pesado');
+  assert.deepEqual([flash.videos, flash.medidos, flash.retencion, flash.comp1k, flash.conGasto, flash.tokensM, flash.usd], [3, 3, 30, 2, 1, 20, 4]);
+  assert.deepEqual([pesado.videos, pesado.medidos, pesado.conGasto], [2, 2, 0]);
+  assert.match(compararModos(lazo.modos), /sin conclusión \(Pesado: 2 medidos/);
+  assert.match(redactar(lazo), /\| Pesado \| 2 \| 2 \| 11 \| 2 \| sin medir \|/);
+  anotarModo('x', 'pesado', 'chat', raiz);
+  lazo = calcularLazo(raiz);
+  assert.match(compararModos(lazo.modos), /retiene 18 puntos más que Pesado/);
 });

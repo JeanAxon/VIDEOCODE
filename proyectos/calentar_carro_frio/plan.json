@@ -1,0 +1,190 @@
+{
+  "puntos": [
+    {
+      "punto": "Dejarlo en ralentí no cuida el motor moderno: manejando suave se calienta antes",
+      "partes": [
+        1,
+        2
+      ]
+    },
+    {
+      "punto": "Esperando se gasta gasolina sin avanzar y llantas y caja siguen frías",
+      "partes": [
+        3
+      ]
+    },
+    {
+      "punto": "La costumbre venía del carburador, que en frío podía apagarse",
+      "partes": [
+        4
+      ]
+    },
+    {
+      "punto": "Hoy la computadora da más gasolina en frío; parte puede pasar al aceite y aguarlo si queda mucho rato parado",
+      "partes": [
+        5,
+        6
+      ]
+    },
+    {
+      "punto": "En cochera pegada a la casa el monóxido puede matar aun con el portón abierto",
+      "partes": [
+        7
+      ]
+    },
+    {
+      "punto": "Qué hacer: unos 30 segundos, salir suave, vidrios despejados y revisar el manual",
+      "partes": [
+        8,
+        9
+      ]
+    }
+  ],
+  "ganchos": [
+    "Dejar el carro prendido diez minutos cada mañana no cuida tu motor: solo hace que tarde más en calentarse.",
+    "Ese rato que esperas con el carro prendido cada mañana te cuesta gasolina y no calienta mejor el motor.",
+    "Tu papá calentaba el carro diez minutos antes de salir, y en el tuyo esa espera ya no hace falta."
+  ],
+  "elegido": 1,
+  "porque": "Se ve el carro prendido en la puerta, niega en una frase lo que se cree (que cuida el motor) y dice lo que pasa de verdad",
+  "pregunta": "¿Cuánto hay que esperar antes de arrancar?",
+  "mapa": [
+    {
+      "n": 1,
+      "tipo": "gancho",
+      "entrega": "esperar no cuida el motor",
+      "deja": "¿cómo que tarda más?",
+      "imagen": "don Beto en la puerta mirando el reloj junto a su carro que echa humo"
+    },
+    {
+      "n": 2,
+      "tipo": "prueba",
+      "entrega": "comparación con la vecina que arranca suave",
+      "deja": "¿y qué pierde él?",
+      "imagen": "pantalla partida: dos medidores de temperatura, el de ella sube primero"
+    },
+    {
+      "n": 3,
+      "tipo": "mecanismo",
+      "entrega": "gasta gasolina y lo demás sigue frío",
+      "deja": "¿por qué lo hace entonces?",
+      "imagen": "gasolina que baja y llantas azules de frías"
+    },
+    {
+      "n": 4,
+      "tipo": "giro",
+      "entrega": "antes sí hacía falta por el carburador",
+      "deja": "¿qué cambió?",
+      "imagen": "recuerdo de época: carro viejo que se apaga en la calle"
+    },
+    {
+      "n": 5,
+      "tipo": "mecanismo",
+      "entrega": "la computadora compensa con más gasolina",
+      "deja": "¿qué problema?",
+      "imagen": "motor por dentro con sensor y chorro de gasolina mayor"
+    },
+    {
+      "n": 6,
+      "tipo": "mecanismo",
+      "entrega": "la gasolina puede aguar el aceite",
+      "deja": "¿hay algo más grave?",
+      "imagen": "gotas que bajan del cilindro al depósito de aceite"
+    },
+    {
+      "n": 7,
+      "tipo": "giro",
+      "entrega": "monóxido en la cochera",
+      "deja": "¿entonces qué hago?",
+      "imagen": "cochera cortada con nube que entra a la casa"
+    },
+    {
+      "n": 8,
+      "tipo": "accion",
+      "entrega": "pasos: cinturón, 30 segundos, suave",
+      "deja": "¿y si hay hielo?",
+      "imagen": "Beto se abrocha y sale despacio"
+    },
+    {
+      "n": 9,
+      "tipo": "accion",
+      "entrega": "vidrios limpios y manual",
+      "deja": "¿y don Beto?",
+      "imagen": "raspa el hielo del parabrisas y abre el manual"
+    },
+    {
+      "n": 10,
+      "tipo": "cierre",
+      "entrega": "usa esos minutos en café y se pregunta al público",
+      "deja": "",
+      "imagen": "Beto con su taza mientras la vecina saluda"
+    }
+  ],
+  "direccion": {
+    "metafora": "La mañana fría de una calle: dos carros gemelos y sus medidores de temperatura como marcador de una carrera sin prisa",
+    "distinto": "Es la calle y la mecánica vista por dentro, con un recuerdo de época y un corte de cochera; no hay línea en el piso ni papeles",
+    "siente": {
+      "gancho": "sorpresa: primer plano de Beto al oír que su costumbre no sirve",
+      "giro": "alarma: nube que entra a la casa, cámara baja y temblor",
+      "cierre": "alivio: Beto tranquilo con su café mirando a cámara"
+    },
+    "alternativas": [
+      {
+        "frase": "no cuida tu motor",
+        "ideas": [
+          "Beto acaricia el cofre como a una mascota mientras tiembla de frío",
+          "un sello de mentira sobre el motor",
+          "un reloj gigante detrás del carro"
+        ],
+        "elegida": 1,
+        "porque": "se entiende sin sonido que cree estar cuidándolo y hace gracia"
+      },
+      {
+        "frase": "El motor de ella llega mucho antes",
+        "ideas": [
+          "dos medidores gigantes en pantalla partida",
+          "dos termos que se llenan",
+          "ella le saluda desde lejos"
+        ],
+        "elegida": 1,
+        "porque": "la comparación se lee de un golpe"
+      },
+      {
+        "frase": "podían apagarse a media calle",
+        "ideas": [
+          "carro viejo se apaga y sacude en calle antigua",
+          "un carburador gigante en la mesa",
+          "foto vieja del abuelo"
+        ],
+        "elegida": 1,
+        "porque": "muestra el problema que justificaba la costumbre"
+      },
+      {
+        "frase": "un gas sin olor que puede matarte",
+        "ideas": [
+          "casa cortada con la cochera y la nube entrando a la cocina",
+          "una calavera en el humo",
+          "un detector sonando"
+        ],
+        "elegida": 1,
+        "porque": "se ve el camino del gas hacia la familia sin exagerar"
+      },
+      {
+        "frase": "tomarse un café",
+        "ideas": [
+          "Beto en el porche con taza y vecina pasando",
+          "Beto sentado en el cofre",
+          "café dentro del carro"
+        ],
+        "elegida": 1,
+        "porque": "cierra la costumbre con algo mejor"
+      }
+    ]
+  },
+  "prediccion": {
+    "tipo": "cambio",
+    "retencionPct": 30,
+    "causa": "mitad",
+    "cambio": "Adelantar el giro y abrir una pregunta nueva antes de la caída"
+  }
+}

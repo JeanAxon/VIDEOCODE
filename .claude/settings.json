@@ -1,4 +1,32 @@
 {
+  "permissions": {
+    "deny": [
+      "mcp__claude-artifacts__*",
+      "mcp__1a59c906-04da-521d-bda7-7f71b9f9e01c__*",
+      "mcp__visualize__*",
+      "mcp__desktop-commander__*",
+      "mcp__filesystem__*",
+      "SuggestPluginInstall",
+      "SuggestSkills",
+      "SearchPlugins"
+    ]
+  },
+  "skillOverrides": {
+    "dataviz": "user-invocable-only",
+    "claude-api": "user-invocable-only",
+    "keybindings-help": "user-invocable-only",
+    "eval-builder": "user-invocable-only",
+    "claude-approvals": "user-invocable-only",
+    "plugin-authoring": "user-invocable-only",
+    "fewer-permission-prompts": "user-invocable-only",
+    "ship-local": "user-invocable-only",
+    "steward": "user-invocable-only",
+    "init": "user-invocable-only",
+    "security-review": "user-invocable-only",
+    "schedule": "user-invocable-only",
+    "simplify": "user-invocable-only",
+    "run": "user-invocable-only"
+  },
   "hooks": {
     "PreToolUse": [
       {

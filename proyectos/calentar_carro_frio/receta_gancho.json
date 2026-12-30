@@ -1,0 +1,24 @@
+{
+  "version": "receta_gancho/1",
+  "receta": "creencia_rota",
+  "elegidaPor": "encaje",
+  "motivo": "casi todos creen que el motor se calienta dejándolo prendido y se ve al lado de uno que ya se fue manejando",
+  "candidatas": [
+    {
+      "receta": "creencia_rota",
+      "motivo": "casi todos creen que el motor se calienta dejándolo prendido y se ve al lado de uno que ya se fue manejando",
+      "puntos": 3
+    },
+    {
+      "receta": "recorrido",
+      "motivo": "un abuelo decide cada mañana si arranca ya o espera, y su nieta lo pone en duda",
+      "puntos": 2
+    },
+    {
+      "receta": "dos_bandos",
+      "motivo": "abuelo y nieta calientan el carro de dos maneras",
+      "puntos": 1
+    }
+  ],
+  "fecha": "2026-12-30T17:05:25.742Z"
+}

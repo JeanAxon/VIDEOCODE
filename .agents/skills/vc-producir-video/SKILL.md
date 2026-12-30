@@ -117,6 +117,8 @@ npm run cerrar -- --proyecto=<id>                 # con los styleframes aprobado
 
 ## Reglas de compuerta entre estaciones
 
+> Qué exige cada compuerta visual: `reglas/COMPUERTAS.md`. Ponla en `Lee únicamente` de quien dibuja y de quien revisa.
+
 1. **Compuerta 1 (antes de animar, 0 tokens visuales):** no abras la Estación 3 hasta que la Estación 2 tenga `salida/<id>/qa_guion_audio.json` con `resumen.estado_general === "aprobado"`.
 2. **Compuerta de Styleframes (obligatoria con el usuario):** al iniciar la Estación 3, genera y muestra primero los **frames iniciales** de las escenas para aprobación estética/anatómica antes de animar fases o renderizar.
 3. **Un estilo base por proyecto, elegido por el dueño** (`npm run reparto` lo muestra): en la Estación 3 carga únicamente su skill. Las combinaciones posibles están en `reglas/CATALOGO_ESTILOS.md`.
