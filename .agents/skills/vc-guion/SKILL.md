@@ -36,7 +36,7 @@ npm run lazo                                   # refresca RENDIMIENTO.md y muest
 
 1. Confirma el perfil en `limites_duros.json` (`perfiles.<perfil>`): gancho, pausas y ritmo de voz. La duración y las palabras son libres. Si el id está en `proyectosLegados` y no trae `usarReglasNuevas: true`, conserva su perfil histórico y **no** lo reevalúes con las reglas nuevas.
 2. **Receta del gancho.** `npm run receta` dice cuándo encaja cada una. Si el dueño nombró una: `npm run receta -- --proyecto=<id> --receta=<esa> --confirmado-en-chat`; si pidió azar, `--azar`. Si no dijo nada, `--encaja="<receta>: <motivo>; <receta>: <motivo>"` con las 2 o 3 que van con este tema, de más a menos: el programa decide contando también resultados. Dile cuál salió y por qué, sin parar. Imprime qué pasa en los beats 1 a 3.
-   Lee `RENDIMIENTO.md` (orden del lote, causa a corregir y video cuya estructura se copia) y las primeras ~40 líneas de `APRENDIZAJES.md`. Cumple esa orden y registra la predicción **antes de escribir**; sin ella `pre:vuelo` falla:
+   Lee `RENDIMIENTO.md` (orden del lote, causa a corregir y, en «Antes de escribir un guion», las lecciones del canal y el guion a copiar) y las primeras ~40 líneas de `APRENDIZAJES.md`. Cumple esa orden y registra la predicción **antes de escribir**; sin ella `pre:vuelo` falla:
    `npm run lazo -- --predecir --proyecto=<id> --tipo=formula|cambio|exploratorio --retencion=<pct> --causa=<tema|gancho|mitad|cierre|ninguna> --cambio="<el único cambio que se prueba>"`
    Las causas con «?» son hipótesis. No repitas un arquetipo ya muerto sin decir qué cambia.
 3. Completa `proyecto.json` **ahora**, no al final (son puertas de QA que hacen perder rondas si se descubren tarde):

@@ -1,8 +1,10 @@
 // Pruebas del acceso por estación, en un repositorio de mentira: npm run probar:acceso (también dentro de probar:cierre)
 import test from 'node:test';
+import { motivoFlash, revisarFlash } from './acceso_lecturas.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
+import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { atenderLecturas } from './guardian_lecturas.mjs';
 import { archivosLeidos } from './archivos_leidos.mjs';
@@ -103,4 +105,77 @@ test('no se aplica al coordinador, al trabajo de sistema ni a un encargo sin vid
 test('no confunde escribir, ejecutar o un texto con leer', () => {
   const { raiz } = taller(ESCENAS);
   for (const o of ["cat > a.js <<'E'\ncat scripts/piezas.mjs\nE", 'echo "cat scripts/piezas.mjs"', "sed -i 's/a/b/' scripts/piezas.mjs", 'node scripts/piezas.mjs', 'ls scripts', '# cat scripts/piezas.mjs', 'wc -l scripts/piezas.mjs']) assert.deepEqual(archivosLeidos(o, raiz), [], o);
+});
+
+test('el chat que hace un Flash 3D no abre motor, librería ni scripts; el que arregla el sistema sí', () => {
+  const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vc_flash_'));
+  const chat = (dicho) => { const t = path.join(dir, `${Math.random()}.jsonl`), m = {}; fs.writeFileSync(t, `${JSON.stringify({ type: 'user', message: { role: 'user', content: dicho } })}\n`); return (command, mas = {}) => revisarFlash({ tool_name: 'Bash', tool_input: { command }, cwd: raiz, transcript_path: t, ...mas }, raiz, m); };
+  const v = chat('Haz un video en modo flash 3D sobre el gas. No cambies librería ni guardianes.');
+  assert.equal(v('cat scripts/directo_montar.mjs'), null, 'antes de empezar un video no hay freno');
+  v('npm run directo -- --proyecto=gas --paso=montar');
+  for (const o of ['cat scripts/directo_montar.mjs', 'sed -n 1,200p libreria/personajes3d/fichas.js']) assert.ok(v(o), o);
+  assert.ok(motivoFlash({ archivo: path.join(raiz, 'proyectos/gas/motor/web/director.js'), modo: 'lee', lineas: null }, 'gas', raiz)); assert.equal(motivoFlash({ archivo: path.join(raiz, 'proyectos/gas/utileria/mia.js'), modo: 'lee', lineas: null }, 'gas', raiz), null);
+  for (const o of ['cat .agents/skills/vc-directo/ORDENES.md', 'cat libreria/personajes3d/GUIA.md', 'cat proyectos/gas/planos.json', 'npm run directo -- --proyecto=gas --paso=piezas --buscar=gallo']) assert.equal(v(o), null, o);
+  for (let i = 0; i < 4; i += 1) assert.equal(v('grep -n giro scripts/directo_montar.mjs'), null, 'un vistazo corto cabe'); assert.ok(v('grep -n giro scripts/directo_montar.mjs'), 'cuatro por video');
+  const s = chat('Mejora el modo flash 3D para que gaste menos'); s('npm run directo -- --proyecto=gas --paso=montar'); assert.equal(s('cat scripts/directo_montar.mjs'), null);
+  const e = chat('Haz un video'); e('npm run directo -- --proyecto=directo_ensayo_x --paso=montar'); assert.equal(e('cat scripts/directo_montar.mjs'), null);
+  fs.rmSync(dir, { recursive: true });
+});
+
+// Un chat de la app: lo que escribe el dueño lleva origin «human», también después del primer mensaje.
+function chatApp() {
+  const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vc_app_'));
+  const t = path.join(dir, 'charla.jsonl'), m = {};
+  const anotar = (j) => fs.appendFileSync(t, `${JSON.stringify(j)}\n`);
+  return {
+    m, dir,
+    dice: (content) => anotar({ type: 'user', origin: { kind: 'human' }, message: { role: 'user', content } }),
+    encola: (prompt, kind = 'human') => anotar({ type: 'attachment', attachment: { type: 'queued_command', prompt, origin: { kind } } }),
+    avisa: (content) => anotar({ type: 'user', origin: { kind: 'task-notification' }, message: { role: 'user', content } }),
+    orden: (command) => revisarFlash({ tool_name: 'Bash', tool_input: { command }, cwd: raiz, transcript_path: t }, raiz, m),
+  };
+}
+const PLAN = 'npm run directo -- --proyecto=calentar_carro_frio --paso=plan';
+const SCRIPT = 'sed -n 1,200p scripts/directo_montar.mjs';
+
+test('pedir el arreglo del sistema con palabras normales libera el chat, y probar una orden no lo vuelve chat de video', () => {
+  for (const pedido of ['arregla, y el guardian no deberia confundir una modificacion del sistema con una modificacion de proyecto de video.',
+    'Arregla el sistema', 'el guardián no debería tratarme como si hiciera un video', 'Soluciona esto en la librería']) {
+    for (const decir of ['dice', 'encola']) {
+      const c = chatApp();
+      c.dice('Dime si los guiones se están haciendo bien.');
+      c.orden(PLAN);
+      assert.ok(c.orden(SCRIPT), 'antes de pedirlo, el freno está');
+      c[decir](pedido);
+      assert.equal(c.orden(SCRIPT), null, pedido);
+      assert.equal(c.m.flash, undefined);
+      c.orden(PLAN);
+      assert.equal(c.m.flash, undefined, 'probar una orden no lo vuelve chat de video');
+      for (let i = 0; i < 6; i += 1) assert.equal(c.orden(SCRIPT), null);
+      fs.rmSync(c.dir, { recursive: true });
+    }
+  }
+});
+
+test('en un chat de video de verdad el freno sigue', () => {
+  const c = chatApp();
+  c.dice('Haz un video en modo flash 3D sobre calentar el carro. No quiero que cambies la librería ni el sistema.');
+  c.orden(PLAN);
+  for (const dicho of ['Sí, adelante', 'corrige el cierre del video, está flojo en flash 3d', 'añade cómo funciona el sistema de refrigeración', 'cambia el gancho por el sistema solar']) {
+    c.dice(dicho);
+    assert.ok(c.orden(SCRIPT), dicho);
+  }
+  c.avisa('Arregla el sistema');
+  c.encola('Arregla el sistema', 'peer');
+  assert.ok(c.orden(SCRIPT), 'un aviso automático o de otra sesión no libera');
+  assert.equal(c.m.flash.id, 'calentar_carro_frio');
+  fs.rmSync(c.dir, { recursive: true });
+});
+
+test('un video sobre bancos también tiene freno', () => {
+  const c = chatApp();
+  c.dice('Haz un video en modo flash 3D sobre lo que pasa si tu banco quiebra.');
+  c.orden('npm run directo -- --proyecto=dinero_banco_quiebra --paso=plan');
+  assert.ok(c.orden(SCRIPT));
+  fs.rmSync(c.dir, { recursive: true });
 });

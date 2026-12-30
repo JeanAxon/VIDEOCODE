@@ -5,6 +5,8 @@ description: Estación 4 de VIDEOCODE: revisa visualmente styleframes y tandas (
 
 # Estación 4: Revisión Visual, QA y Render — VIDEOCODE
 
+> Compuertas visuales obligatorias en Pesado: `reglas/COMPUERTAS.md`.
+
 Verifica lo que realmente sale en pantalla, pasa las compuertas de calidad y genera el MP4 final sin reescribir escenas a ciegas.
 
 ## Principio de la estación

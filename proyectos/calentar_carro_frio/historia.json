@@ -1,0 +1,363 @@
+{
+ "nombra": {
+  "vecina": "lupe",
+  "aceite": "tanque",
+  "vidrios": "parabrisas",
+  "cinturon": "hebilla",
+  "manual": "manual",
+  "café": "taza",
+  "cafe": "taza"
+ },
+ "planos": [
+  {
+   "en": [
+    1
+   ],
+   "se_ve": "beto está de pie (feliz)",
+   "lugar": "calle",
+   "encuadre": "amplio 10 8",
+   "personas": {
+    "beto": {
+     "ropa": "la suya",
+     "donde": "[0.5,0.3]",
+     "hace": "está de pie (feliz)"
+    }
+   },
+   "objetos": [
+    "autoB"
+   ]
+  },
+  {
+   "en": [
+    1,
+    "Solo"
+   ],
+   "se_ve": "beto está de pie (sorpresa)",
+   "lugar": "calle",
+   "encuadre": "primer 10 0",
+   "personas": {
+    "beto": {
+     "ropa": "la suya",
+     "donde": "[0.5,0.3]",
+     "hace": "está de pie (sorpresa)"
+    }
+   },
+   "objetos": [],
+   "causa": "se le niega la costumbre"
+  },
+  {
+   "en": [
+    2
+   ],
+   "se_ve": "beto está de pie (calma); lupe está de pie (feliz)",
+   "lugar": "calle",
+   "encuadre": "amplio 10 12",
+   "personas": {
+    "beto": {
+     "ropa": "la suya",
+     "donde": "[0.5,0.3]",
+     "hace": "está de pie (calma)"
+    },
+    "lupe": {
+     "ropa": "sueter",
+     "donde": "[-0.6,0.5]",
+     "hace": "está de pie (feliz)"
+    }
+   },
+   "objetos": [
+    "autoB",
+    "autoL"
+   ],
+   "causa": "hacemos la prueba"
+  },
+  {
+   "en": [
+    2,
+    "ella"
+   ],
+   "se_ve": "medB, medL",
+   "lugar": "calle",
+   "encuadre": "medio 0 0",
+   "personas": {},
+   "objetos": [
+    "medB",
+    "medL"
+   ],
+   "causa": "comparamos los dos motores"
+  },
+  {
+   "en": [
+    3
+   ],
+   "se_ve": "beto brazos cruzados",
+   "lugar": "calle",
+   "encuadre": "medio -12 3",
+   "personas": {
+    "beto": {
+     "ropa": "la suya",
+     "donde": "[0.5,0.3]",
+     "hace": "brazos cruzados",
+     "gesto": "brazos cruzados"
+    }
+   },
+   "objetos": [],
+   "causa": "sigue esperando"
+  },
+  {
+   "en": [
+    3,
+    "llantas"
+   ],
+   "se_ve": "rotulo, autoB",
+   "lugar": "calle",
+   "encuadre": "medio -37 4",
+   "personas": {},
+   "objetos": [
+    "autoB",
+    "rotulo"
+   ],
+   "causa": "se señala lo que sigue frío"
+  },
+  {
+   "en": [
+    4
+   ],
+   "se_ve": "beto explicar",
+   "lugar": "calle",
+   "encuadre": "primer -15 0",
+   "personas": {
+    "beto": {
+     "ropa": "la suya",
+     "donde": "[0.5,0.3]",
+     "hace": "explicar",
+     "gesto": "explicar"
+    }
+   },
+   "objetos": [],
+   "causa": "no lo hace por gusto"
+  },
+  {
+   "en": [
+    4,
+    "antes"
+   ],
+   "se_ve": "autoB",
+   "lugar": "calle",
+   "encuadre": "amplio -35 10",
+   "personas": {},
+   "objetos": [
+    "autoB"
+   ],
+   "causa": "recuerdo de cómo eran antes"
+  },
+  {
+   "en": [
+    5
+   ],
+   "se_ve": "bloque",
+   "lugar": "taller",
+   "encuadre": "medio 30 12",
+   "personas": {},
+   "objetos": [
+    "bloque"
+   ],
+   "causa": "de antes a hoy",
+   "une": "vuelta al presente"
+  },
+  {
+   "en": [
+    5,
+    "esconde"
+   ],
+   "se_ve": "bloque",
+   "lugar": "taller",
+   "encuadre": "medio 20 4",
+   "personas": {},
+   "objetos": [
+    "bloque"
+   ],
+   "causa": "se abre el problema"
+  },
+  {
+   "en": [
+    6
+   ],
+   "se_ve": "tanque",
+   "lugar": "taller",
+   "encuadre": "medio 0 10",
+   "personas": {},
+   "objetos": [
+    "tanque"
+   ],
+   "causa": "bajamos al depósito"
+  },
+  {
+   "en": [
+    7
+   ],
+   "se_ve": "beto brazos cruzados",
+   "lugar": "cochera",
+   "encuadre": "amplio -56 8",
+   "personas": {
+    "beto": {
+     "ropa": "la suya",
+     "donde": "[0.2,1.3]",
+     "hace": "brazos cruzados",
+     "gesto": "brazos cruzados"
+    }
+   },
+   "objetos": [
+    "autoB"
+   ],
+   "causa": "hay un peligro peor",
+   "une": "otro lugar"
+  },
+  {
+   "en": [
+    7,
+    "humo"
+   ],
+   "se_ve": "lupe está de pie (susto)",
+   "lugar": "cochera",
+   "encuadre": "amplio -32 8",
+   "personas": {
+    "lupe": {
+     "ropa": "sueter",
+     "donde": "[0.9,0.5]",
+     "hace": "está de pie (susto)"
+    }
+   },
+   "objetos": [
+    "autoB"
+   ],
+   "causa": "el humo se cuela a la cocina",
+   "cambia": {
+    "lupe": "es su casa de al lado"
+   }
+  },
+  {
+   "en": [
+    8
+   ],
+   "se_ve": "hebilla",
+   "lugar": "calle",
+   "encuadre": "medio 8 4",
+   "personas": {},
+   "objetos": [
+    "hebilla"
+   ],
+   "causa": "lo que sí conviene hacer",
+   "une": "la solución"
+  },
+  {
+   "en": [
+    8,
+    "espera"
+   ],
+   "se_ve": "cafe",
+   "lugar": "calle",
+   "encuadre": "medio 0 0",
+   "personas": {},
+   "objetos": [
+    "cafe",
+    "autoB"
+   ],
+   "causa": "después del cinturón"
+  },
+  {
+   "en": [
+    8,
+    "sal"
+   ],
+   "se_ve": "autoB",
+   "lugar": "calle",
+   "encuadre": "amplio -60 8",
+   "personas": {},
+   "objetos": [
+    "autoB"
+   ],
+   "causa": "pasaron los segundos"
+  },
+  {
+   "en": [
+    9
+   ],
+   "se_ve": "autoB",
+   "lugar": "calle",
+   "encuadre": "medio 0 16",
+   "personas": {},
+   "objetos": [
+    "autoB",
+    "parabrisas"
+   ],
+   "causa": "pero antes de moverse"
+  },
+  {
+   "en": [
+    9,
+    "revisa"
+   ],
+   "se_ve": "beto sostiene manual",
+   "lugar": "calle",
+   "encuadre": "medio 28 6",
+   "personas": {
+    "beto": {
+     "ropa": "la suya",
+     "donde": "[0.5,0.3]",
+     "hace": "sostiene manual"
+    }
+   },
+   "objetos": [
+    "manual"
+   ],
+   "causa": "último consejo"
+  },
+  {
+   "en": [
+    10
+   ],
+   "se_ve": "beto señalar",
+   "lugar": "calle",
+   "encuadre": "medio -10 6",
+   "personas": {
+    "beto": {
+     "ropa": "la suya",
+     "donde": "[0.5,0.3]",
+     "hace": "señalar",
+     "gesto": "señalar"
+    }
+   },
+   "objetos": [
+    "taza"
+   ],
+   "causa": "ya no espera junto al carro"
+  },
+  {
+   "en": [
+    10,
+    "Y"
+   ],
+   "se_ve": "beto está de pie (feliz); lupe señalar",
+   "lugar": "calle",
+   "encuadre": "medio 90 0",
+   "personas": {
+    "beto": {
+     "ropa": "la suya",
+     "donde": "[0.5,0.3]",
+     "hace": "está de pie (feliz)"
+    },
+    "lupe": {
+     "ropa": "sueter",
+     "donde": "junto a beto",
+     "hace": "señalar",
+     "gesto": "señalar"
+    }
+   },
+   "objetos": [],
+   "causa": "llega la vecina",
+   "cambia": {
+    "lupe": "se acerca a saludar"
+   }
+  }
+ ]
+}

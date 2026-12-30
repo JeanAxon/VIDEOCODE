@@ -7,6 +7,7 @@
 //
 // No se aplica al coordinador (que habla con el dueño), ni a quien trabaja en el sistema: su encargo dice «Tarea de sistema» o
 // «Tarea de librería». Tampoco a un agente cuyo encargo no nombra ni un video ni una estación.
+// El chat que hace un video Flash 3D tiene su propia regla (revisarFlash): no abre motor, librería, scripts ni código de otros videos.
 // Se comprobó con los 43 agentes de ocho sesiones reales antes de activarlo.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -35,23 +36,29 @@ const PROPIO = [
   [/^(?:beats|escenas|utileria|banco)\/|^(?:proyecto|banco\w*)\.js$/, DIBUJA, 'es código de las escenas'],
   [/^audio\//, ['audio', 'escenas'], 'es material de audio'],
 ];
-const REGLAS_LIBRES = /^(?:AGENTS\.md|CLAUDE\.md|APRENDIZAJES\.md|mapa\/INDICE\.md|reglas\/(?:limites_duros\.json|API_LIBRERIA\.md|CATALOGO_ESTILOS\.md|estilos\.json|GUIA_BORRADOR_GUION\.md|ESTUDIO_3D\.md|DIRECCION_CINEMATOGRAFICA\.md))$/;
+const REGLAS_LIBRES = /^(?:AGENTS\.md|CLAUDE\.md|APRENDIZAJES\.md|mapa\/INDICE\.md|reglas\/(?:COMPUERTAS\.md|limites_duros\.json|API_LIBRERIA\.md|CATALOGO_ESTILOS\.md|estilos\.json|GUIA_BORRADOR_GUION\.md|ESTUDIO_3D\.md|DIRECCION_CINEMATOGRAFICA\.md))$/;
 
 const IMAGEN = /\.(?:png|jpe?g|webp)$/i;
 
 const leer = (f) => { try { return fs.readFileSync(f, 'utf8'); } catch { return ''; } };
 const textoDe = (c) => (typeof c === 'string' ? c : (c || []).filter((x) => x?.type === 'text').map((x) => x.text).join('\n'));
 
-/** Lo que el coordinador (o el dueño) le ha dicho a este agente: su encargo y los mensajes posteriores. No cuenta nada más. */
+/**
+ * Lo que el coordinador (o el dueño) le ha dicho a este agente: su encargo y los mensajes posteriores. No cuenta nada más.
+ * La app marca lo que escribe el dueño como «human», y lo que escribe mientras el agente trabaja llega como orden en cola.
+ */
 export function encargoDe(transcripcion) {
   const partes = [];
   for (const l of leer(transcripcion).split('\n')) {
-    if (!l.includes('"user"')) continue;
+    if (!l.includes('"user"') && !l.includes('"queued_command"')) continue;
     let j; try { j = JSON.parse(l); } catch { continue; }
-    if (j.type !== 'user') continue;
-    const t = textoDe(j.message?.content).replace(/<system-reminder>[\s\S]*?<\/system-reminder>/g, '').trim();
+    const cola = j.attachment?.type === 'queued_command' ? j.attachment : null;
+    if (!cola && j.type !== 'user') continue;
+    const origen = (cola || j).origin?.kind;
+    const t = textoDe(cola ? cola.prompt : j.message?.content).replace(/<system-reminder>[\s\S]*?<\/system-reminder>/g, '').trim();
     if (!t || /^This session is being continued/.test(t)) continue;
-    if (!partes.length || j.origin?.kind === 'coordinator' || (!j.isMeta && !j.origin)) partes.push(t);
+    const suyo = origen === 'coordinator' || origen === 'human' || (!cola && !j.isMeta && !origen);
+    if (suyo || (!cola && !partes.length)) partes.push(t);
   }
   return partes;
 }
@@ -139,6 +146,64 @@ export function motivoAcceso(x, perfil, raiz, { creados = new Set() } = {}) {
   }
   if (zona === 'reglas' || zona === 'mapa') return mandadoPorSkills(susSkills, raiz).includes(rel) || corto(TRAMO) ? null : 'no es una regla de tu estación';
   return null;
+}
+
+/* ------------------------------------------------------------------ Flash 3D: el chat que habla con el dueño */
+
+const PASO_FLASH = /npm run (?:-s |--silent )*directo\b[^\n;|]*/g;
+const DE_TRABAJO = /ensayo|^piezas_directo$/; // proyectos de paso: ahí se arregla el sistema («banco» no: hay videos de bancos)
+// Pedir un arreglo del sistema con palabras normales: un verbo de arreglo y, en la misma frase, algo del sistema (sin «video»
+// en medio), o una queja del guardián. «No cambies…» no cuenta, ni el sistema solar o digestivo de un guion.
+const NEGADO = '(?<!\\b(?:no|ni|sin|nunca)\\s+(?:\\w+\\s+){0,2})';
+const VERBO = '\\b(?:mejor|arregl|correg|corrig|cambi|revis|ajust|modific|optimiz|solucion|repar|actualiz|añad|agreg|implement)\\w*';
+const DEL_SISTEMA = '\\b(?:sistema(?!\\s+(?:solar|nervios|digestiv|inmun|circulatori|respiratori|operativ|financier|de\\s+(?!guard|video|producci|lectura)))|librer[ií]a|guardi[aá]n(?:es)?|skills?|modo flash|flash 3d|videocode|biblioteca)';
+const ARREGLA_SISTEMA = new RegExp(`tarea de (?:sistema|librer[ií]a|motor)|${NEGADO}${VERBO}(?:(?!v[ií]deo)[^.;\\n]){0,140}?${DEL_SISTEMA}|guardi[aá]n(?:es)?\\s+no\\s+(?:deb|tiene que|puede)`, 'i');
+/** ¿En este chat pidieron tocar el sistema, y no solo hacer un video? */
+const pideSistema = (ev) => ARREGLA_SISTEMA.test(encargoDe(ev.transcript_path || '').join('\n'));
+export const CUPO_FLASH = 4; // vistazos cortos (una búsqueda o 40 líneas) por video
+
+/** El video de Flash 3D que este chat está haciendo, según la orden que va a lanzar; null si no es una de sus órdenes. */
+export function videoFlash(orden) {
+  for (const [o] of String(orden || '').matchAll(PASO_FLASH)) {
+    const id = /--proyecto=([\w-]+)/.exec(o)?.[1], paso = /--paso=(\w+)/.exec(o)?.[1];
+    if (id && !DE_TRABAJO.test(id) && ['nuevo', 'plan', 'inventario', 'voz', 'montar', 'bocetos', 'revisar', 'video'].includes(paso)) return id;
+  }
+  return null;
+}
+
+/** Por qué no hace falta abrir ese archivo para hacer un video Flash 3D; null si puede. `corto`: es un vistazo que el cupo admite. */
+export function motivoFlash(x, id, raiz) {
+  const archivo = x.archivo.replace(/\\/g, '/');
+  if (!archivo.startsWith(`${raiz}/`)) return null;
+  const rel = archivo.slice(raiz.length + 1), [zona, video, ...resto] = rel.split('/');
+  if (/\.md$/.test(rel) || IMAGEN.test(rel)) return null;
+  const corto = !x.carpeta && (x.modo === 'busca' || (x.lineas !== null && x.lineas <= 40)), guia = () => ['SKILL', 'ORDENES', 'CODIGO'].map((n) => leer(path.join(raiz, `.agents/skills/vc-directo/${n}.md`))).join('\n');
+  let que = null;
+  if (zona === 'scripts') que = 'es un programa: se ejecuta. Si una orden falla, su mensaje ya dice qué corregir';
+  else if (zona === 'motor' || zona === 'libreria') que = 'lo que se puede pedir está en ORDENES.md y CODIGO.md; un nombre dudoso lo corrige o lo lista `--paso=montar`';
+  else if (rel.startsWith('.agents/skills/vc-directo/')) que = 'es la base del motor. Las piezas se buscan con `--paso=piezas --buscar=<palabra>`';
+  else if (zona === 'proyectos' && video === id && resto[0] === 'motor' && (resto[1] === 'web' || /\.mjs$/.test(rel))) que = 'es el motor copiado a tu video: no se toca, y lo que admite está en ORDENES.md';
+  else if (zona === 'proyectos' && video && video !== id && ['utileria', 'motor', 'planos.json', 'escenas.js'].includes(resto[0])) que = 'es de otro video. Una pieza suya se pide por su nombre (`{ "pieza": "crear…" }`) o se busca con `--paso=piezas --buscar=<palabra>`';
+  if (!que) return null;
+  const g = guia(); if (g.includes(rel) || (zona === 'proyectos' && g.includes(`proyectos/${video}/`))) return null; // lo que la guía manda mirar
+  return { rel, que, corto };
+}
+
+/** Aviso para el chat que hace un Flash 3D, o null. `m`: su memoria; guarda qué video hace y cuántos vistazos lleva. */
+export function revisarFlash(ev, raiz, m) {
+  if (ev.agent_id) return null;
+  const e = ev.tool_input || {}, cwd = ev.cwd || raiz, nuevo = ev.tool_name === 'Bash' ? videoFlash(e.command) : null;
+  // En un chat que arregla el sistema, correr una orden sobre un video es probarla: no lo convierte en chat de ese video.
+  if (nuevo && m.flash?.id !== nuevo) { if (pideSistema(ev)) { delete m.flash; return null; } m.flash = { id: nuevo, vistazos: 0 }; }
+  if (!m.flash) return null;
+  const lecturas = ev.tool_name === 'Bash' ? archivosLeidos(String(e.command || ''), cwd) : ev.tool_name === 'Read' && e.file_path ? [{ archivo: path.resolve(cwd, e.file_path), modo: 'lee', lineas: e.limit ?? null, carpeta: false }] : [];
+  let frenos = lecturas.map((x) => motivoFlash(x, m.flash.id, raiz)).filter(Boolean); if (!frenos.length) return null;
+  if (pideSistema(ev)) { delete m.flash; return null; } // le pidieron tocar el sistema, no un video
+  const dicho = encargoDe(ev.transcript_path || '').join('\n');
+  frenos = frenos.filter((f) => !nombrado(dicho, f.rel, false)); if (!frenos.length) return null;
+  if (frenos.every((f) => f.corto) && m.flash.vistazos < CUPO_FLASH) { m.flash.vistazos += 1; return null; }
+  const lista = [...new Map(frenos.map((f) => [f.rel, f.que]))].slice(0, 3).map(([f, q]) => `- ${f}: ${q}.`).join('\n');
+  return `[acceso] Para hacer un video Flash 3D esto no se lee, y cada lectura se paga en todas las llamadas que quedan:\n${lista}\n${m.flash.vistazos >= CUPO_FLASH ? `Ya gastaste los ${CUPO_FLASH} vistazos cortos de este video. ` : `Te quedan ${CUPO_FLASH - m.flash.vistazos} vistazos cortos (una búsqueda en un archivo o 40 líneas). `}Si a las órdenes les falta algo, resuélvelo en el \`js\` de ese plano o con una pieza tuya, y dilo al entregar. No lo rodees.`;
 }
 
 const HERRAMIENTAS = /^mcp__(?:filesystem|desktop-commander)__read_/;

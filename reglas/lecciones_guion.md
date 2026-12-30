@@ -1,0 +1,5 @@
+- Público: 69 % tiene 55 años o más y 61 % está en México. No nombres países en la voz. En temas polémicos apunta a adultos jóvenes y de edad media, con un gancho que provoque.
+- Un solo hilo: una historia seguida desde un punto de vista; cada parte nace de la anterior.
+- Lo que retiene es cómo se cuenta (alguien que cree que va ganando y se equivoca), no el tema ni comparar dos cosas.
+- Habla de tú, con escenas, frases concretas y contrastes; sin «casi nadie» ni otras muletillas de secreto.
+- Comentarios: en casa y oficios, deja una práctica común que en otros lugares se hace distinto. No pidas comentarios ni quites precisión para provocarlos.

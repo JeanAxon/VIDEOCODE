@@ -151,7 +151,7 @@ export function textoCola(cola) {
   const detalle = (x) => (x.tarea === 'terminar' ? (x.conVideo ? ' · hay un video hecho, falta el cierre final' : x.estacion ? ` · va por: ${x.estacion}` : '') : x.espera ? ' · espera sitio: antes hay que medir los publicados' : '');
   return `AHORA TOCA: ${siguientePaso(cola)}
 ${grupo('LA COLA (la misma que ve el dueño)', cola.lista, (x) => `${quePide(x)}: ${x.id} — ${x.titulo}${detalle(x)}`)}${grupo('PUBLICADOS (sube sus capturas cuando dejen de crecer; no hace falta esperar al aviso)', cola.esperar, (x) => `${x.id} — publicado el ${x.publicado}, aviso el ${x.toca}`)}${grupo('IDEAS ANOTADAS (sin empezar)', cola.ideas, (x) => x.texto)}
-Sitios para videos nuevos: ${cola.libres}.${cola.quitados.length ? `\nQUITADOS DE LA COLA: ${cola.quitados.map((x) => x.id).join(', ')}.` : ''}${cola.fuera.length ? ` Fuera de la cola quedan ${cola.fuera.length} carpetas a medias o de ensayo.` : ''}${cola.pruebas.length ? `\nDE PRUEBA (no se publican hasta pasarlos a oficial): ${cola.pruebas.join(', ')}.` : ''}`;
+Sitios para videos nuevos: ${cola.libres === Infinity ? 'sin límite' : cola.libres}.${cola.quitados.length ? `\nQUITADOS DE LA COLA: ${cola.quitados.map((x) => x.id).join(', ')}.` : ''}${cola.fuera.length ? ` Fuera de la cola quedan ${cola.fuera.length} carpetas a medias o de ensayo.` : ''}${cola.pruebas.length ? `\nDE PRUEBA (no se publican hasta pasarlos a oficial): ${cola.pruebas.join(', ')}.` : ''}`;
 }
 
 const comprobar = (id, raiz) => {

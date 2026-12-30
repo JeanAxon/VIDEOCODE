@@ -274,3 +274,7 @@ Generado por `scripts/buscar_efectos.mjs`. Todo es de dominio público, CC0 o pr
 | perro_gemido.wav | Dog Whimper 1 | aunrea | CC0 1.0 | https://freesound.org/people/aunrea/sounds/495656 |
 | huevo_romper.wav | egg - crack 02.wav | Anthousai | CC0 1.0 | https://freesound.org/people/Anthousai/sounds/336612 |
 | sarten_freir.wav | Sizzle.wav | CHEATSman115 | CC0 1.0 | https://freesound.org/people/CHEATSman115/sounds/234124 |
+| carro_arranque.wav | Car Start | snakebarney | CC0 1.0 | https://freesound.org/people/snakebarney/sounds/138099 |
+| carro_ralenti.wav | S06-30 Car idles in garage.wav | craigsmith | CC0 1.0 | https://freesound.org/people/craigsmith/sounds/675245 |
+| carro_se_aleja.wav | Car drives by | DallasBass | CC0 1.0 | https://freesound.org/people/DallasBass/sounds/258002 |
+| carro_se_apaga.wav | Fabricado: motor | VIDEOCODE | Propio | scripts/fabricar_sonido.mjs |

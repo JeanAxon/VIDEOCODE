@@ -34,6 +34,8 @@ export function dichas(historia, voz) {
   const n = new Map(Object.entries(historia.nombra || {}).filter(([, v]) => !String(v).startsWith('-')).map(([k, v]) => [plano(k), lista(v)]));
   return voz.lines.flatMap((l) => l.words).filter((w) => n.has(plano(w[0]))).map((w) => ({ palabra: limpia(w[0]), t: w[1], muestra: n.get(plano(w[0])) }));
 }
+/** Menos de 35 cm entre dos puntos «[x,z]» no se nota en un corte. */
+const cercaDe = (a, b) => { const [p, q] = [a, b].map((s) => /^\[(-?[\d.]+),(-?[\d.]+)\]$/.exec(s)); return Boolean(p && q) && Math.hypot(p[1] - q[1], p[2] - q[2]) <= .35; };
 const enCuadro = (e) => { const [tam, az = 0, el = 0] = String(e || '').trim().split(/\s+/); return { tam, az: Number(az) || 0, el: Number(el) || 0 }; };
 const igual = (a, b) => a.tam === b.tam && Math.abs(a.az - b.az) <= 5 && Math.abs(a.el - b.el) <= 5;
 
@@ -52,7 +54,7 @@ export function controlar(historia, voz, cosas = []) {
       if (ropa.has(q) && ropa.get(q) !== o.ropa && !p.cambia[q]) di(p, `«${q}» cambia de ropa sin motivo: «${ropa.get(q)}» → «${o.ropa}»`);
       ropa.set(q, o.ropa);
       const antes = a && a.lugar === p.lugar && a.personas[q]?.donde;
-      if (antes && antes !== o.donde && !p.cambia[q]) di(p, `«${q}» cambia de sitio en el corte sin motivo: «${antes}» → «${o.donde}»`);
+      if (antes && antes !== o.donde && !cercaDe(antes, o.donde) && !p.cambia[q]) di(p, `«${q}» cambia de sitio en el corte sin motivo: «${antes}» → «${o.donde}»`);
       if (/ (y|mientras|a la vez) /.test(` ${o.hace || ''} `)) di(p, `«${q}» hace dos cosas a la vez («${o.hace}»): dos personajes o dos planos`);
       if (o.gesto) { const l = gestos.get(o.gesto) || []; gestos.set(o.gesto, l); if (!(a?.personas[q]?.gesto === o.gesto)) l.push(p.n); if (l.length > 2 && l.at(-1) === p.n) di(p, `gesto «${o.gesto}» por ${l.length}.ª vez (planos ${l.join(', ')})`); }
     }
@@ -63,10 +65,10 @@ export function controlar(historia, voz, cosas = []) {
       cuadros.push({ n: p.n, e });
     }
   });
-  const sabidas = new Set(Object.keys(historia.nombra || {}).map(plano));
+  const uno = (w) => plano(w).replace(/(?<=\p{L}{3})(?:es|s)$/u, ''), sabidas = new Set(Object.keys(historia.nombra || {}).flatMap((k) => [plano(k), uno(k)])); // «huevos» ya está dicho si se dijo «huevo»
   if (voz) {
     const faltan = new Map(); // palabras sin decir qué las enseña: una línea por palabra
-    for (const w of voz.lines.flatMap((l) => l.words)) if (cosas.includes(plano(w[0])) && !sabidas.has(plano(w[0]))) faltan.set(limpia(w[0]), [...(faltan.get(limpia(w[0])) || []), s1(w[1])]);
+    for (const w of voz.lines.flatMap((l) => l.words)) if (cosas.includes(plano(w[0])) && !sabidas.has(plano(w[0])) && !sabidas.has(uno(w[0]))) faltan.set(limpia(w[0]), [...(faltan.get(limpia(w[0])) || []), s1(w[1])]);
     for (const [w, t] of faltan) avisos.push(`voz ${t.join(', ')} s · dice «${w}» y "nombra" no dice qué se ve`);
     for (const { palabra, t, muestra } of dichas(historia, voz)) {
       const hay = F.filter((p) => p.ini <= t + .3 && p.fin > t), tiene = (p) => muestra.some((m) => p.objetos.includes(m) || p.personas[m]);

@@ -1,0 +1,25 @@
+{
+ "numeros": {
+  "1": "libreria/piezas3d#persona amiga",
+  "2": "libreria/piezas3d#persona ella",
+  "3": "piezas_directo/casa.js#crearCasaHabitable",
+  "4": "piezas_directo/estudio.js#crearCalleUrbana",
+  "5": "policoria_dos_pupilas/lugares.js#banqueta",
+  "6": "mujeres_al_volante/carro.js#carro",
+  "7": "piezas_directo/mecanica.js#crearMotorAbierto",
+  "8": "piezas_directo/mecanica.js#crearBidonAceite",
+  "9": "piezas_directo/mecanica.js#crearPilaLlantas",
+  "10": "estatura_hijos_pareja/prop_b11.js#crearCajaDomino",
+  "11": "piezas_directo/hogar.js#crearPC",
+  "12": "piezas_directo/estudio.js#crearHumoDenso",
+  "13": "libreria/2d_objeto#carro",
+  "14": "libreria/2d_lugar#barrio",
+  "15": "libreria/2d_persona#mujer",
+  "16": "libreria/2d_lugar#calle",
+  "17": "libreria/2d_objeto#taza_cafe_negro"
+ },
+ "elegidas": [
+  "mujeres_al_volante/carro.js#carro",
+  "piezas_directo/mecanica.js#crearMotorAbierto"
+ ]
+}

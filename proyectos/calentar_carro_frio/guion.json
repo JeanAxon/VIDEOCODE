@@ -1,0 +1,289 @@
+{
+  "perfil": "stupy_doo",
+  "estilo": "estudio3d",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "stupy_doo_audio_1_original",
+    "archivo": "libreria/audio/musica/stupy_doo_audio_1_original.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45,
+    "autorizadaPorDueno": true,
+    "duckingVozDb": -5.5,
+    "duckingPausaDb": -1.5
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "¿CALENTAR EL CARRO?",
+      "texto": "Dejar el carro prendido diez minutos cada mañana no cuida tu motor. Solo hace que tarde más en calentarse.",
+      "pausas": [
+        {
+          "tras": 12,
+          "tipo": "pausa"
+        }
+      ],
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/carro_arranque",
+          "enSeg": 0.05,
+          "volumenDb": -10,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/carro_ralenti",
+          "enSeg": 1.4,
+          "volumenDb": -18,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "¿CALENTAR EL CARRO?",
+      "texto": "Míralo con dos carros iguales: don Beto deja el suyo temblando en la puerta, y su vecina arranca suave. El motor de ella llega mucho antes a su temperatura.",
+      "pausas": [
+        {
+          "tras": 19,
+          "tipo": "pausa"
+        }
+      ],
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/carro_ralenti",
+          "enSeg": 0.1,
+          "volumenDb": -18,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/carro_se_aleja",
+          "enSeg": 3.2,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "¿CALENTAR EL CARRO?",
+      "texto": "Mientras espera, don Beto quema gasolina sin avanzar un solo metro, y sus llantas y su caja de cambios siguen igual de frías.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/carro_ralenti",
+          "enSeg": 0.2,
+          "volumenDb": -18,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/gota_agua_sola",
+          "enSeg": 2,
+          "volumenDb": -16,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "¿CALENTAR EL CARRO?",
+      "texto": "Pero don Beto no está loco: los carros de antes usaban carburador, y si no los calentabas, podían apagarse a media calle.",
+      "pausas": [
+        {
+          "tras": 6,
+          "tipo": "pausa"
+        }
+      ],
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/carro_se_apaga",
+          "enSeg": 5,
+          "volumenDb": -11,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "¿CALENTAR EL CARRO?",
+      "texto": "Hoy una computadora mide el frío y le da al motor más gasolina, así que tu carro puede salir casi enseguida. Pero esa gasolina de más esconde un problema.",
+      "pausas": [
+        {
+          "tras": 21,
+          "tipo": "pausa"
+        }
+      ],
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/buzon_pitido",
+          "enSeg": 0.8,
+          "volumenDb": -18,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/gota_agua_sola",
+          "enSeg": 3,
+          "volumenDb": -16,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "¿CALENTAR EL CARRO?",
+      "texto": "Con el motor frío, una parte puede colarse en el aceite, y si lo dejas mucho rato parado, ese aceite se puede aguar.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.35,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/gota_agua_sola",
+          "enSeg": 1.5,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/gota_agua_sola",
+          "enSeg": 3.4,
+          "volumenDb": -16,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "¿CALENTAR EL CARRO?",
+      "texto": "Y hay algo peor si lo calientas dentro de una cochera pegada a la casa. El humo lleva un gas sin olor que puede matarte, aunque el portón esté abierto.",
+      "pausas": [
+        {
+          "tras": 15,
+          "tipo": "larga"
+        }
+      ],
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.4,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/carro_ralenti",
+          "enSeg": 0.2,
+          "volumenDb": -18,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/puerta_chirriar_01",
+          "enSeg": 6.5,
+          "volumenDb": -16,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "¿CALENTAR EL CARRO?",
+      "texto": "Entonces haz esto: prende el motor, ponte el cinturón, espera unos treinta segundos y sal manejando suave, sin acelerones.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/carro_arranque",
+          "enSeg": 1,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/carro_se_aleja",
+          "enSeg": 5,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "¿CALENTAR EL CARRO?",
+      "texto": "Si los vidrios están empañados o con hielo, límpialos antes de moverte, porque eso sí no se negocia. Y revisa el manual de tu carro.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/puerta_cerrar_01",
+          "enSeg": 0.3,
+          "volumenDb": -18,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "¿CALENTAR EL CARRO?",
+      "texto": "Don Beto ahora usa sus diez minutos para tomarse un café. ¿Y en tu casa todavía calientan el carro antes de salir?",
+      "pausas": [
+        {
+          "tras": 11,
+          "tipo": "pausa"
+        }
+      ],
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/pajaro_trino_01",
+          "enSeg": 0.2,
+          "volumenDb": -18,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/campana_mostrador_01",
+          "enSeg": 2.6,
+          "volumenDb": -18,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "version": "piezas_reutilizadas/1",
+  "archivos": {
+    "utileria/_reuso/mujeres_al_volante/utileria/carro.js": "proyectos/mujeres_al_volante/utileria/carro.js",
+    "utileria/_reuso/mujeres_al_volante/utileria/malla.js": "proyectos/mujeres_al_volante/utileria/malla.js",
+    "utileria/_reuso/piezas_directo/utileria/mecanica.js": "proyectos/piezas_directo/utileria/mecanica.js"
+  }
+}

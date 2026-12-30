@@ -126,6 +126,7 @@ function leerOpciones(argv) {
 
 async function preparar(o) {
   const r = resolverRutasProyecto(o.proyecto, RAIZ);
+  if (!o.pagina && fs.existsSync(path.join(r.carpetaProyecto, 'motor', 'escenas.js'))) throw new Error(`[fotos] Este video es Flash 3D: npm run directo -- --proyecto=${r.id} --paso=fotos --donde-haya (momentos en vc-directo)`);
   if (!fs.existsSync(path.join(r.carpetaProyecto, o.pagina, 'index.html'))) throw new Error(`[fotos] No existe proyectos/${path.posix.join(r.id, o.pagina, 'index.html')}`);
   let tiempos = null;
   try { tiempos = JSON.parse(fs.readFileSync(path.join(r.carpetaSalida, 'audio_tiempos.json'), 'utf8')); } catch { /* las muestras no lo necesitan */ }
@@ -247,6 +248,10 @@ async function sacar(o, { r, tiempos, momentos, dir }) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
+    if (process.argv.includes('--donde-haya')) { // como en `directo`: la gráfica de la PC si Colab está ocupado; si no, Colab con turno
+      const { spawnSync } = await import('node:child_process'), yo = ['scripts/fotos.mjs', ...process.argv.slice(2).filter((a) => !/^--(donde-haya|esperar-cola)$/.test(a))], lanzar = (a) => spawnSync(process.execPath, a, { cwd: RAIZ, stdio: 'inherit' }).status ?? 1;
+      const local = lanzar(['scripts/permiso_dueno.mjs', '--colab-ocupado', '--', 'node', ...yo]); process.exit(local === 75 ? lanzar([...yo, '--esperar-cola']) : local);
+    }
     const o = leerOpciones(process.argv.slice(2));
     const plan = await preparar(o); // antes de enviar: un beat o una palabra mal escritos se avisan al instante y sin gastar Colab
     if (typeof o.codigo === 'string') {

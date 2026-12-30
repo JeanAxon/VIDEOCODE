@@ -1,0 +1,53 @@
+{
+  "necesidades": [
+    {
+      "nombre": "carro_arranque",
+      "descripcion": "Motor de carro que arranca",
+      "categoria": "movimiento",
+      "buscar": "car start",
+      "fabricar": {
+        "tipo": "motor",
+        "tono": "grave",
+        "forma": "sube",
+        "seg": 1.4
+      }
+    },
+    {
+      "nombre": "carro_ralenti",
+      "descripcion": "Motor de carro en ralentí",
+      "categoria": "movimiento",
+      "buscar": "car idling",
+      "fabricar": {
+        "tipo": "motor",
+        "tono": "grave",
+        "forma": "igual",
+        "seg": 2.5
+      }
+    },
+    {
+      "nombre": "carro_se_aleja",
+      "descripcion": "Carro que arranca suave y se va",
+      "categoria": "movimiento",
+      "buscar": "car driving",
+      "fabricar": {
+        "tipo": "motor",
+        "tono": "medio",
+        "forma": "baja",
+        "seg": 1.8
+      }
+    },
+    {
+      "nombre": "carro_se_apaga",
+      "descripcion": "Motor viejo que tose y se apaga",
+      "categoria": "movimiento",
+      "buscar": "engine stall",
+      "fabricar": {
+        "tipo": "motor",
+        "tono": "grave",
+        "forma": "baja",
+        "seg": 1.2
+      }
+    }
+  ],
+  "ambientes": []
+}

@@ -1,0 +1,842 @@
+{
+ "importa": [
+  "import { crearNubeGas } from '../../utileria/escenarios.js';",
+  "import { crearMedidorMotor, crearTanqueAceite, crearCocheraCorte, crearParabrisas, crearHebilla, crearTazaCafe, crearCronometro, crearMotorCorte, crearMesaCafe, crearManual, crearEscarcha, crearRotuloFrio } from '../../utileria/escenarios.js';"
+ ],
+ "codigo": [
+  "const autos = {}; const humos = {}; const piezas = {};",
+  "function auto(id, color) { const c = carro({ color }); const m = c.grupo || c; m.scale.setScalar(0.63); const grupo = new T.Group(); grupo.add(m); autos[id] = { grupo }; return grupo; }",
+  "function humo(id, opciones) { const h = crearNubeGas(opciones); humos[id] = h; return h.grupo; }",
+  "function guarda(id, p) { piezas[id] = p; return p.grupo; }",
+  "function escape(t) { const a = autos.b.grupo; a.updateMatrixWorld(true); const p = a.localToWorld(new T.Vector3(0.5, 0.4, -2.4)); const h = a.localToWorld(new T.Vector3(0.9, 1.3, -3.6)); humos.b.poner(t, [p.x, p.y, p.z], [h.x, h.y, h.z]); }"
+ ],
+ "foto": "hogar",
+ "reparto": {
+  "beto": [
+   "vecino",
+   {
+    "edad": 68
+   }
+  ],
+  "lupe": [
+   "madre",
+   {
+    "ropa": "sueter"
+   }
+  ]
+ },
+ "cosas": {
+  "autoB": {
+   "js": "auto('b', '#27508c')"
+  },
+  "autoL": {
+   "js": "auto('l', '#b8382f')"
+  },
+  "humoB": {
+   "js": "humo('b', { tam: 0.55, opacidad: 0.6 })"
+  },
+  "medB": {
+   "js": "guarda('mb', crearMedidorMotor({ nombre: 'DON BETO' }))"
+  },
+  "medL": {
+   "js": "guarda('ml', crearMedidorMotor({ nombre: 'LUPE' }))"
+  },
+  "tanque": {
+   "js": "guarda('t', crearTanqueAceite())"
+  },
+  "parabrisas": {
+   "js": "guarda('p', crearEscarcha())"
+  },
+  "hebilla": {
+   "js": "guarda('h', crearHebilla())"
+  },
+  "taza": {
+   "js": "crearMesaCafe()"
+  },
+  "cafe": {
+   "js": "guarda('c', crearCronometro())"
+  },
+  "manual": {
+   "js": "crearManual()"
+  },
+  "bloque": {
+   "js": "guarda('m', crearMotorCorte())"
+  },
+  "humoC": {
+   "js": "humo('c', { color: '#8d8796', tam: 0.9, n: 40, opacidad: 0.55 })"
+  },
+  "rotulo": {
+   "js": "crearRotuloFrio()"
+  }
+ },
+ "lugares": {
+  "cochera": {
+   "fondo": {
+    "lugar": "calle",
+    "hora": "atardecer"
+   },
+   "suelo": "tierra_seca",
+   "js": [
+    "crearCocheraCorte()"
+   ]
+  }
+ },
+ "nombra": {
+  "vecina": "lupe",
+  "aceite": "tanque",
+  "vidrios": "parabrisas",
+  "cinturon": "hebilla",
+  "manual": "manual",
+  "café": "taza",
+  "cafe": "taza"
+ },
+ "planos": [
+  {
+   "en": [
+    1
+   ],
+   "cuenta": "Don Beto espera junto a su carro prendido cada mañana",
+   "con": [
+    "beto",
+    "autoB"
+   ],
+   "lugar": "calle",
+   "hora": "dia",
+   "gente": {
+    "beto": {
+     "en": [
+      0.5,
+      0.3
+     ],
+     "cara": "feliz",
+     "ve": "camara",
+     "luego": [
+      {
+       "t": 1.8,
+       "cara": "duda",
+       "ve": "autoB"
+      }
+     ]
+    }
+   },
+   "cosas": {
+    "autoB": {
+     "en": [
+      -0.9,
+      0,
+      -2.2
+     ],
+     "giro": -55
+    },
+    "humoB": {
+     "en": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "camara": "amplio 10 8 acercar",
+   "a": "beto",
+   "lejos": 5.2,
+   "js": [
+    "escape(t)"
+   ]
+  },
+  {
+   "en": [
+    1,
+    "Solo"
+   ],
+   "cuenta": "Esperar no sirve: tarda más en calentarse",
+   "con": [
+    "beto"
+   ],
+   "gente": {
+    "beto": {
+     "cara": "sorpresa",
+     "ve": "camara"
+    }
+   },
+   "camara": "primer 10 0 golpe",
+   "causa": "se le niega la costumbre",
+   "js": [
+    "escape(t)"
+   ]
+  },
+  {
+   "en": [
+    2
+   ],
+   "cuenta": "Dos carros iguales: uno espera y la vecina arranca",
+   "con": [
+    "beto",
+    "lupe",
+    "autoB",
+    "autoL"
+   ],
+   "gente": {
+    "beto": {
+     "en": [
+      0.5,
+      0.3
+     ],
+     "cara": "calma",
+     "ve": "camara"
+    },
+    "lupe": {
+     "en": [
+      -0.6,
+      0.5
+     ],
+     "cara": "feliz",
+     "ve": "camara"
+    }
+   },
+   "cosas": {
+    "autoL": {
+     "en": [
+      1.5,
+      0,
+      -1.6
+     ],
+     "giro": -70
+    },
+    "autoB": {
+     "en": [
+      -1.5,
+      0,
+      -1.6
+     ],
+     "giro": -110
+    }
+   },
+   "camara": "amplio 0 12 quieta",
+   "causa": "hacemos la prueba",
+   "lejos": 6.8,
+   "js": [
+    "escape(t)",
+    "autos.b.grupo.position.x = -1.5 + Math.sin(t * 38) * 0.015",
+    "autos.l.grupo.position.set(1.5, 0, -1.6 + Math.max(0, u - 4.5) * 0.7)"
+   ],
+   "a": [
+    "beto",
+    "lupe"
+   ]
+  },
+  {
+   "en": [
+    2,
+    "ella"
+   ],
+   "cuenta": "El motor de ella se calienta antes que el de él",
+   "con": [
+    "medB",
+    "medL"
+   ],
+   "cosas": {
+    "medB": {
+     "en": [
+      -0.45,
+      0,
+      2.2
+     ]
+    },
+    "medL": {
+     "en": [
+      0.45,
+      0,
+      2.2
+     ]
+    }
+   },
+   "a": [
+    "medB",
+    "medL"
+   ],
+   "camara": "medio 0 0 acercar",
+   "causa": "comparamos los dos motores",
+   "js": [
+    "piezas.mb.poner(0.1 + u * 0.12)",
+    "piezas.ml.poner(0.12 + u * 0.78)"
+   ],
+   "lejos": 6.8
+  },
+  {
+   "en": [
+    3
+   ],
+   "cuenta": "Beto gasta gasolina sin avanzar y lo demás sigue frío",
+   "con": [
+    "beto"
+   ],
+   "gente": {
+    "beto": {
+     "cara": "cansado",
+     "gesto": "brazos cruzados",
+     "luego": [
+      {
+       "t": 1.0,
+       "cara": "duda",
+       "ve": "autoB"
+      },
+      {
+       "t": 3.2,
+       "cara": "preocupado",
+       "ve": "camara",
+       "gesto": "mirar la hora"
+      }
+     ]
+    }
+   },
+   "camara": "medio -12 3 alejar",
+   "a": "beto",
+   "causa": "sigue esperando",
+   "cosas": {
+    "medB": null,
+    "medL": null,
+    "autoL": null
+   },
+   "titulo": "0 METROS",
+   "lejos": 4.6,
+   "js": [
+    "escape(t)"
+   ],
+   "salen": [
+    "lupe"
+   ]
+  },
+  {
+   "en": [
+    3,
+    "llantas"
+   ],
+   "cuenta": "Las llantas siguen frías mientras el carro no rueda",
+   "con": [
+    "rotulo",
+    "autoB"
+   ],
+   "camara": "medio 10 4 acercar",
+   "a": [
+    "rotulo",
+    "autoB"
+   ],
+   "lejos": 6.5,
+   "causa": "se señala lo que sigue frío",
+   "js": [
+    "escape(t)",
+    "autos.b.grupo.updateMatrixWorld(true)",
+    "{ const w = autos.b.grupo.localToWorld(new T.Vector3(1.3, 1.05, 1.65)); rotulo.position.copy(w); rotulo.lookAt(w.x, w.y, w.z + 5); }"
+   ],
+   "cosas": {
+    "rotulo": {
+     "en": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "en": [
+    4
+   ],
+   "cuenta": "Beto tiene sus razones",
+   "con": [
+    "beto"
+   ],
+   "gente": {
+    "beto": {
+     "cara": "orgulloso",
+     "ve": "camara",
+     "gesto": "explicar",
+     "habla": true
+    }
+   },
+   "camara": "primer -15 0 acercar",
+   "causa": "no lo hace por gusto",
+   "js": [
+    "escape(t)"
+   ],
+   "cambia": {},
+   "cosas": {
+    "rotulo": null
+   }
+  },
+  {
+   "en": [
+    4,
+    "antes"
+   ],
+   "cuenta": "Los carros viejos sin calentar se apagaban en la calle",
+   "con": [
+    "autoB"
+   ],
+   "hora": "atardecer",
+   "cosas": {
+    "autoB": {
+     "en": [
+      0,
+      0,
+      -0.6
+     ],
+     "giro": -35
+    },
+    "humoB": {
+     "en": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "camara": "amplio 0 10 acercar",
+   "a": "autoB",
+   "titulo": "CARBURADOR",
+   "causa": "recuerdo de cómo eran antes",
+   "js": [
+    "autos.b.grupo.position.x = Math.sin(t * 30) * 0.02 * (1 - u)",
+    "escape(t)"
+   ],
+   "lugar": "calle",
+   "lejos": 8.5,
+   "salen": [
+    "beto"
+   ]
+  },
+  {
+   "en": [
+    5
+   ],
+   "cuenta": "Hoy una computadora ajusta la gasolina del motor",
+   "con": [
+    "bloque"
+   ],
+   "lugar": "taller",
+   "cosas": {
+    "bloque": {
+     "en": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "a": "bloque",
+   "camara": "medio 30 12 acercar",
+   "causa": "de antes a hoy",
+   "une": "vuelta al presente",
+   "js": [
+    "piezas.m.poner(t)"
+   ],
+   "lejos": 5.2
+  },
+  {
+   "en": [
+    5,
+    "problema"
+   ],
+   "cuenta": "Esa gasolina de más trae un problema",
+   "con": [
+    "bloque"
+   ],
+   "a": "bloque",
+   "camara": "medio 20 4 golpe",
+   "causa": "se abre el problema",
+   "js": [
+    "piezas.m.poner(t)"
+   ],
+   "lejos": 5.2
+  },
+  {
+   "en": [
+    6
+   ],
+   "cuenta": "La gasolina de más cae en el aceite",
+   "con": [
+    "tanque"
+   ],
+   "cosas": {
+    "tanque": {
+     "en": [
+      0,
+      0,
+      0
+     ]
+    },
+    "bloque": null
+   },
+   "a": "tanque",
+   "camara": "medio 0 10 acercar",
+   "causa": "bajamos al depósito",
+   "js": [
+    "piezas.t.poner(t, (u - 3) / 3.5)"
+   ],
+   "lejos": 4.6
+  },
+  {
+   "en": [
+    7
+   ],
+   "cuenta": "En la cochera de la casa el humo tiene por dónde entrar",
+   "con": [
+    "beto",
+    "autoB"
+   ],
+   "lugar": "cochera",
+   "gente": {
+    "beto": {
+     "en": [
+      0.2,
+      1.3
+     ],
+     "cara": "feliz",
+     "ve": "camara",
+     "luego": [
+      {
+       "t": 1.2,
+       "cara": "duda",
+       "ve": "autoB"
+      },
+      {
+       "t": 2.8,
+       "ve": "camara",
+       "gesto": "brazos cruzados"
+      }
+     ]
+    }
+   },
+   "cosas": {
+    "autoB": {
+     "en": [
+      -1.3,
+      0,
+      -0.9
+     ],
+     "giro": -125
+    },
+    "humoB": {
+     "en": [
+      0,
+      0,
+      0
+     ]
+    },
+    "humoC": {
+     "en": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "camara": "amplio 0 8 acercar",
+   "a": [
+    "beto",
+    "autoB"
+   ],
+   "causa": "hay un peligro peor",
+   "une": "otro lugar",
+   "lejos": 11.5,
+   "js": [
+    "escape(t)",
+    "humos.c.poner(t, [0.1, 0.4, -1.6], [2.2, 1.8, -1.6], Math.min(1, 0.4 + u * 0.2))"
+   ]
+  },
+  {
+   "en": [
+    7,
+    "humo"
+   ],
+   "cuenta": "El gas sin olor entra donde está la familia, con el portón abierto",
+   "con": [
+    "lupe",
+    "autoB"
+   ],
+   "gente": {
+    "lupe": {
+     "en": [
+      0.9,
+      0.5
+     ],
+     "cara": "susto",
+     "ve": "camara"
+    }
+   },
+   "cambia": {
+    "lupe": "es su casa de al lado"
+   },
+   "camara": "amplio 0 8 quieta",
+   "a": [
+    "lupe",
+    "autoB"
+   ],
+   "causa": "el humo se cuela a la cocina",
+   "temblor": "matarte",
+   "lejos": 11,
+   "js": [
+    "escape(t)",
+    "humos.c.poner(t, [0.1, 0.4, -1.4], [2.3, 1.5, -0.1])"
+   ],
+   "salen": [
+    "beto"
+   ],
+   "cosas": {
+    "humoC": {
+     "en": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "en": [
+    8
+   ],
+   "cuenta": "Antes de arrancar, abróchate el cinturón",
+   "con": [
+    "hebilla"
+   ],
+   "lugar": "calle",
+   "cosas": {
+    "hebilla": {
+     "en": [
+      0,
+      0,
+      1
+     ]
+    },
+    "autoB": null,
+    "humoB": null,
+    "humoC": null
+   },
+   "a": "hebilla",
+   "camara": "medio 8 4 acercar",
+   "causa": "lo que sí conviene hacer",
+   "une": "la solución",
+   "js": [
+    "piezas.h.poner((u - 0.3) / 0.9)"
+   ],
+   "lejos": 4.4,
+   "salen": [
+    "lupe"
+   ]
+  },
+  {
+   "en": [
+    8,
+    "espera"
+   ],
+   "cuenta": "Solo unos treinta segundos y salir suave",
+   "con": [
+    "cafe",
+    "autoB"
+   ],
+   "cosas": {
+    "cafe": {
+     "en": [
+      0,
+      0,
+      0.6
+     ]
+    },
+    "hebilla": null,
+    "autoB": {
+     "en": [
+      -0.6,
+      0,
+      -1.8
+     ],
+     "giro": -55
+    }
+   },
+   "a": "cafe",
+   "camara": "medio 0 0 acercar",
+   "causa": "después del cinturón",
+   "lejos": 4.6,
+   "js": [
+    "piezas.c.poner(u)"
+   ]
+  },
+  {
+   "en": [
+    8,
+    "sal"
+   ],
+   "cuenta": "Arranca despacio, sin acelerones",
+   "con": [
+    "autoB"
+   ],
+   "cosas": {
+    "cafe": null,
+    "autoB": {
+     "en": [
+      -0.6,
+      0,
+      -1.6
+     ],
+     "giro": -60
+    }
+   },
+   "a": "autoB",
+   "camara": "amplio 0 8 quieta",
+   "causa": "pasaron los segundos",
+   "lejos": 5.5,
+   "js": [
+    "autos.b.grupo.position.x += u * 0.3",
+    "autos.b.grupo.position.z += u * 0.35",
+    "escape(t)"
+   ],
+   "hora": "dia"
+  },
+  {
+   "en": [
+    9
+   ],
+   "cuenta": "Con hielo, primero se limpia el vidrio",
+   "con": [
+    "parabrisas",
+    "autoB"
+   ],
+   "cosas": {
+    "autoB": {
+     "en": [
+      0,
+      0,
+      -0.6
+     ],
+     "giro": 0
+    },
+    "parabrisas": {
+     "en": [
+      0,
+      0,
+      -0.6
+     ],
+     "giro": -90
+    }
+   },
+   "a": "autoB",
+   "camara": "medio 0 16 acercar",
+   "causa": "pero antes de moverse",
+   "js": [
+    "piezas.p.poner((u - 0.8) / 2.6)"
+   ],
+   "lejos": 4.4
+  },
+  {
+   "en": [
+    9,
+    "revisa"
+   ],
+   "cuenta": "El manual del carro dice cómo",
+   "con": [
+    "beto",
+    "manual"
+   ],
+   "gente": {
+    "beto": {
+     "en": [
+      0.5,
+      0.3
+     ],
+     "tiene": "manual enseña",
+     "cara": "feliz"
+    }
+   },
+   "cosas": {
+    "parabrisas": null,
+    "autoB": {
+     "en": [
+      -0.6,
+      0,
+      -1.8
+     ],
+     "giro": -55
+    }
+   },
+   "camara": "medio 28 6 alejar",
+   "a": "beto",
+   "causa": "último consejo"
+  },
+  {
+   "en": [
+    10
+   ],
+   "cuenta": "Beto cambia la espera por un café",
+   "con": [
+    "beto",
+    "taza"
+   ],
+   "gente": {
+    "beto": {
+     "cara": "feliz",
+     "ve": "camara",
+     "en": [
+      0.5,
+      0.3
+     ],
+     "tiene": null,
+     "luego": [
+      {
+       "t": 0.8,
+       "ve": "taza",
+       "cara": "tierno"
+      },
+      {
+       "t": 2.0,
+       "ve": "camara",
+       "cara": "feliz",
+       "gesto": "señalar"
+      }
+     ]
+    }
+   },
+   "camara": "medio -10 6 acercar",
+   "a": "beto",
+   "causa": "ya no espera junto al carro",
+   "cosas": {
+    "taza": {
+     "en": [
+      -0.1,
+      0,
+      0.6
+     ]
+    }
+   },
+   "lejos": 4.6
+  },
+  {
+   "en": [
+    10,
+    "Y"
+   ],
+   "cuenta": "La vecina pregunta si en tu casa lo calientan",
+   "con": [
+    "lupe",
+    "beto"
+   ],
+   "gente": {
+    "lupe": {
+     "junto": "beto",
+     "cara": "picaro",
+     "ve": "camara",
+     "gesto": "señalar"
+    }
+   },
+   "cambia": {
+    "lupe": "se acerca a saludar"
+   },
+   "camara": "medio 0 0 quieta",
+   "a": [
+    "beto",
+    "lupe"
+   ],
+   "causa": "llega la vecina",
+   "lejos": 4.6
+  }
+ ]
+}

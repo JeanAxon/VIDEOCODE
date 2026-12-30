@@ -22,13 +22,25 @@ function sintaxis(codigo, archivo) {
   }
 }
 
+/** Qué nombres de `nombres` ya usa el motor de ese video (motor) y cuáles declara el propio agente en su "codigo" (codigo). */
+export function nombresOcupados(web, nombres, codigo = '') {
+  const base = PARTES.map((n) => path.join(web, `${n}.js`)).filter(fs.existsSync).map((f) => fs.readFileSync(f, 'utf8')).join('\n'), repite = (s) => /already been declared/.test(sintaxis(s, 'x.js')?.mensaje || '');
+  const los = nombres.filter((n) => /^[\p{L}_$][\p{L}\w$]*$/u.test(n)), motor = los.length && repite(`${base}\nlet ${los.join(', ')};`) ? los.filter((n) => repite(`${base}\nlet ${n};`)) : [];
+  return { motor: new Set(motor), codigo: new Set(codigo ? los.filter((n) => repite(`${codigo}\nlet ${n};`)) : []) };
+}
 /** Lista de errores seguros de motor/escenas.js; vacía si no se ve ninguno. */
 export function comprobarEscenas(carpeta) {
   const ruta = path.join(carpeta, 'motor', 'escenas.js'), web = path.join(carpeta, 'motor', 'web');
   if (!fs.existsSync(ruta)) return ['falta motor/escenas.js'];
   const escenas = fs.readFileSync(ruta, 'utf8'), base = PARTES.map((n) => path.join(web, `${n}.js`)).filter(fs.existsSync).map((f) => fs.readFileSync(f, 'utf8')).join('\n');
   const antes = base.split('\n').length, mal = [];
-  const e = sintaxis(`${base}\n${escenas}`, 'escenas.js');
+  // los nombres repetidos salen todos juntos: cada uno se aparta y se vuelve a mirar
+  let texto = escenas, e = sintaxis(`${base}\n${texto}`, 'escenas.js');
+  for (let i = 0; i < 20 && e; i += 1) {
+    const n = /Identifier '(.+)' has already been declared/.exec(e.mensaje)?.[1], l = e.linea - antes, filas = texto.split('\n'); if (!n || l < 1 || !filas[l - 1]) break;
+    const otra = filas[l - 1].replace(new RegExp(`(?<![\\w$.])${n.replace(/\$/g, '\\$')}(?![\\w$])`), `${n}__${i}`); if (otra === filas[l - 1]) break;
+    mal.push(`línea ${l}: «${n}» ya existe en el motor o está dos veces: ponle otro nombre`); filas[l - 1] = otra; texto = filas.join('\n'); e = sintaxis(`${base}\n${texto}`, 'escenas.js');
+  }
   if (e) { const n = e.linea - antes; mal.push(`${n > 0 ? `línea ${n}: ` : ''}${/already been declared/.test(e.mensaje) ? `${e.mensaje.replace(/Identifier '(.+)' has already.*/, '«$1» ya existe en el motor: ponle otro nombre')}` : e.mensaje}`); }
   const limpio = sinComentarios(escenas), linea = (i) => limpio.slice(0, i).split('\n').length;
   if (/casa(3d|\.js|Habitable)/i.test(escenas)) {

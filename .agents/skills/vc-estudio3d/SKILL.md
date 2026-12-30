@@ -5,6 +5,8 @@ description: Estación 3C de VIDEOCODE: diseña y anima escenas 3D estilizadas c
 
 # Estación 3C: Estudio 3D Animado — VIDEOCODE
 
+> Compuertas visuales obligatorias en Pesado: `reglas/COMPUERTAS.md`.
+
 Construye escenas 3D estilizadas y cinematográficas usando `@libreria/estudio3d/index.js`, **enfocado 100 % en dirección visual 3D, iluminación, cámara y actuación** (0 `Math.random` / `Date.now` / `performance.now`).
 
 ## Referencias bajo demanda

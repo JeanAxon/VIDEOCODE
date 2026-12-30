@@ -43,13 +43,15 @@ import { ARCHIVO, anotar, deLaSkill, elegir, escribir, leer, texto } from './dir
 import { decirPulir } from './directo_pulir.mjs';
 import { corto, deLibreria, informe, leerSinonimos, ponerImport, proponer } from './directo_inventario.mjs';
 import { leerConsumo, costo } from './informe_gasto.mjs';
-import { leerVoz, ordenesDe, pasoHistoria } from './directo_historia.mjs';
+import { leerVoz, vozEstimada, ordenesDe, pasoHistoria } from './directo_historia.mjs';
 import { enColab, entornoVozLocal } from './equipo_local.mjs';
 import { comprobarEscenas } from './directo_escenas.mjs';
 import { ANIMALES, LISTOS, pasoMontar } from './directo_montar.mjs';
 import { anotarRevision, anotarVideo, huellaVideo, motivoFreno, separarAvisos } from './directo_graves.mjs';
 import { ARCHIVO_PRUEBA, esPrueba, marcarPrueba } from './pruebas.mjs';
 import { decirAlDia } from './datos_al_dia.mjs';
+import { CAUSAS, calcularLazo, cupoLazo, motivoPrediccion, predecir, tiposLibres } from './lazo.mjs';
+import { textoLecciones } from './lecciones_guion.mjs';
 import { EJEMPLO_PLAN, auditarGuion3d, comprobarEnlaces, elegirMomentos, hacerDireccion, hacerFuentes, reglasPlan, revisarFuentes, revisarPlan, ultimasIdeas } from './plan_flash.mjs';
 import { filas } from '../.agents/skills/vc-directo/base/web/historia.js';
 import { PEDIR_ENCAJE, decidirEncaje, decirReceta, elegirReceta, guiaEncaje, textoReceta } from './recetas_gancho.mjs';
@@ -106,6 +108,18 @@ const rutaPlan = path.join(carpeta, 'plan.json');
 /** Los videos empezados antes de existir la planeación, y las pruebas, siguen sin ella. */
 const conPlan = () => fs.existsSync(rutaPlan) && !esPrueba(id);
 
+/** La predicción se anota una vez, con el guion ya en orden y antes de saber resultados. Con el grupo lleno no se frena el video. */
+function anotarPrediccion(plan) {
+  if (!motivoPrediccion(id)) return null;
+  if (!cupoLazo().libres) { console.log('[plan] Aviso para el dueño: el grupo de medición está lleno, así que este video no lleva predicción. Faltan capturas de los publicados.'); return null; }
+  const p = plan.prediccion || {};
+  try { predecir({ id, tipo: p.tipo, retencionPct: p.retencionPct, causa: p.causa, cambio: p.cambio }); } catch (e) {
+    if (/ya tiene resultados/.test(e.message)) return null;
+    return `"prediccion" en plan.json: {"tipo": "${tiposLibres().join('|')}", "retencionPct": 1 a 100, "causa": "${CAUSAS.join('|')}", "cambio": "lo único que prueba este video"}. ${e.message}`;
+  }
+  return null;
+}
+
 /** Corrección del guion sin preguntar a nadie: true si se puede grabar la voz. */
 async function pasoPlan() {
   const d = leerJsonEstricto(path.join(carpeta, 'directo.json'), 'directo.json');
@@ -121,6 +135,8 @@ async function pasoPlan() {
   if (guion.avisos.length) console.log(`[plan] Consejos (no frenan):\n${guion.avisos.map(decir).join('\n')}`);
   for (const [url, motivo] of Object.entries(enlaces.avisos)) console.log(`[plan] ${url}: ${motivo}`);
   if (errores.length) { console.error(`[plan] ${errores.length} cosa(s) que corregir en directo.json o plan.json antes de grabar la voz:\n${errores.map(decir).join('\n')}`); return false; }
+  const falta = anotarPrediccion(plan);
+  if (falta) { console.error(`[plan] ${falta}`); return false; }
   fs.writeFileSync(path.join(carpeta, 'direccion_flash.md'), hacerDireccion(plan));
   fs.writeFileSync(path.join(carpeta, 'investigacion.md'), hacerFuentes(d.fuentes));
   console.log(`[plan] Guion, dirección y fuentes en orden: proyectos/${id}/direccion_flash.md e investigacion.md`);
@@ -374,7 +390,7 @@ async function catalogo2d() {
 }
 
 // Con planos.json, escenas.js e historia.json se rehacen solos antes de cada dibujo: nunca van atrasados.
-const montarSiHay = () => { if (fs.existsSync(path.join(carpeta, 'planos.json')) && pasoMontar(carpeta, leerVoz(id))) process.exit(1); };
+const montarSiHay = () => { if (fs.existsSync(path.join(carpeta, 'planos.json')) && pasoMontar(carpeta, leerVoz(id), vozEstimada(id))) process.exit(1); };
 if (['bocetos', 'fotos', 'revisar', 'video'].includes(op.paso)) { if (!enColab()) montarSiHay(); frenarErrores(); }
 // --donde-haya: la gráfica de la PC si Colab está ocupado (permiso permanente del dueño, que comprueba permiso_dueno.mjs); si no, Colab con turno.
 if (op['donde-haya'] && !enColab()) {
@@ -396,11 +412,12 @@ if (op.paso === 'nuevo') {
   console.log(`[directo] Escribe proyectos/${id}/directo.json y reescribe proyectos/${id}/motor/escenas.js`);
   if (!prueba) {
     const ideas = ultimasIdeas(RAIZ, [id]);
-    fs.writeFileSync(rutaPlan, `${JSON.stringify(EJEMPLO_PLAN, null, 2)}\n`);
+    const prediccion = cupoLazo().libres ? { prediccion: { tipo: tiposLibres().join('|'), retencionPct: 0, causa: CAUSAS.join('|'), cambio: 'lo único que prueba este video' } } : {};
+    fs.writeFileSync(rutaPlan, `${JSON.stringify({ ...EJEMPLO_PLAN, ...prediccion }, null, 2)}\n`);
     console.log(`[plan] Rellena proyectos/${id}/plan.json (ahora es un ejemplo). ${reglasPlan('parte')}${ideas.length ? `\n- Ideas visuales de los últimos videos, para no repetirlas: ${ideas.join(' · ')}` : ''}`);
   }
   if (!elegida) console.log(`[prueba] proyectos/${id}/${ARCHIVO_PRUEBA}: sin receta ni predicción, y fuera de la cola. Prueba lo que el dueño pidió.`);
-  else console.log(`${decirReceta(id, elegida)}\nCada «beat» es aquí una parte.\n${textoReceta(elegida.receta)}${orden ? `\nLo que más necesita mejorar el canal ahora: ${orden}` : ''}`);
+  else console.log(`${decirReceta(id, elegida)}\nCada «beat» es aquí una parte.\n${textoReceta(elegida.receta)}${orden ? `\nLo que más necesita mejorar el canal ahora: ${orden}` : ''}\n\n${textoLecciones(RAIZ, calcularLazo().pid.formula)}`);
 } else if (op.paso === 'piezas') {
   if (typeof op.usar === 'string') usarPiezas(op.usar); else verPiezas();
 } else if (op.paso === 'inventario') {

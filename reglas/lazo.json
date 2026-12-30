@@ -1,6 +1,6 @@
 {
   "version": "lazo/1",
-  "nota": "Lazo de mejora (scripts/lazo.mjs). exentos: videos anteriores al 2026-12-25; no añadas nuevos; el dueño sacó 5 el 2026-12-25 para medirlos en el lote 1 y cuenta_conjunta_trampa el 2026-12-28 (rehecho en Flash 3D). lotesEnMedicion: cuántos lotes llenos pueden seguir midiéndose cuando se abre otro (0 = hay que cerrar el anterior; 1 = decisión del dueño, 2026-12-25; 2 = delegado por el dueño el 2026-12-26 para abrir lote 3 con panza_25; 0 = decisión del dueño, 2026-12-27: un solo grupo de 5 a la vez, los videos de prueba no cuentan). Solo el dueño cambia metas y umbrales.",
+  "nota": "Lazo de mejora (scripts/lazo.mjs). exentos: videos anteriores al 2026-12-25; no añadas nuevos; el dueño sacó 5 el 2026-12-25 para medirlos en el lote 1 y cuenta_conjunta_trampa el 2026-12-28 (rehecho en Flash 3D). lotesEnMedicion: cuántos lotes llenos pueden seguir midiéndose cuando se abre otro (0 = hay que cerrar el anterior; 1 = decisión del dueño, 2026-12-25; 2 = delegado por el dueño el 2026-12-26 para abrir lote 3 con panza_25; 0 = decisión del dueño, 2026-12-27: un solo grupo de 5 a la vez, los videos de prueba no cuentan; null = sin límite, decisión del dueño, 2026-12-30: publica y prueba cuanto quiera, los grupos de 5 se llenan en orden y el que sobra de un tipo pasa al siguiente). Solo el dueño cambia metas y umbrales.",
   "meta": {
     "retencionPct": 25,
     "compartidosPor1k": 1.5,
@@ -15,7 +15,7 @@
     "cambio": 1,
     "exploratorio": 1
   },
-  "lotesEnMedicion": 0,
+  "lotesEnMedicion": null,
   "diaAlerta": 2,
   "diaEstable": 7,
   "ventanaBase": 10,

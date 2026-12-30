@@ -29,7 +29,8 @@ import { arreglar, arreglarCamara, arreglarRitmo, ordenarNumeros } from './chat_
 import { anotarEstilo, anotarModo } from './guardian_reparto.mjs';
 import { decirAlDia } from './datos_al_dia.mjs';
 import { PEDIR_ENCAJE, comprobarActiva, decidirEncaje, decirReceta, elegirReceta, guiaEncaje, leerEncaje, leerReceta, textoReceta } from './recetas_gancho.mjs';
-import { calcularLazo, cupoLazo, motivoPrediccion, predecir } from './lazo.mjs';
+import { calcularLazo, cupoLazo, motivoPrediccion, predecir, tiposLibres } from './lazo.mjs';
+import { textoLecciones } from './lecciones_guion.mjs';
 import { esAuto, esChat, estilosDisponibles } from './modo_rapido.mjs';
 import { esPrueba, marcarPrueba } from './pruebas.mjs';
 import { NO_APLICA, abrirVentana, elegir, preguntar, quienPide } from './permiso_dueno.mjs';
@@ -63,9 +64,7 @@ export const idDeTema = (tema) => String(tema).normalize('NFD').replace(/[\u0300
 
 /** Qué tipo de video admite el lote actual, para que el chat no proponga uno ya completo. */
 function repartoLibre(raiz) {
-  const { config, lotes } = calcularLazo(raiz);
-  const abierto = lotes.at(-1) && !lotes.at(-1).lleno ? lotes.at(-1) : null;
-  const libres = Object.entries(config.reparto).filter(([tipo, max]) => (abierto?.miembros || []).filter((m) => m.prediccion.tipo === tipo).length < max).map(([t]) => t);
+  const libres = tiposLibres(raiz);
   return `"tipo" debe ser ${libres.map((t) => `"${t}"`).join(' o ')} (formula = repite lo que funciona; cambio = prueba una sola cosa nueva; exploratorio = tema nuevo).`;
 }
 
@@ -75,11 +74,12 @@ export function preparar({ id, tema, datos = '', raiz = RAIZ, via = 'terminal', 
   const elegida = receta && elegirReceta(id, receta, { raiz }).receta; // una prueba puede ir sin receta
   let orden = '';
   let reparto = '';
-  try { orden = calcularLazo(raiz).pid.orden; reparto = repartoLibre(raiz); } catch { /* sin mediciones todavía */ }
+  let formula = null;
+  try { ({ orden, formula } = calcularLazo(raiz).pid); reparto = repartoLibre(raiz); } catch { /* sin mediciones todavía */ }
   fs.mkdirSync(r.chat, { recursive: true });
   anotarModo(id, modo, via, raiz);
   anotarEstilo(id, estilosDisponibles(raiz).find((e) => e.id === 'laboratorio_2d'), via, raiz);
-  fs.writeFileSync(r.pegar, `${textoInicial({ tema, orden, datos, reparto, receta: elegida ? textoReceta(elegida) : '' })}\n`);
+  fs.writeFileSync(r.pegar, `${textoInicial({ tema, orden, datos, reparto, receta: elegida ? textoReceta(elegida) : '', lecciones: textoLecciones(raiz, formula) })}\n`);
   return r.pegar;
 }
 
@@ -419,7 +419,7 @@ function decirCorreccion(id, errores) {
 }
 
 /** Lo que el agente escribe de una vez. Con varios temas, las reglas se dicen una sola vez. */
-export function textoAuto(videos, { orden = '', datos = '', reparto = '', conPlan = true, ideas = [] } = {}) {
+export function textoAuto(videos, { orden = '', datos = '', reparto = '', conPlan = true, ideas = [], lecciones = '' } = {}) {
   const uno = videos.length === 1;
   const receta = videos.some((v) => !v.receta) ? '' : uno ? textoReceta(videos[0].receta) : `Cada video lleva su propia receta del arranque:\n${videos.map((v) => `${v.id} → ${textoReceta(v.receta)}`).join('\n')}`;
   const tema = uno ? videos[0].tema : `son ${videos.length} videos distintos, uno por archivo:\n${videos.map((v) => `- ${v.id}: ${v.tema}`).join('\n')}`;
@@ -431,7 +431,7 @@ ${reglasPlan()}
 ${ideas.length ? `- Ideas visuales de los últimos videos, para no repetirlas: ${ideas.join(' · ')}\n` : ''}
 "plan": ${JSON.stringify(EJEMPLO_PLAN)}
 Si corriges un texto y el plan deja de coincidir, devuelve también "plan" entero.` : '';
-  return `${textoInicial({ tema, orden, datos, reparto, receta })}${plan}
+  return `${textoInicial({ tema, orden, datos, reparto, receta, lecciones })}${plan}
 
 DÓNDE SE ESCRIBE
 ${videos.map((v) => `- proyectos/${v.id}/chat/respuesta.json`).join('\n')}
@@ -474,9 +474,10 @@ export async function prepararAuto(temas, { proyecto = '', datos = '', raiz = RA
   }
   let orden = '';
   let reparto = '';
-  try { orden = calcularLazo(raiz).pid.orden; reparto = repartoLibre(raiz); } catch { /* sin mediciones todavía */ }
+  let formula = null;
+  try { ({ orden, formula } = calcularLazo(raiz).pid); reparto = repartoLibre(raiz); } catch { /* sin mediciones todavía */ }
   // En un archivo y no en pantalla: las salidas largas de una orden se recortan y se perderían reglas.
-  const texto = textoAuto(videos, { orden, datos, reparto, conPlan: !prueba, ideas: ultimasIdeas(raiz, videos.map((v) => v.id)) });
+  const texto = textoAuto(videos, { orden, datos, reparto, conPlan: !prueba, ideas: ultimasIdeas(raiz, videos.map((v) => v.id)), lecciones: textoLecciones(raiz, formula) });
   for (const v of videos) fs.writeFileSync(rutas(v.id, raiz).pegar, `${texto}\n`);
   return { videos, texto };
 }

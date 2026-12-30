@@ -90,7 +90,7 @@ export const EJEMPLO = {
 const linea = (notas, nombres) => nombres.map((n) => (notas[n] ? `${n} (${notas[n]})` : n)).join(', ');
 
 /** El único texto que se pega para empezar el video. */
-export function textoInicial({ tema, orden = '', datos = '', reparto = '', receta = '' }) {
+export function textoInicial({ tema, orden = '', datos = '', reparto = '', receta = '', lecciones = '' }) {
   return `Eres guionista y director de un canal de videos verticales en español sobre dinero, trámites y familia. La mayoría del público tiene más de 55 años y vive en varios países. Haz el video completo sobre este tema:
 
 TEMA: ${tema}
@@ -112,7 +112,7 @@ ${receta ? `- ${receta}\n` : ''}- En el beat 2 (segundos 4 a 10) pasa algo nuevo
 - "respiro" es el número del beat con la revelación más fuerte (ni el primero ni el último): después de él la voz hace una pausa.
 - Las pausas se escriben dentro del texto, justo después de una palabra, y no se leen: [pausa larga] antes de la sorpresa o después de la revelación (una cada 5 beats, nunca en el 1), [pausa] para que se entienda un dato y [seguido] tras un punto, cuando hay prisa o discusión. Donde no marques nada, la voz respira normal.
 - Prohibido: "casi nadie", "lo que nadie te dice", "pero ojo", "en este video", "se recomienda" y repetir el mismo molde en todos los beats.
-${orden ? `- Lo que más necesita mejorar el canal ahora mismo: ${orden}\n` : ''}
+${orden ? `- Lo que más necesita mejorar el canal ahora mismo: ${orden}\n` : ''}${lecciones ? `\n${lecciones}\n` : ''}
 # 2. Lo que se ve (campos "actores" y "acciones")
 
 El video es UN SOLO PLANO: un mundo donde los actores aparecen, cambian y se quedan, y la cámara viaja sola entre ellos. Tú decides qué pasa y en qué palabra; el programa decide dónde, el tamaño exacto y la cámara. No des coordenadas.

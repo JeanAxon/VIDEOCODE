@@ -1,0 +1,10 @@
+{
+  "version": "prediccion/1",
+  "proyecto": "calentar_carro_frio",
+  "lote": 4,
+  "tipo": "cambio",
+  "retencionPct": 30,
+  "causa": "mitad",
+  "cambio": "Adelantar el giro y abrir una pregunta nueva antes de la caída",
+  "registradaEn": "2026-12-30T18:50:30.296Z"
+}
