@@ -19,7 +19,7 @@ const E = (cara, porte = [0, 0, 0, 0, 0, 0], temblor = [0, 0, 0, 0]) => {
 export const EMOCIONES = {
   calma: { linea: 1, ceja: 0.2, boca: 0.45, ancho: 0.092, abre: 1.03, porte: [0, 0, -0.01, 0, 0.02, 0], temblor: [0, 0, 0, 0] }, // la calma no se exagera: es el contraste
   feliz: E({ ceja: 0.6, boca: 1, ancho: 0.120, abre: 1.04, abajo: 0.25, abreBoca: 0.020, dientes: 1, rubor: 0.25 }, [-0.035, 0.012, -0.05, 0, 0.08, 0]),
-  risa: E({ ceja: 0.75, boca: 1, ancho: 0.122, abreBoca: 0.070, dientes: 1, abre: 0.62, abajo: 0.6, rubor: 0.4 }, [-0.07, 0.022, -0.15, 0, 0.09, 0.01], [1, 0, 0, 0]),
+  risa: E({ ceja: 0.75, boca: 1, ancho: 0.122, abreBoca: 0.070, dientes: 1, abre: 0.85, abajo: 0.45, rubor: 0.4 }, [-0.07, 0.022, -0.15, 0, 0.09, 0.01], [1, 0, 0, 0]),
   enojo: E({ enojo: 1, ceja: -0.75, boca: -0.8, ancho: 0.088, abre: 0.92, abajo: 0.35, nariz: 0.6, rubor: 0.4 }, [0.09, 0.030, 0.07, 0, 0, 0], [0, 0, 0, 1]),
   triste: E({ ceja: 0.5, pena: 1.2, boca: -0.9, ancho: 0.070, abre: 0.88, junta: 0.3, dientes: 0.1, mira: [0, -0.25] }, [0.10, -0.028, 0.20, 0, 0.09, 0.012], [0, 0.25, 0, 0]),
   susto: E({ ceja: 1.25, pena: 0.6, abre: 1.34, boca: -0.15, ancho: 0.066, abreBoca: 0.070, dientes: 0.4 }, [-0.10, 0.042, -0.04, 0, 0, 0.03], [0, 0, 1, 0]),
@@ -49,7 +49,10 @@ export const SIN_PORTE = { porte: [0, 0, 0, 0, 0, 0], temblor: [0, 0, 0, 0], rub
 
 /** Brazo libre (s: 1 su izquierda, -1 su derecha), en metros desde la cadera, según la emoción. null: el brazo cuelga como siempre. */
 export function brazosDe(p, emo, s, reposo) {
-  const F = p.ficha; const L = F.brazo[0] + F.brazo[1]; const h = F.hombro[1]; const caido = (fuera, frente, alza, pose, palma, X = EXAGERA.brazos) => ({ ...reposo, en: [reposo.en[0] + s * fuera * L * X, reposo.en[1] + alza * L * X, reposo.en[2] + frente * L * X], pose, ...(palma && { palma }) });
+  const F = p.ficha; const L = F.brazo[0] + F.brazo[1]; const h = F.hombro[1];
+  // un brazo libre nunca pide más de lo que mide: queda margen para cuando el cuerpo se echa atrás
+  const alcanza = (q) => { const H = [s * F.hombro[0], h, 0]; const d = q.map((v, i) => v - H[i]); const l = Math.hypot(...d); const k = Math.min(1, (0.88 * L) / l); return H.map((v, i) => v + d[i] * k); };
+  const caido = (fuera, frente, alza, pose, palma, X = EXAGERA.brazos) => ({ ...reposo, en: alcanza([reposo.en[0] + s * fuera * L * X, reposo.en[1] + alza * L * X, reposo.en[2] + frente * L * X]), pose, ...(palma && { palma }) });
   const pecho = (y) => (p.vestido?.radio || p.rTorso || (() => 0.31))(y) * (F.hondo || 0.8) + (p.frente?.(y) || 0); const juntas = (y, z, dedos) => ({ loc: true, en: [s * 0.052, y, Math.max(z, pecho(y) + 0.13)], dedos: [-s * 0.22, ...dedos], palma: [-s, 0.05, 0.05], pose: 'abierta', codo: [s, -0.7, -0.2] });
   switch (emo) {
     case 'susto': return { loc: true, en: [s * (F.hombro[0] + 0.19), h - 0.02 * L, Math.max(0.52 * L, pecho(h - 0.10 * L) + 0.14)], dedos: [-s * 0.12, 1, 0.1], palma: [-s * 0.1, -0.1, 1], pose: 'abierta', codo: [s * 0.7, -1, -0.2] };

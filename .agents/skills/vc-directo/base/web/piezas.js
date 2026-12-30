@@ -2,7 +2,9 @@
 // pz = @libreria/piezas3d · d2 = @libreria/personajes2d · lugar2d = @libreria/escenarios2d
 import * as pz from '@libreria/piezas3d/index.js';
 import * as d2 from '@libreria/personajes2d/index.js';
+import { fotografiaDe, iluminar } from '@motor/fotografias.js';
 import { escenario as lugar2d } from '@libreria/escenarios2d/index.js';
+import { crearCieloNoche } from '@libreria/cielo3d/index.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 let MUNDO = null; // null: los dos de medio cuerpo · 'm': mundo en metros · { svg }: plano 2D
@@ -34,23 +36,43 @@ function persona(tipo, { crear = pz.crearPersona, alto, cabeza = 'cine', rasgos 
   if (typeof tipo !== 'string') tipo = p.ficha.nombre;
   p.nombre = tipo; p.hecho = null; p.falta = { I: 0, D: 0 }; // centímetros que le faltaron a cada brazo para llegar a lo pedido
   const posar = p.posar.bind(p); p.posar = (o = {}) => {
-    p.hecho = o; const r = posar(o); if (o.piso !== null) for (const m of p.piernas || []) if (m.sombra) m.sombra.position.y = ((o.piso ?? .004) - p.grupo.position.y) / p.grupo.scale.y; /* piso: altura real, en metros; hay personajes de otros videos que no cuentan la escala */ for (const [l, i, q] of [['I', 1, o.manoI], ['D', 0, o.manoD]]) { const F = p.ficha, W = p.brazos[i].mano.position; if (!q) { p.falta[l] = 0; continue; }
+    p.hecho = o; const r = posar(o); if (o.piso !== null) for (const m of p.piernas || []) if (m.sombra) m.sombra.position.y = ((o.piso ?? .004) - p.grupo.position.y) / p.grupo.scale.y; /* piso: altura real, en metros; hay personajes de otros videos que no cuentan la escala */ for (const [l, i, q] of [['I', 1, o.manoI], ['D', 0, o.manoD]]) { const F = p.ficha, W = p.brazos[i].mano.position; if (!q || q.suelto) { p.falta[l] = 0; continue; } /* a un brazo que solo cuelga nadie le pidió llegar a nada */
       const P = q.loc ? v3(...q.en) : p.grupo.worldToLocal(v3(...q.en)), estirado = P.distanceTo(hombroDe(p, i)) > (F.brazo[0] + F.brazo[1]) * .99 * (q.estira || 1);
       p.falta[l] = estirado ? P.distanceTo(W) * p.grupo.scale.y * 100 : 0; } return r; };
   p.marco = new T.Group(); p.marco.add(p.grupo); GENTE.push(p); return pieza(p);
 }
+/** Cielo que se ve por las ventanas de una casa, según la hora: también decide qué luz rebota dentro. De día, el fondo del video. */
+const CIELOS = { noche: ['#050914', '#0a1226', '#18233f', '#0b0f18'], atardecer: ['#4d6296', '#c98f7c', '#f3b27c', '#6d5348'] }, cielosHechos = {};
+function cieloDe(hora) {
+  const c = VIDEO.foto && CIELOS[hora]; if (!c) return undefined; if (cielosHechos[hora]) return cielosHechos[hora];
+  const l = document.createElement('canvas'); l.width = 1024; l.height = 512; const g = l.getContext('2d'), d = g.createLinearGradient(0, 0, 0, 512); [0, .34, .497, .52].forEach((k, i) => d.addColorStop(k, c[i])); g.fillStyle = d; g.fillRect(0, 0, 1024, 512);
+  if (hora === 'noche') for (let i = 0; i < 260; i++) { const az = (n) => { const s = Math.sin(i * 127.1 + n * 311.7) * 43758.5453; return s - Math.floor(s); }; g.fillStyle = `rgba(214,226,255,${.15 + .55 * az(3) ** 3})`; g.fillRect(az(1) * 1024, az(2) * 225, 1.3, 1.3); }
+  const t = new T.CanvasTexture(l); t.mapping = T.EquirectangularReflectionMapping; t.colorSpace = T.SRGBColorSpace; return cielosHechos[hora] = t;
+}
+/** De noche, tras los vidrios, el cielo estrellado de verdad (libreria/cielo3d). */
+let FUERA = null;
+function cieloFuera(si) { if (si && !FUERA) S2.add((FUERA = crearCieloNoche({ nubes: .05 })).grupo); if (FUERA) FUERA.grupo.visible = si; }
 /** Abre un plano en metros. luz: atardecer manana banco sol noche oscuro (o { modo, de, a, lamp }). fondo: color o textura. ver: lo que sale. */
-function mundo({ luz = 'manana', fondo = VIDEO.fondo, ver = [] } = {}) {
+function mundo({ luz = 'manana', fondo, ver = [], foto = globalThis.__VC_FOTO__ } = {}) {
+  if (foto) FOTO_PLANO = { ...(typeof foto === 'string' ? { nombre: foto } : foto), hora: luz.modo || luz }; // foto: 'intriga', o la del beat
+  fondo ??= (ver.some((p) => (p.marco || p.grupo || p.g || p).userData?.interior) && cieloDe(luz.modo || luz)) || VIDEO.fondo;
   MUNDO = 'm'; S2.environmentIntensity = luces2.poner(luz);
-  S2.background = fondo.isTexture ? fondo : new T.Color(fondo);
-  for (const p of ver) (p.marco || p.grupo || p.g || p).visible = true;
+  S2.background = fondo.isTexture ? fondo : new T.Color(fondo); cieloFuera(Boolean(cielosHechos.noche) && fondo === cielosHechos.noche);
+  for (const p of ver) {
+    const o = p.marco || p.grupo || p.g || p; o.visible = true; if (!VIDEO.foto || !o.userData.interior) continue;
+    if (!o.userData.vidrios) { const l = new Map(); o.traverse((q) => { const m = q.material; if (m?.isMeshPhysicalMaterial && m.transparent && m.opacity < .2) l.set(m, [m.opacity, m.envMapIntensity]); }); Object.defineProperty(o.userData, 'vidrios', { value: l, enumerable: false }); }
+    const k = fondo === cielosHechos.noche ? .3 : 1; for (const [m, [a, e]] of o.userData.vidrios) { m.opacity = a * k; m.envMapIntensity = e * k; } // de noche el vidrio no vela lo oscuro de fuera
+  }
 }
 /** Plano 2D entero (lienzo de 720 × 1280): devuelve el SVG del segundo u. */
 const dibujo = (svg) => { MUNDO = { svg }; };
 
+/** Fotografía del plano: { nombre, sol, hora }; la escribe `montar` o `mundo({ foto })`. La tabla y las luces, comunes a todos los modos: motor/fotografias.js. */
+let FOTO_PLANO = null;
+
 // Todo vuelve a su sitio antes de cada fotograma: así cada uno se dibuja solo, en cualquier orden.
 function restaurar() {
-  MUNDO = null; AZ_LUZ = 0; TOQUES.length = 0; USOS.length = 0; MIRAN.length = 0; for (const p of GENTE) { p.hecho = null; p.rayos?.quitar(); }
+  MUNDO = null; AZ_LUZ = 0; FOTO_PLANO = null; NITIDO = ENFOQUE = BARRE = 0; PULSO = null; for (const o of SIN_CABEZA) o.visible = true; SIN_CABEZA.length = 0; TOQUES.length = 0; USOS.length = 0; MIRAN.length = 0; for (const p of GENTE) { p.hecho = null; p.rayos?.quitar(); }
   if (!PARTIDA) { PARTIDA = []; const guarda = (o) => PARTIDA.push([o, o.parent, o.visible, o.position.clone(), o.quaternion.clone(), o.scale.clone()]);
     const cuerpos = new Set(GENTE.map((p) => p.marco)); // el cuerpo se posa entero en cada plano; tocar sus partes le borraría dientes y párpados
     for (const r of PIEZAS) if (cuerpos.has(r)) guarda(r); else r.traverse(guarda); }
@@ -63,13 +85,18 @@ function restaurar() {
  */
 const RELOJ = (globalThis.RELOJ_TELA ??= { plano: 0, repaso: null, hay: false }), PASADO = new Map();
 function conPasado(n, [inicio, f], t) {
-  const hacer = (u, k) => { reset(); AL.f = null; RELOJ.u = u; RELOJ.repaso = k; try { f(inicio + u, u); } finally { RELOJ.repaso = null; } };
-  if (RELOJ.plano !== n) { RELOJ.plano = n; PASADO.delete(n); } // las telas solo recuerdan un plano
+  const hacer = (u, k) => { reset(); AL.f = null; REAL = null; RELOJ.u = u; RELOJ.repaso = k; try { f(inicio + u, u); } finally { RELOJ.repaso = null; } };
+  const dueño = n; n += MITAD * 1e3; if (RELOJ.plano !== n) { RELOJ.plano = n; PASADO.delete(n); } // las telas solo recuerdan un plano
   const u = Math.max(0, t - inicio); let k = PASADO.get(n);
-  if (k === undefined) { RELOJ.hay = false; hacer(0, 0); k = RELOJ.hay ? 0 : Infinity; }
+  if (typeof shots !== 'undefined' && !TRAZOS.has(n)) { // por dónde pasa lo que mira la cámara: una vez por plano y página (en los demás modos no se sabe cuánto dura el plano)
+    const dura = Math.max(.1, (shots[dueño + 1]?.[0] ?? VO.dur) - inicio), N = Math.max(2, Math.ceil(dura / .15)); RASTREO = new Map(); PASADO.delete(n); k = undefined;
+    try { for (let i = 0; i <= N; i++) { hacer(dura * i / N, 0); if (MUNDO !== 'm') break; } TRAZOS.set(n, RASTREO); } finally { RASTREO = null; }
+  }
+  TRAZO = TRAZOS.get(n);
+  if (k === undefined) { RELOJ.hay = false; hacer(0, 0); k = RELOJ.hay ? 0 : Infinity; const cabezas = () => GENTE.filter((p) => p.marco.visible).map((p) => { p.marco.updateWorldMatrix(true, true); return p.cabeza.getWorldPosition(v3(0, 0, 0)); }); CARAS = cabezas(); if (VIDEO.foto && !RELOJ.hay) { hacer(Math.max(0, (shots[dueño + 1]?.[0] ?? VO.dur) - inicio - .05), 0); CARAS.push(...cabezas()); } /* dónde empieza y dónde acaba cada quien */ } // la ventana de luz se coloca una vez por plano
   for (; k < Math.floor(u * 15 + 1e-6); ) hacer(++k / 15, k);
   PASADO.set(n, k); hacer(u, null); if (RELOJ.repaso === null) RELOJ.u = null;
-  if (MUNDO === 'm') luces2.seguir(AZ_LUZ);
+  if (MUNDO === 'm') { luces2.seguir(AZ_LUZ); iluminar(luces2, S2, FOTO_PLANO, AZ_LUZ); }
 }
 
 /* ---------- actuación en metros */
@@ -82,8 +109,8 @@ const LISA = { ceja: 0, pena: 0, enojo: 0, cejaI: 0, cejaD: 0, abre: 1, abajo: 0
 const cara = (nombre, voz = 0, extras = {}) => { const c = CARA[nombre]; if (!c) throw new Error(`cara «${nombre}»: hay ${Object.keys(CARA).join(', ')}`); return { ...pz.conVoz(c, voz), ...extras }; };
 /** Brazo caído al lado del cuerpo, por fuera de la ropa que lleve. va: cuánto adelanta la mano al caminar. */
 function caido(p, s, va = 0) {
-  const F = p.ficha, R = p.vestido?.radio || p.rTorso, c = R ? Math.max(...[-.05, .04, .15].map((y) => R(y))) : Math.max(...F.torso.filter((q) => q[0] < .3).map((q) => q[1])), x = Math.max(F.hombro[0] + .03, c + F.rBrazo[2] + .018); // cuelga pegado al cuerpo
-  return { loc: true, en: [s * x, F.hombro[1] - (F.brazo[0] + F.brazo[1]) * (.965 - .25 * Math.abs(va)), .045 + va], dedos: [-s * .05, -1, .16 + 1.6 * va], palma: [-s, 0, -.12], pose: 'relajada', codo: [s * .25, -.2, -1] };
+  const F = p.ficha, R = p.vestido?.radio || p.rTorso, c = R ? Math.max(...[-.05, .04, .15].map((y) => R(y))) : Math.max(...F.torso.filter((q) => q[0] < .3).map((q) => q[1])), x = Math.max(F.hombro[0] + .03, c + F.rBrazo[2] + .043); // cuelga pegado al cuerpo; la tela sobresale hasta 3 cm de R
+  return { loc: true, suelto: true, en: [s * x, F.hombro[1] - (F.brazo[0] + F.brazo[1]) * (.965 - .25 * Math.abs(va)), .045 + va], dedos: [-s * .05, -1, .16 + 1.6 * va], palma: [-s, 0, -.12], pose: 'relajada', codo: [s * .45, -.2, -.9] };
 }
 /**
  * Actuación por momentos: gente(p, u, [{ en: [x, z], giro, cara, manoI, manoD, inclina, cabeza }, { t: .6, cara: ... }, { t: 1, gesto: 'señalar' }]).
@@ -92,7 +119,9 @@ function caido(p, s, va = 0) {
  * La emoción de `cara` pone también el porte y los brazos libres; lo que se escribe manda. brazos: false los deja caídos.
  * peso: -1 a 1, sobre qué pierna carga (+: su izquierda) · baja: metros que dobla las rodillas · salta: metros que despega · abre: pies más separados · hombros: cuánto los sube.
  */
-function gente(p, u, claves, o = {}) {
+const gente = (p, u, claves, o = {}) => alFinal(p, () => genteDe(p, u, claves, o));
+const alFinal = (p, f) => (p.peinarAlFinal ? p.peinarAlFinal(f) : f());
+function genteDe(p, u, claves, o) {
   let v = { en: [0, 0], giro: 0, sienta: null, peso: 0, baja: 0, salta: 0, abre: 0, manoI: null, manoD: null, emo: null, brazos: true }; const cambios = [];
   const mano = (q, s) => (q === undefined ? undefined : { cab: 0, enCab: [0, 0, 0], ...(q || caido(p, s)) }); // cab: 1 si va pegada a la cabeza
   const lista = desplegar(p, u, claves).map((c, n) => {
@@ -111,36 +140,54 @@ function gente(p, u, claves, o = {}) {
     return r;
   };
   // al cambiar de emoción se parpadea: es lo que hace cualquiera
-  const r = pz.actuar(p, u, lista, { parpadea: [...pz.parpadeosVivos(GENTE.indexOf(p), u + 1), ...cambios.slice(1).filter((c) => c.emo !== 'susto' && c.emo !== 'sorpresa').map((c) => c.t + .02)], fase: GENTE.indexOf(p) * .37, natural: true, ...o, luego: pegada });
+  const r = pz.actuar(p, u, sinTiron(p, lista), { parpadea: [...pz.parpadeosVivos(GENTE.indexOf(p), u + 1), ...cambios.slice(1).filter((c) => c.emo !== 'susto' && c.emo !== 'sorpresa').map((c) => c.t + .02)], fase: GENTE.indexOf(p) * .37, natural: true, ...o, luego: pegada });
   const ven = claves.filter((c, n) => c.ve !== undefined && (!n || (c.t || 0) <= u)).slice(-2); if (ven.length) { const f = { p, pasos: ven.map((c) => ({ a: c.ve, k: claves[0] === c ? 1 : pz.curva((u - (c.t || 0)) / .30) })), cuello: !(r.manoI?.cab > .001 || r.manoD?.cab > .001) }; MIRAN.push(f); if (!ven.some((c) => c.ve === 'camara')) buscar(f); }
   return r;
+}
+/** Segundos que pide un cambio de pose para que la mano no salga disparada: cuanto más lejos va, más tarda. Lo que ya toca algo no cambia. */
+function sinTiron(p, lista) {
+  const F = p.ficha, e = p.grupo.scale.y, S = {}, donde = (m) => (m.cab > .5 ? [m.en[0], F.hombro[1] + .40, .20] : m.en), VEL = 3.4, ARCO = .64; // m/s · lo que añade el arco de `pegada` (.16 × 4) cuando la mano va a la cara o sale de ella
+  lista.forEach((c, n) => { let d = 0; for (const k of ['manoI', 'manoD']) { let m = c[k]; if (!m) continue; if (!m.loc) { S[k] = null; continue; } const q = donde(m), base = S[k]?.base; if (m.cab > .5 && base) m = c[k] = { ...m, en: base }; /* a la cara la lleva `pegada`: si además se mueve `en`, avanza el doble */ q.base = m.en; q.cara = m.cab > .5; if (S[k]) d = Math.max(d, Math.hypot(...q.map((v, i) => v - S[k][i]), q.cara !== S[k].cara ? ARCO : 0) * e); S[k] = q; } const a = lista[n - 1], suelta = (m) => !m || m.loc; if (n > 1 && a.largo && suelta(c.manoI) && suelta(c.manoD)) c.t = Math.max(c.t || 0, a.t + a.d * .55); /* el momento siguiente espera a que la mano casi llegue: si no, las dos prisas se suman */
+    if (n && !c.seco) { const pide = d * 3.72 / VEL; c.largo = pide > (c.d ?? .36); c.d = Math.max(c.d ?? .36, pide); } }); return lista;
 }
 /** Miradas de este fotograma. Las que van a la cámara se resuelven cuando la cámara ya está puesta. */
 const MIRAN = [];
 const PUNTO = (a) => (a === 'camara' ? CA().position : a.cabeza ? a.cabeza.getWorldPosition(v3(0, 0, 0)) : Array.isArray(a) ? v3(...a) : raizDe(a).getWorldPosition(v3(0, 0, 0)));
-function buscar({ p, pasos, cuello }) {
+function buscar({ p, pasos, cuello, luego }) {
   const [a, b] = pasos.length > 1 ? pasos : [null, pasos[0]], A = a?.a && PUNTO(a.a), B = b.a && PUNTO(b.a);
-  if (A && B) p.mirar(A.lerp ? A.clone().lerp(B, b.k) : B, { cuello }); else if (B) p.mirar(B, { k: b.k, cuello }); else if (A) p.mirar(A, { k: 1 - b.k, cuello });
+  if (A && B) p.mirar(A.lerp ? A.clone().lerp(B, b.k) : B, { cuello }); else if (B) p.mirar(B, { k: b.k, cuello }); else if (A) p.mirar(A, { k: 1 - b.k, cuello }); luego?.();
 }
 const alPublico = () => { if (MUNDO === 'm') for (const f of MIRAN) if (f.pasos.some((q) => q.a === 'camara')) buscar(f); };
 /**
  * Camina o corre: camina(p, u, { de: [x, z], a: [x, z], ritmo: 'normal' }). ritmo: paseo normal prisa trote corre, o m/s. por: [[x, z]…] para rodear algo; suelo: [escalera]: pisa sus escalones; giro1: hacia dónde queda.
+ * Cara: una, o varias con su segundo, [[0, cara('calma')], [3, cara('susto')]]: el cuerpo pasa de una emoción a otra sin tirón.
  * Con t1 se ajusta para llegar entonces (nunca a cámara lenta: si sobra tiempo, llega y espera). manoI, manoD: brazo ocupado. Devuelve { fin, golpes }: cuándo llega y cada pisada, para el sonido.
  */
 function camina(p, u, { manoI, manoD, ...o }, c = CARA.calma) {
-  const n = GENTE.indexOf(p), m = pz.andar(p, u, { ...o, suelo: o.suelo && (SUELOS.get(o.suelo[0]) || SUELOS.set(o.suelo[0], o.suelo.map(raizDe)).get(o.suelo[0])) }), k = pz.parpadeosVivos(n, u + 1).reduce((a, t) => Math.max(a, pz.pulso(u, t, .17)), 0), f = { ...LISA, ...c };
-  for (const q of ['abre', 'abreI', 'abreD']) if (f[q] != null) f[q] *= 1 - k;
-  const r = m.anda ? m : pz.vida({ ...m, cara: f, asiento: null }, u, { semilla: n * .37, escala: p.grupo.scale.y }); // parado antes y después: vivo, no congelado
-  const con = pz.encarnar({ ...r, cara: r.cara || f }, { t: u, semilla: n * .37, cuerpo: .75 }); p.posar({ ...con, ...(manoI && { manoI }), ...(manoD && { manoD }) }); return m;
+  const caras = Array.isArray(c) ? c : [[0, c]], n = GENTE.indexOf(p), m = pz.andar(p, u, { ...o, suelo: typeof o.suelo === 'function' ? o.suelo : o.suelo && (SUELOS.get(o.suelo[0]) || SUELOS.set(o.suelo[0], o.suelo.map(raizDe)).get(o.suelo[0])) }), k = pz.parpadeosVivos(n, u + 1).reduce((a, t) => Math.max(a, pz.pulso(u, t, .17)), 0);
+  const con = (cual) => {
+    const f = { ...LISA, ...cual }; for (const q of ['abre', 'abreI', 'abreD']) if (f[q] != null) f[q] *= 1 - k;
+    const t0 = o.t0 || 0, quieto = u >= m.fin ? u - m.fin : t0 - u; // parado antes y después: vivo, no congelado; entra poco a poco, sin tirón
+    const r = m.anda || quieto <= 0 ? m : pz.vida({ ...m, cara: f, asiento: null }, u, { semilla: n * .37, escala: p.grupo.scale.y, fuerza: pz.curva(quieto / .9) });
+    return pz.encarnar({ ...r, cara: r.cara || f }, { t: u, semilla: n * .37, cuerpo: .75 });
+  };
+  let i = 0; while (i < caras.length - 1 && u >= caras[i + 1][0]) i++;
+  const x = i ? (u - caras[i][0]) / .6 : 1, r = x < 1 ? pz.pasar(con(caras[i - 1][1]), con(caras[i][1]), x, pz.mezclar) : con(caras[i][1]);
+  p.posar({ ...r, ...(manoI && { manoI }), ...(manoD && { manoD }) }); return m;
 }
 const SUELOS = new Map();
+/** Mano que descansa sobre el muslo de quien está sentado. alto: altura del asiento; l: 1 izquierda, -1 derecha. */
+function enMuslo(p, alto, l) {
+  const e = p.grupo.scale.y, F = p.ficha, H = [0, alto + .17 * e, 0];
+  // el muslo ya sentado, visto de lado [z, y]: la palma descansa sobre él y los dedos siguen su caída, sin pasar de la rodilla
+  const [a1, b1] = F.pierna, tz = a1 * .92, ty = F.tobillo - H[1] / e - .01, dl = Math.min(Math.hypot(tz, ty), (a1 + b1) * .999), x1 = (a1 * a1 - b1 * b1 + dl * dl) / (2 * dl), h1 = Math.sqrt(Math.max(0, a1 * a1 - x1 * x1)), kz = (tz * x1 - ty * h1) / dl / a1, ky = (ty * x1 + tz * h1) / dl / a1, lm = a1 * .46, sobre = F.rMuslo[1] + .030;
+  return { loc: true, en: [l * (F.cadera + .01), .01 + ky * lm + kz * sobre, kz * lm - ky * sobre], dedos: [-l * .10, ky - .06, kz], palma: [0, -kz, ky], pose: 'apoyada', codo: [l * 1, -.3, -.6] };
+}
 /** Se sienta y se levanta: hombros adelante, cadera atrás y abajo, manos a los muslos. en: [x, z] de la cadera ya sentado; alto: altura del asiento; t: cuándo empieza; levanta: cuándo se levanta. Los pies no se mueven. */
 function sienta(p, u, { en = [0, 0], giro = 0, alto = .45, t = .3, dura = 1.0, levanta: sube = Infinity, cara: c = CARA.calma, luego: mas = [] } = {}) {
   const e = p.grupo.scale.y, F = p.ficha, ad = e * F.pierna[0] * .92, L = girada([1, 0, 0], giro), Z = girada([0, 0, 1], giro), H = [en[0], alto + .17 * e, en[1]], pie = [en[0] + Z[0] * ad, en[1] + Z[2] * ad], de = p.alto * e - .02, A = [pie[0] - Z[0] * .02, de, pie[1] - Z[2] * .02];
   const pies = [-1, 1].map((q) => [pie[0] + L[0] * q * .13 * e, F.tobillo * e, pie[1] + L[2] * q * .13 * e, giro + q * .12, 0]), rod = [-1, 1].map((q) => girada([q * .14, .5, 1], giro));
-  // el muslo ya sentado, visto de lado [z, y]: la palma descansa sobre él y los dedos siguen su caída, sin pasar de la rodilla
-  const [a1, b1] = F.pierna, tz = a1 * .92, ty = F.tobillo - H[1] / e - .01, dl = Math.min(Math.hypot(tz, ty), (a1 + b1) * .999), x1 = (a1 * a1 - b1 * b1 + dl * dl) / (2 * dl), h1 = Math.sqrt(Math.max(0, a1 * a1 - x1 * x1)), kz = (tz * x1 - ty * h1) / dl / a1, ky = (ty * x1 + tz * h1) / dl / a1, lm = a1 * .46, sobre = F.rMuslo[1] + .030;
-  const muslo = (l) => ({ loc: true, en: [l * (F.cadera + .01), .01 + ky * lm + kz * sobre, kz * lm - ky * sobre], dedos: [-l * .10, ky - .06, kz], palma: [0, -kz, ky], pose: 'apoyada', codo: [l * 1, -.3, -.6] }), suelta = (l) => caido(p, l), delante = (l) => ({ loc: true, en: [l * .24, .16, .34], dedos: [-l * .1, -.4, 1], palma: [-l * .3, -1, 0], pose: 'relajada', codo: [l, -.5, -.5] });
+  const muslo = (l) => enMuslo(p, alto, l), suelta = (l) => caido(p, l), delante = (l) => ({ loc: true, en: [l * .24, .16, .34], dedos: [-l * .1, -.4, 1], palma: [-l * .3, -1, 0], pose: 'relajada', codo: [l, -.5, -.5] });
   const m = (h, z) => [A[0] + (H[0] - A[0]) * z, A[1] + (H[1] - A[1]) * h, A[2] + (H[2] - A[2]) * z], q = (a, y) => ({ pos: a, piso: .004, ...y }), D = dura;
   const pasos = [q(A, { giro, pies, rodillas: rod, inclina: 0, lado: 0, tuerce: 0, cabeza: [0, 0, 0], cara: { ...LISA, ...c }, manoI: suelta(1), manoD: suelta(-1) }),
     { t, d: D * .45, ...q(m(.30, .62), { inclina: .50, cabeza: [-.05, 0, 0], manoI: delante(1), manoD: delante(-1) }) }, { t: t + D * .36, d: D * .46, ...q(m(1.03, 1), { inclina: .24, cabeza: [-.02, 0, 0] }) }, { t: t + D * .74, d: D * .42, asiento: alto, ...q(H, { inclina: -.02, manoI: muslo(1), manoD: muslo(-1) }) },
@@ -151,7 +198,7 @@ function sienta(p, u, { en = [0, 0], giro = 0, alto = .45, t = .3, dura = 1.0, l
 /* ---------- manos que sujetan de verdad. lado: 'I' o 'D'. Cada una coloca y además declara el contacto, para que `revisar` lo mida */
 const TOQUES = [], JUNTOS = new Set();
 /** Esta mano toca este objeto en este fotograma. margen: centímetros que se perdonan (2; en ropa blanda, 6). */
-const toca = (p, lado, obj, nombre, margen = 2) => { TOQUES.push({ p, lado, obj, nombre: nombre || raizDe(obj).userData.solido || 'lo que sujeta', margen }); return obj; };
+const toca = (p, lado, obj, nombre, margen = 2) => { TOQUES.push({ p, lado, obj, nombre: nombre || raizDe(obj).userData.solido || 'lo que sujeta', margen }); p.peinar?.(raizDe(obj)); return obj; };
 /** Dos objetos marcados con solido() que van metidos uno en otro a propósito (tapa y frasco): no avisa. */
 const juntos = (a, b) => JUNTOS.add([raizDe(a).id, raizDe(b).id].sort().join('-'));
 const HUECO = [0, -.052, .08], BORDE = [.045, -.05, .094]; // dentro de la mano: rodeando algo y pellizcando un canto
@@ -175,6 +222,20 @@ function bultoDe(p) {
   if (R) for (const y of [.04, .2, .36, .52]) { const r = R(Math.min(y, F.cuello * .85)), h = r * (F.hondo || .8); une(p.torso.matrixWorld, v3(h - r, y, 0), v3(r - h, y, 0), h + .012); const f = p.frente?.(y) || 0; if (f > .02) une(p.torso.matrixWorld, v3((h - r) * .5, y, f), v3((r - h) * .5, y, f), h * .92); }
   p.piernas.forEach((q, i) => { const H = v3((i ? 1 : -1) * F.cadera, .01, 0), W = q.pie.position?.lengthSq() ? q.pie.position.clone() : v3(H.x, -F.pierna[0] - F.pierna[1], 0), K = p.rodillasDe?.[i]?.clone() || H.clone().lerp(W, .5), g = p.vestido ? .035 : .012; une(p.grupo.matrixWorld, H, K.clone(), F.rMuslo[1] + g); une(p.grupo.matrixWorld, K, W, F.rPierna[0] + g * .5); });
   return l;
+}
+/** Habla por teléfono: gente(p, u, claves) con `cel` apoyado en la oreja de ese lado. La mano y el aparato siguen a la cabeza, también cuando mira a alguien o al público, y el pelo se aplasta debajo. */
+function alOido(p, u, cel, claves = [{}], { lado = 'D', nombre = 'el teléfono' } = {}) {
+  return alFinal(p, () => {
+  gente(p, u, claves); const k = `mano${lado}`, o = raizDe(cel), B = medidas(o), f = MIRAN.findLast((q) => q.p === p);
+  const pegar = () => alFinal(p, () => { const a = pz.alOido(p, lado, B); p.posar({ ...p.hecho, [k]: a.mano }); if (f) { const { luego, ...q } = f; buscar(q); } const m = p.brazos[lado === 'I' ? 1 : 0].mano.getWorldPosition(v3(0, 0, 0)), falta = m.sub(v3(...a.mano.en)); /* si el brazo no llega, el aparato se queda en la mano */
+    o.quaternion.copy(a.giro); o.position.copy(a.centro).add(falta).sub(v3(B.cx, B.cy, B.cz).applyQuaternion(a.giro)); o.updateMatrixWorld(true); p.peinar?.(o); });
+  pegar(); toca(p, lado, cel, nombre); if (f) f.luego = pegar; return cel; });
+}
+const MEDIDAS = new WeakMap();
+/** Ancho, alto, grueso y centro propios de un objeto, sin su giro. */
+function medidas(r) {
+  if (MEDIDAS.has(r)) return MEDIDAS.get(r); const q = r.quaternion.clone(), p = r.position.clone(); r.quaternion.identity(); r.position.set(0, 0, 0); r.updateMatrixWorld(true); const b = new T.Box3().setFromObject(r); r.quaternion.copy(q); r.position.copy(p); r.updateMatrixWorld(true);
+  const c = { ancho: b.max.x - b.min.x, alto: b.max.y - b.min.y, grueso: b.max.z - b.min.z, cx: (b.max.x + b.min.x) / 2, cy: (b.max.y + b.min.y) / 2, cz: (b.max.z + b.min.z) / 2 }; MEDIDAS.set(r, c); return c;
 }
 /** Mano que pellizca una tela en `punto` [x, y, z]: va en manoI o manoD; después de gente(), pende(p, lado, tela). */
 const pellizca = (p, lado, punto, { giro = 0, dedos = [-ladoDe(lado) * .2, -.3, .93], palma = [0, -.95, -.3] } = {}) => pz.agarrarCanto(p, ladoDe(lado), punto, { dedos: girada(dedos, giro), palma: girada(palma, giro) });

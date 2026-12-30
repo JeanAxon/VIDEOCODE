@@ -9,11 +9,13 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { ponerFotografia } from './foto_automatica.mjs';
 import { fileURLToPath } from 'node:url';
 import { cargarLimitesDuros, normalizarNombrePerfil, resolverPerfilProyecto } from './limites_duros.mjs';
 import { DUCKING_MISTERIO, PISTA_MISTERIO } from './musica_misterio.mjs';
 import { avisosPausas, leerPausas } from './pausas_voz.mjs';
 import { leerJsonOpcional, vozDeProyecto } from './nucleo_proyectos.mjs';
+import { PISTA_DEFECTO } from './limites_duros.mjs';
 import { PERFILES_VOZ_RECOMENDADOS } from './proveedores_voz/registro.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -400,7 +402,7 @@ export function auditarNarrativaBorrador(borrador, limites = null) {
   const pistasPermitidas = new Set(lim?.musica?.pistasPermitidas || [pistaMusica]);
   if (!pistasPermitidas.has(pistaMusica)) {
     errores.push(
-      `musica_pista "${pistaMusica}" no está permitida en reglas/limites_duros.json. Los videos nuevos usan "misterio".`
+      `musica_pista "${pistaMusica}" no está permitida en reglas/limites_duros.json. Los videos nuevos usan "${PISTA_DEFECTO}".`
     );
   }
 
@@ -507,7 +509,7 @@ export function auditarNarrativaBorrador(borrador, limites = null) {
 
   // 2c) Re-enganches en el arco (proporcional si es corto_dinamico)
   const patronReenganche =
-    /[¿?]|\b(ahora viene|la parte que casi nadie|existe una forma|pero cuidado|pero ojo|por que pasa|y adonde va|y como se|que pasa si|el tercero casi nadie|casi nadie conoce|casi nadie sabe|pero aqui viene|lo que nadie te dice)\b/;
+    /\b(existe una forma|en realidad|el problema es|el detalle es|el error es|lo curioso es|sin embargo|en cambio|al contrario|solo importa|hay una excepcion|hay dos tipos|haz la prueba|prueba esto|pero (?:el problema|peor|no es|si|cuando|eso|el banco|la ley|tu cuerpo))\b/;
   const beatsIntermedios = beats.length > 2 ? beats.slice(1, -1) : beats;
   const beatsConReenganche = beatsIntermedios
     .filter((b) => patronReenganche.test(normalizarSinTildes(b.texto || '')))
@@ -519,7 +521,7 @@ export function auditarNarrativaBorrador(borrador, limites = null) {
   if (beatsConReenganche.length < minReenganches) {
     avisosNarrativos.push({
       regla: 'reenganches_arco',
-      mensaje: `Solo ${beatsConReenganche.length} re-enganche(s) en el arco (objetivo >= ${minReenganches} para perfil "${nombrePerfil}"). Añade preguntas o giros de curiosidad.`,
+      mensaje: `Solo ${beatsConReenganche.length} re-enganche(s) en el arco (objetivo >= ${minReenganches} para perfil "${nombrePerfil}"). Añade giros declarativos con contenido, sin preguntas ni frases comodín.`,
     });
   }
 
@@ -774,7 +776,7 @@ export function auditarNarrativaBorrador(borrador, limites = null) {
 
 /** La que nombra el borrador o, si no nombra ninguna, la música adaptable de los videos nuevos. */
 function pistaMusicaDe(borrador) {
-  return String(borrador?.meta?.musica_pista || '').trim() || PISTA_MISTERIO;
+  return String(borrador?.meta?.musica_pista || '').trim() || PISTA_DEFECTO;
 }
 
 function resolverArchivoMusicaOficial(pista, limites) {
@@ -830,7 +832,7 @@ export function compilarBorradorAGuion(borrador, limites = null) {
   const volRaw = Number(meta.musica_volumen_db);
   const volumenDb = Number.isFinite(volRaw)
     ? Math.max(volMin, Math.min(volMax, volRaw))
-    : pistaMusica === PISTA_MISTERIO ? MUSICA_VOLUMEN_DB_DEFECTO : Number(lim?.musica?.volumenDbObjetivo ?? MUSICA_VOLUMEN_DB_DEFECTO);
+    : pistaMusica === PISTA_MISTERIO || pistaMusica === PISTA_DEFECTO ? MUSICA_VOLUMEN_DB_DEFECTO : Number(lim?.musica?.volumenDbObjetivo ?? MUSICA_VOLUMEN_DB_DEFECTO);
 
   const musica = {
     pista: pistaMusica,
@@ -845,7 +847,8 @@ export function compilarBorradorAGuion(borrador, limites = null) {
     },
     fadeInSeg: 0.25,
     fadeOutSeg: 0.45,
-    ...(pistaMusica === PISTA_MISTERIO ? DUCKING_MISTERIO : {}),
+    ...(pistaMusica === PISTA_MISTERIO || pistaMusica === PISTA_DEFECTO ? DUCKING_MISTERIO : {}),
+    ...(pistaMusica === PISTA_DEFECTO ? { autorizadaPorDueno: true } : {}),
   };
 
   const beatsCompilados = beats.map((b, idx) => {
@@ -910,6 +913,7 @@ export function compilarGuionProyecto({
   let rutaSalida = null;
   let escrito = false;
   let guion = null;
+  let foto = '';
 
   if (!soloAuditar) {
     if (!auditoria.ok) {
@@ -943,6 +947,7 @@ export function compilarGuionProyecto({
     fs.mkdirSync(path.dirname(rutaSalida), { recursive: true });
     fs.writeFileSync(rutaSalida, `${JSON.stringify(guion, null, 2)}\n`, 'utf8');
     escrito = true;
+    foto = proyecto ? ponerFotografia(path.dirname(rutaSalida)) : '';
   }
 
   return {
@@ -952,6 +957,7 @@ export function compilarGuionProyecto({
     rutaSalida: rutaSalida ? path.relative(RAIZ, rutaSalida).split(path.sep).join('/') : null,
     auditoria,
     guion,
+    foto,
   };
 }
 
@@ -983,6 +989,7 @@ function ejecutarCLI() {
       }
       if (res.escrito) {
         console.log(`[compilar_guion] OK → ${res.rutaSalida}`);
+        if (res.foto) console.log(res.foto);
       } else if (args.soloAuditar) {
         console.log(`[compilar_guion] Auditoría finalizada (${res.auditoria.errores.length} error(es), ${res.auditoria.avisos_narrativos.length} aviso(s)).`);
       }

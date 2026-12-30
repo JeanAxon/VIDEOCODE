@@ -13,6 +13,8 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { leerFilasResumenReportes } from './motor_calificador.mjs';
+import { leerRegistro as leerRegistroCanal } from './registro_canal.mjs';
+import { leerVersion, partirId } from './versiones.mjs';
 import { ejecutarAprendizaje, lineasParaAprendizajes } from './aprender_direccion.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -189,9 +191,19 @@ function fechaCreacionProyectoMs(dirProyecto) {
   return menor;
 }
 
+const DIA_MS = 86_400_000;
+/** Una versión dice lo mismo que su original: no puede ser suyo un reel anterior a ella o a su video. Un día de margen por la zona horaria. */
+function versionImposible(p, fechaMs) {
+  if (!p.versionDesdeMs || !fechaMs) return false;
+  return fechaMs + DIA_MS < p.versionDesdeMs || (!p.publicado && !(p.videoMs && p.videoMs <= fechaMs + DIA_MS));
+}
+/** Desempate entre versiones igual de parecidas: la que el dueño marcó publicada por esos días; si no, la más nueva. */
+const preferencia = (p, fechaMs) => (Math.abs(Date.parse(p.publicado) - fechaMs) < 2 * DIA_MS ? 0.002 : 0) + Math.min(p.numero, 9) * 0.0001;
+
 function listarTitulosProyectos(raiz = RAIZ) {
   const carpeta = path.join(raiz, 'proyectos');
   if (!fs.existsSync(carpeta)) return [];
+  const { publicados } = leerRegistroCanal(raiz);
   const lista = [];
   for (const entrada of fs.readdirSync(carpeta, { withFileTypes: true })) {
     if (!entrada.isDirectory() || entrada.name.startsWith('_')) continue;
@@ -211,6 +223,10 @@ function listarTitulosProyectos(raiz = RAIZ) {
       titulo,
       duracionSeg: duracionProyectoSeg(entrada.name, manifiesto, raiz),
       fechaCreacionMs: fechaCreacionProyectoMs(dirProyecto),
+      versionDesdeMs: Date.parse(leerVersion(entrada.name, raiz)?.creada) || 0,
+      numero: partirId(entrada.name).numero,
+      publicado: publicados[entrada.name] || null,
+      videoMs: fs.statSync(path.join(raiz, 'salida', entrada.name, `${entrada.name}.mp4`), { throwIfNoEntry: false })?.mtimeMs ?? null,
       tokensTitulo: tokensTitulo(`${titulo} ${nombreLimpio}`),
       tokensGancho: tokensTitulo(textoGancho),
       tokensGuion: tokensTitulo(`${titulo} ${nombreLimpio} ${textoGuion}`),
@@ -246,7 +262,9 @@ export function listarRendimiento(raiz = RAIZ, { enlazados = true } = {}) {
 
     let mejor = null;
     let mejorPuntaje = 0;
+    let mejorOrden = 0;
     for (const p of proyectos) {
+      if (versionImposible(p, fechaPubMs)) continue;
       let bonoDur = 0;
       if (p.duracionSeg !== null) {
         const diffDur = Math.abs(p.duracionSeg - duracionSeg);
@@ -271,7 +289,9 @@ export function listarRendimiento(raiz = RAIZ, { enlazados = true } = {}) {
       // La fecha de archivo no es fiable como filtro (los proyectos pueden copiarse/migrarse
       // después de publicarse): el emparejamiento se decide por título, gancho, guion y duración.
       const puntaje = simTit * 0.45 + simGancho * 0.30 + simGuion * 0.25 + bonoDur;
-      if (puntaje > mejorPuntaje) {
+      const orden = puntaje + preferencia(p, fechaPubMs);
+      if (orden > mejorOrden) {
+        mejorOrden = orden;
         mejorPuntaje = puntaje;
         mejor = p;
       }

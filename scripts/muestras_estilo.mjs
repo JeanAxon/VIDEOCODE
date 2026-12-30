@@ -8,6 +8,7 @@
 // la anota scripts/guardian_reparto.mjs cuando el dueño responde la pregunta «Estilo · <id>: ...».
 import fs from 'node:fs';
 import path from 'node:path';
+import { ponerFotografia } from './foto_automatica.mjs';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { abrirNavegador, esEscena3D } from './equipo_local.mjs';
@@ -324,6 +325,7 @@ async function principal() {
   const { anotarEstilo } = await import('./guardian_reparto.mjs');
   anotarEstilo(op.proyecto, p, 'chat');
   console.log(`[estilo] El dueño eligió «${p.nombre}» (desde el chat).`);
+  const foto = ponerFotografia(path.join(RAIZ, 'proyectos', op.proyecto)); if (foto) console.log(foto);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

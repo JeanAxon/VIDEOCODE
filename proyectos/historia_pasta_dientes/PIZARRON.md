@@ -15,7 +15,7 @@
 | 3. Audio | ✅ | 84.3 s · QA audio: sin informe |
 | 4. Escenas | ⬜ | 0/15 beats (sin escenas) |
 | 5. Cierre | ⬜ | Aún no se ha corrido `npm run cerrar` |
-| 6. Publicación | ✅ | `publicacion.md` ✓ · faltan exportes MP4 |
+| 6. Publicación | ✅ | `publicacion.md` ✓ · `exportes/` ✓ |
 
 ## Bloqueos y fallos activos
 - Ningún fallo registrado en las compuertas corridas hasta ahora.

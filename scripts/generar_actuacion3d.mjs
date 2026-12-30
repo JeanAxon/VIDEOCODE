@@ -10,8 +10,8 @@ const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BASE = path.join(RAIZ, '.agents', 'skills', 'vc-directo', 'base', 'web');
 export const DESTINO = path.join(RAIZ, 'libreria', 'actuacion3d', 'index.js');
 const LETRA_FLASH = ['f', 'woff2'].join('.'); // la copia que va dentro de cada video de Flash; aquí se usa la de libreria/fuentes
-const PUBLICAS = `persona pieza prestar mundo restaurar cara CARA gente camina sienta acostado toca juntos asir empuña pellizca pende cuelga lleva aprieta
-  pisa levanta carga empuja empujon enc camara toma acercar alejar golpe orbitar grua travelling barrido temblor solido fondo2d lamina`.trim().split(/\s+/);
+const PUBLICAS = `persona pieza prestar mundo restaurar cara CARA gente camina sienta acostado toca juntos asir empuña alOido pellizca pende cuelga lleva aprieta
+  pisa levanta carga empuja empujon lanza atrapa patea batea cae enc camara toma acercar alejar golpe orbitar grua travelling barrido temblor hombro contrapicado seguir ojos entraEnOjos saleDeOjos recorrido solido fondo2d lamina`.trim().split(/\s+/);
 
 const corta = (texto, desde, hasta, de) => {
   const i = texto.indexOf(desde), j = texto.indexOf(hasta, i + 1);
@@ -26,7 +26,7 @@ export function fabricar(leer = (f) => fs.readFileSync(path.join(BASE, f), 'utf8
   const [c0, c1] = corta(cam, 'const TAM = ', '\nconst NEUTRO = ', 'camara.js');
   const solido = `const SOLIDOS = [];\n${linea(cam, /^const solido = .*$/m, 'camara.js')}`;
   const [m0, m1] = corta(piezas, 'function iniciarMetros()', '\n}\n', 'piezas.js');
-  const cuerpo = `${piezas.slice(0, m0)}${piezas.slice(m1 + 3)}`.replace(/^import .*$/gm, '').replace(/^let S2, C2, luces2, PARTIDA = null;$/m, 'let PARTIDA = null;');
+  const cuerpo = `${piezas.slice(0, m0)}${piezas.slice(m1 + 3)}`.replace(/^import .*$/gm, '').replace(/^let S2, C2, luces2, PARTIDA = null;$/m, 'let PARTIDA = null, CARAS = [];');
   const cambia = (texto, de, a) => { if (texto.split(de).length !== 2) throw new Error(`[actuacion] piezas.js cambió: no encuentro «${de}» una sola vez. Ajusta scripts/generar_actuacion3d.mjs.`); return texto.replace(de, () => a); };
   const letra = cambia(cambia(cuerpo, `fetch('${LETRA_FLASH}')`, "fetch('/libreria/fuentes/bricolage-grotesque-800.woff2')"), 'PENDIENTES.push(imagen(svg, w, h)', 'PENDIENTES.push(LETRA.then(() => imagen(svg, w, h))');
   if (/^let S2/m.test(cuerpo)) throw new Error('[actuacion] piezas.js cambió la línea «let S2, C2, luces2, PARTIDA». Ajusta scripts/generar_actuacion3d.mjs.');
@@ -36,11 +36,13 @@ import * as T from 'three';
 import * as pz from '@libreria/piezas3d/index.js';
 import * as d2 from '@libreria/personajes2d/index.js';
 import { escenario as lugar2d } from '@libreria/escenarios2d/index.js';
+import { iluminar } from '@motor/fotografias.js';
+import { crearCieloNoche } from '@libreria/cielo3d/index.js';
 ${ayudas}
 
 /** Actores, gestos, agarres y cámara sobre la escena de cualquier video 3D. En metros. */
 export function crearActuacion({ escena: S2, camara: C2, renderizador: R, luces = false, ancho: W = 1080, alto: H = 1920 }) {
-const C = C2, AL = {}, VIDEO = { fondo: S2.background || '#dfe7ea' };
+const C = C2, AL = {}, MITAD = 0, VIDEO = { fondo: S2.background || '#dfe7ea' };
 const luces2 = luces ? pz.crearLuces(S2, { relieve: true, lampara: [.35, 2.25, .85] }) : { poner: () => S2.environmentIntensity, seguir() {} };
 R.localClippingEnabled = true;
 const reset = () => restaurar();

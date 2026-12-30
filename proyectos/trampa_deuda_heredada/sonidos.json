@@ -1,0 +1,25 @@
+{
+  "necesidades": [],
+  "ambientes": [],
+  "musica": [
+    {
+      "energia": "tension",
+      "palabra": "deuda",
+      "golpe": true,
+      "beat": "beat_03"
+    },
+    {
+      "energia": "maximo",
+      "palabra": "seguro",
+      "golpe": true,
+      "calla": "traen",
+      "beat": "beat_05"
+    },
+    {
+      "energia": "cierre",
+      "palabra": "regalo",
+      "golpe": true,
+      "beat": "beat_11"
+    }
+  ]
+}

@@ -178,7 +178,9 @@ async function sacar(o, { r, tiempos, momentos, dir }) {
   // Un error de una escena puede dejar la página esperando para siempre: si tras él no sale ninguna foto, se corta y se enseña.
   let avance = 0;
   let relojError = null;
-  const vigilarError = () => {
+  const vigilarError = (e) => {
+    // Un error de sintaxis impide que la página llegue a cargar: no hay nada que esperar.
+    if (e?.name === 'SyntaxError') { console.error(`[fotos] Cortado: la página no carga.\n${[...errores.keys()].join('\n')}`); process.exit(1); }
     const antes = avance;
     relojError ||= setTimeout(() => {
       relojError = null;
@@ -196,7 +198,7 @@ async function sacar(o, { r, tiempos, momentos, dir }) {
     const url = `${base}/${o.pagina ? `${o.pagina}/` : ''}index.html`;
     const abrir = async () => {
       const p = await abrirProyecto(navegador, { url, tiempos, deviceScaleFactor: o.escala, preparar: async (q) => {
-        q.on('pageerror', (e) => { anotar((e.stack || e.message).slice(0, 700)); vigilarError(); });
+        q.on('pageerror', (e) => { anotar((e.stack || e.message).slice(0, 700)); vigilarError(e); });
         q.on('console', (m) => { if (m.type() === 'error' && !/favicon\.ico/.test(m.location().url)) anotar(`${m.text().slice(0, 400)}${/Failed to load/.test(m.text()) ? ` ${m.location().url}` : ''}`); });
       } }).catch((e) => { throw new Error(`${e.message.split('\n')[0]}\n${[...errores.keys()].join('\n')}`); });
       if (o.limpio) await p.addStyleTag({ content: 'body *:not(canvas):not(:has(canvas)){visibility:hidden!important}' });
@@ -255,7 +257,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     await (await import('./en_colab.mjs')).pasarAColab(import.meta.url, { sinAudio: true, devolver: [path.relative(RAIZ, plan.dir).split(path.sep).join('/')] });
     // Si una página se queda pensando para siempre, se corta aquí (en la PC y en Colab): al salir, Playwright cierra el navegador.
     const limite = limiteSeg(plan.momentos.length);
-    const reloj = setTimeout(() => { console.error(`[fotos] Cortado: más de ${limite} s para ${plan.momentos.length} foto(s). Alguna escena no termina de dibujarse o de medirse; pide menos momentos para encontrar cuál.`); process.exit(124); }, limite * 1000);
+    // unref: si la página falla, la orden acaba en el acto; antes este reloj la dejaba viva hasta 19 minutos, con Colab ocupado.
+    const reloj = setTimeout(() => { console.error(`[fotos] Cortado: más de ${limite} s para ${plan.momentos.length} foto(s). Alguna escena no termina de dibujarse o de medirse; pide menos momentos para encontrar cuál.`); process.exit(124); }, limite * 1000).unref();
     process.exitCode = (await sacar(o, plan)) ? 0 : 1;
     clearTimeout(reloj);
   } catch (e) { console.error(e.message.split('\n').filter((x) => !/UtilityScript|eval at evaluate/.test(x)).slice(0, 12).join('\n')); process.exitCode = 1; }

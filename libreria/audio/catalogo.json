@@ -1,8 +1,8 @@
 {
   "version": "catalogo_audio/1",
-  "vozPorDefecto": "voz_propia",
-  "vozVideosNuevos": "voz_propia",
-  "musicaPorDefecto": "fondo_adictivo_v1",
+  "vozPorDefecto": "narrador_principal",
+  "vozVideosNuevos": "narrador_principal",
+  "musicaPorDefecto": "stupy_doo_audio_1_original",
   "voces": {
     "narrador_principal": {
       "nombre": "Narrador principal (español)",

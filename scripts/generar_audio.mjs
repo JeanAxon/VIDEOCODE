@@ -1143,7 +1143,7 @@ export async function generarAudio(opciones = {}) {
     voz.modelo || (proveedorVoz.id === 'kokoro' ? 'kokoro-v1.0.onnx' : MODELO_DEFECTO);
   const idioma = traducirIdioma(voz.idioma || 'es');
   const rutaReferencia = proveedorVoz.requiereReferencia
-    ? rutaDesdeRaiz(voz.referenciaWav || 'libreria/audio/voces/voz_propia.wav')
+    ? rutaDesdeRaiz(voz.referenciaWav || 'libreria/audio/voces/narrador_principal.wav')
     : null;
   const textoReferencia = proveedorVoz.requiereReferencia ? resolverTextoReferencia(voz, salida) : '';
   const opcionalesLote = extraerOpcionalesLoteVoz(voz);

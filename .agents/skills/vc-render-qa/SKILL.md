@@ -28,11 +28,13 @@ Ejecútala en segundo plano, con los styleframes ya aprobados por el dueño. Cor
 | Compuerta | Cuándo | Comando central | Evidencia |
 |---|---|---|---|
 | 1. Guion + audio | La cierra `vc-audio` | `auditoria_qa.mjs --solo-guion-audio` | `qa_guion_audio.json` aprobado |
-| 2. Styleframes / tandas | Antes de animar y por tandas de ≤ 5 beats | `ver:beats` | `ver_beats.png` + `ver_beats_meta.json` + `ver_beats_congelamiento.json` |
+| 2. Styleframes / tandas | Antes de animar y por la tanda que diga `estado_plan` (5 o 6 beats) | `ver:beats` | `ver_beats.png` + `ver_beats_meta.json` + `ver_beats_congelamiento.json` |
 | 3. QA completo | Antes del render final | `qa` | `qa_resultados.json` |
 | 4. Post-render | Con el MP4 ya generado | `auditar:video` | `auditoria_video.json` |
 
-## Flujo 1: revisión visual por tandas (≤ 5 beats)
+## Flujo 1: revisión visual por tandas
+
+`node scripts/estado_plan.mjs --proyecto=<id>` dice qué beats forman cada tanda (5 o 6): usa ese rango exacto.
 
 ```bash
 # Renderiza la hoja de comprobación de la tanda (incluye detector de congelamiento en 50/75/92 % del área héroe)
@@ -212,7 +214,7 @@ Si se tocaron módulos o scripts, actualiza el mapa: `npm run mapa`.
 - [ ] `mezcla_pro.wav` publicado y escuchado por una persona.
 - [ ] `salida/<id>/<id>.mp4` generado.
 - [ ] `npm run auditar:estetica -- --proyecto=<id>` sobre el umbral calibrado (bloquea `mezcla:pro --publicar`). Si falla, abre `salida/<id>/estetica_peores.png`, corrige los beats peor puntuados según sus motivos, re-renderiza y vuelve a medir.
-- [ ] Si tocaste `libreria/` o `motor/`: `npm run regresion:visual` en verde, o el dueño aprobó el cambio con el botón de «Dibujos · librería: ...» (ver `AGENTS.md`) tras ver la imagen que indica la revisión.
+- [ ] Si tocaste `libreria/` o `motor/`: `npm run regresion:visual` en verde, o el dueño aprobó el cambio en el chat tras ver la imagen que indica la revisión (`AGENTS.md`, «Regresión visual»).
 - [ ] `auditoria_video.json` con `ok: true` en todas las auditorías ejecutadas.
 - [ ] `tokens:runs` y `aprendizajes` ejecutados.
 - [ ] Si se tocó código del motor: `npm run mapa` actualizado.

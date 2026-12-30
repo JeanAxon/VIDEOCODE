@@ -1,15 +1,11 @@
 # Plantilla de `borrador_guion.md` (Fase A) — con mapa de retención
 
-Copia y rellena. Los comentarios `> Nota:` no se leen en voz: ahí va el mapa de cada beat (tipo, pregunta abierta, valor nuevo) y `siente:`, lo que debe sentir el público en ese momento. De ahí sale la música: escribe una sensación («le da pena reírse»), no un tema («habla de dinero»). Sin `> Nota:` útil en un beat, el beat no tiene mapa: vuelve al Paso 1 de la skill. Formato exacto del frontmatter: `reglas/GUIA_BORRADOR_GUION.md`.
+Copia y rellena. Los comentarios `> Nota:` no se leen en voz: ahí va el mapa de cada beat (tipo, pregunta abierta, valor nuevo) y `siente:`, lo que debe sentir el público en ese momento. De ahí sale la música: escribe una sensación («le da pena reírse»), no un tema («habla de dinero»). Sin `> Nota:` útil en un beat, el beat no tiene mapa: vuelve al Paso 1 de la skill. Sin escribirlos, la voz y el fondo son los de Stupy Doo. Formato exacto del frontmatter: `reglas/GUIA_BORRADOR_GUION.md`.
 
 ```markdown
 ---
 perfil: stupy_doo
-estilo: papel2d
 voz_perfil: reel_qwen3_natural
-voz_referencia: voz_propia
-musica_pista: misterio
-musica_volumen_db: -10
 ---
 
 <!-- Mapa (no hablado): pregunta grande = <la única pregunta, cerrada solo en el pago final> -->

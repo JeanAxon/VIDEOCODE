@@ -1,0 +1,722 @@
+{
+ "nombra": {
+  "barco": [
+   "barco",
+   "capitan",
+   "adam",
+   "perro"
+  ],
+  "mancha": "perro",
+  "perro": "perro",
+  "hielo": [
+   "hielo",
+   "mapa"
+  ],
+  "bomberos": "bombero",
+  "kilómetros": "mapa",
+  "foca": "perro",
+  "bote": "bote",
+  "Adam": "adam",
+  "mecánico": "adam",
+  "manta": "perro",
+  "salchichas": "plato",
+  "tripulación": "marinero",
+  "Baltic": "perro",
+  "noticia": "noticia",
+  "personas": "sra",
+  "mar": [
+   "barco",
+   "mapa"
+  ],
+  "río": [
+   "bombero",
+   "mapa"
+  ],
+  "orilla": "mapa",
+  "rescate": "perro",
+  "agua": [
+   "bote",
+   "perro"
+  ],
+  "vuelta": "noticia",
+  "ellas": "-figurado: pronombre de las seis personas que se acaban de mostrar"
+ },
+ "planos": [
+  {
+   "en": [
+    1
+   ],
+   "se_ve": "Un barco navega entre hielo en el mar",
+   "lugar": "mar",
+   "encuadre": "amplio 1 8",
+   "personas": {},
+   "objetos": [
+    "barco"
+   ]
+  },
+  {
+   "en": [
+    1,
+    "alguien"
+   ],
+   "se_ve": "Alguien a bordo ve algo a lo lejos y lo señala",
+   "lugar": "cubierta",
+   "encuadre": "medio 6 8",
+   "personas": {
+    "marinero": {
+     "ropa": "sueter",
+     "donde": "[-0.1,-0.9]",
+     "hace": "está de pie (calma)"
+    }
+   },
+   "objetos": [],
+   "causa": "el barco va navegando",
+   "une": "corte a lo que cuenta la voz"
+  },
+  {
+   "en": [
+    1,
+    "mancha"
+   ],
+   "se_ve": "Sobre un trozo de hielo hay una mancha oscura",
+   "lugar": "mar",
+   "encuadre": "amplio 0 16",
+   "personas": {},
+   "objetos": [
+    "hielo",
+    "perro"
+   ],
+   "causa": "mira hacia donde señala",
+   "une": "corte a lo que cuenta la voz"
+  },
+  {
+   "en": [
+    1,
+    "mancha",
+    2
+   ],
+   "se_ve": "La mancha levanta la cabeza",
+   "lugar": "mar",
+   "encuadre": "primer 12 18",
+   "personas": {},
+   "objetos": [
+    "hielo",
+    "perro"
+   ],
+   "causa": "la tripulación se fija mejor"
+  },
+  {
+   "en": [
+    1,
+    "perro"
+   ],
+   "se_ve": "Es un perro solo en medio del mar",
+   "lugar": "mar",
+   "encuadre": "medio 9 19",
+   "personas": {},
+   "objetos": [
+    "hielo",
+    "perro"
+   ],
+   "causa": "ya se ve entero"
+  },
+  {
+   "en": [
+    2
+   ],
+   "se_ve": "Ocurrió de verdad, en enero de 2010",
+   "lugar": "mar",
+   "encuadre": "primer -32 14",
+   "personas": {},
+   "objetos": [
+    "hielo",
+    "perro"
+   ],
+   "causa": "la voz confirma que es real"
+  },
+  {
+   "en": [
+    2,
+    "bomberos"
+   ],
+   "se_ve": "Dos días antes unos bomberos lo vieron pasar por un río",
+   "lugar": "rio",
+   "encuadre": "amplio -148 12",
+   "personas": {
+    "bombero": {
+     "ropa": "overol",
+     "donde": "[-2.5,0.3]",
+     "hace": "está de pie (calma)"
+    },
+    "bombero2": {
+     "ropa": "overol",
+     "donde": "[-2.9,-0.9]",
+     "hace": "está de pie (calma)"
+    }
+   },
+   "objetos": [
+    "hielo",
+    "perro"
+   ],
+   "causa": "retrocede dos días",
+   "une": "salta atrás en el tiempo, al río"
+  },
+  {
+   "en": [
+    2,
+    "cien"
+   ],
+   "se_ve": "El río estaba a cien kilómetros del mar",
+   "lugar": "mesa",
+   "encuadre": "medio 0 35",
+   "personas": {},
+   "objetos": [
+    "mapa"
+   ],
+   "causa": "la voz da la distancia",
+   "une": "corte a lo que cuenta la voz"
+  },
+  {
+   "en": [
+    3
+   ],
+   "se_ve": "Los bomberos le lanzan una cuerda para sacarlo",
+   "lugar": "rio",
+   "encuadre": "amplio -141 12",
+   "personas": {
+    "bombero": {
+     "ropa": "overol",
+     "donde": "[-2.3,0.6]",
+     "hace": "está de pie (calma)"
+    }
+   },
+   "objetos": [
+    "perro"
+   ],
+   "causa": "intentan alcanzarlo",
+   "une": "corte a lo que cuenta la voz"
+  },
+  {
+   "en": [
+    3,
+    "hielo"
+   ],
+   "se_ve": "El hielo gira y no se queda quieto",
+   "lugar": "rio",
+   "encuadre": "medio 27 22",
+   "personas": {},
+   "objetos": [
+    "hielo",
+    "perro"
+   ],
+   "causa": "la cuerda no llega"
+  },
+  {
+   "en": [
+    3,
+    "río"
+   ],
+   "se_ve": "El perro se aleja río abajo y los bomberos se quedan atrás",
+   "lugar": "rio",
+   "encuadre": "amplio -150 11",
+   "personas": {
+    "bombero": {
+     "ropa": "overol",
+     "donde": "[-1.9,1.1]",
+     "hace": "está de pie (calma)"
+    }
+   },
+   "objetos": [
+    "perro"
+   ],
+   "causa": "la corriente se lo lleva",
+   "cambia": {
+    "bombero": "corrió por la orilla siguiendo el hielo",
+    "bombero2": "corrió por la orilla"
+   }
+  },
+  {
+   "en": [
+    3,
+    "noches"
+   ],
+   "se_ve": "Cae la noche y hace quince grados bajo cero",
+   "lugar": "rioNoche",
+   "encuadre": "medio 18 27",
+   "personas": {},
+   "objetos": [
+    "hielo",
+    "perro"
+   ],
+   "causa": "pasan las horas",
+   "une": "corte a lo que cuenta la voz"
+  },
+  {
+   "en": [
+    3,
+    "quince"
+   ],
+   "se_ve": "Tiembla de frío sobre el hielo",
+   "lugar": "rioNoche",
+   "encuadre": "primer 15 12",
+   "personas": {},
+   "objetos": [
+    "hielo",
+    "perro"
+   ],
+   "causa": "el frío aprieta"
+  },
+  {
+   "en": [
+    4
+   ],
+   "se_ve": "El río termina y el hielo sale al mar",
+   "lugar": "mesa",
+   "encuadre": "medio 0 44",
+   "personas": {},
+   "objetos": [
+    "mapa"
+   ],
+   "causa": "amanece y ya no hay orillas",
+   "une": "corte a lo que cuenta la voz"
+  },
+  {
+   "en": [
+    4,
+    "veinticuatro"
+   ],
+   "se_ve": "Ya está a veinticuatro kilómetros de tierra",
+   "lugar": "mesa",
+   "encuadre": "medio 6 42",
+   "personas": {},
+   "objetos": [
+    "mapa"
+   ],
+   "causa": "la corriente lo empuja mar adentro"
+  },
+  {
+   "en": [
+    4,
+    "Pero"
+   ],
+   "se_ve": "Está solo, rodeado de agua por todas partes",
+   "lugar": "gris",
+   "encuadre": "primer 7 20",
+   "personas": {},
+   "objetos": [
+    "hielo",
+    "perro"
+   ],
+   "causa": "nadie alrededor",
+   "une": "corte a lo que cuenta la voz"
+  },
+  {
+   "en": [
+    4,
+    "después"
+   ],
+   "se_ve": "Lo sorprendente todavía está por venir",
+   "lugar": "gris",
+   "encuadre": "primer -15 15",
+   "personas": {},
+   "objetos": [
+    "hielo",
+    "perro"
+   ],
+   "causa": "levanta las orejas"
+  },
+  {
+   "en": [
+    5
+   ],
+   "se_ve": "En el barco el capitán y el mecánico no saben qué es",
+   "lugar": "cubierta",
+   "encuadre": "medio 106 7",
+   "personas": {
+    "capitan": {
+     "ropa": "sueter",
+     "donde": "[-0.4,-1.1]",
+     "hace": "está de pie (calma)"
+    },
+    "adam": {
+     "ropa": "overol",
+     "donde": "[0.5,-1.4]",
+     "hace": "está de pie (calma)"
+    }
+   },
+   "objetos": [],
+   "causa": "el barco se acerca",
+   "une": "corte a lo que cuenta la voz"
+  },
+  {
+   "en": [
+    5,
+    "perro"
+   ],
+   "se_ve": "De lejos parece una foca acostada",
+   "lugar": "gris",
+   "encuadre": "medio 0 14",
+   "personas": {},
+   "objetos": [
+    "hielo",
+    "perro"
+   ],
+   "causa": "miran desde lejos",
+   "une": "corte a lo que cuenta la voz"
+  },
+  {
+   "en": [
+    5,
+    "Cuando"
+   ],
+   "se_ve": "Al acercarse ven las orejas: es un perro",
+   "lugar": "gris",
+   "encuadre": "primer 13 19",
+   "personas": {},
+   "objetos": [
+    "hielo",
+    "perro"
+   ],
+   "causa": "el perro se endereza"
+  },
+  {
+   "en": [
+    5,
+    "bajaron"
+   ],
+   "se_ve": "La tripulación baja un bote al agua",
+   "lugar": "mar",
+   "encuadre": "amplio 9 10",
+   "personas": {
+    "adam": {
+     "ropa": "overol",
+     "donde": "[0.3,-3.2]",
+     "hace": "está de pie (calma)"
+    }
+   },
+   "objetos": [
+    "barco",
+    "bote"
+   ],
+   "causa": "deciden sacarlo",
+   "une": "corte a lo que cuenta la voz"
+  },
+  {
+   "en": [
+    6
+   ],
+   "se_ve": "El perro resbala y cae al agua helada",
+   "lugar": "mar",
+   "encuadre": "medio 14 20",
+   "personas": {},
+   "objetos": [
+    "hielo",
+    "perro"
+   ],
+   "causa": "el hielo se inclina"
+  },
+  {
+   "en": [
+    6,
+    "desapareció"
+   ],
+   "se_ve": "Se hunde debajo del casco del barco",
+   "lugar": "bajo",
+   "encuadre": "medio 3 2",
+   "personas": {},
+   "objetos": [
+    "perro"
+   ],
+   "causa": "el agua lo arrastra",
+   "une": "corte a lo que cuenta la voz"
+  },
+  {
+   "en": [
+    6,
+    "Adam"
+   ],
+   "se_ve": "Adam, el mecánico, llega en el bote",
+   "lugar": "mar",
+   "encuadre": "medio 15 18",
+   "personas": {
+    "adam": {
+     "ropa": "overol",
+     "donde": "[-0.1,-2.9]",
+     "hace": "está de pie (calma)"
+    }
+   },
+   "objetos": [
+    "perro",
+    "bote"
+   ],
+   "causa": "el bote lo alcanza",
+   "une": "corte a lo que cuenta la voz"
+  },
+  {
+   "en": [
+    6,
+    "agarró"
+   ],
+   "se_ve": "Lo agarra por la piel del cuello",
+   "lugar": "mar",
+   "encuadre": "primer 1 13",
+   "personas": {
+    "adam": {
+     "ropa": "overol",
+     "donde": "[-0.1,-2.9]",
+     "hace": "está de pie (calma)"
+    }
+   },
+   "objetos": [
+    "perro"
+   ],
+   "causa": "está al alcance de la mano"
+  },
+  {
+   "en": [
+    6,
+    "subió"
+   ],
+   "se_ve": "Lo saca del agua y lo sube al bote",
+   "lugar": "mar",
+   "encuadre": "medio -8 19",
+   "personas": {
+    "adam": {
+     "ropa": "overol",
+     "donde": "[-0.1,-2.9]",
+     "hace": "está de pie (calma)"
+    }
+   },
+   "objetos": [
+    "perro"
+   ],
+   "causa": "tira con fuerza"
+  },
+  {
+   "en": [
+    7
+   ],
+   "se_ve": "A bordo duerme sobre una manta",
+   "lugar": "lab",
+   "encuadre": "medio -24 21",
+   "personas": {},
+   "objetos": [
+    "perro"
+   ],
+   "causa": "ya está a salvo",
+   "une": "esa misma noche, dentro del barco"
+  },
+  {
+   "en": [
+    7,
+    "desayunó"
+   ],
+   "se_ve": "Desayuna salchichas con la tripulación",
+   "lugar": "lab",
+   "encuadre": "medio 7 14",
+   "personas": {
+    "marinero": {
+     "ropa": "sueter",
+     "donde": "[0.6,-0.9]",
+     "hace": "está de pie (calma)"
+    }
+   },
+   "objetos": [
+    "perro",
+    "plato"
+   ],
+   "causa": "despierta con hambre"
+  },
+  {
+   "en": [
+    7,
+    "nombre"
+   ],
+   "se_ve": "Le ponen nombre: Baltic",
+   "lugar": "lab",
+   "encuadre": "primer 6 13",
+   "personas": {},
+   "objetos": [
+    "perro"
+   ],
+   "causa": "lo llaman por su nombre nuevo"
+  },
+  {
+   "en": [
+    8
+   ],
+   "se_ve": "La noticia da la vuelta al mundo",
+   "lugar": "estudio",
+   "encuadre": "medio 0 2",
+   "personas": {},
+   "objetos": [
+    "noticia"
+   ],
+   "causa": "la historia sale en los periódicos",
+   "une": "corte a lo que cuenta la voz"
+  },
+  {
+   "en": [
+    8,
+    "aparecieron"
+   ],
+   "se_ve": "Seis personas dicen ser sus dueños",
+   "lugar": "muelle",
+   "encuadre": "amplio 145 10",
+   "personas": {
+    "sra": {
+     "ropa": "la suya",
+     "donde": "[-1.1,-1.6]",
+     "hace": "está de pie (calma)"
+    },
+    "don": {
+     "ropa": "sueter",
+     "donde": "[-0.6,-2.4]",
+     "hace": "está de pie (calma)"
+    },
+    "joven": {
+     "ropa": "la suya",
+     "donde": "[-0.2,-1.5]",
+     "hace": "está de pie (calma)"
+    },
+    "vecina": {
+     "ropa": "la suya",
+     "donde": "[0.3,-2.4]",
+     "hace": "está de pie (calma)"
+    },
+    "chico": {
+     "ropa": "sudadera",
+     "donde": "[0.7,-1.6]",
+     "hace": "está de pie (calma)"
+    },
+    "nena": {
+     "ropa": "vestido",
+     "donde": "[1.2,-2.0]",
+     "hace": "está de pie (calma)"
+    }
+   },
+   "objetos": [
+    "perro"
+   ],
+   "causa": "llegan a buscarlo",
+   "une": "días después, en el puerto"
+  },
+  {
+   "en": [
+    8,
+    "suyo"
+   ],
+   "se_ve": "Lo llaman y le tienden la mano",
+   "lugar": "muelle",
+   "encuadre": "medio 144 7",
+   "personas": {
+    "sra": {
+     "ropa": "la suya",
+     "donde": "[-1.1,-1.6]",
+     "hace": "está de pie (calma)"
+    },
+    "don": {
+     "ropa": "sueter",
+     "donde": "[-0.6,-2.4]",
+     "hace": "está de pie (calma)"
+    },
+    "joven": {
+     "ropa": "la suya",
+     "donde": "[-0.2,-1.5]",
+     "hace": "está de pie (calma)"
+    }
+   },
+   "objetos": [],
+   "causa": "cada quien lo llama"
+  },
+  {
+   "en": [
+    8,
+    "Pero"
+   ],
+   "se_ve": "Él los mira y dice que no",
+   "lugar": "muelle",
+   "encuadre": "primer 21 10",
+   "personas": {},
+   "objetos": [
+    "perro"
+   ],
+   "causa": "no reconoce a nadie"
+  },
+  {
+   "en": [
+    8,
+    "ninguna"
+   ],
+   "se_ve": "Les da la espalda y camina hacia Adam",
+   "lugar": "muelle",
+   "encuadre": "amplio -21 14",
+   "personas": {
+    "adam": {
+     "ropa": "overol",
+     "donde": "[1.1,2.0]",
+     "hace": "está de pie (calma)"
+    }
+   },
+   "objetos": [
+    "perro"
+   ],
+   "causa": "ya había elegido"
+  },
+  {
+   "en": [
+    9
+   ],
+   "se_ve": "Se queda con Adam, que lo acaricia",
+   "lugar": "muelle",
+   "encuadre": "medio -12 10",
+   "personas": {
+    "adam": {
+     "ropa": "overol",
+     "donde": "[1.1,2.0]",
+     "hace": "está de pie (calma)"
+    }
+   },
+   "objetos": [
+    "perro"
+   ],
+   "causa": "el perro llega hasta él"
+  },
+  {
+   "en": [
+    9,
+    "navegar"
+   ],
+   "se_ve": "Vuelve a navegar en el mismo barco",
+   "lugar": "cubierta",
+   "encuadre": "medio 12 8",
+   "personas": {
+    "adam": {
+     "ropa": "overol",
+     "donde": "[-0.4,-1.1]",
+     "hace": "está de pie (calma)"
+    }
+   },
+   "objetos": [
+    "perro"
+   ],
+   "causa": "el barco vuelve a salir",
+   "une": "semanas después, otra vez en la cubierta"
+  },
+  {
+   "en": [
+    9,
+    "Y",
+    2
+   ],
+   "se_ve": "El perro nos mira y queda la pregunta del nombre",
+   "lugar": "cubierta",
+   "encuadre": "primer 23 11",
+   "personas": {},
+   "objetos": [
+    "perro"
+   ],
+   "causa": "la historia termina en él"
+  }
+ ]
+}

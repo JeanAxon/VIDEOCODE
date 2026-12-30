@@ -1,0 +1,708 @@
+{
+ "nombra": {
+  "esposo": "mecedora",
+  "cobrador": "cobrador",
+  "puerta": "-figurado: la puerta del porche está detrás de ella",
+  "ahorros": "frasco",
+  "frasco": "frasco",
+  "deuda": "penasco",
+  "préstamos": "carpeta",
+  "tarjetas": "carpeta",
+  "seguro": [
+   "poliza",
+   "escrito",
+   "nota"
+  ],
+  "acta": "acta",
+  "aval": "contrato",
+  "cuenta": "tarjeta",
+  "matrimonio": "anillos",
+  "herencia": "baul",
+  "teléfono": "tel",
+  "papel": "nota",
+  "bolsillo": "frasco"
+ },
+ "planos": [
+  {
+   "en": [
+    1
+   ],
+   "se_ve": "tu está de pie (triste)",
+   "lugar": "portal",
+   "encuadre": "amplio 0 10",
+   "personas": {
+    "tu": {
+     "ropa": "sueter",
+     "donde": "[-0.5,-0.3]",
+     "hace": "está de pie (triste)"
+    }
+   },
+   "objetos": [
+    "mecedora",
+    "frasco"
+   ]
+  },
+  {
+   "en": [
+    1,
+    "ahora"
+   ],
+   "se_ve": "tu sostiene tel",
+   "lugar": "portal",
+   "encuadre": "primer 25 5",
+   "personas": {
+    "tu": {
+     "ropa": "sueter",
+     "donde": "[-0.5,-0.3]",
+     "hace": "sostiene tel"
+    }
+   },
+   "objetos": [
+    "tel"
+   ],
+   "causa": "suena el teléfono"
+  },
+  {
+   "en": [
+    1,
+    "ahorros"
+   ],
+   "se_ve": "frasco",
+   "lugar": "portal",
+   "encuadre": "detalle -10 14",
+   "personas": {},
+   "objetos": [
+    "frasco"
+   ],
+   "causa": "la llamada pide dinero"
+  },
+  {
+   "en": [
+    2
+   ],
+   "se_ve": "tu está de pie (preocupado); cobrador camina",
+   "lugar": "portal",
+   "encuadre": "amplio 77 14",
+   "personas": {
+    "tu": {
+     "ropa": "sueter",
+     "donde": "[-0.5,-0.3]",
+     "hace": "está de pie (preocupado)"
+    },
+    "cobrador": {
+     "ropa": "traje",
+     "donde": "[0.6,-0.1]",
+     "hace": "camina"
+    }
+   },
+   "objetos": [
+    "penasco",
+    "penasco"
+   ],
+   "causa": "no se conformó con llamar",
+   "cambia": {
+    "cobrador": "camina"
+   }
+  },
+  {
+   "en": [
+    2,
+    "pide"
+   ],
+   "se_ve": "cobrador sostiene exige",
+   "lugar": "portal",
+   "encuadre": "medio -110 6",
+   "personas": {
+    "cobrador": {
+     "ropa": "traje",
+     "donde": "[0.6,-0.1]",
+     "hace": "sostiene exige"
+    }
+   },
+   "objetos": [
+    "exige"
+   ],
+   "causa": "ya llegó a la línea"
+  },
+  {
+   "en": [
+    2,
+    "intereses"
+   ],
+   "se_ve": "tu manos a la cabeza",
+   "lugar": "portal",
+   "encuadre": "primer 93 4",
+   "personas": {
+    "tu": {
+     "ropa": "sueter",
+     "donde": "[-0.5,-0.3]",
+     "hace": "manos a la cabeza",
+     "gesto": "manos a la cabeza"
+    }
+   },
+   "objetos": [],
+   "causa": "la presión la asusta"
+  },
+  {
+   "en": [
+    3
+   ],
+   "se_ve": "tu sostiene billete",
+   "lugar": "portal",
+   "encuadre": "medio 38 8",
+   "personas": {
+    "tu": {
+     "ropa": "sueter",
+     "donde": "[-0.5,-0.3]",
+     "hace": "sostiene billete"
+    }
+   },
+   "objetos": [
+    "frasco",
+    "billete"
+   ],
+   "causa": "quiere quitárselo de encima"
+  },
+  {
+   "en": [
+    3,
+    "firmas"
+   ],
+   "se_ve": "cobrador sostiene convenio",
+   "lugar": "portal",
+   "encuadre": "medio -105 6",
+   "personas": {
+    "cobrador": {
+     "ropa": "traje",
+     "donde": "[0.6,-0.1]",
+     "hace": "sostiene convenio"
+    }
+   },
+   "objetos": [
+    "convenio"
+   ],
+   "causa": "quiere que quede por escrito a su nombre"
+  },
+  {
+   "en": [
+    3,
+    "esa"
+   ],
+   "se_ve": "tu manos a la cabeza",
+   "lugar": "portal",
+   "encuadre": "amplio 95 20",
+   "personas": {
+    "tu": {
+     "ropa": "sueter",
+     "donde": "[-0.5,-0.3]",
+     "hace": "manos a la cabeza",
+     "gesto": "manos a la cabeza"
+    }
+   },
+   "objetos": [
+    "penasco",
+    "penasco"
+   ],
+   "causa": "al firmar la hace suya"
+  },
+  {
+   "en": [
+    4
+   ],
+   "se_ve": "tu señalar",
+   "lugar": "portal",
+   "encuadre": "amplio 49 14",
+   "personas": {
+    "tu": {
+     "ropa": "sueter",
+     "donde": "[-0.5,-0.3]",
+     "hace": "señalar",
+     "gesto": "señalar"
+    }
+   },
+   "objetos": [
+    "penasco",
+    "penasco",
+    "caja"
+   ],
+   "causa": "volvemos a la regla, antes de firmar nada"
+  },
+  {
+   "en": [
+    4,
+    "dejó"
+   ],
+   "se_ve": "caja",
+   "lugar": "portal",
+   "encuadre": "primer -18 16",
+   "personas": {},
+   "objetos": [
+    "penasco",
+    "caja"
+   ],
+   "causa": "la mirada baja a sus cosas"
+  },
+  {
+   "en": [
+    4,
+    "no"
+   ],
+   "se_ve": "tu brazos cruzados",
+   "lugar": "portal",
+   "encuadre": "medio 38 8",
+   "personas": {
+    "tu": {
+     "ropa": "sueter",
+     "donde": "[-0.5,-0.3]",
+     "hace": "brazos cruzados",
+     "gesto": "brazos cruzados"
+    }
+   },
+   "objetos": [
+    "frasco"
+   ],
+   "causa": "de su bolsillo no sale"
+  },
+  {
+   "en": [
+    5
+   ],
+   "se_ve": "tu sostiene carpeta",
+   "lugar": "cocina",
+   "encuadre": "medio 20 10",
+   "personas": {
+    "tu": {
+     "ropa": "sueter",
+     "donde": "silla3",
+     "hace": "sostiene carpeta"
+    }
+   },
+   "objetos": [
+    "carpeta"
+   ],
+   "causa": "busca qué firmó él",
+   "une": "la carpeta del crédito que él guardaba"
+  },
+  {
+   "en": [
+    5,
+    "seguro"
+   ],
+   "se_ve": "tu sostiene poliza",
+   "lugar": "cocina",
+   "encuadre": "primer 10 8",
+   "personas": {
+    "tu": {
+     "ropa": "sueter",
+     "donde": "silla3",
+     "hace": "sostiene poliza"
+    }
+   },
+   "objetos": [
+    "poliza"
+   ],
+   "causa": "venía junto al contrato"
+  },
+  {
+   "en": [
+    5,
+    "pagar"
+   ],
+   "se_ve": "tu sostiene poliza",
+   "lugar": "portal",
+   "encuadre": "amplio 101 14",
+   "personas": {
+    "tu": {
+     "ropa": "sueter",
+     "donde": "[-0.5,-0.1]",
+     "hace": "sostiene poliza"
+    }
+   },
+   "objetos": [
+    "penasco",
+    "poliza"
+   ],
+   "causa": "la aseguradora paga el saldo",
+   "une": "la póliza que sacó de la carpeta"
+  },
+  {
+   "en": [
+    5,
+    "completo"
+   ],
+   "se_ve": "cobrador encoger hombros",
+   "lugar": "portal",
+   "encuadre": "medio -93 8",
+   "personas": {
+    "cobrador": {
+     "ropa": "traje",
+     "donde": "[1.0,-0.5]",
+     "hace": "encoger hombros",
+     "gesto": "encoger hombros"
+    }
+   },
+   "objetos": [],
+   "causa": "ya no hay saldo"
+  },
+  {
+   "en": [
+    6
+   ],
+   "se_ve": "tu sostiene acta; empleada está de pie (calma)",
+   "lugar": "banco",
+   "encuadre": "medio 90 10",
+   "personas": {
+    "tu": {
+     "ropa": "sueter",
+     "donde": "[-0.2,0.6]",
+     "hace": "sostiene acta"
+    },
+    "empleada": {
+     "ropa": "camisa",
+     "donde": "[0.3,-0.5]",
+     "hace": "está de pie (calma)"
+    }
+   },
+   "objetos": [
+    "acta"
+   ],
+   "causa": "el seguro no paga si nadie lo pide",
+   "une": "la misma póliza, ahora en la ventanilla"
+  },
+  {
+   "en": [
+    6,
+    "acta"
+   ],
+   "se_ve": "acta",
+   "lugar": "banco",
+   "encuadre": "detalle 155 6",
+   "personas": {},
+   "objetos": [
+    "acta"
+   ],
+   "causa": "es el papel que piden"
+  },
+  {
+   "en": [
+    6,
+    "derecho"
+   ],
+   "se_ve": "tu está de pie (preocupado)",
+   "lugar": "banco",
+   "encuadre": "medio -8 8",
+   "personas": {
+    "tu": {
+     "ropa": "sueter",
+     "donde": "[-0.2,0.6]",
+     "hace": "está de pie (preocupado)"
+    }
+   },
+   "objetos": [
+    "reloj"
+   ],
+   "causa": "si tarda, se vence"
+  },
+  {
+   "en": [
+    7
+   ],
+   "se_ve": "tu está de pie (susto)",
+   "lugar": "portal",
+   "encuadre": "amplio 49 16",
+   "personas": {
+    "tu": {
+     "ropa": "sueter",
+     "donde": "[-0.5,-0.3]",
+     "hace": "está de pie (susto)"
+    }
+   },
+   "objetos": [
+    "penasco",
+    "penasco"
+   ],
+   "causa": "hay excepciones a la regla",
+   "une": "la regla y su seguro tienen excepciones"
+  },
+  {
+   "en": [
+    7,
+    "Uno"
+   ],
+   "se_ve": "tu sostiene contrato; esposo está sentada (feliz)",
+   "lugar": "cocina",
+   "encuadre": "amplio 0 10",
+   "personas": {
+    "tu": {
+     "ropa": "sueter",
+     "donde": "silla3",
+     "hace": "sostiene contrato"
+    },
+    "esposo": {
+     "ropa": "la suya",
+     "donde": "silla4",
+     "hace": "está sentada (feliz)"
+    }
+   },
+   "objetos": [
+    "contrato"
+   ],
+   "causa": "un recuerdo del día en que firmaron",
+   "une": "recuerdo de la firma que la ata a esa deuda"
+  },
+  {
+   "en": [
+    7,
+    "aval"
+   ],
+   "se_ve": "contrato",
+   "lugar": "cocina",
+   "encuadre": "primer 5 28",
+   "personas": {},
+   "objetos": [
+    "contrato"
+   ],
+   "causa": "miramos el papel que firmó"
+  },
+  {
+   "en": [
+    7,
+    "cuenta"
+   ],
+   "se_ve": "tu está sentada (calma); esposo sostiene tarjeta",
+   "lugar": "cocina",
+   "encuadre": "medio -20 8",
+   "personas": {
+    "tu": {
+     "ropa": "sueter",
+     "donde": "silla3",
+     "hace": "está sentada (calma)"
+    },
+    "esposo": {
+     "ropa": "la suya",
+     "donde": "silla4",
+     "hace": "sostiene tarjeta"
+    }
+   },
+   "objetos": [
+    "tarjeta"
+   ],
+   "causa": "otra firma de la pareja"
+  },
+  {
+   "en": [
+    8
+   ],
+   "se_ve": "anillos",
+   "lugar": "antejardin",
+   "encuadre": "amplio 0 8",
+   "personas": {},
+   "objetos": [
+    "anillos",
+    "cartelBoda"
+   ],
+   "causa": "pasamos a la segunda excepción",
+   "une": "los dos firmantes eran marido y mujer"
+  },
+  {
+   "en": [
+    8,
+    "responder"
+   ],
+   "se_ve": "tu está de pie (preocupado)",
+   "lugar": "antejardin",
+   "encuadre": "amplio 0 12",
+   "personas": {
+    "tu": {
+     "ropa": "sueter",
+     "donde": "[-0.6,-0.5]",
+     "hace": "está de pie (preocupado)"
+    }
+   },
+   "objetos": [
+    "penasco",
+    "anillos",
+    "penasco"
+   ],
+   "causa": "la ley del matrimonio la alcanza"
+  },
+  {
+   "en": [
+    9
+   ],
+   "se_ve": "tu está de pie (esperanza)",
+   "lugar": "antejardin",
+   "encuadre": "amplio 0 10",
+   "personas": {
+    "tu": {
+     "ropa": "sueter",
+     "donde": "[-0.6,-0.3]",
+     "hace": "está de pie (esperanza)"
+    }
+   },
+   "objetos": [
+    "baul",
+    "cartelHerencia"
+   ],
+   "causa": "pasamos a la tercera excepción",
+   "cambia": {
+    "tu": "se acerca al baúl"
+   }
+  },
+  {
+   "en": [
+    9,
+    "revisar"
+   ],
+   "se_ve": "baul",
+   "lugar": "antejardin",
+   "encuadre": "medio 0 10",
+   "personas": {},
+   "objetos": [
+    "baul"
+   ],
+   "causa": "no miró lo que había dentro"
+  },
+  {
+   "en": [
+    9,
+    "caro"
+   ],
+   "se_ve": "tu pensar",
+   "lugar": "antejardin",
+   "encuadre": "medio 22 8",
+   "personas": {
+    "tu": {
+     "ropa": "sueter",
+     "donde": "[-0.6,-0.3]",
+     "hace": "pensar",
+     "gesto": "pensar"
+    }
+   },
+   "objetos": [
+    "baul"
+   ],
+   "causa": "ve lo que aceptó"
+  },
+  {
+   "en": [
+    10
+   ],
+   "se_ve": "tu sostiene tel",
+   "lugar": "portal",
+   "encuadre": "medio 37 8",
+   "personas": {
+    "tu": {
+     "ropa": "sueter",
+     "donde": "[-0.5,-0.3]",
+     "hace": "sostiene tel",
+     "gesto": "negar"
+    }
+   },
+   "objetos": [
+    "tel"
+   ],
+   "causa": "ahora ya sabe qué hacer",
+   "une": "de vuelta al porche, donde suena el teléfono"
+  },
+  {
+   "en": [
+    10,
+    "Pide"
+   ],
+   "se_ve": "tu sostiene escrito; cobrador está de pie (decepcion)",
+   "lugar": "portal",
+   "encuadre": "medio -33 12",
+   "personas": {
+    "tu": {
+     "ropa": "sueter",
+     "donde": "[-0.5,-0.3]",
+     "hace": "sostiene escrito"
+    },
+    "cobrador": {
+     "ropa": "traje",
+     "donde": "[0.8,-0.3]",
+     "hace": "está de pie (decepcion)"
+    }
+   },
+   "objetos": [
+    "escrito"
+   ],
+   "causa": "quiere ver los números"
+  },
+  {
+   "en": [
+    10,
+    "pregunta"
+   ],
+   "se_ve": "tu sostiene escrito",
+   "lugar": "portal",
+   "encuadre": "detalle 97 6",
+   "personas": {
+    "tu": {
+     "ropa": "sueter",
+     "donde": "[-0.5,-0.3]",
+     "hace": "sostiene escrito"
+    }
+   },
+   "objetos": [
+    "escrito"
+   ],
+   "causa": "es lo que puede pagar el saldo"
+  },
+  {
+   "en": [
+    11
+   ],
+   "se_ve": "tu sostiene nota",
+   "lugar": "portal",
+   "encuadre": "amplio 45 12",
+   "personas": {
+    "tu": {
+     "ropa": "sueter",
+     "donde": "[-0.5,-0.3]",
+     "hace": "sostiene nota"
+    }
+   },
+   "objetos": [
+    "mecedora",
+    "nota"
+   ],
+   "causa": "no quiere que les pase lo mismo"
+  },
+  {
+   "en": [
+    11,
+    "papel"
+   ],
+   "se_ve": "nota",
+   "lugar": "portal",
+   "encuadre": "detalle 45 8",
+   "personas": {},
+   "objetos": [
+    "nota"
+   ],
+   "causa": "miramos lo que escribió"
+  },
+  {
+   "en": [
+    11,
+    "Envíaselo"
+   ],
+   "se_ve": "tu sostiene tel",
+   "lugar": "portal",
+   "encuadre": "amplio 35 14",
+   "personas": {
+    "tu": {
+     "ropa": "sueter",
+     "donde": "[-0.5,-0.3]",
+     "hace": "sostiene tel"
+    }
+   },
+   "objetos": [
+    "tel"
+   ],
+   "causa": "quiere que otros también lo sepan"
+  }
+ ]
+}

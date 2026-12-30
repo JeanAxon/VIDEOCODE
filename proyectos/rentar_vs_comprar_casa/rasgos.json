@@ -2,7 +2,7 @@
   "version": "rasgos/1",
   "proyecto": "rentar_vs_comprar_casa",
   "creadoEn": "2026-12-25T12:23:04.890Z",
-  "actualizadoEn": "2026-12-25T16:02:54.802Z",
+  "actualizadoEn": "2026-12-29T15:25:58.097Z",
   "nota": "rasgos/prediccion/calidad se congelan una vez (usa --forzar para recalcular). lecturas[] acumula el rendimiento: ventana prematura = Día 0-1, no concluye; dia2 filtra; dia7 es estable. Las etiquetas son heurísticas del canal (APRENDIZAJES.md), no puertas de limites_duros.json.",
   "publicacion": {
     "idPublicacion": "29444642041896263",
@@ -79,6 +79,25 @@
       "compartidosPor1k": 1.787,
       "comentariosPor1k": 0,
       "guardadosPor1k": 1.79,
+      "etiquetas": [
+        "sospecha_gancho(ret<21%)"
+      ]
+    },
+    {
+      "leidoEn": "2026-12-29T15:25:58.097Z",
+      "datosGeneradosEn": "2026-12-29T15:15:30.333Z",
+      "diasAlGenerar": 17.3,
+      "ventana": "dia7",
+      "vistas": 1122,
+      "retencionPct": 11.4,
+      "segundosMedios": 26.624,
+      "compartidos": 2,
+      "comentarios": 0,
+      "guardados": 2,
+      "reacciones": 16,
+      "compartidosPor1k": 1.783,
+      "comentariosPor1k": 0,
+      "guardadosPor1k": 1.78,
       "etiquetas": [
         "sospecha_gancho(ret<21%)"
       ]

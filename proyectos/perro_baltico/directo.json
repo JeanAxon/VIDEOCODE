@@ -1,0 +1,220 @@
+{
+ "titulo": "BALTIC",
+ "partes": [
+  {
+   "texto": "Un barco de investigación cruza el mar helado y alguien ve una mancha sobre el hielo. [pausa] La mancha levanta la cabeza: es un perro.",
+   "pausa": 0.2,
+   "sfx": [
+    [
+     "banco_ampliado/ambiente_mar",
+     0,
+     -20
+    ],
+    [
+     "banco_ampliado/perro_gemido",
+     6.2,
+     -12
+    ]
+   ],
+   "musica": [
+    {
+     "energia": "medio",
+     "palabra": "perro",
+     "golpe": true
+    }
+   ]
+  },
+  {
+   "texto": "Pasó de verdad, en enero de dos mil diez. Y dos días antes, unos bomberos lo habían visto en un río, a cien kilómetros del mar.",
+   "pausa": 0.15,
+   "sfx": [
+    [
+     "hielo_crujir",
+     3,
+     -14
+    ]
+   ]
+  },
+  {
+   "texto": "Quisieron sacarlo, pero el hielo no paraba de moverse, y se les fue río abajo en noches de quince grados bajo cero.",
+   "pausa": 0.2,
+   "sfx": [
+    [
+     "banco_ampliado/agua_chapoteo_01",
+     0.4,
+     -18
+    ],
+    [
+     "banco_ampliado/ambiente_viento",
+     3,
+     -18
+    ],
+    [
+     "hielo_crujir",
+     2,
+     -14
+    ]
+   ],
+   "musica": [
+    {
+     "energia": "maximo",
+     "palabra": "quince",
+     "golpe": true
+    }
+   ]
+  },
+  {
+   "texto": "El río se acabó, y el hielo siguió mar adentro hasta veinticuatro kilómetros de la orilla. [pausa] Pero lo más inesperado pasó después del rescate.",
+   "pausa": 0.2,
+   "sfx": [
+    [
+     "banco_ampliado/gaviota_graznido",
+     2.5,
+     -16
+    ],
+    [
+     "banco_ampliado/ambiente_mar",
+     0,
+     -20
+    ]
+   ]
+  },
+  {
+   "texto": "En el barco dudaron: ¿era un perro, o sería una foca? Cuando lo tuvieron claro, bajaron un bote al agua.",
+   "pausa": 0.15,
+   "sfx": [
+    [
+     "banco_ampliado/barco_bocina",
+     0,
+     -20
+    ],
+    [
+     "banco_ampliado/agua_salpicar_01",
+     4.8,
+     -12
+    ]
+   ]
+  },
+  {
+   "texto": "El perro cayó al agua y hasta desapareció debajo del barco. [pausa larga] Adam, el mecánico, lo agarró por la piel del cuello y lo subió.",
+   "pausa": 0.3,
+   "sfx": [
+    [
+     "banco_ampliado/agua_salpicar_01",
+     0.9,
+     -10
+    ],
+    [
+     "banco_ampliado/agua_chapoteo_01",
+     6.5,
+     -16
+    ]
+   ],
+   "musica": [
+    {
+     "energia": "maximo",
+     "palabra": "Adam",
+     "golpe": true,
+     "calla": "debajo"
+    }
+   ]
+  },
+  {
+   "texto": "Esa noche durmió sobre una manta, desayunó salchichas con la tripulación y se ganó un nombre: Baltic.",
+   "pausa": 0.2,
+   "sfx": [
+    [
+     "banco_ampliado/perro_ladrido_01",
+     5.6,
+     -16
+    ]
+   ]
+  },
+  {
+   "texto": "La noticia dio la vuelta al mundo y aparecieron seis personas diciendo que era suyo. [pausa] Pero él no quiso irse con ninguna de ellas.",
+   "pausa": 0.2,
+   "sfx": [
+    [
+     "banco_ampliado/perro_ladrido_01",
+     1,
+     -18
+    ]
+   ],
+   "musica": [
+    {
+     "energia": "maximo",
+     "palabra": "ninguna",
+     "golpe": true
+    }
+   ]
+  },
+  {
+   "texto": "Se quedó con Adam, y volvió a navegar en el mismo barco que lo encontró. Y tú, ¿qué nombre le habrías puesto?",
+   "pausa": 0.6,
+   "sfx": [
+    [
+     "banco_ampliado/barco_bocina",
+     0.2,
+     -22
+    ],
+    [
+     "banco_ampliado/perro_ladrido_01",
+     4.2,
+     -16
+    ]
+   ]
+  }
+ ],
+ "fuentes": [
+  {
+   "dato": "El barco científico Baltica rescató al perro el 25 de enero de 2010, a unos 24 km de tierra; lo agarró por la piel del cuello el mecánico Adam Buczynski; cayó varias veces al agua y llegó a hundirse bajo el barco",
+   "url": "https://www.deseret.com/2010/1/28/20367353/poland-dog-adrift-on-ice-saved-from-baltic-sea/",
+   "partes": [
+    2,
+    4,
+    6
+   ]
+  },
+  {
+   "dato": "Visto dos días antes en el río Vístula a 100 km del mar; los bomberos no pudieron acercarse por las placas de hielo que se movían; temperaturas de hasta -15 °C",
+   "url": "https://www.deseret.com/2010/1/28/20367353/poland-dog-adrift-on-ice-saved-from-baltic-sea/",
+   "partes": [
+    2,
+    3
+   ]
+  },
+  {
+   "dato": "Durmió sobre una manta en el laboratorio, desayunó salchichas con la tripulación, lo apodaron Baltic y el capitán lo anotó como tripulante",
+   "url": "https://www.nbcnews.com/id/wbna35144185",
+   "partes": [
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "dato": "Dudaron al principio si era un perro o una foca",
+   "url": "https://www.nbcnews.com/id/wbna35098616",
+   "partes": [
+    5
+   ]
+  },
+  {
+   "dato": "Rechazó a seis personas que decían ser sus dueños y se quedó con Adam Buczynski",
+   "url": "https://www.nbcnews.com/news/amp/wbna35234759",
+   "partes": [
+    8,
+    9
+   ]
+  },
+  {
+   "dato": "Un año después seguía navegando en el Baltica con Adam",
+   "url": "https://www.foxnews.com/world/baltic-the-rescued-dog-recovers-his-sea-legs",
+   "partes": [
+    9
+   ]
+  }
+ ],
+ "voz": "narrador_principal",
+ "musica": "stupy_doo_audio_1_original"
+}

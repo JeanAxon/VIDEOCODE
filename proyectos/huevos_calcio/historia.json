@@ -1,0 +1,482 @@
+{
+ "nombra": {
+  "huevo": [
+   "huevo",
+   "cascara",
+   "partido",
+   "huevocae",
+   "gasto",
+   "pareja",
+   "aspero",
+   "granudo",
+   "sarten",
+   "bolota",
+   "campana",
+   "platillo",
+   "fabrica",
+   "cascarones",
+   "primero"
+  ],
+  "bolitas": [
+   "huevo",
+   "cascara",
+   "partido",
+   "huevocae",
+   "gasto",
+   "pareja",
+   "aspero",
+   "granudo",
+   "sarten",
+   "bolota",
+   "campana",
+   "platillo",
+   "fabrica",
+   "cascarones",
+   "primero"
+  ],
+  "plato": "partido",
+  "clara": "partido",
+  "yema": "partido",
+  "uno": "huevocae",
+  "gallina": "gallinota",
+  "horas": "fabrica",
+  "cáscara": [
+   "fabrica",
+   "sarten",
+   "aspero",
+   "bolota"
+  ],
+  "calcio": [
+   "fabrica",
+   "granudo",
+   "campana",
+   "comida"
+  ],
+  "comida": [
+   "comida",
+   "gasto"
+  ],
+  "dedo": "dedo",
+  "lija": "dedo",
+  "granitos": "granudo",
+  "bolita": "bolota",
+  "tirarlo": "campana",
+  "parte": "campana",
+  "verdad": "rosa",
+  "comerías": [
+   "platillo",
+   "rosa"
+  ],
+  "huevos": [
+   "huevo",
+   "cascara",
+   "partido",
+   "huevocae",
+   "gasto",
+   "pareja",
+   "aspero",
+   "granudo",
+   "sarten",
+   "bolota",
+   "campana",
+   "platillo",
+   "fabrica",
+   "cascarones"
+  ],
+  "veinte": "fabrica",
+  "trabajo": "fabrica",
+  "sobrante": "fabrica",
+  "prueba": [
+   "dedo"
+  ],
+  "entera": [
+   "sarten",
+   "bolota"
+  ]
+ },
+ "planos": [
+  {
+   "en": [
+    1
+   ],
+   "se_ve": "primero",
+   "lugar": "barra",
+   "encuadre": "medio -4 12",
+   "personas": {},
+   "objetos": [
+    "primero",
+    "ofendida"
+   ]
+  },
+  {
+   "en": [
+    1,
+    "ibas"
+   ],
+   "se_ve": "rosa sostiene huevo",
+   "lugar": "cocina",
+   "encuadre": "medio 8 10",
+   "personas": {
+    "rosa": {
+     "ropa": "la suya",
+     "donde": "[-0.2,0.1]",
+     "hace": "sostiene huevo"
+    }
+   },
+   "objetos": [
+    "basurero",
+    "gallina",
+    "huevo"
+   ],
+   "causa": "vemos quién iba a tirarlo",
+   "une": "la misma cocina, un paso atrás"
+  },
+  {
+   "en": [
+    1,
+    "probable"
+   ],
+   "se_ve": "cascara",
+   "lugar": "barra",
+   "encuadre": "primer -10 8",
+   "personas": {},
+   "objetos": [
+    "cascara"
+   ],
+   "causa": "miramos de cerca el huevo que iba a tirar",
+   "une": "volvemos al huevo sobre la cubierta"
+  },
+  {
+   "en": [
+    2
+   ],
+   "se_ve": "partido",
+   "lugar": "barra",
+   "encuadre": "medio 0 29",
+   "personas": {},
+   "objetos": [
+    "partido"
+   ],
+   "causa": "para comprobarlo hay que romperlo"
+  },
+  {
+   "en": [
+    2,
+    "clara"
+   ],
+   "se_ve": "partido",
+   "lugar": "barra",
+   "encuadre": "primer 5 46",
+   "personas": {},
+   "objetos": [
+    "partido"
+   ],
+   "causa": "al abrirse cae el contenido"
+  },
+  {
+   "en": [
+    2,
+    "porque"
+   ],
+   "se_ve": "cascarones",
+   "lugar": "barra",
+   "encuadre": "primer -6 22",
+   "personas": {},
+   "objetos": [
+    "cascarones"
+   ],
+   "causa": "después de la yema miramos el cascarón"
+  },
+  {
+   "en": [
+    3
+   ],
+   "se_ve": "rosa negar",
+   "lugar": "cocina",
+   "encuadre": "amplio -14 12",
+   "personas": {
+    "rosa": {
+     "ropa": "la suya",
+     "donde": "[-0.2,0.1]",
+     "hace": "negar",
+     "gesto": "negar"
+    }
+   },
+   "objetos": [
+    "basurero",
+    "gallina",
+    "huevocae"
+   ],
+   "causa": "eso es lo que pasaba antes",
+   "une": "vuelve a la cocina donde ella iba a tirarlo"
+  },
+  {
+   "en": [
+    3,
+    "perdiste"
+   ],
+   "se_ve": "gasto",
+   "lugar": "barra",
+   "encuadre": "primer 2 17",
+   "personas": {},
+   "objetos": [
+    "gasto"
+   ],
+   "causa": "lo que se perdió era dinero",
+   "une": "las monedas quedan sobre la cubierta de la misma cocina"
+  },
+  {
+   "en": [
+    4
+   ],
+   "se_ve": "pareja",
+   "lugar": "barra",
+   "encuadre": "medio 12 15",
+   "personas": {},
+   "objetos": [
+    "pareja",
+    "clueca"
+   ],
+   "causa": "surge la duda de por qué"
+  },
+  {
+   "en": [
+    4,
+    "arena"
+   ],
+   "se_ve": "aspero",
+   "lugar": "barra",
+   "encuadre": "detalle 3 6",
+   "personas": {},
+   "objetos": [
+    "aspero"
+   ],
+   "causa": "nos acercamos al huevo raro"
+  },
+  {
+   "en": [
+    5
+   ],
+   "se_ve": "gallinota",
+   "lugar": "patio",
+   "encuadre": "amplio 2 4",
+   "personas": {},
+   "objetos": [
+    "gallinota",
+    "fabrica"
+   ],
+   "causa": "la respuesta está en la gallina",
+   "une": "vamos a donde nace el huevo"
+  },
+  {
+   "en": [
+    5,
+    "veinte"
+   ],
+   "se_ve": "fabrica",
+   "lugar": "patio",
+   "encuadre": "medio 14 2",
+   "personas": {},
+   "objetos": [
+    "fabrica"
+   ],
+   "causa": "entramos en la panza"
+  },
+  {
+   "en": [
+    6
+   ],
+   "se_ve": "fabrica",
+   "lugar": "patio",
+   "encuadre": "primer -4 3",
+   "personas": {},
+   "objetos": [
+    "fabrica"
+   ],
+   "causa": "empieza el trabajo"
+  },
+  {
+   "en": [
+    6,
+    "parejo"
+   ],
+   "se_ve": "fabrica",
+   "lugar": "patio",
+   "encuadre": "detalle -20 4",
+   "personas": {},
+   "objetos": [
+    "fabrica"
+   ],
+   "causa": "termina de cubrirlo"
+  },
+  {
+   "en": [
+    7
+   ],
+   "se_ve": "fabrica, perro",
+   "lugar": "patio",
+   "encuadre": "amplio 14 8",
+   "personas": {},
+   "objetos": [
+    "fabrica",
+    "perro",
+    "ladrido"
+   ],
+   "causa": "un perro le ladra"
+  },
+  {
+   "en": [
+    7,
+    "comida"
+   ],
+   "se_ve": "comida",
+   "lugar": "patio",
+   "encuadre": "medio 7 22",
+   "personas": {},
+   "objetos": [
+    "comida",
+    "letrero"
+   ],
+   "causa": "la otra causa está en su comedero"
+  },
+  {
+   "en": [
+    7,
+    "sobrante"
+   ],
+   "se_ve": "fabrica",
+   "lugar": "patio",
+   "encuadre": "primer 24 6",
+   "personas": {},
+   "objetos": [
+    "fabrica"
+   ],
+   "causa": "el calcio de más va al huevo"
+  },
+  {
+   "en": [
+    8
+   ],
+   "se_ve": "granudo",
+   "lugar": "barra",
+   "encuadre": "medio -18 12",
+   "personas": {},
+   "objetos": [
+    "granudo",
+    "dedo"
+   ],
+   "causa": "toca comprobar qué son",
+   "une": "de vuelta en la cocina con el huevo en la mano"
+  },
+  {
+   "en": [
+    8,
+    "granitos"
+   ],
+   "se_ve": "granudo",
+   "lugar": "barra",
+   "encuadre": "detalle 22 10",
+   "personas": {},
+   "objetos": [
+    "granudo",
+    "dedo"
+   ],
+   "causa": "se ve lo que toca el dedo"
+  },
+  {
+   "en": [
+    9
+   ],
+   "se_ve": "sarten",
+   "lugar": "barra",
+   "encuadre": "medio 2 39",
+   "personas": {},
+   "objetos": [
+    "sarten",
+    "aspero"
+   ],
+   "causa": "si es calcio y está entero, se usa"
+  },
+  {
+   "en": [
+    9,
+    "cuídalo"
+   ],
+   "se_ve": "bolota",
+   "lugar": "barra",
+   "encuadre": "primer -24 8",
+   "personas": {},
+   "objetos": [
+    "bolota"
+   ],
+   "causa": "queda el caso de la bolita grande"
+  },
+  {
+   "en": [
+    10
+   ],
+   "se_ve": "campana",
+   "lugar": "barra",
+   "encuadre": "medio 20 16",
+   "personas": {},
+   "objetos": [
+    "campana"
+   ],
+   "causa": "hay otros casos distintos"
+  },
+  {
+   "en": [
+    10,
+    "tirarlo"
+   ],
+   "se_ve": "campana",
+   "lugar": "barra",
+   "encuadre": "primer -4 22",
+   "personas": {},
+   "objetos": [
+    "campana"
+   ],
+   "causa": "se guarda para la segunda parte"
+  },
+  {
+   "en": [
+    11
+   ],
+   "se_ve": "rosa sostiene platillo",
+   "lugar": "cocina",
+   "encuadre": "medio 4 8",
+   "personas": {
+    "rosa": {
+     "ropa": "la suya",
+     "donde": "[-0.1,0.1]",
+     "hace": "sostiene platillo"
+    }
+   },
+   "objetos": [
+    "platillo"
+   ],
+   "causa": "le toca decidir a quien mira",
+   "une": "cierra en la cocina donde empezó"
+  },
+  {
+   "en": [
+    11,
+    "comerías"
+   ],
+   "se_ve": "rosa sostiene platillo",
+   "lugar": "cocina",
+   "encuadre": "medio -10 6",
+   "personas": {
+    "rosa": {
+     "ropa": "la suya",
+     "donde": "[-0.1,0.1]",
+     "hace": "sostiene platillo"
+    }
+   },
+   "objetos": [
+    "platillo"
+   ],
+   "causa": "se queda esperando tu respuesta"
+  }
+ ]
+}

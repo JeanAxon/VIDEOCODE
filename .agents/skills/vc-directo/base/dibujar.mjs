@@ -9,6 +9,7 @@ import { abrirNavegador } from '../../../scripts/equipo_local.mjs';
 import { abrirProyecto, procesosDeRender } from '../../../scripts/paginas_paralelas.mjs';
 import { conMarca, contarMarca, enObjetos, huellaMarca, opcionesObjetos } from '../../../scripts/marca.mjs';
 import { RAIZ_REPO as RAIZ } from '../../../scripts/nucleo_proyectos.mjs';
+import { GRUPO_CERRADO, TECHO } from '../../../scripts/calidad_entrega.mjs';
 import { huellaDe, huellas } from './planos.mjs';
 
 const aqui = import.meta.dirname;
@@ -41,7 +42,15 @@ const anotar = (url) => {
 };
 let marca = null; // dónde va estampada la marca del dueño: se elige una vez y se repite en cada página
 const abrir = async () => { const p = await abrirPagina(); if (marca?.length) await p.evaluate(([e, o]) => window.ponerMarca(e, o), [marca, opcionesObjetos(video)]); return p; };
-const abrirPagina = () => abrirProyecto(navegador, {
+// Con la PC cargada, una página puede tardar minutos o recargarse a mitad: se abre otra en vez de perder la orden. Un error del código no se repite.
+const abrirPagina = async (intento = 1) => {
+  try { const p = await cargarPagina(); await p.evaluate(() => window.planosDelVideo().planos.length); return p; } catch (e) {
+    if (intento === 3 || !/Timeout|context was destroyed|has been closed|crashed/i.test(e.message)) throw e;
+    console.log(`La página no abrió (${e.message.split('\n')[0]}); intento ${intento + 1} de 3 · ${seg()}`); return abrirPagina(intento + 1);
+  }
+};
+const cargarPagina = () => abrirProyecto(navegador, {
+  esperaMs: 150000,
   url: `${origen}/proyectos/${video}/motor/web/index.html`,
   preparar: (p) => { p.on('pageerror', (e) => console.log('ERR', e.message)); p.on('request', (q) => anotar(q.url())); },
 });
@@ -127,7 +136,8 @@ console.log(pendientes.length ? `Rehago ${pendientes.length} de ${planos.length}
 
 /* ---------- dibujo: bloques cortos repartidos; cada plano se codifica en orden */
 const BLOQUE = 6;
-const CODIFICAR = ['-vf', conMarca('scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', video), '-c:v', 'libx264', '-crf', '19', '-preset', 'veryfast', '-video_track_timescale', '15360'];
+// setparams: el ffmpeg de Colab convierte el color, pero deja escrita la etiqueta vieja; sin ella, los planos de la PC y los de Colab no casan.
+const CODIFICAR = ['-vf', conMarca('scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setparams=range=tv:colorspace=bt709:color_primaries=bt709:color_trc=bt709', video), '-c:v', 'libx264', '-crf', '15', '-preset', 'veryfast', ...TECHO, ...GRUPO_CERRADO.x264, '-video_track_timescale', '15360'];
 function abrirPlano(p) {
   const tmp = path.join(dir, `_${p.huella}.mp4`);
   const cod = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', '30', '-i', '-', ...CODIFICAR, tmp], { stdio: ['pipe', 'inherit', 'inherit'] });
@@ -150,7 +160,7 @@ const bloques = pendientes.flatMap((p) => Array.from({ length: Math.ceil((p.hast
 await repartir(bloques, 4, async (pagina, { p, a, z }) => {
   if (!p.cola) abrirPlano(p);
   for (let f = a; f < z; f += 1) {
-    const [datos, testigo, fino] = await pagina.evaluate(async ([t, m, n]) => [await window.frame(t, 0.92), m ? window.testigo() : null, n ? window.testigo(135, 240) : null], [f / 30, f === medio(p), muestras(p).includes(f)]);
+    const [datos, testigo, fino] = await pagina.evaluate(async ([t, m, n]) => [await window.frame(t, 0.95), m ? window.testigo() : null, n ? window.testigo(135, 240) : null], [f / 30, f === medio(p), muestras(p).includes(f)]);
     if (testigo) p.testigo = testigo;
     if (fino) p.cuadros[f] = fino;
     p.poner(f, Buffer.from(datos.split(',')[1], 'base64'));
@@ -166,7 +176,7 @@ const lista = path.join(dir, '_lista.txt');
 const nuevo = path.join(dir, '_final.mp4');
 fs.writeFileSync(lista, planos.map((p) => `file '${path.basename(p.archivo)}'`).join('\n'));
 execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lista, '-i', path.join(salida, 'mezcla.wav'),
-  '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=9,apad', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-t', String(total / 30), '-movflags', '+faststart', nuevo], { stdio: 'inherit' });
+  '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=9,apad', '-ar', '48000', '-c:a', 'aac', '-b:a', '256k', '-t', String(total / 30), '-movflags', '+faststart', nuevo], { stdio: 'inherit' });
 const tiempos = execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v', '-show_entries', 'packet=pts_time', '-of', 'csv=p=0', nuevo], { encoding: 'utf8' }).split('\n').map(parseFloat).filter(Number.isFinite).sort((a, b) => a - b);
 const roto = tiempos.findIndex((t, i) => Math.abs(t - tiempos[0] - i / 30) > .002);
 if (tiempos.length !== total || roto >= 0) throw new Error(`La unión no cuadra: ${tiempos.length} fotogramas de ${total}${roto >= 0 ? `, salto en ${tiempos[roto]} s` : ''}. El video anterior sigue como estaba.`);

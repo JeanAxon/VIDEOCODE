@@ -1,0 +1,270 @@
+{
+  "perfil": "stupy_doo",
+  "estilo": "estudio3d",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "stupy_doo_audio_1_original",
+    "archivo": "libreria/audio/musica/stupy_doo_audio_1_original.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45,
+    "autorizadaPorDueno": true,
+    "duckingVozDb": -5.5,
+    "duckingPausaDb": -1.5
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "EL PAPEL",
+      "texto": "Tu ex puede cobrar tu seguro de vida, aunque lleves años pagándolo sin fallar.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/monedas_caer_01",
+          "enSeg": 0.15,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "EL PAPEL",
+      "texto": "Ernesto lleva veinticinco años pagando el suyo, y hoy quiere enseñárselo a su esposa como regalo.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.15,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/papel_01",
+          "enSeg": 4.6,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "EL PAPEL",
+      "texto": "Lucía abre la carpeta sonriendo, busca quién va a cobrar, y lee despacio Marta.",
+      "pausas": [
+        {
+          "tras": 13,
+          "tipo": "larga"
+        }
+      ],
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/pagina_pasar_01",
+          "enSeg": 0.5,
+          "volumenDb": -13,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/golpe_seco_01",
+          "enSeg": 5.05,
+          "volumenDb": -9,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "EL PAPEL",
+      "texto": "Marta fue su primera esposa, y él no la ha vuelto a ver en dieciocho años.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.15,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/pagina_pasar_01",
+          "enSeg": 0.1,
+          "volumenDb": -15,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "EL PAPEL",
+      "texto": "Ernesto promete hacer un testamento hoy mismo, para dejarle absolutamente todo a Lucía.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.15,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/lapiz_escribir_01",
+          "enSeg": 1.2,
+          "volumenDb": -15,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_cc0/papel_01",
+          "enSeg": 3.2,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "EL PAPEL",
+      "texto": "Pero el testamento no suele bastar, porque la aseguradora le paga al nombre que tiene en su papel.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/monedas_caer_01",
+          "enSeg": 3.2,
+          "volumenDb": -13,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "EL PAPEL",
+      "texto": "Y sería peor si algún día renunció por escrito a cambiarlo, porque ese nombre ya no se movería.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/candado_cerrar_01",
+          "enSeg": 1.4,
+          "volumenDb": -10,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "EL PAPEL",
+      "texto": "Él revisa la póliza renglón por renglón, y por suerte esa renuncia no aparece.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.15,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/pagina_pasar_01",
+          "enSeg": 0.9,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "EL PAPEL",
+      "texto": "En vez de dejarlo para el lunes, va esa misma mañana y escribe el nombre de Lucía.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.15,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/puerta_abrir_01",
+          "enSeg": 0.1,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/lapiz_escribir_01",
+          "enSeg": 3.2,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/sello_estampar_01",
+          "enSeg": 4.2,
+          "volumenDb": -9,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "EL PAPEL",
+      "texto": "También anota a su hija como segunda, por si un día Lucía ya no puede cobrar.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/lapiz_escribir_01",
+          "enSeg": 0.4,
+          "volumenDb": -15,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "EL PAPEL",
+      "texto": "Al salir pregunta por su ahorro para el retiro, y ahí sigue Marta, así que también lo cambia.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/pagina_pasar_01",
+          "enSeg": 3.1,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/sello_estampar_01",
+          "enSeg": 4.6,
+          "volumenDb": -9,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "EL PAPEL",
+      "texto": "Mándale esto a quien guarda su póliza en un cajón y jura que su familia está protegida.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/cajon_madera_01",
+          "enSeg": 2,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    }
+  ]
+}

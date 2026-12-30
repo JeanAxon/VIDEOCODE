@@ -2,6 +2,7 @@
 // El modelo de producción solo llena DATOS: se rechazan coordenadas, escalas y cámara,
 // plantillas, objetos, fondos y acentos fuera del catálogo, y campos obligatorios vacíos.
 // Devuelve la misma forma que validarEscenasJson: { ok, errores, avisos, resumen }.
+import { errorDeFoto } from '../motor/fotografias.js';
 import { TIPOS_FILA } from '../libreria/laboratorio2d/escena.js';
 import {
   PLANTILLAS_LAB,
@@ -82,6 +83,8 @@ export function validarEscenasLaboratorio(escenas, { guionJson = null, anclas = 
   const idsVistos = new Set();
   escenas.beats.forEach((beat, i) => {
     const etiqueta = beat?.id || `beats[${i}]`;
+    if (errorDeFoto(beat?.foto)) err('foto_invalida', `${etiqueta}: ${errorDeFoto(beat.foto)}`, etiqueta);
+    if (i === 0 && errorDeFoto(escenas.foto)) err('foto_invalida', errorDeFoto(escenas.foto));
     if (!beat || typeof beat !== 'object') return err('beat_invalido', `beats[${i}] no es un objeto.`, etiqueta);
     if (typeof beat.id !== 'string' || !REGEX_ID_BEAT.test(beat.id)) err('id_beat_formato', `ID "${beat.id}" debe cumplir beat_XX.`, etiqueta);
     else if (idsVistos.has(beat.id)) err('id_beat_duplicado', `ID duplicado "${beat.id}".`, etiqueta);
@@ -272,6 +275,8 @@ export function validarEscenasDirector(escenas, { guionJson = null, anclas = nul
   const idsVistos = new Set();
   escenas.beats.forEach((beat, i) => {
     const etiqueta = beat?.id || `beats[${i}]`;
+    if (errorDeFoto(beat?.foto)) err('foto_invalida', `${etiqueta}: ${errorDeFoto(beat.foto)}`, etiqueta);
+    if (i === 0 && errorDeFoto(escenas.foto)) err('foto_invalida', errorDeFoto(escenas.foto));
     if (typeof beat?.id !== 'string' || !REGEX_ID_BEAT.test(beat.id)) err('id_beat_formato', `ID "${beat?.id}" debe cumplir beat_XX.`, etiqueta);
     else if (idsVistos.has(beat.id)) err('id_beat_duplicado', `ID duplicado "${beat.id}".`, etiqueta);
     idsVistos.add(beat?.id);

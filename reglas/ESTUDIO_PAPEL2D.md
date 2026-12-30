@@ -1,5 +1,7 @@
 # Estándar de Producción — Papel 2D Cinético de Estudio (`@libreria/papel2d`)
 
+> **Alcance:** Papel 2D está retirado: esta guía solo sirve para mantener videos que ya lo usan. En 2D, los nuevos usan `vc-laboratorio2d`.
+
 > Guía compacta para agentes IA en VIDEOCODE. Reutiliza el motor compartido en `@libreria/papel2d/index.js` para lograr calidad de estudio consumiendo **60–70 % menos tokens** por proyecto.
 > **Referencia completa de firmas (2D, 3D e híbrido):** lee [reglas/API_LIBRERIA.md](API_LIBRERIA.md) antes de abrir código fuente de `libreria/`.
 

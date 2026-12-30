@@ -1,0 +1,38 @@
+{
+  "ganchos": [
+    "Tu esposo murió debiendo, y ahora te llaman a ti. Quieren los ahorros de tu vejez.",
+    "Tu frasco de ahorros sigue lleno, pero hoy llamaron para cobrarte la deuda de tu esposo.",
+    "Un cobrador sube hasta tu puerta por un dinero que tu esposo dejó debiendo."
+  ],
+  "elegido": 1,
+  "porque": "en cuatro segundos se ve la viuda, el teléfono que llama, el nombre del cobrador y lo que está por perder: sus ahorros",
+  "pregunta": "¿Tienes que pagar tú la deuda de él?",
+  "mapa": [
+    { "n": 1, "tipo": "gancho", "entrega": "llaman a la viuda por una deuda y quieren sus ahorros", "deja": "¿quién la quiere cobrar?", "imagen": "viuda en el porche con su frasco, mecedora vacía y teléfono que suena" },
+    { "n": 2, "tipo": "gancho", "entrega": "el cobrador ya está en la puerta y exige un abono hoy", "deja": "¿va a pagar?", "imagen": "cobrador sube el sendero empujando un peñasco DEUDA hasta la línea roja" },
+    { "n": 3, "tipo": "prueba", "entrega": "al pagar y firmar, ella misma puede quedarse con la deuda", "deja": "entonces ¿quién la debe pagar?", "imagen": "ella abre el frasco, firma, y el peñasco cruza la línea roja a su lado" },
+    { "n": 4, "tipo": "mecanismo", "entrega": "se cobra de lo que él dejó, no de ella", "deja": "¿y si no alcanza?", "imagen": "el peñasco se queda del lado de las cosas de él; el frasco queda a salvo tras la línea" },
+    { "n": 5, "tipo": "giro", "entrega": "muchos créditos traen un seguro que paga el saldo", "deja": "¿se activa solo?", "imagen": "en la carpeta del contrato aparece una póliza verde y el peñasco se desinfla a cero" },
+    { "n": 6, "tipo": "accion", "entrega": "hay que reclamarlo con el acta y antes del plazo", "deja": "¿y puedo quedar obligada de todos modos?", "imagen": "reloj de arena gigante y la póliza que se apaga; ella corre con el acta" },
+    { "n": 7, "tipo": "giro", "entrega": "primer caso: aval o cuenta de los dos", "deja": "¿cuáles son los otros dos?", "imagen": "contrato con dos firmas unidas por una cadena" },
+    { "n": 8, "tipo": "mecanismo", "entrega": "segundo caso: leyes del matrimonio según el lugar", "deja": "¿y el tercero?", "imagen": "dos anillos y el peñasco partido en dos, una mitad rueda hacia ella" },
+    { "n": 9, "tipo": "mecanismo", "entrega": "tercer caso: aceptar la herencia sin revisar", "deja": "¿qué hago hoy?", "imagen": "baúl de HERENCIA: sale una casita chica y una piedra enorme" },
+    { "n": 10, "tipo": "accion", "entrega": "no pagar ni firmar por teléfono, pedir por escrito y preguntar por el seguro", "deja": "¿y mi familia?", "imagen": "ella, detrás de la línea, pide el papel; el cobrador escribe de mala gana" },
+    { "n": 11, "tipo": "cierre", "entrega": "deja anotadas tus deudas y tu seguro", "deja": "", "imagen": "ella escribe la hoja y la guarda; el cobrador se va arrastrando su piedra vacía" }
+  ],
+  "direccion": {
+    "metafora": "una línea roja pintada en el piso del porche: de un lado los ahorros de ella, del otro un peñasco DEUDA que el cobrador quiere pasar",
+    "distinto": "la historia se le habla de tú a quien la vive, al aire libre, y el dinero se ve como peso físico que cruza o no una raya",
+    "siente": {
+      "gancho": "susto: primer plano de ella con el teléfono y la mecedora vacía detrás",
+      "giro": "alivio: la póliza verde aparece y el peñasco se desinfla, cámara que se acerca a su cara",
+      "cierre": "calma: plano amplio al atardecer, ella con su hoja y el cobrador de espaldas yéndose"
+    },
+    "alternativas": [
+      { "frase": "ahora te llaman a ti", "ideas": ["el teléfono suena en la mesita junto a la mecedora vacía", "una carta enorme cae en la puerta", "sombras de cobradores alrededor de ella"], "elegida": 1, "porque": "el teléfono es lo que de verdad pasa y la silla vacía dice que él ya no está" },
+      { "frase": "traen un seguro que puede pagar el saldo completo", "ideas": ["un sello CUBIERTO cae sobre el contrato", "una póliza verde sale de la carpeta y el peñasco se desinfla a cero", "un paraguas gigante tapa la deuda"], "elegida": 2, "porque": "el peso que ya vimos desaparece: se entiende sin leer" },
+      { "frase": "si firmas un arreglo, esa deuda puede volverse tuya", "ideas": ["la pluma borra la línea roja", "el peñasco rueda sobre la línea hasta junto al frasco", "una cadena se cierra en su muñeca"], "elegida": 2, "porque": "cruzar la línea es la imagen central del video" },
+      { "frase": "un papel con tus deudas y tu seguro", "ideas": ["hoja escrita que se guarda en una caja de galletas", "carta en la mecedora para la familia", "nota pegada al refrigerador"], "elegida": 2, "porque": "la mecedora vacía cierra la historia donde empezó" }
+    ]
+  }
+}

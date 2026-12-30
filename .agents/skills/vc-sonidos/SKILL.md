@@ -5,7 +5,7 @@ description: Pone los sonidos de cada escena de un video, en cualquier modo: mir
 
 # Sonidos de cada escena
 
-La música es lo que se siente (`vc-musica`, va primero); los sonidos, **lo que se ve**. Lo hace la misma persona que la música. En los modos automático y de pocos mensajes los pone el programa: no uses esta guía.
+La música es lo que se siente (`vc-musica`, va primero); los sonidos, **lo que se ve**. Lo hace la misma persona que la música. En Flash 2D y en pocos mensajes los pone el programa: no uses esta guía.
 
 ## 1. Recorre los planos
 
@@ -17,7 +17,7 @@ Por cada plano anota solo lo que suene de verdad:
 - **El animal que entra:** suena al entrar, no cada vez que se le ve.
 - **Silencio:** antes del giro vale más que otro efecto.
 
-De 10 a 20 por minuto. Voces y animales, en una pausa de la voz. Nada de fanfarrias, redobles ni subidas de tensión: eso es música.
+Cuántos: en Flash 3D, de 10 a 20 por minuto; en Pesado, de 20 a 30 y de 1 a 4 por beat, porque el control final lo exige (`reglas/limites_duros.json`). Voces y animales, en una pausa de la voz. Nada de fanfarrias, redobles ni subidas de tensión: eso es música.
 
 ## 2. Consigue cada uno, en este orden
 

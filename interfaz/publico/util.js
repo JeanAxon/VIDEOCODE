@@ -35,6 +35,8 @@ const diaSemana = new Intl.DateTimeFormat('es', { weekday: 'short', day: 'numeri
 export const diaCorto = (f) => (!f ? '' : f.slice(0, 4) === hoy().slice(0, 4) ? diaSemana.format(new Date(`${f}T12:00`)) : fechaCorta(f));
 /** Hoy en la zona horaria del dueño, como «2026-12-25». */
 export const hoy = () => new Date().toLocaleDateString('sv');
+/** El título sin «Versión 2 · »: para ordenar y para lo que se le escribe a Claude. */
+export const sinVersion = (t) => t.replace(/^Versión \d+ · /, '');
 export const sinAcentos = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 /** Aviso breve. `accion` ({ texto, hacer }) le añade un botón, por ejemplo «Deshacer». */

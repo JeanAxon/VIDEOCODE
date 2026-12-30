@@ -1,0 +1,162 @@
+{
+  "version": "reparto/1",
+  "agentes": {
+    "ab28349d0068aadfa": {
+      "estaciones": [
+        "guion"
+      ]
+    },
+    "a4dd0c99b37bedda1": {
+      "estaciones": [
+        "estilo"
+      ]
+    },
+    "a00d4bbf9c0db2be3": {
+      "estaciones": [
+        "audio"
+      ]
+    },
+    "a50af3e97b29ae75b": {
+      "estaciones": [
+        "direccion"
+      ]
+    },
+    "aeeff4df5b06eeb61": {
+      "estaciones": [
+        "guion",
+        "audio",
+        "escenas"
+      ]
+    },
+    "a7815b4b7f528d86a": {
+      "estaciones": [
+        "publicacion"
+      ]
+    },
+    "aa73dbf7d796271af": {
+      "estaciones": [
+        "direccion",
+        "escenas"
+      ]
+    },
+    "ac22fa78862b234fd": {
+      "estaciones": [
+        "audio"
+      ]
+    }
+  },
+  "archivos": {
+    "investigacion.md": {
+      "autor": "ab28349d0068aadfa",
+      "limpio": true,
+      "fecha": "2026-12-29T15:52:55.120Z",
+      "huella": "c94b6a2279a4c72e79e168d3"
+    },
+    "borrador_guion.md": {
+      "autor": "ab28349d0068aadfa",
+      "limpio": true,
+      "fecha": "2026-12-29T15:54:10.863Z",
+      "huella": "2c2f5dace7cd508b62e1caea"
+    },
+    "guion.json": {
+      "autor": "ac22fa78862b234fd",
+      "limpio": true,
+      "fecha": "2026-12-30T05:02:55.593Z",
+      "huella": "8fb2dde8206333e065346f7d"
+    },
+    "estilo.json": {
+      "autor": "a4dd0c99b37bedda1",
+      "limpio": true,
+      "fecha": "2026-12-29T15:54:01.276Z",
+      "huella": "e3ad29bd0b09142f84049772"
+    },
+    "direccion.md": {
+      "autor": "aa73dbf7d796271af",
+      "limpio": true,
+      "fecha": "2026-12-29T19:14:27.997Z",
+      "huella": "2456ad367983d87917ca1c63"
+    },
+    "storyboard.md": {
+      "autor": "a50af3e97b29ae75b",
+      "limpio": true,
+      "fecha": "2026-12-29T16:14:32.565Z",
+      "huella": "417ec76b1cb4edc86fa868ec"
+    },
+    "publicacion.md": {
+      "autor": "a7815b4b7f528d86a",
+      "limpio": true,
+      "fecha": "2026-12-29T18:46:36.677Z",
+      "huella": "e9efb05d635f6a00f78cb032"
+    }
+  },
+  "acciones": {
+    "estilo": {
+      "autor": "a4dd0c99b37bedda1",
+      "limpio": true,
+      "fecha": "2026-12-29T16:08:31.410Z"
+    },
+    "audio": {
+      "autor": "ac22fa78862b234fd",
+      "limpio": true,
+      "fecha": "2026-12-30T05:02:01.755Z"
+    }
+  },
+  "permisos": [],
+  "modo": {
+    "modo": "pesado",
+    "via": "chat",
+    "fecha": "2026-12-29T15:45:19.466Z"
+  },
+  "pasos": {
+    "guion": {
+      "quien": "auto",
+      "via": "chat",
+      "fecha": "2026-12-29T15:45:19.719Z"
+    },
+    "imagenes": {
+      "quien": "auto",
+      "via": "chat",
+      "fecha": "2026-12-29T15:45:19.724Z"
+    },
+    "voz": {
+      "quien": "auto",
+      "via": "chat",
+      "fecha": "2026-12-29T15:45:19.725Z"
+    },
+    "publicacion": {
+      "quien": "auto",
+      "via": "chat",
+      "fecha": "2026-12-29T15:45:19.726Z"
+    }
+  },
+  "revisiones": {
+    "guion": {
+      "quien": "auto",
+      "via": "chat",
+      "fecha": "2026-12-29T15:45:19.721Z"
+    },
+    "imagenes": {
+      "quien": "auto",
+      "via": "chat",
+      "fecha": "2026-12-29T15:45:19.724Z"
+    },
+    "voz": {
+      "quien": "auto",
+      "via": "chat",
+      "fecha": "2026-12-29T15:45:19.725Z"
+    },
+    "publicacion": {
+      "quien": "auto",
+      "via": "chat",
+      "fecha": "2026-12-29T15:45:19.726Z"
+    }
+  },
+  "estilo": {
+    "propuesta": "carmen",
+    "nombre": "Estudio 3D: la historia de Carmen",
+    "estilo": "estudio_3d",
+    "combinacion": "3d_con_rotulos_2d",
+    "via": "chat",
+    "fecha": "2026-12-29T16:08:49.471Z"
+  }
+}

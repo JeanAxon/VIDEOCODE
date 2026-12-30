@@ -19,6 +19,7 @@
 import { vozDeProyecto } from './nucleo_proyectos.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
+import { conEscenas, conFotografia } from './foto_automatica.mjs';
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
@@ -101,7 +102,7 @@ export function escribirProyecto(id, datos, { raiz = RAIZ, anclas = null } = {})
   poner('storyboard.md', hacerStoryboard(datos, anclas));
   poner('investigacion.md', hacerInvestigacion(datos));
   if (datos.plan) poner('direccion_flash.md', hacerDireccion(datos.plan));
-  poner('proyecto.json', json(nuevo));
+  poner('proyecto.json', json(conFotografia(nuevo, guion, { previo: antes, empezado: Boolean(antes) && conEscenas(r.base) })));
   fs.writeFileSync(r.estado, json({ ...leerJson(r.estado), fuentes: JSON.stringify(datos.fuentes) }));
 }
 

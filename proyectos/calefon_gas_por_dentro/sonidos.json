@@ -1,0 +1,24 @@
+{
+  "necesidades": [],
+  "ambientes": [],
+  "musica": [
+    {
+      "energia": "ritmo",
+      "palabra": "adorno",
+      "golpe": true,
+      "beat": "beat_01"
+    },
+    {
+      "energia": "fuerte",
+      "palabra": "tapar",
+      "golpe": true,
+      "beat": "beat_06"
+    },
+    {
+      "energia": "maximo",
+      "palabra": "corta",
+      "golpe": true,
+      "beat": "beat_07"
+    }
+  ]
+}

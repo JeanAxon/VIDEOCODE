@@ -2,7 +2,7 @@
   "version": "rasgos/1",
   "proyecto": "trampa_tarjeta_debito",
   "creadoEn": "2026-12-25T12:23:04.897Z",
-  "actualizadoEn": "2026-12-25T16:02:54.804Z",
+  "actualizadoEn": "2026-12-29T15:25:58.101Z",
   "nota": "rasgos/prediccion/calidad se congelan una vez (usa --forzar para recalcular). lecturas[] acumula el rendimiento: ventana prematura = Día 0-1, no concluye; dia2 filtra; dia7 es estable. Las etiquetas son heurísticas del canal (APRENDIZAJES.md), no puertas de limites_duros.json.",
   "publicacion": {
     "idPublicacion": "29335846666109135",
@@ -79,6 +79,25 @@
       "compartidosPor1k": 1.456,
       "comentariosPor1k": 0.323,
       "guardadosPor1k": 3.4,
+      "etiquetas": [
+        "sospecha_gancho(ret<21%)"
+      ]
+    },
+    {
+      "leidoEn": "2026-12-29T15:25:58.101Z",
+      "datosGeneradosEn": "2026-12-29T15:15:30.333Z",
+      "diasAlGenerar": 26.4,
+      "ventana": "dia7",
+      "vistas": 6186,
+      "retencionPct": 16.4,
+      "segundosMedios": 23.942,
+      "compartidos": 9,
+      "comentarios": 2,
+      "guardados": 21,
+      "reacciones": 65,
+      "compartidosPor1k": 1.455,
+      "comentariosPor1k": 0.323,
+      "guardadosPor1k": 3.39,
       "etiquetas": [
         "sospecha_gancho(ret<21%)"
       ]

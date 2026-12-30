@@ -1,0 +1,770 @@
+{
+ "nombra": {
+  "tubo": [
+   "calent",
+   "techo"
+  ],
+  "calentador": [
+   "calent",
+   "gigante",
+   "afuera"
+  ],
+  "calentadores": [
+   "gigante",
+   "sensor"
+  ],
+  "gas": [
+   "nube",
+   "olor",
+   "llave",
+   "calent"
+  ],
+  "llama": [
+   "gigante",
+   "calent",
+   "llamas",
+   "cel"
+  ],
+  "humos": "gigante",
+  "humo": [
+   "gigante",
+   "nube"
+  ],
+  "monóxido": [
+   "nube",
+   "gigante",
+   "detector"
+  ],
+  "veneno": "nube",
+  "nido": "techo",
+  "hollín": "techo",
+  "regadera": [
+   "agua",
+   "donb"
+  ],
+  "pieza": [
+   "sensor",
+   "pinzas",
+   "calent"
+  ],
+  "corta": "llave",
+  "detector": "detector",
+  "técnico": [
+   "tec",
+   "cel"
+  ],
+  "manchas": "llamas",
+  "cocina": "olor",
+  "casa": [
+   "calent",
+   "afuera"
+  ],
+  "dentro": "calent",
+  "aire": [
+   "techo",
+   "don",
+   "gigante"
+  ],
+  "fabrica": "gigante",
+  "prueba": [
+   "calent",
+   "lupe"
+  ],
+  "bañarte": [
+   "donb",
+   "agua"
+  ],
+  "sal": "don",
+  "respuesta": [
+   "don",
+   "lupe"
+  ],
+  "video": [
+   "don",
+   "lupe"
+  ]
+ },
+ "planos": [
+  {
+   "en": [
+    1
+   ],
+   "se_ve": "don sostiene maceta",
+   "lugar": "bano",
+   "encuadre": "medio 14 4",
+   "personas": {
+    "don": {
+     "ropa": "la suya",
+     "donde": "[0.2,-0.9]",
+     "hace": "sostiene maceta"
+    }
+   },
+   "objetos": [
+    "calent",
+    "foco",
+    "maceta"
+   ]
+  },
+  {
+   "en": [
+    1,
+    "no"
+   ],
+   "se_ve": "lupe negar",
+   "lugar": "bano",
+   "encuadre": "medio -10 4",
+   "personas": {
+    "lupe": {
+     "ropa": "la suya",
+     "donde": "[1.4,-0.8]",
+     "hace": "negar",
+     "gesto": "negar"
+    }
+   },
+   "objetos": [
+    "calent",
+    "foco"
+   ],
+   "causa": "ella lo ve a punto de colgar la maceta",
+   "cambia": {
+    "lupe": "entra al baño"
+   }
+  },
+  {
+   "en": [
+    2
+   ],
+   "se_ve": "donb está de pie (feliz)",
+   "lugar": "bano",
+   "encuadre": "amplio 8 10",
+   "personas": {
+    "donb": {
+     "ropa": "lisa",
+     "donde": "[-0.9,-0.6]",
+     "hace": "está de pie (feliz)"
+    }
+   },
+   "objetos": [
+    "calent",
+    "foco",
+    "agua"
+   ],
+   "causa": "imaginamos qué pasa sin el tubo",
+   "cambia": {
+    "donb": "ahora se está bañando"
+   }
+  },
+  {
+   "en": [
+    2,
+    "gas"
+   ],
+   "se_ve": "donb celebrar",
+   "lugar": "bano",
+   "encuadre": "medio 6 0",
+   "personas": {
+    "donb": {
+     "ropa": "lisa",
+     "donde": "[-0.9,-0.6]",
+     "hace": "celebrar",
+     "gesto": "celebrar"
+    }
+   },
+   "objetos": [
+    "calent",
+    "foco",
+    "nube"
+   ],
+   "causa": "ya no hay tubo que saque los humos"
+  },
+  {
+   "en": [
+    2,
+    "queda"
+   ],
+   "se_ve": "donb está de pie (feliz)",
+   "lugar": "bano",
+   "encuadre": "medio -12 12",
+   "personas": {
+    "donb": {
+     "ropa": "lisa",
+     "donde": "[-0.9,-0.6]",
+     "hace": "está de pie (feliz)"
+    }
+   },
+   "objetos": [
+    "calent",
+    "foco",
+    "nube"
+   ],
+   "causa": "el gas llega hasta la regadera"
+  },
+  {
+   "en": [
+    3
+   ],
+   "se_ve": "gigante",
+   "lugar": "taller",
+   "encuadre": "medio 20 8",
+   "personas": {},
+   "objetos": [
+    "gigante",
+    "sensor",
+    "llave"
+   ],
+   "causa": "abrimos el calentador para ver la llama",
+   "une": "el mismo calentador, ahora abierto"
+  },
+  {
+   "en": [
+    3,
+    "falta"
+   ],
+   "se_ve": "gigante",
+   "lugar": "taller",
+   "encuadre": "primer -18 -4",
+   "personas": {},
+   "objetos": [
+    "gigante"
+   ],
+   "causa": "le falta aire a la llama"
+  },
+  {
+   "en": [
+    3,
+    "monóxido"
+   ],
+   "se_ve": "gigante",
+   "lugar": "taller",
+   "encuadre": "primer -8 -8",
+   "personas": {},
+   "objetos": [
+    "gigante",
+    "nube"
+   ],
+   "causa": "la mala combustión produce el veneno"
+  },
+  {
+   "en": [
+    4
+   ],
+   "se_ve": "lupe taparse la nariz",
+   "lugar": "cocina2",
+   "encuadre": "medio -2 6",
+   "personas": {
+    "lupe": {
+     "ropa": "la suya",
+     "donde": "[0.3,-0.8]",
+     "hace": "taparse la nariz",
+     "gesto": "taparse la nariz"
+    }
+   },
+   "objetos": [
+    "olor"
+   ],
+   "causa": "comparamos con el gas que sí conocemos",
+   "une": "del gas de la llama al gas de la cocina",
+   "cambia": {
+    "lupe": "está en su cocina"
+   }
+  },
+  {
+   "en": [
+    4,
+    "monóxido"
+   ],
+   "se_ve": "lupe está de pie (feliz)",
+   "lugar": "cocina2",
+   "encuadre": "medio 0 2",
+   "personas": {
+    "lupe": {
+     "ropa": "la suya",
+     "donde": "[0.3,-0.8]",
+     "hace": "está de pie (feliz)"
+    }
+   },
+   "objetos": [
+    "nube"
+   ],
+   "causa": "al monóxido nadie le pone olor"
+  },
+  {
+   "en": [
+    5
+   ],
+   "se_ve": "calent",
+   "lugar": "bano",
+   "encuadre": "medio 28 10",
+   "personas": {},
+   "objetos": [
+    "nube",
+    "calent"
+   ],
+   "causa": "por eso se vuelve a poner el tubo",
+   "une": "volvemos al calentador del baño"
+  },
+  {
+   "en": [
+    5,
+    "veneno"
+   ],
+   "se_ve": "techo",
+   "lugar": "azotea",
+   "encuadre": "medio 18 -10",
+   "personas": {},
+   "objetos": [
+    "nube",
+    "techo"
+   ],
+   "causa": "el humo sube por el tubo hasta el techo",
+   "une": "seguimos el tubo hasta el techo"
+  },
+  {
+   "en": [
+    6
+   ],
+   "se_ve": "techo",
+   "lugar": "azotea",
+   "encuadre": "primer -18 8",
+   "personas": {},
+   "objetos": [
+    "techo"
+   ],
+   "causa": "algo llega a la boca del tubo"
+  },
+  {
+   "en": [
+    6,
+    "desde"
+   ],
+   "se_ve": "donb está de pie (feliz)",
+   "lugar": "bano",
+   "encuadre": "amplio -12 12",
+   "personas": {
+    "donb": {
+     "ropa": "lisa",
+     "donde": "[-0.9,-0.6]",
+     "hace": "está de pie (feliz)"
+    }
+   },
+   "objetos": [
+    "foco",
+    "calent",
+    "agua",
+    "nube"
+   ],
+   "causa": "con el tubo tapado los humos se regresan",
+   "une": "bajamos del techo al baño que está debajo"
+  },
+  {
+   "en": [
+    6,
+    "Entonces"
+   ],
+   "se_ve": "donb está de pie (preocupado)",
+   "lugar": "bano",
+   "encuadre": "medio 6 6",
+   "personas": {
+    "donb": {
+     "ropa": "lisa",
+     "donde": "[-0.9,-0.6]",
+     "hace": "está de pie (preocupado)"
+    }
+   },
+   "objetos": [
+    "foco",
+    "nube"
+   ],
+   "causa": "la pregunta queda con él rodeado de gas"
+  },
+  {
+   "en": [
+    7
+   ],
+   "se_ve": "sensor",
+   "lugar": "taller",
+   "encuadre": "primer 22 10",
+   "personas": {},
+   "objetos": [
+    "gigante",
+    "sensor"
+   ],
+   "causa": "buscamos quién puede avisar",
+   "une": "abrimos otra vez el calentador"
+  },
+  {
+   "en": [
+    7,
+    "siente"
+   ],
+   "se_ve": "sensor",
+   "lugar": "taller",
+   "encuadre": "medio 26 -4",
+   "personas": {},
+   "objetos": [
+    "gigante",
+    "sensor"
+   ],
+   "causa": "el tubo tapado devuelve el humo"
+  },
+  {
+   "en": [
+    7,
+    "corta"
+   ],
+   "se_ve": "foco",
+   "lugar": "taller",
+   "encuadre": "medio -14 4",
+   "personas": {},
+   "objetos": [
+    "foco",
+    "gigante",
+    "sensor",
+    "llave"
+   ],
+   "causa": "la pieza manda cerrar el gas"
+  },
+  {
+   "en": [
+    8
+   ],
+   "se_ve": "don encoger hombros",
+   "lugar": "bano",
+   "encuadre": "medio 18 4",
+   "personas": {
+    "don": {
+     "ropa": "la suya",
+     "donde": "[0.2,-0.8]",
+     "hace": "encoger hombros",
+     "gesto": "encoger hombros"
+    }
+   },
+   "objetos": [
+    "foco",
+    "calent"
+   ],
+   "causa": "así se ve cuando la pieza actúa",
+   "une": "del corte pasamos al calentador real",
+   "cambia": {
+    "don": "ya salió del baño y está vestido"
+   }
+  },
+  {
+   "en": [
+    8,
+    "dejes"
+   ],
+   "se_ve": "don sostiene pinzas; lupe rechazar",
+   "lugar": "bano",
+   "encuadre": "medio -8 6",
+   "personas": {
+    "don": {
+     "ropa": "la suya",
+     "donde": "[0.2,-0.8]",
+     "hace": "sostiene pinzas",
+     "gesto": "señalar"
+    },
+    "lupe": {
+     "ropa": "la suya",
+     "donde": "[1.3,-0.7]",
+     "hace": "rechazar",
+     "gesto": "rechazar"
+    }
+   },
+   "objetos": [
+    "pinzas"
+   ],
+   "causa": "quiere que siga prendido a la fuerza",
+   "cambia": {
+    "lupe": "llega a frenarlo"
+   }
+  },
+  {
+   "en": [
+    9
+   ],
+   "se_ve": "lupe está de pie (duda)",
+   "lugar": "bano",
+   "encuadre": "medio 24 8",
+   "personas": {
+    "lupe": {
+     "ropa": "la suya",
+     "donde": "[0.2,-1.0]",
+     "hace": "está de pie (duda)"
+    }
+   },
+   "objetos": [
+    "foco",
+    "calent"
+   ],
+   "causa": "cualquiera puede mirar su llama",
+   "cambia": {
+    "lupe": "se acerca al calentador"
+   }
+  },
+  {
+   "en": [
+    9,
+    "mira"
+   ],
+   "se_ve": "calent",
+   "lugar": "bano",
+   "encuadre": "primer 10 4",
+   "personas": {},
+   "objetos": [
+    "calent"
+   ],
+   "causa": "ella mira por la ventanita"
+  },
+  {
+   "en": [
+    9,
+    "amarilla"
+   ],
+   "se_ve": "llamas",
+   "lugar": "mesa",
+   "encuadre": "medio 0 12",
+   "personas": {},
+   "objetos": [
+    "llamas"
+   ],
+   "causa": "comparamos las dos llamas",
+   "une": "la misma llama, puesta lado a lado"
+  },
+  {
+   "en": [
+    9,
+    "llama",
+    2
+   ],
+   "se_ve": "lupe sostiene cel",
+   "lugar": "bano",
+   "encuadre": "primer -22 -4",
+   "personas": {
+    "lupe": {
+     "ropa": "la suya",
+     "donde": "[0.8,-0.3]",
+     "hace": "sostiene cel"
+    }
+   },
+   "objetos": [
+    "cel"
+   ],
+   "causa": "con llama amarilla se pide revisión",
+   "une": "volvemos a su calentador"
+  },
+  {
+   "en": [
+    10
+   ],
+   "se_ve": "donb limpiarse la frente",
+   "lugar": "bano",
+   "encuadre": "primer 8 12",
+   "personas": {
+    "donb": {
+     "ropa": "lisa",
+     "donde": "[-0.9,-0.6]",
+     "hace": "limpiarse la frente",
+     "gesto": "limpiarse la frente"
+    }
+   },
+   "objetos": [
+    "agua",
+    "nube"
+   ],
+   "causa": "el cuerpo es la otra señal",
+   "cambia": {
+    "donb": "está otra vez en la regadera"
+   }
+  },
+  {
+   "en": [
+    10,
+    "sueño"
+   ],
+   "se_ve": "donb está de pie (cansado)",
+   "lugar": "bano",
+   "encuadre": "primer -16 -6",
+   "personas": {
+    "donb": {
+     "ropa": "lisa",
+     "donde": "[-0.9,-0.6]",
+     "hace": "está de pie (cansado)"
+    }
+   },
+   "objetos": [
+    "nube"
+   ],
+   "causa": "el gas lo adormece"
+  },
+  {
+   "en": [
+    10,
+    "sal"
+   ],
+   "se_ve": "don camina; lupe está de pie (duda)",
+   "lugar": "patio",
+   "encuadre": "amplio 14 14",
+   "personas": {
+    "don": {
+     "ropa": "la suya",
+     "donde": "[-0.3,0.5]",
+     "hace": "camina"
+    },
+    "lupe": {
+     "ropa": "la suya",
+     "donde": "[0.6,0.5]",
+     "hace": "está de pie (duda)"
+    }
+   },
+   "objetos": [
+    "foco"
+   ],
+   "causa": "hay que respirar aire limpio ya",
+   "une": "del baño al aire libre del patio",
+   "cambia": {
+    "don": "salió del baño envuelto en ropa",
+    "lupe": "lo espera en el patio"
+   }
+  },
+  {
+   "en": [
+    10,
+    "pide"
+   ],
+   "se_ve": "lupe sostiene cel; don está de pie (cansado)",
+   "lugar": "patio",
+   "encuadre": "medio -6 0",
+   "personas": {
+    "lupe": {
+     "ropa": "la suya",
+     "donde": "[0.6,0.5]",
+     "hace": "sostiene cel"
+    },
+    "don": {
+     "ropa": "la suya",
+     "donde": "[-0.3,0.5]",
+     "hace": "está de pie (cansado)"
+    }
+   },
+   "objetos": [
+    "foco",
+    "cel"
+   ],
+   "causa": "alguien avisa a emergencias"
+  },
+  {
+   "en": [
+    11
+   ],
+   "se_ve": "don está de pie (susto)",
+   "lugar": "noche",
+   "encuadre": "medio -16 2",
+   "personas": {
+    "don": {
+     "ropa": "la suya",
+     "donde": "[-0.5,0.3]",
+     "hace": "está de pie (susto)"
+    }
+   },
+   "objetos": [
+    "foco",
+    "detector"
+   ],
+   "causa": "el aviso también sirve dormido",
+   "une": "de la emergencia de día al aviso de noche",
+   "cambia": {
+    "don": "el aviso lo despertó y se levantó"
+   }
+  },
+  {
+   "en": [
+    11,
+    "duermes"
+   ],
+   "se_ve": "don está de pie (susto)",
+   "lugar": "noche",
+   "encuadre": "primer -14 2",
+   "personas": {
+    "don": {
+     "ropa": "la suya",
+     "donde": "[-0.5,0.3]",
+     "hace": "está de pie (susto)"
+    }
+   },
+   "objetos": [],
+   "causa": "el detector ya está sonando"
+  },
+  {
+   "en": [
+    11,
+    "pero"
+   ],
+   "se_ve": "tec explicar",
+   "lugar": "bano",
+   "encuadre": "medio 22 4",
+   "personas": {
+    "tec": {
+     "ropa": "la suya",
+     "donde": "[0.1,-0.8]",
+     "hace": "explicar",
+     "gesto": "explicar"
+    }
+   },
+   "objetos": [
+    "foco",
+    "calent"
+   ],
+   "causa": "el detector no sustituye la revisión",
+   "une": "del detector a la revisión del calentador"
+  },
+  {
+   "en": [
+    12
+   ],
+   "se_ve": "calent | afuera",
+   "lugar": "bano",
+   "encuadre": "medio 16 8 partida",
+   "personas": {},
+   "objetos": [
+    "calent",
+    "afuera"
+   ],
+   "causa": "cada quien revisa dónde está el suyo",
+   "cambia": {},
+   "tambien": "patio"
+  },
+  {
+   "en": [
+    12,
+    "Escríbeme"
+   ],
+   "se_ve": "don señalar; lupe saludar",
+   "lugar": "patio",
+   "encuadre": "medio 0 6",
+   "personas": {
+    "don": {
+     "ropa": "la suya",
+     "donde": "[-0.3,-0.6]",
+     "hace": "señalar",
+     "gesto": "señalar"
+    },
+    "lupe": {
+     "ropa": "la suya",
+     "donde": "[0.9,-0.6]",
+     "hace": "saludar",
+     "gesto": "saludar"
+    }
+   },
+   "objetos": [
+    "foco",
+    "afuera"
+   ],
+   "causa": "termina preguntándote a ti",
+   "cambia": {
+    "don": "ya está repuesto",
+    "lupe": "lo acompaña"
+   }
+  }
+ ]
+}

@@ -2,7 +2,7 @@
   "version": "rasgos/1",
   "proyecto": "olla_express_por_dentro",
   "creadoEn": "2026-12-25T12:23:04.883Z",
-  "actualizadoEn": "2026-12-25T16:02:54.800Z",
+  "actualizadoEn": "2026-12-29T15:25:58.093Z",
   "nota": "rasgos/prediccion/calidad se congelan una vez (usa --forzar para recalcular). lecturas[] acumula el rendimiento: ventana prematura = Día 0-1, no concluye; dia2 filtra; dia7 es estable. Las etiquetas son heurísticas del canal (APRENDIZAJES.md), no puertas de limites_duros.json.",
   "publicacion": {
     "idPublicacion": "29426942493666218",
@@ -72,6 +72,25 @@
       "vistas": 5677,
       "retencionPct": 27.9,
       "segundosMedios": 42.348,
+      "compartidos": 3,
+      "comentarios": 0,
+      "guardados": 10,
+      "reacciones": 89,
+      "compartidosPor1k": 0.528,
+      "comentariosPor1k": 0,
+      "guardadosPor1k": 1.76,
+      "etiquetas": [
+        "riesgo_mitad_dia2(ret sin engagement)"
+      ]
+    },
+    {
+      "leidoEn": "2026-12-29T15:25:58.093Z",
+      "datosGeneradosEn": "2026-12-29T15:15:30.333Z",
+      "diasAlGenerar": 18.8,
+      "ventana": "dia7",
+      "vistas": 5685,
+      "retencionPct": 27.9,
+      "segundosMedios": 42.336,
       "compartidos": 3,
       "comentarios": 0,
       "guardados": 10,

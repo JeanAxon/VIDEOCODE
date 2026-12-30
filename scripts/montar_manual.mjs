@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { conMarca } from './marca.mjs';
+import { GRUPO_CERRADO, TECHO } from './calidad_entrega.mjs';
 import { fileURLToPath } from 'node:url';
 import { leerJsonOpcional, RAIZ_REPO as RAIZ, resolverRutasProyecto } from './nucleo_proyectos.mjs';
 
@@ -90,7 +91,7 @@ async function montar(id) {
     const filtro = montaje.subtitulos === false ? 'null' : `ass=${path.relative(RAIZ, path.join(tmp, 's.ass'))}`;
     const conLogo = conMarca(filtro, id); // solo la de agua, si la eligió
     const final = path.join(tmp, 'final.mp4');
-    const s = spawnSync('ffmpeg', ['-v', 'error', '-nostdin', '-y', '-f', 'concat', '-safe', '0', '-i', path.join(tmp, 'lista.txt'), '-i', rutaPro, '-map', '0:v', '-map', '1:a', '-vf', conLogo, '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-t', String(tiempos.duracionTotalSeg), '-movflags', '+faststart', final], { cwd: RAIZ, encoding: 'utf8' });
+    const s = spawnSync('ffmpeg', ['-v', 'error', '-nostdin', '-y', '-f', 'concat', '-safe', '0', '-i', path.join(tmp, 'lista.txt'), '-i', rutaPro, '-map', '0:v', '-map', '1:a', '-vf', conLogo, '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', ...TECHO, ...GRUPO_CERRADO.x264, '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-t', String(tiempos.duracionTotalSeg), '-movflags', '+faststart', final], { cwd: RAIZ, encoding: 'utf8' });
     if (s.status !== 0) throw new Error(`No se pudo unir el video: ${(s.stderr || '').trim().split('\n').slice(-3).join(' ')}`);
     const dura = Number(correr('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', final]));
     if (Math.abs(dura - tiempos.duracionTotalSeg) > 0.5) throw new Error(`El video salió de ${dura.toFixed(1)} s y debía durar ${tiempos.duracionTotalSeg.toFixed(1)} s.`);

@@ -1,0 +1,13 @@
+{
+  "id": "sarten_en_llamas/muestras/sarten",
+  "titulo": "Muestra: 3D de cerca: manda el sartén",
+  "fps": 30,
+  "ancho": 720,
+  "alto": 1280,
+  "beats": [
+    {
+      "id": "beat_01",
+      "duracion": 4.55
+    }
+  ]
+}

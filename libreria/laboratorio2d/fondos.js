@@ -26,6 +26,16 @@ export function crearFondoLab(capa, { variante = 'noche', semilla = 1, tinte = n
   svgEl('rect', { x: 0, y: 0, width: 720, height: 1280, fill: `url(#${idVi})` }, svg);
 
   const deriva = svgEl('g', {}, svg);
+  if (!claro && variante !== 'rejilla') {
+    // Bandas diagonales de luz muy sutiles estilo Stupy Doo (pez_1 / pez_2): profundidad sin distraer.
+    for (const [x, w, op] of [[95, 76, 0.032], [295, 110, 0.024], [520, 84, 0.03]]) {
+      svgEl('polygon', {
+        points: `${x},-80 ${x + w},-80 ${x + w + 190},1360 ${x + 190},1360`,
+        fill: '#9FB8FF',
+        opacity: String(op),
+      }, deriva);
+    }
+  }
   if (variante === 'rejilla') {
     const linea = claro ? '#D6D0C2' : '#25293D';
     for (let x = 0; x <= 720; x += 48) svgEl('line', { x1: x, y1: -60, x2: x, y2: 1340, stroke: linea, 'stroke-width': 1.2 }, deriva);

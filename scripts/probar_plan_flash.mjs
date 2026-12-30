@@ -20,6 +20,16 @@ test('plan: gancho que no se dice, repetido o con apertura gastada', () => {
   assert.match(dice(planDe(gastado), gastado), /comodín/);
 });
 
+test('plan: lo que debe entenderse, con sus partes; un plan de antes no lo lleva', () => {
+  const p = planDe(TEXTOS);
+  assert.match(dice({ ...p, puntos: [] }), /debe entender/);
+  assert.match(dice({ ...p, puntos: [{ punto: 'por qué se pone duro', partes: [9] }] }), /donde se explica/);
+  const { puntos, ...viejo } = p;
+  assert.equal(dice(viejo), '');
+  assert.match(hacerDireccion(p), /Lo que debe entenderse/);
+  assert.doesNotMatch(hacerDireccion(viejo), /Lo que debe entenderse/);
+});
+
 test('plan: mapa incompleto, sin giro o que repite, y frases clave que no están en el guion', () => {
   const p = planDe(TEXTOS);
   assert.match(dice({ ...p, mapa: p.mapa.slice(1) }), /una fila por beat/);

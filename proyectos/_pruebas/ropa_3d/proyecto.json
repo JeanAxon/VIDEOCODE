@@ -1,0 +1,1 @@
+{ "id": "_pruebas/ropa_3d", "titulo": "Toda la ropa 3D, con sus pliegues pintados", "fps": 30, "resolucion": { "ancho": 1080, "alto": 1920 }, "beats": [{ "id": "beat_01", "titulo": "Banco de ropa", "duracion": 30, "archivo": "banco/banco.js" }] }

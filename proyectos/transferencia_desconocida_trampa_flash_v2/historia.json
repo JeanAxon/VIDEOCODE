@@ -1,0 +1,705 @@
+{
+ "nombra": {
+  "contraseña": "-idea, no objeto",
+  "fruta": [
+   "cajon",
+   "puesto"
+  ],
+  "celular": [
+   "tel",
+   "ella"
+  ],
+  "saldo": [
+   "tel"
+  ],
+  "cuenta": [
+   "cuentas",
+   "tel",
+   "telElla",
+   "telEl",
+   "el",
+   "ella"
+  ],
+  "banco": [
+   "cuentas",
+   "tel",
+   "telElla"
+  ],
+  "dinero": [
+   "billetes[0]",
+   "cuentas",
+   "ella",
+   "fajos[0]",
+   "telElla"
+  ],
+  "dólares": [
+   "tel"
+  ],
+  "depósito": [
+   "cuentas",
+   "tel",
+   "telElla"
+  ],
+  "mamá": "-excusa dicha, no está",
+  "bolsillo": [
+   "ella"
+  ],
+  "casa": [
+   "sala"
+  ],
+  "bloqueada": "-excusa en pantalla",
+  "trampa": "-rótulo en pantalla",
+  "nombre": [
+   "cuentas"
+  ],
+  "número": [
+   "tel"
+  ],
+  "reporte": [
+   "tel",
+   "telElla"
+  ],
+  "llanto": [
+   "el"
+  ],
+  "puesto": [
+   "puesto"
+  ]
+ },
+ "planos": [
+  {
+   "en": [
+    1
+   ],
+   "se_ve": "vende fruta",
+   "lugar": "puesto en la plaza",
+   "encuadre": "medio 8 0",
+   "personas": {
+    "ella": {
+     "ropa": "blusa azul",
+     "donde": "detrás del mostrador",
+     "hace": "ofrece fruta"
+    }
+   },
+   "objetos": [
+    "puesto",
+    "cajon"
+   ],
+   "causa": ""
+  },
+  {
+   "en": [
+    1,
+    "basta"
+   ],
+   "se_ve": "su cara",
+   "lugar": "puesto en la plaza",
+   "encuadre": "primer -14 0",
+   "personas": {
+    "ella": {
+     "ropa": "blusa azul",
+     "donde": "detrás del mostrador",
+     "hace": "escucha"
+    }
+   },
+   "objetos": [],
+   "causa": "la voz habla de su honradez"
+  },
+  {
+   "en": [
+    2
+   ],
+   "se_ve": "guarda el cajón",
+   "lugar": "puesto en la plaza",
+   "encuadre": "medio -20 6",
+   "personas": {
+    "ella": {
+     "ropa": "blusa azul",
+     "donde": "detrás del mostrador",
+     "hace": "levanta un cajón"
+    }
+   },
+   "objetos": [
+    "puesto",
+    "cajon"
+   ],
+   "causa": "termina de vender"
+  },
+  {
+   "en": [
+    2,
+    "caen"
+   ],
+   "se_ve": "depósito en pantalla",
+   "lugar": "puesto en la plaza",
+   "encuadre": "detalle 0 4",
+   "personas": {},
+   "objetos": [
+    "tel"
+   ],
+   "causa": "vibra su teléfono"
+  },
+  {
+   "en": [
+    2,
+    "celular"
+   ],
+   "se_ve": "sorpresa",
+   "lugar": "puesto en la plaza",
+   "encuadre": "medio 18 0",
+   "personas": {
+    "ella": {
+     "ropa": "blusa azul",
+     "donde": "detrás del mostrador",
+     "hace": "se lleva las manos"
+    }
+   },
+   "objetos": [],
+   "causa": "vio la cantidad"
+  },
+  {
+   "en": [
+    3
+   ],
+   "se_ve": "número desconocido",
+   "lugar": "puesto en la plaza",
+   "encuadre": "detalle 2 4",
+   "personas": {},
+   "objetos": [
+    "tel"
+   ],
+   "causa": "suena el teléfono"
+  },
+  {
+   "en": [
+    3,
+    "muchacho"
+   ],
+   "se_ve": "muchacho que llora",
+   "lugar": "cuarto del que llama",
+   "encuadre": "medio 12 0",
+   "personas": {
+    "el": {
+     "ropa": "camisa naranja",
+     "donde": "tras la mesa",
+     "hace": "llora al teléfono"
+    }
+   },
+   "objetos": [
+    "telEl"
+   ],
+   "causa": "él es quien llama",
+   "une": "la llamada"
+  },
+  {
+   "en": [
+    3,
+    "operar"
+   ],
+   "se_ve": "ella al teléfono",
+   "lugar": "puesto en la plaza",
+   "encuadre": "primer 16 0",
+   "personas": {
+    "ella": {
+     "ropa": "blusa azul",
+     "donde": "detrás del mostrador",
+     "hace": "lo escucha"
+    }
+   },
+   "objetos": [
+    "telElla"
+   ],
+   "causa": "oye el llanto",
+   "une": "la llamada"
+  },
+  {
+   "en": [
+    4
+   ],
+   "se_ve": "saldo",
+   "lugar": "puesto en la plaza",
+   "encuadre": "detalle -4 4",
+   "personas": {},
+   "objetos": [
+    "tel"
+   ],
+   "causa": "revisa su cuenta"
+  },
+  {
+   "en": [
+    4,
+    "prometes"
+   ],
+   "se_ve": "promete",
+   "lugar": "puesto en la plaza",
+   "encuadre": "medio -8 0",
+   "personas": {
+    "ella": {
+     "ropa": "blusa azul",
+     "donde": "detrás del mostrador",
+     "hace": "promete devolver"
+    }
+   },
+   "objetos": [
+    "telElla"
+   ],
+   "causa": "vio que no es suyo"
+  },
+  {
+   "en": [
+    5
+   ],
+   "se_ve": "finge llorar",
+   "lugar": "cuarto del que llama",
+   "encuadre": "primer -15 0",
+   "personas": {
+    "el": {
+     "ropa": "camisa naranja",
+     "donde": "tras la mesa",
+     "hace": "cambia de cara"
+    }
+   },
+   "objetos": [
+    "telEl"
+   ],
+   "causa": "ella aceptó",
+   "une": "la llamada"
+  },
+  {
+   "en": [
+    5,
+    "otra"
+   ],
+   "se_ve": "mensaje de otra cuenta",
+   "lugar": "puesto en la plaza",
+   "encuadre": "detalle 4 4",
+   "personas": {},
+   "objetos": [
+    "tel"
+   ],
+   "causa": "le manda los datos",
+   "une": "la llamada"
+  },
+  {
+   "en": [
+    5,
+    "bloqueada"
+   ],
+   "se_ve": "él se ríe",
+   "lugar": "cuarto del que llama",
+   "encuadre": "medio 24 8",
+   "personas": {
+    "el": {
+     "ropa": "camisa naranja",
+     "donde": "tras la mesa",
+     "hace": "sonríe"
+    }
+   },
+   "objetos": [
+    "telEl",
+    "fajos[0]"
+   ],
+   "causa": "cree que ya cayó",
+   "une": "la llamada"
+  },
+  {
+   "en": [
+    6
+   ],
+   "se_ve": "ella duda",
+   "lugar": "puesto en la plaza",
+   "encuadre": "primer 0 0",
+   "personas": {
+    "ella": {
+     "ropa": "blusa azul",
+     "donde": "detrás del mostrador",
+     "hace": "duda"
+    }
+   },
+   "objetos": [],
+   "causa": "la petición es rara",
+   "une": "la llamada"
+  },
+  {
+   "en": [
+    6,
+    "dinero"
+   ],
+   "se_ve": "tres cuentas",
+   "lugar": "tablero de cuentas",
+   "encuadre": "amplio 0 0",
+   "personas": {},
+   "objetos": [
+    "cuentas",
+    "billetes[0]"
+   ],
+   "causa": "se explica de dónde sale",
+   "une": "el dinero"
+  },
+  {
+   "en": [
+    6,
+    "amenazado"
+   ],
+   "se_ve": "hombre asustado",
+   "lugar": "casa de la persona amenazada",
+   "encuadre": "medio 10 0",
+   "personas": {
+    "vecino": {
+     "ropa": "sueter",
+     "donde": "en su sala",
+     "hace": "mira con miedo"
+    }
+   },
+   "objetos": [
+    "salaAjena"
+   ],
+   "causa": "quien pagó estaba amenazada",
+   "une": "el dinero"
+  },
+  {
+   "en": [
+    6,
+    "cuenta"
+   ],
+   "se_ve": "cuenta robada",
+   "lugar": "tablero de cuentas",
+   "encuadre": "medio -10 0",
+   "personas": {},
+   "objetos": [
+    "cuentas",
+    "billetes[0]"
+   ],
+   "causa": "la otra fuente del dinero",
+   "une": "el dinero"
+  },
+  {
+   "en": [
+    7
+   ],
+   "se_ve": "billetes bajan",
+   "lugar": "tablero de cuentas",
+   "encuadre": "amplio 8 0",
+   "personas": {},
+   "objetos": [
+    "cuentas",
+    "billetes[0]"
+   ],
+   "causa": "si ella envía"
+  },
+  {
+   "en": [
+    7,
+    "cobra"
+   ],
+   "se_ve": "él celebra",
+   "lugar": "cuarto del que llama",
+   "encuadre": "medio -18 12",
+   "personas": {
+    "el": {
+     "ropa": "camisa naranja",
+     "donde": "tras la mesa",
+     "hace": "celebra"
+    }
+   },
+   "objetos": [
+    "fajos[0]"
+   ],
+   "causa": "el dinero llegó",
+   "une": "el dinero"
+  },
+  {
+   "en": [
+    7,
+    "primer"
+   ],
+   "se_ve": "su nombre",
+   "lugar": "tablero de cuentas",
+   "encuadre": "medio 8 0",
+   "personas": {},
+   "objetos": [
+    "cuentas"
+   ],
+   "causa": "alguien revisará",
+   "une": "el nombre"
+  },
+  {
+   "en": [
+    8
+   ],
+   "se_ve": "el banco retira",
+   "lugar": "tablero de cuentas",
+   "encuadre": "amplio -10 0",
+   "personas": {},
+   "objetos": [
+    "cuentas",
+    "billetes[0]"
+   ],
+   "causa": "el banco actúa"
+  },
+  {
+   "en": [
+    8,
+    "enviaste"
+   ],
+   "se_ve": "saldo en menos",
+   "lugar": "puesto en la plaza",
+   "encuadre": "detalle -2 4",
+   "personas": {},
+   "objetos": [
+    "tel"
+   ],
+   "causa": "el depósito se fue",
+   "une": "su teléfono"
+  },
+  {
+   "en": [
+    8,
+    "bolsillo"
+   ],
+   "se_ve": "ella pierde",
+   "lugar": "puesto en la plaza",
+   "encuadre": "medio -16 0",
+   "personas": {
+    "ella": {
+     "ropa": "blusa azul",
+     "donde": "detrás del mostrador",
+     "hace": "encoge los hombros"
+    }
+   },
+   "objetos": [],
+   "causa": "lo ve en pantalla"
+  },
+  {
+   "en": [
+    9
+   ],
+   "se_ve": "deja el dinero",
+   "lugar": "puesto en la plaza",
+   "encuadre": "medio 14 0",
+   "personas": {
+    "ella": {
+     "ropa": "blusa azul",
+     "donde": "detrás del mostrador",
+     "hace": "niega con la mano"
+    }
+   },
+   "objetos": [
+    "tel"
+   ],
+   "causa": "decide no enviar"
+  },
+  {
+   "en": [
+    9,
+    "contestas"
+   ],
+   "se_ve": "contesta",
+   "lugar": "puesto en la plaza",
+   "encuadre": "primer -18 0",
+   "personas": {
+    "ella": {
+     "ropa": "blusa azul",
+     "donde": "detrás del mostrador",
+     "hace": "habla serena"
+    }
+   },
+   "objetos": [
+    "telElla"
+   ],
+   "causa": "toma la llamada"
+  },
+  {
+   "en": [
+    10
+   ],
+   "se_ve": "le explica",
+   "lugar": "puesto en la plaza",
+   "encuadre": "medio 0 0",
+   "personas": {
+    "ella": {
+     "ropa": "blusa azul",
+     "donde": "detrás del mostrador",
+     "hace": "alza un dedo"
+    }
+   },
+   "objetos": [
+    "telElla"
+   ],
+   "causa": "sigue la llamada"
+  },
+  {
+   "en": [
+    10,
+    "reclámalo"
+   ],
+   "se_ve": "pantalla: llamando a tu banco",
+   "lugar": "puesto en la plaza",
+   "encuadre": "detalle 2 4",
+   "personas": {},
+   "objetos": [
+    "tel"
+   ],
+   "causa": "la vía correcta",
+   "une": "su teléfono"
+  },
+  {
+   "en": [
+    10,
+    "ellos"
+   ],
+   "se_ve": "él se queda helado",
+   "lugar": "cuarto del que llama",
+   "encuadre": "primer 14 0",
+   "personas": {
+    "el": {
+     "ropa": "camisa naranja",
+     "donde": "tras la mesa",
+     "hace": "escucha"
+    }
+   },
+   "objetos": [
+    "telEl"
+   ],
+   "causa": "oyó la respuesta",
+   "une": "la llamada"
+  },
+  {
+   "en": [
+    11
+   ],
+   "se_ve": "cambia la cara",
+   "lugar": "cuarto del que llama",
+   "encuadre": "primer -6 0",
+   "personas": {
+    "el": {
+     "ropa": "camisa naranja",
+     "donde": "tras la mesa",
+     "hace": "deja de llorar"
+    }
+   },
+   "objetos": [
+    "telEl"
+   ],
+   "causa": "no le sirve el banco"
+  },
+  {
+   "en": [
+    11,
+    "insulta"
+   ],
+   "se_ve": "grita",
+   "lugar": "cuarto del que llama",
+   "encuadre": "medio 20 0",
+   "personas": {
+    "el": {
+     "ropa": "camisa naranja",
+     "donde": "tras la mesa",
+     "hace": "insulta"
+    }
+   },
+   "objetos": [
+    "telEl"
+   ],
+   "causa": "se enfurece"
+  },
+  {
+   "en": [
+    11,
+    "cuelga"
+   ],
+   "se_ve": "llamada terminada",
+   "lugar": "puesto en la plaza",
+   "encuadre": "detalle 0 8",
+   "personas": {},
+   "objetos": [
+    "tel"
+   ],
+   "causa": "colgó",
+   "une": "la llamada"
+  },
+  {
+   "en": [
+    12
+   ],
+   "se_ve": "llama al banco",
+   "lugar": "puesto en la plaza",
+   "encuadre": "medio -12 8",
+   "personas": {
+    "ella": {
+     "ropa": "blusa azul",
+     "donde": "detrás del mostrador",
+     "hace": "reporta"
+    }
+   },
+   "objetos": [
+    "telElla"
+   ],
+   "causa": "quedó el depósito"
+  },
+  {
+   "en": [
+    12,
+    "guardas"
+   ],
+   "se_ve": "número de reporte",
+   "lugar": "puesto en la plaza",
+   "encuadre": "detalle 6 4",
+   "personas": {},
+   "objetos": [
+    "tel"
+   ],
+   "causa": "le dan un número"
+  },
+  {
+   "en": [
+    13
+   ],
+   "se_ve": "lo enseña en casa",
+   "lugar": "casa de ella",
+   "encuadre": "medio 4 0",
+   "personas": {
+    "ella": {
+     "ropa": "blusa azul",
+     "donde": "en la sala",
+     "hace": "muestra el teléfono"
+    },
+    "esposo": {
+     "ropa": "sueter",
+     "donde": "en la sala",
+     "hace": "señala"
+    }
+   },
+   "objetos": [
+    "telElla"
+   ],
+   "causa": "ya en casa lo cuenta",
+   "une": "el depósito"
+  },
+  {
+   "en": [
+    13,
+    "sí"
+   ],
+   "se_ve": "él se delata",
+   "lugar": "casa de ella",
+   "encuadre": "medio -8 0",
+   "personas": {
+    "ella": {
+     "ropa": "blusa azul",
+     "donde": "en la sala",
+     "hace": "lo mira"
+    },
+    "esposo": {
+     "ropa": "sueter",
+     "donde": "en la sala",
+     "hace": "se queda tieso"
+    }
+   },
+   "objetos": [
+    "telElla"
+   ],
+   "causa": "él habría aceptado"
+  }
+ ]
+}

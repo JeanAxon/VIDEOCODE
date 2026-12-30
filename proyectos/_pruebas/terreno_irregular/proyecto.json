@@ -1,0 +1,1 @@
+{ "id": "_pruebas/terreno_irregular", "titulo": "Muestra: andar y rodar por los surcos", "fps": 30, "resolucion": { "ancho": 1080, "alto": 1920 }, "beats": [{ "id": "beat_01", "titulo": "Persona y retroexcavadora cruzan los surcos", "duracion": 16, "archivo": "proyecto.js" }] }

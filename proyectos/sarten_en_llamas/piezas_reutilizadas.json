@@ -1,0 +1,19 @@
+{
+  "version": "piezas_reutilizadas/1",
+  "archivos": {
+    "utileria/_reuso/piezas_directo/utileria/hogar.js": "proyectos/piezas_directo/utileria/hogar.js",
+    "utileria/_reuso/piezas_directo/utileria/estudio.js": "proyectos/piezas_directo/utileria/estudio.js",
+    "utileria/_reuso/pollo_naranja/utileria/sarten.js": "proyectos/pollo_naranja/utileria/sarten.js",
+    "utileria/_reuso/pollo_naranja/utileria/salsa.js": "proyectos/pollo_naranja/utileria/salsa.js",
+    "utileria/_reuso/pollo_naranja/utileria/ruido3d.js": "proyectos/pollo_naranja/utileria/ruido3d.js",
+    "utileria/_reuso/pollo_naranja/utileria/cocina.js": "proyectos/pollo_naranja/utileria/cocina.js",
+    "utileria/_reuso/pollo_naranja/utileria/estudio.js": "proyectos/pollo_naranja/utileria/estudio.js",
+    "utileria/_reuso/piezas_directo/utileria/efectos.js": "proyectos/piezas_directo/utileria/efectos.js",
+    "utileria/_reuso/piezas_directo/motor/web/formas.js": "proyectos/piezas_directo/motor/web/formas.js",
+    "utileria/_reuso/piezas_directo/utileria/tejidos.js": "proyectos/piezas_directo/utileria/tejidos.js",
+    "utileria/_reuso/piezas_directo/utileria/materiales.js": "proyectos/piezas_directo/utileria/materiales.js",
+    "utileria/_reuso/lavar_el_pollo/utileria/celular.js": "proyectos/lavar_el_pollo/utileria/celular.js",
+    "utileria/_reuso/lavar_el_pollo/utileria/base_objetos.js": "proyectos/lavar_el_pollo/utileria/base_objetos.js",
+    "utileria/_reuso/lavar_el_pollo/utileria/cocina_casa.js": "proyectos/lavar_el_pollo/utileria/cocina_casa.js"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "version": "piezas_reutilizadas/1",
+  "archivos": {
+    "utileria/_reuso/piezas_directo/utileria/naturaleza.js": "proyectos/piezas_directo/utileria/naturaleza.js",
+    "utileria/_reuso/piezas_directo/utileria/gallina.js": "proyectos/piezas_directo/utileria/gallina.js",
+    "utileria/_reuso/piezas_directo/motor/web/detalle.js": "proyectos/piezas_directo/motor/web/detalle.js",
+    "utileria/_reuso/piezas_directo/motor/web/formas.js": "proyectos/piezas_directo/motor/web/formas.js"
+  }
+}

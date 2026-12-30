@@ -2,7 +2,7 @@
   "version": "rasgos/1",
   "proyecto": "cajero_no_entrego_dinero_v2",
   "creadoEn": "2026-12-25T14:37:20.787Z",
-  "actualizadoEn": "2026-12-25T16:02:54.791Z",
+  "actualizadoEn": "2026-12-29T15:25:58.077Z",
   "nota": "rasgos/prediccion/calidad se congelan una vez (usa --forzar para recalcular). lecturas[] acumula el rendimiento: ventana prematura = Día 0-1, no concluye; dia2 filtra; dia7 es estable. Las etiquetas son heurísticas del canal (APRENDIZAJES.md), no puertas de limites_duros.json.",
   "publicacion": {
     "idPublicacion": "29566359226391210",
@@ -83,6 +83,25 @@
       "guardados": 121,
       "reacciones": 713,
       "compartidosPor1k": 2.773,
+      "comentariosPor1k": 0.043,
+      "guardadosPor1k": 2.62,
+      "etiquetas": [
+        "sin_patron_claro"
+      ]
+    },
+    {
+      "leidoEn": "2026-12-29T15:25:58.077Z",
+      "datosGeneradosEn": "2026-12-29T15:15:30.333Z",
+      "diasAlGenerar": 6.7,
+      "ventana": "dia2",
+      "vistas": 46860,
+      "retencionPct": 28.4,
+      "segundosMedios": 32.68,
+      "compartidos": 129,
+      "comentarios": 2,
+      "guardados": 123,
+      "reacciones": 726,
+      "compartidosPor1k": 2.753,
       "comentariosPor1k": 0.043,
       "guardadosPor1k": 2.62,
       "etiquetas": [

@@ -21,8 +21,8 @@ const libre = (en, dedos, palma, pose, codo) => ({ loc: true, en, dedos, palma, 
 const GESTOS = {
   'señalar': (p, s, { h, L, M, S, o }) => {
     let d = v3(...(o.hacia || [s * .5, .05, 1])); if (o.a) d = p.marco.worldToLocal(v3(...o.a)).sub(v3(o.x, 0, o.z)).applyAxisAngle(v3(0, 1, 0), -o.giro).divideScalar(p.grupo.scale.y).sub(v3(0, p.alto, 0)).sub(S); d.normalize();
-    const f = d.toArray(), en = S.clone().addScaledVector(d, L * .93).toArray(), ojo = [Math.max(-.6, Math.min(.6, Math.atan2(d.x, d.z) * .55)), d.y * .5];
-    return { antes: { [M(s)]: libre([s * .24, h - .16, .26], [-s * .2, .3, .9], [-s * .5, -.8, 0], 'puño'), tuerce: -ojo[0] * .25 }, llega: { [M(s)]: libre(en, f, [-s * .25, -1, d.y], 'uno'), cabeza: [-ojo[1], ojo[0], 0], tuerce: ojo[0] * .12, inclina: .05, peso: s * .25 }, sigue: [[.35, { [M(s)]: libre(S.clone().addScaledVector(d, L * .84).toArray(), f, [-s * .25, -1, d.y], 'uno') }, .16], [.5, { [M(s)]: libre(en, f, [-s * .25, -1, d.y], 'uno') }, .18]] };
+    const f = d.toArray(), en = S.clone().addScaledVector(d, L * .87).toArray(), ojo = [Math.max(-.6, Math.min(.6, Math.atan2(d.x, d.z) * .55)), d.y * .5];
+    return { antes: { [M(s)]: libre([s * .24, h - .16, .26], [-s * .2, .3, .9], [-s * .5, -.8, 0], 'puño'), tuerce: -ojo[0] * .25 }, llega: { [M(s)]: libre(en, f, [-s * .25, -1, d.y], 'uno'), cabeza: [-ojo[1], ojo[0], 0], tuerce: ojo[0] * .12, inclina: .05, peso: s * .25 }, sigue: [[.35, { [M(s)]: libre(S.clone().addScaledVector(d, L * .79).toArray(), f, [-s * .25, -1, d.y], 'uno') }, .16], [.5, { [M(s)]: libre(en, f, [-s * .25, -1, d.y], 'uno') }, .18]] };
   },
   'encoger hombros': (p, s, { h }) => {
     const m = (l) => libre([l * .47, h - .30, .26], [l * .72, .12, .62], [-l * .1, 1, .12], 'abierta', [l * .35, -1, -.35]);
@@ -33,7 +33,7 @@ const GESTOS = {
     return { antes: { cabeza: [-.10, 0, 0], hombros: .015 }, llega: { [M(s)]: enCabeza(p, s, punto, [.050, -.0275, .128], { dedos: [-s * .30, .72, -.62], palma: [-s * .95, -.1, .28], pose: pz.PINZA_CERRADA, codo: [s * .45, -1, .1] }), cabeza: [-.10, -s * .16, s * .05], inclina: -.07, hombros: .03, cara: ASCO, d: .50 }, sigue: [[.45, { cabeza: [-.06, s * .10, -s * .03] }, .4], [.75, { cabeza: [-.10, -s * .12, s * .05] }, .4]] };
   },
   'manos a la cabeza': (p) => {
-    const m = (l) => enCabeza(p, l, enPiel(p, `sien${l}`, [l * 1.2, .52, .10], [0, .10, .0]), [0, -.044, .10], { dedos: [-l * .50, .72, -.42], palma: [-l * .80, -.52, .05], pose: 'copa', codo: [l * 1, -.25, .25] });
+    const fuera = p.ficha.infantil ? .045 : 0, m = (l) => enCabeza(p, l, enPiel(p, `sien${l}`, [l * 1.2, .52, .10], [0, .10, .0]).map((v, i) => (i ? v : v + l * fuera)), /* cabeza grande y brazo corto: sin separarla, la manga rozaba la mejilla */ [0, -.044, .10], { dedos: [-l * .50, .72, -.42], palma: [-l * .80, -.52, .05], pose: 'copa', codo: [l * 1, -.25, .25] });
     return { antes: { baja: .02, cabeza: [.08, 0, 0] }, llega: { manoI: m(1), manoD: m(-1), cabeza: [-.05, 0, 0], inclina: -.04, hombros: .02, cara: CARA.susto, d: .46 }, sigue: [[.40, { cabeza: [.03, .16, .03], inclina: .02 }, .4], [.70, { cabeza: [.03, -.16, -.03] }, .45]] };
   },
   'brazos cruzados': (p, s, { h, M }) => {
@@ -180,4 +180,23 @@ function empujon(p, u, cosa, { ancho = .34, cara: c = { ...CARA.enojo, abre: .5,
   const pies = [-1, 1].map((l) => [x + L[0] * l * .13 * e + F[0] * l * .14, p.ficha.tobillo * e, z + L[2] * l * .13 * e + F[2] * l * .14, g + l * .1, 0]); // un pie adelante: firme
   gente(p, u, [{ en: [x, z], giro: g, pos: [x + F[0] * meter, y, z + F[2] * meter], piso: .004, pies, inclina: .08 + .3 * fuerza, cabeza: [-.15 * fuerza, 0, 0], manoI: mano('I'), manoD: mano('D'), cara: c }]);
   if (q.u >= 0 && q.u <= q.dura) { toca(p, 'I', q.obj, q.nombre); toca(p, 'D', q.obj, q.nombre); }
+}
+
+/* ---------- deportes y caídas (libreria/personajes3d/deportes.js). `t`, en segundos del plano; cada una declara qué toca, para que `revisar` lo mida */
+/** Lanza `bola` hacia `a` [x, y, z] y la suelta en `t`. `recoge: true`: antes la toma del suelo. Devuelve el vuelo: { suelta, llega, golpes, fin, en(t) }. */
+function lanza(p, u, bola, o = {}) { const r = pz.lanza(p, u, bola, o); if (r.enMano) for (const l of r.manos) toca(p, l, bola, o.nombre || 'la pelota'); return r; }
+/** Atrapa con las dos manos lo que `viene` de lanza, patea o batea, que debe ir a pz.puntoDeAtrapar(p, { en, giro }). Va después de quien la lanzó. */
+function atrapa(p, u, bola, o = {}) { const r = pz.atrapa(p, u, bola, o); if (r.tiene) for (const l of ['I', 'D']) toca(p, l, bola, o.nombre || 'la pelota', 3); return r; }
+/** Patea `bola`, quieta en `pelota` [x, z], hacia `a`, en el segundo `t`. Empieza dos pasos atrás, en `desde`. */
+const patea = (p, u, bola, o = {}) => pz.patea(p, u, bola, o);
+/** Batea lo que `viene` de lanza hacia `a`; quien lanza apunta a pz.puntoDeBateo(p, { en, lanzador }). `falla: true`: le pasa de largo. */
+function batea(p, u, bate, bola, o = {}) { const r = pz.batea(p, u, bate, bola, o); for (const l of r.sujeta) toca(p, o.lado === 'I' ? (l === 'I' ? 'D' : 'I') : l, bate, 'el bate'); return r; }
+/** Se cae en `t` hacia 'atras', 'frente' o 'lado' y, con `levanta`, se pone de pie. Devuelve { golpes, enSuelo, dePie, fin }. */
+const cae = (p, u, o = {}) => pz.cae(p, u, o);
+/** Hace un ejercicio por nombre (pz.EJERCICIOS_HECHOS) con el cuerpo centrado en `en`. mancuernas: [izquierda, derecha] · barra · dominadas · estera: las coloca. Devuelve { rep, fase, k, fin, golpes }. */
+function ejercita(p, u, que, { en = [0, 0], giro = 0, piso = 0, estera = null, ...o } = {}) {
+  const q = pz.DATOS_EJERCICIO[pz.nombreDeEjercicio(que)], k = q.corre * cl(p.alto * p.grupo.scale.y / .86, .4, 1.2), desde = [en[0] - Math.sin(giro) * k, en[1] - Math.cos(giro) * k];
+  if (estera) { const m = raizDe(estera); m.position.set(en[0], piso, en[1]); m.rotation.y = giro; m.updateMatrixWorld(true); }
+  const r = pz.ejercicio(p, u, que, { ...o, en: desde, giro, piso: piso + (estera?.alto || 0) });
+  ['I', 'D'].forEach((l, i) => { if (o.mancuernas) toca(p, l, o.mancuernas[i], 'la mancuerna'); if (o.barra) toca(p, l, o.barra, 'la barra'); if (o.dominadas) toca(p, l, o.dominadas, 'la barra de dominadas'); }); return r;
 }

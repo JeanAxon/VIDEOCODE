@@ -17,7 +17,7 @@
 | Idear, escribir o compilar guion | `vc-guion` + `voz-canal` | `borrador_guion.md` → `guion.json` (`pre:vuelo` verde) |
 | Elegir el estilo visual con muestras, combinar estilos o traer uno nuevo | `vc-estilo` | `estilo.json` + `salida/<id>/muestras/comparacion.png` → elige el dueño |
 | Voz TTS, anclas de palabras y mezcla | `vc-audio` | `audio_tiempos.json` + `qa_guion_audio.json` verde + `mezcla_pro.wav` |
-| Música a medida de la historia (qué debe sentir el público y cómo suena) | `vc-musica` | `musica.json`; la fabrica `mezcla:pro` y sin él suena «Misterio» |
+| Música a medida de la historia (qué debe sentir el público y cómo suena) | `vc-musica` | `musica.json`; la fabrica `mezcla:pro` y solo si el dueño pide música a medida; por defecto, fondo de Stupy Doo |
 | Sonidos de cada escena: banco, fabricar o descargar | `vc-sonidos` | `sonidos.json` + `sfx` en el guion |
 | Visual 3D procedural (PBR, IBL, IK) | `video-3d-procedural-remotion` | Escena 3D 9:16 determinista *(o skills `threejs-*`)* |
 | Visual Estudio 3D estilizado / híbrido | `vc-estudio3d` | Escenas 3D en `@libreria/estudio3d/*` (looks, planos, personajes) |
@@ -95,9 +95,12 @@ El modo lo elige el dueño en el chat. Si pide un video y no lo nombra, pregúnt
   - En 3D los avisos graves no frenan una prueba: enséñale el video y dile cuáles tiene. No gastes vueltas en pulirla si no lo pide.
   - Un video del plan que lleva 3 días sin publicarse ni cambiar pasa solo a pruebas (`npm run cola` lo hace y lo dice). Si el dueño quiere apartar otro: `npm run cola -- --a-pruebas=<id> --confirmado-en-chat`. Uno ya publicado nunca pasa a pruebas: sin capturas sale como «datos incompletos».
   - Solo cuando **él** diga que le gusta: `npm run prueba -- --proyecto=<id> --oficial --confirmado-en-chat`. Ahí sí se exige el mínimo de calidad; corrige lo que diga la orden. Después, textos (`distribucion-multired`) y a la cola de publicar. Si no le gusta, se queda donde está; no la borres sin que lo pida.
+- **Otra versión de un video** (corregir uno hecho sin perderlo): `npm run version:nueva -- --proyecto=<id> --nota="<qué corregir>"` crea `<id>_v2` con guion, voz y escenas; trabaja solo ahí. No lleva predicción ni toca el original. Nunca copies la carpeta a mano.
 - **Marca del dueño:** el motor talla o pinta solo su cara o su nombre en un objeto 3D al fabricar el MP4 (`scripts/marca.mjs`); no la dibujes ni la preguntes. Si él pide marca de agua (única opción en 2D) o ninguna: `npm run marca -- --proyecto=<id> --modo=<objetos|agua|ambas|ninguna>`. Si el registro dice que no halló objeto, díselo al entregar.
 - En Pesado, quién hace y quién revisa cada paso se pregunta como dice la sección anterior; en Flash, no.
 - Los videos ya empezados terminan en su modo (`npm run pizarron`). `npm run modo:elegir -- --proyecto=<id> --modo=<pesado|rapido|chat> [--estilo="<nombre>"]` solo anota Pesado o esos modos antiguos: Flash queda anotado al empezar.
+
+- **Voz y fondo por defecto, en todos los modos (dueño, 2026-12-29):** voz Stupy Doo (`narrador_principal`) y fondo Stupy Doo (`stupy_doo_audio_1_original`). Salen solos; no los preguntes ni escribas `musica.json`. Otra voz o música, solo si él la pide. Los videos ya empezados conservan la suya.
 
 ## Ritmo visual (compuerta obligatoria antes del render)
 

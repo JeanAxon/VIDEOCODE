@@ -68,9 +68,12 @@ export function huellas({ codigo, info, comun, propia = false }) {
   const general = propia ? 'propia' : huellaDe(comun, resto, vozEntera ? voz : null);
   return info.planos.map((p) => {
     const texto = planos.get(p.codigo); // sin él, su código ya está en «resto»
-    // El subtítulo se ve desde 0,02 s antes de su primera palabra hasta su fin (caps(), en web/base.js); la boca mira ±1 fotograma.
+    // El subtítulo se ve desde 0,02 s antes de su primera palabra hasta su fin (web/subtitulos.js); la boca mira ±1 fotograma.
+    // Una frase que cruza un corte se compone mirando los dos planos: si cambia el vecino, este también se rehace.
+    const frases = voz.subtitulos.filter((g) => g.fin > p.desde / 30 - .001 && g.palabras[0][1] <= (p.hasta - 1) / 30 + .021);
+    const vecinos = info.planos.filter((q) => q !== p && frases.some((g) => g.fin > q.desde / 30 && g.palabras[0][1] < q.hasta / 30)).map((q) => planos.get(q.codigo) ?? q.codigo);
     const suVoz = VOZ_ENTERA.test(texto ?? p.codigo) ? voz : {
-      subtitulos: voz.subtitulos.filter((g) => g.fin > p.desde / 30 - .001 && g.palabras[0][1] <= (p.hasta - 1) / 30 + .021),
+      subtitulos: frases, ...(vecinos.length && { vecinos }),
       volumen: voz.volumen.slice(Math.max(0, p.desde - 30), p.hasta + 30),
     };
     return huellaDe(general, texto ?? p.codigo, p.inicio, p.desde, p.hasta, suVoz);

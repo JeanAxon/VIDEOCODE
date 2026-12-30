@@ -8,9 +8,14 @@ Uso: python scripts/musica_ia.py <mapa.json> <salida.f32>   (estéreo intercalad
 from __future__ import annotations
 
 import hashlib
+import importlib
+import importlib.util
+import inspect
 import json
 import os
+import subprocess
 import sys
+import tempfile
 
 import numpy as np
 from scipy.io import wavfile
@@ -22,7 +27,7 @@ if AQUI not in sys.path:
 import musica_historia as H  # noqa: E402  (remates, filtros y nivelado del canal)
 
 SR = 48000
-MODELO_DEFECTO = os.environ.get('VIDEOCODE_MODELO_MUSICA', 'facebook/musicgen-stereo-small')
+MODELO_DEFECTO = os.environ.get('VIDEOCODE_MODELO_MUSICA', 'acestep')
 BLOQUE_MAX_SEG = 26.0   # ventana cómoda de MusicGen Stereo (máx ~30 s por pasada)
 CRUCE_SEG = 1.8         # crossfade equal-power entre bloques
 
@@ -246,13 +251,152 @@ def generar_crudo_musicgen(mapa: dict, total: float) -> np.ndarray:
     return lienzo
 
 
+def generar_crudo_acestep(mapa: dict, total: float) -> np.ndarray:
+    """Genera música instrumental memorable de canción completa con ACE-Step (3.5B, 48 kHz estéreo) en GPU T4."""
+    import torch
+    if not torch.cuda.is_available():
+        raise RuntimeError('[musica_ia] ACE-Step requiere GPU CUDA (Google Colab T4).')
+
+    if importlib.util.find_spec('acestep') is None:
+        print('[musica_ia] Instalando ACE-Step en Colab (solo la primera vez)...', file=sys.stderr, flush=True)
+        subprocess.check_call([
+            sys.executable, '-m', 'pip', 'install', '-q', '--no-deps',
+            'git+https://github.com/ace-step/ACE-Step.git',
+        ])
+        subprocess.check_call([
+            sys.executable, '-m', 'pip', 'install', '-q',
+            'diffusers==0.33.1', 'huggingface-hub>=0.34.0,<1.0', 'loguru', 'py3langid', 'pypinyin', 'num2words', 'hangul_romanize', 'cutlet', 'fugashi', 'unidic-lite',
+        ])
+    else:
+        import huggingface_hub
+        import importlib.metadata as meta
+        ver_hub = int(str(getattr(huggingface_hub, '__version__', '0')).split('.')[0])
+        ver_dif = meta.version('diffusers') if importlib.util.find_spec('diffusers') else ''
+        if ver_hub >= 1 or not ver_dif.startswith('0.33'):
+            subprocess.check_call([sys.executable, '-m', 'pip', 'install', '-q', 'diffusers==0.33.1', 'huggingface-hub>=0.34.0,<1.0'])
+            importlib.reload(huggingface_hub)
+
+    import py3langid
+    from py3langid.langid import LanguageIdentifier
+    if not hasattr(LanguageIdentifier, 'from_pickled_model'):
+        class _LangProxy:
+            def classify(self, text): return py3langid.classify(text)
+            def set_languages(self, langs=None): pass
+        LanguageIdentifier.from_pickled_model = classmethod(lambda cls, *a, **kw: _LangProxy())
+
+    from acestep.pipeline_ace_step import ACEStepPipeline
+
+    tramos = mapa.get('tramos') or [{'emocion': 'curiosidad', 'ini': 0.0, 'suena': total, 'fin': total}]
+    prompt = prompt_para_bloque(mapa, tramos)
+    semilla = int(mapa.get('semilla', 7))
+    cache_dir = mapa.get('cache_dir')
+    modelo_id = 'acestep-v1-3.5B'
+
+    huella = hashlib.sha256(json.dumps({
+        'modelo': modelo_id, 'semilla': semilla, 'total': round(total, 2), 'prompt': prompt
+    }, sort_keys=True).encode('utf8')).hexdigest()[:16]
+    ruta_cache = os.path.join(cache_dir, f'musica_ia_{huella}.wav') if cache_dir else None
+
+    if ruta_cache and os.path.exists(ruta_cache):
+        sr_c, x = wavfile.read(ruta_cache)
+        audio = x.astype(np.float64) / 32768.0
+        if audio.ndim == 1:
+            audio = np.stack([audio, audio], 1)
+        if sr_c != SR:
+            g = np.gcd(sr_c, SR)
+            audio = np.stack([resample_poly(audio[:, c], SR // g, sr_c // g) for c in (0, 1)], 1)
+        print(json.dumps({'motor': 'ia', 'cache': True, 'modelo': modelo_id, 'huella': huella}))
+        return audio
+
+    bf16_real = False
+    try:
+        bf16_real = bool(torch.cuda.is_bf16_supported(including_emulation=False))
+    except TypeError:
+        bf16_real = False
+    dtype_str = 'bfloat16'
+    if not bf16_real:
+        # En T4 (sm_75) cuDNN no tiene kernel Conv2d para bf16; desactivar cuDNN usa el kernel CUDA nativo sin OOM
+        torch.backends.cudnn.enabled = False
+    print(f'[musica_ia] Cargando ACE-Step ({dtype_str}) en {torch.cuda.get_device_name(0)}...', file=sys.stderr, flush=True)
+    init_sig = inspect.signature(ACEStepPipeline.__init__).parameters
+    init_kw = {}
+    if 'dtype' in init_sig: init_kw['dtype'] = dtype_str
+    if 'cpu_offload' in init_sig: init_kw['cpu_offload'] = True
+    if 'overlapped_decode' in init_sig: init_kw['overlapped_decode'] = True
+    pipe = ACEStepPipeline(**init_kw)
+    if hasattr(pipe, 'load_checkpoint'):
+        pipe.load_checkpoint()
+
+    dur_gen = float(np.clip(total + 1.0, 12.0, 180.0))
+    lyrics = '[inst]\n[Intro]\n[Main Theme]\n[Chorus]\n[Outro]'
+    with tempfile.TemporaryDirectory(prefix='acestep_') as tmpd:
+        salida_wav = os.path.join(tmpd, 'gen.wav')
+        call_sig = inspect.signature(pipe.__call__).parameters
+        kw = {}
+        for k, v in (
+            ('audio_duration', dur_gen),
+            ('prompt', prompt),
+            ('lyrics', lyrics),
+            ('infer_step', 36),
+            ('guidance_scale', 12.0),
+            ('scheduler_type', 'euler'),
+            ('cfg_type', 'apg'),
+            ('omega_scale', 10.0),
+            ('manual_seeds', [semilla]),
+            ('save_path', salida_wav),
+        ):
+            if k in call_sig:
+                kw[k] = v
+        print(f'[musica_ia] Generando {dur_gen:.1f} s con ACE-Step: {prompt[:95]}...', file=sys.stderr, flush=True)
+        res = pipe(**kw)
+        ruta_real = salida_wav if os.path.exists(salida_wav) else None
+        if not ruta_real and isinstance(res, (list, tuple)):
+            for item in res:
+                if isinstance(item, str) and os.path.exists(item):
+                    ruta_real = item
+                    break
+        if not ruta_real:
+            wavs = [os.path.join(tmpd, f) for f in os.listdir(tmpd) if f.endswith('.wav')]
+            ruta_real = wavs[0] if wavs else None
+        if not ruta_real:
+            raise RuntimeError(f'[musica_ia] ACE-Step no devolvió un WAV reconocible (res={type(res).__name__}).')
+        sr_c, x = wavfile.read(ruta_real)
+
+    del pipe
+    torch.cuda.empty_cache()
+
+    if x.dtype == np.int16:
+        audio = x.astype(np.float64) / 32768.0
+    elif x.dtype == np.int32:
+        audio = x.astype(np.float64) / 2147483648.0
+    else:
+        audio = x.astype(np.float64)
+    if audio.ndim == 1:
+        audio = np.stack([audio, audio], 1)
+    if sr_c != SR:
+        g = np.gcd(sr_c, SR)
+        audio = np.stack([resample_poly(audio[:, c], SR // g, sr_c // g) for c in (0, 1)], 1)
+    audio = audio[:int(total * SR)]
+    if ruta_cache:
+        os.makedirs(os.path.dirname(ruta_cache), exist_ok=True)
+        pico = float(np.abs(audio).max())
+        esc = audio / max(1.0, pico * 1.05)
+        wavfile.write(ruta_cache, SR, (np.clip(esc, -1.0, 1.0) * 32767).astype(np.int16))
+    print(json.dumps({'motor': 'ia', 'cache': False, 'modelo': modelo_id, 'huella': huella, 'bloques': 1}))
+    return audio
+
+
 def componer(mapa: dict) -> np.ndarray:
     total = float(mapa['total'])
     final = float(mapa.get('final', max(0.5, total - 0.5)))
     tramos = mapa.get('tramos') or [{'emocion': 'curiosidad', 'ini': 0.0, 'suena': total, 'fin': total}]
     fin_m = int(total * SR)
 
-    musica = generar_crudo_musicgen(mapa, total)
+    modelo_id = str(mapa.get('modelo_ia') or MODELO_DEFECTO).lower()
+    if 'acestep' in modelo_id or 'ace-step' in modelo_id:
+        musica = generar_crudo_acestep(mapa, total)
+    else:
+        musica = generar_crudo_musicgen(mapa, total)
     if len(musica) < fin_m:
         musica = np.pad(musica, ((0, fin_m - len(musica)), (0, 0)))
     else:

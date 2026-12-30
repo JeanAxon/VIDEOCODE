@@ -118,6 +118,12 @@ select, .campo { height: 40px; padding: 0 12px; border: 1px solid var(--linea); 
 .ficha .duracion { position: absolute; right: 7px; bottom: 7px; padding: 1px 7px; border-radius: 5px; background: rgb(0 0 0 / .72); color: #fff; font-size: 13px; font-variant-numeric: tabular-nums; }
 
 /* ---------- un video */
+.versiones { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.versiones a { display: grid; padding: 8px 14px; border: 1px solid var(--linea); border-radius: 10px; text-decoration: none; }
+.versiones a:hover { border-color: var(--tinta); }
+.versiones a[aria-current] { border-color: var(--marca); box-shadow: inset 0 -3px var(--marca); }
+.versiones small { color: var(--tenue); font-size: 13px; }
+.pedido { margin-bottom: 16px; }
 .volver { display: inline-block; margin-bottom: 14px; color: var(--tenue); text-decoration: none; font-weight: 600; }
 .volver:hover { color: var(--tinta); }
 .video { display: grid; grid-template-columns: minmax(240px, 330px) minmax(0, 1fr); gap: 40px; align-items: start; }

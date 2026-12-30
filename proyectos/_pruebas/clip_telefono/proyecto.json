@@ -1,0 +1,1 @@
+{ "id": "_pruebas/clip_telefono", "titulo": "Muestra: teléfono al oído y boca abierta, en movimiento", "fps": 30, "resolucion": { "ancho": 1080, "alto": 1920 }, "beats": [{ "id": "beat_01", "titulo": "Teléfono, susto y manos a la cabeza", "duracion": 14, "archivo": "proyecto.js" }] }

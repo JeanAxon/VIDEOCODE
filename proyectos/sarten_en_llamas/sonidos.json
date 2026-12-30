@@ -1,0 +1,19 @@
+{
+  "necesidades": [
+    { "nombre": "fuego_rugido", "descripcion": "Rugido grave de fuego cercano", "categoria": "movimiento", "fabricar": { "tipo": "fuego", "tono": "grave", "forma": "igual", "seg": 3.2 } },
+    { "nombre": "fuego_encendido", "descripcion": "Encendido súbito de una llama grande", "categoria": "movimiento", "fabricar": { "tipo": "fuego", "tono": "grave", "forma": "sube", "seg": 1.3 } },
+    { "nombre": "fuego_latigazo", "descripcion": "Salto breve de una llama", "categoria": "movimiento", "fabricar": { "tipo": "fuego", "tono": "medio", "forma": "baja", "seg": 0.7 } },
+    { "nombre": "fuego_ahogado", "descripcion": "Fuego que se queda sin aire y se apaga", "categoria": "movimiento", "fabricar": { "tipo": "fuego", "tono": "grave", "forma": "baja", "seg": 2.2 } },
+    { "nombre": "ambiente_fuego_cercano", "descripcion": "Fuego continuo de fondo", "categoria": "ambiente", "ambiente": true, "fabricar": { "tipo": "fuego", "tono": "medio", "forma": "igual", "seg": 10 } },
+    { "nombre": "vapor_nube_crece", "descripcion": "Golpe de vapor que crece", "categoria": "movimiento", "fabricar": { "tipo": "vapor", "tono": "grave", "forma": "sube", "seg": 1.6 } },
+    { "nombre": "gota_agua_sola", "descripcion": "Una sola gota de agua", "categoria": "liquido", "buscar": "water drop", "maxSeg": 1, "fabricar": { "tipo": "gota", "tono": "medio", "forma": "igual", "seg": 0.4 } },
+    { "nombre": "tapa_metal_deslizar", "descripcion": "Tapa de metal que se desliza sobre un borde", "categoria": "metal", "buscar": "metal scrape", "maxSeg": 1.4, "fabricar": { "tipo": "metal", "tono": "medio", "forma": "igual", "seg": 1.2 } },
+    { "nombre": "vidrio_apoyar_mesa", "descripcion": "Jarra o vaso de vidrio que se apoya en la mesa", "categoria": "impacto", "buscar": "glass table", "maxSeg": 0.8, "fabricar": { "tipo": "vidrio", "tono": "grave", "forma": "igual", "seg": 0.4 } },
+    { "nombre": "pan_partir", "descripcion": "Corteza de pan que cruje al partirse", "categoria": "impacto", "fabricar": { "tipo": "crujido", "tono": "medio", "forma": "igual", "seg": 0.6 } }
+  ],
+  "ambientes": [
+    { "nombre": "ambiente_cocina", "desde": "beat_02", "hasta": "beat_04", "volumenDb": -3 },
+    { "nombre": "ambiente_fuego_cercano", "desde": "beat_08", "hasta": "beat_09", "volumenDb": -2 },
+    { "nombre": "ambiente_cuarto_noche", "desde": "beat_13", "hasta": "beat_14", "volumenDb": -3 }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "version": "rasgos/1",
+  "proyecto": "ventilador_cuarto_vacio",
+  "creadoEn": "2026-12-29T15:25:58.107Z",
+  "actualizadoEn": "2026-12-29T15:25:58.107Z",
+  "nota": "rasgos/prediccion/calidad se congelan una vez (usa --forzar para recalcular). lecturas[] acumula el rendimiento: ventana prematura = Día 0-1, no concluye; dia2 filtra; dia7 es estable. Las etiquetas son heurísticas del canal (APRENDIZAJES.md), no puertas de limites_duros.json.",
+  "publicacion": {
+    "idPublicacion": "29617984984561967",
+    "fecha": "12/27/2026 20:58",
+    "enlace": "https://www.facebook.com/reel/29550982954594484/",
+    "titulo": "El ventilador no enfría lo que tu crees",
+    "duracionPublicadaSeg": 56,
+    "publicacionesEnRendimiento": 1
+  },
+  "rasgos": {
+    "duracionSeg": 55.533333,
+    "fuenteDuracion": "audio_tiempos.json",
+    "beats": 8,
+    "palabras": 181,
+    "wpm": 195.6,
+    "sfx": 5,
+    "sfxPorMin": 5.4,
+    "hookTexto": "El ventilador no enfría lo que tú crees que enfría. Esta mujer lo apagó antes de salir y su marido se enojó muchísimo.",
+    "hookPalabras": 23,
+    "hookNumeros": 0,
+    "hookSegundaPersona": 0,
+    "hookPregunta": 0,
+    "arquetipo": null
+  },
+  "prediccion": {
+    "ideaCentral": null,
+    "rubricaEngagement": null
+  },
+  "calidad": {
+    "calificacionGlobal": null,
+    "qaCompleto": null,
+    "qaGuionAudio": null
+  },
+  "fuentes": {
+    "guion": true,
+    "audio_tiempos": true,
+    "proyecto_json": false,
+    "calificaciones": false,
+    "qa_resultados": false,
+    "qa_guion_audio": false
+  },
+  "lecturas": [
+    {
+      "leidoEn": "2026-12-29T15:25:58.107Z",
+      "datosGeneradosEn": "2026-12-29T15:15:30.333Z",
+      "diasAlGenerar": 1.8,
+      "ventana": "prematura",
+      "vistas": 4443,
+      "retencionPct": 38.2,
+      "segundosMedios": 21.394,
+      "compartidos": 2,
+      "comentarios": 0,
+      "guardados": 5,
+      "reacciones": 59,
+      "compartidosPor1k": 0.45,
+      "comentariosPor1k": 0,
+      "guardadosPor1k": 1.13,
+      "etiquetas": [
+        "riesgo_mitad_dia2(ret sin engagement)"
+      ]
+    }
+  ]
+}

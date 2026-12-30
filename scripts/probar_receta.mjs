@@ -22,6 +22,7 @@ test('el catálogo está completo', () => {
     assert.equal(r.beats.length, 3, id);
     assert.ok(r.nombre && r.resumen && r.cuando && r.ejemplo && Array.isArray(r.evidencia), id);
     assert.match(textoReceta(id), /Beat 1:[\s\S]*Beat 3:/);
+    for (const m of RECETAS[id].desarrollo || []) assert.ok(textoReceta(id).includes(m));
   }
 });
 

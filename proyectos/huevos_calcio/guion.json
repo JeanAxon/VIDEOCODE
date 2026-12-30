@@ -1,0 +1,351 @@
+{
+  "perfil": "stupy_doo",
+  "estilo": "estudio3d",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "stupy_doo_audio_1_original",
+    "archivo": "libreria/audio/musica/stupy_doo_audio_1_original.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45,
+    "autorizadaPorDueno": true,
+    "duckingVozDb": -5.5,
+    "duckingPausaDb": -1.5
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "HUEVOS",
+      "texto": "Ese huevo con bolitas que ibas a tirar lo más probable es que esté perfectamente bueno.",
+      "pausas": [
+        {
+          "tras": 8,
+          "tipo": "pausa"
+        }
+      ],
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/gallina_alarma_01",
+          "enSeg": 0.15,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/gallina_cacareo_01",
+          "enSeg": 2.2,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "HUEVOS",
+      "texto": "Rómpelo en un plato y míralo bien. La clara sale limpia y la yema redonda, porque las bolitas quedaron afuera.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/huevo_romper",
+          "enSeg": 0.55,
+          "volumenDb": -10,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_cc0/pop_gota_01",
+          "enSeg": 1.3,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_cc0/pop_01",
+          "enSeg": 4.9,
+          "volumenDb": -18,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "HUEVOS",
+      "texto": "Así que cada vez que tiraste uno por eso, perdiste comida buena que ya habías pagado.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/gallina_cacareo_02",
+          "enSeg": 0.1,
+          "volumenDb": -16,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/huevo_romper",
+          "enSeg": 0.35,
+          "volumenDb": -13,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/huevo_romper",
+          "enSeg": 1.45,
+          "volumenDb": -13,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/monedas_caer_01",
+          "enSeg": 2.4,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "HUEVOS",
+      "texto": "Pero entonces, ¿por qué unos huevos salen lisos y otros parecen tener arena pegada?",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/pop_01",
+          "enSeg": 0.1,
+          "volumenDb": -16,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_cc0/pop_entrada_01",
+          "enSeg": 3.5,
+          "volumenDb": -16,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "HUEVOS",
+      "texto": "Dentro de la gallina, cada huevo pasa unas veinte horas mientras le fabrican la cáscara.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/gallina_cacareo_01",
+          "enSeg": 0.3,
+          "volumenDb": -16,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/reloj_tictac_rapido",
+          "enSeg": 2.4,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "HUEVOS",
+      "texto": "Ahí lo van cubriendo de calcio, y cuando todo marcha bien queda parejo y liso.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_aire_01",
+          "enSeg": 0.1,
+          "volumenDb": -16,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/vapor_nube_crece",
+          "enSeg": 0.6,
+          "volumenDb": -20,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_cc0/pop_01",
+          "enSeg": 4,
+          "volumenDb": -16,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "HUEVOS",
+      "texto": "Pero si algo altera ese trabajo, o la comida trae calcio de más, el sobrante se le queda encima.",
+      "pausas": [
+        {
+          "tras": 13,
+          "tipo": "seguido"
+        }
+      ],
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.35,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/perro_ladrido_01",
+          "enSeg": 0.15,
+          "volumenDb": -10,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/gallina_alarma_01",
+          "enSeg": 0.6,
+          "volumenDb": -16,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_cc0/pop_entrada_01",
+          "enSeg": 3.5,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "HUEVOS",
+      "texto": "Haz la prueba con el dedo, de pasada. Si raspa como lija fina, son granitos de calcio pegados por fuera.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/pop_01",
+          "enSeg": 0.2,
+          "volumenDb": -18,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_cc0/papel_01",
+          "enSeg": 2.9,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_cc0/papel_01",
+          "enSeg": 3.7,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "HUEVOS",
+      "texto": "Si la cáscara está entera, úsalo como siempre. Nada más cuídalo si la bolita es grande, porque se rompe fácil.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.35,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/huevo_romper",
+          "enSeg": 1.75,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/sarten_freir",
+          "enSeg": 2.1,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/huevo_romper",
+          "enSeg": 6,
+          "volumenDb": -16,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "HUEVOS",
+      "texto": "Eso sí, no todo lo que sale en un huevo es calcio. Lo que sí obliga a tirarlo va en la segunda parte.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/golpe_seco_01",
+          "enSeg": 0.05,
+          "volumenDb": -18,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_cc0/pop_entrada_01",
+          "enSeg": 4.8,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "HUEVOS",
+      "texto": "Ahora dime la verdad: sabiendo lo que es, ¿te lo comerías o te sigue dando desconfianza?",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.4,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/sarten_freir",
+          "enSeg": 0.2,
+          "volumenDb": -22,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/gallina_cacareo_02",
+          "enSeg": 4.9,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    }
+  ]
+}

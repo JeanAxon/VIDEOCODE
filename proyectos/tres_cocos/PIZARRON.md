@@ -6,7 +6,7 @@
 - **De prueba:** fuera del plan del canal y no se publica. Si al dueño le gusta: `npm run prueba -- --proyecto=tres_cocos --oficial --confirmado-en-chat`
 - **Modo:** pesado
 - **Quién hace y quién revisa:** guion: lo hace un agente, lo revisa el dueño · imagenes: lo hace un agente, lo revisa el dueño · voz: lo hace un agente, lo revisa el dueño · publicacion: lo hace un agente, lo revisa un control automático
-- **Estado:** **PRUEBA CON VIDEO · no se publica** · 11 beats (52.6 s) · **Estilo:** Laboratorio 2D · **Skill visual:** `vc-laboratorio2d`
+- **Estado:** **PUBLICADO el 2026-12-25** · 11 beats (52.6 s) · **Estilo:** Laboratorio 2D · **Skill visual:** `vc-laboratorio2d`
 - **Gasto acumulado:** 47.7 M tokens (~29.4 USD API) · recargado 0.5 M
 
 ## Estaciones
@@ -24,8 +24,8 @@
 - Ningún fallo registrado en las compuertas corridas hasta ahora.
 
 ## Siguiente paso (contexto mínimo obligatorio)
-- **Estación:** `terminado (prueba)` · **Modelo recomendado:** `ninguno: decide el dueño`
-- **Skill única a cargar:** `ninguna`
-- **Acción exacta:** Video de prueba hecho: no hay nada pendiente. Solo si el dueño dice que le gusta se pasa a oficial
-- **Lee SOLO:** `proyectos/tres_cocos/PIZARRON.md`
+- **Estación:** `publicado` · **Modelo recomendado:** `ninguno: no se lanzan agentes`
+- **Skill única a cargar:** `vc-aprender (solo si hay capturas sin leer)`
+- **Acción exacta:** No hay nada que producir. Cuando el video deje de crecer, el dueño deja sus capturas en `rendimiento/` y se corre `npm run rendimiento`
+- **Lee SOLO:** `proyectos/tres_cocos/PIZARRON.md`, `proyectos/tres_cocos/guion.json`
 - **PROHIBIDO leer (ahorro de contexto):** `AVANCE.md` completo, `qa_resultados.json` completo, `utileria/anclasPalabras.js`, `libreria/*.js` enteros, respaldos (`.snapshots/`, `piezas_previas/`), beats ya aprobados que no vayas a tocar ni skills de otras estaciones.

@@ -45,6 +45,8 @@ const PARECIDOS_COMO_AVISO = {
   mujeres_al_volante: ['botella', 'llaves', 'tapas', 'celular', 'susto_ella', 'guantera'],
   estatura_hijos_pareja: ['dedo_a_camara', 'dedo_sobre_hombro', 'nietos_con_bigote', 'suegra_enojo', 'suegra_triunfo', 'suegra_culpa', 'suegra_nina'],
   llamada_voz_clonada: ['desconocido', 'sueter_que_se_teje', 'tenis', 'bolsa_de_mano', 'falso_abogado', 'etiqueta_cosida', 'fajo_con_hilo', 'maletin'],
+  // Autorizado por el dueño en el chat el 2026-12-29, solo para estas cinco piezas de este video.
+  sarten_en_llamas: ['fuego', 'jarra_con_manos', 'papas', 'tapa_con_manopla', 'pan_con_queso'],
 };
 
 const normal = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();

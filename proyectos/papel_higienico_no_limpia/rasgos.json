@@ -2,7 +2,7 @@
   "version": "rasgos/1",
   "proyecto": "papel_higienico_no_limpia",
   "creadoEn": "2026-12-25T12:23:04.886Z",
-  "actualizadoEn": "2026-12-25T16:02:54.800Z",
+  "actualizadoEn": "2026-12-29T15:25:58.094Z",
   "nota": "rasgos/prediccion/calidad se congelan una vez (usa --forzar para recalcular). lecturas[] acumula el rendimiento: ventana prematura = Día 0-1, no concluye; dia2 filtra; dia7 es estable. Las etiquetas son heurísticas del canal (APRENDIZAJES.md), no puertas de limites_duros.json.",
   "publicacion": {
     "idPublicacion": "29530727013287765",
@@ -85,6 +85,25 @@
       "compartidosPor1k": 0,
       "comentariosPor1k": 0,
       "guardadosPor1k": 1.64,
+      "etiquetas": [
+        "riesgo_mitad_dia2(ret sin engagement)"
+      ]
+    },
+    {
+      "leidoEn": "2026-12-29T15:25:58.094Z",
+      "datosGeneradosEn": "2026-12-29T15:15:30.333Z",
+      "diasAlGenerar": 10.1,
+      "ventana": "dia7",
+      "vistas": 1843,
+      "retencionPct": 24.5,
+      "segundosMedios": 22.529,
+      "compartidos": 0,
+      "comentarios": 0,
+      "guardados": 3,
+      "reacciones": 11,
+      "compartidosPor1k": 0,
+      "comentariosPor1k": 0,
+      "guardadosPor1k": 1.63,
       "etiquetas": [
         "riesgo_mitad_dia2(ret sin engagement)"
       ]

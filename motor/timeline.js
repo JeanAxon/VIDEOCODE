@@ -16,6 +16,7 @@
  */
 
 import { TEMA_DEFECTO, listarTemas, obtenerTema, aplicarTemaDOM } from './temas.js';
+import { errorDeFoto, teñirLuces } from './fotografias.js';
 import { listarPostProcesos, resolverPostProceso, crearPostProceso } from './postProceso.js';
 
 const CANAL_MENSAJES = 'videocode';
@@ -310,6 +311,7 @@ export function crearTimeline(base, hud, beats, opciones = {}) {
   let temaConfiguradoActivo = null;
   let firmaTemaAplicado = '';
   let firmaPostAplicado = '';
+  let quitarTinte = () => {};
 
   function serializarEstilo(valor) {
     if (valor === null || valor === undefined) return 'null';
@@ -368,7 +370,26 @@ export function crearTimeline(base, hud, beats, opciones = {}) {
       overrideManualPostProceso !== undefined
         ? overrideManualPostProceso
         : (seg?.beat?.postproceso ?? estiloManifiesto?.postproceso ?? postProcesoBase);
-    return { temaSeg, postSeg };
+    const foto = fotoDeSegmento(seg);
+    return { temaSeg, postSeg: foto && (!postSeg || postSeg === 'ninguno') ? `foto_${foto}` : postSeg, foto };
+  }
+
+  /** Fotografía vigente (motor/fotografias.js): la del beat, la última pedida antes o la del proyecto. `null` la quita. */
+  function fotoDeSegmento(seg) {
+    if (typeof window !== 'undefined' && window.__VC_FOTO_PRUEBA__ !== undefined) return window.__VC_FOTO_PRUEBA__; // comparar fotografías sin tocar el proyecto (fotos --codigo)
+    if (!seg) return null;
+    const pedidas = new Map((manifiesto?.beats || []).filter((b) => b?.foto !== undefined).map((b) => [String(b.id), b.foto]));
+    const aMano = manifiesto?.fotoAutomatica && segmentos.some((s) => s.beat?.foto !== undefined); // la escrita en las escenas manda sobre la elegida sola
+    if (aMano) pedidas.clear();
+    let foto = opciones.foto ?? beats.foto ?? manifiesto?.foto ?? null;
+    for (const s of segmentos) {
+      const pedida = s.beat?.foto !== undefined ? s.beat.foto : pedidas.get(String(s.id));
+      if (pedida !== undefined) foto = pedida;
+      if (s === seg || s.id === seg.id) break;
+    }
+    const aviso = errorDeFoto(foto);
+    if (aviso) throw new Error(`[timeline] ${aviso}`);
+    return foto;
   }
 
   const claveEstadoRecarga = idProyecto ? `videocode_recarga_${idProyecto}` : null;
@@ -668,7 +689,12 @@ export function crearTimeline(base, hud, beats, opciones = {}) {
     asegurarBeatPreparado(seg);
 
     // Aplicar tema y post-procesado efectivo (override manual > beat > manifiesto > base proyecto)
-    const { temaSeg, postSeg } = resolverEstilosParaSegmento(seg);
+    const { temaSeg, postSeg, foto } = resolverEstilosParaSegmento(seg);
+    ctx.foto = foto;
+    if (typeof window !== 'undefined') window.__VC_FOTO__ = foto || undefined; // la toman las luces de actuacion3d
+    quitarTinte(); // las luces vuelven a su sitio antes de que el beat las toque
+    quitarTinte = () => {};
+    if (base.escena?.userData) base.escena.userData.fotoPuesta = false;
     aplicarTemaEfectivo(temaSeg);
     aplicarPostProcesoEfectivo(postSeg);
 
@@ -688,6 +714,8 @@ export function crearTimeline(base, hud, beats, opciones = {}) {
     for (const efecto of ctx.fx) {
       efecto.actualizar(tGlobal);
     }
+
+    if (foto) quitarTinte = teñirLuces(base.escena, foto); // solo si la escena no las colocó ya con `iluminar`
 
     // Actualizar post-procesado determinista solo si está activo
     if (motorPostProceso.obtenerEstado().activo) {

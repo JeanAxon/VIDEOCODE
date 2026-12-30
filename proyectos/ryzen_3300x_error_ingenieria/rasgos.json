@@ -2,7 +2,7 @@
   "version": "rasgos/1",
   "proyecto": "ryzen_3300x_error_ingenieria",
   "creadoEn": "2026-12-25T12:23:04.892Z",
-  "actualizadoEn": "2026-12-25T12:23:04.892Z",
+  "actualizadoEn": "2026-12-29T15:25:58.098Z",
   "nota": "rasgos/prediccion/calidad se congelan una vez (usa --forzar para recalcular). lecturas[] acumula el rendimiento: ventana prematura = Día 0-1, no concluye; dia2 filtra; dia7 es estable. Las etiquetas son heurísticas del canal (APRENDIZAJES.md), no puertas de limites_duros.json.",
   "publicacion": {
     "idPublicacion": "29323775113982957",
@@ -60,6 +60,26 @@
       "compartidosPor1k": 0.81,
       "comentariosPor1k": 1.62,
       "guardadosPor1k": 2.84,
+      "etiquetas": [
+        "sospecha_gancho(ret<21%)",
+        "cierre_se_guarda_no_se_comparte"
+      ]
+    },
+    {
+      "leidoEn": "2026-12-29T15:25:58.098Z",
+      "datosGeneradosEn": "2026-12-29T15:15:30.333Z",
+      "diasAlGenerar": 27.4,
+      "ventana": "dia7",
+      "vistas": 2470,
+      "retencionPct": 20.8,
+      "segundosMedios": 30.64,
+      "compartidos": 2,
+      "comentarios": 4,
+      "guardados": 7,
+      "reacciones": 53,
+      "compartidosPor1k": 0.81,
+      "comentariosPor1k": 1.619,
+      "guardadosPor1k": 2.83,
       "etiquetas": [
         "sospecha_gancho(ret<21%)",
         "cierre_se_guarda_no_se_comparte"

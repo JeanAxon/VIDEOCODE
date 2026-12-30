@@ -1,5 +1,7 @@
 // Lugares con detalle: materiales con relieve, cantos redondeados, hierba, cielo con nubes. En metros, suelo en y = 0, abiertos hacia +z.
 import * as T from 'three';
+import { crearCieloNoche } from '@libreria/cielo3d/index.js';
+import { GLSL_SOL, ponerSol, uniformesSol } from '@libreria/cielo3d/astros.js';
 import { cvt, lathe, mat, mesh } from '../motor/web/formas.js';
 import { azar, bola, caja, cil, madera, sillares, tubo } from '../motor/web/detalle.js';
 
@@ -37,7 +39,7 @@ const suelo = (a, f, m, p, g) => { const s = mesh(new T.PlaneGeometry(a, f), m, 
 const azar3 = (x, y, z) => { const s = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453; return s - Math.floor(s); };
 const ruido3 = (x, y, z) => { const a = Math.floor(x), b = Math.floor(y), c = Math.floor(z), s = (q) => q * q * (3 - 2 * q), u = s(x - a), v = s(y - b), w = s(z - c); let t = 0; for (let i = 0; i < 8; i++) { const p = i & 1, q = i >> 1 & 1, r = i >> 2; t += azar3(a + p, b + q, c + r) * (p ? u : 1 - u) * (q ? v : 1 - v) * (r ? w : 1 - w); } return t; };
 const tonoPiedra = (x, y, z) => { const g = ruido3(x * 7, y * 7, z * 7), m = ruido3(x * 24, y * 24, z * 24), f = ruido3(x * 75, y * 75, z * 75); return .62 + .3 * g + .16 * m + (f > .74 ? -.16 : f < .2 ? .1 : 0); };
-const roca = (r, m, pos, g, semilla = 1, aplana = .7) => {
+export const roca = (r, m, pos, g, semilla = 1, aplana = .7) => {
   const q = new T.SphereGeometry(r, 128, 96), a = q.attributes.position, v = new T.Vector3(), z = azar(semilla), planos = Array.from({ length: 11 }, () => new T.Vector3(z() - .5, z() - .5, z() - .5).normalize());
   for (let i = 0; i < a.count; i++) { v.fromBufferAttribute(a, i); for (const n of planos) { const d = v.dot(n) - r * .8; if (d > 0) v.addScaledVector(n, -d * .8); } const k = 1 + .05 * Math.sin(v.x / r * 5 + semilla) * Math.cos(v.z / r * 4) + .03 * Math.sin(v.y / r * 9 + semilla * 2); a.setXYZ(i, v.x * k, v.y * k * aplana, v.z * k); }
   const c = new Float32Array(a.count * 3); for (let i = 0; i < a.count; i++) { const k = tonoPiedra(a.getX(i) + semilla, a.getY(i), a.getZ(i)); c[i * 3] = k; c[i * 3 + 1] = k * .985; c[i * 3 + 2] = k * .95; } q.setAttribute('color', new T.BufferAttribute(c, 3)); // color en el volumen: ni estrella ni rayas
@@ -69,15 +71,18 @@ export function crearArbolHojas({ alto = 3, color = '#3d6f2b', claro = '#8dbb4a'
 
 /**
  * Cielo con nubes de verdad (masas que se deshilachan y se iluminan por arriba), para ver detrás de cualquier exterior. fluir(t) las mueve. familia: cielo
- * hora: 'dia' | 'atardecer' | 'gris' · nubes: 0 a 1 · radio: 60 en el mundo de los dos de medio cuerpo.
+ * sol: true o { rumbo, alto, tamano } dibuja el disco del sol (de noche, `noche: { luna }`); `astro` de la salida dice de dónde viene la luz.
+ * noche: ficha del cielo de noche (contaminacion, rumbo, fugaces...) · hora: 'dia' | 'atardecer' | 'gris' | 'noche' · nubes: 0 a 1 · radio: 60 en el mundo de los dos de medio cuerpo.
  */
-export function crearCieloNubes({ hora = 'dia', nubes = .6, radio = 38, semilla = 1 } = {}) {
-  const C = { dia: ['#3a8fe0', '#bfe3f7', '#ffffff', '#b7d0e8'], atardecer: ['#5e79b8', '#ffd2a0', '#fff0dc', '#c98f8c'], gris: ['#8fa2b2', '#d5dde2', '#eef1f3', '#9aa8b4'] }[hora];
+export function crearCieloNubes({ hora = 'dia', nubes = .6, radio = 38, semilla = 1, noche = {}, sol = null } = {}) {
+  if (hora === 'noche') { const c = crearCieloNoche({ nubes: nubes * .2, ...noche }); return { grupo: c.grupo, astro: c.luna, ponerAstro: (o) => c.poner({ luna: o || null }).luna, fluir: (t = 0) => { c.poner({ t }); } }; } // Vía Láctea y estrellas: libreria/cielo3d
+  const C = { dia: ['#3a8fe0', '#bfe3f7', '#ffffff', '#b7d0e8'], atardecer: ['#5e79b8', '#ffd2a0', '#fff0dc', '#c98f8c'], gris: ['#8fa2b2', '#d5dde2', '#eef1f3', '#9aa8b4'], noche: ['#0b1534', '#2c4672', '#7f94bd', '#22345a'] }[hora];
   const n = 256, R = [3, 11, 19, 27].map((s) => ruido(n, s + semilla)), d = new Uint8Array(n * n * 4); for (let i = 0; i < n * n; i++) for (let j = 0; j < 4; j++) d[i * 4 + j] = 255 * R[j][i];
   const t = new T.DataTexture(d, n, n); t.wrapS = t.wrapT = T.RepeatWrapping; t.magFilter = T.LinearFilter; t.minFilter = T.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true;
-  const u = { uR: { value: t }, uT: { value: 0 }, uN: { value: nubes }, uS: { value: semilla }, ...Object.fromEntries(['uAlto', 'uBajo', 'uLuz', 'uSom'].map((k, i) => [k, { value: new T.Color(C[i]) }])) };
+  const u = { uR: { value: t }, uT: { value: 0 }, uN: { value: nubes }, uS: { value: semilla }, ...Object.fromEntries(['uAlto', 'uBajo', 'uLuz', 'uSom'].map((k, i) => [k, { value: new T.Color(C[i]) }])), ...uniformesSol() }, astro = ponerSol(u, hora === 'gris' ? null : sol);
   const m = new T.ShaderMaterial({ uniforms: u, side: T.BackSide, depthWrite: false, toneMapped: false, vertexShader: 'varying vec3 vD; void main() { vD = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
     fragmentShader: `varying vec3 vD; uniform sampler2D uR; uniform float uT, uN, uS; uniform vec3 uAlto, uBajo, uLuz, uSom;
+${GLSL_SOL}
 float azar(float i) { return fract(sin(i * 91.7 + uS * 7.3) * 4375.85); }
 float masa(vec2 p) {
   vec2 w = textureLod(uR, p * 2.2 + uT * .002, 0.).rg - .5; float n = textureLod(uR, p * 4.2 + w * .12, 0.).b * .6 + textureLod(uR, p * 12.5 + w * .3, 0.).a * .28 + textureLod(uR, p * 31., 0.).b * .12, d = 0.;
@@ -91,11 +96,12 @@ void main() {
   vec3 D = normalize(vD); vec2 p = vec2(atan(D.x, -D.z), asin(clamp(D.y, -1., 1.)));
   vec3 c = mix(uBajo, uAlto, smoothstep(-.02, .42, p.y)); float e = masa(p), d = smoothstep(.0, .42, e);
   if (d > .003) { float l = clamp(.74 + (e - masa(p + vec2(-.006, .011))) * 1.5 + (e - masa(p + vec2(-.018, .034))) * .55, 0., 1.); c = mix(c, mix(uSom, uLuz, l), d * .97); }
+  c = conSol(c, D, d * .97);
   gl_FragColor = vec4(c, 1.);
   #include <colorspace_fragment>
 }` });
   const o = new T.Mesh(new T.SphereGeometry(radio, 48, 32), m); o.frustumCulled = false; o.renderOrder = -10; const grupo = new T.Group(); grupo.add(o);
-  return { grupo, fluir: (s = 0) => { u.uT.value = s; } };
+  return { grupo, astro, ponerAstro: (o) => ponerSol(u, hora === 'gris' ? null : o), fluir: (s = 0) => { u.uT.value = s; } };
 }
 
 /** Prado con hierba, lomas, árboles y cielo con nubes; el centro queda libre para actuar. fluir(t) mueve las nubes. familia: campo */
@@ -104,7 +110,7 @@ export function crearPrado({ hora = 'dia', arboles = true } = {}) {
   suelo(60, 34, verde, [0, 0, -9], grupo);
   grupo.add(hierba(5200, (r) => { const x = (r() - .5) * 9, z = 2 - r() * 7; return Math.hypot(x, z) < .75 ? null : [x, 0, z]; }, { alto: .1 }));
   lomas(grupo, verde); if (arboles) [[-2.5, -4.2, 3.1], [2.9, -5.4, 3.6], [-5.2, -8, 4]].forEach(([x, z, a], i) => { const q = crearArbolHojas({ alto: a, semilla: i + 2 }); q.position.set(x, 0, z); grupo.add(q); });
-  return { grupo, fluir: cielo.fluir };
+  return { grupo, fluir: cielo.fluir, ponerAstro: cielo.ponerAstro };
 }
 function lomas(grupo, m) {
   [[-9, -19, 11, 1.7, '#c4d6a4'], [9, -22, 13, 2.2, '#bcd6bb'], [0, -27, 17, 3, '#b8d4d6']].forEach(([x, z, r, h, c]) => { const q = m.clone(); q.color.set(c); const o = mesh(new T.SphereGeometry(1, 64, 32), q, [x, -.4, z], grupo); o.scale.set(r, h, r * .5); o.castShadow = false; });
@@ -112,7 +118,7 @@ function lomas(grupo, m) {
 
 /** Orilla de río con piedra plana para golpear ropa, juncos, hierba, lomas y cielo con nubes; fluir(t) mueve el agua y las nubes. familia: rio */
 export function crearRio({ hora = 'dia' } = {}) {
-  const { grupo, fluir: nubes } = (() => { const c = crearCieloNubes({ hora, nubes: .7 }), g = new T.Group(); g.add(c.grupo); return { grupo: g, fluir: c.fluir }; })();
+  const { grupo, fluir: nubes, ponerAstro } = (() => { const c = crearCieloNubes({ hora, nubes: .7 }), g = new T.Group(); g.add(c.grupo); return { grupo: g, fluir: c.fluir, ponerAstro: c.ponerAstro }; })();
   const verde = rugoso('#86b04c', '#4f8230', { veces: [12, 6], relieve: .03, base: 8 }), p = mat({ color: '#b5afa3', vertexColors: true, roughness: .92 }), barro = rugoso('#a98a5c', '#6c5232', { veces: [10, 1], relieve: .02, base: 8 });
   suelo(40, .75, verde, [0, .02, -.55], grupo); suelo(60, 26, verde, [0, .02, -16.9], grupo); suelo(20, .7, barro, [0, .012, .1], grupo); lomas(grupo, verde);
   suelo(20, 6, rugoso('#7d8a72', '#3d4c42', { veces: [10, 3], relieve: .03, base: 16 }), [0, -.16, 3.15], grupo); suelo(20, 3.2, barro, [0, -.16, -2.4], grupo);
@@ -126,7 +132,7 @@ export function crearRio({ hora = 'dia' } = {}) {
   for (let i = 0; i < 34; i++) { const x = (i % 2 ? 1 : -1) * (1.02 + z0() * 1.3), z = -.32 + z0() * .5, h = .45 + z0() * .5, s = (z0() - .5) * .35, q = tubo([[x, 0, z], [x + s * .25, h * .5, z + .01], [x + s, h, z + s * .4]], .007, hoja, grupo); q.castShadow = true; if (i % 3 === 0) { const c = mesh(new T.CapsuleGeometry(.02, .1, 6, 14), puro, [x + s, h + .02, z + s * .4], grupo); c.rotation.z = -s; } }
   for (const [x, z, k] of [[-3.1, -5.6, 3.2], [3.4, -6.8, 3.8]]) { const q = crearArbolHojas({ alto: k, semilla: k * 10 | 0 }); q.position.set(x, 0, z); grupo.add(q); }
   const fluir = (t = 0) => { for (let i = 0; i < a.count; i++) { const x = a.getX(i), z = a.getZ(i); a.setY(i, .016 * Math.sin(x * 5 - t * 4 + Math.sin(z * 3)) + .01 * Math.sin(z * 9 + t * 3 + x * 2)); } a.needsUpdate = true; g.computeVertexNormals(); onda.offset.set(t * .06, t * .025); nubes(t); };
-  fluir(); return { grupo, fluir, alturaPiedra: .71 };
+  fluir(); return { grupo, fluir, ponerAstro, alturaPiedra: .71 };
 }
 
 /** Lavandería romana: muro pintado con zócalo, columnas acanaladas, hornacina con ánforas y piso de mosaico. familia: lavanderia */

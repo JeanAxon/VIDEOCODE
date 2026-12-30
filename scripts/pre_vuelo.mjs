@@ -7,6 +7,7 @@
 //   node scripts/pre_vuelo.mjs --solo-sintaxis       (chequeo rápido de sintaxis)
 //   node scripts/pre_vuelo.mjs --estricto --json     (falla también por avisos)
 //   node scripts/pre_vuelo.mjs --sin-cache           (ignora la caché de sintaxis)
+import { errorDeFoto } from '../motor/fotografias.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -1016,6 +1017,8 @@ export function validarEstilosProyectoJson(proyectoJson, relArchivo = 'proyecto.
 
   validarTema(proyectoJson.tema, 'raíz');
   validarPostProceso(proyectoJson.postproceso, 'raíz');
+  const validarFoto = (valor, ubicacion) => { if (errorDeFoto(valor)) fallos.push({ regla: 'proyecto_foto_invalida', archivo: relArchivo, error: `${ubicacion}: ${errorDeFoto(valor)}` }); };
+  validarFoto(proyectoJson.foto, 'raíz');
 
   if (Array.isArray(proyectoJson.beats)) {
     proyectoJson.beats.forEach((beat, idx) => {
@@ -1023,6 +1026,7 @@ export function validarEstilosProyectoJson(proyectoJson, relArchivo = 'proyecto.
       const etiqueta = `beats[${beat.id || idx}]`;
       validarTema(beat.tema, etiqueta);
       validarPostProceso(beat.postproceso, etiqueta);
+      validarFoto(beat.foto, etiqueta);
     });
   }
 

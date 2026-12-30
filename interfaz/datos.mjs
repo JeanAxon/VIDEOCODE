@@ -6,6 +6,7 @@ import { leerJsonOpcional, resolverRutasProyecto } from '../scripts/nucleo_proye
 import { construirPizarron } from '../scripts/pizarron.mjs';
 import { esPrueba, vuelveIgual } from '../scripts/pruebas.mjs';
 import { SIN_DIA } from '../scripts/registro_canal.mjs';
+import { leerVersion, partirId, sinCorregir } from '../scripts/versiones.mjs';
 import { calcularCola, quePide } from '../scripts/cola.mjs';
 import { destinosDe, faseDe } from './secciones.mjs';
 import { leerTextos } from './textos_publicacion.mjs';
@@ -15,7 +16,7 @@ const VIGENCIA_MS = 1500;
 const ES_IMAGEN = /\.(png|jpe?g|webp)$/i;
 
 /** Archivos cuya fecha decide si hay que recalcular un proyecto. */
-const CLAVES_PROYECTO = ['.', 'proyecto.json', 'guion.json', 'prueba.json', 'estilo.json', '.reparto.json', 'AVANCE.md', 'direccion.md', 'storyboard.md', 'publicacion.md', 'sonidos.json', 'idea.json', 'escenas.json', 'beats', 'escenas', 'PIZARRON.md'];
+const CLAVES_PROYECTO = ['.', 'proyecto.json', 'guion.json', 'prueba.json', 'version.json', 'estilo.json', '.reparto.json', 'AVANCE.md', 'direccion.md', 'storyboard.md', 'publicacion.md', 'sonidos.json', 'idea.json', 'escenas.json', 'beats', 'escenas', 'PIZARRON.md'];
 const CLAVES_SALIDA = ['.', 'audio_tiempos.json', 'qa_guion_audio.json', 'qa_resultados.json', 'cierre.json', 'gasto_real.json', 'gasto_tokens.json', 'piezas/juicio.json', 'exportes', 'styleframes', '_ver_beats_tmp', 'fotos/identificar'];
 /** Señales de que un proyecto usa el flujo actual por estaciones. */
 const FLUJO_ACTUAL = ['.reparto.json', 'AVANCE.md', 'direccion.md', 'estilo.json'];
@@ -126,7 +127,11 @@ export function crearDatos({ raiz, rendimiento, administracion }) {
     const cierre = leerJsonOpcional(path.join(s, 'cierre.json'));
     const real = leerJsonOpcional(path.join(s, 'gasto_real.json'));
     const video = buscarVideo(s, r.nombreBase);
-    const portada = buscarPortada(s, video);
+    const version = leerVersion(id, raiz);
+    // Una versión recién creada aún no tiene imagen: enseña la del video del que viene.
+    const salidaPrevia = version && path.join(dirSalida, version.de);
+    const portada = buscarPortada(s, video) || (version ? buscarPortada(salidaPrevia, buscarVideo(salidaPrevia, version.de)) : null);
+    const { base, numero } = partirId(id); // el número se añade al título en leerTodo, donde se conocen las demás versiones
     const flujoActual = FLUJO_ACTUAL.some((f) => existe(path.join(p, f))) || Boolean(cierre);
 
     let pizarron = null;
@@ -137,7 +142,10 @@ export function crearDatos({ raiz, rendimiento, administracion }) {
     const beats = guion?.beats?.length || manifiesto.beats?.length || 0;
     return {
       id,
-      titulo: `${guion?.titulo || manifiesto.titulo || idea?.titulo || id.replace(/_/g, ' ')}${esPrueba(id, raiz) ? ' (prueba)' : ''}`,
+      titulo: `${guion?.titulo || manifiesto.titulo || idea?.titulo || base.replace(/_/g, ' ')}${esPrueba(id, raiz) ? ' (prueba)' : ''}`,
+      familia: base,
+      numero,
+      version: version ? { de: version.de, nota: version.nota } : null,
       // Un MP4 con el cierre en rojo es un intento anterior: el video sigue en curso.
       esIdea: Boolean(idea),
       prueba: esPrueba(id, raiz),
@@ -183,15 +191,25 @@ export function crearDatos({ raiz, rendimiento, administracion }) {
     }));
     const proyectos = lista.filter(Boolean);
     const { porProyecto } = rendimiento.calcular(proyectos.filter((p) => !p.esIdea));
+    const familias = Map.groupBy(proyectos, (p) => p.familia);
     const decisiones = administracion.leer();
     const cola = new Map(calcularCola(raiz).lista.map((x, i) => [x.id, { puesto: i + 1, tarea: x.tarea, pide: quePide({ ...x, fecha: null }), espera: x.espera }]));
-    return proyectos.map(({ estado, videoMs, vuelve, ...base }) => {
+    const fichas = proyectos.map(({ estado, videoMs, vuelve, familia, ...base }) => {
       const r = porProyecto.get(base.id);
       const d = decisiones(base.id);
       const hechos = { estado, videoMs, vuelve, prueba: base.prueba, conVideo: Boolean(base.video), enFacebook: Boolean(r) };
       const fase = faseDe({ ...hechos, d });
-      return { ...base, hechos, fase, destinos: destinosDe(hechos), cola: cola.get(base.id) || null, fecha: d.fecha || null, publicado: (d.publicado !== SIN_DIA && d.publicado) || r?.fecha || null, marcado: Boolean(d.publicado), reel: r ? { visualizaciones: r.visualizaciones, dinero: r.dinero, enlace: r.enlace, fecha: r.fecha, segPromedio: r.segPromedio, duracionSeg: r.duracionSeg, compartidos: r.compartidos } : null };
+      return { ...base, porCorregir: Boolean(base.version) && !videoMs && sinCorregir(base.id, raiz), hechos, fase, destinos: destinosDe(hechos), cola: cola.get(base.id) || null, fecha: d.fecha || null, publicado: (d.publicado !== SIN_DIA && d.publicado) || r?.fecha || null, marcado: Boolean(d.publicado), reel: r ? { visualizaciones: r.visualizaciones, dinero: r.dinero, enlace: r.enlace, fecha: r.fecha, segPromedio: r.segPromedio, duracionSeg: r.duracionSeg, compartidos: r.compartidos } : null };
     }).sort((a, b) => b.actualizado - a.actualizado);
+    // Con varias versiones, el número va delante del título: al final, las tarjetas lo cortan. `versiones` son todas, en orden.
+    const porId = new Map(fichas.map((p) => [p.id, p]));
+    for (const familia of familias.values()) {
+      const versiones = familia.map((p) => porId.get(p.id)).sort((a, b) => a.numero - b.numero);
+      if (versiones.length < 2 && versiones[0].numero < 2) continue;
+      for (const p of versiones) p.versiones = versiones.map(({ id, numero, fase }) => ({ id, numero, fase }));
+      for (const p of versiones) p.titulo = `Versión ${p.numero} · ${p.titulo}`;
+    }
+    return fichas;
   }
 
   /** Lista completa. Varias peticiones seguidas comparten una sola lectura. */

@@ -14,6 +14,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { exigirOficial } from './pruebas.mjs';
+import { COLCHON_BITS, GRUPO_CERRADO, TECHO_BITS } from './calidad_entrega.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ_REPO = path.resolve(__dirname, '..');
@@ -23,12 +24,13 @@ const PERFILES_RED = {
     sufijo: 'facebook_reels',
     ancho: 1080,
     alto: 1920,
-    crf: '18',
-    maxrate: '10M',
-    bufsize: '20M',
+    // Facebook vuelve a comprimir lo que se sube: su copia va casi sin pérdida para no sumar otra encima.
+    crf: '14',
+    maxrate: TECHO_BITS,
+    bufsize: COLCHON_BITS,
     perfilH264: 'high',
-    audioBitrate: '192k',
-    descripcion: 'Facebook Reels 1080x1920 H.264 High BT.709 + AAC 192k',
+    audioBitrate: '256k',
+    descripcion: 'Facebook Reels 1080x1920 H.264 High BT.709, máxima calidad',
   },
   tiktok: {
     sufijo: 'tiktok',
@@ -164,6 +166,20 @@ const COMPRESORES = {
   x264: (cfg) => ['-c:v', 'libx264', '-crf', cfg.crf, '-preset', 'medium'],
 };
 
+/** Datos del original que cambian cómo se copia: su color y si el audio ya sirve tal cual. */
+function mirarOriginal(ruta) {
+  const res = spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=codec_type,codec_name,profile,width,sample_rate,channels,color_space,color_range', '-of', 'json', ruta], { encoding: 'utf8' });
+  let pistas = [];
+  try { pistas = JSON.parse(res.stdout).streams || []; } catch { /* sin datos: se convierte todo */ }
+  const v = pistas.find((p) => p.codec_type === 'video') || {};
+  const a = pistas.find((p) => p.codec_type === 'audio') || {};
+  return {
+    // Los videos de Flash 3D hechos en Colab antes del 28-12-2026 llevan color BT.709 con la etiqueta vieja: se corrige la etiqueta, no el color.
+    etiquetaVieja: v.width === 1080 && v.color_range === 'tv' && v.color_space === 'bt470bg',
+    audioListo: a.codec_name === 'aac' && a.profile === 'LC' && Number(a.sample_rate) === 48000 && a.channels === 2,
+  };
+}
+
 function mostrarAyuda() {
   console.log(`Uso: npm run exportar:redes -- --proyecto=<id> [opciones]
 
@@ -204,6 +220,8 @@ function main() {
 
   // 1) Perfiles optimizados por plataforma
   const conNvenc = args.perfiles.length > 0 && hayNvenc();
+  const original = mirarOriginal(rutaEntrada);
+  const color = `${original.etiquetaVieja ? 'setparams=colorspace=bt709,' : ''}`;
   for (const clave of args.perfiles) {
     const cfg = PERFILES_RED[clave];
     if (!cfg) {
@@ -212,13 +230,14 @@ function main() {
       continue;
     }
     const salida = path.join(dirExportes, `${idProyecto}_${cfg.sufijo}.mp4`);
-    const vf = `scale=${cfg.ancho}:${cfg.alto}:flags=lanczos:force_original_aspect_ratio=decrease,pad=${cfg.ancho}:${cfg.alto}:(ow-iw)/2:(oh-ih)/2:color=black,setsar=1`;
+    const vf = `${color}scale=${cfg.ancho}:${cfg.alto}:flags=lanczos:force_original_aspect_ratio=decrease:out_color_matrix=bt709:out_range=tv,pad=${cfg.ancho}:${cfg.alto}:(ow-iw)/2:(oh-ih)/2:color=black,setsar=1,format=yuv420p,setparams=range=tv:colorspace=bt709:color_primaries=bt709:color_trc=bt709`;
     const exportar = (compresor) => ejecutarFfmpeg(
       [
         '-y',
         '-i', rutaEntrada,
         '-vf', vf,
         ...COMPRESORES[compresor](cfg),
+        ...GRUPO_CERRADO[compresor],
         '-profile:v', cfg.perfilH264,
         '-pix_fmt', 'yuv420p',
         '-colorspace', 'bt709',
@@ -226,9 +245,8 @@ function main() {
         '-color_trc', 'bt709',
         '-maxrate', cfg.maxrate,
         '-bufsize', cfg.bufsize,
-        '-c:a', 'aac',
-        '-b:a', cfg.audioBitrate,
-        '-ar', '48000',
+        // El audio que ya cumple se copia tal cual: volver a comprimirlo solo le quitaría calidad.
+        ...(original.audioListo && clave !== 'whatsapp' ? ['-c:a', 'copy'] : ['-c:a', 'aac', '-b:a', cfg.audioBitrate, '-ar', '48000', '-ac', '2']),
         '-movflags', '+faststart',
         salida,
       ],

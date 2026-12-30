@@ -1,0 +1,37 @@
+{
+  "ganchos": [
+    "Un barco de investigación cruza el mar helado y alguien ve una mancha sobre el hielo. La mancha levanta la cabeza: es un perro.",
+    "Estás trabajando en un barco, lejos de la costa, y ese bulto sobre el hielo te devuelve la mirada: es un perro.",
+    "Unos marineros miran el mar como cualquier lunes y, sobre un pedazo de hielo, a veinticuatro kilómetros de tierra, tiembla un perro."
+  ],
+  "elegido": 1,
+  "porque": "se ve una escena de trabajo normal, lo extraño aparece en la segunda frase y de cerca, y no hace falta saber nada para entender que el perro está en peligro",
+  "pregunta": "¿Cómo llegó un perro solo hasta mar abierto y quién se quedó con él?",
+  "mapa": [
+    { "n": 1, "tipo": "gancho", "entrega": "una mancha sobre el hielo en mar abierto resulta ser un perro", "deja": "¿cómo llegó ahí?", "imagen": "barco, bloque de hielo lejano y la cabeza del perro que se levanta" },
+    { "n": 2, "tipo": "prueba", "entrega": "fue en enero de 2010 y dos días antes ya lo habían visto en un río a 100 km del mar", "deja": "¿por qué no lo sacaron entonces?", "imagen": "puente sobre el río, bomberos en la orilla y el hielo con el perro" },
+    { "n": 3, "tipo": "mecanismo", "entrega": "el hielo se movía y siguió río abajo con 15 bajo cero", "deja": "¿hasta dónde llegará?", "imagen": "cuerda que no alcanza, noche y termómetro helado" },
+    { "n": 4, "tipo": "giro", "entrega": "el río acaba y el hielo lo lleva 24 km mar adentro; lo más inesperado vendrá después", "deja": "¿qué pasó después del rescate?", "imagen": "mapa en relieve con el río que desemboca y la isla de hielo saliendo al mar" },
+    { "n": 5, "tipo": "mecanismo", "entrega": "en el barco dudan si es una foca y bajan un bote", "deja": "¿llegarán a tiempo?", "imagen": "prismáticos, silueta que parece foca y el bote bajando" },
+    { "n": 6, "tipo": "giro", "entrega": "se hunde bajo el barco y el mecánico lo sube por la piel del cuello", "deja": "¿y ahora qué será de él?", "imagen": "corte bajo el agua junto al casco y la mano de Adam" },
+    { "n": 7, "tipo": "prueba", "entrega": "manta, salchichas y nombre nuevo", "deja": "¿y su dueño?", "imagen": "perro en manta junto a un plato en el laboratorio del barco" },
+    { "n": 8, "tipo": "accion", "entrega": "aparecen seis dueños y no se va con ninguno", "deja": "¿con quién se queda?", "imagen": "seis personas en fila en el muelle que lo llaman y él se da la vuelta" },
+    { "n": 9, "tipo": "cierre", "entrega": "se queda con Adam y sigue navegando; pregunta por el nombre", "deja": "", "imagen": "perro con chaleco naranja junto a Adam en la cubierta al atardecer" }
+  ],
+  "direccion": {
+    "metafora": "una isla de hielo cada vez más sola: el mundo (puente, orillas, tierra) se va quedando atrás hasta que solo queda agua, y el rescate le devuelve el suelo y la gente",
+    "distinto": "se sigue al bloque de hielo a ras de agua y en un mapa en relieve, sin discusión de pareja ni tableros de datos",
+    "siente": {
+      "gancho": "sorpresa: primer plano de una cabeza que se levanta de lo que parecía un bulto",
+      "giro": "angustia: corte bajo el agua junto al casco, el perro hundido y silencio de música",
+      "cierre": "ternura: plano medio del perro con su chaleco apoyado en Adam al atardecer"
+    },
+    "alternativas": [
+      { "frase": "La mancha levanta la cabeza: es un perro.", "ideas": ["vista redonda de prismáticos que se acerca", "bulto oscuro sobre el hielo que de pronto levanta orejas y ojos en primer plano", "silueta de foca que se convierte en perro"], "elegida": 2, "porque": "es lo que pasa de verdad y se entiende sin sonido" },
+      { "frase": "se les fue río abajo", "ideas": ["cuerda de los bomberos que cae corta mientras el hielo pasa bajo el puente", "mapa con una flecha", "vista desde el perro viendo encogerse a los bomberos"], "elegida": 1, "porque": "se ve el intento y el fallo en un solo plano" },
+      { "frase": "El río se acabó, y el hielo siguió mar adentro", "ideas": ["mapa en relieve con el perro como ficha que cruza del río al mar", "vista aérea de la desembocadura", "orillas que salen del cuadro"], "elegida": 1, "porque": "enseña de un golpe cuánto se alejó" },
+      { "frase": "desapareció debajo del barco", "ideas": ["caras preocupadas en la borda", "corte bajo el agua con el casco y el perro hundido", "hielo vacío con burbujas"], "elegida": 2, "porque": "muestra el peligro real sin palabras" },
+      { "frase": "Él no quiso irse con ninguna", "ideas": ["seis fotos tachadas", "seis personas en fila en el muelle y el perro que se gira hacia Adam", "seis correas sobre una mesa"], "elegida": 2, "porque": "la decisión la toma el perro a la vista" }
+    ]
+  }
+}

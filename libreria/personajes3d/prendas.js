@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { tela, boton, arrugar } from './ropa.js';
 import { paño } from './tejidos.js';
+import { plegar, uvFalda, mapaFalda, mapaDelantal, mapaPeto, mapaBolsillo, mapaCapucha } from './pliegues.js';
 import { V3, mez, lim, suave, gauss, mate, malla, tubo, lienzo } from './malla.js';
 
 /** Flores crema sobre el color de la tela. */
@@ -18,7 +19,7 @@ export function telaFlores(color, rx, ry) {
 export function ponerMandil(torso, F, color, rTorso) {
   const N = 48; const M = 40; const y0 = -0.04; const y1 = F.cuello * 0.76; const media = (y) => mez(1.25, 0.62, suave((y - 0.10) / 0.22)); const P = (u, y, e = 0.013) => { const a = u * media(y); const r = rTorso(y) + e; return V3(Math.sin(a) * r, y, Math.cos(a) * r * F.hondo + 0.002); };
   const g = new THREE.PlaneGeometry(1, 1, N, M); const q = g.attributes.position; for (let j = 0; j <= M; j += 1) for (let i = 0; i <= N; i += 1) { const v = P((i / N) * 2 - 1, mez(y1, y0, j / M), 0.013 + 0.004 * Math.sin(i * 0.9) * (j / M)); q.setXYZ(j * (N + 1) + i, v.x, v.y, v.z); } g.computeVertexNormals();
-  const verde = paño(color, { rx: 9, ry: 9, side: THREE.DoubleSide }); const crema = paño('#f3e3c4', { rx: 2, ry: 6 }); torso.add(malla(g, verde));
+  const verde = plegar(paño(color, { rx: 9, ry: 9, side: THREE.DoubleSide }), mapaDelantal()); const crema = paño('#f3e3c4', { rx: 2, ry: 6 }); torso.add(malla(g, verde));
   const borde = []; for (let j = 0; j <= 16; j += 1) borde.push(P(-1, mez(y0, y1, j / 16), 0.016)); for (let i = 1; i < 12; i += 1) borde.push(P((i / 12) * 2 - 1, y1, 0.016)); for (let j = 16; j >= 0; j -= 1) borde.push(P(1, mez(y0, y1, j / 16), 0.016)); torso.add(tubo(borde, [0.011, 0.011], crema, 160, 10));
   for (const s of [-1, 1]) { const a = P(s * 0.94, y1, 0.014); torso.add(tubo([a, P(s * 0.80, mez(y1, F.cuello, 0.45), 0.014), V3(s * F.rCuello * 1.5, F.cuello - 0.015, F.rCuello * 0.75), V3(s * F.rCuello * 1.25, F.cuello + 0.012, -F.rCuello * 0.8)], [0.014, 0.014, 0.014], crema, 40, 10)); }
 }
@@ -31,7 +32,7 @@ export function ponerBata(raiz, torso, F, color, rTorso, ancho = 1) {
   parche((u, v) => P((u * 2 - 1) * (med(v) + 0.012), mez(yA, yB, v), 0.013), blusa); for (const y of [0.80, 0.68, 0.57]) { const b = boton(0.011, '#1f6a66'); b.position.copy(P(0, F.cuello * y, 0.018)); b.rotation.x = -0.12; torso.add(b); }
   for (const s of [-1, 1]) { const an = (v) => 0.060 * Math.min(1, v < 0.42 ? 0.55 + v * 1.07 : 1.0) * lim((1.02 - v) / 0.55); parche((u, v) => P(s * (med(v) + u * an(v)), mez(yA, yB, v), 0.020 + 0.007 * Math.sin(u * Math.PI)), blanca); const canto = Array.from({ length: 14 }, (_, i) => { const v = i / 13; return P(s * (med(v) + an(v)), mez(yA, yB, v), 0.020); }); torso.add(tubo(canto, [0.0035, 0.0035], blanca, 50, 8)); }
   const px = 0.125; const py = F.cuello * 0.56; parche((u, v) => P(px + (u - 0.5) * 0.085, py + (0.5 - v) * 0.095, 0.010), blanca, 10, 10); torso.add(tubo([P(px - 0.043, py + 0.046, 0.012), P(px, py + 0.046, 0.013), P(px + 0.043, py + 0.046, 0.012)], [0.004, 0.004], blanca, 12, 8)); ['#e0523a', '#2f6fb0'].forEach((c, i) => { const a = P(px - 0.014 + i * 0.026, py + 0.03, 0.016); torso.add(tubo([a, a.clone().add(V3(0, 0.050, 0.002))], [0.0065, 0.0065], mate(c, { roughness: 0.3 }), 6, 12)); });
-  const fa = malla(new THREE.LatheGeometry(new THREE.SplineCurve([[0.262, 0.075], [0.272, 0.0], [0.290, -0.16], [0.325, -0.52], [0.318, -0.525], [0.27, -0.2]].map(([x, y]) => new THREE.Vector2(x, y))).getPoints(44), 140, 0.07, Math.PI * 2 - 0.14), blanca); arrugar(fa.geometry, (y, a) => 0.010 * lim((0.02 - y) / 0.5) * (Math.sin(a * 7 + 0.8 * Math.sin(a * 2)) + 0.3 * Math.sin(a * 13 + 1)), 140); fa.scale.set(ancho, 1, 0.8 * ancho); fa.userData.falda = true; raiz.add(fa);
+  const fa = malla(new THREE.LatheGeometry(new THREE.SplineCurve([[0.262, 0.075], [0.272, 0.0], [0.290, -0.16], [0.325, -0.52], [0.318, -0.525], [0.27, -0.2]].map(([x, y]) => new THREE.Vector2(x, y))).getPoints(44), 140, 0.07, Math.PI * 2 - 0.14), plegar(tela(color, { side: THREE.DoubleSide }), mapaFalda(.5, { nace: .12 }))); uvFalda(fa.geometry, 0.075, -0.525); arrugar(fa.geometry, (y, a) => 0.010 * lim((0.02 - y) / 0.5) * (Math.sin(a * 7 + 0.8 * Math.sin(a * 2)) + 0.3 * Math.sin(a * 13 + 1)), 140); fa.scale.set(ancho, 1, 0.8 * ancho); fa.userData.falda = true; raiz.add(fa);
 }
 
 /** Punto del cuerpo: ángulo (0 = frente), altura y cuánto se separa. */
@@ -41,8 +42,8 @@ const lamina = (g, na, nv, fn, mat) => { const P = []; const I = []; const U = [
 /** Peto de overol con tirantes y broches; el pantalón ya es del mismo color. */
 export function ponerOverol(p, color) {
   const F = p.ficha; const g = new THREE.Group(); p.torso.add(g); const en = sobre(p); const m = tela(color, { side: THREE.DoubleSide }); const alto = F.hombro[1] * 0.80; const canto = (u, v) => 0.024 - 0.012 * Math.max(Math.abs(u * 2 - 1) ** 10, v ** 12);
-  lamina(g, 96, 14, (u, v) => en(u * Math.PI * 2, mez(-0.085, 0.20 * F.cuello, v), 0.030 - 0.006 * v), m); lamina(g, 40, 30, (u, v) => en((u * 2 - 1) * mez(1.10, 0.66, suave(v * 1.3)), mez(0.10 * F.cuello, alto, v), canto(u, v)), m);
-  const bol = alto * 0.80; lamina(g, 16, 14, (u, v) => en((u * 2 - 1) * 0.27, mez(bol - 0.15, bol, v), 0.030 - 0.004 * Math.abs(u * 2 - 1) ** 8), m); const oro = mate('#d9b45a', { roughness: 0.3, metalness: 0.7 });
+  lamina(g, 96, 14, (u, v) => en(u * Math.PI * 2, mez(-0.085, 0.20 * F.cuello, v), 0.030 - 0.006 * v), m); lamina(g, 40, 30, (u, v) => en((u * 2 - 1) * mez(1.10, 0.66, suave(v * 1.3)), mez(0.10 * F.cuello, alto, v), canto(u, v)), plegar(tela(color, { side: THREE.DoubleSide }), mapaPeto()));
+  const bol = alto * 0.80; lamina(g, 16, 14, (u, v) => en((u * 2 - 1) * 0.27, mez(bol - 0.15, bol, v), 0.030 - 0.004 * Math.abs(u * 2 - 1) ** 8), plegar(tela(color, { side: THREE.DoubleSide }), mapaBolsillo())); const oro = mate('#d9b45a', { roughness: 0.3, metalness: 0.7 });
   for (const s of [-1, 1]) { const h = Math.max(F.rCuello * 1.45, F.hombro[0] * 0.50); const y = F.hombro[1] + 0.075; g.add(tubo([en(s * 0.50, alto - 0.03, 0.024), en(s * 0.52, mez(alto, F.hombro[1], 0.6), 0.020), V3(s * h, y + 0.012, 0.03), V3(s * h, y - 0.01, -0.07), en(Math.PI - s * 0.55, alto, 0.020), en(Math.PI - s * 0.30, 0.18 * F.cuello, 0.024)], [0.016, 0.016], m, 70, 10)); const b = malla(new THREE.CylinderGeometry(0.018, 0.018, 0.008, 24), oro); b.position.copy(en(s * 0.50, alto - 0.03, 0.044)); b.rotation.x = Math.PI / 2; g.add(b); }
 }
 
@@ -61,7 +62,7 @@ export function ponerSaco(p, { color, camisa, corbata }) {
 
 /** Capucha caída sobre la espalda, con sus dos cordones. */
 export function ponerCapucha(p, color) {
-  const F = p.ficha; const g = new THREE.Group(); p.torso.add(g); const m = tela(color); const r = Math.max(F.rCuello * 1.28, 0.10); const y = F.cuello - 0.012; const P = []; const R = [];
+  const F = p.ficha; const g = new THREE.Group(); p.torso.add(g); const m = plegar(tela(color), mapaCapucha()); const r = Math.max(F.rCuello * 1.28, 0.10); const y = F.cuello - 0.012; const P = []; const R = [];
   for (let i = 0; i <= 40; i += 1) { const a = (i / 40) * Math.PI * 2; const atras = (1 - Math.cos(a)) / 2; P.push(V3(Math.sin(a) * (r + 0.050 * atras), y - 0.030 * (1 - atras) + 0.012 * atras, Math.cos(a) * r * 0.92 - 0.050 * atras)); R.push(0.026 + 0.040 * atras ** 1.5); }
   g.add(tubo(P, R, m, 120, 20)); const c = mate('#f4f1ea', { roughness: 0.8 }); const en = sobre(p);
   for (const s of [-1, 1]) g.add(tubo([V3(s * r * 0.36, y - 0.035, r * 0.94 + 0.012), en(s * 0.24, y - 0.11, 0.026), en(s * 0.22, y - 0.19 - 0.02 * s, 0.014)], [0.007, 0.007], c, 30, 8));

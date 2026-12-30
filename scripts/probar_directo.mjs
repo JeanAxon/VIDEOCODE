@@ -141,6 +141,7 @@ test('aprobar todo: pasa lo sin revisar, no toca lo defectuoso, y lo visto por e
 });
 test('los movimientos para los demás modos están al día con la base de Flash', () => {
   assert.equal(fs.readFileSync(ACTUACION, 'utf8'), fabricarActuacion(), 'Corre npm run actuacion:generar');
+  assert.match(fabricarActuacion(), /^import \{ crearCieloNoche \}/m, 'el cielo de noche de las ventanas va importado también fuera de Flash');
 });
 test('el catálogo real está completo: ninguna ficha sin foto ni datos', () => {
   const c = leerCatalogo();
@@ -295,7 +296,7 @@ const informeR = (tabla, dibujo) => `HISTORIA · ${tabla.length ? `${tabla.lengt
 test('graves: separa lo que se ve roto de lo que solo molesta', () => {
   const graves = ['plano 3 (4.0 s): promete «olla» y está fuera de cuadro', 'voz 5.0 s: dice «olla» y olla no se ve a tiempo (lo tapa ana)', 'falta historia.json: no se compara lo prometido con lo dibujado'];
   const leves = ['plano 4 (6.0 s): promete «taza» y se ve diminuto', 'voz 7.0 s: dice «taza» y taza no se ve a tiempo (casi no asoma)'];
-  const gravesD = ['cabeza de ana cortada', 'el texto «HOLA» tapa la cara de ana', 'personajes congelados 2 s', 'la cabeza de ana se mete en la mesa 3 cm', 'mano derecha de ana sin tocar la olla: hueco de 9 cm', 'la olla y la mesa se cruzan 4 cm', 'mano izquierda de ana en la olla, que no se ve', 'un aviso que aún no existe'];
+  const gravesD = ['cabeza de ana cortada', 'el texto «HOLA» tapa la cara de ana', 'personajes congelados 2 s', 'la cabeza de ana se mete en la mesa 3 cm', 'mano derecha de ana sin tocar la olla: hueco de 9 cm', 'la olla y la mesa se cruzan 4 cm', 'mano izquierda de ana en la olla, que no se ve', 'salto brusco de la mano de ana', 'un aviso que aún no existe'];
   const levesD = ['encuadre igual al del plano anterior', '«señalar» sale ya 3 veces en el video: cambia el gesto', 'mano derecha de ana sin tocar la olla: hueco de 3 cm', 'mano derecha de ana se mete en la mesa 2 cm', 'salto brusco de la animación'];
   const con = (l) => l.map((x) => `1.0–2.0 s · ${x}`);
   assert.deepEqual(separarAvisos(informeR([...graves, ...leves], con([...gravesD, ...levesD]))), { graves: [...graves, ...con(gravesD)], leves: [...leves, ...con(levesD)] });

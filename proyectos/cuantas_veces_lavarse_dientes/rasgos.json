@@ -2,7 +2,7 @@
   "version": "rasgos/1",
   "proyecto": "cuantas_veces_lavarse_dientes",
   "creadoEn": "2026-12-25T12:23:04.869Z",
-  "actualizadoEn": "2026-12-25T16:02:54.792Z",
+  "actualizadoEn": "2026-12-29T15:25:58.080Z",
   "nota": "rasgos/prediccion/calidad se congelan una vez (usa --forzar para recalcular). lecturas[] acumula el rendimiento: ventana prematura = Día 0-1, no concluye; dia2 filtra; dia7 es estable. Las etiquetas son heurísticas del canal (APRENDIZAJES.md), no puertas de limites_duros.json.",
   "publicacion": {
     "idPublicacion": "29552144007812732",
@@ -87,6 +87,26 @@
       "compartidosPor1k": 0.408,
       "comentariosPor1k": 0.163,
       "guardadosPor1k": 4.73,
+      "etiquetas": [
+        "sospecha_gancho(ret<21%)",
+        "cierre_se_guarda_no_se_comparte"
+      ]
+    },
+    {
+      "leidoEn": "2026-12-29T15:25:58.080Z",
+      "datosGeneradosEn": "2026-12-29T15:15:30.333Z",
+      "diasAlGenerar": 8,
+      "ventana": "dia7",
+      "vistas": 13956,
+      "retencionPct": 14.4,
+      "segundosMedios": 16.45,
+      "compartidos": 6,
+      "comentarios": 3,
+      "guardados": 58,
+      "reacciones": 148,
+      "compartidosPor1k": 0.43,
+      "comentariosPor1k": 0.215,
+      "guardadosPor1k": 4.16,
       "etiquetas": [
         "sospecha_gancho(ret<21%)",
         "cierre_se_guarda_no_se_comparte"

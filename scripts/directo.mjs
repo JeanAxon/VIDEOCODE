@@ -2,6 +2,7 @@
 //
 //   npm run directo -- --proyecto=<id> --paso=nuevo                    carpeta, base de personajes y archivos a escribir
 //   npm run directo -- --proyecto=<id> --paso=plan                     guion, plan.json y fuentes: dice qué corregir y escribe direccion_flash.md e investigacion.md (lo repite --paso=voz)
+//   npm run directo -- --proyecto=<id> --paso=montar                   planos.json (órdenes cortas) → escenas.js e historia.json, en la PC y sin navegador
 //   npm run directo -- --proyecto=<id> --paso=inventario               lo que ya existe para este guion, en una lista corta y una hoja numerada
 //   npm run directo -- --proyecto=<id> --paso=inventario --usar=3,7,12 copia esas y deja sus import en motor/escenas.js
 //   npm run directo -- --proyecto=<id> --paso=piezas --buscar=cama,cocina   buscar algo suelto, 3D o 2D, con foto y medidas
@@ -24,7 +25,8 @@
 //                                                       (--todo: todos · --planos=3,7: esos aunque no cambien)
 //                                                       (en --paso=nuevo, --prueba: video de prueba, fuera del plan; ver pruebas.mjs)
 //                                                       no empieza sin una revisión al día y sin avisos graves (directo_graves.mjs)
-//   npm run directo -- --proyecto=<id> --paso=medir                    tiempo y tokens del chat que hizo este video; queda en medicion.json
+//   npm run directo -- --proyecto=<id> --paso=medir                    tiempo y tokens de los chats que hicieron este video; queda en medicion.json
+//   npm run directo -- --proyecto=piezas_directo --paso=pulir           lo hecho deprisa en todos los videos, por orden de uso, para rehacerlo bien en otra sesión
 //
 // --esperar-cola se pasa a las órdenes que van a Colab. No pide permisos ni cambia guardianes: eso lo decide el dueño.
 import fs from 'node:fs';
@@ -38,11 +40,14 @@ import { musicaDirecto, sonidosDirecto } from './directo_musica.mjs';
 import { PISTA_MISTERIO } from './musica_misterio.mjs';
 import { CARPETA, aprobar, aprobarTodo, buscar, claveDe, deFamilia, escalas, escribirCatalogo, leerCatalogo, marcar, porGuardar, sinTildes, sumar, sumar2d } from './directo_catalogo.mjs';
 import { ARCHIVO, anotar, deLaSkill, elegir, escribir, leer, texto } from './directo_lecciones.mjs';
-import { corto, deLibreria, informe, ponerImport, proponer } from './directo_inventario.mjs';
+import { decirPulir } from './directo_pulir.mjs';
+import { corto, deLibreria, informe, leerSinonimos, ponerImport, proponer } from './directo_inventario.mjs';
 import { leerConsumo, costo } from './informe_gasto.mjs';
 import { leerVoz, ordenesDe, pasoHistoria } from './directo_historia.mjs';
 import { enColab, entornoVozLocal } from './equipo_local.mjs';
-import { anotarRevision, anotarVideo, huellaVideo, motivoFreno } from './directo_graves.mjs';
+import { comprobarEscenas } from './directo_escenas.mjs';
+import { ANIMALES, LISTOS, pasoMontar } from './directo_montar.mjs';
+import { anotarRevision, anotarVideo, huellaVideo, motivoFreno, separarAvisos } from './directo_graves.mjs';
 import { ARCHIVO_PRUEBA, esPrueba, marcarPrueba } from './pruebas.mjs';
 import { decirAlDia } from './datos_al_dia.mjs';
 import { EJEMPLO_PLAN, auditarGuion3d, comprobarEnlaces, elegirMomentos, hacerDireccion, hacerFuentes, reglasPlan, revisarFuentes, revisarPlan, ultimasIdeas } from './plan_flash.mjs';
@@ -51,7 +56,7 @@ import { PEDIR_ENCAJE, decidirEncaje, decirReceta, elegirReceta, guiaEncaje, tex
 
 const op = Object.fromEntries(process.argv.slice(2).map((a) => { const [k, ...v] = a.replace(/^--/, '').split('='); return [k, v.join('=') || true]; }));
 const id = String(op.proyecto || '');
-if (!/^[\w-]+$/.test(id) || !op.paso) { console.error('Uso: npm run directo -- --proyecto=<id> --paso=nuevo|plan|inventario|piezas|lecciones|banco|leccion|voz|historia|bocetos|revisar|fotos|video|guardar|aprobar|marcar|medir'); process.exit(1); }
+if (!/^[\w-]+$/.test(id) || !op.paso) { console.error('Uso: npm run directo -- --proyecto=<id> --paso=nuevo|plan|inventario|piezas|lecciones|banco|leccion|voz|historia|bocetos|revisar|fotos|video|guardar|aprobar|marcar|medir|pulir'); process.exit(1); }
 const carpeta = path.join(RAIZ, 'proyectos', id);
 const salida = path.join(RAIZ, 'salida', id);
 const BASE = path.join(RAIZ, '.agents', 'skills', 'vc-directo', 'base');
@@ -66,6 +71,11 @@ function correr(script, ...args) {
 const propio = (archivo, ...args) => correr('en_colab.mjs', `--proyecto=${id}`, ...cola, '--', 'node', `proyectos/${id}/motor/${archivo}`, ...args);
 // --en-pc solo cambia dónde se lanzan las órdenes: abrir el navegador allí sigue exigiendo el permiso del dueño.
 const enLaPc = () => Boolean(op['en-pc']);
+/** Antes de gastar Colab o la gráfica: lo que con seguridad haría fallar la página. */
+function frenarErrores() {
+  const mal = comprobarEscenas(carpeta);
+  if (mal.length) { console.error(`[escenas] ${mal.length} error(es) en proyectos/${id}/motor/escenas.js; corrígelos antes de dibujar:\n  ${mal.join('\n  ')}`); process.exit(1); }
+}
 
 function escribirGuion() {
   const d = leerJsonEstricto(path.join(carpeta, 'directo.json'), 'directo.json');
@@ -131,7 +141,7 @@ function pasoBocetos() {
   console.log(`[bocetos] Abre salida/${id}/fotos/bocetos/hoja.jpg y enséñasela al dueño sin esperar respuesta. Corrige lugar, encuadre y lo que no se reconozca; después, anima.`);
 }
 
-/** El chat que hizo este video: el que más órdenes lanzó con su nombre, no el último que se abrió. */
+/** Los chats que hicieron este video, sumados: el primero es el que más órdenes lanzó con su nombre. */
 function medir() {
   const dir = path.join(process.env.CLAUDE_CONFIG_DIR || path.join(os.homedir(), '.claude'), 'projects', RAIZ.replace(/[^a-zA-Z0-9]/g, '-'));
   const chats = (fs.existsSync(dir) ? fs.readdirSync(dir) : []).filter((f) => f.endsWith('.jsonl')).map((f) => {
@@ -140,18 +150,19 @@ function medir() {
     return { sesion: f.slice(0, -6), ...ordenesDe(id, archivos.map((x) => fs.readFileSync(x, 'utf8'))), archivos };
   }).filter((c) => c.ordenes).sort((a, b) => b.ordenes - a.ordenes);
   if (!chats.length) { console.log(`[directo] Ningún chat guardado lanzó órdenes de ${id}: no hay nada que medir.`); return; }
-  const { sesion, ordenes, desde, hasta, archivos } = chats[0];
+  // Un chat que solo lo mencionó de paso (menos de 5 órdenes) no lo hizo: contarlo entero inflaría la cuenta.
+  const suyos = chats.filter((c, i) => !i || c.ordenes >= 5), { sesion } = chats[0], ordenes = suyos.reduce((n, c) => n + c.ordenes, 0);
   const precios = JSON.parse(fs.readFileSync(path.join(RAIZ, 'reglas', 'precios_modelos.json'), 'utf8')).modelos;
   let tokens = 0; let usd = 0; let llamadas = 0;
-  for (const f of archivos) {
+  for (const f of suyos.flatMap((c) => c.archivos)) {
     const r = leerConsumo(fs.readFileSync(f, 'utf8'));
     llamadas += r.llamadas; usd += costo(r.porModelo, precios) || 0;
     for (const v of Object.values(r.porModelo)) tokens += Object.values(v).reduce((a, b) => a + b, 0);
   }
-  const min = Math.round((Date.parse(hasta) - Date.parse(desde)) / 60000);
-  const medida = { medidoEl: new Date().toISOString(), sesion, ordenes, minutos: min, tokens, usd: Number(usd.toFixed(2)), llamadas, otrosChats: chats.slice(1).map((c) => c.sesion) };
+  const min = Math.round(suyos.reduce((n, c) => n + Date.parse(c.hasta) - Date.parse(c.desde), 0) / 60000);
+  const medida = { medidoEl: new Date().toISOString(), sesion, ordenes, minutos: min, tokens, usd: Number(usd.toFixed(2)), llamadas, chats: suyos.length, otrosChats: chats.slice(suyos.length).map((c) => c.sesion) };
   fs.writeFileSync(path.join(carpeta, 'medicion.json'), `${JSON.stringify(medida, null, 2)}\n`);
-  console.log(`[directo] ${id}: ${(tokens / 1e6).toFixed(1)} M de tokens · ~${usd.toFixed(1)} USD de API · ${llamadas} llamadas · ${min} min · proyectos/${id}/medicion.json${chats.length > 1 ? `\nOtros ${chats.length - 1} chats también lo tocaron y no se suman.` : ''}`);
+  console.log(`[directo] ${id}: ${(tokens / 1e6).toFixed(1)} M de tokens · ~${usd.toFixed(1)} USD de API · ${llamadas} llamadas · ${min} min · proyectos/${id}/medicion.json${suyos.length > 1 ? ` · ${suyos.length} chats sumados` : ''}`);
 }
 
 /** Las piezas del catálogo con ese nombre (o esa familia), con todas sus fotos en una sola hoja. */
@@ -160,6 +171,9 @@ function verPiezas() {
   const todas = Boolean(op.todas);
   const familia = typeof op.familia === 'string' ? op.familia : '';
   const claves = sinTildes(typeof op.buscar === 'string' ? op.buscar : '').split(',').map((x) => x.trim()).filter(Boolean);
+  const dichas = Object.values(leerSinonimos()).filter((g) => g && typeof g === 'object' && !Array.isArray(g)).flatMap((g) => Object.entries(g)).filter(([, v]) => Array.isArray(v)); for (const [k, v] of dichas) if (v.some((x) => claves.includes(sinTildes(x)))) claves.push(sinTildes(k));
+  for (const [n, l] of Object.entries(LISTOS)) if (claves.some((c) => c.length > 2 && sinTildes(`${n} ${l.que}`).split(/[^a-z0-9]+/).some((w) => w === c || w === `${c}s` || w === `${c}es`))) console.log(`Lugar listo: "lugar": "${n}" · ${l.que}`);
+  for (const n of ANIMALES) if (claves.includes(n)) console.log(`Animal que actúa: "reparto": { "nombre": { "animal": "${n}" } }`);
   const cuanto = escalas(todo);
   const escala = (e) => (cuanto(e) ? ` · escala ${cuanto(e).toFixed(2)}` : '');
   const lista = familia ? deFamilia(todo, familia, { todas }) : buscar(todo, claves, { todas }).slice(0, 30);
@@ -359,6 +373,16 @@ async function catalogo2d() {
   for (const f of fallos) console.log(`  NO SE GUARDÓ ${f.foto}: ${f.motivo}`);
 }
 
+// Con planos.json, escenas.js e historia.json se rehacen solos antes de cada dibujo: nunca van atrasados.
+const montarSiHay = () => { if (fs.existsSync(path.join(carpeta, 'planos.json')) && pasoMontar(carpeta, leerVoz(id))) process.exit(1); };
+if (['bocetos', 'fotos', 'revisar', 'video'].includes(op.paso)) { if (!enColab()) montarSiHay(); frenarErrores(); }
+// --donde-haya: la gráfica de la PC si Colab está ocupado (permiso permanente del dueño, que comprueba permiso_dueno.mjs); si no, Colab con turno.
+if (op['donde-haya'] && !enColab()) {
+  const resto = process.argv.slice(2).filter((a) => !/^--(donde-haya|en-pc|esperar-cola)$/.test(a)), yo = ['scripts/directo.mjs', ...resto];
+  const lanzar = (args) => spawnSync(process.execPath, args, { cwd: RAIZ, stdio: 'inherit' }).status ?? 1;
+  const local = lanzar(['scripts/permiso_dueno.mjs', '--colab-ocupado', '--', 'node', ...yo, '--en-pc']);
+  process.exit(local === 75 ? lanzar([...yo, '--esperar-cola']) : local);
+}
 if (op.paso === 'nuevo') {
   if (fs.existsSync(path.join(carpeta, 'motor'))) throw new Error(`proyectos/${id}/motor ya existe: usa otro nombre`);
   if (op.prueba) marcarPrueba(id, { idea: typeof op.idea === 'string' ? op.idea : '' });
@@ -403,6 +427,7 @@ else if (op.paso === 'guardar') {
 } else if (op.paso === 'marcar') {
   escribirCatalogo(marcar(leerCatalogo(), String(op.pieza || ''), typeof op.motivo === 'string' ? op.motivo : ''));
   console.log(`[marcar] ${op.pieza}: ${typeof op.motivo === 'string' ? `defectuosa (${op.motivo})` : 'sin_revisar'}`);
+} else if (op.paso === 'montar') { if (!fs.existsSync(path.join(carpeta, 'planos.json'))) throw new Error('Falta planos.json: formato en .agents/skills/vc-directo/ORDENES.md'); montarSiHay(); frenarErrores(); if (pasoHistoria(id)) process.exitCode = 2;
 } else if (op.paso === 'plan') { if (!(await pasoPlan())) process.exitCode = 2;
 } else if (op.paso === 'bocetos') pasoBocetos();
 else if (op.paso === 'voz') {
@@ -421,6 +446,14 @@ else if (op.paso === 'voz') {
     return `s:1..${(fin - 1).toFixed(1)}x32`;
   })();
   correr('fotos.mjs', `--proyecto=${id}`, '--pagina=motor/web', `--fotos=${fotos}`, ...cola);
+} else if (op.paso === 'revisar' && typeof op.planos === 'string') { // solo unos planos, para comprobar una corrección: no vale como revisión del video
+  const n = op.planos.split(',').map(Number), codigo = path.join(salida, 'revisar_planos.js'); if (!n.every(Number.isInteger)) throw new Error('--planos va con números: --planos=3,7');
+  fs.mkdirSync(salida, { recursive: true }); fs.writeFileSync(codigo, `return window.revisar(${JSON.stringify(n)});\n`);
+  if (enLaPc() || enColab()) correr('../proyectos/' + id + '/motor/preparar.mjs'); else propio('preparar.mjs');
+  const datos = path.join(salida, 'fotos', 'parte', 'datos.json'); fs.rmSync(datos, { force: true });
+  correr('fotos.mjs', `--proyecto=${id}`, '--pagina=motor/web', '--fotos=s:1', `--codigo=${path.relative(RAIZ, codigo)}`, '--carpeta=parte', ...cola);
+  const { graves, leves } = separarAvisos(Object.values(leerJsonEstricto(datos, 'fotos/parte/datos.json'))[0]);
+  console.log(`\n[planos ${op.planos}] ${graves.length} graves, ${leves.length} leves${[...graves, ...leves].map((x) => `\n  ${x}`).join('')}\nAntes del video hace falta la revisión entera: --paso=video --revisar.`);
 } else if (op.paso === 'revisar') {
   if (conPlan() && !enColab() && !fs.existsSync(path.join(salida, 'fotos', 'bocetos'))) { console.error('[bocetos] Faltan: corre antes --paso=bocetos, con la escena colocada y sin animar.'); process.exit(1); }
   const huella = huellaVideo(id); // antes de mirar: si alguien edita mientras tanto, esta revisión no vale
@@ -432,6 +465,10 @@ else if (op.paso === 'voz') {
   const { graves, leves } = anotarRevision(id, Object.values(leerJsonEstricto(datos, 'fotos/control/datos.json'))[0], huella);
   console.log(`\n[graves] ${graves.length ? `${graves.length} por corregir; hasta entonces no hay video:\n  ${graves.join('\n  ')}` : 'ninguno: se puede hacer el video'}\n[leves] ${leves.length}${leves.length ? ` (no frenan):\n  ${leves.join('\n  ')}` : ''}`);
 } else if (op.paso === 'video') {
+  if (op.revisar && !enColab()) { // revisar y dibujar en una sola orden: una espera en vez de dos
+    correr('directo.mjs', `--proyecto=${id}`, '--paso=revisar', ...(enLaPc() ? ['--en-pc'] : []), ...cola);
+    if (motivoFreno(id)) { console.error('[graves] No hago el video: corrige lo de arriba y repite la orden.'); process.exit(2); }
+  }
   if (op['con-graves'] && !op['confirmado-en-chat']) { console.error('[graves] Solo el dueño acepta un aviso grave: enséñaselo en el chat y, si acepta, añade --confirmado-en-chat.'); process.exit(1); }
   const freno = motivoFreno(id, { aceptados: Boolean(op['con-graves']) });
   if (freno && esPrueba(id)) console.log(`[prueba] Sigo por ser una prueba; antes de pasarla a oficial habrá que resolverlo. ${freno}`);
@@ -443,7 +480,12 @@ else if (op.paso === 'voz') {
   anotarVideo(id, version);
   const r = spawnSync(process.execPath, [path.join('scripts', 'medidor_estetico.mjs'), `--proyecto=${id}`, ...cola], { cwd: RAIZ, stdio: 'inherit' });
   if (r.status !== 0) console.log('[directo] La nota de estética es informativa: el video está en ' + `salida/${id}/${id}.mp4`);
+  if (!esPrueba(id) && !enColab()) { // las copias de subir salen con cada video: así nunca son de una versión anterior
+    const copias = spawnSync(process.execPath, [path.join('scripts', 'exportar_redes.mjs'), `--proyecto=${id}`, ...cola], { cwd: RAIZ, stdio: 'inherit' });
+    if (copias.status !== 0) console.log(`[directo] El video está hecho, pero faltan las copias para subir: npm run exportar:redes -- --proyecto=${id}`);
+  }
   const faltan = porGuardar({ video: id, catalogo: leerCatalogo() });
   if (faltan.piezas.length || faltan.omitidas.length) console.log(`[directo] Piezas sin guardar: ${[...faltan.piezas, ...faltan.omitidas].map((p) => p.pieza).join(', ')}. Al terminar el video: --paso=guardar`);
 } else if (op.paso === 'medir') medir();
+else if (op.paso === 'pulir') decirPulir();
 else { console.error(`[directo] Paso desconocido: ${op.paso}`); process.exit(1); }

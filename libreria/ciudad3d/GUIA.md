@@ -15,6 +15,7 @@ amb.seguir(camara, { alcance: 90, t });                           // metros de s
 ciudad.ver(camara, amb.sol).actualizar(t);
 ```
 
+- **De noche** sale la Vía Láctea; se ajusta con `{ noche: { rumbo, contaminacion, fugaces } }`: `libreria/cielo3d/GUIA.md`.
 - **Cámara:** `near` 0.5 y `far` 12000 (con menos, sale una línea en el horizonte). No añadas otro cielo, sol ni niebla: los pone `crearAmbienteCiudad`.
 - **Úsala siempre con el acabado de cámara** (`crearAcabado`, el del modo directo): es media diferencia entre «videojuego» y cine. Crea el ambiente con `{ acabado: true }` y dibuja con `sol: amb.sol, hemi: amb.hemi, lugar: { clave: hora, centro: [135, 8, 30], soloLugar: () => () => {} }, radio: 1.6, contactoK: 1, separa: 1.2, rebote: 0.5, desde: 1e6` (`desde` en metros si quieres desenfocar el fondo).
 - **Una toma larga** (la cámara recorre la ciudad): da a `toma` un punto cada 60 m.

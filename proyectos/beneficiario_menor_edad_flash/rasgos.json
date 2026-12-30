@@ -1,0 +1,68 @@
+{
+  "version": "rasgos/1",
+  "proyecto": "beneficiario_menor_edad_flash",
+  "creadoEn": "2026-12-29T15:25:58.070Z",
+  "actualizadoEn": "2026-12-29T15:25:58.070Z",
+  "nota": "rasgos/prediccion/calidad se congelan una vez (usa --forzar para recalcular). lecturas[] acumula el rendimiento: ventana prematura = Día 0-1, no concluye; dia2 filtra; dia7 es estable. Las etiquetas son heurísticas del canal (APRENDIZAJES.md), no puertas de limites_duros.json.",
+  "publicacion": {
+    "idPublicacion": "29620858584274607",
+    "fecha": "12/28/2026 04:06",
+    "enlace": "https://www.facebook.com/reel/1068239809642271/",
+    "titulo": "Este papa cree que dejo asegurada a su hija de 8 años, pero ella no podrá  cobrar",
+    "duracionPublicadaSeg": 73,
+    "publicacionesEnRendimiento": 1
+  },
+  "rasgos": {
+    "duracionSeg": 72.166667,
+    "fuenteDuracion": "audio_tiempos.json",
+    "beats": 12,
+    "palabras": 240,
+    "wpm": 199.5,
+    "sfx": 24,
+    "sfxPorMin": 20,
+    "hookTexto": "Este papá cree que dejó asegurada a su hija de ocho años, pero ella no podrá cobrar ni una sola moneda.",
+    "hookPalabras": 21,
+    "hookNumeros": 0,
+    "hookSegundaPersona": 0,
+    "hookPregunta": 0,
+    "arquetipo": null
+  },
+  "prediccion": {
+    "ideaCentral": null,
+    "rubricaEngagement": null
+  },
+  "calidad": {
+    "calificacionGlobal": null,
+    "qaCompleto": null,
+    "qaGuionAudio": null
+  },
+  "fuentes": {
+    "guion": true,
+    "audio_tiempos": true,
+    "proyecto_json": false,
+    "calificaciones": false,
+    "qa_resultados": false,
+    "qa_guion_audio": false
+  },
+  "lecturas": [
+    {
+      "leidoEn": "2026-12-29T15:25:58.070Z",
+      "datosGeneradosEn": "2026-12-29T15:15:30.333Z",
+      "diasAlGenerar": 1.5,
+      "ventana": "prematura",
+      "vistas": 4207,
+      "retencionPct": 37.7,
+      "segundosMedios": 27.525,
+      "compartidos": 6,
+      "comentarios": 0,
+      "guardados": 10,
+      "reacciones": 88,
+      "compartidosPor1k": 1.426,
+      "comentariosPor1k": 0,
+      "guardadosPor1k": 2.38,
+      "etiquetas": [
+        "sin_patron_claro"
+      ]
+    }
+  ]
+}

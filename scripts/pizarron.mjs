@@ -15,6 +15,7 @@ import { diaTexto, fechaMs, leerConfig, leerJson, motivoPrediccion, publicacionP
 import { esPrueba, estadoPrueba } from './pruebas.mjs';
 import { huellaVideo, motivoFreno } from './directo_graves.mjs';
 import { SIN_DIA, apartado, leerRegistro as leerRegistroCanal } from './registro_canal.mjs';
+import { leerVersion } from './versiones.mjs';
 import { aplicaReparto, leerRegistro, motivosEstilo, motivosReparto } from './guardian_reparto.mjs';
 import { esAuto, esChat, esRapido } from './modo_rapido.mjs';
 import { PASOS, REVISIONES, esManual, esperaRevision, faltaPreguntar, faltaPreguntarRevision, huellaTexto, ordenRevisar, pasoDe, revisaDueno, textoPregunta, textoRevision } from './pasos.mjs';
@@ -525,6 +526,7 @@ export function construirPizarron(id, { raiz = RAIZ } = {}) {
   }
   if (prueba) filasEstaciones[6] = ['6. Publicación', '⬜', 'De prueba: no se publica'];
 
+  const version = leerVersion(r.id, raiz);
   const decisiones = extraerDecisionesRecientes(leerTexto(path.join(pDir, 'AVANCE.md')));
   const titulo = guion?.titulo || proyectoJson?.titulo || r.id;
   const lineaGasto = gasto?.tokens
@@ -537,6 +539,7 @@ export function construirPizarron(id, { raiz = RAIZ } = {}) {
     '> **Estado vivo automático (0 tokens).** Punto único de entrada para retomar el proyecto con cualquier modelo. No edites este archivo a mano (`npm run pizarron -- --proyecto=' + r.id + '`).',
     '',
     `- **Título:** ${titulo}`,
+    ...(version ? [`- **Versión ${version.numero} de \`${version.de}\`:** ya trae el guion, la voz y las escenas; corrige solo lo pedido y no toques el original.${version.nota ? ` **El dueño pide:** ${version.nota.replace(/\s+/g, ' ')}` : ''}`] : []),
     ...(esPrueba(r.id, raiz) ? ['- **De prueba:** fuera del plan del canal y no se publica. Si al dueño le gusta: `npm run prueba -- --proyecto=' + r.id + ' --oficial --confirmado-en-chat`'] : []),
     ...(directo ? ['- **Modo:** Flash 3D (un solo agente, sin preguntas; no pasa por `npm run cerrar`)'] : reparto?.modo ? [`- **Modo:** ${esAuto(r.id, raiz) ? 'Flash 2D (el dueño solo ve el video terminado)' : deChat ? 'pocos mensajes (sin agentes)' : rapido ? 'rápido (solo piezas que ya existen)' : 'pesado'}`] : []),
     ...(reparto?.pasos && !directo ? [`- **Quién hace y quién revisa:** ${Object.keys(PASOS).filter((p) => reparto.pasos[p]).map((p) => `${p}: lo hace ${manual(p) ? 'el dueño' : 'un agente'}, lo revisa ${revisa(p) ? 'el dueño' : 'un control automático'}`).join(' · ')}`] : []),

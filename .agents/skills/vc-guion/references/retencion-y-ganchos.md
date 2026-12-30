@@ -1,6 +1,6 @@
 # Retención y ganchos — investigación calibrada para `vc-guion`
 
-> Fuentes externas (2025–2026) traducidas al perfil real del canal: Reel hablado de 90–130 s, beats de 14–24 palabras (~4.5–7.5 s), Facebook como plataforma principal. **Ninguna cifra externa es un límite**: `reglas/limites_duros.json` manda. Lo de fuera orienta estructura; lo del canal (`APRENDIZAJES.md`, 36 vídeos) calibra.
+> Fuentes externas (2025–2026) traducidas al perfil real del canal: Reel hablado de duración libre, beats de 14–24 palabras (~4.5–7.5 s), Facebook como plataforma principal. **Ninguna cifra externa es un límite**: `reglas/limites_duros.json` manda. Lo de fuera orienta estructura; lo del canal (`APRENDIZAJES.md`, 36 vídeos) calibra.
 
 ## 1. Lo que dice la evidencia externa
 
@@ -21,7 +21,7 @@
 - **Qué pasa entre los segundos 4 y 10** (2026-12-27): algo le pasa a alguien en ese tramo → 29–38 % (`cajero_billete_falso`, `policoria_dos_pupilas`, `cajero_no_entrego_dinero_v2`); se discute o se explica → 15 % (`mujeres_al_volante`, `cuantas_veces_lavarse_dientes`, `tres_comidas_al_dia`). Son pocos casos. Las recetas que salen de aquí están en `reglas/recetas_gancho.json` (`npm run receta`).
 - Vídeos con buena retención pero 0 comentarios y < 1.2 compartidos/1k **mueren en el Día 2** (`cajero_familiar_fallecido`, `olla_express`). Retención filtra; compartidos+comentarios deciden.
 - Beats 1–3 con jerga jurídica fría o país excluyente → abandono temprano (`seguro_casa_infonavit` 7.9 %, `dinero_banco_quiebra_v2` 10.2 %).
-- Duración media publicada ≈ 151 s legado, pero el perfil vigente es 90–130 s: las guías externas que piden «más corto» **no** derogan la decisión editorial de 90 s mínimo; se cumple acortando beats muertos, no el total.
+- **Duración libre** (decisión del dueño, 2026-12-21): sin mínimo ni máximo. Las guías externas que piden «más corto» no la cambian. Cada punto se explica entero y se quita el beat que no aporta nada; ni se comprime ni se estira.
 
 ## 3. Rúbrica de variantes de gancho (elige 1 de 3, puntúa 0–2)
 
@@ -44,7 +44,7 @@
 - ❌ «En este video vas a aprender cómo funcionan los procesos sucesorios.» → meta, impersonal, sin escena: violación compuesta (`voz_apertura_comodin` + `primera_frase_agil`).
 - ❌ «Pero ojo. Esto es lo que casi nadie entiende.» → comodín que quema el arranque; la frase siguiente debe decir el hecho, sin preámbulo.
 
-## 4. Mapa de beats recomendado (90–130 s, ~14–20 beats)
+## 4. Mapa de beats recomendado (los beats que pida el tema)
 
 | Tramo | Trabajo |
 |---|---|

@@ -1,0 +1,75 @@
+{
+  "version": "rasgos/1",
+  "proyecto": "codigo_seis_numeros",
+  "creadoEn": "2026-12-29T15:25:58.079Z",
+  "actualizadoEn": "2026-12-29T15:25:58.079Z",
+  "nota": "rasgos/prediccion/calidad se congelan una vez (usa --forzar para recalcular). lecturas[] acumula el rendimiento: ventana prematura = Día 0-1, no concluye; dia2 filtra; dia7 es estable. Las etiquetas son heurísticas del canal (APRENDIZAJES.md), no puertas de limites_duros.json.",
+  "publicacion": {
+    "idPublicacion": "29593771330316666",
+    "fecha": "12/25/2026 10:31",
+    "enlace": "https://www.facebook.com/reel/1196668346634823/",
+    "titulo": "Cuidado cuando un desconocido te envía un código por whatsapp",
+    "duracionPublicadaSeg": 60,
+    "publicacionesEnRendimiento": 1
+  },
+  "rasgos": {
+    "duracionSeg": 59.5,
+    "fuenteDuracion": "audio_tiempos.json",
+    "beats": 8,
+    "palabras": 187,
+    "wpm": 188.6,
+    "sfx": 6,
+    "sfxPorMin": 6.1,
+    "hookTexto": "Le mandas un código a tu hermana por WhatsApp. No es ella. Acabas de regalarle tu cuenta a un ladrón.",
+    "hookPalabras": 20,
+    "hookNumeros": 0,
+    "hookSegundaPersona": 1,
+    "hookPregunta": 0,
+    "arquetipo": "trampa_buena_fe"
+  },
+  "prediccion": {
+    "ideaCentral": "El código de seis números que te llega es la llave de tu cuenta: no se le da a nadie, ni a tu hermana.",
+    "rubricaEngagement": {
+      "nivel": 2,
+      "disparadorComentarios": "Beat 04: el hijo le paga al ladrón porque cree que es su mamá; cada familia sabe quién caería.",
+      "razonCompartir": "Mandárselo a la hermana antes de que alguien le escriba con tu foto.",
+      "revisor": "autoevaluación del agente de guion; falta la del dueño",
+      "fecha": "2026-12-25"
+    }
+  },
+  "calidad": {
+    "calificacionGlobal": null,
+    "qaCompleto": null,
+    "qaGuionAudio": null
+  },
+  "fuentes": {
+    "guion": true,
+    "audio_tiempos": true,
+    "proyecto_json": true,
+    "calificaciones": false,
+    "qa_resultados": false,
+    "qa_guion_audio": false
+  },
+  "lecturas": [
+    {
+      "leidoEn": "2026-12-29T15:25:58.079Z",
+      "datosGeneradosEn": "2026-12-29T15:15:30.333Z",
+      "diasAlGenerar": 4.2,
+      "ventana": "dia2",
+      "vistas": 4577,
+      "retencionPct": 22.9,
+      "segundosMedios": 13.757,
+      "compartidos": 3,
+      "comentarios": 0,
+      "guardados": 13,
+      "reacciones": 41,
+      "compartidosPor1k": 0.655,
+      "comentariosPor1k": 0,
+      "guardadosPor1k": 2.84,
+      "etiquetas": [
+        "riesgo_mitad_dia2(ret sin engagement)",
+        "cierre_se_guarda_no_se_comparte"
+      ]
+    }
+  ]
+}

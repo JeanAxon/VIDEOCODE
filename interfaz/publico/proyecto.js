@@ -1,10 +1,10 @@
 // Página de un video: verlo a la izquierda y, a la derecha, lo que el dueño puede decidir según su fase.
-import { $, abrirVisor, avisar, copiar, diaCorto, dolares, html, num, pedir, reloj } from './util.js';
+import { $, abrirVisor, avisar, copiar, diaCorto, dolares, html, num, pedir, reloj, sinVersion } from './util.js';
 import { avance, situacion } from './biblioteca.js';
 import { capturasHtml, prepararCapturas } from './capturas.js';
-import { eliminar } from './acciones.js';
+import { eliminar, nuevaVersion } from './acciones.js';
 import { ponerEnCola, quitarDeCola } from './cola.js';
-import { abrirMenu, mover } from './secciones.js';
+import { SECCION, abrirMenu, mover } from './secciones.js';
 import { mensajeContinuar, mensajeEmpezar, mensajeOficial, mensajeTextos } from './mensajes.js';
 
 /** Cambios del guion sin guardar: sobreviven a los refrescos. */
@@ -21,7 +21,7 @@ function callar() { voz.pause(); if (botonVoz) { botonVoz.setAttribute('aria-pre
 voz.onended = callar;
 
 const lateral = ({ ficha: p }) => html`
-  ${p.video ? html`<video id="video" controls preload="metadata" src="${p.video}" ${p.portada ? html`poster="${p.portada}"` : ''}></video>${p.fase === 'produccion' && html`<p class="tenue">Es una versión anterior. La nueva aún no está terminada.</p>`}` : html`<div class="portada">${p.portada ? html`<img src="${p.portada}" alt="Imagen de ${p.titulo}">` : html`<span class="sin-imagen">Aún no hay imágenes</span>`}</div>`}
+  ${p.video ? html`<video id="video" controls preload="metadata" src="${p.video}" ${p.portada ? html`poster="${p.portada}"` : ''}></video>${p.fase === 'produccion' && html`<p class="tenue">Es el video que ya había. El nuevo aún no está terminado.</p>`}` : html`<div class="portada">${p.portada ? html`<img src="${p.portada}" alt="Imagen de ${p.titulo}">` : html`<span class="sin-imagen">Aún no hay imágenes</span>`}</div>`}
   <dl class="datos numero">${p.duracionSeg > 0 && html`<dt>Duración</dt><dd>${reloj(p.duracionSeg)}</dd>`}${p.usd > 0 && html`<dt>Costo de IA</dt><dd>~${dolares(p.usd)}</dd>`}</dl>`;
 
 /* ------------------------------------------------------------------ bloques de cada fase */
@@ -30,9 +30,9 @@ const nota = (titulo, boton, clase, ayuda, hacer = 'continuar') => html`<section
   <div class="botones"><button type="button" class="boton ${clase}" data-hacer="${hacer}">${boton}</button></div><p class="tenue">Se copia un mensaje listo para pegar en una sesión nueva de Claude.</p></section>`;
 
 const enProduccion = ({ ficha: p, muestras }) => html`
-  <section class="bloque"><p class="situacion ${p.eligeEstilo || p.puedeTerminar ? 'te-toca' : ''}">${situacion(p)}</p>${avance(p)}</section>
+  <section class="bloque"><p class="situacion ${p.porCorregir || p.eligeEstilo || p.puedeTerminar ? 'te-toca' : ''}">${situacion(p)}</p>${avance(p)}</section>
   ${muestras && html`<section class="bloque"><h2>Muestras de estilo</h2><button type="button" class="muestra" data-hacer="ampliar"><img src="${muestras}" alt="Muestras de estilo del video, una junto a otra"></button></section>`}
-  ${p.puedeTerminar ? html`<section class="bloque"><p>Se hará la última revisión y se creará el video completo. No se publica nada.</p><div class="botones"><button type="button" class="boton principal" data-trabajo="terminar" data-proyecto="${p.id}">Terminar el video</button></div></section>${nota('¿Quieres cambiar algo antes?', 'Pedir el cambio', '', 'Por ejemplo: el final va muy rápido')}` : nota(p.eligeEstilo ? '¿Qué estilo eliges?' : 'Seguir con este video', p.eligeEstilo ? 'Enviar mi elección' : 'Continuar el video', 'principal', p.eligeEstilo ? 'Por ejemplo: el segundo, con más color' : 'Indicaciones para Claude (opcional)')}`;
+  ${p.porCorregir ? html`${nota('Pedir las correcciones', 'Pedir las correcciones a Claude', 'principal', p.version.nota ? 'Algo más que corregir (opcional)' : 'Qué quieres corregir')}${p.puedeTerminar && html`<section class="bloque"><h2>¿No hay nada que corregir?</h2><div class="botones"><button type="button" class="boton" data-trabajo="terminar" data-proyecto="${p.id}">Terminarla tal como está</button></div><p class="tenue">Vuelve a hacer el mismo video con las piezas mejoradas de VIDEOCODE.</p></section>`}` : p.puedeTerminar ? html`<section class="bloque"><p>Se hará la última revisión y se creará el video completo. No se publica nada.</p><div class="botones"><button type="button" class="boton principal" data-trabajo="terminar" data-proyecto="${p.id}">Terminar el video</button></div></section>${nota('¿Quieres cambiar algo antes?', 'Pedir el cambio', '', 'Por ejemplo: el final va muy rápido')}` : nota(p.eligeEstilo ? '¿Qué estilo eliges?' : 'Seguir con este video', p.eligeEstilo ? 'Enviar mi elección' : 'Continuar el video', 'principal', p.eligeEstilo ? 'Por ejemplo: el segundo, con más color' : 'Indicaciones para Claude (opcional)')}`;
 
 const fechaPublicar = ({ ficha: p }, proyectos) => {
   const choque = p.fecha && proyectos.find((x) => x.id !== p.id && x.fecha === p.fecha && x.fase === 'por_publicar');
@@ -119,7 +119,9 @@ export async function dibujarProyecto(vista, id, proyectos) {
   const mando = $('#mando', vista);
   const cosa = p.esIdea ? 'idea' : 'video';
   const pintar = () => {
-    mando.innerHTML = html`<h1>${p.titulo}</h1>
+    mando.innerHTML = html`<h1>${p.versiones?.length > 1 ? sinVersion(p.titulo) : p.titulo}</h1>
+      ${p.versiones?.length > 1 && html`<nav class="versiones" aria-label="Versiones de este video">${p.versiones.map((v) => html`<a href="#/video/${encodeURIComponent(v.id)}" ${v.id === p.id ? html`aria-current="page"` : ''}><b>Versión ${v.numero}</b><small>${{ publicado: 'Publicado', archivado: 'Archivado' }[v.fase] || SECCION[v.fase]}</small></a>`)}</nav>`}
+      ${p.version?.nota && html`<p class="tenue pedido">Qué corrige esta versión: ${p.version.nota}</p>`}
       ${p.fase === 'idea' && html`<p class="situacion">${situacion(p)}</p>`}
       ${datos.idea && textoIdea(datos)}
       ${p.cola && html`<p class="tenue"><a href="#/cola">En la cola, puesto ${p.cola.puesto}</a>: ${p.cola.pide.toLowerCase()}.</p>`}
@@ -132,7 +134,7 @@ export async function dibujarProyecto(vista, id, proyectos) {
       ${datos.idea && guionIdea(datos)}
       ${guionHtml(datos)}
       <div class="final"><button type="button" class="boton" data-hacer="mover" aria-haspopup="menu">Mover a…</button>${p.cola ? html`<button type="button" class="boton llano" data-hacer="sacar">Quitar de la cola</button>` : !['publicado', 'archivado'].includes(p.fase) && html`<button type="button" class="boton llano" data-hacer="cola">Añadir a la cola</button>`}
-        <button type="button" class="boton llano" data-hacer="eliminar">Eliminar ${cosa}</button></div>`;
+        ${p.fase !== 'idea' && html`<button type="button" class="boton" data-hacer="version">Crear otra versión</button>`}<button type="button" class="boton llano" data-hacer="eliminar">Eliminar ${cosa}</button></div>`;
     prepararGuion(mando, datos);
     prepararCapturas(mando, datos, direccion);
   };
@@ -146,6 +148,7 @@ export async function dibujarProyecto(vista, id, proyectos) {
   const HACER = {
     continuar: () => copiar(mensajeContinuar(p, abierto.nota, sinVoz()), PEGAR),
     async empezar() { await copiar(mensajeEmpezar(p, abierto.nota), PEGAR); mover([p], 'produccion'); },
+    version: () => nuevaVersion(p),
     cola: () => ponerEnCola([p]),
     sacar: () => quitarDeCola([p]),
     mover(b) { const r = b.getBoundingClientRect(); abrirMenu([p], { x: r.left, sobre: r.top }, b); },

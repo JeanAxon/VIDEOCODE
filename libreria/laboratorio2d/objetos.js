@@ -5,9 +5,10 @@
 //   g          grupo SVG raíz
 //   puntos     anclas con nombre (coordenadas locales) para etiquetas/llamadas
 //   actualizar(p, t)  p = progreso [0..1] de su acción propia, t = segundos del beat
-import { LAB, acento, svgEl, nuevoId, texto, lim, ease, formatearNumero } from './estilo.js';
+import { LAB, acento, svgEl, nuevoId, texto, lim, ease, mezcla, formatearNumero } from './estilo.js';
 
 import { OBJETOS_LAB } from './catalogo.js';
+import { OBJETOS_EDITORIAL } from './objetos_editorial.js';
 
 export { OBJETOS_LAB };
 
@@ -742,6 +743,202 @@ function foto(g, kit, op) {
   };
 }
 
+/** Contador / odómetro mecánico circular estilo Stupy Doo. Accionar: presiona botón superior y cuenta valor → hasta. */
+function contador(g, kit, op) {
+  const c = acento(op.acento || 'naranja');
+  const desde = Number(op.valor ?? 0);
+  const hasta = Number(op.hasta ?? (desde || 20));
+  sombraContacto(g, kit, { y: 215, ancho: 300, claro: op.claro });
+  // Aro metálico inferior
+  svgEl('path', { d: 'M -52 140 A 64 64 0 1 0 52 140', fill: 'none', stroke: '#D6D8E4', 'stroke-width': 24, 'stroke-linecap': 'round' }, g);
+  svgEl('path', { d: 'M -52 140 A 64 64 0 1 0 52 140', fill: 'none', stroke: kit.trama, 'stroke-width': 24, 'stroke-linecap': 'round' }, g);
+  // Ruedita lateral moleteada
+  const rueda = svgEl('g', { transform: 'translate(166 10)' }, g);
+  svgEl('circle', { cx: 0, cy: 0, r: 24, fill: '#CFD3E2', stroke: LAB.tinta, 'stroke-width': 3 }, rueda);
+  for (let i = 0; i < 8; i += 1) {
+    const a = (i * Math.PI) / 4;
+    svgEl('line', { x1: (Math.cos(a) * 8).toFixed(1), y1: (Math.sin(a) * 8).toFixed(1), x2: (Math.cos(a) * 20).toFixed(1), y2: (Math.sin(a) * 20).toFixed(1), stroke: LAB.tinta, 'stroke-width': 3 }, rueda);
+  }
+  // Botón superior físico que se hunde al accionar
+  const btn = svgEl('g', {}, g);
+  svgEl('rect', { x: -16, y: -206, width: 32, height: 48, rx: 4, fill: '#D6D8E4', stroke: LAB.tinta, 'stroke-width': 3 }, btn);
+  svgEl('rect', { x: -16, y: -206, width: 32, height: 48, rx: 4, fill: kit.trama }, btn);
+  svgEl('rect', { x: -46, y: -226, width: 92, height: 28, rx: 14, fill: c.base, stroke: LAB.tinta, 'stroke-width': 3 }, btn);
+  // Cuerpo circular con bisel crema grueso + cara de color + sombra halftone curva
+  svgEl('circle', { cx: 8, cy: 8, r: 162, fill: c.oscuro }, g);
+  svgEl('circle', { cx: 0, cy: 0, r: 162, fill: LAB.papel, stroke: LAB.tinta, 'stroke-width': 4 }, g);
+  svgEl('circle', { cx: 0, cy: 0, r: 138, fill: c.base, stroke: LAB.tinta, 'stroke-width': 3 }, g);
+  // Sombra halftone curva en el cuadrante inferior derecho
+  const idClipC = nuevoId('cnt');
+  const clip = svgEl('clipPath', { id: idClipC }, g);
+  svgEl('circle', { cx: 0, cy: 0, r: 136 }, clip);
+  svgEl('circle', { cx: 56, cy: 62, r: 112, fill: kit.trama, 'clip-path': `url(#${idClipC})` }, g);
+  // Brillo especular en arco
+  svgEl('path', { d: 'M -92 -66 A 112 112 0 0 1 18 -110', fill: 'none', stroke: '#FFFFFF', 'stroke-width': 10, 'stroke-linecap': 'round', opacity: '0.45' }, g);
+  // Ventana del odómetro
+  svgEl('rect', { x: -102, y: -40, width: 204, height: 80, rx: 12, fill: '#D6D8E4', stroke: LAB.tinta, 'stroke-width': 3 }, g);
+  svgEl('rect', { x: -92, y: -30, width: 184, height: 60, rx: 8, fill: '#10141A' }, g);
+  for (const xSep of [-46, 0, 46]) svgEl('line', { x1: xSep, y1: -28, x2: xSep, y2: 28, stroke: '#232B38', 'stroke-width': 2 }, g);
+  const num = texto(g, String(Math.round(desde)).padStart(4, '0'), { x: 0, y: 18, fs: 52, mono: true, color: LAB.lima, espaciado: 10 });
+  return {
+    puntos: { boton: [0, -210], pantalla: [0, 0] },
+    actualizar(p, t) {
+      const q = ease.out(lim(p));
+      const v = Math.round(mezcla(desde, hasta, q));
+      num.textContent = String(Math.max(0, v)).padStart(4, '0');
+      const hunde = q > 0 && q < 0.85 ? Math.sin(lim(q / 0.85) * Math.PI) * 18 : 0;
+      btn.setAttribute('transform', `translate(0 ${hunde.toFixed(1)})`);
+      rueda.setAttribute('transform', `translate(166 10) rotate(${(q * 240 + t * 18).toFixed(1)})`);
+    },
+  };
+}
+
+/** Dos engranajes mecánicos entrelazados con sombreado halftone. Accionar: acelera y pulsa. */
+function engranajes(g, kit, op) {
+  const c = acento(op.acento || 'azul');
+  const c2 = acento(op.acento2 || 'naranja');
+  sombraContacto(g, kit, { y: 195, ancho: 320, claro: op.claro });
+  const ruedaDientes = (padre, r, dientes, color, oscuro) => {
+    const gr = svgEl('g', {}, padre);
+    let d = '';
+    const rOut = r + 20;
+    for (let i = 0; i < dientes; i += 1) {
+      const a0 = (i / dientes) * Math.PI * 2;
+      const a1 = ((i + 0.35) / dientes) * Math.PI * 2;
+      const a2 = ((i + 0.5) / dientes) * Math.PI * 2;
+      const a3 = ((i + 0.85) / dientes) * Math.PI * 2;
+      d += `${i === 0 ? 'M' : 'L'} ${(Math.cos(a0) * r).toFixed(1)} ${(Math.sin(a0) * r).toFixed(1)} `;
+      d += `L ${(Math.cos(a1) * rOut).toFixed(1)} ${(Math.sin(a1) * rOut).toFixed(1)} `;
+      d += `L ${(Math.cos(a2) * rOut).toFixed(1)} ${(Math.sin(a2) * rOut).toFixed(1)} `;
+      d += `L ${(Math.cos(a3) * r).toFixed(1)} ${(Math.sin(a3) * r).toFixed(1)} `;
+    }
+    svgEl('path', { d: `${d}Z`, fill: color, stroke: LAB.tinta, 'stroke-width': 3.5 }, gr);
+    svgEl('circle', { cx: 0, cy: 0, r: r * 0.78, fill: kit.trama, opacity: '0.55' }, gr);
+    svgEl('circle', { cx: 0, cy: 0, r: r * 0.42, fill: oscuro, stroke: LAB.tinta, 'stroke-width': 3 }, gr);
+    svgEl('circle', { cx: 0, cy: 0, r: r * 0.18, fill: LAB.papel }, gr);
+    return gr;
+  };
+  const g1 = svgEl('g', { transform: 'translate(-56 -24)' }, g);
+  const r1 = ruedaDientes(g1, 96, 10, c.base, c.oscuro);
+  const g2 = svgEl('g', { transform: 'translate(92 68)' }, g);
+  const r2 = ruedaDientes(g2, 64, 8, c2.base, c2.oscuro);
+  return {
+    puntos: { grande: [-56, -24], chico: [92, 68] },
+    actualizar(p, t) {
+      const ang = t * 28 + ease.out(lim(p)) * 220;
+      r1.setAttribute('transform', `rotate(${ang.toFixed(1)})`);
+      r2.setAttribute('transform', `rotate(${(-ang * 1.25 + 22).toFixed(1)})`);
+    },
+  };
+}
+
+/** Termómetro vertical graduado. Accionar: sube la columna hasta el tope con pulso de calor. */
+function termometro(g, kit, op) {
+  const c = acento(op.acento || 'naranja');
+  sombraContacto(g, kit, { y: 215, ancho: 190, claro: op.claro });
+  svgEl('rect', { x: -34, y: -185, width: 68, height: 295, rx: 34, fill: LAB.papel, stroke: LAB.tinta, 'stroke-width': 4 }, g);
+  svgEl('circle', { cx: 0, cy: 120, r: 62, fill: LAB.papel, stroke: LAB.tinta, 'stroke-width': 4 }, g);
+  svgEl('rect', { x: -16, y: -160, width: 32, height: 265, rx: 16, fill: '#1A1E2E' }, g);
+  const col = svgEl('rect', { x: -14, y: 20, width: 28, height: 95, rx: 14, fill: c.base }, g);
+  svgEl('circle', { cx: 0, cy: 120, r: 44, fill: c.base }, g);
+  svgEl('circle', { cx: 14, cy: 132, r: 30, fill: kit.trama }, g);
+  svgEl('circle', { cx: -14, cy: 106, r: 12, fill: '#FFFFFF', opacity: '0.45' }, g);
+  for (let i = 0; i < 6; i += 1) {
+    const y = -135 + i * 38;
+    svgEl('line', { x1: 22, y1: y, x2: i % 2 === 0 ? 44 : 36, y2: y, stroke: LAB.tinta, 'stroke-width': 3.5, 'stroke-linecap': 'round' }, g);
+  }
+  if (op.texto) texto(g, op.texto, { x: 0, y: -206, fs: 34, mono: true, color: LAB.blanco });
+  return {
+    puntos: { bulbo: [0, 120], tope: [0, -155] },
+    actualizar(p) {
+      const q = ease.out(lim(p));
+      const h = mezcla(75, 250, q);
+      col.setAttribute('y', (115 - h).toFixed(1));
+      col.setAttribute('height', h.toFixed(1));
+    },
+  };
+}
+
+/** Batería con 5 barras segmentadas. Accionar: se carga secuencialmente con destello. */
+function bateria(g, kit, op) {
+  const c = acento(op.acento || 'verde');
+  sombraContacto(g, kit, { y: 195, ancho: 240, claro: op.claro });
+  svgEl('rect', { x: -42, y: -194, width: 84, height: 28, rx: 8, fill: '#CFD3E2', stroke: LAB.tinta, 'stroke-width': 3.5 }, g);
+  svgEl('rect', { x: -102, y: -168, width: 204, height: 328, rx: 24, fill: '#1A1F33', stroke: LAB.papel, 'stroke-width': 8 }, g);
+  svgEl('rect', { x: 18, y: -160, width: 76, height: 312, rx: 14, fill: kit.trama, opacity: '0.45' }, g);
+  const barras = [];
+  for (let i = 0; i < 5; i += 1) {
+    const y = 94 - i * 56;
+    const r = svgEl('rect', { x: -78, y, width: 156, height: 42, rx: 8, fill: c.base, opacity: '0.18' }, g);
+    barras.push(r);
+  }
+  return {
+    puntos: { polo: [0, -180], centro: [0, 0] },
+    actualizar(p) {
+      const q = ease.out(lim(p));
+      const activas = 1 + q * 4;
+      barras.forEach((r, i) => {
+        r.setAttribute('opacity', (i < activas ? 0.96 : 0.16).toFixed(2));
+      });
+    },
+  };
+}
+
+/** Cerebro estilizado con surcos y chispas sinápticas. Accionar: dispara impulsos eléctricos. */
+function cerebro(g, kit, op) {
+  const c = acento(op.acento || 'lila');
+  sombraContacto(g, kit, { y: 185, ancho: 300, claro: op.claro });
+  const lobI = 'M -8 -118 C -72 -136 -142 -84 -138 -12 C -144 48 -98 112 -32 104 C -16 102 -8 88 -8 70 Z';
+  const lobD = 'M 8 -118 C 72 -136 142 -84 138 -12 C 144 48 98 112 32 104 C 16 102 8 88 8 70 Z';
+  svgEl('path', { d: lobI, fill: c.base, stroke: LAB.tinta, 'stroke-width': 4 }, g);
+  svgEl('path', { d: lobD, fill: c.base, stroke: LAB.tinta, 'stroke-width': 4 }, g);
+  svgEl('path', { d: lobD, fill: kit.trama, opacity: '0.45' }, g);
+  // Surcos estilizados
+  const surcos = [
+    'M -84 -52 Q -46 -68 -28 -36', 'M -102 10 Q -64 -6 -32 24', 'M -74 62 Q -46 48 -24 68',
+    'M 84 -52 Q 46 -68 28 -36', 'M 102 10 Q 64 -6 32 24', 'M 74 62 Q 46 48 24 68',
+  ];
+  for (const d of surcos) svgEl('path', { d, fill: 'none', stroke: c.oscuro, 'stroke-width': 7, 'stroke-linecap': 'round' }, g);
+  // Nodos sinápticos luminosos
+  const nodos = [[-72, -46], [-48, 12], [68, -42], [54, 24], [0, -76]].map(([x, y]) => svgEl('circle', { cx: x, cy: y, r: 9, fill: LAB.lima, opacity: '0.2' }, g));
+  return {
+    puntos: { centro: [0, -10] },
+    actualizar(p, t) {
+      const q = ease.out(lim(p));
+      nodos.forEach((nd, i) => {
+        const pul = 0.2 + 0.8 * Math.max(0, Math.sin(t * 7 + i * 1.4)) * (0.35 + q * 0.65);
+        nd.setAttribute('opacity', lim(pul).toFixed(2));
+        nd.setAttribute('r', (6 + pul * 7).toFixed(1));
+      });
+    },
+  };
+}
+
+/** Corte transversal de tubería en U con flujo animado y válvula. Accionar: gira válvula y fluye el líquido. */
+function tuberia(g, kit, op) {
+  const c = acento(op.acento || 'azul');
+  sombraContacto(g, kit, { y: 195, ancho: 310, claro: op.claro });
+  const dTubo = 'M -110 -150 V 45 C -110 135 20 135 20 45 V -25 C 20 -75 75 -75 130 -75';
+  svgEl('path', { d: dTubo, fill: 'none', stroke: '#6E7A9E', 'stroke-width': 64, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
+  svgEl('path', { d: dTubo, fill: 'none', stroke: '#161B2E', 'stroke-width': 44, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
+  const agua = svgEl('path', { d: dTubo, fill: 'none', stroke: '#38BDF8', 'stroke-width': 36, 'stroke-dasharray': '22 18', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: '0.9' }, g);
+  // Brillo de vidrio/tubo
+  svgEl('path', { d: dTubo, fill: 'none', stroke: '#FFFFFF', 'stroke-width': 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: '0.32', transform: 'translate(-10 -6)' }, g);
+  // Volante de válvula roja a la izquierda
+  const valvula = svgEl('g', { transform: 'translate(-110 -86)' }, g);
+  svgEl('circle', { cx: 0, cy: 0, r: 30, fill: 'none', stroke: c.base === LAB.azul ? LAB.naranja : c.base, 'stroke-width': 10 }, valvula);
+  svgEl('line', { x1: -26, y1: 0, x2: 26, y2: 0, stroke: LAB.papel, 'stroke-width': 6 }, valvula);
+  svgEl('line', { x1: 0, y1: -26, x2: 0, y2: 26, stroke: LAB.papel, 'stroke-width': 6 }, valvula);
+  return {
+    puntos: { valvula: [-110, -86], curva: [-45, 105] },
+    actualizar(p, t) {
+      const q = ease.out(lim(p));
+      agua.setAttribute('stroke-dashoffset', (-(t * 42 + q * 280)).toFixed(1));
+      valvula.setAttribute('transform', `translate(-110 -86) rotate(${(q * 270).toFixed(1)})`);
+    },
+  };
+}
+
 const CONSTRUCTORES = {
   cajero_corte: cajeroCorte,
   tapa,
@@ -766,6 +963,13 @@ const CONSTRUCTORES = {
   persona,
   cadena,
   lupa,
+  contador,
+  engranajes,
+  termometro,
+  bateria,
+  cerebro,
+  tuberia,
+  ...OBJETOS_EDITORIAL,
 };
 
 /**

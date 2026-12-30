@@ -2,7 +2,7 @@
   "version": "rasgos/1",
   "proyecto": "cajero_billete_falso",
   "creadoEn": "2026-12-25T16:02:54.789Z",
-  "actualizadoEn": "2026-12-25T16:02:54.789Z",
+  "actualizadoEn": "2026-12-29T15:25:58.072Z",
   "nota": "rasgos/prediccion/calidad se congelan una vez (usa --forzar para recalcular). lecturas[] acumula el rendimiento: ventana prematura = Día 0-1, no concluye; dia2 filtra; dia7 es estable. Las etiquetas son heurísticas del canal (APRENDIZAJES.md), no puertas de limites_duros.json.",
   "publicacion": {
     "idPublicacion": "29585040121189787",
@@ -66,6 +66,25 @@
       "compartidosPor1k": 1.325,
       "comentariosPor1k": 0,
       "guardadosPor1k": 1.14,
+      "etiquetas": [
+        "sin_patron_claro"
+      ]
+    },
+    {
+      "leidoEn": "2026-12-29T15:25:58.072Z",
+      "datosGeneradosEn": "2026-12-29T15:15:30.333Z",
+      "diasAlGenerar": 5,
+      "ventana": "dia2",
+      "vistas": 15750,
+      "retencionPct": 37,
+      "segundosMedios": 31.492,
+      "compartidos": 22,
+      "comentarios": 0,
+      "guardados": 21,
+      "reacciones": 172,
+      "compartidosPor1k": 1.397,
+      "comentariosPor1k": 0,
+      "guardadosPor1k": 1.33,
       "etiquetas": [
         "sin_patron_claro"
       ]

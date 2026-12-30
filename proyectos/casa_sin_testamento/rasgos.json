@@ -2,7 +2,7 @@
   "version": "rasgos/1",
   "proyecto": "casa_sin_testamento",
   "creadoEn": "2026-12-25T12:23:04.865Z",
-  "actualizadoEn": "2026-12-25T16:02:54.791Z",
+  "actualizadoEn": "2026-12-29T15:25:58.077Z",
   "nota": "rasgos/prediccion/calidad se congelan una vez (usa --forzar para recalcular). lecturas[] acumula el rendimiento: ventana prematura = Día 0-1, no concluye; dia2 filtra; dia7 es estable. Las etiquetas son heurísticas del canal (APRENDIZAJES.md), no puertas de limites_duros.json.",
   "publicacion": {
     "idPublicacion": "29513907118303088",
@@ -79,6 +79,25 @@
       "compartidosPor1k": 3.445,
       "comentariosPor1k": 2.153,
       "guardadosPor1k": 4.31,
+      "etiquetas": [
+        "sin_patron_claro"
+      ]
+    },
+    {
+      "leidoEn": "2026-12-29T15:25:58.077Z",
+      "datosGeneradosEn": "2026-12-29T15:15:30.333Z",
+      "diasAlGenerar": 11.5,
+      "ventana": "dia7",
+      "vistas": 2337,
+      "retencionPct": 23.9,
+      "segundosMedios": 38.029,
+      "compartidos": 8,
+      "comentarios": 5,
+      "guardados": 10,
+      "reacciones": 57,
+      "compartidosPor1k": 3.423,
+      "comentariosPor1k": 2.139,
+      "guardadosPor1k": 4.28,
       "etiquetas": [
         "sin_patron_claro"
       ]

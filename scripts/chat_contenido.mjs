@@ -19,7 +19,8 @@ import { hacerFuentes, revisarFuentes, revisarPlan } from './plan_flash.mjs';
 
 export const ARQUETIPOS = ['emergencia_familiar', 'error_irreversible_24h', 'trampa_buena_fe', 'incentivos', 'cifra_oculta', 'error_comun', 'riesgo_evitable', 'documento', 'dos_personas', 'regla_pais'];
 const TIPOS_PREDICCION = ['formula', 'cambio', 'exploratorio'];
-export const BEATS = { min: 11, max: 16 };
+/** Duración libre: solo lo justo para que haya gancho, desarrollo y cierre. Sin máximo. */
+export const BEATS_MIN = 3;
 
 /* ------------------------------------------------------------------ vocabulario explicado */
 
@@ -46,6 +47,8 @@ export const NOTA_OBJETO = {
   persona: 'texto; mayor: true = una abuela, rotúlala como mujer; con valor y hasta envejece al accionar', cadena: 'texto', lupa: 'texto',
   cajero_corte: 'el cajero por dentro; subtexto = aviso de falla', tapa: 'accionar = la arrancan', ladron: '',
   tarjeta_reverso: 'texto = teléfono; accionar = gira', bandeja: 'texto; accionar = se llena', foto: 'texto y subtexto',
+  contador: 'valor y hasta', engranajes: '', termometro: 'texto', bateria: '', cerebro: '', tuberia: '',
+  auto: '', avion: '', cohete: '', barco: '', arbol: '', perro: '', gato: '', planeta: '', piramide: '', corazon: '', libro: '', trofeo: '',
 };
 
 export const NOTA_VERBO = {
@@ -96,18 +99,18 @@ Responde con UN SOLO bloque JSON, sin explicaciones antes ni después. Un progra
 
 # 1. El guion (campo "texto" de cada beat)
 
-- De 12 a 15 beats. Cada beat tiene 2 frases y de 14 a 24 palabras. Cada frase tiene de 7 a 14 palabras; el promedio, entre 11 y 13. Nada de frases de 1 a 6 palabras: la voz las dice planas.
+- Dura lo que el tema necesite, sin mínimo ni máximo de beats: explica entero cada punto (qué pasa, por qué y qué consecuencia tiene), sin relleno. Cada beat tiene 2 frases y de 14 a 24 palabras. Cada frase, de 7 a 14 palabras (promedio, 11 a 13); la voz dice planas las más cortas.
 - En el texto hablado el ÚNICO signo permitido es el punto. Sin comas, dos puntos, guiones, comillas, interrogaciones ni exclamaciones. No juntes dos ideas para evitar la coma: sepáralas con un punto.
 - Los números se escriben con letras (quinientos). En la pantalla van con cifras (500).
 - Habla de tú, como quien le cuenta algo útil a un conocido. Nada de tono de manual.
 - Beat 1: una escena que le puede pasar a cualquiera, el error y lo que se pierde. Primera frase de 16 palabras o menos. La pérdida se entiende antes de 3 segundos.
 ${receta ? `- ${receta}\n` : ''}- En el beat 2 (segundos 4 a 10) pasa algo nuevo a la vista, en el mismo lugar que el beat 1; la historia y las cifras, después del 3. En los beats 2 y 3, nada de palabras legales ni técnicas, y ningún país ni institución.
 - No nombres países en la voz: las diferencias por país van en "descripcion".
-- Un giro cada 3 o 4 beats. Usa "pero" o "entonces" de 3 a 6 veces en todo el guion.
-- Entre los beats 5 y 11, uno que dé ganas de comentar y que diga literalmente alguna de estas expresiones: haz la prueba, hay dos tipos, en tu casa, tus padres, qué harías, te ha pasado, cambia por país. Nunca pidas comentarios.
+- Un giro cada 3 o 4 beats. Usa "pero" o "entonces" cada 3 beats.
+- Hacia la mitad del video, un beat que dé ganas de comentar y que diga literalmente alguna de estas expresiones: haz la prueba, hay dos tipos, en tu casa, tus padres, qué harías, te ha pasado, cambia por país. Nunca pidas comentarios.
 - El último beat da un motivo concreto para enviárselo a alguien y usa la palabra "mándaselo", "familia", "pareja" o "padres". Sin despedida, sin "felicidades", sin "ya puedes" y sin avisos legales.
 - "respiro" es el número del beat con la revelación más fuerte (ni el primero ni el último): después de él la voz hace una pausa.
-- Las pausas se escriben dentro del texto, justo después de una palabra, y no se leen: [pausa larga] antes de la sorpresa o después de la revelación (2 o 3 en todo el video, nunca en el beat 1), [pausa] para que se entienda un dato y [seguido] tras un punto, cuando hay prisa o discusión. Donde no marques nada, la voz respira normal.
+- Las pausas se escriben dentro del texto, justo después de una palabra, y no se leen: [pausa larga] antes de la sorpresa o después de la revelación (una cada 5 beats, nunca en el 1), [pausa] para que se entienda un dato y [seguido] tras un punto, cuando hay prisa o discusión. Donde no marques nada, la voz respira normal.
 - Prohibido: "casi nadie", "lo que nadie te dice", "pero ojo", "en este video", "se recomienda" y repetir el mismo molde en todos los beats.
 ${orden ? `- Lo que más necesita mejorar el canal ahora mismo: ${orden}\n` : ''}
 # 2. Lo que se ve (campos "actores" y "acciones")
@@ -115,7 +118,7 @@ ${orden ? `- Lo que más necesita mejorar el canal ahora mismo: ${orden}\n` : ''
 El video es UN SOLO PLANO: un mundo donde los actores aparecen, cambian y se quedan, y la cámara viaja sola entre ellos. Tú decides qué pasa y en qué palabra; el programa decide dónde, el tamaño exacto y la cámara. No des coordenadas.
 
 - Lo que se dice, pasa: si la voz dice "se llevan tu dinero", los billetes vuelan hacia el ladrón en esa palabra.
-- Elige una idea visual central para este tema y mantenla. Usa entre 8 y 20 actores en todo el video. Un beat nace del anterior: transforma, mueve o coloca junto a lo que ya está.
+- Elige una idea visual central para este tema y mantenla. Un beat nace del anterior: transforma, mueve o coloca junto a lo que ya está.
 - Cada beat lleva de 4 a 7 acciones repartidas por TODO el texto. Nunca dejes más de 6 palabras seguidas sin una acción, y cada frase lleva al menos una.
 - Si la voz dice una cantidad de dinero o un porcentaje, ese número se ve en pantalla en ese momento.
 - Haz salir lo que ya cumplió, en la misma palabra en que entra o actúa otra cosa: si sale en "inicio" o sola, el cuadro queda vacío mientras viaja la cámara. No uses un actor antes de que aparezca ni después de que salga.
@@ -313,7 +316,7 @@ export function revisar(datos, { anclas = null, conPlan = false } = {}) {
   revisarFuentes(datos.fuentes).forEach((m) => falla(m));
 
   const beats = Array.isArray(datos.beats) ? datos.beats : [];
-  if (beats.length < BEATS.min || beats.length > BEATS.max) falla(`Hay ${beats.length} beats; deben ser de 12 a 15.`);
+  if (beats.length < BEATS_MIN) falla(`Hay ${beats.length} beats; hacen falta al menos gancho, desarrollo y cierre.`);
   if (beats.some((b, i) => Number(b?.n) !== i + 1)) { falla('Los beats deben ir numerados 1, 2, 3... en "n", sin saltos.'); return { errores, avisos: [] }; }
   for (const b of beats) if (!String(b.titular || '').trim() || !String(b.texto || '').trim()) falla('Falta "titular" o "texto".', idBeat(b.n));
   if (!beats.length || errores.some((e) => e.beat)) return { errores, avisos: [] };
@@ -430,6 +433,8 @@ export const SONIDO_OBJETO = {
   calendario: ['solari_flip', `${C}pagina_pasar_01`], reloj_arena: ['tictac_reloj', `${C}tick_cuenta_01`], balanza: ['clank_metal', `${A}metal_golpe_01`], alcancia: [`${A}monedas_caer_02`, `${A}monedas_caer_03`],
   persona: ['impacto_suave', `${C}whoosh_corto_01`], cadena: ['clank_metal', `${A}metal_golpe_02`], lupa: [`${C}brillo_cristal_01`, `${C}whoosh_aire_01`], cajero_corte: ['odometro_rodar', `${A}caja_registradora_02`],
   tapa: ['encaje_pvc', `${C}impacto_madera_01`], ladron: ['latido_grave', `${A}corazon_latir_02`], tarjeta_reverso: ['metal_abanico', 'whoosh_corto'], bandeja: [`${A}cajon_metal_01`, 'sello_llenado'], foto: [`${C}obturador_01`],
+  contador: ['odometro_rodar', `${C}tick_cuenta_01`], engranajes: ['clank_metal', `${A}metal_golpe_01`], termometro: [`${C}ui_activar_01`, 'brillo_cristal_01'], bateria: [`${C}ui_confirmar_01`, `${C}ui_activar_01`], cerebro: [`${C}brillo_cristal_01`, 'pop_titulo'], tuberia: ['encaje_pvc', 'succion_vacio'],
+  auto: ['whoosh_entrada', `${C}whoosh_rapido_01`], avion: [`${C}whoosh_aire_01`, `${C}whoosh_aire_02`], cohete: ['whoosh_entrada', 'succion_vacio'], barco: [`${C}whoosh_aire_02`, 'impacto_suave'], arbol: [`${C}whoosh_corto_01`, 'pagina_voltea'], perro: ['pop_titulo', `${C}pop_entrada_01`], gato: ['pop_titulo', `${C}brillo_cristal_01`], planeta: [`${C}brillo_cristal_01`, 'whoosh_corto'], piramide: ['impacto_suave', `${C}brillo_cristal_01`], corazon: [`${A}corazon_latir_02`, 'latido_grave'], libro: ['pagina_voltea', `${C}pagina_pasar_01`], trofeo: [`${C}brillo_cristal_01`, `${C}ui_confirmar_01`],
 };
 const PAPEL = ['pagina_voltea', `${C}papel_01`, 'barrido_papel', 'pluma_firma'];
 const DINERO = ['barrido_papel', `${A}monedas_caer_01`, 'moneda_cae', `${A}caja_registradora_02`];

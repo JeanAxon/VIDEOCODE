@@ -34,20 +34,20 @@ npm run ideas -- --tema="sustantivo_singular"   # opcional; 10 ángulos puntuado
 npm run lazo                                   # refresca RENDIMIENTO.md y muestra la orden del lote
 ```
 
-1. Confirma el perfil en `limites_duros.json` (`perfiles.<perfil>`): duración, palabras, gancho, pausas. Si el id está en `proyectosLegados` y no trae `usarReglasNuevas: true`, conserva su perfil histórico y **no** lo reevalúes con las reglas nuevas.
+1. Confirma el perfil en `limites_duros.json` (`perfiles.<perfil>`): gancho, pausas y ritmo de voz. La duración y las palabras son libres. Si el id está en `proyectosLegados` y no trae `usarReglasNuevas: true`, conserva su perfil histórico y **no** lo reevalúes con las reglas nuevas.
 2. **Receta del gancho.** `npm run receta` dice cuándo encaja cada una. Si el dueño nombró una: `npm run receta -- --proyecto=<id> --receta=<esa> --confirmado-en-chat`; si pidió azar, `--azar`. Si no dijo nada, `--encaja="<receta>: <motivo>; <receta>: <motivo>"` con las 2 o 3 que van con este tema, de más a menos: el programa decide contando también resultados. Dile cuál salió y por qué, sin parar. Imprime qué pasa en los beats 1 a 3.
    Lee `RENDIMIENTO.md` (orden del lote, causa a corregir y video cuya estructura se copia) y las primeras ~40 líneas de `APRENDIZAJES.md`. Cumple esa orden y registra la predicción **antes de escribir**; sin ella `pre:vuelo` falla:
    `npm run lazo -- --predecir --proyecto=<id> --tipo=formula|cambio|exploratorio --retencion=<pct> --causa=<tema|gancho|mitad|cierre|ninguna> --cambio="<el único cambio que se prueba>"`
    Las causas con «?» son hipótesis. No repitas un arquetipo ya muerto sin decir qué cambia.
 3. Completa `proyecto.json` **ahora**, no al final (son puertas de QA que hacen perder rondas si se descubren tarde):
    - `ideaCentral`: la única idea que debe quedar clara (una frase).
-   - `operacionMental`: 1 operación por cada 45 s como máximo (en 90–130 s: 1–3).
+   - `operacionMental`: 1 operación por cada 45 s como máximo.
    - `lecturaEnFrio`: ≤ 40 palabras — qué pasa, qué error, qué se pierde — para alguien sin contexto.
    - `lecturaEnFrioRevision`: `{revisor, metodo: humano|segundo_modelo, aprobado: true, fecha}`. No vale un booleano suelto.
    - `rubricaEngagement`: `{nivel: 2|3, disparadorComentarios, razonCompartir, revisor, fecha}` con texto concreto.
    - `arquetipo`: uno de los ids de `scripts/generar_ideas.mjs` (`emergencia_familiar`, `error_irreversible_24h`, `trampa_buena_fe`, `incentivos`, `cifra_oculta`, `error_comun`, `riesgo_evitable`, `documento`, `dos_personas`, `regla_pais`). Es la etiqueta con la que `npm run aprender:panel` agrupa rendimiento; sin ella el vídeo cae en `sin_arquetipo`. Se asigna con `npm run arquetipo -- --proyecto=<id> --arquetipo=<id>`.
    - `descripcionPublicacion`: `{promesa, avisoLegal}` no vacíos. El aviso legal vive aquí, jamás hablado.
-4. Crea el registro de hechos en `proyectos/<id>/fuentes.md`: cada cifra, plazo o protocolo con su fuente. Toda cifra `[VERIFICAR]` de `npm run ideas` se resuelve aquí antes de redactar; un dato sin fuente no entra al guion. Si el tema no junta **≥ 3 hechos verificables** (mecanismo, acción o límite), no escribas: vuelve a ideas o cambia el ángulo.
+4. Lleva el registro de hechos en `proyectos/<id>/investigacion.md` (el de `vc-investigar`; créalo si no existe): cada cifra, plazo o protocolo con su fuente. Toda cifra `[VERIFICAR]` de `npm run ideas` se resuelve aquí antes de redactar; un dato sin fuente no entra al guion. Si el tema no junta **≥ 3 hechos verificables** (mecanismo, acción o límite), no escribas: vuelve a ideas o cambia el ángulo.
 
 ### Paso 1 — Mapa de retención (antes de la prosa)
 
@@ -78,9 +78,9 @@ Narrativa natural con `voz-canal` siempre activa. Reglas duras (resumen operativ
 
 1. **Duración libre y sustancia:** no hay mínimo ni máximo. El video dura lo que el tema necesite. Cada beat aporta algo útil y nunca se estira con relleno.
 2. **Pausas con intención:** marca en el texto, justo después de una palabra, `[pausa larga]` antes de la sorpresa o tras la revelación o el chiste (una por cada 60 palabras como mucho, nunca en el gancho), `[pausa]` para que se entienda un dato y `[seguido]` tras un punto, con prisa o discusión. No se leen; sin marca, la voz respira normal. A mitad de frase, antes de «el», «de» o «que», nunca después. Ej.: «Era una de las dos [pausa larga] y resulta que son las dos.»
-3. **Solo puntos:** ni comas, ni dos puntos, ni `¿?` ni `¡!`, ni guiones. **Prohibido borrar comas dejando cláusulas pegadas:** cada idea en su frase corta cerrada con punto (**≤ 14 palabras**) para que Qwen3-TTS respire. Ojo al promedio: la puerta QA `palabras_por_frase` exige promedio **10.7–15.9** (`limites_duros.json.palabrasPorFrase`); todo frases de 6–8 palabras pasa esta regla y falla la puerta por cortas — apunta a promedio **11–14** (auditor Fase A: `promedio_palabras_por_frase`). Los números se escriben como se dicen en voz («dos rebanadas», «el mismo día»); nada de símbolos, emojis ni abreviaturas en el texto hablado. **Ninguna frase de menos de 7 palabras** (2026-12-27): la voz del canal (`voz_propia`) las dice planas, sin subir ni rematar. Complétala o únela a la de al lado; el auditor avisa con `frase_corta_plana`.
+3. **Solo puntos:** ni comas, ni dos puntos, ni `¿?` ni `¡!`, ni guiones. **Prohibido borrar comas dejando cláusulas pegadas:** cada idea en su frase corta cerrada con punto (**≤ 14 palabras**) para que Qwen3-TTS respire. Ojo al promedio: la puerta QA `palabras_por_frase` exige promedio **10.7–15.9** (`limites_duros.json.palabrasPorFrase`); todo frases de 6–8 palabras pasa esta regla y falla la puerta por cortas — apunta a promedio **11–14** (auditor Fase A: `promedio_palabras_por_frase`). Los números se escriben como se dicen en voz («dos rebanadas», «el mismo día»); nada de símbolos, emojis ni abreviaturas en el texto hablado. **Ninguna frase de menos de 7 palabras** (2026-12-27): la voz del canal las dice planas, sin subir ni rematar. Complétala o únela a la de al lado; el auditor avisa con `frase_corta_plana`.
 4. **Gancho Beat 01–03:** situación cotidiana + error + consecuencia en segunda persona, con la forma de la receta. Cero jerga jurídica/técnica fría y cero país excluyente sin aclarar. Todo término de dominio se traduce al instante con palabras comunes o se mueve después de la escena.
-5. **Anti-receta:** prohibido repetir el mismo molde en todos los beats y prohibidas las aperturas comodín («ahora viene lo que casi nadie entiende», «pero ojo», «en este video vas a aprender…»). Cada beat abre con sujeto + verbo + hecho/consecuencia/acción. Los re-enganches son declarativos y sutiles, con contenido dentro de la frase, nunca anuncios vacíos.
+5. **Anti-receta:** prohibido repetir el mismo molde en todos los beats y prohibido «casi nadie» y las aperturas comodín («ahora viene lo que casi nadie entiende», «pero ojo», «en este video vas a aprender…»). Cada beat abre con sujeto + verbo + hecho/consecuencia/acción. Los re-enganches son declarativos y sutiles, con contenido dentro de la frase, nunca anuncios vacíos.
 6. **Voz personal de principio a fin:** segunda persona como chisme a un conocido («si haces esto, pasa esto», imperativo hablado ocasional). Prohibido el tono impersonal de manual («se recomienda», «evítense») y el narrador frío en tercera persona.
 7. **Conectores literales** `pero`/`entonces` ≥ 1.2 % de las palabras (puerta `conectores_giro`): úsalos como giro real entre frases, no como relleno.
 8. **Cierre:** motivo altruista concreto para compartir en familia/pareja. Prohibido el cierre ritual («felicidades», «ya puedes») y prohibido el disclaimer legal hablado.
@@ -93,7 +93,7 @@ Narrativa natural con `voz-canal` siempre activa. Reglas duras (resumen operativ
 npm run compilar:guion -- --proyecto=<id> --solo-auditar
 ```
 
-Corrige siguiendo `references/auditoria-fase-a.md` (qué significa cada `regla`, cómo se arregla sin crear otro aviso). Orden de trabajo: primero errores duros, luego 🔴 (`puntuacion_solo_puntos`, `frase_sin_separar_por_puntos`, `promedio_palabras_por_frase`, `jerga_fria_inicio`, `voz_*`), luego el resto. **Trampa conocida del detector:** `reenganches_arco` premia frases comodín y signos `¿?` que la regla editorial prohíbe como apertura; satisfácelo con re-enganches declarativos con contenido («…casi nadie conoce ese golpe doble hasta que lo sufre»), nunca añadiendo un comodín para silenciar el aviso. Si tras 2 rondas el guion sigue fallando, no alargues: recorta, fusiona beats o cambia el ángulo, y dilo explícitamente.
+Corrige siguiendo `references/auditoria-fase-a.md` (qué significa cada `regla`, cómo se arregla sin crear otro aviso). Orden de trabajo: primero errores duros, luego 🔴 (`puntuacion_solo_puntos`, `frase_sin_separar_por_puntos`, `promedio_palabras_por_frase`, `jerga_fria_inicio`, `voz_*`), luego el resto. Con `reenganches_arco`, satisfácelo con re-enganches declarativos con contenido («ese golpe doble se nota hasta fin de mes»), nunca añadiendo un comodín para silenciar el aviso. Si tras 2 rondas el guion sigue fallando, no alargues: recorta, fusiona beats o cambia el ángulo, y dilo explícitamente.
 
 ### Paso 5 — Compilar y validar (0 tokens)
 
@@ -104,7 +104,7 @@ npm run pre:vuelo -- --proyecto=<id>
 
 ### Paso 6 — Entrega a Estación 2 (`vc-audio`)
 
-- `borrador_guion.md`, `guion.json`, `fuentes.md` y `proyecto.json` completo en `proyectos/<id>/`.
+- `borrador_guion.md`, `guion.json`, `investigacion.md` y `proyecto.json` completo en `proyectos/<id>/`.
 - `pre:vuelo` en verde (evidencia, no afirmación: pega la salida).
 - Nota de entrega de 3 líneas: gancho elegido y por qué, disparador de comentarios y en qué beat, qué quedó `[VERIFICAR]` si algo.
 
@@ -112,9 +112,9 @@ npm run pre:vuelo -- --proyecto=<id>
 
 - Reescribir el proyecto entero en vez de editar el bloque fallido → rondas de corrección de 5.6M tokens estimados.
 - Confiar en `pre:vuelo` como si probara el guion hablado: detecta sintaxis/imports/JSON, no prosa. Lo que prueba el texto es `--solo-auditar` + lectura en frío registrada.
-- Inventar cifras de `generar_ideas.mjs` sin pasar por `fuentes.md`: cada `[VERIFICAR]` sin resolver es un error de hecho esperando a la primera ronda de comentarios.
+- Inventar cifras de `generar_ideas.mjs` sin pasar por `investigacion.md`: cada `[VERIFICAR]` sin resolver es un error de hecho esperando a la primera ronda de comentarios.
 
 ## Referencias de esta skill (carga bajo demanda)
 
-- `references/retencion-y-ganchos.md` — investigación externa (0–3 s, re-enganches en costuras, micro-pagos, cierre-bucle) calibrada al perfil 90–130 s del canal, con rúbrica de variantes de gancho.
+- `references/retencion-y-ganchos.md` — investigación externa (0–3 s, re-enganches en costuras, micro-pagos, cierre-bucle) calibrada al canal, con rúbrica de variantes de gancho.
 - `references/auditoria-fase-a.md` — manual de corrección código por código de `compilar_guion` + puertas de `proyecto.json`.

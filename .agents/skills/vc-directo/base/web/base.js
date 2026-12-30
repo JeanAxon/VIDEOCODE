@@ -4,6 +4,7 @@ import {cvt,glow,rr,lathe} from './formas.js';
 import {crearMedidor,raizDe,contarGestos,dosManosAbiertas} from './contacto.js';
 import {filas as filasHistoria,dichas as dichasHistoria} from './historia.js';
 import {crearVigia} from './movimiento.js';
+import {aLento,velocidad} from './tiempo.js';
 const W=1080,H=1920,O=document.getElementById('o'),X=O.getContext('2d');
 let R,S,C,VO,LI={},w,m,mz,men=[],P={},room,board,key,rimC,rimM,hemi,cand,shots=[];
 const lab={};
@@ -17,11 +18,7 @@ function env(){const s=new T.Scene();s.background=new T.Color(0x120a20);const p=
 const ROTULOS=[];
 const OUT='#140a18';function tx(s,x,y,sz,c,a=1,sc=1){if(a<=0)return;X.save();X.translate(x,y);X.scale(sc,sc);X.globalAlpha=cl(a);X.font=`800 ${sz}px F`;X.textAlign='center';X.lineJoin='round';X.strokeStyle=OUT;X.lineWidth=sz*.24;X.shadowColor='rgba(0,0,0,.45)';X.shadowBlur=14;X.shadowOffsetY=6;{const an=X.measureText(s).width*sc;ROTULOS.push({s,x:x-an/2,y:y-sz*sc*.75,an,al:sz*sc*.95})}X.strokeText(s,0,0);X.shadowColor='transparent';X.fillStyle=c;X.fillText(s,0,0);X.restore()}
 const pop=(t,a=0)=>lerp(.6,1,back((t-a)/.25)),ap=(t,a=0)=>cl((t-a)/.1);const OR='#ffa03c',CY='#4fdcff',YE='#ffd23f';
-let CAPS=[];function mkCaps(){for(const l of VO.lines){let g=[],n=0;const push=()=>{if(g.length)CAPS.push(g);g=[];n=0};for(const q of l.words){if(n&&n+q[0].length>19)push();g.push(q);n+=q[0].length+1;if(/[,.!?]$/.test(q[0]))push()}push()}
-  CAPS.forEach((g,i)=>{const e=g.at(-1)[2],nx=CAPS[i+1]?.[0][1]??1e9;g.end=Math.min(nx,e+.6)})
-  for(let i=CAPS.length-1;i>0;i--)if(CAPS[i].length==1&&CAPS[i][0][0].length<9&&CAPS[i-1].at(-1)[0].match(/[^,.!?]$/)&&CAPS[i-1].length>2){CAPS[i].unshift(CAPS[i-1].pop())}
-  CAPS.forEach((g,i)=>{if(i)CAPS[i-1].end=Math.min(CAPS[i-1].end,g[0][1])})}
-function caps(t){const g=CAPS.find(g=>t>=g[0][1]-.02&&t<g.end);if(!g)return;X.font='800 62px F';const sp=17,ws=g.map(q=>X.measureText(q[0]).width),tot=ws.reduce((a,b)=>a+b)+sp*(g.length-1);let x=540-tot/2;let k=0;g.forEach((q,i)=>{if(t>=q[1])k=i});const s=lerp(.93,1,cl((t-g[0][1])/.08));X.save();X.translate(540,1412);X.scale(s,s);X.translate(-540,0);X.lineJoin='round';X.textAlign='left';X.strokeStyle=OUT;X.lineWidth=15;let xx=x;X.shadowColor='rgba(0,0,0,.4)';X.shadowBlur=10;X.shadowOffsetY=5;g.forEach((q,i)=>{X.strokeText(q[0],xx,0);xx+=ws[i]+sp});X.shadowColor='transparent';xx=x;g.forEach((q,i)=>{X.fillStyle=i==k?YE:'#fff';X.fillText(q[0],xx,0);xx+=ws[i]+sp});X.restore()}
+let CAPS=[];
 
 
 // ---------- planos

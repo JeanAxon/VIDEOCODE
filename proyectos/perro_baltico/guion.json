@@ -1,0 +1,254 @@
+{
+  "perfil": "stupy_doo",
+  "estilo": "estudio3d",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "stupy_doo_audio_1_original",
+    "archivo": "libreria/audio/musica/stupy_doo_audio_1_original.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45,
+    "autorizadaPorDueno": true,
+    "duckingVozDb": -5.5,
+    "duckingPausaDb": -1.5
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "BALTIC",
+      "texto": "Un barco de investigación cruza el mar helado y alguien ve una mancha sobre el hielo. La mancha levanta la cabeza: es un perro.",
+      "pausas": [
+        {
+          "tras": 16,
+          "tipo": "pausa"
+        }
+      ],
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/ambiente_mar",
+          "enSeg": 0,
+          "volumenDb": -20,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/perro_gemido",
+          "enSeg": 6.2,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "BALTIC",
+      "texto": "Pasó de verdad, en enero de dos mil diez. Y dos días antes, unos bomberos lo habían visto en un río, a cien kilómetros del mar.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.15,
+      "sfx": [
+        {
+          "nombre": "hielo_crujir",
+          "enSeg": 3,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "BALTIC",
+      "texto": "Quisieron sacarlo, pero el hielo no paraba de moverse, y se les fue río abajo en noches de quince grados bajo cero.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/agua_chapoteo_01",
+          "enSeg": 0.4,
+          "volumenDb": -18,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/ambiente_viento",
+          "enSeg": 3,
+          "volumenDb": -18,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "hielo_crujir",
+          "enSeg": 2,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "BALTIC",
+      "texto": "El río se acabó, y el hielo siguió mar adentro hasta veinticuatro kilómetros de la orilla. Pero lo más inesperado pasó después del rescate.",
+      "pausas": [
+        {
+          "tras": 16,
+          "tipo": "pausa"
+        }
+      ],
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/gaviota_graznido",
+          "enSeg": 2.5,
+          "volumenDb": -16,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/ambiente_mar",
+          "enSeg": 0,
+          "volumenDb": -20,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "BALTIC",
+      "texto": "En el barco dudaron: ¿era un perro, o sería una foca? Cuando lo tuvieron claro, bajaron un bote al agua.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.15,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/barco_bocina",
+          "enSeg": 0,
+          "volumenDb": -20,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/agua_salpicar_01",
+          "enSeg": 4.8,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "BALTIC",
+      "texto": "El perro cayó al agua y hasta desapareció debajo del barco. Adam, el mecánico, lo agarró por la piel del cuello y lo subió.",
+      "pausas": [
+        {
+          "tras": 11,
+          "tipo": "larga"
+        }
+      ],
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/agua_salpicar_01",
+          "enSeg": 0.9,
+          "volumenDb": -10,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/agua_chapoteo_01",
+          "enSeg": 6.5,
+          "volumenDb": -16,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "BALTIC",
+      "texto": "Esa noche durmió sobre una manta, desayunó salchichas con la tripulación y se ganó un nombre: Baltic.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/perro_ladrido_01",
+          "enSeg": 5.6,
+          "volumenDb": -16,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "BALTIC",
+      "texto": "La noticia dio la vuelta al mundo y aparecieron seis personas diciendo que era suyo. Pero él no quiso irse con ninguna de ellas.",
+      "pausas": [
+        {
+          "tras": 15,
+          "tipo": "pausa"
+        }
+      ],
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/perro_ladrido_01",
+          "enSeg": 1,
+          "volumenDb": -18,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "BALTIC",
+      "texto": "Se quedó con Adam, y volvió a navegar en el mismo barco que lo encontró. Y tú, ¿qué nombre le habrías puesto?",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.6,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/barco_bocina",
+          "enSeg": 0.2,
+          "volumenDb": -22,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/perro_ladrido_01",
+          "enSeg": 4.2,
+          "volumenDb": -16,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    }
+  ]
+}

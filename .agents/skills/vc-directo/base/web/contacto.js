@@ -157,7 +157,9 @@ export function crearMedidor({ MeshBVH }) {
     return mundo.flatMap(partes).some((q) => cajas.some((c) => c.intersectsBox(q.caja) && arbol(q.g).intersectsBox(c, q.inv)));
   };
   const metido = (puntos, obj) => { const ps = partes(obj); let h = 0; for (const p of puntos) h = Math.max(h, hondura(p, ps)); return h; };
-  return { contacto, cruce, vestir, enSuRopa, metido, piel, seVe, apoyado };
+  /** Puntos de la superficie de un objeto, en el mundo. */
+  const superficie = (obj, n = 90) => partes(obj).flatMap((q) => puntosDe(q.g).filter((_, i) => i % Math.ceil(260 / n) === 0).map((p) => p.clone().applyMatrix4(q.M)));
+  return { superficie, contacto, cruce, vestir, enSuRopa, metido, piel, seVe, apoyado };
 }
 
 /** Cuenta cuántas veces sale cada gesto en todo el video. Un gesto que sigue tras un corte es el mismo. Devuelve los que acaban de salir por tercera vez o más. */

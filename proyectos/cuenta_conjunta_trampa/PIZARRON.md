@@ -4,7 +4,7 @@
 
 - **Título:** cuenta_conjunta_trampa
 - **Modo:** Flash 3D (un solo agente, sin preguntas; no pasa por `npm run cerrar`)
-- **Estado:** **VIDEO LISTO · falta: textos y copias para cada red** · 12 beats (60.9 s) · **Estilo:** Flash 3D · **Skill visual:** `vc-directo`
+- **Estado:** **VIDEO LISTO · falta: textos** · 12 beats (60.9 s) · **Estilo:** Flash 3D · **Skill visual:** `vc-directo`
 
 ## Estaciones
 | Estación | Estado | Detalle |

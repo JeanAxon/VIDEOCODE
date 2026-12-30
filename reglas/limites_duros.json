@@ -24,8 +24,9 @@
     "descripcion": "Promedio de palabras por frase de todo el guion (puerta QA palabras_por_frase cuando el perfil exige límites). En Fase A cada frase va con punto y ≤14 palabras (regla de prosodia), pero el promedio no debe bajar de min: frases de 6-8 palabras pasan Fase A y fallan la puerta por cortas. Objetivo práctico al redactar: promedio 11-14 palabras/frase."
   },
   "musica": {
-    "pistaRecomendada": "misterio",
+    "pistaRecomendada": "stupy_doo_audio_1_original",
     "pistasPermitidas": [
+      "stupy_doo_audio_1_original",
       "misterio",
       "salto_intriga",
       "salto_calida",
@@ -41,6 +42,7 @@
       "fondo_sobre_v1"
     ],
     "archivosPermitidos": [
+      "libreria/audio/musica/stupy_doo_audio_1_original.wav",
       "libreria/audio/musica/misterio.wav",
       "libreria/audio/musica/salto_intriga.wav",
       "libreria/audio/musica/salto_calida.wav",
@@ -334,7 +336,7 @@
   "perfilPorDefecto": "stupy_doo",
   "perfiles": {
     "stupy_doo": {
-      "descripcion": "Perfil editorial viral por defecto (Stupy Doo / Papel 2D), duración y palabras libres (decisión 2026-12-21; 90–130 s y 200–360 palabras quedan solo como referencia); velocidad y pausas adaptables según el tipo de video (150–205 WPM, 1.0–1.12x).",
+      "descripcion": "Perfil editorial viral por defecto (Stupy Doo / Papel 2D), duración y palabras libres (decisión 2026-12-21; los min y max de abajo no se exigen ni son un objetivo); velocidad y pausas adaptables según el tipo de video (150–205 WPM, 1.0–1.12x).",
       "palabras_totales": {
         "min": 200,
         "max": 360,

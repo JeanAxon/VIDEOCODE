@@ -2,22 +2,23 @@
 
 > Autogenerado por `npm run rendimiento` y `npm run lazo`. No se edita a mano. Basta leer este archivo: no abras capturas, CSV ni postmortems.
 
-**Orden para el siguiente lote:** FRENA: la retención cayó 9 puntos. Vuelve a la estructura de `cuenta_congelada` y no pruebes cambios en los videos de fórmula.
+**Orden para el siguiente lote:** CORRIGE MITAD: cambia solo la mitad: adelanta el giro y abre una pregunta nueva antes de la caída. Pruébalo en 1 video; los de fórmula copian la estructura de `transferencia_desconocida_trampa_flash`.
 
 - **Meta:** retención ≥ 25 % y ≥ 1.5 compartidos por mil vistas.
-- **P (ahora):** gancho en 3 de 5; retención mediana 15 %, faltan 10 puntos.
-- **I (acumulado):** gancho en 9 de los últimos 15, 9 con causa confirmada → **candidata a regla**.
-- **D (tendencia):** 24 % → 15 % (-9); se considera ruido por debajo de 5.
+- **P (ahora):** mitad en 2 de 5; retención mediana 29 %, faltan 0 puntos.
+- **I (acumulado):** gancho en 7 de los últimos 15, 7 con causa confirmada → **candidata a regla**.
+- **D (tendencia):** 15 % → 29 % (+14); se considera ruido por debajo de 5.
 
 ## Lote
 
-Lote 3: 3/5 videos, 0 medidos. Base: 23.5 %.
+Lote 3: 4/5 videos, 0 medidos. Base: 22 %.
 
 | Video | Tipo | Cambio probado | Predicho | Real | Decisión |
 |---|---|---|---:|---:|---|
 | `codigo_seis_numeros_v2` | formula | Estructura de cuenta_congelada (La perdida de golpe) en 3D modo pesado: perdida inmediata en beat 1, bloqueo/intento familiar en beat 2, giro del buzon de voz y regla de los 7 dias | 30 % | — | — |
 | `desenchufas_tus_aparatos_todos` | formula | Gancho que niega la creencia antes de los 3 segundos y muestra la cifra comparativa en el beat 2 | 32 % | — | — |
 | `lavar_el_pollo` | exploratorio | Gancho de dos bandos (suegra y tu) con experimento real y giro en el que pierden los dos | 30 % | — | — |
+| `sarten_en_llamas` | cambio | receta recorrido (un sentimiento por frase) en un tema de casa, fuera del dinero y las estafas | 45 % | — | — |
 
 ## Recetas del gancho
 
@@ -26,12 +27,13 @@ Se eligen con `npm run receta`: el dueño, la más apropiada para el tema o el s
 | Receta | Videos | Medidos | Ret % mediana |
 |---|---:|---:|---:|
 | El remedio falla | 0 | 0 | — |
-| La pérdida de golpe | 1 | 0 | — |
+| La pérdida de golpe | 2 | 0 | — |
 | Llega la amenaza | 0 | 0 | — |
 | Le pasó a alguien | 0 | 0 | — |
 | Lo que creías está al revés | 1 | 0 | — |
 | Eso no está de adorno | 0 | 0 | — |
 | Dos bandos | 1 | 0 | — |
+| Recorrido de sentimientos | 1 | 0 | — |
 
 ## Videos (del más nuevo al más antiguo)
 
@@ -39,9 +41,19 @@ Lectura: las capturas del dueño, que son finales; sin ellas, la primera desde e
 
 | Video | Publicado | Día | Vistas | Ret % | 3 s % | 20 s % | Caída s | Comp/1k | Com/1k | Guard/1k | Causa |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| `mujeres_al_volante` | 2026-12-25 | 0* | 836 | 15.5 | — | — | — | 0 | 0 | 2.39 | gancho? |
-| `cajero_billete_falso` | 2026-12-24 | 1* | 10565 | 38.5 | — | — | — | 1.33 | 0 | 1.14 | cierre |
-| `cuenta_congelada_definitivo` | 2026-12-24 | 1* | 10289 | 18.9 | — | — | — | 0.78 | 0 | 1.36 | gancho? |
+| `beneficiario_menor_edad_flash` | 2026-12-28 | 1* | 4207 | 37.7 | — | — | — | 1.43 | 0 | 2.38 | cierre |
+| `transferencia_desconocida_trampa_flash` | 2026-12-27 | 2 | 263977 | 54 | 51.7 | 40.2 | 6 | 7.25 | 0.15 | — | ninguna |
+| `ventilador_cuarto_vacio` | 2026-12-27 | 2* | 4443 | 38.2 | — | — | — | 0.45 | 0 | 1.13 | cierre |
+| `desenchufas_tus_aparatos_todos` | 2026-12-27 | 2* | 4456 | 23.3 | — | — | — | 0.22 | 0 | 0.9 | mitad? |
+| `lavar_el_pollo` | 2026-12-27 | 2* | 4796 | 28.2 | — | — | — | 1.04 | 0 | 1.88 | cierre |
+| `estatura_hijos_pareja` | 2026-12-26 | 3* | 20229 | 27.2 | — | — | — | 1.09 | 0.3 | 3.31 | cierre |
+| `despertar_3am_todas_las_noches` | 2026-12-25 | 4* | 11767 | 30.5 | — | — | — | 0.68 | 0.08 | 1.44 | cierre |
+| `pollo_naranja` | 2026-12-25 | 4* | 2839 | 9.4 | — | — | — | 3.52 | 0 | 1.76 | gancho? |
+| `tres_cocos` | 2026-12-25 | 4* | 3250 | 21.6 | — | — | — | 0.92 | 0 | 3.38 | mitad? |
+| `codigo_seis_numeros` | 2026-12-25 | 4 | 4577 | 23 | 43.7 | FB no lo da | 7 | 0.66 | 0 | — | mitad? |
+| `mujeres_al_volante` | 2026-12-25 | 4 | 3436 | 21 | 64.6 | 33.5 | 6 | 0.29 | 0 | — | mitad |
+| `cajero_billete_falso` | 2026-12-24 | 5* | 15750 | 37 | — | — | — | 1.4 | 0 | 1.33 | cierre |
+| `cuenta_congelada_definitivo` | 2026-12-24 | 5* | 10556 | 18.9 | — | — | — | 0.85 | 0 | 1.42 | gancho? |
 | `policoria_dos_pupilas` | 2026-12-23 | 2 | 56735 | 37 | 72.5 | 45.1 | 11 | 0.25 | 0.02 | — | cierre |
 | `cajero_no_entrego_dinero_v2` | 2026-12-22 | 3 | 46115 | 29 | 62.6 | 38.2 | 6 | 2.78 | 0.04 | — | ninguna |
 | `tres_comidas_al_dia` | 2026-12-21 | 4 | 514 | 15 | 34.8 | 20.7 | 6 | 1.95 | 0 | — | gancho |
@@ -84,8 +96,8 @@ Lectura: las capturas del dueño, que son finales; sin ellas, la primera desde e
 | `papeleta_cpccs_2026` | 2026-11-29 | 26 | 14031 | 26 | 44.1 | 31.9 | 7 | 2.49 | 1.78 | — | ninguna |
 | `elecciones_catamayo_2026` | 2026-11-28 | 27 | 9197 | 15 | 46.9 | 12.5 | 5 | 0.65 | 2.39 | — | gancho |
 
-**Datos incompletos** (publicados, «*»): `cuenta_congelada_definitivo`, `cajero_billete_falso`, `mujeres_al_volante`. No cuentan en las conclusiones hasta tener sus capturas.
+**Datos incompletos** (publicados, «*»): `cuenta_congelada_definitivo`, `cajero_billete_falso`, `tres_cocos`, `pollo_naranja`, `despertar_3am_todas_las_noches`, `estatura_hijos_pareja`, `lavar_el_pollo`, `desenchufas_tus_aparatos_todos`, `ventilador_cuarto_vacio`, `beneficiario_menor_edad_flash`. No cuentan en las conclusiones hasta tener sus capturas.
 
-**En pruebas** (sin publicar, fuera del plan hasta pasarlos a oficial): `beneficiario_hijo_o_pareja`, `beneficiario_menor_edad`, `casa_por_dentro` (sin video), `celular_cuando_falleces`, `codigo_seis_numeros`, `empleado_del_mes` (sin video), `gusanos_transparentes_ojo`, `montes_mas_altos` (sin video), `orejas_crecen_edad` (sin video), `panza_25`, `prueba_modo_auto`, `transferencia_desconocida_trampa` (sin video), `tres_cocos`.
+**En pruebas** (sin publicar, fuera del plan hasta pasarlos a oficial): `beneficiario_hijo_o_pareja`, `beneficiario_hijo_o_pareja_flash`, `beneficiario_menor_edad`, `beneficiario_menor_edad_flash`, `casa_por_dentro` (sin video), `celular_cuando_falleces`, `celular_cuando_falleces_flash`, `codigo_seis_numeros`, `directo_ensayo_abrigo`, `directo_ensayo_boca` (sin video), `directo_ensayo_cabezas`, `directo_ensayo_caras`, `directo_ensayo_deportes`, `directo_ensayo_expresion` (sin video), `directo_ensayo_foto`, `directo_ensayo_foto2` (sin video), `directo_ensayo_gato`, `directo_ensayo_gato2` (sin video), `directo_ensayo_jarra`, `directo_ensayo_ordenes`, `directo_ensayo_rayos` (sin video), `directo_ensayo_secuencia`, `empleado_del_mes` (sin video), `gusanos_transparentes_ojo`, `montes_mas_altos` (sin video), `orejas_crecen_edad` (sin video), `orejas_crecen_edad_flash`, `panza_25`, `prueba_modo_auto`, `transferencia_desconocida_trampa` (sin video), `transferencia_desconocida_trampa_flash`, `tres_cocos`.
 
-_Actualizado: 2026-12-27_
+_Actualizado: 2026-12-29_

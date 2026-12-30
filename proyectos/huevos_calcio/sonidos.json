@@ -1,0 +1,79 @@
+{
+  "necesidades": [
+    {
+      "nombre": "huevo_romper",
+      "descripcion": "Cascarón de huevo que se rompe",
+      "categoria": "impacto",
+      "buscar": "egg crack",
+      "fabricar": {
+        "tipo": "crujido",
+        "tono": "agudo",
+        "seg": 0.5
+      }
+    },
+    {
+      "nombre": "sarten_freir",
+      "descripcion": "Huevo friéndose en sartén",
+      "categoria": "impacto",
+      "buscar": "frying sizzle",
+      "fabricar": {
+        "tipo": "vapor",
+        "tono": "agudo",
+        "seg": 2.5
+      }
+    }
+  ],
+  "ambientes": [],
+  "musica": [
+    {
+      "energia": "gancho",
+      "beat": "beat_01"
+    },
+    {
+      "energia": "fuerte",
+      "palabra": "probable",
+      "golpe": true,
+      "beat": "beat_01"
+    },
+    {
+      "energia": "ritmo",
+      "beat": "beat_02"
+    },
+    {
+      "energia": "tension",
+      "palabra": "arena",
+      "golpe": true,
+      "beat": "beat_04"
+    },
+    {
+      "energia": "calma",
+      "beat": "beat_05"
+    },
+    {
+      "energia": "tension",
+      "palabra": "altera",
+      "golpe": true,
+      "beat": "beat_07"
+    },
+    {
+      "energia": "ritmo",
+      "beat": "beat_08"
+    },
+    {
+      "energia": "ritmo",
+      "palabra": "fácil",
+      "golpe": true,
+      "beat": "beat_09"
+    },
+    {
+      "energia": "maximo",
+      "palabra": "tirarlo",
+      "golpe": true,
+      "beat": "beat_10"
+    },
+    {
+      "energia": "cierre",
+      "beat": "beat_11"
+    }
+  ]
+}

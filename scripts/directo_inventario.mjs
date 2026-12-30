@@ -8,7 +8,7 @@ const GRUPOS = ['personas', 'lugares', 'objetos'];
 /** ella, el, amiga y vecino vienen con la base: persona('ella'), sin copiar nada. Los del mismo nombre de otros videos son otros muñecos. */
 export const deLibreria = (e) => e.pieza.startsWith('libreria/');
 const DE_LIBRERIA = 'libreria/piezas3d';
-const CON_GENTE = ['piezas_directo/persona.js', 'piezas_directo/persona_cocina.js', 'llamada_voz_clonada/persona.js', 'lavar_el_pollo/persona.js']; // los que actúan con gente(), los corregidos primero
+const CON_GENTE = ['piezas_directo/persona.js', 'piezas_directo/persona_cocina.js']; // los de la base única (libreria/personajes3d); los de videos viejos no llevan sus mejoras y están apartados en el catálogo
 const VESTUARIO = new Set(['ropa_epoca', 'abrigo', 'pliegues'].map((n) => `piezas_directo/${n}.js`)); // visten a una persona: van con persona(), no con pieza()
 /** Los cuatro de la librería son más realistas: si el guion pide a alguien más, los reemplaza uno de los otros. */
 const DOBLES = { ella: ['hija', 'nuera', 'cientifica'], el: ['novio', 'hermano', 'hijo'], amiga: ['nuera', 'hija', 'cientifica'], vecino: ['hermano', 'hijo', 'novio'] };

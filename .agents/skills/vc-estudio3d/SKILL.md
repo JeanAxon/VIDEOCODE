@@ -1,6 +1,6 @@
 ---
 name: vc-estudio3d
-description: Estación 3C de VIDEOCODE: diseña y anima escenas 3D estilizadas con @libreria/estudio3d/index.js (personajes articulados con 23 emociones de cara y cuerpo y 13 animaciones, escenarios cotidianos y de feria, 4 looks de iluminación 3 puntos + rim light, 8 planos cinematográficos 3D y VFX volumétricos). Úsala cuando el video sea en estilo Estudio 3D / Pixar estilizado o híbrido 2D↔3D.
+description: Estación 3C de VIDEOCODE: diseña y anima escenas 3D estilizadas con @libreria/estudio3d/index.js (personajes articulados con emociones de cara y cuerpo y animaciones, escenarios cotidianos y de feria, 4 looks de iluminación 3 puntos + rim light, 8 planos cinematográficos 3D y VFX volumétricos). Úsala cuando el video sea en estilo Estudio 3D / Pixar estilizado o híbrido 2D↔3D.
 ---
 
 # Estación 3C: Estudio 3D Animado — VIDEOCODE
@@ -37,6 +37,7 @@ Construye escenas 3D estilizadas y cinematográficas usando `@libreria/estudio3d
 ## Reglas duras de calidad visual 3D
 
 1. **Iluminación cinematográfica, texturas PBR y efectos volumétricos (prohibido cajas lisas sin textura):**
+   - **Fotografía por nombre:** `"foto": "intriga"` en `proyecto.json` (arriba, o en un beat y vale desde ahí) tiñe las luces y pone color y contraste sola: `hogar intriga clinica epoca dinero campo taller revelacion`. Se elige sola por el tema al compilar el guion; para cambiarla, edítala ahí y quita `fotoAutomatica`. No programes luces por video ni la sumes a `aplicarLookCine3D`. Con motor propio, sin `crearTimeline`: `crearFotografia` de `@motor/postProceso.js`.
    - Nunca dejes materiales de color plano liso ni iluminación neutra. Usa `aplicarLookCine3D(ctx, preset)` (`pixar_dorado` | `noir_electrico` | `estudio_vibrante` | `alerta_dramatica`), texturas Canvas + `bumpMap` (`crearTexturaPintada`), sombras de contacto (`crearSombraContacto3D`) y efectos atmosféricos 3D (`crearEfectosAtmosfera3D`: `polvo_dorado`, `lluvia_neon`, god rays y halos aditivos en farolas/lámparas).
 2. **Escenarios habitables a escala humana real (adulto ≈ 1.75 u):**
    - **Cotidianos (`escenariosCotidianos3d.js`):** `crearEscenarioCalleUrbana3D({ modo: 'dia'|'tarde'|'noche' })`, `crearEscenarioOficina3D()`, `crearEscenarioSalaHogar3D()`.

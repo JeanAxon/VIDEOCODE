@@ -18,6 +18,8 @@ Carpeta limpia para tus nuevas pistas de música de fondo.
 
 ## Música de los videos nuevos
 
+Desde el 2026-12-29 es `stupy_doo_audio_1_original`, por orden del dueño (es de otro canal: puede traer un reclamo). `misterio` queda para cuando pida música a medida.
+
 `misterio` (aprobada por el dueño el 2026-12-27): acordes menores que flotan, pulso apagado y un boom grande. El WAV es una muestra de 48 s para la mezcla base; la mezcla final la compone a la medida de cada guion con `scripts/musica_misterio.mjs`.
 
 ## Firma «Salto» (solo si el guion la nombra)

@@ -1,0 +1,82 @@
+{
+  "beat_01": {
+    "duracion": 4.55,
+    "vozIni": 0,
+    "vozFin": 4.25,
+    "titular": "Salvarla con agua",
+    "palabras": [
+      {
+        "txt": "Para",
+        "t0": 0,
+        "t1": 0.31,
+        "clave": null
+      },
+      {
+        "txt": "quemar",
+        "t0": 0.31,
+        "t1": 0.75,
+        "clave": null
+      },
+      {
+        "txt": "tu",
+        "t0": 0.75,
+        "t1": 0.94,
+        "clave": null
+      },
+      {
+        "txt": "cocina",
+        "t0": 0.94,
+        "t1": 1.38,
+        "clave": null
+      },
+      {
+        "txt": "basta",
+        "t0": 1.38,
+        "t1": 1.75,
+        "clave": null
+      },
+      {
+        "txt": "con",
+        "t0": 1.75,
+        "t1": 2,
+        "clave": null
+      },
+      {
+        "txt": "que",
+        "t0": 2,
+        "t1": 2.25,
+        "clave": null
+      },
+      {
+        "txt": "corras",
+        "t0": 2.25,
+        "t1": 2.69,
+        "clave": null
+      },
+      {
+        "txt": "a",
+        "t0": 2.69,
+        "t1": 2.81,
+        "clave": null
+      },
+      {
+        "txt": "salvarla",
+        "t0": 2.81,
+        "t1": 3.38,
+        "clave": null
+      },
+      {
+        "txt": "con",
+        "t0": 3.38,
+        "t1": 3.63,
+        "clave": null
+      },
+      {
+        "txt": "agua.",
+        "t0": 3.63,
+        "t1": 4.25,
+        "clave": null
+      }
+    ]
+  }
+}

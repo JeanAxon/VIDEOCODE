@@ -35,6 +35,7 @@ import {
   rutaRelativaRepo as rutaRelativa,
 } from './nucleo_proyectos.mjs';
 import { conMarca, contarMarca, enObjetos, huellaMarca, opcionesObjetos } from './marca.mjs';
+import { GRUPO_CERRADO, TECHO } from './calidad_entrega.mjs';
 import { calcularHashBeatDeclarativo } from './esquema_escenas.mjs';
 import { cargarEnvLocal } from './proveedores_voz/registro.mjs';
 
@@ -412,10 +413,8 @@ function argsCodificador(codificador, rutaSegmento, escalaCaptura, proyecto) {
     'bt709',
     '-color_range',
     'tv',
-    '-maxrate',
-    '10M',
-    '-bufsize',
-    '20M',
+    ...TECHO,
+    ...GRUPO_CERRADO[codificador === 'nvenc' ? 'nvenc' : 'x264'],
     '-pix_fmt',
     'yuv420p',
   ];
@@ -429,7 +428,7 @@ function argsCodificador(codificador, rutaSegmento, escalaCaptura, proyecto) {
       '-rc',
       'vbr',
       '-cq',
-      '19',
+      '17',
       '-b:v',
       '0',
       ...entrega,
@@ -442,7 +441,7 @@ function argsCodificador(codificador, rutaSegmento, escalaCaptura, proyecto) {
     '-preset',
     'veryfast',
     '-crf',
-    '18',
+    '16',
     ...entrega,
     ...comun,
   ];
@@ -1482,7 +1481,7 @@ export function calcularHashComunProyecto(rutas, formato, encoderResuelto, fpsEf
   const carpetaProyectoAbs = path.resolve(rutas.carpetaProyecto);
   const hash = crypto.createHash('sha256');
   hash.update(
-    `v3|${capturaSegura ? 'segura-nativa|' : ''}captura=${escalaCaptura}|entrada=${ANCHO}x${ALTO}|salida=${ANCHO_SALIDA}x${ALTO_SALIDA}|${fpsEfectivo}|${formato}|${encoderResuelto}|marca=${huellaMarca(path.basename(carpetaProyectoAbs), marca || [])}`
+    `v4|${capturaSegura ? 'segura-nativa|' : ''}captura=${escalaCaptura}|entrada=${ANCHO}x${ALTO}|salida=${ANCHO_SALIDA}x${ALTO_SALIDA}|${fpsEfectivo}|${formato}|${encoderResuelto}|marca=${huellaMarca(path.basename(carpetaProyectoAbs), marca || [])}`
   );
   // Un cambio en la librería o el motor también invalida los segmentos cacheados del render incremental.
   for (const dir of ['motor', 'libreria']) {

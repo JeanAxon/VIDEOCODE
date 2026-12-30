@@ -6,7 +6,7 @@
 - **De prueba:** fuera del plan del canal y no se publica. Si al dueño le gusta: `npm run prueba -- --proyecto=codigo_seis_numeros --oficial --confirmado-en-chat`
 - **Modo:** rápido (solo piezas que ya existen)
 - **Quién hace y quién revisa:** guion: lo hace un agente, lo revisa el dueño · imagenes: lo hace un agente, lo revisa el dueño · voz: lo hace un agente, lo revisa el dueño
-- **Estado:** **PRUEBA CON VIDEO · no se publica** · 8 beats (59.5 s) · **Estilo:** Personajes 2D · **Skill visual:** `vc-laboratorio2d`
+- **Estado:** **PUBLICADO el 2026-12-25** · 8 beats (59.5 s) · **Estilo:** Personajes 2D · **Skill visual:** `vc-laboratorio2d`
 - **Gasto acumulado:** 22.4 M tokens (~13.9 USD API) · recargado 0.1 M
 
 ## Estaciones
@@ -24,8 +24,8 @@
 - Ningún fallo registrado en las compuertas corridas hasta ahora.
 
 ## Siguiente paso (contexto mínimo obligatorio)
-- **Estación:** `terminado (prueba)` · **Modelo recomendado:** `ninguno: decide el dueño`
-- **Skill única a cargar:** `ninguna`
-- **Acción exacta:** Video de prueba hecho: no hay nada pendiente. Solo si el dueño dice que le gusta se pasa a oficial
-- **Lee SOLO:** `proyectos/codigo_seis_numeros/PIZARRON.md`
+- **Estación:** `publicado` · **Modelo recomendado:** `ninguno: no se lanzan agentes`
+- **Skill única a cargar:** `vc-aprender (solo si hay capturas sin leer)`
+- **Acción exacta:** No hay nada que producir. Cuando el video deje de crecer, el dueño deja sus capturas en `rendimiento/` y se corre `npm run rendimiento`
+- **Lee SOLO:** `proyectos/codigo_seis_numeros/PIZARRON.md`, `proyectos/codigo_seis_numeros/guion.json`
 - **PROHIBIDO leer (ahorro de contexto):** `AVANCE.md` completo, `qa_resultados.json` completo, `utileria/anclasPalabras.js`, `libreria/*.js` enteros, respaldos (`.snapshots/`, `piezas_previas/`), beats ya aprobados que no vayas a tocar ni skills de otras estaciones.

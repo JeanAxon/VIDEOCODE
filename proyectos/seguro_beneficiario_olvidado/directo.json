@@ -1,0 +1,242 @@
+{
+ "voz": "narrador_principal",
+ "musica": "stupy_doo_audio_1_original",
+ "titulo": "EL PAPEL",
+ "partes": [
+  {
+   "texto": "Tu ex puede cobrar tu seguro de vida, aunque lleves años pagándolo sin fallar.",
+   "pausa": 0.2,
+   "musica": [
+    {
+     "energia": "fuerte",
+     "palabra": "ex",
+     "golpe": true
+    }
+   ],
+   "sfx": [
+    [
+     "banco_ampliado/monedas_caer_01",
+     0.15,
+     -14
+    ]
+   ]
+  },
+  {
+   "texto": "Ernesto lleva veinticinco años pagando el suyo, y hoy quiere enseñárselo a su esposa como regalo.",
+   "pausa": 0.15,
+   "sfx": [
+    [
+     "banco_cc0/papel_01",
+     4.6,
+     -14
+    ]
+   ]
+  },
+  {
+   "texto": "Lucía abre la carpeta sonriendo, busca quién va a cobrar, y lee despacio [pausa larga] Marta.",
+   "pausa": 0.25,
+   "musica": [
+    {
+     "energia": "maximo",
+     "palabra": "Marta",
+     "golpe": true,
+     "calla": "lee"
+    }
+   ],
+   "sfx": [
+    [
+     "banco_cc0/pagina_pasar_01",
+     0.5,
+     -13
+    ],
+    [
+     "banco_ampliado/golpe_seco_01",
+     5.05,
+     -9
+    ]
+   ]
+  },
+  {
+   "texto": "Marta fue su primera esposa, y él no la ha vuelto a ver en dieciocho años.",
+   "pausa": 0.15,
+   "sfx": [
+    [
+     "banco_cc0/pagina_pasar_01",
+     0.1,
+     -15
+    ]
+   ]
+  },
+  {
+   "texto": "Ernesto promete hacer un testamento hoy mismo, para dejarle absolutamente todo a Lucía.",
+   "pausa": 0.15,
+   "sfx": [
+    [
+     "banco_ampliado/lapiz_escribir_01",
+     1.2,
+     -15
+    ],
+    [
+     "banco_cc0/papel_01",
+     3.2,
+     -14
+    ]
+   ]
+  },
+  {
+   "texto": "Pero el testamento no suele bastar, porque la aseguradora le paga al nombre que tiene en su papel.",
+   "pausa": 0.2,
+   "musica": [
+    {
+     "energia": "fuerte",
+     "palabra": "bastar",
+     "golpe": true
+    }
+   ],
+   "sfx": [
+    [
+     "banco_ampliado/monedas_caer_01",
+     3.2,
+     -13
+    ]
+   ]
+  },
+  {
+   "texto": "Y sería peor si algún día renunció por escrito a cambiarlo, porque ese nombre ya no se movería.",
+   "pausa": 0.2,
+   "sfx": [
+    [
+     "banco_ampliado/candado_cerrar_01",
+     1.4,
+     -10
+    ]
+   ]
+  },
+  {
+   "texto": "Él revisa la póliza renglón por renglón, y por suerte esa renuncia no aparece.",
+   "pausa": 0.15,
+   "sfx": [
+    [
+     "banco_cc0/pagina_pasar_01",
+     0.9,
+     -14
+    ]
+   ]
+  },
+  {
+   "texto": "En vez de dejarlo para el lunes, va esa misma mañana y escribe el nombre de Lucía.",
+   "pausa": 0.15,
+   "musica": [
+    {
+     "energia": "fuerte",
+     "palabra": "Lucía",
+     "golpe": true
+    }
+   ],
+   "sfx": [
+    [
+     "banco_ampliado/puerta_abrir_01",
+     0.1,
+     -14
+    ],
+    [
+     "banco_ampliado/lapiz_escribir_01",
+     3.2,
+     -14
+    ],
+    [
+     "banco_ampliado/sello_estampar_01",
+     4.2,
+     -9
+    ]
+   ]
+  },
+  {
+   "texto": "También anota a su hija como segunda, por si un día Lucía ya no puede cobrar.",
+   "pausa": 0.2,
+   "sfx": [
+    [
+     "banco_ampliado/lapiz_escribir_01",
+     0.4,
+     -15
+    ]
+   ]
+  },
+  {
+   "texto": "Al salir pregunta por su ahorro para el retiro, y ahí sigue Marta, así que también lo cambia.",
+   "pausa": 0.2,
+   "musica": [
+    {
+     "energia": "maximo",
+     "palabra": "Marta",
+     "golpe": true
+    }
+   ],
+   "sfx": [
+    [
+     "banco_cc0/pagina_pasar_01",
+     3.1,
+     -12
+    ],
+    [
+     "banco_ampliado/sello_estampar_01",
+     4.6,
+     -9
+    ]
+   ]
+  },
+  {
+   "texto": "Mándale esto a quien guarda su póliza en un cajón y jura que su familia está protegida.",
+   "pausa": 0.3,
+   "sfx": [
+    [
+     "banco_ampliado/cajon_madera_01",
+     2.0,
+     -12
+    ]
+   ]
+  }
+ ],
+ "fuentes": [
+  {
+   "dato": "La aseguradora queda liberada si paga según la designación de beneficiarios más reciente hecha conforme al contrato (art. 175, Ley sobre el Contrato de Seguro, México)",
+   "url": "https://www.gob.mx/cms/uploads/attachment/file/235518/Ley_Sobre_el_Contrato_de_Seguro_04_04_2013.pdf",
+   "partes": [
+    1,
+    6
+   ]
+  },
+  {
+   "dato": "Un testamento no sustituye la designación del seguro de vida de empleados federales (FEGLI, EE. UU.)",
+   "url": "https://www.opm.gov/frequently-asked-questions/domestic-partner-benefits-faq/beneficiary/in-regards-to-designation-an-employee-can-designate-a-trust-true-also-it-is-true-that-nothing-including-a-will-can-trump-a-designation/",
+   "partes": [
+    6
+   ]
+  },
+  {
+   "dato": "Egelhoff contra Egelhoff (2001): la exesposa siguió como beneficiaria del seguro y la pensión de la empresa tras el divorcio",
+   "url": "https://www.law.cornell.edu/supct/html/99-1529.ZS.html",
+   "partes": [
+    1,
+    4,
+    11
+   ]
+  },
+  {
+   "dato": "El asegurado puede renunciar a cambiar al beneficiario; la renuncia debe constar en la póliza y comunicarse (art. 176)",
+   "url": "https://www.gob.mx/cms/uploads/attachment/file/235518/Ley_Sobre_el_Contrato_de_Seguro_04_04_2013.pdf",
+   "partes": [
+    7,
+    8
+   ]
+  },
+  {
+   "dato": "El asegurado nombra beneficiario sin permiso de la aseguradora, por todo o parte del seguro; si el único beneficiario muere antes y no hay otro, el dinero va a la sucesión (arts. 174 y 175)",
+   "url": "https://www.gob.mx/cms/uploads/attachment/file/235518/Ley_Sobre_el_Contrato_de_Seguro_04_04_2013.pdf",
+   "partes": [
+    9,
+    10
+   ]
+  }
+ ]
+}

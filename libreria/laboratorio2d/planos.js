@@ -23,7 +23,7 @@ import {
 import { crearSubtitulosLab } from './subtitulos.js';
 
 import { PLANTILLAS_LAB, VERSION_ESCENAS_DIRECTOR } from './catalogo.js';
-import { construirBeatsDirector } from './director.js';
+import { construirBeatsDirector, fotoDeEscenas } from './director.js';
 
 export { PLANTILLAS_LAB };
 export const VERSION_LAB = 'laboratorio2d/1';
@@ -581,6 +581,7 @@ export function construirBeatsLaboratorio(escenas, anclas = null) {
     beat._declarativo = true;
     beat._plantilla = b.plantilla;
     beat._versionLab = VERSION_LAB;
+    Object.assign(beat, fotoDeEscenas(escenas, b.id));
     return beat;
   });
 }

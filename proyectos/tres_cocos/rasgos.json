@@ -1,0 +1,75 @@
+{
+  "version": "rasgos/1",
+  "proyecto": "tres_cocos",
+  "creadoEn": "2026-12-29T15:25:58.105Z",
+  "actualizadoEn": "2026-12-29T15:25:58.105Z",
+  "nota": "rasgos/prediccion/calidad se congelan una vez (usa --forzar para recalcular). lecturas[] acumula el rendimiento: ventana prematura = Día 0-1, no concluye; dia2 filtra; dia7 es estable. Las etiquetas son heurísticas del canal (APRENDIZAJES.md), no puertas de limites_duros.json.",
+  "publicacion": {
+    "idPublicacion": "29594626190231180",
+    "fecha": "12/25/2026 12:22",
+    "enlace": "https://www.facebook.com/reel/2442732619797305/",
+    "titulo": "Con un coco puedes hacer aceite y leche",
+    "duracionPublicadaSeg": 53,
+    "publicacionesEnRendimiento": 1
+  },
+  "rasgos": {
+    "duracionSeg": 52.63333333333333,
+    "fuenteDuracion": "audio_tiempos.json",
+    "beats": 11,
+    "palabras": 150,
+    "wpm": 171,
+    "sfx": 51,
+    "sfxPorMin": 58.1,
+    "hookTexto": "Con un coco puedes hacer aceite y leche. Y también unas ricas galletas.",
+    "hookPalabras": 13,
+    "hookNumeros": 0,
+    "hookSegundaPersona": 0,
+    "hookPregunta": 0,
+    "arquetipo": "error_comun"
+  },
+  "prediccion": {
+    "ideaCentral": "De tres cocos maduros salen aceite, leche y galletas porque lo que queda en el colador también se usa.",
+    "rubricaEngagement": {
+      "nivel": 2,
+      "disparadorComentarios": "Beat 05: la pulpa que mucha gente tira se vuelve galletas esa misma noche, un hábito de cocina que cada quien compara con el suyo. El cierre pregunta el país y cómo preparan el coco en casa.",
+      "razonCompartir": "Pasarle la receta a quien en la familia prepara coco y tira la pulpa.",
+      "revisor": "Claude (autor del guion; rúbrica no puntuada por el dueño)",
+      "fecha": "2026-12-25"
+    }
+  },
+  "calidad": {
+    "calificacionGlobal": 77.98,
+    "qaCompleto": null,
+    "qaGuionAudio": "aprobado"
+  },
+  "fuentes": {
+    "guion": true,
+    "audio_tiempos": true,
+    "proyecto_json": true,
+    "calificaciones": true,
+    "qa_resultados": false,
+    "qa_guion_audio": true
+  },
+  "lecturas": [
+    {
+      "leidoEn": "2026-12-29T15:25:58.105Z",
+      "datosGeneradosEn": "2026-12-29T15:15:30.333Z",
+      "diasAlGenerar": 4.1,
+      "ventana": "dia2",
+      "vistas": 3250,
+      "retencionPct": 21.6,
+      "segundosMedios": 11.452,
+      "compartidos": 3,
+      "comentarios": 0,
+      "guardados": 11,
+      "reacciones": 33,
+      "compartidosPor1k": 0.923,
+      "comentariosPor1k": 0,
+      "guardadosPor1k": 3.38,
+      "etiquetas": [
+        "riesgo_mitad_dia2(ret sin engagement)",
+        "cierre_se_guarda_no_se_comparte"
+      ]
+    }
+  ]
+}

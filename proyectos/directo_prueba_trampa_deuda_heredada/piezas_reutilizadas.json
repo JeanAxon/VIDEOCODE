@@ -1,0 +1,6 @@
+{
+  "version": "piezas_reutilizadas/1",
+  "archivos": {
+    "utileria/_reuso/trampa_deuda_heredada/utileria/escenarios.js": "proyectos/trampa_deuda_heredada/utileria/escenarios.js"
+  }
+}

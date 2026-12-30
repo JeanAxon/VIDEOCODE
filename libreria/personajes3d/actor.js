@@ -54,10 +54,10 @@ export function crearActor(quien, { altura, ...opciones } = {}) {
   return actor.actualizar();
 }
 
-const ROPA_ESTUDIO = { traje: 'traje', overol: 'overol', bata: 'laboratorio', vestido: 'vestido', vestido_lunares: 'vestido', chamarra: 'sudadera', sueter: 'sueter', sudadera: 'sudadera', mandil: 'casa' };
-/** El mismo actor pedido con las palabras de Estudio 3D: { piel, ropa (color), pantalon, pelo, gorro, vestuario, altura, … }. */
-export function crearPersonajeEstudio3D({ piel = '#F3C5A2', ropa = '#2F6FED', pantalon = '#2B3A55', pelo = 'pelo_corto', gorro, vestuario = 'camisa', altura = 1.75, colorPelo = '#3B2820', colorGorro = '#E04F3E', colorZapatos, colorAcento = '#F5C443', lentes = false, complexion, rasgos, cabeza, expresion = 'neutral' } = {}) {
+const ROPA_ESTUDIO = { traje: 'traje', overol: 'overol', bata: 'laboratorio', vestido: 'vestido', vestido_lunares: 'vestido', chamarra: 'sudadera', sueter: 'sueter', sudadera: 'sudadera', mandil: 'casa', bano: 'bano' };
+/** El mismo actor pedido con las palabras de Estudio 3D (sexo: 'hombre' | 'mujer'; sin él, pelo_largo es mujer): { piel, ropa (color), pantalon, pelo, gorro, vestuario, altura, … }. */
+export function crearPersonajeEstudio3D({ piel = '#F3C5A2', ropa = '#2F6FED', pantalon = '#2B3A55', pelo = 'pelo_corto', gorro, vestuario = 'camisa', altura = 1.75, colorPelo = '#3B2820', colorGorro = '#E04F3E', colorZapatos, colorAcento = '#F5C443', lentes = false, complexion, rasgos, cabeza, sexo, expresion = 'neutral' } = {}) {
   const css = (c) => (c === undefined ? undefined : `#${new THREE.Color(c).getHexString()}`); const largo = pelo === 'pelo_largo'; const tipo = ['gorra', 'casco', 'sombrero'].includes(gorro) ? gorro : null;
-  const a = crearActor({ base: largo ? 'mujer' : 'hombre', piel: css(piel), pelo: css(colorPelo), peinado: /^(calvo|ninguno)$/.test(pelo) ? null : largo ? 'melena' : 'lado', lentes, complexion, ropa: ROPA_ESTUDIO[vestuario] || 'camisa', colores: { ropa: css(ropa), pantalon: vestuario === 'traje' ? undefined : css(pantalon), zapatos: css(colorZapatos), corbata: css(colorAcento) }, ...(tipo && { gorro: { tipo, color: css(colorGorro), acento: css(colorAcento) } }), rasgos }, { altura, ...(cabeza === 'comic' && { cabeza }) });
+  const a = crearActor({ base: (sexo || (largo ? 'mujer' : 'hombre')), piel: css(piel), pelo: css(colorPelo), peinado: /^(calvo|ninguno)$/.test(pelo) ? null : largo ? 'melena' : sexo === 'mujer' ? 'corto' : 'lado', lentes, complexion, ropa: ROPA_ESTUDIO[vestuario] || 'camisa', colores: { ropa: css(ropa), pantalon: vestuario === 'traje' ? undefined : css(pantalon), zapatos: css(colorZapatos), corbata: css(colorAcento) }, ...(tipo && { gorro: { tipo, color: css(colorGorro), acento: css(colorAcento) } }), rasgos }, { altura, ...(cabeza === 'comic' && { cabeza }) });
   return a.cambiarExpresion(expresion);
 }

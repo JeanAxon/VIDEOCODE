@@ -34,6 +34,7 @@ import { ARCHIVO_PRUEBA, estadoPrueba } from './pruebas.mjs';
 import { MODOS, esAuto, esChat, esRapido, estilosDisponibles } from './modo_rapido.mjs';
 import { anotarRespuestaVisual, pendienteDe } from './revision_dueno.mjs';
 import { OPCIONES, OPCIONES_APROBAR, PASOS, REVISIONES, huellaRevision, leerPreguntaAprobar, esManual, esperaRevision, estacionManual, faltaPreguntar, faltaPreguntarRevision, leerPreguntaPaso, motivosPasos, ordenRevisar, pasoDe, revisaDueno, textoPregunta, textoRevision } from './pasos.mjs';
+import { linaje } from './versiones.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const ESTACIONES = ['guion', 'estilo', 'direccion', 'audio', 'escenas', 'publicacion'];
@@ -99,7 +100,8 @@ const huella = (id, archivo, raiz) => {
 export function aplicaReparto(id, raiz = RAIZ) {
   if (!id || id.startsWith('_') || /[^\w-]/.test(id)) return false;
   if (estadoPrueba(id, raiz)) return false; // la marca la pone npm run prueba
-  return !leer(path.join(raiz, 'reglas', 'reparto.json'), { exentos: [] }).exentos.includes(id);
+  const { exentos } = leer(path.join(raiz, 'reglas', 'reparto.json'), { exentos: [] });
+  return !linaje(id, raiz).some((x) => exentos.includes(x)); // la versión de un video anterior a la regla tampoco lo lleva
 }
 
 const terminado = (id, raiz) => leer(path.join(raiz, 'salida', id, 'cierre.json'), {}).fase === 'terminado';

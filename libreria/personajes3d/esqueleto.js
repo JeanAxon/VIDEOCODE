@@ -99,7 +99,7 @@ function entre(o, A, B, fuera, { ancho = 1, largo = 1, alza = false, espejo = 1 
 
 export function crearEsqueleto(persona, material) {
   const reloj = globalThis.RELOJ_TELA; const antes = reloj?.repaso; if (reloj) reloj.repaso = null; // en el repaso de las telas los tubos no se dibujan
-  const { ficha: F, grupo: raiz, torso, cabeza } = persona; const piezas = [];
+  const { ficha: F, grupo: raiz, torso, pecho = torso, cabeza } = persona; const piezas = [];
   const nueva = (g, padre, n = 0) => { const o = n ? new THREE.InstancedMesh(g, material, n) : new THREE.Mesh(g, material); o.frustumCulled = false; o.castShadow = o.receiveShadow = false; o.matrixAutoUpdate = false; o.userData.hueso = true; padre.add(o); piezas.push(o); return o; };
   const kY = F.cuello / 0.86; const kX = persona.rTorso(F.hombro[1] * 0.75) / 0.305; const kP = Math.min(F.cadera / 0.145, persona.rTorso(0.02) / 0.278); const kB = F.rBrazo[1] / 0.063; const kL = Math.min(1.1, F.rPierna[1] / 0.094);
 
@@ -111,7 +111,7 @@ export function crearEsqueleto(persona, material) {
   pV.forEach((p, i) => vertebra(i, p, tV[i], paso * 1.08, mez(0.066, 0.044, i / 16) * kX));
 
   const cartilago = { '-1': null, 1: null }; const PERFIL = [0.40, 0.60, 0.74, 0.85, 0.92, 0.97, 1, 1, 0.98, 0.94, 0.86, 0.74]; const rM = persona.rTorso(F.hombro[1] * 0.7) * 0.80; const hueso = []; const grueso = 0.0112 * Math.min(1, kX) * (0.5 + 0.5 * kY); const Yest = F.cuello - 0.105 * kY;
-  const esternon = nueva(MOLDES.esternon(), torso); const zEst = (y) => { const k = lim((Yest - y) / (0.27 * kY)); return mez(0.112, 0.176, k) * kX * (F.hondo / 0.76); }; const baja = Math.atan2(zEst(Yest - 0.27 * kY) - zEst(Yest), 0.27 * kY);
+  const esternon = nueva(MOLDES.esternon(), pecho); const zEst = (y) => { const k = lim((Yest - y) / (0.27 * kY)); return mez(0.112, 0.176, k) * kX * (F.hondo / 0.76); }; const baja = Math.atan2(zEst(Yest - 0.27 * kY) - zEst(Yest), 0.27 * kY);
   esternon.matrix.makeRotationX(-baja).scale(V3(kX, kY, kX)).setPosition(0, Yest, zEst(Yest));
   const tuboDe = (P, r, claro) => { const t = crearTubo(material, { seg: 26, lados: 8 }).poner(P, r); t.geometry.deleteAttribute('uv'); hueso.push(tono(t.geometry, claro)); };
   for (let i = 0; i < 12; i += 1) {
@@ -129,7 +129,7 @@ export function crearEsqueleto(persona, material) {
   const cab = persona.cine; let quijada = null; const C = cab && crearCraneo(cab); if (cab) { nueva(C.fijo, cab.g).matrix.identity(); quijada = nueva(C.movil, cab.g); }
 
   /* brazos, manos, piernas y pies */
-  const brazos = persona.brazos.map((m) => ({ m, clav: nueva(MOLDES.clavicula(), torso), omo: nueva(MOLDES.escapula(), torso), hum: nueva(MOLDES.humero(), raiz), cub: nueva(MOLDES.cubito(), raiz), rad: nueva(MOLDES.radio(), raiz), dedos: nueva(MOLDES.falange(), m.mano.interior, 19), carpo: nueva(MOLDES.carpo(), m.mano.interior, 8) }));
+  const brazos = persona.brazos.map((m) => ({ m, clav: nueva(MOLDES.clavicula(), pecho), omo: nueva(MOLDES.escapula(), pecho), hum: nueva(MOLDES.humero(), raiz), cub: nueva(MOLDES.cubito(), raiz), rad: nueva(MOLDES.radio(), raiz), dedos: nueva(MOLDES.falange(), m.mano.interior, 19), carpo: nueva(MOLDES.carpo(), m.mano.interior, 8) }));
   const piernas = persona.piernas.map((m) => ({ m, fem: nueva(MOLDES.femur(), raiz), tib: nueva(MOLDES.tibia(), raiz), per: nueva(MOLDES.perone(), raiz), rot: nueva(MOLDES.rotula(), raiz), pie: nueva(MOLDES.pie(), raiz) }));
   const CARPO = [[0.019, -0.002, 0.001], [0.007, 0.001, -0.002], [-0.006, 0.001, -0.001], [-0.017, -0.003, 0.003], [0.021, -0.003, 0.015], [0.008, 0.001, 0.013], [-0.005, 0.001, 0.013], [-0.017, -0.002, 0.016]];
   const palito = (o, i, a, b, r) => { const y = b.clone().sub(a); const d = y.length(); y.divideScalar(d || 1); const x = V3(1, 0, 0).addScaledVector(y, -y.x).normalize(); const z = x.clone().cross(y); base3.makeBasis(x.multiplyScalar(r / 0.1), y.multiplyScalar(d / 0.5), z.multiplyScalar(r / 0.1)).setPosition(a); o.setMatrixAt(i, base3); };
@@ -143,17 +143,17 @@ export function crearEsqueleto(persona, material) {
     for (let i = 0; i < 7; i += 1) { const u = lim(u0 + (1 - u0) * ((i + 0.95) / 7.3)); vertebra(17 + i, c.getPointAt(u), c.getTangentAt(u), alto * 1.05, 0.038 * Math.min(1, F.rCuello / 0.09) * mez(1, 0.92, i / 6)); } columna.instanceMatrix.needsUpdate = true; };
 
   const h = { piezas, brazos, piernas, activo: true, medidas: { kX, kY, kZ: kX * (F.hondo / 0.76) }, seguir() {
-    if (globalThis.RELOJ_TELA?.repaso != null || !h.activo) return h; torso.updateMatrix(); const vuelta = torso.matrix.clone().invert();
+    if (globalThis.RELOJ_TELA?.repaso != null || !h.activo) return h; torso.updateMatrix(); const esp = persona.espalda; esp?.enderezar(true); const D = esp?.doblez; const vuelta = (D ? torso.matrix.clone().multiply(pecho.matrix) : torso.matrix.clone()).invert(); const gPecho = D ? torso.quaternion.clone().multiply(pecho.quaternion) : torso.quaternion;
     cuello(); if (quijada) { const e = persona.expresion || {}; const abre = (e.abreBoca || 0) * (1 - (e.arriba ?? 0.35) * 0.6) * 0.95; quijada.matrix.makeRotationX(abre / 0.24).setPosition(C.eje.x, C.eje.y - abre * 0.12, C.eje.z); quijada.matrixWorldNeedsUpdate = true; }
     for (const b of brazos) {
-      const { s, mano, nudos: { S: S0, E, W } } = b.m; const espejo = s; const S = S0.clone().add(V3(-s * 0.026, -0.022, -0.004).multiplyScalar(kX).applyEuler(torso.rotation)); /* la ficha pone el hombro casi en la piel */ const sube = V3().copy(S).applyMatrix4(vuelta); const a = E.clone().sub(S).normalize(); const c = W.clone().sub(E).normalize(); const fuera = a.clone().cross(c).multiplyScalar(-s); if (fuera.lengthSq() < 1e-6) fuera.set(s, 0, 0); fuera.normalize();
+      const { s, mano, nudos: { S: S0, E, W } } = b.m; const espejo = s; const S = S0.clone().add(V3(-s * 0.026, -0.022, -0.004).multiplyScalar(kX).applyQuaternion(gPecho)); /* la ficha pone el hombro casi en la piel */ const sube = V3().copy(S).applyMatrix4(vuelta); const a = E.clone().sub(S).normalize(); const c = W.clone().sub(E).normalize(); const fuera = a.clone().cross(c).multiplyScalar(-s); if (fuera.lengthSq() < 1e-6) fuera.set(s, 0, 0); fuera.normalize();
       entre(b.clav, V3(s * 0.034 * kX, Yest + 0.022 * kY, zEst(Yest) - 0.004), sube.clone().add(V3(-s * 0.012, 0.036 * kY, -0.012)), V3(0, 1, 0), { alza: true, ancho: 0.20 * kX, espejo: -s });
       b.omo.matrix.makeScale(s * F.hombro[0] / 0.29, kY, kX * (F.hondo / 0.76)).setPosition(sube); b.omo.matrixWorldNeedsUpdate = true;
       entre(b.hum, S, E, fuera, { ancho: kB, largo: 0.42, espejo });
       const pulgar = V3(s < 0 ? 1 : -1, 0, 0).applyQuaternion(mano.quaternion); pulgar.addScaledVector(c, -pulgar.dot(c)).normalize(); if (pulgar.lengthSq() < 0.5) pulgar.copy(fuera); const w = 0.019 * kB; // el radio cruza sobre el cúbito cuando la palma mira atrás
       const codoR = E.clone().addScaledVector(fuera, w * 1.1); const codoC = E.clone().addScaledVector(fuera, -w * 0.45).addScaledVector(c, 0.010); const munR = W.clone().addScaledVector(pulgar, w); const munC = W.clone().addScaledVector(pulgar, -w * 1.05);
       const atras = a.clone().sub(c).normalize(); const ladoC = c.clone().cross(atras).multiplyScalar(1); entre(b.cub, codoC, munC, ladoC.lengthSq() > 1e-6 ? ladoC : fuera, { ancho: kB, largo: 0.392 }); entre(b.rad, codoR, munR, fuera, { ancho: kB, largo: 0.392, espejo });
-      const abre = V3(0, 0, 1).applyEuler(torso.rotation); abre.addScaledVector(a, -abre.dot(a)); b.marco = { S, E, W, fuera, delante: atras.lengthSq() > 0.5 && a.dot(c) < 0.97 ? atras.clone().negate() : abre.normalize(), munR, munC, kB };
+      const abre = V3(0, 0, 1).applyQuaternion(gPecho); abre.addScaledVector(a, -abre.dot(a)); b.marco = { S, E, W, fuera, delante: atras.lengthSq() > 0.5 && a.dot(c) < 0.97 ? atras.clone().negate() : abre.normalize(), munR, munC, kB };
       ponerDedos(b);
     }
     for (const b of piernas) {
@@ -163,7 +163,7 @@ export function crearEsqueleto(persona, material) {
       b.marco = { S, E, W, fuera, delante, frente: frente.clone(), punta: (punta || V3(0, 0, 1)).clone().normalize(), kL };
       const t = b.marco.punta.clone(); const lado = V3(0, 1, 0).cross(t).normalize(); const alto = t.clone().cross(lado); const L = F.infantil ? 0.70 : 1; b.pie.matrix.makeBasis(lado.multiplyScalar(s * Math.min(1.08, kL * 1.12)), alto.multiplyScalar(F.tobillo / 0.09), t.multiplyScalar(L)).setPosition(W); b.pie.matrixWorldNeedsUpdate = true;
     }
-    raiz.updateMatrixWorld(true); return h;
+    esp?.doblar(true); /* columna y costillas, con la espalda */ raiz.updateMatrixWorld(true); return h;
   }, ver(si) { for (const p of piezas) p.visible = si; return h; }, triangulos: () => piezas.reduce((n, p) => n + (p.geometry.index.count / 3) * (p.count ?? 1), 0) };
   if (reloj) reloj.repaso = antes; return h;
 }

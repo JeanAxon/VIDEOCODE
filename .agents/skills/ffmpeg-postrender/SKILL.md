@@ -50,10 +50,12 @@ npm run exportar:redes -- --proyecto=<id> --seco
 
 | Perfil | Resolución | H.264 | CRF / maxrate | Audio | Uso |
 |---|---|---|---|---|---|
-| `facebook` | 1080×1920 | High, BT.709 | 18 / 10M | AAC 48 kHz 192k | Facebook Reels |
+| `facebook` | 1080×1920 | High, BT.709 | 14 / 18M | se copia sin recomprimir (si no, AAC 48 kHz 256k) | Facebook Reels: **el que sube el dueño** |
 | `tiktok` | 1080×1920 | High, BT.709 | 19 / 8M | AAC 48 kHz 192k | TikTok |
 | `shorts` | 1080×1920 | High, BT.709 | 17 / 12M | AAC 48 kHz 192k | YouTube Shorts |
 | `whatsapp` | 720×1280 | Main | 26 / 2500k | AAC 48 kHz 128k | Revisión ligera móvil, no publicación |
+
+Todos llevan un fotograma completo cada 2 s con grupo cerrado, como pide Meta; los valores están en `scripts/calidad_entrega.mjs`, que también usa el render. En Flash 3D las copias salen solas al terminar el video.
 
 Los tres perfiles verticales fuerzan `yuv420p`, `+faststart`, `setsar=1` y escala con Lanczos conservando el aspecto (`force_original_aspect_ratio=decrease`) sobre un lienzo negro de 1080×1920. Si el video fuente es 9:16 no hay barras; si es más ancho, se rellena con negro (no se recorta).
 

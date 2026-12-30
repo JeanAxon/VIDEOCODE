@@ -111,7 +111,7 @@ const moldeTronco = () => una('tronco', () => juntar([vaso(AORTA, [0.0135, 0.012
 /** Fabrica los órganos de una persona. `h` es su esqueleto (crearEsqueleto), `m` los materiales { tejido, pulmon, hondo }. */
 export function crearOrganos(persona, h, m) {
   const reloj = globalThis.RELOJ_TELA; const antes = reloj?.repaso; if (reloj) reloj.repaso = null;
-  const { grupo: raiz, torso, cabeza, cine: cab, ficha: F } = persona; const { kX, kY, kZ } = h.medidas; const M = new THREE.Matrix4().makeScale(kX, kY, kZ); const sitio = { corazon: [], pulmones: [], vasos: [], ambos: [] };
+  const { grupo: raiz, torso, pecho = torso, cabeza, cine: cab, ficha: F } = persona; const { kX, kY, kZ } = h.medidas; const M = new THREE.Matrix4().makeScale(kX, kY, kZ); const sitio = { corazon: [], pulmones: [], vasos: [], ambos: [] };
   const nueva = (g, padre, donde, mat = m.tejido, orden = 0) => { const o = new THREE.Mesh(g, mat); o.frustumCulled = false; o.castShadow = o.receiveShadow = false; o.userData.hueso = true; o.renderOrder = orden; o.matrixAutoUpdate = false; padre.add(o); sitio[donde].push(o); return o; };
   const enCorazon = M.clone().multiply(new THREE.Matrix4().makeTranslation(...CORAZON)); let vistos = null; let hechos = false;
   const fijar = (o, x) => { o.matrix.copy(x); o.matrixWorldNeedsUpdate = true; return o; };
@@ -120,12 +120,12 @@ export function crearOrganos(persona, h, m) {
     t.castShadow = t.receiveShadow = false; t.userData.hueso = true; t.matrixAutoUpdate = false; t.matrix.identity(); padre.add(t); sitio.vasos.push(t); let L0 = 1; movibles.push(t); t.tender = (P) => { t.poner(P, radios); const L = largo(P); if (Math.abs(L / L0 - 1) > 0.03) { const v = t.geometry.attributes.vivo; for (let i = 0; i < v.count; i += 1) v.setZ(i, desde + uv.getX(i) * L); v.needsUpdate = true; L0 = L; } }; return t; };
   let cuello; let brazos; let piernas; let H = [];
   const hacer = {
-    corazon() { fijar(nueva(moldeCorazon(), torso, 'corazon'), enCorazon); },
-    ambos() { fijar(nueva(moldeGrandes(), torso, 'ambos'), enCorazon); },
-    pulmones() { nueva(moldeArbol(), torso, 'pulmones'); nueva(moldePulmones(), torso, 'pulmones', m.hondo, 8); nueva(moldePulmones(), torso, 'pulmones', m.pulmon, 9); },
+    corazon() { fijar(nueva(moldeCorazon(), pecho, 'corazon'), enCorazon); },
+    ambos() { fijar(nueva(moldeGrandes(), pecho, 'ambos'), enCorazon); },
+    pulmones() { nueva(moldeArbol(), pecho, 'pulmones'); nueva(moldePulmones(), pecho, 'pulmones', m.hondo, 8); nueva(moldePulmones(), pecho, 'pulmones', m.pulmon, 9); },
     vasos() {
       fijar(nueva(moldeTronco(), torso, 'vasos'), M);
-      cuello = [-1, 1].map((s) => ({ s, art: largoVaso(torso, [0.0072, 0.0070, 0.0060, 0.0048, 0.0026], ROJO, { desde: 0.20, seg: 46 }), ven: largoVaso(torso, [0.0092, 0.0088, 0.0072, 0.0052, 0.0028], AZUL, { desde: 0.10, seg: 46 }) }));
+      cuello = [-1, 1].map((s) => ({ s, art: largoVaso(pecho, [0.0072, 0.0070, 0.0060, 0.0048, 0.0026], ROJO, { desde: 0.20, seg: 46 }), ven: largoVaso(pecho, [0.0092, 0.0088, 0.0072, 0.0052, 0.0028], AZUL, { desde: 0.10, seg: 46 }) }));
       brazos = h.brazos.map((b) => ({ b, art: largoVaso(raiz, [0.0080, 0.0070, 0.0058, 0.0052], ROJO, { desde: 0.20, seg: 40 }), rad: largoVaso(raiz, [0.0046, 0.0036], ROJO, { desde: 0.72, seg: 20 }), cub: largoVaso(raiz, [0.0046, 0.0036], ROJO, { desde: 0.72, seg: 20 }), ven: largoVaso(raiz, [0.0092, 0.0076, 0.0060, 0.0044], AZUL, { desde: 0.10, seg: 48 }), cef: largoVaso(raiz, [0.0052, 0.0052, 0.0040], AZUL, { desde: 0.10, seg: 44 }) }));
       piernas = h.piernas.map((b) => ({ b, art: largoVaso(raiz, [0.0095, 0.0088, 0.0080, 0.0056, 0.0040], ROJO, { desde: 0.68, seg: 60 }), tib: largoVaso(raiz, [0.0050, 0.0042, 0.0032], ROJO, { desde: 1.34, seg: 34 }), ven: largoVaso(raiz, [0.0110, 0.0100, 0.0088, 0.0060, 0.0044], AZUL, { desde: 0.40, seg: 60 }), saf: largoVaso(raiz, [0.0054, 0.0052, 0.0042, 0.0034], AZUL, { desde: 0.55, seg: 52 }) }));
       if (cab) { // ramas de la cara y la sien: van justo bajo la piel, pegadas al cráneo
@@ -139,7 +139,7 @@ export function crearOrganos(persona, h, m) {
     Q.dedos.forEach(({ pts, dorso }, j) => { const a = pts.map((p) => p.clone().addScaledVector(dorso, -0.0075)); const v = pts.slice(0, 3).map((p) => p.clone().addScaledVector(dorso, 0.0070)); L.push(vaso([V3(X0[j], -0.014, 0.038), ...a], [0.0022, 0.0016, 0.0010], ROJO, { desde: 1.10, seg: 14, lados: 6 }), vaso([V3(X0[j] * 0.7, 0.012, 0.004), V3(X0[j], 0.012, 0.040), ...v], [0.0026, 0.0018, 0.0010], AZUL, { va: -1, desde: 1.0, seg: 14, lados: 6 })); });
     const [p0, p1, p2] = Q.pulgar.pts; L.push(vaso([V3(0.019, -0.012, 0.006), p0.clone().lerp(p1, 0.35).add(V3(-0.004, -0.007, 0)), p1.clone().add(V3(-0.003, -0.007, 0)), p2], [0.0024, 0.0017, 0.0010], ROJO, { desde: 1.08, seg: 14, lados: 6 }));
     const o = fijar(nueva(juntar(L), b.m.mano.interior, 'vasos'), new THREE.Matrix4()); o.visible = true; H[i] = { Q, o }; });
-  const N = (x, y, z) => V3(x, y, z).applyMatrix4(M); const enRaiz = (x, y, z) => N(x, y, z).applyMatrix4(torso.matrix);
+  const N = (x, y, z) => V3(x, y, z).applyMatrix4(M); const enRaiz = (x, y, z) => { const v = N(x, y, z); persona.espalda?.doblez?.punto(v); return v.applyMatrix4(torso.matrix); };
   const cor = CORAZON;
   const tender = () => {
     torso.updateMatrix(); cabeza.updateMatrix(); const deCabeza = (x, y, z) => V3(x, y, z).applyMatrix4(cabeza.matrix);

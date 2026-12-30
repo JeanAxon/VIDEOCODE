@@ -1,0 +1,74 @@
+{
+  "version": "rasgos/1",
+  "proyecto": "desenchufas_tus_aparatos_todos",
+  "creadoEn": "2026-12-29T15:25:58.083Z",
+  "actualizadoEn": "2026-12-29T15:25:58.083Z",
+  "nota": "rasgos/prediccion/calidad se congelan una vez (usa --forzar para recalcular). lecturas[] acumula el rendimiento: ventana prematura = Día 0-1, no concluye; dia2 filtra; dia7 es estable. Las etiquetas son heurísticas del canal (APRENDIZAJES.md), no puertas de limites_duros.json.",
+  "publicacion": {
+    "idPublicacion": "29617301334630332",
+    "fecha": "12/27/2026 19:15",
+    "enlace": "https://www.facebook.com/reel/2413924529408015/",
+    "titulo": "Desenchufar tu cargador no te ahorra dinero",
+    "duracionPublicadaSeg": 107,
+    "publicacionesEnRendimiento": 1
+  },
+  "rasgos": {
+    "duracionSeg": 106.766667,
+    "fuenteDuracion": "audio_tiempos.json",
+    "beats": 13,
+    "palabras": 306,
+    "wpm": 172,
+    "sfx": 45,
+    "sfxPorMin": 25.3,
+    "hookTexto": "Desenchufar el cargador cada noche casi no te ahorra luz. Te agachas todo el año por apenas unas monedas.",
+    "hookPalabras": 19,
+    "hookNumeros": 0,
+    "hookSegundaPersona": 1,
+    "hookPregunta": 0,
+    "arquetipo": "cifra_oculta"
+  },
+  "prediccion": {
+    "ideaCentral": "Desenchufar cargadores y televisores a diario ahorra centavos mientras el decodificador y la climatización concentran el gasto real.",
+    "rubricaEngagement": {
+      "nivel": 2,
+      "disparadorComentarios": "En el beat 6, al mencionar lo que pasa en tu casa con decodificadores y consolas encendidas todo el día, invita a reconocer quién discute por los enchufes en casa.",
+      "razonCompartir": "Se envía a la pareja, padres o familia que desconectan todos los cargadores cada noche esperando bajar el recibo de luz.",
+      "revisor": "dueño del canal",
+      "fecha": "2026-12-27"
+    }
+  },
+  "calidad": {
+    "calificacionGlobal": 94.49,
+    "qaCompleto": "aprobado",
+    "qaGuionAudio": "aprobado"
+  },
+  "fuentes": {
+    "guion": true,
+    "audio_tiempos": true,
+    "proyecto_json": true,
+    "calificaciones": true,
+    "qa_resultados": true,
+    "qa_guion_audio": true
+  },
+  "lecturas": [
+    {
+      "leidoEn": "2026-12-29T15:25:58.083Z",
+      "datosGeneradosEn": "2026-12-29T15:15:30.333Z",
+      "diasAlGenerar": 1.8,
+      "ventana": "prematura",
+      "vistas": 4456,
+      "retencionPct": 23.3,
+      "segundosMedios": 24.979,
+      "compartidos": 1,
+      "comentarios": 0,
+      "guardados": 4,
+      "reacciones": 33,
+      "compartidosPor1k": 0.224,
+      "comentariosPor1k": 0,
+      "guardadosPor1k": 0.9,
+      "etiquetas": [
+        "riesgo_mitad_dia2(ret sin engagement)"
+      ]
+    }
+  ]
+}

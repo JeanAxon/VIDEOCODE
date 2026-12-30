@@ -2,7 +2,7 @@
   "version": "rasgos/1",
   "proyecto": "dinero_banco_quiebra",
   "creadoEn": "2026-12-25T12:23:04.878Z",
-  "actualizadoEn": "2026-12-25T16:02:54.795Z",
+  "actualizadoEn": "2026-12-29T15:25:58.088Z",
   "nota": "rasgos/prediccion/calidad se congelan una vez (usa --forzar para recalcular). lecturas[] acumula el rendimiento: ventana prematura = Día 0-1, no concluye; dia2 filtra; dia7 es estable. Las etiquetas son heurísticas del canal (APRENDIZAJES.md), no puertas de limites_duros.json.",
   "publicacion": {
     "idPublicacion": "29443145682045899",
@@ -73,6 +73,26 @@
       "vistas": 1294,
       "retencionPct": 14.7,
       "segundosMedios": 29.188,
+      "compartidos": 0,
+      "comentarios": 0,
+      "guardados": 5,
+      "reacciones": 15,
+      "compartidosPor1k": 0,
+      "comentariosPor1k": 0,
+      "guardadosPor1k": 3.86,
+      "etiquetas": [
+        "sospecha_gancho(ret<21%)",
+        "cierre_se_guarda_no_se_comparte"
+      ]
+    },
+    {
+      "leidoEn": "2026-12-29T15:25:58.088Z",
+      "datosGeneradosEn": "2026-12-29T15:15:30.333Z",
+      "diasAlGenerar": 17.4,
+      "ventana": "dia7",
+      "vistas": 1297,
+      "retencionPct": 14.7,
+      "segundosMedios": 29.117,
       "compartidos": 0,
       "comentarios": 0,
       "guardados": 5,

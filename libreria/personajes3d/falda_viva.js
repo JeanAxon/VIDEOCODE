@@ -24,12 +24,14 @@ export function crearFaldaViva(p, { largo = .6, vuelo = 1.12, tela = null, torso
   { const ix = g.index, A = V(), B = V(), C = V(); let hacia = 0; for (let i = 0; i < ix.count; i += 3) { A.fromBufferAttribute(a, ix.getX(i)); B.fromBufferAttribute(a, ix.getX(i + 1)); C.fromBufferAttribute(a, ix.getX(i + 2)); hacia += B.sub(A).cross(C.sub(A)).dot(A.setY(0)); }
     if (hacia < 0) for (let i = 0; i < ix.count; i += 3) { const q = ix.getX(i + 1); ix.setX(i + 1, ix.getX(i + 2)); ix.setX(i + 2, q); } } // la tela mira hacia fuera: del revés se hacía sombra a sí misma
   let borde = 0; for (let j = 0; j < filas; j++) if (b[j * 3 + 1] < b[borde * 3 + 1]) borde = j;
+  const larga = -b[borde * 3 + 1] > F.pierna[0] + F.pierna[1] * .6, mezcla = (x, y, k) => x + (y - x) * k; // hasta el tobillo: también rodea la pantorrilla
   // --- dónde cae la tela, quieta: columna por columna
   const prepara = (pies, manos, piso, rodillas, asiento) => {
     const m = p.grupo; m.updateWorldMatrix(true, false); const bolas = [], suelo = piso === null ? -Infinity : (piso - m.position.y) / m.scale.y + .006; let dobla = 0, frente = 0;
     [-1, 1].forEach((s, i) => { const H = V(s * F.cadera, .01, 0), W = m.worldToLocal(V(...pies[i].slice(0, 3))), polo = rodillas ? V(...rodillas[i]).applyQuaternion(m.getWorldQuaternion(new T.Quaternion()).invert()) : V(s * .12, .25, 1), K = rodillaDe(H, W, F.pierna, polo); dobla += sua((K.y / F.pierna[0] + .75) / .45) / 2; frente += K.z * .36;
       for (let q = 0; q <= 12; q++) bolas.push([H.clone().lerp(K, q / 12), F.rMuslo[0] + (F.rMuslo[2] - F.rMuslo[0]) * q / 12 + holgura, i]);
-      for (let q = 1; q <= 5; q++) bolas.push([K.clone().lerp(W, q / 10), F.rPierna[0] + holgura + .002, i]); });
+      for (let q = 1; q <= (larga ? 10 : 5); q++) bolas.push([K.clone().lerp(W, q / 10), mezcla(F.rPierna[0], F.rPierna[2], larga ? lim((q - 5) / 5) : 0) + holgura + .002, i]);
+      if (larga) bolas.push([W.clone().add(V(0, -.03, .11)), .062 + holgura * .5, i]); /* la punta del zapato */ });
     const E = new Float64Array(bolas.length * 4); bolas.forEach(([P, R], i) => E.set([P.x, P.y, P.z, R], i * 4)); if (torso) torso.updateMatrix(); const silla = asiento === null || !dobla ? null : [(asiento - m.position.y) / m.scale.y + .022 - (1 - dobla) * .6, frente]; // la tela de atrás descansa en el asiento, no lo atraviesa
     return { m, bolas, E, suelo, silla, M: manos?.map((h) => m.worldToLocal(V(...(h.toArray ? h.toArray() : h)))) };
   };
@@ -46,7 +48,7 @@ export function crearFaldaViva(p, { largo = .6, vuelo = 1.12, tela = null, torso
       else if (j <= borde) {
         const k0 = k - 1, r1 = Math.hypot(b[k0 * 3], b[k0 * 3 + 2]), ds = Math.hypot(by - b[k0 * 3 + 1], base - r1) * largo, falta = base - r, dr = Math.max(-.12 * ds, Math.min(.5 * ds, falta)), a0 = Math.asin(dr / ds), libre = (q) => !choca(r + ds * Math.sin(a0 + q * .1), y - ds * Math.cos(a0 + q * .1));
         let q = 0; for (; q < 28; q++) if (libre(q)) break; q = Math.min(q, 27); if (q) { let l = q - 1; for (let h = 0; h < 4; h++) { const x = (l + q) / 2; if (libre(x)) q = x; else l = x; } } // afinado: sin él, la tela saltaba de escalón en escalón al andar
-        const an = a0 + q * .1, y1 = y - ds * Math.cos(an), r2 = r + ds * Math.sin(an); if (silla && y1 < silla[0] && y >= silla[0] - .02 && oz + cz * r2 < silla[1]) { r += ds * .3; y = silla[0] + .004 * (1 + Math.sin(t * 31 + j)); } else { r = r2; y = y1; }
+        const an = a0 + q * .1, y1 = y - ds * Math.cos(an), r2 = r + ds * Math.sin(an); if (silla && y1 < silla[0] && y >= silla[0] - .02 && oz + cz * r2 < silla[1]) { r += ds * (larga ? .004 : .3); y = silla[0] + (larga ? 0 : .004) * (1 + Math.sin(t * 31 + j)); } else { r = r2; y = y1; }
       } else { r -= .004; y += .004; }
       X[k * 3] = ox + sx * r; X[k * 3 + 1] = Math.max(y, suelo); X[k * 3 + 2] = oz + cz * r;
     }
@@ -65,7 +67,7 @@ export function crearFaldaViva(p, { largo = .6, vuelo = 1.12, tela = null, torso
       for (let k = 0; k < NN; k++) { const i = k * 3, tope = .21 * largoTela * ((k % NF + 1) / NF) ** 1.3 * p.grupo.scale.y, d = Math.hypot(P[i] - q[i], P[i + 1] - q[i + 1], P[i + 2] - q[i + 2]); if (d > tope) { const g_ = tope / d; for (let x = 0; x < 3; x++) { P[i + x] = q[i + x] + (P[i + x] - q[i + x]) * g_; U[i + x] *= .8; } } } },
   });
   /** Lo que una columna se aparta de su sitio se reparte con las vecinas (más cuanto más abajo): sin esto el bajo salía con dientes. Los pliegues del patrón se quedan. */
-  const vueltas = entera ? col - 1 : col, ANCHO = Math.max(2, Math.round(.10 / (TL / (col - 1)))), fila = new Float64Array(vueltas), otra = new Float64Array(vueltas);
+  const vueltas = entera ? col - 1 : col, ANCHO = Math.max(2, Math.round((larga ? .22 : .10) / (TL / (col - 1)))), fila = new Float64Array(vueltas), otra = new Float64Array(vueltas);
   /** 0 en la cintura, donde la tela va cosida y el cuerpo de la prenda la tapa; 1 un palmo más abajo. */
   const suelta = (j) => sua((b[1] - b[j * 3 + 1] - .05) / .13);
   const alisa = (X, { E: B }, cuanto = 1) => {

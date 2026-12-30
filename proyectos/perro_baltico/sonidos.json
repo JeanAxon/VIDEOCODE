@@ -1,0 +1,62 @@
+{
+  "necesidades": [
+    {
+      "nombre": "hielo_crujir",
+      "descripcion": "Placa de hielo que cruje",
+      "categoria": "impacto",
+      "buscar": "ice crack",
+      "fabricar": {
+        "tipo": "crujido",
+        "tono": "grave",
+        "forma": "igual",
+        "seg": 1
+      }
+    },
+    {
+      "nombre": "perro_gemido",
+      "descripcion": "Perro que gime bajito",
+      "categoria": "animales",
+      "buscar": "dog whimper"
+    },
+    {
+      "nombre": "gaviota_graznido",
+      "descripcion": "Gaviota en el mar",
+      "categoria": "animales",
+      "buscar": "seagull"
+    },
+    {
+      "nombre": "barco_bocina",
+      "descripcion": "Bocina grave de barco",
+      "categoria": "ambiente",
+      "buscar": "ship horn"
+    }
+  ],
+  "ambientes": [],
+  "musica": [
+    {
+      "energia": "medio",
+      "palabra": "perro",
+      "golpe": true,
+      "beat": "beat_01"
+    },
+    {
+      "energia": "maximo",
+      "palabra": "quince",
+      "golpe": true,
+      "beat": "beat_03"
+    },
+    {
+      "energia": "maximo",
+      "palabra": "Adam",
+      "golpe": true,
+      "calla": "debajo",
+      "beat": "beat_06"
+    },
+    {
+      "energia": "maximo",
+      "palabra": "ninguna",
+      "golpe": true,
+      "beat": "beat_08"
+    }
+  ]
+}

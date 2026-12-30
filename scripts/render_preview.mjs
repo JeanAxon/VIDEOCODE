@@ -11,6 +11,7 @@ import { crearEmisorProgreso } from './progreso.mjs';
 import { actualizarMapaSilencioso } from './actualizar_mapa.mjs';
 import { abrirNavegador } from './equipo_local.mjs';
 import { abrirProyecto, repartir } from './paginas_paralelas.mjs';
+import { confirmarFoto } from './render_video.mjs';
 import {
   RAIZ_REPO as RAIZ,
   cargarTiemposProyecto,
@@ -294,12 +295,19 @@ export async function renderizarPreview(opciones = {}) {
         for (const i of indices) {
           const segundos = tiemposClave[i];
           const frame = Math.round(segundos * fpsEfectivo);
-          await hoja.evaluate(
-            ({ f, fps }) => window.irAFrame(f, fps),
-            { f: frame, fps: fpsEfectivo }
-          );
+          const dibujar = async () => {
+            await hoja.evaluate(
+              async ({ f, fps }) => {
+                window.irAFrame(f, fps);
+                await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+              },
+              { f: frame, fps: fpsEfectivo }
+            );
+            return hoja.screenshot({ type: 'png' });
+          };
           const rutaFrame = path.join(carpetaTemp, `frame_${i}.png`);
-          await hoja.screenshot({ path: rutaFrame, type: 'png' });
+          // El lienzo sale a veces en negro y falsea el brillo y el contraste del QA: dos dibujos deben coincidir.
+          fs.writeFileSync(rutaFrame, await confirmarFoto(await dibujar(), { redibujar: dibujar, fotograma: frame }));
           hechas += 1;
           salida.log(`[preview] Capturado #${i + 1} t=${segundos.toFixed(2)}s (frame ${frame})`);
           salida.json({

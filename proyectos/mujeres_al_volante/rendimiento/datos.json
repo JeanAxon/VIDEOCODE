@@ -1,0 +1,43 @@
+{
+  "version": "rendimiento_capturas/1",
+  "proyecto": "mujeres_al_volante",
+  "publicado": "2026-12-25",
+  "duracionSeg": 115,
+  "capturasLeidas": [
+    {
+      "archivo": "captura_2026-12-29_03056842a3015639.png",
+      "huella": "03056842a3015639"
+    },
+    {
+      "archivo": "captura_2026-12-29_0913e5e73f256ca4.png",
+      "huella": "0913e5e73f256ca4"
+    },
+    {
+      "archivo": "captura_2026-12-29_c2d1af7398e88a53.png",
+      "huella": "c2d1af7398e88a53"
+    },
+    {
+      "archivo": "captura_2026-12-29_d4480291e0f556b5.png",
+      "huella": "d4480291e0f556b5"
+    },
+    {
+      "archivo": "captura_2026-12-29_d8378e0f27038cb8.png",
+      "huella": "d8378e0f27038cb8"
+    }
+  ],
+  "lecturas": [
+    {
+      "fecha": "2026-12-29",
+      "vistas": 3436,
+      "compartidos": 1,
+      "comentarios": 0,
+      "reacciones": 42,
+      "retencionPct": 21,
+      "ret3sPct": 64.6,
+      "ret20sPct": 33.5,
+      "segundosMedios": 24,
+      "mayorCaidaSeg": 6,
+      "nota": "La curva baja a ~66 % a los 6 s y a ~22 % a los 50 s. 422 vieron 1 minuto. 0 seguidores nuevos."
+    }
+  ]
+}

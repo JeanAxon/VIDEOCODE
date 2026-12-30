@@ -1441,7 +1441,7 @@ export async function auditarProyecto(opciones = {}) {
 
   // R2) Escalera de re-enganches narrativos declarativos (alineado con APRENDIZAJES.md: prohibidos signos ¿? en texto hablado)
   const patronReenganche =
-    /\b(la verdad es que|en realidad|el problema es|el detalle es|el truco esta|el error es|lo que pasa es|lo curioso es|lo sorprendente|lo ironico|muchos creen|la mayoria cree|casi todos creen|antes nadie|nadie te dice|casi nadie nota|casi nadie ve|casi nadie revisa|casi nadie sabe|casi nadie conoce|sin embargo|en cambio|al contrario|a diferencia de|tampoco conviene|solo importa|hay una excepcion|hay dos tipos|haz la prueba|prueba esto|mide esto|mira lo que pasa|fijate en|existe una forma|pero (?:en realidad|el problema|peor|no es|las pruebas|las fabricas|tu cuerpo|el banco|la ley|comer|si|cuando|eso)|incluso (?:la ciencia|si|cuando|el|los)|el mismo [a-z0-9\s]{2,35} (?:golpea|cambia|cuesta|pierde|sube|baja|duele|pesa))\b/;
+    /\b(la verdad es que|en realidad|el problema es|el detalle es|el truco esta|el error es|lo que pasa es|lo curioso es|lo sorprendente|lo ironico|muchos creen|la mayoria cree|casi todos creen|antes nadie|sin embargo|en cambio|al contrario|a diferencia de|tampoco conviene|solo importa|hay una excepcion|hay dos tipos|haz la prueba|prueba esto|mide esto|mira lo que pasa|fijate en|existe una forma|pero (?:en realidad|el problema|peor|no es|las pruebas|las fabricas|tu cuerpo|el banco|la ley|comer|si|cuando|eso)|incluso (?:la ciencia|si|cuando|el|los)|el mismo [a-z0-9\s]{2,35} (?:golpea|cambia|cuesta|pierde|sube|baja|duele|pesa))\b/;
   const beatsConReenganche = tieneGuion
     ? beatsGuion
         .slice(1, Math.max(1, beatsGuion.length - 1))

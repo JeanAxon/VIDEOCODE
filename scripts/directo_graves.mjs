@@ -7,8 +7,9 @@ import { RAIZ_REPO as RAIZ, leerJsonOpcional } from './nucleo_proyectos.mjs';
 
 export const CM_GRAVE = 4; // de 2 a 4 cm casi no se nota en un teléfono
 // Molestan, pero el video se entiende y nada parece roto. Todo aviso que no esté aquí es grave, también los que se inventen después.
+// «salto brusco de la animación» solo lo dicen los videos hechos con el motor anterior; el actual nombra a quién («salto brusco de la mano de ana») y frena.
 const LEVES = [
-  /^encuadre igual al del plano anterior$/, /^«.+» sale ya \d+ veces en el video/, /^cuello forzado/, /^salto brusco de la animación$/, /está encendido pero fuera de cuadro$/,
+  /^encuadre igual al del plano anterior$/, /^«.+» sale ya \d+ veces en el video/, /^cuello forzado/, /^salto brusco de la animación$/, /está encendido pero fuera de cuadro$/, /doblada de más$/,
   /\(?(?:se ve diminuto|casi no asoma)\)?$/,
 ];
 const CON_MEDIDA = /(?:sin tocar .+: hueco de|hundida en .+|no llega al punto pedido: faltan|atraviesa .+|mano .+ se mete en .+|se cruzan) (\d+) cm$/;

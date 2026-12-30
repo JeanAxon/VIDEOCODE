@@ -2,7 +2,7 @@
   "version": "rasgos/1",
   "proyecto": "tres_errores_construccion",
   "creadoEn": "2026-12-25T16:02:54.806Z",
-  "actualizadoEn": "2026-12-25T16:02:54.806Z",
+  "actualizadoEn": "2026-12-29T15:25:58.106Z",
   "nota": "rasgos/prediccion/calidad se congelan una vez (usa --forzar para recalcular). lecturas[] acumula el rendimiento: ventana prematura = Día 0-1, no concluye; dia2 filtra; dia7 es estable. Las etiquetas son heurísticas del canal (APRENDIZAJES.md), no puertas de limites_duros.json.",
   "publicacion": {
     "idPublicacion": "29460929286934205",
@@ -58,6 +58,26 @@
       "guardados": 7,
       "reacciones": 40,
       "compartidosPor1k": 0.686,
+      "comentariosPor1k": 0,
+      "guardadosPor1k": 2.4,
+      "etiquetas": [
+        "riesgo_mitad_dia2(ret sin engagement)",
+        "cierre_se_guarda_no_se_comparte"
+      ]
+    },
+    {
+      "leidoEn": "2026-12-29T15:25:58.106Z",
+      "datosGeneradosEn": "2026-12-29T15:15:30.333Z",
+      "diasAlGenerar": 15.8,
+      "ventana": "dia7",
+      "vistas": 2919,
+      "retencionPct": 27,
+      "segundosMedios": 28.089,
+      "compartidos": 2,
+      "comentarios": 0,
+      "guardados": 7,
+      "reacciones": 40,
+      "compartidosPor1k": 0.685,
       "comentariosPor1k": 0,
       "guardadosPor1k": 2.4,
       "etiquetas": [
