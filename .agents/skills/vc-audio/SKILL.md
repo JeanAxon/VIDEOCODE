@@ -45,7 +45,7 @@ npm run mezcla:pro -- --proyecto=<id> --publicar
 - **SFX:** cambiar SFX tampoco invalida la caché TTS.
 - **Copia de escucha:** `npm run mezcla:pro -- --proyecto=<id> --salida=<ruta.wav>` no toca la mezcla del proyecto.
 - **Pausas:** las marca el guion (`[pausa]`, `[pausa larga]`, `[seguido]` → `pausas` en `guion.json`) y `anclas:palabras` las pone. Si avisa «de corrido», mueve la seña. El QA mide `pausaPreSeg + pausaPostSeg` por beat (tope y media en `reglas/limites_duros.json`).
-- **Música:** en los videos nuevos se compone para su historia (`musica.json`, skill `vc-musica`); sin ese archivo suena `misterio`. Los videos hechos conservan su pista. No crees scripts generadores de música en un proyecto.
+- **Música:** los videos nuevos usan el fondo de Stupy Doo (`stupy_doo_audio_1_original`); solo si el dueño pide música a medida, `vc-musica` con `musica_pista: misterio`. Los videos hechos conservan su pista. No crees scripts generadores de música en un proyecto.
 - **Nunca leas `utileria/anclasPalabras.js` completo** (55–60 KB generados): consúltalo filtrado por beat si hace falta.
 
 ## Efectos y música
@@ -81,8 +81,8 @@ ffprobe -v error -show_entries format=duration:stream=codec_name,sample_rate,cha
 Si Qwen3-TTS termina con código 1, **los beats ya generados quedan en caché**. Nunca reintentes en bucle ni reescribas `guion.json` entero:
 1. Lee `stderr` y diagnostica la causa real:
    - Falta paquete Python (`qwen_tts`, `torch`, `soundfile`, `numpy`) o `VIDEOCODE_PYTHON_TTS`/`--python` mal apuntado.
-   - Sin CUDA o sin VRAM → **detente y avisa al usuario**. La voz se genera en la GPU de Google Colab (`AGENTS.md`, regla 7). **Prohibido** generar en la PC (CPU o GPU): el script lo bloquea salvo permiso del dueño (`npm run permiso:local`).
+   - Sin CUDA o sin VRAM → **detente y avisa al usuario**. La voz se genera en la GPU de Google Colab (`AGENTS.md`, regla 7). Con Colab **ocupado**, `npm run audio` no hace cola: déjala en Colab, que usa el modelo grande (la gráfica dedicada está permitida; si la usas, dilo al entregar); si Colab **falla**, pregunta antes al dueño. Nunca en la CPU.
    - Modelo `Qwen/Qwen3-TTS-12Hz-0.6B-Base` sin caché local o sin red → define `VIDEOCODE_TTS_MODEL=<ruta>`.
-   - Voz de referencia `libreria/audio/voces/voz_propia.wav`+`.json` ausente/inválida o `texto` vacío. Si falta el `.wav`: `npm run voces:recuperar`; en una PC nueva lo corre el dueño en su terminal, porque pide su contraseña (nunca la pidas en el chat).
+   - Voz de referencia del guion (`libreria/audio/voces/<voz>.wav`+`.json`; por defecto `narrador_principal`) ausente/inválida o `texto` vacío. Si falta `voz_propia.wav`: `npm run voces:recuperar`; en una PC nueva lo corre el dueño en su terminal, porque pide su contraseña (nunca la pidas en el chat).
    - Si falla `faster_whisper`, `anclas:palabras` cae automáticamente a Plan B por sílabas (no es fatal).
 2. Corrige la causa, corre `npm run pre:vuelo -- --proyecto=<id>` y reintenta `npm run audio -- --proyecto=<id>` **una sola vez** aprovechando la caché.

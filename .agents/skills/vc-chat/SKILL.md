@@ -33,17 +33,17 @@ Se detiene dos veces para que apruebe el dueño: primero el guion (`chat/3_leer_
 
 ## Qué cambia y qué no
 
-| | Pocos mensajes | Rápido | Pesado |
+| | Pocos mensajes | Flash | Pesado |
 |---|---|---|---|
-| Quién escribe | Un chat normal | 2 agentes | Un agente por estación |
-| Estilos | Laboratorio 2D | Todos | Todos |
-| Piezas | Las del catálogo | Las que ya existen | Se crean nuevas |
-| Controles automáticos | Los mismos | Los mismos | Los mismos |
-| Quién mira la imagen | El dueño | Agente y dueño | Agentes, juez y dueño |
+| Quién escribe | Un chat normal | Un agente | Un agente por estación |
+| Estilos | Laboratorio 2D | 3D o Laboratorio 2D | Todos |
+| Piezas | Las del catálogo | Las que ya existen; en 3D, también las que falten | Se crean nuevas |
+| Controles automáticos | Los mismos | 2D, los mismos; 3D, los suyos | Los mismos |
+| Quién mira la imagen | El dueño | El agente y un revisor | Agentes, juez y dueño |
 
 - Las fuentes las aporta el chat. El programa solo comprueba que la página exista; **que diga lo mismo lo comprueba el dueño** al aprobar.
 - Si el dueño quiere cambiar algo, se lo dice al chat con sus palabras, le pide el JSON con lo que cambia y vuelve a `chat:recibir`. Cambiar el texto anula su aprobación; cambiar solo la imagen, no.
-- Si la historia necesita personas que actúen, lugares o 3D, este modo no sirve: ofrece el rápido.
+- Si la historia necesita personas que actúen, lugares o 3D, este modo no sirve: ofrece Flash 3D o Pesado.
 
 ## Cuánto costó
 

@@ -11,8 +11,9 @@ export function medirCorte({ x = 3.6, z = 2, ancho = 4.4, hondo = 1.15, largo = 
 export function crearCorte({ cx, x0, x1, z0, z1, hondo }, altura, { tierra, semilla }) {
   const grupo = new THREE.Group(), mat = materialCorte({ tierra }), r = crearAzar(semilla * 17 + 5); grupo.name = 'corte';
   // Cada pared es una rejilla: arriba sigue el surco y hacia abajo se mete un poco, nunca sale, para que las raíces queden siempre delante.
-  const pared = (a, b, dentro, paso) => {
-    const L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.round(L / paso), m = Math.round(hondo / paso), P = [], D = [], I = [];
+  const pared = (a0, b0, dentro, paso) => {
+    const L0 = Math.hypot(b0[0] - a0[0], b0[1] - a0[1]), e = [(b0[0] - a0[0]) / L0 * 0.03, (b0[1] - a0[1]) / L0 * 0.03], a = [a0[0] - e[0], a0[1] - e[1]], b = [b0[0] + e[0], b0[1] + e[1]]; // se cruzan 3 cm en las esquinas: si no, por la rendija se ve el cielo
+    const L = L0 + 0.06, n = Math.round(L / paso), m = Math.round(hondo / paso), P = [], D = [], I = [];
     for (let j = 0; j <= m; j += 1) for (let i = 0; i <= n; i += 1) { const x = a[0] + (b[0] - a[0]) * i / n, z = a[1] + (b[1] - a[1]) * i / n, h = altura(x, z), y = h + (-hondo - h) * (j / m), k = Math.min(1, (h - y) * 14), s = k * 0.02 * nubeRuido((x + z) * 5.5 + 3, y * 5.5 + 9, 4); P.push(x + dentro[0] * s, y, z + dentro[1] * s); D.push(h - y); if (i && j) { const v = P.length / 3 - 1, w = v - n - 1; I.push(v, w, v - 1, w, w - 1, v - 1); } }
     // Labio: sigue el suelo hacia dentro y tapa la rendija entre la pared y el terreno; en las laderas sube un poco para que la mirada no se cuele bajo tierra.
     [[0, 0], [0.024, 0], [0.046, -0.018, 0.006], [0.09, -0.03], [0.6, -0.04]].forEach(([s, llano, ladera = llano], j) => { for (let i = 0; i <= n; i += 1) { const x = a[0] + (b[0] - a[0]) * i / n + dentro[0] * s, z = a[1] + (b[1] - a[1]) * i / n + dentro[1] * s; const cuesta = Math.min(1, Math.max(0, (Math.abs(altura(x + 0.02, z) - altura(x - 0.02, z)) / 0.04 - 0.35) * 2.5)); P.push(x, altura(x, z) + llano + (ladera - llano) * cuesta, z); D.push(0); if (i && j) { const v = P.length / 3 - 1, w = v - n - 1; I.push(v, v - 1, w, w, v - 1, w - 1); } } });

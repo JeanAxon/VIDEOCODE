@@ -1,0 +1,355 @@
+{
+  "perfil": "stupy_doo",
+  "estilo": "estudio3d",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "stupy_doo_audio_1_original",
+    "archivo": "libreria/audio/musica/stupy_doo_audio_1_original.wav",
+    "loop": true,
+    "volumenDb": -10,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45,
+    "autorizadaPorDueno": true,
+    "duckingVozDb": -5.5,
+    "duckingPausaDb": -1.5
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "LA DEUDA",
+      "texto": "Tu esposo murió debiendo, y ahora te llaman a ti. Quieren los ahorros de tu vejez.",
+      "pausas": [
+        {
+          "tras": 10,
+          "tipo": "pausa"
+        }
+      ],
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.15,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/timbre_telefono_fijo",
+          "enSeg": 2.2,
+          "volumenDb": -15,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "LA DEUDA",
+      "texto": "El cobrador llega hasta tu puerta y te pide un abono hoy, para frenar los intereses.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.15,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/paso_madera_01",
+          "enSeg": 0.3,
+          "volumenDb": -15,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/paso_madera_01",
+          "enSeg": 0.75,
+          "volumenDb": -15,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/golpe_seco_01",
+          "enSeg": 1.4,
+          "volumenDb": -13,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "LA DEUDA",
+      "texto": "Abres tu frasco para que se vaya. Cuidado: si firmas un arreglo, esa deuda puede volverse tuya.",
+      "pausas": [
+        {
+          "tras": 7,
+          "tipo": "pausa"
+        }
+      ],
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/monedas_caer_01",
+          "enSeg": 0.5,
+          "volumenDb": -15,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_cc0/papel_01",
+          "enSeg": 3,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_cc0/boom_profundo_01",
+          "enSeg": 5,
+          "volumenDb": -13,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "LA DEUDA",
+      "texto": "Por regla general, la deuda se cobra de lo que él dejó, no de tu bolsillo.",
+      "pausas": [
+        {
+          "tras": 12,
+          "tipo": "seguido"
+        }
+      ],
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/whoosh_aire_01",
+          "enSeg": 0.2,
+          "volumenDb": -16,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_cc0/impacto_madera_01",
+          "enSeg": 2.1,
+          "volumenDb": -13,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "LA DEUDA",
+      "texto": "Y hay algo más: muchos préstamos y tarjetas traen un seguro que puede pagar el saldo completo.",
+      "pausas": [
+        {
+          "tras": 14,
+          "tipo": "larga"
+        }
+      ],
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        {
+          "nombre": "banco_cc0/pagina_pasar_01",
+          "enSeg": 0.3,
+          "volumenDb": -15,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_cc0/papel_01",
+          "enSeg": 1.9,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/sello_estampar_01",
+          "enSeg": 4,
+          "volumenDb": -10,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "LA DEUDA",
+      "texto": "Pero hay que reclamarlo con el acta de defunción, y ese derecho tiene fecha de vencimiento.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/campana_mostrador_01",
+          "enSeg": 0.2,
+          "volumenDb": -16,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_cc0/papel_01",
+          "enSeg": 1.6,
+          "volumenDb": -16,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/reloj_tictac_rapido",
+          "enSeg": 3.3,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "LA DEUDA",
+      "texto": "Ahora bien, esa deuda sí puede alcanzarte en tres casos. Uno: si firmaste como aval o la cuenta era de los dos.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/golpe_seco_01",
+          "enSeg": 0.3,
+          "volumenDb": -14,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/lapiz_escribir_01",
+          "enSeg": 3,
+          "volumenDb": -18,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "LA DEUDA",
+      "texto": "Dos: según donde vivas, tu matrimonio puede obligarte a responder por algunas deudas.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.2,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/moneda_topar",
+          "enSeg": 0.3,
+          "volumenDb": -15,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/golpe_seco_01",
+          "enSeg": 2.9,
+          "volumenDb": -15,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "LA DEUDA",
+      "texto": "Tres: en ciertos lugares, aceptar su herencia sin revisar qué debía puede salirte caro.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.3,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/puerta_chirriar_01",
+          "enSeg": 0.3,
+          "volumenDb": -16,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/golpe_seco_01",
+          "enSeg": 2.7,
+          "volumenDb": -12,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "LA DEUDA",
+      "texto": "Entonces, hoy no pagues ni firmes por teléfono. Pide todo por escrito y pregunta por el seguro.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/tecla_telefono_tono",
+          "enSeg": 0.3,
+          "volumenDb": -15,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_cc0/papel_01",
+          "enSeg": 2.9,
+          "volumenDb": -15,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "LA DEUDA",
+      "texto": "El mejor regalo para los tuyos es un papel con tus deudas y tu seguro. Envíaselo a quien tenga un préstamo.",
+      "pausas": [
+        {
+          "tras": 15,
+          "tipo": "pausa"
+        }
+      ],
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.4,
+      "sfx": [
+        {
+          "nombre": "banco_ampliado/lapiz_escribir_01",
+          "enSeg": 0.3,
+          "volumenDb": -17,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_cc0/papel_01",
+          "enSeg": 2.6,
+          "volumenDb": -15,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/paso_madera_01",
+          "enSeg": 4.2,
+          "volumenDb": -16,
+          "clase": "ui",
+          "sinRotar": true
+        },
+        {
+          "nombre": "banco_ampliado/paso_madera_01",
+          "enSeg": 4.7,
+          "volumenDb": -17,
+          "clase": "ui",
+          "sinRotar": true
+        }
+      ]
+    }
+  ]
+}

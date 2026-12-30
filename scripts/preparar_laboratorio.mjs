@@ -5,6 +5,7 @@
 // Uso: node scripts/preparar_laboratorio.mjs --proyecto=<id>
 import fs from 'node:fs';
 import path from 'node:path';
+import { ponerFotografia } from './foto_automatica.mjs';
 import { RAIZ_REPO as RAIZ, resolverRutasProyecto } from './nucleo_proyectos.mjs';
 
 const arg = process.argv.find((a) => a.startsWith('--proyecto='));
@@ -91,6 +92,8 @@ const escribirSiFalta = (archivo, contenido) => {
 
 escribirSiFalta('index.html', indexHtml);
 const rutaProyJs = path.join(dir, 'proyecto.js');
+const foto = ponerFotografia(dir); // antes de crear proyecto.js: después el video ya cuenta como empezado
+if (foto) console.log(foto);
 if (fs.existsSync(rutaProyJs) && !fs.readFileSync(rutaProyJs, 'utf8').includes('construirBeatsLaboratorio')) {
   console.log('[laboratorio] proyecto.js existe y usa otro motor: no se toca (muévelo a mano si quieres migrar).');
 } else {

@@ -1,0 +1,682 @@
+{
+ "nombra": {
+  "ex": "marta",
+  "seguro": [
+   "billete",
+   "poliza"
+  ],
+  "carpeta": "carpeta",
+  "esposa": [
+   "lucia",
+   "marta"
+  ],
+  "suyo": "carpeta",
+  "ahorro": "retiro",
+  "salir": "-figurado: es «al salir», no hay nada que dibujar",
+  "protegida": "-figurado: es lo que cree esa persona",
+  "regalo": "carpeta",
+  "testamento": "testamento",
+  "aseguradora": [
+   "poliza",
+   "empleada"
+  ],
+  "papel": "poliza",
+  "póliza": [
+   "poliza",
+   "comoda"
+  ],
+  "hija": "hija",
+  "retiro": "retiro",
+  "nombre": [
+   "poliza",
+   "retiro"
+  ],
+  "cajón": "comoda",
+  "familia": [
+   "lucia",
+   "hija",
+   "vecina"
+  ]
+ },
+ "planos": [
+  {
+   "en": [
+    1
+   ],
+   "se_ve": "ernesto está de pie (susto); marta está de pie (picaro)",
+   "lugar": "boveda",
+   "encuadre": "medio 0 6",
+   "personas": {
+    "ernesto": {
+     "ropa": "la suya",
+     "donde": "[-0.5,0.0]",
+     "hace": "está de pie (susto)"
+    },
+    "marta": {
+     "ropa": "la suya",
+     "donde": "[0.5,0.0]",
+     "hace": "está de pie (picaro)"
+    }
+   },
+   "objetos": [
+    "billete"
+   ]
+  },
+  {
+   "en": [
+    1,
+    "seguro"
+   ],
+   "se_ve": "marta sostiene billete",
+   "lugar": "boveda",
+   "encuadre": "medio -78 4",
+   "personas": {
+    "marta": {
+     "ropa": "la suya",
+     "donde": "[0.5,0.0]",
+     "hace": "sostiene billete"
+    }
+   },
+   "objetos": [
+    "billete"
+   ],
+   "causa": "ya lo tiene en la mano"
+  },
+  {
+   "en": [
+    1,
+    "aunque"
+   ],
+   "se_ve": "ernesto manos a la cabeza",
+   "lugar": "boveda",
+   "encuadre": "primer 80 3",
+   "personas": {
+    "ernesto": {
+     "ropa": "la suya",
+     "donde": "[-0.5,0.0]",
+     "hace": "manos a la cabeza",
+     "gesto": "manos a la cabeza"
+    }
+   },
+   "objetos": [],
+   "causa": "él ve que su dinero se fue"
+  },
+  {
+   "en": [
+    2
+   ],
+   "se_ve": "ernesto sostiene carpeta; lucia está sentada (feliz)",
+   "lugar": "cocina",
+   "encuadre": "medio -70 14",
+   "personas": {
+    "ernesto": {
+     "ropa": "la suya",
+     "donde": "silla1",
+     "hace": "sostiene carpeta"
+    },
+    "lucia": {
+     "ropa": "la suya",
+     "donde": "silla3",
+     "hace": "está sentada (feliz)"
+    }
+   },
+   "objetos": [
+    "pastel",
+    "carpeta"
+   ],
+   "causa": "antes de eso, todo iba bien",
+   "une": "cómo empezó todo: la cena de aniversario"
+  },
+  {
+   "en": [
+    2,
+    "hoy"
+   ],
+   "se_ve": "ernesto sostiene carpeta; lucia está sentada (feliz)",
+   "lugar": "cocina",
+   "encuadre": "medio -108 12",
+   "personas": {
+    "ernesto": {
+     "ropa": "la suya",
+     "donde": "silla1",
+     "hace": "sostiene carpeta"
+    },
+    "lucia": {
+     "ropa": "la suya",
+     "donde": "silla3",
+     "hace": "está sentada (feliz)"
+    }
+   },
+   "objetos": [
+    "carpeta",
+    "carpeta"
+   ],
+   "causa": "quiere que ella vea lo que pagó por ella"
+  },
+  {
+   "en": [
+    3
+   ],
+   "se_ve": "lucia sostiene carpeta",
+   "lugar": "cocina",
+   "encuadre": "primer 10 8",
+   "personas": {
+    "lucia": {
+     "ropa": "la suya",
+     "donde": "silla3",
+     "hace": "sostiene carpeta"
+    }
+   },
+   "objetos": [
+    "carpeta"
+   ],
+   "causa": "ya la tiene en la mano"
+  },
+  {
+   "en": [
+    3,
+    "busca"
+   ],
+   "se_ve": "lucia está de pie (duda)",
+   "lugar": "boveda",
+   "encuadre": "medio 0 4",
+   "personas": {
+    "lucia": {
+     "ropa": "la suya",
+     "donde": "[-0.7,0.1]",
+     "hace": "está de pie (duda)"
+    }
+   },
+   "objetos": [
+    "poliza"
+   ],
+   "causa": "lee renglón por renglón",
+   "une": "vemos la hoja que ella lee"
+  },
+  {
+   "en": [
+    3,
+    "Marta"
+   ],
+   "se_ve": "poliza",
+   "lugar": "boveda",
+   "encuadre": "primer 0 2",
+   "personas": {},
+   "objetos": [
+    "poliza"
+   ],
+   "causa": "la lupa llegó al nombre"
+  },
+  {
+   "en": [
+    4
+   ],
+   "se_ve": "marta sostiene billete; ernesto está de pie (preocupado)",
+   "lugar": "recuerdo",
+   "encuadre": "medio 6 5",
+   "personas": {
+    "marta": {
+     "ropa": "la suya",
+     "donde": "[0.4,0.0]",
+     "hace": "sostiene billete"
+    },
+    "ernesto": {
+     "ropa": "la suya",
+     "donde": "[-0.5,0.0]",
+     "hace": "está de pie (preocupado)"
+    }
+   },
+   "objetos": [
+    "billete"
+   ],
+   "causa": "Lucía preguntó quién es Marta",
+   "une": "quién es ella"
+  },
+  {
+   "en": [
+    4,
+    "no"
+   ],
+   "se_ve": "marta camina; ernesto está de pie (triste)",
+   "lugar": "recuerdo",
+   "encuadre": "amplio 5 4",
+   "personas": {
+    "marta": {
+     "ropa": "la suya",
+     "donde": "[0.7,-0.3]",
+     "hace": "camina"
+    },
+    "ernesto": {
+     "ropa": "la suya",
+     "donde": "[-0.5,0.0]",
+     "hace": "está de pie (triste)"
+    }
+   },
+   "objetos": [
+    "billete"
+   ],
+   "causa": "cada quien siguió su camino",
+   "cambia": {
+    "marta": "camina"
+   }
+  },
+  {
+   "en": [
+    5
+   ],
+   "se_ve": "ernesto sostiene testamento",
+   "lugar": "cocina",
+   "encuadre": "medio -166 10",
+   "personas": {
+    "ernesto": {
+     "ropa": "la suya",
+     "donde": "silla1",
+     "hace": "sostiene testamento"
+    }
+   },
+   "objetos": [
+    "testamento"
+   ],
+   "causa": "quiere arreglarlo hoy mismo",
+   "une": "vuelve a la mesa del aniversario"
+  },
+  {
+   "en": [
+    5,
+    "dejarle"
+   ],
+   "se_ve": "lucia está sentada (alivio); ernesto sostiene testamento",
+   "lugar": "cocina",
+   "encuadre": "medio -106 12",
+   "personas": {
+    "lucia": {
+     "ropa": "la suya",
+     "donde": "silla3",
+     "hace": "está sentada (alivio)"
+    },
+    "ernesto": {
+     "ropa": "la suya",
+     "donde": "silla1",
+     "hace": "sostiene testamento"
+    }
+   },
+   "objetos": [
+    "testamento",
+    "testamento"
+   ],
+   "causa": "cree que con eso queda resuelto"
+  },
+  {
+   "en": [
+    6
+   ],
+   "se_ve": "lucia sostiene testamento; marta sostiene billete",
+   "lugar": "boveda",
+   "encuadre": "amplio 2 5",
+   "personas": {
+    "lucia": {
+     "ropa": "la suya",
+     "donde": "[-0.7,0.1]",
+     "hace": "sostiene testamento"
+    },
+    "marta": {
+     "ropa": "la suya",
+     "donde": "[0.8,0.1]",
+     "hace": "sostiene billete"
+    }
+   },
+   "objetos": [
+    "poliza",
+    "testamento",
+    "billete"
+   ],
+   "causa": "ahora prueba si el testamento sirve",
+   "une": "frente a la hoja de la póliza"
+  },
+  {
+   "en": [
+    6,
+    "paga"
+   ],
+   "se_ve": "marta sostiene billete",
+   "lugar": "boveda",
+   "encuadre": "medio -88 5",
+   "personas": {
+    "marta": {
+     "ropa": "la suya",
+     "donde": "[0.8,0.1]",
+     "hace": "sostiene billete"
+    }
+   },
+   "objetos": [
+    "billete"
+   ],
+   "causa": "el dinero sigue el nombre"
+  },
+  {
+   "en": [
+    6,
+    "nombre"
+   ],
+   "se_ve": "poliza",
+   "lugar": "boveda",
+   "encuadre": "primer 8 3",
+   "personas": {},
+   "objetos": [
+    "poliza"
+   ],
+   "causa": "por eso el dinero se fue con ella"
+  },
+  {
+   "en": [
+    7
+   ],
+   "se_ve": "poliza",
+   "lugar": "boveda",
+   "encuadre": "medio -8 4",
+   "personas": {},
+   "objetos": [
+    "poliza"
+   ],
+   "causa": "puede haber algo peor"
+  },
+  {
+   "en": [
+    7,
+    "porque"
+   ],
+   "se_ve": "ernesto limpiarse la frente",
+   "lugar": "boveda",
+   "encuadre": "medio -4 4",
+   "personas": {
+    "ernesto": {
+     "ropa": "la suya",
+     "donde": "[-0.8,0.3]",
+     "hace": "limpiarse la frente",
+     "gesto": "limpiarse la frente"
+    }
+   },
+   "objetos": [
+    "poliza"
+   ],
+   "causa": "entiende lo que significaría"
+  },
+  {
+   "en": [
+    8
+   ],
+   "se_ve": "ernesto señalar",
+   "lugar": "boveda",
+   "encuadre": "medio 0 4",
+   "personas": {
+    "ernesto": {
+     "ropa": "la suya",
+     "donde": "[-0.7,0.2]",
+     "hace": "señalar",
+     "gesto": "señalar"
+    }
+   },
+   "objetos": [
+    "poliza"
+   ],
+   "causa": "tiene que saber si firmó eso",
+   "cambia": {
+    "ernesto": "se acerca a leer la hoja"
+   }
+  },
+  {
+   "en": [
+    8,
+    "suerte"
+   ],
+   "se_ve": "ernesto está de pie (alivio); lucia está de pie (alivio)",
+   "lugar": "boveda",
+   "encuadre": "medio -4 5",
+   "personas": {
+    "ernesto": {
+     "ropa": "la suya",
+     "donde": "[-0.7,0.2]",
+     "hace": "está de pie (alivio)"
+    },
+    "lucia": {
+     "ropa": "la suya",
+     "donde": "[0.8,0.1]",
+     "hace": "está de pie (alivio)"
+    }
+   },
+   "objetos": [
+    "poliza"
+   ],
+   "causa": "la lupa no encontró nada",
+   "cambia": {
+    "lucia": "llega a ver el resultado"
+   }
+  },
+  {
+   "en": [
+    9
+   ],
+   "se_ve": "ernesto camina; empleada está de pie (feliz)",
+   "lugar": "aseg",
+   "encuadre": "amplio 34 8",
+   "personas": {
+    "ernesto": {
+     "ropa": "la suya",
+     "donde": "[0.3,-0.1]",
+     "hace": "camina"
+    },
+    "empleada": {
+     "ropa": "la suya",
+     "donde": "[1.2,-1.1]",
+     "hace": "está de pie (feliz)"
+    }
+   },
+   "objetos": [],
+   "causa": "ya sabe que puede cambiarlo",
+   "une": "esa misma mañana",
+   "cambia": {
+    "ernesto": "camina"
+   }
+  },
+  {
+   "en": [
+    9,
+    "escribe"
+   ],
+   "se_ve": "ernesto señalar",
+   "lugar": "aseg",
+   "encuadre": "medio 2 4",
+   "personas": {
+    "ernesto": {
+     "ropa": "la suya",
+     "donde": "[-0.7,0.1]",
+     "hace": "señalar",
+     "gesto": "señalar"
+    }
+   },
+   "objetos": [
+    "poliza"
+   ],
+   "causa": "llena el cambio",
+   "cambia": {
+    "ernesto": "se acerca a la hoja a escribir"
+   }
+  },
+  {
+   "en": [
+    9,
+    "Lucía"
+   ],
+   "se_ve": "poliza",
+   "lugar": "aseg",
+   "encuadre": "primer -6 3",
+   "personas": {},
+   "objetos": [
+    "poliza"
+   ],
+   "causa": "la empleada sella el cambio"
+  },
+  {
+   "en": [
+    10
+   ],
+   "se_ve": "hija está de pie (sorpresa); ernesto está de pie (feliz)",
+   "lugar": "aseg",
+   "encuadre": "medio -2 5",
+   "personas": {
+    "hija": {
+     "ropa": "la suya",
+     "donde": "[0.8,0.2]",
+     "hace": "está de pie (sorpresa)"
+    },
+    "ernesto": {
+     "ropa": "la suya",
+     "donde": "[-0.7,0.1]",
+     "hace": "está de pie (feliz)"
+    }
+   },
+   "objetos": [
+    "poliza"
+   ],
+   "causa": "quiere un respaldo"
+  },
+  {
+   "en": [
+    10,
+    "por"
+   ],
+   "se_ve": "hija está de pie (feliz); ernesto está de pie (tierno)",
+   "lugar": "aseg",
+   "encuadre": "medio -18 4",
+   "personas": {
+    "hija": {
+     "ropa": "la suya",
+     "donde": "[0.8,0.2]",
+     "hace": "está de pie (feliz)"
+    },
+    "ernesto": {
+     "ropa": "la suya",
+     "donde": "[-0.7,0.1]",
+     "hace": "está de pie (tierno)"
+    }
+   },
+   "objetos": [],
+   "causa": "ella entiende para qué es"
+  },
+  {
+   "en": [
+    11
+   ],
+   "se_ve": "ernesto está de pie (calma); empleada está de pie (preocupado)",
+   "lugar": "aseg2",
+   "encuadre": "amplio 38 8",
+   "personas": {
+    "ernesto": {
+     "ropa": "la suya",
+     "donde": "[0.2,-0.1]",
+     "hace": "está de pie (calma)"
+    },
+    "empleada": {
+     "ropa": "la suya",
+     "donde": "[1.2,-1.1]",
+     "hace": "está de pie (preocupado)"
+    }
+   },
+   "objetos": [
+    "retiro"
+   ],
+   "causa": "ya de salida se acuerda de otro papel",
+   "une": "antes de irse"
+  },
+  {
+   "en": [
+    11,
+    "ahí"
+   ],
+   "se_ve": "marta está de pie (picaro)",
+   "lugar": "aseg2",
+   "encuadre": "medio 14 6",
+   "personas": {
+    "marta": {
+     "ropa": "la suya",
+     "donde": "[0.9,-0.3]",
+     "hace": "está de pie (picaro)"
+    }
+   },
+   "objetos": [
+    "retiro"
+   ],
+   "causa": "abren la otra hoja"
+  },
+  {
+   "en": [
+    11,
+    "cambia"
+   ],
+   "se_ve": "marta rechazar",
+   "lugar": "aseg2",
+   "encuadre": "medio 8 4",
+   "personas": {
+    "marta": {
+     "ropa": "la suya",
+     "donde": "[0.9,-0.3]",
+     "hace": "rechazar",
+     "gesto": "rechazar"
+    }
+   },
+   "objetos": [
+    "retiro"
+   ],
+   "causa": "ya sabe cómo se hace"
+  },
+  {
+   "en": [
+    12
+   ],
+   "se_ve": "vecina está de pie (feliz)",
+   "lugar": "rincon",
+   "encuadre": "medio 6 14",
+   "personas": {
+    "vecina": {
+     "ropa": "la suya",
+     "donde": "[-0.7,0.1]",
+     "hace": "está de pie (feliz)"
+    }
+   },
+   "objetos": [
+    "comoda"
+   ],
+   "causa": "piensa en alguien cercano",
+   "une": "ahora, alguien que conoces"
+  },
+  {
+   "en": [
+    12,
+    "familia"
+   ],
+   "se_ve": "ernesto explicar; lucia está de pie (feliz); hija está de pie (feliz)",
+   "lugar": "rincon",
+   "encuadre": "medio 0 5",
+   "personas": {
+    "ernesto": {
+     "ropa": "la suya",
+     "donde": "[0.0,0.2]",
+     "hace": "explicar",
+     "gesto": "explicar"
+    },
+    "lucia": {
+     "ropa": "la suya",
+     "donde": "[-0.6,0.0]",
+     "hace": "está de pie (feliz)"
+    },
+    "hija": {
+     "ropa": "la suya",
+     "donde": "[0.6,0.0]",
+     "hace": "está de pie (feliz)"
+    }
+   },
+   "objetos": [],
+   "causa": "quien sí revisó el suyo te lo pide"
+  }
+ ]
+}

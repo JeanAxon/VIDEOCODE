@@ -123,6 +123,7 @@ export function crearBicicleta({ tipo = 'urbana', color = null, para = null, ent
   return {
     /** Sube o baja el sillín para otra persona. Devuelve dónde le queda la cadera. */
     ajustar(p) { const k = cuerpoDe(p); const w = caderaPara(k, c.biela); const h = [bb[0] - Math.cos(ANG) * w, bb[1] + Math.sin(ANG) * w, 0]; const dy = h[1] - k.muslo - 0.014 - ySillin; ajuste = [-dy / Math.tan(ANG), dy]; poner(estado); return h; },
+    ruedas: [[xD, 1], [xT, 1]].map(([x]) => ({ x, z: 0, R, ancho: 0.05 })), suspension: { f: 2.6, z: 0.5, recorrido: 0.012, llanta: 0.2 },
     grupo, cuerpo, tipo, poner, explotar(k = 0) { kEx = k; poner(estado); return grupo; }, materiales: M, parte: (n) => A.grupoDe(n), peso: pesoDe(grupo), get estado() { return estado; },
     medidas: { largo: xD - xT + R * 2, alto: yP + 0.03, R, biela: c.biela, bb, zPedal, echado: c.echado, pasoLibre: c.cuadro === 'bajo', tuboAlto: Math.max(enCab(0.84)[1], enSil(kQ)[1]), sillin: [xSillin, ySillin], cadera: [cadera[0], cadera[1], 0], trasera: [xT, R * 2 + 0.08] },
     /** Puntos en medidas de la bicicleta, con el manillar ya girado. s = 1 su derecha (+Z), −1 su izquierda. */

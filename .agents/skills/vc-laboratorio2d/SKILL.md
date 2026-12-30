@@ -34,6 +34,8 @@ Los videos 2D de Stupy Doo **no tienen ni un corte**. Hay **un solo mundo** y la
 }
 ```
 
+**Fotografía (opcional):** `"foto": "intriga"` arriba del todo, o en un beat y vale desde ahí. Da color, contraste y viñeta sin tocar los subtítulos: `hogar intriga clinica epoca dinero campo taller revelacion`. **Sale sola por el tema** (`proyecto.json`, al compilar el guion): escríbela aquí solo si quieres otra.
+
 **Actores** (`tipo` → datos): `objeto` {objeto, texto?, subtexto?, app?, acento?} · `cifra` {valor, desde?, prefijo?, sufijo?, etiqueta?} · `etiqueta` {texto ≤ 30} · `titular` {texto ≤ 40, resaltar?} · `puntos` {cantidad, maximo?, forma?, columnas?} (cada punto = una unidad: dólares, meses, personas) · `linea_tiempo` {desde, hasta, paso?, unidad?} · `barra` {valor, maximo, prefijo?, etiqueta?} (empieza vacía) · `deslizador` {izquierda, derecha, etiqueta?, valor 0–1}. Todos admiten `acento` y `tamano` (chico · normal · grande · gigante).
 
 **Objetos:** celular, tarjeta, billetes, moneda, contrato, caja_fuerte, candado, casa, banco, cronometro, calendario {valor, hasta, subtexto}, reloj_arena, balanza {texto, subtexto, acento2}, alcancia, persona {texto, mayor?: true = persona mayor}, cadena {texto}, lupa {texto}, cajero_corte {texto?, subtexto?: aviso de falla}, tapa (accionar = la arrancan), ladron, tarjeta_reverso {texto: teléfono} (accionar = gira), bandeja {texto} (accionar = se llena), foto {texto, subtexto}. Todos tienen una acción propia con `accionar`. **Acentos:** naranja (alerta, pérdida) · azul (institución) · ambar (dinero) · verde (solución) · lila · lima.

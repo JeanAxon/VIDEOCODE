@@ -18,7 +18,7 @@ import { enColab, estadoGpuLocal, exigirPermisoLocal, pcProtegida } from './equi
 import { tienePermiso } from './permiso_dueno.mjs';
 
 const REMOTO = '/content/vc_remoto.py';
-const PARTE = 12 * 1024 * 1024; // una subida grande se corta con facilidad; por partes solo se repite la que falla
+const PARTE = 4 * 1024 * 1024; // por partes solo se repite la que falla; con 12 MB, una conexión de 1 MB/s pasaba del tiempo límite de cada subida
 const SUBIDAS_A_LA_VEZ = 4;
 const CABE_EN_LLAMADA = 600 * 1024; // hasta aquí los cambios viajan dentro de la orden, sin subir archivos aparte
 const NUCLEO = ['.agentmesh', '.agents/skills/vc-directo', 'interfaz', 'package.json', 'package-lock.json', 'vite.config.mjs', 'motor', 'scripts', 'reglas', 'libreria'];

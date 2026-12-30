@@ -5,7 +5,7 @@
 - **Título:** beneficiario_menor_edad_flash
 - **De prueba:** fuera del plan del canal y no se publica. Si al dueño le gusta: `npm run prueba -- --proyecto=beneficiario_menor_edad_flash --oficial --confirmado-en-chat`
 - **Modo:** Flash 3D (un solo agente, sin preguntas; no pasa por `npm run cerrar`)
-- **Estado:** **PRUEBA CON VIDEO · no se publica** · 12 beats (72.2 s) · **Estilo:** Flash 3D · **Skill visual:** `vc-directo`
+- **Estado:** **PUBLICADO el 2026-12-28** · 12 beats (72.2 s) · **Estilo:** Flash 3D · **Skill visual:** `vc-directo`
 
 ## Estaciones
 | Estación | Estado | Detalle |
@@ -22,8 +22,8 @@
 - Ningún fallo registrado en las compuertas corridas hasta ahora.
 
 ## Siguiente paso (contexto mínimo obligatorio)
-- **Estación:** `terminado (prueba)` · **Modelo recomendado:** `ninguno: decide el dueño`
-- **Skill única a cargar:** `ninguna`
-- **Acción exacta:** Video de prueba hecho: no hay nada pendiente. Solo si el dueño dice que le gusta se pasa a oficial
-- **Lee SOLO:** `proyectos/beneficiario_menor_edad_flash/PIZARRON.md`
+- **Estación:** `publicado` · **Modelo recomendado:** `ninguno: no se lanzan agentes`
+- **Skill única a cargar:** `vc-aprender (solo si hay capturas sin leer)`
+- **Acción exacta:** No hay nada que producir. Cuando el video deje de crecer, el dueño deja sus capturas en `rendimiento/` y se corre `npm run rendimiento`
+- **Lee SOLO:** `proyectos/beneficiario_menor_edad_flash/PIZARRON.md`, `proyectos/beneficiario_menor_edad_flash/guion.json`
 - **PROHIBIDO leer (ahorro de contexto):** `AVANCE.md` completo, `qa_resultados.json` completo, `utileria/anclasPalabras.js`, `libreria/*.js` enteros, respaldos (`.snapshots/`, `piezas_previas/`), beats ya aprobados que no vayas a tocar ni skills de otras estaciones.

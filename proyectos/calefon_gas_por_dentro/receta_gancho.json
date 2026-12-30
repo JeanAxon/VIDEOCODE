@@ -1,0 +1,24 @@
+{
+  "version": "receta_gancho/1",
+  "receta": "objeto_misterioso",
+  "elegidaPor": "encaje",
+  "motivo": "el calentador cuelga en casa de casi todos y esconde una pieza diminuta que corta el gas",
+  "candidatas": [
+    {
+      "receta": "objeto_misterioso",
+      "motivo": "el calentador cuelga en casa de casi todos y esconde una pieza diminuta que corta el gas",
+      "puntos": 4.8
+    },
+    {
+      "receta": "amenaza",
+      "motivo": "hay un gas invisible que ataca dentro de la casa sin avisar",
+      "puntos": 3.2
+    },
+    {
+      "receta": "fallo_a_la_vista",
+      "motivo": "se ve cómo falla el remedio casero de desconectar el sensor que apaga el calentador",
+      "puntos": 1.6
+    }
+  ],
+  "fecha": "2026-12-29T19:34:00.161Z"
+}

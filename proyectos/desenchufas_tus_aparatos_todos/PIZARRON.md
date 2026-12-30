@@ -5,7 +5,7 @@
 - **Título:** Si desenchufas tus aparatos todos los días, no estás ahorrando casi nada de luz
 - **Modo:** pesado
 - **Quién hace y quién revisa:** guion: lo hace un agente, lo revisa un control automático · imagenes: lo hace un agente, lo revisa un control automático · voz: lo hace un agente, lo revisa un control automático · publicacion: lo hace un agente, lo revisa un control automático
-- **Estado:** **VIDEO LISTO · falta: copias para cada red** · 13 beats (106.8 s) · **Estilo:** Estudio 3D · **Skill visual:** `vc-estudio3d`
+- **Estado:** **PUBLICADO el 2026-12-27** · 13 beats (106.8 s) · **Estilo:** Estudio 3D · **Skill visual:** `vc-estudio3d`
 - **Gasto acumulado:** 68.0 M tokens (~33.0 USD API) · recargado 0.5 M
 
 ## Estaciones
@@ -26,8 +26,8 @@
 - **Decisiones del dueño (2026-12-27, en el chat):** Modo **Pesado**, con la **gráfica local** en vez de Colab.
 
 ## Siguiente paso (contexto mínimo obligatorio)
-- **Estación:** `publicacion` · **Modelo recomendado:** `Sonnet / Flash (mecánico)`
-- **Skill única a cargar:** `distribucion-multired + ffmpeg-postrender`
-- **Acción exacta:** Generar exportes FFmpeg y portada en `salida/<id>/exportes/`
-- **Lee SOLO:** `proyectos/desenchufas_tus_aparatos_todos/PIZARRON.md`, `proyectos/desenchufas_tus_aparatos_todos/guion.json`, `proyectos/desenchufas_tus_aparatos_todos/proyecto.json`
+- **Estación:** `publicado` · **Modelo recomendado:** `ninguno: no se lanzan agentes`
+- **Skill única a cargar:** `vc-aprender (solo si hay capturas sin leer)`
+- **Acción exacta:** No hay nada que producir. Cuando el video deje de crecer, el dueño deja sus capturas en `rendimiento/` y se corre `npm run rendimiento`
+- **Lee SOLO:** `proyectos/desenchufas_tus_aparatos_todos/PIZARRON.md`, `proyectos/desenchufas_tus_aparatos_todos/guion.json`
 - **PROHIBIDO leer (ahorro de contexto):** `AVANCE.md` completo, `qa_resultados.json` completo, `utileria/anclasPalabras.js`, `libreria/*.js` enteros, respaldos (`.snapshots/`, `piezas_previas/`), beats ya aprobados que no vayas a tocar ni skills de otras estaciones.

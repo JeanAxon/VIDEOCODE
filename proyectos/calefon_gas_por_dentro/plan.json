@@ -1,0 +1,40 @@
+{
+  "ganchos": [
+    "Ese tubo que le sale por arriba a tu calentador de gas no está de adorno.",
+    "Tu abuelo canta en la regadera y no ve la nube que viene detrás de él.",
+    "Antes de quitar la chimenea de tu calentador porque estorba, mira lo que pasa."
+  ],
+  "elegido": 1,
+  "porque": "Señala un objeto que casi todos han visto, se entiende sin contexto en cuatro segundos y promete saber qué se pierde si falta.",
+  "pregunta": "¿Qué te protege de un gas que no puedes oler ni ver mientras te bañas?",
+  "mapa": [
+    { "n": 1, "tipo": "gancho", "entrega": "El tubo de arriba del calentador no es adorno", "deja": "¿Para qué sirve entonces?", "imagen": "El tubo del calentador visto de muy cerca, el abuelo lo señala" },
+    { "n": 2, "tipo": "prueba", "entrega": "Sin el tubo, un gas sin olor ni color se queda dentro", "deja": "¿De dónde sale ese gas?", "imagen": "Quitan el tubo y una nube morada llena el baño sin que el abuelo la vea" },
+    { "n": 3, "tipo": "mecanismo", "entrega": "La llama sin aire fabrica monóxido de carbono", "deja": "¿No lo olería como el gas?", "imagen": "Calentador gigante abierto en corte, la llama azul se pone amarilla" },
+    { "n": 4, "tipo": "mecanismo", "entrega": "El gas de cocina huele a propósito; el monóxido no huele", "deja": "¿Entonces cómo lo saco?", "imagen": "La abuela arruga la nariz ante el gas y sonríe tranquila junto a la nube morada" },
+    { "n": 5, "tipo": "accion", "entrega": "El tubo saca el veneno al aire libre", "deja": "¿Y si el tubo falla?", "imagen": "El tubo vuelve a su sitio y la nube sube hasta el cielo" },
+    { "n": 6, "tipo": "giro", "entrega": "El tubo se tapa con hollín o un nido y nadie lo nota", "deja": "¿Quién avisa a tiempo?", "imagen": "Un pájaro hace nido en la boca del tubo y la nube regresa al baño" },
+    { "n": 7, "tipo": "mecanismo", "entrega": "Una pieza diminuta siente el humo caliente que regresa y corta el gas", "deja": "¿Qué pasa si esa pieza molesta?", "imagen": "Sensor gigante junto al humo que baja; se cierra la llave y la llama muere" },
+    { "n": 8, "tipo": "giro", "entrega": "No dejar que nadie desconecte la pieza cuando el calentador se apaga solo", "deja": "¿Qué más puedo revisar?", "imagen": "Unas pinzas van al cable y la abuela lo impide" },
+    { "n": 9, "tipo": "accion", "entrega": "Revisar el color de la llama y las manchas negras", "deja": "¿Y si ya lo estoy respirando?", "imagen": "Dos llamas, la azul y la amarilla con hollín" },
+    { "n": 10, "tipo": "accion", "entrega": "Mareo, dolor de cabeza o sueño: salir al aire libre y pedir ayuda", "deja": "¿Y de noche, dormido?", "imagen": "El abuelo mareado sale con la abuela al patio y llaman por teléfono" },
+    { "n": 11, "tipo": "accion", "entrega": "Detector de monóxido junto a los cuartos, sin reemplazar al técnico", "deja": "¿Cómo está el mío?", "imagen": "El detector suena sobre la cama y el abuelo despierta" },
+    { "n": 12, "tipo": "cierre", "entrega": "Pregunta para que cada quien revise dónde está su calentador", "deja": "", "imagen": "Casa cortada: calentador dentro y calentador en el patio, los abuelos miran a cámara" }
+  ],
+  "direccion": {
+    "metafora": "La casita de los abuelos cortada, donde el público ve como nube morada el gas que ellos no pueden ver.",
+    "distinto": "El espectador sabe más que el personaje: hay suspenso mientras él canta, y la explicación ocurre con un calentador gigante abierto en la misma casa.",
+    "siente": {
+      "gancho": "curiosidad: detalle del tubo y el abuelo mirándolo de cerca",
+      "giro": "alarma: la nube regresa detrás del abuelo, que sigue cantando",
+      "cierre": "alivio: los abuelos juntos en el patio mirando a cámara"
+    },
+    "alternativas": [
+      { "frase": "no está de adorno", "ideas": ["El tubo aparece en una vitrina de museo como adorno", "El abuelo quiere colgar una maceta del tubo y la abuela lo frena", "Primerísimo plano del tubo con el humo saliendo por arriba"], "elegida": 2, "porque": "Lo trata como adorno de verdad, da un chiste sin sonido y muestra el tubo de cerca" },
+      { "frase": "se queda contigo", "ideas": ["Un reloj corre mientras el baño se llena", "La nube morada le pone la mano en el hombro al abuelo que canta", "Un termómetro que sube dentro del baño"], "elegida": 2, "porque": "El público ve el peligro y el abuelo no: eso es el suspenso" },
+      { "frase": "se puede tapar con hollín o un nido", "ideas": ["Un tapón de corcho gigante en el tubo", "Un pájaro llega con ramitas y arma su casa en la boca del tubo", "Una mano pinta de negro el interior"], "elegida": 2, "porque": "Es la causa real citada y se entiende sin una palabra" },
+      { "frase": "corta el gas", "ideas": ["Un guardia miniatura baja una palanca", "La llave del gas gira sola y la llama gigante se apaga de golpe", "Unas tijeras cortan una manguera"], "elegida": 2, "porque": "Muestra el efecto verdadero de la pieza sin inventar un personaje" },
+      { "frase": "dentro o fuera de la casa", "ideas": ["Dos botones flotando en el aire", "La casa cortada con un calentador dentro y otro en el patio", "Los abuelos discuten dónde estaba el suyo"], "elegida": 2, "porque": "La pregunta se responde mirando y junta todo el video" }
+    ]
+  }
+}

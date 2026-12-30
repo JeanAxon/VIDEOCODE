@@ -49,12 +49,18 @@ function neutro(m) { m.onBeforeCompile = (q) => { q.fragmentShader = q.fragmentS
 /** Juego de materiales nuevo para cada casa (dos casas pueden tener luces distintas); los dibujos se comparten. */
 export function crearMateriales() {
   const con = (n, o = {}) => { const [map, b] = dibujo(n); return new THREE.MeshStandardMaterial({ vertexColors: true, map, bumpMap: b, roughnessMap: b, roughness: 1, bumpScale: DIBUJOS[n].relieve, ...o }); }, liso = (o) => new THREE.MeshStandardMaterial({ vertexColors: true, ...o });
-  const M = {
-    duela: con('duela'), loseta: con('loseta'), azulejo: con('azulejo'), mosaico: con('mosaico'), pared: rincones(con('pared'), 2.6), estuco: rincones(con('estuco'), 3.4), madera: con('madera'), tela: con('tela'), pelo: con('pelo'), piedra: con('piedra'), cepillado: neutro(con('cepillado', { metalness: 0.92 })), cemento: con('cemento'), teja: con('teja'), pasto: con('pasto'),
+  /** Los que llevan dibujo se fabrican la primera vez que alguien los pide: un objeto suelto no espera por los de una casa. */
+  const M = {}, alPedir = (o) => { for (const [k, f] of Object.entries(o)) Object.defineProperty(M, k, { configurable: true, enumerable: true, get() { const m = f(); Object.defineProperty(M, k, { value: m, writable: true, configurable: true, enumerable: true }); return m; } }); };
+  alPedir({
+    duela: () => con('duela'), loseta: () => con('loseta'), azulejo: () => con('azulejo'), mosaico: () => con('mosaico'), pared: () => rincones(con('pared'), 2.6), estuco: () => rincones(con('estuco'), 3.4), madera: () => con('madera'), tela: () => con('tela'), pelo: () => con('pelo'), piedra: () => con('piedra'), cepillado: () => neutro(con('cepillado', { metalness: 0.92 })), cemento: () => con('cemento'), teja: () => con('teja'), pasto: () => con('pasto'),
+    visillo: () => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, side: THREE.DoubleSide, map: M.tela.map, bumpMap: M.tela.bumpMap }),
+  });
+  Object.assign(M, {
     laca: liso({ roughness: 0.38 }), mate: liso({ roughness: 0.82 }), loza: new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.16, clearcoat: 0.7, clearcoatRoughness: 0.06 }), cromo: neutro(liso({ roughness: 0.1, metalness: 1 })), hierro: liso({ roughness: 0.55, metalness: 0.5 }), hoja: liso({ roughness: 0.6, side: THREE.DoubleSide }),
     vidrio: new THREE.MeshPhysicalMaterial({ color: '#dfeef0', transparent: true, opacity: 0.14, roughness: 0.03, depthWrite: false, side: THREE.DoubleSide }), esmerilado: new THREE.MeshPhysicalMaterial({ color: '#e6f1f2', transparent: true, opacity: 0.72, roughness: 0.6, depthWrite: false }),
-    agua: new THREE.MeshPhysicalMaterial({ color: '#cfe9f5', transparent: true, opacity: 0.5, roughness: 0.04, depthWrite: false, side: THREE.DoubleSide }), visillo: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, side: THREE.DoubleSide }),
+    agua: new THREE.MeshPhysicalMaterial({ color: '#cfe9f5', transparent: true, opacity: 0.5, roughness: 0.04, depthWrite: false, side: THREE.DoubleSide }),
     foco: new THREE.MeshStandardMaterial({ color: '#fff4dc', emissive: '#ffd9a0', emissiveIntensity: 0, roughness: 0.6 }), llama: new THREE.MeshBasicMaterial({ color: '#5aa2ff', transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending, depthWrite: false }),
-  };
-  M.visillo.map = M.tela.map; M.visillo.bumpMap = M.tela.bumpMap; return M;
+  });
+  M.tambor = new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.85, roughness: 0.35, side: THREE.DoubleSide }); M.cristalOscuro = new THREE.MeshPhysicalMaterial({ color: '#5d6f78', transparent: true, opacity: 0.35, roughness: 0.05, side: THREE.DoubleSide, depthWrite: false });
+  return M;
 }

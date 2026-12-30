@@ -1,0 +1,74 @@
+{
+  "version": "rasgos/1",
+  "proyecto": "despertar_3am_todas_las_noches",
+  "creadoEn": "2026-12-29T15:25:58.086Z",
+  "actualizadoEn": "2026-12-29T15:25:58.086Z",
+  "nota": "rasgos/prediccion/calidad se congelan una vez (usa --forzar para recalcular). lecturas[] acumula el rendimiento: ventana prematura = Día 0-1, no concluye; dia2 filtra; dia7 es estable. Las etiquetas son heurísticas del canal (APRENDIZAJES.md), no puertas de limites_duros.json.",
+  "publicacion": {
+    "idPublicacion": "29596403403386792",
+    "fecha": "12/25/2026 17:01",
+    "enlace": "https://www.facebook.com/reel/1219142313875346/",
+    "titulo": "Los errores de Cristiano Ronaldo",
+    "duracionPublicadaSeg": 98,
+    "publicacionesEnRendimiento": 1
+  },
+  "rasgos": {
+    "duracionSeg": 98.23333333333333,
+    "fuenteDuracion": "audio_tiempos.json",
+    "beats": 16,
+    "palabras": 266,
+    "wpm": 162.5,
+    "sfx": 38,
+    "sfxPorMin": 23.2,
+    "hookTexto": "Tus ojos se abren solos a las tres de la mañana. Agarras el celular y pierdes el sueño.",
+    "hookPalabras": 18,
+    "hookNumeros": 0,
+    "hookSegundaPersona": 1,
+    "hookPregunta": 0,
+    "arquetipo": null
+  },
+  "prediccion": {
+    "ideaCentral": "Despertarte cerca de las 3 AM nace de ciclos de sueño ligero, caída de glucosa y cortisol temprano, y mirar el teléfono en la oscuridad bloquea el regreso al sueño.",
+    "rubricaEngagement": {
+      "nivel": 3,
+      "disparadorComentarios": "Contraste entre los dos horarios reales (despertar a las 3 AM con mente acelerada vs a las 4 AM esperando el amanecer) y la prueba de esta misma noche de girar el reloj contra la pared y alejar el celular.",
+      "razonCompartir": "Mándaselo hoy antes de dormir a quien ya se cansó de mirar el techo de madrugada.",
+      "revisor": "Jean (usuario)",
+      "fecha": "2026-12-20"
+    }
+  },
+  "calidad": {
+    "calificacionGlobal": 94.56,
+    "qaCompleto": "fallo",
+    "qaGuionAudio": "aprobado"
+  },
+  "fuentes": {
+    "guion": true,
+    "audio_tiempos": true,
+    "proyecto_json": true,
+    "calificaciones": true,
+    "qa_resultados": true,
+    "qa_guion_audio": true
+  },
+  "lecturas": [
+    {
+      "leidoEn": "2026-12-29T15:25:58.086Z",
+      "datosGeneradosEn": "2026-12-29T15:15:30.333Z",
+      "diasAlGenerar": 3.9,
+      "ventana": "dia2",
+      "vistas": 11767,
+      "retencionPct": 30.5,
+      "segundosMedios": 29.876,
+      "compartidos": 8,
+      "comentarios": 1,
+      "guardados": 17,
+      "reacciones": 400,
+      "compartidosPor1k": 0.68,
+      "comentariosPor1k": 0.085,
+      "guardadosPor1k": 1.44,
+      "etiquetas": [
+        "sin_patron_claro"
+      ]
+    }
+  ]
+}

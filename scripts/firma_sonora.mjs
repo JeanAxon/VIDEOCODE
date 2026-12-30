@@ -1,6 +1,6 @@
 // Firma sonora del canal: el motivo «Salto» en tres versiones, compuesto a la medida de cada video.
 //   salto_intriga (dinero y fraudes) · salto_calida (familia e historia) · salto_juguetona (curiosidades y recetas)
-// Aprobada por el dueño el 2026-12-26. Desde el 2026-12-27 los videos nuevos usan «Misterio» (musica_misterio.mjs), que entra por aquí mismo.
+// Aprobada por el dueño el 2026-12-26. Los videos nuevos usan el fondo de Stupy Doo; «Misterio» (musica_misterio.mjs) entra por aquí si el dueño la pide.
 // «Salto» queda para quien la nombre en su guion. La música sigue al guion por momentos:
 //   gancho    → motivo completo
 //   duda      → aparece el problema: motivo sin su última nota

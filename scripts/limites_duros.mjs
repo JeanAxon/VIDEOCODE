@@ -35,6 +35,9 @@ const ALIAS_PERFILES = {
   corto: 'corto_dinamico',
 };
 
+/** Fondo de los videos nuevos: el de Stupy Doo, que el dueño dejó por defecto y autorizó el 2026-12-29. */
+export const PISTA_DEFECTO = 'stupy_doo_audio_1_original';
+
 /**
  * Música de otro canal (pistas `stupy_doo_*`): bloqueada por defecto. Solo pasa en el video cuyo guion.json lleve
  * `musica.autorizadaPorDueno: true`, y solo para la pista que ese guion nombra. Lo pone el dueño o quien lo registre porque él lo pidió.

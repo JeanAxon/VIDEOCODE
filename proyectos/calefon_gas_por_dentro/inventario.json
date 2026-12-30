@@ -1,0 +1,20 @@
+{
+ "numeros": {
+  "1": "piezas_directo/casa.js#crearCasaHabitable",
+  "2": "ford_modelo_t/fabricaFord.js#crearFabricaFord",
+  "3": "lavar_el_pollo/cocina_casa.js#crearCocina",
+  "4": "calefon_gas_por_dentro/escenarios.js#crearCuartoNoche",
+  "5": "calefon_gas_por_dentro/escenarios.js#crearCalentador",
+  "6": "piezas_directo/estudio.js#crearHumoDenso",
+  "7": "ventilador_cuarto_vacio/cuarto.js#crearAireEnCirculo",
+  "8": "calefon_gas_por_dentro/escenarios.js#crearDetector",
+  "9": "piezas_directo/dormitorio.js#crearCama",
+  "10": "piezas_directo/dormitorio.js#crearAlmohada",
+  "11": "piezas_directo/cocina.js#crearOlla",
+  "12": "libreria/2d_lugar#barrio",
+  "13": "libreria/2d_lugar#cocina",
+  "14": "libreria/2d_objeto#cama",
+  "15": "libreria/2d_lugar#dormitorio"
+ },
+ "elegidas": []
+}

@@ -1,0 +1,1 @@
+{ "id": "_pruebas/objetos_3d", "titulo": "Objetos de uso diario en 3D: computadora, tele, muebles, luces y baño", "fps": 30, "resolucion": { "ancho": 1080, "alto": 1920 }, "beats": [{ "id": "beat_01", "titulo": "Banco de objetos", "duracion": 30, "archivo": "banco/banco.js" }] }

@@ -14,6 +14,7 @@
 // dueño en una ventana de su pantalla.
 import fs from 'node:fs';
 import path from 'node:path';
+import { ponerFotografia } from './foto_automatica.mjs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { compilarBorradorAGuion } from './compilar_guion.mjs';
@@ -78,6 +79,7 @@ export function guardarGuion(id, crudo, raiz = RAIZ) {
   fs.writeFileSync(r.archivoGuionJson, json(final));
   const manifiesto = leerJsonOpcional(r.archivoProyectoJson) || { id, perfil: guion.perfil, resolucion: { ancho: 720, alto: 1280 }, fps: FPS, estado: 'en_guion' };
   fs.writeFileSync(r.archivoProyectoJson, json({ ...manifiesto, titulo: nombre, beats: final.beats.map((b) => ({ ...(manifiesto.beats || []).find((x) => x.id === b.id), id: b.id, titulo: b.titularSugerido })) }));
+  ponerFotografia(path.dirname(r.archivoProyectoJson));
   anotarAprobado(id, 'guion', { huella: huellaRevision(id, 'guion', raiz) }, raiz);
   return final;
 }

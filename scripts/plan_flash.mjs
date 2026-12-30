@@ -19,6 +19,7 @@ const SOLO_AVISAN_EN_3D = new Set(['disparador_comentarios_medio', 'promedio_pal
 
 /** Lo que se pide al agente. La misma forma en 2D y 3D. */
 export const EJEMPLO_PLAN = {
+  puntos: [{ punto: 'algo que el público debe entender, con su causa y su consecuencia', partes: [1] }],
   ganchos: ['primera versión del arranque', 'otra escena u otra frase', 'una tercera, distinta de verdad'],
   elegido: 2,
   porque: 'por qué gana: qué se ve, qué error hay y qué se pierde',
@@ -33,10 +34,12 @@ export const EJEMPLO_PLAN = {
 };
 
 export const reglasPlan = (parte = 'beat') => `Se escribe ANTES que el guion y las escenas, y después se corrige el guion con ella:
+- Duración libre: el video dura lo que el tema necesite, sin mínimo ni máximo de palabras ni de ${parte}s. No recortes una explicación para que quede corto ni alargues para que parezca completo.
+- "puntos": antes de escribir, todo lo que el público debe entender para que el video le sirva, uno por fila; "partes" son los números de ${parte} donde queda explicado. Cada punto se explica entero: qué pasa, por qué y qué consecuencia tiene. Si no cabe con claridad en un ${parte}, usa los que hagan falta. Lo que no ayuda a entender ninguno sobra.
 - "ganchos": tres arranques distintos de verdad, con la misma receta. "elegido" (1 a 3) es el que se dice en ${parte} 1, casi con las mismas palabras. Gana el que alguien sin contexto entiende en 4 segundos: escena, error y lo que se pierde.
 - "mapa": una fila por ${parte}, en orden. "tipo": ${TIPOS_MAPA.join(', ')}; empieza en gancho, acaba en cierre y lleva al menos un giro. Cada "entrega" es algo nuevo: si repite la anterior, une o quita ese ${parte}. "deja" es la duda que abre (vacía solo en la última fila).
 - "direccion": una sola idea visual para todo el video. "alternativas": de 3 a 5 frases clave del guion (arranque, giro y cierre, siempre) con tres ideas distintas cada una; descarta la primera que se te ocurra salvo que gane por un motivo. Lo elegido es lo que se dibuja.
-- Al terminar, lee el guion en voz alta como quien no sabe nada del tema y corrige lo que no se entienda, lo que se repita y lo que no diga exactamente la fuente.`;
+- Al terminar, lee el guion en voz alta como quien no sabe nada del tema y corrige lo que no se entienda, lo que se repita y lo que no diga exactamente la fuente. Lo que quedó apretado, desarróllalo; el ${parte} que no aporta nada nuevo, quítalo.`;
 
 const palabras = (t) => String(t || '').replace(/\[[^\]]*\]/g, ' ').toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').match(/[a-z0-9]+/g) || [];
 const vacio = (t) => typeof t !== 'string' || !t.trim();
@@ -69,6 +72,15 @@ export function revisarPlan(plan, textos, { parte = 'beat', puntuar = puntuarGan
     const elegido = ganchos[plan.elegido - 1];
     if (contenido(elegido, textos.slice(0, 2).join(' ')) < PARECIDO_MAX) falla(`El guion no empieza con el gancho elegido («${elegido}»): usa ese o cambia "elegido".`, 1);
     for (const d of puntuar(ganchos)[plan.elegido - 1].detalles) if (!d.puntos && SIN_DEFECTO.includes(d.criterio)) falla(`Gancho elegido: ${d.nota}. Corrígelo o elige otro.`, 1);
+  }
+
+  if (plan.puntos !== undefined) { // los videos empezados antes de la duración libre no lo llevan
+    const puntos = Array.isArray(plan.puntos) ? plan.puntos : [];
+    if (!puntos.length) falla('"plan.puntos" necesita lo que el público debe entender.');
+    for (const x of puntos) {
+      const partes = Array.isArray(x?.partes) ? x.partes : [];
+      if (vacio(x?.punto) || !partes.length || partes.some((n) => !Number.isInteger(n) || n < 1 || n > textos.length)) falla(`"plan.puntos", «${x?.punto || ''}»: escribe el punto y en "partes" los números de ${parte} (1 a ${textos.length}) donde se explica.`);
+    }
   }
 
   if (vacio(plan.pregunta)) falla('Falta "plan.pregunta": lo que abre el arranque y contesta el final.');
@@ -146,7 +158,11 @@ export function hacerDireccion(plan) {
 
 > La escribe el programa con el plan del agente. No se edita a mano.
 
-## Arranque
+${plan.puntos ? `## Lo que debe entenderse
+
+${plan.puntos.map((x) => `- ${celda(x.punto)} (partes ${x.partes.join(', ')})`).join('\n')}
+
+` : ''}## Arranque
 
 ${plan.ganchos.map((g, i) => `${i + 1}. ${celda(g)}${plan.elegido === i + 1 ? ' **← elegido**' : ''}`).join('\n')}
 
@@ -181,6 +197,7 @@ export function planDePrueba(textos) {
   const n = textos.length;
   const inicio = (t) => palabras(t).slice(0, 3).join(' ');
   return {
+    puntos: [{ punto: 'qué pasa y por qué', partes: [1, n] }],
     ganchos: ['La lavadora termina y tu camisa sale rosada', textos[0], 'Ese vecino te pide la escalera otra vez'], elegido: 2, porque: 'se entiende sola', pregunta: '¿qué pasó?',
     mapa: textos.map((_, i) => ({ n: i + 1, tipo: i === 0 ? 'gancho' : i === n - 1 ? 'cierre' : i === 1 ? 'giro' : 'prueba', entrega: `novedad${i}`, deja: i === n - 1 ? '' : 'algo falta', imagen: 'se ve' })),
     direccion: { metafora: 'una idea', distinto: 'otro lugar', siente: { gancho: 'a', giro: 'b', cierre: 'c' }, alternativas: [0, 1, n - 1].map((i) => ({ frase: inicio(textos[i]), ideas: ['un vaso roto', 'la cara asustada', 'monedas que caen'], elegida: 2, porque: 'se siente' })) },

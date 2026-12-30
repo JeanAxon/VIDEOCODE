@@ -86,6 +86,20 @@ test('una respuesta buena pasa, y cada fallo se señala en su beat', () => {
   assert.match(fallo((d) => { d.beats[3].texto = 'Esto casi nadie lo sabe sobre la ranura de plástico. Tus billetes sí salieron pero chocaron contra esa tapa.'; }), /beat_04 .*casi nadie/);
 });
 
+test('duración libre: valen un video corto y uno largo, y no se pide un número de beats', () => {
+  const con = (cuantos) => {
+    const d = respuesta();
+    const medio = Array.from({ length: cuantos - 6 }, (_, i) => copia(d.beats[2 + (i % 2)]));
+    d.beats = [...d.beats.slice(0, 2), ...medio, ...d.beats.slice(6, 9), d.beats[11]].map((b, i) => ({ ...b, n: i + 1 }));
+    d.respiro = 4;
+    assert.equal(d.beats.length, cuantos);
+    return revisar(d).errores.map((e) => e.mensaje);
+  };
+  assert.deepEqual(con(8), []);
+  assert.deepEqual(con(30), []);
+  assert.doesNotMatch(textoInicial({ tema: 'Un tema' }), /De \d+ a \d+ beats/);
+});
+
 test('una corrección parcial solo cambia lo que trae', () => {
   const antes = respuesta();
   const d = unir(antes, { actores: { casa: { tipo: 'objeto', objeto: 'casa' } }, beats: [{ n: 3, titular: 'OTRO' }] });

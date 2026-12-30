@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { leerJsonOpcional } from '../scripts/nucleo_proyectos.mjs';
 import { listarRendimiento } from '../scripts/aprendizajes.mjs';
+import { leerRegistro } from '../scripts/registro_canal.mjs';
 
 /** Lector CSV completo: admite comas, comillas dobles y saltos de línea dentro de un campo. */
 export function leerCsv(texto) {
@@ -74,6 +75,7 @@ export function crearRendimiento({ raiz }) {
     const partes = [];
     try { for (const f of fs.readdirSync(carpeta)) partes.push(f, fs.statSync(path.join(carpeta, f)).mtimeMs); } catch { /* sin reportes */ }
     try { partes.push(fs.statSync(path.join(raiz, 'reglas', 'publicaciones_proyecto.json')).mtimeMs); } catch { /* sin correcciones */ }
+    partes.push(JSON.stringify(leerRegistro(raiz).publicados)); // ayuda a distinguir dos versiones del mismo video
     return partes.join('|');
   };
   const enlazados = () => leerJsonOpcional(rutaEnlaces)?.publicaciones || {};
@@ -83,7 +85,7 @@ export function crearRendimiento({ raiz }) {
    * @param {{id:string,titulo:string}[]} proyectos
    */
   function calcular(proyectos) {
-    const f = `${firma()}#${proyectos.map((p) => `${p.id}:${p.titulo}:${p.duracionSeg}`).sort().join('|')}`;
+    const f = `${firma()}#${proyectos.map((p) => `${p.id}:${p.titulo}:${p.duracionSeg}:${p.videoMs}`).sort().join('|')}`;
     const enlazadosAMano = enlazados();
     const completa = `${f}#${JSON.stringify(enlazadosAMano)}`;
     if (cache.firma === completa) return cache.valor;

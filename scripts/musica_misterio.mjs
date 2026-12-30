@@ -1,4 +1,4 @@
-// «Misterio»: la música de los videos nuevos. Dura lo que el video, cambia de energía con el guion y golpea en las palabras clave.
+// «Misterio»: música a medida, solo si el dueño la pide (por defecto suena el fondo de Stupy Doo). Dura lo que el video, cambia de energía con el guion y golpea en las palabras clave.
 // El mapa sale de proyectos/<id>/sonidos.json ("musica": [{ "energia", "beat", "palabra"?, "golpe"?, "calla"? }]) o, si no está, del texto.
 //   Sin golpe:   el tramo empieza al decirse `palabra` (o al empezar el beat).
 //   Con golpe:   la música calla al decirse `palabra` (o antes, desde `calla`) y el boom cae en cuanto la palabra termina de sonar.

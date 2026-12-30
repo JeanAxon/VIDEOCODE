@@ -1,0 +1,293 @@
+{
+  "perfil": "stupy_doo",
+  "voz": {
+    "motor": "qwen3tts",
+    "sintetizarPorFrase": false,
+    "recortarSilencio": true,
+    "semilla": "auto",
+    "velocidadVoz": 1,
+    "modelo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "referenciaWav": "libreria/audio/voces/narrador_principal.wav",
+    "referenciaJson": "libreria/audio/voces/narrador_principal.json",
+    "textoReferencia": null,
+    "idioma": "es",
+    "perfil": "narrador_principal",
+    "nivelarRitmoPorBeat": false
+  },
+  "musica": {
+    "pista": "stupy_doo_audio_1_original",
+    "archivo": "libreria/audio/musica/stupy_doo_audio_1_original.wav",
+    "loop": true,
+    "volumenDb": -8,
+    "ducking": {
+      "threshold": 0.035,
+      "ratio": 4.5,
+      "attack": 15,
+      "release": 220
+    },
+    "fadeInSeg": 0.25,
+    "fadeOutSeg": 0.45,
+    "duckingVozDb": -5.5,
+    "duckingPausaDb": -1.5,
+    "autorizadaPorDueno": true
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "titularSugerido": "Salvarla con agua",
+      "texto": "Para quemar tu cocina basta con que corras a salvarla con agua.",
+      "pausaPreSeg": 0,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        {
+          "nombre": "fuego_rugido",
+          "enSeg": 0,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "correr_pasos_01",
+          "enSeg": 1.9,
+          "volumenDb": -14
+        }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "titularSugerido": "Un año sin verlo",
+      "texto": "Carmen fríe las papas que su nieto no prueba desde hace un año.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        {
+          "nombre": "aceite_freir",
+          "enSeg": 0.05,
+          "volumenDb": -14
+        }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "titularSugerido": "Sube el fuego",
+      "texto": "Lo ve hambriento y entonces aparta la tapa y sube el fuego.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        {
+          "nombre": "metal_golpe_01",
+          "enSeg": 2.23,
+          "volumenDb": -13
+        },
+        {
+          "nombre": "interruptor_01",
+          "enSeg": 2.63,
+          "volumenDb": -12
+        }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "titularSugerido": "Ya está listo",
+      "texto": "El aceite echa humo y ella sonríe porque cree que ya está listo.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        {
+          "nombre": "aceite_freir",
+          "enSeg": 0.05,
+          "volumenDb": -13
+        }
+      ]
+    },
+    {
+      "id": "beat_05",
+      "titularSugerido": "A su espalda",
+      "texto": "Se voltea por la sal y el sartén se prende a su espalda.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        {
+          "nombre": "fuego_encendido",
+          "enSeg": 2.37,
+          "volumenDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_06",
+      "titularSugerido": "La jarra",
+      "texto": "Ella saca al niño de la cocina. El susto la manda por una jarra de agua como te mandaría a ti.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.29,
+      "sfx": [
+        {
+          "nombre": "vidrio_apoyar_mesa",
+          "enSeg": 0.4,
+          "volumenDb": -16
+        },
+        {
+          "nombre": "grifo_abierto",
+          "enSeg": 3.1,
+          "volumenDb": -14
+        }
+      ]
+    },
+    {
+      "id": "beat_07",
+      "titularSugerido": "Una sola gota",
+      "texto": "Pero de la jarra cae una gota y la llama pega un salto.",
+      "pausas": [
+        {
+          "tras": 7,
+          "tipo": "larga"
+        }
+      ],
+      "pausaPreSeg": 0.15,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        {
+          "nombre": "gota_agua_sola",
+          "enSeg": 2.05,
+          "volumenDb": -10
+        },
+        {
+          "nombre": "fuego_latigazo",
+          "enSeg": 2.87,
+          "volumenDb": -8
+        }
+      ]
+    },
+    {
+      "id": "beat_08",
+      "titularSugerido": "Nunca le eches agua",
+      "texto": "Al aceite prendido nunca le eches agua. La jarra entera se lo habría lanzado a la cara.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.29,
+      "sfx": [
+        {
+          "nombre": "boom_profundo_01",
+          "enSeg": 0.05,
+          "volumenDb": -15
+        },
+        {
+          "nombre": "vapor_nube_crece",
+          "enSeg": 2.77,
+          "volumenDb": -12
+        }
+      ]
+    },
+    {
+      "id": "beat_09",
+      "titularSugerido": "Al revés",
+      "texto": "Entonces deja la jarra y apaga la estufa sin estirarse sobre las llamas.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        {
+          "nombre": "vidrio_apoyar_mesa",
+          "enSeg": 1.03,
+          "volumenDb": -12
+        },
+        {
+          "nombre": "interruptor_01",
+          "enSeg": 1.43,
+          "volumenDb": -12
+        }
+      ]
+    },
+    {
+      "id": "beat_10",
+      "titularSugerido": "La tapa",
+      "texto": "El fuego sigue dentro del sartén y ella desliza encima la tapa de metal.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        {
+          "nombre": "fuego_rugido",
+          "enSeg": 0.1,
+          "volumenDb": -14
+        },
+        {
+          "nombre": "tapa_metal_deslizar",
+          "enSeg": 2.33,
+          "volumenDb": -11
+        },
+        {
+          "nombre": "metal_golpe_01",
+          "enSeg": 3.73,
+          "volumenDb": -9
+        }
+      ]
+    },
+    {
+      "id": "beat_11",
+      "titularSugerido": "Si crece salgan",
+      "texto": "Si en tu casa crece el fuego o no puedes taparlo salgan todos. Cierren la puerta y llamen a emergencias desde afuera.",
+      "pausaPreSeg": 0.1,
+      "pausaPostSeg": 0.29,
+      "sfx": [
+        {
+          "nombre": "fuego_rugido",
+          "enSeg": 0.05,
+          "volumenDb": -16
+        },
+        {
+          "nombre": "correr_pasos_01",
+          "enSeg": 2.76,
+          "volumenDb": -15
+        },
+        {
+          "nombre": "puerta_cerrar_01",
+          "enSeg": 4.62,
+          "volumenDb": -10
+        }
+      ]
+    },
+    {
+      "id": "beat_12",
+      "titularSugerido": "Sin aire",
+      "texto": "El fuego de Carmen se queda sin aire y se apaga en silencio.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        {
+          "nombre": "fuego_ahogado",
+          "enSeg": 0.1,
+          "volumenDb": -12
+        }
+      ]
+    },
+    {
+      "id": "beat_13",
+      "titularSugerido": "Pan con queso",
+      "texto": "Cenan pan con queso y nadie destapa ni mueve el sartén hasta que enfría.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        {
+          "nombre": "cubiertos_01",
+          "enSeg": 0.05,
+          "volumenDb": -16
+        },
+        {
+          "nombre": "pan_partir",
+          "enSeg": 0.4,
+          "volumenDb": -14
+        }
+      ]
+    },
+    {
+      "id": "beat_14",
+      "titularSugerido": "A quien te cocina",
+      "texto": "Mándaselo a quien te cocina con amor porque también correría por agua.",
+      "pausaPreSeg": 0.08,
+      "pausaPostSeg": 0.25,
+      "sfx": [
+        {
+          "nombre": "agua_verter_01",
+          "enSeg": 0.75,
+          "volumenDb": -15
+        }
+      ]
+    }
+  ]
+}

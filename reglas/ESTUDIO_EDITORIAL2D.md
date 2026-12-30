@@ -1,5 +1,7 @@
 # Estándar de Producción — Rig Editorial 2D (`@libreria/editorial2d`)
 
+> **Alcance:** Editorial 2D está retirado: esta guía solo sirve para mantener videos que ya lo usan. En 2D, los nuevos usan `vc-laboratorio2d`.
+
 > Guía compacta para agentes IA en VIDEOCODE. Monta personajes, criaturas, props y entorno editorial sobre `@libreria/papel2d/` reutilizando `@libreria/editorial2d/index.js`, sin abrir sus `.js` completos.
 > **Firmas exactas de todas las exportaciones:** lee la sección 9 de [reglas/API_LIBRERIA.md](API_LIBRERIA.md).
 > **Proyecto de referencia:** `proyectos/_pruebas/demo_editorial2d/` (mundo persistente parque en beats 1–2, interior en beat 3).

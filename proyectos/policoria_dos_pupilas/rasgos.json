@@ -2,7 +2,7 @@
   "version": "rasgos/1",
   "proyecto": "policoria_dos_pupilas",
   "creadoEn": "2026-12-25T12:23:04.889Z",
-  "actualizadoEn": "2026-12-25T16:02:54.801Z",
+  "actualizadoEn": "2026-12-29T15:25:58.095Z",
   "nota": "rasgos/prediccion/calidad se congelan una vez (usa --forzar para recalcular). lecturas[] acumula el rendimiento: ventana prematura = Día 0-1, no concluye; dia2 filtra; dia7 es estable. Las etiquetas son heurísticas del canal (APRENDIZAJES.md), no puertas de limites_duros.json.",
   "publicacion": {
     "idPublicacion": "29572962022397597",
@@ -85,6 +85,25 @@
       "compartidosPor1k": 0.245,
       "comentariosPor1k": 0.123,
       "guardadosPor1k": 2.03,
+      "etiquetas": [
+        "cierre_se_guarda_no_se_comparte"
+      ]
+    },
+    {
+      "leidoEn": "2026-12-29T15:25:58.095Z",
+      "datosGeneradosEn": "2026-12-29T15:15:30.333Z",
+      "diasAlGenerar": 6.2,
+      "ventana": "dia2",
+      "vistas": 59858,
+      "retencionPct": 36.8,
+      "segundosMedios": 39.023,
+      "compartidos": 14,
+      "comentarios": 7,
+      "guardados": 122,
+      "reacciones": 902,
+      "compartidosPor1k": 0.234,
+      "comentariosPor1k": 0.117,
+      "guardadosPor1k": 2.04,
       "etiquetas": [
         "cierre_se_guarda_no_se_comparte"
       ]

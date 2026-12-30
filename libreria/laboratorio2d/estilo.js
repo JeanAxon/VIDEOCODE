@@ -135,16 +135,20 @@ export function definirTramas(svg, { color = '#000000', opacidad = 0.38 } = {}) 
  * (sombra elíptica de piso en semitono + trama de sombreado).
  */
 export function asegurarDefsStupy(svg) {
-  if (!svg) return { suelo: 'none', sombra: 'none' };
+  if (!svg) return { suelo: 'none', sombra: 'none', fina: 'none', luz: 'none' };
   if (svg.querySelector('[data-vc-defs="stupy-halftone"]')) {
-    return { suelo: 'url(#labStupySuelo)', sombra: 'url(#labStupySombra)' };
+    return { suelo: 'url(#labStupySuelo)', sombra: 'url(#labStupySombra)', fina: 'url(#labStupyFina)', luz: 'url(#labStupyLuz)' };
   }
   const defs = svgEl('defs', { 'data-vc-defs': 'stupy-halftone' }, svg);
   const pSuelo = svgEl('pattern', { id: 'labStupySuelo', width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defs);
   svgEl('circle', { cx: 3, cy: 3, r: 1.55, fill: '#9CA3B8', 'fill-opacity': '0.42' }, pSuelo);
   const pSombra = svgEl('pattern', { id: 'labStupySombra', width: 5.5, height: 5.5, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defs);
   svgEl('circle', { cx: 2.75, cy: 2.75, r: 1.45, fill: '#000000', 'fill-opacity': '0.36' }, pSombra);
-  return { suelo: 'url(#labStupySuelo)', sombra: 'url(#labStupySombra)' };
+  const pFina = svgEl('pattern', { id: 'labStupyFina', width: 3.8, height: 3.8, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defs);
+  svgEl('circle', { cx: 1.9, cy: 1.9, r: 1.0, fill: '#000000', 'fill-opacity': '0.32' }, pFina);
+  const pLuz = svgEl('pattern', { id: 'labStupyLuz', width: 4.5, height: 4.5, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defs);
+  svgEl('circle', { cx: 2.25, cy: 2.25, r: 1.05, fill: '#F7F5EF', 'fill-opacity': '0.28' }, pLuz);
+  return { suelo: 'url(#labStupySuelo)', sombra: 'url(#labStupySombra)', fina: 'url(#labStupyFina)', luz: 'url(#labStupyLuz)' };
 }
 
 /** Platillo de sombra elíptica halftone bajo un objeto héroe (como el contador de Stupy Doo). */

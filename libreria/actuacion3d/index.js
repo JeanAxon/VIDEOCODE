@@ -3,6 +3,8 @@ import * as T from 'three';
 import * as pz from '@libreria/piezas3d/index.js';
 import * as d2 from '@libreria/personajes2d/index.js';
 import { escenario as lugar2d } from '@libreria/escenarios2d/index.js';
+import { iluminar } from '@motor/fotografias.js';
+import { crearCieloNoche } from '@libreria/cielo3d/index.js';
 const v3=(x,y,z)=>new T.Vector3(x,y,z);
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), lerp=(a,b,t)=>a+(b-a)*t, ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
 const back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*(x-1)**3+c*(x-1)**2};
@@ -10,7 +12,7 @@ const raizDe = (o) => o.marco || o.grupo || o.g || o;
 
 /** Actores, gestos, agarres y cámara sobre la escena de cualquier video 3D. En metros. */
 export function crearActuacion({ escena: S2, camara: C2, renderizador: R, luces = false, ancho: W = 1080, alto: H = 1920 }) {
-const C = C2, AL = {}, VIDEO = { fondo: S2.background || '#dfe7ea' };
+const C = C2, AL = {}, MITAD = 0, VIDEO = { fondo: S2.background || '#dfe7ea' };
 const luces2 = luces ? pz.crearLuces(S2, { relieve: true, lampara: [.35, 2.25, .85] }) : { poner: () => S2.environmentIntensity, seguir() {} };
 R.localClippingEnabled = true;
 const reset = () => restaurar();
@@ -18,22 +20,41 @@ const TAM = { detalle: 6.5, primer: 10, medio: 14, amplio: 21 };
 const TAM_M = { detalle: 1.3, primer: 2.0, medio: 3.3, amplio: 5.4 }, ALTO_M = { detalle: -.06, primer: -.12, medio: -.36, amplio: -.86 };
 const CA = () => (MUNDO === 'm' ? C2 : C);
 const ALTO = { detalle: -.35, primer: -.75, medio: -1.25, amplio: -1.6 };
-const CURVA = { suave: (k) => ss(0, 1, k), rebote: back, lineal: (k) => k };
+// cine: arranca con suavidad y sigue en marcha hasta el corte, sin frenar al final de cada plano
+const CURVA = { suave: (k) => ss(0, 1, k), rebote: back, lineal: (k) => k, cine: (k) => (k < .25 ? 2 * k * k : k - .125) / .875, llega: (k) => 1 - (1 - k) ** 3 };
+
+/* La cámara pesa: no copia cada cabeceo. Antes de dibujar un plano, conPasado() lo recorre y aquí se anota por dónde pasa lo que se mira;
+   luego, si apenas se mueve, el encuadre queda fijo, y si se desplaza, lo acompaña con retraso cero y sin temblar. */
+const TRAZOS = new Map(); let TRAZO = null, RASTREO = null;
+/** Reloj de verdad mientras la acción va a cámara lenta: la cámara, los títulos y la voz lo siguen a él. Lo pone ralentizar(), de director.js. */
+let REAL = null;
+const QUIETO = .08, SIGMA = .32; // metros que puede moverse sin que la cámara reaccione · segundos de suavizado
+/** Dónde está `clave` (persona o nombre) para la cámara. P: su sitio en este fotograma. */
+function conPeso(clave, P) {
+  const p = Array.isArray(P) ? P : [P.x, P.y, P.z]; if (RASTREO) { if (!RASTREO.has(clave)) RASTREO.set(clave, []); RASTREO.get(clave).push([RELOJ.u, ...p]); return p; }
+  const l = TRAZO?.get(clave); if (!l || l.length < 2) return p;
+  l.centro ??= [1, 2, 3].map((i) => { const v = l.map((q) => q[i]); return (Math.min(...v) + Math.max(...v)) / 2; }); l.fijo ??= l.every((q) => Math.hypot(...l.centro.map((c, i) => q[i + 1] - c)) < QUIETO); if (l.fijo) return l.centro;
+  let w = 0; const r = [0, 0, 0]; for (const [t, ...q] of l) { const k = Math.exp(-(((RELOJ.u - t) / SIGMA) ** 2) / 2); w += k; q.forEach((v, i) => { r[i] += v * k; }); } return r.map((v) => v / w);
+}
+/** Cuánto puede cambiar algo en `dur` segundos sin pasar de `tope` por segundo. */
+const sinPrisa = (cambio, dur, tope) => Math.sign(cambio) * Math.min(Math.abs(cambio), tope * dur * .875);
 
 /** Encuadre sobre un personaje o un punto [x,y,z]. az, el y rollo en grados. */
 function enc(quien, tam = 'medio', o = {}) {
   if (MUNDO === 'm') { // en metros: la persona se posa antes de pedir el encuadre
-    const p = quien.cabeza ? quien.cabeza.getWorldPosition(v3(0, 0, 0)) : v3(...quien), baja = quien.cabeza ? ALTO_M[tam] : 0;
+    const p = quien.cabeza ? v3(...conPeso(quien, quien.cabeza.getWorldPosition(v3(0, 0, 0)))) : v3(...quien), baja = quien.cabeza ? ALTO_M[tam] : 0;
     return { mira: [p.x, p.y + baja, p.z], d: TAM_M[tam], az: 0, el: 0, rollo: 0, fov: 30, ...o };
   }
   const mira = Array.isArray(quien) ? quien : [quien.g.position.x, quien.g.position.y + ALTO[tam], quien.g.position.z];
   return { mira, d: TAM[tam], az: 0, el: 0, rollo: 0, fov: 30, ...o };
 }
 function camara(s) {
-  const r = Math.PI / 180, [x, y, z] = s.mira, C = CA();
-  C.position.set(x + s.d * Math.sin(s.az * r) * Math.cos(s.el * r), y + s.d * Math.sin(s.el * r), z + s.d * Math.cos(s.az * r) * Math.cos(s.el * r));
-  C.up.set(Math.sin(s.rollo * r), Math.cos(s.rollo * r), 0); C.fov = s.fov; C.lookAt(x, y, z); C.updateProjectionMatrix(); alPublico();
+  const r = Math.PI / 180, C = CA(), e = MUNDO === 'm' ? pz.encuadreDe(s) : { piso: null, ...s };
+  C.position.set(...pz.posicionDe(e)); NITIDO = e.foco || 0;
+  C.up.set(Math.sin(e.rollo * r), Math.cos(e.rollo * r), 0); C.fov = e.fov; C.lookAt(...e.mira); C.updateProjectionMatrix(); alPublico();
 }
+/** Metros de más que quedan nítidos detrás de quien actúa (clave `foco`). */
+let NITIDO = 0;
 /** Ángulo del plano para la luz: uno solo por plano, así las sombras no se mueven cuando se mueve la cámara. */
 let AZ_LUZ = 0;
 /** De un encuadre a otro. Nunca queda quieta del todo. */
@@ -42,20 +63,61 @@ function toma(u, a, b = a, dur = 1.5, curva = 'suave') {
   const k = CURVA[curva](cl(u / dur));
   const s = {};
   for (const n of ['d', 'az', 'el', 'rollo', 'fov']) s[n] = lerp(a[n], b[n], k);
-  s.mira = a.mira.map((v, i) => lerp(v, b.mira[i], k));
+  s.mira = a.mira.map((v, i) => lerp(v, b.mira[i], k)); s.foco = lerp(a.foco || 0, b.foco || 0, k);
   s.az += u * .7;
   camara(s);
 }
 const acercar = (u, s, dur = 2) => toma(u, s, { ...s, d: s.d * .76 }, dur);
-const alejar = (u, s, dur = 2) => toma(u, { ...s, d: s.d * .7 }, s, dur);
-const golpe = (u, s) => toma(u, { ...s, d: s.d * 1.4 }, s, .28, 'rebote');
+const alejar = (u, s, dur = 2, desde = .7) => toma(u, { ...s, d: s.d * desde }, s, dur);
+/** Acercamiento de énfasis: entra deprisa, frena sin rebotar y sigue avanzando apenas. */
+const golpe = (u, s, dur = 2) => { const k = CURVA.llega(cl(u / .5)), d = s.d * (1 + .16 * (1 - k) - .03 * cl(u / dur)); toma(u, { ...s, d }, { ...s, d }, dur); };
 const orbitar = (u, s, grados = 30, dur = 2.5) => toma(u, { ...s, az: s.az - grados / 2 }, { ...s, az: s.az + grados / 2 }, dur);
 const grua = (u, s, desde = -18, dur = 2) => toma(u, { ...s, el: desde }, s, dur);
 const travelling = (u, s, dx = 2, dur = 2.5) => toma(u, { ...s, mira: [s.mira[0] - dx / 2, s.mira[1], s.mira[2]] }, { ...s, mira: [s.mira[0] + dx / 2, s.mira[1], s.mira[2]] }, dur, 'lineal');
-const barrido = (u, s, lado = 1) => toma(u, { ...s, az: s.az + 50 * lado, d: s.d * 1.1 }, s, .24);
-const hombro = (u, desde, hacia, dur = 2) => { const l = Math.sign(desde.g.position.x - hacia.g.position.x) || 1; const s = enc(hacia, 'primer', { az: 32 * l, d: 12 }); toma(u, s, { ...s, d: 10.6 }, dur); };
+const barrido = (u, s, lado = 1) => toma(u, { ...s, az: s.az + 35 * lado, d: s.d * 1.08 }, s, .5, 'llega');
+const hombro = (u, desde, hacia, dur = 2) => {
+  if (MUNDO === 'm') { // detrás del hombro de `desde`, mirando a `hacia`
+    const A = v3(...conPeso(desde, cabezaDe(desde))), B = v3(...conPeso(hacia, cabezaDe(hacia))), v = B.clone().sub(A).setY(0).normalize(), l = Math.sign(A.x - B.x) || 1, D = Math.max(.5, Math.hypot(B.x - A.x, B.z - A.z)), x = .30 * (D + .95) / D, s = pz.encuadreDe({ pos: [A.x - v.x * .95 - v.z * x * l, Math.max(A.y, B.y) + .1, A.z - v.z * .95 + v.x * x * l], mira: [B.x, B.y - .12, B.z], fov: 34 }); // el hombro ocupa el borde y no la cara de quien se mira
+    toma(u, s, { ...s, d: s.d * .93 }, dur); return;
+  }
+  const l = Math.sign(desde.g.position.x - hacia.g.position.x) || 1; const s = enc(hacia, 'primer', { az: 32 * l, d: 12 }); toma(u, s, { ...s, d: 10.6 }, dur);
+};
 const temblor = (u, fuerza = .14) => { const C = CA(), k = fuerza * (MUNDO === 'm' ? .2 : 1) * Math.exp(-u * 5); C.position.x += k * Math.sin(u * 71); C.position.y += k * Math.cos(u * 57); };
 
+/* ---------- plano secuencia (mundo en metros) */
+const cabezaDe = (p) => { p.marco.updateMatrixWorld(true); return p.cabeza.getWorldPosition(v3(0, 0, 0)); };
+/** Desde abajo, mirando hacia arriba: agranda a quien se mira. alto: a cuánto del suelo va la cámara; o.d: a cuántos metros. */
+function contrapicado(quien, tam = 'medio', { az = 0, alto = .28, d = TAM_M[tam] * .62, ...o } = {}) {
+  const p = quien.cabeza ? v3(...conPeso(quien, cabezaDe(quien))) : v3(...quien), r = az * Math.PI / 180;
+  return { mira: [p.x, p.y + (quien.cabeza ? ALTO_M[tam] * .5 : 0), p.z], pos: [p.x + d * Math.sin(r), alto, p.z + d * Math.cos(r)], fov: 46, ...o };
+}
+/** Acompaña a quien camina, por su mismo camino (así cruza las puertas con él). paso: lo que devolvió camina(). detras en metros; negativo, delante y mirándolo. lado: metros hacia su izquierda. */
+function seguir(paso, { detras = 1.6, lado = 0, alto = 1.5, mira = 1.25, fov = 46, ...o } = {}) {
+  const { s, en } = paso.via, C = en(s - detras), A = en(s), F = en(s + (detras > 0 ? .9 : 0)), B = en(s - detras + .3), l = Math.hypot(B[0] - C[0], B[2] - C[2]) || 1, dx = (B[0] - C[0]) / l, dz = (B[2] - C[2]) / l;
+  return { pos: [C[0] + dz * lado, C[1] + alto, C[2] - dx * lado], mira: [F[0], A[1] + mira, F[2]], fov, ...o };
+}
+/** Primera persona: la cámara en sus ojos. mira: punto, pieza o persona; sin él, hacia donde apunta su cabeza. Las manos que se ven son las suyas (`gente`). lado: metros hacia su izquierda, fuera de la cabeza. */
+function ojos(p, { mira = null, fov = 58, lado = 0, lejos = 1.2, ...o } = {}) {
+  const c = cabezaDe(p), f = v3(0, 0, 1).transformDirection(p.cabeza.matrixWorld), a = mira ? PUNTO(mira).clone() : c.clone().addScaledVector(f, lejos), v = a.clone().sub(c).normalize(), izq = v3(0, 1, 0).cross(v).normalize();
+  if (!lado) c.addScaledVector(v.setY(v.y * .3).normalize(), .1); c.addScaledVector(izq, lado); a.addScaledVector(izq, lado * .4);
+  return { pos: c.toArray(), mira: a.toArray(), fov, ...o };
+}
+/** Entra en sus ojos (o sale) por un lado de la cabeza, sin atravesarla. t: cuándo está dentro (o cuándo empieza a salir). lado: 1 su izquierda, -1 su derecha. */
+const entraEnOjos = (p, t, { lado = 1, dura = .6, ...o } = {}) => [{ t: t - dura, ...ojos(p, { ...o, queda: 0, lado: .42 * lado }) }, { t, ...ojos(p, o) }];
+const saleDeOjos = (p, t, { lado = 1, dura = .45, ...o } = {}) => [{ t, ...ojos(p, o) }, { t: t + dura, ...ojos(p, { ...o, lado: .42 * lado }) }];
+/** Cabezas apagadas porque la cámara está dentro o pegada: restaurar() las vuelve a encender. */
+const SIN_CABEZA = [];
+/**
+ * Plano secuencia: recorrido(u, [{ t: 0, ...enc(ana, 'medio') }, { t: 3, ...seguir(paso) }, ...entraEnOjos(ana, 6), { t: 10, ...enc(ana, 'amplio', { el: 30 }) }]).
+ * Cada clave dice cuándo llega; la cámara no frena entre ellas salvo que lleve `queda`. mano: pulso de cámara al hombro (0 a 1). luz: ángulo del sol (az), fijo en todo el plano.
+ */
+function recorrido(u, claves, { mano = .25, luz = 0 } = {}) {
+  AZ_LUZ = luz; const s = pz.recorrer(u, claves);
+  s.az += mano * .9 * pz.vaiven(u * .7, 3); s.el += mano * .7 * pz.vaiven(u * .8, 5); s.rollo += mano * .5 * pz.vaiven(u * .5, 7);
+  const P = v3(...pz.posicionDe(s)), F = v3(...s.mira).sub(P).normalize();
+  for (const p of GENTE) if (p.marco.visible) { const c = cabezaDe(p).sub(P); if (c.length() < .5 && c.dot(F) < .35 * c.length()) for (const o of [p.cabeza, p.cuello?.isObject3D ? p.cuello : null]) if (o?.visible) { o.visible = false; SIN_CABEZA.push(o); } }
+  camara(s);
+}
 const SOLIDOS = [];
 const solido = (p, nombre) => { const o = raizDe(p); o.userData.solido = nombre; SOLIDOS.push(o); return p; };
 // Puente con lo que ya existe en VIDEOCODE: personajes de cuerpo entero, piezas 3D de otros videos y dibujo 2D.
@@ -65,8 +127,10 @@ const solido = (p, nombre) => { const o = raizDe(p); o.userData.solido = nombre;
 
 
 
+
+
 let MUNDO = null; // null: los dos de medio cuerpo · 'm': mundo en metros · { svg }: plano 2D
-let PARTIDA = null;
+let PARTIDA = null, CARAS = [];
 const PIEZAS = [], GENTE = [], PENDIENTES = [];
 
 /** Algunas piezas retratan a otras (fotos en la pared): antes de crearlas, prestar(taller) de su montaje.js. */
@@ -88,23 +152,43 @@ function persona(tipo, { crear = pz.crearPersona, alto, cabeza = 'cine', rasgos 
   if (typeof tipo !== 'string') tipo = p.ficha.nombre;
   p.nombre = tipo; p.hecho = null; p.falta = { I: 0, D: 0 }; // centímetros que le faltaron a cada brazo para llegar a lo pedido
   const posar = p.posar.bind(p); p.posar = (o = {}) => {
-    p.hecho = o; const r = posar(o); if (o.piso !== null) for (const m of p.piernas || []) if (m.sombra) m.sombra.position.y = ((o.piso ?? .004) - p.grupo.position.y) / p.grupo.scale.y; /* piso: altura real, en metros; hay personajes de otros videos que no cuentan la escala */ for (const [l, i, q] of [['I', 1, o.manoI], ['D', 0, o.manoD]]) { const F = p.ficha, W = p.brazos[i].mano.position; if (!q) { p.falta[l] = 0; continue; }
+    p.hecho = o; const r = posar(o); if (o.piso !== null) for (const m of p.piernas || []) if (m.sombra) m.sombra.position.y = ((o.piso ?? .004) - p.grupo.position.y) / p.grupo.scale.y; /* piso: altura real, en metros; hay personajes de otros videos que no cuentan la escala */ for (const [l, i, q] of [['I', 1, o.manoI], ['D', 0, o.manoD]]) { const F = p.ficha, W = p.brazos[i].mano.position; if (!q || q.suelto) { p.falta[l] = 0; continue; } /* a un brazo que solo cuelga nadie le pidió llegar a nada */
       const P = q.loc ? v3(...q.en) : p.grupo.worldToLocal(v3(...q.en)), estirado = P.distanceTo(hombroDe(p, i)) > (F.brazo[0] + F.brazo[1]) * .99 * (q.estira || 1);
       p.falta[l] = estirado ? P.distanceTo(W) * p.grupo.scale.y * 100 : 0; } return r; };
   p.marco = new T.Group(); p.marco.add(p.grupo); GENTE.push(p); return pieza(p);
 }
+/** Cielo que se ve por las ventanas de una casa, según la hora: también decide qué luz rebota dentro. De día, el fondo del video. */
+const CIELOS = { noche: ['#050914', '#0a1226', '#18233f', '#0b0f18'], atardecer: ['#4d6296', '#c98f7c', '#f3b27c', '#6d5348'] }, cielosHechos = {};
+function cieloDe(hora) {
+  const c = VIDEO.foto && CIELOS[hora]; if (!c) return undefined; if (cielosHechos[hora]) return cielosHechos[hora];
+  const l = document.createElement('canvas'); l.width = 1024; l.height = 512; const g = l.getContext('2d'), d = g.createLinearGradient(0, 0, 0, 512); [0, .34, .497, .52].forEach((k, i) => d.addColorStop(k, c[i])); g.fillStyle = d; g.fillRect(0, 0, 1024, 512);
+  if (hora === 'noche') for (let i = 0; i < 260; i++) { const az = (n) => { const s = Math.sin(i * 127.1 + n * 311.7) * 43758.5453; return s - Math.floor(s); }; g.fillStyle = `rgba(214,226,255,${.15 + .55 * az(3) ** 3})`; g.fillRect(az(1) * 1024, az(2) * 225, 1.3, 1.3); }
+  const t = new T.CanvasTexture(l); t.mapping = T.EquirectangularReflectionMapping; t.colorSpace = T.SRGBColorSpace; return cielosHechos[hora] = t;
+}
+/** De noche, tras los vidrios, el cielo estrellado de verdad (libreria/cielo3d). */
+let FUERA = null;
+function cieloFuera(si) { if (si && !FUERA) S2.add((FUERA = crearCieloNoche({ nubes: .05 })).grupo); if (FUERA) FUERA.grupo.visible = si; }
 /** Abre un plano en metros. luz: atardecer manana banco sol noche oscuro (o { modo, de, a, lamp }). fondo: color o textura. ver: lo que sale. */
-function mundo({ luz = 'manana', fondo = VIDEO.fondo, ver = [] } = {}) {
+function mundo({ luz = 'manana', fondo, ver = [], foto = globalThis.__VC_FOTO__ } = {}) {
+  if (foto) FOTO_PLANO = { ...(typeof foto === 'string' ? { nombre: foto } : foto), hora: luz.modo || luz }; // foto: 'intriga', o la del beat
+  fondo ??= (ver.some((p) => (p.marco || p.grupo || p.g || p).userData?.interior) && cieloDe(luz.modo || luz)) || VIDEO.fondo;
   MUNDO = 'm'; S2.environmentIntensity = luces2.poner(luz);
-  S2.background = fondo.isTexture ? fondo : new T.Color(fondo);
-  for (const p of ver) (p.marco || p.grupo || p.g || p).visible = true;
+  S2.background = fondo.isTexture ? fondo : new T.Color(fondo); cieloFuera(Boolean(cielosHechos.noche) && fondo === cielosHechos.noche);
+  for (const p of ver) {
+    const o = p.marco || p.grupo || p.g || p; o.visible = true; if (!VIDEO.foto || !o.userData.interior) continue;
+    if (!o.userData.vidrios) { const l = new Map(); o.traverse((q) => { const m = q.material; if (m?.isMeshPhysicalMaterial && m.transparent && m.opacity < .2) l.set(m, [m.opacity, m.envMapIntensity]); }); Object.defineProperty(o.userData, 'vidrios', { value: l, enumerable: false }); }
+    const k = fondo === cielosHechos.noche ? .3 : 1; for (const [m, [a, e]] of o.userData.vidrios) { m.opacity = a * k; m.envMapIntensity = e * k; } // de noche el vidrio no vela lo oscuro de fuera
+  }
 }
 /** Plano 2D entero (lienzo de 720 × 1280): devuelve el SVG del segundo u. */
 const dibujo = (svg) => { MUNDO = { svg }; };
 
+/** Fotografía del plano: { nombre, sol, hora }; la escribe `montar` o `mundo({ foto })`. La tabla y las luces, comunes a todos los modos: motor/fotografias.js. */
+let FOTO_PLANO = null;
+
 // Todo vuelve a su sitio antes de cada fotograma: así cada uno se dibuja solo, en cualquier orden.
 function restaurar() {
-  MUNDO = null; AZ_LUZ = 0; TOQUES.length = 0; USOS.length = 0; MIRAN.length = 0; for (const p of GENTE) { p.hecho = null; p.rayos?.quitar(); }
+  MUNDO = null; AZ_LUZ = 0; FOTO_PLANO = null; NITIDO = 0; for (const o of SIN_CABEZA) o.visible = true; SIN_CABEZA.length = 0; TOQUES.length = 0; USOS.length = 0; MIRAN.length = 0; for (const p of GENTE) { p.hecho = null; p.rayos?.quitar(); }
   if (!PARTIDA) { PARTIDA = []; const guarda = (o) => PARTIDA.push([o, o.parent, o.visible, o.position.clone(), o.quaternion.clone(), o.scale.clone()]);
     const cuerpos = new Set(GENTE.map((p) => p.marco)); // el cuerpo se posa entero en cada plano; tocar sus partes le borraría dientes y párpados
     for (const r of PIEZAS) if (cuerpos.has(r)) guarda(r); else r.traverse(guarda); }
@@ -117,13 +201,18 @@ function restaurar() {
  */
 const RELOJ = (globalThis.RELOJ_TELA ??= { plano: 0, repaso: null, hay: false }), PASADO = new Map();
 function conPasado(n, [inicio, f], t) {
-  const hacer = (u, k) => { reset(); AL.f = null; RELOJ.u = u; RELOJ.repaso = k; try { f(inicio + u, u); } finally { RELOJ.repaso = null; } };
-  if (RELOJ.plano !== n) { RELOJ.plano = n; PASADO.delete(n); } // las telas solo recuerdan un plano
+  const hacer = (u, k) => { reset(); AL.f = null; REAL = null; RELOJ.u = u; RELOJ.repaso = k; try { f(inicio + u, u); } finally { RELOJ.repaso = null; } };
+  const dueño = n; n += MITAD * 1e3; if (RELOJ.plano !== n) { RELOJ.plano = n; PASADO.delete(n); } // las telas solo recuerdan un plano
   const u = Math.max(0, t - inicio); let k = PASADO.get(n);
-  if (k === undefined) { RELOJ.hay = false; hacer(0, 0); k = RELOJ.hay ? 0 : Infinity; }
+  if (typeof shots !== 'undefined' && !TRAZOS.has(n)) { // por dónde pasa lo que mira la cámara: una vez por plano y página (en los demás modos no se sabe cuánto dura el plano)
+    const dura = Math.max(.1, (shots[dueño + 1]?.[0] ?? VO.dur) - inicio), N = Math.max(2, Math.ceil(dura / .15)); RASTREO = new Map(); PASADO.delete(n); k = undefined;
+    try { for (let i = 0; i <= N; i++) { hacer(dura * i / N, 0); if (MUNDO !== 'm') break; } TRAZOS.set(n, RASTREO); } finally { RASTREO = null; }
+  }
+  TRAZO = TRAZOS.get(n);
+  if (k === undefined) { RELOJ.hay = false; hacer(0, 0); k = RELOJ.hay ? 0 : Infinity; const cabezas = () => GENTE.filter((p) => p.marco.visible).map((p) => { p.marco.updateWorldMatrix(true, true); return p.cabeza.getWorldPosition(v3(0, 0, 0)); }); CARAS = cabezas(); if (VIDEO.foto && !RELOJ.hay) { hacer(Math.max(0, (shots[dueño + 1]?.[0] ?? VO.dur) - inicio - .05), 0); CARAS.push(...cabezas()); } /* dónde empieza y dónde acaba cada quien */ } // la ventana de luz se coloca una vez por plano
   for (; k < Math.floor(u * 15 + 1e-6); ) hacer(++k / 15, k);
   PASADO.set(n, k); hacer(u, null); if (RELOJ.repaso === null) RELOJ.u = null;
-  if (MUNDO === 'm') luces2.seguir(AZ_LUZ);
+  if (MUNDO === 'm') { luces2.seguir(AZ_LUZ); iluminar(luces2, S2, FOTO_PLANO, AZ_LUZ); }
 }
 
 /* ---------- actuación en metros */
@@ -136,8 +225,8 @@ const LISA = { ceja: 0, pena: 0, enojo: 0, cejaI: 0, cejaD: 0, abre: 1, abajo: 0
 const cara = (nombre, voz = 0, extras = {}) => { const c = CARA[nombre]; if (!c) throw new Error(`cara «${nombre}»: hay ${Object.keys(CARA).join(', ')}`); return { ...pz.conVoz(c, voz), ...extras }; };
 /** Brazo caído al lado del cuerpo, por fuera de la ropa que lleve. va: cuánto adelanta la mano al caminar. */
 function caido(p, s, va = 0) {
-  const F = p.ficha, R = p.vestido?.radio || p.rTorso, c = R ? Math.max(...[-.05, .04, .15].map((y) => R(y))) : Math.max(...F.torso.filter((q) => q[0] < .3).map((q) => q[1])), x = Math.max(F.hombro[0] + .03, c + F.rBrazo[2] + .018); // cuelga pegado al cuerpo
-  return { loc: true, en: [s * x, F.hombro[1] - (F.brazo[0] + F.brazo[1]) * (.965 - .25 * Math.abs(va)), .045 + va], dedos: [-s * .05, -1, .16 + 1.6 * va], palma: [-s, 0, -.12], pose: 'relajada', codo: [s * .25, -.2, -1] };
+  const F = p.ficha, R = p.vestido?.radio || p.rTorso, c = R ? Math.max(...[-.05, .04, .15].map((y) => R(y))) : Math.max(...F.torso.filter((q) => q[0] < .3).map((q) => q[1])), x = Math.max(F.hombro[0] + .03, c + F.rBrazo[2] + .043); // cuelga pegado al cuerpo; la tela sobresale hasta 3 cm de R
+  return { loc: true, suelto: true, en: [s * x, F.hombro[1] - (F.brazo[0] + F.brazo[1]) * (.965 - .25 * Math.abs(va)), .045 + va], dedos: [-s * .05, -1, .16 + 1.6 * va], palma: [-s, 0, -.12], pose: 'relajada', codo: [s * .45, -.2, -.9] };
 }
 /**
  * Actuación por momentos: gente(p, u, [{ en: [x, z], giro, cara, manoI, manoD, inclina, cabeza }, { t: .6, cara: ... }, { t: 1, gesto: 'señalar' }]).
@@ -165,9 +254,14 @@ function gente(p, u, claves, o = {}) {
     return r;
   };
   // al cambiar de emoción se parpadea: es lo que hace cualquiera
-  const r = pz.actuar(p, u, lista, { parpadea: [...pz.parpadeosVivos(GENTE.indexOf(p), u + 1), ...cambios.slice(1).filter((c) => c.emo !== 'susto' && c.emo !== 'sorpresa').map((c) => c.t + .02)], fase: GENTE.indexOf(p) * .37, natural: true, ...o, luego: pegada });
+  const r = pz.actuar(p, u, sinTiron(p, lista), { parpadea: [...pz.parpadeosVivos(GENTE.indexOf(p), u + 1), ...cambios.slice(1).filter((c) => c.emo !== 'susto' && c.emo !== 'sorpresa').map((c) => c.t + .02)], fase: GENTE.indexOf(p) * .37, natural: true, ...o, luego: pegada });
   const ven = claves.filter((c, n) => c.ve !== undefined && (!n || (c.t || 0) <= u)).slice(-2); if (ven.length) { const f = { p, pasos: ven.map((c) => ({ a: c.ve, k: claves[0] === c ? 1 : pz.curva((u - (c.t || 0)) / .30) })), cuello: !(r.manoI?.cab > .001 || r.manoD?.cab > .001) }; MIRAN.push(f); if (!ven.some((c) => c.ve === 'camara')) buscar(f); }
   return r;
+}
+/** Segundos que pide un cambio de pose para que la mano no salga disparada: cuanto más lejos va, más tarda. Lo que ya toca algo no cambia. */
+function sinTiron(p, lista) {
+  const F = p.ficha, e = p.grupo.scale.y, S = {}, donde = (m) => (m.cab > .5 ? [m.en[0], F.hombro[1] + .40, .20] : m.en), VEL = 3.4; // m/s
+  lista.forEach((c, n) => { let d = 0; for (const k of ['manoI', 'manoD']) { const m = c[k]; if (!m) continue; if (!m.loc) { S[k] = null; continue; } const q = donde(m); if (S[k]) d = Math.max(d, Math.hypot(...q.map((v, i) => v - S[k][i])) * e); S[k] = q; } if (n && !c.seco) c.d = Math.max(c.d ?? .36, d * 3.72 / VEL); }); return lista;
 }
 /** Miradas de este fotograma. Las que van a la cámara se resuelven cuando la cámara ya está puesta. */
 const MIRAN = [];
@@ -179,22 +273,34 @@ function buscar({ p, pasos, cuello }) {
 const alPublico = () => { if (MUNDO === 'm') for (const f of MIRAN) if (f.pasos.some((q) => q.a === 'camara')) buscar(f); };
 /**
  * Camina o corre: camina(p, u, { de: [x, z], a: [x, z], ritmo: 'normal' }). ritmo: paseo normal prisa trote corre, o m/s. por: [[x, z]…] para rodear algo; suelo: [escalera]: pisa sus escalones; giro1: hacia dónde queda.
+ * Cara: una, o varias con su segundo, [[0, cara('calma')], [3, cara('susto')]]: el cuerpo pasa de una emoción a otra sin tirón.
  * Con t1 se ajusta para llegar entonces (nunca a cámara lenta: si sobra tiempo, llega y espera). manoI, manoD: brazo ocupado. Devuelve { fin, golpes }: cuándo llega y cada pisada, para el sonido.
  */
 function camina(p, u, { manoI, manoD, ...o }, c = CARA.calma) {
-  const n = GENTE.indexOf(p), m = pz.andar(p, u, { ...o, suelo: o.suelo && (SUELOS.get(o.suelo[0]) || SUELOS.set(o.suelo[0], o.suelo.map(raizDe)).get(o.suelo[0])) }), k = pz.parpadeosVivos(n, u + 1).reduce((a, t) => Math.max(a, pz.pulso(u, t, .17)), 0), f = { ...LISA, ...c };
-  for (const q of ['abre', 'abreI', 'abreD']) if (f[q] != null) f[q] *= 1 - k;
-  const r = m.anda ? m : pz.vida({ ...m, cara: f, asiento: null }, u, { semilla: n * .37, escala: p.grupo.scale.y }); // parado antes y después: vivo, no congelado
-  const con = pz.encarnar({ ...r, cara: r.cara || f }, { t: u, semilla: n * .37, cuerpo: .75 }); p.posar({ ...con, ...(manoI && { manoI }), ...(manoD && { manoD }) }); return m;
+  const caras = Array.isArray(c) ? c : [[0, c]], n = GENTE.indexOf(p), m = pz.andar(p, u, { ...o, suelo: typeof o.suelo === 'function' ? o.suelo : o.suelo && (SUELOS.get(o.suelo[0]) || SUELOS.set(o.suelo[0], o.suelo.map(raizDe)).get(o.suelo[0])) }), k = pz.parpadeosVivos(n, u + 1).reduce((a, t) => Math.max(a, pz.pulso(u, t, .17)), 0);
+  const con = (cual) => {
+    const f = { ...LISA, ...cual }; for (const q of ['abre', 'abreI', 'abreD']) if (f[q] != null) f[q] *= 1 - k;
+    const t0 = o.t0 || 0, quieto = u >= m.fin ? u - m.fin : t0 - u; // parado antes y después: vivo, no congelado; entra poco a poco, sin tirón
+    const r = m.anda || quieto <= 0 ? m : pz.vida({ ...m, cara: f, asiento: null }, u, { semilla: n * .37, escala: p.grupo.scale.y, fuerza: pz.curva(quieto / .9) });
+    return pz.encarnar({ ...r, cara: r.cara || f }, { t: u, semilla: n * .37, cuerpo: .75 });
+  };
+  let i = 0; while (i < caras.length - 1 && u >= caras[i + 1][0]) i++;
+  const x = i ? (u - caras[i][0]) / .6 : 1, r = x < 1 ? pz.pasar(con(caras[i - 1][1]), con(caras[i][1]), x, pz.mezclar) : con(caras[i][1]);
+  p.posar({ ...r, ...(manoI && { manoI }), ...(manoD && { manoD }) }); return m;
 }
 const SUELOS = new Map();
+/** Mano que descansa sobre el muslo de quien está sentado. alto: altura del asiento; l: 1 izquierda, -1 derecha. */
+function enMuslo(p, alto, l) {
+  const e = p.grupo.scale.y, F = p.ficha, H = [0, alto + .17 * e, 0];
+  // el muslo ya sentado, visto de lado [z, y]: la palma descansa sobre él y los dedos siguen su caída, sin pasar de la rodilla
+  const [a1, b1] = F.pierna, tz = a1 * .92, ty = F.tobillo - H[1] / e - .01, dl = Math.min(Math.hypot(tz, ty), (a1 + b1) * .999), x1 = (a1 * a1 - b1 * b1 + dl * dl) / (2 * dl), h1 = Math.sqrt(Math.max(0, a1 * a1 - x1 * x1)), kz = (tz * x1 - ty * h1) / dl / a1, ky = (ty * x1 + tz * h1) / dl / a1, lm = a1 * .46, sobre = F.rMuslo[1] + .030;
+  return { loc: true, en: [l * (F.cadera + .01), .01 + ky * lm + kz * sobre, kz * lm - ky * sobre], dedos: [-l * .10, ky - .06, kz], palma: [0, -kz, ky], pose: 'apoyada', codo: [l * 1, -.3, -.6] };
+}
 /** Se sienta y se levanta: hombros adelante, cadera atrás y abajo, manos a los muslos. en: [x, z] de la cadera ya sentado; alto: altura del asiento; t: cuándo empieza; levanta: cuándo se levanta. Los pies no se mueven. */
 function sienta(p, u, { en = [0, 0], giro = 0, alto = .45, t = .3, dura = 1.0, levanta: sube = Infinity, cara: c = CARA.calma, luego: mas = [] } = {}) {
   const e = p.grupo.scale.y, F = p.ficha, ad = e * F.pierna[0] * .92, L = girada([1, 0, 0], giro), Z = girada([0, 0, 1], giro), H = [en[0], alto + .17 * e, en[1]], pie = [en[0] + Z[0] * ad, en[1] + Z[2] * ad], de = p.alto * e - .02, A = [pie[0] - Z[0] * .02, de, pie[1] - Z[2] * .02];
   const pies = [-1, 1].map((q) => [pie[0] + L[0] * q * .13 * e, F.tobillo * e, pie[1] + L[2] * q * .13 * e, giro + q * .12, 0]), rod = [-1, 1].map((q) => girada([q * .14, .5, 1], giro));
-  // el muslo ya sentado, visto de lado [z, y]: la palma descansa sobre él y los dedos siguen su caída, sin pasar de la rodilla
-  const [a1, b1] = F.pierna, tz = a1 * .92, ty = F.tobillo - H[1] / e - .01, dl = Math.min(Math.hypot(tz, ty), (a1 + b1) * .999), x1 = (a1 * a1 - b1 * b1 + dl * dl) / (2 * dl), h1 = Math.sqrt(Math.max(0, a1 * a1 - x1 * x1)), kz = (tz * x1 - ty * h1) / dl / a1, ky = (ty * x1 + tz * h1) / dl / a1, lm = a1 * .46, sobre = F.rMuslo[1] + .030;
-  const muslo = (l) => ({ loc: true, en: [l * (F.cadera + .01), .01 + ky * lm + kz * sobre, kz * lm - ky * sobre], dedos: [-l * .10, ky - .06, kz], palma: [0, -kz, ky], pose: 'apoyada', codo: [l * 1, -.3, -.6] }), suelta = (l) => caido(p, l), delante = (l) => ({ loc: true, en: [l * .24, .16, .34], dedos: [-l * .1, -.4, 1], palma: [-l * .3, -1, 0], pose: 'relajada', codo: [l, -.5, -.5] });
+  const muslo = (l) => enMuslo(p, alto, l), suelta = (l) => caido(p, l), delante = (l) => ({ loc: true, en: [l * .24, .16, .34], dedos: [-l * .1, -.4, 1], palma: [-l * .3, -1, 0], pose: 'relajada', codo: [l, -.5, -.5] });
   const m = (h, z) => [A[0] + (H[0] - A[0]) * z, A[1] + (H[1] - A[1]) * h, A[2] + (H[2] - A[2]) * z], q = (a, y) => ({ pos: a, piso: .004, ...y }), D = dura;
   const pasos = [q(A, { giro, pies, rodillas: rod, inclina: 0, lado: 0, tuerce: 0, cabeza: [0, 0, 0], cara: { ...LISA, ...c }, manoI: suelta(1), manoD: suelta(-1) }),
     { t, d: D * .45, ...q(m(.30, .62), { inclina: .50, cabeza: [-.05, 0, 0], manoI: delante(1), manoD: delante(-1) }) }, { t: t + D * .36, d: D * .46, ...q(m(1.03, 1), { inclina: .24, cabeza: [-.02, 0, 0] }) }, { t: t + D * .74, d: D * .42, asiento: alto, ...q(H, { inclina: -.02, manoI: muslo(1), manoD: muslo(-1) }) },
@@ -301,8 +407,8 @@ const libre = (en, dedos, palma, pose, codo) => ({ loc: true, en, dedos, palma, 
 const GESTOS = {
   'señalar': (p, s, { h, L, M, S, o }) => {
     let d = v3(...(o.hacia || [s * .5, .05, 1])); if (o.a) d = p.marco.worldToLocal(v3(...o.a)).sub(v3(o.x, 0, o.z)).applyAxisAngle(v3(0, 1, 0), -o.giro).divideScalar(p.grupo.scale.y).sub(v3(0, p.alto, 0)).sub(S); d.normalize();
-    const f = d.toArray(), en = S.clone().addScaledVector(d, L * .93).toArray(), ojo = [Math.max(-.6, Math.min(.6, Math.atan2(d.x, d.z) * .55)), d.y * .5];
-    return { antes: { [M(s)]: libre([s * .24, h - .16, .26], [-s * .2, .3, .9], [-s * .5, -.8, 0], 'puño'), tuerce: -ojo[0] * .25 }, llega: { [M(s)]: libre(en, f, [-s * .25, -1, d.y], 'uno'), cabeza: [-ojo[1], ojo[0], 0], tuerce: ojo[0] * .12, inclina: .05, peso: s * .25 }, sigue: [[.35, { [M(s)]: libre(S.clone().addScaledVector(d, L * .84).toArray(), f, [-s * .25, -1, d.y], 'uno') }, .16], [.5, { [M(s)]: libre(en, f, [-s * .25, -1, d.y], 'uno') }, .18]] };
+    const f = d.toArray(), en = S.clone().addScaledVector(d, L * .87).toArray(), ojo = [Math.max(-.6, Math.min(.6, Math.atan2(d.x, d.z) * .55)), d.y * .5];
+    return { antes: { [M(s)]: libre([s * .24, h - .16, .26], [-s * .2, .3, .9], [-s * .5, -.8, 0], 'puño'), tuerce: -ojo[0] * .25 }, llega: { [M(s)]: libre(en, f, [-s * .25, -1, d.y], 'uno'), cabeza: [-ojo[1], ojo[0], 0], tuerce: ojo[0] * .12, inclina: .05, peso: s * .25 }, sigue: [[.35, { [M(s)]: libre(S.clone().addScaledVector(d, L * .79).toArray(), f, [-s * .25, -1, d.y], 'uno') }, .16], [.5, { [M(s)]: libre(en, f, [-s * .25, -1, d.y], 'uno') }, .18]] };
   },
   'encoger hombros': (p, s, { h }) => {
     const m = (l) => libre([l * .47, h - .30, .26], [l * .72, .12, .62], [-l * .1, 1, .12], 'abierta', [l * .35, -1, -.35]);
@@ -462,9 +568,21 @@ function empujon(p, u, cosa, { ancho = .34, cara: c = { ...CARA.enojo, abre: .5,
   if (q.u >= 0 && q.u <= q.dura) { toca(p, 'I', q.obj, q.nombre); toca(p, 'D', q.obj, q.nombre); }
 }
 
+/* ---------- deportes y caídas (libreria/personajes3d/deportes.js). `t`, en segundos del plano; cada una declara qué toca, para que `revisar` lo mida */
+/** Lanza `bola` hacia `a` [x, y, z] y la suelta en `t`. `recoge: true`: antes la toma del suelo. Devuelve el vuelo: { suelta, llega, golpes, fin, en(t) }. */
+function lanza(p, u, bola, o = {}) { const r = pz.lanza(p, u, bola, o); if (r.enMano) for (const l of r.manos) toca(p, l, bola, o.nombre || 'la pelota'); return r; }
+/** Atrapa con las dos manos lo que `viene` de lanza, patea o batea, que debe ir a pz.puntoDeAtrapar(p, { en, giro }). Va después de quien la lanzó. */
+function atrapa(p, u, bola, o = {}) { const r = pz.atrapa(p, u, bola, o); if (r.tiene) for (const l of ['I', 'D']) toca(p, l, bola, o.nombre || 'la pelota', 3); return r; }
+/** Patea `bola`, quieta en `pelota` [x, z], hacia `a`, en el segundo `t`. Empieza dos pasos atrás, en `desde`. */
+const patea = (p, u, bola, o = {}) => pz.patea(p, u, bola, o);
+/** Batea lo que `viene` de lanza hacia `a`; quien lanza apunta a pz.puntoDeBateo(p, { en, lanzador }). `falla: true`: le pasa de largo. */
+function batea(p, u, bate, bola, o = {}) { const r = pz.batea(p, u, bate, bola, o); for (const l of r.sujeta) toca(p, o.lado === 'I' ? (l === 'I' ? 'D' : 'I') : l, bate, 'el bate'); return r; }
+/** Se cae en `t` hacia 'atras', 'frente' o 'lado' y, con `levanta`, se pone de pie. Devuelve { golpes, enSuelo, dePie, fin }. */
+const cae = (p, u, o = {}) => pz.cae(p, u, o);
+
 /** Un plano: f(t, u) coloca y mueve; u es el tiempo dentro del plano. Cada fotograma sale igual en cualquier orden. */
 const plano = (numero, inicio, f, t) => conPasado(numero, [inicio, f], t);
 /** Espera a que terminen de cargar los fondos 2D. */
 const listo = () => Promise.all(PENDIENTES);
-return { persona, pieza, prestar, mundo, restaurar, cara, CARA, gente, camina, sienta, acostado, toca, juntos, asir, empuña, pellizca, pende, cuelga, lleva, aprieta, pisa, levanta, carga, empuja, empujon, enc, camara, toma, acercar, alejar, golpe, orbitar, grua, travelling, barrido, temblor, solido, fondo2d, lamina, plano, listo };
+return { persona, pieza, prestar, mundo, restaurar, cara, CARA, gente, camina, sienta, acostado, toca, juntos, asir, empuña, pellizca, pende, cuelga, lleva, aprieta, pisa, levanta, carga, empuja, empujon, lanza, atrapa, patea, batea, cae, enc, camara, toma, acercar, alejar, golpe, orbitar, grua, travelling, barrido, temblor, hombro, contrapicado, seguir, ojos, entraEnOjos, saleDeOjos, recorrido, solido, fondo2d, lamina, plano, listo };
 }

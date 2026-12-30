@@ -8,6 +8,7 @@ import { faldaQueCae, faldonDe } from './falda_viva.js';
 import { tela, arrugar, arrugasTorso, puñoCamisa, puñoTejido, cuelloTejido, bajo, cuelloCamisa, tapeta, boton, pliegueManga, caidaPantalon, crearZapato } from './ropa.js';
 import { V3, aV3, mez, lim, suave, gauss, mate, tejido, malla, crearTubo, tubo, lienzo } from './malla.js';
 import { paño, medirTelas, orillar } from './tejidos.js';
+import { plegar, alisar, uvFalda, pintarPliegues, mapaTorso, mapaManga, mapaMangaCorta, mapaPierna, mapaPiernaCorta, mapaFalda } from './pliegues.js';
 import { telaFlores, ponerMandil, ponerBata, ponerOverol, ponerSaco, ponerCapucha } from './prendas.js';
 import { unirHombros } from './hombros.js';
 import { crearMolde } from './molde.js';
@@ -19,9 +20,10 @@ export const alturaNatural = (quien) => { const F = resolverFicha(quien); return
 
 /**
  * ropa: camisa sueter sudadera vestido casa bata medico laboratorio traje overol. colores: { ropa, pantalon, zapatos, camisa, corbata }.
+ * pliegues: dobleces pintados en toda la ropa (pliegues.js); 1 lo normal, 0 ninguno.
  * rasgos: lo que se le cambia a la cabeza (forma, peinado, barba, bigote, lentes, gorro, cubrebocas…). cabeza: 'cine' o 'comic'. cambios: ajustes a la ficha.
  */
-export function crearPersona(quien, { ropa = null, cabeza: estilo = 'cine', rasgos = {}, cambios = null, colores = {} } = {}) {
+export function crearPersona(quien, { ropa = null, cabeza: estilo = 'cine', rasgos = {}, cambios = null, colores = {}, pliegues = 1 } = {}) {
   const F = resolverFicha(quien, cambios); ropa = ropa || F.ropa || 'camisa'; const tipo = F.nombre; const { R } = F; const nino = !!F.infantil; const c = { ...F.colores, ...colores };
   const lab = ropa === 'laboratorio'; const sudadera = ropa === 'sudadera'; const saco = ropa === 'traje' && { color: c.ropa || '#34405e', camisa: c.camisa || '#f7f6f2', corbata: c.corbata || '#a8323a' }; if (ropa === 'overol') F.overol = c.pantalon || '#3d5a80'; if (saco) c.ropa = saco.color; if (lab) c.ropa = c.ropa || '#f3f5f4';
   if (lab || ropa === 'traje' || ropa === 'overol') ropa = 'camisa'; if (sudadera) ropa = 'sueter';
@@ -38,15 +40,19 @@ export function crearPersona(quien, { ropa = null, cabeza: estilo = 'cine', rasg
     const tx = lienzo(64, 512, (g) => { g.fillStyle = '#f4efe2'; g.fillRect(0, 0, 64, 512); g.fillStyle = '#2f9aa6'; for (let i = 0; i < 7; i += 1) g.fillRect(0, 16 + i * 73, 64, 34); });
     mTorso = paño('#ffffff', { map: tx }); mManga = paño('#2f9aa6'); mMuslo = paño('#33456b'); mPie = calzado || '#e8542f'; mPelvis = mMuslo;
   } else if (ropa === 'vestido') { mTorso = F.flores ? telaFlores(arriba, 4, 2) : tela(arriba, { rx: 15, ry: 9 }); mManga = F.flores ? telaFlores(arriba, 1.2, 1) : tela(arriba, { rx: 3, ry: 5, side: THREE.DoubleSide }); mMuslo = piel; mPie = calzado;
-    const fa = malla(new THREE.LatheGeometry(new THREE.SplineCurve([[0.10, 0.12], [0.235, 0.10], [0.262, 0.0], [0.285, -0.22], [0.315, -0.52], [0.305, -0.53], [0.24, -0.4]].map(([x, y]) => new THREE.Vector2(x, y))).getPoints(50), 144), tela(arriba, { rx: 17, ry: 8, side: THREE.DoubleSide, orilla: 'x' })); orillar(fa, (i, x, y) => [Math.max(0, y + 0.525)]); arrugar(fa.geometry, (y, a) => 0.017 * lim((0.02 - y) / 0.5) * (Math.sin(a * 9 + 0.8 * Math.sin(a * 2)) + 0.35 * Math.sin(a * 16 + 1)) + 0.003 * gauss(y + 0.02, 0.06) * Math.sin(a * 24), 144); fa.geometry.scale(1, 1, 0.8); raiz.add(fa); faldaTela = fa; fa.geometry.scale(anchoFalda, 1, anchoFalda);
+    const fa = malla(new THREE.LatheGeometry(new THREE.SplineCurve([[0.10, 0.12], [0.235, 0.10], [0.262, 0.0], [0.285, -0.22], [0.315, -0.52], [0.305, -0.53], [0.24, -0.4]].map(([x, y]) => new THREE.Vector2(x, y))).getPoints(50), 144), tela(arriba, { rx: 17, ry: 8, side: THREE.DoubleSide, orilla: 'x' })); uvFalda(fa.geometry, 0.10, -0.53); plegar(fa.material, mapaFalda(.5, { nace: .2 })); orillar(fa, (i, x, y) => [Math.max(0, y + 0.525)]); arrugar(fa.geometry, (y, a) => 0.017 * lim((0.02 - y) / 0.5) * (Math.sin(a * 9 + 0.8 * Math.sin(a * 2)) + 0.35 * Math.sin(a * 16 + 1)) + 0.003 * gauss(y + 0.02, 0.06) * Math.sin(a * 24), 144); fa.geometry.scale(1, 1, 0.8); raiz.add(fa); faldaTela = fa; fa.geometry.scale(anchoFalda, 1, anchoFalda);
   } else if (ropa === 'camisa') { mTorso = tela(arriba, { rx: 15, ry: 9 }); mManga = tela(arriba, { rx: 7, ry: 5 }); mMuslo = tela(abajo || '#2f3648', { rx: 11, ry: 6, blanco: 0.004 }); mPierna = mMuslo; mPie = calzado || '#6b3f26'; largoManga = 0.80; mPelvis = mMuslo; puños = mTorso;
   } else if (ropa === 'sueter') { mTorso = sudadera ? tela(arriba, { rx: 17, ry: 10 }) : tejido(arriba, { rx: 13, ry: 7 }); mManga = sudadera ? tela(arriba, { rx: 8, ry: 6 }) : tejido(arriba, { rx: 5.5, ry: 4, giro: true }); mMuslo = tela(abajo || (sudadera ? '#3b3e45' : '#4d4853'), { rx: 11, ry: 6, blanco: 0.004 }); mPierna = mMuslo; mPie = calzado || '#3a2c26'; largoManga = 0.9; mPelvis = mMuslo; puños = paño(arriba, { rx: 3, ry: 12 });
-  } else { mTorso = paño('#f1f3f2', { rx: 14, ry: 14 }); mManga = mTorso; mMuslo = paño(abajo || '#3f9aa0'); mPierna = mMuslo; mPie = calzado || '#eceff1'; largoManga = 0.93; mPelvis = mMuslo; puños = mTorso; }
+  } else { mTorso = paño('#f1f3f2', { rx: 14, ry: 14 }); mManga = paño('#f1f3f2'); mMuslo = paño(abajo || '#3f9aa0'); mPierna = mMuslo; mPie = calzado || '#eceff1'; largoManga = 0.93; mPelvis = mMuslo; puños = mTorso; }
+  { // dobleces pintados: cada prenda con los suyos; el punto grueso y el traje, más suaves
+    const suaves = ropa === 'sueter' && !sudadera ? 0.75 : saco ? 0.8 : 1; const ys = F.torso.map(([, y]) => y);
+    plegar(mTorso, mapaTorso(ys, F.cuello), suaves); plegar(mManga, largoManga ? mapaManga() : mapaMangaCorta(), suaves); if (mMuslo !== piel) plegar(mMuslo, mPelvis ? mapaPierna() : mapaPiernaCorta(), saco ? 0.8 : 1);
+  }
   const molde = crearMolde(F);
   const lat = malla(new THREE.LatheGeometry(new THREE.SplineCurve(F.torso.map(([x, y]) => new THREE.Vector2(x, y))).getPoints(72), 144), mTorso); lat.scale.z = F.hondo; torso.add(lat); if (ropa === 'camisa' || ropa === 'vestido') arrugar(lat.geometry, arrugasTorso(F.cuello, ropa === 'camisa' ? 1.5 : 0.9), 144);
   const pTorso = new THREE.SplineCurve(F.torso.map(([x, y]) => new THREE.Vector2(x, y))).getPoints(60).slice(6); const rTorso = (y) => { const i = Math.max(1, pTorso.findIndex((q) => q.y >= y)); const { x: x0, y: y0 } = pTorso[i - 1]; const { x: x1, y: y1 } = pTorso[i]; return mez(x0, x1, (y - y0) / (y1 - y0)); };
   if (ropa === 'camisa' || ropa === 'sueter') { const b = bajoDe = bajo(ropa === 'sueter', arriba, rTorso, F.cuello); b.scale.z = F.hondo; torso.add(b); }
-  if (mPelvis) raiz.add(tubo([V3(-F.cadera, 0.004, 0), V3(0, 0.0, 0), V3(F.cadera, 0.004, 0)], [F.rMuslo[0] * 0.84, F.rMuslo[0] * 0.94, F.rMuslo[0] * 0.84], mPelvis, 20, 26)); // une los dos muslos; más fino en los extremos: al andar, la cadera asomaba por el costado de la camisa
+  if (mPelvis) raiz.add(alisar(tubo([V3(-F.cadera, 0.004, 0), V3(0, 0.0, 0), V3(F.cadera, 0.004, 0)], [F.rMuslo[0] * 0.84, F.rMuslo[0] * 0.94, F.rMuslo[0] * 0.84], mPelvis, 20, 26))); // une los dos muslos; más fino en los extremos: al andar, la cadera asomaba por el costado de la camisa
   if (F.mandil) ponerMandil(torso, F, F.mandil, rTorso);
   const mCuello = crearTubo(piel, { seg: 14 }); torso.add(mCuello);
   if (ropa === 'camisa' || ropa === 'medico') {
@@ -55,7 +61,7 @@ export function crearPersona(quien, { ropa = null, cabeza: estilo = 'cine', rasg
     if (lab) { const cu = cuelloTejido('#2f8f8a', F.rCuello * 1.12 + 0.020); cu.position.set(0, F.cuello + 0.004, 0); cu.scale.z = 0.92; torso.add(cu); } else torso.add(cuelloCamisa(F.cuelloCorto ? { ...F, torso: [[0.30, 0.42], ...F.torso.filter(([, y]) => y > 0.5)] } : F, saco ? tela(saco.camisa) : mTorso, saco ? saco.camisa : arriba)); /* sin recortar el torso, las puntas del cuello bajaban hasta la cintura */ if (lab) ponerBata(raiz, torso, F, arriba, rTorso, anchoFalda);
     const ys = [0.08, 0.2, 0.32, 0.44, 0.56, 0.68].map((y) => y * Math.min(1, F.cuello / 0.86)); if (!saco) torso.add(tapetaDe = tapeta(arriba, (x, y) => { const r = y > 0.06 ? zT(y) / F.hondo : rTorso(0.06) * (1 + 0.040 * ((0.06 - y) / 0.13)); return F.hondo * Math.sqrt(Math.max(0, r * r - x * x)); }, -0.066, F.cuello - 0.03)); if (ropa === 'camisa' && !saco) for (const y of ys.slice(1)) { const b = boton(0.0135); b.position.set(0, y, zT(y) + 0.0075); b.rotation.x = -Math.atan2(zT(y - 0.03) - zT(y + 0.03), 0.06); torso.add(b); }
   } else if (sudadera) { /* el cuello es la propia capucha */ } else if (ropa === 'sueter') { const rc = Math.min(0.112, F.rCuello * 1.12 + 0.012); const cu = cuelloTejido(arriba, Math.max(rc, F.rCuello * 1.12 + 0.012) + 0.008); cu.position.set(0, F.cuello + 0.016, 0); cu.scale.z = 0.92; cu.rotation.x = 0.10; torso.add(cu);
-  } else { const rc = Math.min(0.112, F.rCuello * 1.12 + 0.012); torso.add(tubo(Array.from({ length: 13 }, (_, i) => { const a = (i / 12) * Math.PI * 2; return V3(Math.sin(a) * rc, F.cuello - 0.008 + 0.012 * -Math.cos(a), Math.cos(a) * rc * 0.9); }), [0.017, 0.017], ropa === 'casa' || ropa === 'vestido' ? mManga : paño('#7fc0c9'), 48, 12)); }
+  } else { const rc = Math.min(0.112, F.rCuello * 1.12 + 0.012); torso.add(alisar(tubo(Array.from({ length: 13 }, (_, i) => { const a = (i / 12) * Math.PI * 2; return V3(Math.sin(a) * rc, F.cuello - 0.008 + 0.012 * -Math.cos(a), Math.cos(a) * rc * 0.9); }), [0.017, 0.017], ropa === 'casa' || ropa === 'vestido' ? mManga : paño('#7fc0c9'), 48, 12))); }
 
   const guantes = F.guantes ? mate(F.guantes === true ? '#4f9fe0' : F.guantes, { roughness: 0.36, clearcoat: 0.35, clearcoatRoughness: 0.4 }) : null;
   const brazos = [-1, 1].map((s) => {
@@ -86,9 +92,11 @@ export function crearPersona(quien, { ropa = null, cabeza: estilo = 'cine', rasg
     frente: molde.frente, moldear: (grupo = torso, base = torso) => { molde.moldear(grupo, base, [cabeza, mCuello]); return persona; },
     capas: [], /* prendas encima que siguen al brazo */ tipo, ficha: F, grupo: raiz, torso, cabeza, rodillasDe, rTorso, cuello: mCuello, brazos, piernas,
     alto: F.pierna[0] + F.pierna[1] + F.tobillo,
+    /** Dobleces pintados de toda su ropa: 1 lo normal, 0 ninguno, 1.5 muy arrugada. */
+    pliegues, plegar(k = persona.pliegues) { persona.pliegues = k; return pintarPliegues(persona, { fuerza: k * 0.5 }); },
     expresar(x = {}) { persona.expresion = x; return persona; }, // lo sustituye la cabeza
     /** Mano en reposo (s = 1 su izquierda, -1 su derecha): cuelga pegada al cuerpo y el codo mira atrás. */
-    reposo: (s) => ({ loc: true, en: [s * Math.max(F.hombro[0] + 0.03, Math.max(...[-0.05, 0.04, 0.15].map((y) => persona.rTorso(y))) + F.rBrazo[2] + 0.018), F.hombro[1] - (F.brazo[0] + F.brazo[1]) * 0.965, 0.045], dedos: [s * -0.05, -1, 0.16], palma: [-s, 0, -0.12], codo: [s * 0.25, -0.2, -1] }),
+    reposo: (s) => ({ loc: true, en: [s * Math.max(F.hombro[0] + 0.03, Math.max(...[-0.05, 0.04, 0.15].map((y) => persona.rTorso(y))) + F.rBrazo[2] + 0.043), F.hombro[1] - (F.brazo[0] + F.brazo[1]) * 0.965, 0.045], dedos: [s * -0.05, -1, 0.16], palma: [-s, 0, -0.12], codo: [s * 0.45, -0.2, -0.9] }), // la tela sobresale hasta 3 cm de rTorso: más pegado, el antebrazo entraba en el cuerpo
     /** Todo en metros del mundo (salvo `loc: true` en una mano: metros desde la cadera, girando con el cuerpo). */
     /** Los ojos y la cabeza buscan un punto del mundo (la cámara, otra persona, un objeto). k: 0 a 1. gira: cuánto hace el cuello; el resto, los ojos. Se llama después de posar(). */
     mirar(punto, { k = 1, gira = 0.72, cuello = true } = {}) {
@@ -119,9 +127,9 @@ export function crearPersona(quien, { ropa = null, cabeza: estilo = 'cine', rasg
         } else {
         const corto = ropa === 'casa' ? 0.94 : ropa === 'bata' ? 0.98 : 1; m.muslo.poner([H, H.clone().lerp(E, 0.5), H.clone().lerp(E, corto)], F.rMuslo); m.canilla.poner([E.clone().lerp(H, 0.12), E, E.clone().lerp(W, 0.5), W.clone().lerp(E, nino ? 0.14 : 0.07)], [F.rPierna[0], F.rPierna[0] * 1.02, F.rPierna[1], F.rPierna[2]]); }
         const fr = (yaw === undefined || yaw === null ? V3(s * 0.08, 0, 1) : V3(Math.sin(yaw - giro), 0, Math.cos(yaw - giro))).normalize(); const punta = pies?.[i]?.[4] || 0; const L = nino ? 1 : 1.4; const rp = nino ? 0.052 : 0.066;
-        m.sombra.visible = P.y < 0.13; m.sombra.scale.set(0.2 * L * 1.05, 0.34 * L, 1); m.sombra.position.copy(W).addScaledVector(fr, 0.06 * L); m.sombra.position.y = (suelo - raiz.position.y) / raiz.scale.y; m.sombra.rotation.set(-Math.PI / 2, Math.atan2(fr.x, fr.z), 0);
+        m.sombra.visible = suelo !== null && P.y < 0.13; m.sombra.scale.set(0.2 * L * 1.05, 0.34 * L, 1); m.sombra.position.copy(W).addScaledVector(fr, 0.06 * L); m.sombra.position.y = (suelo - raiz.position.y) / raiz.scale.y; m.sombra.rotation.set(-Math.PI / 2, Math.atan2(fr.x, fr.z), 0);
         const arr = V3(0, 1, 0); const t = fr.clone().multiplyScalar(Math.cos(punta)).addScaledVector(arr, -Math.sin(punta)); m.nudos.punta = t; const alto = nino ? F.rPierna[2] * 1.12 : F.rPierna[2] * 1.04;
-        if (m.pie.isGroup) { m.pie.position.copy(W.distanceTo(A) < 0.03 ? A : W); /* la pierna estirada se queda 1 cm corta: el zapato baja hasta el piso */ m.pie.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(arr.clone().cross(fr).normalize(), t.clone().cross(arr.clone().cross(fr)).normalize(), t)); }
+        if (m.pie.isGroup) { m.pie.position.copy(W.distanceTo(A) < 0.03 ? A : W); /* la pierna estirada se queda 1 cm corta: el zapato baja hasta el piso */ m.pie.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(arr.clone().cross(fr).normalize(), t.clone().cross(arr.clone().cross(fr)).normalize(), t)); if (pies?.[i]?.[5]) m.pie.rotateZ(pies[i][5]); /* suela ladeada en terreno irregular */ }
         else m.pie.poner([W.clone().lerp(E, nino ? 0.24 : 0.06), W.clone().addScaledVector(arr, 0.012), W.clone().addScaledVector(t, 0.05 * L).addScaledVector(arr, -(F.tobillo - rp) * 0.8), W.clone().addScaledVector(t, 0.145 * L).addScaledVector(arr, -(F.tobillo - rp * 0.86))], [alto, alto * 1.04, rp * 1.05, rp * 0.86]);
       });
       if (bajoDe) (faldon ||= faldonDe(persona, [lat, bajoDe.children[0], ...(tapetaDe ? [tapetaDe] : [])].map((o) => { if (o.parent === bajoDe) { bajoDe.updateMatrix(); o.geometry.applyMatrix4(bajoDe.matrix); bajoDe.position.set(0, 0, 0); bajoDe.rotation.set(0, 0, 0); bajoDe.scale.set(1, 1, 1); } return o; })))(rodillasDe); /* el pantalón no muerde la camisa */
@@ -137,7 +145,7 @@ export function crearPersona(quien, { ropa = null, cabeza: estilo = 'cine', rasg
   persona.moldear(); for (const o of raiz.children) if (o.userData.falda) molde.moldear(o, raiz);
   const unir = unirHombros(persona, lat, molde.sale); const posar = persona.posar; persona.posar = (o) => { posar(o); unir(); persona.esqueleto?.seguir(); return persona; };
   { ponerCabezaCine(persona, { estilo, ...F.rasgos, ...rasgos }); const m = persona.cine.matPiel; pieles.push({ m, c: m.color.clone() }); } // la cabeza de todos: boca real, labios y pestañas
-  persona.posar(); medirTelas(raiz);
+  persona.posar(); medirTelas(raiz); if (pliegues !== 1) persona.plegar();
   return persona;
 }
 export { FICHAS };

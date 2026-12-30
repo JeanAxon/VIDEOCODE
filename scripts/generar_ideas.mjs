@@ -22,10 +22,6 @@ const num = (v, d) => (Number.isFinite(Number(v)) ? Number(v) : d);
 const WPM = Math.round((num(vozIdeas.wpmMin, 150) + num(vozIdeas.wpmMax, 205)) / 2);
 const GANCHO_DUR_MAX_SEG = num(limIdeas.gancho?.duracionMaxSeg, 7);
 const GANCHO_PAL_MAX = num(limIdeas.gancho?.palabrasMax, 25);
-const PAL_MIN = num(limIdeas.palabras_totales?.min, 200);
-const PAL_MAX = num(limIdeas.palabras_totales?.max, 360);
-const DUR_MIN = num(limIdeas.duracion_total?.min, 90);
-const DUR_MAX = num(limIdeas.duracion_total?.max, 130);
 const PAUSA_MEDIA_MIN = num(limIdeas.pausas?.mediaMin, 0.32);
 const PAUSA_MEDIA_MAX = num(limIdeas.pausas?.mediaMax, 0.7);
 const PAUSA_MAX_SEG = num(limIdeas.pausas?.beatMaxSeg, 1.2);
@@ -37,7 +33,7 @@ const REGEX_NICHO_REY = /banca|banco|cuenta|herencia|sucesi[oó]n|testamento|seg
  * Arquetipos de gancho calibrados con los 32 Reels reales (modelo cuenta_congelada 97.6k y transferencia_equivocada 12.2k).
  * El título editorial usa `TEMA: frase` para compatibilidad y cada arquetipo entrega además:
  *   - tituloReel: 1 línea directa con duda genuina + promesa (sin párrafos de relleno),
- *   - disparadorComentarios: brecha por país / dilema A vs B para plantar en beats 7–11 (~40–55 s),
+ *   - disparadorComentarios: brecha por país / dilema A vs B para plantar hacia la mitad del video,
  *   - motivoCompartir: razón altruista para enviarlo a familia/pareja,
  *   - comentarioFijado: pregunta corta (1–3 palabras de respuesta) para fijar en el minuto 1.
  * Ninguno inventa cifras: el dato se marca como `[VERIFICAR]`.
@@ -169,7 +165,7 @@ export const ARQUETIPOS = [
     tituloReel: 'Dos personas con el mismo {tema}: por qué a una le sale gratis y a la otra le cuesta años.',
     creencia: 'que el resultado depende solo de tener suerte.',
     gancho: 'Dos familias empiezan con el mismo {tema}, pero una lo resuelve en días y la otra tarda años.',
-    giro: 'la decisión pequeña que separa los dos resultados y que casi nadie nota.',
+    giro: 'la decisión pequeña que separa los dos resultados y que pasa desapercibida.',
     prueba: 'dos avatares idénticos que avanzan en paralelo; en el segundo 30 uno se detiene.',
     disparadorComentarios: 'En beat 7–9 pregunta de qué lado está hoy el espectador (ya lo arregló vs lo viene posponiendo).',
     motivoCompartir: 'Invita a revisar el tema en pareja o familia hoy mismo sin drama.',
@@ -209,11 +205,11 @@ const MECANICAS = [
 ];
 
 const ESTRUCTURA = [
-  { id: 'beat_01..03', nombre: 'Gancho + Escena + Duda real', palabras: 45, segundos: 17, nota: 'Hecho cotidiano universal (sin jerga legal ni país excluyente) + escena física + pregunta abierta.' },
-  { id: 'beat_04..08', nombre: 'Mecanismo + Re-enganche', palabras: 80, segundos: 30, nota: 'Por qué pasa + escalera de preguntas cada ~20 s para sostener retención >25%.' },
-  { id: 'beat_09..12', nombre: 'Giro + Disparador de comentarios', palabras: 60, segundos: 22, nota: '"Ahora viene lo que casi nadie conoce" + dilema A vs B o contraste que activa comentarios a mitad del video.' },
-  { id: 'beat_13..18', nombre: 'Solución concreta + Brecha país', palabras: 70, segundos: 26, nota: '3–4 pasos concretos y accionables + breve contraste México / EE. UU. / resto de LatAm.' },
-  { id: 'beat_19..21', nombre: 'Cierre emocional compartible', palabras: 30, segundos: 12, nota: 'Motivo altruista para compartir en familia (sin disclaimer legal hablado; el aviso va en la descripción).' },
+  { id: 'inicio (beats 1 a 3)', nombre: 'Gancho + Escena + Duda real', nota: 'Hecho cotidiano universal (sin jerga legal ni país excluyente) + escena física + pregunta abierta.' },
+  { id: 'primer tercio', nombre: 'Mecanismo + Re-enganche', nota: 'Por qué pasa + giros declarativos con contenido, sin preguntas en la voz.' },
+  { id: 'mitad', nombre: 'Giro + Disparador de comentarios', nota: 'Un hecho que contradice lo esperado + dilema A vs B o contraste que activa comentarios a mitad del video.' },
+  { id: 'último tercio', nombre: 'Solución concreta', nota: 'Pasos concretos y accionables. Las diferencias por país van en la descripción, no en la voz.' },
+  { id: 'último beat', nombre: 'Cierre emocional compartible', nota: 'Motivo altruista para compartir en familia (sin disclaimer legal hablado; el aviso va en la descripción).' },
 ];
 
 function esInvocacionDirecta() {
@@ -383,10 +379,10 @@ function construirMarkdown({ tema, semilla, ideas, guion }) {
   lineas.push('');
   lineas.push('## Chequeo de fórmula y publicación');
   lineas.push('');
-  lineas.push(`- **Duración objetivo:** ${PAL_MIN}–${PAL_MAX} palabras (${DUR_MIN}–${DUR_MAX} s a ${WPM} WPM) con re-enganches declarativos repartidos en el arco (sin preguntas en el texto hablado).`);
+  lineas.push(`- **Duración:** libre, la que necesite el tema; cada punto explicado entero y sin relleno, con re-enganches declarativos repartidos en el arco (sin preguntas en el texto hablado).`);
   lineas.push(`- **Gancho:** ≤ ${GANCHO_DUR_MAX_SEG} s y ≤ ${GANCHO_PAL_MAX} palabras, frame 0 limpio (\`entra: null\`), sin jerga legal ni filtro de país.`);
   lineas.push(`- **Pausas:** media ${PAUSA_MEDIA_MIN}–${PAUSA_MEDIA_MAX} s; máximo ${PAUSA_MAX_SEG} s por beat (\`pausaPreSeg + pausaPostSeg\`); ≥ ${PAUSAS_LARGAS_MIN} pausa(s) larga(s) de 0.8–1.2 s en revelaciones.`);
-  lineas.push('- **SFX:** 20–30 SFX/min, 1–3 por beat, curva decreciente; LRA de mezcla ≥ 3 LU.');
+  lineas.push('- **SFX:** 20–30 SFX/min, 1–4 por beat, curva decreciente; LRA de mezcla ≥ 3 LU.');
   lineas.push('- **Cierre:** frase útil y emocional para compartir; el aviso legal va corto en la descripción, **nunca hablado en el último beat**.');
   lineas.push('- **Publicación:** máximo 1 Reel al día (si uno entra en distribución > +1x, dale 24–48 h de aire) y fija el comentario en el minuto 1.');
   lineas.push('- **Nada de datos inventados:** cada cifra necesita fuente; si no la tienes, el ángulo no sirve.');
@@ -395,10 +391,10 @@ function construirMarkdown({ tema, semilla, ideas, guion }) {
   if (guion) {
     lineas.push('## Esqueleto de guion para la idea 1');
     lineas.push('');
-    lineas.push('| Beat | Función | Palabras | Segundos | Qué debe decir |');
-    lineas.push('|---|---|---:|---:|---|');
+    lineas.push('| Tramo | Función | Qué debe decir |');
+    lineas.push('|---|---|---|');
     for (const e of ESTRUCTURA) {
-      lineas.push(`| \`${e.id}\` | ${e.nombre} | ${e.palabras} | ${e.segundos} | ${e.nota} |`);
+      lineas.push(`| ${e.id} | ${e.nombre} | ${e.nota} |`);
     }
     lineas.push('');
     lineas.push('```bash');

@@ -1,5 +1,6 @@
 // Lugares con detalle: materiales con relieve, cantos redondeados, hierba, cielo con nubes. En metros, suelo en y = 0, abiertos hacia +z.
 import * as T from 'three';
+import { crearCieloNoche } from '@libreria/cielo3d/index.js';
 import { cvt, lathe, mat, mesh } from '../motor/web/formas.js';
 import { azar, bola, caja, cil, madera, sillares, tubo } from '../motor/web/detalle.js';
 
@@ -37,7 +38,7 @@ const suelo = (a, f, m, p, g) => { const s = mesh(new T.PlaneGeometry(a, f), m, 
 const azar3 = (x, y, z) => { const s = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453; return s - Math.floor(s); };
 const ruido3 = (x, y, z) => { const a = Math.floor(x), b = Math.floor(y), c = Math.floor(z), s = (q) => q * q * (3 - 2 * q), u = s(x - a), v = s(y - b), w = s(z - c); let t = 0; for (let i = 0; i < 8; i++) { const p = i & 1, q = i >> 1 & 1, r = i >> 2; t += azar3(a + p, b + q, c + r) * (p ? u : 1 - u) * (q ? v : 1 - v) * (r ? w : 1 - w); } return t; };
 const tonoPiedra = (x, y, z) => { const g = ruido3(x * 7, y * 7, z * 7), m = ruido3(x * 24, y * 24, z * 24), f = ruido3(x * 75, y * 75, z * 75); return .62 + .3 * g + .16 * m + (f > .74 ? -.16 : f < .2 ? .1 : 0); };
-const roca = (r, m, pos, g, semilla = 1, aplana = .7) => {
+export const roca = (r, m, pos, g, semilla = 1, aplana = .7) => {
   const q = new T.SphereGeometry(r, 128, 96), a = q.attributes.position, v = new T.Vector3(), z = azar(semilla), planos = Array.from({ length: 11 }, () => new T.Vector3(z() - .5, z() - .5, z() - .5).normalize());
   for (let i = 0; i < a.count; i++) { v.fromBufferAttribute(a, i); for (const n of planos) { const d = v.dot(n) - r * .8; if (d > 0) v.addScaledVector(n, -d * .8); } const k = 1 + .05 * Math.sin(v.x / r * 5 + semilla) * Math.cos(v.z / r * 4) + .03 * Math.sin(v.y / r * 9 + semilla * 2); a.setXYZ(i, v.x * k, v.y * k * aplana, v.z * k); }
   const c = new Float32Array(a.count * 3); for (let i = 0; i < a.count; i++) { const k = tonoPiedra(a.getX(i) + semilla, a.getY(i), a.getZ(i)); c[i * 3] = k; c[i * 3 + 1] = k * .985; c[i * 3 + 2] = k * .95; } q.setAttribute('color', new T.BufferAttribute(c, 3)); // color en el volumen: ni estrella ni rayas
@@ -69,10 +70,11 @@ export function crearArbolHojas({ alto = 3, color = '#3d6f2b', claro = '#8dbb4a'
 
 /**
  * Cielo con nubes de verdad (masas que se deshilachan y se iluminan por arriba), para ver detrás de cualquier exterior. fluir(t) las mueve. familia: cielo
- * hora: 'dia' | 'atardecer' | 'gris' · nubes: 0 a 1 · radio: 60 en el mundo de los dos de medio cuerpo.
+ * noche: ficha del cielo de noche (contaminacion, rumbo, fugaces...) · hora: 'dia' | 'atardecer' | 'gris' | 'noche' · nubes: 0 a 1 · radio: 60 en el mundo de los dos de medio cuerpo.
  */
-export function crearCieloNubes({ hora = 'dia', nubes = .6, radio = 38, semilla = 1 } = {}) {
-  const C = { dia: ['#3a8fe0', '#bfe3f7', '#ffffff', '#b7d0e8'], atardecer: ['#5e79b8', '#ffd2a0', '#fff0dc', '#c98f8c'], gris: ['#8fa2b2', '#d5dde2', '#eef1f3', '#9aa8b4'] }[hora];
+export function crearCieloNubes({ hora = 'dia', nubes = .6, radio = 38, semilla = 1, noche = {} } = {}) {
+  if (hora === 'noche') { const c = crearCieloNoche({ nubes: nubes * .2, ...noche }); return { grupo: c.grupo, fluir: (t = 0) => { c.poner({ t }); } }; } // Vía Láctea y estrellas: libreria/cielo3d
+  const C = { dia: ['#3a8fe0', '#bfe3f7', '#ffffff', '#b7d0e8'], atardecer: ['#5e79b8', '#ffd2a0', '#fff0dc', '#c98f8c'], gris: ['#8fa2b2', '#d5dde2', '#eef1f3', '#9aa8b4'], noche: ['#0b1534', '#2c4672', '#7f94bd', '#22345a'] }[hora];
   const n = 256, R = [3, 11, 19, 27].map((s) => ruido(n, s + semilla)), d = new Uint8Array(n * n * 4); for (let i = 0; i < n * n; i++) for (let j = 0; j < 4; j++) d[i * 4 + j] = 255 * R[j][i];
   const t = new T.DataTexture(d, n, n); t.wrapS = t.wrapT = T.RepeatWrapping; t.magFilter = T.LinearFilter; t.minFilter = T.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true;
   const u = { uR: { value: t }, uT: { value: 0 }, uN: { value: nubes }, uS: { value: semilla }, ...Object.fromEntries(['uAlto', 'uBajo', 'uLuz', 'uSom'].map((k, i) => [k, { value: new T.Color(C[i]) }])) };

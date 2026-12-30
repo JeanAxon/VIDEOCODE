@@ -16,7 +16,7 @@ export function aceleracion(muestras) {
  * piezas(): raíces del mundo · persona(o): si es una persona · visto(o) · tocado(o): si una mano lo declara con toca() ·
  * M: el medidor de contacto · juntos(a, b) · anotar(t, qué, cm) · nombre(o)
  */
-export function crearVigia({ M, piezas, persona, visto, tocado, juntos, nombre, anotar }) {
+export function crearVigia({ M, piezas, persona, visto, tocado, juntos, nombre, anotar, lento = () => false }) {
   const nombres = new Map(), llamar = (o) => { if (!nombres.has(o)) nombres.set(o, nombre(raiz(o), o)); return nombres.get(o); };
   const pesos = new WeakMap(), ligera = (o) => { if (!pesos.has(o)) { let n = 0; o.traverse((m) => { const g = m.isMesh && m.geometry; if (g) n += (g.index?.count ?? g.attributes.position?.count ?? 0) / 3 * (m.count || 1); }); pesos.set(o, n < 40000); } return pesos.get(o); };
   const sostenido = new Map(); // lo ya mirado en el mismo sitio vale para los demás planos
@@ -39,7 +39,7 @@ export function crearVigia({ M, piezas, persona, visto, tocado, juntos, nombre, 
         const quien = () => llamar(o);
         const suelto = () => !tocado(o) && !M.apoyado(o, todas.filter((r) => r !== o));
         // cae: solo se juzga lo movido a mano; lo de fisica.js ya sale de las fórmulas
-        if (!o.userData.fisica && dy < -.004) {
+        if (!o.userData.fisica && dy < -.004 && !lento()) { // en cámara lenta cae despacio a propósito
           if (bajo < .005) continue; // al llegar al suelo se frena en seco: esa muestra falsea la cuenta
           e.caida.push([t, c.y]);
           if (!e.juzgada && e.caida.length >= 3 && e.caida[0][1] - c.y > .08 && (e.juzgada = true) && suelto()) { const a = aceleracion(e.caida); if (a > -6.5 || a < -14) anotar(t, `${quien()} cae a otra velocidad (${Math.abs(a).toFixed(0)} m/s cada segundo en vez de ${G.toFixed(0)}): usa caer() de fisica.js`); }

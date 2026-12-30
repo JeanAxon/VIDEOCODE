@@ -34,3 +34,20 @@ export async function eliminar(videos, bytes = 0) {
   refrescar();
   return r.quitados;
 }
+
+/** Crea otra versión de un video para corregirla y la abre. La anterior no cambia. */
+export async function nuevaVersion(p) {
+  const otra = p.versiones?.findLast((v) => v.id !== p.id && ['produccion', 'por_publicar', 'prueba'].includes(v.fase));
+  const nota = await preguntar({
+    titulo: '¿Qué quieres corregir?', si: 'Crear versión',
+    texto: 'Se crea una copia con el mismo guion, la misma voz y las mismas escenas. Este video se queda como está.',
+    cuerpo: html`<p class="tenue">${p.titulo}</p>${otra && html`<p class="te-toca">Ya tienes la versión ${otra.numero} sin publicar. Si querías corregir esa, cancela y ábrela.</p>`}<label><span class="oculto">Qué corregir</span><textarea class="campo nota" name="valor" rows="3" placeholder="Por ejemplo: que camine más natural (opcional)"></textarea></label>`,
+  });
+  if (nota === null) return;
+  try {
+    const { id } = await pedir(`proyecto/${encodeURIComponent(p.id)}/version`, { nota });
+    avisar('Versión creada. Ahora pide las correcciones a Claude.');
+    refrescar();
+    location.hash = `#/video/${encodeURIComponent(id)}`;
+  } catch (e) { avisar(e.message); }
+}

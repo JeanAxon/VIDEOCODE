@@ -447,7 +447,14 @@ function recolectarMallaLocal(raiz) {
   return { vertices: new Float32Array(vertices), indices: new Uint32Array(indices) };
 }
 
-function construirColisionadores(RAPIER, raiz, { forma = 'compuesta', maxCajas = 24, margen = 0 } = {}) {
+/** Una pieza recién puesta en escena está oculta hasta que su plano la nombra: para medir su forma se mira como si se viera. */
+function construirColisionadores(RAPIER, raiz, opciones) {
+  const antes = raiz.visible;
+  raiz.visible = true;
+  try { return formaDeColision(RAPIER, raiz, opciones); } finally { raiz.visible = antes; }
+}
+
+function formaDeColision(RAPIER, raiz, { forma = 'compuesta', maxCajas = 24, margen = 0 } = {}) {
   const descripciones = [];
 
   if (forma === 'malla') {
@@ -510,7 +517,7 @@ function construirColisionadores(RAPIER, raiz, { forma = 'compuesta', maxCajas =
   }
 
   if (descripciones.length === 0) {
-    descripciones.push(RAPIER.ColliderDesc.cuboid(0.05, 0.05, 0.05));
+    throw new Error(`Física: «${raiz.name || raiz.userData?.nombre || 'objeto sin nombre'}» no tiene ninguna malla visible con la que chocar. Muestra sus mallas o dale userData.colisionadores.`);
   }
   return descripciones;
 }

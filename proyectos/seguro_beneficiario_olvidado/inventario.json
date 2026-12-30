@@ -1,0 +1,14 @@
+{
+ "numeros": {
+  "1": "piezas_directo/persona_cocina.js#persona nuera",
+  "2": "piezas_directo/persona.js#persona novio",
+  "3": "piezas_directo/persona.js#persona hija",
+  "4": "cuenta_congelada_definitivo/papeles.js#crearCarpeta",
+  "5": "cuenta_congelada_definitivo/papeles.js#crearPapel",
+  "6": "piezas_directo/finanzas.js#crearAlcanciaCerdito",
+  "7": "libreria/2d_persona#mujer",
+  "8": "libreria/2d_persona#hombre",
+  "9": "libreria/2d_cerca#hoja"
+ },
+ "elegidas": []
+}

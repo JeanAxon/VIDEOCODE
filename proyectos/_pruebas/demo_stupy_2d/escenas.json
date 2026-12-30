@@ -1,0 +1,78 @@
+{
+  "version": "escenas/2",
+  "motor": "laboratorio2d",
+  "fondo": "noche",
+  "subtitulos": "completos",
+  "portada": true,
+  "actores": {
+    "tit": { "tipo": "titular", "texto": "MUNDO EN 2D", "resaltar": "2D", "acento": "lima" },
+    "nota": { "tipo": "etiqueta", "texto": "Perros, gatos y ritmo visual", "acento": "naranja" },
+    "narradora": { "tipo": "personaje", "quien": "mujer", "gesto": "alegre", "hace": "explica", "lentes": true, "mira": "derecha" },
+    "coche": { "tipo": "objeto", "objeto": "auto", "acento": "naranja" },
+    "pino": { "tipo": "objeto", "objeto": "arbol", "acento": "verde" },
+    "can": { "tipo": "objeto", "objeto": "perro", "acento": "naranja" },
+    "michi": { "tipo": "objeto", "objeto": "gato", "acento": "lila" },
+    "latido": { "tipo": "objeto", "objeto": "corazon", "acento": "naranja" },
+    "keops": { "tipo": "objeto", "objeto": "piramide", "acento": "ambar" },
+    "navio": { "tipo": "objeto", "objeto": "barco", "acento": "azul" },
+    "vuelo": { "tipo": "objeto", "objeto": "avion", "acento": "azul" },
+    "nave": { "tipo": "objeto", "objeto": "cohete", "acento": "naranja" },
+    "saturno": { "tipo": "objeto", "objeto": "planeta", "acento": "lila" },
+    "copa": { "tipo": "objeto", "objeto": "trofeo", "acento": "ambar" },
+    "narrador": { "tipo": "personaje", "quien": "hombre", "gesto": "alegre", "hace": "celebra", "plano": "cara" }
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "enfasis": ["personajes", "auto", "arbol"],
+      "acciones": [
+        { "en": "inicio", "hacer": "aparecer", "actor": "narradora" },
+        { "en": "auto", "hacer": "aparecer", "actor": "coche", "junto_a": "narradora" },
+        { "en": "auto", "hacer": "aparecer", "actor": "tit", "encima_de": "coche", "camara": "fija" },
+        { "en": "rueda", "hacer": "accionar", "actor": "coche", "dur": 1.2, "camara": "macro" },
+        { "en": "arbol", "hacer": "aparecer", "actor": "pino", "junto_a": "coche" },
+        { "en": "viento", "hacer": "accionar", "actor": "pino", "dur": 1.0 }
+      ]
+    },
+    {
+      "id": "beat_02",
+      "enfasis": ["perro", "gato", "corazon"],
+      "acciones": [
+        { "en": "inicio", "hacer": "aparecer", "actor": "can", "debajo_de": "coche", "camara": "inclinada" },
+        { "en": "perro", "hacer": "accionar", "actor": "can", "dur": 1.1 },
+        { "en": "gato", "hacer": "aparecer", "actor": "michi", "junto_a": "can" },
+        { "en": "salta", "hacer": "accionar", "actor": "michi", "dur": 1.1, "camara": "macro" },
+        { "en": "corazon", "hacer": "aparecer", "actor": "latido", "junto_a": "michi" },
+        { "en": "corazon", "hacer": "aparecer", "actor": "nota", "encima_de": "can", "camara": "fija" },
+        { "en": "late", "hacer": "accionar", "actor": "latido", "dur": 1.0 },
+        { "en": "late", "hacer": "resaltar", "actor": "latido", "camara": "fija" }
+      ]
+    },
+    {
+      "id": "beat_03",
+      "enfasis": ["piramide", "barco", "avion"],
+      "acciones": [
+        { "en": "inicio", "hacer": "aparecer", "actor": "keops", "debajo_de": "can", "camara": "inclinada" },
+        { "en": "piramide", "hacer": "accionar", "actor": "keops", "dur": 1.1 },
+        { "en": "barco", "hacer": "aparecer", "actor": "navio", "junto_a": "keops" },
+        { "en": "navega", "hacer": "accionar", "actor": "navio", "dur": 1.1 },
+        { "en": "avion", "hacer": "aparecer", "actor": "vuelo", "junto_a": "navio" },
+        { "en": "vuela", "hacer": "accionar", "actor": "vuelo", "dur": 1.0, "camara": "macro" }
+      ]
+    },
+    {
+      "id": "beat_04",
+      "enfasis": ["cohete", "planeta", "todo"],
+      "acciones": [
+        { "en": "inicio", "hacer": "aparecer", "actor": "nave", "debajo_de": "keops" },
+        { "en": "cohete", "hacer": "accionar", "actor": "nave", "dur": 1.1, "camara": "macro" },
+        { "en": "planeta", "hacer": "aparecer", "actor": "saturno", "junto_a": "nave" },
+        { "en": "gira", "hacer": "accionar", "actor": "saturno", "dur": 1.0 },
+        { "en": "trofeo", "hacer": "aparecer", "actor": "copa", "junto_a": "saturno" },
+        { "en": "trofeo", "hacer": "aparecer", "actor": "narrador", "encima_de": "copa", "camara": "fija" },
+        { "en": "brilla", "hacer": "accionar", "actor": "copa", "dur": 0.9 },
+        { "en": "todo", "hacer": "conectar", "actor": "coche", "a": "nave", "texto": "CATALOGO 2D", "acento": "lima", "camara": "alejar" }
+      ]
+    }
+  ]
+}

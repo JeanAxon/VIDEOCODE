@@ -5,7 +5,7 @@ description: Compone la música de un video según lo que debe sentir el públic
 
 # Música que cuenta la historia
 
-El guion dice **qué** se siente, la voz y las escenas dicen **cuándo**, y tú decides **cómo suena**. Escribes un solo archivo, `proyectos/<id>/musica.json`; el resto lo hace `mezcla:pro`. Sin ese archivo suena «Misterio», la música de reserva.
+El guion dice **qué** se siente, la voz y las escenas dicen **cuándo**, y tú decides **cómo suena**. Escribes un solo archivo, `proyectos/<id>/musica.json`; el resto lo hace `mezcla:pro`. **Solo si el dueño pide música a medida:** por defecto suena el fondo de Stupy Doo (`stupy_doo_audio_1_original`) y este archivo no se usa; para usarlo, la pista del guion debe ser `misterio`.
 
 **Quién decide qué:** el guion trae lo que debe sentir el público (`siente:` en sus notas). Una sola persona diseña todo el sonido, en este orden: **música → silencios → efectos**. La música es lo que se siente; los efectos, lo que se ve.
 
@@ -118,7 +118,7 @@ Un remate cae cuando `palabra` termina de sonar; la música calla desde esa pala
 }
 ```
 
-- **Motor IA recomendado (`"motor": "ia"`):** genera música instrumental original de estudio en Google Colab T4 (MusicGen Stereo) usando `prompt` (o armándolo desde `instrumentos` + `emocion`), y aplica encima los silencios exactos, los remates y el bolsillo vocal del canal. Se guarda en caché (`salida/<id>/cache_audio/`) para no regenerarse si no cambia `musica.json`. Describe el `prompt` en inglés, siempre instrumental (sin voces ni canto), con género e instrumentos concretos. Sin `"motor": "ia"`, usa el sintetizador local (`"motor": "sintesis"`).
+- **Motor IA recomendado (`"motor": "ia"`):** genera música instrumental original de estudio con gancho melódico memorable en Google Colab T4 (**ACE-Step 3.5B**, 48 kHz estéreo, estructura de canción completa) usando `prompt` (o armándolo desde `instrumentos` + `emocion`), y aplica encima los silencios exactos, los remates y el bolsillo vocal del canal. Se guarda en caché (`salida/<id>/cache_audio/`) para no regenerarse si no cambia `musica.json`. Describe el `prompt` en inglés, siempre instrumental (sin voces ni canto), con género, instrumentos concretos y una melodía/gancho claro (`catchy memorable hook`). Sin `"motor": "ia"`, usa el sintetizador local (`"motor": "sintesis"`).
 - **La voz manda.** El compositor escucha a quien habla y afina la música con su tono, deja los acordes por encima y el bajo por debajo, y toca menos notas mientras habla. Sale distinto para cada voz, sin que escribas nada. `tonica` (do, do#, re…) es opcional: no la pongas salvo que haya una razón.
 - `pulso`: 60-75 pena o respeto · 80-100 contar · 104-125 acción y humor · 126-145 prisa.
 - `instrumentos`: la paleta de todo el video. Los papeles son `bajo`, `arpegio` (movimiento), `acordes`, `manto` (fondo), `comentario` (contesta en las pausas de la voz) y `percusion`. Los nombres válidos están en `reglas/musica_emociones.json`, campo `instrumentos`.

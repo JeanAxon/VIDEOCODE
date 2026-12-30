@@ -141,6 +141,7 @@ test('aprobar todo: pasa lo sin revisar, no toca lo defectuoso, y lo visto por e
 });
 test('los movimientos para los demás modos están al día con la base de Flash', () => {
   assert.equal(fs.readFileSync(ACTUACION, 'utf8'), fabricarActuacion(), 'Corre npm run actuacion:generar');
+  assert.match(fabricarActuacion(), /^import \{ crearCieloNoche \}/m, 'el cielo de noche de las ventanas va importado también fuera de Flash');
 });
 test('el catálogo real está completo: ninguna ficha sin foto ni datos', () => {
   const c = leerCatalogo();

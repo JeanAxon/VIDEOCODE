@@ -254,20 +254,29 @@ function actorCifra(g, def, R) {
 }
 
 function actorEtiqueta(g, def, R) {
-  const ac = acento(def.acento || 'lima');
+  const ac = acento(def.acento || 'naranja');
   const fs = 38;
   const txt = String(def.texto || '');
-  const ancho = txt.length * fs * 0.6;
-  svgEl('rect', { x: -ancho / 2 - 22, y: -fs * 0.82, width: 8, height: fs * 1.1, fill: ac.base }, g);
+  const pasoChar = fs * 0.6;
+  const ancho = txt.length * pasoChar;
+  svgEl('rect', { x: -ancho / 2 - 22, y: -fs * 0.82, width: 7, height: fs * 1.1, fill: ac.base }, g);
   const el = textoSvg(g, R, txt, { x: -ancho / 2, y: 0, fs, mono: true, ancla: 'start' });
+  // Cursor bloque verde lima estilo Stupy Doo (virus_2 / mosca_2)
+  const cursor = svgEl('rect', { x: -ancho / 2, y: -fs * 0.8, width: 18, height: fs * 1.02, fill: LAB.lima, opacity: '0' }, g);
   let t0 = Infinity;
   return {
     entrar(t) {
       t0 = Math.min(t0, t);
     },
     actualizar(t) {
-      const k = Math.round(txt.length * lim((t - t0) / Math.max(0.35, txt.length * 0.035)));
+      const dur = Math.max(0.35, txt.length * 0.035);
+      const prog = lim((t - t0) / dur);
+      const k = Math.round(txt.length * prog);
       el.textContent = t >= t0 ? txt.slice(0, k) : txt;
+      const activo = t >= t0 && t < t0 + dur + 0.9;
+      const parp = prog < 1 || Math.floor((t - t0 - dur) * 5) % 2 === 0;
+      cursor.setAttribute('x', (-ancho / 2 + k * pasoChar + 4).toFixed(1));
+      cursor.setAttribute('opacity', activo && parp ? '1' : '0');
     },
   };
 }
@@ -677,7 +686,9 @@ function crearMundo(escenas, anclas, beatsInfo) {
   // ---------- actores
   const defs = escenas.actores || {};
   const actores = {};
+  let idxActor = 0;
   for (const [nombre, def] of Object.entries(defs)) {
+    idxActor += 1;
     exigir(CONSTRUCTORES[def.tipo], `actor "${nombre}": tipo "${def.tipo}" desconocido. Usa: ${Object.keys(CONSTRUCTORES).join(', ')}.`);
     const g = svgEl('g', { 'data-vc-actor': nombre }, camaraG);
     const interno = svgEl('g', {}, g);
@@ -695,9 +706,11 @@ function crearMundo(escenas, anclas, beatsInfo) {
       nombre, def, g, interno, api, w: caja.w, h: caja.h, ox, oy,
       pista: crearPista({ x: 0, y: 0, s: s0, o: 0 }),
       s0,
+      fase: idxActor * 1.7,
       tAparece: Infinity,
       pulsos: [],
       tachas: [],
+      impactos: [],
       sacudidas: [],
     };
     g.setAttribute('display', 'none');
@@ -768,6 +781,8 @@ function crearMundo(escenas, anclas, beatsInfo) {
   }
 
   const tomas = []; // {t, dur, tipo:'caja'|'seguir', caja|actor, margen}
+  const inclinaciones = crearPista({ ang: 0 });
+  let nIncl = 0;
   const conexiones = []; // flechas con flujo entre actores (verbo conectar)
   const tomaCaja = (t, caja, dur = 0.65, margen = 1.08, sMin = 0.55) => tomas.push({ t: Math.max(0, t), dur, tipo: 'caja', caja, margen, sMin });
 
@@ -900,6 +915,7 @@ function crearMundo(escenas, anclas, beatsInfo) {
     } else if (verbo === 'accionar') {
       exigir(a.api.accionar, `${ev.beat}: "accionar" solo vale para objetos y personajes.`);
       a.api.accionar(t, dur || 1.2, ev);
+      a.impactos.push(t);
     } else if (verbo === 'dibujar') {
       exigir(a.api.dibujar, `${ev.beat}: "dibujar" solo vale para linea_tiempo.`);
       // La punta nunca corre más rápido de lo que el ojo sigue (≤ VEL_PAN px/s en pantalla).
@@ -917,10 +933,20 @@ function crearMundo(escenas, anclas, beatsInfo) {
     if (cam === 'alejar') {
       const vis = visiblesEn(t + 0.8).map((v) => v.nombre);
       tomaCaja(tc, unir(vis.map((n) => cajaMundo(n, t + 1))), dur || 0.85, 1.06, 0.18);
+      inclinaciones.a(tc, dur || 0.7, { ang: 0 }, ease.inOut);
+    } else if (cam === 'macro') {
+      tomaCaja(tc, cajaMundo(ev.actor, t + 1), dur || 0.55, 0.62);
+      inclinaciones.a(tc, dur || 0.55, { ang: 0 }, ease.inOut);
+    } else if (cam === 'inclinada') {
+      tomaCaja(tc, cajaMundo(ev.actor, t + 1), dur || 0.6, 0.92);
+      nIncl += 1;
+      inclinaciones.a(tc, dur || 0.6, { ang: nIncl % 2 ? -4.2 : 4.2 }, ease.inOut);
     } else if (cam === 'acercar') {
       tomaCaja(tc, cajaMundo(ev.actor, t + 1), dur || 0.65, 0.8);
+      inclinaciones.a(tc, dur || 0.6, { ang: 0 }, ease.inOut);
     } else if (cam === 'seguir' && (verbo === 'mover' || verbo === 'viajar')) {
       tomaCaja(tc, unir(foco.filter((n) => actores[n]).map((n) => cajaMundo(n, t + (dur || 1)))), dur || 0.8, 1.1);
+      inclinaciones.a(tc, dur || 0.7, { ang: 0 }, ease.inOut);
     } else {
       // auto: encuadra el foco. Acciones internas (contar, marcar...) no mueven la cámara si
       // el actor ya está cómodo en cuadro.
@@ -931,6 +957,7 @@ function crearMundo(escenas, anclas, beatsInfo) {
         if (ult.tipo === 'caja' && ult.caja.x0 <= caja.x0 && ult.caja.x1 >= caja.x1 && ult.caja.y0 <= caja.y0 && ult.caja.y1 >= caja.y1) continue;
       }
       tomaCaja(tc, caja, verbo === 'aparecer' || verbo === 'transformar' ? 0.58 : 0.65, 1.08);
+      inclinaciones.a(tc, 0.6, { ang: 0 }, ease.inOut);
     }
   }
   tomas.sort((p, q) => p.t - q.t);
@@ -1086,17 +1113,23 @@ function crearMundo(escenas, anclas, beatsInfo) {
   // ---------- anillos de pulso y tachas (capa de efectos por actor)
   for (const a of Object.values(actores)) {
     a.fx = svgEl('g', {}, a.g);
-    a.anillos = a.pulsos.map(() => svgEl('rect', { fill: 'none', stroke: acento(a.def.acento || 'lima').base, 'stroke-width': 6, rx: 24 }, a.fx));
+    a.anillos = a.pulsos.map(() => {
+      const gr = svgEl('g', { opacity: 0 }, a.fx);
+      svgEl('circle', { cx: 0, cy: 0, r: 90, fill: 'none', stroke: LAB.tinta, 'stroke-width': 13 }, gr);
+      svgEl('circle', { cx: 0, cy: 0, r: 90, fill: 'none', stroke: LAB.lima, 'stroke-width': 7 }, gr);
+      return gr;
+    });
     a.rayas = a.tachas.map(() => svgEl('line', { stroke: LAB.naranja, 'stroke-width': 12, 'stroke-linecap': 'round' }, a.fx));
   }
 
-  // ---------- flechas de conexión (se dibujan, luego el flujo corre por ellas)
+  // ---------- flechas de conexión (línea técnica + aro señalador blanco estilo mosca_2 / pez_2)
   for (const c of conexiones) {
     const col = acento(c.acento).base;
     c.g = svgEl('g', {}, capaConexiones);
-    c.base = svgEl('path', { fill: 'none', stroke: col, 'stroke-width': 7, 'stroke-linecap': 'round', opacity: 0.35 }, c.g);
-    c.flujo = svgEl('path', { fill: 'none', stroke: col, 'stroke-width': 7, 'stroke-linecap': 'round', 'stroke-dasharray': '18 22' }, c.g);
-    c.punta = svgEl('path', { d: 'M 0 0 L -30 -16 L -30 16 Z', fill: col }, c.g);
+    c.base = svgEl('path', { fill: 'none', stroke: col, 'stroke-width': 6, 'stroke-linecap': 'round', opacity: 0.35 }, c.g);
+    c.flujo = svgEl('path', { fill: 'none', stroke: col, 'stroke-width': 6, 'stroke-linecap': 'round', 'stroke-dasharray': '16 18' }, c.g);
+    c.aroOrigen = svgEl('circle', { cx: 0, cy: 0, r: 16, fill: 'none', stroke: LAB.blanco, 'stroke-width': 4.5 }, c.g);
+    c.punta = svgEl('path', { d: 'M 0 0 L -28 -14 L -28 14 Z', fill: col }, c.g);
     if (c.texto) {
       c.et = svgEl('g', {}, c.g);
       const fs = 34;
@@ -1142,9 +1175,10 @@ function crearMundo(escenas, anclas, beatsInfo) {
       raiz.style.display = 'block';
       fondo.actualizar?.(tg);
       const c = camaraEn(tg);
-      // Adorno: respiración mínima (no cuenta para el ritmo).
+      // Adorno: respiración mínima + ángulo holandés suave si el plano usa `camara: "inclinada"`.
       const sR = c.s * (1 + 0.006 * Math.sin(tg * 0.9));
-      camaraG.setAttribute('transform', `translate(${zona.cx} ${zona.cy}) scale(${sR.toFixed(4)}) translate(${(-c.x).toFixed(2)} ${(-c.y).toFixed(2)})`);
+      const angCam = inclinaciones.en(tg).ang;
+      camaraG.setAttribute('transform', `translate(${zona.cx} ${zona.cy}) rotate(${angCam.toFixed(2)}) scale(${sR.toFixed(4)}) translate(${(-c.x).toFixed(2)} ${(-c.y).toFixed(2)})`);
       // Parallax del campo: se mueve un poco menos que el mundo.
       campo.setAttribute('transform', `translate(${(c.x * 0.25).toFixed(1)} ${(c.y * 0.25).toFixed(1)})`);
 
@@ -1163,13 +1197,28 @@ function crearMundo(escenas, anclas, beatsInfo) {
         // `tamanoEstable`: cuenta la entrada vigente, no la última del video.
         if (escenas.tamanoEstable && a.entradas) a.entradaT = a.entradas.filter((x) => x <= tg).pop();
         const pe = a.entradaT !== undefined ? progresoEntrada(tg, a.entradaT, 0.45) : 1;
-        const sEnt = a.entradaT !== undefined && pe < 1 ? 0.85 + 0.15 * ease.back(pe) : 1;
-        let sx = 0;
+        const sEnt = a.entradaT !== undefined && pe < 1 ? 0.82 + 0.18 * ease.back(pe) : 1;
+        const esObj = a.def.tipo === 'objeto';
+        const sqEnt = a.entradaT !== undefined && pe < 1 && esObj ? Math.sin(pe * Math.PI) : 0;
+        let sx = 0, dyFlota = 0, rot = 0, popImp = 1;
+        if (esObj) {
+          dyFlota = Math.sin(tg * 2.1 + a.fase) * 5.5;
+          rot = Math.sin(tg * 1.35 + a.fase) * 2.6 + (1 - ease.out(pe)) * (a.fase % 2 > 1 ? 7 : -7);
+        }
+        for (const ti of a.impactos) {
+          const q = (tg - ti) / 0.36;
+          if (q > 0 && q < 1) {
+            popImp += Math.sin(q * Math.PI) * 0.085;
+            rot += Math.sin(q * Math.PI * 3) * 3.4 * (1 - q);
+          }
+        }
         for (const ts of a.sacudidas) {
           const q = (tg - ts) / 0.55;
           if (q >= 0 && q < 1) sx += Math.sin(q * Math.PI * 9) * 14 * (1 - q) * p.s;
         }
-        a.g.setAttribute('transform', `translate(${(p.x + sx).toFixed(2)} ${p.y.toFixed(2)}) scale(${(p.s * sEnt).toFixed(4)})`);
+        const escX = p.s * sEnt * popImp * (1 + sqEnt * 0.08);
+        const escY = p.s * sEnt * popImp * (1 - sqEnt * 0.06);
+        a.g.setAttribute('transform', `translate(${(p.x + sx).toFixed(2)} ${(p.y + dyFlota).toFixed(2)}) rotate(${rot.toFixed(2)}) scale(${escX.toFixed(4)} ${escY.toFixed(4)})`);
         a.g.setAttribute('opacity', lim(p.o).toFixed(3));
         if (a.api.actualizar) {
           a.api.actualizar(tg, {
@@ -1183,20 +1232,19 @@ function crearMundo(escenas, anclas, beatsInfo) {
             },
           });
         }
-        // Pulsos
+        // Pulsos: aro de enfoque circular verde lima estilo Stupy Doo (pez_1)
         a.pulsos.forEach((tp, i) => {
-          const q = lim((tg - tp) / 0.7);
+          const q = lim((tg - tp) / 0.85);
           const an = a.anillos[i];
           if (tg < tp || q >= 1) {
             an.setAttribute('opacity', '0');
             return;
           }
-          const k = 1 + 0.25 * ease.out(q);
-          an.setAttribute('x', ((-a.w / 2) * k - 16).toFixed(1));
-          an.setAttribute('y', ((-a.h / 2) * k - 16).toFixed(1));
-          an.setAttribute('width', (a.w * k + 32).toFixed(1));
-          an.setAttribute('height', (a.h * k + 32).toFixed(1));
-          an.setAttribute('opacity', (1 - q).toFixed(3));
+          const rBase = Math.max(60, Math.min(a.w, a.h) * 0.42);
+          const k = (rBase / 90) * (1.28 - 0.28 * ease.back(Math.min(1, q * 2.2)) + 0.14 * ease.out(q));
+          const op = q < 0.18 ? q / 0.18 : 1 - (q - 0.18) / 0.82;
+          an.setAttribute('transform', `scale(${k.toFixed(3)})`);
+          an.setAttribute('opacity', lim(op).toFixed(3));
         });
         a.tachas.forEach((tt, i) => {
           const q = ease.out(lim((tg - tt) / 0.35));
@@ -1231,6 +1279,8 @@ function crearMundo(escenas, anclas, beatsInfo) {
         c.base.setAttribute('d', d);
         c.flujo.setAttribute('d', d);
         c.flujo.setAttribute('stroke-dashoffset', (-(tg - c.t) * 90).toFixed(1));
+        c.aroOrigen.setAttribute('cx', x0.toFixed(1));
+        c.aroOrigen.setAttribute('cy', y0.toFixed(1));
         const ang = (Math.atan2(ye - my, xe - mx) * 180) / Math.PI;
         c.punta.setAttribute('transform', `translate(${xe.toFixed(1)} ${ye.toFixed(1)}) rotate(${ang.toFixed(1)})`);
         if (c.et) {
@@ -1257,6 +1307,12 @@ function crearMundo(escenas, anclas, beatsInfo) {
  * Construye los beats de un escenas.json versión "escenas/2" (plano secuencia).
  * Todos los beats comparten un único mundo: cada beat solo le pasa su tiempo global.
  */
+/** `foto` de escenas.json (motor/fotografias.js): arriba del todo vale para el video; en un beat, desde ahí. */
+export function fotoDeEscenas(escenas, id) {
+  const foto = escenas.beats.find((b) => b.id === id)?.foto ?? (escenas.beats[0].id === id ? escenas.foto : undefined);
+  return foto === undefined ? {} : { foto };
+}
+
 export function construirBeatsDirector(escenas, anclas = null) {
   exigir(escenas && escenas.motor === 'laboratorio2d', 'el motor debe ser "laboratorio2d".');
   exigir(Array.isArray(escenas.beats) && escenas.beats.length, 'escenas.beats vacío.');
@@ -1277,6 +1333,7 @@ export function construirBeatsDirector(escenas, anclas = null) {
     _declarativo: true,
     _versionLab: VERSION_DIRECTOR,
     _planoSecuencia: true,
+    ...fotoDeEscenas(escenas, info.id),
     actualizar(ctx, tLocal) {
       if (!mundo) mundo = crearMundo(escenas, anclas, beatsInfo);
       // Tiempo global coherente con el audio aunque el beat se sincronice con tiempos reales.

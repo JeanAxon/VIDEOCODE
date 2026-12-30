@@ -1,0 +1,19 @@
+{
+  "version": "receta_gancho/1",
+  "receta": "creencia_rota",
+  "elegidaPor": "encaje",
+  "motivo": "casi todos creen que el huevo con bolitas está malo y se desmiente rompiéndolo, a la vista en segundos",
+  "candidatas": [
+    {
+      "receta": "creencia_rota",
+      "motivo": "casi todos creen que el huevo con bolitas está malo y se desmiente rompiéndolo, a la vista en segundos",
+      "puntos": 3
+    },
+    {
+      "receta": "objeto_misterioso",
+      "motivo": "es algo que la gente ha visto de cerca en su cocina",
+      "puntos": 2
+    }
+  ],
+  "fecha": "2026-12-29T19:37:09.004Z"
+}

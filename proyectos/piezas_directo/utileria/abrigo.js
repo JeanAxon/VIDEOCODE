@@ -6,7 +6,7 @@ import { tejer, medirTelas, orillar } from './tejidos.js';
 import { boton } from './ropa.js';
 import { normales, RELOJ } from './caida.js';
 import { crearTubo } from './malla.js';
-import { lienzoTela, trazo, poner, mapaManga, pintarPliegues } from './pliegues.js';
+import { lienzoTela, trazo, plegar as poner, mapaManga, pintarPliegues } from './pliegues.js';
 const V = (...a) => new T.Vector3(...a), lim = (x) => Math.min(1, Math.max(0, x)), sua = (x) => { x = lim(x); return x * x * (3 - 2 * x); }, mez = (a, b, k) => a + (b - a) * k;
 const malla = (g, m, padre) => { const o = new T.Mesh(g, m); o.castShadow = o.receiveShadow = true; o.frustumCulled = false; padre.add(o); return o; };
 
@@ -34,9 +34,9 @@ export function ponerAbrigo(p, { color = '#a87a4c', forro = '#6d2f35', largo = 1
   const hoja = (fn, n, m, mt, padre) => { const g = new T.PlaneGeometry(1, 1, n, m), q = g.attributes.position; for (let j = 0; j <= m; j++) for (let i = 0; i <= n; i++) { const w = fn(i / n, 1 - j / m); q.setXYZ(j * (n + 1) + i, w.x, w.y, w.z); } g.computeVertexNormals(); return malla(g, mt, padre); };
   const raya = (c, W, Hh, puntos, ancho, f = 1) => trazo(c, puntos.map(([u, v]) => [u * W, (1 - v) * Hh]), ancho, { fuerza: fuerza * f, luz: .4 });
   const mapaCuerpo = lienzoTela(2048, 1024, (c, W, h) => { for (const e of [0, 1]) { const q = (l) => l.map(([u, v]) => [e ? 1 - u : u, v]), s = e ? -1 : 1;
-    for (const [l, a, f] of [[[[.20, .66], [.13, .55], [.05, .50]], -34, 1], [[[.21, .58], [.15, .42], [.08, .33]], -30, .9], [[[.27, .30], [.19, .20 + .05 * e], [.07, .24 + .06 * e]], 28, 1], [[[.29, .18], [.20, .09], [.09, .12]], -24, .9], [[[.29, .72], [.315, .58], [.34, .42 + .08 * e]], 30, .75], [[[.31, .34 - .05 * e], [.36, .27 - .05 * e], [.42 + .04 * e, .29 - .05 * e]], -24, .7], [[[.32, .20], [.36, .16], [.40, .17]], 18, .5 * e]]) raya(c, W, h, q(l), a * s, f); }
-    c.strokeStyle = 'rgba(40,20,30,.45)'; c.lineWidth = 3; c.beginPath(); c.moveTo(W / 2, 0); c.lineTo(W / 2, h); c.stroke(); });
-  const cuerpo = poner(pañoDoble(color, forro), mapaCuerpo); hoja((u, v) => { const o = abre(v); return S(mez(o, Math.PI * 2 - o, u), v); }, 140, 60, cuerpo, p.torso);
+    for (const [l, a, f] of [[[[.20, .66], [.13, .55], [.05, .50]], -34, 1], [[[.21, .58], [.15, .42], [.08, .33]], -30, .9], [[[.27, .30], [.19, .20 + .05 * e], [.07, .24 + .06 * e]], 28, 1], [[[.29, .18], [.20, .09], [.09, .12]], -24, .9], [[[.29, .72], [.315, .58], [.34, .42 + .08 * e]], 30, .75], [[[.31, .34 - .05 * e], [.36, .27 - .05 * e], [.42 + .04 * e, .29 - .05 * e]], -24, .7], [[[.32, .20], [.36, .16], [.40, .17]], 18, .5 * e]]) raya(c, W, h, q(l), a * s, f); } }), costuraCuerpo = lienzoTela(2048, 1024, (c, W, h) => {
+    c.strokeStyle = 'rgba(40,20,30,.45)'; c.lineWidth = 3; c.beginPath(); c.moveTo(W / 2, 0); c.lineTo(W / 2, h); c.stroke(); }, '#ffffff');
+  const cuerpo = poner(pañoDoble(color, forro, { map: costuraCuerpo }), mapaCuerpo); hoja((u, v) => { const o = abre(v); return S(mez(o, Math.PI * 2 - o, u), v); }, 140, 60, cuerpo, p.torso);
   const liso = pañoDoble(new T.Color(color).multiplyScalar(.93), color);
   /* ---- solapas y cuello */
   const bordes = [], V0 = .16, V1 = .74;
@@ -61,11 +61,12 @@ export function ponerAbrigo(p, { color = '#a87a4c', forro = '#6d2f35', largo = 1
   const mapaFalda = lienzoTela(2048, 1536, (c, W, h) => {
     const X = (u, l) => l.map(([du, v]) => [(u + du) * W, v * h]); // v: 0 cintura, 1 bajo
     [.07, .17, .27, .38, .47, .55, .64, .74, .84, .93].forEach((u, i) => { const s = i % 2 ? 1 : -1; trazo(c, X(u, [[0, .02 + .03 * (i % 3)], [.006 * s, .22], [.014 * s, .46 + .05 * (i % 3)]]), 34 * s, { fuerza: fuerza * .95, luz: .4, cierra: .3 }); trazo(c, X(u + .035, [[.004 * s, .99], [0, .75], [-.008 * s, .42 + .06 * (i % 2)]]), -46 * s, { fuerza: fuerza * 1.05, luz: .4, cierra: .2 }); });
+  }), costuraFalda = lienzoTela(2048, 1536, (c, W, h) => { // costura y bolsillos, aparte: quedan aunque la ropa vaya sin pliegues
     c.strokeStyle = 'rgba(40,20,30,.5)'; c.lineWidth = 3; c.beginPath(); c.moveTo(W / 2, 0); c.lineTo(W / 2, h); c.stroke(); // costura de atrás
-    for (const u of [.15, .85]) { const w = .092 * W, x = u * W - w / 2, y = .15 * h; c.fillStyle = 'rgba(58,34,72,.30)'; c.fillRect(x - 2, y + 10, w + 8, .070 * h); c.fillStyle = '#e2e2e2'; c.fillRect(x, y, w, .062 * h); c.strokeStyle = 'rgba(40,20,30,.6)'; c.lineWidth = 3; c.strokeRect(x, y, w, .062 * h); c.setLineDash([10, 7]); c.lineWidth = 2; c.strokeRect(x + 9, y + 2, w - 18, .062 * h - 12); c.setLineDash([]); }
-  });
+    for (const u of [.15, .85]) { const w = .092 * W, x = u * W - w / 2, y = .15 * h; c.fillStyle = 'rgba(58,34,72,.30)'; c.fillRect(x - 2, y + 10, w + 8, .070 * h); c.fillStyle = '#f8f8f8'; c.fillRect(x, y, w, .062 * h); c.strokeStyle = 'rgba(40,20,30,.6)'; c.lineWidth = 3; c.strokeRect(x, y, w, .062 * h); c.setLineDash([10, 7]); c.lineWidth = 2; c.strokeRect(x + 9, y + 2, w - 18, .062 * h - 12); c.setLineDash([]); }
+  }, '#ffffff');
   { const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setY(i, 1 - Math.min(1, (i % filas) / (FIL - 1))); }
-  const tela = malla(g, poner(pañoDoble(color, forro, { orilla: 'x' }), mapaFalda), p.grupo); orillar(tela, (i) => [Math.max(0, 1 - (i % filas) / (FIL - 1)) * (L + YC)]);
+  const tela = malla(g, poner(pañoDoble(color, forro, { orilla: 'x', map: costuraFalda }), mapaFalda), p.grupo); orillar(tela, (i) => [Math.max(0, 1 - (i % filas) / (FIL - 1)) * (L + YC)]);
   const quieta = b.array.slice(), viva = crearFaldaViva(p, { largo: 1, vuelo: 1, tela, torso: p.torso, holgura: .040 });
   // cantos de delante, de la solapa al bajo
   const cantos = [0, 1].map(() => { const t = crearTubo(liso, { seg: 110, lados: 8 }); t.frustumCulled = false; p.grupo.add(t); return t; }), w = V(), n = V();
@@ -114,7 +115,7 @@ export function ponerAbrigo(p, { color = '#a87a4c', forro = '#6d2f35', largo = 1
     cantos.forEach((t, q) => { const c = q ? COL : 0, l = []; for (let i = 0; i <= 8; i++) { const v = mez(V0 + .04, .02, i / 8), o = abre(v); l.push(S(q ? Math.PI * 2 - o : o, v).applyMatrix4(M)); } for (let j = 1; j < FIL; j += 2) l.push(V().fromBufferAttribute(b, c * filas + j)); t.poner(l, [.0055, .0055]); });
   };
   /* ---- mangas, por encima de las de la camisa */
-  const mManga = poner(tejer('algodon', color, { side: T.DoubleSide }), mapaManga(fuerza)), mangas = [-1, 1].map(() => { const t = crearTubo(mManga, { seg: 64, lados: 48, tapa: [1, -.3], alLargo: true }); p.grupo.add(t); return t; });
+  const mManga = poner(tejer('algodon', color, { side: T.DoubleSide }), mapaManga(), fuerza / .5), mangas = [-1, 1].map(() => { const t = crearTubo(mManga, { seg: 64, lados: 48, tapa: [1, -.3], alLargo: true }); p.grupo.add(t); return t; });
   p.capas.push({ manga(s, via, gros, pliegue) { const l = via.map((q) => q.clone()), f = l.at(-1); f.addScaledVector(f.clone().sub(via.at(-2)).normalize(), .035); const mas = [.018, .018, .019, .021, .024, .022]; mangas[s < 0 ? 0 : 1].poner(l, gros.map((r, i) => r + mas[i]), (u, d) => pliegue(u, d) * 1.15 + .004 * Math.exp(-(((u - .985) / .012) ** 2))); }, puño() {} });
   /* ---- los brazos caídos se apartan de la tela */
   const radio = (y) => (y > YC ? p.rTorso(Math.min(y, F.cuello * .95)) + G + (p.frente?.(y) || 0) * .55 : r0[0] + G + .03) + .006; p.vestido = { radio, bajo: () => r0[0] + G + .05 };
@@ -122,7 +123,7 @@ export function ponerAbrigo(p, { color = '#a87a4c', forro = '#6d2f35', largo = 1
   /** La mano que cuelga pasa por fuera del faldón: su sitio mínimo es el ancho de la tela a esa altura. */
   const aparta = (q, s) => { q ||= { loc: true, en: [s * (F.hombro[0] + .12), F.hombro[1] - (F.brazo[0] + F.brazo[1]) * .93, .07], dedos: [0, -1, .12], palma: [-s, 0, .1] }; if (!q.loc || q.en[1] > .12) return q; const [x, y, z] = q.en, k = z / .50, min = Math.abs(k) < 1 ? .482 * Math.sqrt(1 - k * k) : 0; return Math.abs(x) >= min ? q : { ...q, en: [s * min, y + .012, z] }; };
   p.posar = (o = {}) => { sentada = o.asiento != null && (!o.pos || o.pos[1] - o.asiento < .28 * p.grupo.scale.y); asientoY = null; if (!sentada) o = { ...o, manoI: aparta(o.manoI, 1), manoD: aparta(o.manoD, -1) }; const r = antes(o), pies = p.piernas.map((m) => m.pie.getWorldPosition(v).toArray()); if (o.asiento != null) { const sobre = (p.grupo.position.y - o.asiento) / p.grupo.scale.y; apoyo = 1 - sua((sobre - .18) / .10); if (apoyo > 0) asientoY = .022 - sobre; } /* de pie ya no hay silla, aunque la pose la siga nombrando */ viva.caer(pies, null, o.piso ?? null, o.rodillas, ahora(), o.asiento ?? null); coser(); return r; };
-  p.posar(); medirTelas(p.grupo); return p;
+  p.posar(); medirTelas(p.grupo); if (p.pliegues !== 1) p.plegar?.(); return p;
 }
 /** Persona de hoy con los pliegues pintados en su ropa. familia: pliegues */
 export const crearConPliegues = (tipo = 'madre', { fuerza = .5, ...o } = {}) => pintarPliegues(crearPersona(tipo, { ...o, ropa: 'camisa' }), { fuerza });

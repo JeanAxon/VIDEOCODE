@@ -1,0 +1,38 @@
+{
+  "version": "rendimiento_capturas/1",
+  "proyecto": "codigo_seis_numeros",
+  "publicado": "2026-12-25",
+  "duracionSeg": 60,
+  "capturasLeidas": [
+    {
+      "archivo": "captura_2026-12-29_74fb6afd9df0e1bc.png",
+      "huella": "74fb6afd9df0e1bc"
+    },
+    {
+      "archivo": "captura_2026-12-29_86345bc4d2f6ecf9.png",
+      "huella": "86345bc4d2f6ecf9"
+    },
+    {
+      "archivo": "captura_2026-12-29_a22db605539292d4.png",
+      "huella": "a22db605539292d4"
+    },
+    {
+      "archivo": "captura_2026-12-29_dcc888dcd09a0dc0.png",
+      "huella": "dcc888dcd09a0dc0"
+    }
+  ],
+  "lecturas": [
+    {
+      "fecha": "2026-12-29",
+      "vistas": 4577,
+      "compartidos": 3,
+      "comentarios": 0,
+      "reacciones": 40,
+      "retencionPct": 23,
+      "ret3sPct": 43.7,
+      "segundosMedios": 14,
+      "mayorCaidaSeg": 7,
+      "nota": "Facebook no da los 20 s; en la curva queda cerca del 37 % a los 20 s. 0 seguidores nuevos."
+    }
+  ]
+}

@@ -128,6 +128,7 @@ export function textoReceta(nombre) {
   const r = RECETAS[comprobar(nombre)];
   return [`Receta del arranque: «${r.nombre}». Ya está elegida: no la cambies ni la mezcles con otra.`,
     ...r.beats.map((b, i) => `  - Beat ${i + 1}: ${b}`),
+    ...(r.desarrollo ? ["  Para el video entero, todo a la vez:", ...r.desarrollo.map((m) => `  - ${m}`)] : []),
     `  - Tono de ejemplo (no lo copies): «${r.ejemplo}»`,
     ...(r.requisito ? [`  - ${r.requisito}`] : [])].join('\n');
 }

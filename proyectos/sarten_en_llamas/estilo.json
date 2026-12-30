@@ -1,0 +1,23 @@
+{
+  "recomendada": "carmen",
+  "propuestas": [
+    {
+      "id": "carmen",
+      "nombre": "Estudio 3D: la historia de Carmen",
+      "estilo": "estudio_3d",
+      "combinacion": "3d_con_rotulos_2d",
+      "por_que": "El arranque se cuenta en su cara y en su cuerpo: corre a salvar su cocina con la jarra y el público ve venir el error antes que ella",
+      "costo": "alto: cada escena se programa, aunque personajes, estufa y casa ya existen",
+      "riesgo": "manos sobre la jarra y la tapa, y que el fuego quede menos creíble que las personas"
+    },
+    {
+      "id": "sarten",
+      "nombre": "3D de cerca: manda el sartén",
+      "estilo": "3d_procedural",
+      "combinacion": "3d_con_rotulos_2d",
+      "por_que": "El arranque se cuenta desde el aceite: la jarra se asoma sobre las llamas y se entiende el peligro sin ver a nadie",
+      "costo": "alto: menos personas, pero cada objeto se ve muy cerca y pide más detalle",
+      "riesgo": "sin cara no hay a quién querer; pierde a la abuela y al nieto"
+    }
+  ]
+}

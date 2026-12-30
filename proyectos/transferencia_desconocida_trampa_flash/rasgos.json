@@ -1,0 +1,68 @@
+{
+  "version": "rasgos/1",
+  "proyecto": "transferencia_desconocida_trampa_flash",
+  "creadoEn": "2026-12-29T15:25:58.103Z",
+  "actualizadoEn": "2026-12-29T15:25:58.103Z",
+  "nota": "rasgos/prediccion/calidad se congelan una vez (usa --forzar para recalcular). lecturas[] acumula el rendimiento: ventana prematura = Día 0-1, no concluye; dia2 filtra; dia7 es estable. Las etiquetas son heurísticas del canal (APRENDIZAJES.md), no puertas de limites_duros.json.",
+  "publicacion": {
+    "idPublicacion": "29617994671227665",
+    "fecha": "12/27/2026 20:59",
+    "enlace": "https://www.facebook.com/reel/1717851076732627/",
+    "titulo": "Una transferencia de un desconocido puede ser una trampa",
+    "duracionPublicadaSeg": 59,
+    "publicacionesEnRendimiento": 1
+  },
+  "rasgos": {
+    "duracionSeg": 58.9,
+    "fuenteDuracion": "audio_tiempos.json",
+    "beats": 13,
+    "palabras": 197,
+    "wpm": 200.7,
+    "sfx": 35,
+    "sfxPorMin": 35.7,
+    "hookTexto": "Para robarte no necesita tu contraseña, le basta con que seas una persona honrada.",
+    "hookPalabras": 14,
+    "hookNumeros": 0,
+    "hookSegundaPersona": 1,
+    "hookPregunta": 0,
+    "arquetipo": null
+  },
+  "prediccion": {
+    "ideaCentral": null,
+    "rubricaEngagement": null
+  },
+  "calidad": {
+    "calificacionGlobal": null,
+    "qaCompleto": null,
+    "qaGuionAudio": null
+  },
+  "fuentes": {
+    "guion": true,
+    "audio_tiempos": true,
+    "proyecto_json": false,
+    "calificaciones": false,
+    "qa_resultados": false,
+    "qa_guion_audio": false
+  },
+  "lecturas": [
+    {
+      "leidoEn": "2026-12-29T15:25:58.103Z",
+      "datosGeneradosEn": "2026-12-29T15:15:30.333Z",
+      "diasAlGenerar": 1.8,
+      "ventana": "prematura",
+      "vistas": 261759,
+      "retencionPct": 54.2,
+      "segundosMedios": 31.962,
+      "compartidos": 1897,
+      "comentarios": 43,
+      "guardados": 1183,
+      "reacciones": 5989,
+      "compartidosPor1k": 7.247,
+      "comentariosPor1k": 0.164,
+      "guardadosPor1k": 4.52,
+      "etiquetas": [
+        "sin_patron_claro"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "referencia": null,
+  "piezas": [
+    {
+      "id": "fuego",
+      "acepta": [
+        "fuego",
+        "llamas",
+        "aceite ardiendo"
+      ],
+      "beat": "beat_01",
+      "seg": 0.4
+    },
+    {
+      "id": "jarra_con_manos",
+      "acepta": [
+        "jarra de agua",
+        "jarra"
+      ],
+      "beat": "beat_08",
+      "seg": 0.6,
+      "recorte": [
+        0.3,
+        0.62,
+        0.7,
+        0.36
+      ]
+    },
+    {
+      "id": "papas",
+      "acepta": [
+        "papas fritas",
+        "papas"
+      ],
+      "beat": "beat_02",
+      "seg": 0.54
+    },
+    {
+      "id": "carmen",
+      "acepta": [
+        "abuela",
+        "señora mayor"
+      ],
+      "beat": "beat_02",
+      "seg": 1.82
+    },
+    {
+      "id": "nieto",
+      "acepta": [
+        "niño"
+      ],
+      "beat": "beat_02",
+      "seg": 3.09
+    },
+    {
+      "id": "perilla_con_mano",
+      "acepta": [
+        "perilla de estufa",
+        "perilla",
+        "mano girando una perilla"
+      ],
+      "beat": "beat_09",
+      "seg": 1.9,
+      "recorte": [
+        0,
+        0.4,
+        0.55,
+        0.22
+      ]
+    },
+    {
+      "id": "tapa_con_manopla",
+      "acepta": [
+        "tapa",
+        "tapa de sartén",
+        "manopla con tapa"
+      ],
+      "beat": "beat_10",
+      "seg": 3.8
+    },
+    {
+      "id": "pan_con_queso",
+      "acepta": [
+        "pan con queso",
+        "pan",
+        "sándwich"
+      ],
+      "beat": "beat_13",
+      "seg": 0.2,
+      "recorte": [
+        0.12,
+        0.54,
+        0.56,
+        0.24
+      ]
+    }
+  ]
+}

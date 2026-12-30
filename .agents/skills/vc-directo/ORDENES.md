@@ -1,0 +1,78 @@
+# `planos.json`: el video en órdenes cortas
+
+Tú decides quién, dónde, qué hace, con qué cara y cómo se ve. `--paso=montar` (medio segundo, sin navegador) calcula lo demás y escribe `motor/escenas.js` e `historia.json`: no los toques. `bocetos`, `fotos`, `revisar` y `video` lo repiten solos. **No leas** nada más: ni guías de casa, objetos o personajes, ni `motor/web/`, `scripts/` o las piezas de otros videos. Si un nombre no existe, `montar` te da la lista, y todos los errores juntos.
+
+```json
+{
+  "importa": ["import { crearMuroVictimas } from '../../utileria/escenarios.js';"],
+  "casa": { "tema": "moderna" },
+  "reparto": { "ana": ["madre", { "ropa": "sueter" }], "falso": "desconocido" },
+  "cosas": { "cel": { "objeto": "celular", "opciones": { "pantalla": "llamada" } }, "billete": { "objeto": "billete", "opciones": { "texto": "$900" } },
+    "otra": { "objeto": "tarjeta", "opciones": { "texto": "OTRA CUENTA", "color": "#a8322e" } } },
+  "lugares": { "guarida": { "listo": "oscuro", "js": ["crearMuroVictimas()"] } },
+  "nombra": { "dinero": "billete", "hombre": "falso", "cuenta": "otra" },
+  "planos": [
+    { "en": [1], "cuenta": "Le cae un dinero que no es suyo", "con": ["ana", "billete"], "cuarto": "cocina", "gente": { "ana": { "en": "silla3", "cara": "sorpresa" } }, "cosas": { "billete": { "viaja": ["arriba", "ana"], "t": 0 } } },
+    { "en": [2], "cuenta": "La llama un desconocido", "con": ["ana", "falso"], "gente": { "ana": { "tiene": "cel", "ve": "cel" } }, "causa": "suena el teléfono",
+      "partida": { "lugar": "guarida", "luz": "noche", "gente": { "falso": { "en": "centro", "cara": "picaro" } } } },
+    { "en": [2, "pide"], "cuenta": "Él pide que lo mande a una cuenta distinta", "con": ["falso", "otra"], "lugar": "guarida", "gente": { "falso": { "tiene": "otra enseña" } }, "a": "falso", "causa": "ya la convenció" }
+  ]
+}
+```
+
+**Todo se hereda.** Quien estaba en el lugar sigue ahí con su sitio, su cara y lo que tiene en la mano; las cosas se quedan donde las dejaste; lo abierto sigue abierto. Escribe solo lo que cambia.
+
+## Primero la historia
+**Dirige antes de buscar piezas.** Personajes, física y luz ya están resueltos; tu trabajo es este: por cada frase, ¿en qué **lugar** ocurre y qué **situación** la explica sin sonido? Escribe la lista de lugares del guion y consíguelos en este orden:
+1. **Listo:** `"lugar": "cafe"` y ya está amueblado, con su luz y su cielo: `oficina notaria consultorio hospital tienda farmacia cafe escuela bodega oscuro plato calle patio parque banco cajeros boveda bolsa fachada_banco taller prado rio patio_antiguo lavanderia_romana castillo sembrado corte_suelo avenida playa muelle mar_abierto`, o un `cuarto` de la casa. Todos tienen `centro izquierda derecha`; además `camilla barra escritorio pizarron ventanilla cajero puerta mesa librero` donde los haya.
+2. **Listo con lo tuyo dentro:** `{ "listo": "consultorio", "js": ["crearMaqueta()"] }`, con `opciones: { "color": "#…", "texto": "…" }` para que no se vea repetido. Construyes solo el objeto que cuenta la idea.
+3. **De cero**, solo si el guion lo exige (un mar, un calentador por dentro): rápido, en `utileria/escenarios.js`, con piso, fondo y tres cosas reconocibles; no lo pulas: el motor lo remata y lo disimula, y queda apuntado para otra sesión.
+- Que el lugar diga algo por sí mismo: una pared de fotos tachadas cuenta que hay más víctimas.
+- Al menos un plano debe **explicar** la idea central con una imagen inventada para este video (una maqueta, un recorrido, un tablero), no con alguien hablando.
+- **Rehacer un video publicado:** guion, voz, orden de escenas y rótulos se quedan **iguales**. Parte de `npm run version:nueva` y de su `historia.json`, y mejora solo dibujo, actuación y lugares.
+
+Escribe de corrido el `cuenta` de **todos** los planos: leídos seguidos, sin voz, deben contar el video. Luego, a cada uno, `con`.
+- `cuenta` (obligatoria): qué debe entender aquí quien mira sin sonido; no lo que se ve («Él pide otra cuenta», no «hombre con tarjeta»).
+- `con` (obligatoria): qué personas o cosas lo enseñan. Tienen que verse en el plano. **No cambies la idea por lo que ya hay hecho**.
+- `nombra`: qué enseña cada palabra importante de la voz. A toda persona que nombre la voz hay que verla. Solo una forma de hablar admite `"-figurado: por qué"`, y como mucho dos.
+- **Dos lados a la vez** (llamadas, mientras tanto, quien gana y quien pierde): `partida: { cuarto o lugar, hora, luz, gente, cosas, camara, a }` es la otra mitad del plano. `corte`: `filas` (por defecto) o `columnas`; `linea`: parte de la primera mitad, `0.5`, o `[0.8, 0.5]` si se mueve. Cada lado recuerda su lugar.
+- **Algo que pasa de uno a otro:** `"cosas": { "billete": { "viaja": ["ana", "falso"], "t": "manda" } }`; también desde `"arriba"` o `[x, y, z]`, y a través de la pantalla partida. Quien lo recibe se lo queda.
+- **Rótulos que son objetos**, con tu texto en `opciones`: `billete` y `tarjeta` (`texto`, `color`; tarjeta: `poner: { "bloquea": [0, 1] }`, candado), `placa` (`texto`), `carpeta` (`nombre`, `foto: { pelo, ropa, largo }`; `poner: { "sella": [0, 1] }`), `hoja` (`texto`, `lineas`, `firma`), `frasco` (`texto`, `billetes`). `"tiene": "otra enseña"` lo muestra de frente al público.
+
+## Plano
+- `en`: `[parte, "palabra", vez]`, cuando empieza. `cuarto`: `sala cocina dormitorio dormitorio2 bano lavadero pasillo` · o `lugar`: uno de `lugares`. `hora`: `dia atardecer noche`; `luz` si quieres otra (`banco sol oscuro`).
+- `foto`: la fotografía (luz, contraste, color y fondo juntos): `hogar intriga clinica epoca dinero campo taller revelacion`. Arriba del todo, `"foto": "intriga"` es la del video; en un plano, vale desde ahí. Cámbiala solo en los 2 o 3 giros de la historia (`intriga` al empezar el engaño, `revelacion` al resolverse). Sin ella sale la del lugar. La hora se respeta y el sol no salta entre planos.
+- `casa`: qué se abre o enciende, de 0 a 1 (`refri horno cajon alacena tv laptop closet lamparas cortinas llaveCocina…`). Se mueve en el plano; si alguien está en ese mueble, lo hace su mano. Puertas del camino, sillas, grifos y hornilla van solos.
+- `causa` (obligatoria desde el segundo) y `une` si cambia el lugar: lo único que no se puede calcular. `cambia: { "ana": "motivo" }` si alguien salta de sitio en un corte sin caminar.
+- `salen: ["leo"]`: ya no está. `titulo`: texto, o `{ texto, y, tam, color, t }`. `fuente`. `se_ve` y `estado`: opcionales.
+
+## Persona
+- **Dónde:** `en` un sitio de la casa o del lugar, o `[x, z]` · `junto: "ana"` (busca hueco y se miran) · `camina: "porche>sofa"`, o solo el destino si ya estaba; `ritmo`: `paseo normal prisa trote corre`; `llega`: palabra. Tras caminar a un asiento, el plano siguiente se sienta solo.
+- **Sitios:** `sofa sofa_izquierda sofa_derecha sillon silla1..4 escritorio inodoro cama cama2` (sentarse) · `cama_acostado cama_acostado2 cama2_acostado` (`postura: arriba abajo lado`) · `tv librero fregadero encimera estufa horno alacena refri lavabo ducha closet closet2 tocador lavadora pileta` (de pie; `usa: false` si solo está ahí). Mesa del comedor: `silla1` y `silla2` a un lado, `silla3` y `silla4` enfrente.
+- `cara` · `habla: true` (mueve la boca con la voz) · `ve`: `"camara"`, una persona o una cosa · `gesto`, `lado` · `tiene: "cel"` (o `"cel I"`; `null` lo suelta).
+- Sin orden, cada uno mira a quien habla, cambia de postura y hace algún gesto según su cara: no lo escribas.
+- `luego`: `[{ "t": 0.6, "cara": "susto", "gesto": "manos a la cabeza", "ve": "camara" }]`; `t` en segundos o la palabra. Un gesto no cabe mientras camina o se sienta.
+- `ropa`, `hace`: para la historia, si lo que ve el público no se deduce.
+
+- **Deporte y caídas** (de pie, sin nada más en ese plano): `lanza: { "que": "bola", "a": "leo", "t": 1.5 }` y Leo la atrapa solo, o la batea si lleva `batea: "bate"` · `patea`, igual · `a` también es `[x, y, z]` · `cae: "atras"` (`frente lado`; `{ hacia, t, levanta }`), y sigue en el suelo hasta que lo muevas. Deja 3 m entre los dos y 2,5 s de plano.
+- **Por dentro:** `rayos: { "organos": true, "barrido": [0, 1] }` enseña esqueleto, corazón, pulmones y vasos (`organos: ["corazon"]`, `lpm`, `rpm`); mejor con `luz: "oscuro"`.
+
+## Animal
+En `reparto`: `"toby": { "animal": "perro", "raza": "negro" }`, y se dirige en `gente` como una persona. `perro gato zorro conejo oso` · `hormiga cucaracha mariquita escarabajo arana mariposa abeja mosca` (tamaño real; `escala: 40` para un protagonista).
+- `en junto camina ritmo giro ve habla` como una persona; `sobre: "sofa"` (`x`, `z`); fuera, `en: [x, y, z]` para la altura.
+- `hace`: `sentado tumbado dormido olfatea salta`; insectos, `vuela muerto patalea erguido` · `cara`: `neutro alegre tierno triste enojado sorpresa sueno`.
+
+## Cámara
+`"camara": "medio 35 10 acercar"`: tamaño (`detalle primer medio amplio`), ángulo respecto a su cara (0 = de frente), altura del ángulo y movimiento (`acercar alejar orbitar grua quieta golpe seguir hombro`). Sobra todo lo que omitas: elige un ángulo limpio, sin muebles ni gente delante, distinto del anterior. `a`: a quién o a qué mira; dos nombres encuadran a los dos (ponlos a un metro: más lejos salen diminutos). A quien camina por la casa lo espera una cámara fija en un punto libre del cuarto; `seguir` va detrás de él (`delante`: viéndole la cara). `hombro` con `a: [desde, hacia]`.
+
+El montaje ya cuida lo demás, no lo escribas: ningún plano queda en un parpadeo, dos encuadres casi iguales se separan y el movimiento varía.
+
+**Cámara lenta:** `"lenta": "cae"` en un plano (desde esa palabra hasta el corte; `["cae", "suelo"]`, de una a otra; `true`, entero). Para una o dos caídas, golpes o sustos por video, en un plano de 2 s o más y sin nadie con `habla`; las telas sueltas no se frenan.
+
+## Cosas y lugares
+- `cosas`: un nombre de `objetos3d` (`celular laptop tableta tv pc impresora microondas mesa silla foco lamparaMesa…`) con `opciones`, `{ "pieza": "crearBarco" }` del catálogo (la que dio `inventario` o `--buscar`: se copia sola), o `{ "js": "crearVaso()" }` tuya. Juego: `pelota` (`tipo: futbol beisbol tenis basquet`) y `{ "objeto": "bate", "para": "leo" }`. Cultivos: `crearMaiz crearTomate crearFrijol` (`poner: { "crece": [0, 1] }`); órganos: `crearCorazon crearCorazonAbierto` (`abre`) `crearPulmones`. En un plano: `sobre` un mueble (`x`, `z` desde su centro), `en: [x, y, z]`, `giro` en grados, `poner: { "encendido": 0 }`, o `null` para quitarla. Pantallas del celular: `llamada mensaje deposito`.
+- Se construye con `Obra` (`@libreria/casa3d/obra.js`: `caja cilindro bola mullido tubo torno`) y sus materiales (`madera tela estuco duela loseta laca hierro`), en metros, abierto por delante. `asiento: 0.45` sienta a alguien fuera de la casa; `"cel oreja"` le pone el teléfono en la oreja; `lejos: 4` fija la distancia de la cámara en metros.
+- `lugares` de cero: `{ "mina": { "fondo": { "lugar": "campo", "hora": "atardecer" }, "suelo": "tierra_seca", "js": ["crearMina()"] } }`, con el centro en `[0, 0]` y la cámara hacia +z. En `js` cabe `{ "pieza": "crearRascacielos", "en": [0, 0, -40], "giro": 20 }`. `pon` en un plano mueve el lugar: `"pon": { "crece": [0.2, 0.9] }` en `sembrado` (`opciones: { "cultivo": "tomate" }`). Fondos: `calle avenida barrio parque plaza playa campo`.
+
+## Cuando no alcanza
+Una parte rara no obliga a programar el video entero: `"js": ["…"]` en un plano corre después de colocar a la gente y antes de la cámara, con `t`, `u`, `at` y tus nombres (`ana`, `cel`, `casa`). Si esas líneas ponen la cámara, escribe `"camara"` igual o no pongas a nadie en `a`. Arriba del todo: `importa` (líneas `import`), `codigo` (variables y funciones) y `escenario` (lo que se crea una vez: física, líquidos). Los `import` que deja `inventario --usar` se conservan. Física, telas y plano secuencia: en la skill.

@@ -1,0 +1,74 @@
+{
+  "version": "rasgos/1",
+  "proyecto": "pollo_naranja",
+  "creadoEn": "2026-12-29T15:25:58.096Z",
+  "actualizadoEn": "2026-12-29T15:25:58.096Z",
+  "nota": "rasgos/prediccion/calidad se congelan una vez (usa --forzar para recalcular). lecturas[] acumula el rendimiento: ventana prematura = Día 0-1, no concluye; dia2 filtra; dia7 es estable. Las etiquetas son heurísticas del canal (APRENDIZAJES.md), no puertas de limites_duros.json.",
+  "publicacion": {
+    "idPublicacion": "29596197730074026",
+    "fecha": "12/25/2026 16:27",
+    "enlace": "https://www.facebook.com/reel/1720993803008219/",
+    "titulo": "La forma correcta de preparar pollo a la naranja",
+    "duracionPublicadaSeg": 154,
+    "publicacionesEnRendimiento": 1
+  },
+  "rasgos": {
+    "duracionSeg": 153.9,
+    "fuenteDuracion": "audio_tiempos.json",
+    "beats": 21,
+    "palabras": 460,
+    "wpm": 179.3,
+    "sfx": 30,
+    "sfxPorMin": 11.7,
+    "hookTexto": "Así cruje un pollo a la naranja de restaurante. El tuyo queda blando y no es solo por la salsa.",
+    "hookPalabras": 20,
+    "hookNumeros": 0,
+    "hookSegundaPersona": 0,
+    "hookPregunta": 0,
+    "arquetipo": "error_comun"
+  },
+  "prediccion": {
+    "ideaCentral": "El pollo a la naranja cruje si descansa diez minutos entre dos frituras y se baña en salsa justo al servir.",
+    "rubricaEngagement": {
+      "nivel": 2,
+      "disparadorComentarios": "Beat 16: chile seco si en tu casa mandan los del picante; dos bandos, picante o dulce.",
+      "razonCompartir": "Mandárselo a quien siempre pide este pollo por teléfono para que lo haga en casa.",
+      "revisor": "agente de guion (autoevaluación, falta el dueño)",
+      "fecha": "2026-12-25"
+    }
+  },
+  "calidad": {
+    "calificacionGlobal": 73.13,
+    "qaCompleto": null,
+    "qaGuionAudio": "aprobado"
+  },
+  "fuentes": {
+    "guion": true,
+    "audio_tiempos": true,
+    "proyecto_json": true,
+    "calificaciones": true,
+    "qa_resultados": false,
+    "qa_guion_audio": true
+  },
+  "lecturas": [
+    {
+      "leidoEn": "2026-12-29T15:25:58.096Z",
+      "datosGeneradosEn": "2026-12-29T15:15:30.333Z",
+      "diasAlGenerar": 4,
+      "ventana": "dia2",
+      "vistas": 2839,
+      "retencionPct": 9.4,
+      "segundosMedios": 14.449,
+      "compartidos": 10,
+      "comentarios": 0,
+      "guardados": 5,
+      "reacciones": 12,
+      "compartidosPor1k": 3.522,
+      "comentariosPor1k": 0,
+      "guardadosPor1k": 1.76,
+      "etiquetas": [
+        "sospecha_gancho(ret<21%)"
+      ]
+    }
+  ]
+}

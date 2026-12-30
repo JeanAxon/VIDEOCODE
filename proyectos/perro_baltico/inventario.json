@@ -1,0 +1,20 @@
+{
+ "numeros": {
+  "1": "piezas_directo/persona.js#persona novio",
+  "2": "piezas_directo/estudio.js#crearCanalAgua",
+  "3": "piezas_directo/mecanica.js#crearTallerMecanico",
+  "4": "piezas_directo/naturaleza.js#crearPerro",
+  "5": "directo_ropa/ropa_sucia.js#crearGotaGrasa",
+  "6": "pasta_dientes_como_se_hace/siglo_veinte.js#crearBote",
+  "7": "piezas_directo/telas.js#crearManta",
+  "8": "piezas_directo/dormitorio.js#crearCama",
+  "9": "piezas_directo/dormitorio.js#crearAlmohada",
+  "10": "libreria/2d_lugar#playa",
+  "11": "libreria/2d_animal#perro",
+  "12": "libreria/2d_objeto#vaso_agua_hielo",
+  "13": "libreria/2d_persona#hombre",
+  "14": "libreria/2d_objeto#cama",
+  "15": "libreria/2d_lugar#dormitorio"
+ },
+ "elegidas": []
+}

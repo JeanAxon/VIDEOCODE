@@ -6,13 +6,13 @@
     "topePorSkill": 8,
     "maxTexto": 160
   },
-  "proyectosEvaluados": 24,
+  "proyectosEvaluados": 25,
   "ultimos": [
-    "prueba_modo_auto",
     "historia_pasta_dientes",
     "lavar_el_pollo",
     "desenchufas_tus_aparatos_todos",
-    "codigo_seis_numeros_v2"
+    "codigo_seis_numeros_v2",
+    "sarten_en_llamas"
   ],
   "codigos": {
     "ritmo_sin_novedad": {
@@ -203,6 +203,12 @@
           "ejemplo": "beat_05: sin novedad desde 29.0 s (máximo 3 s)"
         }
       }
+    },
+    {
+      "id": "sarten_en_llamas",
+      "fecha": 1798609880188.2527,
+      "prueba": false,
+      "codigos": {}
     }
   ]
 }

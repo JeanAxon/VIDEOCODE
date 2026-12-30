@@ -2,7 +2,7 @@
   "version": "rasgos/1",
   "proyecto": "buffett_rolls_royce",
   "creadoEn": "2026-12-25T12:23:04.858Z",
-  "actualizadoEn": "2026-12-25T12:23:04.858Z",
+  "actualizadoEn": "2026-12-29T15:25:58.071Z",
   "nota": "rasgos/prediccion/calidad se congelan una vez (usa --forzar para recalcular). lecturas[] acumula el rendimiento: ventana prematura = Día 0-1, no concluye; dia2 filtra; dia7 es estable. Las etiquetas son heurísticas del canal (APRENDIZAJES.md), no puertas de limites_duros.json.",
   "publicacion": {
     "idPublicacion": "29364614379899030",
@@ -59,6 +59,26 @@
       "reacciones": 142,
       "compartidosPor1k": 0.735,
       "comentariosPor1k": 0.368,
+      "guardadosPor1k": 5.33,
+      "etiquetas": [
+        "sospecha_gancho(ret<21%)",
+        "cierre_se_guarda_no_se_comparte"
+      ]
+    },
+    {
+      "leidoEn": "2026-12-29T15:25:58.071Z",
+      "datosGeneradosEn": "2026-12-29T15:15:30.333Z",
+      "diasAlGenerar": 24,
+      "ventana": "dia7",
+      "vistas": 5444,
+      "retencionPct": 20.9,
+      "segundosMedios": 31.975,
+      "compartidos": 4,
+      "comentarios": 2,
+      "guardados": 29,
+      "reacciones": 142,
+      "compartidosPor1k": 0.735,
+      "comentariosPor1k": 0.367,
       "guardadosPor1k": 5.33,
       "etiquetas": [
         "sospecha_gancho(ret<21%)",

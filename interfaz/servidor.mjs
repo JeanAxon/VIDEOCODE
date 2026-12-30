@@ -16,6 +16,8 @@ import { crearMiniaturas } from './miniaturas.mjs';
 import { crearPapelera } from './papelera.mjs';
 import { mover as moverDeSeccion } from './secciones.mjs';
 import { crearRendimiento } from './rendimiento.mjs';
+import { actualizarPizarron } from '../scripts/pizarron.mjs';
+import { crearVersion } from '../scripts/versiones.mjs';
 import { crearTrabajos } from './trabajos.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -154,6 +156,14 @@ export async function crearServidorInterfaz({ puerto = 3456, host = '127.0.0.1',
         administracion.ponerFecha(datos.rutas(id).id, cuerpo.fecha ?? null);
         datos.olvidar();
         return responderJson(req, res, { ok: true });
+      }
+      if (recurso === 'proyecto' && accion === 'version') {
+        const video = datos.rutas(id).id;
+        if (trabajos.enMarcha() && trabajos.actual().proyecto === video) throw error('Se está terminando ahora. Espera o detenlo.', 409);
+        let nuevo;
+        try { nuevo = crearVersion(video, { nota: String(cuerpo.nota || '').slice(0, 4000), raiz }); } catch (e) { throw error(e.message, 400); } finally { datos.olvidar(); }
+        try { actualizarPizarron(nuevo, { raiz, silencioso: true }); } catch (e) { console.error(`[interfaz] ${nuevo}: ${e.message}`); }
+        return responderJson(req, res, { id: nuevo });
       }
       // Única puerta para cambiar videos de sección: { ids, destino, dia }. Los que no pueden se quedan y se dice por qué.
       if (recurso === 'secciones' && id === 'mover') {

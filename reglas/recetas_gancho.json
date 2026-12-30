@@ -110,6 +110,31 @@
       "evidencia": [
         "mujeres_al_volante"
       ]
+    },
+    "recorrido": {
+      "nombre": "Recorrido de sentimientos",
+      "resumen": "Una historia que hace sentir algo distinto en cada frase, pone a prueba a quien mira y lo lleva hasta el final pensando en alguien a quien proteger.",
+      "cuando": "Sirve para cualquier tema en el que a una persona le pasa algo y tiene que decidir. Quien responde puede ser otra persona, un objeto, una máquina o el propio cuerpo. No sirve si nadie hace nada.",
+      "beats": [
+        "Amenaza y extrañeza: el daño en las primeras palabras y una causa que no cuadra, algo bueno o sensato que haría quien mira. No se cuenta cómo llega.",
+        "Un sentimiento contrario: a una persona, en su rutina, le ocurre algo concreto que tienta, alegra o sorprende.",
+        "Otro distinto: algo o alguien la empuja a actuar (pena, prisa, susto), y quien mira ya se pregunta qué haría."
+      ],
+      "desarrollo": [
+        "SENTIMIENTOS: escribe primero la lista, una frase y un sentimiento, sin dos iguales seguidos; después busca el hecho del tema que provoca cada uno. Ruta de peligro (la que ya funcionó): amenaza, tentación, compasión, orgullo, sospecha, alarma, miedo, rabia, control, astucia, justicia, alivio, cariño. Otras rutas por probar: curiosidad (extrañeza, asombro, duda, sorpresa, risa, satisfacción), pareja o familia (picardía, orgullo, enojo, vergüenza, ternura), salud (susto, culpa, esperanza, alivio, cariño). La ruta se adapta al tema; lo que nunca cambia es que cada frase haga sentir algo nuevo.",
+        "TENSIÓN: dos fuerzas quieren cosas opuestas; la otra puede ser una persona, un objeto, una máquina o el cuerpo. Quien mira sabe que hay peligro, la persona no, y todavía está a tiempo.",
+        "PRUEBA: la persona hace lo que cualquiera haría bien, y quien mira se pregunta «¿qué haría yo?». Cae por buena, nunca por tonta, y nadie la regaña.",
+        "VUELTA: un detalle no encaja y se deja sentir antes de explicarlo. Luego lo que se vio al principio cambia de significado. La explicación va aquí, corta, dicha como lo que le va a pasar a ella.",
+        "RESPUESTA: actúa al revés de su impulso y lo que tenía enfrente pierde el control o enseña su verdadera cara. El consejo es lo que hace o contesta, nunca una lista de pasos.",
+        "LENGUAJE: cosas que se ven, con su cifra o su objeto. Cada frase es un hecho que nace del anterior. Sin «mucha gente», sin estudios seguidos, sin preguntas de relleno ni palabras técnicas. Da igual «tú» o un personaje.",
+        "LLEGADA: unas 13 frases y cerca de 60 s, para que lleguen a la petición. Nada que suene a despedida antes de la última frase.",
+        "COMPARTIR: una sola petición, en la última frase y como final de la historia. Apunta con cariño a alguien concreto que habría caído por buena persona; se manda para cuidarlo, nunca para burlarse."
+      ],
+      "ejemplo": "Para robarte no necesita tu contraseña, le basta con que seas una persona honrada. […] Mándale esto a esa persona de tu casa que habría dicho que sí sin pensarlo.",
+      "requisito": "Antes de aprobar, contesta: 1) ¿qué se siente en cada frase?; 2) ¿qué quiere cada parte y qué sabe quien mira que la persona no sabe?; 3) ¿en qué frase se pregunta qué haría?; 4) ¿qué cambia de significado?; 5) ¿en quién piensa al final y de qué lo protege? Un hueco vacío se reescribe; si queda forzado, el tema pide otra receta. No calques la transferencia. La amenaza tiene que ser verdad y llevar fuente.",
+      "evidencia": [
+        "transferencia_desconocida_trampa_flash"
+      ]
     }
   }
 }

@@ -2,7 +2,7 @@
   "version": "rasgos/1",
   "proyecto": "jarro_de_aire_boiler",
   "creadoEn": "2026-12-25T12:23:04.881Z",
-  "actualizadoEn": "2026-12-25T16:02:54.797Z",
+  "actualizadoEn": "2026-12-29T15:25:58.090Z",
   "nota": "rasgos/prediccion/calidad se congelan una vez (usa --forzar para recalcular). lecturas[] acumula el rendimiento: ventana prematura = Día 0-1, no concluye; dia2 filtra; dia7 es estable. Las etiquetas son heurísticas del canal (APRENDIZAJES.md), no puertas de limites_duros.json.",
   "publicacion": {
     "idPublicacion": "29468922079468259",
@@ -80,6 +80,26 @@
       "compartidosPor1k": 0.246,
       "comentariosPor1k": 0,
       "guardadosPor1k": 4.43,
+      "etiquetas": [
+        "sospecha_gancho(ret<21%)",
+        "cierre_se_guarda_no_se_comparte"
+      ]
+    },
+    {
+      "leidoEn": "2026-12-29T15:25:58.090Z",
+      "datosGeneradosEn": "2026-12-29T15:15:30.333Z",
+      "diasAlGenerar": 15.1,
+      "ventana": "dia7",
+      "vistas": 4070,
+      "retencionPct": 20.8,
+      "segundosMedios": 30.354,
+      "compartidos": 1,
+      "comentarios": 0,
+      "guardados": 18,
+      "reacciones": 93,
+      "compartidosPor1k": 0.246,
+      "comentariosPor1k": 0,
+      "guardadosPor1k": 4.42,
       "etiquetas": [
         "sospecha_gancho(ret<21%)",
         "cierre_se_guarda_no_se_comparte"

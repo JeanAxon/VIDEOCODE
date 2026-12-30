@@ -39,6 +39,24 @@ export const OBJETOS_LAB = Object.freeze([
   'tarjeta_reverso',
   'bandeja',
   'foto',
+  'contador',
+  'engranajes',
+  'termometro',
+  'bateria',
+  'cerebro',
+  'tuberia',
+  'auto',
+  'avion',
+  'cohete',
+  'barco',
+  'arbol',
+  'perro',
+  'gato',
+  'planeta',
+  'piramide',
+  'corazon',
+  'libro',
+  'trofeo',
 ]);
 
 export const FONDOS_LAB = Object.freeze(['noche', 'rejilla', 'profundo', 'papel']);
@@ -122,7 +140,7 @@ export const FORMAS_PUNTOS = Object.freeze(['rejilla', 'fila', 'columna', 'barra
 export const TAMANOS_DIRECTOR = Object.freeze({ chico: 0.6, normal: 1, grande: 1.5, gigante: 2.4 });
 
 /** Intención de cámara opcional por acción (si falta, el motor decide). */
-export const CAMARAS_DIRECTOR = Object.freeze(['auto', 'seguir', 'acercar', 'alejar', 'fija']);
+export const CAMARAS_DIRECTOR = Object.freeze(['auto', 'seguir', 'acercar', 'macro', 'inclinada', 'alejar', 'fija']);
 
 /** Modos de subtítulo. */
 export const SUBTITULOS_DIRECTOR = Object.freeze(['completos', 'ninguno']);

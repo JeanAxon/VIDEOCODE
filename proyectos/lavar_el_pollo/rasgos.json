@@ -1,0 +1,74 @@
+{
+  "version": "rasgos/1",
+  "proyecto": "lavar_el_pollo",
+  "creadoEn": "2026-12-29T15:25:58.092Z",
+  "actualizadoEn": "2026-12-29T15:25:58.092Z",
+  "nota": "rasgos/prediccion/calidad se congelan una vez (usa --forzar para recalcular). lecturas[] acumula el rendimiento: ventana prematura = Día 0-1, no concluye; dia2 filtra; dia7 es estable. Las etiquetas son heurísticas del canal (APRENDIZAJES.md), no puertas de limites_duros.json.",
+  "publicacion": {
+    "idPublicacion": "29614794064881059",
+    "fecha": "12/27/2026 12:18",
+    "enlace": "https://www.facebook.com/reel/2011279979850685/",
+    "titulo": "El pollo se lava o no?",
+    "duracionPublicadaSeg": 131,
+    "publicacionesEnRendimiento": 1
+  },
+  "rasgos": {
+    "duracionSeg": 130.26666666666668,
+    "fuenteDuracion": "audio_tiempos.json",
+    "beats": 18,
+    "palabras": 427,
+    "wpm": 196.7,
+    "sfx": 58,
+    "sfxPorMin": 26.7,
+    "hookTexto": "Tu suegra lava el pollo crudo y tú le dices que no. Una de las dos está dejando bacterias en la ensalada.",
+    "hookPalabras": 22,
+    "hookNumeros": 0,
+    "hookSegundaPersona": 1,
+    "hookPregunta": 0,
+    "arquetipo": "dos_personas"
+  },
+  "prediccion": {
+    "ideaCentral": "Lo más seguro es no lavar el pollo, pero no basta: la bacteria también llega a la ensalada de quien no lo lava y la sospecha son las manos.",
+    "rubricaEngagement": {
+      "nivel": 2,
+      "disparadorComentarios": "Dos bandos que conviven en la misma cocina y pierden los dos (beats 01 a 10); el limón y el vinagre de cada casa (beat 12).",
+      "razonCompartir": "Mandárselo a la suegra, la mamá o la nuera con la que se discute si el pollo se lava.",
+      "revisor": "Agente VIDEOCODE (estación guion)",
+      "fecha": "2026-12-26"
+    }
+  },
+  "calidad": {
+    "calificacionGlobal": 75.15,
+    "qaCompleto": null,
+    "qaGuionAudio": "aprobado"
+  },
+  "fuentes": {
+    "guion": true,
+    "audio_tiempos": true,
+    "proyecto_json": true,
+    "calificaciones": true,
+    "qa_resultados": false,
+    "qa_guion_audio": true
+  },
+  "lecturas": [
+    {
+      "leidoEn": "2026-12-29T15:25:58.092Z",
+      "datosGeneradosEn": "2026-12-29T15:15:30.333Z",
+      "diasAlGenerar": 2.1,
+      "ventana": "dia2",
+      "vistas": 4796,
+      "retencionPct": 28.2,
+      "segundosMedios": 36.89,
+      "compartidos": 5,
+      "comentarios": 0,
+      "guardados": 9,
+      "reacciones": 71,
+      "compartidosPor1k": 1.043,
+      "comentariosPor1k": 0,
+      "guardadosPor1k": 1.88,
+      "etiquetas": [
+        "riesgo_mitad_dia2(ret sin engagement)"
+      ]
+    }
+  ]
+}

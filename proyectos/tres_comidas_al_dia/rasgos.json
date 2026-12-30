@@ -2,7 +2,7 @@
   "version": "rasgos/1",
   "proyecto": "tres_comidas_al_dia",
   "creadoEn": "2026-12-25T12:23:04.899Z",
-  "actualizadoEn": "2026-12-25T16:02:54.805Z",
+  "actualizadoEn": "2026-12-29T15:25:58.105Z",
   "nota": "rasgos/prediccion/calidad se congelan una vez (usa --forzar para recalcular). lecturas[] acumula el rendimiento: ventana prematura = Día 0-1, no concluye; dia2 filtra; dia7 es estable. Las etiquetas son heurísticas del canal (APRENDIZAJES.md), no puertas de limites_duros.json.",
   "publicacion": {
     "idPublicacion": "29554090604284739",
@@ -85,6 +85,25 @@
       "compartidosPor1k": 1.934,
       "comentariosPor1k": 0,
       "guardadosPor1k": 1.93,
+      "etiquetas": [
+        "sospecha_gancho(ret<21%)"
+      ]
+    },
+    {
+      "leidoEn": "2026-12-29T15:25:58.105Z",
+      "datosGeneradosEn": "2026-12-29T15:15:30.333Z",
+      "diasAlGenerar": 7.9,
+      "ventana": "dia7",
+      "vistas": 527,
+      "retencionPct": 14.5,
+      "segundosMedios": 16.34,
+      "compartidos": 1,
+      "comentarios": 0,
+      "guardados": 1,
+      "reacciones": 2,
+      "compartidosPor1k": 1.898,
+      "comentariosPor1k": 0,
+      "guardadosPor1k": 1.9,
       "etiquetas": [
         "sospecha_gancho(ret<21%)"
       ]

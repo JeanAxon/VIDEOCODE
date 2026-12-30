@@ -9,7 +9,7 @@ Un video que gasta más de lo que cobra es una pérdida. Por eso cada paso se pr
 
 ## Las dos preguntas
 
-Hacer y revisar son cosas distintas: un agente puede escribir el guion y revisarlo el dueño. Se preguntan las dos cosas.
+Hacer y revisar son cosas distintas: un agente puede escribir el guion y revisarlo el dueño. Se preguntan las dos cosas, salvo lo que el dueño ya haya dicho en el chat: eso se anota con `npm run paso:elegir` sin preguntar.
 
 Con `AskUserQuestion`, opciones exactas `Manual` y `Automático`. La hace el coordinador; la respuesta la anota el guardián.
 

@@ -4,6 +4,7 @@ import * as T from 'three';
 import { enMetros, tejer, telaDe } from './tejidos.js';
 import { coser, caidaDe, superficieDe, curva, RELOJ } from './caida.js';
 import { BULTOS } from './telas_bultos.js';
+import { trazo } from './pliegues.js';
 
 const lim = (x) => Math.min(1, Math.max(0, x)), espejo = (l) => l.map(([x, y]) => [-x, y]).reverse();
 /** Lienzo del patrón en metros (y hacia arriba), con las costuras y el pespunte del dobladillo ya puestos. */
@@ -34,6 +35,11 @@ export function prendaDe(hojas, { tela = 'algodon', color = '#f0e3c4', pintar = 
   const antes = RELOJ.plano, hay = RELOJ.hay; RELOJ.plano = `nace ${malla.id}`; pieza.poner(0); RELOJ.plano = antes; RELOJ.hay = hay; return pieza;
 }
 
+/** Dobleces pintados de una prenda suelta, en metros de su patrón: [puntos, ancho, fuerza]. Se suman a los que hace la caída. */
+const doblar = (x, k, lista) => { for (const [l, a, f] of lista) trazo(x, l.map(([p, q]) => [p * k, q * k]), a * k, { fuerza: .36 * f, luz: .4, sombra: '58,46,40' }); };
+const DE_TUNICA = [[[[.19, -.06], [.12, -.18], [.02, -.25]], .012, .9], [[[-.18, -.07], [-.10, -.22], [-.01, -.31]], -.012, .9], [[[.17, -.16], [.13, -.38], [.15, -.60]], .013, .8], [[[-.15, -.20], [-.12, -.44], [-.16, -.66]], -.013, .8], [[[.05, -.96], [.04, -.72], [.06, -.48]], .015, .9], [[[-.08, -.96], [-.06, -.76], [-.07, -.54]], -.015, .9], [[[.22, -.95], [.19, -.78], [.17, -.64]], .013, .8], [[[-.22, -.95], [-.20, -.80], [-.18, -.70]], -.013, .8], [[[.39, -.09], [.33, -.15], [.25, -.17]], .009, .8], [[[-.39, -.10], [-.32, -.17], [-.24, -.19]], -.009, .8]];
+const DE_CALZON = [[[[.17, -.03], [.15, -.11], [.17, -.20]], .008, .9], [[[-.17, -.03], [-.14, -.12], [-.16, -.22]], -.008, .9], [[[.05, -.20], [.11, -.17], [.19, -.18]], .008, .9], [[[-.04, -.21], [-.10, -.17], [-.18, -.16]], -.008, .9], [[[.05, -.03], [.03, -.09], [.04, -.15]], .007, .7]];
+
 /* ---------- patrones, en metros y con la cintura o los hombros arriba */
 const hojasTunica = (k = 1, largo = 1) => {
   const e = (l) => l.map(([x, y]) => [x * k, y * k]), hombro = [[.42, -.055], [.105, 0]], bajo = [[.30, -.98 * largo]], lado = curva([.215, -.27], [.225, -.45], [.265, -.75], [.30, -.98 * largo]);
@@ -43,13 +49,13 @@ const hojasTunica = (k = 1, largo = 1) => {
 };
 /** Túnica antigua de lana fina o lino, para sostenerla por los hombros con las dos manos. familia: tunica */
 export function crearTunica({ color = '#efe3c6', franja = '#9c2f46', tela = 'lino', talla = 1, sucia = 0, ...o } = {}) {
-  const raya = (x, [a, b, c, d]) => { x.fillStyle = franja; for (const s of [-1, 1]) x.fillRect(s * .135 * talla - .021 * talla, b, .042 * talla, d - b); x.fillRect(a, b + .06, c - a, .016); x.fillRect(a + .045 * talla, -.29 * talla, .018, .29 * talla); x.fillRect(c - .063 * talla, -.29 * talla, .018, .29 * talla); };
+  const raya = (x, [a, b, c, d]) => { x.fillStyle = franja; for (const s of [-1, 1]) x.fillRect(s * .135 * talla - .021 * talla, b, .042 * talla, d - b); x.fillRect(a, b + .06, c - a, .016); x.fillRect(a + .045 * talla, -.29 * talla, .018, .29 * talla); x.fillRect(c - .063 * talla, -.29 * talla, .018, .29 * talla); doblar(x, talla, DE_TUNICA); };
   return prendaDe(hojasTunica(talla), { tela, color, sucia, pintar: raya, agarres: [[.20 * talla, -.012 * talla], [-.20 * talla, -.012 * talla]], paso: .027, ...o });
 }
 /** Calzones de lunares, para tender o sostener de una o dos manos. familia: calzones */
 export function crearCalzones({ color = '#fbf7ee', lunar = '#e8384f', tela = 'algodon', ...o } = {}) {
   const hoja = () => { const L = [[.215, 0], [.245, -.27]], T_ = curva([.03, -.225], [.015, -.205], [-.015, -.205], [-.03, -.225]); return [{ p: [[.215, 0], [-.215, 0]] }, { p: espejo(L).reverse(), cose: true }, { p: [[-.245, -.27], [-.05, -.315]] }, { p: [[-.05, -.315], [-.03, -.225], ...T_.slice().reverse().slice(1, -1), [.03, -.225], [.05, -.315]], cose: true }, { p: [[.05, -.315], [.245, -.27]] }, { p: L.slice().reverse(), cose: true }]; };
-  return prendaDe([hoja(), hoja()], { tela, color, agarres: [[.19, -.012], [-.19, -.012]], paso: .017, ...o, pintar: (x, [a, b, c, d]) => { x.fillStyle = lunar; for (let i = 0; i < 9; i++) for (let j = 0; j < 7; j++) { x.beginPath(); x.arc(a + .03 + i * .056 + (j % 2) * .028, d - .06 - j * .043, .0115, 0, 7); x.fill(); } x.fillRect(a, d - .028, c - a, .028); } });
+  return prendaDe([hoja(), hoja()], { tela, color, agarres: [[.19, -.012], [-.19, -.012]], paso: .017, ...o, pintar: (x, [a, b, c, d]) => { x.fillStyle = lunar; for (let i = 0; i < 9; i++) for (let j = 0; j < 7; j++) { x.beginPath(); x.arc(a + .03 + i * .056 + (j % 2) * .028, d - .06 - j * .043, .0115, 0, 7); x.fill(); } x.fillRect(a, d - .028, c - a, .028); doblar(x, 1, DE_CALZON); } });
 }
 const cuadro = (a, b) => [[{ p: [[a / 2, 0], [-a / 2, 0]] }, { p: [[-a / 2, 0], [-a / 2, -b]] }, { p: [[-a / 2, -b], [a / 2, -b]] }, { p: [[a / 2, -b], [a / 2, 0]] }]];
 /** Trapo de cocina a cuadros que cuelga de un pellizco. por: 'centro' o 'esquina'. familia: trapo */
@@ -84,7 +90,7 @@ const PRENDAS = { tunica: () => coser(hojasTunica(1, .9), { paso: .04 }), camisa
 export const patronDe = (n) => PRENDAS[n](); const patrones = {}, leer = (b64) => { const s = atob(b64), d = new Uint8Array(s.length); for (let i = 0; i < d.length; i++) d[i] = s.charCodeAt(i); return Float64Array.from(new Int16Array(d.buffer), (v) => v / 16000); };
 function vestida(caso, color, franja, tela, mapas) {
   const { prenda, p } = BULTOS[caso], patron = (patrones[prenda] ||= patronDe(prenda)), F = telaDe(tela), sup = superficieDe(patron, { grueso: F.grueso, dob: F.dobladillo, hondo: .62 }), k = `${prenda} ${color} ${franja} ${tela}`; sup.poner(leer(p));
-  const m = mapas[k] ||= tejer(tela, '#ffffff', { vertexColors: true, side: T.FrontSide, map: pintarPatron(sup, patron, color, F.dobladillo, (x, [a, b, c, d]) => { x.fillStyle = franja; if (prenda === 'trapo') for (let i = 0; a + i * .12 < c; i++) x.fillRect(a + i * .12, b, .035, d - b); else { for (const s of [-1, 1]) x.fillRect(s * .115 - .02, b, .04, d - b); x.fillRect(a, b + .05, c - a, .02); } }) });
+  const m = mapas[k] ||= tejer(tela, '#ffffff', { vertexColors: true, side: T.FrontSide, map: pintarPatron(sup, patron, color, F.dobladillo, (x, [a, b, c, d]) => { x.fillStyle = franja; if (prenda === 'trapo') for (let i = 0; a + i * .12 < c; i++) x.fillRect(a + i * .12, b, .035, d - b); else { for (const s of [-1, 1]) x.fillRect(s * .115 - .02, b, .04, d - b); x.fillRect(a, b + .05, c - a, .02); doblar(x, prenda === 'camisa' ? .86 : 1, DE_TUNICA); } }) });
   const o = new T.Mesh(sup.geometria, m); o.castShadow = o.receiveShadow = true; return o;
 }
 /** Prenda hecha bola, para golpear, remojar o cargar con las dos manos. semilla: 1 a 3, la forma. familia: ropa */

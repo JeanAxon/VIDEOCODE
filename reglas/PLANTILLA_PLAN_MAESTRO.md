@@ -1,5 +1,7 @@
 # PLAN MAESTRO EN 2 FASES VERIFICABLES — `<id_proyecto>`
 
+> **Alcance:** Plantilla de los videos antiguos con PLAN_MAESTRO. Los nuevos no la usan: siguen su modo (`AGENTS.md`), con duración libre y el estilo que elige el dueño.
+
 > **Plantilla canónica universal de producción en VIDEOCODE (`papel2d` / `editorial2d` / `3d` / `hibrido`).**
 > **Fuente única de límites duros y perfiles:** [`reglas/limites_duros.json`](../../reglas/limites_duros.json). No copies umbrales numéricos a mano; el motor resuelve el perfil (`stupy_doo`, `editorial2d`, `ingenieria_3d`, `hibrido`) desde `guion.json` (`perfil`/`estilo`) y `proyecto.json` (`modo`) y bloquea incumplimientos.
 > **Catálogo cerrado de SFX:** [`libreria/audio/sfx/catalogo_sfx.json`](../../libreria/audio/sfx/catalogo_sfx.json).
@@ -25,7 +27,7 @@
 - **Perfil en `guion.json` (`perfil`/`estilo`):** `<stupy_doo | editorial2d | ingenieria_3d | hibrido>` *(debe ser coherente con `proyecto.json`)*
 - **Resolución:** `720×1280` · `30 fps` *(coherente entre `proyecto.json` e `index.html`)*
 - **Concepto visual rector:** *«Nombre del objeto/maqueta/metáfora central»*
-- **Rigor editorial:** cero marcas reales, cero cifras sin verificar en `fuentes.md`, aviso informativo al cierre si aplica.
+- **Rigor editorial:** cero marcas reales, cero cifras sin verificar en `investigacion.md`, aviso informativo al cierre si aplica.
 
 ---
 
@@ -36,7 +38,7 @@
 ### 1.1 Resumen cuantitativo contra `reglas/limites_duros.json`
 - **Perfil activo:** `<stupy_doo | editorial2d | ingenieria_3d | hibrido>`
 - **Total de beats:** `<N>`
-- **Conteo real de palabras:** `<palabras>` *(dentro del rango del perfil en `limites_duros.json`; en `ingenieria_3d`/`hibrido` es puerta bloqueante desde `pre:vuelo`)*
+- **Conteo real de palabras:** `<palabras>` *(solo informa: duración y palabras son libres)*
 - **Duración estimada pre-TTS:** `<segundos>` s *(palabras ÷ WPM del perfil + suma de pausas)*
 - **Música oficial:** `<pista>` de `libreria/audio/musica/` (`volumenDb`, ducking y fades de `limites_duros.json`; cero scripts generadores locales)
 - **Voz:** oraciones completas dentro de cada beat (cero frases partidas entre beats), `sintetizarPorFrase: true`, pausas dentro de `limites_duros.json`.

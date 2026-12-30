@@ -219,7 +219,7 @@ export function crearTaller({ id = null, raiz = RAIZ_REPO, base = '', revisar = 
   const direccion = (nombre) => `${base}/ver/${claveVer}/${nombre}`;
   /** El guion como lo lee el dueño, sin las instrucciones de la terminal. */
   const guionParaLeer = () => fs.readFileSync(r.leer, 'utf8').split('¿Algo no te gusta?')[0].trimEnd();
-  const pedirAprobacion = () => `El guion pasó la revisión del programa. Enséñaselo ENTERO al dueño en el chat, con las 12 a 15 partes numeradas y las fuentes, y dile si ves algún dato dudoso. Pregúntale si lo aprueba o qué cambia.
+  const pedirAprobacion = () => `El guion pasó la revisión del programa. Enséñaselo ENTERO al dueño en el chat, con todas las partes numeradas y las fuentes, y dile si ves algún dato dudoso. Pregúntale si lo aprueba o qué cambia.
 - Si lo aprueba: producir_video con aprueba=guion y sus palabras.
 - Si pide un cambio: corrígelo y usa entregar_guion solo con lo que cambia.
 

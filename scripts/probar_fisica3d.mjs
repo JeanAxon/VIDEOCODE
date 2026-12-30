@@ -187,3 +187,22 @@ test('fisicaEstudio3d re-exporta las nuevas funciones sin romper las anteriores'
   assert.equal(typeof fisicaEstudio.separarSinTraspasar, 'function');
   assert.equal(typeof fisicaEstudio.auditarTraspasos, 'function');
 });
+
+test('Una pieza que aún no se ve choca con su forma, no con un cubo inventado', async () => {
+  const caer = async (visible) => {
+    const caja = crearCajaBase(0.4, 0.6, 0.4, 'caja_alta');
+    caja.visible = visible;
+    const sim = await simularEscenaFisica({ piso: 0, dinamicos: [{ obj: caja, de: [0, 1.2, 0], nombre: 'caja' }], duracion: 3 });
+    sim.poner(3);
+    assert.equal(caja.visible, visible);
+    sim.liberar();
+    return caja.position.y;
+  };
+  assert.equal(await caer(false), await caer(true));
+});
+
+test('Un objeto sin mallas se detiene con su nombre', async () => {
+  const vacio = new THREE.Group();
+  vacio.name = 'jarra';
+  await assert.rejects(simularEscenaFisica({ dinamicos: [{ obj: vacio }] }), /«jarra» no tiene ninguna malla/);
+});

@@ -1,0 +1,74 @@
+{
+  "version": "rasgos/1",
+  "proyecto": "estatura_hijos_pareja",
+  "creadoEn": "2026-12-29T15:25:58.090Z",
+  "actualizadoEn": "2026-12-29T15:25:58.090Z",
+  "nota": "rasgos/prediccion/calidad se congelan una vez (usa --forzar para recalcular). lecturas[] acumula el rendimiento: ventana prematura = Día 0-1, no concluye; dia2 filtra; dia7 es estable. Las etiquetas son heurísticas del canal (APRENDIZAJES.md), no puertas de limites_duros.json.",
+  "publicacion": {
+    "idPublicacion": "29602807232746409",
+    "fecha": "12/26/2026 07:39",
+    "enlace": "https://www.facebook.com/reel/3414645178736602/",
+    "titulo": "La estatura de tu pareja influye o no en la estatura de tus hijos?",
+    "duracionPublicadaSeg": 156,
+    "publicacionesEnRendimiento": 1
+  },
+  "rasgos": {
+    "duracionSeg": 155.66666666666666,
+    "fuenteDuracion": "audio_tiempos.json",
+    "beats": 20,
+    "palabras": 479,
+    "wpm": 184.6,
+    "sfx": 60,
+    "sfxPorMin": 23.1,
+    "hookTexto": "No te cases con ese bajito porque mis nietos van a salir iguales. Lo dijo la suegra con el novio sentado a la mesa.",
+    "hookPalabras": 24,
+    "hookNumeros": 0,
+    "hookSegundaPersona": 1,
+    "hookPregunta": 0,
+    "arquetipo": "dos_personas"
+  },
+  "prediccion": {
+    "ideaCentral": "La pareja influye en la estatura de los hijos, pero la fórmula falla unos diez centímetros y no explica por qué crecieron las generaciones.",
+    "rubricaEngagement": {
+      "nivel": 2,
+      "disparadorComentarios": "Hacer la cuenta con los propios papás y ver por cuánto falló (beat 05); el hermano que no se parece a nadie (beat 10).",
+      "razonCompartir": "Enviárselo a quien juzga a la pareja de un hijo por su estatura.",
+      "revisor": "Agente VIDEOCODE (estación guion)",
+      "fecha": "2026-12-24"
+    }
+  },
+  "calidad": {
+    "calificacionGlobal": 90.83,
+    "qaCompleto": "alerta",
+    "qaGuionAudio": "aprobado"
+  },
+  "fuentes": {
+    "guion": true,
+    "audio_tiempos": true,
+    "proyecto_json": true,
+    "calificaciones": true,
+    "qa_resultados": true,
+    "qa_guion_audio": true
+  },
+  "lecturas": [
+    {
+      "leidoEn": "2026-12-29T15:25:58.090Z",
+      "datosGeneradosEn": "2026-12-29T15:15:30.333Z",
+      "diasAlGenerar": 3.3,
+      "ventana": "dia2",
+      "vistas": 20229,
+      "retencionPct": 27.2,
+      "segundosMedios": 42.468,
+      "compartidos": 22,
+      "comentarios": 6,
+      "guardados": 67,
+      "reacciones": 350,
+      "compartidosPor1k": 1.088,
+      "comentariosPor1k": 0.297,
+      "guardadosPor1k": 3.31,
+      "etiquetas": [
+        "cierre_se_guarda_no_se_comparte"
+      ]
+    }
+  ]
+}

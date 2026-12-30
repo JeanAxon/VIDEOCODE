@@ -11,7 +11,7 @@
 |---|---|---|
 | `nucleo.js` | `crearRng`, `lim`, `mezcla`, `tramo`, `curvas`, `squashStretch`, `oscilar`, `interpolarVec3` | Matemáticas deterministas, curvas elásticas/resorte y preservación de volumen. |
 | `materiales3d.js` | `PALETAS_3D`, `crearTexturaPintada`, `agregarTinta`, `crearMaterialEstilizado` | 10 texturas pintadas Canvas 2D (512×512), contornos *inverted-hull* (`silueta`) y `aristas`. |
-| `../personajes3d/actor.js` | `crearActor`, `EXPRESIONES_3D`, `ANIMACIONES_PERSONAJE` | La base única de personajes: ficha, 16 expresiones y 13 actuaciones por nombre, con mezcla. Guía: `libreria/personajes3d/GUIA.md`. `crearPersonajeEstudio3D` es el mismo actor con los nombres de opciones de antes. |
+| `../personajes3d/actor.js` | `crearActor`, `EXPRESIONES_3D`, `ANIMACIONES_PERSONAJE` | La base única de personajes: ficha, expresiones (`EXPRESIONES_3D`) y actuaciones (`ANIMACIONES_PERSONAJE`) por nombre, con mezcla. Guía: `libreria/personajes3d/GUIA.md`. `crearPersonajeEstudio3D` es el mismo actor con los nombres de opciones de antes. |
 | `camaraCine.js` | `crearCamaraCine`, `sacudidaImpacto`, `crearTransicionCine`, `encuadrarSeguro9x16`, `convertirCamara2Da3D`, `convertirCamara3Da2D`, `sincronizarCapa2D` | Secuenciador de planos (`fijo`, `deslizar`, `orbita`, `grua`, `perseguir`, `pov`, `plano2d`, `camara_2d`, `transicion_2d_3d`, `transicion_3d_2d`), proyección 3D→2D sin lag (`proyectar2D`), `transicionSeg`/`enlazado`, y puente dolly-zoom 2D↔3D. |
 | `escenarios3d.js` | `aplicarIluminacionCine`, `crearDomoCielo3D`, `crearTerrenoOndulado`, `crearArbolEstilizado`, `crearNoria3D`, `crearCarpaFeria3D`, `crearEscenario3D` | Iluminación 3 puntos, cielos pintados día/noche/atardecer, terreno orgánico y arquitectura de feria. |
 | `escenariosCotidianos3d.js` | `LOOKS_CINE_3D`, `aplicarLookCine3D`, `PLANOS_CINE_3D`, `construirPlanoCine3D`, `crearEscenarioCalleUrbana3D`, `crearEscenarioOficina3D`, `crearEscenarioSalaHogar3D`, `crearEfectosAtmosfera3D`, `crearSombraContacto3D` | 4 looks de iluminación 3 puntos + rim light, 8 planos 3D, texturas PBR + bump, efectos volumétricos y 3 escenarios cotidianos. |
@@ -66,4 +66,4 @@ export const beat01 = componerEscena3D({
 ## 4. Proyectos de verificación
 
 - Demo funcional en WebGL: `proyectos/_pruebas/demo_estudio3d/` (`npm run preview -- --proyecto=_pruebas/demo_estudio3d`).
-- Las 16 expresiones: `proyectos/_pruebas/auditoria_estudio3d/` (`npm run preview -- --proyecto=_pruebas/auditoria_estudio3d`).
+- Las expresiones: `proyectos/_pruebas/auditoria_estudio3d/` (`npm run preview -- --proyecto=_pruebas/auditoria_estudio3d`).

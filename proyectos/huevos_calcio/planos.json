@@ -1,0 +1,1009 @@
+{
+ "importa": [
+  "import { crearCocina, crearPatio } from '../../utileria/escenarios.js';",
+  "import { crearHuevo, crearHuevoAbierto, crearBote, crearTaller, crearDedo, crearSarten, crearCampana, crearMonedas, crearComedero, crearHuevoGrande, juntar, crearPlatoFrito, crearCascarones, crearLetrero } from '../../utileria/huevos.js';"
+ ],
+ "codigo": "let vGuau, vCal, hGan, galG, vCas, gPar, gGasto, hAsp, hPag, platoF, vGal, hMano, cubo, galA, hSolo, vAb, vMon, galB, hLiso, hGran, galC, vTal, vPerro, vCom, hDedo, vDedo, vSar, hGrande, vCam, hBote, sartenC, galD;\nconst aletear = (g, t, k) => { g.alas[0].rotation.x = -k * Math.abs(Math.sin(t * 16)) * 1.1; g.alas[1].rotation.x = k * Math.abs(Math.sin(t * 16)) * 1.1; };\nconst picar = (g, u, k = 1) => { g.cabeza.rotation.z = -k * Math.max(0, Math.sin(u * 7)) * 0.9; };\nhMano = crearHuevo({ alto: 0.085 }); cubo = crearBote(); galA = crearGallina(); hSolo = crearHuevo({ alto: 0.1 }); vAb = crearHuevoAbierto(); vMon = crearMonedas(); galB = crearGallina(); hLiso = crearHuevo({ alto: 0.1, bolitas: false, semilla: 8 }); hGran = crearHuevo({ alto: 0.1, semilla: 21 }); vTal = crearTaller(); vPerro = crearPerro(); vCom = crearComedero(); hDedo = crearHuevo({ alto: 0.16 }); vDedo = crearDedo(); vSar = crearSarten(); hGrande = crearHuevoGrande({ alto: 0.15 }); vCam = crearCampana(); hBote = crearHuevo({ alto: 0.11, semilla: 12 }); galD = crearGallina(); vGal = crearGallina(); vGal.grupo.scale.multiplyScalar(6.2);\nhAsp = crearHuevo({ alto: 0.1, semilla: 21 }); hPag = crearHuevo({ alto: 0.1 }); platoF = crearPlatoFrito(); gPar = juntar([hLiso.grupo, -0.072], [hGran.grupo, 0.072]); gGasto = juntar([hPag.grupo, -0.06], [vMon.grupo, 0.045, 0.02]); vCas = crearCascarones().grupo; vCas.scale.setScalar(0.3); galB.grupo.scale.multiplyScalar(0.62); vGuau = crearLetrero('¡GUAU!', 0.62, { fondo: '#ffd23f' }); vCal = crearLetrero('CON MUCHO CALCIO', 0.54, { fondo: '#33202a', tinta: '#ffd23f', poste: 0.34 }); hGan = crearHuevo({ alto: 0.1 }); galG = crearGallina();",
+ "reparto": {
+  "rosa": "suegra"
+ },
+ "cosas": {
+  "huevo": {
+   "js": "hMano.grupo"
+  },
+  "basurero": {
+   "js": "cubo.grupo"
+  },
+  "gallina": {
+   "js": "galA.grupo"
+  },
+  "cascara": {
+   "js": "hSolo.grupo"
+  },
+  "partido": {
+   "js": "vAb.grupo"
+  },
+  "clueca": {
+   "js": "galB.grupo"
+  },
+  "gallinota": {
+   "js": "vGal.grupo"
+  },
+  "fabrica": {
+   "js": "vTal.grupo"
+  },
+  "perro": {
+   "js": "vPerro.grupo"
+  },
+  "comida": {
+   "js": "vCom"
+  },
+  "granudo": {
+   "js": "hDedo.grupo"
+  },
+  "dedo": {
+   "js": "vDedo"
+  },
+  "sarten": {
+   "js": "vSar.grupo"
+  },
+  "bolota": {
+   "js": "hGrande.grupo"
+  },
+  "campana": {
+   "js": "vCam.grupo"
+  },
+  "huevocae": {
+   "js": "hBote.grupo"
+  },
+  "pareja": {
+   "js": "gPar"
+  },
+  "gasto": {
+   "js": "gGasto"
+  },
+  "aspero": {
+   "js": "hAsp.grupo"
+  },
+  "platillo": {
+   "js": "platoF"
+  },
+  "cascarones": {
+   "js": "vCas"
+  },
+  "ladrido": {
+   "js": "vGuau"
+  },
+  "letrero": {
+   "js": "vCal"
+  },
+  "primero": {
+   "js": "hGan.grupo"
+  },
+  "ofendida": {
+   "js": "galG.grupo"
+  }
+ },
+ "lugares": {
+  "cocina": {
+   "fondo": "#f0e2c8",
+   "js": [
+    "crearCocina()"
+   ]
+  },
+  "barra": {
+   "fondo": "#f0e2c8",
+   "js": [
+    "crearCocina()"
+   ]
+  },
+  "patio": {
+   "fondo": {
+    "lugar": "campo",
+    "hora": "dia"
+   },
+   "suelo": "tierra_seca",
+   "js": [
+    "crearPatio()"
+   ]
+  }
+ },
+ "nombra": {
+  "huevo": [
+   "huevo",
+   "cascara",
+   "partido",
+   "huevocae",
+   "gasto",
+   "pareja",
+   "aspero",
+   "granudo",
+   "sarten",
+   "bolota",
+   "campana",
+   "platillo",
+   "fabrica",
+   "cascarones",
+   "primero"
+  ],
+  "bolitas": [
+   "huevo",
+   "cascara",
+   "partido",
+   "huevocae",
+   "gasto",
+   "pareja",
+   "aspero",
+   "granudo",
+   "sarten",
+   "bolota",
+   "campana",
+   "platillo",
+   "fabrica",
+   "cascarones",
+   "primero"
+  ],
+  "plato": "partido",
+  "clara": "partido",
+  "yema": "partido",
+  "uno": "huevocae",
+  "gallina": "gallinota",
+  "horas": "fabrica",
+  "cáscara": [
+   "fabrica",
+   "sarten",
+   "aspero",
+   "bolota"
+  ],
+  "calcio": [
+   "fabrica",
+   "granudo",
+   "campana",
+   "comida"
+  ],
+  "comida": [
+   "comida",
+   "gasto"
+  ],
+  "dedo": "dedo",
+  "lija": "dedo",
+  "granitos": "granudo",
+  "bolita": "bolota",
+  "tirarlo": "campana",
+  "parte": "campana",
+  "verdad": "rosa",
+  "comerías": [
+   "platillo",
+   "rosa"
+  ],
+  "huevos": [
+   "huevo",
+   "cascara",
+   "partido",
+   "huevocae",
+   "gasto",
+   "pareja",
+   "aspero",
+   "granudo",
+   "sarten",
+   "bolota",
+   "campana",
+   "platillo",
+   "fabrica",
+   "cascarones"
+  ],
+  "veinte": "fabrica",
+  "trabajo": "fabrica",
+  "sobrante": "fabrica",
+  "prueba": [
+   "dedo"
+  ],
+  "entera": [
+   "sarten",
+   "bolota"
+  ]
+ },
+ "planos": [
+  {
+   "en": [
+    1
+   ],
+   "cuenta": "Este huevo lleno de bolitas es el que casi acaba en la basura, y la gallina se indigna",
+   "con": [
+    "primero",
+    "ofendida"
+   ],
+   "lugar": "barra",
+   "cosas": {
+    "primero": {
+     "en": [
+      -0.02,
+      0.9,
+      -0.6
+     ]
+    },
+    "ofendida": {
+     "en": [
+      0.1,
+      0.9,
+      -0.95
+     ],
+     "giro": -115
+    }
+   },
+   "js": [
+    "hGan.poner(t, { giro: -0.3 + u * 0.35 }); aletear(galG, t, 1); galG.cabeza.rotation.z = 0.2 * Math.sin(u * 10)"
+   ],
+   "a": [
+    "primero"
+   ],
+   "camara": "medio -4 12 acercar",
+   "lejos": 0.66
+  },
+  {
+   "en": [
+    1,
+    "ibas"
+   ],
+   "cuenta": "Ella iba a tirarlo al basurero",
+   "con": [
+    "rosa",
+    "huevo",
+    "basurero",
+    "gallina"
+   ],
+   "lugar": "cocina",
+   "gente": {
+    "rosa": {
+     "en": [
+      -0.2,
+      0.05
+     ],
+     "cara": "asco",
+     "tiene": "huevo enseña",
+     "ve": "huevo"
+    }
+   },
+   "cosas": {
+    "basurero": {
+     "en": [
+      0.22,
+      0,
+      0.3
+     ],
+     "poner": {
+      "abrir": 1
+     }
+    },
+    "gallina": {
+     "en": [
+      0.21,
+      0.9,
+      -0.66
+     ],
+     "giro": -150
+    }
+   },
+   "js": [
+    "cubo.poner(t, { abrir: 1 }); aletear(galA, t, 1); galA.cabeza.rotation.z = 0.15 * Math.sin(u * 9)"
+   ],
+   "a": [
+    "rosa"
+   ],
+   "camara": "medio 8 10 acercar",
+   "lejos": 3.2,
+   "causa": "vemos quién iba a tirarlo",
+   "une": "la misma cocina, un paso atrás"
+  },
+  {
+   "en": [
+    1,
+    "probable"
+   ],
+   "cuenta": "Ese huevo con bolitas lo más seguro es que esté bueno",
+   "con": [
+    "cascara"
+   ],
+   "lugar": "barra",
+   "causa": "miramos de cerca el huevo que iba a tirar",
+   "cosas": {
+    "cascara": {
+     "en": [
+      0,
+      0.9,
+      -0.6
+     ]
+    },
+    "clueca": {
+     "en": [
+      0.2,
+      1.135,
+      -0.92
+     ],
+     "giro": -100
+    },
+    "primero": null,
+    "ofendida": null
+   },
+   "js": [
+    "hSolo.poner(t, { giro: -1.45 + u * 0.5 }); picar(galB, u, 0.35)"
+   ],
+   "a": [
+    "cascara"
+   ],
+   "camara": "primer -10 8 acercar",
+   "lejos": 0.439,
+   "une": "volvemos al huevo sobre la cubierta"
+  },
+  {
+   "en": [
+    2
+   ],
+   "cuenta": "Lo parte sobre un plato",
+   "con": [
+    "partido"
+   ],
+   "causa": "para comprobarlo hay que romperlo",
+   "cosas": {
+    "cascara": null,
+    "clueca": null,
+    "partido": {
+     "en": [
+      0,
+      0.9,
+      -0.68
+     ]
+    }
+   },
+   "js": [
+    "vAb.grupo.scale.setScalar(0.3); vAb.poner(t, { abrir: ss(0.35, 1.9, u) })"
+   ],
+   "a": [
+    "partido"
+   ],
+   "camara": "medio 0 29 acercar",
+   "lejos": 0.81
+  },
+  {
+   "en": [
+    2,
+    "clara"
+   ],
+   "cuenta": "La clara sale limpia y la yema redonda",
+   "con": [
+    "partido"
+   ],
+   "causa": "al abrirse cae el contenido",
+   "js": [
+    "vAb.grupo.scale.setScalar(0.3); vAb.poner(t, { abrir: 1 })"
+   ],
+   "a": [
+    "partido"
+   ],
+   "camara": "primer 5 46 acercar",
+   "lejos": 0.413
+  },
+  {
+   "en": [
+    2,
+    "porque"
+   ],
+   "cuenta": "Las bolitas se quedaron por fuera, en el cascarón",
+   "con": [
+    "cascarones"
+   ],
+   "causa": "después de la yema miramos el cascarón",
+   "a": [
+    "cascarones"
+   ],
+   "camara": "primer -6 22 acercar",
+   "lejos": 0.74,
+   "cosas": {
+    "partido": null,
+    "cascarones": {
+     "en": [
+      0,
+      0.9,
+      -0.6
+     ]
+    }
+   }
+  },
+  {
+   "en": [
+    3
+   ],
+   "cuenta": "Cada huevo así que se tiró acabó en la basura",
+   "con": [
+    "rosa",
+    "basurero",
+    "huevocae",
+    "gallina"
+   ],
+   "lugar": "cocina",
+   "une": "vuelve a la cocina donde ella iba a tirarlo",
+   "causa": "eso es lo que pasaba antes",
+   "gente": {
+    "rosa": {
+     "cara": "triste",
+     "tiene": null,
+     "ve": "basurero",
+     "luego": [
+      {
+       "t": 0.6,
+       "cara": "decepcion",
+       "gesto": "negar"
+      },
+      {
+       "t": 1.9,
+       "cara": "triste",
+       "gesto": "pensar"
+      },
+      {
+       "t": 3.3,
+       "cara": "preocupado",
+       "ve": "camara"
+      }
+     ]
+    }
+   },
+   "cosas": {
+    "huevo": null,
+    "huevocae": {
+     "en": [
+      0.22,
+      1.2,
+      0.3
+     ]
+    },
+    "basurero": {
+     "poner": {
+      "abrir": 1
+     }
+    },
+    "cascarones": null
+   },
+   "js": [
+    "cubo.poner(t, { abrir: 1 }); const q = (u + 0.94) % 1.1; hBote.grupo.position.set(0.22, Math.max(0.4, 0.98 - 4.9 * q * q), 0.3); hBote.poner(t, { giro: u * 6 }); aletear(galA, t, 0.6); galA.cabeza.rotation.z = -0.35"
+   ],
+   "a": [
+    "rosa"
+   ],
+   "camara": "amplio -14 12 alejar",
+   "lejos": 4.35
+  },
+  {
+   "en": [
+    3,
+    "perdiste"
+   ],
+   "cuenta": "Era comida buena y dinero ya pagado",
+   "con": [
+    "gasto"
+   ],
+   "lugar": "barra",
+   "causa": "lo que se perdió era dinero",
+   "cosas": {
+    "partido": null,
+    "gasto": {
+     "en": [
+      0,
+      0.9,
+      -0.6
+     ]
+    }
+   },
+   "js": [
+    "hPag.poner(t, { giro: -1.45 }); vMon.grupo.scale.setScalar(0.75); vMon.poner(t, { n: ss(0.1, 1.6, u) })"
+   ],
+   "a": [
+    "gasto"
+   ],
+   "camara": "primer 2 17 acercar",
+   "lejos": 0.98,
+   "une": "las monedas quedan sobre la cubierta de la misma cocina"
+  },
+  {
+   "en": [
+    4
+   ],
+   "cuenta": "Unos huevos salen lisos y otros ásperos",
+   "con": [
+    "pareja",
+    "clueca"
+   ],
+   "causa": "surge la duda de por qué",
+   "cosas": {
+    "gasto": null,
+    "pareja": {
+     "en": [
+      0,
+      0.9,
+      -0.6
+     ]
+    },
+    "clueca": {
+     "en": [
+      0.0,
+      0.9,
+      -0.92
+     ],
+     "giro": -90
+    }
+   },
+   "js": [
+    "hLiso.poner(t, { giro: u * 0.6 }); hGran.poner(t, { giro: -1.45 + u * 0.3 }); galB.grupo.rotation.y = -Math.PI / 2 + 0.7 * Math.sin(u * 2.4)"
+   ],
+   "a": [
+    "pareja"
+   ],
+   "camara": "medio 12 15 acercar",
+   "lejos": 1.2
+  },
+  {
+   "en": [
+    4,
+    "arena"
+   ],
+   "cuenta": "La cáscara áspera parece tener arena pegada",
+   "con": [
+    "aspero"
+   ],
+   "causa": "nos acercamos al huevo raro",
+   "js": [
+    "hAsp.poner(t, { giro: -1.45 + u * 0.5 })"
+   ],
+   "a": [
+    "aspero"
+   ],
+   "camara": "detalle 3 6 acercar",
+   "lejos": 0.31,
+   "cosas": {
+    "pareja": null,
+    "clueca": null,
+    "aspero": {
+     "en": [
+      0,
+      0.9,
+      -0.6
+     ]
+    }
+   }
+  },
+  {
+   "en": [
+    5
+   ],
+   "cuenta": "La cáscara se fabrica dentro de la gallina",
+   "con": [
+    "gallinota",
+    "fabrica"
+   ],
+   "lugar": "patio",
+   "une": "vamos a donde nace el huevo",
+   "causa": "la respuesta está en la gallina",
+   "cosas": {
+    "gallinota": {
+     "en": [
+      -0.05,
+      0,
+      -0.82
+     ]
+    },
+    "fabrica": {
+     "en": [
+      0,
+      0.716,
+      0.1
+     ]
+    }
+   },
+   "js": [
+    "vTal.poner(t, { calcio: 0.05 }); vGal.cabeza.rotation.z = 0.12 * Math.sin(u * 5)"
+   ],
+   "a": [
+    "gallinota"
+   ],
+   "camara": "amplio 2 4 acercar",
+   "lejos": 8.091
+  },
+  {
+   "en": [
+    5,
+    "veinte"
+   ],
+   "cuenta": "Pasa unas veinte horas fabricando la cáscara",
+   "con": [
+    "fabrica"
+   ],
+   "causa": "entramos en la panza",
+   "js": [
+    "vTal.poner(t, { calcio: 0.15, reloj: ss(0, 2, u) })"
+   ],
+   "a": [
+    "fabrica"
+   ],
+   "camara": "medio 14 2 acercar",
+   "lejos": 3.708
+  },
+  {
+   "en": [
+    6
+   ],
+   "cuenta": "Dentro lo van cubriendo de calcio",
+   "con": [
+    "fabrica"
+   ],
+   "causa": "empieza el trabajo",
+   "js": [
+    "vTal.poner(t, { calcio: ss(0, 3, u) * 0.8, rocio: ss(0, 0.4, u), reloj: 1 })"
+   ],
+   "a": [
+    "fabrica"
+   ],
+   "camara": "primer -4 3 orbitar",
+   "lejos": 3.5
+  },
+  {
+   "en": [
+    6,
+    "parejo"
+   ],
+   "cuenta": "Si todo va bien, la cáscara queda pareja y lisa",
+   "con": [
+    "fabrica"
+   ],
+   "causa": "termina de cubrirlo",
+   "js": [
+    "vTal.poner(t, { calcio: 1, rocio: 0.35, reloj: 0 })"
+   ],
+   "a": [
+    "fabrica"
+   ],
+   "camara": "detalle -20 4 acercar",
+   "lejos": 1.912
+  },
+  {
+   "en": [
+    7
+   ],
+   "cuenta": "Un susto altera el trabajo de la gallina",
+   "con": [
+    "fabrica",
+    "perro",
+    "ladrido"
+   ],
+   "causa": "un perro le ladra",
+   "cosas": {
+    "perro": {
+     "en": [
+      0.9,
+      0,
+      0.95
+     ],
+     "giro": -105
+    },
+    "ladrido": {
+     "en": [
+      0.5,
+      1.2,
+      1.15
+     ]
+    }
+   },
+   "js": [
+    "vTal.poner(t, { calcio: 1, rocio: 1, sacudida: 1 }); vPerro.poner(t, { boca: Math.abs(Math.sin(t * 11)), cola: 0.6 }); vPerro.grupo.position.x = 0.9 - 0.06 * Math.abs(Math.sin(t * 11)); aletear(vGal, t, 1); vGuau.scale.setScalar(0.8 + 0.25 * Math.abs(Math.sin(t * 11)))"
+   ],
+   "a": [
+    "fabrica",
+    "perro"
+   ],
+   "camara": "amplio 14 8 quieta",
+   "lejos": 6.4
+  },
+  {
+   "en": [
+    7,
+    "comida"
+   ],
+   "cuenta": "O la comida de la gallina trae demasiado calcio",
+   "con": [
+    "comida",
+    "letrero"
+   ],
+   "causa": "la otra causa está en su comedero",
+   "cosas": {
+    "perro": null,
+    "comida": {
+     "en": [
+      0.55,
+      0,
+      1.25
+     ]
+    },
+    "ladrido": null,
+    "letrero": {
+     "en": [
+      0.55,
+      0.34,
+      0.78
+     ]
+    }
+   },
+   "js": [
+    "vCom.scale.setScalar(1.5); vTal.poner(t, { calcio: 1, rocio: 1 }); picar(vGal, u)"
+   ],
+   "a": [
+    "comida"
+   ],
+   "camara": "medio 7 22 acercar",
+   "lejos": 2.8
+  },
+  {
+   "en": [
+    7,
+    "sobrante"
+   ],
+   "cuenta": "El calcio que sobra se queda pegado encima en granitos",
+   "con": [
+    "fabrica"
+   ],
+   "causa": "el calcio de más va al huevo",
+   "cosas": {
+    "comida": null,
+    "letrero": null
+   },
+   "js": [
+    "vTal.poner(t, { calcio: 1, rocio: 1, grumos: ss(0, 1.3, u) })"
+   ],
+   "a": [
+    "fabrica"
+   ],
+   "camara": "primer 24 6 acercar",
+   "lejos": 1.801
+  },
+  {
+   "en": [
+    8
+   ],
+   "cuenta": "La prueba: pasar el dedo por la cáscara",
+   "con": [
+    "granudo",
+    "dedo"
+   ],
+   "lugar": "barra",
+   "une": "de vuelta en la cocina con el huevo en la mano",
+   "causa": "toca comprobar qué son",
+   "cosas": {
+    "granudo": {
+     "en": [
+      -0.04,
+      0.9,
+      -0.62
+     ]
+    },
+    "dedo": {
+     "en": [
+      0.04,
+      1.0,
+      -0.56
+     ]
+    },
+    "aspero": null
+   },
+   "js": [
+    "hDedo.poner(t, { giro: -0.1 }); const v = Math.sin(u * 4); vDedo.position.set(-0.044 + 0.012 * v, 0.988 + 0.022 * v, -0.546); vDedo.rotation.set(0, -0.45, -0.75)"
+   ],
+   "a": [
+    "granudo"
+   ],
+   "camara": "medio -18 12 acercar",
+   "lejos": 0.627
+  },
+  {
+   "en": [
+    8,
+    "granitos"
+   ],
+   "cuenta": "Raspa como lija: son granitos de calcio por fuera",
+   "con": [
+    "granudo",
+    "dedo"
+   ],
+   "causa": "se ve lo que toca el dedo",
+   "js": [
+    "hDedo.poner(t, { giro: -0.1 }); const v = Math.sin(u * 5); vDedo.position.set(-0.042 + 0.014 * v, 0.99 + 0.016 * v, -0.546); vDedo.rotation.set(0, -0.45, -0.75)"
+   ],
+   "a": [
+    "granudo"
+   ],
+   "camara": "detalle 22 10 acercar",
+   "lejos": 0.364
+  },
+  {
+   "en": [
+    9
+   ],
+   "cuenta": "Con la cáscara entera se cocina como siempre",
+   "con": [
+    "sarten",
+    "aspero"
+   ],
+   "causa": "si es calcio y está entero, se usa",
+   "cosas": {
+    "granudo": null,
+    "dedo": null,
+    "sarten": {
+     "en": [
+      -0.03,
+      0.9,
+      -0.66
+     ]
+    },
+    "aspero": {
+     "en": [
+      -0.04,
+      0.9,
+      -0.482
+     ]
+    }
+   },
+   "js": [
+    "vSar.grupo.scale.setScalar(0.34); hAsp.grupo.visible = u < 1.7; hAsp.poner(t, { giro: -1.45 + u * 1.6 }); vSar.poner(t, { cae: ss(1.7, 2.2, u) })"
+   ],
+   "a": [
+    "sarten"
+   ],
+   "camara": "medio 2 39 acercar",
+   "lejos": 0.95
+  },
+  {
+   "en": [
+    9,
+    "cuídalo"
+   ],
+   "cuenta": "Con una bolita grande hay que tratarlo con cuidado, se rompe",
+   "con": [
+    "bolota"
+   ],
+   "causa": "queda el caso de la bolita grande",
+   "cosas": {
+    "sarten": null,
+    "bolota": {
+     "en": [
+      0,
+      0.9,
+      -0.6
+     ]
+    },
+    "aspero": null
+   },
+   "js": [
+    "hGrande.poner(t, { grieta: ss(0.7, 2.3, u), giro: 0.12 * Math.sin(u * 2) })"
+   ],
+   "a": [
+    "bolota"
+   ],
+   "camara": "primer -24 8 acercar",
+   "lejos": 0.503
+  },
+  {
+   "en": [
+    10
+   ],
+   "cuenta": "No todo lo que aparece en un huevo es calcio",
+   "con": [
+    "campana"
+   ],
+   "causa": "hay otros casos distintos",
+   "luz": "noche",
+   "cosas": {
+    "bolota": null,
+    "campana": {
+     "en": [
+      0,
+      0.9,
+      -0.68
+     ]
+    }
+   },
+   "js": [
+    "vCam.grupo.scale.setScalar(0.42); vCam.poner(t, { giro: u * 0.4 })"
+   ],
+   "a": [
+    "campana"
+   ],
+   "camara": "medio 20 16 acercar",
+   "lejos": 0.873
+  },
+  {
+   "en": [
+    10,
+    "tirarlo"
+   ],
+   "cuenta": "Lo que sí obliga a tirarlo se explica en la segunda parte",
+   "con": [
+    "campana"
+   ],
+   "causa": "se guarda para la segunda parte",
+   "titulo": {
+    "texto": "PARTE 2",
+    "y": 300
+   },
+   "js": [
+    "vCam.grupo.scale.setScalar(0.42); vCam.poner(t, { giro: -0.3 + u * 0.3 })"
+   ],
+   "a": [
+    "campana"
+   ],
+   "camara": "primer -4 22 alejar",
+   "lejos": 0.84
+  },
+  {
+   "en": [
+    11
+   ],
+   "cuenta": "Ella pregunta si tú te lo comerías, con el huevo ya frito",
+   "con": [
+    "rosa",
+    "platillo"
+   ],
+   "lugar": "cocina",
+   "une": "cierra en la cocina donde empezó",
+   "causa": "le toca decidir a quien mira",
+   "gente": {
+    "rosa": {
+     "en": [
+      -0.1,
+      0.05
+     ],
+     "cara": "feliz",
+     "ve": "camara",
+     "tiene": "platillo enseña"
+    }
+   },
+   "cosas": {
+    "huevocae": null,
+    "basurero": null,
+    "gallina": {
+     "en": [
+      0.27,
+      0.9,
+      -0.7
+     ],
+     "giro": -95
+    }
+   },
+   "js": [
+    "picar(galA, u, 0.4)"
+   ],
+   "a": [
+    "rosa"
+   ],
+   "camara": "medio 4 8 acercar",
+   "lejos": 2.3
+  },
+  {
+   "en": [
+    11,
+    "comerías"
+   ],
+   "cuenta": "¿Te lo comerías o te da desconfianza?",
+   "con": [
+    "rosa",
+    "platillo"
+   ],
+   "causa": "se queda esperando tu respuesta",
+   "gente": {
+    "rosa": {
+     "cara": "duda"
+    }
+   },
+   "a": [
+    "rosa"
+   ],
+   "camara": "medio -10 6 acercar",
+   "lejos": 2.7
+  }
+ ]
+}

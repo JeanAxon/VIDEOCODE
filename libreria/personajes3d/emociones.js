@@ -49,7 +49,10 @@ export const SIN_PORTE = { porte: [0, 0, 0, 0, 0, 0], temblor: [0, 0, 0, 0], rub
 
 /** Brazo libre (s: 1 su izquierda, -1 su derecha), en metros desde la cadera, según la emoción. null: el brazo cuelga como siempre. */
 export function brazosDe(p, emo, s, reposo) {
-  const F = p.ficha; const L = F.brazo[0] + F.brazo[1]; const h = F.hombro[1]; const caido = (fuera, frente, alza, pose, palma, X = EXAGERA.brazos) => ({ ...reposo, en: [reposo.en[0] + s * fuera * L * X, reposo.en[1] + alza * L * X, reposo.en[2] + frente * L * X], pose, ...(palma && { palma }) });
+  const F = p.ficha; const L = F.brazo[0] + F.brazo[1]; const h = F.hombro[1];
+  // un brazo libre nunca pide más de lo que mide: queda margen para cuando el cuerpo se echa atrás
+  const alcanza = (q) => { const H = [s * F.hombro[0], h, 0]; const d = q.map((v, i) => v - H[i]); const l = Math.hypot(...d); const k = Math.min(1, (0.88 * L) / l); return H.map((v, i) => v + d[i] * k); };
+  const caido = (fuera, frente, alza, pose, palma, X = EXAGERA.brazos) => ({ ...reposo, en: alcanza([reposo.en[0] + s * fuera * L * X, reposo.en[1] + alza * L * X, reposo.en[2] + frente * L * X]), pose, ...(palma && { palma }) });
   const pecho = (y) => (p.vestido?.radio || p.rTorso || (() => 0.31))(y) * (F.hondo || 0.8) + (p.frente?.(y) || 0); const juntas = (y, z, dedos) => ({ loc: true, en: [s * 0.052, y, Math.max(z, pecho(y) + 0.13)], dedos: [-s * 0.22, ...dedos], palma: [-s, 0.05, 0.05], pose: 'abierta', codo: [s, -0.7, -0.2] });
   switch (emo) {
     case 'susto': return { loc: true, en: [s * (F.hombro[0] + 0.19), h - 0.02 * L, Math.max(0.52 * L, pecho(h - 0.10 * L) + 0.14)], dedos: [-s * 0.12, 1, 0.1], palma: [-s * 0.1, -0.1, 1], pose: 'abierta', codo: [s * 0.7, -1, -0.2] };

@@ -1,0 +1,19 @@
+{
+  "version": "receta_gancho/1",
+  "receta": "recorrido",
+  "elegidaPor": "encaje",
+  "motivo": "se sigue a un hombre que hizo lo sensato y tiene que decidir qué hacer con el nombre del papel",
+  "candidatas": [
+    {
+      "receta": "recorrido",
+      "motivo": "se sigue a un hombre que hizo lo sensato y tiene que decidir qué hacer con el nombre del papel",
+      "puntos": 3
+    },
+    {
+      "receta": "perdida_inmediata",
+      "motivo": "el día que falta, el dinero va a otra persona",
+      "puntos": 2
+    }
+  ],
+  "fecha": "2026-12-29T19:34:19.294Z"
+}

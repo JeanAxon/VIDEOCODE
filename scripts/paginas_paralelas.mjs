@@ -16,15 +16,17 @@ export const revisionesALaVez = () => (enColab() && nucleos() >= 6 ? 5 : 2);
 export const procesosDeRender = () => (enColab() ? Math.max(2, nucleos() - 2) : 2);
 
 /** Página con el proyecto cargado y listo para irAFrame(). `preparar(pagina)` corre antes de cargar. */
-export async function abrirProyecto(navegador, { url, tiempos = null, preparar = null, omitirFrameInicial = false, ...opciones }) {
+export async function abrirProyecto(navegador, { url, tiempos = null, preparar = null, omitirFrameInicial = false, esperaMs = 90000, ...opciones }) {
   const pagina = await navegador.newPage({ viewport: { width: 720, height: 1280 }, deviceScaleFactor: 1, ...opciones });
   await preparar?.(pagina);
   if (omitirFrameInicial === true) {
     await pagina.addInitScript(() => { window.__VIDEOCODE_OMITIR_FRAME_INICIAL__ = true; });
   }
   if (tiempos) await pagina.addInitScript((d) => { window.__VIDEOCODE_AUDIO_TIEMPOS__ = d; }, tiempos);
-  await pagina.goto(url, { waitUntil: 'domcontentloaded' });
-  await pagina.waitForFunction(() => window.__VIDEOCODE_LISTO__ === true, null, { timeout: 90000 });
+  try {
+    await pagina.goto(url, { waitUntil: 'domcontentloaded' });
+    await pagina.waitForFunction(() => window.__VIDEOCODE_LISTO__ === true, null, { timeout: esperaMs });
+  } catch (e) { await pagina.close().catch(() => {}); throw e; }
   return pagina;
 }
 

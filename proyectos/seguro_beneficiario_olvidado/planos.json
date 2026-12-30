@@ -1,0 +1,110 @@
+{
+  "importa": ["import { crearPoliza, crearPolizaRetiro, crearSalaDinero, crearAseguradora, crearRecuerdo, crearPastel, crearComoda, crearRincon } from '../../utileria/escenarios.js';"],
+  "casa": { "tema": "moderna" },
+  "reparto": {
+    "ernesto": ["vecino", { "bigote": true, "lentes": true, "pelo": "#b4aea8", "colores": { "ropa": "#2f5f8a" } }],
+    "lucia": ["madre", { "colores": { "ropa": "#2f7a68" } }],
+    "marta": ["mama", { "pelo": "#8a2f1c", "labio": "#c0182e", "colores": { "ropa": "#b3173f" } }],
+    "hija": "hija",
+    "empleada": "nuera",
+    "vecina": "oyente"
+  },
+  "cosas": {
+    "billete": { "objeto": "billete", "opciones": { "texto": "SEGURO", "tamano": 1.4 } },
+    "carpeta": { "objeto": "hoja", "opciones": { "texto": "MI SEGURO" } },
+    "testamento": { "objeto": "hoja", "opciones": { "texto": "TESTAMENTO" } },
+    "poliza": { "js": "crearPoliza()" },
+    "retiro": { "js": "crearPolizaRetiro()" },
+    "pastel": { "js": "crearPastel()" },
+    "comoda": { "js": "crearComoda()" }
+  },
+  "lugares": {
+    "boveda": { "fondo": "#1c2d40", "js": ["crearSalaDinero()"] },
+    "aseg": { "fondo": "#d7e3e0", "js": ["crearAseguradora()"] },
+    "aseg2": { "fondo": "#e2d8e8", "js": ["crearAseguradora({ letrero: 'AHORRO PARA EL RETIRO', pared: '#e2d8e8' })"] },
+    "recuerdo": { "fondo": "#c9a878", "js": ["crearRecuerdo()"] },
+    "rincon": { "fondo": "#c8b39a", "js": ["crearRincon()"] }
+  },
+  "nombra": {
+    "ex": "marta",
+    "seguro": ["billete", "poliza"],
+    "carpeta": "carpeta",
+    "esposa": ["lucia", "marta"],
+    "suyo": "carpeta",
+    "ahorro": "retiro",
+    "salir": "-figurado: es «al salir», no hay nada que dibujar",
+    "protegida": "-figurado: es lo que cree esa persona",
+    "regalo": "carpeta",
+    "testamento": "testamento",
+    "aseguradora": ["poliza", "empleada"],
+    "papel": "poliza",
+    "póliza": ["poliza", "comoda"],
+    "hija": "hija",
+    "retiro": "retiro",
+    "nombre": ["poliza", "retiro"],
+    "cajón": "comoda",
+    "familia": ["lucia", "hija", "vecina"]
+  },
+  "planos": [
+    { "en": [1], "cuenta": "La ex se está llevando el dinero del seguro de Ernesto", "con": ["ernesto", "marta", "billete"], "lugar": "boveda",
+      "gente": { "ernesto": { "en": [-0.48, 0], "cara": "susto", "ve": "marta" }, "marta": { "en": [0.48, 0], "cara": "picaro", "ve": "camara" } },
+      "cosas": { "billete": { "viaja": [[-0.12, 1.05, 0.3], "marta"], "t": "ex" } },
+      "titulo": "TU EX PUEDE COBRAR", "a": ["ernesto", "marta"], "camara": "medio 0 6 acercar" },
+    { "en": [1, "seguro"], "cuenta": "La ex enseña feliz el dinero que era del seguro", "con": ["marta", "billete"], "gente": { "marta": { "tiene": "billete enseña", "cara": "risa" } }, "a": "marta", "camara": "medio 12 4 acercar", "causa": "ya lo tiene en la mano" },
+    { "en": [1, "aunque"], "cuenta": "Él pagó sin fallar y no lo puede creer", "con": ["ernesto"], "gente": { "ernesto": { "cara": "susto", "gesto": "manos a la cabeza", "ve": "camara" } }, "a": "ernesto", "camara": "primer -10 3 acercar", "causa": "él ve que su dinero se fue" },
+
+    { "en": [2], "cuenta": "Ernesto lleva veinticinco años pagando y hoy celebra con su esposa", "con": ["ernesto", "pastel", "carpeta"], "cuarto": "cocina", "hora": "atardecer", "une": "cómo empezó todo: la cena de aniversario",
+      "gente": { "ernesto": { "en": "silla1", "cara": "feliz", "tiene": "carpeta" }, "lucia": { "en": "silla3", "cara": "feliz", "ve": "ernesto" } },
+      "cosas": { "pastel": { "sobre": "mesa" }, "billete": null },
+      "titulo": "25 AÑOS PAGANDO", "a": ["ernesto", "lucia"], "camara": "medio 20 14 acercar", "causa": "antes de eso, todo iba bien" },
+    { "en": [2, "hoy"], "cuenta": "Le entrega la póliza como regalo", "con": ["ernesto", "lucia", "carpeta"], "gente": { "ernesto": { "cara": "feliz", "ve": "lucia" } }, "cosas": { "carpeta": { "viaja": ["ernesto", "lucia"], "t": "regalo" } }, "a": ["ernesto", "lucia"], "camara": "medio -18 12", "causa": "quiere que ella vea lo que pagó por ella" },
+
+    { "en": [3], "cuenta": "Lucía abre la carpeta sonriendo", "con": ["lucia", "carpeta"], "gente": { "lucia": { "tiene": "carpeta enseña", "cara": "feliz", "ve": "carpeta" } }, "a": "lucia", "camara": "primer 10 8 acercar", "causa": "ya la tiene en la mano" },
+    { "en": [3, "busca"], "cuenta": "Ella busca quién va a cobrar y algo no le cuadra", "con": ["lucia", "poliza"], "lugar": "boveda", "une": "vemos la hoja que ella lee",
+      "gente": { "lucia": { "en": [-0.72, 0.15], "cara": "duda", "ve": "poliza", "tiene": null } },
+      "luz": "banco", "cosas": { "carpeta": null, "poliza": { "en": [0.12, 0, -0.2], "poner": { "lupa": [0, 1] } } }, "a": ["poliza", "lucia"], "camara": "medio 0 4 acercar", "causa": "lee renglón por renglón" },
+    { "en": [3, "Marta"], "cuenta": "El nombre escrito es Marta", "con": ["poliza"], "titulo": { "texto": "¿MARTA?", "y": 0.2 }, "cosas": { "poliza": { "poner": {} } }, "a": "poliza", "camara": "primer 0 2 golpe", "causa": "la lupa llegó al nombre" },
+
+    { "en": [4], "cuenta": "Marta fue la primera esposa de Ernesto", "con": ["marta", "ernesto"], "lugar": "recuerdo", "luz": "atardecer", "une": "quién es ella",
+      "gente": { "marta": { "en": [0.42, 0], "cara": "picaro", "ve": "camara" }, "ernesto": { "en": [-0.45, 0], "cara": "preocupado", "ve": "marta" } },
+      "a": ["ernesto", "marta"], "camara": "medio 6 5 acercar", "causa": "Lucía preguntó quién es Marta" },
+    { "en": [4, "no"], "cuenta": "No la ve hace dieciocho años", "con": ["marta", "ernesto"], "gente": { "marta": { "camina": [0.68, -0.35], "cara": "picaro", "ritmo": "paseo" }, "ernesto": { "cara": "triste", "ve": "camara" } }, "a": ["ernesto", "marta"], "camara": "amplio -12 4", "causa": "cada quien siguió su camino" },
+
+    { "en": [5], "cuenta": "Ernesto decide hacer un testamento", "con": ["ernesto", "testamento"], "cuarto": "cocina", "hora": "atardecer", "une": "vuelve a la mesa del aniversario",
+      "gente": { "ernesto": { "en": "silla1", "cara": "feliz", "tiene": "testamento enseña", "ve": "lucia" }, "lucia": { "en": "silla3", "cara": "duda", "tiene": null } },
+      "cosas": { "carpeta": null }, "titulo": "UN TESTAMENTO", "a": "ernesto", "camara": "medio 14 10 acercar", "causa": "quiere arreglarlo hoy mismo" },
+    { "en": [5, "dejarle"], "cuenta": "Le pasa el testamento a Lucía para dejarle todo", "con": ["ernesto", "lucia", "testamento"], "gente": { "lucia": { "cara": "alivio", "ve": "testamento" }, "ernesto": { "cara": "feliz", "ve": "lucia" } }, "cosas": { "testamento": { "viaja": ["ernesto", "lucia"], "t": "Lucía" } }, "a": ["ernesto", "lucia"], "camara": "medio -16 12", "causa": "cree que con eso queda resuelto" },
+
+    { "en": [6], "cuenta": "El testamento no alcanza contra la póliza", "con": ["lucia", "testamento", "poliza"], "lugar": "boveda", "une": "frente a la hoja de la póliza",
+      "gente": { "lucia": { "en": [-0.74, 0.1], "cara": "duda", "giro": 25, "tiene": "testamento enseña", "ve": "camara" }, "marta": { "en": [0.82, 0.05], "cara": "picaro", "ve": "camara" } },
+      "cosas": { "poliza": { "en": [0.02, 0, -0.3] } }, "titulo": "NO SUELE BASTAR", "a": ["lucia", "marta"], "camara": "amplio 0 5 acercar", "causa": "ahora prueba si el testamento sirve" },
+    { "en": [6, "paga"], "cuenta": "La aseguradora le paga a la que está en el papel", "con": ["marta", "billete"], "gente": { "marta": { "cara": "risa" }, "lucia": { "tiene": null } }, "cosas": { "testamento": null, "billete": { "viaja": ["arriba", "marta"], "t": "paga" } }, "a": ["marta", "billete"], "camara": "medio 0 5", "causa": "el dinero sigue el nombre", "fuente": "Ley sobre el Contrato de Seguro, art. 175" },
+    { "en": [6, "nombre"], "cuenta": "Manda el nombre escrito", "con": ["poliza"], "cosas": { "billete": null }, "a": "poliza", "camara": "primer 8 3 acercar", "causa": "por eso el dinero se fue con ella", "fuente": "Ley sobre el Contrato de Seguro, art. 175" },
+
+    { "en": [7], "cuenta": "Si renunció a cambiarlo, el nombre queda con candado", "con": ["poliza"], "cosas": { "poliza": { "poner": { "candado": [0, 1] } } }, "titulo": "¿Y SI RENUNCIÓ?", "a": "poliza", "camara": "medio -8 4 acercar", "causa": "puede haber algo peor", "fuente": "Art. 176" },
+    { "en": [7, "porque"], "cuenta": "Ernesto se espanta: no podría moverlo", "con": ["ernesto", "poliza"], "gente": { "ernesto": { "en": [-0.8, 0.3], "cara": "susto", "gesto": "limpiarse la frente", "ve": "camara" } }, "salen": ["lucia", "marta"], "cosas": { "poliza": { "poner": { "candado": 1 } }, "billete": null }, "a": ["ernesto", "poliza"], "camara": "medio -4 4 acercar", "causa": "entiende lo que significaría" },
+
+    { "en": [8], "cuenta": "Revisa la póliza renglón por renglón", "con": ["ernesto", "poliza"], "gente": { "ernesto": { "en": [-0.68, 0.2], "cara": "determinado", "ve": "poliza", "gesto": "señalar" } }, "salen": ["marta", "lucia"], "cosas": { "poliza": { "poner": { "lupa": [0, 1] } }, "testamento": null }, "a": ["ernesto", "poliza"], "camara": "medio 0 4 acercar", "causa": "tiene que saber si firmó eso", "cambia": { "ernesto": "se acerca a leer la hoja" } },
+    { "en": [8, "suerte"], "cuenta": "No hay ninguna renuncia: todavía puede cambiarlo", "con": ["ernesto", "lucia"], "gente": { "ernesto": { "cara": "alivio", "ve": "lucia" }, "lucia": { "en": [0.82, 0.1], "cara": "alivio", "ve": "ernesto" } }, "cambia": { "lucia": "llega a ver el resultado" }, "cosas": { "poliza": { "poner": {} } }, "titulo": { "texto": "SIN CANDADO", "y": 0.2 }, "a": ["ernesto", "lucia"], "camara": "medio -8 5", "causa": "la lupa no encontró nada" },
+
+    { "en": [9], "cuenta": "No espera al lunes: va a la aseguradora", "con": ["ernesto", "empleada"], "lugar": "aseg", "une": "esa misma mañana",
+      "gente": { "ernesto": { "camina": [[-1.5, 0.5], [0.25, -0.1]], "cara": "determinado", "ritmo": "prisa" }, "empleada": { "en": [1.22, -1.05], "cara": "feliz", "ve": "ernesto" } },
+      "cosas": { "poliza": null }, "titulo": "HOY, NO EL LUNES", "a": ["ernesto", "empleada"], "camara": "amplio -10 8", "causa": "ya sabe que puede cambiarlo" },
+    { "en": [9, "escribe"], "cuenta": "Escribe el nombre de Lucía en lugar de Marta", "con": ["ernesto", "poliza"], "gente": { "ernesto": { "en": [-0.72, 0.15], "giro": 30, "cara": "feliz", "ve": "poliza", "gesto": "señalar" } }, "cosas": { "poliza": { "en": [0.1, 0, -0.35], "poner": { "tachado": [0, 1] } } }, "a": ["ernesto", "poliza"], "camara": "medio -28 4 acercar", "causa": "llena el cambio", "cambia": { "ernesto": "se acerca a la hoja a escribir" } },
+    { "en": [9, "Lucía"], "cuenta": "Cae el sello: ahora cobra Lucía", "con": ["poliza"], "cosas": { "poliza": { "poner": { "tachado": 1, "sello": [0, 1] } } }, "a": "poliza", "camara": "primer -6 3 golpe", "causa": "la empleada sella el cambio" },
+
+    { "en": [10], "cuenta": "Anota a su hija como segunda", "con": ["hija", "poliza"], "gente": { "hija": { "en": [0.82, 0.2], "giro": -25, "cara": "sorpresa", "ve": "poliza" }, "ernesto": { "en": [-0.7, 0.15], "giro": 25, "cara": "feliz", "ve": "hija" } }, "cosas": { "poliza": { "poner": { "tachado": 1, "sello": 1, "segunda": 1 } } }, "a": ["ernesto", "hija"], "camara": "medio 0 5 acercar", "causa": "quiere un respaldo" },
+    { "en": [10, "por"], "cuenta": "Si Lucía no puede cobrar, está su hija", "con": ["hija", "ernesto"], "gente": { "hija": { "cara": "feliz", "ve": "ernesto" }, "ernesto": { "cara": "tierno", "ve": "hija" } }, "a": ["ernesto", "hija"], "camara": "medio -16 4 acercar", "causa": "ella entiende para qué es" },
+
+    { "en": [11], "cuenta": "Pregunta también por su ahorro para el retiro", "con": ["ernesto", "empleada", "retiro"], "lugar": "aseg2", "une": "antes de irse",
+      "gente": { "ernesto": { "en": [0.2, -0.05], "cara": "calma", "ve": "empleada" }, "empleada": { "en": [1.22, -1.05], "cara": "preocupado", "ve": "ernesto", "habla": true } },
+      "cosas": { "poliza": null, "retiro": { "en": [-0.6, 0, -0.45], "poner": { "nombre": "· · ·" } } }, "a": ["ernesto", "empleada", "retiro"], "salen": ["lucia"], "camara": "amplio -6 8 acercar", "causa": "ya de salida se acuerda de otro papel" },
+    { "en": [11, "ahí"], "cuenta": "En el retiro también está escrito el nombre de la ex", "con": ["retiro", "marta"], "gente": { "marta": { "en": [0.9, -0.35], "cara": "picaro", "ve": "camara" }, "ernesto": { "en": [-0.8, 0.2], "cara": "sorpresa", "ve": "retiro" } }, "salen": ["empleada"], "cosas": { "retiro": { "en": [0.05, 0, -0.3], "poner": {} } }, "titulo": "TAMBIÉN AQUÍ", "a": ["retiro", "marta"], "camara": "medio 14 6 acercar", "causa": "abren la otra hoja" },
+    { "en": [11, "cambia"], "cuenta": "Lo cambia también y Marta se queda sin nada", "con": ["retiro", "marta"], "gente": { "marta": { "cara": "enojo", "ve": "retiro", "gesto": "rechazar" }, "ernesto": { "cara": "determinado" } }, "cosas": { "retiro": { "poner": { "tachado": [0, 1], "sello": [0, 1] } } }, "a": ["retiro", "marta"], "camara": "medio 8 4 quieta", "causa": "ya sabe cómo se hace" },
+
+    { "en": [12], "cuenta": "Hay quien guarda su póliza en un cajón sin mirarla", "con": ["vecina", "comoda"], "lugar": "rincon", "une": "ahora, alguien que conoces",
+      "gente": { "vecina": { "en": [-0.7, 0.15], "cara": "feliz", "ve": "camara" } },
+      "cosas": { "comoda": { "en": [0.2, 0, -0.4], "poner": { "abierto": [0, 1] } }, "retiro": null }, "titulo": "¿Y LA TUYA?", "a": ["vecina", "comoda"], "camara": "medio 6 14 acercar", "causa": "piensa en alguien cercano" },
+    { "en": [12, "familia"], "cuenta": "Ernesto y los suyos piden que se lo mandes a esa persona", "con": ["ernesto", "lucia", "hija"], "gente": { "ernesto": { "en": [0, 0.2], "giro": 0, "cara": "feliz", "ve": "camara", "gesto": "explicar" }, "lucia": { "en": [-0.62, 0], "giro": 12, "cara": "feliz", "ve": "camara", "tiene": null }, "hija": { "en": [0.62, 0], "giro": -12, "cara": "feliz", "ve": "camara" } }, "salen": ["vecina"], "cosas": { "comoda": null }, "titulo": "MÁNDASELO", "a": ["lucia", "hija"], "camara": "medio 0 5 alejar", "causa": "quien sí revisó el suyo te lo pide" }
+  ]
+}

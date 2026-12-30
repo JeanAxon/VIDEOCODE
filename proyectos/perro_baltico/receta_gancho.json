@@ -1,0 +1,19 @@
+{
+  "version": "receta_gancho/1",
+  "receta": "caso_real",
+  "elegidaPor": "encaje",
+  "motivo": "es un rescate verdadero de 2010 con fuentes de prensa y se cuenta en dos frases",
+  "candidatas": [
+    {
+      "receta": "caso_real",
+      "motivo": "es un rescate verdadero de 2010 con fuentes de prensa y se cuenta en dos frases",
+      "puntos": 4.8
+    },
+    {
+      "receta": "recorrido",
+      "motivo": "a un perro y a unos marineros les pasa algo y tienen que decidir, con cambios de sentimiento claros",
+      "puntos": 2
+    }
+  ],
+  "fecha": "2026-12-29T19:34:31.519Z"
+}

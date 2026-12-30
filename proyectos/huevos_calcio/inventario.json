@@ -1,0 +1,16 @@
+{
+ "numeros": {
+  "1": "piezas_directo/naturaleza.js#crearPerro",
+  "2": "piezas_directo/cocina.js#crearPlatoConHuevo",
+  "3": "piezas_directo/cocina.js#crearPilaPlatos",
+  "4": "piezas_directo/gallina.js#crearGallina",
+  "5": "piezas_directo/mecanica.js#crearTacoLija",
+  "6": "libreria/2d_animal#perro",
+  "7": "libreria/2d_objeto#plato_huevos",
+  "8": "libreria/2d_objeto#plato_vacio"
+ },
+ "elegidas": [
+  "piezas_directo/naturaleza.js#crearPerro",
+  "piezas_directo/gallina.js#crearGallina"
+ ]
+}

@@ -1,5 +1,7 @@
 # Guía Oficial del Modo Fábrica (`escenas/1` · `papel2d` v1.2.0)
 
+> **Alcance:** Papel 2D está retirado: esta guía solo sirve para mantener videos que ya lo usan. En 2D, los nuevos usan `vc-laboratorio2d`.
+
 > **Propósito:** producir shorts completos en Papel 2D Cinético definiendo los beats en `escenas.json` con componentes cerrados de `@libreria/papel2d/`, **sin carpeta `beats/` ni `utileria/` custom frágil por proyecto** (salvo `anclasPalabras.js` generado y beats ★ estrella en modo `custom`).
 
 ---
@@ -17,7 +19,7 @@
 ## 2. Flujo oficial paso a paso (0 re-síntesis innecesarias)
 
 1. **Narrativa natural (Fase 1):** redacta `proyectos/<id>/borrador_guion.md` sin SFX (ver `reglas/GUIA_BORRADOR_GUION.md`).
-2. **Compilar guion:** `npm run compilar:guion -- --proyecto=<id>` → genera `guion.json` con voz y la música adaptable del canal (`misterio`, a `-10 dB`).
+2. **Compilar guion:** `npm run compilar:guion -- --proyecto=<id>` → genera `guion.json` con voz y fondo de Stupy Doo (a `-10 dB`).
 3. **Voz y anclas:** `npm run audio -- --proyecto=<id>` + `npm run anclas:palabras -- --proyecto=<id>` (llena el caché SHA-256 de Qwen3-TTS y `utileria/anclasPalabras.js`).
 4. **Dirección visual declarativa:** escribe `proyectos/<id>/escenas.json` (`version: "escenas/1"`, `motor: "papel2d"`) declarando plantillas, props, temas/post-procesos y **SFX ligados a elementos animados**.
 5. **Sincronizar SFX sin re-sintetizar voz:**

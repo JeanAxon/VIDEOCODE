@@ -7,7 +7,25 @@
 > **Si también existe `proyectos/ducha_electrica_por_dentro/`:** es el plan alternativo (otro tema, mismo molde). No mezcles archivos entre ambos proyectos.
 
 <!-- AUTO:ESTADO_PLAN:INICIO -->
-<!-- Se actualiza automáticamente al correr el pipeline o `npm run estado:plan -- --proyecto=calefon_gas_por_dentro`. No lo edites a mano. -->
+## Estado vivo automático *(0 tokens · actualizado: 30/12/2026, 05:28:25)*
+> **No edites este bloque a mano.** Refresca con `node scripts/estado_plan.mjs --proyecto=calefon_gas_por_dentro` · Marca tandas revisadas con visión con `--visto=1-6`, `--visto=7-12`, `--visto=mp4`.
+
+**Progreso:** **1/7 pasos listos** · **Gasto:** sin medición aún (`npm run tokens:runs` al cerrar cada fase)
+
+### ▶ SIGUIENTE PASO: `C1.1` — Guion y manifiesto (`proyecto.json` + `guion.json`)
+```bash
+Ver Prompt Compuerta 1 (Fase 1A) en este plan
+```
+
+| Hecho | ID | Paso | Evidencia real en disco |
+|---|---|---|---|
+| [ ] | C1.1 | Guion y manifiesto (`proyecto.json` + `guion.json`) | falta crear |
+| [x] | C1.2 | Voz TTS + alineación (`audio` + `anclas:palabras`) | audio OK · anclas OK |
+| [ ] | C1.3 | Compuerta 1 QA (`--solo-guion-audio`) | sin ejecutar |
+| [ ] | C2.0 | Base visual + esqueletos (`--modo=estudio3d`) + utilería | modo:estudio3d · index:no · proyecto.js:no · utilería:1 · beats:0/12 |
+| [ ] | C2.1 | Tanda visual beats 1..6 + visión | 0/6 beats en disco |
+| [ ] | C2.2 | Tanda visual beats 7..12 + visión | 0/6 beats en disco |
+| [ ] | C2.5 | QA completo + mezcla pro (`−14 LUFS`) + render MP4 | qa:no · mezcla_pro:no · mp4:generado, falta --visto=mp4 |
 <!-- AUTO:ESTADO_PLAN:FIN -->
 
 ---

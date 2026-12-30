@@ -332,7 +332,7 @@ export { reconciliarTimeline };
 /** Voz de un video: la que ya tenía su guion.json o, si es nuevo, `vozVideosNuevos` de libreria/audio/catalogo.json. */
 export function vozDeProyecto(guionPrevio = null) {
   const catalogo = leerJsonOpcional(path.join(RAIZ_REPO, 'libreria', 'audio', 'catalogo.json'));
-  if (!guionPrevio) return catalogo?.vozVideosNuevos || 'voz_propia';
+  if (!guionPrevio) return catalogo?.vozVideosNuevos || 'narrador_principal';
   const previa = guionPrevio.voz || {};
   if (previa.referenciaWav) return path.basename(previa.referenciaWav, '.wav');
   return catalogo?.voces?.[previa.perfil] ? previa.perfil : 'voz_propia';

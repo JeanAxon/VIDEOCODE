@@ -2,7 +2,7 @@
   "version": "rasgos/1",
   "proyecto": "arbol_ingenieria",
   "creadoEn": "2026-12-25T12:23:04.851Z",
-  "actualizadoEn": "2026-12-25T12:23:04.851Z",
+  "actualizadoEn": "2026-12-29T15:25:58.063Z",
   "nota": "rasgos/prediccion/calidad se congelan una vez (usa --forzar para recalcular). lecturas[] acumula el rendimiento: ventana prematura = Día 0-1, no concluye; dia2 filtra; dia7 es estable. Las etiquetas son heurísticas del canal (APRENDIZAJES.md), no puertas de limites_duros.json.",
   "publicacion": {
     "idPublicacion": "29414695264890941",
@@ -60,6 +60,26 @@
       "compartidosPor1k": 1.098,
       "comentariosPor1k": 0,
       "guardadosPor1k": 2.2,
+      "etiquetas": [
+        "sospecha_gancho(ret<21%)",
+        "cierre_se_guarda_no_se_comparte"
+      ]
+    },
+    {
+      "leidoEn": "2026-12-29T15:25:58.063Z",
+      "datosGeneradosEn": "2026-12-29T15:15:30.333Z",
+      "diasAlGenerar": 19.8,
+      "ventana": "dia7",
+      "vistas": 912,
+      "retencionPct": 5.9,
+      "segundosMedios": 9.909,
+      "compartidos": 1,
+      "comentarios": 0,
+      "guardados": 2,
+      "reacciones": 16,
+      "compartidosPor1k": 1.096,
+      "comentariosPor1k": 0,
+      "guardadosPor1k": 2.19,
       "etiquetas": [
         "sospecha_gancho(ret<21%)",
         "cierre_se_guarda_no_se_comparte"

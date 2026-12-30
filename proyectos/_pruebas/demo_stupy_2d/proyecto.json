@@ -1,0 +1,14 @@
+{
+  "id": "_pruebas/demo_stupy_2d",
+  "titulo": "Catálogo enriquecido 2D estilo Stupy Doo (personajes, vehículos, animales, naturaleza, historia y espacio)",
+  "perfil": "stupy_doo",
+  "capturaSegura": true,
+  "resolucion": { "ancho": 720, "alto": 1280 },
+  "fps": 30,
+  "beats": [
+    { "id": "beat_01", "titulo": "Personaje, vehículo y árbol", "duracion": 3.4 },
+    { "id": "beat_02", "titulo": "Perro, gato y corazón", "duracion": 3.4 },
+    { "id": "beat_03", "titulo": "Pirámide, barco y avión", "duracion": 3.4 },
+    { "id": "beat_04", "titulo": "Cohete, planeta, trofeo y plano general", "duracion": 3.4 }
+  ]
+}

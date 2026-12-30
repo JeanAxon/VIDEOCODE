@@ -18,6 +18,7 @@ import { esChat } from './modo_rapido.mjs';
 import { estadoPrueba, exigirOficial, marcarPrueba } from './pruebas.mjs';
 import { construirPizarron } from './pizarron.mjs';
 import { SIN_DIA, apartado, cambiarRegistro, hoyTexto, leerRegistro, ponerPublicado } from './registro_canal.mjs';
+import { leerVersion } from './versiones.mjs';
 
 const DIA_MS = 86_400_000;
 const LEJOS = 1e15;
@@ -46,7 +47,7 @@ export function calcularCola(raiz = RAIZ, ahora = Date.now()) {
     if (apartado(registro, id)) continue;
     const empezado = !publicados[id] && Date.parse(empezados[id]) || 0; // el dueño lo puso en producción
     const deExentos = config.exentos.includes(id);
-    const oficial = estadoPrueba(id, raiz) === 'oficial'; // nació como prueba: sin predicción, pero se publica y se mide
+    const oficial = estadoPrueba(id, raiz) === 'oficial' || (Boolean(leerVersion(id, raiz)) && !estadoPrueba(id, raiz)); // nació como prueba o corrige otro video: sin predicción, pero se publica y se mide
     const prueba = estadoPrueba(id, raiz) === 'prueba';
     if (prueba && !empezado) { cola.pruebas.push(id); continue; }
     if (deExentos && !empezado) continue;
@@ -127,13 +128,21 @@ export function quePide(x) {
   return x.tarea === 'terminar' ? 'Terminarlo' : 'Hacerlo';
 }
 
+/** Qué archivo se sube: la copia de Facebook; si no está o es de un video anterior, cómo hacerla. */
+export function archivoParaSubir(id, raiz = RAIZ) {
+  const dir = path.join('salida', id), copia = path.join(dir, 'exportes', `${id}_facebook_reels.mp4`);
+  const fecha = (f) => fs.statSync(path.join(raiz, f), { throwIfNoEntry: false })?.mtimeMs ?? 0;
+  if (fecha(copia) > 0 && fecha(copia) >= fecha(path.join(dir, `${id}.mp4`))) return copia;
+  return `${path.join(dir, `${id}.mp4`)} (antes haz su copia para Facebook: npm run exportar:redes -- --proyecto=${id})`;
+}
+
 /** Lo único que toca hacer ahora: el primero de la cola que se pueda hacer. */
-export function siguientePaso({ lista, libres }) {
+export function siguientePaso({ lista, libres }, raiz = RAIZ) {
   const x = lista.find((y) => !y.espera);
   if (!x) return libres > 0 ? 'No hay nada pendiente: puedes empezar un video nuevo.' : 'Sube las capturas de los publicados cuando dejen de crecer.';
   if (x.sinLeer) return `Lee las capturas de «${x.id}», que ya están subidas: npm run rendimiento y un agente de VIDEOCODE con la skill vc-aprender.`;
   if (x.tarea === 'medir') return `Mira si «${x.id}» ya dejó de crecer (lleva una semana publicado) y deja sus capturas en proyectos/${x.id}/rendimiento/.`;
-  if (x.tarea === 'publicar') return `Publica «${x.id}» (${x.titulo}): salida/${x.id}/${x.id}.mp4.${x.sinTextos ? ' Le faltan los textos de publicación.' : ''}`;
+  if (x.tarea === 'publicar') return `Publica «${x.id}» (${x.titulo}): ${archivoParaSubir(x.id, raiz)}.${x.sinTextos ? ' Le faltan los textos de publicación.' : ''}`;
   return `${x.tarea === 'terminar' ? 'Termina' : 'Haz'} «${x.id}» (${x.titulo}).`;
 }
 

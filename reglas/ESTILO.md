@@ -1,5 +1,7 @@
 # Biblia de Estilo Visual — VIDEOCODE
 
+> **Alcance:** Solo para el estilo 3D toon, que no tiene estación propia (`CATALOGO_ESTILOS.md`). No rige Laboratorio 2D, Estudio 3D, 3D procedural ni Flash.
+
 Documento técnico y medible derivado del análisis directo de las referencias (`ref1_grilla.png`, `ref2_grilla.png`, `ref3_grilla.png` y frames HD `ref3_hd_02.png`, `ref3_hd_10.png`, `ref3_hd_20.png`, `ref3_hd_30.png`).
 
 ---

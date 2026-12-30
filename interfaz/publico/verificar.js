@@ -6,16 +6,20 @@ import { capturasHtml, prepararCapturas, subiendo } from './capturas.js';
 
 const CERCA_SEG = 12;
 /** Lo que el dueño tenía abierto o elegido: sobrevive a los refrescos. */
-const estado = { reel: null, desde: null, propuesta: undefined, saltados: new Set(), ver: 'pendientes', proyectos: 'por_publicar', elegidos: new Set(), pegadas: [], lista: false };
+const estado = { reel: null, desde: null, propuesta: undefined, saltados: new Set(), ver: 'pendientes', proyectos: 'por_publicar', elegidos: new Set(), pegadas: [], lista: false, midiendo: null };
 
 const base = (id) => id.replace(/_(v\d+|original|definitivo|p\d+|en)$/i, '');
 const refrescar = () => dispatchEvent(new Event('refrescar'));
 
-const cabecera = (seccion, pendientes) => html`<nav class="filtros pestanas" aria-label="Verificar">
+/** Publicados sin ninguna captura, del más reciente al más antiguo. No hace falta que su reel esté en el reporte de Meta. */
+const sinCapturas = (proyectos, cuantas) => proyectos.filter((p) => p.fase === 'publicado' && !cuantas[p.id]).sort((a, b) => (b.publicado || '').localeCompare(a.publicado || ''));
+
+const cabecera = (seccion, pendientes, faltan) => html`<nav class="filtros pestanas" aria-label="Verificar">
   <a href="#/verificar" ${seccion === 'reels' ? html`aria-current="page"` : ''}>Reels de Facebook${pendientes > 0 && html` <span class="numero">${pendientes}</span>`}</a>
+  <a href="#/verificar/capturas" ${seccion === 'capturas' ? html`aria-current="page"` : ''}>Faltan capturas${faltan > 0 && html` <span class="numero">${faltan}</span>`}</a>
   <a href="#/verificar/proyectos" ${seccion === 'proyectos' ? html`aria-current="page"` : ''}>Ordenar videos</a></nav>`;
 
-export const dibujarVerificar = (vista, seccion, proyectos) => (seccion === 'proyectos' ? dibujarProyectos(vista, proyectos) : dibujarReels(vista, proyectos));
+export const dibujarVerificar = (vista, seccion, proyectos) => ({ proyectos: dibujarProyectos, capturas: dibujarCapturas }[seccion] || dibujarReels)(vista, proyectos);
 
 /* ------------------------------------------------------------------ reels */
 
@@ -68,6 +72,7 @@ function elegirVideo(reel, proyectos, actual) {
 async function dibujarReels(vista, proyectos) {
   const lugar = location.hash;
   const { reels, reporte, capturas: { cuantas = {} } } = await pedir('rendimiento');
+  const faltan = sinCapturas(proyectos, cuantas).length;
   const porId = new Map(proyectos.map((p) => [p.id, p]));
   const lista = [...reels].sort((a, b) => b.fecha.localeCompare(a.fecha));
   const pendientes = lista.filter((r) => !r.manual);
@@ -88,7 +93,7 @@ async function dibujarReels(vista, proyectos) {
   const detalle = p && await pedir(`proyecto/${encodeURIComponent(p.id)}`).catch(() => null);
   if (location.hash !== lugar) return; // el dueño ya está en otra pantalla
   if (!lista.length) {
-    vista.innerHTML = html`${cabecera('reels', 0)}<p class="vacio">Descarga de Meta el reporte «Resumen» de tus reels y guárdalo en la carpeta «Reportes de rendimiento».</p>`;
+    vista.innerHTML = html`${cabecera('reels', 0, faltan)}<p class="vacio">Descarga de Meta el reporte «Resumen» de tus reels y guárdalo en la carpeta «Reportes de rendimiento».</p>`;
     return;
   }
 
@@ -101,7 +106,7 @@ async function dibujarReels(vista, proyectos) {
   const pistas = p ? [comparacionDuracion(reel, p), repetido && html`<b class="te-toca">Ya está en otro reel: «${repetido.nombre}»</b>`].filter(Boolean) : [];
   const boton = (hacer, texto, clase = '') => html`<button type="button" class="boton ${clase}" data-hacer="${hacer}">${texto}</button>`;
 
-  vista.innerHTML = html`${cabecera('reels', pendientes.length)}
+  vista.innerHTML = html`${cabecera('reels', pendientes.length, faltan)}
     <div class="pregunta"><h1>${pregunta}</h1><div class="botones pasar">${[['anterior', '← Anterior', lugarReel > 0], ['siguiente', 'Siguiente →', lugarReel < lista.length - 1]].map(([k, t, hay]) => html`<button type="button" class="boton" data-hacer="${k}" ${hay ? '' : html`disabled`}>${t}</button>`)}</div><p class="progreso"><progress max="${lista.length}" value="${hechos}" aria-label="Reels verificados"></progress><span class="numero">${hechos} de ${lista.length} verificados</span></p></div>
     ${reel && html`<section class="comparar" aria-label="Comparar"><div class="dos">
         <article><h2>Facebook</h2><div class="pantalla"><p class="sin-video">Si no carga, ábrelo en Facebook</p>${reel.enlace && html`<iframe src="${incrustado(reel.enlace)}" title="Reel en Facebook" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>`}</div>
@@ -187,11 +192,39 @@ async function dibujarReels(vista, proyectos) {
   };
 }
 
+/* ------------------------------------------------------------------ capturas */
+
+async function dibujarCapturas(vista, proyectos) {
+  const lugar = location.hash;
+  const { reels, capturas: { cuantas = {} } } = await pedir('rendimiento');
+  const faltan = sinCapturas(proyectos, cuantas);
+  // El video abierto se queda en pantalla aunque ya tenga una captura: suelen subirse varias seguidas.
+  const p = proyectos.find((x) => x.id === estado.midiendo && x.fase === 'publicado') || faltan[0];
+  const detalle = p && await pedir(`proyecto/${encodeURIComponent(p.id)}`);
+  if (location.hash !== lugar) return;
+  estado.midiendo = p?.id || null;
+  const otros = faltan.filter((x) => x !== p);
+  const dia = (x) => (x.publicado ? `Publicado el ${diaCorto(x.publicado)}` : 'Publicado');
+  vista.innerHTML = html`${cabecera('capturas', reels.filter((r) => !r.manual).length, faltan.length)}
+    ${p ? html`<div class="pregunta"><h1>${p.titulo}</h1>${otros.length > 0 && html`<div class="botones"><button type="button" class="boton" data-medir="${(faltan[faltan.indexOf(p) + 1] || otros[0]).id}">Siguiente →</button></div>`}<p class="tenue">${dia(p)}</p></div>
+      ${capturasHtml(detalle.capturas)}` : html`<p class="vacio">Todos los publicados tienen capturas.</p>`}
+    ${otros.length > 0 && html`<section class="bloque"><h2>También les faltan</h2><ul class="lista-reels">${otros.map((x) => html`<li><button type="button" data-medir="${x.id}"><b>${x.titulo}</b><span>${dia(x)}</span></button></li>`)}</ul></section>`}`;
+  prepararCapturas(vista, detalle, p && `proyecto/${encodeURIComponent(p.id)}`);
+  vista.onclick = async (e) => {
+    const b = e.target.closest('[data-medir]');
+    if (!b) return;
+    if (subiendo()) { avisar('Espera un momento: se está guardando una captura.'); return; }
+    estado.midiendo = b.dataset.medir;
+    await dibujarCapturas(vista, proyectos);
+    scrollTo(0, 0);
+  };
+}
+
 /* ------------------------------------------------------------------ proyectos */
 
 async function dibujarProyectos(vista, proyectos) {
   const lugar = location.hash;
-  const [{ papelera, espacio }, { reels }] = await Promise.all([pedir('papelera'), pedir('rendimiento')]);
+  const [{ papelera, espacio }, { reels, capturas: { cuantas = {} } }] = await Promise.all([pedir('papelera'), pedir('rendimiento')]);
   if (location.hash !== lugar) return;
   const enPapelera = estado.proyectos === 'papelera';
   const claveDe = (v) => v.clave || v.id;
@@ -210,7 +243,7 @@ async function dibujarProyectos(vista, proyectos) {
     return p.reel ? `${num(p.reel.visualizaciones)} vistas${verificados.has(p.id) ? '' : ' · por verificar'}` : 'Sin datos de Facebook';
   };
 
-  vista.innerHTML = html`${cabecera('proyectos', reels.filter((r) => !r.manual).length)}<h1 class="oculto">Ordenar videos</h1>
+  vista.innerHTML = html`${cabecera('proyectos', reels.filter((r) => !r.manual).length, sinCapturas(proyectos, cuantas).length)}<h1 class="oculto">Ordenar videos</h1>
     ${pestanas(proyectos, estado.proyectos, { sin: ['idea'], extra: { papelera: ['Papelera', papelera.length] } })}
     <div class="barra-lista"><h2>${enPapelera ? 'Papelera' : SECCION[estado.proyectos]}</h2>
       ${visibles.length > 0 && html`<label class="todos"><input type="checkbox" id="todos"> Elegir todos</label>`}</div>

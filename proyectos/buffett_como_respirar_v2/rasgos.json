@@ -2,7 +2,7 @@
   "version": "rasgos/1",
   "proyecto": "buffett_como_respirar_v2",
   "creadoEn": "2026-12-25T12:23:04.856Z",
-  "actualizadoEn": "2026-12-25T12:23:04.856Z",
+  "actualizadoEn": "2026-12-29T15:25:58.071Z",
   "nota": "rasgos/prediccion/calidad se congelan una vez (usa --forzar para recalcular). lecturas[] acumula el rendimiento: ventana prematura = Día 0-1, no concluye; dia2 filtra; dia7 es estable. Las etiquetas son heurísticas del canal (APRENDIZAJES.md), no puertas de limites_duros.json.",
   "publicacion": {
     "idPublicacion": "29330895263270942",
@@ -58,6 +58,26 @@
       "guardados": 17,
       "reacciones": 119,
       "compartidosPor1k": 0.965,
+      "comentariosPor1k": 0,
+      "guardadosPor1k": 3.28,
+      "etiquetas": [
+        "riesgo_mitad_dia2(ret sin engagement)",
+        "cierre_se_guarda_no_se_comparte"
+      ]
+    },
+    {
+      "leidoEn": "2026-12-29T15:25:58.071Z",
+      "datosGeneradosEn": "2026-12-29T15:15:30.333Z",
+      "diasAlGenerar": 26.8,
+      "ventana": "dia7",
+      "vistas": 5187,
+      "retencionPct": 24.5,
+      "segundosMedios": 38.235,
+      "compartidos": 5,
+      "comentarios": 0,
+      "guardados": 17,
+      "reacciones": 119,
+      "compartidosPor1k": 0.964,
       "comentariosPor1k": 0,
       "guardadosPor1k": 3.28,
       "etiquetas": [

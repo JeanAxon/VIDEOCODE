@@ -15,6 +15,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { estadoPrueba, listarPruebas } from './pruebas.mjs';
+import { leerVersion } from './versiones.mjs';
 import { apartado, leerRegistro } from './registro_canal.mjs';
 import { avisosRecetas, leerReceta, mensajeFalta, resultados } from './recetas_gancho.mjs';
 
@@ -280,7 +281,7 @@ export function actualizarLazo(raiz = RAIZ) {
 /** Compuerta: un video nuevo no compila guion sin predicción registrada. Devuelve el motivo o null. */
 export function motivoPrediccion(id, raiz = RAIZ) {
   const config = leerConfig(raiz);
-  if (!config || !ID_VALIDO.test(id) || config.exentos.includes(id) || estadoPrueba(id, raiz)) return null;
+  if (!config || !ID_VALIDO.test(id) || config.exentos.includes(id) || estadoPrueba(id, raiz) || leerVersion(id, raiz)) return null; // una versión corrige un video ya hecho: no ocupa sitio en el plan
   const p = leerPrediccion(id, raiz);
   if (p && !p.retirado && Number.isInteger(p.lote) && num(p.retencionPct) !== null && p.cambio) return null;
   return `Falta la predicción del video. Lee RENDIMIENTO.md y registra: npm run lazo -- --predecir --proyecto=${id} --tipo=formula|cambio|exploratorio --retencion=<pct> --causa=<causa> --cambio="<único cambio>"`;

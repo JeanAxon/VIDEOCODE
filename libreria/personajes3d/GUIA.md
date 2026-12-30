@@ -25,6 +25,7 @@ ana.actualizar({ animacion: 'saludando', expresion: 'feliz', t, mirada: { x: 0.3
 | `gorro` | `'#3f9aa0'` (quirófano) o `{ tipo: 'gorra' \| 'casco' \| 'sombrero', color }` |
 | `ropa` | `camisa sueter sudadera vestido casa bata medico laboratorio traje overol` |
 | `colores` | `{ ropa, pantalon, zapatos, camisa, corbata }` |
+| Pliegues | pintados en toda la ropa, sin pedirlo. Opción de `crearPersona` o `persona.plegar(k)`: `pliegues: 0` lisa, `1` normal, `1.5` muy arrugada |
 | Extra | `guantes: true`, `mandil: '#b5554a'`, `flores: true` |
 
 **Elenco hecho** (`persona('hija')`, `crearActor('hija')`): `ella el amiga vecino novio hermano hija suegra suegraRizos nina nieto carlitos madre madreTarde oyente hijo desconocido papa nino medico otra nuera cientifica mama`. Sus fichas, en `fichas.js`: una que vaya a repetirse se guarda ahí.
@@ -44,6 +45,22 @@ ana.actualizar({ animacion: 'saludando', expresion: 'feliz', t, mirada: { x: 0.3
 - Sueltos en `cara`: `rubor` y `lagrimas`, de 0 a 1.
 - La fuerza de todas se sube o baja en un solo sitio: `EXAGERA`, en `emociones.js`. Ahí va también una emoción nueva o corregida, y la tienen todos.
 
+## Deportes y caídas (`deportes.js`)
+Sirven para cualquier cuerpo; `t` es el segundo exacto de soltar, tocar o caer. En Flash y en `actuacion3d` están con estos nombres; en otro código, `pz.lanza(...)`.
+```js
+const pelota = pieza(pz.crearPelota({ tipo: 'beisbol' }));            // futbol · tenis · basquet; niños: futbol de radio .08
+const bate = pieza(pz.crearBate({ para: ana }));                      // a la medida de quien lo usa
+const v = lanza(leo, u, pelota, { en: [0, -2], giro: 0, t: 1.5, a: pz.puntoDeAtrapar(ana, { en: [0, 2], giro: Math.PI }), recoge: true });
+atrapa(ana, u, pelota, { en: [0, 2], giro: Math.PI, viene: v });      // siempre después de quien lanza
+patea(ana, u, balon, { pelota: [0, 1], a: [0, 1.2, 9], t: 1.4 });     // empieza en `desde`: se llega con camina
+batea(ana, u, bate, pelota, { en, lanzador: [1, 5], viene: v, a: [3, 6, 14] }); // quien lanza apunta a pz.puntoDeBateo(ana, { en, lanzador })
+cae(leo, u, { hacia: 'atras', t: 1, levanta: 3 });                    // 'frente' · 'lado'; sin `levanta`, se queda en el suelo
+```
+- `lanza`: `estilo: 'abajo'` (suave), `lado: 'I'` (zurdo); lo que no cabe en una mano va con las dos. `batea`: `falla: true`.
+- Devuelven el vuelo (`suelta`, `llega`, `golpes`, `fin`): ahí van los sonidos y los cortes. Que la pelota llegue después del corte, no antes.
+- `choques.js` mide el cuerpo entero: consigo mismo, con otra persona, con lo que sujeta y con el suelo. `revisar` lo usa solo. Al cambiar una pose: `npm run probar:deportes` (o `QUIEN=nina npm run probar:deportes`).
+- No hay: atrapar o tirarse en el aire, forcejear, ni caer por escaleras.
+
 ## Huesos y rayos X (`rayos_x.js`)
 `rayosX(p, 1)` después de posar, en cada fotograma: la piel y la ropa se vuelven cristal y se ve su esqueleto, que sigue la pose y la mandíbula. Sirve para cualquier ficha y para actores; en Flash 3D es `pz.rayosX`. Se fabrica la primera vez que se pide (cerca de 1 s): quien no lo usa no paga nada.
 - `0..1`: barrido desde la cabeza (`0.4` = ya pasó por el 40 %); `0` lo apaga.
@@ -59,4 +76,4 @@ ana.actualizar({ animacion: 'saludando', expresion: 'feliz', t, mirada: { x: 0.3
 - Comparado con láminas de Gray (490, 492) y de Wikimedia (2026-12-28). No hay: diafragma, cerebro y sus vasos, ni ramas a riñones, hígado e intestino. No lo prometas en un guion sin construirlo antes.
 
 ## Mejorar a todos a la vez
-Cuerpo y ropa: `persona.js` · hombros: `hombros.js` · busto y barriga: `molde.js` (una prenda nueva sobre el torso llama a `p.moldear()`) · prendas encima: `prendas.js` · cara, boca y labios: `../piezas3d/cabeza_cine.js` · peinados: `../piezas3d/pelo_cine.js` · gorros: `../piezas3d/gorros_cine.js`. Una prenda o un peinado nuevo se añade ahí con su nombre, y lo tienen todos.
+Cuerpo y ropa: `persona.js` · hombros: `hombros.js` · busto y barriga: `molde.js` (una prenda nueva sobre el torso llama a `p.moldear()`) · prendas encima: `prendas.js` · pliegues pintados: `pliegues.js` (prenda nueva: `plegar(material, mapaManga())`, sin geometría) · cara, boca y labios: `../piezas3d/cabeza_cine.js` · peinados: `../piezas3d/pelo_cine.js` · gorros: `../piezas3d/gorros_cine.js`. Una prenda o un peinado nuevo se añade ahí con su nombre, y lo tienen todos.

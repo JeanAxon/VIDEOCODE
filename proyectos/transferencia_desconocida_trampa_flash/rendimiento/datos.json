@@ -1,0 +1,43 @@
+{
+  "version": "rendimiento_capturas/1",
+  "proyecto": "transferencia_desconocida_trampa_flash",
+  "publicado": "2026-12-27",
+  "duracionSeg": 59,
+  "capturasLeidas": [
+    {
+      "archivo": "captura_2026-12-29_893b08add919226f.png",
+      "huella": "893b08add919226f"
+    },
+    {
+      "archivo": "captura_2026-12-29_8d3cfc92774cc9aa.png",
+      "huella": "8d3cfc92774cc9aa"
+    },
+    {
+      "archivo": "captura_2026-12-29_911356086fb903c7.png",
+      "huella": "911356086fb903c7"
+    },
+    {
+      "archivo": "captura_2026-12-29_96372987b60d8ecd.png",
+      "huella": "96372987b60d8ecd"
+    },
+    {
+      "archivo": "captura_2026-12-29_d94222f6abbbbb86.png",
+      "huella": "d94222f6abbbbb86"
+    }
+  ],
+  "lecturas": [
+    {
+      "fecha": "2026-12-29",
+      "vistas": 263977,
+      "compartidos": 1913,
+      "comentarios": 39,
+      "reacciones": 5943,
+      "retencionPct": 54,
+      "ret3sPct": 51.7,
+      "ret20sPct": 40.2,
+      "segundosMedios": 32,
+      "mayorCaidaSeg": 6,
+      "nota": "Aún crecía al capturar. Varios preguntan cómo consiguen su número; otros dicen que se lo gastan."
+    }
+  ]
+}

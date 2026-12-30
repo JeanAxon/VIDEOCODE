@@ -45,7 +45,7 @@ export function controlar(historia, voz, cosas = []) {
     const a = F[i - 1];
     for (const k of ['se_ve', 'lugar', 'encuadre']) if (!p[k]) di(p, `falta "${k}"`);
     if (a && !p.causa) di(p, 'nada del plano anterior lo provoca: falta "causa"');
-    if (a && p.lugar !== a.lugar && !p.une) di(p, `pasa de «${a.lugar}» a «${p.lugar}» sin nada que los una: falta "une"`);
+    if (a && p.lugar !== a.lugar && p.lugar !== a.tambien && p.tambien !== a.lugar && !p.une) di(p, `pasa de «${a.lugar}» a «${p.lugar}» sin nada que los una: falta "une"`);
     if (a && p.ini !== null && p.ini <= a.ini) di(p, 'empieza antes que el anterior');
     for (const [q, o] of Object.entries(p.personas)) {
       if (!o.ropa || !o.donde || !o.hace) di(p, `de «${q}» falta ropa, donde o hace`);

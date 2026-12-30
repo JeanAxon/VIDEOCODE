@@ -1,0 +1,37 @@
+{
+  "necesidades": [],
+  "ambientes": [],
+  "musica": [
+    {
+      "energia": "fuerte",
+      "palabra": "ex",
+      "golpe": true,
+      "beat": "beat_01"
+    },
+    {
+      "energia": "maximo",
+      "palabra": "Marta",
+      "golpe": true,
+      "calla": "lee",
+      "beat": "beat_03"
+    },
+    {
+      "energia": "fuerte",
+      "palabra": "bastar",
+      "golpe": true,
+      "beat": "beat_06"
+    },
+    {
+      "energia": "fuerte",
+      "palabra": "Lucía",
+      "golpe": true,
+      "beat": "beat_09"
+    },
+    {
+      "energia": "maximo",
+      "palabra": "Marta",
+      "golpe": true,
+      "beat": "beat_11"
+    }
+  ]
+}

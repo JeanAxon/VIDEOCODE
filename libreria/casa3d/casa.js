@@ -4,6 +4,7 @@ import { Reflector } from 'three/examples/jsm/objects/Reflector.js';
 import { ALTO, CUARTOS, DENTRO, FUERA, MUEBLES, MUROS, USOS, SACA, cuartoEn, ruta as rutaPlano, sitio as sitioPlano } from './planta.js';
 import { crearMateriales } from './materiales.js';
 import { Obra, matriz } from './obra.js';
+import { crearTaller } from './taller.js';
 import { DIBUJOS } from './muebles.js';
 import { jardin, techo } from './exterior.js';
 
@@ -18,34 +19,21 @@ const LAMPARAS = { sala: [-2.9, 2.9], cocina: [-2.35, -2.1], pasillo: [0.62, 0.1
 /** Por dónde entra la claridad de día en cada cuarto. */
 const CLARIDAD = { sala: [-3.3, 1.7, 5], cocina: [-3.1, 1.75, -4.9], pasillo: [0.62, 1.9, 0.5], dormitorio: [2.8, 1.7, 5.2], dormitorio2: [2.6, 1.7, -5.2], bano: [4.6, 1.9, -0.1], lavadero: [4.6, 1.8, 1.4] };
 
-function pantallaTv() { // un paisaje al atardecer
-  const c = document.createElement('canvas'); c.width = 640; c.height = 360; const g = c.getContext('2d'), f = g.createLinearGradient(0, 0, 0, 230); f.addColorStop(0, '#24508f'); f.addColorStop(0.6, '#e88a5a'); f.addColorStop(1, '#ffd58a'); g.fillStyle = f; g.fillRect(0, 0, 640, 360); g.fillStyle = '#fff2c4'; g.beginPath(); g.arc(420, 190, 30, 0, 7); g.fill();
-  for (const [k, y, a] of [['#7a4a6a', 200, 40], ['#4a3358', 235, 30], ['#241d38', 275, 22]]) { g.fillStyle = k; g.beginPath(); g.moveTo(0, 360); for (let x = 0; x <= 640; x += 8) g.lineTo(x, y - a * Math.abs(Math.sin(x * 0.011 + y)) - a * 0.4 * Math.sin(x * 0.043 + y)); g.lineTo(640, 360); g.fill(); }
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
-}
 
 /** tema: calida moderna barrio · colores: cambia los que nombres · techo: 'plano' | 'tejas' · jardin: false la deja sin terreno · luces: false si no quieres las suyas. */
 export function crearCasa({ tema = 'calida', colores = {}, techo: tipoTecho = 'plano', jardin: conJardin = true, luces: conLuces = true, estudio = false } = {}) {
   if (!TEMAS[tema]) throw new Error(`[casa3d] Tema «${tema}»: hay ${Object.keys(TEMAS).join(', ')}`);
   const c = { ...TEMAS[tema], ...colores }, M = crearMateriales(), grupo = new THREE.Group(); grupo.name = 'casa';
-  M.tambor = new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.85, roughness: 0.35, side: THREE.DoubleSide }); M.cristalOscuro = new THREE.MeshPhysicalMaterial({ color: '#5d6f78', transparent: true, opacity: 0.35, roughness: 0.05, side: THREE.DoubleSide, depthWrite: false });
   const focos = {}, pantallas = {}, deCuarto = {}; for (const k of [...Object.keys(CUARTOS), 'fuera']) { focos[k] = M.foco.clone(); pantallas[k] = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9, side: THREE.DoubleSide, emissive: '#ffcf8f', emissiveIntensity: 0 }); deCuarto[k] = Object.assign(Object.create(M), { foco: focos[k], pantalla: pantallas[k] }); }
 
   const moviles = {}, agarres = {}, cosas = {}, espejos = [], vivos = []; // vivos: agua, fuego y pantallas, que dependen del segundo
   const partes = []; // { grupo, cajas, tipo }: lo que `ver` puede apartar de la cámara
-  /** Lo que recibe cada mueble para dibujarse. */
+  /** Lo que recibe cada mueble para dibujarse (taller.js); la casa añade su espejo, que solo trabaja en el cuarto que se mira. */
   const taller = (id, G, cuarto) => {
-    const mats = deCuarto[cuarto] || M, K = {
-      id, c, M: mats, O: new Obra(mats),
-      movil(k, eje, dibujar, mover) { const g = new THREE.Group(), Q = new Obra(mats); g.position.set(...eje); dibujar(Q); g.add(Q.cerrar(k)); G.add(g); (moviles[k] ??= []).push({ g, mover }); return g; },
-      libre(k, o, mover) { G.add(o); (moviles[k] ??= []).push({ g: o, mover: (_, v) => mover(v) }); mover(0); },
-      agarre(k, punto, movil = null) { agarres[k] = { g: movil ? moviles[movil][0].g : G, punto }; },
-      chorro(k, [x, y, z], hasta) { const g = new THREE.LatheGeometry([[0.0085, 0], [0.007, -0.3], [0.0062, -0.7], [0.0075, -0.97], [0.03, -1]].map(([r, h]) => new THREE.Vector2(r, h * (y - hasta))), 16), p = g.attributes.position; for (let i = 0; i < p.count; i += 1) { const a = 1 + 0.16 * Math.sin(p.getY(i) * 60 + Math.atan2(p.getZ(i), p.getX(i)) * 2); p.setX(i, p.getX(i) * a); p.setZ(i, p.getZ(i) * a); } g.computeVertexNormals(); const o = new THREE.Mesh(g, M.agua), s = new THREE.Mesh(new THREE.RingGeometry(0.012, 0.06, 32).rotateX(-PI / 2), M.agua); o.position.set(x, y, z); s.position.set(x, hasta + 0.004, z); G.add(o, s); vivos.push((e, t) => { const v = lim(e[k] || 0); o.visible = s.visible = v > 0.02; o.scale.set(0.5 + 0.5 * v, 1, 0.5 + 0.5 * v); o.rotation.y = t * 9; const q = 0.75 + 0.5 * ((t * 3.1) % 1); s.scale.set(q, 1, q); }); },
-      lluvia(k, [x, y, z], r) { const n = 130, o = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.0016, 0.0022, 0.13, 6), new THREE.MeshPhysicalMaterial({ color: '#e6f5fb', transparent: true, opacity: 0.55, roughness: 0.05, emissive: '#9fc4d4', emissiveIntensity: 0.22, depthWrite: false }), n), m = new THREE.Matrix4(); o.frustumCulled = false; G.add(o); vivos.push((e, t) => { const v = lim(e[k] || 0); o.visible = v > 0.02; if (!o.visible) return; for (let i = 0; i < n; i += 1) { const a = i * 2.39996, q = Math.sqrt((i + 0.5) / n) * r, f = (t * 1.9 + Math.abs(Math.sin(i * 127.1) * 43758.5453)) % 1, cae = y * (0.25 * f + 0.75 * f * f), ab = 1 + 0.55 * f; m.makeScale(v, 0.6 + f, v).setPosition(x + Math.cos(a) * q * ab, y - 0.06 - cae * 0.96, z + Math.sin(a) * q * ab); o.setMatrixAt(i, m); } o.instanceMatrix.needsUpdate = true; }); },
-      llamas(k, centros, r) { const n = 14, g = new THREE.ConeGeometry(0.0065, 0.03, 8).translate(0, 0.015, 0), o = new THREE.InstancedMesh(g, M.llama, n * centros.length), m = new THREE.Matrix4(); o.frustumCulled = false; G.add(o); vivos.push((e, t) => { const v = lim(e[k] || 0); o.visible = v > 0.02; if (!o.visible) return; centros.forEach(([x, y, z], j) => { for (let i = 0; i < n; i += 1) { const a = i / n * PI * 2, h = v * (0.8 + 0.22 * Math.sin(t * 23 + i * 2.7) + 0.12 * Math.sin(t * 41 + i * 5.1)); m.makeScale(1, h, 1).setPosition(x + Math.cos(a) * r, y, z + Math.sin(a) * r); o.setMatrixAt(j * n + i, m); } }); o.instanceMatrix.needsUpdate = true; }); },
-      pantalla(k, w, h, [x, y, z], rx = 0) { const t = pantallaTv(), m = new THREE.MeshStandardMaterial({ color: '#050607', roughness: 0.18, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: 0 }), o = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); o.name = `pantalla_${k}`; o.position.set(x, y, z); o.rotation.x = rx; G.add(o); (api.pantallas ??= {})[k] = m; vivos.push((e, s) => { m.emissiveIntensity = (e[k] || 0) * (0.85 + 0.04 * Math.sin(s * 9)); }); },
+    const K = crearTaller({ id, G, c, M, mats: deCuarto[cuarto] || M, moviles, agarres, vivos, alPintar: (k, m) => { (api.pantallas ??= {})[k] = m; } });
+    return Object.assign(K, {
       espejo(tam, [x, y, z]) { const g = Array.isArray(tam) ? new THREE.PlaneGeometry(...tam) : new THREE.CircleGeometry(tam, 64), o = new Reflector(g, { textureWidth: 1024, textureHeight: 1024, color: 0xb8bcbc, multisample: 4 }), pinta = o.onBeforeRender; o.position.set(x, y, z); G.add(o); if (Array.isArray(tam)) K.O.caja('cromo', [tam[0] + 0.03, tam[1] + 0.03, 0.01], [x, y - tam[1] / 2 - 0.015, z - 0.007], '#cfd3d5', { r: 0.004 }); const p = new THREE.Vector3(), q = new THREE.Vector3(); o.onBeforeRender = (r, s, cam) => { if (enfoque ? enfoque !== cuarto : p.setFromMatrixPosition(o.matrixWorld).distanceTo(q.setFromMatrixPosition(cam.matrixWorld)) > 7) return; const l = [...escondidos]; l.forEach((k2) => esconder(k2, false)); pinta.call(o, r, s, cam); l.forEach((k2) => esconder(k2, true)); }; espejos.push(o); },
-    }; return K;
+    });
   };
   let enfoque = null; const escondidos = new Set(), fantasma = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
   /** Deja de verse, pero sigue dando sombra: la luz del cuarto no cambia al apartar un muro. */
@@ -155,13 +143,13 @@ export function crearCasa({ tema = 'calida', colores = {}, techo: tipoTecho = 'p
      * Aparta lo que estorba entre la cámara y lo que se mira, y enciende la luz de ese cuarto. camara: cámara, [x, y, z] o lista de puntos de toda la toma
      * (así nada aparece ni desaparece a mitad del plano). mira: [x, y, z], persona u objeto. maqueta: true levanta el techo para verla desde arriba.
      */
-    ver(camara, mira, { maqueta = false, cuarto = null } = {}) {
+    ver(camara, mira, { maqueta = false, cuarto = null, fijos = [] } = {}) { // fijos: muebles que se quedan porque tienen algo encima
       for (const q of [...escondidos]) esconder(q, false); G1.visible = !maqueta; grupo.updateWorldMatrix(true, true); inv.copy(grupo.matrixWorld).invert();
       const punto = (p) => { if (Array.isArray(p)) return new THREE.Vector3(...p); const o = p.marco || p.grupo || p; o.updateWorldMatrix(true, false); if (p.isCamera) return new THREE.Vector3().setFromMatrixPosition(o.matrixWorld); const b = p.cabeza ? p.cabeza.getWorldPosition(new THREE.Vector3()) : new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()); if (p.cabeza) b.y -= 0.35; return b; };
       const deja = Array.isArray(mira) ? 0.45 : 0, ancho = deja ? 0.3 : 0.55, ojos = (Array.isArray(camara) && typeof camara[0] !== 'number' ? camara : [camara]).map((p) => punto(p).applyMatrix4(inv)), m = punto(mira).applyMatrix4(inv); enfoque = cuarto || cuartoEn(m.x, m.z); alumbrar(); if (maqueta) return api;
       const d = new THREE.Vector3(), lado = new THREE.Vector3(), a = new THREE.Vector3(), b = new THREE.Vector3(), caja = new THREE.Box3(), rayo = new THREE.Ray(), hit = new THREE.Vector3(), corta = (o, f, x) => { d.subVectors(f, o); const l = d.length(); rayo.set(o, d.normalize()); return x.containsPoint(o) || (rayo.intersectBox(x, hit) && hit.distanceTo(o) < l - deja); };
       for (const q of partes) { let si = false; for (const o of ojos) { d.subVectors(m, o); lado.set(-d.z, 0, d.x).normalize();
-        if (q.tipo === 'mueble') { if (!q.caja) { const antes = estado; q.caja = new THREE.Box3().setFromObject(q.grupo).applyMatrix4(inv); void antes; } if (q.caja.distanceToPoint(m) > 0.35) { caja.copy(q.caja).expandByScalar(0.12); if (caja.containsPoint(o)) si = true; else for (const h of [0, 0.3]) if (corta(o, b.copy(m).setY(m.y + h), q.caja)) si = true; } }
+        if (q.tipo === 'mueble') { if (fijos.includes(q.id)) continue; if (!q.caja) { const antes = estado; q.caja = new THREE.Box3().setFromObject(q.grupo).applyMatrix4(inv); void antes; } if (q.caja.distanceToPoint(m) > 0.35) { caja.copy(q.caja).expandByScalar(0.12); if (caja.containsPoint(o)) si = true; else for (const h of [0, 0.3]) if (corta(o, b.copy(m).setY(m.y + h), q.caja)) si = true; } }
         else for (const [x0, y0, z0, x1, y1, z1] of q.cajas) { const w = MUROS.find((k) => k.id === q.id); if (w?.eje === 'z') caja.set(a.set(w.en + z0, y0, x0), b.set(w.en + z1, y1, x1)); else if (w) caja.set(a.set(x0, y0, w.en + z0), b.set(x1, y1, w.en + z1)); else caja.set(a.set(x0, y0, z0), b.set(x1, y1, z1)); if (caja.clone().expandByScalar(0.15).containsPoint(o)) si = true; for (const s of [-ancho, 0, ancho]) for (const h of [-0.75, 0, 0.55]) if (corta(o, hit.clone().copy(m).addScaledVector(lado, s).setY(Math.max(0.1, m.y + h)), caja)) si = true; } }
         if (si) esconder(q, true); }
       return api;
@@ -169,6 +157,7 @@ export function crearCasa({ tema = 'calida', colores = {}, techo: tipoTecho = 'p
     /** Nombres de lo que `ver` apartó, para comprobar un plano. */
     apartado: () => [...escondidos].map((q) => q.id),
   });
+  if (estudio) grupo.userData.interior = [-5.3, -6.1, 5.3, 6.1]; // [x, z, x, z]: aquí dentro, el acabado de fotografía pone su ventana de luz
   if (estudio) for (const g of [...partes.filter((q) => q.tipo !== 'mueble').map((q) => q.grupo), api.jardin]) g?.traverse((o) => { o.castShadow = false; }); // la luz de un estudio entra por donde no hay ventana
   api.poner(); return api;
 }

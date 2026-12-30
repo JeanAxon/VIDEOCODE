@@ -1,5 +1,7 @@
 # Dirección de Arte 2D Editorial — VIDEOCODE
 
+> **Alcance:** Solo para mantener videos antiguos con `compositions/beat_NN.html`. En 2D, los nuevos usan `vc-direccion` y `vc-laboratorio2d`.
+
 > Guía para agentes IA que crean o mejoran videos verticales 2D explicativos (HyperFrames + GSAP).
 > Destilada del rediseño de `culpa_del_presidente_ec` (de «tarjetas de texto» a escenas con personajes, tema por bloque y subtítulos).
 > **Léela antes de diseñar un beat. Después de diseñar, corre `node scripts/auditoria_diseno_2d.mjs --proyecto=<id>`.**

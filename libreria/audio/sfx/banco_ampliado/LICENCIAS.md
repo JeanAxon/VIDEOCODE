@@ -259,3 +259,18 @@ Generado por `scripts/buscar_efectos.mjs`. Todo es de dominio público, CC0 o pr
 | llave_girar_cerradura_02.wav | Fabricado: metal | VIDEOCODE | Propio | scripts/fabricar_sonido.mjs |
 | celular_vibrar_01.wav | Fabricado: zumbido | VIDEOCODE | Propio | scripts/fabricar_sonido.mjs |
 | celular_vibrar_02.wav | Fabricado: zumbido | VIDEOCODE | Propio | scripts/fabricar_sonido.mjs |
+| fuego_rugido.wav | Fabricado: fuego | VIDEOCODE | Propio | scripts/fabricar_sonido.mjs |
+| fuego_encendido.wav | Fabricado: fuego | VIDEOCODE | Propio | scripts/fabricar_sonido.mjs |
+| fuego_latigazo.wav | Fabricado: fuego | VIDEOCODE | Propio | scripts/fabricar_sonido.mjs |
+| fuego_ahogado.wav | Fabricado: fuego | VIDEOCODE | Propio | scripts/fabricar_sonido.mjs |
+| ambiente_fuego_cercano.wav | Fabricado: fuego | VIDEOCODE | Propio | scripts/fabricar_sonido.mjs |
+| vapor_nube_crece.wav | Fabricado: vapor | VIDEOCODE | Propio | scripts/fabricar_sonido.mjs |
+| pan_partir.wav | Fabricado: crujido | VIDEOCODE | Propio | scripts/fabricar_sonido.mjs |
+| gota_agua_sola.wav | Single Water Drop | paespedro | CC0 1.0 | https://freesound.org/people/paespedro/sounds/174718 |
+| vidrio_apoyar_mesa.wav | Glass Table Gentle 1.wav | Sunno33 | CC0 1.0 | https://freesound.org/people/Sunno33/sounds/581670 |
+| tapa_metal_deslizar.wav | long-metal-scrape-03.wav | newagesoup | CC0 1.0 | https://freesound.org/people/newagesoup/sounds/337829 |
+| gaviota_graznido.wav | Seagull single call | steaq | CC0 1.0 | https://freesound.org/people/steaq/sounds/263786 |
+| barco_bocina.wav | Ship Horn - Fog Horn - Cruise Ship Grand Princess | coalcon | CC0 1.0 | https://freesound.org/people/coalcon/sounds/636075 |
+| perro_gemido.wav | Dog Whimper 1 | aunrea | CC0 1.0 | https://freesound.org/people/aunrea/sounds/495656 |
+| huevo_romper.wav | egg - crack 02.wav | Anthousai | CC0 1.0 | https://freesound.org/people/Anthousai/sounds/336612 |
+| sarten_freir.wav | Sizzle.wav | CHEATSman115 | CC0 1.0 | https://freesound.org/people/CHEATSman115/sounds/234124 |

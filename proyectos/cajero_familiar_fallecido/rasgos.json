@@ -2,7 +2,7 @@
   "version": "rasgos/1",
   "proyecto": "cajero_familiar_fallecido",
   "creadoEn": "2026-12-25T12:23:04.860Z",
-  "actualizadoEn": "2026-12-25T16:02:54.790Z",
+  "actualizadoEn": "2026-12-29T15:25:58.076Z",
   "nota": "rasgos/prediccion/calidad se congelan una vez (usa --forzar para recalcular). lecturas[] acumula el rendimiento: ventana prematura = Día 0-1, no concluye; dia2 filtra; dia7 es estable. Las etiquetas son heurísticas del canal (APRENDIZAJES.md), no puertas de limites_duros.json.",
   "publicacion": {
     "idPublicacion": "29492456023781531",
@@ -78,6 +78,26 @@
       "guardados": 16,
       "reacciones": 71,
       "compartidosPor1k": 1.047,
+      "comentariosPor1k": 0,
+      "guardadosPor1k": 2.79,
+      "etiquetas": [
+        "riesgo_mitad_dia2(ret sin engagement)",
+        "cierre_se_guarda_no_se_comparte"
+      ]
+    },
+    {
+      "leidoEn": "2026-12-29T15:25:58.076Z",
+      "datosGeneradosEn": "2026-12-29T15:15:30.333Z",
+      "diasAlGenerar": 13.2,
+      "ventana": "dia7",
+      "vistas": 5744,
+      "retencionPct": 29.3,
+      "segundosMedios": 47.209,
+      "compartidos": 6,
+      "comentarios": 0,
+      "guardados": 16,
+      "reacciones": 72,
+      "compartidosPor1k": 1.045,
       "comentariosPor1k": 0,
       "guardadosPor1k": 2.79,
       "etiquetas": [

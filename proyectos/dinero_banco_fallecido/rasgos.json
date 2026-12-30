@@ -2,7 +2,7 @@
   "version": "rasgos/1",
   "proyecto": "dinero_banco_fallecido",
   "creadoEn": "2026-12-25T12:23:04.877Z",
-  "actualizadoEn": "2026-12-25T16:02:54.795Z",
+  "actualizadoEn": "2026-12-29T15:25:58.087Z",
   "nota": "rasgos/prediccion/calidad se congelan una vez (usa --forzar para recalcular). lecturas[] acumula el rendimiento: ventana prematura = Día 0-1, no concluye; dia2 filtra; dia7 es estable. Las etiquetas son heurísticas del canal (APRENDIZAJES.md), no puertas de limites_duros.json.",
   "publicacion": {
     "idPublicacion": "29318332534527215",
@@ -72,6 +72,25 @@
       "vistas": 3666,
       "retencionPct": 18.7,
       "segundosMedios": 36.31,
+      "compartidos": 8,
+      "comentarios": 0,
+      "guardados": 22,
+      "reacciones": 44,
+      "compartidosPor1k": 2.182,
+      "comentariosPor1k": 0,
+      "guardadosPor1k": 6,
+      "etiquetas": [
+        "sospecha_gancho(ret<21%)"
+      ]
+    },
+    {
+      "leidoEn": "2026-12-29T15:25:58.087Z",
+      "datosGeneradosEn": "2026-12-29T15:15:30.333Z",
+      "diasAlGenerar": 27.8,
+      "ventana": "dia7",
+      "vistas": 3667,
+      "retencionPct": 18.7,
+      "segundosMedios": 36.29,
       "compartidos": 8,
       "comentarios": 0,
       "guardados": 22,

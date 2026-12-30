@@ -2,7 +2,7 @@
   "version": "rasgos/1",
   "proyecto": "transferencia_equivocada_v2",
   "creadoEn": "2026-12-25T12:23:04.899Z",
-  "actualizadoEn": "2026-12-25T16:03:46.516Z",
+  "actualizadoEn": "2026-12-29T15:25:58.103Z",
   "nota": "rasgos/prediccion/calidad se congelan una vez (usa --forzar para recalcular). lecturas[] acumula el rendimiento: ventana prematura = Día 0-1, no concluye; dia2 filtra; dia7 es estable. Las etiquetas son heurísticas del canal (APRENDIZAJES.md), no puertas de limites_duros.json.",
   "publicacion": {
     "idPublicacion": "29372479195779215",
@@ -79,6 +79,25 @@
       "compartidosPor1k": 1.766,
       "comentariosPor1k": 0.321,
       "guardadosPor1k": 7.06,
+      "etiquetas": [
+        "sin_patron_claro"
+      ]
+    },
+    {
+      "leidoEn": "2026-12-29T15:25:58.103Z",
+      "datosGeneradosEn": "2026-12-29T15:15:30.333Z",
+      "diasAlGenerar": 23.3,
+      "ventana": "dia7",
+      "vistas": 12590,
+      "retencionPct": 22.8,
+      "segundosMedios": 37.89,
+      "compartidos": 22,
+      "comentarios": 4,
+      "guardados": 88,
+      "reacciones": 160,
+      "compartidosPor1k": 1.747,
+      "comentariosPor1k": 0.318,
+      "guardadosPor1k": 6.99,
       "etiquetas": [
         "sin_patron_claro"
       ]

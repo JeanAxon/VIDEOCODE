@@ -7,6 +7,7 @@ export { crearCampo, crearCompuerta } from './campo.js';
 export { crearCultivo, CULTIVOS, sitiosDeSurco } from './cultivos.js';
 export { ESTADOS } from './plano.js';
 export { TIERRAS, materialAgua, materialPiedra, materialSuelo } from './materiales.js';
+export { asentar } from './excava.js';
 export { crearEstela } from '../ciudad3d/estela.js';
 export const crearPiedra = (o) => piedra(o, materialPiedra);
 

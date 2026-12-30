@@ -137,8 +137,8 @@ test('historia: motor ia admite prompt sin paleta y esFirma reconoce ia', () => 
   assert.match(revisarHistoria({ ...hIa, motor: 'magico' }).join(' '), /motor/);
 });
 
-test('modo directo: video nuevo con Misterio, el empezado conserva la suya y los golpes van a su beat', () => {
-  assert.deepEqual([musicaDirecto({}).pista, musicaDirecto({}).volumenDb, musicaDirecto({}).duckingVozDb], ['misterio', -10, -5.5]);
+test('modo directo: video nuevo con Stupy Doo, el empezado conserva la suya y los golpes van a su beat', () => {
+  assert.deepEqual([musicaDirecto({}).pista, musicaDirecto({}).volumenDb, musicaDirecto({}).duckingVozDb], ['stupy_doo_audio_1_original', -10, -5.5]);
   assert.equal(musicaDirecto({}, { musica: { pista: 'fondo_casita_v1' } }).pista, 'fondo_casita_v1');
   assert.deepEqual([musicaDirecto({ musica: 'fondo_hielo_v1' }).volumenDb, musicaDirecto({ musica: 'fondo_hielo_v1' }).duckingVozDb], [-16, undefined]);
   const partes = [{ texto: 'a' }, { texto: 'b', musica: { energia: 'fuerte', palabra: 'b', golpe: true } }];
@@ -146,11 +146,12 @@ test('modo directo: video nuevo con Misterio, el empezado conserva la suya y los
   assert.equal(sonidosDirecto({ partes: [{ texto: 'a' }] }, { musica: ['vieja'] }).musica, undefined);
 });
 
-test('el guion nuevo usa Misterio; el que nombra otra pista la conserva', () => {
+test('el guion nuevo usa Stupy Doo; el que nombra otra pista la conserva', () => {
   const md = (extra) => `---\nperfil: stupy_doo\n${extra}---\n\n## Beat 01 | EL COCO\nCon un coco puedes hacer aceite.\n`;
   const g = compilarBorradorAGuion(parsearBorradorMarkdown(md('')));
-  assert.equal(g.musica.pista, 'misterio');
-  assert.equal(g.musica.archivo, 'libreria/audio/musica/misterio.wav');
+  assert.equal(g.musica.pista, 'stupy_doo_audio_1_original');
+  assert.equal(g.musica.autorizadaPorDueno, true);
+  assert.equal(g.musica.archivo, 'libreria/audio/musica/stupy_doo_audio_1_original.wav');
   assert.deepEqual([g.musica.volumenDb, g.musica.duckingVozDb, g.musica.duckingPausaDb], [-10, -5.5, -1.5]);
   assert.equal(compilarBorradorAGuion(parsearBorradorMarkdown(md('musica_pista: salto_calida\n'))).musica.duckingVozDb, undefined);
   assert.equal(compilarBorradorAGuion(parsearBorradorMarkdown(md('musica_pista: fondo_adictivo_v1\n'))).musica.pista, 'fondo_adictivo_v1');

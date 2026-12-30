@@ -2,7 +2,7 @@
   "version": "rasgos/1",
   "proyecto": "deudas_fallecido",
   "creadoEn": "2026-12-25T12:23:04.876Z",
-  "actualizadoEn": "2026-12-25T12:23:04.876Z",
+  "actualizadoEn": "2026-12-29T15:25:58.087Z",
   "nota": "rasgos/prediccion/calidad se congelan una vez (usa --forzar para recalcular). lecturas[] acumula el rendimiento: ventana prematura = Día 0-1, no concluye; dia2 filtra; dia7 es estable. Las etiquetas son heurísticas del canal (APRENDIZAJES.md), no puertas de limites_duros.json.",
   "publicacion": {
     "idPublicacion": "29339276075766194",
@@ -53,6 +53,25 @@
       "vistas": 2353,
       "retencionPct": 18.4,
       "segundosMedios": 31.27,
+      "compartidos": 1,
+      "comentarios": 0,
+      "guardados": 2,
+      "reacciones": 22,
+      "compartidosPor1k": 0.425,
+      "comentariosPor1k": 0,
+      "guardadosPor1k": 0.85,
+      "etiquetas": [
+        "sospecha_gancho(ret<21%)"
+      ]
+    },
+    {
+      "leidoEn": "2026-12-29T15:25:58.087Z",
+      "datosGeneradosEn": "2026-12-29T15:15:30.333Z",
+      "diasAlGenerar": 26.1,
+      "ventana": "dia7",
+      "vistas": 2354,
+      "retencionPct": 18.4,
+      "segundosMedios": 31.256,
       "compartidos": 1,
       "comentarios": 0,
       "guardados": 2,

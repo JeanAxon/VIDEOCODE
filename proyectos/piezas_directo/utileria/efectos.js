@@ -154,13 +154,17 @@ float ola(vec2 p) { float y = uOla * (texture2D(uRuido, p * .9 + vec2(uT * .05, 
  * Superficie de agua con ondas; charco: true = mancha de orilla irregular que crece en el suelo; otra semilla, otra silueta. familia: agua
  * .poner(t, { golpes, crece }): golpes = hasta 4 [x, z, segundo, fuerza], en metros desde el centro; `seguido` en quinto lugar si ahí cae un chorro. crece: 0 a 1 (charco).
  */
+/** Agua limpia sobre un suelo: no tiene color propio. Oscurece un poco lo que moja y, cuanto más de lado se mira, más refleja. */
+const FIN_CHARCO = `{ float nv = clamp(dot(normal, normalize(vViewPosition)), 0., 1.), refleja = .02 + .98 * pow(1. - nv, 5.); vec3 br = reflectedLight.directSpecular + reflectedLight.indirectSpecular; float luz = clamp(dot(br, vec3(.4)), 0., 1.), a = clamp(.46 + refleja * .5 + luz * .6, 0., .94);
+  outgoingLight = (reflectedLight.directDiffuse + reflectedLight.indirectDiffuse) * vec3(.30, .34, .37) * (.46 / a) + br * 1.5 / a; diffuseColor.a = clamp(a, 0., .94); }
+#include <opaque_fragment>`;
 export function crearSuperficieAgua({ ancho = .8, fondo = ancho, olas = 1, espuma = .8, charco = false, semilla = 0, ...o } = {}) {
-  const { tono, hondo, cuerpo, espeso: E } = elegir(o, .55);
+  const { tono, hondo, cuerpo, espeso: E } = elegir(o, .55), limpio = charco && !o.tono && (o.liquido ?? 'agua') === 'agua';
   const NR = 40, NA = 96, pos = [], ix = []; for (let i = 0; i <= NR; i++) for (let j = 0; j <= NA; j++) { const r = i / NR, w = j / NA * TAU; pos.push(Math.cos(w) * r * ancho / 2, 0, Math.sin(w) * r * fondo / 2); if (i < NR && j < NA) { const a = i * (NA + 1) + j, b = a + NA + 1; ix.push(a, a + 1, b, b, a + 1, b + 1); } }
   const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); geo.setAttribute('aR', new T.Float32BufferAttribute(Array.from({ length: pos.length / 3 }, (_, k) => Math.floor(k / (NA + 1)) / NR), 1)); geo.setIndex(ix); geo.computeVertexNormals();
   const u = { uGolpe: { value: Array.from({ length: 4 }, () => new T.Vector4()) }, uT: { value: 0 }, uOla: { value: olas * (1 - .5 * E) * (charco ? .3 : 1) }, uEspeso: { value: E }, uClaro: { value: color(tono).lerp(color('#ffffff'), E ? .25 : 1) }, uBorde: { value: charco ? 1 : 0 }, uForma: { value: new T.Vector3(semilla * .37 + .11, 1, 2 / ancho) }, uMide: { value: new T.Vector2(1, 1) }, uRuido: { value: ruido() }, uEspuma: { value: espuma }, uPompas: { value: pompas() } };
-  const m = materialLiquido({ tono, hondo, cuerpo, roughness: .05, side: T.DoubleSide }, 'olas', (s) => {
-    Object.assign(s.uniforms, u);
+  const m = materialLiquido({ tono, hondo, cuerpo, roughness: .05, side: T.DoubleSide }, limpio ? 'charco' : 'olas', (s) => {
+    Object.assign(s.uniforms, u); if (limpio) s.fragmentShader = s.fragmentShader.replace(FIN_AGUA, FIN_CHARCO);
     s.vertexShader = `attribute float aR; uniform vec3 uForma; varying vec2 vP; varying float vR; varying vec3 vNx, vNy, vNz;\n${OLAS}\n${s.vertexShader.replace('#include <begin_vertex>', `vec3 transformed = position;
   if (uBorde > 0.) { vec2 a = normalize(position.xz + 1e-6), z = vec2(uForma.x, uForma.x * 1.7 + uForma.y * .1); float l = textureLod(uRuido, a * .13 + z, 2.).r * .65 + textureLod(uRuido, a * .3 + z.yx, 2.).g * .35; transformed.xz *= clamp(.78 + (l - .5) * (.7 + 1.1 * uForma.y), .4, 1.12); }
   vP = transformed.xz * uMide; vR = aR; vNx = normalize(normalMatrix * vec3(1., 0., 0.)); vNy = normalize(normalMatrix * vec3(0., 1., 0.)); vNz = normalize(normalMatrix * vec3(0., 0., 1.));

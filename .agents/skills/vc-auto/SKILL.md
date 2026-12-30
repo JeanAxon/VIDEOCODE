@@ -17,14 +17,14 @@ npm run auto -- --tema="<lo que escribió el dueño, entero y con sus palabras>"
 - Con datos ya comprobados: `--datos=<archivo>`. Con nombre propio (un solo video): `--proyecto=<id>`.
 - Receta del gancho: la orden te pide cuáles encajan (`--encaja="..."`, uno por tema) y escoge. Si el dueño nombró una, `--receta=<esa> --confirmado-en-chat`. Dile cuál salió al entregar.
 - De prueba: `--prueba` y sin `--encaja`. No gasta sitio del plan, no pide `"plan"`, bocetos ni revisor, y no prepara la publicación; a oficial, solo si el dueño lo dice (`AGENTS.md`, «De prueba»), y entonces repite `npm run auto -- --proyecto=<id>` para los textos y las copias.
-- Enciende Colab mientras escribes y te dice qué archivo leer. Léelo entero: es lo único que necesitas. **No abras otras guías ni scripts, ni más skills que `vc-musica` y `vc-sonidos`.**
+- Enciende Colab mientras escribes y te dice qué archivo leer. Léelo entero: es lo único que necesitas. **No abras otras guías ni scripts, ni más skills que `vc-musica`, y esa solo si el dueño pidió música a medida.** Los efectos los pone el programa.
 - Para consultar piezas 2D ya listas antes de escribir: `npm run piezas:inventario -- --estilo=2d`.
 
 ## 2. Escribir
 
 1. Busca en internet los datos que vayas a afirmar, con todas las búsquedas en un solo mensaje, y **abre la página** antes de citarla. Nadie va a comprobarlas antes de hacer el video: si una fuente no dice exactamente eso, el dato no entra.
-2. Escribe el JSON entero en `proyectos/<id>/chat/respuesta.json`, de una vez, empezando por `"plan"` (tres ganchos, mapa de retención y dirección creativa): el guion y las escenas salen de ahí. El programa lo revisa y deja `direccion_flash.md`, `storyboard.md` e `investigacion.md`. El esfuerzo va al gancho y a que haya **una sola historia**: cada parte nace de la anterior.
-3. Escribe también `proyectos/<id>/musica.json` con la skill `vc-musica` (los beats son `beat_01`, `beat_02`… en el orden de las partes): la música cuenta la historia y la mezcla la toma sola. Sin ese archivo suena «Misterio».
+2. Escribe el JSON entero en `proyectos/<id>/chat/respuesta.json`, de una vez, empezando por `"plan"` (lo que debe entenderse, tres ganchos, mapa de retención y dirección creativa): el guion y las escenas salen de ahí. El programa lo revisa y deja `direccion_flash.md`, `storyboard.md` e `investigacion.md`. El esfuerzo va al gancho y a que haya **una sola historia**: cada parte nace de la anterior. Dura lo que el tema necesite: ni partes mínimas ni máximas.
+3. La música es el fondo de Stupy Doo y sale sola. Solo si el dueño pide música a medida (pista `misterio`), escribe `proyectos/<id>/musica.json` con la skill `vc-musica` (los beats son `beat_01`, `beat_02`… en el orden de las partes): la música cuenta la historia y la mezcla la toma sola.
 4. Mira el tema y la idea visual de los últimos videos solo si el dueño lo pide; las instrucciones ya traen lo que el canal necesita mejorar.
 
 ## 3. Producir

@@ -1,0 +1,24 @@
+{
+  "version": "receta_gancho/1",
+  "receta": "amenaza",
+  "elegidaPor": "encaje",
+  "motivo": "un cobrador llama en pleno duelo y presiona para que pague lo que quizá no debe",
+  "candidatas": [
+    {
+      "receta": "amenaza",
+      "motivo": "un cobrador llama en pleno duelo y presiona para que pague lo que quizá no debe",
+      "puntos": 4.8
+    },
+    {
+      "receta": "recorrido",
+      "motivo": "a una viuda le pasa algo y tiene que decidir qué hacer",
+      "puntos": 2
+    },
+    {
+      "receta": "perdida_inmediata",
+      "motivo": "un solo depósito puede quitarle su ahorro el mismo día",
+      "puntos": 1
+    }
+  ],
+  "fecha": "2026-12-29T19:41:53.409Z"
+}

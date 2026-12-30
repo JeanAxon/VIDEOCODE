@@ -51,5 +51,7 @@ const casa = ciudad.solar.poner(crearCasa({ tema: 'barrio' }));                 
 
 ## Límites
 - Un piso, sin escaleras: así `gente`, `sienta` y `camina` funcionan en toda la casa.
+- **La mesa del comedor** está en `[-2.35, -2.1]` de la casa, mide 1,45 × 0,86 y su tabla queda a 0,74 m. Lleva un frutero en el centro (radio 0,17): lo que pongas encima, a 0,2 m o más de él. Para centrar la luz en ella: `casa.centrar('silla1')` (el comedor es parte de `cocina`).
+- Sus sillas quedan a z = -1,36 (lado de la sala) y z = -2,84 (lado de la cocina): una cámara desde la sala las ve delante. Pásala por x = -1,5 o más, a 1,3 m de alto, o quita las que estorben: `casa.muebles.silla2.visible = false` después de `casa.ver`. Si algo choca de verdad con la mesa: `casa.muebles.mesa`.
 - El espejo refleja de verdad (dibuja el cuarto dos veces): solo trabaja cuando se mira el baño o el dormitorio.
-- Mueble, medida o sitio nuevo: `planta.js`, y su dibujo en `muebles.js`. Después, `npm run probar:casa` (0 fallos) y `npm run fotos -- --proyecto=_pruebas/casa_3d --pagina=banco --fotos="v:p_mesa,v:cocina"`.
+- Mueble, medida o sitio nuevo: `planta.js`, y su dibujo en `muebles.js` (así sale también suelto en `libreria/objetos3d`). Después, `npm run probar:casa` (0 fallos) y `npm run fotos -- --proyecto=_pruebas/casa_3d --pagina=banco --fotos="v:p_mesa,v:cocina"`.

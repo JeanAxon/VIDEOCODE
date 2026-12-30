@@ -5,7 +5,7 @@
 // Con `remate`, la música calla al decirse `palabra` (o antes, desde `calla`) y el remate cae cuando esa palabra termina de sonar.
 // Con `imagen` manda lo que se ve: el nombre de un efecto de ese beat o los segundos desde que empieza.
 // La nota de casa sale sola del tono de quien habla; "tonica" solo si hay una razón.
-// Si el proyecto no tiene musica.json, suena «Misterio».
+// Si el proyecto no tiene musica.json, suena la pista del guion (por defecto, el fondo de Stupy Doo).
 import fs from 'node:fs';
 import { componerCon, mapaMisterio } from './musica_misterio.mjs';
 

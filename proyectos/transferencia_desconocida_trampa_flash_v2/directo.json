@@ -1,0 +1,226 @@
+{
+ "titulo": "DEPÓSITO AJENO",
+ "voz": "narrador_principal",
+ "musica": "stupy_doo_audio_1_original",
+ "autorizadaPorDueno": true,
+ "partes": [
+  {
+   "texto": "Para robarte no necesita tu contraseña, le basta con que seas una persona honrada.",
+   "pausa": 0.25,
+   "sfx": [
+    [
+     "banco_ampliado/golpe_seco_01",
+     0.05
+    ],
+    [
+     "whoosh_corto",
+     2.55
+    ]
+   ]
+  },
+  {
+   "texto": "Estás cerrando tu puesto de fruta y te caen novecientos dólares en el celular.",
+   "pausa": 0.15,
+   "sfx": [
+    [
+     "banco_ampliado/cajon_madera_01",
+     0.05
+    ],
+    [
+     "banco_ampliado/celular_mensaje",
+     2.05
+    ],
+    [
+     "whoosh_corto",
+     3.57
+    ]
+   ]
+  },
+  {
+   "texto": "Enseguida te llama un muchacho llorando y dice que era para operar a su mamá.",
+   "pausa": 0.15,
+   "sfx": [
+    [
+     "banco_ampliado/celular_vibrar_01",
+     0.05
+    ],
+    [
+     "banco_ampliado/quejido_hombre_01",
+     0.93
+    ],
+    [
+     "banco_ampliado/zoom_aire_01",
+     2.65
+    ]
+   ]
+  },
+  {
+   "texto": "Miras el saldo, ves que no es tuyo y le prometes que se lo vas a devolver.",
+   "pausa": 0.15,
+   "sfx": [
+    [
+     "banco_ampliado/clic_raton_01",
+     0.05
+    ],
+    [
+     "whoosh_corto",
+     2.33
+    ]
+   ]
+  },
+  {
+   "texto": "Entonces te pide que lo mandes a otra cuenta, porque la suya está bloqueada.",
+   "pausa": 0.2,
+   "sfx": [
+    [
+     "banco_ampliado/zoom_aire_02",
+     0.05
+    ],
+    [
+     "banco_ampliado/celular_mensaje",
+     1.49
+    ],
+    [
+     "banco_ampliado/billetes_mover_01",
+     3.23
+    ]
+   ]
+  },
+  {
+   "texto": "Ahí está la trampa: [pausa] ese dinero puede venir de alguien amenazado o de una cuenta robada.",
+   "pausa": 0.2,
+   "sfx": [
+    [
+     "banco_ampliado/golpe_seco_02",
+     0.05
+    ],
+    [
+     "banco_ampliado/billetes_mover_02",
+     1.71
+    ],
+    [
+     "banco_ampliado/corazon_latir_01",
+     3.01
+    ],
+    [
+     "banco_ampliado/error_negado_01",
+     4.35
+    ]
+   ]
+  },
+  {
+   "texto": "Si tú lo mandas, él cobra y el primer nombre que van a revisar puede ser el tuyo.",
+   "pausa": 0.15,
+   "sfx": [
+    [
+     "banco_ampliado/billetes_mover_01",
+     0.05
+    ],
+    [
+     "banco_ampliado/caja_registradora_01",
+     1.25
+    ],
+    [
+     "banco_ampliado/sello_estampar_01",
+     1.97
+    ]
+   ]
+  },
+  {
+   "texto": "Y si el banco retira aquel depósito, lo que enviaste habrá salido de tu bolsillo.",
+   "pausa": 0.25,
+   "sfx": [
+    [
+     "banco_ampliado/zoom_aire_03",
+     0.05
+    ],
+    [
+     "banco_ampliado/error_negado_01",
+     2.59
+    ],
+    [
+     "banco_ampliado/monedas_caer_01",
+     3.77
+    ]
+   ]
+  },
+  {
+   "texto": "Así que dejas el dinero quieto y le contestas al muchacho con toda la calma.",
+   "pausa": 0.15,
+   "sfx": [
+    [
+     "banco_ampliado/mesa_golpe_01",
+     0.05
+    ],
+    [
+     "whoosh_corto",
+     1.77
+    ]
+   ]
+  },
+  {
+   "texto": "Si de verdad te equivocaste, reclámalo en tu banco, que ellos saben cómo devolverlo.",
+   "pausa": 0.2,
+   "sfx": [
+    [
+     "banco_ampliado/ropa_mover_01",
+     0.05
+    ],
+    [
+     "banco_ampliado/aprobado_01",
+     1.53
+    ],
+    [
+     "banco_ampliado/zoom_aire_04",
+     2.93
+    ]
+   ]
+  },
+  {
+   "texto": "El llanto se le acaba de golpe, te insulta a gritos [pausa] y cuelga sin despedirse.",
+   "pausa": 0.2,
+   "sfx": [
+    [
+     "banco_ampliado/clic_raton_02",
+     0.05
+    ],
+    [
+     "banco_ampliado/grito_hombre_01",
+     1.97
+    ],
+    [
+     "banco_ampliado/pantalla_apagar",
+     3.32
+    ]
+   ]
+  },
+  {
+   "texto": "Tú llamas a tu banco, reportas el depósito y guardas el número de tu reporte.",
+   "pausa": 0.15,
+   "sfx": [
+    [
+     "banco_ampliado/tecla_telefono_tono",
+     0.05
+    ],
+    [
+     "banco_ampliado/aprobado_02",
+     2.69
+    ]
+   ]
+  },
+  {
+   "texto": "Mándale esto a esa persona de tu casa que habría dicho que sí sin pensarlo.",
+   "pausa": 0.2,
+   "sfx": [
+    [
+     "banco_ampliado/puerta_abrir_01",
+     0.05
+    ],
+    [
+     "banco_ampliado/campana_mostrador_01",
+     2.65
+    ]
+   ]
+  }
+ ]
+}

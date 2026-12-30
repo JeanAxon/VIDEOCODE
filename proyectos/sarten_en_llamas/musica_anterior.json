@@ -1,0 +1,19 @@
+{
+  "motor": "sintesis",
+  "idea": "Una abuela casi quema la cocina por darse prisa en dar cariño; el público sabe del peligro antes que ella y la música la acompaña hasta que el fuego se rinde",
+  "pulso": 92,
+  "arranque": "seco",
+  "cierre": "suave",
+  "instrumentos": { "bajo": "contrabajo", "arpegio": "pizzicato", "acordes": "piano", "manto": "cuerdas", "comentario": "clarinete", "percusion": "orquesta" },
+  "tema": { "notas": [0, 2, 4, 3, 2], "tiempos": [0.5, 0.5, 1, 0.5, 1.5] },
+  "tramos": [
+    { "beat": "beat_01", "siente": "algo va a salir mal y no entiende por qué el agua es el peligro", "emocion": "tension", "crece": true },
+    { "beat": "beat_02", "siente": "le enternece ella y su orgullo inocente por la cena", "emocion": "ternura", "instrumentos": { "percusion": "nada" }, "tema": "entero" },
+    { "beat": "beat_05", "palabra": "prende", "siente": "se asusta y quiere que saque al niño ya", "emocion": "prisa", "remate": "nada" },
+    { "beat": "beat_07", "siente": "contiene el aire: una sola gota y la llama salta sola", "emocion": "silencio" },
+    { "beat": "beat_08", "palabra": "agua", "siente": "entiende con terror lo que habría pasado", "emocion": "miedo", "remate": "boom" },
+    { "beat": "beat_09", "siente": "recupera el control y admira su valor con la tapa", "emocion": "esfuerzo" },
+    { "beat": "beat_12", "palabra": "apaga", "siente": "el fuego perdió; no se oye nada", "emocion": "silencio" },
+    { "beat": "beat_13", "siente": "respira y piensa en quien le cocina", "emocion": "alivio", "instrumentos": { "percusion": "nada" }, "tema": "lento" }
+  ]
+}

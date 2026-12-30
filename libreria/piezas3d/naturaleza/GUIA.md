@@ -40,8 +40,9 @@ escena.add(pasto.grupo, cerezos.grupo, flores.grupo, perro.grupo);
 - **`tumbado`** de 0 a 1, y **`dormido`** de 0 a 1: se tumba, baja la cabeza y cierra los ojos.
 - **`salto`** de 0 a 1: se agacha, despega, vuela y amortigua. `altoSalto` y `largoSalto` en metros; avanza solo, y al terminar mueve el grupo `largoSalto × escala` y quita `salto` en el mismo fotograma. Dura `perro.tiempoSalto(altoSalto)` segundos; más lento parece flotar.
 - **Tocar el pelo:** `toca: [{ p: [x, y, z], r }]`, hasta 6 esferas en metros del mundo; el pelo se aplasta y se aparta. `dondeTocar('lomo' | 'hombros' | 'grupa' | 'cabeza', alza)` da dónde apoyar la mano: llama a `poner`, pide el punto y vuelve a llamar a `poner` con `toca`.
-- `mira: [lado, arriba]` en grados. `parpado`: 1 cerrado; sin valor, parpadea solo. `viento: [x, y, z]` empuja el pelo.
+- `mira: [lado, arriba]` en grados: lado positivo, hacia su izquierda (+x cuando mira a +z). `parpado`: 1 cerrado; sin valor, parpadea solo. `viento: [x, y, z]` empuja el pelo.
 - `cabezaEn()` da la cabeza en el mundo, para la cámara. `huesos` permite colgarle objetos (collar en `huesos.cuello`).
+- **Levantar una pata** (empujar, pedir): después de `poner`, `gato.huesos.brazoD.rotation.x -= 0.9 * k` la adelanta y `antebrazoD.rotation.x` dobla el codo; `D` derecha, `I` izquierda. El gato llega 0,24 m por delante de su centro, a 0,1 m de alto. Lo que empuja va donde diga `gato.huesos.manoD.getWorldPosition(v)`.
 
 `detalle`, lo que más pesa en los animales: `cerca` solo para el protagonista en primer plano; `medio` para cuerpo entero; `lejos` para el fondo.
 Pelo sobre otra pieza: `vestir(geometria, { capas, hilos, densidad })`, con color y el atributo `aPelo` (peinado x, y, z y largo en metros).

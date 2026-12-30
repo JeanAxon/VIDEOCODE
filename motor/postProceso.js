@@ -8,6 +8,7 @@
  */
 
 import { colorAHexNumero } from './temas.js';
+import { NOMBRES_FOTO, curvasDeColor, teñirLuces } from './fotografias.js';
 
 const NS_SVG = 'http://www.w3.org/2000/svg';
 const ANCHO_LIENZO = 720;
@@ -59,6 +60,11 @@ function tablaDiscreta(niveles) {
   }
   return vals.join(' ');
 }
+
+/** Las fotografías del canal también son acabados: `foto_intriga`, `foto_hogar`… Se piden con `foto`; no llevan grano, así que la capa de encima se pinta una vez. */
+const PRESETS_FOTO = Object.fromEntries(NOMBRES_FOTO.map((n) => [`foto_${n}`, Object.freeze({
+  id: `foto_${n}`, nombre: `Fotografía ${n}`, descripcion: 'Color, contraste y viñeta de motor/fotografias.js.', intensidadDefecto: 1, cadenciaBoil: 0, modoMezcla: 'normal',
+})]));
 
 /**
  * Catálogo inmutable de presets de post-procesado determinista (`ninguno` + 12 acabados).
@@ -176,6 +182,7 @@ export const POSTPROCESO_PRESETS = Object.freeze({
     cadenciaBoil: 1,
     modoMezcla: 'overlay',
   }),
+  ...PRESETS_FOTO,
 });
 
 /**
@@ -249,6 +256,12 @@ function construirDefinicionFiltro(cfg, idFiltro) {
   }
 
   const k = intensidad;
+
+  if (preset.startsWith('foto_')) {
+    const { saturacion, tablas } = curvasDeColor(preset.slice(5), k);
+    const svgInterno = `<feColorMatrix type="saturate" values="${saturacion.toFixed(3)}" /><feComponentTransfer>${['R', 'G', 'B'].map((c, i) => `<feFunc${c} type="table" tableValues="${tablas[i]}" />`).join('')}</feComponentTransfer>`;
+    return { svgInterno, filtroCss: `url(#${idFiltro})` };
+  }
 
   switch (preset) {
     case 'comic': {
@@ -758,8 +771,17 @@ function dibujarOverlay(canvas, bufferAux, cfg, frame, pasoBoil) {
       break;
 
     default:
+      if (cfg.preset.startsWith('foto_')) dibujarVineta(ctx2d, curvasDeColor(cfg.preset.slice(5), intensidad).vineta * (cfg.en2d ? 0.55 : 1), { radioInterno: 0.46 }); // en 2D hay letreros en los bordes
       break;
   }
+}
+
+/** Con una fotografía: las capas del Laboratorio 2D (menos sus subtítulos) y los lienzos 3D que no se llaman #lienzo-3d. */
+function obtenerNodosFoto(raiz, cfg, overlay) {
+  if (!cfg.preset.startsWith('foto_') || !raiz) return [];
+  const lab = raiz.querySelector('#laboratorio-director');
+  if (lab) return [...lab.children].filter((c) => c !== overlay && !c.hasAttribute('data-vc-subtitulos'));
+  return raiz.querySelector('#lienzo-3d') ? [] : [...raiz.querySelectorAll('canvas')].filter((c) => c !== overlay);
 }
 
 /**
@@ -937,6 +959,12 @@ export function crearPostProceso({ contenedor = null, idBase = 'vc-postproceso' 
    */
   function ubicarOverlay() {
     if (!overlayCanvas || !raiz) return;
+    const letras = configActual.preset.startsWith('foto_') && raiz.querySelector('#laboratorio-director > [data-vc-subtitulos]');
+    if (letras) { // Laboratorio 2D: justo debajo de los subtítulos, que no se oscurecen
+      if (overlayCanvas.nextElementSibling !== letras) letras.parentElement.insertBefore(overlayCanvas, letras);
+      overlayCanvas.style.zIndex = 'auto';
+      return;
+    }
     const papel2d = raiz.querySelector('#papel-2d');
     const enPapel2d = configActual.alcance === 'escena' && esPapel2DVisible(papel2d);
     const padreObjetivo = enPapel2d ? papel2d : raiz;
@@ -1014,6 +1042,10 @@ export function crearPostProceso({ contenedor = null, idBase = 'vc-postproceso' 
         nodoEscena.style.filter = filtroCssActual;
         nodosConFiltro.add(nodoEscena);
       }
+    }
+    for (const nodo of obtenerNodosFoto(raiz, configActual, overlayCanvas)) {
+      nodo.style.filter = filtroCssActual;
+      nodosConFiltro.add(nodo);
     }
   }
 
@@ -1093,6 +1125,12 @@ export function crearPostProceso({ contenedor = null, idBase = 'vc-postproceso' 
           }
         }
       }
+      for (const nodo of obtenerNodosFoto(raiz, configActual, overlayCanvas)) {
+        if (!nodosConFiltro.has(nodo) && filtroCssActual) {
+          nodo.style.filter = filtroCssActual;
+          nodosConFiltro.add(nodo);
+        }
+      }
       const lienzo = raiz.querySelector('#lienzo-3d');
       if (lienzo && (!lienzo.parentElement || lienzo.parentElement.id !== ID_MARCO_3D)) {
         const marco3d = asegurarMarco3D();
@@ -1113,7 +1151,7 @@ export function crearPostProceso({ contenedor = null, idBase = 'vc-postproceso' 
     }
 
     ultimoSeedOverlay = claveSeed;
-    dibujarOverlay(overlayCanvas, bufferAux, configActual, f, pasoBoil);
+    dibujarOverlay(overlayCanvas, bufferAux, { ...configActual, en2d: Boolean(raiz?.querySelector('#laboratorio-director')) }, f, pasoBoil);
   }
 
   function obtenerEstado() {
@@ -1150,5 +1188,22 @@ export function crearPostProceso({ contenedor = null, idBase = 'vc-postproceso' 
     obtenerEstado,
     limpiar,
     destruir,
+  };
+}
+
+/**
+ * Fotografía para un proyecto con motor propio, sin `crearTimeline` (que ya la pone sola con `foto` en proyecto.json):
+ *   const foto = crearFotografia({ contenedor, escena });   // una vez
+ *   foto.dibujar('intriga', () => renderizador.render(escena, camara));   // en cada fotograma; sin nombre, no cambia nada
+ */
+export function crearFotografia({ contenedor = null, escena = null } = {}) {
+  const post = crearPostProceso({ contenedor, idBase: 'vc-fotografia' });
+  return {
+    dibujar(nombre, pintar) {
+      post.configurar(nombre ? `foto_${nombre}` : 'ninguno');
+      if (nombre) post.actualizar(0, 30);
+      const volver = teñirLuces(escena, nombre);
+      try { pintar(); } finally { volver(); }
+    },
   };
 }

@@ -1,0 +1,1869 @@
+{
+ "importa": [
+  "import { crearCalentador, crearBanoAbuelo, crearAguaRegadera, crearNubeGas, crearCalentadorCorte, crearSensorHumos, crearLlaveGas, crearCocinaAbuela, crearOlorGas, crearMuroAzotea, crearTuboTecho, crearPatioAbuelos, crearQuemador, crearParQuemadores, crearFoco, crearMesaPrueba, crearCuartoNoche, crearDetector, crearMacetaColgante, crearPinzasMano, crearTallerFondo } from '../../utileria/escenarios.js';"
+ ],
+ "reparto": {
+  "don": [
+   "vecino",
+   {
+    "colores": {
+     "ropa": "#c9772f"
+    }
+   }
+  ],
+  "donb": [
+   "vecino",
+   {
+    "ropa": "lisa",
+    "colores": {
+     "ropa": "#d9a27e"
+    }
+   }
+  ],
+  "lupe": [
+   "suegraRizos",
+   {}
+  ],
+  "tec": [
+   "hijo",
+   {
+    "colores": {
+     "ropa": "#2f5fa3"
+    }
+   }
+  ]
+ },
+ "cosas": {
+  "calent": {
+   "js": "crearCalentador({ ducto: 1.5 })"
+  },
+  "agua": {
+   "js": "crearAguaRegadera()"
+  },
+  "nube": {
+   "js": "crearNubeGas()"
+  },
+  "gigante": {
+   "js": "crearCalentadorCorte()"
+  },
+  "sensor": {
+   "js": "crearSensorHumos()"
+  },
+  "llave": {
+   "js": "crearLlaveGas()"
+  },
+  "olor": {
+   "js": "crearOlorGas()"
+  },
+  "techo": {
+   "js": "crearTuboTecho()"
+  },
+  "detector": {
+   "js": "crearDetector()"
+  },
+  "afuera": {
+   "js": "crearCalentador({ tubos: 1.0, ducto: .35 })"
+  },
+  "maceta": {
+   "js": "crearMacetaColgante()"
+  },
+  "pinzas": {
+   "js": "crearPinzasMano()"
+  },
+  "cel": {
+   "objeto": "celular",
+   "opciones": {
+    "pantalla": "llamada"
+   }
+  },
+  "llamas": {
+   "js": "crearParQuemadores()"
+  },
+  "foco": {
+   "js": "crearFoco()"
+  }
+ },
+ "lugares": {
+  "bano": {
+   "fondo": "#bcd9dc",
+   "js": [
+    "crearBanoAbuelo()"
+   ]
+  },
+  "taller": {
+   "fondo": "#1e2745",
+   "js": [
+    "crearTallerFondo()"
+   ]
+  },
+  "cocina2": {
+   "fondo": "#f3dfb4",
+   "js": [
+    "crearCocinaAbuela()"
+   ]
+  },
+  "azotea": {
+   "fondo": {
+    "lugar": "barrio",
+    "hora": "atardecer"
+   },
+   "js": [
+    "crearMuroAzotea()"
+   ]
+  },
+  "patio": {
+   "fondo": {
+    "lugar": "campo",
+    "hora": "atardecer"
+   },
+   "js": [
+    "crearPatioAbuelos({ calentador: false })"
+   ]
+  },
+  "mesa": {
+   "fondo": "#232c52",
+   "js": [
+    "crearMesaPrueba()"
+   ]
+  },
+  "noche": {
+   "fondo": "#141a33",
+   "js": [
+    "crearCuartoNoche()"
+   ]
+  }
+ },
+ "nombra": {
+  "tubo": [
+   "calent",
+   "techo"
+  ],
+  "calentador": [
+   "calent",
+   "gigante",
+   "afuera"
+  ],
+  "calentadores": [
+   "gigante",
+   "sensor"
+  ],
+  "gas": [
+   "nube",
+   "olor",
+   "llave",
+   "calent"
+  ],
+  "llama": [
+   "gigante",
+   "calent",
+   "llamas",
+   "cel"
+  ],
+  "humos": "gigante",
+  "humo": [
+   "gigante",
+   "nube"
+  ],
+  "monóxido": [
+   "nube",
+   "gigante",
+   "detector"
+  ],
+  "veneno": "nube",
+  "nido": "techo",
+  "hollín": "techo",
+  "regadera": [
+   "agua",
+   "donb"
+  ],
+  "pieza": [
+   "sensor",
+   "pinzas",
+   "calent"
+  ],
+  "corta": "llave",
+  "detector": "detector",
+  "técnico": [
+   "tec",
+   "cel"
+  ],
+  "manchas": "llamas",
+  "cocina": "olor",
+  "casa": [
+   "calent",
+   "afuera"
+  ],
+  "dentro": "calent",
+  "aire": [
+   "techo",
+   "don",
+   "gigante"
+  ],
+  "fabrica": "gigante",
+  "prueba": [
+   "calent",
+   "lupe"
+  ],
+  "bañarte": [
+   "donb",
+   "agua"
+  ],
+  "sal": "don",
+  "respuesta": [
+   "don",
+   "lupe"
+  ],
+  "video": [
+   "don",
+   "lupe"
+  ]
+ },
+ "planos": [
+  {
+   "en": [
+    1
+   ],
+   "cuenta": "Él quiere usar el tubo del calentador para colgar una maceta",
+   "con": [
+    "don",
+    "calent",
+    "maceta"
+   ],
+   "lugar": "bano",
+   "titulo": {
+    "texto": "¿ES ADORNO?",
+    "y": 150
+   },
+   "gente": {
+    "don": {
+     "en": [
+      0.18,
+      -0.95
+     ],
+     "cara": "feliz",
+     "tiene": "maceta enseña",
+     "ve": "calent"
+    }
+   },
+   "cosas": {
+    "calent": {
+     "en": [
+      0.75,
+      1.1,
+      -1.49
+     ],
+     "poner": {
+      "ducto": 1,
+      "llama": 1,
+      "amarilla": 0
+     }
+    },
+    "foco": {
+     "en": [
+      0.45,
+      1.2,
+      -1.1
+     ]
+    }
+   },
+   "camara": "medio 14 4 acercar",
+   "a": "foco",
+   "lejos": 4.8,
+   "js": [
+    "empuña(don, 'D', maceta, { en: [-.122, .075, 0], rueda: 0, nombre: 'la maceta' })"
+   ]
+  },
+  {
+   "en": [
+    1,
+    "no"
+   ],
+   "cuenta": "Ella lo detiene: ese tubo tiene un trabajo",
+   "con": [
+    "lupe",
+    "calent"
+   ],
+   "gente": {
+    "lupe": {
+     "en": [
+      1.42,
+      -0.75
+     ],
+     "cara": "enojo",
+     "gesto": "negar",
+     "ve": "don"
+    },
+    "don": {
+     "cara": "duda",
+     "ve": "lupe"
+    }
+   },
+   "camara": "medio -10 4 golpe",
+   "a": "foco",
+   "causa": "ella lo ve a punto de colgar la maceta",
+   "cambia": {
+    "lupe": "entra al baño"
+   },
+   "cosas": {
+    "foco": {
+     "en": [
+      0.75,
+      1.15,
+      -1.1
+     ]
+    }
+   },
+   "lejos": 6.3,
+   "js": [
+    "empuña(don, 'D', maceta, { en: [-.122, .075, 0], rueda: 1.411, nombre: 'la maceta' })"
+   ]
+  },
+  {
+   "en": [
+    2
+   ],
+   "cuenta": "Se quita el tubo mientras él se baña",
+   "con": [
+    "donb",
+    "calent",
+    "agua"
+   ],
+   "lugar": "bano",
+   "salen": [
+    "don",
+    "lupe"
+   ],
+   "titulo": "SIN EL TUBO",
+   "gente": {
+    "donb": {
+     "en": [
+      -0.95,
+      -0.55
+     ],
+     "cara": "feliz",
+     "habla": false
+    }
+   },
+   "cosas": {
+    "calent": {
+     "en": [
+      0.75,
+      1.1,
+      -1.49
+     ],
+     "poner": {
+      "ducto": [
+       1,
+       0
+      ],
+      "llama": 1,
+      "amarilla": 0
+     }
+    },
+    "agua": {
+     "en": [
+      -0.95,
+      2.02,
+      -0.98
+     ],
+     "poner": {
+      "abierta": 1
+     }
+    },
+    "foco": {
+     "en": [
+      -0.1,
+      1.45,
+      -1.1
+     ]
+    }
+   },
+   "camara": "amplio 8 10 grua",
+   "a": "foco",
+   "causa": "imaginamos qué pasa sin el tubo",
+   "cambia": {
+    "donb": "ahora se está bañando"
+   },
+   "lejos": 7.4
+  },
+  {
+   "en": [
+    2,
+    "gas"
+   ],
+   "cuenta": "Un gas invisible sale del calentador y va hacia él",
+   "con": [
+    "nube",
+    "donb",
+    "calent"
+   ],
+   "titulo": "NO HUELE · NO SE VE",
+   "gente": {
+    "donb": {
+     "cara": "feliz",
+     "gesto": "celebrar"
+    }
+   },
+   "cosas": {
+    "calent": {
+     "en": [
+      0.75,
+      1.1,
+      -1.49
+     ],
+     "poner": {
+      "ducto": 0,
+      "llama": 1,
+      "amarilla": 0
+     }
+    },
+    "nube": {
+     "en": [
+      0.75,
+      1.83,
+      -1.3
+     ],
+     "poner": {
+      "avanza": [
+       0.25,
+       0.85
+      ],
+      "fuerza": 1,
+      "dx": -1.62,
+      "dy": -0.18,
+      "dz": 0.74,
+      "tam": 1
+     }
+    },
+    "foco": {
+     "en": [
+      -0.15,
+      1.35,
+      -1.1
+     ]
+    }
+   },
+   "camara": "medio 6 0 orbitar",
+   "a": "foco",
+   "causa": "ya no hay tubo que saque los humos",
+   "lejos": 7
+  },
+  {
+   "en": [
+    2,
+    "queda"
+   ],
+   "cuenta": "El gas lo envuelve y él sigue cantando sin saberlo",
+   "con": [
+    "donb",
+    "nube"
+   ],
+   "titulo": "",
+   "gente": {
+    "donb": {
+     "cara": "feliz",
+     "habla": true
+    }
+   },
+   "cosas": {
+    "nube": {
+     "en": [
+      0.75,
+      1.83,
+      -1.3
+     ],
+     "poner": {
+      "avanza": [
+       0.85,
+       1
+      ],
+      "fuerza": 1,
+      "dx": -1.62,
+      "dy": -0.18,
+      "dz": 0.74,
+      "tam": 1
+     }
+    },
+    "calent": {
+     "en": [
+      0.75,
+      1.1,
+      -1.49
+     ],
+     "poner": {
+      "ducto": 0,
+      "llama": 1,
+      "amarilla": 0
+     }
+    },
+    "foco": {
+     "en": [
+      -0.15,
+      1.35,
+      -1.1
+     ]
+    }
+   },
+   "camara": "medio -12 12 acercar",
+   "a": "foco",
+   "causa": "el gas llega hasta la regadera",
+   "lejos": 7.4,
+   "luz": "manana"
+  },
+  {
+   "en": [
+    3
+   ],
+   "cuenta": "Dentro del calentador la llama quema gas y suelta humos que suben",
+   "con": [
+    "gigante"
+   ],
+   "lugar": "taller",
+   "salen": [
+    "donb"
+   ],
+   "titulo": "POR DENTRO",
+   "cosas": {
+    "gigante": {
+     "en": [
+      0,
+      0,
+      0
+     ],
+     "poner": {
+      "llama": 1,
+      "amarilla": 0,
+      "humo": 1,
+      "reves": 0,
+      "cerrada": 0,
+      "tapado": 0
+     }
+    },
+    "sensor": {
+     "en": [
+      0.34,
+      1.82,
+      0.22
+     ],
+     "poner": {
+      "aro": 0,
+      "alerta": 0
+     }
+    },
+    "llave": {
+     "en": [
+      -0.95,
+      0.55,
+      0.22
+     ],
+     "poner": {
+      "cerrada": 0
+     }
+    },
+    "nube": null,
+    "agua": null,
+    "calent": null
+   },
+   "camara": "medio 20 8 grua",
+   "a": "gigante",
+   "causa": "abrimos el calentador para ver la llama",
+   "fuente": "Fuente: Cenapred (vía adn40)",
+   "une": "el mismo calentador, ahora abierto"
+  },
+  {
+   "en": [
+    3,
+    "falta"
+   ],
+   "cuenta": "Si le falta aire, la llama se pone amarilla y quema mal",
+   "con": [
+    "gigante"
+   ],
+   "titulo": "SIN AIRE SUFICIENTE",
+   "cosas": {
+    "gigante": {
+     "en": [
+      0,
+      0,
+      0
+     ],
+     "poner": {
+      "amarilla": [
+       0,
+       1
+      ],
+      "llama": 1,
+      "humo": 1
+     }
+    }
+   },
+   "camara": "primer -18 -4 acercar",
+   "a": "gigante",
+   "causa": "le falta aire a la llama"
+  },
+  {
+   "en": [
+    3,
+    "monóxido"
+   ],
+   "cuenta": "Entonces fabrica monóxido de carbono, un veneno",
+   "con": [
+    "gigante",
+    "nube"
+   ],
+   "titulo": {
+    "texto": "MONÓXIDO DE CARBONO",
+    "tam": 58
+   },
+   "cosas": {
+    "gigante": {
+     "en": [
+      0,
+      0,
+      0
+     ],
+     "poner": {
+      "amarilla": 1,
+      "llama": 1,
+      "humo": 1.3
+     }
+    },
+    "nube": {
+     "en": [
+      0.05,
+      2.62,
+      0.05
+     ],
+     "poner": {
+      "avanza": [
+       0.4,
+       1
+      ],
+      "fuerza": 0.9,
+      "dx": 0.75,
+      "dy": 0.35,
+      "dz": 0.1,
+      "tam": 0.8
+     }
+    }
+   },
+   "camara": "primer -8 -8 orbitar",
+   "a": "gigante",
+   "causa": "la mala combustión produce el veneno"
+  },
+  {
+   "en": [
+    4
+   ],
+   "cuenta": "El gas de la cocina apesta a propósito y ella lo nota",
+   "con": [
+    "lupe",
+    "olor"
+   ],
+   "lugar": "cocina2",
+   "titulo": "SÍ HUELE",
+   "gente": {
+    "lupe": {
+     "en": [
+      0.32,
+      -0.8
+     ],
+     "cara": "asco",
+     "gesto": "taparse la nariz",
+     "ve": "olor"
+    }
+   },
+   "cosas": {
+    "olor": {
+     "en": [
+      -0.6,
+      1.0,
+      -1.1
+     ],
+     "poner": {
+      "fuerza": 1
+     }
+    },
+    "gigante": null,
+    "sensor": null,
+    "llave": null,
+    "nube": null
+   },
+   "camara": "medio 16 6 acercar",
+   "a": [
+    "lupe",
+    "olor"
+   ],
+   "causa": "comparamos con el gas que sí conocemos",
+   "cambia": {
+    "lupe": "está en su cocina"
+   },
+   "une": "del gas de la llama al gas de la cocina",
+   "lejos": 4.6
+  },
+  {
+   "en": [
+    4,
+    "monóxido"
+   ],
+   "cuenta": "El monóxido está junto a ella y sonríe porque no huele nada",
+   "con": [
+    "lupe",
+    "nube"
+   ],
+   "titulo": "EL MONÓXIDO NO",
+   "gente": {
+    "lupe": {
+     "cara": "feliz",
+     "gesto": null,
+     "ve": "camara"
+    }
+   },
+   "cosas": {
+    "olor": null,
+    "nube": {
+     "en": [
+      -1.2,
+      1.5,
+      -0.9
+     ],
+     "poner": {
+      "avanza": [
+       0.35,
+       1
+      ],
+      "fuerza": 1,
+      "dx": 1.35,
+      "dy": 0.1,
+      "dz": 0.1,
+      "tam": 1
+     }
+    }
+   },
+   "camara": "medio 4 2 acercar",
+   "a": [
+    "lupe",
+    "nube"
+   ],
+   "causa": "al monóxido nadie le pone olor",
+   "lejos": 5.6
+  },
+  {
+   "en": [
+    5
+   ],
+   "cuenta": "El tubo vuelve a su lugar sobre el calentador",
+   "con": [
+    "calent"
+   ],
+   "lugar": "bano",
+   "salen": [
+    "lupe"
+   ],
+   "titulo": "EL TUBO VA PUESTO",
+   "cosas": {
+    "calent": {
+     "en": [
+      0.75,
+      1.1,
+      -1.49
+     ],
+     "poner": {
+      "ducto": [
+       0,
+       1
+      ],
+      "llama": 1,
+      "amarilla": 0
+     }
+    },
+    "nube": {
+     "en": [
+      0.75,
+      1.83,
+      -1.3
+     ],
+     "poner": {
+      "avanza": [
+       1,
+       0.3
+      ],
+      "fuerza": [
+       1,
+       0
+      ],
+      "dx": -1.62,
+      "dy": -0.18,
+      "dz": 0.74,
+      "tam": 1
+     }
+    }
+   },
+   "camara": "medio 28 10 grua",
+   "a": "calent",
+   "causa": "por eso se vuelve a poner el tubo",
+   "une": "volvemos al calentador del baño",
+   "luz": "manana",
+   "lejos": 5.2
+  },
+  {
+   "en": [
+    5,
+    "veneno"
+   ],
+   "cuenta": "El tubo saca el veneno al aire libre, lejos de la gente",
+   "con": [
+    "techo",
+    "nube"
+   ],
+   "lugar": "azotea",
+   "titulo": "SALE AL AIRE LIBRE",
+   "cosas": {
+    "techo": {
+     "en": [
+      0,
+      0.98,
+      0
+     ],
+     "poner": {
+      "pajaro": 0,
+      "nido": 0
+     }
+    },
+    "nube": {
+     "en": [
+      0,
+      2.18,
+      0
+     ],
+     "poner": {
+      "avanza": [
+       0.1,
+       1
+      ],
+      "fuerza": 0.9,
+      "dx": 0.55,
+      "dy": 0.75,
+      "dz": 0,
+      "tam": 0.8
+     }
+    },
+    "calent": null
+   },
+   "camara": "medio 18 -10 grua",
+   "a": "techo",
+   "causa": "el humo sube por el tubo hasta el techo",
+   "une": "seguimos el tubo hasta el techo",
+   "lejos": 4.6
+  },
+  {
+   "en": [
+    6
+   ],
+   "cuenta": "Un pájaro arma su nido y tapa la salida",
+   "con": [
+    "techo"
+   ],
+   "titulo": {
+    "texto": "SE PUEDE TAPAR",
+    "tam": 60
+   },
+   "cosas": {
+    "techo": {
+     "en": [
+      0,
+      0.98,
+      0
+     ],
+     "poner": {
+      "pajaro": [
+       0,
+       1
+      ],
+      "nido": [
+       0,
+       1
+      ]
+     }
+    },
+    "nube": null
+   },
+   "camara": "detalle -18 8 orbitar",
+   "a": "techo",
+   "causa": "algo llega a la boca del tubo"
+  },
+  {
+   "en": [
+    6,
+    "desde"
+   ],
+   "cuenta": "Abajo él se baña y no nota que el gas regresa",
+   "con": [
+    "donb",
+    "nube",
+    "agua"
+   ],
+   "lugar": "bano",
+   "titulo": "EL HUMO REGRESA",
+   "gente": {
+    "donb": {
+     "en": [
+      -0.95,
+      -0.55
+     ],
+     "cara": "feliz",
+     "habla": true
+    }
+   },
+   "cosas": {
+    "calent": {
+     "en": [
+      0.75,
+      1.1,
+      -1.49
+     ],
+     "poner": {
+      "ducto": 1,
+      "llama": 1,
+      "amarilla": 0
+     }
+    },
+    "agua": {
+     "en": [
+      -0.95,
+      2.02,
+      -0.98
+     ],
+     "poner": {
+      "abierta": 1
+     }
+    },
+    "nube": {
+     "en": [
+      0.75,
+      1.83,
+      -1.3
+     ],
+     "poner": {
+      "avanza": [
+       0,
+       0.9
+      ],
+      "fuerza": 1,
+      "dx": -1.62,
+      "dy": -0.18,
+      "dz": 0.74,
+      "tam": 1
+     }
+    },
+    "techo": null,
+    "foco": {
+     "en": [
+      -0.15,
+      1.4,
+      -1.1
+     ]
+    }
+   },
+   "camara": "amplio -12 12 grua",
+   "a": "foco",
+   "causa": "con el tubo tapado los humos se regresan",
+   "une": "bajamos del techo al baño que está debajo",
+   "lejos": 7.6
+  },
+  {
+   "en": [
+    6,
+    "Entonces"
+   ],
+   "cuenta": "Quién le va a avisar a tiempo, si no ve ni huele nada",
+   "con": [
+    "donb",
+    "nube"
+   ],
+   "titulo": "¿QUIÉN AVISA?",
+   "gente": {
+    "donb": {
+     "cara": "preocupado",
+     "ve": "camara",
+     "habla": false
+    }
+   },
+   "cosas": {
+    "nube": {
+     "en": [
+      0.75,
+      1.83,
+      -1.3
+     ],
+     "poner": {
+      "avanza": [
+       0.9,
+       1
+      ],
+      "fuerza": 1,
+      "dx": -1.62,
+      "dy": -0.18,
+      "dz": 0.74,
+      "tam": 1
+     }
+    },
+    "foco": {
+     "en": [
+      -0.9,
+      1.45,
+      -0.1
+     ]
+    }
+   },
+   "camara": "medio 6 6 acercar",
+   "a": "foco",
+   "causa": "la pregunta queda con él rodeado de gas",
+   "lejos": 4.9
+  },
+  {
+   "en": [
+    7
+   ],
+   "cuenta": "Muchos calentadores traen una pieza diminuta junto a la salida",
+   "con": [
+    "sensor",
+    "gigante"
+   ],
+   "lugar": "taller",
+   "salen": [
+    "donb"
+   ],
+   "titulo": "UNA PIEZA DIMINUTA",
+   "cosas": {
+    "gigante": {
+     "en": [
+      0,
+      0,
+      0
+     ],
+     "poner": {
+      "llama": 1,
+      "amarilla": 0,
+      "humo": 1,
+      "reves": 0,
+      "tapado": 1,
+      "cerrada": 0
+     }
+    },
+    "sensor": {
+     "en": [
+      0.34,
+      1.82,
+      0.22
+     ],
+     "poner": {
+      "aro": 1,
+      "alerta": 0
+     }
+    },
+    "llave": {
+     "en": [
+      -0.95,
+      0.55,
+      0.22
+     ],
+     "poner": {
+      "cerrada": 0
+     }
+    },
+    "agua": null,
+    "nube": null,
+    "calent": null
+   },
+   "camara": "detalle 22 10 orbitar",
+   "a": "sensor",
+   "causa": "buscamos quién puede avisar",
+   "une": "abrimos otra vez el calentador"
+  },
+  {
+   "en": [
+    7,
+    "siente"
+   ],
+   "cuenta": "El humo caliente regresa y la pieza lo siente",
+   "con": [
+    "sensor",
+    "gigante"
+   ],
+   "titulo": "SIENTE EL CALOR",
+   "cosas": {
+    "gigante": {
+     "en": [
+      0,
+      0,
+      0
+     ],
+     "poner": {
+      "reves": [
+       0,
+       1
+      ],
+      "tapado": 1,
+      "humo": 1.3
+     }
+    },
+    "sensor": {
+     "en": [
+      0.34,
+      1.82,
+      0.22
+     ],
+     "poner": {
+      "aro": 1,
+      "alerta": 1
+     }
+    }
+   },
+   "camara": "medio 26 -4 golpe",
+   "a": "sensor",
+   "causa": "el tubo tapado devuelve el humo",
+   "fuente": "Fuente: Repsol, seguridad de calentadores"
+  },
+  {
+   "en": [
+    7,
+    "corta"
+   ],
+   "cuenta": "La llave del gas se cierra sola y la llama se apaga",
+   "con": [
+    "llave",
+    "gigante",
+    "sensor"
+   ],
+   "titulo": "¡CORTA EL GAS!",
+   "cosas": {
+    "gigante": {
+     "en": [
+      0,
+      0,
+      0
+     ],
+     "poner": {
+      "cerrada": [
+       0,
+       1
+      ],
+      "reves": 1,
+      "tapado": 1,
+      "humo": [
+       1,
+       0
+      ]
+     }
+    },
+    "llave": {
+     "en": [
+      -0.95,
+      0.55,
+      0.22
+     ],
+     "poner": {
+      "cerrada": [
+       0,
+       1
+      ]
+     }
+    },
+    "foco": {
+     "en": [
+      -0.3,
+      1.2,
+      0.22
+     ]
+    }
+   },
+   "camara": "medio -14 4 acercar",
+   "a": "foco",
+   "causa": "la pieza manda cerrar el gas",
+   "lejos": 6
+  },
+  {
+   "en": [
+    8
+   ],
+   "cuenta": "El calentador se apagó solo y él cree que está descompuesto",
+   "con": [
+    "don",
+    "calent"
+   ],
+   "lugar": "bano",
+   "titulo": "SE APAGÓ SOLO",
+   "gente": {
+    "don": {
+     "en": [
+      0.2,
+      -0.8
+     ],
+     "cara": "duda",
+     "gesto": "encoger hombros",
+     "ve": "calent",
+     "tiene": null
+    }
+   },
+   "cosas": {
+    "calent": {
+     "en": [
+      0.75,
+      1.1,
+      -1.49
+     ],
+     "poner": {
+      "ducto": 1,
+      "llama": 0,
+      "amarilla": 0
+     }
+    },
+    "gigante": null,
+    "sensor": null,
+    "llave": null,
+    "foco": {
+     "en": [
+      0.45,
+      1.15,
+      -1.0
+     ]
+    }
+   },
+   "camara": "medio 18 4 alejar",
+   "a": "foco",
+   "causa": "así se ve cuando la pieza actúa",
+   "cambia": {
+    "don": "ya salió del baño y está vestido"
+   },
+   "une": "del corte pasamos al calentador real",
+   "luz": "manana",
+   "lejos": 5
+  },
+  {
+   "en": [
+    8,
+    "dejes"
+   ],
+   "cuenta": "Él va con pinzas a quitarla y ella le frena la mano",
+   "con": [
+    "don",
+    "lupe",
+    "pinzas"
+   ],
+   "titulo": "NO LA QUITES",
+   "gente": {
+    "don": {
+     "tiene": "pinzas",
+     "cara": "picaro",
+     "ve": "calent",
+     "gesto": "señalar",
+     "en": [
+      0.2,
+      -0.8
+     ]
+    },
+    "lupe": {
+     "en": [
+      1.25,
+      -0.65
+     ],
+     "cara": "enojo",
+     "gesto": "rechazar",
+     "ve": "don"
+    }
+   },
+   "camara": "medio 180 6 quieta",
+   "causa": "quiere que siga prendido a la fuerza",
+   "cambia": {
+    "lupe": "llega a frenarlo"
+   },
+   "a": [
+    "don",
+    "lupe"
+   ],
+   "lejos": 5.6
+  },
+  {
+   "en": [
+    9
+   ],
+   "cuenta": "Ella se asoma a mirar la llama por la ventanita",
+   "con": [
+    "lupe",
+    "calent"
+   ],
+   "salen": [
+    "don"
+   ],
+   "titulo": "PRUEBA RÁPIDA",
+   "gente": {
+    "lupe": {
+     "en": [
+      0.2,
+      -1.0
+     ],
+     "cara": "duda",
+     "ve": "calent"
+    }
+   },
+   "cosas": {
+    "calent": {
+     "en": [
+      0.75,
+      1.1,
+      -1.49
+     ],
+     "poner": {
+      "ducto": 1,
+      "llama": 1,
+      "amarilla": 0
+     }
+    },
+    "pinzas": null,
+    "foco": {
+     "en": [
+      0.45,
+      1.2,
+      -1.1
+     ]
+    }
+   },
+   "camara": "medio 24 8 grua",
+   "a": "foco",
+   "causa": "cualquiera puede mirar su llama",
+   "cambia": {
+    "lupe": "se acerca al calentador"
+   },
+   "lejos": 4.8
+  },
+  {
+   "en": [
+    9,
+    "mira"
+   ],
+   "cuenta": "La llama se ve por la ventanita del calentador",
+   "con": [
+    "calent"
+   ],
+   "titulo": "MIRA LA LLAMA",
+   "camara": "primer 10 4 acercar",
+   "a": "calent",
+   "causa": "ella mira por la ventanita",
+   "lejos": 2.8
+  },
+  {
+   "en": [
+    9,
+    "amarilla"
+   ],
+   "cuenta": "Azul está bien; amarilla o con manchas negras está mal",
+   "con": [
+    "llamas"
+   ],
+   "lugar": "mesa",
+   "salen": [
+    "lupe"
+   ],
+   "titulo": "MIRA EL COLOR",
+   "cosas": {
+    "calent": null,
+    "llamas": {
+     "en": [
+      0,
+      1.12,
+      -0.02
+     ],
+     "poner": {
+      "hollin": [
+       0,
+       1
+      ]
+     }
+    }
+   },
+   "camara": "medio 0 12 acercar",
+   "a": "llamas",
+   "causa": "comparamos las dos llamas",
+   "une": "la misma llama, puesta lado a lado",
+   "lejos": 4.4
+  },
+  {
+   "en": [
+    9,
+    "llama",
+    2
+   ],
+   "cuenta": "Si la ve mal, llama por teléfono a un técnico",
+   "con": [
+    "lupe",
+    "cel"
+   ],
+   "lugar": "bano",
+   "titulo": "LLAMA A UN TÉCNICO",
+   "gente": {
+    "lupe": {
+     "en": [
+      0.75,
+      -0.35
+     ],
+     "cara": "feliz",
+     "tiene": "cel",
+     "habla": false
+    }
+   },
+   "cosas": {
+    "calent": {
+     "en": [
+      0.75,
+      1.1,
+      -1.49
+     ],
+     "poner": {
+      "ducto": 1,
+      "llama": 1,
+      "amarilla": 1
+     }
+    },
+    "llamas": null
+   },
+   "camara": "primer -22 -4 golpe",
+   "a": "lupe",
+   "causa": "con llama amarilla se pide revisión",
+   "une": "volvemos a su calentador"
+  },
+  {
+   "en": [
+    10
+   ],
+   "cuenta": "Mientras se baña se marea y le duele la cabeza",
+   "con": [
+    "donb",
+    "nube",
+    "agua"
+   ],
+   "salen": [
+    "lupe"
+   ],
+   "titulo": {
+    "texto": "MAREO Y SUEÑO",
+    "tam": 60
+   },
+   "gente": {
+    "donb": {
+     "en": [
+      -0.95,
+      -0.55
+     ],
+     "cara": "cansado",
+     "gesto": "limpiarse la frente",
+     "habla": false
+    }
+   },
+   "cosas": {
+    "calent": {
+     "en": [
+      0.75,
+      1.1,
+      -1.49
+     ],
+     "poner": {
+      "ducto": 1,
+      "llama": 1,
+      "amarilla": 0
+     }
+    },
+    "agua": {
+     "en": [
+      -0.95,
+      2.02,
+      -0.98
+     ],
+     "poner": {
+      "abierta": 1
+     }
+    },
+    "nube": {
+     "en": [
+      0.75,
+      1.83,
+      -1.3
+     ],
+     "poner": {
+      "avanza": [
+       1,
+       1
+      ],
+      "fuerza": 0.8,
+      "dx": -1.62,
+      "dy": -0.18,
+      "dz": 0.74,
+      "tam": 1
+     }
+    },
+    "cel": null
+   },
+   "camara": "primer 8 12 acercar",
+   "a": "donb",
+   "causa": "el cuerpo es la otra señal",
+   "cambia": {
+    "donb": "está otra vez en la regadera"
+   }
+  },
+  {
+   "en": [
+    10,
+    "sueño"
+   ],
+   "cuenta": "El sueño lo vence sin que sepa por qué",
+   "con": [
+    "donb",
+    "nube"
+   ],
+   "camara": "primer -16 -6 orbitar",
+   "a": "donb",
+   "causa": "el gas lo adormece"
+  },
+  {
+   "en": [
+    10,
+    "sal"
+   ],
+   "cuenta": "Sale al aire libre y ella lo acompaña",
+   "con": [
+    "don",
+    "lupe"
+   ],
+   "lugar": "patio",
+   "salen": [
+    "donb"
+   ],
+   "titulo": "SAL AL AIRE LIBRE",
+   "gente": {
+    "don": {
+     "camina": [
+      [
+       -1.1,
+       -0.7
+      ],
+      [
+       -0.35,
+       0.5
+      ]
+     ],
+     "ritmo": "paseo",
+     "cara": "cansado",
+     "tiene": null
+    },
+    "lupe": {
+     "en": [
+      0.55,
+      0.45
+     ],
+     "cara": "duda",
+     "ve": "don",
+     "tiene": null
+    }
+   },
+   "cosas": {
+    "nube": null,
+    "agua": null,
+    "calent": null,
+    "foco": {
+     "en": [
+      0.05,
+      1.0,
+      0.4
+     ]
+    }
+   },
+   "camara": "amplio 14 14 grua",
+   "a": "foco",
+   "causa": "hay que respirar aire limpio ya",
+   "cambia": {
+    "don": "salió del baño envuelto en ropa",
+    "lupe": "lo espera en el patio"
+   },
+   "une": "del baño al aire libre del patio",
+   "hora": "atardecer",
+   "lejos": 7
+  },
+  {
+   "en": [
+    10,
+    "pide"
+   ],
+   "cuenta": "Ella pide ayuda por teléfono mientras él respira",
+   "con": [
+    "lupe",
+    "cel",
+    "don"
+   ],
+   "titulo": "PIDE AYUDA",
+   "gente": {
+    "lupe": {
+     "tiene": "cel",
+     "habla": false,
+     "ve": "don",
+     "cara": "duda"
+    },
+    "don": {
+     "cara": "cansado"
+    }
+   },
+   "camara": "medio -6 0 orbitar",
+   "a": "foco",
+   "causa": "alguien avisa a emergencias",
+   "lejos": 5,
+   "cosas": {
+    "foco": {
+     "en": [
+      0.1,
+      1.15,
+      0.45
+     ]
+    }
+   }
+  },
+  {
+   "en": [
+    11
+   ],
+   "cuenta": "De noche, el detector suena y despierta a quien duerme",
+   "con": [
+    "don",
+    "detector"
+   ],
+   "lugar": "noche",
+   "salen": [
+    "lupe"
+   ],
+   "titulo": {
+    "texto": "EL DETECTOR AVISA",
+    "tam": 54
+   },
+   "gente": {
+    "don": {
+     "en": [
+      -0.45,
+      0.25
+     ],
+     "cara": "susto",
+     "ve": "detector"
+    }
+   },
+   "cosas": {
+    "detector": {
+     "en": [
+      0.55,
+      1.62,
+      -1.5
+     ],
+     "poner": {
+      "suena": [
+       0,
+       1
+      ]
+     }
+    },
+    "cel": null,
+    "foco": {
+     "en": [
+      0.05,
+      1.2,
+      -0.5
+     ]
+    }
+   },
+   "camara": "medio -16 2 golpe",
+   "a": "foco",
+   "causa": "el aviso también sirve dormido",
+   "cambia": {
+    "don": "el aviso lo despertó y se levantó"
+   },
+   "une": "de la emergencia de día al aviso de noche",
+   "hora": "noche",
+   "lejos": 5.8
+  },
+  {
+   "en": [
+    11,
+    "duermes"
+   ],
+   "cuenta": "El pitido lo despierta asustado",
+   "con": [
+    "don"
+   ],
+   "camara": "primer -14 2 golpe",
+   "a": "don",
+   "causa": "el detector ya está sonando"
+  },
+  {
+   "en": [
+    11,
+    "pero"
+   ],
+   "cuenta": "Aun con detector, un técnico debe revisar el calentador",
+   "con": [
+    "tec",
+    "calent"
+   ],
+   "lugar": "bano",
+   "salen": [
+    "don"
+   ],
+   "titulo": "Y QUE LO REVISEN",
+   "gente": {
+    "tec": {
+     "en": [
+      0.05,
+      -0.85
+     ],
+     "cara": "feliz",
+     "ve": "calent",
+     "gesto": "explicar",
+     "habla": true
+    }
+   },
+   "cosas": {
+    "calent": {
+     "en": [
+      0.75,
+      1.1,
+      -1.49
+     ],
+     "poner": {
+      "ducto": 1,
+      "llama": 1,
+      "amarilla": 0
+     }
+    },
+    "detector": null,
+    "foco": {
+     "en": [
+      0.4,
+      1.15,
+      -1.1
+     ]
+    }
+   },
+   "camara": "medio 22 4 orbitar",
+   "a": "foco",
+   "causa": "el detector no sustituye la revisión",
+   "une": "del detector a la revisión del calentador",
+   "luz": "sol",
+   "lejos": 4.8
+  },
+  {
+   "en": [
+    12
+   ],
+   "cuenta": "Un calentador está dentro de la casa y el otro afuera: cuál es el tuyo",
+   "con": [
+    "calent"
+   ],
+   "salen": [
+    "tec"
+   ],
+   "titulo": {
+    "texto": "¿CUÁL ES EL TUYO?",
+    "tam": 56
+   },
+   "corte": "columnas",
+   "cosas": {
+    "calent": {
+     "en": [
+      0.75,
+      1.1,
+      -1.49
+     ],
+     "poner": {
+      "ducto": 1,
+      "llama": 1,
+      "amarilla": 0
+     }
+    }
+   },
+   "camara": "medio 16 8 acercar",
+   "a": "calent",
+   "causa": "cada quien revisa dónde está el suyo",
+   "partida": {
+    "lugar": "patio",
+    "gente": {},
+    "cosas": {
+     "afuera": {
+      "en": [
+       0.3,
+       1.05,
+       -1.49
+      ]
+     }
+    },
+    "camara": "medio -6 4 quieta",
+    "a": "afuera"
+   },
+   "luz": "sol"
+  },
+  {
+   "en": [
+    12,
+    "Escríbeme"
+   ],
+   "cuenta": "Los dos te preguntan dónde está tu calentador",
+   "con": [
+    "don",
+    "lupe"
+   ],
+   "lugar": "patio",
+   "titulo": {
+    "texto": "¿DENTRO O FUERA?",
+    "tam": 60
+   },
+   "cosas": {
+    "afuera": {
+     "en": [
+      0.45,
+      1.05,
+      -1.49
+     ]
+    },
+    "foco": {
+     "en": [
+      0.35,
+      1.15,
+      -0.9
+     ]
+    }
+   },
+   "gente": {
+    "don": {
+     "en": [
+      -0.25,
+      -0.55
+     ],
+     "cara": "feliz",
+     "ve": "camara",
+     "gesto": "señalar"
+    },
+    "lupe": {
+     "en": [
+      0.95,
+      -0.55
+     ],
+     "cara": "feliz",
+     "ve": "camara",
+     "gesto": "saludar",
+     "tiene": null
+    }
+   },
+   "camara": "medio 0 6 alejar",
+   "a": "foco",
+   "causa": "termina preguntándote a ti",
+   "cambia": {
+    "don": "ya está repuesto",
+    "lupe": "lo acompaña"
+   },
+   "lejos": 6.8
+  }
+ ]
+}

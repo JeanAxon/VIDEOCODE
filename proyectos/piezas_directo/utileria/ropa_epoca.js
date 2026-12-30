@@ -7,6 +7,7 @@ import { tela, crearZapato } from './ropa.js';
 import { crearFaldaViva, ahora } from './falda_viva.js';
 import { medirTelas, orillar } from './tejidos.js';
 import { crearPersona } from './persona.js';
+import { plegar, uvFalda, mapaTorso, mapaMangaCorta, mapaManga, mapaPierna, mapaFalda, mapaDelantal, mapaPeto, mapaCapucha } from './pliegues.js';
 
 const V = (x, y) => new T.Vector2(x, y), lim = (x) => Math.min(1, Math.max(0, x)), sua = (x) => { x = lim(x); return x * x * (3 - 2 * x); };
 const YC = .15; // altura de la cintura sobre la cadera
@@ -16,7 +17,7 @@ function alPosar(p, vivas) {
   p.moldear?.(); // busto y barriga, también en esta prenda
   const antes = p.posar.bind(p), v = new T.Vector3();
   p.posar = (o = {}) => { const r = antes(o), pies = p.piernas.map((m) => m.pie.getWorldPosition(v).toArray()); for (const x of vivas) x.caer(pies, null, o.piso ?? null, o.rodillas, ahora(), o.asiento ?? null); return r; };
-  p.posar(); medirTelas(p.grupo); return p;
+  p.posar(); medirTelas(p.grupo); if (p.pliegues !== 1) p.plegar?.(); return p;
 }
 /**
  * Cuerpo y falda de una pieza, ceñidos con cinturón. sobra: tela que cae sobre el cinturón. largo: 1 = rodilla.
@@ -24,7 +25,7 @@ function alPosar(p, vivas) {
  */
 function sayo(p, { color, franja, largo, sobra, adorno, cinto, tipo }) {
   let torso, falda; p.grupo.traverse((o) => { if (o.geometry?.type !== 'LatheGeometry') return; o.geometry.computeBoundingBox(); const b = o.geometry.boundingBox; if (b.max.y > .6 && b.min.y > -.1) torso = o; if (b.min.y < -.45) falda = o; });
-  const F = p.ficha, R = p.rTorso, k = Math.max(R(.08) / .288, R(.42) / .297), paño = tela(color, { tipo, franja, side: T.DoubleSide });
+  const F = p.ficha, R = p.rTorso, k = Math.max(R(.08) / .288, R(.42) / .297), paño = plegar(tela(color, { tipo, franja, side: T.DoubleSide }), mapaFalda());
   const s = (r) => k * (.292 + (r - .292) * sobra);
   const perfil = [[k * .27, YC - .03], [k * .292, YC - .012], [s(.318), YC + .012], [s(.334), YC + .045], [s(.334), YC + .09], [Math.max(s(.326), R(.32) + .008), .32], [Math.max(s(.322), R(.45) + .008), .45], [R(.6) + .008, .6], ...F.torso.filter(([, y]) => y > .64).map(([x, y]) => [x + .004, y])];
   const g = new T.LatheGeometry(new T.SplineCurve(perfil.map(([x, y]) => V(x, y))).getPoints(80), 288), a = g.attributes.position;
@@ -33,19 +34,19 @@ function sayo(p, { color, franja, largo, sobra, adorno, cinto, tipo }) {
     const q = (r + sobra * alto * baja * (.011 * Math.sin(t * 13 + 1.4 * Math.sin(t * 3)) + .006 * Math.sin(t * 23 + 2)) + .006 * (1 - baja) * Math.sin(t * 5 + y * 16)) / r;
     a.setXYZ(i, x * q, y - .012 * sobra * alto * (1 - sua((y - YC) / .09)) * (1 + Math.sin(t * 7)), z * q);
   }
-  g.computeVertexNormals(); torso.geometry = g; torso.material = paño; orillar(torso, (i, x, y) => [1, adorno(x / k, y, null)]);
+  g.computeVertexNormals(); torso.geometry = g; torso.material = plegar(tela(color, { tipo, franja, side: T.DoubleSide }), mapaTorso(perfil.map(([, y]) => y), F.cuello)); orillar(torso, (i, x, y) => [1, adorno(x / k, y, null)]);
   const cuero = cueroDe(cinto), banda = mesh(new T.LatheGeometry([[.296, -.026], [.312, -.022], [.315, 0], [.312, .022], [.296, .026]].map(([x, y]) => V(x * k, y)), 96), cuero, [0, YC - .022, 0], p.torso); banda.scale.z = F.hondo;
   // de la cintura al borde: caída recta con pliegues que nacen del cinturón
   const COL = 160, L = F.pierna[0] * .96 * largo, pts = Array.from({ length: 30 }, (_, i) => V(k * (.286 + .034 * sua(i / 12)), YC - .02 - i / 29 * (L + YC - .02))); pts.push(V(k * .312, -L + .004), V(k * .308, -L + .008));
   const h = new T.LatheGeometry(pts, COL), b = h.attributes.position, filas = pts.length;
   for (let i = 0; i < b.count; i++) { const x = b.getX(i), y = b.getY(i), z = b.getZ(i), t = Math.atan2(x, z), cae = sua((YC - y) / .5), o = 1 - (1 - F.hondo) * (1 - .35 * cae) * Math.cos(t) ** 2, r = Math.hypot(x, z) * o + (.004 + .013 * cae) * (Math.sin(t * 14 + .8 * Math.sin(t * 3)) + .4 * Math.sin(t * 25 + 1)); b.setXYZ(i, Math.sin(t) * r, y, Math.cos(t) * r); }
-  const caida = mesh(h, paño, null, p.grupo); caida.userData.falda = true; orillar(caida, (i) => { const j = i % filas, d = Math.max(0, 1 - j / 29) * (L + YC); return [d, adorno(b.getX(i - j + 4) / k, -1, d)]; }); falda.visible = false; falda.geometry = new T.BufferGeometry();
+  uvFalda(h, YC - .02, -L); const caida = mesh(h, paño, null, p.grupo); caida.userData.falda = true; orillar(caida, (i) => { const j = i % filas, d = Math.max(0, 1 - j / 29) * (L + YC); return [d, adorno(b.getX(i - j + 4) / k, -1, d)]; }); falda.visible = false; falda.geometry = new T.BufferGeometry();
   p.vestido = { k, radio: (y) => { let r = R(Math.min(y, F.cuello * .95)); for (let i = 1; i < perfil.length; i++) if (y >= perfil[i - 1][1] && y <= perfil[i][1]) r = perfil[i - 1][0] + (perfil[i][0] - perfil[i - 1][0]) * (y - perfil[i - 1][1]) / (perfil[i][1] - perfil[i - 1][1]); return Math.max(r, k * .3) + .006; }, bajo: (y) => k * (.286 + .034) + .022 };
   p.moldear?.(caida, p.grupo); return { cuero, k, F, viva: crearFaldaViva(p, { largo: 1, vuelo: 1, tela: caida, torso: p.torso }) };
 }
 const nudo = (p, cuero, k, F) => { const g = new T.Group(); g.position.set(.05, YC - .022, .318 * k * F.hondo); p.torso.add(g); mesh(new T.SphereGeometry(.026, 20, 16), cuero, [0, 0, 0], g).scale.set(1.1, 1, .6); for (const [x, l, q] of [[-.012, .15, -.1], [.016, .12, .14]]) { const c = mesh(new T.CapsuleGeometry(.0105, l, 6, 12), cuero, [x + q * l * .5, -l / 2, .004], g); c.rotation.z = q; c.scale.z = .5; } };
 /** La manga cuelga del brazo: por debajo queda más tela que por encima. */
-const mangas = (p, color, tipo, radios) => { const e = p.ficha.rManga[0] / .098, lana = tela(color, { tipo, orilla: 'y', side: T.DoubleSide }), vieja = p.brazos[0].manga.material; p.torso.traverse((o) => { if (o.material === vieja) o.material = lana; }); for (const m of p.brazos) { m.manga.material = lana; const antes = m.manga.poner; m.manga.poner = (via) => antes(via, radios.map((r) => r * e), (u, d) => .006 * sua((u - .15) / .4) * Math.sin(5 * Math.atan2(d.x, d.z + .4 * d.y) + 9 * u) + .003 * Math.exp(-(((u - .93) / .03) ** 2)) + (tipo === 'lino' ? .026 : .006) * sua((u - .2) / .7) * Math.max(0, -d.y)); } };
+const mangas = (p, color, tipo, radios) => { const e = p.ficha.rManga[0] / .098, lana = plegar(tela(color, { tipo, orilla: 'y', side: T.DoubleSide }), mapaMangaCorta()), vieja = p.brazos[0].manga.material; p.torso.traverse((o) => { if (o.material === vieja) o.material = lana; }); for (const m of p.brazos) { m.manga.material = lana; const antes = m.manga.poner; m.manga.poner = (via) => antes(via, radios.map((r) => r * e), (u, d) => .006 * sua((u - .15) / .4) * Math.sin(5 * Math.atan2(d.x, d.z + .4 * d.y) + 9 * u) + .003 * Math.exp(-(((u - .93) / .03) ** 2)) + (tipo === 'lino' ? .026 : .006) * sua((u - .2) / .7) * Math.max(0, -d.y)); } };
 /** Quita el zapato que trae la persona y devuelve el grupo del pie, para ponerle otro. */
 const descalzar = (q) => { for (const o of q.pie.children) o.visible = false; const G = new T.Group(); q.pie.add(G); return G; };
 
@@ -74,15 +75,15 @@ export function crearRomano(tipo = 'novio', { color = '#ece0c4', franja = '#8c23
 export function crearCampesino(tipo = 'hijo', { color = '#8a5a2b', ribete = '#5d3a1a', capucha = '#4d6b3c', calzas = '#4a5261', largo = .66, ...o } = {}) {
   const p = crearPersona(tipo, { ...o, ropa: 'vestido' }), F0 = p.ficha;
   const { cuero, k, F, viva } = sayo(p, { color, franja: ribete, largo, sobra: .35, cinto: '#3f2614', tipo: 'lana', adorno: (x, y, d) => (d === null ? -1 : .045 - d) });
-  mangas(p, color, 'lana', [.102, .100, .094, .098]); const lino = tela('#e9dcc0', { tipo: 'lino' }), lana = tela(calzas, { tipo: 'lana' });
-  for (const m of p.brazos) m.carne.material = lino; // manga de la camisa, ceñida hasta la muñeca
+  mangas(p, color, 'lana', [.102, .100, .094, .098]); const lino = tela('#e9dcc0', { tipo: 'lino' }), lana = plegar(tela(calzas, { tipo: 'lana' }), mapaPierna(), .7);
+  for (const m of p.brazos) m.carne.material = plegar(tela('#e9dcc0', { tipo: 'lino' }), mapaManga()); // manga de la camisa, ceñida hasta la muñeca
   for (const q of p.piernas) {
     q.muslo.material = q.canilla.material = q.entera.material = lana; const G = descalzar(q); G.add(crearZapato({ tobillo: F.tobillo, L: 1.4, tipo: 'mocasin', color: '#4b2d18' }));
     const caña = mesh(new T.LatheGeometry([[.050, -.03], [.066, 0], [.067, .05], [.071, .085], [.078, .092], [.080, .078], [.074, .062]].map(([x, y]) => V(x, y)), 48), mat({ color: '#4b2d18', roughness: .7, side: T.DoubleSide }), [0, 0, -.012], G); caña.scale.z = 1.08;
   }
   // capucha caída: rollo de tela alrededor del cuello y la bolsa por detrás
   const paño = tela(capucha, { tipo: 'lana', side: T.DoubleSide }), rc = F.rCuello, yc = F0.cuello, anillo = Array.from({ length: 28 }, (_, i) => { const a = i / 28 * Math.PI * 2, d = Math.cos(a); return new T.Vector3(Math.sin(a) * (rc + .078), yc - .052 - .040 * Math.max(0, d) + .030 * Math.max(0, -d), d * (rc + .066) - .006); });
-  const g = new T.TubeGeometry(new T.CatmullRomCurve3(anillo, true), 160, .046, 22, true), a = g.attributes.position; for (let i = 0; i < a.count; i++) { const x = a.getX(i), y = a.getY(i), z = a.getZ(i), t = Math.atan2(x, z), q = 1 + .035 * Math.sin(t * 9 + y * 40); a.setXYZ(i, x * q, y, z * q); } g.computeVertexNormals(); mesh(g, paño, null, p.torso);
+  const g = new T.TubeGeometry(new T.CatmullRomCurve3(anillo, true), 160, .046, 22, true), a = g.attributes.position; for (let i = 0; i < a.count; i++) { const x = a.getX(i), y = a.getY(i), z = a.getZ(i), t = Math.atan2(x, z), q = 1 + .035 * Math.sin(t * 9 + y * 40); a.setXYZ(i, x * q, y, z * q); } g.computeVertexNormals(); mesh(g, plegar(tela(capucha, { tipo: 'lana', side: T.DoubleSide }), mapaCapucha()), null, p.torso);
   const atras = new T.SphereGeometry(.125, 40, 30), b = atras.attributes.position; for (let i = 0; i < b.count; i++) { const x = b.getX(i), y = b.getY(i), z = b.getZ(i), pico = lim(-y / .125); b.setXYZ(i, x * (1 - .72 * pico ** 1.5) * 1.1, y * 1.25 + .006 * Math.sin(x * 60), z * .5 * (1 - .4 * pico) + .006 * Math.sin(y * 50 + x * 30)); } atras.computeVertexNormals();
   mesh(atras, paño, [0, yc - .15, -(p.rTorso(yc - .16) * F.hondo + .030)], p.torso).rotation.x = .10;
   // escote de lino con cordón cruzado
@@ -101,7 +102,7 @@ export function crearCampesino(tipo = 'hijo', { color = '#8a5a2b', ribete = '#5d
  * ponerMandil(p, { color, ribete, largo, peto, bolsillo }) → p
  */
 export function ponerMandil(p, { color = '#e9dfc8', ribete = '#b5522f', largo = .92, peto = true, bolsillo = true } = {}) {
-  const F = p.ficha, R = p.vestido?.radio || ((y) => Math.max(p.rTorso(Math.max(.02, y)), p.rTorso(.06) * 1.045) + .012), H = F.hondo, paño = tela(color, { rx: 5, ry: 5, side: T.DoubleSide }), hilo = tela(ribete, { rx: 1, ry: 10 }), yc = F.cuello, YT = YC - .01;
+  const F = p.ficha, R = p.vestido?.radio || ((y) => Math.max(p.rTorso(Math.max(.02, y)), p.rTorso(.06) * 1.045) + .012), H = F.hondo, paño = plegar(tela(color, { side: T.DoubleSide }), mapaPeto()), hilo = tela(ribete, { rx: 1, ry: 10 }), yc = F.cuello, YT = YC - .01;
   const en = (a, y, e = .008) => { const r = R(y) + e; return new T.Vector3(Math.sin(a) * r, y, Math.cos(a) * r * H); }, tubo = (l, r, m, padre, n = 60) => mesh(new T.TubeGeometry(new T.CatmullRomCurve3(l), n, r, 10), m, null, padre);
   const hoja = (fn, n, m, mt, padre) => { const g = new T.PlaneGeometry(1, 1, n, m), q = g.attributes.position; for (let j = 0; j <= m; j++) for (let i = 0; i <= n; i++) { const v = fn(i / n * 2 - 1, j / m); q.setXYZ(j * (n + 1) + i, v.x, v.y, v.z); } g.computeVertexNormals(); return mesh(g, mt, null, padre); };
   if (peto) {
@@ -122,7 +123,7 @@ export function ponerMandil(p, { color = '#e9dfc8', ribete = '#b5522f', largo = 
     const m = w / ancho, marco = (d, c, l, guion) => { x.strokeStyle = c; x.lineWidth = l * m; x.setLineDash(guion ? [.0065 * m, .004 * m] : []); x.strokeRect(d * m, -9, w - 2 * d * m, h - d * m + 9); };
     x.fillStyle = color; x.fillRect(0, 0, w, h); marco(.011, ribete, .022); marco(.026, 'rgba(40,24,10,.45)', .002, true);
     if (bolsillo) { const a = .22 * m, y = .16 * m, q = .15 * m; x.fillStyle = 'rgba(60,40,20,.10)'; x.fillRect(w / 2 - a / 2 - 3, y + 6, a + 6, q + 4); x.fillStyle = color; x.fillRect(w / 2 - a / 2, y, a, q); x.setLineDash([]); x.strokeStyle = ribete; x.lineWidth = .007 * m; x.strokeRect(w / 2 - a / 2, y, a, q); x.fillStyle = ribete; x.fillRect(w / 2 - a / 2, y, a, .018 * m); x.strokeStyle = 'rgba(40,24,10,.5)'; x.lineWidth = .002 * m; x.setLineDash([.0065 * m, .004 * m]); x.strokeRect(w / 2 - a / 2 + .009 * m, y - 9, a - .018 * m, q); x.beginPath(); x.moveTo(w / 2, y + .018 * m); x.lineTo(w / 2, y + q); x.stroke(); }
-  }), paño2 = tela('#ffffff', { claro: 1.19, blanco: 0, side: T.DoubleSide, map: dibujo });
+  }), paño2 = plegar(tela('#ffffff', { claro: 1.19, blanco: 0, side: T.DoubleSide, map: dibujo }), mapaDelantal(.4, { reves: true }));
   const delante = mesh(g, paño2, null, p.grupo); delante.userData.mandil = true; p.moldear?.(delante, p.grupo);
   return alPosar(p, [crearFaldaViva(p, { largo: 1, vuelo: 1, tela: delante, torso: p.torso, holgura: p.vestido || faldaPropia(p) ? .056 : .024 })]);
 }

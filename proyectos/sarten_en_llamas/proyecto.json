@@ -1,0 +1,104 @@
+{
+  "id": "sarten_en_llamas",
+  "titulo": "Sartén en llamas: nunca le eches agua",
+  "perfil": "stupy_doo",
+  "modo": "pesado",
+  "arquetipo": "riesgo_evitable",
+  "ideaCentral": "Si el aceite del sartén se prende, el agua lo aviva: se le quita el aire con una tapa y, si crece o no se puede tapar, se sale y se llama a emergencias.",
+  "operacionMental": "Cambiar el impulso de echar agua por el de quitarle el aire al fuego con una tapa.",
+  "lecturaEnFrio": "A una abuela se le prende el aceite del sartén y corre por agua. El agua lanzaría aceite ardiendo a su cara y podría quemar la cocina. Se salva con una tapa.",
+  "lecturaEnFrioRevision": {
+    "revisor": "Claude Sonnet, lector a ciegas distinto del autor (Opus)",
+    "metodo": "segundo_modelo",
+    "aprobado": true,
+    "fecha": "2026-12-29"
+  },
+  "rubricaEngagement": {
+    "nivel": 3,
+    "disparadorComentarios": "Beat 04: la costumbre de esperar a que el aceite humee para freír. Beat 06: el susto que también te mandaría a ti por la jarra de agua.",
+    "razonCompartir": "Proteger a la persona que te cocina con amor, que también correría por agua.",
+    "revisor": "vc-guion",
+    "fecha": "2026-12-29"
+  },
+  "descripcionPublicacion": {
+    "promesa": "Si se prende el aceite del sartén, nunca le eches agua: lo lanza ardiendo. Si el fuego es pequeño y sigue dentro, apaga la estufa si la alcanzas sin peligro y desliza una tapa de metal. No muevas el sartén ni lo destapes hasta que enfríe. Si crece o no puedes taparlo, salgan todos, cierren la puerta y llamen a emergencias.",
+    "avisoLegal": "Información general de prevención; no sustituye a los bomberos de tu localidad. Tampoco uses harina. Ante la duda, no intentes apagarlo: sal, cierra la puerta y llama a emergencias.",
+    "comentarioFijado": "Aceite prendido: nunca agua, no muevas el sartén y no lo destapes hasta que enfríe. Si crece, salgan y llamen a emergencias. En tu casa, ¿dónde queda la tapa cuando fríen?"
+  },
+  "fps": 30,
+  "ancho": 720,
+  "alto": 1280,
+  "preparacionPerezosa": true,
+  "beats": [
+    {
+      "id": "beat_01",
+      "archivo": "beats/beat_01.js",
+      "duracion": 3.533333
+    },
+    {
+      "id": "beat_02",
+      "archivo": "beats/beat_02.js",
+      "duracion": 3.633333
+    },
+    {
+      "id": "beat_03",
+      "archivo": "beats/beat_03.js",
+      "duracion": 3.633333
+    },
+    {
+      "id": "beat_04",
+      "archivo": "beats/beat_04.js",
+      "duracion": 3.833333
+    },
+    {
+      "id": "beat_05",
+      "archivo": "beats/beat_05.js",
+      "duracion": 3.833333
+    },
+    {
+      "id": "beat_06",
+      "archivo": "beats/beat_06.js",
+      "duracion": 5.666667
+    },
+    {
+      "id": "beat_07",
+      "archivo": "beats/beat_07.js",
+      "duracion": 4.1
+    },
+    {
+      "id": "beat_08",
+      "archivo": "beats/beat_08.js",
+      "duracion": 5.033333
+    },
+    {
+      "id": "beat_09",
+      "archivo": "beats/beat_09.js",
+      "duracion": 4.2
+    },
+    {
+      "id": "beat_10",
+      "archivo": "beats/beat_10.js",
+      "duracion": 4.333333
+    },
+    {
+      "id": "beat_11",
+      "archivo": "beats/beat_11.js",
+      "duracion": 7.033333
+    },
+    {
+      "id": "beat_12",
+      "archivo": "beats/beat_12.js",
+      "duracion": 3.566667
+    },
+    {
+      "id": "beat_13",
+      "archivo": "beats/beat_13.js",
+      "duracion": 4.266667
+    },
+    {
+      "id": "beat_14",
+      "archivo": "beats/beat_14.js",
+      "duracion": 3.766667
+    }
+  ]
+}

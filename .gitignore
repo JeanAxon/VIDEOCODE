@@ -59,3 +59,9 @@ libreria/audio/voces/voz_propia*.wav
 proyectos/_pruebas/voz_nueva/**/*.wav
 proyectos/_pruebas/voz_nueva/**/*.m4a
 proyectos/_pruebas/voz_nueva/**/*.mp3
+
+# === Ensayos de Flash 3D: pruebas que no se publican, se quedan en la PC (los siete antiguos ya estaban subidos) ===
+proyectos/directo_ensayo_*/
+
+# === Voz y mezclas sueltas de este proyecto: voz sin cifrar ===
+proyectos/historia_pasta_dientes/audio/*.wav

@@ -1,0 +1,137 @@
+{
+  "ganchos": [
+    "Tu ex puede cobrar tu seguro de vida, aunque lleves años pagándolo sin fallar.",
+    "Le regaló a su esposa la carpeta de su seguro, y el nombre escrito era el de otra mujer.",
+    "Si mañana faltas, ¿sabes a quién le va a pagar tu seguro? Puede que a tu ex."
+  ],
+  "elegido": 1,
+  "porque": "la pérdida y la persona que cobra salen en las primeras ocho palabras, y el error (pagar sin fallar) es algo sensato que haría quien mira",
+  "pregunta": "¿Quién va a cobrar el seguro que Ernesto pagó veinticinco años?",
+  "mapa": [
+    {
+      "n": 1,
+      "tipo": "gancho",
+      "entrega": "la ex puede cobrar el seguro que uno paga",
+      "deja": "cómo puede pasar eso",
+      "imagen": "los billetes del seguro vuelan de sus manos a las de otra mujer"
+    },
+    {
+      "n": 2,
+      "tipo": "mecanismo",
+      "entrega": "Ernesto lleva 25 años pagando y prepara una sorpresa",
+      "deja": "qué va a encontrar su esposa",
+      "imagen": "cena de aniversario, él saca la carpeta con orgullo"
+    },
+    {
+      "n": 3,
+      "tipo": "giro",
+      "entrega": "el nombre escrito es Marta",
+      "deja": "quién es Marta",
+      "imagen": "la hoja gigante con MARTA en la línea del beneficiario"
+    },
+    {
+      "n": 4,
+      "tipo": "mecanismo",
+      "entrega": "Marta es la primera esposa, de hace 18 años",
+      "deja": "cómo lo arregla",
+      "imagen": "calendario que retrocede y Marta del lado de allá, sonriendo"
+    },
+    {
+      "n": 5,
+      "tipo": "accion",
+      "entrega": "piensa arreglarlo con un testamento",
+      "deja": "si eso basta",
+      "imagen": "él escribe el testamento y se lo da a Lucía"
+    },
+    {
+      "n": 6,
+      "tipo": "giro",
+      "entrega": "la aseguradora paga al nombre del papel, no al testamento",
+      "deja": "qué hay que hacer entonces",
+      "imagen": "el testamento rebota y los billetes siguen a Marta"
+    },
+    {
+      "n": 7,
+      "tipo": "giro",
+      "entrega": "si renunció a cambiarlo, el nombre queda fijo",
+      "deja": "si él firmó eso",
+      "imagen": "un candado sobre el nombre de Marta"
+    },
+    {
+      "n": 8,
+      "tipo": "prueba",
+      "entrega": "no hay renuncia: todavía puede cambiarlo",
+      "deja": "lo hará a tiempo o lo dejará",
+      "imagen": "lupa renglón por renglón, el candado desaparece"
+    },
+    {
+      "n": 9,
+      "tipo": "accion",
+      "entrega": "lo cambia esa misma mañana",
+      "deja": "qué más conviene anotar",
+      "imagen": "en la ventanilla escribe LUCÍA y cae el sello"
+    },
+    {
+      "n": 10,
+      "tipo": "accion",
+      "entrega": "nombra a su hija como segunda",
+      "deja": "queda algo más con nombre",
+      "imagen": "la hija aparece en la segunda línea de la hoja"
+    },
+    {
+      "n": 11,
+      "tipo": "giro",
+      "entrega": "en el ahorro para el retiro sigue Marta",
+      "deja": "cuántos papeles más tendrán un nombre viejo",
+      "imagen": "otra hoja, otro MARTA, y cae el segundo sello"
+    },
+    {
+      "n": 12,
+      "tipo": "cierre",
+      "entrega": "a quién mandarle el video",
+      "deja": "quién está escrito en el suyo",
+      "imagen": "un cajón con una póliza vieja y la familia confiada"
+    }
+  ],
+  "direccion": {
+    "metafora": "el papel manda: el nombre escrito en la línea jala los billetes como un imán, y solo un sello nuevo cambia hacia dónde van",
+    "distinto": "se sigue a un marido cumplidor en una sola mañana y el antagonista es una hoja de papel gigante, no una persona ni una ventanilla",
+    "siente": {
+      "gancho": "alarma: billetes que se van de sus manos hacia otra mujer",
+      "giro": "celos y susto: primer plano de Lucía leyendo el nombre",
+      "cierre": "cariño: Ernesto y Lucía guardan la hoja corregida y miran a cámara"
+    },
+    "alternativas": [
+      {
+        "frase": "lee despacio",
+        "ideas": [
+          "primer plano de su boca diciendo el nombre",
+          "la hoja gigante con MARTA ocupando el cuadro",
+          "la copa de Lucía cae de su mano"
+        ],
+        "elegida": 2,
+        "porque": "el nombre escrito es el protagonista y se lee sin sonido"
+      },
+      {
+        "frase": "paga al nombre que tiene en su papel",
+        "ideas": [
+          "balanza con testamento y póliza",
+          "los billetes pasan de largo frente al testamento y van a Marta",
+          "la aseguradora tacha el testamento"
+        ],
+        "elegida": 2,
+        "porque": "se ve el dinero eligiendo el papel sin explicar leyes"
+      },
+      {
+        "frase": "ahí sigue Marta",
+        "ideas": [
+          "segunda hoja que se desdobla con el mismo nombre",
+          "Marta asomándose detrás de la puerta",
+          "un teléfono que suena"
+        ],
+        "elegida": 1,
+        "porque": "repite la imagen del giro y sorprende de inmediato"
+      }
+    ]
+  }
+}

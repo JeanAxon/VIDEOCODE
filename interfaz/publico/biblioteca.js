@@ -1,5 +1,5 @@
 // Portada: los videos por secciones, en el orden en que avanzan (los grupos están en secciones.js).
-import { $, diaCorto, dolares, html, num, reloj, sinAcentos } from './util.js';
+import { $, diaCorto, dolares, html, num, reloj, sinAcentos, sinVersion } from './util.js';
 import { ponerEnCola } from './cola.js';
 import { SECCION, botonMas, pestanas } from './secciones.js';
 
@@ -17,6 +17,7 @@ export function situacion(p) {
   if (p.fase === 'idea') return 'Idea sin producir';
   if (p.esIdea) return 'Por empezar';
   if (p.fase === 'prueba') return p.video ? 'Tiene video' : 'Aún sin video';
+  if (p.porCorregir) return 'Falta pedir las correcciones';
   if (p.eligeEstilo) return 'Te toca elegir el estilo visual';
   if (p.puedeTerminar) return 'Solo falta terminarlo';
   return p.correcciones ? `${p.haciendo}, con detalles por corregir` : p.haciendo;
@@ -27,7 +28,7 @@ const enCola = (p) => p.cola && html`<span class="en-cola">Cola ${p.cola.puesto}
 
 const ruta = (p) => `#/video/${encodeURIComponent(p.id)}`;
 
-const fila = (p) => html`<div class="tarjeta" data-tarjeta="${p.id}"><a class="fila" href="${ruta(p)}">${portada(p, true)}<div><h3>${p.titulo}</h3><p class="${p.eligeEstilo || p.puedeTerminar ? 'te-toca' : ''}">${situacion(p)} ${enCola(p)}</p>${avance(p, true)}</div></a>${botonMas(p)}</div>`;
+const fila = (p) => html`<div class="tarjeta" data-tarjeta="${p.id}"><a class="fila" href="${ruta(p)}">${portada(p, true)}<div><h3>${p.titulo}</h3><p class="${p.porCorregir || p.eligeEstilo || p.puedeTerminar ? 'te-toca' : ''}">${situacion(p)} ${enCola(p)}</p>${avance(p, true)}</div></a>${botonMas(p)}</div>`;
 
 const tarjetaIdea = (p) => html`<li data-tarjeta="${p.id}"><a href="${ruta(p)}"><h3>${p.titulo}</h3>${p.resumen && html`<p>${p.resumen}</p>`}</a><div class="botones">${p.cola ? enCola(p) : html`<button type="button" class="boton" data-encolar="${p.id}" aria-label="Añadir a la cola: ${p.titulo}">Añadir a la cola</button>`}${botonMas(p)}</div></li>`;
 
@@ -47,8 +48,8 @@ export function dibujarBiblioteca(vista, { proyectos }, busqueda) {
     vista.innerHTML = html`<div class="barra-lista"><h1>Resultados</h1></div>${hallados.length ? rejilla(hallados) : html`<p class="vacio">Ningún video coincide con «${busqueda.trim()}».</p>`}`;
     return;
   }
-  const limpio = (p) => p.titulo.replace(/^[«"¿¡]+/, '');
-  const porNombre = (a, b) => limpio(a).localeCompare(limpio(b), 'es');
+  const limpio = (p) => sinVersion(p.titulo).replace(/^[«"¿¡]+/, '');
+  const porNombre = (a, b) => limpio(a).localeCompare(limpio(b), 'es') || a.numero - b.numero; // las versiones de un video, juntas y en orden
   const dibujarLista = () => {
     const { seccion, orden } = eleccion;
     const videos = proyectos.filter((p) => p.fase === seccion);

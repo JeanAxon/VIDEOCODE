@@ -4,7 +4,7 @@
 
 - **Título:** ventilador_cuarto_vacio
 - **Modo:** Flash 3D (un solo agente, sin preguntas; no pasa por `npm run cerrar`)
-- **Estado:** **VIDEO LISTO · falta: textos y copias para cada red** · 8 beats (55.5 s) · **Estilo:** Flash 3D · **Skill visual:** `vc-directo`
+- **Estado:** **PUBLICADO el 2026-12-27** · 8 beats (55.5 s) · **Estilo:** Flash 3D · **Skill visual:** `vc-directo`
 
 ## Estaciones
 | Estación | Estado | Detalle |
@@ -15,14 +15,14 @@
 | 3. Audio | ✅ | 55.5 s |
 | 4. Escenas | ✅ | `motor/escenas.js` · última revisión: 0 graves, 2 leves |
 | 5. Cierre | ✅ | MP4 hecho (`salida/ventilador_cuarto_vacio/ventilador_cuarto_vacio.mp4`) |
-| 6. Publicación | ⏳ | Pendiente (`publicacion.md`) |
+| 6. Publicación | ⬜ | Pendiente (`publicacion.md`) |
 
 ## Bloqueos y fallos activos
 - Ningún fallo registrado en las compuertas corridas hasta ahora.
 
 ## Siguiente paso (contexto mínimo obligatorio)
-- **Estación:** `publicacion` · **Modelo recomendado:** `Sonnet / Flash (mecánico)`
-- **Skill única a cargar:** `distribucion-multired + ffmpeg-postrender`
-- **Acción exacta:** Generar `publicacion.md` (copys multired, comentario fijado min 1, aviso legal) y exportes por plataforma
-- **Lee SOLO:** `proyectos/ventilador_cuarto_vacio/PIZARRON.md`, `proyectos/ventilador_cuarto_vacio/guion.json`, `proyectos/ventilador_cuarto_vacio/proyecto.json`
+- **Estación:** `publicado` · **Modelo recomendado:** `ninguno: no se lanzan agentes`
+- **Skill única a cargar:** `vc-aprender (solo si hay capturas sin leer)`
+- **Acción exacta:** No hay nada que producir. Cuando el video deje de crecer, el dueño deja sus capturas en `rendimiento/` y se corre `npm run rendimiento`
+- **Lee SOLO:** `proyectos/ventilador_cuarto_vacio/PIZARRON.md`, `proyectos/ventilador_cuarto_vacio/guion.json`
 - **PROHIBIDO leer (ahorro de contexto):** `AVANCE.md` completo, `qa_resultados.json` completo, `utileria/anclasPalabras.js`, `libreria/*.js` enteros, respaldos (`.snapshots/`, `piezas_previas/`), beats ya aprobados que no vayas a tocar ni skills de otras estaciones.

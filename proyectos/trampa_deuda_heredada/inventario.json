@@ -1,0 +1,16 @@
+{
+ "numeros": {
+  "1": "libreria/piezas3d#persona el",
+  "2": "piezas_directo/finanzas.js#crearAlcanciaCerdito",
+  "3": "historia_pasta_dientes/objetos.js#frasco",
+  "4": "piezas_directo/finanzas.js#crearTarjetaBancaria",
+  "5": "cuenta_congelada_definitivo/papeles.js#crearActa",
+  "6": "gusanos_transparentes_ojo/tanda3Extras.js#crearTelefonoCompartido",
+  "7": "cuenta_congelada_definitivo/papeles.js#crearPapel",
+  "8": "libreria/2d_persona#hombre",
+  "9": "libreria/2d_cerca#tarjeta",
+  "10": "libreria/2d_cerca#celular",
+  "11": "libreria/2d_cerca#hoja"
+ },
+ "elegidas": []
+}

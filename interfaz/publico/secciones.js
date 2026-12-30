@@ -1,7 +1,7 @@
 // Cambiar videos de sección o ponerlos en la cola: menú de clic derecho (o el botón ⋯) y «Deshacer».
 // Adónde puede ir cada video lo decide el servidor (interfaz/secciones.mjs) y llega en `destinos`: aquí no se repiten esas reglas.
 import { avisar, html, pedir, preguntar } from './util.js';
-import { eliminar, preguntarDia } from './acciones.js';
+import { eliminar, nuevaVersion, preguntarDia } from './acciones.js';
 import { ponerEnCola, quitarDeCola } from './cola.js';
 
 export const SECCION = { idea: 'Ideas', prueba: 'De prueba', produccion: 'En producción', por_publicar: 'Por publicar', publicado: 'Publicados', archivado: 'Archivados' };
@@ -94,7 +94,7 @@ export function abrirMenu(videos, { x, y, sobre }, origen) {
   menu.innerHTML = html`<p class="menu-titulo">${videos.length === 1 ? videos[0].titulo : `${videos.length} videos elegidos`}</p>
     ${grupos.map(([nombre, l]) => html`<div role="group" aria-label="${nombre}"><p class="menu-grupo">${nombre}</p>${l.map(linea)}</div>`)}
     <div role="group">${cola.botones}</div>
-    <div role="group"><button type="button" role="menuitem" tabindex="-1" data-eliminar><b>Eliminar…</b></button></div>`;
+    <div role="group">${videos.length === 1 && videos[0].fase !== 'idea' && html`<button type="button" role="menuitem" tabindex="-1" data-version><b>Crear otra versión…</b></button>`}<button type="button" role="menuitem" tabindex="-1" data-eliminar><b>Eliminar…</b></button></div>`;
   document.body.append(menu);
   const caja = menu.getBoundingClientRect();
   menu.style.left = `${Math.max(8, Math.min(x, document.documentElement.clientWidth - caja.width - 8))}px`;
@@ -107,6 +107,7 @@ export function abrirMenu(videos, { x, y, sobre }, origen) {
     cerrar();
     if (b.dataset.cola) (b.dataset.cola === 'poner' ? ponerEnCola : quitarDeCola)(cola[b.dataset.cola]);
     else if (b.dataset.destino) mover(opcion(videos, b.dataset.destino).pueden, b.dataset.destino);
+    else if (b.hasAttribute('data-version')) nuevaVersion(videos[0]);
     else if ((await eliminar(videos)).length && location.hash.startsWith('#/video/')) location.hash = '#/';
   };
   menu.onkeydown = (e) => {

@@ -1,0 +1,256 @@
+{
+ "titulo": "CALENTADOR",
+ "voz": "narrador_principal",
+ "musica": "stupy_doo_audio_1_original",
+ "partes": [
+  {
+   "texto": "Ese tubo que le sale por arriba a tu calentador de gas no está de adorno.",
+   "pausa": 0.25,
+   "musica": [
+    {
+     "energia": "ritmo",
+     "palabra": "adorno",
+     "golpe": true
+    }
+   ],
+   "sfx": [
+    [
+     "banco_ampliado/metal_golpe_01",
+     0.15,
+     -16
+    ],
+    [
+     "banco_ampliado/mesa_golpe_01",
+     1.6,
+     -18
+    ]
+   ]
+  },
+  {
+   "texto": "Quítaselo dentro de casa, y un gas que no huele ni se ve se queda contigo.",
+   "pausa": 0.3,
+   "sfx": [
+    [
+     "banco_ampliado/metal_golpe_01",
+     0.1,
+     -12
+    ],
+    [
+     "banco_ampliado/agua_verter_01",
+     0.5,
+     -22
+    ],
+    [
+     "banco_ampliado/vapor_nube_crece",
+     1.4,
+     -20
+    ]
+   ]
+  },
+  {
+   "texto": "Toda llama hace humos, y si le falta aire fabrica monóxido de carbono, que envenena.",
+   "pausa": 0.25,
+   "sfx": [
+    [
+     "banco_ampliado/fuego_encendido",
+     0.05,
+     -14
+    ],
+    [
+     "banco_ampliado/fuego_latigazo",
+     2.0,
+     -16
+    ]
+   ]
+  },
+  {
+   "texto": "Al gas de cocina le ponen olor a propósito, pero el monóxido no huele a nada.",
+   "pausa": 0.3,
+   "sfx": [
+    [
+     "banco_ampliado/fuego_encendido",
+     0.2,
+     -22
+    ]
+   ]
+  },
+  {
+   "texto": "Por eso el tubo va puesto: se lleva ese veneno al aire libre, lejos de ti.",
+   "pausa": 0.3,
+   "sfx": [
+    [
+     "banco_ampliado/metal_golpe_01",
+     0.3,
+     -13
+    ],
+    [
+     "banco_ampliado/ambiente_pajaros",
+     2.0,
+     -24
+    ]
+   ]
+  },
+  {
+   "texto": "Pero ese tubo se puede tapar con hollín o un nido, y desde la regadera nadie lo nota. [pausa] Entonces, ¿quién te va a avisar a tiempo? [pausa larga]",
+   "pausa": 0.3,
+   "musica": [
+    {
+     "energia": "fuerte",
+     "palabra": "tapar",
+     "golpe": true
+    }
+   ],
+   "sfx": [
+    [
+     "banco_ampliado/pajaro_trino_01",
+     0.1,
+     -14
+    ],
+    [
+     "banco_ampliado/agua_verter_01",
+     2.0,
+     -22
+    ],
+    [
+     "banco_ampliado/vapor_nube_crece",
+     3.0,
+     -20
+    ]
+   ]
+  },
+  {
+   "texto": "Muchos calentadores de paso traen una pieza diminuta que siente el humo caliente regresando, y corta el gas.",
+   "pausa": 0.3,
+   "musica": [
+    {
+     "energia": "maximo",
+     "palabra": "corta",
+     "golpe": true
+    }
+   ],
+   "sfx": [
+    [
+     "banco_ampliado/fuego_ahogado",
+     4.6,
+     -12
+    ],
+    [
+     "banco_ampliado/llave_girar_cerradura_01",
+     4.3,
+     -12
+    ]
+   ]
+  },
+  {
+   "texto": "Por eso, si tu calentador se apaga solo, no dejes que nadie le desconecte esa pieza.",
+   "pausa": 0.3,
+   "sfx": [
+    [
+     "banco_ampliado/fuego_ahogado",
+     0.6,
+     -20
+    ],
+    [
+     "banco_ampliado/metal_golpe_01",
+     2.6,
+     -18
+    ]
+   ]
+  },
+  {
+   "texto": "Haz hoy una prueba rápida y mira tu llama: si se ve amarilla o hay manchas negras, llama a un técnico.",
+   "pausa": 0.3,
+   "sfx": [
+    [
+     "banco_ampliado/fuego_encendido",
+     2.4,
+     -18
+    ]
+   ]
+  },
+  {
+   "texto": "Si al bañarte te mareas, te duele la cabeza o te da sueño, sal al aire libre y pide ayuda.",
+   "pausa": 0.25,
+   "sfx": [
+    [
+     "banco_ampliado/agua_verter_01",
+     0.1,
+     -22
+    ],
+    [
+     "banco_ampliado/ambiente_pajaros",
+     2.6,
+     -24
+    ],
+    [
+     "banco_ampliado/tecla_telefono_tono",
+     3.6,
+     -18
+    ]
+   ]
+  },
+  {
+   "texto": "Un detector de monóxido avisa hasta cuando duermes, pero no reemplaza la revisión del técnico.",
+   "pausa": 0.3,
+   "sfx": [
+    [
+     "banco_ampliado/alarma_01",
+     0.15,
+     -18
+    ]
+   ]
+  },
+  {
+   "texto": "¿Y tu calentador está dentro o fuera de la casa? Escríbeme tu respuesta en los comentarios del video.",
+   "pausa": 0.4
+  }
+ ],
+ "fuentes": [
+  {
+   "dato": "El monóxido de carbono no tiene olor ni color; un boiler sin suficiente oxígeno puede producirlo",
+   "url": "https://www.adn40.mx/ciencia-y-salud/2026-12-12/tu-boiler-tambien-puede-intoxicarte-con-monoxido-lo-que-pide-cenapred-revisar-antes-de-banarte/",
+   "partes": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "dato": "Al gas natural y al gas LP se les añade mercaptano para notar las fugas",
+   "url": "https://www.argentina.gob.ar/node/139290",
+   "partes": [
+    4
+   ]
+  },
+  {
+   "dato": "El tubo de salida de humos puede obstruirse (suciedad, nidos) y el sensor de temperatura de la salida apaga el calentador",
+   "url": "https://www.repsol.es/particulares/asesoramiento-consumo/averias-calentador-gas-soluciones/",
+   "partes": [
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "dato": "Llama amarilla o naranja y hollín indican mala combustión; debe revisarlo un técnico",
+   "url": "https://www.adn40.mx/ciencia-y-salud/2026-12-12/tu-boiler-tambien-puede-intoxicarte-con-monoxido-lo-que-pide-cenapred-revisar-antes-de-banarte/",
+   "partes": [
+    9
+   ]
+  },
+  {
+   "dato": "Síntomas: dolor de cabeza, mareo, somnolencia; evacuar y pedir ayuda médica o de emergencia",
+   "url": "https://www.adn40.mx/ciencia-y-salud/2026-12-12/tu-boiler-tambien-puede-intoxicarte-con-monoxido-lo-que-pide-cenapred-revisar-antes-de-banarte/",
+   "partes": [
+    10
+   ]
+  },
+  {
+   "dato": "La alarma de monóxido va cerca de donde se duerme y no sustituye la instalación y el mantenimiento",
+   "url": "https://www.cpsc.gov/s3fs-public/464s-Invisible_Killer_012022_SPANISH.pdf",
+   "partes": [
+    11
+   ]
+  }
+ ]
+}

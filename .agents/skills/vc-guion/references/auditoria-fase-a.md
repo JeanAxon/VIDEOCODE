@@ -8,7 +8,7 @@ Lo que emite `npm run compilar:guion -- --proyecto=<id> --solo-auditar` (`script
 |---|---|
 | `perfil` inválido en frontmatter | Usa una clave de `limites_duros.json.perfiles` (defecto `stupy_doo`). |
 | `voz_perfil` inválido | Elige uno de `PERFILES_VOZ_RECOMENDADOS` en `compilar_guion.mjs` (defecto `reel_qwen3_natural`). |
-| `musica_pista` no permitida | Usa una de `limites_duros.json.musica.pistasPermitidas` (videos nuevos: `misterio`; sin escribirla, se pone sola). |
+| `musica_pista` no permitida | Usa una de `limites_duros.json.musica.pistasPermitidas` (sin escribirla sale el fondo de Stupy Doo). |
 | Beat vacío / sin encabezados `## Beat NN` | Cada beat con texto hablado; el formato exacto está en `GUIA_BORRADOR_GUION.md`. |
 | `[emocion: X]` no declarada | Declara `referencias_emocion: {X: <ref>}` en el frontmatter o quita la marca. |
 
@@ -19,7 +19,7 @@ Lo que emite `npm run compilar:guion -- --proyecto=<id> --solo-auditar` (`script
 - **`jerga_fria_inicio`** (beats 1–3 con jerga de `retencionEngagement.jergaFriaInicio` o país/entidad restrictiva). Arreglo: abre con la escena cotidiana universal; el término de dominio entra después, traducido al instante, o no entra. El alcance por país se aclara en el tramo final, nunca como filtro de los 3 primeros beats.
 - **`termino_tecnico_sin_traducir_beat01`** (p. ej. `beneficiario`, `póliza`, `aval` sin pista situacional). Arreglo: añade la pista en la misma frase («si faltas», «en tu cuenta», «a nombre de», «es decir…») o sustituye por palabras comunes.
 - **`primera_frase_agil`** (> 16 palabras). Arreglo: parte la frase; la primera debe decir escena+error. Presupuestar ~3.2–7.0 s de Beat 01 completo (≤ 25 palabras, perfil vigente).
-- **`reenganches_arco`** (menos de `minReenganchesArco` detectados en beats intermedios). ⚠️ **Trampa:** el detector premia comodines (`ahora viene`, `pero ojo`, `lo que nadie te dice`) y signos `¿?` que la regla editorial prohíbe como apertura y en el texto hablado. No gastes el aviso con un comodín: usa re-enganches declarativos con las palabras que el detector sí reconoce **después** del contenido — «casi nadie sabe el precio de ese silencio», «casi nadie conoce ese golpe doble» — o un contraste/umbral dentro de la frase. Si el aviso persiste con re-enganches declarativos reales, déjalo documentado en la nota de entrega: la regla editorial manda sobre el detector.
+- **`reenganches_arco`** (menos de `minReenganchesArco` detectados en beats intermedios). Arreglo: usa un giro con contenido que el detector reconoce («en realidad», «sin embargo», «en cambio», «el problema es», «hay una excepción») o un contraste/umbral dentro de la frase. «Casi nadie» está prohibido. Si el aviso persiste con re-enganches declarativos reales, déjalo documentado en la nota de entrega: la regla editorial manda sobre el detector.
 - **`disparador_comentarios_medio`** (sin disparador en fracción 0.25–0.88, según perfil). Arreglo: integra uno de los 6 mecanismos de `voz-canal` en un beat medio (prueba de 5 s, fricción de hábito, umbral concreto, A vs B, segundo caso, práctica discutible en casa y oficios). Nunca un CTA obvio.
 - **`cta_obvio_comentarios`** («cuéntame en comentarios», «escribe abajo»…). Arreglo: borra el CTA; el disparador va dentro de la historia.
 - **`cierre_disclaimer_hablado`** / **`voz_cierre_ritual`** («esto es informativo…», «felicidades», «ya puedes» en el último beat). Arreglo: cierra con el pago + motivo altruista de compartir; el aviso legal va en `descripcionPublicacion.avisoLegal`.
@@ -54,4 +54,4 @@ npm run compilar:guion -- --proyecto=<id>                  # genera guion.json
 npm run pre:vuelo -- --proyecto=<id>                       # verde antes de vc-audio
 ```
 
-Ejemplo de sección de salida esperada: `metricas {beats, palabrasTotales, duracionEstimadaSeg, reenganchesDetectados}` dentro del perfil vigente. Si `duracionEstimadaSeg` < 90 en perfil `stupy_doo`, el guion **no** está listo aunque compile: añade sustancia verificable (paso 0, `fuentes.md`), no palabras.
+Ejemplo de sección de salida esperada: `metricas {beats, palabrasTotales, duracionEstimadaSeg, reenganchesDetectados}` dentro del perfil vigente. `duracionEstimadaSeg` solo informa: la duración es libre. Lo que se revisa es que cada punto quede explicado entero y que ningún beat sobre.

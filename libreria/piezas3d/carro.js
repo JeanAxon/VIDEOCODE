@@ -226,8 +226,8 @@ export function crearCarro({ tipo = 'sedan', color = tipo === 'suv' ? '#2c4a3e' 
 
   const grupo = A.cerrar(); grupo.name = `carro_${tipo}`;
   if (sombra) { const s = sombraApoyo(1, 0.85); s.scale.set(L * 1.22, W * 1.45, 1); s.position.y = 0.006; grupo.add(s); }
-  const cuerpo = ['base', 'puertaDer', 'puertaIzq', 'puertaAtrasDer', 'puertaAtrasIzq', 'cofre', 'cabina', 'dentro']; let k0 = 0; let alt = 0;
-  const colocar = () => { A.explotar(k0); for (const n of cuerpo) { try { A.grupoDe(n).position.y += alt; } catch { /* el deportivo no tiene puertas de atrás */ } } };
+  const cuerpo = ['base', 'puertaDer', 'puertaIzq', 'puertaAtrasDer', 'puertaAtrasIzq', 'cofre', 'cabina', 'dentro']; let k0 = 0; let alt = 0; let cae = [0, 0, 0, 0];
+  const colocar = () => { A.explotar(k0); for (const n of cuerpo) { try { A.grupoDe(n).position.y += alt; } catch { /* el deportivo no tiene puertas de atrás */ } } ruedas.forEach(({ n }, i) => { A.grupoDe(`eje_${n}`).position.y += cae[i]; }); };
   const poner = ({ avance = 0, direccion = 0, puertas = 0, puertasAtras = 0, cofre = 0, faros = 0, frenos = 0, intermitente = 0, altura = 0 } = {}) => {
     alt = altura; colocar(); for (const { n, i } of ruedas) { A.grupoDe(n).rotation.z = -avance / R; A.grupoDe(`eje_${n}`).rotation.y = i ? 0 : direccion; }
     const p = Array.isArray(puertas) ? puertas : [puertas, puertas]; const q = Array.isArray(puertasAtras) ? puertasAtras : [puertasAtras, puertasAtras];
@@ -235,5 +235,5 @@ export function crearCarro({ tipo = 'sedan', color = tipo === 'suv' ? '#2c4a3e' 
     A.grupoDe('cofre').rotation.z = 0.95 * cofre; M.faro.emissiveIntensity = 3.2 * faros; M.diurna.emissiveIntensity = 0.25 + 1.6 * faros; M.piloto.emissiveIntensity = 0.22 + 0.35 * faros + 0.7 * frenos; M.ambar.emissiveIntensity = 2.6 * intermitente; return grupo;
   };
   poner();
-  return { grupo, poner, explotar(k = 0) { k0 = k; colocar(); return grupo; }, materiales: M, parte: (n) => A.grupoDe(n), medidas: { largo: L * 2, ancho: W * 2, alto: F.yTecho(-0.2) + 0.04, radioRueda: R }, peso: pesoDe(grupo), asientos: { conductor: [asientoX[0], yA + 0.08, -0.38], copiloto: [asientoX[0], yA + 0.08, 0.38] }, cambiarEntorno(m) { for (const x of Object.values(M)) if (x.envMap) { x.envMap = reflejos(m); x.needsUpdate = true; } } };
+  return { grupo, poner, explotar(k = 0) { k0 = k; colocar(); return grupo; }, materiales: M, parte: (n) => A.grupoDe(n), ruedas: ejes.flatMap((x) => [1, -1].map((s) => ({ x, z: s * zR, R, ancho: an }))), suspension: { f: 1.4, z: 0.28, recorrido: tipo === 'suv' ? 0.10 : 0.06 }, suspender(l) { cae = l.map((q) => Math.max(-0.12, Math.min(0.12, q))); colocar(); }, medidas: { largo: L * 2, ancho: W * 2, alto: F.yTecho(-0.2) + 0.04, radioRueda: R }, peso: pesoDe(grupo), asientos: { conductor: [asientoX[0], yA + 0.08, -0.38], copiloto: [asientoX[0], yA + 0.08, 0.38] }, cambiarEntorno(m) { for (const x of Object.values(M)) if (x.envMap) { x.envMap = reflejos(m); x.needsUpdate = true; } } };
 }
